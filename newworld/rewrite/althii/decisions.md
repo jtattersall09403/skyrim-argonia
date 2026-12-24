@@ -1,0 +1,373 @@
+# Althii Archipelago: decisions
+
+18 places: 17 rewritten in idea or in part, one passed (Nundi). Brief: `docs/briefs/minor-places-rewrite.md`.
+
+## The rules that bind this work
+
+The owner's words are quoted; the rest is the brief's or the rules page's.
+
+1. "I wanted our set of minor places COMPLETELY OVERHAULED"; "Give me EXCITEMENT and uniqueness and wonder and discovery. Ground everything in lore."
+2. "Mainly (but not exclusively) I am interested in these places being *physically* places of wonder ... although yes also with interesting local story hooks. The lore grounding is as crucial as ever."
+3. "so it's not just random AI made up rubbish": each idea is one documented thing with one thing changed, its citation opened and quoted.
+4. "ENOUGH of the bureaucracy and tolls and tallies and records": none of these is a place's idea, custom, trouble or thing to do.
+5. "we need to only promise things that are deliverable with our new kit-based approach": kit piece, held thing or proven block for each promise. No person or beast is larger than its held body. Nothing of a place moves but water falling, fire, smoke, cloth and a wheel.
+6. "Every place ... must look and feel unique inside and out"; "distinguishable from other places by silhouette alone".
+7. "The authoring must be perfect."
+8. "you can keep project Tamriel names but can also tweak them if necessary": Karketa, Sal-Axan, Nundi, Fort Reedmoth and Southwatch Keep are on the map and stay. Every other name is built from attested words, with `name_from`. At most one built name in twenty begins with "The", so none here does.
+9. "I don't want the other later main quest locations reauthored or changed": nothing in keep.md is touched (here Kitsa Burrow, Silt-Orrel Estate, Lilmoth, Teku-Sul Spire). Uluo is a town and not a minor place, and it is not touched either.
+10. "don't *over* react to this": Sal-Axan is the region's one settlement built round breathing water. There is no second.
+11. Nothing is levelled to the player. No companions. No Nordic thing is added. No draugr.
+12. No Argonian drowns, holds a breath or dies of sickness or poison. No Lilmothiit has lived since 2E 560. Living Argonians cut and lay no stone without one of the four reasons. Nothing freezes.
+13. One marvel in the region: the Toppled Tower's lamp. No other place has magic in its idea.
+14. Unchanged in each record: `id`, `siting`, `danger_band_id`, the spot, each terrain need already there, and `status`.
+15. The inside of a place is said in a line; it is designed when the place is built.
+16. A quest keeps its shape. Where a quest of a faction's line cannot work with the new place, the place gives way.
+17. Prose: no comma before an "and" that joins two clauses; no thing that acts, means or says; *hold*, *keep* and *name* only literally; no "nobody", "someone" or "rather than"; no two nouns butting with the joining word left out; "but" for a contrast.
+18. Only files under `newworld/rewrite/althii/` are written. No game or mod file is committed.
+
+## The set, read down each column
+
+Met: A from afar, R at the rim, I inside.
+
+| Place (old name) | Form | Met | Lore line, used once | Mass | The body's act | What he takes | Under it |
+|---|---|---|---|---|---|---|---|
+| Daubed Hall (Dunhallow) | shaped earth | A | material-culture.md:18, wattle and daub over a log skeleton | three-storey red clay house bristling with beam-ends | climbs the beam-ends round the outside | a silver sword from the wall | the mansion's brick cellar |
+| Palmwine House | canopy | A | material-culture.md:26-27, platforms high in the air | white house among palm crowns over the surf | walks from crown to crown | three dry books | a jar vault under the old steps |
+| Wasp Comb (Honeytree) | a hollow nest | A | fauna-hazards.md:45, wasps the size of ponies | lopsided grey ball on a dead trunk | climbs up through the six-sided cells | a wasp's sting as a short sword | a dry root hollow of capped cells |
+| Fort Blackdoor (The Black Ribs) | tower | A | argonia-4e201-state.md:809, the Empire driven out | one scorched windowless block with an iron door | swims the drain and lifts the bar from inside | a breastplate against fire | the flooded drain and cellar |
+| Karketa | open work | A | material-culture.md:71, guarded weaving | one whale-jaw arch with dyed cloth spread from it | dives to a cave trailing red thread | a woven coat | the dreugh's reef cave |
+| White Pits (Little Ashiit) | delve | R | loading-facts.md:625, Mother's Mix | low white bank pocked with round mouths | goes from pit to pit through falling light | the jar of Mother's Mix | bell-shaped store pits joined in a chain |
+| Bamboo Den (The Sleeping Fox) | delve | A, I | lost-peoples.md:54-56, nomads who left few marks | long green ridge broken by a bamboo thicket | climbs hung bundles to the roof loft | a painted hide of the coast's dens | one long hall hung with folded houses |
+| Rormasu-Tzel (The Gold-Ringed Bull) | delve | A, I | loading-facts.md:309, the Helstrom crocodile | green hill split along black back-plates | creeps under a backbone past a sleeping bull | the gold ring | a den dug along a skeleton |
+| Coiled Mound (Tailfall Mound) | delve | A | loading-facts.md:401, the tribe that hid | turf coil on a knoll | finds the low hand prints and comes out behind the guards | a door-warden's buckler | the coil and its straight escape |
+| Sal-Axan | half in the water, entered from below | A | material-culture.md:61, 67, mother-of-pearl and jewellers | white scaled domes standing in a lagoon | swims under a wall and stands up in a room | a collar of river pearl | the sunk store below the beds |
+| Singing Farm (The Singing Farm) | open work | A | material-culture.md:176-177, frog pipes up to pipe-organ | a huge polished wooden clam half open | climbs between the leaves to the empty chamber | a jaw-harp frog pipe | none |
+| Guar Ring | farm | A | fauna-hazards.md:82-83, glowgill guar | stake ring round a pond with a clay drum in it | dives among sleeping blue guar to the spring's mouth | a yellow mark that gives light | the spring's mouth |
+| Horned Barn (The Horned Barn) | hollow trunk | A | material-culture.md:62-64, slug shaping | fallen trunk with two root-horns | climbs the slug-cut run into a horn | a slug-shaped bow | the slug cellar |
+| Fort Reedmoth | pit | A, R | fauna-hazards.md:58-60, burning swamp gas | drum of stone with a plume | goes down a stair round a shaft of fire | the well-sinker's burning pick | the shaft and its hot rooms |
+| Fort Halfwall | heap | A | lilmoth.md:79-80, the quarter looted | brick corner propped by a cliff of furniture | climbs furniture and goes in at a wardrobe | the governor's hoard | a drowned cellar with a voriplasm |
+| Toppled Tower (The Toppled Tower) | fallen tower | A | kothringi.md:92, welkynd stones | tower lying down a beach into the sea | swims down a beam to a file of ships | the signal lens | the eel cave |
+| Southwatch Keep | stair of blocks | A | umbriel.md:34, where Umbriel appeared | three stepped blocks under a great bow | walks out along the arm of the bow | a crossbow | the kraken's sea cave |
+| Nundi (passed) | stilt | A | loading-facts.md:145, grave-stakes | huts on thickets of carved stakes | lays a blight under its own stake | the short stake | the lane between the stakes |
+
+Forms by the region's share: pit Fort Reedmoth, trunk Horned Barn, canopy Palmwine House, half in the water Sal-Axan, shaped earth
+Daubed Hall, delve White Pits, Bamboo Den, Rormasu-Tzel and Coiled Mound. None is moved.
+
+## The places
+
+Each has the sentence of rule 2, its citation, who made it, what is happening, and its outline in words. For a new idea the
+candidates come first.
+
+### Daubed Hall (`estate-15-m110`, was Dunhallow). New idea
+
+- Candidates. (a) A wattle-and-daub house raised beside the planter's bare frame: two houses side by side, and the old draft's outline
+  without its marvel. (b) The daub is laid on the planter's own frame, three storeys of it. (c) A buried Imperial villa under a
+  terraced clay mound: Lilmoth's own signature, and there is no hill. **(b)**: one mass, seen across flat paddy, and a player can read
+  how it was made from the beams that stick out of it.
+- Sentence: the lore has mud huts of wattle and daub over an exposed log skeleton; here, because an Imperial planter's mansion had been
+  stripped to its frame, the skeleton is a mansion's and the hut is three storeys high.
+- Citation: `story/lore/topics/material-culture.md:18`: "**mud huts** — wattle-and-daub over an exposed log skeleton". Cause:
+  `argonia-4e201-state.md:809` (the Empire driven out) and the region's record (the planters' estates had emptied).
+- Kit reason (never-blend rule): the craft is Shadowfen's. The woman who led the family here after 4E 48 was a Shadowfen mud-plasterer,
+  the frame stood already, and rice land gives clay at every digging.
+- Made by: that family. Found out from: the planter's carved door heads and window frames, still standing in the clay.
+- Look: like the great mud mosques of the Sahel, with rows of beam-ends left standing out of the wall as the plasterers' ladder.
+- Act: climb the beam-ends round the outside, a stair of stubs as well as a climb, to where the rain has bared the wall on the top storey.
+- Takes: a silver sword. The first builders packed old iron and broken furniture into the daub to bind it. The rain has bared the hilt.
+  It is good against the risen dead in the cellar.
+- Now: the last rains stripped the north face to the timber. The family and tenants have to close it before the next.
+- Under: the mansion's brick cellar, walled up, with two risen Breton dead (owed to *The Walled Cellar*).
+- Outline: a tall slab-sided house with rounded corners and three blunt cones on its roof, spiked all over in even rows.
+- Name: Lilmoth's rice buyers, for what they see: a hall that is daubed. Like Broken Tusk, a describing word and a thing.
+
+### Palmwine House (`estate-23-m106`). New idea
+
+- Candidates. (a) A house on tall cut stilts: any Murkmire house. (b) A house on rooted palms, with tappers' walks from crown to crown.
+  (c) A tapping village with no house: loses the white house, which stays by the review. **(b)**.
+- Sentence: the lore has platforms on wooden stilts that sometimes extend high into the air; here, because a cut post rots in salt
+  flood, the stilts are living palms.
+- Citation: `material-culture.md:26-27`: "on **wooden stilts**, with platforms that 'sometimes extend high into the air'". Cause:
+  `loading-facts.md:25`, rivers flood several feet each season.
+- Made by: an Archein planter in the Third Era, with Murkmire platform builders. His first house stood on the sand; its steps, kitchen
+  and wine vault are still there under the new one. The palms were planted for it a generation before.
+- The tappers' walks are how toddy tappers of the real tropics work: rope and plank from crown to crown, so that a palm is not climbed
+  each time. Fixed bridges, wide enough for a person of the place.
+- Act: cross four palm crowns above the surf to the outermost.
+- Takes: three dry books. The house is high enough above the wet that its book room never rotted, which on this coast is rare.
+- Now: the sea has undercut the outermost palms, and the walk to them slopes. The steward still sends the tappers out.
+- Under: the vault of the first house, under the steps, waist-deep, where the jars stand cool.
+- Owed: the hidden kinsman upstairs, the lighter that never arrived, the oarsmen for the fort, crocodiles in the dyke.
+- Outline: a square white house with a porch, high among bent trunks, with a crown of leaves on each side and lines of walk to smaller
+  crowns seaward.
+- Name: stays. Plain English: palm wine is what is made there.
+
+### Wasp Comb (`farm-18-m110`, was Honeytree). New idea
+
+- Candidates. (a) The dead nest lived in by a family. (b) A nest as a lure site for hunters: no home, and the tie with Lilmoth goes.
+  (c) A plain orchard farm under a big dead tree: no wonder. **(a)**.
+- Sentence: the lore has giant wasps the size of ponies; here, because Umbriel killed whatever lived under its path, one of their nests
+  stands empty and a family has moved in.
+- Citation: `fauna-hazards.md:45`: "**giant wasps "the size of ponies"**". Cause: `umbriel.md:16`, "people killed beneath the city fuel
+  it", and `murkmire.md:48-49`, "killing all inhabitants below". The spot is north of Lilmoth, on that path.
+- Made by: the wasps, out of chewed wood, in cells to their own size. Found out from: the husks in the capped cells.
+- Act: climb from cell to cell, a stair cut through the walls, to the queen's cell in the crown.
+- Takes: the queen's sting, set in a grip as a short sword that drains stamina (an effect vanilla has).
+- Now: kotu gava have moved into the upper cells, and the family has nailed a board over the way up.
+- Economy: comb paper, which is soaked and pressed, and fruit. Wasps make no honey, so the honey and the old name go.
+- Under: a hollow in the roots with a last tier of capped cells.
+- Outline: a thick bare trunk with one huge ridged grey ball round its top, larger on one side.
+- Name: the family's, for what they live in: Wasp and Comb. Like Hatching Pools.
+- Tie with the Bamboo Den: snakes from it take the family's fowls. They will pay to have the big one killed.
+
+### Fort Blackdoor (`imperial-ruin-22-m105`, was The Black Ribs). New idea
+
+- Candidates. (a) A burnt outpost with a sealed strongroom behind the bandits. (b) The same, with the bar on the inside: the garrison shut
+  itself in. (c) A strongroom broken open and lived in: nothing left to do. **(b)**: the door is seen first, the answer is found by going
+  under it, and it is grim without any magic.
+- Sentence: the lore has the An-Xileel driving the Imperial forces out in 4E 5 to 10; here, because the last of a garrison barred
+  themselves into their strongroom, that one room is all that still stands of the fort.
+- Citation: `story/lore/extrapolation/argonia-4e201-state.md:809`: "the An-Xileel drive out the Imperial forces".
+- Made by: the Legion, as the arms and pay store of an outpost of Fort Reedmoth. Found out from: the scorch line, the broken ram before
+  the door, the dead inside and their bar.
+- Act: go down into the flooded cellar, swim the drain (under ten metres from air to air), climb up through its grating inside the
+  strongroom and lift the bar. The iron door then opens on the bandits' backs.
+- Takes: the commander's steel breastplate, which resists fire (an effect vanilla has). It did not save him from the smoke.
+- Now: the bandits have started a ram of their own out of a roof beam.
+- Under: cellar and drain. The Legion dead inside are still, and lie where the smoke took them.
+- Owed to *The Burnt Fort*: the leader under a hanging lamp, spilt oil at his feet, in the burnt shell before the iron door; a lookout at the
+  road end; the door; ground for a shot from cover; his chest and list.
+- Outline: one tall square block, sheer and black to half its height, on a low field of stumps, with a small lookout post apart from it.
+- Name: islanders, after the fire. Like Fort Black Boot, a Fort and plain English.
+
+### Karketa (`karketa`). New idea
+
+- Candidates. (a) The cloth dried over one whale-jaw arch, the weaving hidden. (b) A village under one roof: Naxan and Weaverbird.
+  (c) Houses walled with cloth: weather would have them down. **(a)**, as the review rules.
+- Sentence: the lore has sturdy Argonian weaving of grass and fibre with its secrets closely guarded; here, because the sea wind dries
+  a long cloth in a day, one village weaves in lengths as long as a street and hangs them from a whale's jaw.
+- Citation: `material-culture.md:71`: "**Sturdy weaving** of grass and fibre — secrets closely guarded". The change is its size.
+- Made by: the weavers, with the jaw of a whale that stranded on the reef. A whale is a held beast; the jaw is a kit piece at its size.
+- Act: walk the lanes between wet cloths, then dive the reef face to a cave mouth that red thread trails from.
+- Takes: a close-woven coat, light armour with no spell on it.
+- Now: the dye boat went down on the reef with the season's cloth, and a dreugh has denned with the bales.
+- Custom: a stranger is shown the cloth and never the loom. The shed's door is on its sea side and is shut when a boat is in.
+- Why salt pans: salt sets the dye. Owed to *The Salt Pan* (the pans, one fouled, the foreman's hut, the headwoman) and to *The Boat
+  beyond the Reef*.
+- Outline: one tall pointed arch of two jawbones at the water's edge with long slopes of cloth falling from it to both sides, and one low
+  short shed behind.
+- Name: on the map.
+
+### White Pits (`lilmothiit-ruin-12-m110`, was Little Ashiit). New idea
+
+- Candidates. (a) Low domes round a shell heap with a passage in it: near to Shalaia's shell hills. (b) A chain of bell-shaped store pits
+  sunk in the shell bank, joined below, with light falling through each mouth. (c) A sickhouse: a place of grief with nothing to walk
+  through. **(b)**.
+- Sentence: the lore has a fox-folk kit who digs a jar of Mother's Mix out of his tribe's empty camp; here, because the whole camp died
+  in one season, all its store pits are still full.
+- Citation: `loading-facts.md:625`: "leads an Argonian, Jee-Tee, to his tribe's empty camp. There he digs out a jar of 'Mother's Mix', a
+  paste he says clears all sickness." The change is how much is left.
+- Made by: the fox-folk, who dug their stores into the shell of their own meals because it drains and stays cool. Bell pits of this
+  kind are real store pits.
+- Act: go down a ramp into the first pit and on from pit to pit, from one round pool of daylight to the next.
+- Takes: the jar of Mother's Mix, several doses that cure disease and heal (held potion effects).
+- Now: a king spider crab and its kind have come in by the seaward pit, which the surf has broken open.
+- Dead: in the living-domes, laid in a row, the last one not laid. The mix did not cure the Flu.
+- Outline: a long low white bank with round dark mouths along its crest, each with a raised lip, and two sunken turf domes at one end.
+- Name: Karketa's people, for what they see. Like Hatching Pools.
+
+### Bamboo Den (`lilmothiit-ruin-19-m110`, was The Sleeping Fox). New idea
+
+- Candidates. (a) A low den hung with fox-kites: The Kite Hollow has three hundred. (b) The den where nomads sat out the floods, with
+  their folded houses still slung from the roof. (c) A meeting ring of clan hearths: nothing under it. **(b)**: the only place in the
+  province where a player can see how the fox-folk travelled.
+- Sentence: the lore has the Lilmothiit as nomads who left few enduring marks; here, because the Flu took the clans while they waited
+  under the ground for the floods to go down, all that they carried is still there, folded for the road.
+- Citation: `lost-peoples.md:54-56`: "nomadic and tribal, so they left few enduring marks". Cause: `loading-facts.md:25` (floods several
+  feet each season) and the Flu of 2E 560.
+- Made by: the clans, who dug one long hall and slung their houses from its beams out of the wet: hoops, poles and hides in bundles, each
+  clan's tied in its own colour.
+- Act: climb the slung bundles, laid like a stair of hammocks, to the loft under the ridge.
+- Takes: a painted hide of the coast with the dens on it. Reading it puts three of them on the player's map (Coiled Mound, White Pits,
+  Rormasu-Tzel).
+- Now: snakes have the den. They come in from the paddies when the water is up, as the clans did, and lie in the hides.
+- The gap: the roof fell in at the middle, and bamboo has grown up through it to twice the ridge's height. It is what a player sees.
+- Outline: a long low even ridge, broken in the middle by a tall feathery sheaf.
+- Name: Lilmoth farmers, for what stands on it. Bamboo is documented there (`loading-facts.md:130`).
+
+### Rormasu-Tzel (`lilmothiit-ruin-20-m105`, was The Gold-Ringed Bull). New idea
+
+- Candidates. (a) Leviathan bones: shared out to others by the review. (b) The Helstrom crocodile's skeleton, with the den dug along it.
+  (c) Its skull alone as a door: near to Skull Kiln. **(b)**, as the review rules.
+- Sentence: the lore has the Helstrom crocodile, a huge kind that died out in the Great Burn; here, because the rivers in flood carry
+  down what dies in the heart of the marsh, one lies on the coast.
+- Citation: `loading-facts.md:309`: "The Helstrom crocodile was a huge variant. It went extinct in the Great Burn of 1E 2828." The change is
+  where it stands. Cause: `waters.md:14`, "Everything in Tamriel flows down to Black Marsh", and the archipelago's own silt.
+- Size: its skull is as long as a small boat, which fits a skull that the Dead-Water tribe set as a trap for people (`:54`). The whole
+  beast is a little over twenty metres.
+- Made by: the flood, then the fox-folk, who struck the back-plates when they dug and followed them, because bone makes a roof that does
+  not fall.
+- Act: go the length of the den under the backbone, past a sleeping bull crocodile, to lift the gold ring off his toe.
+- Takes: the gold ring, which muffles its wearer's steps (owed to *Two of Four*). It is a fox-folk arm-ring, and his foot has grown into it.
+- Now: living crocodiles have the den. The bull is at the held body's own size, small beside the bones.
+- Outline: a long green hill split open along its top, with a row of black saw-toothed plates standing in the split.
+- Name: Nundi's people. Rormasu, crocodile; tzel, place. Like Hutan-Tzel and Norg-Tzel.
+
+### Coiled Mound (`lilmothiit-ruin-23-m103`, was Tailfall Mound). New idea
+
+- Candidates. (a) The coil as a hiding den with a straight way out. (b) The coil as a burial: Kitsa Burrow and the Kite Hollow have the
+  dead. (c) A smugglers' store only: a plain cellar. **(a)**, open to it by the review's ruling.
+- Sentence: the lore has a Lilmothiit tribe that hid with its kits when the elves came; here, because the elves were taller, the hiding
+  place is one long coil that narrows until a tall hunter cannot swing a blade.
+- Citation: `loading-facts.md:401`: "When Elven invaders came, a Lilmothiit tribe hid with its young kits." The change is its form.
+- Narrow and never low: each passage is at least 1.8 metres high, and the last turn is one person wide.
+- Act: follow the coil in, find the red hand prints of the kits low on one post, open the way behind them and come out by the straight
+  gallery at the back of the smugglers' hall.
+- Takes: the door-warden's buckler, which strengthens its bearer's block (an effect vanilla has). One guard with it could stop the last turn.
+- Differs from the Kite Hollow: there a cavern and a mask, here a passage and a shield.
+- Now: smugglers have the outer turn. Their roof is cracking, for they have cut out posts to make room for crates.
+- Owed: *The Hatchling Seller* (the lower hall, the headman's table under the cracked roof with its pull-chain, the cage, the smugglers at
+  mouth and stair, the notes) and *The Clean Kills* (a fallen stretch of roof). The carved doorposts, a ring of tails, stay.
+- Outline: a round knoll with a turf coil wound three times up it to a blunt top.
+- Name: Fort Reedmoth's soldiers, for what they see. Like Broken Tusk.
+
+### Sal-Axan (`sal-axan`). New idea, half in the water
+
+- Candidates. (a) Round houses with no floor, over the clam beds, entered from below. (b) Houses of giant clams: no lore. (c) A pearl
+  market on stilts: any coast town. **(a)**, its kind in "Living with the water".
+- Sentence: the lore has Argonians as masters of jewellery who work in mother-of-pearl; here, because the clams have to stay wet until
+  they are opened, the workshops stand in the water over the beds.
+- Citation: `material-culture.md:67`: "Argonians are 'masters of crafting jewellery'", and `:60-61`: "Working materials attested ...
+  mother-of-pearl". The change is where it stands. The clam is the maxeem-urto, a river clam (Lore:Jel).
+- Made by: the families. The walls go down below the surface and stop short of the bottom, and are scaled outside with waste shell.
+- What a person who breathes water does that another cannot: comes and goes by the floor, works the beds under his own house, and
+  reaches the sunk store. A stranger can also swim under a wall, three metres; and each house has a plank and a small door.
+- Act: swim under a wall and stand up on the ledge of a room lined with shell, lit from the water below.
+- Takes: a collar of river pearl that adds to magicka (an effect vanilla has).
+- Now: the village has moved its best work to the sunk store, since the bandits of Fort Blackdoor have begun to take young men as well
+  as rice.
+- Under: the sunk store, a cave in the lagoon wall with a dry ledge, where finished work lies in shell trays.
+- Owed: fish racks, a seller of fish and rice, the moot ground ashore, families who go to Lilmoth to hatch, and the missing young men.
+- Outline: seven steep white domes standing straight out of flat water, one of them twice as high.
+- Name: on the map.
+
+### Singing Farm (`farm-14-m112`, was The Singing Farm). Mended
+
+- Sentence: the lore has the vossa-satl, a polished wooden clam-shell with a live frog in each chamber, in sizes up to a pipe-organ;
+  here, because it is played for boats at sea and not for a room, one of the largest stands out of doors with the house under it.
+- Citation: `material-culture.md:176-177`: "a polished wooden clam-shell with valved chambers, **a live frog in each**, sizes from jaw-harp
+  to pipe-organ". The change is where it stands.
+- Made by: a family of frog-keepers of the resettlement, who breed and pick frogs by tone. Played at festivals.
+- Act: climb between the two leaves to the one empty chamber and set a frog in it, caught in the reeds with a croak-wheel
+  (`loading-facts.md:514`).
+- Takes: a jaw-harp frog pipe on a cord, which makes its wearer more persuasive (an effect vanilla has).
+- Now: the deepest chamber is empty before a festival.
+- Cut: gourds, whim, talking frogs, calming tune.
+- Outline: a huge ribbed clam standing half open toward the sea, its upper leaf tilted against the sky, with a low roof under its hinge.
+- Name: "The" goes. Like Singing Grotto.
+
+### Guar Ring (`farm-15-m111`). Mended
+
+- Sentence: the lore has glowgill guar that are said to breathe under water; here, because crocodiles take whatever sleeps on the bank, a
+  family beds its herd on the floor of a fenced spring.
+- Citation: `fauna-hazards.md:82-83`: "navy-blue with bright blue stripes and reportedly **breathes underwater**". The change is where they
+  are pastured.
+- What can be delivered: out of doors the water is one surface, so there is no dry room with windows below it. The clay house stands
+  up out of the pond on its own footing, dry, with a gallery round it that looks down. The sleepers on the bottom are still, a kit piece
+  of the guar's own size with a blue light; the guar that walk are on the bank.
+- Act: dive from the gallery among the sleeping herd to the spring's mouth.
+- Takes: a yellow mark, inked from guar blood as Murkmire's tattooers do (`loading-facts.md:516`), that teaches the Candlelight spell.
+- Now: a guar has gone, the second this season (owed to *The Missing Guar*, with the stockade, its key, the barn, the stranger, his dog, his
+  kinswoman, the hired hand's bedroll and the neighbour at the gate).
+- Cut: the well stair, the horn windows, guar that go dark when afraid.
+- Outline: a wide ring of leaning stakes with one stout clay drum in the middle, thatched like a hat, a long thin bridge and a barn outside.
+- Name: stays, plain English: the ring is the stakes.
+
+### Horned Barn (`farm-22-m104`, was The Horned Barn). Mended
+
+- Sentence: the lore has slug shaping, which cuts long smooth channels in wood; here, because a storm felled a tree too thick to saw, a
+  family has shaped a whole barn that way.
+- Citation: `material-culture.md:62-64`: "threatened, they squirt acidic mucus, and steering them with the flint carves long smooth channels".
+  The change is its size.
+- Made by: three farmers over forty years. The horns are the tree's own roots, two of them left standing when the rest were cut.
+- Act: climb the run that the slugs cut, from the cellar up inside the trunk and out along a horn.
+- Takes: a bow shaped along the grain by slugs, with no blade-cut in it (a held bow's strength, no spell).
+- Now: one post has been eaten too thin since the old shaper's hands stiffened, and the roof has settled onto props.
+- Cut: the slug's head, the steering puzzle, the living pick, the slug-faced cradle.
+- Owed to *The Supper at the Horned Barn*: farmhouse, bowl, dog, deathbell, snakes, the sergeant.
+- Outline: a long fallen trunk with a doorway in its flank, tapering one way, and at the thick end two curved roots standing up.
+- Name: "The" goes.
+
+### Fort Reedmoth (`fort-reedmoth`). Mended, the pit
+
+- Sentence: the lore has vents of burning swamp gas breaking out of the ground after the Great Burn; here, because the Legion sank a well
+  into the peat under the strait, one burns inside a fort.
+- Citation: `fauna-hazards.md:58-60`: "choking fumes and vents of burning swamp gas began erupting from the earth below". The change is
+  where it stands. Why it is here: buried peat makes the gas, and the drowned marsh lies under this strait (`murkmire.md:20-22`); the
+  well-shaft let it out and a lamp lit it.
+- Made by: Legion well-sinkers, then masons who lined the shaft and closed the drum round it.
+- Yard: a round pit with a walk above and a hot pool at its foot. The gas burns along the shaft below, reached by the iron door.
+- Act: go down the stair that winds round the shaft, past the flames in its wall, to the hot rooms.
+- Takes: the well-sinker's pick, a war axe that burns what it strikes (an effect vanilla has).
+- Now: megalania came up into the empty fort for the warmth and still have the lower rooms. The garrison has lost two soldiers there.
+- History: Legion out in 4E 5 to 10; empty for about fifty years; the Archwardens in since the Xeech-Leel's rise, c. 4E 55 to 80.
+- Cut: volcano, spell gall, a barge-long lizard, the recruit's egg, the lizard's name.
+- Outline: one fat drum with a white plume standing out of its open top and a forge chimney on its shoulder.
+- Name: on the map.
+
+### Fort Halfwall (`imperial-ruin-14-m109`). Mended
+
+- Sentence: the lore has the An-Xileel looting Lilmoth's Old Imperial Quarter; here, because squatters needed walls, the furniture that was
+  carted out and dumped is built into three sides of a broken fort.
+- Citation: `story/lore/lilmoth.md:79-80`: "defeating the Imperial forces and looting the Old Imperial Quarter". The change is its use.
+- Act: climb the outside from sill to bedstead and go in at a wardrobe door on an upper storey.
+- Takes: the governor's silver and coin, in a marble bath at the end of the drowned cellar.
+- Now: the lowest storey is rotting under the weight. The squatters prop it with whatever comes in.
+- Under: the fort's cellar, waist-deep, with statues, an organ and a voriplasm. A mage of Lilmoth once tamed small ones
+  (`loading-facts.md:431`), and the governor had bought one. Clean small bones lie on the stairs. It is a held creature at its own size.
+- Cut: the vanishing drawer, the drawer custom, the spinet quarrel, the feathered serpent.
+- Owed to *Come Quietly*: the armoury of the upper hall, the lookout on the brick north wall, smugglers in the yard, a quiet way up.
+- Outline: one sheer brick corner with a ragged slope of legs, corners and bedposts leaning on it.
+- Name: stays. Later people's, for the half that stands. Like Fort Black Boot.
+
+### Toppled Tower (`imperial-ruin-18-m112`, was The Toppled Tower). Mended, the region's marvel
+
+- Sentence: the lore has welkynd stones, which glow with no fuel; here, because the tower that one was set in sank and fell as Imperial
+  houses do on this soil, it shines along the sea floor.
+- Citation: `story/lore/topics/kothringi.md:92`: "welkynd stones, 'bluish, glowing stones'". The change is where it stands. Cause:
+  `material-culture.md:28-29`: "Imperial houses built on the same soil sank."
+- Made by: an Imperial trading company, which bought the stone out of an Ayleid ruin for its lamp. Cost to the people beside it: eels
+  come to the light, and Nundi's fishers no longer net this shore.
+- The ships: the company's captains scuttled seven small ones across the channel when the Empire was driven out.
+- Act: swim down the beam to the ships and in at a hull.
+- Takes: the signal lens, a disc of ground crystal that teaches nothing and sells for the price of a good sword.
+- Owed to *Eel-Slime*: the shed, its hatch, the sea-cave, the pool of ripper eels, the cache-master and a quiet way round.
+- Outline: a long round tower lying aslant, thick end high, thin end in the sea, with a square shed by its broken foot.
+- Name: "The" goes.
+
+### Southwatch Keep (`southwatch-keep`). Mended
+
+- Sentence: the lore has Umbriel first appearing in the sky far off this coast; here, because the garrison's founders lived through it, the
+  keep carries a siege bow large enough to reach it.
+- Citation: `umbriel.md:34`: "**first appeared far off the coast of Black Marsh, south of Lilmoth**".
+- History: Legion fort; empty at the secession; taken c. 4E 55 to 80 by survivors who had sheltered at Deepmire, under the Archwardens. The
+  bow is theirs. It has never been fired and does not fire.
+- Act: walk out along the arm of the bow over the sea; swim or row into the cave under the bluff.
+- Takes: a crossbow made by the bow's own smith as his trial piece.
+- Now: a kraken has come into the sea cave under the keep, and the landing is not safe.
+- Cut: sideways walking, the bruises, the cliff shot, a blue patch of sky.
+- Outline: three square blocks stepping up a bluff, the highest with the spread arms of a bow.
+- Name: on the map.
+
+### Nundi (`nundi`). Passed
+
+- The carver's question about the nose goes (the review's small cut). Its record takes the form, `name_from` (on the map) and the writing
+  rules. Citation: `loading-facts.md:145`.
+
+## Knock-ons seen so far
+
+- Ties to change: Wasp Comb with Bamboo Den; Fort Reedmoth with Fort Blackdoor (no frostbite); Singing Farm with Karketa (no gourds); Guar Ring's
+  ink; Wasp Comb with Lilmoth.
+- Passages to change: the design asides in `story/design/quests/lines/lamps.md`, `shadowscales.md` and `thieves.md`.
+- `tools/tests/test_discovery.py` mentions Honeytree and `newworld/sources/art/at-draft.json` matches Coiled Mound by id: the lane of the minor
+  places moves names, and the carved doorposts stay.
+- `docs/design/place-record.md` was not on `main` on 2026-12-24 at 19:00 UTC. Steps 1 and 2 come first, as the brief orders.
