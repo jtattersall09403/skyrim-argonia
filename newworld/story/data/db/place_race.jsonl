@@ -5,6 +5,8 @@
 {"place_id":"blackrose-prison","race_id":"OrcRace","count":1,"why":"the smith, whose grandfather was sent here for a killing in Cyrodiil"}
 {"place_id":"farm-m1-m64","race_id":"ArgonianRace","count":2}
 {"place_id":"farm-m1-m64","race_id":"DarkElfRace","count":2,"why":"the farmer and his mother, of a family that crossed the border with its herd"}
+{"place_id":"farm-m6-m64","race_id":"ArgonianRace","count":3}
+{"place_id":"farm-m6-m64","race_id":"DarkElfRace","count":1,"why":"Galmis Urvyn, whose forebears came out of Stormhold's Dunmer minority and raised the mound beside the road."}
 {"place_id":"fort-chalkmoth","race_id":"ArgonianRace","count":8}
 {"place_id":"fort-chalkmoth","race_id":"DarkElfRace","count":2,"why":"The smith Theyne Indarys and one soldier from Thorn."}
 {"place_id":"fort-rustmoth","race_id":"ArgonianRace","count":9}

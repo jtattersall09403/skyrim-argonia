@@ -313,9 +313,11 @@
 {"place_id":"farm-m1-m64","seq":4,"give_kind_id":"free-bed","detail":"a bed in the loft over the calf shed, for a guest who has helped","count":1}
 {"place_id":"farm-m6-m64","seq":0,"give_kind_id":"free-bed","detail":"a cloth mat in the barn loft, which the family lets any traveller use","count":1}
 {"place_id":"farm-m6-m64","seq":1,"give_kind_id":"trader-innkeeper","detail":"the Argonian wife sells cooked eel, saltrice and drink for the road, and buys fresh fish","count":1}
-{"place_id":"farm-m6-m64","seq":2,"give_kind_id":"harvest-common","detail":"saltrice and greens","count":2}
-{"place_id":"farm-m6-m64","seq":3,"give_kind_id":"fishing","detail":"the field ditches: eels","count":1}
+{"place_id":"farm-m6-m64","seq":2,"give_kind_id":"harvest-common","detail":"saltrice, marshmerrow and hackle-lo in the farm's fields","count":2}
+{"place_id":"farm-m6-m64","seq":3,"give_kind_id":"fishing","detail":"the field ditches: eels and small fish, which the wife buys","count":1}
 {"place_id":"farm-m6-m64","seq":4,"give_kind_id":"cooking-pot","detail":"the farmhouse","count":1}
+{"place_id":"farm-m6-m64","seq":5,"give_kind_id":"skill-book","detail":"Song of the Alchemists (Alchemy), in the farmhouse kitchen","count":1}
+{"place_id":"farm-m6-m64","seq":6,"give_kind_id":"treasure","detail":"the travellers' chest in the barn loft: healing potions, arrows and bread, left free for whoever sleeps there","count":1}
 {"place_id":"fort-chalkmoth","seq":0,"give_kind_id":"trainer","detail":"Archery, Journeyman, the wall captain Sakeeus-Wan, on the wall walk","count":1}
 {"place_id":"fort-chalkmoth","seq":1,"give_kind_id":"trader-blacksmith","detail":"the smith Theyne Indarys sells arms and mail in the smithy by the north wall","count":1}
 {"place_id":"fort-chalkmoth","seq":2,"give_kind_id":"grindstone","detail":"a grindstone in the smithy","count":1}

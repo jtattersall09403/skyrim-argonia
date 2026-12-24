@@ -311,11 +311,13 @@
 {"place_id":"farm-m1-m64","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (cooking-pot: a cooking pot over the farmhouse hearth)"}
 {"place_id":"farm-m1-m64","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (tanning-rack: a tanning rack in the curing house, where the family sells netch and guar hide)"}
 {"place_id":"farm-m1-m64","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (free-bed: a bed in the loft over the calf shed, for a guest who has helped)"}
-{"place_id":"farm-m6-m64","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (free-bed: a cloth mat in the barn loft, which the family lets any traveller use)"}
-{"place_id":"farm-m6-m64","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-innkeeper: the Argonian wife sells cooked eel, saltrice and drink for the road, and buys fresh fish)"}
-{"place_id":"farm-m6-m64","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-common: saltrice and greens)"}
-{"place_id":"farm-m6-m64","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (fishing: the field ditches: eels)"}
-{"place_id":"farm-m6-m64","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (cooking-pot: the farmhouse)"}
+{"place_id":"farm-m6-m64","give_seq":0,"seq":0,"by":"ref","ref_id":"farm-m6-m64.BARNMAT","status":"delivered","why":"the cloth mat in the barn loft, owned by nobody (draft.free_beds)"}
+{"place_id":"farm-m6-m64","give_seq":1,"seq":0,"by":"person","person_id":"farm-m6-m64.1FFDRT41YS4TNYQA7WNF8TNK3Z","status":"delivered","why":"Weelasha (merchant) gives it (people.jsonl services)"}
+{"place_id":"farm-m6-m64","give_seq":2,"seq":0,"by":"ref","ref_id":"farm-m6-m64.RICEWEST01","status":"delivered","why":"four flooded saltrice fields, with marshmerrow and hackle-lo in the beds by the house, unowned as Skyrim's farm crops are"}
+{"place_id":"farm-m6-m64","give_seq":3,"seq":0,"by":"ref","ref_id":"farm-m6-m64.EELSDITCH","status":"delivered","why":"the eel ditch along the west field, with a fish spawner in it"}
+{"place_id":"farm-m6-m64","give_seq":4,"seq":0,"by":"ref","ref_id":"Skyrim.esm:10D3EB","status":"delivered","why":"the place's cooking-pot (place.json stations)"}
+{"place_id":"farm-m6-m64","give_seq":5,"seq":0,"by":"ref","ref_id":"Skyrim.esm:0DE282","status":"delivered","why":"Song of the Alchemists lies in the farmhouse"}
+{"place_id":"farm-m6-m64","give_seq":6,"seq":0,"by":"container","ref_id":"farm-m6-m64.TRAVCHEST","status":"delivered","why":"the travellers' chest beside the mat in the barn loft"}
 {"place_id":"fort-chalkmoth","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trainer: Archery, Journeyman, the wall captain Sakeeus-Wan, on the wall walk)"}
 {"place_id":"fort-chalkmoth","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-blacksmith: the smith Theyne Indarys sells arms and mail in the smithy by the north wall)"}
 {"place_id":"fort-chalkmoth","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (grindstone: a grindstone in the smithy)"}
