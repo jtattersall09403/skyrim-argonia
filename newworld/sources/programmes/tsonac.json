@@ -1078,7 +1078,8 @@
     },
     {
      "kind": "skill-book",
-     "what": "a book on archery among the bows"
+     "what": "a book on archery among the bows",
+     "item": "Skyrim.esm:01B26D"
     }
    ]
   },

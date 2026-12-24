@@ -1,0 +1,139 @@
+"""What a room gives the player, put where he finds it, from the room's row in the place's programme (tools/places/serves.py):
+
+    treasure      (unless it lies `open`, in plain sight) a chest that will be locked: the builder's own where the room has one, else one of the city's own chests put
+                  against a wall by the owner's bed, or by his desk, or in view of the room
+    skill-book    the row's `item`, one copy, on a desk, a table or a shelf by the bed: laid before anything else lies there
+
+What is in the chest and how strong its lock is are the stock source's (tools/places/stock/rooms.py). What a person gives or a
+fitting the room has (a pot, a bench, a bed) is the builder's and the people's.
+"""
+from __future__ import annotations
+
+import json
+from collections import Counter
+from pathlib import Path
+
+import numpy as np
+
+CLEAR = 0.05          # what is left between the chest and its neighbour
+STEP = 0.9            # the open floor a chest wants before it
+SIDES = ("n", "e", "s", "w")
+ALONG = (0.5, 0.2, 0.8, 0.35, 0.65, 0.05, 0.95)
+TOPS = ("desk", "small table", "end table", "night table", "shelf", "table", "cupboard", "dresser")
+
+
+def of(place: str, room: str) -> list:
+    from tools.places import serves
+    return next((r.get("gives") or [] for r in serves.rows(place) or [] if r["room"] == room), [])
+
+
+LOCKS = ("chest", "strongbox", "box", "locker", "cupboard", "wardrobe")     # what is worth a lock: no barrel, no night table, no drawers
+
+
+def is_chest(row: dict) -> bool:
+    return row.get("role") == "container" and any(w in str(row.get("piece")).replace("chest of drawers", "") for w in LOCKS)
+
+
+def city_chest(folder: Path, pieces: dict) -> str | None:
+    """The chest this city's rooms have most of: its builders' own."""
+    n: Counter = Counter()
+    for f in sorted(folder.resolve().parent.glob("*/furnish.json")):
+        n.update(r["piece"] for r in json.loads(f.read_text())["things"] if is_chest(r) and "chest" in r["piece"])
+    return next((p for p, _ in n.most_common() if p in pieces), None)
+
+
+def _shape(t):
+    from shapely.geometry import MultiPoint
+    from shapely.ops import unary_union
+    return unary_union([MultiPoint([tuple(map(float, t.world(p))) for p in o]).convex_hull for layer in t.piece["layers"] for o in layer["outlines"]])
+
+
+def _before(t):
+    """The floor where whoever opens it stands."""
+    from shapely.geometry import MultiPoint
+    q = np.concatenate([np.array(o, float) for layer in t.piece["layers"] for o in layer["outlines"]])
+    lo, hi = q.min(0), q.max(0)
+    f = {"-y": [(lo[0], lo[1] - STEP), (hi[0], lo[1] - STEP), (lo[0], lo[1]), (hi[0], lo[1])], "+y": [(lo[0], hi[1] + STEP), (hi[0], hi[1] + STEP), (lo[0], hi[1]), (hi[0], hi[1])]}
+    return MultiPoint([tuple(map(float, t.world(p))) for p in f.get(t.piece.get("front") or "-y", f["-y"])]).convex_hull
+
+
+def chest(room, rows: list, piece: str, give: dict) -> dict | None:
+    """The chest's row, with every place the walls of the room offer it, nearest its owner's bed first; None where no wall has room."""
+    stood = [(i, _shape(t), t.pose[2], t.pose[2] + t.piece["size"][2]) for i, t in room.things.items()
+             if t.on is None and t.piece["kind"] not in ("hung", "over") and t.piece["size"][2] > 0.05]
+    owner = [t for t in room.things.values() if t.piece["kind"] == "bed"] or \
+        [t for i, t in room.things.items() if t.piece["kind"] in ("table", "shelf")] or list(room.things.values())
+    parts = [n for n in room.parts if n.startswith("zone:")]
+    asks = [{"against": q["use"], "along": a} for q in room.record.get("walls") or [] for a in ALONG]
+    asks += [{"against": s, "in": z, "along": a} for z in parts for s in SIDES for a in ALONG]
+    tried, good = {}, []
+    for w in asks:
+        row = dict(id="give-chest", piece=piece, role="container", put=w, why=give["what"], must=True)
+        try:
+            t = room.put(row)
+        except Exception:  # noqa: BLE001 - the relation gives no place there: the next wall is asked
+            continue
+        room.things.pop("give-chest", None)
+        at = tuple(np.round(t.pose[:3], 1))
+        if at in tried:
+            continue
+        tried[at] = True
+        body, front, top = _shape(t), _before(t), t.pose[2] + t.piece["size"][2]
+        if any(zlo < top and zhi > t.pose[2] + 0.02 and (s.distance(body) < CLEAR or s.intersection(front).area > 0.25 * front.area) for _, s, zlo, zhi in stood):
+            continue
+        d = min(float(np.linalg.norm(np.array(t.middle()) - o.middle())) + 4 * abs(o.pose[2] - t.pose[2]) for o in owner)
+        good.append((d, row, t))
+    if not good:
+        return None
+    good.sort(key=lambda q: q[0])
+    _, row, t = good[0]
+    room.things["give-chest"] = t
+    return dict(row, places=[[*q.pose[:3], float(np.degrees(q.pose[3]))] for _, _, q in good[1:]])
+
+
+def book_on(room, rows: list, said: str = "") -> str | None:
+    """The top a reader leaves a book on: the desk or the shelf the row's words speak of, else nearest the bed, a desk
+    before a table before a shelf."""
+    beds = [t for t in room.things.values() if t.piece["kind"] == "bed"]
+    tops = [(i, t) for i, t in room.things.items() if t.piece.get("tops") and not t.piece.get("lid") and t.piece["kind"] in ("table", "shelf", "container")]
+
+    def rank(q):
+        i, t = q
+        word = next((r.get("piece") or "" for r in rows if r["id"] == i), "") + " " + i
+        kind = next((n for n, w in enumerate(TOPS) if w in word), len(TOPS))
+        near = min((float(np.linalg.norm(np.array(t.middle()) - b.middle())) + 4 * abs(b.pose[2] - t.pose[2]) for b in beds), default=0.0)
+        told = "desk" in said and "desk" in word or any(q in said for q in ("shel", "stack")) and t.piece["kind"] == "shelf"
+        return near + 0.7 * kind - (100 if told else 0)
+    return min(tops, key=rank)[0] if tops else None
+
+
+def wanted(place: str, name: str, folder: Path, rows: list, pieces: dict) -> str | None:
+    """The word of the chest the room is owed: none where its row gives no treasure or its builder stood a chest."""
+    if not any(g["kind"] == "treasure" and not g.get("open") for g in of(place, name)) or any(map(is_chest, rows)):
+        return None
+    return city_chest(folder, pieces)
+
+
+def laid(top, role: str) -> dict:
+    """The one copy, lying a little aside on the top, or on the board under a shelf's highest."""
+    shelf = top.piece["kind"] == "shelf" and len(top.piece["tops"]) > 1
+    return dict(of=[role], how="one", on=-2 if shelf else "top", where=[0.3, 0.45], turn=-12, untidy=0.4, why="the book this room gives whoever reads it")
+
+
+def add(place: str, name: str, room, rows: list, piece: str | None) -> tuple[list, dict, list]:
+    """(the rows to add, {top: book}, what it could not give) for the room as its builder laid it out."""
+    new, books, odd = [], {}, []
+    for g in of(place, name):
+        if g["kind"] == "treasure" and piece:
+            if row := chest(room, rows, piece, g):
+                new.append(row)
+            else:
+                odd.append(f"give-chest: no wall of the room has a place for {g['what']}")
+        elif g["kind"] == "skill-book":
+            if not g.get("item"):
+                odd.append(f"give-book: the programme's row has no `item` for {g['what']}")
+            elif at := book_on(room, rows, g["what"]):
+                books[at] = g["item"]
+            else:
+                odd.append(f"give-book: the room has no top for {g['what']}")
+    return new, books, odd

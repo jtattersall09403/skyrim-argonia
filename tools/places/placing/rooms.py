@@ -20,24 +20,28 @@ from pathlib import Path
 
 from tools.places import look
 
+from . import gives
+
 HERE = Path(__file__).parent
 GALLERY = Path.home() / ".argonia/state/gallery/furnishing"
 READ = ("furnish.json", "room.json", "solids.json")
-CODE = ("furnish.py", "scene.py", "open_air.py", "proposal.py", "space.py", "validate.py", "lay.py", "table.py", "compose.py", "resting.py", "resting.json", "goods.json", "story.json", "palettes.json", "trades.json", "words.json")
+CODE = ("furnish.py", "gives.py", "scene.py", "open_air.py", "proposal.py", "space.py", "validate.py", "lay.py", "table.py", "compose.py", "resting.py", "resting.json", "goods.json", "story.json", "palettes.json", "trades.json", "words.json")
 SIZE = (1280, 930)       # a still less the strip of text at its foot
 
 
-def stamp(folder: Path) -> str:
-    """What the room's pictures follow from: its three files and the code and lists that lay it."""
+def stamp(folder: Path, place: str | None = None) -> str:
+    """What the room's pictures follow from: its three files, what it gives the player, and the code and lists that lay it."""
     h = hashlib.sha1()
     for f in [*(folder / n for n in READ), *(HERE / n for n in CODE)]:
         h.update(f.read_bytes() if f.exists() else b"-")
+    if place and (own := gives.of(place, folder.name)):
+        h.update(json.dumps(own, sort_keys=True).encode())
     return h.hexdigest()[:16]
 
 
-def due(folders: list, last: dict, again: bool = False) -> list:
+def due(folders: list, last: dict, again: bool = False, place: str | None = None) -> list:
     """The rooms to do: never done, changed since, or not clear the last time."""
-    return [f for f in folders if again or last.get(f.name, {}).get("stamp") != stamp(f) or last[f.name].get("verdict") != "clear"]
+    return [f for f in folders if again or last.get(f.name, {}).get("stamp") != stamp(f, place) or last[f.name].get("verdict") != "clear"]
 
 
 def counted(shot: dict, loose: list) -> dict:
@@ -106,6 +110,9 @@ def batch(argv: list) -> int:
     draft, eyes = _of(argv, "--draft"), set((_of(argv, "--eyes") or "").split(","))
     for room in _of(argv, "--rooms").split(","):
         t0, out = time.time(), base / room
+        if (out / "taken.json").exists():       # done before this process was stopped and started again
+            print(f"@@ {room} 0.0", flush=True)
+            continue
         try:
             if draft:
                 from . import open_air
@@ -134,6 +141,8 @@ def place_all(place: str, src: Path, base: Path, names: list, eyes: set, draft: 
             said.append(line)
             if line.startswith("@@ "):
                 _, room, took = line.split()
+                if room not in left:
+                    continue
                 left.remove(room)
                 yield room, float(took), ""
         run.wait()
@@ -189,10 +198,10 @@ def main(argv: list) -> int:
     def has_eyes(n):
         f = base / n / "taken.json"
         return f.exists() and bool(json.loads(f.read_text()).get("shots"))
-    todo = [f.name for f in due([src / n for n in names], last, "--again" in argv)]
+    todo = [f.name for f in due([src / n for n in names], last, "--again" in argv, None if draft else place)]
     todo += [n for n in names if n in seen and n not in todo and not has_eyes(n)]
     print(f"{place}: {len(todo)} of {len(names)} rooms to place, {len(seen)} to draw", flush=True)
-    seals = {n: stamp(src / n) for n in todo}
+    seals = {n: stamp(src / n, None if draft else place) for n in todo}
     for n in todo:
         for old in ("taken.json", "ops.json", "broke.txt"):         # a run that breaks leaves nothing of the last one to be taken for its own
             (base / n / old).unlink(missing_ok=True)

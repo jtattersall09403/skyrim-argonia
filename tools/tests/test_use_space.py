@@ -131,3 +131,14 @@ def test_a_sack_laid_on_its_side_between_its_two_ends_walls_can_be_opened():
 def test_a_sack_laid_on_its_side_between_two_walls_cannot_be_opened():
     room = _reg("test/use/room8.nif", [FLOOR, ([18, -400, 0], [30, 400, 300]), ([-30, -400, 0], [-18, 400, 300])])
     assert any("no side to open" in f for f in use_space.container_faults(_sack("test/use/sack2.nif", 1.5708), [room]))
+
+
+def test_a_small_table_with_a_drawer_is_opened_from_the_seat_at_it():
+    # its back to the wall, a chair before it: a desk; the same chair before a chest is in the way of who kneels there
+    room = _reg("test/use/room9.nif", [FLOOR, ([18, -400, 0], [30, 400, 300])])
+    chair = _reg("test/use/chair9.nif", [([-40, -10, 0], [-20, 10, 90])])
+    use_space.register("test/use/chair9.nif", [(-30, 0, 30, 0, use_space.SIT, 1)])
+    small = dict(_sack("test/use/night9.nif", 1.5708), edid="NightTable")
+    assert use_space.container_faults(small, [room, chair]) == []
+    said = use_space.container_faults(dict(small, edid="Chest01"), [room, chair])
+    assert any("no side to open" in f for f in said)

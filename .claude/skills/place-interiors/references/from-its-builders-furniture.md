@@ -59,6 +59,12 @@ One room alone is `placing furnish <place> <room> --from <its folder>`; one spac
   tools.places.placing.resting` measures again when a mod is added). A hammer lies on its side, a jug stands;
 - how many of one thing a surface takes: two of a tool, two to four of anything else, so a stall is never a heap of
   knives;
+- what the room gives the player (its row in the place's programme, `place-design`): a room that gives treasure and whose
+  builder stood no chest gets the city's own chest against a wall by its owner's bed; a skill book, the row's `item`, lies
+  on the desk, table or shelf nearest the bed before anything else is laid there. `taken.json` lists every container and
+  the book with the id each has in the place, for `place-stock` to fill and lock;
+- how often one hanging or rug comes in a city: in no more than one room in three. The other rooms that ask for it have
+  one of the word's others by who lives there and how rich, or a bare wall (`words.json`, `else`);
 - which rows leave out, and why: a bed or a seat nobody could reach, a thing in a doorway or on a street's walk, a
   hanging with no wall behind part of it.
 

@@ -340,3 +340,49 @@ def test_a_place_that_sells_is_seen_as_a_buyer_sees_it():
     wide = dict(eye=[0, 0, 0], to=[0, 1, 0], shown=["a", "b", "c", "d"])
     stall = dict(eye=[1, 0, 0], to=[1, 1, 0], shown=["a", "e"], sells=True)
     assert rooms.best_of([wide, stall], 1) == [stall] and rooms.best_of([wide, stall], 2) == [wide, stall]
+
+
+def test_a_room_owed_a_locked_chest_gets_the_citys_own_where_its_builder_stood_none(tmp_path, monkeypatch):
+    from types import SimpleNamespace as N
+
+    from tools.places.placing import gives
+    monkeypatch.setattr(gives, "of", lambda place, room: [{"kind": "treasure", "what": "a locked chest of coin"}])
+    for n, things in (("A", [dict(id="c", piece="reed painted chest", role="container"), dict(id="b", piece="store barrel", role="container")]), ("B", [])):
+        (tmp_path / n).mkdir()
+        (tmp_path / n / "furnish.json").write_text(json.dumps(dict(things=things)))
+    table = {"reed painted chest": {}, "store barrel": {}}
+    barrel, chest_ = dict(id="b", piece="store barrel", role="container"), dict(id="c", piece="reed painted chest", role="container")
+    assert gives.wanted("p", "B", tmp_path / "B", [barrel], table) == "reed painted chest"      # a barrel is no locked chest
+    assert gives.wanted("p", "A", tmp_path / "A", [chest_], table) is None
+    piece = dict(kind="container", size=[1.0, 0.5, 0.5], front="-y", middle=[0, 0], layers=[dict(z=[0, 0.5], outlines=[[[-0.5, -0.25], [0.5, -0.25], [0.5, 0.25], [-0.5, 0.25]]])])
+
+    def thing(i, x, y, kind="container"):
+        return N(id=i, on=None, pose=[x, y, 0.0, 0.0], piece=dict(piece, kind=kind), world=lambda p, x=x, y=y: np.array(p, float) + [x, y], middle=lambda x=x, y=y: np.array([x, y]))
+
+    class Room:
+        parts = {"zone:A": {}}
+        record = dict(walls=[])
+        things = {"bed": thing("bed", 0.0, 0.0, "bed")}
+
+        def put(self, row):         # the south wall alone has places, along which it stands at 0 to 5 m
+            if row["put"]["against"] != "s":
+                raise ValueError("no wall")
+            t = self.things["give-chest"] = thing("give-chest", 5 * row["put"]["along"], 0.0)
+            return t
+    got = gives.chest(Room(), [], "reed painted chest", dict(what="coin"))
+    assert got["put"]["along"] == 0.35 and got["places"][0][0] == 2.5        # nearest the bed, clear of it and its floor
+
+
+def test_no_hanging_or_rug_is_in_more_than_a_third_of_a_citys_rooms(tmp_path):
+    things = [dict(id="h", piece="small hanging"), dict(id="r", piece="small rug"), dict(id="b", piece="narrow bed")]
+    for n in range(30):
+        (tmp_path / f"R{n}").mkdir()
+        (tmp_path / f"R{n}" / "furnish.json").write_text(json.dumps(dict(things=things)))
+    got = [furnish.shared_out(things, f"R{n}", tmp_path / f"R{n}", "saxhleel" if n % 2 else "", 1 + n % 4) for n in range(30)]
+    for w in ("small hanging", "small rug"):
+        assert sum(any(r["piece"] == w for r in g) for g in got) == 10
+    assert all(any(r["piece"] == "narrow bed" for r in g) for g in got)                 # what a room is used with is nobody's to share out
+    words = json.loads((PLACING / "words.json").read_text())["pieces"]
+    assert all(q is None or q in words for w in words.values() for of in (w.get("else") or {}).values() for q in of)
+    few = [furnish.shared_out(things[:1], "R0", tmp_path / "R0", "", 2)]
+    assert len(few[0]) <= 1

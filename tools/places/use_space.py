@@ -262,7 +262,8 @@ LID_WORDS = r"chest|trunk|coffer|strongbox|footlocker|lockbox"
 def container_faults(p: dict, pieces: list[dict]) -> list[str]:
     """What stops a person opening a container: a chest's lid has no room to swing (anything of the room standing over
     its top, within its own depth above it), or no long side has standing room (STAND deep, KNEE to HEAD) to open it
-    from. Its front is not assumed: either long side will do, as either is where a person may kneel at it."""
+    from. Its front is not assumed: either long side will do, as either is where a person may kneel at it. A seat is in
+    nobody's way at one with no lid (a night table used as a desk): it is opened from the seat."""
     import re
     from tools.places import interiors, shape
     if p.get("kind") != "container" or not p.get("model") or interiors.soft(p):
@@ -282,6 +283,8 @@ def container_faults(p: dict, pieces: list[dict]) -> list[str]:
             if k.sum() >= 3:
                 out.append(f"its lid cannot open: {q['id']} stands over it")
                 break
+    else:       # who sits at a small table or a chest of drawers opens it from the seat; a chest is knelt at
+        near = [(q, Q) for q, Q in near if not any(m[4] == SIT for m in markers(q.get("model")))]
     long_x = (hi[0] - lo[0]) >= (hi[1] - lo[1])
     clear = []
     for sgn in (1, -1):

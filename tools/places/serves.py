@@ -150,6 +150,8 @@ def _row_faults(P: dict, r: dict, people: set, lived: set) -> list[str]:
             out.append(f"serves: {s}: the {k} has nobody to give it")
         if g.get("quest") and not list((ROOT / "newworld/story/quests").glob(f"*/{g['quest']}.yaml")):
             out.append(f"serves: {s}: {g['quest']} is no quest")
+        if k == "skill-book" and not g.get("item"):
+            out.append(f"serves: {s}: the skill-book has no `item`: which held book it is")
         if k == "quest" and not g.get("quest"):
             out.append(f"serves: {s}: a quest give names its quest")
     return out
