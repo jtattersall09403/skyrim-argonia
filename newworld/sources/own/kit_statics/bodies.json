@@ -1,0 +1,3 @@
+{
+"ArgoniaOwn.esp:0F3600":{"edid":"ArgoniaKitBodies_DeadArgonianAgainstWall","model":"Argonia/Bodies/DeadArgonianAgainstWall.nif","bounds":[[-25,-15,-4],[68,83,65]],"sig":"CONT","kit":"DeadArgonianAgainstWall","namespace":"bodies","copy":"Skyrim.esm:042745","name":"Dead Man"}
+}

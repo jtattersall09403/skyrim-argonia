@@ -1063,6 +1063,7 @@ def scoped(place_id: str, names: set[str], bundles: Path = io.BUNDLES, places: P
         src = io.load(f"src.{place['source_id']}", bundles)
         grd = io.load(f"ground.{place_id}", bundles)
         bases = io.place_bases(src, grd, place)
+        bases.update(io.catalogue_bases({r["base"] for r in refs if r.get("base")} - set(bases)))      # as the full check reads them
     if names & {"seat", "floating", "signs", "ways"}:
         from tools.places.draft.doors import with_land
         G = with_land(Ground.load(grd.path), pdir)

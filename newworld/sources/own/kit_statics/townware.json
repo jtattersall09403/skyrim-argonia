@@ -87,5 +87,6 @@
 "ArgoniaOwn.esp:0F0055":{"edid":"ArgoniaKitTownware_OakChestSmallStore","model":"Argonia/Townware/OakChestSmall.nif","bounds":[[-26,-18,-1],[26,17,37]],"sig":"CONT","kit":"OakChestSmallStore","namespace":"townware","copy":"Skyrim.esm:09AF19","name":"Chest"},
 "ArgoniaOwn.esp:0F0056":{"edid":"ArgoniaKitTownware_WallCloth","model":"Argonia/Townware/WallCloth.nif","bounds":[[-28,-3,0],[28,4,78]],"sig":"STAT","kit":"WallCloth","namespace":"townware"},
 "ArgoniaOwn.esp:0F0057":{"edid":"ArgoniaKitTownware_WallClothPale","model":"Argonia/Townware/WallClothPale.nif","bounds":[[-28,-3,0],[28,4,78]],"sig":"STAT","kit":"WallClothPale","namespace":"townware"},
-"ArgoniaOwn.esp:0F0058":{"edid":"ArgoniaKitTownware_ReedPalletBlue","model":"Argonia/Townware/ReedPalletBlue.nif","bounds":[[-30,-71,-1],[30,71,66]],"sig":"FURN","kit":"ReedPalletBlue","namespace":"townware","copy":"Skyrim.esm:030091","name":"Bed"}
+"ArgoniaOwn.esp:0F0058":{"edid":"ArgoniaKitTownware_ReedPalletBlue","model":"Argonia/Townware/ReedPalletBlue.nif","bounds":[[-30,-71,-1],[30,71,66]],"sig":"FURN","kit":"ReedPalletBlue","namespace":"townware","copy":"Skyrim.esm:030091","name":"Bed"},
+"ArgoniaOwn.esp:0F0059":{"edid":"ArgoniaKitTownware_NeckScarf","model":"Argonia/Townware/NeckScarf.nif","bounds":[[-11,-10,-17],[10,12,5]],"sig":"STAT","kit":"NeckScarf","namespace":"townware"}
 }
