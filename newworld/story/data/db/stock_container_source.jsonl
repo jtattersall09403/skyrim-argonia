@@ -282,10 +282,11 @@
 {"place_id":"outpost-m13-m65","space_id":"AshgateHut","ref_id":"outpost-m13-m65.LOOK034PLACE","source_id":"cite-place-note-outpost-m13-m65-hooks"}
 {"place_id":"outpost-m13-m65","space_id":"AshgateHut","ref_id":"outpost-m13-m65.LOOK034PLACE","source_id":"cite-place-wealth-outpost-m13-m65"}
 {"place_id":"outpost-m13-m65","space_id":"AshgateHut","ref_id":"outpost-m13-m65.LOOK034PLACE","source_id":"cite-story-design-quests-lines-main-plot-md"}
-{"place_id":"outpost-m6-m66","space_id":"exterior","ref_id":"outpost-m6-m66.TF16PACK","source_id":"cite-newworld-story-quests-main-mn03-yaml"}
-{"place_id":"outpost-m6-m66","space_id":"exterior","ref_id":"outpost-m6-m66.TF16PACK","source_id":"cite-place-give-outpost-m6-m66-6"}
-{"place_id":"outpost-m6-m66","space_id":"exterior","ref_id":"outpost-m6-m66.TF41CHEST","source_id":"cite-person-outpost-m6-m66-yd5kbebaej872qv0fz3x1w0d5v"}
-{"place_id":"outpost-m6-m66","space_id":"exterior","ref_id":"outpost-m6-m66.TF41CHEST","source_id":"cite-place-wealth-outpost-m6-m66"}
+{"place_id":"outpost-m6-m66","space_id":"RoomOfHands","ref_id":"outpost-m6-m66.DEADMANPLACE","source_id":"cite-place-note-outpost-m6-m66-look"}
+{"place_id":"outpost-m6-m66","space_id":"exterior","ref_id":"LAYEA9264B9B6PLACE","source_id":"cite-person-outpost-m6-m66-yd5kbebaej872qv0fz3x1w0d5v"}
+{"place_id":"outpost-m6-m66","space_id":"exterior","ref_id":"LAYEA9264B9B6PLACE","source_id":"cite-place-wealth-outpost-m6-m66"}
+{"place_id":"outpost-m6-m66","space_id":"exterior","ref_id":"outpost-m6-m66.KNAPSACKPLACE","source_id":"cite-newworld-story-quests-main-mn03-yaml"}
+{"place_id":"outpost-m6-m66","space_id":"exterior","ref_id":"outpost-m6-m66.KNAPSACKPLACE","source_id":"cite-place-give-outpost-m6-m66-7"}
 {"place_id":"thorn","space_id":"DockTavern","ref_id":"LAY4BD7C0ED15PLACE","source_id":"cite-fill-words"}
 {"place_id":"thorn","space_id":"DockTavern","ref_id":"LAY4BD7C0ED15PLACE","source_id":"cite-person-thorn-h62taxpwkm64rvdgbkr2aex3m8"}
 {"place_id":"thorn","space_id":"DockTavern","ref_id":"LAY6C73FB8C95PLACE","source_id":"cite-fill-words"}

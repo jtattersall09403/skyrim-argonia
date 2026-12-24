@@ -1,5 +1,5 @@
 {
- "idea": "A small tree with a smooth egg beside it, and a crowd of crooked wooden people going off across the flat to a great hollow thing with five legs.",
+ "idea": "A small tree with a smooth egg beside it, and a crowd of crooked wooden people going off across the flat to a great hollow thing with four legs and a tail.",
  "heart": [
   -77650,
   141420
@@ -22,7 +22,7 @@
   },
   {
    "id": "beast",
-   "name": "the hollow beast",
+   "name": "the hollow crocodile",
    "refs": [
     "outpost-m6-m66.7KJ58GFY6RSKR110G8E3P264WY"
    ]

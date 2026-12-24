@@ -33,7 +33,7 @@
 {"place_id":"outpost-m13-m65","need_seq":1,"need_sign_id":"label","detail":"the game shows \"Dralin's Strongbox\" on it"}
 {"place_id":"outpost-m6-m66","need_seq":0,"need_sign_id":"look","detail":"a young Hist beside an egg-shaped house of root, its sap pool on the east side, and a straggling crowd of wooden figures going away to the west"}
 {"place_id":"outpost-m6-m66","need_seq":0,"need_sign_id":"person","detail":"Heem-Jasa, the tree's minder, kneels on the young Hist's west side by day and shows the player the scar"}
-{"place_id":"outpost-m6-m66","need_seq":1,"need_sign_id":"look","detail":"at the end of the line of wooden figures, over the low rise, a hollow beast as big as a barn lying on its side by the water, open between its legs"}
+{"place_id":"outpost-m6-m66","need_seq":1,"need_sign_id":"look","detail":"at the end of the line of wooden figures, over the low rise, a hollow wooden crocodile with no head, as big as a barn lying on its side by the water, open between its legs"}
 {"place_id":"outpost-m6-m66","need_seq":1,"need_sign_id":"person","detail":"Heem-Jasa sends the player along the line of figures to it"}
 {"place_id":"outpost-m6-m66","need_seq":2,"need_sign_id":"look","detail":"the same young Hist dead, grey and leafless, in the living tree's place"}
 {"place_id":"outpost-m6-m66","need_seq":3,"need_sign_id":"look","detail":"the young Hist green again with its sap pool amber, and by the pool the newest wooden figure, which now has Heem-Jasa's face"}

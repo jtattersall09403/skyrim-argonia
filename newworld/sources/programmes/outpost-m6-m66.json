@@ -1,14 +1,14 @@
 {
  "schema": "argonia-place-programme-v1",
  "place": "outpost-m6-m66",
- "title": "Teel-Fen",
+ "title": "Hist-Deek Fen",
  "read_at": {
-  "exterior": "7bb7e35",
-  "interior": "7bb7e35"
+  "exterior": "98cba0c1",
+  "interior": "98cba0c1"
  },
  "who": [
-  "Three wardens of the Veesa-Teeleel live beside a young Hist that is teaching itself to make people. Their house is a hollow egg of root that the tree grew for them.",
-  "All three are Argonians. Three Unbound, who cut the tree and drained its sap, hide in the great wooden beast over the rise to the west."
+  "Three wardens of the Veesa-Teeleel live beside a young Hist and have grown seed dolls as large as people to guard it. Their house is a hollow egg of root, reared the same way.",
+  "All three are Argonians. Three Unbound, who cut the tree and drained its sap, hide in the great wooden crocodile over the rise to the west. A fourth lies dead in the root room."
  ],
  "rule": [
   "Nobody rules here. The three wardens look after the tree for Jal-Veesa's elders.",
@@ -166,7 +166,7 @@
   {
    "id": "hands",
    "kind": "reward",
-   "what": "small finds in the closed hands of the room under the twentieth figure, and a dead man at the far end",
+   "what": "small finds in the closed hands of the root room under the twentieth figure, and a dead man with a spear beside him at the far end",
    "must": [
     "each find in a closed hand, in reach",
     "the boots seen before the man"
@@ -259,7 +259,7 @@
     },
     {
      "kind": "knowledge",
-     "what": "what the tree practises, and whose scar is on the hand of the last figure by the pool"
+     "what": "how the wardens grow and pare the figures, and where Hulzeeth's spear went"
     }
    ],
    "errand": "",

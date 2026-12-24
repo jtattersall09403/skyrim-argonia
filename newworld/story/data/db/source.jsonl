@@ -158,8 +158,8 @@
 {"id":"cite-place-give-outpost-m13-m65-0","kind":"reasoning","title":"place_give:outpost-m13-m65/0","locator":"place_give:outpost-m13-m65/0"}
 {"id":"cite-place-give-outpost-m13-m65-2","kind":"reasoning","title":"place_give:outpost-m13-m65/2","locator":"place_give:outpost-m13-m65/2"}
 {"id":"cite-place-give-outpost-m13-m65-5","kind":"reasoning","title":"place_give:outpost-m13-m65/5","locator":"place_give:outpost-m13-m65/5"}
-{"id":"cite-place-give-outpost-m6-m66-3","kind":"reasoning","title":"place_give:outpost-m6-m66/3","locator":"place_give:outpost-m6-m66/3"}
-{"id":"cite-place-give-outpost-m6-m66-6","kind":"reasoning","title":"place_give:outpost-m6-m66/6","locator":"place_give:outpost-m6-m66/6"}
+{"id":"cite-place-give-outpost-m6-m66-1","kind":"reasoning","title":"place_give:outpost-m6-m66/1","locator":"place_give:outpost-m6-m66/1"}
+{"id":"cite-place-give-outpost-m6-m66-7","kind":"reasoning","title":"place_give:outpost-m6-m66/7","locator":"place_give:outpost-m6-m66/7"}
 {"id":"cite-place-give-thorn-0","kind":"reasoning","title":"place_give:thorn/0","locator":"place_give:thorn/0"}
 {"id":"cite-place-give-thorn-1","kind":"reasoning","title":"place_give:thorn/1","locator":"place_give:thorn/1"}
 {"id":"cite-place-give-thorn-11","kind":"reasoning","title":"place_give:thorn/11","locator":"place_give:thorn/11"}
@@ -283,6 +283,7 @@
 {"id":"cite-place-note-outpost-m13-m65-hooks","kind":"reasoning","title":"place_note:outpost-m13-m65/hooks","locator":"place_note:outpost-m13-m65/hooks"}
 {"id":"cite-place-note-outpost-m13-m65-people","kind":"reasoning","title":"place_note:outpost-m13-m65/people","locator":"place_note:outpost-m13-m65/people"}
 {"id":"cite-place-note-outpost-m13-m65-present","kind":"reasoning","title":"place_note:outpost-m13-m65/present","locator":"place_note:outpost-m13-m65/present"}
+{"id":"cite-place-note-outpost-m6-m66-look","kind":"reasoning","title":"place_note:outpost-m6-m66/look","locator":"place_note:outpost-m6-m66/look"}
 {"id":"cite-place-note-outpost-m6-m66-people","kind":"reasoning","title":"place_note:outpost-m6-m66/people","locator":"place_note:outpost-m6-m66/people"}
 {"id":"cite-place-note-ovezza-hooks","kind":"reasoning","title":"place_note:ovezza/hooks","locator":"place_note:ovezza/hooks"}
 {"id":"cite-place-note-ovezza-people","kind":"reasoning","title":"place_note:ovezza/people","locator":"place_note:ovezza/people"}
@@ -460,7 +461,6 @@
 {"id":"extrapolation-extrapolation-a-road-built-home-from-the-exile-s-side-and-the-ghos","kind":"extrapolation","title":"Extrapolation: a road built home from the exile's side, and the ghost of its missing spans"}
 {"id":"extrapolation-extrapolation-a-root-killed-by-tapping-and-the-reared-root-end","kind":"extrapolation","title":"Extrapolation: a root killed by tapping, and the reared root-end"}
 {"id":"extrapolation-extrapolation-a-salt-bed-on-the-thorn-road-and-the-house-carved-in","kind":"extrapolation","title":"Extrapolation: a salt bed on the Thorn road and the house carved in it"}
-{"id":"extrapolation-extrapolation-a-sapling-hist-that-practises-the-making-of-people-i","kind":"extrapolation","title":"Extrapolation: a sapling Hist that practises the making of people in root"}
 {"id":"extrapolation-extrapolation-a-sapling-that-called-builders-by-a-dream-and-a-levi","kind":"extrapolation","title":"Extrapolation: a sapling that called builders by a dream, and a leviathan that guards what they built"}
 {"id":"extrapolation-extrapolation-a-sea-beast-of-that-size-and-a-lighthouse-on-it","kind":"extrapolation","title":"Extrapolation: a sea beast of that size and a lighthouse on it"}
 {"id":"extrapolation-extrapolation-a-sea-beast-turned-to-chalk-and-lime-burnt-in-its-he","kind":"extrapolation","title":"Extrapolation: a sea-beast turned to chalk, and lime burnt in its head"}
@@ -520,6 +520,7 @@
 {"id":"extrapolation-extrapolation-reeds-of-the-marsh-that-grow-as-tall-as-a-tower-and-","kind":"extrapolation","title":"Extrapolation: reeds of the marsh that grow as tall as a tower, and horses that have bred small on top of them"}
 {"id":"extrapolation-extrapolation-salt-that-takes-in-weather-grown-from-that-belief-an","kind":"extrapolation","title":"Extrapolation: salt that takes in weather, grown from that belief and from the fire and frost salts that alchemists use"}
 {"id":"extrapolation-extrapolation-scent-that-recalls-one-person-and-the-dead-who-know-","kind":"extrapolation","title":"Extrapolation: scent that recalls one person, and the dead who know it"}
+{"id":"extrapolation-extrapolation-seed-dolls-reared-as-large-as-people-and-stood-as-a-","kind":"extrapolation","title":"Extrapolation: seed dolls reared as large as people and stood as a guard round a young Hist"}
 {"id":"extrapolation-extrapolation-seed-rice-that-sprouts-in-a-hull","kind":"extrapolation","title":"Extrapolation: seed rice that sprouts in a hull"}
 {"id":"extrapolation-extrapolation-small-fish-that-shine-in-the-same-way-and-a-beacon-m","kind":"extrapolation","title":"Extrapolation: small fish that shine in the same way, and a beacon made of them"}
 {"id":"extrapolation-extrapolation-storm-eels-and-their-use","kind":"extrapolation","title":"Extrapolation: storm-eels and their use"}

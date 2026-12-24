@@ -48,7 +48,7 @@
     }
    ],
    "met": true,
-   "why": "The crocodile lies some 180 m west of the tree over a low rise, with its back to the tree and out of its sight. The crate, the note and the five clay jars stand inside by the round hole of the neck, and the three Unbound are among the legs, facing the water and the south.",
+   "why": "The beast lies some 180 m west of the tree over a low rise, with its back to the tree and out of its sight. The crate, the note and the five clay jars stand inside by the round hole of the neck, and the three Unbound are among the legs, facing the water and the south.",
    "tier": "AGENT_INVENTED"
   },
   {
@@ -69,7 +69,7 @@
     }
    ],
    "met": true,
-   "why": "The dead twin stands in the living tree's place under the state hist-dead, which an ending of the main quest shows and which also takes away the three people. The figures and the crocodile stand in every state.",
+   "why": "The dead twin stands in the living tree's place under the state hist-dead, which an ending of the main quest shows and which also takes away the three people. The figures and the beast stand in every state.",
    "tier": "AGENT_INVENTED"
   },
   {
@@ -90,7 +90,7 @@
     }
    ],
    "met": true,
-   "why": "The healed tree stands under the state hist-healed. The last figure by the pool has no face in every other state, and its twin with Heem-Jasa's face stands there under hist-healed.",
+   "why": "The healed tree stands under the state hist-healed. The last figure by the pool has a smooth face in every other state, and its twin with Heem-Jasa's face stands there under hist-healed.",
    "tier": "AGENT_INVENTED"
   }
  ]

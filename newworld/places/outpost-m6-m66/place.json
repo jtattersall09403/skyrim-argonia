@@ -19,7 +19,7 @@
    "kingofthemurkmire.seekhatyollocation"
   ],
   "plan": {
-   "source": "Built custom for this place in the owner's city kit (codex-city-kit-builder, branch build/teel-fen, cities/teel-fen), the first place of the family Root and Sap: thirty-four figures of grown root, a hollow beast with five legs, a house like an egg and a room walled with hands. The young Hist with its sick and dead forms, its pool and its clutch are the held pieces that stood here already.",
+   "source": "Built custom for this place in the owner's city kit (codex-city-kit-builder, branch build/teel-fen, cities/teel-fen), the first place of the family Root and Sap: thirty-four figures of grown root, a hollow crocodile, a house like an egg and a room walled with hands. The young Hist with its sick and dead forms, its pool and its clutch are the held pieces that stood here already.",
    "look": [
     {
      "line": "One small round-headed tree",
@@ -34,8 +34,8 @@
      "by": "the kit's thirty-four figures in twelve kinds, the last kneeling by the pool"
     },
     {
-     "line": "a long low hump with five thick legs sticking out of its side",
-     "by": "the kit's hollow beast, 22 m long, by the western water"
+     "line": "a long low hump with thick legs sticking out of its side",
+     "by": "the wooden crocodile, 22 m long, by the western water"
     },
     {
      "line": "The tree stands at the head of a creek with its sap pool on the east side",
@@ -43,7 +43,7 @@
     },
     {
      "line": "whose the place is, at every scale",
-     "by": "no banner and no sign: three wardens live here and the crowd of figures says whose place it is; the Unbound in the beast are hiding"
+     "by": "no banner and no sign: three wardens live here and the crowd of figures says whose place it is; the Unbound in the crocodile are hiding"
     }
    ],
    "gives": [
@@ -73,11 +73,11 @@
     },
     {
      "kind": "combat-foes",
-     "by": "the three Unbound sap-takers of main quest 3 inside the beast"
+     "by": "the three Unbound sap-takers of main quest 3 inside the crocodile"
     },
     {
      "kind": "treasure",
-     "by": "the knapsack beside the crate inside the beast; the finds in the closed hands of the room under the twentieth figure"
+     "by": "the knapsack beside the crate inside the crocodile; the finds in the closed hands of the room under the twentieth figure"
     }
    ],
    "structures": [
@@ -94,8 +94,8 @@
      "why": "solid; never designed for a door"
     },
     {
-     "structure": "the beast",
-     "what": "a hollow body with five legs, open at the neck and between the legs",
+     "structure": "the crocodile",
+     "what": "a hollow body with four legs and a thick tail, open at the neck and between the legs",
      "verdict": "kept",
      "why": "open by design; no door"
     },

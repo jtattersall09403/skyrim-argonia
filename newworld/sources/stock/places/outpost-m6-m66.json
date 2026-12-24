@@ -1,6 +1,6 @@
 {
  "place_id": "outpost-m6-m66",
- "about": "Teel-Fen's stock (place-stock skill), read against the place's record of 24 December 2026. The chest in the house like an egg is the three wardens' store. The sap-takers' knapsack in the hollow beast, the closed hands of the room under the twentieth figure and the dead man there are the finds. Who the people are is newworld/sources/people/outpost-m6-m66.json.",
+ "about": "Teel-Fen's stock (place-stock skill), read against the place's record of 24 December 2026. The chest in the house like an egg is the three wardens' store. The sap-takers' knapsack in the hollow crocodile, the closed hands of the room under the twentieth figure and the dead man there are the finds. Who the people are is newworld/sources/people/outpost-m6-m66.json.",
  "facts": {
   "wealth": "P2",
   "ceiling": "T2",
@@ -11,11 +11,11 @@
  },
  "goods": [
   {
-   "good": "swamp-fungus",
+   "good": "river-fish",
    "relation": "makes",
-   "why": "swamp fungus grows on the young Hist's roots; Heem-Jasa gathers it with a wooden spoon and sells it beside the tree",
+   "why": "gar speared at the head of the creek: Paa-shei takes more than three people eat, and the rest goes to Urvyn Farm",
    "cites": [
-    "place_give:outpost-m6-m66/1"
+    "place_note:outpost-m6-m66/economy"
    ]
   }
  ],
@@ -50,7 +50,7 @@
      "why": "a soul gem, part of what they were paid"
     }
    ],
-   "why": "the sap-takers' knapsack beside the crate in the hollow beast (give 7): the wage of three outlaws and what they would want on the road; nobody's goods, so taking them is no theft",
+   "why": "the sap-takers' knapsack beside the crate in the hollow crocodile (give 7): the wage of three outlaws and what they would want on the road; nobody's goods, so taking them is no theft",
    "cites": [
     "place_give:outpost-m6-m66/7",
     "newworld/story/quests/main/mn03.yaml"
@@ -68,7 +68,7 @@
     {
      "item": "Skyrim.esm:03EADE",
      "count": 1,
-     "why": "a healing draught he had no hand free to drink"
+     "why": "a healing draught that he was too weak to open"
     },
     {
      "item": "Skyrim.esm:00000A",
@@ -81,7 +81,7 @@
      "why": "his bone dagger"
     }
    ],
-   "why": "the Unbound man who came to spy on the tree a month ago and sat down to rest against the wall: his purse and what was on his belt",
+   "why": "the fourth of the Unbound who cut the tree, hit by Hulzeeth's spear, dead against the wall: his purse and what was on his belt",
    "cites": [
     "place_note:outpost-m6-m66/look"
    ]
@@ -312,7 +312,7 @@
    "give_seq": 6,
    "by": "record",
    "status": "delivered",
-   "why": "three Unbound at a fixed level, placed by main quest 3 in the hollow of the wooden beast: quest.main.mn03/npc.mn03.sap-taker-1, -2 and -3"
+   "why": "three Unbound at a fixed level, placed by main quest 3 in the hollow of the wooden crocodile: quest.main.mn03/npc.mn03.sap-taker-1, -2 and -3"
   },
   {
    "give_seq": 7,

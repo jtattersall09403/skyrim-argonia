@@ -12,4 +12,4 @@
 {"place_id":"outpost-m11-m63","good_id":"river-fish","relation":"makes","why":"Eels and gar from the traps are sold to Jal-Veesa's market and on to Stormhold (place note: economy)","statement_tier_id":"EXTRAPOLATED"}
 {"place_id":"outpost-m13-m65","good_id":"river-fish","relation":"trades","why":"The cook sells dried fish and salted meat in the barge's hold, where she cooks and sleeps (place note: economy)","statement_tier_id":"EXTRAPOLATED"}
 {"place_id":"outpost-m13-m65","good_id":"river-goods","relation":"makes","why":"Cut reed goes downriver to Stormhold's mat-makers by barge (place note: economy)","statement_tier_id":"EXTRAPOLATED"}
-{"place_id":"outpost-m6-m66","good_id":"river-fish","relation":"makes","why":"Eels and gar from the traps are sold up river (place note: economy)","statement_tier_id":"EXTRAPOLATED"}
+{"place_id":"outpost-m6-m66","good_id":"river-fish","relation":"makes","why":"gar speared at the head of the creek: Paa-shei takes more than three people eat, and the rest goes to Urvyn Farm","statement_tier_id":"EXTRAPOLATED"}

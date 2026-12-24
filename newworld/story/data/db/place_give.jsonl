@@ -1349,9 +1349,9 @@
 {"place_id":"outpost-m6-m66","seq":3,"give_kind_id":"fishing","detail":"a spear rest at the head of the creek","count":1}
 {"place_id":"outpost-m6-m66","seq":4,"give_kind_id":"cooking-pot","detail":"Paa-shei's pot beside the door of the house","count":1}
 {"place_id":"outpost-m6-m66","seq":5,"give_kind_id":"tanning-rack","detail":"a tanning rack behind the house","count":1}
-{"place_id":"outpost-m6-m66","seq":6,"give_kind_id":"combat-foes","detail":"three Unbound sap-takers in the hollow of the great wooden beast, over the rise to the west","count":3,"reward_kind_id":"treasure","setting":"nearby","spot":"the hollow of the great wooden beast, over the rise by the western water","bearing_deg":265.0,"distance_m":186.0}
-{"place_id":"outpost-m6-m66","seq":7,"give_kind_id":"treasure","detail":"the sap-takers' knapsack and their jars of sap inside the beast","count":1}
-{"place_id":"outpost-m6-m66","seq":8,"give_kind_id":"treasure","detail":"rings, coin, lockpicks and a silver spoon in the closed hands of the room under the twentieth figure","count":1}
+{"place_id":"outpost-m6-m66","seq":6,"give_kind_id":"combat-foes","detail":"three Unbound sap-takers in the hollow of the great wooden crocodile, over the rise to the west","count":3,"reward_kind_id":"treasure","setting":"nearby","spot":"the hollow of the great wooden crocodile, over the rise by the western water","bearing_deg":265.0,"distance_m":186.0}
+{"place_id":"outpost-m6-m66","seq":7,"give_kind_id":"treasure","detail":"the sap-takers' knapsack and their jars of sap inside the crocodile","count":1}
+{"place_id":"outpost-m6-m66","seq":8,"give_kind_id":"treasure","detail":"rings, coin, lockpicks, a flute and a spoon, left as offerings in the closed hands of the root room under the twentieth figure","count":1}
 {"place_id":"outpost-m7-m77","seq":0,"give_kind_id":"combat-creature","detail":"hatchlings from the dark eggs, and half-grown young in the second cavern","count":1,"reward_kind_id":"treasure"}
 {"place_id":"outpost-m7-m77","seq":1,"give_kind_id":"combat-boss","detail":"the storm-wamasu, who is fought from the high shelf","count":1,"reward_kind_id":"boss-chest"}
 {"place_id":"outpost-m7-m77","seq":2,"give_kind_id":"boss-chest","detail":"the tribe's offerings on the shelf","count":1}

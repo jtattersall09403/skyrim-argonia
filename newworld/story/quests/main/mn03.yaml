@@ -530,7 +530,7 @@ stages:
   place: outpost-m6-m66
   journal: text.journal.mn03.40
   sends: {"from": "jal-veesa", "to": "outpost-m6-m66", "lines": ["topic.mn03-tell-hide"], "routes": [[{"by": "foot", "way": "road", "heading": "south", "past": ["way:jal-veesa:south", "sign:16", "sign:36"]}]]}
-  journalText: "Vosh-Leera knew the place from what I told her. It is Teel-Fen, south of Jal-Veesa, where a young Hist grew from the roots of Jal-Veesa's own. Its minder has grown wooden figures to guard it. The hollow thing with five legs is a wooden crocodile, the first figure that she grew. I go down the market lane past the smokers' racks to the south road. At the fork just outside town, and again at the next signpost, I take the arm for Teel-Fen. The first of the wooden figures stands beside the road. Heem-Jasa looks after the tree. She kneels on the west side of it. Vosh-Leera told me to see what she knows before I go near the crocodile."
+  journalText: "Vosh-Leera knew the place from what I told her. It is Teel-Fen, south of Jal-Veesa, where a young Hist grew from the roots of Jal-Veesa's own. Its minder has grown wooden figures to guard it. The hollow thing with five legs is a wooden crocodile, the first figure that she grew, and its tail looks like a leg. I go down the market lane past the smokers' racks to the south road. At the fork just outside town, and again at the next signpost, I take the arm for Teel-Fen. The first of the wooden figures stands beside the road. Heem-Jasa looks after the tree. She kneels on the west side of it. Vosh-Leera told me to see what she knows before I go near the crocodile."
   objectives:
   - id: heem
     text: text.objective.mn03.heem
