@@ -105,8 +105,10 @@ Measured from Skyrim (183 buildings in 11 settlements) and six Morrowind towns; 
    3. **The services.** A kit-built place's services are what its kit built (`place-kit-intake`, What the kit built
       for its services): every service building, stall, pitch, moored boat and travel stop of that table is staffed.
       A carried place gives the services a place of its standing gives a player (`place-npcs`, A service-giver, step
-      by step, and the kind's yardsticks above). No service is added that the place gives no spot, but where a quest
-      needs one, said why.
+      by step, and the kind's yardsticks above). Those spots staffed, go through every other building a player can
+      enter and give it a use of its own (a trader, a trainer, a bed, a chest, a taught skill, a hook), fitted inside
+      the room as it stands, from the city's table of what each building gives. A kit-built place takes no sign for
+      it: people's talk and the services topic tell the player.
    4. **Guards and the other people play needs** (the watch by `place-law`; a ferryman, a gate keeper).
    5. **Local and cultural colour**: people who give the place its own identity (a tribe's elder, a pilgrim, a
       street singer), each from the lore and culture of 4E 201, cited (`story/lore/`, the record's `people` note).

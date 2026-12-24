@@ -601,6 +601,12 @@ def test_the_players_arrival_may_switch_an_enemy_on():
     f["triggers"].append({"id": "arrive.zone", "kind": "arrive", "ref": "door.example.hold", "prerequisite": 10,
                           "sets": 15})
     assert "switch-cause" not in failed_rules(f)
+    # a chime door's strikes are the player's own hand on the thing: allowed as a use is, and never an unknown cause
+    strikes = f["triggers"].pop()
+    f["triggers"].append({"id": "sequence.x", "kind": "sequence", "refs": ["door.example.hold"], "prerequisite": 10,
+                          "sets": 15})
+    assert "switch-cause" not in failed_rules(f)
+    f["triggers"][-1] = strikes
     f["triggers"][-1]["kind"] = "death"
     assert "switch-cause" in failed_rules(f)
 
