@@ -42,7 +42,7 @@
     },
     {
      "aspect": "under",
-     "text": "A hollow opens between the rotted roots. The village staked its dead there, each under a carved post. The headman's was the tree-minder's staff. Many posts lie fallen in the mud, each beside an empty pit. His was the largest.",
+     "text": "A hollow opens between the rotted roots. The village staked its dead there, each under a carved post. For the headman they used the tree-minder's staff. Many posts lie fallen in the mud, each beside an empty pit. His pit is the largest.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -818,7 +818,7 @@
     },
     {
      "aspect": "present",
-     "text": "A bull crocodile has taken the wallow. The family has laid stones on the lid of the stair. An egg is due and has to go to Jarecai, away from him. The husband wants the elders there told.",
+     "text": "A bull crocodile has taken the wallow. The family has barred the lid of the stair. An egg is due and has to go to Jarecai, away from him. The husband wants the elders there told.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1338,7 +1338,7 @@
     },
     {
      "aspect": "under",
-     "text": "The three lowest rooms are dug below the level of the river and stand full of water, with air under each roof and a few strokes between. Racks of bow-staves are sunk in the mud at the bottom. The last room is open to the river.",
+     "text": "The three lowest rooms are dug below the level of the river. They stand full of water, with air under each roof and a few strokes between. Racks of bow-staves are sunk in the mud at the bottom. A ragged gap in the last wall lets the river in.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1353,7 +1353,7 @@
     },
     {
      "aspect": "present",
-     "text": "Giant leeches came in by the river door and have the three lowest rooms. The family's bow-wood is down there, with one bow that is finished. The old hunter's bow broke this spring.",
+     "text": "The old hunter's nephew dug too far this spring and broke through to the river. It filled the three lowest rooms and let in giant leeches. The family will wall them off with clay once its bow-wood is out.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1450,7 +1450,8 @@
      "clay dome room in seven sizes, each opening into the next",
      "mud floor, warm and cool",
      "finger-marked wall, fresh and worn",
-     "rack of bow-staves in mud"
+     "rack of bow-staves in mud",
+     "ragged gap in a clay wall, with the river behind it"
     ]
    },
    "demographics": {
@@ -1762,7 +1763,7 @@
    "gives": [
     {
      "kind": "unique-item",
-     "detail": "the Leaf Pane, a pendant of dyed glass beads that makes its wearer more persuasive, which the youngest digger gives up when the other three are dead",
+     "detail": "the Leaf Beads, a pendant of dyed glass beads that makes its wearer more persuasive, which the youngest digger gives up when the other three are dead",
      "count": 1,
      "sharp": true
     },
@@ -1847,7 +1848,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "The round house at Ropewalk has a wall of ship's cable, coiled from the deck to the eaves. Wire shines in every turn. The floor inside has a shaft in it. Below is a hall as straight and long as a street, with cables still stretched from end to end.",
+   "summary": "The round house at Ropewalk has a wall of ship's cable, coiled up from the deck. Wire shines in every turn. The floor inside has a shaft in it. Below is a hall as straight and long as a street, with cables still stretched from end to end.",
    "name_from": {
     "from": "built",
     "by": "the Naka-Desh who live over it",
@@ -1866,7 +1867,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "The house stands on a deck in the shallows, squat, black with tar and ridged from foot to top. One plain beam juts out over the roof. Racks of split fish line the landing. A clump of mangroves stands within sight of the door, with roots that a man can walk under. The whole place smells of tar.",
+     "text": "The house stands on a deck in the shallows, squat, black with tar and ridged from its foot up. One plain beam juts out over the roof. Racks of split fish line the landing. A clump of mangroves stands within sight of the door, with roots that a man can walk under. The whole place smells of tar.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2063,7 +2064,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "Each bell hangs from a bent pole. The seams run round it in rings like a tree's. The scales are small and pale at the crown and wide and dark at the hem. Jars of torchbugs hang inside, and light the river. Pegs go up the poles. A low house stands among the three. Its yard smells of lacquer.",
+     "text": "Each bell hangs from a bent pole. The seams run round it in rings like a tree's. The scales are small and pale at the crown and wide and dark at the hem. Jars of torchbugs hang inside and light the river. Pegs go up the poles. A low house stands among the three. Its yard smells of lacquer.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2073,7 +2074,7 @@
     },
     {
      "aspect": "people",
-     "text": "A widow, her daughter, her son and his wife, all Mine-Burners, of the tribes who burned the Empire's mines. A visitor may walk in under a dead person's bell. To open a living person's jar is a grave insult.",
+     "text": "A widow, her daughter, her son and his wife, all Mine-Burners, of the tribes who burned the Empire's mines. A visitor may walk in under a dead person's bell. To open a living person's jar is an insult.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2422,7 +2423,7 @@
     },
     {
      "aspect": "history",
-     "text": "The Great Burn, a peat fire lit at Stormhold in 1E 2828, reached here. Legionaries from Soulrest were caught here. Rain has since washed the ground from round the glass.",
+     "text": "The Great Burn, a peat fire lit at Stormhold in 1E 2828, reached this clay. Legionaries from Soulrest were caught. Rain has since washed the ground from round the glass.",
      "tier": "EXTRAPOLATED"
     },
     {

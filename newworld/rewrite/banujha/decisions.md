@@ -285,6 +285,12 @@ Also changed:
 - **Hixinoag**: the chamber has air and a ledge, the chest fell from this raft, and spider crabs are there, since Oeneas has the mudcrab.
 - **Tusk Bend**: the bull stays in the wallow, since a crocodile that swims does not walk into a room.
 
+### After the second reading
+
+- **Red Wallow**: the nephew dug too far and broke through to the river, which filled the three lowest rooms and let the leeches in. The family will wall those rooms off once its bow-wood is out. The way to the river is a gap, not a door, since no door used by a swimmer has been tried.
+- **Ropewalk**: the wall is no longer said to reach the eaves, since its top turns are sold.
+- **Leafstone Shrine**: the prize is called the Leaf Beads.
+
 ## Two sets of records
 
 The earlier session woke and pushed its own sixteen records to this branch at 20:16 UTC on 2026-12-24 (commit `a9cfad8`), while its successor was writing these. Both pass the machine checks. These stand, because most of the other set's sections are longer than the limits of `place-record.md`, and five of its prizes are too close to ones in other regions (the list above). The other set is in the branch's history.
