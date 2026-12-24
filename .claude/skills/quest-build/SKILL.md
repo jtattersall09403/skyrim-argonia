@@ -15,7 +15,7 @@ station or last_blocks or hostile"` runs them, and a test that guards the old be
 in that commit, never left for the shared test to find. A change to which conditions the builder writes on a line, or
 in what order (the core holds, a service's conditions), is proven on a built plugin before it lands:
 `tooling/check_my_quests.sh` builds every quest over this tree's places and scenes, reads each back and compares it
-with its design (it makes again, through the machine's admission, only the places whose quest files your change touches: quest spots, promises, people, a room's references, stock; any other place comes from the shared test's plans; it writes no tracked file: a place behind the world is printed as main's to level and built as committed), and fails a line the read-back cannot read. Sections 1 to 5 run on the build VM, the machine the agents work on, where the game data and the staged
+with its design (which places it makes is in "Finishing a change"; it writes no tracked file: a place behind the world is printed as main's to level and built as committed), and fails a line the read-back cannot read. Sections 1 to 5 run on the build VM, the machine the agents work on, where the game data and the staged
 load order are; the seed and the deploy run under `tooling/job_guard.sh`.
 
 ## 1. The forms, as one game
@@ -287,7 +287,14 @@ The rest rests on the read-back, the comparison and the paper runs.
 
 ## Finishing a change
 
-A change to a quest, a quest form, a line, a proving-ground station or the quest builder is finished only when `tooling/job_guard.sh run <name> -- tooling/check_my_quests.sh`, run in your own worktree, shows every row ok: each quest read back and matching its design, and every check of the set green. The run gives
+A change to a quest, a quest form, a line, a proving-ground station or the quest builder is finished only when `tooling/job_guard.sh run <name> -- tooling/check_my_quests.sh`, run in your own worktree, shows every row ok: each quest read back and matching its design, and every check of the set green. The run
+starts with the form of each changed quest. A quest that waits on a place not made yet is in no game file, so its row
+says how many spots and doors wait and at which places, and where nothing else the game files read is changed the run
+ends there, in under a minute; it is built, and read back, by the change that sets its last spot. A quest that is in
+the game files and loses a spot is red. For any other change the places the change uses (quest spots,
+people, a room's references, stock) are planned through the machine's admission, only where the newest plan made of
+them (the shared test's tree, the main tree) is not of your tree's files; a place's own checks are
+`tooling/check_my_place.sh`'s. The run gives
 new form ids (`newworld/story/quests/formids.json`, `newworld/story/scenes/formids.json`, a place's `formids*.json`):
 leave them in the worktree as the run wrote them, never discarded, and run `make land`, which commits them by path
 when they are the only changes left (`land.sh` does the same), so the ids a change made land with it. It reads Argonia.esp made from your tree's `plugin/` (it makes it
