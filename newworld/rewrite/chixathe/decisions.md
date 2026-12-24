@@ -117,6 +117,18 @@ form arrived all sixteen were written again in it. Belief and custom are in `peo
 One finding was not taken: the first reader said that no lore gives a leviathan a pearl. UESP's page Lore:Swamp Leviathan does, "about the size of a
 Saxhleel's head".
 
+**The second session's audit** (24 December, after the first `review.md`). The checks look at the records alone, so the knock-ons were read again by hand:
+
+- Eighteen citations in Tsonac's and Thorn's people sources named notes that the one form does not have (`hooks`, `faith`). `tools/places/identities.py`
+  refuses a dead citation, so each now names the note or give that says the thing.
+- One line that the player hears in MN16 (the way on foot from Tsonac) still had the skull with smoking eyes.
+- Ten ties gave as their source (`said`) a note that does not say it, or a give by its old number. Each names the right one now. The grandson of
+  Cypress Edge is one person, not the elder of two.
+- The toll that Fort Chalkmoth takes on lime carts stays a tie, because the fort is a kept place. Jawbone Kiln's record makes nothing of it.
+- Two caches still spoke of a Sarpa roost and camp. Six rows of `wfc_suitability.jsonl` told the old places. The Spore Tree kit was a tree
+  that lets people in; its row and its section in the kits' audit now say fungus. Its picture (`images/kits/spore-tree.jpg`) is of a tree and is owed.
+- Sunken Grove's voriplasm lay beside the pool out of doors and was marked as indoors. It is in the chamber now.
+
 **What the lane of the minor places has to do**, since these files are not this session's:
 
 1. Four places need a ground patch, and there is no kind of terrain need for a pit: `hirecan`, `outpost-7-m69` and `mine-25-m68` (a bowl each;
@@ -126,7 +138,7 @@ Saxhleel's head".
 3. `place_record check --base` does not hold a record to its word limits the first time that it is written in the new form (it looks for `lore` in
    the old record). They were tested here with `place_record.written` on each record.
 4. The brief's `git restore` is refused by this repository's shell guard. The checks were run in a throwaway worktree instead.
-5. `words.json` changes four rows of `promises.jsonl` (Tsonac, Helstrom) that quote ties. Their `key` is a hash of the words and has to be made again.
+5. `words.json` changes rows of `promises.jsonl` (Tsonac, Helstrom, Thorn) that quote ties. Their `key` is a hash of the words and has to be made again.
 6. `culture_id` is left out of `cave-11-m71` and `tribal-camp-12-m71`. It said the Stone-Sleepers, and birds and Naga robbers live there.
 7. `docs/design/landmark-rewards.md`, `newworld/sources/travel/menu.json` and the cells' editor ids still have the old names and are written by tools.
 8. Signed talk in Tsonac still says that Sarpa camp at Winged Rock. That is what Tsonac believes, and it is wrong in the game on purpose.
