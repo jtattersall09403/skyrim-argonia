@@ -1,0 +1,268 @@
+{
+ "place_id": "farm-m6-m64",
+ "about": "Urvyn Farm's people as world facts (person, household, person_note tables; tools/newworld/stockdb.py). Placement (bed, work, routine) stays in newworld/places/farm-m6-m64/people.jsonl under the same ids. A farm of four: a Dunmer farmer, his Argonian wife, their son and a hired hand. It has no guard, as Skyrim's farms have none.",
+ "guard_body": "levy",
+ "cast_from": "0393a20d64ca",
+ "households": [
+  {
+   "id": "farm-m6-m64.household.KatlasFarm",
+   "home_space": "KatlasFarm",
+   "name": null
+  },
+  {
+   "id": "farm-m6-m64.household.SolitudeStables",
+   "home_space": "SolitudeStables",
+   "name": null
+  }
+ ],
+ "people": [
+  {
+   "id": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "name": "Galmis Urvyn",
+   "sex": "male",
+   "race": "DarkElfRace",
+   "culture_id": "stone-grey",
+   "household": {
+    "id": "farm-m6-m64.household.KatlasFarm",
+    "role": "head"
+   },
+   "role": "resident",
+   "trade": "farmer; grows saltrice in the flooded fields and marshmerrow and hackle-lo in the beds by the house",
+   "wealth": "W3",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "His grandfather came out of Stormhold and raised the mound the farm stands on, and Galmis Urvyn has never lived anywhere else. He speaks to the ancestor stones by the door every evening, and he has started to stop at the Hist shoot beside them too.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:farm-m6-m64/people",
+      "place_note:farm-m6-m64/economy"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "farm-m6-m64.1FFDRT41YS4TNYQA7WNF8TNK3Z",
+     "kind": "partner-of"
+    },
+    {
+     "to": "farm-m6-m64.H5XGH0SDR1SZ2V8FNWRMKQKWEK",
+     "kind": "parent-of"
+    }
+   ],
+   "age_band_why": "head of the household with a grown son",
+   "age_band": "grown",
+   "personality": {
+    "situation": "the saltrice is ready to cut and his wife wants to go to Teel-Fen for sap",
+    "attitude": "civil",
+    "cares": "the water in his fields and whether the season's saltrice reaches Stormhold dry",
+    "register": "plain",
+    "why": "a farmer on his grandfather's mound with one more worry than he has hands for",
+    "ties": [
+     {
+      "who": "Weelasha",
+      "how": "his wife, whose Hist shoot he does not know how to save"
+     },
+     {
+      "who": "Meesu Urvyn",
+      "how": "his son, who drives the cart"
+     },
+     {
+      "who": "Talzeel-Dal",
+      "how": "his hired hand, who sleeps in the barn"
+     }
+    ]
+   }
+  },
+  {
+   "id": "farm-m6-m64.1FFDRT41YS4TNYQA7WNF8TNK3Z",
+   "name": "Weelasha",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "stone-grey",
+   "household": {
+    "id": "farm-m6-m64.household.KatlasFarm",
+    "role": "partner"
+   },
+   "role": "merchant",
+   "trade": "cook at the farmhouse; sells cooked eel, saltrice dishes and drink for the road, and buys fresh fish",
+   "wealth": "W3",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She is kin to the wardens who mind the young tree at Teel-Fen, and she brought the Hist shoot with her as a cutting when she married. She cooks for travellers because the road brings her news of the tree.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:farm-m6-m64/people",
+      "place_note:farm-m6-m64/economy"
+     ]
+    },
+    {
+     "aspect": "news",
+     "text": "The tips of the Hist shoot by the door have been drying since Jal-Veesa's tree sickened.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:farm-m6-m64/dangers"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "farm-m6-m64.H5XGH0SDR1SZ2V8FNWRMKQKWEK",
+     "kind": "parent-of"
+    }
+   ],
+   "age_band_why": "partner of the household, with a grown son",
+   "age_band": "grown",
+   "personality": {
+    "situation": "the Hist shoot she planted is drying at its tips and her husband says to wait",
+    "attitude": "warm",
+    "cares": "the shoot, her kin at Teel-Fen, and whether a traveller has eaten",
+    "register": "plain",
+    "why": "a warden's daughter who feeds everyone who comes in from the road",
+    "ties": [
+     {
+      "who": "Galmis Urvyn",
+      "how": "her husband"
+     },
+     {
+      "who": "Meesu Urvyn",
+      "how": "her son, whom she worries about on the Stormhold road"
+     },
+     {
+      "who": "Talzeel-Dal",
+      "how": "the hired hand, who brings her the eels"
+     }
+    ]
+   }
+  },
+  {
+   "id": "farm-m6-m64.H5XGH0SDR1SZ2V8FNWRMKQKWEK",
+   "name": "Meesu Urvyn",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "stone-grey",
+   "household": {
+    "id": "farm-m6-m64.household.KatlasFarm",
+    "role": "grown child"
+   },
+   "role": "resident",
+   "trade": "carter for the farm; takes the saltrice, the eels and Teel-Fen's gar to Stormhold",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He drives the farm's cart to Stormhold and back, and he knows every inn yard on the way. He mends baskets upstairs in the evenings because his parents argue about the Hist shoot at the table.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:farm-m6-m64/people",
+      "place_note:farm-m6-m64/economy"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "farm-m6-m64.13MS56JGDMBZ427BS8SPGDP6T2",
+     "kind": "friend-of"
+    }
+   ],
+   "age_band_why": "grown child of the household",
+   "age_band": "young",
+   "personality": {
+    "situation": "he is loading the cart for the next run to Stormhold",
+    "attitude": "civil",
+    "cares": "the state of the road and the price of eels at Stormhold",
+    "register": "brisk",
+    "why": "the one of the family who sees anything beyond the fields",
+    "ties": [
+     {
+      "who": "Weelasha",
+      "how": "his mother"
+     },
+     {
+      "who": "Galmis Urvyn",
+      "how": "his father"
+     },
+     {
+      "who": "Talzeel-Dal",
+      "how": "the hired hand, who is his friend"
+     }
+    ]
+   }
+  },
+  {
+   "id": "farm-m6-m64.13MS56JGDMBZ427BS8SPGDP6T2",
+   "name": "Talzeel-Dal",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "stone-grey",
+   "household": {
+    "id": "farm-m6-m64.household.SolitudeStables",
+    "role": "head"
+   },
+   "role": "resident",
+   "trade": "hired hand; traps the ditch eels, smokes them on the racks and looks after the barn",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He came to the farm for one harvest and stayed for four years. He lets travellers sleep on the mat in his loft and fills the chest beside it with whatever the last ones left.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:farm-m6-m64/people",
+      "place_note:farm-m6-m64/economy"
+     ]
+    },
+    {
+     "aspect": "news",
+     "text": "Strangers carrying jars go south along the road at dusk. They leave it just before Teel-Fen and go over the rise to the great wooden beast.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:farm-m6-m64/dangers"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+     "kind": "works-for"
+    }
+   ],
+   "age_band_why": "four years at the farm",
+   "age_band": "grown",
+   "personality": {
+    "situation": "he has seen strangers carry jars south along the road at dusk, three nights in a row",
+    "attitude": "civil",
+    "cares": "the eels, the racks and who goes by on the road",
+    "register": "plain",
+    "why": "he works all day where the yard meets the road, so he sees everyone who passes",
+    "ties": [
+     {
+      "who": "Galmis Urvyn",
+      "how": "the farmer who hired him"
+     },
+     {
+      "who": "Meesu Urvyn",
+      "how": "his friend, who drives the cart"
+     },
+     {
+      "who": "Weelasha",
+      "how": "she cooks what he traps"
+     }
+    ]
+   }
+  }
+ ]
+}

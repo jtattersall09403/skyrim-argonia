@@ -1,0 +1,8 @@
+{
+ "space_id": "KatlasFarm",
+ "copy_of": "skyrim.katlasfarmlocation/KatlasFarm",
+ "name": "Urvyn Farmhouse",
+ "door_from": "farm-m6-m64.H8RZWE58BKBZDEH3EKK3747TH2",
+ "parent": "exterior",
+ "room": null
+}

@@ -1,0 +1,38 @@
+{
+ "idea": "A mound above flooded rice: the silo shows first over the fields, then the barn and the house, and the yard's mouth opens on the eel racks and the hired hand.",
+ "heart": [
+  -75000,
+  158950
+ ],
+ "landmarks": [
+  {
+   "id": "silo",
+   "name": "the round silo behind the house",
+   "refs": []
+  }
+ ],
+ "ways": [
+  {
+   "id": "road",
+   "name": "the road from Jal-Veesa to Teel-Fen Weir",
+   "kind": "road",
+   "threshold": [
+    -75810,
+    158745
+   ],
+   "why": "the farm's path leaves the road and climbs to the yard's mouth between the west field and the south field",
+   "landmark": "silo"
+  },
+  {
+   "id": "track",
+   "name": "the cart track to Stormhold",
+   "kind": "road",
+   "threshold": [
+    -75366,
+    158106
+   ],
+   "why": "the son's cart leaves by it",
+   "landmark": "silo"
+  }
+ ]
+}

@@ -1,0 +1,4598 @@
+{
+ "place_id": "farm-m6-m64",
+ "about": "Urvyn Farm's stock: what four people of a poor farm own, what the wife sells and the travellers' chest. Derived by `stock derive`, then authored (place-stock).",
+ "facts": {
+  "wealth": "P1",
+  "ceiling": "T1",
+  "open": "T1",
+  "danger": "D3",
+  "why": "score 22 = farm 6 + importance 1 5 + population 4 7 + trade 4 (1 roads, 1 traders) + economy +0 (no telling words) -> P1 Poor; ceiling T1 (friendly: its people's own goods, its wealth's T1; reward band D3 T3)"
+ },
+ "goods": [],
+ "containers": [
+  {
+   "ref": "Skyrim.esm:098B7E",
+   "space": "KatlasFarm",
+   "kind": "chest",
+   "owner_household": "farm-m6-m64.household.KatlasFarm",
+   "lock": "Novice",
+   "security": "S2",
+   "tier": "T1",
+   "gold": 32,
+   "items": [
+    {
+     "item": "Skyrim.esm:03B97C",
+     "count": 1,
+     "why": "modest savings in a ring"
+    }
+   ],
+   "why": "the household store of Galmis Urvyn (W3 Modest, head of 3): gold 32 of 15-50 by household size; best tier T1; Novice (a chest, unlocked or Novice)",
+   "cites": [
+    "place_wealth:farm-m6-m64",
+    "person:farm-m6-m64.GALM1SVRVYNFARMER0000000001"
+   ]
+  },
+  {
+   "ref": "Skyrim.esm:0DE213",
+   "space": "KatlasFarm",
+   "kind": "satchel",
+   "owner_household": "farm-m6-m64.household.KatlasFarm",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "why": "the household's other satchel: its source's significant things are taken out and its store is Skyrim.esm:098B7E; set dressing stays",
+   "cites": [
+    "place_wealth:farm-m6-m64"
+   ]
+  },
+  {
+   "ref": "Skyrim.esm:0DE22E",
+   "space": "KatlasFarm",
+   "kind": "end-table",
+   "owner_household": "farm-m6-m64.household.KatlasFarm",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "why": "the household's other end-table: its source's significant things are taken out and its store is Skyrim.esm:098B7E; set dressing stays",
+   "cites": [
+    "place_wealth:farm-m6-m64"
+   ]
+  },
+  {
+   "ref": "Skyrim.esm:0DE281",
+   "space": "KatlasFarm",
+   "kind": "end-table",
+   "owner_household": "farm-m6-m64.household.KatlasFarm",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "why": "the household's other end-table: its source's significant things are taken out and its store is Skyrim.esm:098B7E; set dressing stays",
+   "cites": [
+    "place_wealth:farm-m6-m64"
+   ]
+  },
+  {
+   "ref": "Skyrim.esm:070BF9",
+   "space": "SolitudeStables",
+   "kind": "end-table",
+   "owner_household": "farm-m6-m64.household.SolitudeStables",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "why": "the household's other end-table: its source's significant things are taken out and its store is Skyrim.esm:09DA01; set dressing stays",
+   "cites": [
+    "place_wealth:farm-m6-m64"
+   ]
+  },
+  {
+   "ref": "Skyrim.esm:09DA01",
+   "space": "SolitudeStables",
+   "kind": "chest",
+   "owner_household": "farm-m6-m64.household.SolitudeStables",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 9,
+   "items": [
+    {
+     "item": "Dragonborn.esm:0206E7",
+     "count": 2,
+     "why": "ash yams from the garden, his share of the crop"
+    }
+   ],
+   "why": "the hired hand's own chest at the foot of his bed in the loft: gold 9 of 0-15 for W2 Poor; unlocked",
+   "cites": [
+    "place_wealth:farm-m6-m64"
+   ]
+  },
+  {
+   "ref": "farm-m6-m64.TRAVCHEST",
+   "space": "SolitudeStables",
+   "kind": "chest",
+   "lock": null,
+   "security": "S0",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:03EADD",
+     "count": 2,
+     "why": "left by travellers who had more than they needed: what an early player most lacks before main quest 3's fight"
+    },
+    {
+     "item": "Skyrim.esm:01397D",
+     "count": 12,
+     "why": "a dozen arrows a hunter left"
+    },
+    {
+     "item": "King of the Murkmire.esp:005C43",
+     "count": 2,
+     "why": "flatbread Weelasha puts in for whoever sleeps here"
+    }
+   ],
+   "why": "the travellers' chest beside the free mat (place give 6): nobody's, free to take, filled once",
+   "cites": [
+    "place_give:farm-m6-m64/6"
+   ]
+  }
+ ],
+ "loose": [
+  {
+   "id": "Skyrim.esm:0DE282",
+   "space": "KatlasFarm",
+   "item": "Skyrim.esm:01AFC6",
+   "count": 1,
+   "why": "Song of the Alchemists, Weelasha's one good book, which she learned her cooking herbs from (place give 5): free to read, a level of Alchemy",
+   "owner_faction": "farm-m6-m64.household.KatlasFarm"
+  }
+ ],
+ "possessions": [
+  {
+   "person": "farm-m6-m64.13MS56JGDMBZ427BS8SPGDP6T2",
+   "items": [
+    {
+     "item": "Here There Be Monsters.esp:053503",
+     "count": 1,
+     "worn": true,
+     "why": "hired hand; traps the ditch eels, smokes them on the racks and looks after the barn: a dagger of T1, flint (a fishing knife, kit fisher) (from far away (no maker or gate on the roads))"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6B",
+     "count": 1,
+     "worn": true,
+     "why": "hired hand; traps the ditch eels, smokes them on the racks and looks after the barn: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit fisher) (from far away (no maker or gate on the roads))"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 10,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Talzeel-Dal: resident, hired hand; traps the ditch eels, smokes them on the racks and looks after the barn, W2; best tier T1"
+  },
+  {
+   "person": "farm-m6-m64.1FFDRT41YS4TNYQA7WNF8TNK3Z",
+   "items": [
+    {
+     "item": "Here There Be Monsters.esp:053503",
+     "count": 1,
+     "worn": true,
+     "why": "cook at the farmhouse; sells cooked eel, saltrice dishes and drink for the road, and buys fresh fish: a dagger of T1, flint (a fishing knife, kit fisher) (from far away (no maker or gate on the roads))"
+    },
+    {
+     "item": "King of the Murkmire.esp:08666E",
+     "count": 1,
+     "worn": true,
+     "why": "cook at the farmhouse; sells cooked eel, saltrice dishes and drink for the road, and buys fresh fish: Brown Tunic (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit fisher) (from far away (no maker or gate on the roads))"
+    },
+    {
+     "item": "Skyrim.esm:03B97C",
+     "count": 1,
+     "worn": true,
+     "why": "modest: worn jewellery"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 14,
+     "worn": false,
+     "why": "carried gold, 8-25 for W3 Modest"
+    }
+   ],
+   "why": "Weelasha: innkeeper, cook at the farmhouse; sells cooked eel, saltrice dishes and drink for the road, and buys fresh fish, W3; best tier T1"
+  },
+  {
+   "person": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "items": [
+    {
+     "item": "Here There Be Monsters.esp:053503",
+     "count": 1,
+     "worn": true,
+     "why": "farmer; grows saltrice in the flooded fields and marshmerrow and hackle-lo in the beds by the house: a dagger of T1, flint (a knife, kit resident) (from far away (no maker or gate on the roads))"
+    },
+    {
+     "item": "Dragonborn.esm:03706A",
+     "count": 1,
+     "worn": true,
+     "why": "farmer; grows saltrice in the flooded fields and marshmerrow and hackle-lo in the beds by the house: Dunmer Outfit (fine-cloth; Telvanni robes, the Dunmer household's dress, kit dunmer-household) (from far away (no maker or gate on the roads))"
+    },
+    {
+     "item": "Skyrim.esm:03B97C",
+     "count": 1,
+     "worn": true,
+     "why": "modest: worn jewellery"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 11,
+     "worn": false,
+     "why": "carried gold, 8-25 for W3 Modest"
+    }
+   ],
+   "why": "Galmis Urvyn: resident, farmer; grows saltrice in the flooded fields and marshmerrow and hackle-lo in the beds by the house, W3; best tier T1"
+  },
+  {
+   "person": "farm-m6-m64.H5XGH0SDR1SZ2V8FNWRMKQKWEK",
+   "items": [
+    {
+     "item": "Here There Be Monsters.esp:053503",
+     "count": 1,
+     "worn": true,
+     "why": "carter for the farm; takes the saltrice, the eels and Teel-Fen's gar to Stormhold: a dagger of T1, flint (a fishing knife, kit fisher) (from far away (no maker or gate on the roads))"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6F",
+     "count": 1,
+     "worn": true,
+     "why": "carter for the farm; takes the saltrice, the eels and Teel-Fen's gar to Stormhold: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit fisher) (from far away (no maker or gate on the roads))"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 3,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Meesu Urvyn: resident, carter for the farm; takes the saltrice, the eels and Teel-Fen's gar to Stormhold, W2; best tier T1"
+  }
+ ],
+ "traders": [
+  {
+   "person": "farm-m6-m64.1FFDRT41YS4TNYQA7WNF8TNK3Z",
+   "give_seq": 1,
+   "gold": 50,
+   "items": [
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:85C5AB",
+     "count": 5,
+     "why": "eel from the farm's ditches, cooked here; eaten for health"
+    },
+    {
+     "item": "King of the Murkmire.esp:005C40",
+     "count": 4,
+     "why": "saltrice noodles, cooked at her pot from the farm's own rice"
+    },
+    {
+     "item": "King of the Murkmire.esp:005C41",
+     "count": 3,
+     "why": "marshmerrow soup from the garden beds, cooked here"
+    },
+    {
+     "item": "King of the Murkmire.esp:005C43",
+     "count": 5,
+     "why": "saltrice flatbread for the road, baked here"
+    },
+    {
+     "item": "Dragonborn.esm:0206E7",
+     "count": 4,
+     "why": "ash yams from the garden beds, a Dunmer farm's crop"
+    },
+    {
+     "item": "Dragonborn.esm:0248CE",
+     "count": 3,
+     "why": "mazte, saltrice beer brewed in the farm's own barrels"
+    },
+    {
+     "item": "Dragonborn.esm:0207E6",
+     "count": 2,
+     "why": "sujamma, bought at Stormhold when the cart goes"
+    },
+    {
+     "item": "ccBGSSSE037-Curios.esl:00081A",
+     "count": 6,
+     "why": "raw saltrice, for a cook's pot or an alchemist's table"
+    }
+   ],
+   "why": "Weelasha sells what the farm cooks, brews and grows, and buys fresh fish: vanilla's trader-innkeeper gold times P1's 0.5; tier T1, within a list value of 400",
+   "cites": [
+    "place_wealth:farm-m6-m64",
+    "place_give:farm-m6-m64/1"
+   ]
+  }
+ ],
+ "deliveries": [
+  {
+   "give_seq": 0,
+   "by": "ref",
+   "ref": "farm-m6-m64.BARNMAT",
+   "status": "delivered",
+   "why": "the cloth mat in the barn loft, owned by nobody (draft.free_beds)"
+  },
+  {
+   "give_seq": 2,
+   "by": "ref",
+   "ref": "farm-m6-m64.RICEWEST01",
+   "status": "delivered",
+   "why": "four flooded saltrice fields, with marshmerrow and hackle-lo in the beds by the house, unowned as Skyrim's farm crops are"
+  },
+  {
+   "give_seq": 3,
+   "by": "ref",
+   "ref": "farm-m6-m64.EELSDITCH",
+   "status": "delivered",
+   "why": "the eel ditch along the west field, with a fish spawner in it"
+  },
+  {
+   "give_seq": 5,
+   "by": "ref",
+   "ref": "Skyrim.esm:0DE282",
+   "status": "delivered",
+   "why": "Song of the Alchemists lies in the farmhouse"
+  },
+  {
+   "give_seq": 6,
+   "by": "container",
+   "ref": "farm-m6-m64.TRAVCHEST",
+   "status": "delivered",
+   "why": "the travellers' chest beside the mat in the barn loft"
+  }
+ ],
+ "taken_out": [
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:098B7E",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:098B7E",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:098B7E",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:098B7E",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:098B7E",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:098B7E",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:098B7E",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:098B7E",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:098B7E",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:098B7E",
+   "item": "Skyrim.esm:03AD52",
+   "edid": "BearPelt",
+   "chance": 0.027
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:098B7E",
+   "item": "Skyrim.esm:03AD52",
+   "edid": "BearPelt",
+   "chance": 0.027
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:098B7E",
+   "item": "Skyrim.esm:03AD52",
+   "edid": "BearPelt",
+   "chance": 0.027
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:098B7E",
+   "item": "Skyrim.esm:03AD52",
+   "edid": "BearPelt",
+   "chance": 0.027
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:098B7E",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:098B7E",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:098B7E",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:098B7E",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:098B7E",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:098B7E",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:098B7E",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:098B7E",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:098B7E",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:098B7E",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.1
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:098B7E",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.1
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:098B7E",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.1
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:098B7E",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.1
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:098B7E",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.1
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:098B7E",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.1
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:098B7E",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.1
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:098B7E",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.1
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:098B7E",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.1
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:098B7E",
+   "item": "Skyrim.esm:063B45",
+   "edid": "GemGarnet",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:098B7E",
+   "item": "Skyrim.esm:063B46",
+   "edid": "GemAmethyst",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:098B7E",
+   "item": "Skyrim.esm:063B45",
+   "edid": "GemGarnet",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:098B7E",
+   "item": "Skyrim.esm:063B46",
+   "edid": "GemAmethyst",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:098B7E",
+   "item": "Skyrim.esm:063B45",
+   "edid": "GemGarnet",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:098B7E",
+   "item": "Skyrim.esm:063B45",
+   "edid": "GemGarnet",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:098B7E",
+   "item": "Skyrim.esm:063B46",
+   "edid": "GemAmethyst",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:098B7E",
+   "item": "Skyrim.esm:063B45",
+   "edid": "GemGarnet",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:098B7E",
+   "item": "Skyrim.esm:063B46",
+   "edid": "GemAmethyst",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:098B7E",
+   "item": "Skyrim.esm:063B45",
+   "edid": "GemGarnet",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:098B7E",
+   "item": "Skyrim.esm:063B45",
+   "edid": "GemGarnet",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:098B7E",
+   "item": "Skyrim.esm:063B46",
+   "edid": "GemAmethyst",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:098B7E",
+   "item": "Skyrim.esm:063B45",
+   "edid": "GemGarnet",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:098B7E",
+   "item": "Skyrim.esm:063B46",
+   "edid": "GemAmethyst",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:098B7E",
+   "item": "Skyrim.esm:063B45",
+   "edid": "GemGarnet",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:098B7E",
+   "item": "Skyrim.esm:063B45",
+   "edid": "GemGarnet",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:098B7E",
+   "item": "Skyrim.esm:063B46",
+   "edid": "GemAmethyst",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:098B7E",
+   "item": "Skyrim.esm:063B45",
+   "edid": "GemGarnet",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:098B7E",
+   "item": "Skyrim.esm:063B46",
+   "edid": "GemAmethyst",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:098B7E",
+   "item": "Skyrim.esm:063B45",
+   "edid": "GemGarnet",
+   "chance": 0.0
+  },
+  {
+   "holder": "loose",
+   "where": "Skyrim.esm:0B3738",
+   "item": "Skyrim.esm:03EB09",
+   "edid": "FortifyHealRate01",
+   "chance": 1.0
+  },
+  {
+   "holder": "loose",
+   "where": "Skyrim.esm:0DE20F",
+   "item": "Skyrim.esm:02F2F4",
+   "edid": "Axe01",
+   "chance": 1.0
+  },
+  {
+   "holder": "loose",
+   "where": "Skyrim.esm:0DE212",
+   "item": "Skyrim.esm:013982",
+   "edid": "IronMace",
+   "chance": 1.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0DE213",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0DE213",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0DE213",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0DE213",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0DE213",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0DE213",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0DE213",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0DE213",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0DE213",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0DE213",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.028
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0DE213",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.028
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0DE213",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.028
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0DE213",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.028
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0DE213",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.028
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0DE213",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.028
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0DE213",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.028
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0DE213",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.028
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0DE213",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.028
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0DE213",
+   "item": "Skyrim.esm:03EADD",
+   "edid": "RestoreHealth01",
+   "chance": 0.25
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0DE213",
+   "item": "Skyrim.esm:03EADD",
+   "edid": "RestoreHealth01",
+   "chance": 0.25
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0DE213",
+   "item": "Skyrim.esm:03EADD",
+   "edid": "RestoreHealth01",
+   "chance": 0.25
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0DE213",
+   "item": "Skyrim.esm:03EADD",
+   "edid": "RestoreHealth01",
+   "chance": 0.25
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0DE213",
+   "item": "Skyrim.esm:0877D5",
+   "edid": "JewelryNecklaceGold",
+   "chance": 0.042
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0DE213",
+   "item": "Skyrim.esm:09171B",
+   "edid": "JewelryNecklaceSilver",
+   "chance": 0.042
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0DE213",
+   "item": "Skyrim.esm:0877D5",
+   "edid": "JewelryNecklaceGold",
+   "chance": 0.042
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0DE213",
+   "item": "Skyrim.esm:09171B",
+   "edid": "JewelryNecklaceSilver",
+   "chance": 0.042
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0DE213",
+   "item": "Skyrim.esm:0877D5",
+   "edid": "JewelryNecklaceGold",
+   "chance": 0.042
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0DE213",
+   "item": "Skyrim.esm:09171B",
+   "edid": "JewelryNecklaceSilver",
+   "chance": 0.042
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0DE213",
+   "item": "Skyrim.esm:0877D5",
+   "edid": "JewelryNecklaceGold",
+   "chance": 0.042
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0DE213",
+   "item": "Skyrim.esm:09171B",
+   "edid": "JewelryNecklaceSilver",
+   "chance": 0.042
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0DE213",
+   "item": "Skyrim.esm:03B97C",
+   "edid": "JewelryRingSilver",
+   "chance": 0.042
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0DE213",
+   "item": "Skyrim.esm:0877AB",
+   "edid": "JewelryRingSilverGarnet",
+   "chance": 0.042
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0DE213",
+   "item": "Skyrim.esm:03B97C",
+   "edid": "JewelryRingSilver",
+   "chance": 0.042
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0DE213",
+   "item": "Skyrim.esm:0877AB",
+   "edid": "JewelryRingSilverGarnet",
+   "chance": 0.042
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0DE213",
+   "item": "Skyrim.esm:03B97C",
+   "edid": "JewelryRingSilver",
+   "chance": 0.042
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0DE213",
+   "item": "Skyrim.esm:0877AB",
+   "edid": "JewelryRingSilverGarnet",
+   "chance": 0.042
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0DE213",
+   "item": "Skyrim.esm:03B97C",
+   "edid": "JewelryRingSilver",
+   "chance": 0.042
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0DE213",
+   "item": "Skyrim.esm:0877AB",
+   "edid": "JewelryRingSilverGarnet",
+   "chance": 0.042
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0DE213",
+   "item": "Skyrim.esm:0166FF",
+   "edid": "ClothesCirclet05",
+   "chance": 0.333
+  },
+  {
+   "holder": "loose",
+   "where": "Skyrim.esm:0DE225",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 1.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0DE22E",
+   "item": "Skyrim.esm:083B38",
+   "edid": "Book2CommonExplorersGuideToSkyrim",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0DE22E",
+   "item": "Skyrim.esm:0C1771",
+   "edid": "Book2CommonLegendofRedEagle",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0DE22E",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0DE22E",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0DE22E",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0DE22E",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0DE22E",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0DE22E",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0DE22E",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0DE22E",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0DE22E",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "loose",
+   "where": "Skyrim.esm:0DE253",
+   "item": "Skyrim.esm:03AD53",
+   "edid": "BearCavePelt",
+   "chance": 1.0
+  },
+  {
+   "holder": "loose",
+   "where": "Skyrim.esm:0DE258",
+   "item": "Skyrim.esm:06A0B9",
+   "edid": "DummySword",
+   "chance": 1.0
+  },
+  {
+   "holder": "loose",
+   "where": "Skyrim.esm:0DE259",
+   "item": "Skyrim.esm:06A0BC",
+   "edid": "DummyWarAxe",
+   "chance": 1.0
+  },
+  {
+   "holder": "loose",
+   "where": "Skyrim.esm:0DE25A",
+   "item": "Skyrim.esm:013985",
+   "edid": "HuntingBow",
+   "chance": 1.0
+  },
+  {
+   "holder": "loose",
+   "where": "Skyrim.esm:0DE25B",
+   "item": "Skyrim.esm:06A0BA",
+   "edid": "DummyMace",
+   "chance": 1.0
+  },
+  {
+   "holder": "loose",
+   "where": "Skyrim.esm:0DE25C",
+   "item": "Skyrim.esm:01394B",
+   "edid": "ArmorIronBandedShield",
+   "chance": 1.0
+  },
+  {
+   "holder": "loose",
+   "where": "Skyrim.esm:0DE25D",
+   "item": "Skyrim.esm:012E4D",
+   "edid": "ArmorIronHelmet",
+   "chance": 1.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0DE281",
+   "item": "Skyrim.esm:083B38",
+   "edid": "Book2CommonExplorersGuideToSkyrim",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0DE281",
+   "item": "Skyrim.esm:0C1771",
+   "edid": "Book2CommonLegendofRedEagle",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0DE281",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0DE281",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0DE281",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0DE281",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0DE281",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0DE281",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0DE281",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0DE281",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0DE281",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "loose",
+   "where": "Skyrim.esm:0DE289",
+   "item": "Skyrim.esm:02F2F4",
+   "edid": "Axe01",
+   "chance": 1.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:070BF5",
+   "item": "Skyrim.esm:083B38",
+   "edid": "Book2CommonExplorersGuideToSkyrim",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:070BF5",
+   "item": "Skyrim.esm:0C1771",
+   "edid": "Book2CommonLegendofRedEagle",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:070BF5",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:070BF5",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:070BF5",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:070BF5",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:070BF5",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:070BF5",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:070BF5",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:070BF5",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:070BF5",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:070BF9",
+   "item": "Skyrim.esm:083B38",
+   "edid": "Book2CommonExplorersGuideToSkyrim",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:070BF9",
+   "item": "Skyrim.esm:0C1771",
+   "edid": "Book2CommonLegendofRedEagle",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:070BF9",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:070BF9",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:070BF9",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:070BF9",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:070BF9",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:070BF9",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:070BF9",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:070BF9",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:070BF9",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:09DA01",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:09DA01",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:09DA01",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:09DA01",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:09DA01",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:09DA01",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:09DA01",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:09DA01",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:09DA01",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:09DA01",
+   "item": "Skyrim.esm:03AD52",
+   "edid": "BearPelt",
+   "chance": 0.027
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:09DA01",
+   "item": "Skyrim.esm:03AD52",
+   "edid": "BearPelt",
+   "chance": 0.027
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:09DA01",
+   "item": "Skyrim.esm:03AD52",
+   "edid": "BearPelt",
+   "chance": 0.027
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:09DA01",
+   "item": "Skyrim.esm:03AD52",
+   "edid": "BearPelt",
+   "chance": 0.027
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:09DA01",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:09DA01",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:09DA01",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:09DA01",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:09DA01",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:09DA01",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:09DA01",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:09DA01",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:09DA01",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:09DA01",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.1
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:09DA01",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.1
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:09DA01",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.1
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:09DA01",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.1
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:09DA01",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.1
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:09DA01",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.1
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:09DA01",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.1
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:09DA01",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.1
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:09DA01",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.1
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:09DA01",
+   "item": "Skyrim.esm:063B45",
+   "edid": "GemGarnet",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:09DA01",
+   "item": "Skyrim.esm:063B46",
+   "edid": "GemAmethyst",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:09DA01",
+   "item": "Skyrim.esm:063B45",
+   "edid": "GemGarnet",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:09DA01",
+   "item": "Skyrim.esm:063B46",
+   "edid": "GemAmethyst",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:09DA01",
+   "item": "Skyrim.esm:063B45",
+   "edid": "GemGarnet",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:09DA01",
+   "item": "Skyrim.esm:063B45",
+   "edid": "GemGarnet",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:09DA01",
+   "item": "Skyrim.esm:063B46",
+   "edid": "GemAmethyst",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:09DA01",
+   "item": "Skyrim.esm:063B45",
+   "edid": "GemGarnet",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:09DA01",
+   "item": "Skyrim.esm:063B46",
+   "edid": "GemAmethyst",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:09DA01",
+   "item": "Skyrim.esm:063B45",
+   "edid": "GemGarnet",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:09DA01",
+   "item": "Skyrim.esm:063B45",
+   "edid": "GemGarnet",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:09DA01",
+   "item": "Skyrim.esm:063B46",
+   "edid": "GemAmethyst",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:09DA01",
+   "item": "Skyrim.esm:063B45",
+   "edid": "GemGarnet",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:09DA01",
+   "item": "Skyrim.esm:063B46",
+   "edid": "GemAmethyst",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:09DA01",
+   "item": "Skyrim.esm:063B45",
+   "edid": "GemGarnet",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:09DA01",
+   "item": "Skyrim.esm:063B45",
+   "edid": "GemGarnet",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:09DA01",
+   "item": "Skyrim.esm:063B46",
+   "edid": "GemAmethyst",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:09DA01",
+   "item": "Skyrim.esm:063B45",
+   "edid": "GemGarnet",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:09DA01",
+   "item": "Skyrim.esm:063B46",
+   "edid": "GemAmethyst",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:09DA01",
+   "item": "Skyrim.esm:063B45",
+   "edid": "GemGarnet",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0A6C0D",
+   "item": "Skyrim.esm:0F693F",
+   "edid": "FoodBlackBriarMeadPrivateReserve",
+   "chance": 0.014
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0A6C0D",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 1.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0A6C0D",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "loose",
+   "where": "Skyrim.esm:0B37C1",
+   "item": "Skyrim.esm:03EB09",
+   "edid": "FortifyHealRate01",
+   "chance": 1.0
+  },
+  {
+   "holder": "loose",
+   "where": "Skyrim.esm:0C7327",
+   "item": "Skyrim.esm:0C7316",
+   "edid": "TGRFOValueItem",
+   "chance": 1.0
+  },
+  {
+   "holder": "loose",
+   "where": "Skyrim.esm:0DD6AD",
+   "item": "Skyrim.esm:012E4D",
+   "edid": "ArmorIronHelmet",
+   "chance": 1.0
+  },
+  {
+   "holder": "loose",
+   "where": "Skyrim.esm:0DD6D9",
+   "item": "Skyrim.esm:02F2F4",
+   "edid": "Axe01",
+   "chance": 1.0
+  },
+  {
+   "holder": "loose",
+   "where": "Skyrim.esm:0DD6F5",
+   "item": "Skyrim.esm:05ACE3",
+   "edid": "ingotSilver",
+   "chance": 1.0
+  },
+  {
+   "holder": "loose",
+   "where": "Skyrim.esm:0DD6F6",
+   "item": "Skyrim.esm:05ACE3",
+   "edid": "ingotSilver",
+   "chance": 1.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0DD964",
+   "item": "Skyrim.esm:083B38",
+   "edid": "Book2CommonExplorersGuideToSkyrim",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0DD964",
+   "item": "Skyrim.esm:0C1771",
+   "edid": "Book2CommonLegendofRedEagle",
+   "chance": 0.001
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0DD964",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0DD964",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0DD964",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0DD964",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0DD964",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0DD964",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0DD964",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0DD964",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0DD964",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.056
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0EA734",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 1.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0EA734",
+   "item": "Skyrim.esm:05ACE3",
+   "edid": "ingotSilver",
+   "chance": 0.021
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0EA734",
+   "item": "Skyrim.esm:05ACE3",
+   "edid": "ingotSilver",
+   "chance": 0.021
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0EA734",
+   "item": "Skyrim.esm:05ACE3",
+   "edid": "ingotSilver",
+   "chance": 0.021
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0EA734",
+   "item": "Skyrim.esm:05ACE3",
+   "edid": "ingotSilver",
+   "chance": 0.021
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0EA734",
+   "item": "Skyrim.esm:063B45",
+   "edid": "GemGarnet",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0EA734",
+   "item": "Skyrim.esm:063B46",
+   "edid": "GemAmethyst",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0EA734",
+   "item": "Skyrim.esm:063B45",
+   "edid": "GemGarnet",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0EA734",
+   "item": "Skyrim.esm:063B46",
+   "edid": "GemAmethyst",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0EA734",
+   "item": "Skyrim.esm:063B45",
+   "edid": "GemGarnet",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0EA734",
+   "item": "Skyrim.esm:063B45",
+   "edid": "GemGarnet",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0EA734",
+   "item": "Skyrim.esm:063B46",
+   "edid": "GemAmethyst",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0EA734",
+   "item": "Skyrim.esm:063B45",
+   "edid": "GemGarnet",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0EA734",
+   "item": "Skyrim.esm:063B46",
+   "edid": "GemAmethyst",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0EA734",
+   "item": "Skyrim.esm:063B45",
+   "edid": "GemGarnet",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0EA734",
+   "item": "Skyrim.esm:063B45",
+   "edid": "GemGarnet",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0EA734",
+   "item": "Skyrim.esm:063B46",
+   "edid": "GemAmethyst",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0EA734",
+   "item": "Skyrim.esm:063B45",
+   "edid": "GemGarnet",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0EA734",
+   "item": "Skyrim.esm:063B46",
+   "edid": "GemAmethyst",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0EA734",
+   "item": "Skyrim.esm:063B45",
+   "edid": "GemGarnet",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0EA734",
+   "item": "Skyrim.esm:063B45",
+   "edid": "GemGarnet",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0EA734",
+   "item": "Skyrim.esm:063B46",
+   "edid": "GemAmethyst",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0EA734",
+   "item": "Skyrim.esm:063B45",
+   "edid": "GemGarnet",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0EA734",
+   "item": "Skyrim.esm:063B46",
+   "edid": "GemAmethyst",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0EA734",
+   "item": "Skyrim.esm:063B45",
+   "edid": "GemGarnet",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0EA734",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0EA734",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0EA734",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0EA734",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0EA734",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0EA734",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0EA734",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0EA734",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0EA734",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0EA734",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.1
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0EA734",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.1
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0EA734",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.1
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0EA734",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.1
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0EA734",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.1
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0EA734",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.1
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0EA734",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.1
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0EA734",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.1
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0EA734",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.1
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0EA734",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0EA734",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0EA734",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0EA734",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0EA734",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0EA734",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0EA734",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0EA734",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "container",
+   "where": "Skyrim.esm:0EA734",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.0
+  },
+  {
+   "holder": "loose",
+   "where": "farm-m6-m64.Q323688937QZX9X6E9NEJPXRZA",
+   "item": "Skyrim.esm:02F2F4",
+   "edid": "Axe01",
+   "chance": 1.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.13MS56JGDMBZ427BS8SPGDP6T2",
+   "item": "Dragonborn.esm:037066",
+   "edid": "DLC2DarkElfOutfitRed",
+   "chance": 1.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.1
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.1
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.1
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.1
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.1
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.1
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.1
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.1
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.1
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100DF3",
+   "edid": "EnchRingBlock01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100DF3",
+   "edid": "EnchRingBlock01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100DF3",
+   "edid": "EnchRingBlock01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100DF3",
+   "edid": "EnchRingBlock01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E0B",
+   "edid": "EnchRingHeavyArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E0B",
+   "edid": "EnchRingHeavyArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E0B",
+   "edid": "EnchRingHeavyArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E0B",
+   "edid": "EnchRingHeavyArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E23",
+   "edid": "EnchRingMarksman01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E23",
+   "edid": "EnchRingMarksman01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E23",
+   "edid": "EnchRingMarksman01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E23",
+   "edid": "EnchRingMarksman01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E29",
+   "edid": "EnchRingOneHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E29",
+   "edid": "EnchRingOneHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E29",
+   "edid": "EnchRingOneHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E29",
+   "edid": "EnchRingOneHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E4C",
+   "edid": "EnchRingTwoHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E4C",
+   "edid": "EnchRingTwoHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E4C",
+   "edid": "EnchRingTwoHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E4C",
+   "edid": "EnchRingTwoHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E3B",
+   "edid": "EnchRingSmithing01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E3B",
+   "edid": "EnchRingSmithing01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E3B",
+   "edid": "EnchRingSmithing01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E3B",
+   "edid": "EnchRingSmithing01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0FF7DE",
+   "edid": "EnchRingAlteration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0FF7DE",
+   "edid": "EnchRingAlteration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0FF7DE",
+   "edid": "EnchRingAlteration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0FF7DE",
+   "edid": "EnchRingAlteration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100DF9",
+   "edid": "EnchRingConjuration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100DF9",
+   "edid": "EnchRingConjuration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100DF9",
+   "edid": "EnchRingConjuration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100DF9",
+   "edid": "EnchRingConjuration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100DFF",
+   "edid": "EnchRingDestruction01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100DFF",
+   "edid": "EnchRingDestruction01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100DFF",
+   "edid": "EnchRingDestruction01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100DFF",
+   "edid": "EnchRingDestruction01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E11",
+   "edid": "EnchRingIllusion01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E11",
+   "edid": "EnchRingIllusion01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E11",
+   "edid": "EnchRingIllusion01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E11",
+   "edid": "EnchRingIllusion01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E34",
+   "edid": "EnchRingRestoration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E34",
+   "edid": "EnchRingRestoration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E34",
+   "edid": "EnchRingRestoration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E34",
+   "edid": "EnchRingRestoration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:10DFC8",
+   "edid": "EnchRingResistMagic01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E18",
+   "edid": "EnchRingLightArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E18",
+   "edid": "EnchRingLightArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E18",
+   "edid": "EnchRingLightArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E18",
+   "edid": "EnchRingLightArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E17",
+   "edid": "EnchRingLockpicking01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E17",
+   "edid": "EnchRingLockpicking01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E17",
+   "edid": "EnchRingLockpicking01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E17",
+   "edid": "EnchRingLockpicking01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E2F",
+   "edid": "EnchRingPickpocket01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E2F",
+   "edid": "EnchRingPickpocket01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E2F",
+   "edid": "EnchRingPickpocket01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E2F",
+   "edid": "EnchRingPickpocket01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E3A",
+   "edid": "EnchRingSneak01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E3A",
+   "edid": "EnchRingSneak01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E3A",
+   "edid": "EnchRingSneak01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E3A",
+   "edid": "EnchRingSneak01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0FF7D2",
+   "edid": "EnchRingMagicka01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0FF7D2",
+   "edid": "EnchRingMagicka01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0FF7D2",
+   "edid": "EnchRingMagicka01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0FF7D2",
+   "edid": "EnchRingMagicka01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0FCEFD",
+   "edid": "EnchRingHealth01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0FCEFD",
+   "edid": "EnchRingHealth01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0FCEFD",
+   "edid": "EnchRingHealth01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0FCEFD",
+   "edid": "EnchRingHealth01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0FCEF7",
+   "edid": "EnchRingStamina01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0FCEF7",
+   "edid": "EnchRingStamina01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0FCEF7",
+   "edid": "EnchRingStamina01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0FCEF7",
+   "edid": "EnchRingStamina01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100DF3",
+   "edid": "EnchRingBlock01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100DF3",
+   "edid": "EnchRingBlock01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100DF3",
+   "edid": "EnchRingBlock01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100DF3",
+   "edid": "EnchRingBlock01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E0B",
+   "edid": "EnchRingHeavyArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E0B",
+   "edid": "EnchRingHeavyArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E0B",
+   "edid": "EnchRingHeavyArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E0B",
+   "edid": "EnchRingHeavyArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E23",
+   "edid": "EnchRingMarksman01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E23",
+   "edid": "EnchRingMarksman01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E23",
+   "edid": "EnchRingMarksman01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E23",
+   "edid": "EnchRingMarksman01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E29",
+   "edid": "EnchRingOneHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E29",
+   "edid": "EnchRingOneHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E29",
+   "edid": "EnchRingOneHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E29",
+   "edid": "EnchRingOneHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E4C",
+   "edid": "EnchRingTwoHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E4C",
+   "edid": "EnchRingTwoHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E4C",
+   "edid": "EnchRingTwoHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E4C",
+   "edid": "EnchRingTwoHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E3B",
+   "edid": "EnchRingSmithing01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E3B",
+   "edid": "EnchRingSmithing01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E3B",
+   "edid": "EnchRingSmithing01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E3B",
+   "edid": "EnchRingSmithing01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0FF7DE",
+   "edid": "EnchRingAlteration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0FF7DE",
+   "edid": "EnchRingAlteration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0FF7DE",
+   "edid": "EnchRingAlteration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0FF7DE",
+   "edid": "EnchRingAlteration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100DF9",
+   "edid": "EnchRingConjuration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100DF9",
+   "edid": "EnchRingConjuration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100DF9",
+   "edid": "EnchRingConjuration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100DF9",
+   "edid": "EnchRingConjuration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100DFF",
+   "edid": "EnchRingDestruction01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100DFF",
+   "edid": "EnchRingDestruction01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100DFF",
+   "edid": "EnchRingDestruction01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100DFF",
+   "edid": "EnchRingDestruction01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E11",
+   "edid": "EnchRingIllusion01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E11",
+   "edid": "EnchRingIllusion01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E11",
+   "edid": "EnchRingIllusion01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E11",
+   "edid": "EnchRingIllusion01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E34",
+   "edid": "EnchRingRestoration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E34",
+   "edid": "EnchRingRestoration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E34",
+   "edid": "EnchRingRestoration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E34",
+   "edid": "EnchRingRestoration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:10DFC8",
+   "edid": "EnchRingResistMagic01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E18",
+   "edid": "EnchRingLightArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E18",
+   "edid": "EnchRingLightArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E18",
+   "edid": "EnchRingLightArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E18",
+   "edid": "EnchRingLightArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E17",
+   "edid": "EnchRingLockpicking01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E17",
+   "edid": "EnchRingLockpicking01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E17",
+   "edid": "EnchRingLockpicking01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E17",
+   "edid": "EnchRingLockpicking01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E2F",
+   "edid": "EnchRingPickpocket01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E2F",
+   "edid": "EnchRingPickpocket01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E2F",
+   "edid": "EnchRingPickpocket01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E2F",
+   "edid": "EnchRingPickpocket01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E3A",
+   "edid": "EnchRingSneak01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E3A",
+   "edid": "EnchRingSneak01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E3A",
+   "edid": "EnchRingSneak01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E3A",
+   "edid": "EnchRingSneak01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0FF7D2",
+   "edid": "EnchRingMagicka01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0FF7D2",
+   "edid": "EnchRingMagicka01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0FF7D2",
+   "edid": "EnchRingMagicka01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0FF7D2",
+   "edid": "EnchRingMagicka01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0FCEFD",
+   "edid": "EnchRingHealth01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0FCEFD",
+   "edid": "EnchRingHealth01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0FCEFD",
+   "edid": "EnchRingHealth01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0FCEFD",
+   "edid": "EnchRingHealth01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0FCEF7",
+   "edid": "EnchRingStamina01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0FCEF7",
+   "edid": "EnchRingStamina01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0FCEF7",
+   "edid": "EnchRingStamina01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0FCEF7",
+   "edid": "EnchRingStamina01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100DF3",
+   "edid": "EnchRingBlock01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100DF3",
+   "edid": "EnchRingBlock01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100DF3",
+   "edid": "EnchRingBlock01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100DF3",
+   "edid": "EnchRingBlock01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E0B",
+   "edid": "EnchRingHeavyArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E0B",
+   "edid": "EnchRingHeavyArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E0B",
+   "edid": "EnchRingHeavyArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E0B",
+   "edid": "EnchRingHeavyArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E23",
+   "edid": "EnchRingMarksman01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E23",
+   "edid": "EnchRingMarksman01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E23",
+   "edid": "EnchRingMarksman01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E23",
+   "edid": "EnchRingMarksman01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E29",
+   "edid": "EnchRingOneHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E29",
+   "edid": "EnchRingOneHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E29",
+   "edid": "EnchRingOneHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E29",
+   "edid": "EnchRingOneHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E4C",
+   "edid": "EnchRingTwoHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E4C",
+   "edid": "EnchRingTwoHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E4C",
+   "edid": "EnchRingTwoHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E4C",
+   "edid": "EnchRingTwoHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E3B",
+   "edid": "EnchRingSmithing01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E3B",
+   "edid": "EnchRingSmithing01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E3B",
+   "edid": "EnchRingSmithing01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E3B",
+   "edid": "EnchRingSmithing01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0FF7DE",
+   "edid": "EnchRingAlteration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0FF7DE",
+   "edid": "EnchRingAlteration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0FF7DE",
+   "edid": "EnchRingAlteration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0FF7DE",
+   "edid": "EnchRingAlteration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100DF9",
+   "edid": "EnchRingConjuration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100DF9",
+   "edid": "EnchRingConjuration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100DF9",
+   "edid": "EnchRingConjuration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100DF9",
+   "edid": "EnchRingConjuration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100DFF",
+   "edid": "EnchRingDestruction01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100DFF",
+   "edid": "EnchRingDestruction01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100DFF",
+   "edid": "EnchRingDestruction01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100DFF",
+   "edid": "EnchRingDestruction01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E11",
+   "edid": "EnchRingIllusion01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E11",
+   "edid": "EnchRingIllusion01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E11",
+   "edid": "EnchRingIllusion01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E11",
+   "edid": "EnchRingIllusion01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E34",
+   "edid": "EnchRingRestoration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E34",
+   "edid": "EnchRingRestoration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E34",
+   "edid": "EnchRingRestoration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E34",
+   "edid": "EnchRingRestoration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:10DFC8",
+   "edid": "EnchRingResistMagic01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E18",
+   "edid": "EnchRingLightArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E18",
+   "edid": "EnchRingLightArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E18",
+   "edid": "EnchRingLightArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E18",
+   "edid": "EnchRingLightArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E17",
+   "edid": "EnchRingLockpicking01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E17",
+   "edid": "EnchRingLockpicking01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E17",
+   "edid": "EnchRingLockpicking01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E17",
+   "edid": "EnchRingLockpicking01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E2F",
+   "edid": "EnchRingPickpocket01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E2F",
+   "edid": "EnchRingPickpocket01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E2F",
+   "edid": "EnchRingPickpocket01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E2F",
+   "edid": "EnchRingPickpocket01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E3A",
+   "edid": "EnchRingSneak01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E3A",
+   "edid": "EnchRingSneak01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E3A",
+   "edid": "EnchRingSneak01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E3A",
+   "edid": "EnchRingSneak01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0FF7D2",
+   "edid": "EnchRingMagicka01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0FF7D2",
+   "edid": "EnchRingMagicka01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0FF7D2",
+   "edid": "EnchRingMagicka01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0FF7D2",
+   "edid": "EnchRingMagicka01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0FCEFD",
+   "edid": "EnchRingHealth01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0FCEFD",
+   "edid": "EnchRingHealth01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0FCEFD",
+   "edid": "EnchRingHealth01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0FCEFD",
+   "edid": "EnchRingHealth01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0FCEF7",
+   "edid": "EnchRingStamina01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0FCEF7",
+   "edid": "EnchRingStamina01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0FCEF7",
+   "edid": "EnchRingStamina01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0FCEF7",
+   "edid": "EnchRingStamina01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100DF3",
+   "edid": "EnchRingBlock01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100DF3",
+   "edid": "EnchRingBlock01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100DF3",
+   "edid": "EnchRingBlock01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100DF3",
+   "edid": "EnchRingBlock01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E0B",
+   "edid": "EnchRingHeavyArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E0B",
+   "edid": "EnchRingHeavyArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E0B",
+   "edid": "EnchRingHeavyArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E0B",
+   "edid": "EnchRingHeavyArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E23",
+   "edid": "EnchRingMarksman01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E23",
+   "edid": "EnchRingMarksman01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E23",
+   "edid": "EnchRingMarksman01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E23",
+   "edid": "EnchRingMarksman01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E29",
+   "edid": "EnchRingOneHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E29",
+   "edid": "EnchRingOneHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E29",
+   "edid": "EnchRingOneHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E29",
+   "edid": "EnchRingOneHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E4C",
+   "edid": "EnchRingTwoHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E4C",
+   "edid": "EnchRingTwoHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E4C",
+   "edid": "EnchRingTwoHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E4C",
+   "edid": "EnchRingTwoHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E3B",
+   "edid": "EnchRingSmithing01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E3B",
+   "edid": "EnchRingSmithing01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E3B",
+   "edid": "EnchRingSmithing01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E3B",
+   "edid": "EnchRingSmithing01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0FF7DE",
+   "edid": "EnchRingAlteration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0FF7DE",
+   "edid": "EnchRingAlteration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0FF7DE",
+   "edid": "EnchRingAlteration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0FF7DE",
+   "edid": "EnchRingAlteration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100DF9",
+   "edid": "EnchRingConjuration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100DF9",
+   "edid": "EnchRingConjuration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100DF9",
+   "edid": "EnchRingConjuration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100DF9",
+   "edid": "EnchRingConjuration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100DFF",
+   "edid": "EnchRingDestruction01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100DFF",
+   "edid": "EnchRingDestruction01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100DFF",
+   "edid": "EnchRingDestruction01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100DFF",
+   "edid": "EnchRingDestruction01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E11",
+   "edid": "EnchRingIllusion01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E11",
+   "edid": "EnchRingIllusion01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E11",
+   "edid": "EnchRingIllusion01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E11",
+   "edid": "EnchRingIllusion01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E34",
+   "edid": "EnchRingRestoration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E34",
+   "edid": "EnchRingRestoration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E34",
+   "edid": "EnchRingRestoration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E34",
+   "edid": "EnchRingRestoration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:10DFC8",
+   "edid": "EnchRingResistMagic01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E18",
+   "edid": "EnchRingLightArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E18",
+   "edid": "EnchRingLightArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E18",
+   "edid": "EnchRingLightArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E18",
+   "edid": "EnchRingLightArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E17",
+   "edid": "EnchRingLockpicking01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E17",
+   "edid": "EnchRingLockpicking01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E17",
+   "edid": "EnchRingLockpicking01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E17",
+   "edid": "EnchRingLockpicking01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E2F",
+   "edid": "EnchRingPickpocket01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E2F",
+   "edid": "EnchRingPickpocket01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E2F",
+   "edid": "EnchRingPickpocket01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E2F",
+   "edid": "EnchRingPickpocket01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E3A",
+   "edid": "EnchRingSneak01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E3A",
+   "edid": "EnchRingSneak01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E3A",
+   "edid": "EnchRingSneak01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:100E3A",
+   "edid": "EnchRingSneak01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0FF7D2",
+   "edid": "EnchRingMagicka01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0FF7D2",
+   "edid": "EnchRingMagicka01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0FF7D2",
+   "edid": "EnchRingMagicka01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0FF7D2",
+   "edid": "EnchRingMagicka01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0FCEFD",
+   "edid": "EnchRingHealth01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0FCEFD",
+   "edid": "EnchRingHealth01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0FCEFD",
+   "edid": "EnchRingHealth01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0FCEFD",
+   "edid": "EnchRingHealth01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0FCEF7",
+   "edid": "EnchRingStamina01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0FCEF7",
+   "edid": "EnchRingStamina01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0FCEF7",
+   "edid": "EnchRingStamina01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0FCEF7",
+   "edid": "EnchRingStamina01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:03B97C",
+   "edid": "JewelryRingSilver",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0877AB",
+   "edid": "JewelryRingSilverGarnet",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:03B97C",
+   "edid": "JewelryRingSilver",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0877AB",
+   "edid": "JewelryRingSilverGarnet",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:03B97C",
+   "edid": "JewelryRingSilver",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0877AB",
+   "edid": "JewelryRingSilverGarnet",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:03B97C",
+   "edid": "JewelryRingSilver",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0877AB",
+   "edid": "JewelryRingSilverGarnet",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:03B97C",
+   "edid": "JewelryRingSilver",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0877AB",
+   "edid": "JewelryRingSilverGarnet",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:03B97C",
+   "edid": "JewelryRingSilver",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0877AB",
+   "edid": "JewelryRingSilverGarnet",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:03B97C",
+   "edid": "JewelryRingSilver",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0877AB",
+   "edid": "JewelryRingSilverGarnet",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:03B97C",
+   "edid": "JewelryRingSilver",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0877AB",
+   "edid": "JewelryRingSilverGarnet",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:03B97C",
+   "edid": "JewelryRingSilver",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0877AB",
+   "edid": "JewelryRingSilverGarnet",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:03B97C",
+   "edid": "JewelryRingSilver",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0877AB",
+   "edid": "JewelryRingSilverGarnet",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:03B97C",
+   "edid": "JewelryRingSilver",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0877AB",
+   "edid": "JewelryRingSilverGarnet",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:03B97C",
+   "edid": "JewelryRingSilver",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0877AB",
+   "edid": "JewelryRingSilverGarnet",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:03B97C",
+   "edid": "JewelryRingSilver",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0877AB",
+   "edid": "JewelryRingSilverGarnet",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:03B97C",
+   "edid": "JewelryRingSilver",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0877AB",
+   "edid": "JewelryRingSilverGarnet",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:03B97C",
+   "edid": "JewelryRingSilver",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0877AB",
+   "edid": "JewelryRingSilverGarnet",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:03B97C",
+   "edid": "JewelryRingSilver",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:0877AB",
+   "edid": "JewelryRingSilverGarnet",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Skyrim.esm:013986",
+   "edid": "SteelDagger",
+   "chance": 1.0
+  },
+  {
+   "holder": "person",
+   "where": "farm-m6-m64.GALM1SVRVYNFARMER0000000001",
+   "item": "Dragonborn.esm:03706C",
+   "edid": "DLC2DarkElfOutfitRednoHood",
+   "chance": 1.0
+  }
+ ],
+ "owner_kept": []
+}

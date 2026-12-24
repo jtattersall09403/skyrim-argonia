@@ -1,0 +1,465 @@
+{
+ "place_id": "farm-m6-m64",
+ "source_id": "skyrim.katlasfarmlocation",
+ "similar": [
+  "skyrim.hlaalufarmlocation"
+ ],
+ "draft": {
+  "vary_interiors": true,
+  "room_names": {
+   "KatlasFarm": {
+    "name": "Urvyn Farmhouse",
+    "why": "the family's house (record name and look)"
+   },
+   "SolitudeStables": {
+    "name": "Urvyn Barn",
+    "why": "the timber barn on the mound: the hired hand's loft and the travellers' mat (record, people and gives)"
+   }
+  },
+  "free_beds": [
+   "farm-m6-m64.BARNMAT"
+  ],
+  "guards": 0,
+  "guards_why": "a farm of four people keeps no guard, as Skyrim's farms keep none (record: 'Four people live at the farm'); the family and the hired hand look after it",
+  "people_from": [
+   "skyrim.katlasfarmlocation"
+  ],
+  "accepted_checks": [
+   {
+    "check": "life",
+    "ids": [
+     "SolitudeStables"
+    ],
+    "why": "the cloth mat in the barn loft is the record's free bed for travellers (place give 0), beside the hired hand's own bed; seen on the loft floor by the chest"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "farm-m6-m64.EELRACK1"
+    ],
+    "why": "the eels hang on the rack's own bars"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "farm-m6-m64.EELRACK2"
+    ],
+    "why": "the eels hang on the rack's own bars"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "farm-m6-m64.EELSDITCH"
+    ],
+    "why": "the eels swim in the ditch's water"
+   },
+   {
+    "check": "doors",
+    "ids": [
+     "farm-m6-m64.H8RZWE58BKBZDEH3EKK3747TH2"
+    ],
+    "why": "the farmhouse's own arrival, on the porch deck before the door as Skyrim set it"
+   },
+   {
+    "check": "doors",
+    "ids": [
+     "farm-m6-m64.T2TJBAB59TQ4QK90T0JM3HXKAJ"
+    ],
+    "why": "the barn's own arrival, on the porch deck before the door as Skyrim set it"
+   },
+   {
+    "check": "footing",
+    "ids": [
+     "farm-m6-m64.48VEJ94PNGCYQ5HHFMS70EE86R"
+    ],
+    "why": "the lantern hangs from the roped beam before the house porch, as its maker hung it",
+    "still": "/home/ubuntu/.argonia/state/accepted-stills/farm-m6-m64/d9c6817e81cd41a5.jpg"
+   },
+   {
+    "check": "footing",
+    "ids": [
+     "farm-m6-m64.MSEVV6T1EDS91C2MC81DNBPYBH"
+    ],
+    "why": "the lantern hangs from the house porch's beam, as its maker hung it",
+    "still": "/home/ubuntu/.argonia/state/accepted-stills/farm-m6-m64/a1f4e99ba9680ed2.jpg"
+   },
+   {
+    "check": "scales",
+    "ids": [
+     "farm-m6-m64.0FZ7561CQ72QRAEBE8J51FDKY5"
+    ],
+    "why": "a sack heaped at the silo's foot, brought to the largest size the player's containers keep",
+    "still": "/home/ubuntu/.argonia/state/accepted-stills/farm-m6-m64/981164978177ac8d.jpg"
+   },
+   {
+    "check": "scales",
+    "ids": [
+     "farm-m6-m64.9EB7ZGHN3DMBC7H3XJVCY68N4Q"
+    ],
+    "why": "a sack heaped at the silo's foot, brought to the largest size the player's containers keep",
+    "still": "/home/ubuntu/.argonia/state/accepted-stills/farm-m6-m64/981164978177ac8d.jpg"
+   },
+   {
+    "check": "scales",
+    "ids": [
+     "farm-m6-m64.NV4MZKZT5KP5TCT65G5W7Y74PK"
+    ],
+    "why": "a sack heaped at the silo's foot, brought to the largest size the player's containers keep",
+    "still": "/home/ubuntu/.argonia/state/accepted-stills/farm-m6-m64/981164978177ac8d.jpg"
+   },
+   {
+    "check": "scales",
+    "ids": [
+     "farm-m6-m64.W2WE5EVET8S9EH5KQA2R76RACD"
+    ],
+    "why": "a sack heaped at the silo's foot, brought to the largest size the player's containers keep",
+    "still": "/home/ubuntu/.argonia/state/accepted-stills/farm-m6-m64/981164978177ac8d.jpg"
+   },
+   {
+    "check": "scales",
+    "ids": [
+     "farm-m6-m64.YE12QWWKRR736XKWPEASC0WYY2"
+    ],
+    "why": "a sack heaped at the silo's foot, brought to the largest size the player's containers keep",
+    "still": "/home/ubuntu/.argonia/state/accepted-stills/farm-m6-m64/981164978177ac8d.jpg"
+   },
+   {
+    "check": "scales",
+    "ids": [
+     "farm-m6-m64.NJ3NGD6PSAJTM8TGF1TD76JNH0"
+    ],
+    "why": "a small barrel by the shed, brought to the least size the player's containers keep",
+    "still": "/home/ubuntu/.argonia/state/accepted-stills/farm-m6-m64/669c946441d39da7.jpg"
+   }
+  ],
+  "plan": {
+   "source": "Katlas Farm (Skyrim.esm as Tropical Skyrim leaves it), carried whole at one transform, on a raised yard in our flooded fields",
+   "look": [
+    {
+     "line": "a long barn and a long house round a yard on a green mound",
+     "by": "the source's two timber farmhouses, carried in place; the source's own relief carried under them"
+    },
+    {
+     "line": "a round stone-footed silo and its mill sails standing over them",
+     "by": "the source's silo and mill, unchanged"
+    },
+    {
+     "line": "the sheds and woven fences close the yard",
+     "by": "the source's two sheds and its woven fence runs"
+    },
+    {
+     "line": "the barn's loft has the hired hand's bed and a mat for a traveller",
+     "by": "Skyrim.esm:070BFA and farm-m6-m64.BARNMAT in the room SolitudeStables"
+    },
+    {
+     "line": "the Dunmer ancestor stones and a drying Hist shoot stand by the house",
+     "by": "farm-m6-m64.ANCESTOR1 to 3, the ash pit and urns, and farm-m6-m64.HISTSHOOT"
+    },
+    {
+     "line": "eels hang on racks at the yard's mouth",
+     "by": "farm-m6-m64.EELRACK1 and EELRACK2 with their fish"
+    },
+    {
+     "line": "flooded fields round the mound",
+     "by": "four paddies with their water and saltrice, and the eel ditch"
+    }
+   ],
+   "gives": [
+    {
+     "kind": "free-bed",
+     "by": "farm-m6-m64.BARNMAT, the cloth mat in the barn loft, open to any traveller"
+    },
+    {
+     "kind": "trader-innkeeper",
+     "by": "Weelasha sells food in the farmhouse and buys fish"
+    },
+    {
+     "kind": "harvest-common",
+     "by": "the saltrice of the four paddies, and the marshmerrow and hackle-lo beds"
+    },
+    {
+     "kind": "fishing",
+     "by": "farm-m6-m64.EELSDITCH in the eel ditch"
+    },
+    {
+     "kind": "cooking-pot",
+     "by": "Skyrim.esm:10D3EB over the farmhouse hearth"
+    },
+    {
+     "kind": "skill-book",
+     "by": "Song of the Alchemists in the farmhouse kitchen"
+    },
+    {
+     "kind": "treasure",
+     "by": "farm-m6-m64.TRAVCHEST, the travellers' chest in the barn loft"
+    }
+   ],
+   "structures": [
+    {
+     "cluster": "b01,s01,s02,s03",
+     "what": "the farmhouse, the barn, the silo and mill, the sheds, porches and fences",
+     "verdict": "kept",
+     "why": "the record's long barn, long house, silo and sheds round a yard"
+    },
+    {
+     "structure": "walls",
+     "what": "the source's low stone field walls and the wall candle",
+     "verdict": "kept",
+     "why": "they edge the yard with the woven fences, as the record's closed yard asks"
+    }
+   ]
+  },
+  "accepted_faults": [
+   {
+    "id": "farm-m6-m64.EMHB1PXJD535BBPGG1575XVBEJ",
+    "fault": "floats",
+    "why": "the lantern's bracket, fixed to the house wall as its maker fixed it"
+   },
+   {
+    "id": "farm-m6-m64.SW56TMMW1HAW7D7H019EXC40R6",
+    "fault": "floats",
+    "why": "the lantern's bracket, fixed to the barn wall as its maker fixed it"
+   },
+   {
+    "id": "farm-m6-m64.48VEJ94PNGCYQ5HHFMS70EE86R",
+    "fault": "floats",
+    "why": "a lantern hanging from its bracket on the barn wall"
+   },
+   {
+    "id": "farm-m6-m64.MSEVV6T1EDS91C2MC81DNBPYBH",
+    "fault": "floats",
+    "why": "a lantern hanging from its bracket on the house wall"
+   }
+  ]
+ },
+ "fit": {
+  "pivot": [
+   -74950.0,
+   96500.0
+  ],
+  "anchor": [
+   -74666.0,
+   159306.0
+  ],
+  "rot_deg": 135.0,
+  "cost": 0.0,
+  "clusters": {
+   "b01": {
+    "pivot": [
+     -75288.8,
+     96473.8
+    ],
+    "to": [
+     -75366.4,
+     158105.6
+    ],
+    "rot": 0.0,
+    "dx": 0.0,
+    "dy": 0.0,
+    "drot_deg": 0.0,
+    "cost_before": 0.0,
+    "cost_after": 0.0
+   },
+   "s01": {
+    "pivot": [
+     -75288.8,
+     96473.8
+    ],
+    "to": [
+     -75174.4,
+     158105.6
+    ],
+    "rot": 0.0,
+    "dx": 0.0,
+    "dy": 0.0,
+    "drot_deg": 0.0,
+    "cost_before": 0.0,
+    "cost_after": 0.0
+   },
+   "s02": {
+    "pivot": [
+     -75288.8,
+     96473.8
+    ],
+    "to": [
+     -75366.4,
+     158105.6
+    ],
+    "rot": 0.0,
+    "dx": 0.0,
+    "dy": 0.0,
+    "drot_deg": 0.0,
+    "cost_before": 0.0,
+    "cost_after": 0.0
+   },
+   "s03": {
+    "pivot": [
+     -75288.8,
+     96473.8
+    ],
+    "to": [
+     -75366.4,
+     158105.6
+    ],
+    "rot": 0.0,
+    "dx": 0.0,
+    "dy": 0.0,
+    "drot_deg": 0.0,
+    "cost_before": 0.0,
+    "cost_after": 0.0
+   }
+  },
+  "separated": [],
+  "clusters_info": [
+   {
+    "id": "b01",
+    "kind": "building",
+    "head": "Skyrim.esm:0B11B2",
+    "members": 218,
+    "centre": [
+     -75288.8,
+     96473.8
+    ]
+   },
+   {
+    "id": "s01",
+    "kind": "street",
+    "head": null,
+    "members": 54,
+    "centre": [
+     -74066.2,
+     96872.9
+    ]
+   },
+   {
+    "id": "s02",
+    "kind": "street",
+    "head": null,
+    "members": 1,
+    "centre": [
+     -76247.6,
+     96775.4
+    ]
+   },
+   {
+    "id": "s03",
+    "kind": "street",
+    "head": null,
+    "members": 2,
+    "centre": [
+     -76002.2,
+     94969.6
+    ]
+   }
+  ],
+  "relief_norm": 64.0,
+  "patch_max": 105.0
+ },
+ "clearance": {
+  "tree": {
+   "building": 48.1,
+   "door": 173.3,
+   "street": 22.6,
+   "samples": 68
+  },
+  "low": {
+   "building": 189.3,
+   "door": 302.2,
+   "street": 121.7,
+   "samples": 26
+  }
+ },
+ "factions": [
+  {
+   "id": "farm-m6-m64.crime",
+   "kind": "crime",
+   "name": "Urvyn Farm",
+   "jail": null,
+   "owing": null
+  },
+  {
+   "id": "farm-m6-m64.town",
+   "kind": "town",
+   "crime": "farm-m6-m64.crime"
+  },
+  {
+   "id": "farm-m6-m64.vendor.01",
+   "kind": "vendor",
+   "crime": "farm-m6-m64.crime",
+   "hours": [
+    8,
+    20
+   ],
+   "sells": [
+    "trader-innkeeper"
+   ],
+   "chest": true,
+   "person": "farm-m6-m64.1FFDRT41YS4TNYQA7WNF8TNK3Z"
+  }
+ ],
+ "stations": {
+  "needed": [
+   "cooking-pot"
+  ],
+  "found": {
+   "cooking-pot": [
+    "Skyrim.esm:10D3EB"
+   ]
+  },
+  "missing": [],
+  "added": [],
+  "rent_bed": null
+ },
+ "lights": {
+  "added": []
+ },
+ "hang": {
+  "added": []
+ },
+ "sap": {
+  "added": []
+ },
+ "ground": {
+  "bundle": "ground.farm-m6-m64",
+  "sha": "18540ad4ba1dd8cbbfde7751af8205e3d46eeb313f52cd0f4f3e4b8e0c506b42",
+  "stamp": "ccbb3517b15d618a"
+ },
+ "source": {
+  "bundle": "src.skyrim.katlasfarmlocation",
+  "stamp": "c50b5dbfe4892b55"
+ },
+ "radius_m": 58,
+ "counts": {
+  "source_refs": 309,
+  "placed": 277,
+  "adapted": 0,
+  "replaced": 1,
+  "dropped": 31,
+  "exterior_refs": 275,
+  "clusters": 4,
+  "land_patches": 0,
+  "plants_cleared": 2,
+  "paths": 2,
+  "interiors": 2,
+  "people": {
+   "innkeeper": 1,
+   "resident": 3
+  },
+  "beds": 6
+ },
+ "draft_key": "e688f822a82611dc",
+ "wholesale": {
+  "offset": 11846.0,
+  "band": 621.0,
+  "pieces": 266,
+  "dropped": 34,
+  "raised_max": 147.0,
+  "lowered_max": 0.6,
+  "band_steepest_deg": 0.0,
+  "source_water_area_m2": 0,
+  "held_by_water": 0,
+  "take": 1650.0,
+  "laid": "2026-12-24T08:03:20Z"
+ },
+ "agent_saves_applied": []
+}

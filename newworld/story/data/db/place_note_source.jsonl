@@ -1201,6 +1201,8 @@
 {"place_id":"farm-m1-m64","aspect_id":"present","source_id":"uesp-lore-netch"}
 {"place_id":"farm-m1-m64","aspect_id":"source","source_id":"extrapolation-docs-design-province-silhouettes-md"}
 {"place_id":"farm-m1-m64","aspect_id":"source","source_id":"reasoning-newworld-sources-styles-place-designs-jsonl"}
+{"place_id":"farm-m6-m64","aspect_id":"arrival","source_id":"extrapolation-docs-design-town-character-md"}
+{"place_id":"farm-m6-m64","aspect_id":"conflict","source_id":"extrapolation-docs-design-town-character-md"}
 {"place_id":"farm-m6-m64","aspect_id":"dangers","source_id":"dossier-story-lore-tribes-md"}
 {"place_id":"farm-m6-m64","aspect_id":"dangers","source_id":"extrapolation-story-lore-extrapolation-argonia-4e201-state-md"}
 {"place_id":"farm-m6-m64","aspect_id":"dangers","source_id":"map-newworld-sources-maps-pt3-map-black-marsh-png"}
@@ -1216,6 +1218,7 @@
 {"place_id":"farm-m6-m64","aspect_id":"hooks","source_id":"dossier-story-lore-tribes-md"}
 {"place_id":"farm-m6-m64","aspect_id":"hooks","source_id":"extrapolation-story-lore-extrapolation-argonia-4e201-state-md"}
 {"place_id":"farm-m6-m64","aspect_id":"hooks","source_id":"map-newworld-sources-maps-pt3-map-black-marsh-png"}
+{"place_id":"farm-m6-m64","aspect_id":"idea","source_id":"extrapolation-docs-design-town-character-md"}
 {"place_id":"farm-m6-m64","aspect_id":"look","source_id":"extrapolation-docs-design-province-silhouettes-md"}
 {"place_id":"farm-m6-m64","aspect_id":"look","source_id":"reasoning-newworld-sources-styles-place-designs-jsonl"}
 {"place_id":"farm-m6-m64","aspect_id":"overview","source_id":"dossier-story-lore-stormhold-md"}

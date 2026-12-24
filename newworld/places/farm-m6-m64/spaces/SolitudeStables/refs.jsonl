@@ -1,0 +1,147 @@
+{"id":"Skyrim.esm:036172","src":"Skyrim.esm:036172","removed":true}
+{"id":"Skyrim.esm:06DC7B","src":"Skyrim.esm:06DC7B","removed":true}
+{"id":"Skyrim.esm:070BF4","src":"Skyrim.esm:070BF4","removed":true}
+{"id":"Skyrim.esm:070BF5","src":"Skyrim.esm:070BF5","removed":true}
+{"id":"Skyrim.esm:070BF8","src":"Skyrim.esm:070BF8","removed":true}
+{"id":"Skyrim.esm:070BFA","edid":null,"base":"ArgoniaOwn.esp:000A52","kind":"furniture","pos":[357,-1008,287],"rot":[0,0,0.029205851],"scale":1,"layer":"place","flags":[],"src":"Skyrim.esm:070BFA","owner":{"owner":"Skyrim.esm:0C13F7","rank":null},"seat":{"mode":"free"},"why":"the hired hand's bed in the barn loft (record, people), of plain marsh make","swapped_from":"Skyrim.esm:03B41E"}
+{"id":"Skyrim.esm:070BFB","src":"Skyrim.esm:070BFB","removed":true}
+{"id":"Skyrim.esm:070BFF","src":"Skyrim.esm:070BFF","removed":true}
+{"id":"Skyrim.esm:0A6C0D","src":"Skyrim.esm:0A6C0D","removed":true}
+{"id":"Skyrim.esm:0B37BB","src":"Skyrim.esm:0B37BB","removed":true}
+{"id":"Skyrim.esm:0B37BC","src":"Skyrim.esm:0B37BC","removed":true}
+{"id":"Skyrim.esm:0B37BD","src":"Skyrim.esm:0B37BD","removed":true}
+{"id":"Skyrim.esm:0B37BE","src":"Skyrim.esm:0B37BE","removed":true}
+{"id":"Skyrim.esm:0B37BF","src":"Skyrim.esm:0B37BF","removed":true}
+{"id":"Skyrim.esm:0B37C3","src":"Skyrim.esm:0B37C3","removed":true}
+{"id":"Skyrim.esm:0B37C4","src":"Skyrim.esm:0B37C4","removed":true}
+{"id":"Skyrim.esm:0B37C5","edid":null,"base":"Dragonborn.esm:0206E7","kind":"clutter","pos":[663.7596,-658.17334,22.10204],"rot":[1.5721439,1.5244222,5.7559295],"scale":1,"layer":"place","flags":[],"src":"Skyrim.esm:0B37C5","seat":{"mode":"free"},"why":"potatoes become ash yams","swapped_from":"Skyrim.esm:064B41"}
+{"id":"Skyrim.esm:0B37C6","edid":null,"base":"Dragonborn.esm:0206E7","kind":"clutter","pos":[652.21344,-670.8018,22.103455],"rot":[-1.5708665,0.0050595766,2.6130705],"scale":1,"layer":"place","flags":[],"src":"Skyrim.esm:0B37C6","seat":{"mode":"free"},"why":"potatoes become ash yams","swapped_from":"Skyrim.esm:064B41"}
+{"id":"Skyrim.esm:0B37C7","edid":null,"base":"Dragonborn.esm:0206E7","kind":"clutter","pos":[650.834,-648.77423,22.041893],"rot":[-1.5682489,-0.5429633,0.52759194],"scale":1,"layer":"place","flags":[],"src":"Skyrim.esm:0B37C7","seat":{"mode":"free"},"why":"potatoes become ash yams","swapped_from":"Skyrim.esm:064B41"}
+{"id":"Skyrim.esm:0B37C8","src":"Skyrim.esm:0B37C8","removed":true}
+{"id":"Skyrim.esm:0B37C9","src":"Skyrim.esm:0B37C9","removed":true}
+{"id":"Skyrim.esm:0B37CA","src":"Skyrim.esm:0B37CA","removed":true}
+{"id":"Skyrim.esm:0B37CD","src":"Skyrim.esm:0B37CD","removed":true}
+{"id":"Skyrim.esm:0B37E6","src":"Skyrim.esm:0B37E6","removed":true}
+{"id":"Skyrim.esm:0B384C","src":"Skyrim.esm:0B384C","removed":true}
+{"id":"Skyrim.esm:0C7327","src":"Skyrim.esm:0C7327","removed":true}
+{"id":"Skyrim.esm:0DD663","src":"Skyrim.esm:0DD663","removed":true}
+{"id":"Skyrim.esm:0DD664","src":"Skyrim.esm:0DD664","removed":true}
+{"id":"Skyrim.esm:0DD665","src":"Skyrim.esm:0DD665","removed":true}
+{"id":"Skyrim.esm:0DD6A4","src":"Skyrim.esm:0DD6A4","removed":true}
+{"id":"Skyrim.esm:0DD6A5","src":"Skyrim.esm:0DD6A5","removed":true}
+{"id":"Skyrim.esm:0DD6A6","src":"Skyrim.esm:0DD6A6","removed":true}
+{"id":"Skyrim.esm:0DD6AA","src":"Skyrim.esm:0DD6AA","removed":true}
+{"id":"Skyrim.esm:0DD6AD","src":"Skyrim.esm:0DD6AD","removed":true}
+{"id":"Skyrim.esm:0DD6AF","src":"Skyrim.esm:0DD6AF","removed":true}
+{"id":"Skyrim.esm:0DD6B0","src":"Skyrim.esm:0DD6B0","removed":true}
+{"id":"Skyrim.esm:0DD6B1","src":"Skyrim.esm:0DD6B1","removed":true}
+{"id":"Skyrim.esm:0DD6B2","src":"Skyrim.esm:0DD6B2","removed":true}
+{"id":"Skyrim.esm:0DD6B3","src":"Skyrim.esm:0DD6B3","removed":true}
+{"id":"Skyrim.esm:0DD6B4","src":"Skyrim.esm:0DD6B4","removed":true}
+{"id":"Skyrim.esm:0DD6B5","src":"Skyrim.esm:0DD6B5","removed":true}
+{"id":"Skyrim.esm:0DD6B6","src":"Skyrim.esm:0DD6B6","removed":true}
+{"id":"Skyrim.esm:0DD6B7","src":"Skyrim.esm:0DD6B7","removed":true}
+{"id":"Skyrim.esm:0DD6B8","edid":null,"base":"Valenwood.esp:091DC9","kind":"static","pos":[234.90579,-1119.62,182.45],"rot":[0,0,5.4977875],"scale":1,"layer":"place","flags":[],"src":"Skyrim.esm:0DD6B8","seat":{"mode":"free"},"why":"small game becomes eels and ditch fish hung in the hearth's smoke","swapped_from":"Skyrim.esm:05AD5A"}
+{"id":"Skyrim.esm:0DD6B9","edid":null,"base":"Valenwood.esp:091DC9","kind":"static","pos":[344.6706,-1124.3765,186.45],"rot":[0,0,2.3561945],"scale":1,"layer":"place","flags":[],"src":"Skyrim.esm:0DD6B9","seat":{"mode":"free"},"why":"small game becomes eels and ditch fish hung in the hearth's smoke","swapped_from":"Skyrim.esm:05AD5A"}
+{"id":"Skyrim.esm:0DD6BA","src":"Skyrim.esm:0DD6BA","removed":true}
+{"id":"Skyrim.esm:0DD6BB","src":"Skyrim.esm:0DD6BB","removed":true}
+{"id":"Skyrim.esm:0DD6BC","src":"Skyrim.esm:0DD6BC","removed":true}
+{"id":"Skyrim.esm:0DD6BD","src":"Skyrim.esm:0DD6BD","removed":true}
+{"id":"Skyrim.esm:0DD6BE","src":"Skyrim.esm:0DD6BE","removed":true}
+{"id":"Skyrim.esm:0DD6C7","src":"Skyrim.esm:0DD6C7","removed":true}
+{"id":"Skyrim.esm:0DD6C9","src":"Skyrim.esm:0DD6C9","removed":true}
+{"id":"Skyrim.esm:0DD6CA","src":"Skyrim.esm:0DD6CA","removed":true}
+{"id":"Skyrim.esm:0DD6CB","src":"Skyrim.esm:0DD6CB","removed":true}
+{"id":"Skyrim.esm:0DD6CC","src":"Skyrim.esm:0DD6CC","removed":true}
+{"id":"Skyrim.esm:0DD6CD","src":"Skyrim.esm:0DD6CD","removed":true}
+{"id":"Skyrim.esm:0DD6CE","src":"Skyrim.esm:0DD6CE","removed":true}
+{"id":"Skyrim.esm:0DD6CF","src":"Skyrim.esm:0DD6CF","removed":true}
+{"id":"Skyrim.esm:0DD6EB","src":"Skyrim.esm:0DD6EB","removed":true}
+{"id":"Skyrim.esm:0DD6EC","src":"Skyrim.esm:0DD6EC","removed":true}
+{"id":"Skyrim.esm:0DD6ED","src":"Skyrim.esm:0DD6ED","removed":true}
+{"id":"Skyrim.esm:0DD6EE","src":"Skyrim.esm:0DD6EE","removed":true}
+{"id":"Skyrim.esm:0DD6EF","src":"Skyrim.esm:0DD6EF","removed":true}
+{"id":"Skyrim.esm:0DD6F0","src":"Skyrim.esm:0DD6F0","removed":true}
+{"id":"Skyrim.esm:0DD6F1","src":"Skyrim.esm:0DD6F1","removed":true}
+{"id":"Skyrim.esm:0DD6F2","src":"Skyrim.esm:0DD6F2","removed":true}
+{"id":"Skyrim.esm:0DD6F3","src":"Skyrim.esm:0DD6F3","removed":true}
+{"id":"Skyrim.esm:0DD6F4","src":"Skyrim.esm:0DD6F4","removed":true}
+{"id":"Skyrim.esm:0DD6F5","src":"Skyrim.esm:0DD6F5","removed":true}
+{"id":"Skyrim.esm:0DD6F6","src":"Skyrim.esm:0DD6F6","removed":true}
+{"id":"Skyrim.esm:0DD6F8","src":"Skyrim.esm:0DD6F8","removed":true}
+{"id":"Skyrim.esm:0DD6F9","src":"Skyrim.esm:0DD6F9","removed":true}
+{"id":"Skyrim.esm:0DD6FC","src":"Skyrim.esm:0DD6FC","removed":true}
+{"id":"Skyrim.esm:0DD700","src":"Skyrim.esm:0DD700","removed":true}
+{"id":"Skyrim.esm:0DD701","src":"Skyrim.esm:0DD701","removed":true}
+{"id":"Skyrim.esm:0DD702","src":"Skyrim.esm:0DD702","removed":true}
+{"id":"Skyrim.esm:0DD703","src":"Skyrim.esm:0DD703","removed":true}
+{"id":"Skyrim.esm:0DD704","src":"Skyrim.esm:0DD704","removed":true}
+{"id":"Skyrim.esm:0DD705","src":"Skyrim.esm:0DD705","removed":true}
+{"id":"Skyrim.esm:0DD706","src":"Skyrim.esm:0DD706","removed":true}
+{"id":"Skyrim.esm:0DD707","src":"Skyrim.esm:0DD707","removed":true}
+{"id":"Skyrim.esm:0DD708","src":"Skyrim.esm:0DD708","removed":true}
+{"id":"Skyrim.esm:0DD709","src":"Skyrim.esm:0DD709","removed":true}
+{"id":"Skyrim.esm:0DD70A","src":"Skyrim.esm:0DD70A","removed":true}
+{"id":"Skyrim.esm:0DD70B","src":"Skyrim.esm:0DD70B","removed":true}
+{"id":"Skyrim.esm:0DD70C","src":"Skyrim.esm:0DD70C","removed":true}
+{"id":"Skyrim.esm:0DD70D","src":"Skyrim.esm:0DD70D","removed":true}
+{"id":"Skyrim.esm:0DD715","src":"Skyrim.esm:0DD715","removed":true}
+{"id":"Skyrim.esm:0DD716","src":"Skyrim.esm:0DD716","removed":true}
+{"id":"Skyrim.esm:0DD71E","edid":null,"base":"ccBGSSSE037-Curios.esl:000806","kind":"clutter","pos":[301.79474,-1652.0753,22.256319],"rot":[2.660903,-0.9632093,3.717804],"scale":1.36,"layer":"place","flags":[],"src":"Skyrim.esm:0DD71E","seat":{"mode":"free"},"why":"apples become comberries","swapped_from":"Skyrim.esm:064B2E"}
+{"id":"Skyrim.esm:0DD71F","edid":null,"base":"ccBGSSSE037-Curios.esl:000806","kind":"clutter","pos":[327.55554,-1655.842,21.720387],"rot":[-1.9634066,-0.0014579599,4.5471725],"scale":1.36,"layer":"place","flags":[],"src":"Skyrim.esm:0DD71F","seat":{"mode":"free"},"why":"apples become comberries","swapped_from":"Skyrim.esm:064B2E"}
+{"id":"Skyrim.esm:0DD720","edid":null,"base":"ccBGSSSE037-Curios.esl:000806","kind":"clutter","pos":[303.4262,-1661.7098,24.896],"rot":[-3.1066506,0.087423205,5.3855042],"scale":1.36,"layer":"place","flags":[],"src":"Skyrim.esm:0DD720","seat":{"mode":"free"},"why":"apples become comberries","swapped_from":"Skyrim.esm:064B2E"}
+{"id":"Skyrim.esm:0DD721","edid":null,"base":"ccBGSSSE037-Curios.esl:000806","kind":"clutter","pos":[313.62503,-1652.2242,18.374193],"rot":[1.6103194,-1.4055252,3.1990755],"scale":1.36,"layer":"place","flags":[],"src":"Skyrim.esm:0DD721","seat":{"mode":"free"},"why":"apples become comberries","swapped_from":"Skyrim.esm:064B2E"}
+{"id":"Skyrim.esm:0DD722","edid":null,"base":"ccBGSSSE037-Curios.esl:000806","kind":"clutter","pos":[303.57727,-1644.2201,15.123253],"rot":[0.22120582,1.0717379,3.1735063],"scale":1.36,"layer":"place","flags":[],"src":"Skyrim.esm:0DD722","seat":{"mode":"free"},"why":"apples become comberries","swapped_from":"Skyrim.esm:064B2E"}
+{"id":"Skyrim.esm:0DD723","edid":null,"base":"Dragonborn.esm:0206E7","kind":"clutter","pos":[332.18906,-1649.7153,17.422026],"rot":[-1.5748984,0.5726022,0.24143924],"scale":0.9,"layer":"place","flags":[],"src":"Skyrim.esm:0DD723","seat":{"mode":"free"},"why":"potatoes become ash yams","swapped_from":"Skyrim.esm:064B41"}
+{"id":"Skyrim.esm:0DD724","edid":null,"base":"Dragonborn.esm:0206E7","kind":"clutter","pos":[348.36633,-1660.5569,17.517271],"rot":[-1.570472,0.5461576,0.5147193],"scale":1,"layer":"place","flags":[],"src":"Skyrim.esm:0DD724","seat":{"mode":"free"},"why":"potatoes become ash yams","swapped_from":"Skyrim.esm:064B41"}
+{"id":"Skyrim.esm:0DD725","edid":null,"base":"Dragonborn.esm:0206E7","kind":"clutter","pos":[344.36603,-1644.6669,16.829546],"rot":[1.5870342,1.438704,1.587618],"scale":0.93,"layer":"place","flags":[],"src":"Skyrim.esm:0DD725","seat":{"mode":"free"},"why":"potatoes become ash yams","swapped_from":"Skyrim.esm:064B41"}
+{"id":"Skyrim.esm:0DD731","src":"Skyrim.esm:0DD731","removed":true}
+{"id":"Skyrim.esm:0DD732","src":"Skyrim.esm:0DD732","removed":true}
+{"id":"Skyrim.esm:0DD733","src":"Skyrim.esm:0DD733","removed":true}
+{"id":"Skyrim.esm:0DD734","src":"Skyrim.esm:0DD734","removed":true}
+{"id":"Skyrim.esm:0DD95C","src":"Skyrim.esm:0DD95C","removed":true}
+{"id":"Skyrim.esm:0DD960","src":"Skyrim.esm:0DD960","removed":true}
+{"id":"Skyrim.esm:0DD961","src":"Skyrim.esm:0DD961","removed":true}
+{"id":"Skyrim.esm:0DD963","src":"Skyrim.esm:0DD963","removed":true}
+{"id":"Skyrim.esm:0DD964","src":"Skyrim.esm:0DD964","removed":true}
+{"id":"Skyrim.esm:0DE1BE","edid":null,"base":"Valenwood.esp:091DC9","kind":"static","pos":[355.19595,-1121.22,478.97],"rot":[0,0,2.3561945],"scale":0.96,"layer":"place","flags":[],"src":"Skyrim.esm:0DE1BE","seat":{"mode":"free"},"why":"small game becomes eels and ditch fish hung in the hearth's smoke","swapped_from":"Skyrim.esm:05AD5A"}
+{"id":"Skyrim.esm:0DE325","src":"Skyrim.esm:0DE325","removed":true}
+{"id":"Skyrim.esm:0DE326","src":"Skyrim.esm:0DE326","removed":true}
+{"id":"Skyrim.esm:0DE327","src":"Skyrim.esm:0DE327","removed":true}
+{"id":"Skyrim.esm:0DE328","src":"Skyrim.esm:0DE328","removed":true}
+{"id":"Skyrim.esm:0DE329","src":"Skyrim.esm:0DE329","removed":true}
+{"id":"Skyrim.esm:0DE32A","src":"Skyrim.esm:0DE32A","removed":true}
+{"id":"Skyrim.esm:0DE32B","src":"Skyrim.esm:0DE32B","removed":true}
+{"id":"Skyrim.esm:0DE32C","src":"Skyrim.esm:0DE32C","removed":true}
+{"id":"Skyrim.esm:0DE32D","src":"Skyrim.esm:0DE32D","removed":true}
+{"id":"Skyrim.esm:0DE32E","src":"Skyrim.esm:0DE32E","removed":true}
+{"id":"Skyrim.esm:0DE32F","src":"Skyrim.esm:0DE32F","removed":true}
+{"id":"Skyrim.esm:0DE330","src":"Skyrim.esm:0DE330","removed":true}
+{"id":"Skyrim.esm:0DE331","src":"Skyrim.esm:0DE331","removed":true}
+{"id":"Skyrim.esm:0DE333","src":"Skyrim.esm:0DE333","removed":true}
+{"id":"Skyrim.esm:0E781F","src":"Skyrim.esm:0E781F","removed":true}
+{"id":"Skyrim.esm:0EA734","src":"Skyrim.esm:0EA734","removed":true}
+{"id":"Skyrim.esm:109F98","src":"Skyrim.esm:109F98","removed":true}
+{"id":"Skyrim.esm:10E34B","src":"Skyrim.esm:10E34B","removed":true}
+{"id":"Skyrim.esm:10E34C","src":"Skyrim.esm:10E34C","removed":true}
+{"id":"farm-m6-m64.BARNJAR1","base":"King of the Murkmire.esp:0A3263","kind":"static","pos":[692.0,-1210.0,130.2],"rot":[0,0,0],"scale":1.0,"layer":"place","flags":[],"src":null,"seat":{"mode":"free"},"why":"seed rice, salt and smoking herbs in marsh jars where the stable keeper's glazed ware stood"}
+{"id":"farm-m6-m64.BARNJAR2","base":"King of the Murkmire.esp:0A3265","kind":"static","pos":[695.0,-1290.0,130.2],"rot":[0,0,0],"scale":1.0,"layer":"place","flags":[],"src":null,"seat":{"mode":"free"},"why":"seed rice, salt and smoking herbs in marsh jars where the stable keeper's glazed ware stood"}
+{"id":"farm-m6-m64.BARNJAR3","base":"King of the Murkmire.esp:0A3261","kind":"static","pos":[691.0,-1232.0,201.0],"rot":[0,0,0],"scale":1.0,"layer":"place","flags":[],"src":null,"seat":{"mode":"free"},"why":"seed rice, salt and smoking herbs in marsh jars where the stable keeper's glazed ware stood"}
+{"id":"farm-m6-m64.BARNJAR4","base":"King of the Murkmire.esp:0A3266","kind":"static","pos":[698.0,-1300.0,201.0],"rot":[0,0,0],"scale":1.0,"layer":"place","flags":[],"src":null,"seat":{"mode":"free"},"why":"seed rice, salt and smoking herbs in marsh jars where the stable keeper's glazed ware stood"}
+{"id":"farm-m6-m64.BARNMAT","base":"CampNewZainab.esp:000036","kind":"furniture","pos":[350.0,-650.0,290.0],"rot":[0,0,0],"scale":0.9,"layer":"place","flags":[],"src":null,"seat":{"mode":"free"},"why":"the cloth mat in the barn loft that the family lets any traveller use (record, gives 0)"}
+{"id":"farm-m6-m64.LAY1764EA7500PLACE","base":"King of the Murkmire.esp:2EAF28","kind":"container","pos":[386.09,-688.29,28.55],"rot":[0.0,0.0,1.5708],"scale":1.0,"layer":"place","flags":[],"layout":"farm","seat":{"mode":"free","dz":0.0},"why":"threshed saltrice, sacked","tier":"AGENT_INVENTED"}
+{"id":"farm-m6-m64.LAY1F085ECF38PLACE","base":"Dragonborn.esm:03AB50","kind":"container","pos":[678.22,-1132.4,0.3],"rot":[0.0,0.0,1.5708],"scale":1.0,"layer":"place","flags":[],"layout":"farm","seat":{"mode":"free","dz":0.0},"why":"the hired hand's share of ash yams","tier":"AGENT_INVENTED"}
+{"id":"farm-m6-m64.LAY2A1A03D420PLACE","base":"King of the Murkmire.esp:08EADC","kind":"clutter","pos":[550.63,-587.13,419.01],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"layout":"farm","seat":{"mode":"free","dz":0.0},"why":"the hired hand's picking baskets","tier":"AGENT_INVENTED"}
+{"id":"farm-m6-m64.LAY2A8782085BPLACE","base":"Journey to Baan Malur.esp:06BA60","kind":"container","pos":[344.0,-587.69,0.21],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"layout":"farm","seat":{"mode":"free","dz":0.0},"why":"the season's saltrice in barrels for the Stormhold cart","tier":"AGENT_INVENTED"}
+{"id":"farm-m6-m64.LAY45D9BE5A11PLACE","base":"King of the Murkmire.esp:0F7AF5","kind":"container","pos":[681.18,-1264.0,35.46],"rot":[0.0,0.0,1.5708],"scale":1.0,"layer":"place","flags":[],"layout":"farm","seat":{"mode":"free","dz":0.0},"why":"marshmerrow from the garden beds","tier":"AGENT_INVENTED"}
+{"id":"farm-m6-m64.LAY540B01BA5APLACE","base":"King of the Murkmire.esp:0FD88D","kind":"clutter","pos":[213.66,-1556.54,62.85],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"layout":"farm","seat":{"mode":"free","dz":0.0},"why":"the morning's ditch fish to be split for the racks","tier":"AGENT_INVENTED"}
+{"id":"farm-m6-m64.LAY74C2D7B7A8PLACE","base":"Journey to Baan Malur.esp:06BA60","kind":"container","pos":[288.1,-587.69,0.21],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"layout":"farm","seat":{"mode":"free","dz":0.0},"why":"the season's saltrice in barrels for the Stormhold cart","tier":"AGENT_INVENTED"}
+{"id":"farm-m6-m64.LAY7C8190AB7APLACE","base":"King of the Murkmire.esp:0FD891","kind":"clutter","pos":[204.07,-1567.66,67.35],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"layout":"farm","seat":{"mode":"free","dz":0.0},"why":"the morning's ditch fish to be split for the racks","tier":"AGENT_INVENTED"}
+{"id":"farm-m6-m64.LAY7CA85E84AEPLACE","base":"King of the Murkmire.esp:0FD88D","kind":"clutter","pos":[198.2,-1535.28,62.85],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"layout":"farm","seat":{"mode":"free","dz":0.0},"why":"the morning's ditch fish to be split for the racks","tier":"AGENT_INVENTED"}
+{"id":"farm-m6-m64.LAY7CE7D3932BPLACE","base":"King of the Murkmire.esp:2EAF28","kind":"container","pos":[344.4,-644.3,28.55],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"layout":"farm","seat":{"mode":"free","dz":0.0},"why":"threshed saltrice, sacked","tier":"AGENT_INVENTED"}
+{"id":"farm-m6-m64.LAY81557413BBPLACE","base":"King of the Murkmire.esp:0F7AF4","kind":"container","pos":[285.62,-1192.17,35.46],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"layout":"farm","seat":{"mode":"free","dz":0.0},"why":"cut saltrice drying by the smoke hearth","tier":"AGENT_INVENTED"}
+{"id":"farm-m6-m64.LAY9D5935B8DBPLACE","base":"Skyrim.esm:019B13","kind":"clutter","pos":[259.31,-710.89,0.28],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"layout":"farm","seat":{"mode":"free","dz":0.0},"why":"rice straw for the mule and the loft beds","tier":"AGENT_INVENTED"}
+{"id":"farm-m6-m64.LAYABB6F07338PLACE","base":"King of the Murkmire.esp:0F7AF4","kind":"container","pos":[681.19,-1579.0,35.46],"rot":[0.0,0.0,1.5708],"scale":1.0,"layer":"place","flags":[],"layout":"farm","seat":{"mode":"free","dz":0.0},"why":"cut saltrice drying by the smoke hearth","tier":"AGENT_INVENTED"}
+{"id":"farm-m6-m64.LAYEA510D2269PLACE","base":"King of the Murkmire.esp:2EAF28","kind":"container","pos":[288.49,-644.3,28.55],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"layout":"farm","seat":{"mode":"free","dz":0.0},"why":"threshed saltrice, sacked","tier":"AGENT_INVENTED"}
+{"id":"farm-m6-m64.R3QV9XG5G1NVHYFNS46RGCSNHM","edid":null,"base":"Skyrim.esm:0453D8","kind":"door","pos":[576.1437,-1696.641,93.84003],"rot":[0,0,0],"scale":1,"layer":"place","flags":["persistent"],"src":"Skyrim.esm:070BD3","door":{"to_space":"exterior","to_ref":"farm-m6-m64.T2TJBAB59TQ4QK90T0JM3HXKAJ","to_pos":[-74107.25,158847.26,465.14],"to_rot":[0,0,4.712387],"flags":"0"},"seat":{"mode":"free"}}
+{"id":"farm-m6-m64.TRAVCHEST","base":"King of the Murkmire.esp:B7F081","kind":"container","pos":[350.0,-775.0,306.0],"rot":[0,0,0],"scale":1.0,"layer":"place","flags":[],"src":null,"seat":{"mode":"free"},"why":"the travellers' chest: those who sleep here leave what they can spare (the design's give 2)"}

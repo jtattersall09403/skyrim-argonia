@@ -6569,7 +6569,7 @@
     },
     {
      "aspect": "history",
-     "text": "The Urvyns' forebears came out of Stormhold's Dunmer minority and raised the mound beside the road. The present farmer married an Argonian woman of the weir-wardens' kin at Teel-Fen.",
+     "text": "The Urvyns' forebears came out of Stormhold's Dunmer minority and raised the mound beside the road. The present farmer married an Argonian woman, kin of the wardens at Teel-Fen.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6613,7 +6613,7 @@
     },
     {
      "aspect": "people",
-     "text": "Four people live at the farm. They are a Dunmer-descended farmer, his Argonian wife from the Teel-Fen weir-wardens' kin, their grown son, who drives the cart to Stormhold, and a hired hand who sleeps in the barn loft.",
+     "text": "Four people live at the farm. Galmis Urvyn, the farmer, is Dunmer-descended. His wife Weelasha is an Argonian, kin of Teel-Fen's wardens. Their grown son Meesu takes after his mother and drives the cart to Stormhold. Talzeel-Dal, a hired hand, sleeps in the barn loft.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6635,7 +6635,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The Urvyns cart their saltrice and the eels of Teel-Fen east to Stormhold. At home the wife cooks for travellers and sells them food for the road. She also buys fresh fish from travellers who bring it.",
+     "text": "The Urvyns cart their saltrice and eels east to Stormhold, with the gar and the fungus remedies that Teel-Fen sends across. At home the wife cooks for travellers and sells them food for the road. She also buys fresh fish from travellers who bring it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6679,7 +6679,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Mudcrabs and eels in the field ditches are the only danger at the farm itself. The family has watched strangers carrying jars pass south along the road at dusk. The farmer bars the barn door at night.",
+     "text": "Mudcrabs and eels in the field ditches are the only danger at the farm itself. The family has watched strangers carrying jars pass south along the road at dusk. The farmer looks over the barn each night before he sleeps.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6720,6 +6720,42 @@
        "locator": "story/lore/extrapolation/argonia-4e201-state.md"
       }
      ]
+    },
+    {
+     "aspect": "idea",
+     "text": "Urvyn Farm is two peoples' farm. A Dunmer's ancestor stones and an Argonian's Hist shoot stand side by side at the house door, over saltrice fields that both of them planted.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "extrapolation",
+       "title": "the place's character, from its record and the living-towns study",
+       "locator": "docs/design/town-character.md"
+      }
+     ]
+    },
+    {
+     "aspect": "conflict",
+     "text": "Weelasha wants to carry sap from Teel-Fen's tree to save her drying Hist shoot, and Galmis Urvyn says that a farm this small cannot spare a week for a tree. Their son Meesu drives the cart so that he does not have to hear it.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "extrapolation",
+       "title": "the place's character, from its record and the living-towns study",
+       "locator": "docs/design/town-character.md"
+      }
+     ]
+    },
+    {
+     "aspect": "arrival",
+     "text": "A traveller on the road from Jal-Veesa sees the silo first, then the barn and the house on their mound above the flooded rice. Talzeel-Dal is hanging eels on the racks at the yard's mouth and looks up as the traveller comes in.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "extrapolation",
+       "title": "the place's character, from its record and the living-towns study",
+       "locator": "docs/design/town-character.md"
+      }
+     ]
     }
    ],
    "terrain_needs": [
@@ -6743,23 +6779,58 @@
     },
     {
      "kind": "harvest-common",
-     "detail": "saltrice and greens",
+     "detail": "saltrice, marshmerrow and hackle-lo in the farm's fields",
      "count": 2
     },
     {
      "kind": "fishing",
-     "detail": "the field ditches: eels",
+     "detail": "the field ditches: eels and small fish, which the wife buys",
      "count": 1
     },
     {
      "kind": "cooking-pot",
      "detail": "the farmhouse",
      "count": 1
+    },
+    {
+     "kind": "skill-book",
+     "detail": "Song of the Alchemists (Alchemy), in the farmhouse kitchen",
+     "count": 1
+    },
+    {
+     "kind": "treasure",
+     "detail": "the travellers' chest in the barn loft: healing potions, arrows and bread, left free for whoever sleeps there",
+     "count": 1
     }
    ],
    "discovery": {
     "what": "roadside farm with a traveller's loft",
     "only": "A Hist shoot drying beside the ancestor stones of a family that is half Dunmer and half Argonian."
+   },
+   "demographics": {
+    "basis": "as-built",
+    "reasoning": "One Dunmer-descended farmer married an Argonian, kin of Teel-Fen's wardens; their son is of his mother's people, as a child of two races is, and the hired hand is a local Argonian.",
+    "counts": {
+     "ArgonianRace": 3,
+     "DarkElfRace": 1
+    },
+    "why": {
+     "DarkElfRace": "Galmis Urvyn, whose forebears came out of Stormhold's Dunmer minority and raised the mound beside the road."
+    }
+   },
+   "the_state": {
+    "xeech-leel": {
+     "text": "None here, because a farm of four gives the party nothing to govern. The family meets the state only as the toll the son pays on the Stormhold road.",
+     "people": [],
+     "tier": "EXTRAPOLATED",
+     "source": "story/lore/extrapolation/argonia-4e201-state.md §1, §10.2; the record's economy and present notes"
+    },
+    "toh-reel-ka": {
+     "text": "None here, because the order puts its handlers in the towns, and a farm on a back road has nobody it would place. The family has seen strangers with jars on the road at dusk and does not know whose they are.",
+     "people": [],
+     "tier": "EXTRAPOLATED",
+     "source": "story/lore/extrapolation/argonia-4e201-state.md §2.5; the record's dangers note"
+    }
    }
   },
   {

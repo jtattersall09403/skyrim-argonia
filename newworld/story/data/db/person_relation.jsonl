@@ -1,3 +1,8 @@
+{"person_id":"farm-m6-m64.13MS56JGDMBZ427BS8SPGDP6T2","other_id":"farm-m6-m64.GALM1SVRVYNFARMER0000000001","relation_kind_id":"works-for"}
+{"person_id":"farm-m6-m64.1FFDRT41YS4TNYQA7WNF8TNK3Z","other_id":"farm-m6-m64.H5XGH0SDR1SZ2V8FNWRMKQKWEK","relation_kind_id":"parent-of"}
+{"person_id":"farm-m6-m64.GALM1SVRVYNFARMER0000000001","other_id":"farm-m6-m64.1FFDRT41YS4TNYQA7WNF8TNK3Z","relation_kind_id":"partner-of"}
+{"person_id":"farm-m6-m64.GALM1SVRVYNFARMER0000000001","other_id":"farm-m6-m64.H5XGH0SDR1SZ2V8FNWRMKQKWEK","relation_kind_id":"parent-of"}
+{"person_id":"farm-m6-m64.H5XGH0SDR1SZ2V8FNWRMKQKWEK","other_id":"farm-m6-m64.13MS56JGDMBZ427BS8SPGDP6T2","relation_kind_id":"friend-of"}
 {"person_id":"fort-thornmoth.2P8DTX64M9TN484ZACF1JCT05X","other_id":"fort-thornmoth.Q64TE35GQHAB3SAFX2839Q4D6G","relation_kind_id":"friend-of"}
 {"person_id":"fort-thornmoth.5AH0BWGWS770QP6V43ENN5AFWZ","other_id":"fort-thornmoth.X58ZBJ58V8JRHX57YHY7F851FH","relation_kind_id":"friend-of"}
 {"person_id":"fort-thornmoth.K4AE3KR8KAG210JNQQWN5VT303","other_id":"fort-thornmoth.FBBQ3XDT6Y7ECW1BTTVXCQDQFN","relation_kind_id":"friend-of"}
