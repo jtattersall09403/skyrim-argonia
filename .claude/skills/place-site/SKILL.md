@@ -93,6 +93,9 @@ cliff pieces (Tropical Skyrim's, or a rock kit of ours: place-source, section 0,
    swapped out for its look. The draft check fails a place with a moved swap, and the build's read-back (the plugin
    check) fails a copy whose row names our clear set where its maker names a texture set, which draws the shape flat
    with no texture: build the place and read that check before calling the piece drawn right.
+   A mesh can also name a texture in a folder no file of ours is in; `parity` in the whole draft check gives the piece
+   and the path. Where the maker ships the same file in another folder, give that shape the shipped file: a texture
+   set and a copy with the shape's name and place in `swaps` (`tools/places/own_bases.py`, as Nyhus's Ayleid walls).
 7. Commit the place files by path and look: `look <place> overview`, `survey`, sections across the edge band. The
    place should read at once as its source on our land.
 
