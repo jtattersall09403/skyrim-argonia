@@ -153,6 +153,15 @@ def out_lock(out: Path):
         yield
 
 
+def drop_inputs(out: Path) -> None:
+    """Delete the input rasters of a build whose cells and check are made: 340 MB a build whatever its box, since they
+    hold the whole province, written whole by the next build (22 left standing held 7.5 GB, 2026-12-24)."""
+    with out_lock(out):
+        for f in (out / "in").glob("*"):
+            if f.suffix in (".f32", ".u8"):
+                f.unlink(missing_ok=True)
+
+
 def build(out: Path, *a, **kw) -> dict:
     with out_lock(out):
         return _build(out, *a, **kw)

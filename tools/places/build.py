@@ -2410,6 +2410,7 @@ def exterior_navmesh(touched: set, objects, patched: dict, polylines, out: Path,
         if not differ(last) or reach >= NAV_RING + 3:
             break
         reach += 1
+    nav.drop_inputs(out)
     ring1 = R[0] | R[1]
     seam = {"reach": reach, "placed": {k: pl.get(k) for k in ("refs", "collidable", "fed", "cleared")}, "trusted_cells": sum(1 for c in inner if c in built or c in world_rows),
             "differ": [list(c) for c in differ(inner)], "last_ring_differ": [list(c) for c in differ(last)]}

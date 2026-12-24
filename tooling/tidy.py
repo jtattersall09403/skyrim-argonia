@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The one tidy of the build machine's disk and the private bucket (docs/machine-moves.md, "Tidying is automatic").
 
-Run through tooling/disk.sh:  tidy [--dry-run] [--disk-only] [--bucket] [--quiet]   |   landed <worktree>
+Run through tooling/disk.sh:  tidy [--dry-run] [--disk-only] [--bucket] [--quiet] [--only STEP,...]   |   landed <worktree>
 
 Deletes, never archives. Safe to interrupt and to run twice: every step re-reads the state it acts on, and a
 thing is removed only when a named rule proves nothing needs it. A lane worktree goes only when nothing works in
@@ -55,12 +55,10 @@ os.environ.setdefault("GIT_OPTIONAL_LOCKS", "0")  # reading a worktree must not 
 
 
 # The time budget. A tidy is called where something waits on it (session start, a walk's session, agent_stop.sh, a
-# job under the floor), so it never runs past BUDGET_S: every walk of a tree and every per-file check of a lane ticks,
-# and past the budget the pass stops before its next decision (nothing half-decided is deleted) and says so in its
-# line; the next tidy carries on. Measured 2026-12-11 on the build VM: a whole pass took 169 s cold and 70 s with the
-# kept verdicts (below), so 90 s finishes a warm pass with a fifth to spare and a cold one in two calls. Before the
-# budget, a regex over 0.9 GB of state (unnamed_stills) and the per-file unlanded checks (0.76 s a file, 124 s for
-# one abandoned branch) spun one tidy over 4 hours and held walk 5 for 24 minutes with 29 GB free.
+# job under the floor), so it never runs past BUDGET_S: every walk of a tree and every per-file check of a lane ticks.
+# The pass is a list of steps (tidy_steps), each with its own share of the budget (run_steps): the ones that free the most
+# go first in every pass, a step past its share stops with what it found already deleted and the next step runs, and
+# what a pass did not finish goes before the rest in the next one.
 BUDGET_S = float(os.environ.get("TIDY_BUDGET_S", "90"))
 _deadline = float("inf")
 
@@ -74,12 +72,31 @@ def tick() -> None:
         raise OverBudget
 
 
+def _left() -> float | None:
+    """The seconds a child process may run before the budget cuts it (None: no budget)."""
+    left = _deadline - time.monotonic()
+    return max(0.01, left) if left < 1e9 else None
+
+
+def _run(cmd: list[str]) -> subprocess.CompletedProcess:
+    tick()
+    try:
+        return subprocess.run(cmd, capture_output=True, text=True, timeout=_left())
+    except subprocess.TimeoutExpired:
+        raise OverBudget from None
+
+
+def _ticking(items):
+    for x in items:
+        tick()
+        yield x
+
+
 def git(cwd, *args, check=True, env=None, text=True, input=None):
     tick()
-    left = _deadline - time.monotonic()
     try:
         r = subprocess.run(["git", "-C", str(cwd), *args], capture_output=True, text=text, env=env, input=input,
-                           timeout=left if left < 1e9 else None)
+                           timeout=_left())
     except subprocess.TimeoutExpired:
         raise OverBudget from None
     if check and r.returncode != 0:
@@ -197,7 +214,9 @@ def unlanded_commit(main: Path, snap: str, ref: str = REF, wt: Path | None = Non
         dirty = git(wt, "status", "--porcelain", "-z", "--no-renames", "-uall", "--", g).stdout if wt else ""
         mtimes = [(wt / e[3:]).lstat().st_mtime for e in dirty.split("\0") if e and (wt / e[3:]).exists()]
         stale[g] = bool(t_main) and int(t_main) > max([float(t_lane or 0), *mtimes])
-    out, sha = [], git(main, "rev-parse", snap).stdout.strip()
+    # kept by the tree and the fork: a snapshot is a new commit each pass, so a key by its id was never met again and an
+    # abandoned worktree was worked out whole every time (2026-12-24: 180 s of a pass)
+    out, sha = [], f"{git(main, 'rev-parse', snap + '^{tree}').stdout.strip()}:{base}"
     cache = _verdicts()
     try:
         with tempfile.TemporaryDirectory() as tmp:
@@ -379,17 +398,21 @@ def agent_warm(wt: Path, root: Path | None = None, now: float | None = None) -> 
     return None
 
 
-def idle_hours(wt: Path) -> float:
+def idle_hours(wt: Path, enough: float = 0) -> float:
     """Hours since anything in the worktree last changed: its files, its HEAD, its last commit. Never the
-    index or the reflog: reading a status rewrites the one, a fetch's housekeeping the other."""
+    index or the reflog: reading a status rewrites the one, a fetch's housekeeping the other. The walk ends at the
+    first thing changed under `enough` hours ago: the tree is in work, whatever else is in it."""
     newest = float(git(wt, "log", "-1", "--format=%ct", "HEAD", check=False).stdout.strip() or 0)
     gd = git(wt, "rev-parse", "--path-format=absolute", "--git-dir", check=False).stdout.strip()
     try:
         newest = max(newest, (Path(gd) / "HEAD").stat().st_mtime)
     except OSError:
         pass
+    now = time.time()
     for root, dirs, files in os.walk(wt):
         tick()
+        if now - newest < enough * 3600:
+            break
         dirs[:] = [d for d in dirs if d not in (".git", "__pycache__", ".pytest_cache", ".ruff_cache")]
         for n in (*files, *dirs):
             try:
@@ -429,9 +452,16 @@ def tidy_worktrees(main: Path, dry: bool, quiet: bool, log, ref: str = REF) -> l
         if always:
             said.append(s)
 
-    for w in worktrees(main):
+    lanes, at = worktrees(main), STATE / "tidy-worktree-at"   # the last one judged: a pass cut short is taken up after it
+    last = at.read_text().strip() if at.is_file() else ""
+    names = [str(w["path"]) for w in lanes]
+    k = names.index(last) + 1 if last in names else 0
+    for w in lanes[k:] + lanes[:k]:
         tick()
         wt = w["path"]
+        if not dry:
+            at.parent.mkdir(parents=True, exist_ok=True)
+            at.write_text(str(wt))
         if wt.name == "ready" and wt.parent.name == "wt":   # the shared test's own tree (tooling/ready_build.sh)
             continue
         if not wt.is_dir():
@@ -443,12 +473,12 @@ def tidy_worktrees(main: Path, dry: bool, quiet: bool, log, ref: str = REF) -> l
                 remove_worktree(main, w, lambda s: None)
             continue
         why = busy(wt, w["lock"])
-        idle = idle_hours(wt) if why == "its lane's session is live" else None
+        idle = idle_hours(wt, IDLE_H) if why == "its lane's session is live" else None
         if why and not (idle is not None and idle >= LOCK_IDLE_H):
             say(f"keep {wt.name}: in use ({why})", always=False)
             continue
         if idle is None:
-            idle = idle_hours(wt)
+            idle = idle_hours(wt, IDLE_H)
         if idle < IDLE_H:
             say(f"keep {wt.name}: changed {idle:.1f} h ago (idle after {IDLE_H:g} h)", always=False)
             continue
@@ -650,8 +680,9 @@ def unused_joined(roots: list[Path], now: float, seals: Path | None = None, home
     if not old:
         return []
     named = set()
-    for f in [*(p for r in roots for p in (r / "out/places/shards").glob("*/plan.json")), *(p for r in roots for p in (r / "out/places/plugin").glob("*.esp")),
+    for f in [*(p for r in _ticking(roots) for p in (r / "out/places/shards").glob("*/plan.json")), *(p for r in roots for p in (r / "out/places/plugin").glob("*.esp")),
               *(seals or HOME / ".argonia/state/seals").glob("*/places/plugin/*.esp")]:
+        tick()
         named |= {m.decode().lower() for m in re.findall(rb"([0-9a-f]{12,16})\\?\.nif", f.read_bytes())}
     return [(f, "a joined model nothing built names") for f in old if f.stem.lower() not in named]
 
@@ -959,31 +990,31 @@ def look_leftovers(main: Path, lanes: list[Path], now: float, days: float = 1) -
     out = []
     for base in (HOME / ".argonia/state/ingame-check", main / "out/places/look", *(t / "out/places/look" for t in lanes)):
         if base.is_dir() and not base.is_symlink():
-            out += [(d, "enlarged tiles of a still (look tiles makes them again)") for d in base.rglob("*-tiles")
+            out += [(d, "enlarged tiles of a still (look tiles makes them again)") for d in _ticking(base.rglob("*-tiles"))
                     if d.is_dir() and now - _newest(d) > days * DAY]
-    for t in lanes:
-        look = t / "out/places/look"
+    # a lane that draws through the main tree has its folder there, by its tree's hash (tools/places/build.py TREE)
+    looks = main / "out/places/look"
+    shared = [d for d in sorted(looks.iterdir()) if re.match(r"[0-9a-f]{8}", d.name) and d.is_dir()] if looks.is_dir() else []
+    for look in (*(t / "out/places/look" for t in lanes), *shared):
         if look.is_dir() and not look.is_symlink():
-            out += [(f, "a place lane's look still over a day old") for f in look.rglob("*")
+            out += [(f, "a place lane's look still over a day old") for f in _ticking(look.rglob("*"))
                     if f.suffix.lower() in STILLS and f.is_file() and not f.parent.name.endswith("-tiles")
                     and now - f.stat().st_mtime > days * DAY]
     return out
 
 
-def navmesh_rasters(trees: list[Path], now: float = 0) -> list[tuple[Path, str]]:
+def navmesh_rasters(trees: list[Path], now: float = 0):
     """Height, water and flag rasters of a navmesh build that has ended: its build.json (written last, after the
     build's own check) is newer than every raster, so nothing reads them again (`python -m tools.navmesh check`
     rebuilds them when they are gone). A build that runs now has no newer build.json, so its rasters stay. The
     world's own navmesh (out/newworld/plugin/navmesh) is the rebuild's and stays."""
-    out = []
     for t in trees:
         for pat in NAV_RASTERS:
-            for d in t.glob(pat):
+            for d in _ticking(t.glob(pat)):
                 stamp = d.parent / "build.json"
                 ras = [f for f in sorted(d.iterdir()) if f.is_file() and f.suffix in (".f32", ".u8")]
                 if ras and stamp.is_file() and stamp.stat().st_mtime >= max(f.stat().st_mtime for f in ras):
-                    out += [(f, "an ended navmesh build's input rasters (its check has run)") for f in ras]
-    return out
+                    yield from ((f, "an ended navmesh build's input rasters (its check has run)") for f in ras)
 
 
 def rm_raster(f: Path) -> bool:
@@ -1051,6 +1082,31 @@ def unnamed_sets(state: Path, now: float, days: float = 1) -> list[tuple[Path, s
     return [(d, "a set of game files no mark names") for d in sets if d.name not in named and now - d.stat().st_mtime > days * DAY]
 
 
+UNREAD_DAYS = 1   # the finest a file system with relatime tells: a read is marked once a day
+
+
+def converted_models(main: Path, now: float, need: float, hours: float = IDLE_H):
+    """Under the floor: the studio's converted models and textures (out/places/assets), the longest unused first, until
+    `need` bytes are found, never one used under `hours` ago (a hit touches the file, tools/places/assets/cache.py). Made
+    again from the mods on the next ask: 3,362 models with their textures in 381 s (its warm report), 0.11 s each."""
+    files = []
+    for kind in ("mesh", "tex"):
+        d = main / "out/places/assets" / kind
+        for r, _, fs in _ticking(os.walk(d)) if d.is_dir() and not d.is_symlink() else ():
+            for f in fs:
+                try:
+                    st = (Path(r) / f).stat()
+                except OSError:
+                    continue
+                if now - st.st_mtime > hours * 3600:
+                    files.append((st.st_mtime, st.st_size, Path(r) / f))
+    for _, n, f in sorted(files):
+        if need <= 0:
+            return
+        need -= n
+        yield f, f"a converted model or texture unused for {hours:g} hours, the longest unused first (made again in 0.1 s on need)"
+
+
 def unread_place_caches(main: Path, now: float, days: float) -> list[tuple[Path, str]]:
     """What the place tools make again on need from the mods and the place files, each kept under a key of its inputs, and
     neither read nor written for `days`: pieces' surfaces (shapes, an older version's among them), drawn meshes and
@@ -1059,7 +1115,7 @@ def unread_place_caches(main: Path, now: float, days: float) -> list[tuple[Path,
     dirs = [p / "shapes", p / "assets/mesh", p / "assets/tex", *(p / "cache" / d for d in ("carry", "collision", "hulls", "interior_navmesh", "sight"))]
     dirs.append(HOME / ".argonia/cache/placing")     # the surveys of outdoor spaces, the pieces' boxes
     out = [(Path(r) / f, "a place tool's cached piece nothing reads (made again on need)")
-           for d in dirs if d.is_dir() and not d.is_symlink() for r, _, fs in os.walk(d) for f in fs
+           for d in dirs if d.is_dir() and not d.is_symlink() for r, _, fs in _ticking(os.walk(d)) for f in fs
            if now - _last_use(Path(r) / f) > days * DAY]
     bins = HOME / ".argonia/plugin-bin"
     return out + [(d, "a build of the C# tool from sources nothing has now") for d in sorted(bins.glob("src-*"))
@@ -1068,19 +1124,21 @@ def unread_place_caches(main: Path, now: float, days: float) -> list[tuple[Path,
 
 def in_bucket(p: Path) -> bool:
     """The bucket's mods/ holds an archive of this name and size."""
-    r = subprocess.run(["aws", "s3api", "head-object", "--bucket", "argonia-private-050977237313", "--key", f"mods/{p.name}",
-                        "--query", "ContentLength", "--output", "text"], capture_output=True, text=True)
+    r = _run(["aws", "s3api", "head-object", "--bucket", "argonia-private-050977237313", "--key", f"mods/{p.name}",
+              "--query", "ContentLength", "--output", "text"])
     return r.returncode == 0 and r.stdout.strip() == str(p.stat().st_size)
 
 
 def old_archives(mods: Path, listed: set[str], now: float, held=in_bucket) -> list[tuple[Path, str]]:
-    """In the mod archives' folder: a download cut off over a day ago, and an earlier pack of ours no manifest row names
-    that the bucket holds at the same size (`stack.py evict` sees only the archives rows name)."""
+    """In the mod archives' folder: a download cut off over a day ago, and a pack of ours under a name no manifest row
+    gives it that the bucket holds at the same size, a day old or, under the floor, at once (`stack.py evict` sees only the
+    archives rows name)."""
     out = []
     for f in sorted(mods.iterdir()) if mods.is_dir() else ():
         if f.name.endswith(".part") and now - f.stat().st_mtime > DAY:
             out.append((f, "a mod download cut off over a day ago"))
-        elif f.name.startswith("built-") and f.suffix == ".tar" and f.name not in listed and now - f.stat().st_mtime > DAY and held(f):
+        elif f.name.startswith("built-") and f.suffix == ".tar" and f.name not in listed \
+                and (now - f.stat().st_mtime > DAY or free_gb() < FLOOR_GB) and held(f):
             out.append((f, "an earlier pack of ours, in the bucket"))
     return out
 
@@ -1093,22 +1151,25 @@ def evict_archives(main: Path, dry: bool, log) -> int:
     mods, stack = HOME / ".argonia/mods", main / "infra/gpu-box/stack.py"
     py = HOME / ".argonia/venv/bin/python"
     if mods.is_dir() and stack.exists() and py.exists():
-        r = subprocess.run([str(py), "-c", "import sys,json; sys.path.insert(0, sys.argv[1]); import stack; "
+        r = _run([str(py), "-c", "import sys,json; sys.path.insert(0, sys.argv[1]); import stack; "
                             "print(sum(stack.archive_path(m).stat().st_size for m in stack.manifest()['mods'] "
-                            "if stack.archive_path(m).exists()))", str(stack.parent)], capture_output=True, text=True)
+                            "if stack.archive_path(m).exists()))", str(stack.parent)])
         n = int(r.stdout.strip() or 0) if r.returncode == 0 else 0
         if n > EVICT_GB * 2**30 or (n and free_gb() < FLOOR_GB):
             freed += n
             log(f"{verb} {n / 2**30:.1f} GB of cached mod archives the bucket's mods/ holds (stack.py evict; a restage fetches them back)")
             if not dry:
-                subprocess.run([str(py), str(stack), "evict"], capture_output=True, text=True)
+                _run([str(py), str(stack), "evict"])   # cut short: each archive goes only once the bucket is seen to hold it
     return freed
 
 
-def big_first(main: Path, dry: bool, log) -> int:
-    """The large and quick ones, before the slow scans: a pass that stops at its budget has done these (2026-12-23: 4 GB
-    of them stood at 8 GB free while every pass spent its 90 s on temp folders)."""
-    now, freed, verb = time.time(), 0, "would delete" if dry else "deleted"
+def lane_scratch(root: Path, now: float, days: float = JOB_DAYS):
+    for d in sorted(root.glob("*")) if root.is_dir() else ():
+        if now - _newest(d) > days * DAY:
+            yield d, "a lane's scratch folder or file untouched over two days"
+
+
+def sets_and_packs(main: Path, now: float) -> list[tuple[Path, str]]:
     try:
         rows = json.loads((main / "mods/dependencies.json").read_text())["mods"]
         listed = {m.get("archive") or "" for m in rows if not m.get("sha256")}      # (stack.py archive_path: a pack of ours
@@ -1116,95 +1177,167 @@ def big_first(main: Path, dry: bool, log) -> int:
         old = old_archives(HOME / ".argonia/mods", listed, now)
     except (OSError, ValueError, KeyError):
         old = []
-    by: dict[str, list[Path]] = {}
-    for p, what in (*unnamed_sets(HOME / ".argonia/state", now), *old,
-                    *unused_keyed(HOME / ".argonia/state/bundle-parsed", now, JOB_DAYS, "a parsed source bundle nothing reads (parsed again on need)"),
-                    *(unread_place_caches(main, now, JOB_DAYS) if free_gb() < FLOOR_GB else ())):
-        by.setdefault(what, []).append(p)
-    for what, ps in by.items():
-        n = sum(_size(p) for p in ps)
-        freed += n
-        log(f"{verb} {len(ps)} ({what}; {n / 2**20:.0f} MB; first {ps[0]})")
-        for p in ps if not dry else ():
-            _rm(p)
-    return freed + evict_archives(main, dry, log)
+    return [*unnamed_sets(HOME / ".argonia/state", now), *old,
+            *unused_keyed(HOME / ".argonia/state/bundle-parsed", now, JOB_DAYS, "a parsed source bundle nothing reads (parsed again on need)")]
 
 
-def tidy_disk(main: Path, dry: bool, log) -> int:
-    now, freed = time.time(), big_first(main, dry, log)
-    verb = "would delete" if dry else "deleted"
-    try:   # look daemons of checkouts that are gone (tools/places/look/daemon.py reap)
-        import sys
-        sys.path.insert(0, str(main))
-        from tools.places.look.daemon import reap
-        for line in reap(dry):
-            log(f"{'would stop' if dry else 'stopped'} {line}")
-    except Exception as e:
-        log(f"look daemons not reaped: {e}")
-    jobs = stale_jobs(JOBS, now) if JOBS.is_dir() else []
+def job_spools(dry: bool, log) -> int:
+    jobs = stale_jobs(JOBS, time.time()) if JOBS.is_dir() else []
+    n = sum(f.stat().st_size for _, fs in jobs for f in fs)
     if jobs:
-        n = sum(sum(f.stat().st_size for f in fs) for _, fs in jobs)
-        freed += n
-        log(f"{verb} the spool of {len(jobs)} jobs ended over {JOB_DAYS:g} days ago ({n / 2**20:.0f} MB, {JOBS})")
-        if not dry:
-            for _, fs in jobs:
-                for f in fs:
-                    f.unlink(missing_ok=True)
-    for p, what in stale_scratch(now):
-        n = _size(p)
-        freed += n
-        log(f"{verb} {p} ({what}, untouched over {JOB_DAYS:g} days, {n / 2**20:.0f} MB)")
-        if not dry:
-            _rm(p)
-    for p, what in temp_leftovers(now):
-        n = _size(p)
-        freed += n
-        log(f"{verb} {p} ({what}, untouched over {TEMP_MIN:g} minutes and held by no process, {n / 2**20:.0f} MB)")
-        if not dry:
-            _rm(p)
-    for pat, n in temp_counts().items():
-        log(f"temp leftovers remain: {n} entries of {pat} in {tempfile.gettempdir()} (a maker leaks, or runs hold them)")
-    for what, items in (("subagent transcripts", old_subagent_transcripts(now)), ("Claude transcripts", old_transcripts(now)), ("VS Code servers", old_vscode_servers()),
-                        ("Claude CLI versions", old_claude_versions()), ("pip cache", big_pip_cache()),
-                        ("navmesh input rasters", navmesh_rasters([main, *(w["path"] for w in _lanes(main))], now)),
-                        ("studio compressed copies (the studio keeps none now)",
-                         whole_if_idle(HOME / ".argonia/cache/studio-z", now, 0, "the studio's old compressed copies")),
-                        ("joined dressing models", unused_joined([main, *(w["path"] for w in _lanes(main))], now)),
-                        ("place builder copies", old_place_tools(main, [w["path"] for w in _lanes(main)])),
-                        ("navmesh sample working files", navmesh_sample_leftovers(main, now)),
-                        ("soundscape sources", whole_if_idle(HOME / ".argonia/cache/listen", now, 1,
-                                                             "the soundscape mixer's extracted sources (extracted again for the next render)")),
-                        ("questform base index answers", unused_keyed(HOME / ".argonia/cache/baseindex", now, JOB_DAYS,
-                                                                      "a base index answer of inputs since changed")),
-                        *((f"decoded kit pieces ({d})", superseded(HOME / ".argonia/cache" / d, now, 2, "a kit piece's older build, decoded")
-                           + unused_keyed(HOME / ".argonia/cache" / d, now, JOB_DAYS, "a decoded kit piece nothing reads"))
-                          for d in ("kit-block", "kit-blocks")),
-                        ("raw walk films", raw_walk_films()),
-                        ("unnamed in-game stills", unnamed_stills(main, now)),
-                        ("npm cache", whole_if_idle(HOME / ".npm/_cacache", now, JOB_DAYS, "the npm download cache (refetched on need)")),
-                        ("look tiles and lane stills", look_leftovers(main, [w["path"] for w in _lanes(main)], now)),
-                        ("lane scratch", [(d, "a lane's scratch folder untouched over two days")
-                                          for d in sorted((HOME / ".argonia/scratch").glob("*"))
-                                          if (HOME / ".argonia/scratch").is_dir() and now - _newest(d) > JOB_DAYS * DAY]),
-                        ):
-        if not items:
-            continue
-        n = sum(_size(p) for p, _ in items)
-        freed += n
-        log(f"{verb} {len(items)} {what} ({n / 2**20:.0f} MB; {items[0][1]})")
-        if not dry:
-            for p, _ in items:
-                tick()
-                (rm_raster if what == "navmesh input rasters" else _rm)(p)
-    gone = [] if dry else empty_dirs(HOME / ".claude/projects") if (HOME / ".claude/projects").is_dir() else []
+        log(f"{'would delete' if dry else 'deleted'} the spool of {len(jobs)} jobs ended over {JOB_DAYS:g} days ago ({n / 2**20:.0f} MB, {JOBS})")
+    for f in (f for _, fs in jobs for f in fs if not dry):
+        f.unlink(missing_ok=True)
+    return n
+
+
+def transcripts_step(dry: bool, log) -> int:
+    now, root = time.time(), HOME / ".claude/projects"
+    n = delete_items([*old_subagent_transcripts(now), *old_transcripts(now)], dry, log)
+    gone = empty_dirs(root) if root.is_dir() and not dry else []
     for d in gone:
         d.rmdir()
     if gone:
         log(f"deleted {len(gone)} empty transcript folders")
-    git_housekeeping(main, dry, log)
-    if HOME == Path(os.path.expanduser("~")):   # the real machine, never a test's home
-        system_caches(dry, log)
-    return freed
+    return n
+
+
+def reap_looks(main: Path, dry: bool, log) -> None:
+    """Look daemons of checkouts that are gone (tools/places/look/daemon.py reap)."""
+    sys.path.insert(0, str(main))
+    from tools.places.look.daemon import reap
+    for line in reap(dry):
+        log(f"{'would stop' if dry else 'stopped'} {line}")
+
+
+def delete_items(items, dry: bool, log, rm=None) -> int:
+    """Delete each (path, why) as it is found, so a step cut at its budget leaves done what it had found; one line for each
+    why, with the count, the size and the largest. Returns the bytes."""
+    by: dict[str, list] = {}
+    try:
+        for p, what in items:
+            tick()
+            n = _size(p)
+            if not dry and (rm or _rm)(p) is False:
+                continue
+            row = by.setdefault(what, [0, 0, 0, p])
+            row[0] += 1
+            row[1] += n
+            if n > row[2]:
+                row[2:] = [n, p]
+    finally:
+        for what, (k, n, _, big) in by.items():
+            log(f"{'would delete' if dry else 'deleted'} {k} ({what}; {n / 2**20:.0f} MB; the largest {big})")
+    return sum(row[1] for row in by.values())
+
+
+def tidy_steps(main: Path, dry: bool, log, quiet: bool = True) -> list[tuple[str, bool, object]]:
+    """(name, always first, run) of every step of a pass. The ones marked are those that free the most (measured
+    2026-12-24: rasters 7.5 GB in 22 sets, worktrees 0.3 to 1.4 GB each, scratch 6.8, decoded kit pieces 3.1), largest
+    first; a new kind of large rubbish is a marked step. A step's work is found inside its run, never before it."""
+    now, home = time.time(), HOME
+    lanes = lambda: [w["path"] for w in _lanes(main)]  # noqa: E731
+
+    def items(find, rm=None):
+        return lambda: delete_items(find(), dry, log, rm)
+
+    def kit_pieces():
+        for d in ("kit-block", "kit-blocks"):
+            c = home / ".argonia/cache" / d
+            yield from superseded(c, now, 2, f"a kit piece's older build, decoded ({d})")
+            yield from ((f, w) for f, w in unused_keyed(c, now, UNREAD_DAYS, f"a decoded kit piece nothing reads ({d})") if f.exists())
+
+    return [
+        ("navmesh input rasters", True, items(lambda: navmesh_rasters([main, *lanes()], now), rm_raster)),
+        ("game file sets and earlier packs", True, items(lambda: sets_and_packs(main, now))),
+        ("cached mod archives", True, lambda: evict_archives(main, dry, log)),
+        ("decoded kit pieces", True, items(kit_pieces)),
+        ("place tools' unread pieces", True, items(lambda: unread_place_caches(main, now, UNREAD_DAYS) if free_gb() < FLOOR_GB else ())),
+        ("lane scratch", True, items(lambda: lane_scratch(home / ".argonia/scratch", now))),
+        ("worktrees", True, lambda: tidy_worktrees(main, dry, quiet, log) and None),
+        # last of the large ones: it takes only what the others left short of the floor
+        ("converted models", True, items(lambda: converted_models(main, now, (FLOOR_GB - free_gb()) * 2**30))),
+        ("transcripts", False, lambda: transcripts_step(dry, log)),
+        ("session and tool scratch", False, items(lambda: stale_scratch(now))),
+        ("place builder copies", False, items(lambda: old_place_tools(main, lanes()))),
+        ("joined dressing models", False, items(lambda: unused_joined([main, *lanes()], now))),
+        ("raw walk films", False, items(raw_walk_films)),
+        ("look tiles and lane stills", False, items(lambda: look_leftovers(main, lanes(), now))),
+        ("VS Code servers", False, items(old_vscode_servers)),
+        ("Claude CLI versions", False, items(old_claude_versions)),
+        ("pip cache", False, items(big_pip_cache)),
+        ("npm cache", False, items(lambda: whole_if_idle(home / ".npm/_cacache", now, JOB_DAYS, "the npm download cache (refetched on need)"))),
+        ("studio compressed copies", False, items(lambda: whole_if_idle(home / ".argonia/cache/studio-z", now, 0, "the studio's old compressed copies"))),
+        ("navmesh sample working files", False, items(lambda: navmesh_sample_leftovers(main, now))),
+        ("soundscape sources", False, items(lambda: whole_if_idle(home / ".argonia/cache/listen", now, 1,
+                                                                  "the soundscape mixer's extracted sources (extracted again for the next render)"))),
+        ("questform base index answers", False, items(lambda: unused_keyed(home / ".argonia/cache/baseindex", now, JOB_DAYS,
+                                                                          "a base index answer of inputs since changed"))),
+        ("job spools", False, lambda: job_spools(dry, log)),
+        ("temp leftovers", False, lambda: temp_step(now, dry, log)),
+        ("look daemons", False, lambda: reap_looks(main, dry, log)),
+        ("unnamed in-game stills", False, items(lambda: unnamed_stills(main, now))),
+        ("git housekeeping", False, lambda: git_housekeeping(main, dry, log)),
+        # the real machine alone, never a test's home
+        *([("system caches", False, lambda: system_caches(dry, log))] if home == Path(os.path.expanduser("~")) else ()),
+    ]
+
+
+def temp_step(now: float, dry: bool, log) -> int:
+    n = delete_items(temp_leftovers(now), dry, log)
+    for pat, k in temp_counts().items():
+        log(f"temp leftovers remain: {k} entries of {pat} in {tempfile.gettempdir()} (a maker leaks, or runs hold them)")
+    return n
+
+
+def step_order(steps: list, kept: dict) -> list:
+    """The marked steps in their order, then what the last pass never reached, then what it cut short, then the rest."""
+    rank = {"unreached": 0, "cut": 1}
+    return [s for s in steps if s[1]] + sorted((s for s in steps if not s[1]), key=lambda s: rank.get(kept.get(s[0]), 2))
+
+
+def run_steps(steps: list, log, kept_at: Path | None) -> list[str]:
+    """Run each step inside the pass's budget. A step may take half of what is left, so none keeps the budget from those
+    after it; a later step the last pass cut may take all of it, so one longer than half still ends. A step that fails is
+    said and the next one runs. `kept_at` holds what each came to, for the next pass. Returns the steps not finished."""
+    global _deadline
+    end, kept = _deadline, {}
+    if kept_at:
+        try:
+            kept = json.loads(kept_at.read_text())
+        except (OSError, ValueError):
+            pass
+    came = {name: "unreached" for name, _, _ in steps}
+    try:
+        for name, first, run in step_order(steps, kept):
+            t = time.monotonic()
+            if t >= end:
+                break
+            _deadline = end if end == float("inf") or (not first and kept.get(name) == "cut") else t + (end - t) / 2
+            try:
+                run()
+                came[name] = "done"
+            except OverBudget:
+                came[name] = "cut"
+                log(f"{name}: cut at {time.monotonic() - t:.0f} s, taken up again by the next pass")
+            except Exception as e:  # noqa: BLE001  one step's fault never keeps the disk from the others
+                came[name] = "failed"
+                log(f"{name}: not done ({type(e).__name__}: {str(e)[:160]})")
+    finally:
+        _deadline = end
+        if kept_at:
+            kept_at.parent.mkdir(parents=True, exist_ok=True)
+            kept_at.write_text(json.dumps(came, indent=1))
+    return [f"{n} {c}" for n, c in came.items() if c != "done"]
+
+
+def tidy_disk(main: Path, dry: bool, log, quiet: bool = True, only: set[str] | None = None) -> list[str]:
+    """Every step of the disk and the worktrees, or the named ones. Returns the steps not finished."""
+    steps = tidy_steps(main, dry, log, quiet)
+    wrong = (only or set()) - {s[0] for s in steps}
+    if wrong:
+        raise SystemExit(f"tidy: no step {', '.join(sorted(wrong))}; the steps are: {', '.join(s[0] for s in steps)}")
+    return run_steps([s for s in steps if not only or s[0] in only], log, None if dry or only else STATE / "tidy-steps.json")
 
 
 # ------------------------------------------------------------------------------------------- the bucket
@@ -1350,6 +1483,7 @@ def main(argv=None) -> int:
     t.add_argument("--quiet", action="store_true", help="only what was removed, and work kept that needs a decision")
     t.add_argument("--disk-only", action="store_true", help="worktrees and disk, never the bucket (the low-disk path)")
     t.add_argument("--bucket", action="store_true", help="the bucket pass now, whatever its once-a-day stamp says")
+    t.add_argument("--only", help="only these steps, by name, commas between (a wrong name lists them); whatever is free")
     for name in ("landed", "remove"):
         p = sub.add_parser(name)
         p.add_argument("worktree")
@@ -1378,10 +1512,12 @@ def main(argv=None) -> int:
             print(f"{wt.name}: everything in it is on main")
         return 0
 
-    return tidy(a.dry_run, a.quiet, a.disk_only, a.bucket, root)
+    return tidy(a.dry_run, a.quiet, a.disk_only, a.bucket, root,
+                only={x.strip() for x in a.only.split(",")} if a.only else None)
 
 
-def tidy(dry: bool, quiet: bool, disk_only: bool, bucket: bool, root: Path, budget: float = None) -> int:
+def tidy(dry: bool, quiet: bool, disk_only: bool, bucket: bool, root: Path, budget: float = None,
+         only: set[str] | None = None) -> int:
     """One tidy pass: one at a time (a second call says so and returns), at once when the disk is above its floor and
     nothing asked for more, and never past the budget. Under --quiet it prints one line."""
     global _deadline
@@ -1400,7 +1536,7 @@ def tidy(dry: bool, quiet: bool, disk_only: bool, bucket: bool, root: Path, budg
     lock.write(f"pid {os.getpid()} since {time.strftime('%H:%M:%S')}")
     lock.flush()
     before = free_gb()
-    full = dry or bucket or not disk_only and os.environ.get("TIDY_FULL") == "1"
+    full = dry or bucket or only or not disk_only and os.environ.get("TIDY_FULL") == "1"
     if before >= FLOOR_GB and not full:
         # above the floor nothing needs room: only the week-old Claude transcripts go, as always (cheap, one glob)
         n = 0
@@ -1418,11 +1554,12 @@ def tidy(dry: bool, quiet: bool, disk_only: bool, bucket: bool, root: Path, budg
     stopped = ""
     try:
         git(root, "fetch", "-q", "origin", check=False)
-        tidy_disk(root, dry, out)      # first: it is what frees room
-        tidy_worktrees(root, dry, quiet, out)
+        left = tidy_disk(root, dry, out, quiet, only)      # first: it is what frees room
+        if left:
+            stopped = f"not finished, the next tidy carries on: {', '.join(left)}; "
         stamp = STATE / "tidy-bucket.stamp"
         due = not stamp.exists() or time.time() - stamp.stat().st_mtime > BUCKET_EVERY_H * 3600
-        if not disk_only and (bucket or dry or due):
+        if not disk_only and not only and (bucket or dry or due):
             try:
                 tidy_bucket(root, dry, quiet, out)
                 if not dry:
@@ -1430,7 +1567,7 @@ def tidy(dry: bool, quiet: bool, disk_only: bool, bucket: bool, root: Path, budg
             except (RuntimeError, subprocess.SubprocessError, OSError) as e:
                 out(f"bucket pass skipped ({e}); it runs again next time")
     except OverBudget:
-        stopped = f"stopped at its {_deadline - t0:.0f} s budget, the next tidy carries on; "
+        stopped += f"stopped at its {_deadline - t0:.0f} s budget, the next tidy carries on; "
     finally:
         _deadline = float("inf")
     after = free_gb()

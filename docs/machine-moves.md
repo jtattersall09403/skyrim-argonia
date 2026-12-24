@@ -69,8 +69,17 @@ grain of files, not rows.
 when a named rule proves nothing needs it. `tidy --dry-run` prints exactly what would go and why, and what is kept
 and by which reference. It never holds anyone: above the disk floor it returns at once (only week-old Claude
 transcripts go; `TIDY_FULL=1` runs it all), one runs at a time (a second says "already running" and returns), a pass
-stops at its 90 s budget before its next decision and the next tidy carries on (verdicts on lane files are kept in
-`~/.argonia/state/tidy-verdicts.json`), and `--quiet` prints one line. Nobody has to ask for it; it runs:
+ends at its 90 s budget, and `--quiet` prints one line.
+
+A pass is a list of steps (`tidy_steps`), each finding and deleting its own rubbish inside its own share of the budget
+(half of what is left), so no scan stands in front of another step's deletions. The steps that free the most go first
+in every pass, largest first: navmesh rasters, game file sets and packs, mod archives, decoded kit pieces, the place
+tools' unread pieces, lane scratch, worktrees, converted models. A step cut at its share leaves deleted what it had
+found; what a pass did not reach or cut goes before the other small steps in the next one
+(`~/.argonia/state/tidy-steps.json`), the worktrees go on after the last one judged, and verdicts on lane files are kept
+(`tidy-verdicts.json`). The pass's line says which steps it did not finish. A new kind of large rubbish is a new step
+with its place in that order. `tooling/disk.sh tidy --only "<step>,<step>"` runs the named steps alone, whatever is
+free; `TIDY_BUDGET_S=600` before it gives a hand run longer. Nobody has to ask for the tidy; it runs:
 
 | When | Where it is wired | What runs |
 |---|---|---|
@@ -104,17 +113,23 @@ is never touched), tool scratch under `/tmp` untouched for two days, a session's
 has ended (no process of it runs, its transcript has not been written for three days) and nothing in the folder
 changed for two days, and the cached mod archives the
 bucket's `mods/` holds once they pass 1 GB or the disk is under its floor (`stack.py evict` checks each against the
-manifest's hash first; `stack.py fetch` takes it back in minutes). Before the slow scans, every pass deletes the large
-and quick ones (`big_first`): sets of game files no mark names, downloads cut off, earlier packs of ours the bucket
-holds, parsed source bundles unread for two days and, under the floor, the place tools' cached pieces and the C# tool's
-builds unread for two days (11.8 GB on 2026-12-23). Also: subagent transcripts
+manifest's hash first; `stack.py fetch` takes it back in minutes); sets of game files no mark names, downloads cut
+off, packs of ours under a name no row gives them that the bucket holds, and parsed source bundles unread for two days.
+Under the floor alone: the place tools' cached pieces and the C# tool's builds unread for a day (the finest the file
+system tells: it marks a read once a day), and, last of the large ones, the studio's converted models and textures of
+the main tree (`out/places/assets/mesh` and `tex`), the longest unused first and only as many as the floor needs, none
+used in the last three hours. A converted model is made again from the mods on the next ask, 0.11 s each (3,362 models
+in 381 s, the warm report), so the first opening of a place whose models went takes up to a minute more. The rest of
+the main tree's `out/places` (shards, bundles, plugin, search, catalogue) is what lanes and the studio read as built
+and stays. Also: subagent transcripts
 (`~/.claude/projects/<project>/<session>/subagents/`) unwritten for 7 days, of a session that has ended by the
 same test (top-level session transcripts are never touched); VS Code CLI servers (`~/.vscode/cli/servers/Stable-*`)
 but the newest and any a running process uses; Claude CLI versions (`~/.local/share/claude/versions`) but the one
 `claude` resolves to, the newest other and any a process runs; and the pip cache (`~/.cache/pip`) once it passes
 200 MB. `disk.sh report` shows how much of the transcripts is subagent transcripts. Also: the navmesh tool's input
-rasters (`in/*.f32`, `in/*.u8` of every place, draft-check and sample navmesh build, never the world's own) untouched
-for two days, since every build writes them whole; the studio's compressed copies cut to their newest 1.5 GB
+rasters (`in/*.f32`, `in/*.u8` of every place, draft-check and sample navmesh build, never the world's own) once their
+build has ended: they hold the whole province, 340 MB whatever the place's size, and every build writes them whole. A
+place's build deletes its own (`tools/navmesh` `drop_inputs`); the tidy takes what a stopped build left; the studio's compressed copies cut to their newest 1.5 GB
 (`TIDY_ZCACHE_GB`). Installed mods are never thinned: a place drafted later carries from them, so every file a mod installs is kept whether anything uses it yet or not. The staged mod packs (`~/.argonia/stack`) are never the tidy's: only stack.py's own commands (stage, prune, evict) change them, and the tidy refuses any path under them; `tooling/pack_cut.py --dry-run` only lists. `python3 tooling/stack_record.py check` reads the installed record against the disk (0 missing is the rule; the update of the play machine says any miss loudly and the deploy check is red on it); `python3 infra/gpu-box/stack.py stage --again $(python3 tooling/stack_record.py rows)` lays a mod with a file missing whole again.
 
 **Bucket** (`s3://argonia-private-050977237313`). Things are deleted only under `nw/terrain/`, `nw/plugin/` and

@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # The build VM's disk and the private bucket stay lean, by themselves (docs/machine-moves.md, "Tidying is automatic").
 #   tooling/disk.sh report              what fills the disk, by kind, and the state of each lane worktree
-#   tooling/disk.sh tidy [--dry-run] [--quiet] [--disk-only] [--bucket]
+#   tooling/disk.sh tidy [--dry-run] [--quiet] [--disk-only] [--bucket] [--only "STEP,STEP"]
 #                                       one at a time, at once above the disk floor (only week-old transcripts go), never past
-#                                       TIDY_BUDGET_S (90 s); --quiet prints one line; TIDY_FULL=1 runs the whole pass above the floor
+#                                       TIDY_BUDGET_S (90 s), each step within its share and the largest first; --quiet prints one line;
+#                                       --only runs the named steps (a wrong name lists them); TIDY_FULL=1 runs the whole pass above the floor
 #                                       the one tidy: deletes, never archives; safe to interrupt and to run twice.
 #       worktrees   a lane worktree goes with its branch when nothing works in it, nothing in it changed for IDLE_H
 #                   hours (default 3) and all its content is on origin/main, compared by content; one with content
@@ -46,5 +47,5 @@ tidy)  # one line first: whether the tree the studio serves is level with origin
   case " $* " in *" --quiet "*) ;; *) "$PY" "$here/level_main.py" --line 2>/dev/null || true ;; esac
   exec "$PY" "$here/tidy.py" "$@" ;;
 landed) exec "$PY" "$here/tidy.py" "$@" ;;
-*) sed -n 2,17p "$0"; exit 2 ;;
+*) sed -n 2,18p "$0"; exit 2 ;;
 esac

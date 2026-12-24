@@ -316,8 +316,8 @@ def test_session_procs_reads_this_process_tree(monkeypatch):
     sid = "test-session-of-tidy"
     # the child says it is ready only once it runs with its own environment: a process read between its fork and
     # its exec still shows its parent's
-    p = subprocess.Popen(["sh", "-c", "echo ready; exec sleep 30"], env={**os.environ, "CLAUDE_CODE_SESSION_ID": sid},
-                         stdout=subprocess.PIPE, text=True)
+    p = subprocess.Popen(["sh", "-c", "echo ready; read x"], env={**os.environ, "CLAUDE_CODE_SESSION_ID": sid},
+                         stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)   # no exec after "ready": it empties environ a moment
     assert p.stdout.readline().strip() == "ready"
     try:
         assert sid in tidy.session_procs()
@@ -420,6 +420,8 @@ def test_raw_walk_films_go_once_cut_but_never_the_current_walk(tmp_path):
 def test_tidy_disk_applies_the_four_rules(tmp_path, monkeypatch):
     home = tmp_path / "home"
     monkeypatch.setattr(tidy, "HOME", home)
+    monkeypatch.setattr(tidy, "STATE", home / ".argonia/state")
+    monkeypatch.setattr(tidy, "JOBS", home / ".argonia/jobs")
     monkeypatch.setattr(tidy, "PIP_MB", 0.0005)
     monkeypatch.setattr(tidy, "session_procs", lambda: set())
     monkeypatch.setattr(tidy, "stale_scratch", lambda now: [])
@@ -443,7 +445,7 @@ def test_tidy_disk_applies_the_four_rules(tmp_path, monkeypatch):
     assert not old.exists() and not (home / ".cache/pip").exists()
     assert not (home / ".vscode/cli/servers/Stable-a").exists() and (home / ".vscode/cli/servers/Stable-b").exists()
     assert not (home / ".local/share/claude/versions/1").exists()
-    assert any("subagent transcripts" in l for l in lines)
+    assert any("a subagent transcript" in l for l in lines)
 
 
 def test_navmesh_rasters_go_once_their_build_ended(tmp_path):
@@ -608,11 +610,14 @@ def test_look_tiles_and_a_lanes_old_stills_go(tmp_path, monkeypatch):
     write(main / "out/places/look/p/a.png", "main's still")
     write(ln / "out/places/look/p/old.png", "x")
     write(ln / "out/places/look/p/new.png", "x")
+    write(main / "out/places/look/8bcca844t/p/lane.png", "a lane's, drawn through the main tree")
+    _age(main / "out/places/look/8bcca844t/p/lane.png", 2)
     for p in (tiles, tmp_path / "home/.argonia/state/ingame-check/701-x.png", main / "out/places/look/p/a.png",
               ln / "out/places/look/p/old.png"):
         _age(p, 2)
     got = sorted(str(p.relative_to(tmp_path)) for p, _ in tidy.look_leftovers(main, [ln], time.time()))
-    assert got == ["home/.argonia/state/ingame-check/701-x-tiles", "lane/out/places/look/p/old.png"]
+    assert got == ["home/.argonia/state/ingame-check/701-x-tiles", "lane/out/places/look/p/old.png",
+                   "main/out/places/look/8bcca844t/p/lane.png"]
 
 
 def test_a_landed_lanes_own_out_goes_with_its_worktree(repo, monkeypatch):
@@ -833,11 +838,85 @@ def test_sets_no_mark_names_and_earlier_packs_go(tmp_path):
     assert got == ["built-a-111.tar", "x.7z.part"]
 
 
-def test_the_large_quick_ones_go_before_the_slow_scans():
-    with open(tidy.__file__, encoding="utf-8") as f:
-        s = f.read()
-    b = s[s.index("def tidy_disk("):]
-    assert b.index("big_first(") < b.index("stale_scratch(")
+def _slow():
+    while True:
+        tidy.tick()
+
+
+def test_a_step_past_its_share_never_keeps_the_budget_from_the_rest(tmp_path, monkeypatch):
+    """2026-12-24: every scan of a pass ran before its first deletion, so 7.5 GB of rasters stood at 8 GB free while each
+    pass spent its 90 s on finding transcripts and stills."""
+    kept, ran = tmp_path / "steps.json", []
+    steps = [("big slow", True, _slow), ("big", True, lambda: ran.append("big")), ("small slow", False, _slow),
+             ("small", False, lambda: ran.append("small")), ("broken", False, lambda: 1 / 0), ("last", False, lambda: ran.append("last"))]
+    monkeypatch.setattr(tidy, "_deadline", time.monotonic() + 0.4)
+    left = tidy.run_steps(steps, lambda s: None, kept)
+    assert ran == ["big", "small", "last"] and left == ["big slow cut", "small slow cut", "broken failed"]
+
+
+def test_the_next_pass_takes_up_what_the_last_left(tmp_path):
+    steps = [(n, n == "big", lambda: None) for n in ("big", "a", "b", "c")]
+    order = [s[0] for s in tidy.step_order(steps, {"big": "done", "a": "done", "b": "cut", "c": "unreached"})]
+    assert order == ["big", "c", "b", "a"]
+
+
+def test_a_cut_step_leaves_done_what_it_had_found(tmp_path):
+    for n in ("a", "b"):
+        write(tmp_path / n, "x")
+
+    def find():
+        yield tmp_path / "a", "why"
+        raise tidy.OverBudget
+
+    said = []
+    with pytest.raises(tidy.OverBudget):
+        tidy.delete_items(find(), False, said.append)
+    assert not (tmp_path / "a").exists() and (tmp_path / "b").exists() and "deleted 1 (why" in said[0]
+
+
+def test_the_steps_that_free_the_most_come_first(tmp_path):
+    names = [(s[0], s[1]) for s in tidy.tidy_steps(tmp_path, True, print)]
+    assert names[0] == ("navmesh input rasters", True)
+    first = [f for _, f in names]
+    assert first == sorted(first, reverse=True) and ("worktrees", True) in names and ("transcripts", False) in names
+    with pytest.raises(SystemExit, match="no step wrong"):
+        tidy.tidy_disk(tmp_path, True, print, only={"wrong"})
+
+
+def test_an_abandoned_worktrees_verdicts_are_met_again_by_the_next_pass(repo, monkeypatch):
+    wt = lane(repo, "a")
+    write(wt / "new.py", "a line of work main never held at all\n")
+    first = tidy.unlanded(repo, wt)
+    time.sleep(1.1)   # the next snapshot is another commit
+    monkeypatch.setattr(tidy, "_file_unlanded", lambda *a: pytest.fail("worked out again"))
+    assert tidy.unlanded(repo, wt) == first and first
+
+
+def test_the_worktree_step_goes_on_after_the_last_one_judged(repo, monkeypatch):
+    for n in ("a", "b", "c"):
+        lane(repo, n)
+    seen = []
+
+    def busy(wt, lock=None):
+        seen.append(wt.name)
+        if len(seen) == 2:
+            raise tidy.OverBudget
+        return "x"
+    monkeypatch.setattr(tidy, "busy", busy)
+    with pytest.raises(tidy.OverBudget):
+        tidy.tidy_worktrees(repo, False, True, lambda s: None)
+    tidy.tidy_worktrees(repo, False, True, lambda s: None)
+    assert seen[:2] == ["a", "b"] and seen[2:] == ["c", "a", "b"]
+
+
+def test_converted_models_go_longest_unused_first_and_only_as_many_as_needed(tmp_path):
+    now, d = time.time(), tmp_path / "out/places/assets/mesh/00"
+    for n, h in (("old", 9), ("older", 12), ("new", 1)):
+        write(d / n, "x" * 100)
+        os.utime(d / n, (now, now - h * 3600))
+    assert [p.name for p, _ in tidy.converted_models(tmp_path, now, 50)] == ["older"]
+    assert [p.name for p, _ in tidy.converted_models(tmp_path, now, 1e9)] == ["older", "old"]
+    assert list(tidy.converted_models(tmp_path, now, -1)) == []
 
 
 def test_a_place_tools_unread_pieces_go(tmp_path, monkeypatch):
