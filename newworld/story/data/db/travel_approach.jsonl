@@ -118,7 +118,7 @@
 {"place_id":"outpost-1-m81","stop_place_id":"julo","travel_mode_id":"boat","foot_m":477,"way":"water","remote":0,"why":"477 m over the water from the boat stop at Julo"}
 {"place_id":"outpost-12-m63","stop_place_id":"tsonac","travel_mode_id":"boat","foot_m":1195,"way":"road","remote":0,"why":"1195 m by road from the boat stop at Tsonac"}
 {"place_id":"outpost-14-m85","stop_place_id":"yulca","travel_mode_id":"boat","foot_m":385,"way":"water","remote":0,"why":"385 m over the water from the boat stop at Alten Corimont"}
-{"place_id":"outpost-2-m68","stop_place_id":"stormhold","travel_mode_id":"boat","foot_m":854,"way":"marsh","remote":0,"why":"854 m across the marsh on foot from the boat stop at Stormhold"}
+{"place_id":"outpost-2-m68","stop_place_id":"helstrom","travel_mode_id":"boat","foot_m":1066,"way":"marsh","remote":0,"why":"1066 m across the marsh on foot from the boat stop at Helstrom"}
 {"place_id":"outpost-2-m96","stop_place_id":"korydon","travel_mode_id":"boat","foot_m":419,"way":"marsh","remote":0,"why":"419 m across the marsh on foot from the boat stop at Korydon"}
 {"place_id":"outpost-22-m77","stop_place_id":"inoja","travel_mode_id":"boat","foot_m":417,"way":"marsh","remote":0,"why":"417 m across the marsh on foot from the boat stop at Inoja"}
 {"place_id":"outpost-23-m64","stop_place_id":"tsonac","travel_mode_id":"boat","foot_m":511,"way":"road","remote":0,"why":"511 m by road from the boat stop at Tsonac"}

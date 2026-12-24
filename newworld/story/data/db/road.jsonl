@@ -384,3 +384,4 @@
 {"id":"link-fort-thornmoth-thorn","road_class_id":"minor","from_node_id":"22","to_node_id":"on-346@link-fort-thornmoth-thorn","length_m":283.0,"crosses_water_m":15.9}
 {"id":"link-noota-nara-fort-chalkmoth","road_class_id":"minor","from_node_id":"n-noota-nara","to_node_id":"on-278@link-noota-nara-fort-chalkmoth","length_m":91.5,"crosses_water_m":0.0}
 {"id":"link-urvyn-farm","road_class_id":"minor","from_node_id":"20","to_node_id":"on-342@link-urvyn-farm","length_m":30.8,"crosses_water_m":0.0}
+{"id":"link-weaverbird-ranvos-landing","road_class_id":"minor","from_node_id":"45","to_node_id":"294","length_m":138.7,"crosses_water_m":43.0}

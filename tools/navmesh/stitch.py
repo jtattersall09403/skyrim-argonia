@@ -418,11 +418,11 @@ RING = [(dx, dy) for dx in (-1, 0, 1) for dy in (-1, 0, 1) if dx or dy]
 KEY_RING = [(dx, dy) for dx in range(-2, 3) for dy in range(-2, 3) if dx or dy]
 
 
-def _salt(grid: Grid, world_local: int, legacy: bool = False) -> bytes | None:
-    """What every cell's stitch key shares: the grid, the masters and the code the stitch runs - `run` and every
-    definition it reaches (codekey.defs_code), so an edit to code the stitch never runs (read_navm, the checks) keeps
-    every cell. `legacy`: the older key over the four files' whole bytes at memo.LEGACY_REV, whose stitch is proven
-    to write the same bytes; a cell kept under it is taken and its key rewritten (the rekey path)."""
+def _salt(grid: Grid, world_local: int, legacy: bool = False, code: str | None = None) -> bytes | None:
+    """What every cell's stitch key shares: the grid, the masters and the code the stitch runs - `_run` and every
+    definition it reaches (codekey.defs_code), so an edit to code the stitch never runs (read_navm, the checks, this
+    key's own code) keeps every cell. `legacy`: the older key over the four files' whole bytes at memo.LEGACY_REV,
+    whose stitch is proven to write the same bytes. `code`: a code digest to key by in place of today's."""
     h = hashlib.sha256(f"{STITCH_VERSION}|{grid}|{world_local}|{MASTERS}|{SELF_FILE}".encode() + (b"|stacked" if STACKED else b""))
     if legacy:
         from tools.navmesh.memo import legacy_bytes
@@ -432,9 +432,13 @@ def _salt(grid: Grid, world_local: int, legacy: bool = False) -> bytes | None:
                 return None
             h.update(b)
     else:
-        from tools.newworld import codekey
-        h.update(b"defs1:" + codekey.defs_code(__name__, ("run",)).encode())
+        h.update(b"defs1:" + (code or _code()).encode())
     return h.digest()
+
+
+def _code() -> str:
+    from tools.newworld import codekey
+    return codekey.defs_code(__name__, ("_run",))
 
 
 def cell_key(salt: bytes, digests: dict, c: tuple) -> str:
@@ -454,6 +458,14 @@ def _read_meta(p: Path):
 
 
 def run(out: Path, box, grid: Grid, world_local: int) -> dict:
+    """The stitch (`_run`) under today's key, taking a cell kept under a key whose code is proven to write the same
+    bytes (memo.same_code, the older whole-file key). The keys are made here, outside the code they are made of."""
+    from tools.navmesh.memo import same_code
+    older = [_salt(grid, world_local, code=c) for c in same_code("stitch", _code())] + [_salt(grid, world_local, legacy=True)]
+    return _run(out, box, grid, world_local, _salt(grid, world_local), [s for s in older if s is not None])
+
+
+def _run(out: Path, box, grid: Grid, world_local: int, salt: bytes, older: list[bytes]) -> dict:
     """Stitch every raw cell of `box` under out/raw into out/navm and out/navi.json; returns the totals.
 
     Checkpoint (decision 0037): each cell's NAVM line and NVMI are kept in out/stitch/x_y.json under the sha256 of
@@ -475,9 +487,7 @@ def run(out: Path, box, grid: Grid, world_local: int) -> dict:
             for _ in read_raw(p, want=lambda x, y: False, digests=digests):
                 pass
     cells = {k for k, d in digests.items() if d is not None}
-    salt = _salt(grid, world_local)
     keys = {c: cell_key(salt, digests, c) for c in cells}
-    legacy = _salt(grid, world_local, legacy=True)
     meta = {}
     built = set()
     rekeyed = 0
@@ -486,7 +496,7 @@ def run(out: Path, box, grid: Grid, world_local: int) -> dict:
         m = _read_meta(p)
         if m and m.get("key") == keys[c]:
             meta[c] = m
-        elif m and legacy is not None and m.get("key") == cell_key(legacy, digests, c):
+        elif m and any(m.get("key") == cell_key(o, digests, c) for o in older):
             m["key"] = keys[c]
             lines = p.read_bytes().split(b"\n", 1)
             tmp = p.with_suffix(".tmp")
@@ -497,7 +507,7 @@ def run(out: Path, box, grid: Grid, world_local: int) -> dict:
         else:
             built.add(c)
     if rekeyed:
-        print(f"stitch: {rekeyed} cells kept under the older whole-file key, rekeyed", flush=True)
+        print(f"stitch: {rekeyed} cells kept under an older key of the same code, rekeyed", flush=True)
     active = set(built)
     for (x, y) in built:
         active.update((x + dx, y + dy) for dx, dy in RING if (x + dx, y + dy) in cells)

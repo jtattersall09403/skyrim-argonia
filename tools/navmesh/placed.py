@@ -275,14 +275,14 @@ ROW_CODE = (Path(__file__).with_name("solid.py"), Path(__file__).with_name("pose
 
 
 def row_code_key(legacy: bool = False) -> str | None:
-    """The code part of every row's key: `_row_job` and `row_key` and every definition they reach (codekey.defs_code),
+    """The code part of every row's key: `_part_job` (with `_row_job`) and `row_key` and every definition they reach (codekey.defs_code),
     so an edit to code that makes no row (reading shards, the floors) keeps every row. `legacy`: the older key over
     ROW_CODE's whole bytes at memo.LEGACY_REV, whose rows are proven the same; a row kept under it is taken and its
     key rewritten (the rekey path)."""
     import hashlib
     if not legacy:
         from tools.newworld import codekey
-        return "defs1:" + codekey.defs_code(__name__, ("_row_job", "row_key"))
+        return "defs1:" + codekey.defs_code(__name__, ("_part_job", "row_key"))
     from tools.navmesh.memo import legacy_bytes
     h = hashlib.sha256()
     for f in ROW_CODE:
@@ -375,6 +375,83 @@ def _kept_runs(path: Path) -> np.ndarray:
         return np.load(path)
 
 
+PART = 8   # cells: a row that is made again is made in stretches this long, each kept under its own things and ground
+
+
+def _part_job(s: int):
+    """`_row_job`'s answer, to the byte, for a row whose key moved, made from stretches of PART cells: a stretch whose
+    own things, their collision and the ground they reach stand is taken from the row's kept stretches
+    (`<cache>/parts/cy<+NNN>.npz`). A road's bed moves the ground of a few cells of a row 212 long. The probes are
+    picked by a thing's place in the whole row, so they are measured here, never kept."""
+    from tools.navmesh import solid
+    J = _JOB
+    if J.get("parts") is None:
+        return _row_job(s)
+    h, frame, (i_lo, i_hi, j_lo, j_hi) = J["h"], J["frame"], J["window"]
+    x0u, ytop, step = frame
+    file = J["parts"] / f"cy{s:+04d}.npz"
+    try:
+        with np.load(file) as z:
+            meta = json.loads(str(z["meta"]))
+            kept = {m["key"]: (z[f"b{k}"], m["band"]) for k, m in meta.items()}
+    except (OSError, ValueError, KeyError):
+        kept = {}
+    rec = {"fed": 0, "triangles": 0, "band_triangles": 0, "producers": {}}
+    parts: dict[int, list[dict]] = {}
+    probe = []
+
+    def tris(x):
+        return world_tris(J["tris"][x["k"]] if x.get("box") is None else nif._box_tris(-np.array(x["box"], float), np.array(x["box"], float)), x)
+    for x in J["rows"][s]:
+        parts.setdefault(int(x["pos"][0] // (PART * CELL)), []).append(x)
+        rec["triangles"] += len(J["tris"][x["k"]]) if x.get("box") is None else 12
+        if x["inside"]:
+            rec["fed"] += 1
+            rec["producers"][x["who"]] = rec["producers"].get(x["who"], 0) + 1
+            if rec["fed"] % J["sample"] == 0:
+                gz = float(h[min(max(int(round((ytop - x["pos"][1]) / step)), 0), h.shape[0] - 1), min(max(int(round((x["pos"][0] - x0u) / step)), 0), h.shape[1] - 1)])
+                f = footprint(tris(x), gz)
+                if f is not None:
+                    probe.append([float(f.stand[0]), float(f.stand[1]), f.radius, f.top])
+    got, meta, arrays, made = [], {}, {}, 0
+    cs = params.CELL_SIZE
+    for b in sorted(parts):
+        xs = parts[b]
+        far = max(x["reach"] for x in xs)
+        reach = (int((b * PART * CELL - far) // cs), int(((b + 1) * PART * CELL + far) // cs) + 1)   # what its things reach, in columns
+        key = row_key(J["code"], reach, frame, h, J["sample"], s, xs, J["digest"])
+        if key in kept:
+            runs, band = kept[key]
+        else:
+            made += 1
+            rr, band = [], 0
+            for x in xs:
+                a, n = blocked_columns(tris(x), h, frame)
+                band += n
+                if len(a):
+                    rr.append(a)
+            runs = np.concatenate(rr) if rr else np.zeros((0, 3), np.int32)
+        rec["band_triangles"] += int(band)
+        meta[b], arrays[f"b{b}"] = {"key": key, "band": int(band)}, runs
+        if len(runs):
+            got.append(runs)
+    runs = np.zeros((0, 3), np.int32)
+    if got:
+        rr = np.concatenate(got)
+        ja, jb = max(int(rr[:, 0].min()), j_lo), min(int(rr[:, 0].max()), j_hi - 1)
+        if jb >= ja:
+            mask = np.zeros((jb - ja + 1, i_hi - i_lo), bool)
+            solid.paint(mask, i_lo, ja, rr)
+            runs = solid.runs(mask, i_lo, ja)
+    rec["columns"] = int((runs[:, 2] - runs[:, 1] + 1).sum()) if len(runs) else 0
+    rec["probe"] = probe
+    tmp = file.with_suffix(".tmp")
+    with open(tmp, "wb") as fh:
+        np.savez_compressed(fh, meta=np.array(json.dumps(meta)), **arrays)
+    tmp.replace(file)
+    return s, runs, rec, made, len(parts)
+
+
 def write_rows(refs_dir: Path, data: Path, out: Path, box, heights: np.ndarray, frame, cache: Path | None = None, resolver=None,
                sample: int = 8, workers: int | None = None, exclude: Cleared | None = None, dry: bool = False) -> dict:
     """The new world's placed collision for the cells of `box`, reduced to the voxel columns it blocks (solid.py):
@@ -383,7 +460,7 @@ def write_rows(refs_dir: Path, data: Path, out: Path, box, heights: np.ndarray, 
     of its first sample and the sample spacing.
 
     The work is done a row of references at a time and kept under `cache` (`cy<+NNN>.npy` with `.json`), each row
-    under the digest of what it is made from: its references, their bases' collision, the ground they can reach,
+    (made again in stretches of its own, `_part_job`) under the digest of what it is made from: its references, their bases' collision, the ground they can reach,
     the box, the rule's numbers and the code that reduces them (ROW_CODE). A row whose digest stands is not built
     again. References standing where `exclude` holds one (a place's cleared world plants) are not read, and
     `tally.json` then says how many of them the shards held (`cleared`).
@@ -462,7 +539,9 @@ def write_rows(refs_dir: Path, data: Path, out: Path, box, heights: np.ndarray, 
     if exclude is not None:
         tally["cleared"] = len(exclude.found)
     h = np.ascontiguousarray(heights, np.float32)
-    code, code_old = row_code_key(), row_code_key(legacy=True)
+    code = row_code_key()
+    from tools.navmesh.memo import same_code     # older code proven to make the same rows: a row kept under it is rekeyed
+    older = ["defs1:" + c for c in same_code("rows", code.removeprefix("defs1:"))] + [row_code_key(legacy=True)]
     keys = {}
     for s in rows:
         keys[s] = row_key(code, window, (x0u, ytop, step), h, sample, s, rows[s], digest)
@@ -477,9 +556,9 @@ def write_rows(refs_dir: Path, data: Path, out: Path, box, heights: np.ndarray, 
         try:
             rec = json.loads((cache / f"cy{s:+04d}.json").read_text())
             if rec["key"] != keys[s]:
-                if code_old is None or rec["key"] != row_key(code_old, window, (x0u, ytop, step), h, sample, s, rows[s], digest):
+                if not any(c is not None and rec["key"] == row_key(c, window, (x0u, ytop, step), h, sample, s, rows[s], digest) for c in older):
                     raise ValueError
-                rec["key"] = keys[s]          # kept under the older whole-file key of this same code: rekeyed
+                rec["key"] = keys[s]          # kept under an older key of this same code: rekeyed
                 (cache / f"cy{s:+04d}.json.tmp").write_text(json.dumps(rec, sort_keys=True) + "\n")
                 (cache / f"cy{s:+04d}.json.tmp").replace(cache / f"cy{s:+04d}.json")
             built[s] = (_kept_runs(cache / f"cy{s:+04d}.npy"), rec)
@@ -488,10 +567,21 @@ def write_rows(refs_dir: Path, data: Path, out: Path, box, heights: np.ndarray, 
     reused = len(built)
     if dry:   # the counter's answer: which rows a build would make again, nothing built or written
         return {"stale_rows": sorted(stale), "rows": len(rows)}
-    _JOB.update(h=h, frame=(x0u, ytop, step), window=window, rows=rows, tris=models.tris, sample=sample)
+    parts = cache / "parts" if cache is not None else None
+    if parts is not None:
+        parts.mkdir(exist_ok=True)
+        for f in parts.iterdir():
+            if shard_row(Path(f.name.split(".")[0] + ".jsonl")) not in rows:
+                f.unlink()
+    _JOB.update(h=h, frame=(x0u, ytop, step), window=window, rows=rows, tris=models.tris, sample=sample, parts=parts,
+                code=code, digest=digest)
+    stretches = [0, 0]
 
     def keep(got) -> None:      # each row kept as it is made: a build cut short takes up where it was, and holds no row's runs
-        s, runs, rec = got
+        s, runs, rec, *n = got
+        if n:
+            stretches[0] += n[0]
+            stretches[1] += n[1]
         rec["key"] = keys[s]
         if cache is not None:
             tmp = cache / f"cy{s:+04d}.npy.tmp"
@@ -514,13 +604,13 @@ def write_rows(refs_dir: Path, data: Path, out: Path, box, heights: np.ndarray, 
             gc.freeze()
             try:
                 with mp.get_context("fork").Pool(n_proc) as pool:
-                    for got in pool.imap_unordered(_row_job, stale):
+                    for got in pool.imap_unordered(_part_job, stale):
                         keep(got)
             finally:
                 gc.unfreeze()
         else:
             for s in stale:
-                keep(_row_job(s))
+                keep(_part_job(s))
     finally:
         _JOB.clear()
     probe = []
@@ -572,7 +662,7 @@ def write_rows(refs_dir: Path, data: Path, out: Path, box, heights: np.ndarray, 
                 f.unlink()
     np.save(out / "probe.npy", np.array(probe, np.float64).reshape(-1, 4))
     (out / "tally.json").write_text(json.dumps(tally, indent=1, sort_keys=True) + "\n")
-    print(json.dumps({"placed rows": {"built": len(stale), "reused": reused}}), flush=True)
+    print(json.dumps({"placed rows": {"built": len(stale), "reused": reused, "stretches made": stretches[0], "of": stretches[1]}}), flush=True)
     return tally
 
 

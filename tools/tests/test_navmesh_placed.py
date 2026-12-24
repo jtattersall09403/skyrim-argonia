@@ -97,6 +97,11 @@ def test_a_row_kept_under_other_code_is_built_again(tmp_path, monkeypatch, capsy
         placed.write_rows(tmp_path / "refs", tmp_path, tmp_path / "objects", BOX, ground(), FRAME, cache=tmp_path / "rows",
                           resolver=Resolver(), sample=1)
         return json.loads(capsys.readouterr().out.strip().splitlines()[-1])["placed rows"]
+    rows_ = run
+
+    def run():
+        got = rows_()
+        return {k: got[k] for k in ("built", "reused")}
     assert run() == {"built": 2, "reused": 0}
     assert run() == {"built": 0, "reused": 2}
     monkeypatch.setattr(placed, "row_code_key", lambda legacy=False: None if legacy else "code-b")
@@ -112,7 +117,7 @@ def test_a_build_cut_short_takes_up_where_it_was_and_holds_no_row_whole(tmp_path
     """2026-12-23: a whole build held every reference as a dict and every row's columns until the last row was done:
     over a gigabyte in the parent, copied by each worker, and seventeen minutes lost when it was stopped."""
     write_refs(tmp_path / "refs", ROCK)
-    job, held = placed._row_job, []
+    job, held = placed._part_job, []
 
     def dies(s):
         held.append(type(placed._JOB["rows"]))
@@ -121,13 +126,13 @@ def test_a_build_cut_short_takes_up_where_it_was_and_holds_no_row_whole(tmp_path
         return job(s)
     kw = dict(cache=tmp_path / "rows", resolver=Resolver(), sample=1)
     run = lambda **k: placed.write_rows(tmp_path / "refs", tmp_path, tmp_path / "objects", BOX, ground(), FRAME, **kw, **k)
-    monkeypatch.setattr(placed, "_row_job", dies)
+    monkeypatch.setattr(placed, "_part_job", dies)
     with pytest.raises(KeyboardInterrupt):
         run()
     assert held == [placed._Packed] * 2
-    monkeypatch.setattr(placed, "_row_job", job)
+    monkeypatch.setattr(placed, "_part_job", job)
     t = run()
-    assert json.loads(capsys.readouterr().out.strip().splitlines()[-1])["placed rows"] == {"built": 1, "reused": 1}
+    assert json.loads(capsys.readouterr().out.strip().splitlines()[-1])["placed rows"].items() >= {"built": 1, "reused": 1}.items()
     kw["cache"] = None            # and the answer is that of a build made in one piece, nothing kept
     assert run() == t
     p = placed._Packed()
@@ -303,3 +308,27 @@ def test_the_counter_names_the_rows_a_build_would_make_and_builds_nothing(tmp_pa
     assert dry()["stale_rows"] == []
     monkeypatch.setattr(placed, "row_code_key", lambda legacy=False: None if legacy else "code-b")
     assert len(dry()["stale_rows"]) == 2
+
+
+def test_a_row_whose_ground_moved_makes_only_the_stretch_over_it_and_answers_as_a_whole_row(tmp_path, monkeypatch, capsys):
+    """A road's bed moves the ground of a few cells of a row 212 long: its other stretches are kept."""
+    write_refs(tmp_path / "refs", ROCK)
+    f = tmp_path / "refs/flora/cy-016.jsonl"
+    far = {**json.loads(f.read_text().splitlines()[0]), "pos": at(12, -16, 1920, 1920)}
+    f.write_text(f.read_text() + json.dumps(far) + "\n")
+    monkeypatch.setattr(placed, "PART", 1)
+    h = ground()
+
+    def run(cache):
+        t = placed.write_rows(tmp_path / "refs", tmp_path, tmp_path / "objects", BOX, h, FRAME, cache=cache, resolver=Resolver(), sample=1)
+        files = {p.name: p.read_bytes() for p in sorted((tmp_path / "objects").iterdir())}
+        return t, files, json.loads(capsys.readouterr().out.strip().splitlines()[-1])["placed rows"]
+    n = run(tmp_path / "rows")[2]
+    assert n["built"] == 2 and n["stretches made"] == n["of"] == 3
+    x, y, _ = ROCK
+    h = h.copy()
+    h[int(((CY_TOP + 1) * 4096 - y) // 128), int((x - CX0 * 4096) // 128)] += 8
+    t, files, n = run(tmp_path / "rows")
+    assert n["stretches made"] < n["of"]
+    whole = run(None)                          # every thing of every row reduced at once
+    assert (t, files) == whole[:2]

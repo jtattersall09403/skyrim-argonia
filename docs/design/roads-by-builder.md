@@ -8,7 +8,7 @@ trails stay painted. Everywhere, no trial.
 
 ## 1. Who built each road
 
-`newworld/sources/roads/builders.jsonl`: one row per road of the database (386), with builder, class, ends, region,
+`newworld/sources/roads/builders.jsonl`: one row per road of the database (387), with builder, class, ends, region,
 reason and the lore line it rests on (or "ours" and why). The rules, in order:
 
 | region | Imperial | Dunmer | other | the rest |
@@ -25,7 +25,7 @@ reason and the lore line it rests on (or "ours" and why). The rules, in order:
 
 Class: the database's major road is a main road, its minor road a trail; a minor road an Imperial, Dunmer or other
 builder made to a city, town, fort or prison is a main road. Counts: Imperial 73 main, 10 trail; Dunmer 11 main, 2
-trail, 2 place; other 3 main, 7 trail; native 2 main, 276 trail. Class `place`: a road between two places laid whole
+trail, 2 place; other 3 main, 7 trail; native 3 main, 276 trail. Class `place`: a road between two places laid whole
 on their own ground by their builds (the toll road from Fort Thornmoth to Thorn), where the road stages lay nothing.
 `ends.jsonl` beside it stops a world road where a kit place's own road takes over (roads 346 and 335 at Thorn).
 

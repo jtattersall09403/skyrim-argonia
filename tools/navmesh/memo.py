@@ -28,6 +28,13 @@ def legacy_bytes(name: str) -> bytes | None:
         return None
 
 
+def same_code(cache: str, code: str) -> list[str]:
+    """The older code digests of `cache` proven to make the same bytes as `code` (same-code.json: cache -> today's
+    digest -> [older digests]). A row answers for one digest alone, so the next edit of that code voids it."""
+    import json
+    return json.loads((HERE / "same-code.json").read_text()).get(cache, {}).get(code, [])
+
+
 def code_key(*names: str) -> bytes | None:
     """The older whole-file key of the named files as they stood at LEGACY_REV (None without them)."""
     h = hashlib.sha256()

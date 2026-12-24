@@ -7,7 +7,7 @@ from tools.navmesh.memo import Memo
 from tools.newworld import codekey
 
 HERE = Path(__file__).resolve().parents[1]
-KEYS = {"stitch": ("tools.navmesh.stitch", ("run",)), "rows": ("tools.navmesh.placed", ("_row_job", "row_key")),
+KEYS = {"stitch": ("tools.navmesh.stitch", ("_run",)), "rows": ("tools.navmesh.placed", ("_part_job", "row_key")),
         "check": ("tools.navmesh.checks", ("_cell",)), "seams": ("tools.navmesh.province", ("seam_open_edges",))}
 
 
@@ -104,3 +104,28 @@ def test_check_parts_are_rekeyed_before_the_objects_change(tmp_path, monkeypatch
     assert checks.rekey(tmp_path) == 3
     m = Memo(tmp_path, "cells", b"new")
     assert [m.get(m.key(b"cell", c, b"own"), lambda: "built") for c in range(3)] == [0, 1, 2]
+
+
+def test_the_code_that_makes_a_key_is_no_part_of_it(tmp_path):
+    """An edit to codekey.defs_code moved the stitch's key and staled all 12,375 cells, whose bytes it never touched."""
+    from tools.newworld import codekey as c
+    repo = _repo(tmp_path)
+    (repo / "tools" / "newworld").mkdir()
+    (repo / "tools" / "newworld" / "__init__.py").write_text("")
+    f = repo / "tools" / "newworld" / "codekey.py"
+    f.write_text(Path(c.__file__).read_text())
+    before = _keys(repo)
+    f.write_text(f.read_text().replace("    parts: dict = {}\n", "    parts: dict = {}\n    _ = 1\n", 1))
+    _edit(repo, "stitch.py", 'if legacy:\n', 'if legacy:\n        _ = 1\n')
+    after = _keys(repo)
+    assert after["stitch"] == before["stitch"] and after["rows"] == before["rows"]
+
+
+def test_older_code_is_taken_only_while_the_code_it_was_proven_against_stands():
+    from tools.navmesh.memo import same_code
+    import json
+    rows = json.loads((HERE / "navmesh" / "same-code.json").read_text())
+    for cache, now in rows.items():
+        for code, old in now.items():
+            assert same_code(cache, code) == old
+            assert same_code(cache, code + "x") == []
