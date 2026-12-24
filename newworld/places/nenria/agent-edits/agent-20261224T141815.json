@@ -1,0 +1,46 @@
+{
+ "save_id": "agent-20261224T141815",
+ "place_id": "nenria",
+ "name": "The hall stands open to its stair: the source's quest slab is gone",
+ "at": "2026-12-24T14:18:15Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "nenria.1EKBNH6ZFXTM59VM0YT115FHWS",
+   "call": "fault",
+   "before": {
+    "id": "nenria.1EKBNH6ZFXTM59VM0YT115FHWS",
+    "base": "Nyhus.esp:09A45F",
+    "kind": "clutter",
+    "pos": [
+     -55196.71,
+     140904.3,
+     1123.5
+    ],
+    "rot": [
+     0,
+     0,
+     1.74533
+    ],
+    "scale": 1.1,
+    "layer": "place",
+    "flags": [
+     "persistent"
+    ],
+    "src": "Nyhus.esp:09A460",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "b01",
+    "edid": "Ayleidfloorpiecetodisable"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-24T14:18:15Z"
+  }
+ ]
+}
