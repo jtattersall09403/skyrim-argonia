@@ -168,7 +168,14 @@
    "name": "Teel-Fen",
    "jail": null,
    "law": "native",
-   "law_why": "Argonian law, no cell: Jal-Veesa's wardens"
+   "law_why": "Argonian law, no cell: Heem-Jasa, minder of the tree",
+   "owing": {
+    "work": "outpost-m6-m66.FGJW9RNA2DP6V3RT3FGVEA2MR0",
+    "return": "outpost-m6-m66.AK1GWM5MSAQRNZ6SGRY4J1M0NT",
+    "bed": "outpost-m6-m66.YTSFPTPFNAPWSXQPJKBTQ9FGNG",
+    "stolen": "outpost-m6-m66.BMFRARB74875FFWDVTD53KYAXX",
+    "work_at": "beside Paa-shei's pot, where the wardens put a debtor to gutting gar and scraping hides for the rack"
+   }
   },
   {
    "id": "outpost-m6-m66.guard",
