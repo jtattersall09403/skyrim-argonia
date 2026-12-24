@@ -30,7 +30,7 @@
    "items": [
     {
      "item": "Skyrim.esm:00000A",
-     "count": 5,
+     "count": 1,
      "why": "lockpicks, wrapped in oilcloth"
     },
     {
@@ -39,9 +39,9 @@
      "why": "snake poison that pays no toll at Thorn"
     },
     {
-     "item": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E1",
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:0BDBA4",
      "count": 1,
-     "why": "obsidian meant for a buyer up the coast"
+     "why": "serpent feathers meant for a buyer up the coast"
     }
    ],
    "why": "the smugglers' stash in the hollow under the jetty (give 5): small goods that pass Thorn's gate unseen; nobody's",
@@ -62,17 +62,16 @@
      "item": "King of the Murkmire.esp:090C03",
      "count": 1,
      "why": "a stone amulet of the old carvers"
-    },
-    {
-     "item": "King of the Murkmire.esp:394B35",
-     "count": 1,
-     "why": "Hist sap in a sealed vial"
     }
    ],
    "why": "the one chest of the drowned hall, in the side cell behind the third lintel, past the dreugh: the reward band's tier (D2, T2)",
    "cites": [
     "place_wealth:ysan"
-   ]
+   ],
+   "owner_exception": {
+    "ruling": "Combat is always paired with a reward in proportion to its difficulty (owner-bar)",
+    "why": "nobody of Ysan's owns it: it lies in the drowned hall, whose dreugh is level 12, so it takes the reward band of that danger (D2, T2) and not the poor landing's own ceiling"
+   }
   },
   {
    "ref": "LAY8060CA4041PLACE",
@@ -84,11 +83,6 @@
    "lock": "Novice",
    "owner_household": "ysan.household.Shed",
    "items": [
-    {
-     "item": "Skyrim.esm:0DB5D2",
-     "count": 2,
-     "why": "leather left for the next boat"
-    },
     {
      "item": "Here There Be Monsters - Curse of Cipactli.esp:0BDBA4",
      "count": 1,
@@ -311,10 +305,16 @@
      "why": "buyer of stone for the broker Jeer-Moza of Thorn: a dagger of T1, flint (a knife, kit resident) (from a neighbour (an import gate or maker, 1 km by road))"
     },
     {
-     "item": "Dragonborn.esm:01CDAA",
+     "item": "Skyrim.esm:06C1DA",
      "count": 1,
      "worn": true,
-     "why": "buyer of stone for the broker Jeer-Moza of Thorn: Dunmer Outfit (fine-cloth; Telvanni robes, the Dunmer household's dress, kit dunmer-household) (from a neighbour (an import gate or maker, 1 km by road))"
+     "why": "plain travelling clothes from Thorn: a buyer who sleeps in a tent on a beach leaves the good robe at home"
+    },
+    {
+     "item": "Skyrim.esm:0209A5",
+     "count": 1,
+     "worn": true,
+     "why": "boots for wet sand"
     },
     {
      "item": "Skyrim.esm:03B97C",
@@ -465,11 +465,6 @@
    "gold": 375,
    "items": [
     {
-     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F7F",
-     "count": 1,
-     "why": "T1 bow (from a neighbour (an import gate or maker, 1 km by road))"
-    },
-    {
      "item": "Skyrim.esm:03EADD",
      "count": 1,
      "why": "T1 RestoreHealth (grade 1)"
@@ -498,11 +493,6 @@
      "item": "Skyrim.esm:013912",
      "count": 1,
      "why": "hide bracers, one size for everybody"
-    },
-    {
-     "item": "Skyrim.esm:013914",
-     "count": 1,
-     "why": "a hide shield"
     },
     {
      "item": "PrvtI_ArgonianWeapons.esp:000828",
@@ -543,6 +533,16 @@
      "item": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E1",
      "count": 1,
      "why": "a lump of obsidian that a diver brought up"
+    },
+    {
+     "item": "Skyrim.esm:03EAE5",
+     "count": 2,
+     "why": "a draught for tired arms, bought in for the masons"
+    },
+    {
+     "item": "Skyrim.esm:065A64",
+     "count": 1,
+     "why": "for snakebite, on the road from Tsonac"
     }
    ],
    "why": "a Tsonac stone-trader's store at the landing: hide armour and hunting bows from Tsonac's hunters, iron tools and picks, Hist-sap and jungle ingredients carried down the river, with the landing's own cut stone and lime shipped out to Thorn; 750 gold: vanilla's trader-general gold times P1's 0.5; tiers T1 to T1, fewer of each tier upward, within a list value of 400",

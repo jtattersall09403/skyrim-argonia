@@ -14,3 +14,4 @@
 {"place_id":"outpost-m13-m65","good_id":"river-goods","relation":"makes","why":"Cut reed goes downriver to Stormhold's mat-makers by barge (place note: economy)","statement_tier_id":"EXTRAPOLATED"}
 {"place_id":"outpost-m6-m66","good_id":"river-fish","relation":"makes","why":"gar speared at the head of the creek: Paa-shei takes more than three people eat, and the rest goes to Urvyn Farm","statement_tier_id":"EXTRAPOLATED"}
 {"place_id":"shipwreck-33-m67","good_id":"saltrice","relation":"trades","why":"one of the Company's saltrice runs from Thorn to Archon (place note: history)","statement_tier_id":"EXTRAPOLATED"}
+{"place_id":"ysan","good_id":"timber-and-stone","relation":"makes","why":"They cut stone and burn lime and ship both to Thorn (place note: economy)","statement_tier_id":"EXTRAPOLATED"}

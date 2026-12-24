@@ -1,4 +1,13 @@
 {
  "about": "The world ledger (unique_item): every exceptional thing in the game (a unique, or anything of tier T6), authored by story and counted game-wide against scale.json ledger.caps. A stock row holding a T6 or unique item must have its row here.",
- "items": []
+ "items": [
+  {
+   "id": "unique.ysan-giants-eye",
+   "item_id": "King of the Murkmire.esp:090C07",
+   "place_id": "ysan",
+   "held_by": "the block in the dry chamber of the drowned hall",
+   "story": "The Giant's Eye: the carved stone the Stone-Sleepers say belongs in the empty socket of the giant's head",
+   "why": "the hall's reward past the dreugh, a give of its own (place_give:ysan/3), given its own words in the game"
+  }
+ ]
 }
