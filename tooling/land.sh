@@ -67,7 +67,7 @@ for try in 1 2 3 4 5; do
 
 $moved
 
-Cards: none - written by the landing, no card of the board" -- 'newworld/places/*/formids*.json' || die "the settled form ids could not be committed"
+Cards: none - written by the landing, no card of the board" -- 'newworld/places/*/formids*.json' newworld/places/copyids.json || die "the settled form ids could not be committed"
       echo "land: $moved"
     fi
     # shellcheck disable=SC2086
