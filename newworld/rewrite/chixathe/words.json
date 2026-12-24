@@ -376,5 +376,11 @@
   "old": "A Thorn smith and scavengers: A Thorn smith will pay well for the Velothi bronze in the chest in the fallen tower, and scavengers visit from Thorn.",
   "new": "A smith of Thorn: A smith of Thorn will pay for the chest of Velothi bronze in one of the riding-hollows that hang in the harness hall under Balormaak.",
   "why": "The row quotes the tie, and the chest hangs in the hall under the town."
+ },
+ {
+  "file": "newworld/places/helstrom/promises.jsonl",
+  "old": "Hides, reeds and oil go back to Helstrom",
+  "new": "Hides and reeds go back to Helstrom",
+  "why": "The row quotes the tie; lamp oil goes the other way."
  }
 ]

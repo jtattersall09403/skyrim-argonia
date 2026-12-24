@@ -81,7 +81,7 @@
   },
   {
    "id": "oxayo.stolen-clutch",
-   "who": "An Oxayo family",
+   "who": "A mason of Oxayo",
    "home": "oxayo",
    "other": "cave-11-m71",
    "kind": "wanted",
@@ -181,7 +181,7 @@
    "people": [
     "helstrom.V7CK5843EKQS34ZEHS9HJ39CHN"
    ],
-   "tie": "Two young men came from Helstrom to Leaning Tree to learn the cables. Hides, reeds and oil go back to Helstrom, and the elder asks Helstrom's Hist before she gives a child its name.",
+   "tie": "Two young men came from Helstrom to Leaning Tree to learn the cables. Hides and reeds go back to Helstrom, and the elder asks Helstrom's Hist before she gives a child its name.",
    "home_owed": "The two young men, and goods for Helstrom.",
    "other_owed": "Kin of the two at Helstrom, and the Hist that the elder asks.",
    "open": null,
