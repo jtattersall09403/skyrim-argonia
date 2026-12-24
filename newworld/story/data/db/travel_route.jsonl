@@ -37,7 +37,7 @@
 {"from_place_id":"helstrom","to_place_id":"tsonac","travel_mode_id":"rootworm","distance_m":2925,"open_sea_m":0,"fare":25,"hours":1,"why":"North-east under the Arnesian jungle to the sleeping Hist of the Stone-Sleepers, the interior's way to Thorn by Tsonac's river boats (owner, chat, 2026-12-14; extrapolated from Lore:Rootworm)."}
 {"from_place_id":"inoja","to_place_id":"archon","travel_mode_id":"boat","distance_m":2292,"open_sea_m":0,"fare":30,"hours":2,"why":"Up the river to the confederacy's market town."}
 {"from_place_id":"inoja","to_place_id":"arorha","travel_mode_id":"boat","distance_m":1922,"open_sea_m":0,"fare":25,"hours":2,"why":"Down the river and along the shore to Arorha."}
-{"from_place_id":"inoja","to_place_id":"noota-nara","travel_mode_id":"boat","distance_m":857,"open_sea_m":0,"fare":15,"hours":1,"why":"Up the river to Noota-Nara's landing."}
+{"from_place_id":"inoja","to_place_id":"noota-nara","travel_mode_id":"boat","distance_m":857,"open_sea_m":0,"fare":15,"hours":1,"why":"Up the river to Noota Nara's landing."}
 {"from_place_id":"jal-veesa","to_place_id":"helstrom","travel_mode_id":"rootworm","distance_m":1485,"open_sea_m":0,"fare":25,"hours":1,"why":"North under the Barsaebic marsh to the Hist pool of the Veesa-Teeleel."}
 {"from_place_id":"jarecai","to_place_id":"kharaxos","travel_mode_id":"boat","distance_m":2272,"open_sea_m":0,"fare":30,"hours":2,"why":"West across the basin to the lake landing."}
 {"from_place_id":"jarecai","to_place_id":"soulrest","travel_mode_id":"boat","distance_m":4749,"open_sea_m":398,"fare":50,"hours":3,"why":"Inland by the river to the nearest Hist to Soulrest."}
@@ -59,7 +59,7 @@
 {"from_place_id":"lilmoth","to_place_id":"uluo","travel_mode_id":"boat","distance_m":1257,"open_sea_m":0,"fare":20,"hours":2,"why":"Across the delta to Lilmoth's harbour."}
 {"from_place_id":"lujei-ferry","to_place_id":"blackrose","travel_mode_id":"boat","distance_m":626,"open_sea_m":0,"fare":15,"hours":1,"why":"The cable raft's short crossing to the island core."}
 {"from_place_id":"mir-xal","to_place_id":"blackrose","travel_mode_id":"boat","distance_m":1850,"open_sea_m":0,"fare":25,"hours":2,"why":"Down to Mir-Xal's quay, where Blackrose-bound goods are loaded."}
-{"from_place_id":"noota-nara","to_place_id":"inoja","travel_mode_id":"boat","distance_m":857,"open_sea_m":0,"fare":15,"hours":1,"why":"Up the river to Noota-Nara's landing."}
+{"from_place_id":"noota-nara","to_place_id":"inoja","travel_mode_id":"boat","distance_m":857,"open_sea_m":0,"fare":15,"hours":1,"why":"Up the river to Noota Nara's landing."}
 {"from_place_id":"nundi","to_place_id":"lilmoth","travel_mode_id":"boat","distance_m":659,"open_sea_m":0,"fare":15,"hours":1,"why":"The short crossing of the strait."}
 {"from_place_id":"olvani","to_place_id":"aphon-belvedere","travel_mode_id":"boat","distance_m":955,"open_sea_m":761,"fare":20,"hours":1,"why":"The ferry across the strait to Aphon Isle."}
 {"from_place_id":"outlaw-camp-36-m80","to_place_id":"arorha","travel_mode_id":"boat","distance_m":490,"open_sea_m":0,"fare":15,"hours":1,"why":"The crossing to Skeith Isle from Arorha's quay to the south-west beach below Hollow Tide Camp, open from the start for the fare: the one way onto the isle and off it (owner, #111; merchants 6 and 7, pirates 7, the main quest's eleventh)."}

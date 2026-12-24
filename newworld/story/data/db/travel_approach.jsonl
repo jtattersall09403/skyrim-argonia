@@ -6,7 +6,7 @@
 {"place_id":"agia-nero","stop_place_id":"slough-point","travel_mode_id":"coach","foot_m":442,"way":"marsh","remote":0,"why":"442 m across the marsh on foot from the coach stop at Slough Point"}
 {"place_id":"amalaja","stop_place_id":"delta-ferry","travel_mode_id":"boat","foot_m":842,"way":"marsh","remote":0,"why":"842 m across the marsh on foot from the boat stop at Delta Ferry"}
 {"place_id":"armanias","stop_place_id":"jarecai","travel_mode_id":"boat","foot_m":644,"way":"water","remote":0,"why":"644 m over the water from the boat stop at Jarecai"}
-{"place_id":"ayiin","stop_place_id":"noota-nara","travel_mode_id":"boat","foot_m":867,"way":"marsh","remote":0,"why":"867 m across the marsh on foot from the boat stop at Noota-Nara"}
+{"place_id":"ayiin","stop_place_id":"noota-nara","travel_mode_id":"boat","foot_m":867,"way":"marsh","remote":0,"why":"867 m across the marsh on foot from the boat stop at Noota Nara"}
 {"place_id":"ayleid-ruin-m15-m69","stop_place_id":"slough-point","travel_mode_id":"coach","foot_m":368,"way":"marsh","remote":0,"why":"368 m across the marsh on foot from the coach stop at Slough Point"}
 {"place_id":"ayleid-ruin-m18-m71","stop_place_id":"slough-point","travel_mode_id":"coach","foot_m":734,"way":"water","remote":0,"why":"734 m over the water from the coach stop at Slough Point"}
 {"place_id":"ayleid-ruin-m8-m65","stop_place_id":"jal-veesa","travel_mode_id":"rootworm","foot_m":326,"way":"water","remote":0,"why":"326 m over the water from the rootworm stop at Jal-Veesa"}
@@ -31,7 +31,7 @@
 {"place_id":"farm-6-m97","stop_place_id":"blackrose","travel_mode_id":"boat","foot_m":633,"way":"marsh","remote":0,"why":"633 m across the marsh on foot from the boat stop at Blackrose"}
 {"place_id":"farm-m1-m64","stop_place_id":"stormhold","travel_mode_id":"boat","foot_m":273,"way":"marsh","remote":0,"why":"273 m across the marsh on foot from the boat stop at Stormhold"}
 {"place_id":"farm-m6-m64","stop_place_id":"jal-veesa","travel_mode_id":"rootworm","foot_m":294,"way":"marsh","remote":0,"why":"294 m across the marsh on foot from the rootworm stop at Jal-Veesa"}
-{"place_id":"fort-chalkmoth","stop_place_id":"noota-nara","travel_mode_id":"boat","foot_m":170,"way":"marsh","remote":0,"why":"170 m across the marsh on foot from the boat stop at Noota-Nara"}
+{"place_id":"fort-chalkmoth","stop_place_id":"noota-nara","travel_mode_id":"boat","foot_m":170,"way":"marsh","remote":0,"why":"170 m across the marsh on foot from the boat stop at Noota Nara"}
 {"place_id":"fort-gysilla","stop_place_id":"truowa","travel_mode_id":"boat","foot_m":358,"way":"water","remote":0,"why":"358 m over the water from the boat stop at Truowa"}
 {"place_id":"fort-reedmoth","stop_place_id":"bell-station","travel_mode_id":"boat","foot_m":800,"way":"marsh","remote":0,"why":"800 m across the marsh on foot from the boat stop at Bell Station"}
 {"place_id":"fort-rustmoth","stop_place_id":"slough-point","travel_mode_id":"coach","foot_m":135,"way":"marsh","remote":0,"why":"135 m across the marsh on foot from the coach stop at Slough Point"}
@@ -94,8 +94,8 @@
 {"place_id":"lujei","stop_place_id":"lujei-ferry","travel_mode_id":"boat","foot_m":166,"way":"marsh","remote":0,"why":"166 m across the marsh on foot from the boat stop at Lujei Ferry"}
 {"place_id":"luntoc","stop_place_id":"julo","travel_mode_id":"boat","foot_m":546,"way":"water","remote":0,"why":"546 m over the water from the boat stop at Julo"}
 {"place_id":"marzai","stop_place_id":"yulca","travel_mode_id":"boat","foot_m":555,"way":"water","remote":0,"why":"555 m over the water from the boat stop at Alten Corimont"}
-{"place_id":"mine-16-m69","stop_place_id":"noota-nara","travel_mode_id":"boat","foot_m":499,"way":"marsh","remote":0,"why":"499 m across the marsh on foot from the boat stop at Noota-Nara"}
-{"place_id":"mine-20-m70","stop_place_id":"noota-nara","travel_mode_id":"boat","foot_m":217,"way":"marsh","remote":0,"why":"217 m across the marsh on foot from the boat stop at Noota-Nara"}
+{"place_id":"mine-16-m69","stop_place_id":"noota-nara","travel_mode_id":"boat","foot_m":499,"way":"marsh","remote":0,"why":"499 m across the marsh on foot from the boat stop at Noota Nara"}
+{"place_id":"mine-20-m70","stop_place_id":"noota-nara","travel_mode_id":"boat","foot_m":217,"way":"marsh","remote":0,"why":"217 m across the marsh on foot from the boat stop at Noota Nara"}
 {"place_id":"mine-25-m68","stop_place_id":"tsonac","travel_mode_id":"boat","foot_m":736,"way":"marsh","remote":0,"why":"736 m across the marsh on foot from the boat stop at Tsonac"}
 {"place_id":"mine-28-m65","stop_place_id":"thorn","travel_mode_id":"boat","foot_m":377,"way":"road","remote":0,"why":"377 m by road from the boat stop at Thorn"}
 {"place_id":"mine-5-m64","stop_place_id":"stormhold","travel_mode_id":"boat","foot_m":926,"way":"marsh","remote":0,"why":"926 m across the marsh on foot from the boat stop at Stormhold"}
@@ -122,7 +122,7 @@
 {"place_id":"outpost-2-m96","stop_place_id":"korydon","travel_mode_id":"boat","foot_m":419,"way":"marsh","remote":0,"why":"419 m across the marsh on foot from the boat stop at Korydon"}
 {"place_id":"outpost-22-m77","stop_place_id":"inoja","travel_mode_id":"boat","foot_m":417,"way":"marsh","remote":0,"why":"417 m across the marsh on foot from the boat stop at Inoja"}
 {"place_id":"outpost-23-m64","stop_place_id":"tsonac","travel_mode_id":"boat","foot_m":511,"way":"road","remote":0,"why":"511 m by road from the boat stop at Tsonac"}
-{"place_id":"outpost-25-m71","stop_place_id":"noota-nara","travel_mode_id":"boat","foot_m":694,"way":"marsh","remote":0,"why":"694 m across the marsh on foot from the boat stop at Noota-Nara"}
+{"place_id":"outpost-25-m71","stop_place_id":"noota-nara","travel_mode_id":"boat","foot_m":694,"way":"marsh","remote":0,"why":"694 m across the marsh on foot from the boat stop at Noota Nara"}
 {"place_id":"outpost-28-m86","stop_place_id":"seafalls","travel_mode_id":"boat","foot_m":652,"way":"road","remote":0,"why":"652 m by road from the boat stop at Seafalls"}
 {"place_id":"outpost-29-m66","stop_place_id":"thorn","travel_mode_id":"boat","foot_m":449,"way":"road","remote":0,"why":"449 m by road from the boat stop at Thorn"}
 {"place_id":"outpost-6-m65","stop_place_id":"stormhold","travel_mode_id":"boat","foot_m":1050,"way":"marsh","remote":0,"why":"1050 m across the marsh on foot from the boat stop at Stormhold"}
@@ -193,7 +193,7 @@
 {"place_id":"tei-kur","stop_place_id":"delta-ferry","travel_mode_id":"boat","foot_m":362,"way":"road","remote":0,"why":"362 m by road from the boat stop at Delta Ferry"}
 {"place_id":"tenmal","stop_place_id":"stormhold","travel_mode_id":"boat","foot_m":653,"way":"marsh","remote":0,"why":"653 m across the marsh on foot from the boat stop at Stormhold"}
 {"place_id":"toklea","stop_place_id":"lujei-ferry","travel_mode_id":"boat","foot_m":475,"way":"water","remote":0,"why":"475 m over the water from the boat stop at Lujei Ferry"}
-{"place_id":"tribal-camp-12-m71","stop_place_id":"noota-nara","travel_mode_id":"boat","foot_m":881,"way":"marsh","remote":0,"why":"881 m across the marsh on foot from the boat stop at Noota-Nara"}
+{"place_id":"tribal-camp-12-m71","stop_place_id":"noota-nara","travel_mode_id":"boat","foot_m":881,"way":"marsh","remote":0,"why":"881 m across the marsh on foot from the boat stop at Noota Nara"}
 {"place_id":"tribal-camp-19-m79","stop_place_id":"aroxhu","travel_mode_id":"rootworm","foot_m":512,"way":"marsh","remote":0,"why":"512 m across the marsh on foot from the rootworm stop at Aroxhu"}
 {"place_id":"tribal-camp-28-m76","stop_place_id":"arorha","travel_mode_id":"boat","foot_m":377,"way":"marsh","remote":0,"why":"377 m across the marsh on foot from the boat stop at Arorha"}
 {"place_id":"tribal-camp-4-m91","stop_place_id":"korydon","travel_mode_id":"boat","foot_m":383,"way":"marsh","remote":0,"why":"383 m across the marsh on foot from the boat stop at Korydon"}
@@ -210,7 +210,7 @@
 {"place_id":"tselan","stop_place_id":"tsonac","travel_mode_id":"boat","foot_m":801,"way":"road","remote":0,"why":"801 m by road from the boat stop at Tsonac"}
 {"place_id":"tydeos","stop_place_id":"korydon","travel_mode_id":"boat","foot_m":463,"way":"marsh","remote":0,"why":"463 m across the marsh on foot from the boat stop at Korydon"}
 {"place_id":"umpholo","stop_place_id":"gul-tej","travel_mode_id":"boat","foot_m":818,"way":"road","remote":0,"why":"818 m by road from the boat stop at Gul-Tej"}
-{"place_id":"velothi-ruin-23-m73","stop_place_id":"noota-nara","travel_mode_id":"boat","foot_m":452,"way":"marsh","remote":0,"why":"452 m across the marsh on foot from the boat stop at Noota-Nara"}
+{"place_id":"velothi-ruin-23-m73","stop_place_id":"noota-nara","travel_mode_id":"boat","foot_m":452,"way":"marsh","remote":0,"why":"452 m across the marsh on foot from the boat stop at Noota Nara"}
 {"place_id":"velothi-ruin-23-m97","stop_place_id":"archon","travel_mode_id":"boat","foot_m":480,"way":"marsh","remote":0,"why":"480 m across the marsh on foot from the boat stop at Archon"}
 {"place_id":"velothi-ruin-24-m84","stop_place_id":"inoja","travel_mode_id":"boat","foot_m":760,"way":"marsh","remote":0,"why":"760 m across the marsh on foot from the boat stop at Inoja"}
 {"place_id":"velothi-ruin-28-m82","stop_place_id":"inoja","travel_mode_id":"boat","foot_m":569,"way":"marsh","remote":0,"why":"569 m across the marsh on foot from the boat stop at Inoja"}

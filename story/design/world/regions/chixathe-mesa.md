@@ -38,13 +38,13 @@ Law here, place by place: 10 under native law, 5 under no law and 1 under foreig
 
 Each place below says what its record promises the player, how it is reached, and what it is to be built from: its allocated source place, quoted as the source mining describes it, and the next most similar sources. The mining counts a source's buildings, interiors and people and names its piece families; how many of each kind of building it holds the data does not say.
 
-### Noota-Nara
+### Noota Nara
 
 A village, about 120 m across, sited on lakeshore, of The Clay-Mound People of Aroxhu (Oxhu-Teeleel). In 4E 201 it is inhabited, held by its elders and tree-minder; 8 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:noota-nara -->
 
-The last breath of the dragon that Noota-Nara killed is still burning in the smithy, and it is now the size of a candle flame. Large, a long trench of black glass running up from the lake, houses built along both edges, and a spear as tall as a mast at the top. <!-- place_note:noota-nara/overview --> Fire salts from the mesa edge are what the flame eats, and the Sarpa took the last three loads. It has gone from red to blue this week. The smiths have an unfinished spear tip and enough fire for one more heat. Children learn to walk on the glass. On the night that a new smith is made they put out all their own fires and stand in the dark, to see the one that is left. <!-- place_note:noota-nara/present --> A raft-master, a tree-minder, three spear-smiths, two potters and a hunter, with the pit crew's families. <!-- place_note:noota-nara/people --> The dragon came before 2E 864, it is long dead and there has been no other. Its head hung on the smithy peg until the Empire's men took it to Stros M'Kai, and the village has never forgiven it. <!-- place_note:noota-nara/history -->
+The last breath of the dragon that Noota Nara killed is still burning in the smithy, and it is now the size of a candle flame. Large, a long trench of black glass running up from the lake, houses built along both edges, and a spear as tall as a mast at the top. <!-- place_note:noota-nara/overview --> Fire salts from the mesa edge are what the flame eats, and the Sarpa took the last three loads. It has gone from red to blue this week. The smiths have an unfinished spear tip and enough fire for one more heat. Children learn to walk on the glass. On the night that a new smith is made they put out all their own fires and stand in the dark, to see the one that is left. <!-- place_note:noota-nara/present --> A raft-master, a tree-minder, three spear-smiths, two potters and a hunter, with the pit crew's families. <!-- place_note:noota-nara/people --> The dragon came before 2E 864, it is long dead and there has been no other. Its head hung on the smithy peg until the Empire's men took it to Stros M'Kai, and the village has never forgiven it. <!-- place_note:noota-nara/history -->
 
-A single leaning spear, taller than any tree, over a double row of low domed roofs that shrink in size towards the water. Shell-shaped clay houses sit along both lips of the trench with their doors facing in, and little bridges go across. The raft landing is at the foot, the Hist and its sap pool stand halfway up on the left, and the smithy is at the top in the hollow where the dragon's head came down. A peg on the smithy wall has nothing on it. The road to Fort Chalkmoth leaves by the gate behind. The last breath of the dragon that Noota-Nara killed is still burning in the smithy, and it is now the size of a candle flame. <!-- place_note:noota-nara/look --> Spearheads, pots and lime go down the lake by raft. Fort Chalkmoth buys most of the iron. <!-- place_note:noota-nara/economy --> They drink at their Hist, and its minder knows each of the fort's garrison by dream. The dragon-spear stands at the top of the trench, a few steps uphill of the tree, and the smiths touch it on the way to work. <!-- place_note:noota-nara/faith -->
+A single leaning spear, taller than any tree, over a double row of low domed roofs that shrink in size towards the water. Shell-shaped clay houses sit along both lips of the trench with their doors facing in, and little bridges go across. The raft landing is at the foot, the Hist and its sap pool stand halfway up on the left, and the smithy is at the top in the hollow where the dragon's head came down. A peg on the smithy wall has nothing on it. The road to Fort Chalkmoth leaves by the gate behind. The last breath of the dragon that Noota Nara killed is still burning in the smithy, and it is now the size of a candle flame. <!-- place_note:noota-nara/look --> Spearheads, pots and lime go down the lake by raft. Fort Chalkmoth buys most of the iron. <!-- place_note:noota-nara/economy --> They drink at their Hist, and its minder knows each of the fort's garrison by dream. The dragon-spear stands at the top of the trench, a few steps uphill of the tree, and the smiths touch it on the way to work. <!-- place_note:noota-nara/faith -->
 
 Built custom from the kits Red-clay mound and Argonian stilt and reed, to an outline of its own. <!-- place_note:noota-nara/source -->
 
@@ -61,7 +61,7 @@ A fort, about 120 m across, sited on hilltop, of The Warden Marches. In 4E 201 i
 
 Fort Chalkmoth is an Imperial fort whose name follows the Legion's '-moth' style. In 4E 201 it serves as a toll and watch post across the mesa. <!-- place_note:fort-chalkmoth/overview --> A dozen at most man it. They take a toll on the chalk carts that leave the mesa and watch the Sarpa to the west. <!-- place_note:fort-chalkmoth/present --> Argonian garrison families of old Archein lines, with a Dunmer quartermaster. <!-- place_note:fort-chalkmoth/people --> The Empire built it to guard the chalk and limestone working beside it. The Legion left at the secession (4E 5-10). Since then an ex-Archein family has had charge of the keys in the Archwardens' name. <!-- place_note:fort-chalkmoth/history -->
 
-Chalkmoth is dead white. Dust from the pit has covered it from the gate to the tower, and it stands on the brown mesa like a tooth. A gatehouse, a yard and a square keep are set in a line back from the edge, with the barracks on the left and the watch tower on the right. The old prison is below the keep, and its old passage comes up under a trapdoor in the yard. Behind the barracks a trapdoor comes up in the yard from the prison, and the dust on it is always disturbed. <!-- place_note:fort-chalkmoth/look --> The garrison of Fort Chalkmoth lives on tolls from the mesa road and on a share of the chalk that its carters take on to Thorn. <!-- place_note:fort-chalkmoth/economy --> No Hist; the garrison goes to Noota-Nara's tree for hatching and burial. <!-- place_note:fort-chalkmoth/faith -->
+Chalkmoth is dead white. Dust from the pit has covered it from the gate to the tower, and it stands on the brown mesa like a tooth. A gatehouse, a yard and a square keep are set in a line back from the edge, with the barracks on the left and the watch tower on the right. The old prison is below the keep, and its old passage comes up under a trapdoor in the yard. Behind the barracks a trapdoor comes up in the yard from the prison, and the dust on it is always disturbed. <!-- place_note:fort-chalkmoth/look --> The garrison of Fort Chalkmoth lives on tolls from the mesa road and on a share of the chalk that its carters take on to Thorn. <!-- place_note:fort-chalkmoth/economy --> No Hist; the garrison goes to Noota Nara's tree for hatching and burial. <!-- place_note:fort-chalkmoth/faith -->
 
 Built custom from the kits Imperial frontier (the Gideon kit) with its fort set and Imperial Workings, to an outline of its own. <!-- place_note:fort-chalkmoth/source -->
 
@@ -69,7 +69,7 @@ It promises the player: Blacksmith trader: the Dunmer quartermaster in his store
 
 Law: foreign law, with cells at Fort Chalkmoth. It meets a visitor as wary (its people live there and fight only a visitor who provokes them: who trespasses, comes armed or refuses their terms). Fights here are deadly (band 4 of 5, foes about level 35), as its record sets them; the calmest way in crosses dangerous ground; its loot is of the deadly band. The garrison guards the walls and the road. Sarpa raids come to its western approach. The gaoler turns away all who try to go down the prison stair. <!-- place_note:fort-chalkmoth/dangers --> <!-- place_law:fort-chalkmoth; place_danger:fort-chalkmoth -->
 
-The nearest stop is the boat stop at Noota-Nara, 170 m away across the marsh on foot. Roads run from it to Skull Kiln (track, 330 m east), Oxayo (track, 880 m north-west), Yuvexa (track, 1.0 km east), Joxhi (track, 1.2 km south-east), Daystone Cut (track, 1.4 km north-east) and Inoja (track, 1.7 km south-east). <!-- travel_approach:fort-chalkmoth; road_node:place=fort-chalkmoth -->
+The nearest stop is the boat stop at Noota Nara, 170 m away across the marsh on foot. Roads run from it to Skull Kiln (track, 330 m east), Oxayo (track, 880 m north-west), Yuvexa (track, 1.0 km east), Joxhi (track, 1.2 km south-east), Daystone Cut (track, 1.4 km north-east) and Inoja (track, 1.7 km south-east). <!-- travel_approach:fort-chalkmoth; road_node:place=fort-chalkmoth -->
 
 
 ### Ayiin
@@ -86,7 +86,7 @@ It promises the player: Free bed: a stone shelf behind the third fall, with dry 
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Stone guardians wake in the waterworks when a bar is pulled out of order. <!-- place_note:ayiin/dangers --> <!-- place_law:ayiin; place_danger:ayiin -->
 
-The nearest stop is the boat stop at Noota-Nara, 870 m away across the marsh on foot. Roads run from it to Marshgate Watch (track, 610 m north-east), Balormaak (track, 730 m south-east), Ysan (track, 790 m east), Yuva-Goli (track, 1.2 km south-east), The Weapon Mat (track, 2.0 km south) and Arorha (track, 2.0 km south-east). <!-- travel_approach:ayiin; road_node:place=ayiin -->
+The nearest stop is the boat stop at Noota Nara, 870 m away across the marsh on foot. Roads run from it to Marshgate Watch (track, 610 m north-east), Balormaak (track, 730 m south-east), Ysan (track, 790 m east), Yuva-Goli (track, 1.2 km south-east), The Weapon Mat (track, 2.0 km south) and Arorha (track, 2.0 km south-east). <!-- travel_approach:ayiin; road_node:place=ayiin -->
 
 
 ### Hanaxi Roost
@@ -95,7 +95,7 @@ A tribal camp, about 70 m across, sited on inland, of The Stone-Sleepers of Tson
 
 A pillar of rock beside the mesa has wings as wide as a field, made from the wings of every Hanaxi who has died. Large, a rock stack standing off the mesa's edge with two vast feathered wings spread from its sides, and a camp on the shelf facing it. <!-- place_note:tribal-camp-12-m71/overview --> A storm has split a seam in the left wing. By day most of the warband is out on the rock with needles, and the tents are nearly empty. A child chooses its place on the wing early, and may sit there. The names are said from the tips inward, on still nights, and it takes until morning. <!-- place_note:tribal-camp-12-m71/present --> A chief, five warriors and an elder. The elder will trade talk for fresh fish if she is met alone. <!-- place_note:tribal-camp-12-m71/people --> The Hanaxi were once one warband with Sahlpesh. They left over whether the dead should be thrown from the cliff or sewn, and the wings were started that year. <!-- place_note:tribal-camp-12-m71/history -->
 
-A thin pillar beside a cliff with two enormous ragged wings half raised, like something about to jump. Hide tents stand in an arc on the shelf round a fire. The bodies of three caravan guards hang from feathered poles where the path comes up. One rope bridge goes over the gorge to the stack, where a stair winds up round the pillar between the roots of the wings to a flat top with a shrine on it, open to the sky. The chief sleeps there. From underneath, the wings are a ceiling, brown and bronze and white, and each pair has a thread of beads at the joint. A pillar of rock beside the mesa has wings as wide as a field, made from the wings of every Hanaxi who has died. <!-- place_note:tribal-camp-12-m71/look --> Raiding on the salt road. They trade their fire salts to no other tribe, and took three loads of them from Noota-Nara's carriers so that the forge would go out. <!-- place_note:tribal-camp-12-m71/economy --> They believe that the dead will fly the rock to their Hist, High-Flower, with the living on its back. <!-- place_note:tribal-camp-12-m71/faith -->
+A thin pillar beside a cliff with two enormous ragged wings half raised, like something about to jump. Hide tents stand in an arc on the shelf round a fire. The bodies of three caravan guards hang from feathered poles where the path comes up. One rope bridge goes over the gorge to the stack, where a stair winds up round the pillar between the roots of the wings to a flat top with a shrine on it, open to the sky. The chief sleeps there. From underneath, the wings are a ceiling, brown and bronze and white, and each pair has a thread of beads at the joint. A pillar of rock beside the mesa has wings as wide as a field, made from the wings of every Hanaxi who has died. <!-- place_note:tribal-camp-12-m71/look --> Raiding on the salt road. They trade their fire salts to no other tribe, and took three loads of them from Noota Nara's carriers so that the forge would go out. <!-- place_note:tribal-camp-12-m71/economy --> They believe that the dead will fly the rock to their Hist, High-Flower, with the living on its back. <!-- place_note:tribal-camp-12-m71/faith -->
 
 Built custom from the kits Argonian stilt and reed with its tribal set and Wild Deep, to an outline of its own. <!-- place_note:tribal-camp-12-m71/source -->
 
@@ -103,7 +103,7 @@ It promises the player: Hostile occupants: Sarpa spearmen among the tents and ar
 
 Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is lethal (band 5 of 5, foes about level 50); the calmest way in crosses deadly ground; its loot is of the lethal band. All the warriors fight. The rope bridge is in plain view of the archers on the rock, and it is a long way down. <!-- place_note:tribal-camp-12-m71/dangers --> <!-- place_law:tribal-camp-12-m71; place_danger:tribal-camp-12-m71 -->
 
-The nearest stop is the boat stop at Noota-Nara, 880 m away across the marsh on foot. No road reaches it. <!-- travel_approach:tribal-camp-12-m71; road_node:place=tribal-camp-12-m71 -->
+The nearest stop is the boat stop at Noota Nara, 880 m away across the marsh on foot. No road reaches it. <!-- travel_approach:tribal-camp-12-m71; road_node:place=tribal-camp-12-m71 -->
 
 
 ### Hirecan
@@ -120,7 +120,7 @@ It promises the player: Skill trainer: Illusion, Expert, the teacher in the firs
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Its record sets no fight here; the calmest way in crosses dangerous ground; its loot is of the deadly band. None in the street. Slaughterfish are in the river. <!-- place_note:hirecan/dangers --> <!-- place_law:hirecan; place_danger:hirecan -->
 
-The nearest stop is the rootworm stop at Aroxhu, 760 m away by road. Roads run from it to Aroxhu (track, 760 m south), Noota-Nara (track, 930 m east), Tazhul (track, 1.3 km east), Joxhi (track, 1.6 km east), Yuvexa (track, 2.1 km east) and Inoja (track, 2.3 km east). <!-- travel_approach:hirecan; road_node:place=hirecan -->
+The nearest stop is the rootworm stop at Aroxhu, 760 m away by road. Roads run from it to Aroxhu (track, 760 m south), Noota Nara (track, 930 m east), Tazhul (track, 1.3 km east), Joxhi (track, 1.6 km east), Yuvexa (track, 2.1 km east) and Inoja (track, 2.3 km east). <!-- travel_approach:hirecan; road_node:place=hirecan -->
 
 
 ### Oxayo
@@ -176,11 +176,11 @@ The nearest stop is the boat stop at Tsonac, 290 m away across the marsh on foot
 
 ### Skull Kiln
 
-A quarry, about 70 m across, sited on hilltop, whose culture the data does not say. In 4E 201 it is inhabited, held by Noota-Nara's lime-burners; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:mine-20-m70 -->
+A quarry, about 70 m across, sited on hilltop, whose culture the data does not say. In 4E 201 it is inhabited, held by Noota Nara's lime-burners; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:mine-20-m70 -->
 
-The lime-burners of Noota-Nara have their fire in the skull of a chalk beast, and at night both its eyes are lit. Medium, a white pit on the lake shore with a sea-beast's skull as big as a hall half out of the face, and smoke coming from its eyes. <!-- place_note:mine-20-m70/overview --> The diggers reached the hips a month ago and found small bones beyond them. They have stopped work, and they take their boots off when they go in there. Each digger presses a white hand on the wall by the bone that he has uncovered and may name it. The big hip is called Grandmother's Chair. There are hands below that which have no names, in a place that this crew has not reached. <!-- place_note:mine-20-m70/present --> A kiln-master, his wife who minds the fire, their daughter who does most of the digging, and her husband the carter. He has lost a cart to raiders on the west road. <!-- place_note:mine-20-m70/people --> Noota-Nara was burning lime in the skull before the Legion came. The Legion took over the kiln when it built Fort Chalkmoth, and used the first gallery as a store. <!-- place_note:mine-20-m70/history -->
+The lime-burners of Noota Nara have their fire in the skull of a chalk beast, and at night both its eyes are lit. Medium, a white pit on the lake shore with a sea-beast's skull as big as a hall half out of the face, and smoke coming from its eyes. <!-- place_note:mine-20-m70/overview --> The diggers reached the hips a month ago and found small bones beyond them. They have stopped work, and they take their boots off when they go in there. Each digger presses a white hand on the wall by the bone that he has uncovered and may name it. The big hip is called Grandmother's Chair. There are hands below that which have no names, in a place that this crew has not reached. <!-- place_note:mine-20-m70/present --> A kiln-master, his wife who minds the fire, their daughter who does most of the digging, and her husband the carter. He has lost a cart to raiders on the west road. <!-- place_note:mine-20-m70/people --> Noota Nara was burning lime in the skull before the Legion came. The Legion took over the kiln when it built Fort Chalkmoth, and used the first gallery as a store. <!-- place_note:mine-20-m70/history -->
 
-A long white jaw resting on the ground, a domed skull behind it with two round holes, and smoke standing straight up from the holes. Carts go in along the tongue. The kiln's bed is where the brain was. Behind the skull the first gallery is the neck, just as wide as the bones, and the ribs start at the second lamp and hold the roof up. The crew sleep in the lee of the jaw, in a shed whose rafters are teeth. The lime-burners of Noota-Nara have their fire in the skull of a chalk beast, and at night both its eyes are lit. <!-- place_note:mine-20-m70/look --> Lime for pots, fields and white walls, sold in Noota-Nara and at the fort. <!-- place_note:mine-20-m70/economy --> The crew listen to Noota-Nara's Hist. They have asked it what she was. The answer smelled of salt. <!-- place_note:mine-20-m70/faith -->
+A long white jaw resting on the ground, a domed skull behind it with two round holes, and smoke standing straight up from the holes. Carts go in along the tongue. The kiln's bed is where the brain was. Behind the skull the first gallery is the neck, just as wide as the bones, and the ribs start at the second lamp and hold the roof up. The crew sleep in the lee of the jaw, in a shed whose rafters are teeth. The lime-burners of Noota Nara have their fire in the skull of a chalk beast, and at night both its eyes are lit. <!-- place_note:mine-20-m70/look --> Lime for pots, fields and white walls, sold in Noota Nara and at the fort. <!-- place_note:mine-20-m70/economy --> The crew listen to Noota Nara's Hist. They have asked it what she was. The answer smelled of salt. <!-- place_note:mine-20-m70/faith -->
 
 Built custom from the kit Imperial Workings, to an outline of its own. <!-- place_note:mine-20-m70/source -->
 
@@ -188,7 +188,7 @@ It promises the player: Unique item: the Caul-Stone, a necklace of water breathi
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are deadly (band 4 of 5, foes about level 35), as its record sets them; the calmest way in crosses dangerous ground; its loot is of the deadly band. Skeevers in the store, slaughterfish off the white shallows and the occasional raider. <!-- place_note:mine-20-m70/dangers --> <!-- place_law:mine-20-m70; place_danger:mine-20-m70 -->
 
-The nearest stop is the boat stop at Noota-Nara, 220 m away across the marsh on foot. Roads run from it to Fort Chalkmoth (track, 330 m west), Kaochalit (track, 510 m north), Yuvexa (track, 810 m east), Joxhi (track, 1.0 km south-east), Daystone Cut (track, 1.2 km north-east) and Inoja (track, 1.5 km south-east). <!-- travel_approach:mine-20-m70; road_node:place=mine-20-m70 -->
+The nearest stop is the boat stop at Noota Nara, 220 m away across the marsh on foot. Roads run from it to Fort Chalkmoth (track, 330 m west), Kaochalit (track, 510 m north), Yuvexa (track, 810 m east), Joxhi (track, 1.0 km south-east), Daystone Cut (track, 1.2 km north-east) and Inoja (track, 1.5 km south-east). <!-- travel_approach:mine-20-m70; road_node:place=mine-20-m70 -->
 
 
 ### Xanuc Diggings
@@ -205,7 +205,7 @@ It promises the player: Ore or mineral vein: quarried stone and iron in the open
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are deadly (band 4 of 5, foes about level 35), as its record sets them; the calmest way in crosses deadly ground; its loot is of the deadly band. Spiders in the webbed tunnel, and one as big as an ox in the hall beyond it. <!-- place_note:mine-16-m69/dangers --> <!-- place_law:mine-16-m69; place_danger:mine-16-m69 -->
 
-The nearest stop is the boat stop at Noota-Nara, 500 m away across the marsh on foot. No road reaches it. <!-- travel_approach:mine-16-m69; road_node:place=mine-16-m69 -->
+The nearest stop is the boat stop at Noota Nara, 500 m away across the marsh on foot. No road reaches it. <!-- travel_approach:mine-16-m69; road_node:place=mine-16-m69 -->
 
 
 ### Balormaak
@@ -229,9 +229,9 @@ The nearest stop is the boat stop at Inoja, 830 m away across the marsh on foot.
 
 A Cantemiric Velothi ruin, about 180 m across, sited on inland, of The Stone-Sleepers of Tsonac (Tsona-Kaleel). In 4E 201 it is ruined, held by a Sarpa warband in the outer yard; the flu-dead and their wraith lord below; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:velothi-ruin-23-m73 -->
 
-Vorannuhl is a Velothi town of the east, half sunk into the mesa's south slope. Its fallen towers stand above; its deep halls run far into the mesa. The hunters of Noota-Nara call it by this name. <!-- place_note:velothi-ruin-23-m73/overview --> A Sarpa warband shelters in the outer yard and leaves bones there. One of them carries a key of Velothi bronze taken from the ruin. Below, the flu-dead of the household are unquiet. <!-- place_note:velothi-ruin-23-m73/present --> The ruin is empty of the living but for four Sarpa raiders who shelter in the outer yard. <!-- place_note:velothi-ruin-23-m73/people --> The Knahaten Flu emptied the town in 2E 560. It lies too far from any road to have been scavenged. The priests of the last Argonian king hid one of their three seal-stones in its deepest hall, where the household's lord had been laid to rest. <!-- place_note:velothi-ruin-23-m73/history -->
+Vorannuhl is a Velothi town of the east, half sunk into the mesa's south slope. Its fallen towers stand above; its deep halls run far into the mesa. The hunters of Noota Nara call it by this name. <!-- place_note:velothi-ruin-23-m73/overview --> A Sarpa warband shelters in the outer yard and leaves bones there. One of them carries a key of Velothi bronze taken from the ruin. Below, the flu-dead of the household are unquiet. <!-- place_note:velothi-ruin-23-m73/present --> The ruin is empty of the living but for four Sarpa raiders who shelter in the outer yard. <!-- place_note:velothi-ruin-23-m73/people --> The Knahaten Flu emptied the town in 2E 560. It lies too far from any road to have been scavenged. The priests of the last Argonian king hid one of their three seal-stones in its deepest hall, where the household's lord had been laid to rest. <!-- place_note:velothi-ruin-23-m73/history -->
 
-Vorannuhl is four towers, three lying down and one standing, all pointing the same way, as if they had been felled by one stroke. The fallen towers divide the outer yard into rooms, and the raiders camp between them. The deep halls behind are half sunk in the slope, of darker stonework than the northern ruins. The deep halls are thick with fungus and open at last into rough cave passages and the vault with its bronze-locked door. <!-- place_note:velothi-ruin-23-m73/look --> Once a river-quay market; now a ruin with uncollected goods and no trade. <!-- place_note:velothi-ruin-23-m73/economy --> The Velothi followed Mephala. The hunters of Noota-Nara believe that the Hist-guarded land beyond is worse than the ruin itself. <!-- place_note:velothi-ruin-23-m73/faith -->
+Vorannuhl is four towers, three lying down and one standing, all pointing the same way, as if they had been felled by one stroke. The fallen towers divide the outer yard into rooms, and the raiders camp between them. The deep halls behind are half sunk in the slope, of darker stonework than the northern ruins. The deep halls are thick with fungus and open at last into rough cave passages and the vault with its bronze-locked door. <!-- place_note:velothi-ruin-23-m73/look --> Once a river-quay market; now a ruin with uncollected goods and no trade. <!-- place_note:velothi-ruin-23-m73/economy --> The Velothi followed Mephala. The hunters of Noota Nara believe that the Hist-guarded land beyond is worse than the ruin itself. <!-- place_note:velothi-ruin-23-m73/faith -->
 
 Built custom from the kits Velothi stone and Wild Deep, to an outline of its own. <!-- place_note:velothi-ruin-23-m73/source -->
 
@@ -239,7 +239,7 @@ It promises the player: Hostile occupants: a Sarpa warband sheltering in the out
 
 Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is lethal (band 5 of 5, foes about level 50); the calmest way in crosses dangerous ground; its loot is of the lethal band. The Sarpa shoot at travellers they take for robbers. The flu-dead, skeletons and ghosts of the household, fill the deep halls. The household's lord, a Velothi wraith, guards the vault. <!-- place_note:velothi-ruin-23-m73/dangers --> <!-- place_law:velothi-ruin-23-m73; place_danger:velothi-ruin-23-m73 -->
 
-The nearest stop is the boat stop at Noota-Nara, 450 m away across the marsh on foot. No road reaches it. <!-- travel_approach:velothi-ruin-23-m73; road_node:place=velothi-ruin-23-m73 -->
+The nearest stop is the boat stop at Noota Nara, 450 m away across the marsh on foot. No road reaches it. <!-- travel_approach:velothi-ruin-23-m73; road_node:place=velothi-ruin-23-m73 -->
 
 
 ### Daystone Cut
@@ -307,7 +307,7 @@ It promises the player: General goods trader: the Sarpa at table sell stolen sil
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Centipedes in the present room. At table there is peace unless the player breaks it, and then all three Sarpa fight. <!-- place_note:outpost-25-m71/dangers --> <!-- place_law:outpost-25-m71; place_danger:outpost-25-m71 -->
 
-The nearest stop is the boat stop at Noota-Nara, 690 m away across the marsh on foot. Roads run from it to Daystone Cut (track, 480 m north), Joxhi (track, 740 m south), Skull Kiln (track, 810 m west), Inoja (track, 940 m south), Fort Chalkmoth (track, 1.0 km west) and Tazhul (track, 1.2 km south-west). <!-- travel_approach:outpost-25-m71; road_node:place=outpost-25-m71 -->
+The nearest stop is the boat stop at Noota Nara, 690 m away across the marsh on foot. Roads run from it to Daystone Cut (track, 480 m north), Joxhi (track, 740 m south), Skull Kiln (track, 810 m west), Inoja (track, 940 m south), Fort Chalkmoth (track, 1.0 km west) and Tazhul (track, 1.2 km south-west). <!-- travel_approach:outpost-25-m71; road_node:place=outpost-25-m71 -->
 
 
 ## What ranges it
@@ -326,12 +326,12 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 
 - The Cantemiric Velothi settled the east of Black Marsh before the Knahaten Flu of 2E 560-603 killed them; their ruins at Kaochalit, Balormaak and Vorannuhl stand on the mesa. <!-- region_note:chixathe-mesa/history -->
 
-**Noota-Nara.**
+**Noota Nara.**
 
 - Fire salts lie in the Sarpa roost on the mesa edge. <!-- place_note:noota-nara/hooks -->
 - The head is still on a wall at Stros M'Kai. <!-- place_note:noota-nara/hooks -->
 - A hunter will buy bronze arrowheads from Vorannuhl. <!-- place_note:noota-nara/hooks -->
-- The last breath of the dragon that Noota-Nara killed is still burning in the smithy, and it is now the size of a candle flame. <!-- place_note:noota-nara/overview -->
+- The last breath of the dragon that Noota Nara killed is still burning in the smithy, and it is now the size of a candle flame. <!-- place_note:noota-nara/overview -->
 
 **Fort Chalkmoth.**
 
@@ -349,7 +349,7 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 
 **Hanaxi Roost.**
 
-- Noota-Nara's fire is dying for want of the salts that are here. <!-- place_note:tribal-camp-12-m71/hooks -->
+- Noota Nara's fire is dying for want of the salts that are here. <!-- place_note:tribal-camp-12-m71/hooks -->
 - The chief's two sons died at Vorannuhl, and he wants their wings. <!-- place_note:tribal-camp-12-m71/hooks -->
 - Raiding on the salt road. <!-- place_note:tribal-camp-12-m71/economy -->
 
@@ -402,7 +402,7 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 
 **Vorannuhl.**
 
-- The Sarpa raider with the bronze key; the bronze arrowheads still racked in the high tower's armoury, for which the hunters of Noota-Nara pay; and the seal-stone in the deepest hall. <!-- place_note:velothi-ruin-23-m73/hooks -->
+- The Sarpa raider with the bronze key; the bronze arrowheads still racked in the high tower's armoury, for which the hunters of Noota Nara pay; and the seal-stone in the deepest hall. <!-- place_note:velothi-ruin-23-m73/hooks -->
 - The ruin is empty of the living but for four Sarpa raiders who shelter in the outer yard. <!-- place_note:velothi-ruin-23-m73/people -->
 - The Knahaten Flu emptied the town in 2E 560. <!-- place_note:velothi-ruin-23-m73/history -->
 

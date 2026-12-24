@@ -5155,7 +5155,7 @@
 {"x":15,"y":8,"region_id":"okuwun-rahei","land_share":1.0,"margin":0,"natural_band_id":"D3","danger_band_id":"D2","danger_why":"13 cells from the province's edge D4, moved toward Okuwun Rahei's baseline D2: D3; a minor road lowers it to D2"}
 {"x":15,"y":9,"region_id":"okuwun-rahei","land_share":1.0,"margin":0,"natural_band_id":"D3","danger_band_id":"D2","danger_why":"13 cells from the province's edge D4, moved toward Okuwun Rahei's baseline D2: D3; a minor road lowers it to D2"}
 {"x":15,"y":10,"region_id":"okuwun-rahei","land_share":1.0,"margin":0,"natural_band_id":"D3","danger_band_id":"D2","danger_why":"14 cells from the province's edge D4, moved toward Okuwun Rahei's baseline D2: D3; a minor road lowers it to D2"}
-{"x":15,"y":11,"region_id":"chixathe-mesa","land_share":0.875,"margin":0,"natural_band_id":"D4","danger_band_id":"D3","danger_why":"14 cells from the province's edge D4; Noota-Nara holds its footprint lowers it to D3"}
+{"x":15,"y":11,"region_id":"chixathe-mesa","land_share":0.875,"margin":0,"natural_band_id":"D4","danger_band_id":"D3","danger_why":"14 cells from the province's edge D4; Noota Nara holds its footprint lowers it to D3"}
 {"x":15,"y":12,"region_id":"chixathe-mesa","land_share":1.0,"margin":0,"natural_band_id":"D4","danger_band_id":"D3","danger_why":"15 cells from the province's edge D4; a minor road lowers it to D3"}
 {"x":15,"y":13,"region_id":"chixathe-mesa","land_share":1.0,"margin":0,"natural_band_id":"D4","danger_band_id":"D3","danger_why":"14 cells from the province's edge D4; a minor road lowers it to D3"}
 {"x":15,"y":14,"region_id":"chixathe-mesa","land_share":0.949,"margin":0,"natural_band_id":"D4","danger_band_id":"D3","danger_why":"13 cells from the province's edge D4; a minor road lowers it to D3"}

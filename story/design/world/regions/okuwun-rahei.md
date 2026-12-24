@@ -52,7 +52,7 @@ It promises the player: Rootworm stop: the root pool of sap under the great Hist
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Its record sets no fight here; the calmest way in crosses safe ground; its loot is of the safe band. The town is safe. Spear-bearers chosen by the elders watch over it quietly. The road to Inoja is mostly safe, but Sarpa and Paatru bands raid the outlying mounds. <!-- place_note:aroxhu/dangers --> <!-- place_law:aroxhu; place_danger:aroxhu -->
 
-It is a rootworm spoke, kept by root-tenders (a rootworm called to the root pool), with passage to Helstrom (2.3 km, 25 gold, 1 hour). Roads run from it to Hirecan (track, 760 m north), Icalca (track, 1.3 km west), Noota-Nara (track, 1.4 km north-east), Tazhul (track, 1.7 km east), The Smiling Stones (track, 1.8 km west) and Joxhi (track, 2.0 km east). <!-- travel_stop:aroxhu/rootworm; travel_route:aroxhu/helstrom/rootworm; road_node:place=aroxhu -->
+It is a rootworm spoke, kept by root-tenders (a rootworm called to the root pool), with passage to Helstrom (2.3 km, 25 gold, 1 hour). Roads run from it to Hirecan (track, 760 m north), Icalca (track, 1.3 km west), Noota Nara (track, 1.4 km north-east), Tazhul (track, 1.7 km east), The Smiling Stones (track, 1.8 km west) and Joxhi (track, 2.0 km east). <!-- travel_stop:aroxhu/rootworm; travel_route:aroxhu/helstrom/rootworm; road_node:place=aroxhu -->
 
 
 ### Alten Corimont (also called Corimont and Yulca)
@@ -103,7 +103,7 @@ It promises the player: Boat stop: the river barge at the market ground; General
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Its record sets no fight here; the calmest way in crosses safe ground; its loot is of the safe band. Safe in the town. Pickpockets, and a few Naga road-robbers working alone on the river road. <!-- place_note:inoja/dangers --> <!-- place_law:inoja; place_danger:inoja -->
 
-It is a boat spoke, kept by raft-masters (a poled raft or a paddled canoe), with passage to Archon (2.3 km, 30 gold, 2 hours), Arorha (1.9 km, 25 gold, 2 hours) and Noota-Nara (860 m, 15 gold, 1 hour). Roads run from it to Arorha (track, 740 m east), Joxhi (track, 900 m north-west), Yuvexa (track, 940 m north), The Weapon Mat (track, 1.0 km north-east), Yina (track, 1.0 km south-east) and Gaweja (track, 1.1 km south-west). <!-- travel_stop:inoja/boat; travel_route:archon/inoja/boat; travel_route:arorha/inoja/boat; travel_route:inoja/noota-nara/boat; road_node:place=inoja -->
+It is a boat spoke, kept by raft-masters (a poled raft or a paddled canoe), with passage to Archon (2.3 km, 30 gold, 2 hours), Arorha (1.9 km, 25 gold, 2 hours) and Noota Nara (860 m, 15 gold, 1 hour). Roads run from it to Arorha (track, 740 m east), Joxhi (track, 900 m north-west), Yuvexa (track, 940 m north), The Weapon Mat (track, 1.0 km north-east), Yina (track, 1.0 km south-east) and Gaweja (track, 1.1 km south-west). <!-- travel_stop:inoja/boat; travel_route:archon/inoja/boat; travel_route:arorha/inoja/boat; travel_route:inoja/noota-nara/boat; road_node:place=inoja -->
 
 
 ### Renhu
@@ -154,7 +154,7 @@ It promises the player: Unique item: the Housekeeper's Ring, which makes any loc
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Steep ledges, crocodiles at the river and Sarpa from the west who steal tools. The men in the gap are armed. <!-- place_note:joxhi/dangers --> <!-- place_law:joxhi; place_danger:joxhi -->
 
-The nearest stop is the boat stop at Inoja, 400 m away over water. Roads run from it to Tazhul (track, 660 m south-west), Yuvexa (track, 740 m north), Inoja (track, 900 m south-east), Skull Kiln (track, 1.0 km north-west), Noota-Nara (track, 1.2 km north-west) and Fort Chalkmoth (track, 1.2 km north-west). <!-- travel_approach:joxhi; road_node:place=joxhi -->
+The nearest stop is the boat stop at Inoja, 400 m away over water. Roads run from it to Tazhul (track, 660 m south-west), Yuvexa (track, 740 m north), Inoja (track, 900 m south-east), Skull Kiln (track, 1.0 km north-west), Noota Nara (track, 1.2 km north-west) and Fort Chalkmoth (track, 1.2 km north-west). <!-- travel_approach:joxhi; road_node:place=joxhi -->
 
 
 ### Gaweja
@@ -171,7 +171,7 @@ It promises the player: Power or ability altar: the Dry Sleep, a night in the em
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Crocodiles off the landing, and centipedes in the seed rooms. A woken lungfish can take a finger. <!-- place_note:gaweja/dangers --> <!-- place_law:gaweja; place_danger:gaweja -->
 
-The nearest stop is the boat stop at Alten Corimont, 520 m away across the marsh on foot. Roads run from it to Badal (track, 590 m south), Xibcan (track, 1.1 km south-east), Redclay Watch (track, 1.1 km east), Inoja (track, 1.1 km north-east), Tazhul (track, 1.8 km north) and Noota-Nara (track, 2.0 km north). <!-- travel_approach:gaweja; road_node:place=gaweja -->
+The nearest stop is the boat stop at Alten Corimont, 520 m away across the marsh on foot. Roads run from it to Badal (track, 590 m south), Xibcan (track, 1.1 km south-east), Redclay Watch (track, 1.1 km east), Inoja (track, 1.1 km north-east), Tazhul (track, 1.8 km north) and Noota Nara (track, 2.0 km north). <!-- travel_approach:gaweja; road_node:place=gaweja -->
 
 
 ### Khiar
@@ -205,7 +205,7 @@ It promises the player: Unique item: the Blank, a mask that makes persuasion and
 
 Law: native law. It meets a visitor as wary (its people live there and fight only a visitor who provokes them: who trespasses, comes armed or refuses their terms). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Slaughterfish and a crocodile in the front water, and a killer who has begun to lose patience. <!-- place_note:xibcan/dangers --> <!-- place_law:xibcan; place_danger:xibcan -->
 
-The nearest stop is the boat stop at Seafalls, 790 m away across the marsh on foot. Roads run from it to Redclay Watch (track, 600 m east), Gaweja (track, 1.1 km north-west), Inoja (track, 1.8 km north), Tazhul (track, 2.6 km north), Noota-Nara (track, 2.8 km north) and Joxhi (track, 2.8 km north). <!-- travel_approach:xibcan; road_node:place=xibcan -->
+The nearest stop is the boat stop at Seafalls, 790 m away across the marsh on foot. Roads run from it to Redclay Watch (track, 600 m east), Gaweja (track, 1.1 km north-west), Inoja (track, 1.8 km north), Tazhul (track, 2.6 km north), Noota Nara (track, 2.8 km north) and Joxhi (track, 2.8 km north). <!-- travel_approach:xibcan; road_node:place=xibcan -->
 
 
 ### Vicrium
@@ -341,7 +341,7 @@ It promises the player: Unique item: the Minder's Gloves, which make healing spe
 
 Law: native law. It meets a visitor as wary (its people live there and fight only a visitor who provokes them: who trespasses, comes armed or refuses their terms). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Snakes in the trees, crocodiles in the deeper water and traps beside the path. The hunters will shoot a stranger who touches a grave-stake. <!-- place_note:outpost-22-m77/dangers --> <!-- place_law:outpost-22-m77; place_danger:outpost-22-m77 -->
 
-The nearest stop is the boat stop at Inoja, 420 m away across the marsh on foot. Roads run from it to Joxhi (track, 660 m north-east), Noota-Nara (track, 980 m north-west), Yuvexa (track, 1.2 km north-east), Hirecan (track, 1.3 km west), Inoja (track, 1.4 km east) and Skull Kiln (track, 1.5 km north). <!-- travel_approach:outpost-22-m77; road_node:place=outpost-22-m77 -->
+The nearest stop is the boat stop at Inoja, 420 m away across the marsh on foot. Roads run from it to Joxhi (track, 660 m north-east), Noota Nara (track, 980 m north-west), Yuvexa (track, 1.2 km north-east), Hirecan (track, 1.3 km west), Inoja (track, 1.4 km east) and Skull Kiln (track, 1.5 km north). <!-- travel_approach:outpost-22-m77; road_node:place=outpost-22-m77 -->
 
 
 ### Seafalls Lighthouse
