@@ -78,6 +78,7 @@ def test_a_room_nobody_keeps_is_open_unless_a_lock_shuts_it():
     ({"room": "A", "use": "hall", "gives": [give("trainer", person="Nobody")]}, "is nobody of the place"),
     ({"room": "A", "use": "hall", "gives": [give("quest", quest="zz99")]}, "is no quest"),
     ({"room": "A", "use": "hall", "gives": [give("treasure", what="chest")]}, "does not say what"),
+    ({"room": "A", "use": "store", "gives": [give("follower")]}, "companions"),
 ])
 def test_each_row_fault_is_said(row, says):
     assert any(says in x for x in serves.judge(city([row], []), None))

@@ -46,9 +46,9 @@ EMPTY_HOMES = 0.20
 DAY = range(8, 20)
 OPEN_HOURS = 6           # open by day: a player can walk in for at least half of those hours
 # what makes a home worth entering; a fire or a pot alone does not
-HOME_GIVES = {"skill-book", "trainer", "treasure", "gold-hoard", "unique-item", "spell-tome", "follower", "quest", "way-on",
+HOME_GIVES = {"skill-book", "trainer", "treasure", "gold-hoard", "unique-item", "spell-tome", "quest", "way-on",
               "knowledge", "free-bed", "inn-room", "law", "arcane-enchanter", "alchemy-lab"}
-BY_A_PERSON = ("trader-", "trainer", "fence", "follower", "inn-room")
+BY_A_PERSON = ("trader-", "trainer", "fence", "inn-room")
 
 
 def _jsonl(p: Path) -> list[dict]:
@@ -140,6 +140,8 @@ def _row_faults(P: dict, r: dict, people: set, lived: set) -> list[str]:
         if k not in P["kinds"]:
             out.append(f"serves: {s}: {k!r} is no kind of give: a give is a thing got, a service used or knowledge acted "
                        "on, never scenery")
+        if k == "follower":
+            out.append(f"serves: {s}: a follower: the owner rules out companions anywhere")
         if len(str(g.get("what") or "").split()) < 3:
             out.append(f"serves: {s}: the {k} does not say what the player gets")
         if g.get("seq") is not None and P["gives"].get(g["seq"], {}).get("give_kind_id") != k:

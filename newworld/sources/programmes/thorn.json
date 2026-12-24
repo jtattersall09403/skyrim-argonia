@@ -1641,9 +1641,8 @@
    "use": "home",
    "gives": [
     {
-     "kind": "follower",
-     "what": "a companion, Mudreen, for hire: he knows the paddies and the counting-house",
-     "person": "Mudreen"
+     "kind": "way-on",
+     "what": "Mudreen's spare key to the Ulvarys counting-house"
     }
    ]
   },
@@ -2337,8 +2336,8 @@
    "use": "hall",
    "gives": [
     {
-     "kind": "player-home",
-     "what": "a house to buy: the steward Arvyn Telothri sells the house on the west gallery (Canal25Return1)"
+     "kind": "way-on",
+     "what": "the steward Arvyn Telothri sells the key to the house on the west gallery (Canal25Return1)"
     },
     {
      "kind": "treasure",
