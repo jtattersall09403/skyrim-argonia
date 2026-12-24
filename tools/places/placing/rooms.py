@@ -249,7 +249,7 @@ def main(argv: list) -> int:
         return 0
     place, src = argv[0], Path(_of(argv, "--from"))
     only, draft, why, draw = _of(argv, "--rooms"), _of(argv, "--draft"), _of(argv, "--write"), _of(argv, "--draw", "")
-    base = Path.home() / ".argonia/scratch/furnish" / place / ("outdoors" if draft else "")
+    base = Path(_of(argv, "--base") or Path.home() / ".argonia/scratch/furnish" / place) / ("outdoors" if draft else "")
     base.mkdir(parents=True, exist_ok=True)
     log = base / "rooms.jsonl"
     last = {r["room"]: r for r in map(json.loads, log.read_text().splitlines())} if log.exists() else {}

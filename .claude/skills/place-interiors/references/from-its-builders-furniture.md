@@ -90,17 +90,20 @@ and the people's beds are given again (`place-npcs`).
   the book with the id each has in the place, for `place-stock` to fill and lock;
 - how often one hanging or rug comes in a city: in no more than one room in six. The other rooms that ask for it have
   one of the word's others by who lives there and how rich, or a bare wall (`words.json`, `else`);
+- a narrow piece, a fixed set or a trade's own rack is one of the dressing kit's 83 shapes (`words_dressing.json`: shop and
+  book shelves that run on, barrel, herb and spice stands, tool boards, rails, chests of drawers), said by its word; the
+  run stands it in the make of whose house it is (Argonian, marsh Imperial, Dunmer, patched), so no session makes one again;
 - how full the room is and how its walls are composed (below);
 - which rows leave out, and why: a bed or a seat nobody could reach, a thing in a doorway or on a street's walk, a
   hanging with no wall behind part of it.
 
-**How full a room is.** Every room is at or over the middle of Skyrim's own rooms of its kind for floor covered and
-walls used, in things that serve the life lived there, never by one thing repeated. The figures by kind are in
+**How full a room is.** Every room is near the middle of Skyrim's own rooms of its kind for floor covered and walls used
+(done at nine tenths of it, and left alone from there), in things that serve the life lived there, never by one thing repeated. The figures by kind are in
 `newworld/sources/life/skyrim_rooms.json` (read from Skyrim's cells by `placing/density.py`). The builder stands the main
 furniture; the run adds what a wall still wants after him, by the trade of whoever lives or works there and by whose
 house it is (`fuller.json`: `trades`, `stand`, `hang`; a new kind of room or trade is a row there), never more than
 two of a word, three of a barrel, crate or sack in a shop, a store or an inn, and leaves out what the proof refuses.
-A place's rooms are held to the figures by one table, emptied to none before the place is handed over:
+A place's rooms are held to the figures by one table; its first line is the place's per cent, written into its STATE.md:
 
     ~/.argonia/bin/heavy python -m tools.places.placing.density <place> [--rooms A,B] [--kinds Room=inn,Other=home]
 

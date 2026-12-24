@@ -1799,6 +1799,9 @@ def write_agent_save(place: str, strokes: list[list[dict]], why: str, places=Non
     got = {"save": str(ad / f"{sid}.json"), "ops": n, "strokes": len({op["stroke"] for op in ops}),
            "left_for_owner": left,
            "answered": [a for a in (out["place"].get("agent_answers") or []) if a["save"] == sid]}
+    if places is None and any((op.get("ref") or op.get("before") or {}).get("layout") for op in ops if op["op"] in ("ref.add", "ref.remove")):
+        from tools.places.placing import loose
+        got["stock"] = "{} stock rows added, {} dropped".format(*loose.level(place))     # goods laid with no stock row are taken away by the build
     if left:
         got["warning"] = (f"REFUSED: {len(left)} stroke(s) touch the owner's rows and answer none of his notes "
                           f"(left out): {[x['why'] + ' ' + ','.join(x['owner_rows']) for x in left]}")

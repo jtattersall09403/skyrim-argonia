@@ -99,6 +99,20 @@ def read_jsonl(p: Path):
                 yield json.loads(line)
 
 
+def with_ours(rows):
+    """The catalogue's rows, then each base of ours it was built before (a kit's pieces taken in since)."""
+    from tools.places.assets.catalogue import descriptor, kind
+    from tools.places.own_bases import own_rows
+    seen = set()
+    for b in rows:
+        seen.add(b["key"])
+        yield b
+    if any(k.startswith("ArgoniaOwn.esp") for k in seen):          # the whole catalogue, not a test's or a source's few rows
+        for b in own_rows():
+            if b["key"] not in seen:
+                yield {**b, "nordic": False, "kind": kind(b), "text": descriptor(b, "Argonia")}
+
+
 class Index:
     _open: dict[str, Index] = {}
     _lock = threading.Lock()
@@ -210,7 +224,7 @@ class Index:
         old = {r["key"]: (r, self.vec[i]) for i, r in enumerate(self.rows)}
         from tools.places.search.signs import palette, sign_words
         rows, vecs, todo = [], [], []
-        for b in read_jsonl(catalogue):
+        for b in with_ours(read_jsonl(catalogue)):
             text = base_text(b)
             h = hashlib.sha1(text.encode()).hexdigest()[:16]
             row = {k: b.get(k) for k in ROW_FIELDS} | {"kind": base_kind(b), "nordic": bool(b.get("nordic")), "h": h}

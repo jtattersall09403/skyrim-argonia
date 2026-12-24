@@ -647,7 +647,7 @@ def own_rows() -> list[dict]:
         {"key": k, "edid": t["edid"], "type": "STAT", "model": t["model"], "bounds": t["bounds"], "name": None,
          "plugin": PLUGIN, "keywords": [], "alt_tex": _swap_rows(t)} for k, t in STATICS.items() if t.get("own")] + [
         {"key": k, "edid": t["edid"], "type": t["sig"] if t.get("sig") in ("FURN", "CONT") else "STAT", "model": t["model"], "bounds": t["bounds"], "name": t.get("name"),
-         "plugin": PLUGIN, "keywords": []} for k, t in PACK_STATICS.items()] + [
+         "plugin": PLUGIN, "keywords": [], **({"about": t["about"]} if t.get("about") else {})} for k, t in PACK_STATICS.items()] + [
         {"key": k, "edid": t["edid"], "type": "STAT", "model": t["model"], "bounds": t["bounds"], "name": t["name"],
          "plugin": PLUGIN, "keywords": [], "alt_tex": _swap_rows(t),
          "about": f"faction banner of {t['faction']}, a faction of ours ({t['look']}); {t['shown']}; hangs at {t['where']}; replaces {t['replaces']}"}

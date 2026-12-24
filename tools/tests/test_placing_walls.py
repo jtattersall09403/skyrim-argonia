@@ -91,7 +91,7 @@ def test_a_places_table_names_the_rooms_under_the_middle_of_their_kind():
     aim = fuller.measured()["home"]
     full = dict(floor_bare=aim["floor_bare"][1] - 0.02, wall_used=aim["wall_used"][1] + 0.02, furniture_10m2=3, small_10m2=5)
     text, short = density.table("nowhere", {"Mirrim": full, "Hessa": dict(full, floor_bare=0.95), "SeaCave": dict(full, floor_bare=1.0)}, {"Mirrim": "home"})
-    assert short == ["Hessa"] and "SeaCave" not in text and "at or over" in text
+    assert short == ["Hessa"] and "SeaCave" not in text and "near or over" in text and "1 of 2 rooms done" in text
 
 
 def test_no_word_of_ours_is_a_piece_with_its_makers_script():

@@ -320,6 +320,9 @@ GUESS = (("inn", r"inn|tavern|eating|cookrow"), ("smith", r"smith|forge|wheelwri
 WILD = re.compile(r"cave|mine|ruin|dungeon|lair|wreck|hold$|hull|cellar|sump|tunnel|crypt|tomb", re.I)
 
 
+NEAR_MIDDLE = 0.9       # the owner's 90 per cent: a room this near the middle of its kind is done
+
+
 def like(place: str, room: str, said: dict) -> str | None:
     """The kind of Skyrim's rooms one of ours is read against: said, or as its run took it, or by its name; None for a wild one."""
     if room in said:
@@ -331,18 +334,20 @@ def like(place: str, room: str, said: dict) -> str | None:
 
 
 def table(place: str, rooms: dict, said: dict) -> tuple[str, list]:
-    """(the table of a place's rooms, those under the middle of their kind in floor covered or walls used)."""
+    """(the table of a place's rooms, those not near the middle of their kind in floor covered or walls used)."""
     aim, rows, short = json.loads(OUT.read_text())["kinds"], [], []
+    done = []
     for n, r in sorted(rooms.items()):
         k = like(place, n, said)
         if k is None:
             continue
         cov, want, used, wall = 1 - r["floor_bare"], 1 - aim[k]["floor_bare"][1], r["wall_used"], aim[k]["wall_used"][1]
-        under = [w for w, a, b in (("floor", cov, want), ("walls", used, wall)) if a < b - 0.005]
+        under = [w for w, a, b in (("floor", cov, want), ("walls", used, wall)) if a < NEAR_MIDDLE * b]
         if under:
             short.append(n)
-        rows.append((not under, min(cov / want, used / wall), f"| {n} | {k} | {cov:.0%} | {want:.0%} | {used:.0%} | {wall:.0%} | {r['furniture_10m2']} | {r['small_10m2']} | {', '.join(under) or 'at or over'} |"))
-    head = [f"# How full {place}'s rooms are against Skyrim's of their kind", "", f"{len(rows)} rooms read, {len(short)} under the middle of their kind in floor covered or walls used (the figures: furnish-density-skyrim.md). By `tools/places/placing/density.py`.", "",
+        done.append((min(1, cov / want) + min(1, used / wall)) / 2)
+        rows.append((not under, min(cov / want, used / wall), f"| {n} | {k} | {cov:.0%} | {want:.0%} | {used:.0%} | {wall:.0%} | {r['furniture_10m2']} | {r['small_10m2']} | {', '.join(under) or 'near or over'} |"))
+    head = [f"# How full {place}'s rooms are against Skyrim's of their kind", "", f"Furnished: {np.mean(done or [1]):.0%} of the middle of Skyrim's, {len(rows) - len(short)} of {len(rows)} rooms done (a room is done at {NEAR_MIDDLE:.0%} of the middle of its kind in floor covered and walls used) (the figures: furnish-density-skyrim.md). By `tools/places/placing/density.py`.", "",
             "| Room | Kind | Floor covered | Skyrim's | Walls used | Skyrim's | Furniture to 10 m2 | Small things to 10 m2 | Under |", "|---|---|---|---|---|---|---|---|---|"]
     return "\n".join([*head, *(q for *_, q in sorted(rows))]) + "\n", short
 
@@ -362,7 +367,7 @@ def main(argv: list) -> int:
     f.write_text(json.dumps(rooms))
     text, short = table(argv[0], rooms, said)
     f.with_suffix(".md").write_text(text)
-    print(f"{argv[0]}: {len(short)} rooms under the middle of their kind: {', '.join(short)}\n{f.with_suffix('.md')}")
+    print(f"{text.splitlines()[2]}\nnot done: {', '.join(short)}\n{f.with_suffix('.md')}")
     return 1 if short else 0
 
 

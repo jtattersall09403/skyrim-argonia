@@ -6475,6 +6475,70 @@
    "count": 1,
    "owner_person": "gideon.MF0PCH6NPS0GWH0EAP4QPPFRHP",
    "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY3FE1EAC444PLACE",
+   "space": "exterior",
+   "item": "Skyrim.esm:0D8E3F",
+   "count": 1,
+   "owner_person": "gideon.RNMZB7NM1D7MBWEAGQJVKGQDEK",
+   "why": "laid out by the furnishing run: for sale at the stall"
+  },
+  {
+   "id": "LAY443B034E57PLACE",
+   "space": "exterior",
+   "item": "Skyrim.esm:03EAE5",
+   "count": 1,
+   "owner_person": "gideon.RNMZB7NM1D7MBWEAGQJVKGQDEK",
+   "why": "laid out by the furnishing run: for sale at the stall"
+  },
+  {
+   "id": "LAY59D884F19FPLACE",
+   "space": "exterior",
+   "item": "Skyrim.esm:03EAE5",
+   "count": 1,
+   "owner_person": "gideon.RNMZB7NM1D7MBWEAGQJVKGQDEK",
+   "why": "laid out by the furnishing run: for sale at the stall"
+  },
+  {
+   "id": "LAY6D1F7158C2PLACE",
+   "space": "exterior",
+   "item": "Skyrim.esm:03EAE5",
+   "count": 1,
+   "owner_person": "gideon.RNMZB7NM1D7MBWEAGQJVKGQDEK",
+   "why": "laid out by the furnishing run: for sale at the stall"
+  },
+  {
+   "id": "LAY7A317E0840PLACE",
+   "space": "exterior",
+   "item": "Skyrim.esm:0D8E3F",
+   "count": 1,
+   "owner_person": "gideon.RNMZB7NM1D7MBWEAGQJVKGQDEK",
+   "why": "laid out by the furnishing run: for sale at the stall"
+  },
+  {
+   "id": "LAY9B7C56EF3FPLACE",
+   "space": "exterior",
+   "item": "Skyrim.esm:03EAE5",
+   "count": 1,
+   "owner_person": "gideon.RNMZB7NM1D7MBWEAGQJVKGQDEK",
+   "why": "laid out by the furnishing run: for sale at the stall"
+  },
+  {
+   "id": "LAYD03D574667PLACE",
+   "space": "exterior",
+   "item": "Skyrim.esm:0D8E3F",
+   "count": 1,
+   "owner_person": "gideon.RNMZB7NM1D7MBWEAGQJVKGQDEK",
+   "why": "laid out by the furnishing run: for sale at the stall"
+  },
+  {
+   "id": "LAYDA9A22C242PLACE",
+   "space": "exterior",
+   "item": "Skyrim.esm:03EAE5",
+   "count": 1,
+   "owner_person": "gideon.RNMZB7NM1D7MBWEAGQJVKGQDEK",
+   "why": "laid out by the furnishing run: for sale at the stall"
   }
  ],
  "possessions": [
