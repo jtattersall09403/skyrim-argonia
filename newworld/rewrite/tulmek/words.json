@@ -70,5 +70,17 @@
   "old": "Boatmen pay landing fees at Salaxul's jetty as they work along the south shore (Salaxul record, economy).",
   "new": "Boatmen put in at Salaxul's jetty for its salt and casks as they work along the south shore (Salaxul record, economy).",
   "why": "no fee is part of the place"
+ },
+ {
+  "file": "newworld/sources/travel/network.json",
+  "old": "The cable raft's short crossing to the island core.",
+  "new": "The ferry boat's short crossing to the island core, along the row of oars.",
+  "why": "there is no cable raft; the ferry is a boat that steers by the ferrymen's oars"
+ },
+ {
+  "file": "newworld/sources/travel/network.json",
+  "old": "The raftman takes fares from travellers on the Lilmoth road (Delta Ferry record, economy).",
+  "new": "The ferry family take fares from travellers on the Lilmoth road (Delta Ferry record, economy).",
+  "why": "the boat is the family's, with the son as boatman"
  }
 ]

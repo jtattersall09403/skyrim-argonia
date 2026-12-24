@@ -1,0 +1,549 @@
+{
+ "rows": [
+  {
+   "id": "amalaja.amalaja-tarak-shan-offering",
+   "who": "Amalaja's tree-minder",
+   "home": "amalaja",
+   "other": "tarak-shan",
+   "kind": "travels",
+   "people": [],
+   "tie": "Every spring the tree-minder of Amalaja takes a reed offering inland to the old gate of Tarak Shan.",
+   "home_owed": "A tree-minder who makes the offering.",
+   "other_owed": "A reed offering at the old gate of the ruin.",
+   "open": null,
+   "said": [
+    "place_note:tarak-shan/people"
+   ]
+  },
+  {
+   "id": "amalaja.fish-rice-swap",
+   "who": "Amalaja fishers and elders",
+   "home": "amalaja",
+   "other": "lilmoth",
+   "kind": "trades",
+   "people": [],
+   "tie": "Amalaja's fishers swap red snapper for delta rice and run small boats to Lilmoth, where they sell drake teeth.",
+   "home_owed": "A boat landing, a seller who swaps fish for rice, and drake teeth for sale.",
+   "other_owed": "Buyers of snapper and drake teeth and a rice seller at Lilmoth.",
+   "open": null,
+   "said": [
+    "place_note:amalaja/economy"
+   ]
+  },
+  {
+   "id": "blackrose.antiquary-wants-fox-kite-pole",
+   "who": "a Blackrose antiquary",
+   "home": "blackrose",
+   "other": "lilmothiit-ruin-1-m107",
+   "kind": "hook",
+   "people": [],
+   "tie": "A Blackrose antiquary pays for kite-poles from Kite Hollow and wants one whole.",
+   "home_owed": "An antiquary at Blackrose who asks for the pole, pays for it and says where it is.",
+   "other_owed": "A line-pole with no kite on it, whole enough to carry out.",
+   "open": null,
+   "said": [
+    "place_note:lilmothiit-ruin-1-m107/economy"
+   ]
+  },
+  {
+   "id": "blackrose.hist-communion-deed",
+   "who": "The drowned Hist's minder at Blackrose",
+   "home": "blackrose",
+   "other": "abandoned-village-2-m104",
+   "kind": "quest",
+   "people": [],
+   "tie": "The drowned Hist's minder at Blackrose sets the communion task. The player picks up the egg-stone on the minder's platform at Broken Shell and carries it past the crocodiles to the drowned tree's roots. The platform once served the tree at Blackrose.",
+   "home_owed": "The Hist's minder who sets the task and a roots spot where the stone is delivered.",
+   "other_owed": "The egg-stone on the platform as the pickup that starts the task, with crocodiles on the way.",
+   "open": null,
+   "said": [
+    "place_note:blackrose/hooks",
+    "place_give:blackrose/19",
+    "place_note:abandoned-village-2-m104/look"
+   ]
+  },
+  {
+   "id": "blackrose.scholar-camps-at-mounds",
+   "who": "scholars of Blackrose",
+   "home": "blackrose",
+   "other": "lilmothiit-ruin-1-m107",
+   "kind": "works",
+   "people": [],
+   "tie": "A Blackrose scholar camps on the lee side of Kite Hollow in dry weather and studies the painted passage.",
+   "home_owed": "A scholar who is away from Blackrose on digs and talks of them.",
+   "other_owed": "A scholar's camp on the lee side of the hill, with the scholar there on dry days.",
+   "open": null,
+   "said": [
+    "place_note:lilmothiit-ruin-1-m107/people"
+   ]
+  },
+  {
+   "id": "blackrose.scholar-wants-spirit-stone",
+   "who": "a Blackrose scholar",
+   "home": "blackrose",
+   "other": "lilmothiit-ruin-10-m103",
+   "kind": "hook",
+   "people": [],
+   "tie": "A Blackrose scholar wants one of the clay sword-prints from the hall under Brushmound carried out to her whole.",
+   "home_owed": "A scholar at Blackrose who asks for the clay print and pays for it.",
+   "other_owed": "A tile of clay with a sword's print, loose on its shelf, that a player can carry out.",
+   "open": null,
+   "said": [
+    "place_note:lilmothiit-ruin-10-m103/under"
+   ]
+  },
+  {
+   "id": "delta-ferry.boatmen-kin-guards",
+   "who": "Two water-guards of Lilmoth",
+   "home": "delta-ferry",
+   "other": "lilmoth",
+   "kind": "guards",
+   "people": [],
+   "tie": "Two of Lilmoth's water-guards sleep on the landing at Delta Ferry.",
+   "home_owed": "Water-guards asleep on the landing.",
+   "other_owed": "The merchant council's water-guards at Lilmoth.",
+   "open": null,
+   "said": [
+    "place_note:delta-ferry/people"
+   ]
+  },
+  {
+   "id": "delta-ferry.delta-ferry-cache-and-thread",
+   "who": "A Delta Ferry boatman",
+   "home": "delta-ferry",
+   "other": "lilmothiit-ruin-10-m103",
+   "kind": "hook",
+   "people": [],
+   "tie": "The Delta Ferry boatman lost a bundle in the canes of Brushmound when he went for berries, and wants it back.",
+   "home_owed": "A boatman who asks for the bundle and rewards the player.",
+   "other_owed": "The bundle caught in the canes at arm's length from one of the three ways.",
+   "open": null,
+   "said": [
+    "place_note:lilmothiit-ruin-10-m103/look"
+   ]
+  },
+  {
+   "id": "delta-ferry.hunters-shelter",
+   "who": "Delta Ferry hunters",
+   "home": "delta-ferry",
+   "other": "khariton",
+   "kind": "travels",
+   "people": [],
+   "tie": "Hunters from Delta Ferry slept at Khariton before the Blackguards came, and left their bedding in the stern of the southernmost hull.",
+   "home_owed": "Hunters who go out.",
+   "other_owed": "Hunters' bedding in the stern of the southernmost hull.",
+   "open": null,
+   "said": [
+    "place_note:khariton/people"
+   ]
+  },
+  {
+   "id": "farm-6-m97.harvest-delta-ferry",
+   "who": "the rice-farming family of the Open Hands",
+   "home": "farm-6-m97",
+   "other": "delta-ferry",
+   "kind": "trades",
+   "people": [],
+   "tie": "The family sells the harvest at Delta Ferry.",
+   "home_owed": "A rice seller.",
+   "other_owed": "Buyers at Delta Ferry.",
+   "open": null,
+   "said": [
+    "place_note:farm-6-m97/economy"
+   ]
+  },
+  {
+   "id": "farm-6-m97.harvest-tei-kur",
+   "who": "the rice-farming family of the Open Hands",
+   "home": "farm-6-m97",
+   "other": "tei-kur",
+   "kind": "trades",
+   "people": [],
+   "tie": "The family sells the harvest at Tei-Kur.",
+   "home_owed": "A rice seller.",
+   "other_owed": "Buyers at Tei-Kur.",
+   "open": null,
+   "said": [
+    "place_note:farm-6-m97/economy"
+   ]
+  },
+  {
+   "id": "farm-6-m97.reedfall-net-drying",
+   "who": "farmers from the Open Hands",
+   "home": "farm-6-m97",
+   "other": "abandoned-village-9-m97",
+   "kind": "works",
+   "people": [],
+   "tie": "Farmers from the Open Hands dry their nets at the level corner of Hanging Paddies and are gone by dark, and their farmhands are stripping the huts there for planks.",
+   "home_owed": "The family of the Open Hands, who talk of Hanging Paddies.",
+   "other_owed": "A level corner with nets on poles, a stripped lowest hut and a rope up to the second.",
+   "open": "",
+   "said": [
+    "place_note:abandoned-village-9-m97/people",
+    "place_note:abandoned-village-9-m97/present",
+    "place_note:abandoned-village-9-m97/economy"
+   ]
+  },
+  {
+   "id": "ka-asei.clutches-by-barge",
+   "who": "The Ka-Asei minder",
+   "home": "ka-asei",
+   "other": "blackrose",
+   "kind": "sent-from",
+   "people": [],
+   "tie": "The minder sends each clutch by lake barge to the Blackrose Hist and ties a knot for each hatchling named there.",
+   "home_owed": "A barge and a knotted cord.",
+   "other_owed": "The Hist at Blackrose that receives clutches.",
+   "open": null,
+   "said": [
+    "place_note:ka-asei/people"
+   ]
+  },
+  {
+   "id": "ka-asei.fisher-feud",
+   "who": "A Ka-Asei fisher",
+   "home": "ka-asei",
+   "other": "amalaja",
+   "kind": "wanted",
+   "people": [],
+   "tie": "A fisherman of Amalaja lent his best net to a fisherman of Ka-Asei and never had it back. It lies in the dreugh's den at the bottom of the hollow trunk.",
+   "home_owed": "The fisherman who borrowed the net, his daughter who knows where it is, and the net in the dreugh's den.",
+   "other_owed": "The fisherman who wants his net back.",
+   "open": null,
+   "said": [
+    "place_note:ka-asei/present",
+    "place_note:amalaja/people"
+   ]
+  },
+  {
+   "id": "lujei-ferry.ferry-crew-huts-on-lujei-shore",
+   "who": "the Lujei Ferry family",
+   "home": "lujei-ferry",
+   "other": "lujei",
+   "kind": "works",
+   "people": [],
+   "tie": "The people of Lujei run the lake crossing with the ferry families, and a ferryman, his wife and his brother live at the landing of Lujei Ferry.",
+   "home_owed": "The ferryman, his wife and his brother at the landing.",
+   "other_owed": "Folk at Lujei who talk of the crossing.",
+   "open": "",
+   "said": [
+    "place_note:lujei-ferry/people"
+   ]
+  },
+  {
+   "id": "lujei.elder-egg-stone",
+   "who": "A Lujei elder and a ferryman family",
+   "home": "lujei",
+   "other": "abandoned-village-2-m104",
+   "kind": "hook",
+   "people": [],
+   "tie": "A Lujei elder wants the smooth stone egg brought over from the minder's platform at Broken Shell. A ferryman's family lost a child's bead string in the drowned willow in the yard there.",
+   "home_owed": "The elder who asks for the stone, and the ferryman family who ask for the bead string.",
+   "other_owed": "The egg-stone on the minder's platform, and the bead string in the drowned willow.",
+   "open": null,
+   "said": [
+    "place_note:abandoned-village-2-m104/look"
+   ]
+  },
+  {
+   "id": "lujei.former-families",
+   "who": "Broken Shell families who moved to Lujei",
+   "home": "lujei",
+   "other": "abandoned-village-2-m104",
+   "kind": "kin",
+   "people": [],
+   "tie": "Every household of Broken Shell got away over the far rim when the raiders came and was taken in by Lujei, where their grandchildren still live.",
+   "home_owed": "Families at Lujei who say they came from Broken Shell.",
+   "other_owed": "The steps over the far rim and the burnt huts.",
+   "open": null,
+   "said": [
+    "place_note:abandoned-village-2-m104/people"
+   ]
+  },
+  {
+   "id": "lujei.island-core-protection",
+   "who": "Lujei's people",
+   "home": "lujei",
+   "other": "blackrose",
+   "kind": "trades",
+   "people": [],
+   "tie": "A buyer at Blackrose pays a good price for the blue stone that Lujei's people take from the eel's hall.",
+   "home_owed": "Raw blue jasper and talk of the price.",
+   "other_owed": "A buyer of blue stone at Blackrose.",
+   "open": "",
+   "said": [
+    "place_note:lujei/economy"
+   ]
+  },
+  {
+   "id": "lujei.lujei-salvagers-ferry",
+   "who": "Lujei salvagers",
+   "home": "lujei",
+   "other": "abandoned-village-2-m104",
+   "kind": "works",
+   "people": [],
+   "tie": "Salvagers from Lujei used to work the yard of Broken Shell for nails and whole shells. Since haj mota nested in the burrow, two of them camp on the shoal outside the wall and wait.",
+   "home_owed": "Salvagers who go to the village.",
+   "other_owed": "A salvagers' camp for two on the shoal outside the wall, and a heap of shells that they have got out.",
+   "open": null,
+   "said": [
+    "place_note:abandoned-village-2-m104/people",
+    "place_note:abandoned-village-2-m104/present",
+    "place_note:abandoned-village-2-m104/economy"
+   ]
+  },
+  {
+   "id": "lujei.tree-minder-carries-dead-to-blackrose-tree",
+   "who": "the tree-minder of Lujei",
+   "home": "lujei",
+   "other": "blackrose",
+   "kind": "works",
+   "people": [],
+   "tie": "The tree-minder of Lujei takes the dead by boat to the drowned Hist at Blackrose, each wrapped in a strip of eel skin.",
+   "home_owed": "The tree-minder, away on boat trips with the dead.",
+   "other_owed": "A burial landing at the drowned tree at Blackrose.",
+   "open": "",
+   "said": [
+    "place_note:lujei/people"
+   ]
+  },
+  {
+   "id": "mir-xal.reed-cutters-and-jar",
+   "who": "Mir-Xal's bee-keeper",
+   "home": "mir-xal",
+   "other": "lilmothiit-ruin-m6-m104",
+   "kind": "works",
+   "people": [],
+   "tie": "A bee-keeper from Mir-Xal has six hives on the third floor of Tailhollow. She will not go down to the root-room. A sealed clay jar left by the family stands in a niche behind the third stair.",
+   "home_owed": "A bee-keeper who talks of the tower, the thing in the root-room and the jar, and goes home to Mir-Xal at night.",
+   "other_owed": "Six hives on the third floor, one of them stripped, and the sealed jar in its niche.",
+   "open": null,
+   "said": [
+    "place_note:lilmothiit-ruin-m6-m104/people",
+    "place_note:lilmothiit-ruin-m6-m104/present"
+   ]
+  },
+  {
+   "id": "natai.natai-herb-woman-mask",
+   "who": "a herb-woman of Natai",
+   "home": "natai",
+   "other": "lilmothiit-ruin-1-m107",
+   "kind": "works",
+   "people": [],
+   "tie": "A herb-woman of Natai hangs new kites in Kite Hollow each spring. Her family tells of a fox-folk child who was kind to one of them. She wants the skeevers killed that gnaw the lines.",
+   "home_owed": "A herb-woman at Natai who makes paper kites and tells why.",
+   "other_owed": "The new kites on their lines, and her paste-pot and paper inside the door.",
+   "open": null,
+   "said": [
+    "place_note:lilmothiit-ruin-1-m107/people",
+    "place_note:lilmothiit-ruin-1-m107/present"
+   ]
+  },
+  {
+   "id": "natai.natai-salt-heron",
+   "who": "Natai salvagers",
+   "home": "natai",
+   "other": "shipwreck-0-m111",
+   "kind": "works",
+   "people": [],
+   "tie": "The divers of Natai dive the Salt Heron by turns and divide the finds between them.",
+   "home_owed": "Give Natai divers and the finds they bring back.",
+   "other_owed": "Place divers at the wreck by turns.",
+   "open": null,
+   "said": [
+    "place_note:shipwreck-0-m111/economy",
+    "place_note:shipwreck-0-m111/people",
+    "place_note:shipwreck-0-m111/present",
+    "place_note:natai/economy"
+   ]
+  },
+  {
+   "id": "natai.tree-minder-and-core",
+   "who": "the tree-minder of Natai",
+   "home": "natai",
+   "other": "blackrose",
+   "kind": "works",
+   "people": [],
+   "tie": "Once a year the tree-minder of Natai takes the dead by boat to the Blackrose Hist.",
+   "home_owed": "Give Natai a tree-minder who is away on the yearly boat trip.",
+   "other_owed": "Make the Blackrose Hist the burial site for the dead of Natai.",
+   "open": "",
+   "said": [
+    "place_note:natai/people"
+   ]
+  },
+  {
+   "id": "salaxul.salaxul-reeve",
+   "who": "the Soulrest merchants' man",
+   "home": "salaxul",
+   "other": "soulrest",
+   "kind": "hook",
+   "people": [],
+   "tie": "The merchants of Soulrest believe that Salaxul is theirs. Their man lives there and offers good silver to be shown where the moon sugar goes.",
+   "home_owed": "Give Salaxul the merchants' man from Soulrest.",
+   "other_owed": "Give Soulrest the merchants who sent him.",
+   "open": null,
+   "said": [
+    "place_note:salaxul/people"
+   ]
+  },
+  {
+   "id": "salaxul.salaxul-salvagers-hunters",
+   "who": "Salaxul salvagers and hunters",
+   "home": "salaxul",
+   "other": "abandoned-village-m11-m107",
+   "kind": "works",
+   "people": [],
+   "tie": "People of Salaxul come to Zeh-Orun for vine poles and hunting luck, and salvagers sell the poles in Salaxul.",
+   "home_owed": "Salvagers and hunters at Salaxul who talk of Zeh-Orun.",
+   "other_owed": "A hall with its thick vine poles cut, and the hollow stump shrine.",
+   "open": null,
+   "said": [
+    "place_note:abandoned-village-m11-m107/people",
+    "place_note:abandoned-village-m11-m107/economy"
+   ]
+  },
+  {
+   "id": "salaxul.wamasu-hunter",
+   "who": "A Salaxul hunter",
+   "home": "salaxul",
+   "other": "abandoned-village-m11-m107",
+   "kind": "knows",
+   "people": [],
+   "tie": "A Salaxul hunter has seen a wamasu denning under the largest hall.",
+   "home_owed": "The hunter, who tells of the den.",
+   "other_owed": "A wamasu den under the largest hall.",
+   "open": null,
+   "said": [
+    "place_note:salaxul/people",
+    "place_note:abandoned-village-m11-m107/present"
+   ]
+  },
+  {
+   "id": "tei-kur.former-families",
+   "who": "Hanging Paddies families who moved to Tei-Kur",
+   "home": "tei-kur",
+   "other": "abandoned-village-9-m97",
+   "kind": "kin",
+   "people": [],
+   "tie": "Families of Hanging Paddies settled at Tei-Kur after the night when their dyke broke and their street tipped up. One of them wants the bride-box that is still in the top hut.",
+   "home_owed": "Farmers at Tei-Kur who say they came from Hanging Paddies, one of them asking after the bride-box.",
+   "other_owed": "The tipped street, the broken dyke and the bride-box in the top hut.",
+   "open": null,
+   "said": [
+    "place_note:abandoned-village-9-m97/history",
+    "place_note:abandoned-village-9-m97/present"
+   ]
+  },
+  {
+   "id": "tei-kur.grave-stake",
+   "who": "A Tei-Kur farmer",
+   "home": "tei-kur",
+   "other": "abandoned-village-9-m97",
+   "kind": "hook",
+   "people": [],
+   "tie": "A Tei-Kur farmer wants his grandmother's grave-stake pulled from the salt paddy and set again at Tei-Kur.",
+   "home_owed": "The farmer who asks, and a place at Tei-Kur where the stake is set again.",
+   "other_owed": "The grave-stake in the salt paddy.",
+   "open": null,
+   "said": [
+    "place_note:abandoned-village-9-m97/people"
+   ]
+  },
+  {
+   "id": "tei-kur.tei-kur-dead-to-lilmoth",
+   "who": "Tei-Kur's mourners",
+   "home": "tei-kur",
+   "other": "lilmoth",
+   "kind": "travels",
+   "people": [],
+   "tie": "The mourners of Tei-Kur carry their dead to the Hist's tender at Lilmoth.",
+   "home_owed": "Give Tei-Kur a funeral custom of carrying the dead away.",
+   "other_owed": "Give Lilmoth a Hist's tender who receives the dead.",
+   "open": null,
+   "said": [
+    "place_note:tei-kur/people"
+   ]
+  },
+  {
+   "id": "tei-kur.tei-kur-farmers",
+   "who": "Tei-Kur farmers and salvagers",
+   "home": "tei-kur",
+   "other": "abandoned-village-9-m97",
+   "kind": "works",
+   "people": [],
+   "tie": "Farmers from Tei-Kur dry their nets at the level corner of Hanging Paddies. Salvagers from Tei-Kur took the first planks there.",
+   "home_owed": "Give Tei-Kur farm families who talk of Hanging Paddies.",
+   "other_owed": "Stripped huts, and nets at the level corner.",
+   "open": null,
+   "said": [
+    "place_note:abandoned-village-9-m97/economy",
+    "place_note:abandoned-village-9-m97/people",
+    "place_note:abandoned-village-9-m97/present"
+   ]
+  },
+  {
+   "id": "tei-kur.tei-kur-rice-job",
+   "who": "Tei-Kur rice carrier hook",
+   "home": "tei-kur",
+   "other": "blackrose",
+   "kind": "hook",
+   "people": [],
+   "tie": "A Tei-Kur villager offers a chance to carry rice to Blackrose.",
+   "home_owed": "Give Tei-Kur a villager who offers the rice-carrying job.",
+   "other_owed": "Give Blackrose a buyer of the rice.",
+   "open": null,
+   "said": [
+    "place_note:tei-kur/economy"
+   ]
+  },
+  {
+   "id": "toklea.minder-moved",
+   "who": "The Bucalos minder",
+   "home": "toklea",
+   "other": "bucalos",
+   "kind": "kin",
+   "people": [],
+   "tie": "The Bucalos minder moved to Toklea with the people, so the shrine at Bucalos stands empty.",
+   "home_owed": "Give Toklea the minder who moved there with the people.",
+   "other_owed": "An empty shrine at Bucalos, left to the damp, with rotting bead cord on the doorposts.",
+   "open": null,
+   "said": [
+    "place_note:bucalos/look",
+    "place_note:bucalos/history"
+   ]
+  },
+  {
+   "id": "toklea.toklea-salvagers",
+   "who": "Toklea salvagers and fishermen",
+   "home": "toklea",
+   "other": "bucalos",
+   "kind": "works",
+   "people": [],
+   "tie": "Toklea's people haul fieldstone and old copper from the footings at Bucalos but leave the pyramid alone. Their fishermen tie up there in bad weather.",
+   "home_owed": "Builders at Toklea using the stone, and fishermen.",
+   "other_owed": "A landing and quarry work.",
+   "open": null,
+   "said": [
+    "place_note:bucalos/economy",
+    "place_note:bucalos/people"
+   ]
+  },
+  {
+   "id": "farm-6-m97.hatchlings-to-tree",
+   "who": "the rice-farming family of the Open Hands",
+   "home": "farm-6-m97",
+   "other": "lilmoth",
+   "kind": "travels",
+   "people": [],
+   "tie": "Hatchlings go to the Lilmoth tree.",
+   "home_owed": "Nothing beyond talk.",
+   "other_owed": "Lilmoth's tree.",
+   "open": null,
+   "said": [
+    "place_note:farm-6-m97/people"
+   ]
+  }
+ ],
+ "drop": []
+}
