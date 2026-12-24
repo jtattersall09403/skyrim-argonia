@@ -257,8 +257,11 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
   - 2026-12-24; docs/rulings-index.jsonl; owner, chat, 2026-12-23 and 2026-12-24
   - holds the agent to: building, furnishing and kits only (authoring of place records must be perfect): one no-brief reader sitting per piece of work; cure only the plainly broken, what stops a player, ruling breaks, what makes it not read as itself; the rest 'left at 90'; a mark is never a gate (lead's rule).
 
-## 2. Kit exteriors (83)
+## 2. Kit exteriors (84)
 
+- **P-every-part-of-a-kit-seen** "Thornmoth from jetty still on the gallery from 2:44pm looks very basic, has it been fixed since? / Fort Thornmoth - yeah and like all the materials stuff looked really basic too, I don't know how this slipped through? Aren't the thorn agents owning and iterating it?"
+  - 2026-12-24; docs/rulings-index.jsonl; owner, chat, 2026-12-24; docs/owner-rulings.md
+  - holds the agent to: one clean picture of every district, outwork, outlying building and room, read by a reader with no brief; what looks basic is cured before the hand-over.
 - **P-rock-and-cliff-kits** "Should also have something to the effect that agents building places are also allowed to build (and reuse, once they exist) kits for rocks and cliff pieces as required, e.g. Tsonac did already, and we need a good way of keeping track of those alongside our other kits"
   - 2026-12-24; docs/rulings-index.jsonl; owner, chat, 2026-12-24; docs/owner-rulings.md
   - holds the agent to: look in the register's rocks first, reuse what looks right, else make one by Skyrim's methods and give it its row the same push.
@@ -510,8 +513,11 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
   - 2026-12-01; issue comments:927; owner, #94
   - holds the agent to: a sign's board fits the building it hangs on; one we hold first.
 
-## 3. Kit interiors and rooms (39)
+## 3. Kit interiors and rooms (40)
 
+- **P-every-part-of-a-kit-seen** "Thornmoth from jetty still on the gallery from 2:44pm looks very basic, has it been fixed since? / Fort Thornmoth - yeah and like all the materials stuff looked really basic too, I don't know how this slipped through? Aren't the thorn agents owning and iterating it?"
+  - 2026-12-24; docs/rulings-index.jsonl; owner, chat, 2026-12-24; docs/owner-rulings.md
+  - holds the agent to: one clean picture of every district, outwork, outlying building and room, read by a reader with no brief; what looks basic is cured before the hand-over.
 - **I-furnished-by-whose-room-it-is** "Is something furnishing the House Cardruhn secret room/area to *look* and feel like a necromancers faction? (And the generalisable case of this sort of thing, like interiors furnished to look like they were furnished dby the people/factions they belong to?)"
   - 2026-12-24; docs/rulings-index.jsonl; owner, chat, 2026-12-24; docs/owner-rulings.md (the rule is the lead's reading)
   - holds the agent to: a room looks furnished by the people or faction it belongs to (docs/design/whose-room-it-is.md); a front shows two or three small wrong things, the hidden rooms show the owner plainly.
@@ -1486,8 +1492,11 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
   - owner, chat, 2026-12-24; docs/rulings-index.jsonl; newworld/places/rulings.jsonl too-many-weirs
   - holds the agent to: no dull repeats, weirs above all; both places overhauled, need not be weirs, main quest still served; moderate story and quest changes at them allowed.
 
-## 7. Taking a kit city into the world (89)
+## 7. Taking a kit city into the world (90)
 
+- **P-every-part-of-a-kit-seen** "Thornmoth from jetty still on the gallery from 2:44pm looks very basic, has it been fixed since? / Fort Thornmoth - yeah and like all the materials stuff looked really basic too, I don't know how this slipped through? Aren't the thorn agents owning and iterating it?"
+  - 2026-12-24; docs/rulings-index.jsonl; owner, chat, 2026-12-24; docs/owner-rulings.md
+  - holds the agent to: one clean picture of every district, outwork, outlying building and room, read by a reader with no brief; what looks basic is cured before the hand-over.
 - **P-rock-and-cliff-kits** "Should also have something to the effect that agents building places are also allowed to build (and reuse, once they exist) kits for rocks and cliff pieces as required, e.g. Tsonac did already, and we need a good way of keeping track of those alongside our other kits"
   - 2026-12-24; docs/rulings-index.jsonl; owner, chat, 2026-12-24; docs/owner-rulings.md
   - holds the agent to: look in the register's rocks first, reuse what looks right, else make one by Skyrim's methods and give it its row the same push.

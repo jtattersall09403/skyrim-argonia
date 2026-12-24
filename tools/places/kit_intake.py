@@ -23,6 +23,7 @@ import math
 import os
 import re
 import shutil
+import subprocess
 import sys
 from collections import Counter
 from pathlib import Path
@@ -97,6 +98,22 @@ def data(draft: Path, namespace: str, leave: tuple[str, ...] = ()) -> Path:
     measured(namespace, {f.stem for f in (draft / "Data" / "meshes").rglob("*.nif") if f.parent.name != "solids"})
     remade(DERIVED)
     return dest
+
+
+def unseen_by_a_stranger(export: Path, rooms: list[str] | None = None) -> list[str]:
+    """Why a light kit's hand-over is not taken in: a district, outwork, outlying building or room of it in no picture, or
+    a picture nobody without a brief has read, or one found basic or broken and not cured. The kit's own
+    tools/handover.py judges the outside; `rooms` are judged one by one, so a batch waits on no other room."""
+    root = next((p for p in export.resolve().parents if (p / "tools" / "register.py").is_file()), None)
+    if root is None or not (root / "tools" / "handover.py").is_file():
+        return ["its checkout has no tools/handover.py: merge the kit repository's main into its branch"]
+    if rooms is None:
+        got = subprocess.run([sys.executable, str(root / "tools" / "handover.py"), "check", str(export.resolve())], capture_output=True, text=True)
+        return [] if got.returncode == 0 else (got.stdout or got.stderr).strip().splitlines()
+    rows = {r["room"]: r for f in root.glob("cities/*/draft/seen.json") for r in json.loads(f.read_text(encoding="utf-8")) if r.get("room")}
+    return [f"room {n}: " + ("in no picture" if n not in rows else "no stranger has read its picture" if not rows[n].get("read")
+                             else f"{rows[n]['read']}: {rows[n].get('says', '')}")
+            for n in rooms if n not in rows or not (rows[n].get("read") == "good" or rows[n].get("read") and rows[n].get("cured"))]
 
 
 def clear(folder: Path, namespace: str) -> int:
@@ -1117,6 +1134,10 @@ def _main(argv: list[str]) -> int:
         write_rows(ext_f, ext_rows)
         print(n, "door pairs given their ways through")
         return 0
+    if (a.cmd == "data" and a.namespace != "gideon" or a.cmd == "rooms") and (
+            bad := unseen_by_a_stranger(a.export if a.cmd == "rooms" else a.draft, a.rooms if a.cmd == "rooms" else None)):
+        print("\n".join(["not taken in: the hand-over has to show every part of it, read by a stranger (skill place-kit-intake, 1)", *bad]))
+        return 1
     if a.cmd == "rooms" and a.draft:
         meta = json.loads((ROOT / "newworld" / "places" / a.place / "place.json").read_text())
         heads = {"*": {"copy_of": a.copy_of}, **((meta["kit"].get("rooms") or {}).get("heads") or {})}

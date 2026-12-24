@@ -2412,3 +2412,9 @@ Owner, #131, 2026-12-19. Each is also a row in `docs/rulings-index.jsonl`.
 - "Should also have something to the effect that agents building places are also allowed to build (and reuse, once they exist) kits for rocks and cliff pieces as required, e.g. Tsonac did already, and we need a good way of keeping track of those alongside our other kits"
 - An agent building a place may build kits of rocks and cliffs as the place needs them, and reuses one that exists where it looks right. Every such kit has its row in the one register of kits, beside the city kits (kits/register.json in the kit repository, our copy newworld/places/kits.jsonl): what it is for, who made it and where, its pieces, cost and picture, who uses it and how to take it.
 - `python3 -m tools.newworld.place_designs register` prints the register; a place that stands on a kit it lacks fails its check. The recipe is place-source, section 0, step 3.
+
+## 2026-12-24: every part of a kit is seen before it is handed over (chat, of Fort Thornmoth)
+
+- "Thornmoth from jetty still on the gallery from 2:44pm looks very basic, has it been fixed since? / Fort Thornmoth - yeah and like all the materials stuff looked really basic too, I don't know how this slipped through? Aren't the thorn agents owning and iterating it?"
+- A kit's hand-over is judged by its pictures, not its counts (the lead's reading): it carries one clean picture of every district, outwork, outlying building and room, each read by a reader with no brief for its form and its materials, and what looks basic is cured before it is taken in. An outlying building gets the same work as the city's own streets.
+- `tools/handover.py` in the kit repository lists and checks them; `kit_intake data` and `rooms` refuse an export that lacks them (place-kit-intake, section 1).

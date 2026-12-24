@@ -52,8 +52,18 @@ site's middle and its turn, and writes `draft/refs.jsonl` in the staged pose (Ca
 A city built on the light kit is remade by the commands in its own `cities/<city>/draft/handover.md`, and hands over
 what `docs/light-kit.md` in the kit repository (section 4) lists: models and bases, placements, doors by slot, rooms,
 fires, plants, lights, ground, far models, reserved spots, spaces, expected counts and its cost against the budget. Read the handover
-against that list first; a thing that is missing goes back to the kit agents, never made up here. The remake takes one
-to four minutes. `statics` and `refs` below read a light kit's one `refs.jsonl` as they read the first kit's
+against that list first; a thing that is missing goes back to the kit agents, never made up here.
+
+**A hand-over is judged by its pictures, never by its counts.** It carries one clean picture from eye height, with no
+stand-in trees, of every district, outwork, outlying building and room, listed in the kit's `draft/seen.json` with what
+a reader who was told nothing said of its form and its materials. `python tools/handover.py check <city>` in the kit's
+checkout finds the big pieces and rooms that stand in no picture, the pictures nobody has read and those found basic or
+broken and not cured; `kit_intake data` and `rooms` refuse the export while it finds any. Send each back to its session
+on its pull request with what looks basic. Where only the pictures or the reading are missing, take them yourself in
+your own kit checkout (its `look.py`, one `reader` agent with the pictures under plain numbers and no word of the place)
+and commit `seen.json` there, so that nothing waits.
+
+The remake takes one to four minutes. `statics` and `refs` below read a light kit's one `refs.jsonl` as they read the first kit's
 `refs/cy*.jsonl`.
 
 A light kit is taken in from worktrees of your own, one for the outside and one for the rooms, each inside a folder of
@@ -530,7 +540,7 @@ no bed or patrol, a place with no source of its own) is settled once by a rule i
 case, with its test, never accepted row by row; the kit place's source bundle (`src.kit.<place>`) is made from the
 kit table and the place's ground on demand, so every tool reads a kit place as it reads a carried one.
 
-A model shaped or clad wrong is cured in the kit's own code, never on our side. Before a hand-over is taken, one reader
+A model shaped or clad wrong is cured in the kit's own code, never on our side. When it stands in our world, one reader
 sitting with no brief (`place-system`, The 90 per cent bar) looks at its streets drawn at eye height (`tools.kits.shot`), and is shown at least one stand in each
 street, at each gate and at the foot of each stair and terrace. What such a fault looks like: a face of one plain colour
 with no joints; one mark or bay repeated along a wall; a pier or a post that ends in the air; stones that stand up
