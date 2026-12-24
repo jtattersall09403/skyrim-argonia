@@ -114,17 +114,20 @@ or minor places. The finished design is read against it row by row before any ro
       enter and give it a use of its own (a trader, a trainer, a bed, a chest, a taught skill, a hook), fitted inside
       the room as it stands, from the city's table of what each building gives. A kit-built place takes no sign for
       it: people's talk and the services topic tell the player.
-   4. **Guards and the other people play needs** (the watch by `place-law`; a ferryman, a gate keeper).
+   4. **Guards and the other people play needs** (the watch by `place-law`; a ferryman, a gate keeper). The number of
+      guards is Skyrim's measured number for a place of that size (`python -m tools.places.skyrim_populations`; a
+      city's count halved, as each of its guards is there for both sides of the war), written with the measure.
    5. **Local and cultural colour**: people who give the place its own identity (a tribe's elder, a pilgrim, a
       street singer), each from the lore and culture of 4E 201, cited (`story/lore/`, the record's `people` note).
-   6. **Plain householders** last, low priority, in what beds are left; a few, never none where homes stand.
+   6. **Plain householders** last, in the gaps the list above leaves: a city is filled to its built beds and working
+      spots. Minor quests make them less plain later.
    Each person carries their class as `cast` on their people row (`quest`, `faction`, `service`, `guard`,
    `gameplay`, `colour`, `householder`), and each is given a built bed, spot and room by Built things first (below).
-   Every person has a reason to be here, a home and a day's work or keep; none is added to reach a number. Show the
+   Every person has a reason to be here, a home and a day's work or keep. Show the
    result as a table per quarter: rooms, built bed places, built work spots, people living and working there, beds
    added and for whom. The record's race shares are an approximate target: cast near them, never recast a person to
-   hit one, and record why where the cast differs (`demographics.strays`). Skyrim's people for the kind
-   (`python -m tools.places populations <place>`) is a ceiling, never a goal. The cast is written as the people rows
+   hit one, and record why where the cast differs (`demographics.strays`). In a place smaller than a city, Skyrim's people for the kind (`python -m tools.places populations <place>`) is the
+   most it holds. The cast is written as the people rows
    (`place-people`); then `python -m tools.places demographics recount <place>` sets the record's count and race
    split to it, and every sentence of the record, design and story lines that counts the people says the same
    ([consistency](../../../docs/design/consistency.md)).
@@ -179,7 +182,7 @@ list. The row says two things: the room's `use`, and its `gives`.
 2. **Start from few homes.** Of the rooms, a fifth in a city or a third in a town are homes and nothing more. A home
    too many takes another use, of a person or household the place already has and fitting the spots built in it: a
    maker's shop, a workshop, a merchant's locked store, an office with its ledger, beds let to strangers, a watch post,
-   a reading room, a hideout. Nobody is invented to fill a room, and no two rooms in one street give the same thing.
+   a reading room, a hideout. The use goes to someone already in the cast, and no two rooms in one street give the same thing.
 3. **A home that stays a home** gets the thing its household would have: the chest its wealth locks, a book of its trade
    on the shelf where someone there has the skill, a teacher at home in the evening, a spare key, a thing somebody
    there knows and tells. One home in five may give nothing.

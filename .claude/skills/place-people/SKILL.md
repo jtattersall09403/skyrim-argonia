@@ -43,21 +43,19 @@ place is in the skill `place-system`.
 
 ## How many people the place holds
 
-The place's people are its designed cast (`place-design`, The cast): one row per person of it, none added to reach
-the record's number, which is an early estimate the cast replaces. Skyrim's people for a place of its kind (the rule
-table in `tools/places/populations.py`, measured in docs/research/skyrim/people-in-places.md section 2) is the
-ceiling, with the quest people placed there at the start counted against it. Run `python -m tools.places populations <place_id>`: it prints the
+The place's people are its designed cast (`place-design`, The cast): one row per person of it, in the cast's order; the
+record's number is an early estimate the cast replaces. A city is filled to its built beds and working spots. Skyrim's people for a place of its kind (the rule
+table in `tools/places/populations.py`, measured in docs/research/skyrim/people-in-places.md section 2) is the most a place smaller than a city holds, with the quest people placed there at the start counted against it. Run `python -m tools.places populations <place_id>`: it prints the
 place's count, its people per interior, how many are outdoors by day and the faults against its kind, and lists
 every person in the order they stay. The build's `population` check holds the same three rules: the count within the
 kind's ceiling, at most four people per interior, and no more outdoors by day than the kind allows (at most 3 at a
 small working place or a hostile camp, under half in a settlement). Most people are indoors: give the rest work and
 wander stops inside their own building.
 
-Who stays when there are more drafted people than the kind's ceiling allows: anyone a quest, a story line, another person's line or
+Who stays when a place smaller than a city has more drafted people than its kind allows: anyone a quest, a story line, another person's line or
 a place record names; the service givers a player needs (a trader, an innkeeper, a smith, a travel operator, one
 guard for the law); then one person per household. Who goes first: people of no household of their own, second
-guards, a second person of the same trade, then household members with the fewest mentions. Nobody is added to
-reach a number. A person who goes takes their row, bed, routine, talk file, stock rows and promise rows with them.
+guards, a second person of the same trade, then household members with the fewest mentions. A person who goes takes their row, bed, routine, talk file, stock rows and promise rows with them.
 
 In a camp whose people attack on sight, build it as Skyrim builds a bandit camp: every member is Very Aggressive with
 Skyrim's aggro radius (warn at 2048, warn and attack at 1024, attack at 512) so they challenge a stranger at range, the
