@@ -1,0 +1,2913 @@
+{
+ "records": [
+  {
+   "id": "abandoned-village-m10-m100",
+   "name": "Xul-Uxith",
+   "what": "dead village leaning on its Hist",
+   "status": "occupied",
+   "held_by": "Khajiit moon-sugar smugglers under a captain",
+   "footprint_radius_m": 60,
+   "siting": "swamp",
+   "danger_band_id": "D5",
+   "importance": 2,
+   "statement_tier_id": "EXTRAPOLATED",
+   "lore_page": null,
+   "aliases": [],
+   "summary": "Eight timber halls lean in against one grey tree at Xul-Uxith. The roots that bore them have rotted on the side of the tree. One bough still flowers red. A ring is cut in the bark at a man's height, healed for half its length.",
+   "name_from": {
+    "from": "built",
+    "by": "the Mine-Burners of the basin, when the last families left, four generations ago",
+    "language": "jel",
+    "words": [
+     {
+      "word": "xul",
+      "means": "death",
+      "source": "docs/research/place-names.md, section 4"
+     },
+     {
+      "word": "uxith",
+      "means": "nest",
+      "source": "docs/research/place-names.md, section 4"
+     }
+    ],
+    "means": "nest of death: a village's egg-place is its xal-uxith, and here the eggs failed",
+    "like": "Xal-uxith, sacred nest (docs/research/place-names.md)"
+   },
+   "under": "large",
+   "notes": [
+    {
+     "aspect": "look",
+     "text": "A bare crown stands over a circle of roofs that all slant one way, toward the trunk. Slanting walkways join the halls over deep black water. Where two walls met they have broken through, so that one floor runs down into the next. Moss hangs from the eaves. The air smells of wet rot and burnt sugar.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "under",
+     "text": "A hollow opens between the rotted roots. The village staked its dead there, each under a carved post with a small gift beside it. Many posts lie fallen in the mud. The pits next to them are empty. The headman's was the largest.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "people",
+     "text": "Seven Khajiit smugglers live in the two dry halls and bar the doors at dusk. People from Rootsling come by day to lay a fish on the old shrine stone. A stranger who takes it insults them.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "economy",
+     "text": "Moon sugar comes up from the coast by night and lies in fish barrels until the road is clear.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "present",
+     "text": "Posts fall as the roots rot, and more of the dead get up. After dark they climb to the walkways and try the doors. The captain has lost two men but will not leave a season's sugar behind.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "history",
+     "text": "Mine-Burners built on piles among the roots, close to their Hist. Soldiers of the Empire's Expeditionary Force cut the ring in 3E 427. The tree has been dying since.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "dangers",
+     "text": "Smugglers shoot at strangers. Bog blights walk after dark. Slaughterfish swim under the walkways.",
+     "tier": "EXTRAPOLATED"
+    }
+   ],
+   "lore": [
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/material-culture.md",
+      "locator": "story/lore/topics/material-culture.md"
+     },
+     "rests": "houses built on the marsh's soft soil sink"
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/soulrest.md",
+      "locator": "story/lore/soulrest.md"
+     },
+     "rests": "the Empire sent the Expeditionary Force against these tribes after the risings of 3E 427"
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/fauna-hazards.md",
+      "locator": "story/lore/topics/fauna-hazards.md"
+     },
+     "section": "Apex and set-piece creatures",
+     "rests": "Argonian dead whose grave-stake has come loose rise as bog blights"
+    },
+    {
+     "rests": "the piles have sunk on one side only, because the roots there have rotted, so the halls lean in to the tree"
+    }
+   ],
+   "gives": [
+    {
+     "kind": "unique-item",
+     "detail": "the Winding Root, the tree-minder's staff, which stops a foe where he stands, in the headman's empty pit at the bottom of the hollow",
+     "count": 1,
+     "sharp": true
+    },
+    {
+     "kind": "combat-foes",
+     "detail": "Khajiit moon-sugar smugglers in the two dry halls",
+     "count": 6,
+     "reward": "boss-chest"
+    },
+    {
+     "kind": "combat-boss",
+     "detail": "the smugglers' captain in the headman's hall",
+     "count": 1,
+     "reward": "boss-chest"
+    },
+    {
+     "kind": "boss-chest",
+     "detail": "the captain's sea-chest, wedged level under the headman's table, with moon sugar, gems and coin",
+     "count": 1
+    },
+    {
+     "kind": "combat-foes",
+     "detail": "bog blights, on the walkways after dark and in the hollow at any hour",
+     "count": 6,
+     "reward": "treasure"
+    },
+    {
+     "kind": "combat-boss",
+     "detail": "the old headman, a bog blight, at the bottom of the hollow",
+     "count": 1,
+     "reward": "unique-item"
+    },
+    {
+     "kind": "treasure",
+     "detail": "the grave gifts of silver and jade under the roots",
+     "count": 1
+    }
+   ],
+   "quest_needs": [
+    {
+     "asked_by": [
+      "Lampbearers 13, The Witness in the Dead Village"
+     ],
+     "needs": "The headman's hall, with the smugglers' captain and room for Drips-From-Eaves in it, reached by the slanting walkways; room on the walkways outside for three Shadowscales; water under them deep enough to swim away. The captain can be paid, fought or passed."
+    }
+   ],
+   "made": {
+    "method": "kit",
+    "family": "living root",
+    "shape": "halls tipped in a ring",
+    "crown": "the bare crown of the Hist, over roofs that all lean in to it",
+    "outline": "T0,44,30,3.4;L-15,11,14,4,6;L15,11,11,4,-6;L-27,9,9,2,5;L27,9,12,2,-5;m0,66,3",
+    "materials": "Grey bark, black timber, thatch, moss, carved stakes.",
+    "kits": [
+     {
+      "kit": "argonian-stilt-reed",
+      "part": "the halls and the walkways, with the Mine-Burner set"
+     },
+     {
+      "kit": "root-and-sap",
+      "part": "the roots and the grave hollow"
+     }
+    ],
+    "interiors": "Eight halls joined by broken walls, so that they are walked as one house, and the hollow under the roots.",
+    "pieces": [
+     "timber hall tipped at three angles, with a floor that can be walked",
+     "wall broken through between two halls",
+     "ring of bark round a held Hist, half healed",
+     "grave-stake, standing and fallen, with its pit"
+    ]
+   },
+   "demographics": {
+    "basis": "planned",
+    "reasoning": "A crew of moon-sugar smugglers up from the coast. The village's own people went to Jarecai or are dead.",
+    "counts": {
+     "KhajiitRace": 7
+    },
+    "why": {
+     "KhajiitRace": "Smugglers who bring moon sugar up from the coast by night and use the dry halls."
+    }
+   },
+   "culture_id": "steel-blue",
+   "terrain_needs": [
+    {
+     "id": "flat-pad",
+     "radius_m": 60,
+     "why": "the old village platforms"
+    }
+   ]
+  },
+  {
+   "id": "logging-camp-m19-m101",
+   "name": "Old Cookhouse",
+   "what": "house caged in a mangrove's legs",
+   "place_kind_id": "logging-camp",
+   "status": "inhabited",
+   "held_by": "a salvage crew from Soulrest, by leave of the Mine-Burners",
+   "footprint_radius_m": 25,
+   "siting": "inland",
+   "danger_band_id": "D2",
+   "importance": 1,
+   "statement_tier_id": "EXTRAPOLATED",
+   "lore_page": null,
+   "aliases": [],
+   "summary": "A red mangrove stands over the old cookhouse on nine bowed legs, each as thick as a cart. They came down round the house and in through the roof. A stovepipe still sticks out at the shoulder. In the cellar a root has closed round an axe, blade and all.",
+   "name_from": {
+    "from": "built",
+    "by": "the salvage crew from Soulrest who camp in its yard",
+    "language": "english",
+    "words": [
+     {
+      "word": "old",
+      "means": "from the Empire's day",
+      "source": "plain English"
+     },
+     {
+      "word": "cookhouse",
+      "means": "where a camp's meals were made",
+      "source": "plain English"
+     }
+    ],
+    "means": "the kitchen of the timber camp that was burned",
+    "like": "Broken Tusk (docs/research/place-names.md): what is to be seen there"
+   },
+   "under": "small",
+   "notes": [
+    {
+     "aspect": "look",
+     "text": "The house has two storeys of sawn boards. Daylight falls between the legs in bars. One side is charred, and the company's brand is burnt into the door. Saws, chains and cart tyres lie stacked beside three tents. Red bark is drying on poles. The yard smells of rust and wet wood.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "under",
+     "text": "A stair goes down from the kitchen to a cellar and the tool store behind it. Roots have come through the ceiling in thick curtains. Rats nest in the flour bins. Felling tools hang along the far wall.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "people",
+     "text": "Three Argonians and their Khajiit foreman, all from Soulrest, live in the tents by leave of the Mine-Burners, the basin's tribes. No living tree may be cut. A stranger who takes a blade to a root is told to go.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "economy",
+     "text": "Old iron, fallen timber and bark go down to Soulrest merchants. Food and lamp oil come back.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "present",
+     "text": "The upper floor is giving way under the roots. The crew sleep outside and want the tool store emptied while the stair is sound. Rats drove them out of the cellar twice.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "history",
+     "text": "The Empire's fellers built beside a tree that they had not yet cut. The tribes burned the camp in 3E 427. The tree has spread for two centuries since.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "dangers",
+     "text": "Marsh rats in the cellar, many at once. There are holes in the upper floor. Snakes bask on the legs.",
+     "tier": "EXTRAPOLATED"
+    }
+   ],
+   "lore": [
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/soulrest.md",
+      "locator": "story/lore/soulrest.md"
+     },
+     "rests": "the tribes destroyed the plantations and mines behind Soulrest in 3E 427 and stopped its timber"
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/fauna-hazards.md",
+      "locator": "story/lore/topics/fauna-hazards.md"
+     },
+     "section": "Flora",
+     "rests": "mangroves grow here, and folklore says that they were once giant spiders"
+    },
+    {
+     "rests": "the camp was never cleared, so two centuries of ordinary growth have closed over one of its houses"
+    }
+   ],
+   "gives": [
+    {
+     "kind": "unique-item",
+     "detail": "Weeper, a feller's axe that takes health from whatever it cuts and gives it to its bearer, shut in a root on the cellar wall",
+     "count": 1,
+     "sharp": true
+    },
+    {
+     "kind": "combat-creature",
+     "detail": "marsh rats in the cellar and the tool store",
+     "count": 6,
+     "reward": "unique-item",
+     "setting": "interior"
+    },
+    {
+     "kind": "trader-general",
+     "detail": "the foreman sells axes, iron ingots, leather, arrows, lanterns and dried food from the tail of a cart",
+     "count": 1
+    },
+    {
+     "kind": "free-bed",
+     "detail": "a spare bedroll in the crew's largest tent",
+     "count": 1
+    },
+    {
+     "kind": "cooking-pot",
+     "detail": "the crew's pot in the yard",
+     "count": 1
+    },
+    {
+     "kind": "treasure",
+     "detail": "the camp boss's strongbox in the room under the eaves, with the fellers' last pay",
+     "count": 1
+    },
+    {
+     "kind": "harvest-common",
+     "detail": "mangrove bark and fungus round the yard",
+     "count": 4
+    }
+   ],
+   "made": {
+    "method": "kit",
+    "family": "living root",
+    "shape": "house in a cage of legs",
+    "crown": "a flat wide crown with a stovepipe out at its shoulder",
+    "outline": "T0,36,29,1.4;q-13,3.4,20,0,8;q13,3.4,20,0,-8;q-7,2.6,18,0,4;q7,2.6,18,0,-4;b0,11,8;G0,12.5,6,8;L10,1.5,7,13,3;c19,6,3.4;m0,46,1.4",
+    "materials": "Red bark, sawn boards, rust, charcoal.",
+    "kits": [
+     {
+      "kit": "root-and-sap",
+      "part": "the tree and the roots indoors"
+     },
+     {
+      "kit": "imperial-workings",
+      "part": "the cellar and the tool store"
+     },
+     {
+      "kit": "outdoor-dressing",
+      "part": "the yard and the tents"
+     }
+    ],
+    "interiors": "One house of five rooms on two floors, with its cellar and a tool store, all grown through with root.",
+    "pieces": [
+     "mangrove on nine bowed legs that a house stands inside",
+     "two-storey sawn house, half charred, with roots through its roof",
+     "root curtain for a room, three widths",
+     "axe closed in a root"
+    ]
+   },
+   "demographics": {
+    "basis": "planned",
+    "reasoning": "A crew hired on the quays of Soulrest, which is mostly Argonian with a few Khajiit from the bay.",
+    "counts": {
+     "ArgonianRace": 3,
+     "KhajiitRace": 1
+    },
+    "why": {
+     "KhajiitRace": "The foreman, who came up from the port of Soulrest with the first cart."
+    }
+   },
+   "terrain_needs": [
+    {
+     "id": "flat-pad",
+     "radius_m": 25,
+     "why": "huts and log-landing"
+    }
+   ]
+  },
+  {
+   "id": "oeneas",
+   "name": "Oeneas",
+   "what": "hamlet under a willow hung with chimes",
+   "place_kind_id": "hamlet",
+   "status": "inhabited",
+   "held_by": "three Chime-Keeper families",
+   "footprint_radius_m": 60,
+   "siting": "island",
+   "danger_band_id": "D4",
+   "importance": 2,
+   "statement_tier_id": "EXTRAPOLATED",
+   "lore_page": null,
+   "aliases": [],
+   "summary": "Thousands of copper tubes hang from one great willow at Oeneas, green with age. They ring together whenever the wind gets up. The Kothringi hung each new chime here to hear whether it was true. One tube near the top is cut with teeth like a key.",
+   "name_from": {
+    "from": "map"
+   },
+   "under": "small",
+   "notes": [
+    {
+     "aspect": "look",
+     "text": "The willow fills the islet. Its fringe of tubes comes down almost to the path. A plank stair winds up the trunk to ways laid along the boughs. Four low round houses of fieldstone and thatch stand underneath. Broken clay moulds lie in the grass. Bridges come in from the east. A track leaves to the west.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "under",
+     "text": "The makers tipped their waste into a cave under the west bank. Copper has stained its walls blue. Slag stands in heaps in shallow water. A strongbox is wedged at the back, between the willow's roots.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "people",
+     "text": "A chime-smith, her brother, a rope-maker and his wife and an old couple who tune what hangs. They are Chime-Keepers, Argonians who live in old Kothringi towns. A guest may climb the tree but does not strike a chime.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "economy",
+     "text": "They sell chimes and copper rope. Two cousins have a stall at Kharaxos.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "present",
+     "text": "A giant mudcrab has the slag cave. The smith melts old slag for new tubes and has none left, so cracked ones hang silent on the lower boughs. The old couple want news of the cousins.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "history",
+     "text": "Kothringi cast chimes here for every town on the river until the Flu killed them in 2E 560. The Chime-Keepers moved into the empty houses.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "dangers",
+     "text": "A giant mudcrab in the cave. Crocodiles lie in the reeds under the bridges.",
+     "tier": "EXTRAPOLATED"
+    }
+   ],
+   "lore": [
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/kothringi.md",
+      "locator": "story/lore/topics/kothringi.md"
+     },
+     "section": "3. Music and chimes",
+     "rests": "one Kothringi hung hundreds of tin and copper chimes from the branches"
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/kothringi.md",
+      "locator": "story/lore/topics/kothringi.md"
+     },
+     "section": "4. Where the ruins are",
+     "rests": "the Chime-Keepers live in empty Kothringi towns that still bear the old names"
+    },
+    {
+     "rests": "all the makers of one islet hung their work on the same tree, so there are thousands"
+    }
+   ],
+   "gives": [
+    {
+     "kind": "unique-item",
+     "detail": "Withy, a copper sword of the old makers that strikes with lightning, in the strongbox under the willow; its key hangs in the crown among the chimes",
+     "count": 1,
+     "sharp": true
+    },
+    {
+     "kind": "combat-boss",
+     "detail": "the giant mudcrab in the slag cave",
+     "count": 1,
+     "reward": "unique-item",
+     "setting": "interior"
+    },
+    {
+     "kind": "trader-jeweller",
+     "detail": "the chime-smith sells copper rings, silver necklaces, ingots and gems",
+     "count": 1
+    },
+    {
+     "kind": "forge",
+     "detail": "the casting forge beside the chime-smith's house",
+     "count": 1
+    },
+    {
+     "kind": "anvil",
+     "detail": "the anvil at the casting forge",
+     "count": 1
+    },
+    {
+     "kind": "free-bed",
+     "detail": "the cousins' bed in the rope-maker's house",
+     "count": 1
+    },
+    {
+     "kind": "cooking-pot",
+     "detail": "the pot under the willow",
+     "count": 1
+    },
+    {
+     "kind": "harvest-rare",
+     "detail": "blue copper crystals on the cave walls",
+     "count": 4
+    }
+   ],
+   "quest_needs": [
+    {
+     "asked_by": [
+      "mn15"
+     ],
+     "needs": "The hamlet under its one great copper willow, on the road from Kharaxos to Kyrenos: the bridges in from the east, a way through and the track west, open to a walker at any hour."
+    }
+   ],
+   "made": {
+    "method": "kit",
+    "family": "metal tree",
+    "shape": "hung crown over low roofs",
+    "crown": "a round green crown with a fringe of long tubes",
+    "outline": "T0,30,20,4;b-13,1.5,11,4;b-9.5,1.5,13,3;b9.5,1.5,13,3;b13,1.5,11,4.5;b-6,1.5,10,5;b6,1.5,10,5;c-19,8,5;c19,8,5;c4,6,4;m0,50,1.6",
+    "materials": "Willow bark, green copper, tin, fieldstone, thatch, blue slag.",
+    "kits": [
+     {
+      "kit": "root-and-sap",
+      "part": "the willow"
+     },
+     {
+      "kit": "kothringi-stone",
+      "part": "the footings and the chimes"
+     },
+     {
+      "kit": "argonian-stilt-reed",
+      "part": "the houses and bridges, with the Chime-Keepers' set"
+     },
+     {
+      "kit": "wild-deep",
+      "part": "the slag cave"
+     }
+    ],
+    "interiors": "Four round houses of one room each and the slag cave.",
+    "pieces": [
+     "great willow with a walked stair and plank ways in its crown",
+     "copper tube, six lengths, whole and cracked",
+     "the tube that is a key",
+     "slag heap and copper-stained cave wall"
+    ]
+   },
+   "demographics": {
+    "basis": "planned",
+    "reasoning": "Three Chime-Keeper families on an islet. The basin's tribes let no outsider settle.",
+    "counts": {
+     "ArgonianRace": 6
+    },
+    "why": {}
+   },
+   "terrain_needs": [
+    {
+     "id": "flat-pad",
+     "radius_m": 60,
+     "why": "stilt houses"
+    },
+    {
+     "id": "island",
+     "radius_m": 60,
+     "why": "the hamlet stands on an islet"
+    }
+   ]
+  },
+  {
+   "id": "outpost-m11-m102",
+   "name": "Black Mouths",
+   "what": "clay hill with two hollow necks",
+   "place_kind_id": "hamlet",
+   "status": "inhabited",
+   "held_by": "a Mine-Burner family",
+   "footprint_radius_m": 40,
+   "siting": "riverbank",
+   "danger_band_id": "D4",
+   "importance": 1,
+   "statement_tier_id": "EXTRAPOLATED",
+   "lore_page": null,
+   "aliases": [],
+   "summary": "A hill of baked clay at Black Mouths ends in two hollow necks as tall as the trees. Air goes down one. Smoke comes up the other. A stair winds down inside the cold neck to a dark street of doors, lit red at its far end.",
+   "name_from": {
+    "from": "built",
+    "by": "the Mine-Burner family who live on it",
+    "language": "english",
+    "words": [
+     {
+      "word": "black",
+      "means": "the colour of the smoked clay",
+      "source": "plain English"
+     },
+     {
+      "word": "mouths",
+      "means": "the two openings of a mine",
+      "source": "plain English"
+     }
+    ],
+    "means": "the smoked mouths of the old mine",
+    "like": "Hatching Pools (docs/research/place-names.md): what is to be seen there"
+   },
+   "under": "large",
+   "notes": [
+    {
+     "aspect": "look",
+     "text": "The clay lies in bands of brown, red, grey and yellow, one for each generation. The taller neck is sooty at the lip. A timber hut stands on the shoulder between the two, with a ladder path down to a landing. Nothing grows on the hill. The clay is warm to the hand and smells of struck flint.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "under",
+     "text": "The company's street is cut in black peat between pillars of clay. Bunk-rooms, a store and a chapel of Akatosh open off it. Plates still stand on the tables. The last gallery is a bank of slow fire.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "people",
+     "text": "A Mine-Burner family of five. The Mine-Burners are the tribes who burned the Empire's mines. Every guest presses a handful of wet clay on to the wall before he is let in.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "economy",
+     "text": "They sell smoked fish and old company iron at Jarecai.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "present",
+     "text": "Diggers from Soulrest have tunnelled in from the river after the company's gold. They cut up the iron door that shut the air off from the fire. It has burned a gallery nearer the house.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "history",
+     "text": "The tribes fired this gold mine in 3E 427. A lookout was posted against diggers. He built up both shafts in clay to carry the fumes over his roof.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "dangers",
+     "text": "Diggers with drawn blades. Fire at the end of the street. Crocodiles in the channel.",
+     "tier": "EXTRAPOLATED"
+    }
+   ],
+   "lore": [
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/fauna-hazards.md",
+      "locator": "story/lore/topics/fauna-hazards.md"
+     },
+     "section": "Everyday hazards",
+     "rests": "choking fumes come out of burning ground, and peat fire is a persistent hazard of the west"
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/soulrest.md",
+      "locator": "story/lore/soulrest.md"
+     },
+     "rests": "the tribes destroyed Soulrest's gold mines in 3E 427"
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "newworld/sources/research/cultures.json",
+      "locator": "newworld/sources/research/cultures.json"
+     },
+     "section": "steel-blue",
+     "rests": "the Mine-Burners live at watch posts along the basin's edges"
+    },
+    {
+     "rests": "the mouths of one burning mine were built up in clay, because a family lives on top of it"
+    }
+   ],
+   "gives": [
+    {
+     "kind": "unique-item",
+     "detail": "the Air-Door, a shield cut from the mine's iron fire-door, which protects its bearer from fire, on the arm of the diggers' leader",
+     "count": 1,
+     "sharp": true
+    },
+    {
+     "kind": "combat-foes",
+     "detail": "diggers from Soulrest in the company's street",
+     "count": 4,
+     "reward": "boss-chest",
+     "setting": "interior"
+    },
+    {
+     "kind": "combat-boss",
+     "detail": "the diggers' leader, at the edge of the fire",
+     "count": 1,
+     "reward": "unique-item",
+     "setting": "interior"
+    },
+    {
+     "kind": "boss-chest",
+     "detail": "the company's pay chest behind the chapel's altar, with gold dust, coin and gems",
+     "count": 1
+    },
+    {
+     "kind": "trader-blacksmith",
+     "detail": "the elder brother sells iron ingots, picks, arrows and old Imperial swords and buys ore",
+     "count": 1
+    },
+    {
+     "kind": "fishing",
+     "detail": "the family's lines at the landing",
+     "count": 1
+    },
+    {
+     "kind": "cooking-pot",
+     "detail": "the pot in the hut",
+     "count": 1
+    }
+   ],
+   "made": {
+    "method": "kit",
+    "family": "sculpted earth",
+    "shape": "hill splitting into two necks",
+    "crown": "the taller neck, smoking",
+    "outline": "M0,46,14;q-7,11,17,9,-6;q9,8,9,9,5;b1,6,3,12;G1,7,3,15;k21,8,3",
+    "materials": "Baked clay in bands, scorched timber, black peat, rust.",
+    "kits": [
+     {
+      "kit": "red-clay-mound",
+      "part": "the hill and its necks"
+     },
+     {
+      "kit": "argonian-stilt-reed",
+      "part": "the hut and the landing, with the Mine-Burner set"
+     },
+     {
+      "kit": "imperial-workings",
+      "part": "the company's street"
+     },
+     {
+      "kit": "wild-deep",
+      "part": "the burning gallery, with the Fire-Vein set"
+     }
+    ],
+    "interiors": "One hut, a stair inside a clay neck, a street with nine rooms off it and a gallery on fire.",
+    "pieces": [
+     "clay hill with two necks, one open for a stair",
+     "spiral stair inside a clay shaft",
+     "street front cut in peat, four doors",
+     "chapel of Akatosh cut in peat",
+     "bank of glowing peat"
+    ]
+   },
+   "demographics": {
+    "basis": "planned",
+    "reasoning": "One family of the basin's own tribes at a watch post. The shift that worked below died or fled in 3E 427.",
+    "counts": {
+     "ArgonianRace": 5
+    },
+    "why": {}
+   },
+   "terrain_needs": [
+    {
+     "id": "flat-pad",
+     "radius_m": 40,
+     "why": "platform and landing"
+    }
+   ]
+  },
+  {
+   "id": "outpost-m13-m96",
+   "name": "Tusk Bend",
+   "what": "lodge round a leviathan's tusk",
+   "place_kind_id": "hamlet",
+   "status": "inhabited",
+   "held_by": "a Mine-Burner family of hide-workers",
+   "footprint_radius_m": 40,
+   "siting": "swamp",
+   "danger_band_id": "D4",
+   "importance": 1,
+   "statement_tier_id": "EXTRAPOLATED",
+   "lore_page": null,
+   "aliases": [],
+   "summary": "A yellow tusk curves up through the roof of a hide lodge, ten paces long and wide enough at the root for a stair. The steps go down inside it into dark water. Horns were sawn from the beast below. Something has worn the mud beside their stumps smooth.",
+   "name_from": {
+    "from": "built",
+    "by": "the boatmen of the basin",
+    "language": "english",
+    "words": [
+     {
+      "word": "tusk",
+      "means": "the tooth that stands there",
+      "source": "plain English"
+     },
+     {
+      "word": "bend",
+      "means": "a turn of a river",
+      "source": "plain English"
+     }
+    ],
+    "means": "the tusk at the river's bend",
+    "like": "Broken Tusk (docs/research/place-names.md)"
+   },
+   "under": "small",
+   "notes": [
+    {
+     "aspect": "look",
+     "text": "The tusk leans over the river with a round lodge about its foot. Crocodile hides are pegged out on frames all round. Planks lead in from the landing across bare warm mud, which is scored with wide belly-tracks. Smoke comes out beside the tusk. The place smells of tanning bark.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "under",
+     "text": "The steps come out in the wallow where the beast died, a cave of clay under the lodge, waist deep. Stumps of horn stand in one wall, cut across with a saw. A long chest lies behind the last.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "people",
+     "text": "A hide-worker, her husband, his mother and a grown son, all Mine-Burners, the tribes who burned the Empire's mines. They walk only on the planks and shout at a guest who steps off, because crocodiles lie in the mud.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "economy",
+     "text": "Crocodile hide, the best in the basin, goes to Jarecai and Kharaxos.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "present",
+     "text": "A bull crocodile has taken the wallow. At night he comes up through the floor. An egg is due and has to go to Jarecai before he finds it. The husband wants the elders there told.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "history",
+     "text": "The river cut into its bank and washed the tusk bare. Kothringi dug down for the horns to make bugles. The hide-workers came for the crocodiles.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "dangers",
+     "text": "The bull in the wallow under the lodge. More crocodiles lie along both banks.",
+     "tier": "EXTRAPOLATED"
+    }
+   ],
+   "lore": [
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/fauna-hazards.md",
+      "locator": "story/lore/topics/fauna-hazards.md"
+     },
+     "section": "Apex and set-piece creatures",
+     "rests": "swamp leviathans have tusks and spines, and their skeletons lie in the deep mire"
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/loading-facts.md",
+      "locator": "story/lore/topics/loading-facts.md"
+     },
+     "rests": "the Kothringi made bugles from the horns of swamp leviathans"
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/kothringi.md",
+      "locator": "story/lore/topics/kothringi.md"
+     },
+     "section": "3. Music and chimes",
+     "rests": "a Kothringi leviathan horn was dyed silver-blue"
+    },
+    {
+     "rests": "the river has washed one tusk bare, and a family has built a lodge round its foot"
+    }
+   ],
+   "gives": [
+    {
+     "kind": "unique-item",
+     "detail": "the Bull's Brow, a helm of crocodile skull that makes its wearer a better archer, given by the hide-worker for the death of the bull",
+     "count": 1,
+     "sharp": true
+    },
+    {
+     "kind": "combat-boss",
+     "detail": "the bull crocodile in the wallow",
+     "count": 1,
+     "reward": "boss-chest",
+     "setting": "interior"
+    },
+    {
+     "kind": "boss-chest",
+     "detail": "the horn-cutters' chest in the wallow, with a finished horn dyed silver-blue, silver and gems",
+     "count": 1
+    },
+    {
+     "kind": "trader-blacksmith",
+     "detail": "the hide-worker sells hides, leather, scaled armour and bows and buys pelts",
+     "count": 1
+    },
+    {
+     "kind": "tanning-rack",
+     "detail": "the rack beside the lodge",
+     "count": 1
+    },
+    {
+     "kind": "fishing",
+     "detail": "lines off the landing",
+     "count": 1
+    }
+   ],
+   "made": {
+    "method": "kit",
+    "family": "bone and shell",
+    "shape": "one fang out of a hump",
+    "crown": "the tip of the tusk",
+    "outline": "m0,40,1.6;d-3,17,6;L-1,3.6,4,6,1.2;L.4,3,3.4,9.8,2;L2.6,2.3,2.8,13,3.2;L5.6,1.6,1.8,15.6,3",
+    "materials": "Old ivory, crocodile hide, bent poles, clay.",
+    "kits": [
+     {
+      "kit": "argonian-stilt-reed",
+      "part": "the lodge, with the Leviathan and Mine-Burner sets"
+     },
+     {
+      "kit": "wild-deep",
+      "part": "the wallow"
+     }
+    ],
+    "interiors": "One round lodge, and the wallow that is reached down the inside of the tusk.",
+    "pieces": [
+     "leviathan's tusk with a stair inside it",
+     "round hide lodge open at the crown",
+     "sawn horn stump in a clay wall, three sizes",
+     "silver-blue leviathan horn"
+    ]
+   },
+   "demographics": {
+    "basis": "planned",
+    "reasoning": "One family of the basin's own tribes.",
+    "counts": {
+     "ArgonianRace": 4
+    },
+    "why": {}
+   },
+   "terrain_needs": [
+    {
+     "id": "flat-pad",
+     "radius_m": 40,
+     "why": "platform and landing"
+    }
+   ]
+  },
+  {
+   "id": "outpost-m14-m89",
+   "name": "Gar Pens",
+   "what": "house at the heart of a fish-maze",
+   "place_kind_id": "homestead",
+   "status": "inhabited",
+   "held_by": "a Naka-Desh family",
+   "footprint_radius_m": 40,
+   "siting": "swamp",
+   "danger_band_id": "D4",
+   "importance": 1,
+   "statement_tier_id": "EXTRAPOLATED",
+   "lore_page": null,
+   "aliases": [],
+   "summary": "A fence of woven branches stands in the river at Gar Pens and winds inward three times, higher at every turn. The lane between its walls narrows to a pool under a tall house. A worn bridle hangs there for every gar that has hunted in it.",
+   "name_from": {
+    "from": "built",
+    "by": "the Naka-Desh family who fish there",
+    "language": "english",
+    "words": [
+     {
+      "word": "gar",
+      "means": "a large river fish",
+      "source": "plain English"
+     },
+     {
+      "word": "pens",
+      "means": "closed places where animals are held",
+      "source": "plain English"
+     }
+    ],
+    "means": "where the trained gars are shut in",
+    "like": "Hatching Pools (docs/research/place-names.md): what is done there"
+   },
+   "under": "small",
+   "notes": [
+    {
+     "aspect": "look",
+     "text": "The outer fence stands no higher than a man's knee above the water. The inmost is level with the eaves. A plank runs along the top of it, round and up to the door. The house is narrow and steep, with dark reed down to the deck. Split fish hang from the rails in smoke.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "under",
+     "text": "The lane comes in under the house by one gap, to a deep pool shut in by posts. Torn fence lies on the bottom among the bones of large fish. A shelf for mending runs round the wall, just clear of the water.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "people",
+     "text": "A grandmother, her son, his wife and her brother. They are Naka-Desh, river Argonians with broad webs on their arms. When a gar is too old they eat it and hang up its bridle. A guest leaves the bridles alone.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "economy",
+     "text": "Smoked fish, gar skins and teeth, sold to passing boats.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "present",
+     "text": "The outer fence has gone at one turn and a ripper eel is in the lane. It killed two gars. The brother went in after it with the family's club and came out without it.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "history",
+     "text": "The family came for gars big enough to train. The river is too wide here for a gar to corner a fish, so they built it a lane.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "dangers",
+     "text": "The eel in the lane. A swimmer can climb out at each turn. Crocodiles outside the fence.",
+     "tier": "EXTRAPOLATED"
+    }
+   ],
+   "lore": [
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/material-culture.md",
+      "locator": "story/lore/topics/material-culture.md"
+     },
+     "rests": "the Naka-Desh fish from rafts with bridled osheeja gars"
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/loading-facts.md",
+      "locator": "story/lore/topics/loading-facts.md"
+     },
+     "rests": "a fishing gar is cared for until it is old, and then it is eaten"
+    },
+    {
+     "rests": "the gars hunt in a walled lane that winds in to a house, because the river is too wide to corner a fish"
+    }
+   ],
+   "gives": [
+    {
+     "kind": "unique-item",
+     "detail": "Old-Gar, a club edged with the teeth of the family's best gar, which drains the stamina of whoever it hits, at the bottom of the pool under the house",
+     "count": 1,
+     "sharp": true
+    },
+    {
+     "kind": "combat-boss",
+     "detail": "the ripper eel in the lane",
+     "count": 1,
+     "reward": "unique-item",
+     "setting": "interior"
+    },
+    {
+     "kind": "trader-general",
+     "detail": "the son's wife sells gar-scale leather, arrows, daggers, healing potions and smoked fish",
+     "count": 1
+    },
+    {
+     "kind": "free-bed",
+     "detail": "a mat in the loft over the pool",
+     "count": 1
+    },
+    {
+     "kind": "cooking-pot",
+     "detail": "the pot on the deck",
+     "count": 1
+    },
+    {
+     "kind": "fishing",
+     "detail": "the stretch of river outside the fence",
+     "count": 1
+    },
+    {
+     "kind": "treasure",
+     "detail": "a sunken basket at the second turn, with coin and rings out of the river mud",
+     "count": 1
+    }
+   ],
+   "made": {
+    "method": "kit",
+    "family": "woven reed",
+    "shape": "snail-shell of fences",
+    "crown": "one steep roof at the inmost turn",
+    "outline": "b0,58,1.6;b4,45,3.4;b8,32,5.4;b11,20,7.4;b13,8,5,7.4;c13,11,11,12;k-24,6,3",
+    "materials": "Woven branches, black posts, dark reed.",
+    "kits": [
+     {
+      "kit": "woven-reed",
+      "part": "the fence and the house"
+     },
+     {
+      "kit": "argonian-stilt-reed",
+      "part": "the deck and the plank way"
+     }
+    ],
+    "interiors": "One tall house of three floors, the lowest a pool that opens on the river lane.",
+    "pieces": [
+     "curved wattle fence in the water, five heights",
+     "plank way along a fence top",
+     "house floor with a pool shut in by posts",
+     "peg row of gar bridles"
+    ]
+   },
+   "demographics": {
+    "basis": "planned",
+    "reasoning": "One Naka-Desh family, a day's paddle from their own rivers.",
+    "counts": {
+     "ArgonianRace": 4
+    },
+    "why": {}
+   },
+   "terrain_needs": [
+    {
+     "id": "flat-pad",
+     "radius_m": 40,
+     "why": "platform and landing"
+    }
+   ]
+  },
+  {
+   "id": "outpost-m9-m99",
+   "name": "Rootsling",
+   "what": "living root arch hung with beds",
+   "place_kind_id": "station",
+   "status": "inhabited",
+   "held_by": "four Root-Folk",
+   "footprint_radius_m": 40,
+   "siting": "swamp",
+   "danger_band_id": "D3",
+   "importance": 1,
+   "statement_tier_id": "EXTRAPOLATED",
+   "lore_page": null,
+   "aliases": [],
+   "summary": "Two willows stand on opposite banks at Rootsling. Their roots meet over the channel in one high arch, with steps trained along its back. Three long baskets hang under it, full of beds. The youngest roots are still tied to cane. At the top the join is pulling apart.",
+   "name_from": {
+    "from": "built",
+    "by": "the Root-Folk who rest there",
+    "language": "english",
+    "words": [
+     {
+      "word": "root",
+      "means": "what the arch is grown from",
+      "source": "plain English"
+     },
+     {
+      "word": "sling",
+      "means": "a bed hung by cords",
+      "source": "plain English"
+     }
+    ],
+    "means": "the slings under the root",
+    "like": "Riverwalk (docs/research/place-names.md): two plain words joined"
+   },
+   "under": "small",
+   "notes": [
+    {
+     "aspect": "look",
+     "text": "The arch rises from a leafy head at each foot to a crown higher than the trees. Its steps are roots pared flat. The baskets hang at different heights, with rope stairs between them. Black water lies below. Lamps burn at the landing. The bark is pale and scored with fresh claw marks near the top.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "under",
+     "text": "A dry store lies in the hollow between the roots of the older willow. Jars of sap, coils of cane and paring knives stand along its shelves.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "people",
+     "text": "Two root-binders, a hunter and a lookout, all Root-Folk of Helstrom's forest. They send a share of the first catch to the shrine stone at Xul-Uxith. Guests climb barefoot, because boots bruise the young roots.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "economy",
+     "text": "Sap-gatherers sleep here on their way to the basin's trees and pay in food and sap.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "present",
+     "text": "Hackwings have nested on the crown, where the two sides were grafted last year. Their claws are tearing the graft. From the highest basket the lookout can see which paths the smugglers of Xul-Uxith watch.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "history",
+     "text": "Four generations ago Root-Folk led the first roots across from either bank. The deep channel left them no ground for a house.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "dangers",
+     "text": "Hackwings on the crown. Giant snakes on the banks. The smugglers over the water shoot at strangers.",
+     "tier": "EXTRAPOLATED"
+    }
+   ],
+   "lore": [
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/material-culture.md",
+      "locator": "story/lore/topics/material-culture.md"
+     },
+     "rests": "living root and limb are grafted, bent and tied over years into wall, floor and stair"
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "newworld/sources/research/cultures.json",
+      "locator": "newworld/sources/research/cultures.json"
+     },
+     "section": "forest-green",
+     "rests": "the Root-Folk's outposts are hunting and sap-gathering stations"
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/hist-and-sap.md",
+      "locator": "story/lore/topics/hist-and-sap.md"
+     },
+     "rests": "Hist sap is worked into rubber"
+    },
+    {
+     "rests": "the thing trained is an arch over water, because the channel left no ground to build on"
+    }
+   ],
+   "gives": [
+    {
+     "kind": "unique-item",
+     "detail": "the Binder's Gloves, thin gloves of sap-rubber that make locks easier to pick, given by the elder root-binder once the hackwings are gone",
+     "count": 1,
+     "sharp": true
+    },
+    {
+     "kind": "combat-creature",
+     "detail": "hackwings nesting on the crown of the arch",
+     "count": 3,
+     "reward": "treasure"
+    },
+    {
+     "kind": "treasure",
+     "detail": "what the hackwings carried up to the nest, rings, coin and a dead smuggler's purse",
+     "count": 1
+    },
+    {
+     "kind": "free-bed",
+     "detail": "a sling in the middle basket",
+     "count": 1
+    },
+    {
+     "kind": "cooking-pot",
+     "detail": "the pot at the landing",
+     "count": 1
+    },
+    {
+     "kind": "trader-fletcher",
+     "detail": "the hunter sells hunting bows, arrows and hide armour",
+     "count": 1
+    },
+    {
+     "kind": "harvest-common",
+     "detail": "willow bark and reeds at both feet of the arch",
+     "count": 4
+    }
+   ],
+   "made": {
+    "method": "kit",
+    "family": "living root",
+    "shape": "high arch over water",
+    "crown": "the thin top of the arch, with a nest on it",
+    "outline": "A0,34,25,2.2;T-17,13,12,1.6;T17,13,12,1.6;b-6,.6,6,17;e-6,4,8,10;b1,.6,7,18;e1,4,8,8;b7,.6,4,18;e7,4,7,12;e0,5,2,24",
+    "materials": "Living root, cane, woven baskets, rope.",
+    "kits": [
+     {
+      "kit": "root-and-sap",
+      "part": "the arch and the store"
+     },
+     {
+      "kit": "canopy",
+      "part": "the baskets and the rope stairs"
+     }
+    ],
+    "interiors": "Three hanging baskets of one room each and a store between the roots.",
+    "pieces": [
+     "root arch in halves with a stair on its back",
+     "young roots tied to cane guides",
+     "long hanging basket with beds, three lengths",
+     "hackwing nest on a root crown"
+    ]
+   },
+   "demographics": {
+    "basis": "planned",
+    "reasoning": "A station of Helstrom's Root-Folk.",
+    "counts": {
+     "ArgonianRace": 4
+    },
+    "why": {}
+   },
+   "terrain_needs": [
+    {
+     "id": "flat-pad",
+     "radius_m": 40,
+     "why": "platform and landing"
+    }
+   ]
+  },
+  {
+   "id": "tribal-camp-m18-m91",
+   "name": "Red Wallow",
+   "what": "hunters' mud bath under seven domes",
+   "place_kind_id": "tribal-camp",
+   "status": "inhabited",
+   "held_by": "a Paatru family of hunters",
+   "footprint_radius_m": 40,
+   "siting": "riverbank",
+   "danger_band_id": "D2",
+   "importance": 1,
+   "statement_tier_id": "EXTRAPOLATED",
+   "lore_page": null,
+   "aliases": [],
+   "summary": "Seven red domes go down the bank at Red Wallow in a line, the last one half under the river. Each room inside is wetter than the one above it: dry floor, warm mud, cool mud, clear water. Finger-marks cover the walls, worn almost smooth in the deepest rooms.",
+   "name_from": {
+    "from": "built",
+    "by": "the Paatru family who dug it, for travellers",
+    "language": "english",
+    "words": [
+     {
+      "word": "red",
+      "means": "the colour of its clay",
+      "source": "plain English"
+     },
+     {
+      "word": "wallow",
+      "means": "a hollow of mud to lie in",
+      "source": "plain English"
+     }
+    ],
+    "means": "the red clay hollow where the hunters lie in mud",
+    "like": "Hatching Pools (docs/research/place-names.md): what is done there"
+   },
+   "under": "large",
+   "notes": [
+    {
+     "aspect": "look",
+     "text": "The domes are baked clay, largest at the top of the bank and joined wall to wall. Round vents let out steam by day and lamplight after dark. Skins dry on frames beside the first door. Herbs hang in bunches from pegs. A slick runs up from the water to the lowest dome. The bank smells of wet earth.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "under",
+     "text": "The lower rooms run on beneath the river bed, dome after dome, with air under each roof and a few strokes of water between. Bow-staves lie in racks in the deepest mud. The river door stands open.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "people",
+     "text": "Six Paatru, a people of the inner swamp who seldom suffer strangers. This family does, if they wash in the first mud before they sit down. Its members hunt all day in the sun and wallow to save their scales.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "economy",
+     "text": "Skins, herbs and bows. The hunters take them north to Hixinoag to sell.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "present",
+     "text": "Giant leeches came in by the river door and have the three lowest rooms. The family's bow-wood is down there, with a stave that is ready to be taken up. The old hunter's bow broke this spring.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "history",
+     "text": "A hunter dug the first wallow in deep clean clay. His children roofed it and baked the roof with burning reed. Each generation has dug one room further.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "dangers",
+     "text": "Leeches in the three lowest rooms. Crocodiles and snakes along the bank.",
+     "tier": "EXTRAPOLATED"
+    }
+   ],
+   "lore": [
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/loading-facts.md",
+      "locator": "story/lore/topics/loading-facts.md"
+     },
+     "rests": "marsh-born Argonians wallow in cool mud to stop their scales drying out"
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/helstrom.md",
+      "locator": "story/lore/helstrom.md"
+     },
+     "rests": "the Paatru are a tribe of the inner swamp who would have killed an outsider on sight"
+    },
+    {
+     "rests": "the wallow has been roofed and dug on under a river, because the bank is deep clean clay"
+    }
+   ],
+   "gives": [
+    {
+     "kind": "unique-item",
+     "detail": "Black Stave, a short bow of bog-oak that draws faster than other hunting bows, in the racks of the deepest room",
+     "count": 1,
+     "sharp": true
+    },
+    {
+     "kind": "combat-creature",
+     "detail": "giant leeches in the three lowest rooms",
+     "count": 4,
+     "reward": "unique-item",
+     "setting": "interior"
+    },
+    {
+     "kind": "trader-hunter",
+     "detail": "the old hunter sells hides, bows and arrows and buys pelts and meat",
+     "count": 1
+    },
+    {
+     "kind": "trader-apothecary",
+     "detail": "the daughter sells herbs, healing salves and an antidote for snake bite",
+     "count": 1
+    },
+    {
+     "kind": "free-bed",
+     "detail": "a clay shelf with a hide on it in the top room",
+     "count": 1
+    },
+    {
+     "kind": "tanning-rack",
+     "detail": "the rack by the first door",
+     "count": 1
+    },
+    {
+     "kind": "cooking-pot",
+     "detail": "the hearth in the top room",
+     "count": 1
+    }
+   ],
+   "made": {
+    "method": "kit",
+    "family": "sculpted earth",
+    "shape": "string of falling humps",
+    "crown": "the highest and driest of seven domes",
+    "outline": "d-20,17,11;d-8,14,8.6;d2,12,6.6;d11,10,5;d18.5,9,3.6;d25,8,2.4;d31,7,1.4",
+    "materials": "Red clay baked hard, wet mud, hide.",
+    "kits": [
+     {
+      "kit": "red-clay-mound",
+      "part": "the domes and the wet rooms"
+     },
+     {
+      "kit": "wild-deep",
+      "part": "the drowned rooms"
+     }
+    ],
+    "interiors": "One interior of seven domed rooms in a line, dry at the top and full of water at the bottom.",
+    "pieces": [
+     "clay dome room in seven sizes, each opening into the next",
+     "mud floor, warm and cool",
+     "finger-marked wall, fresh and worn",
+     "rack of bow-staves in mud"
+    ]
+   },
+   "demographics": {
+    "basis": "planned",
+    "reasoning": "One family of Paatru out of the inner swamp.",
+    "counts": {
+     "ArgonianRace": 6
+    },
+    "why": {}
+   },
+   "terrain_needs": [
+    {
+     "id": "flat-pad",
+     "radius_m": 40,
+     "why": "lean-tos and a hearth"
+    }
+   ]
+  },
+  {
+   "id": "fort-silvermoth",
+   "name": "Fort Silvermoth",
+   "what": "five reed towers on brick stumps",
+   "place_kind_id": "fort",
+   "status": "garrisoned",
+   "held_by": "Captain Hareel Tullan and his company",
+   "footprint_radius_m": 40,
+   "siting": "inland",
+   "danger_band_id": "D1",
+   "importance": 3,
+   "statement_tier_id": "EXTRAPOLATED",
+   "lore_page": null,
+   "aliases": [],
+   "summary": "Five thin towers of reed stand on the brick stumps of a Legion fort, joined at the top by hanging walks. One of them leans out of true. Its door is jammed, so the only way in is from the next tower, across the walk and down.",
+   "name_from": {
+    "from": "map"
+   },
+   "under": "small",
+   "notes": [
+    {
+     "aspect": "look",
+     "text": "The brick stops at one height all round, with bundled reed on tall poles above it. Each tower ends in a wide flat head. Walks of plank and rope sag between them higher than the mangroves. The flag of the Xeech-Leel flies over a square yard, a barred stockade and a chain across the Gideon road.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "under",
+     "text": "The Legion's armoury lies under the leaning tower, flooded to the knee. Swords and mail still hang on its racks. Its stair comes up inside the tower.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "people",
+     "text": "Captain Hareel Tullan, a sergeant, a smith, a cook and four soldiers. They are Archwardens, who garrison the forts of the ruling party, the Xeech-Leel. By custom a traveller who is refused passage may challenge the captain to a bout.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "economy",
+     "text": "Flour and arrows come from Gideon. Its merchants stop to drink and to mend their wheels.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "present",
+     "text": "The south-west stump is sinking. The captain wants the old arms out of it. Death hoppers have bred in the armoury, but the road needs every soldier. Gideon has asked for the smuggler in the stockade.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "history",
+     "text": "The Legion pulled most of its fort down when it left. After 4E 48 Archwardens from Murkmire built upward on the stumps, as they do at home.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "dangers",
+     "text": "Death hoppers in the armoury. The soldiers attack anyone who breaks open the stockade.",
+     "tier": "EXTRAPOLATED"
+    }
+   ],
+   "lore": [
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/material-culture.md",
+      "locator": "story/lore/topics/material-culture.md"
+     },
+     "rests": "Murkmire's platforms of woven reed and wood sometimes extend high into the air"
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/material-culture.md",
+      "locator": "story/lore/topics/material-culture.md"
+     },
+     "rests": "houses of the Empire built on the same soil sank"
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/extrapolation/argonia-4e201-state.md",
+      "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+     },
+     "rests": "the Archwardens garrison the old Imperial forts"
+    },
+    {
+     "rests": "the platforms stand on the brick stumps of another people's fort, because those were there"
+    }
+   ],
+   "gives": [
+    {
+     "kind": "unique-item",
+     "detail": "the Tribune's Sword, a silver blade that wounds the walking dead more deeply, on the last rack of the armoury",
+     "count": 1,
+     "sharp": true
+    },
+    {
+     "kind": "combat-creature",
+     "detail": "death hoppers in the flooded armoury",
+     "count": 4,
+     "reward": "unique-item",
+     "setting": "interior"
+    },
+    {
+     "kind": "trainer",
+     "detail": "Journeyman Block, taught in the yard by the captain",
+     "count": 1
+    },
+    {
+     "kind": "trader-blacksmith",
+     "detail": "the smith sells steel weapons, shields, arrows and hide armour",
+     "count": 1
+    },
+    {
+     "kind": "forge",
+     "detail": "the smith's forge in the yard",
+     "count": 1
+    },
+    {
+     "kind": "anvil",
+     "detail": "the anvil beside the forge",
+     "count": 1
+    },
+    {
+     "kind": "grindstone",
+     "detail": "the grindstone by the stockade",
+     "count": 1
+    }
+   ],
+   "quest_needs": [
+    {
+     "asked_by": [
+      "Merchants 3, The Captain's Chain"
+     ],
+     "needs": "Captain Hareel Tullan at the chain across the road, with room for wagons to stop on both sides of it. He can be persuaded, paid or fought in a bout."
+    },
+    {
+     "asked_by": [
+      "Pirates 4, The Stockade"
+     ],
+     "needs": "A stockade in the yard with a locked door and Kesh-Ulee behind bars, where he can be spoken to; the key on the sergeant."
+    },
+    {
+     "asked_by": [
+      "the Archwardens, from the second rank"
+     ],
+     "needs": "A free bed in the barracks for a member of the order."
+    }
+   ],
+   "made": {
+    "method": "kit",
+    "family": "reed on brick",
+    "shape": "five linked towers",
+    "crown": "five flat heads joined by a line of sagging walks",
+    "outline": "b0,46,2.6;b-19,3.4,14,2;v-19,7.5,3,16;b-9.5,3.4,19,2;v-9.5,7.5,3,21;b0,3.4,23,2;v0,7.5,3,25;b9.5,3.4,18,2;v9.5,7.5,3,20;L18.5,3.4,14,2,4;L23,7.5,3,16,1;b-14,6,1,15.5;b-5,6,1,20.5;b5,6,1,20;b15,8,1,16.5",
+    "materials": "Imperial brick, bundled reed, poles, rope, planks.",
+    "kits": [
+     {
+      "kit": "imperial-frontier",
+      "part": "the stumps, the yard and the stockade"
+     },
+     {
+      "kit": "argonian-stilt-reed",
+      "part": "the towers"
+     },
+     {
+      "kit": "canopy",
+      "part": "the hanging walks"
+     }
+    ],
+    "interiors": "Five towers of two small rooms each, a barracks and the armoury under the leaning tower.",
+    "pieces": [
+     "tall reed tower on a brick stump, straight and leaning",
+     "hanging walk between tower heads",
+     "tower head with a hatch down",
+     "flooded armoury with racks"
+    ]
+   },
+   "demographics": {
+    "basis": "planned",
+    "reasoning": "A company of the Archwardens, all Argonians.",
+    "counts": {
+     "ArgonianRace": 8
+    },
+    "why": {}
+   },
+   "terrain_needs": [
+    {
+     "id": "flat-pad",
+     "radius_m": 40,
+     "why": "fort walls and courtyard"
+    },
+    {
+     "id": "rise",
+     "radius_m": 40,
+     "why": "the fort stands on a mound above the road"
+    }
+   ]
+  },
+  {
+   "id": "kothringi-ruin-m24-m89",
+   "name": "Leafstone Shrine",
+   "what": "coloured glass shrine caged in roots",
+   "status": "ruined",
+   "held_by": "four quarrelling diggers from Gideon",
+   "population": 0,
+   "footprint_radius_m": 50,
+   "siting": "swamp",
+   "danger_band_id": "D3",
+   "importance": 2,
+   "statement_tier_id": "EXTRAPOLATED",
+   "lore_page": null,
+   "aliases": [],
+   "summary": "Mangrove roots have grown over a ring of old columns and closed above it. Tall panes of dyed glass stand between the columns, gripped fast. The sun comes in low through them, red, blue and gold, on a floor carved with leaves. One slab has been prised up.",
+   "name_from": {
+    "from": "built",
+    "by": "the diggers of Gideon, who sell its stone",
+    "language": "english",
+    "words": [
+     {
+      "word": "leafstone",
+      "means": "stone carved with leaves",
+      "source": "plain English"
+     },
+     {
+      "word": "shrine",
+      "means": "a place of prayer",
+      "source": "plain English"
+     }
+    ],
+    "means": "the shrine with the leaf-carved floor",
+    "like": "Rockgrove (docs/research/place-names.md): two plain words joined"
+   },
+   "under": "small",
+   "notes": [
+    {
+     "aspect": "look",
+     "text": "From the water it is a round hump of arched roots with broad leaves on top. The gaps round its foot are wider than a door. Splinters of red glass lie in the mud. A flat altar stands in the middle with a flower cut into it. Frogs call outside. It is cool within and smells of leaves.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "under",
+     "text": "Steps go down under the slab to a cellar of stone shelves. Small sealed jars, silver mirrors and cups of dyed glass stand on them in rows, all gifts to Dibella. A door at the far end is barred from within.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "people",
+     "text": "None live here. Diggers from Gideon camp on the hummock while they work. Older people of the city pray to Dibella too and leave flowers on the altar. They count it a theft to take from the shelves.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "economy",
+     "text": "The diggers sell its mirrors and carved stone in Gideon, where Ovinius Calo buys.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "present",
+     "text": "Four diggers opened the cellar and fell out over the finds. The youngest barred himself in the far room with the best of them. The other three sit outside his door with drawn blades.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "history",
+     "text": "Kothringi of the Gideon country built it open to the sky. The Flu killed them in 2E 560. The mangroves have not been cut back since.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "dangers",
+     "text": "Three armed diggers in the cellar. Crocodiles in the channel.",
+     "tier": "EXTRAPOLATED"
+    }
+   ],
+   "lore": [
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/kothringi.md",
+      "locator": "story/lore/topics/kothringi.md"
+     },
+     "section": "2. Faith and shrines",
+     "rests": "a Kothringi shrine was a ring of columns open to the sky, and Dibella's bore leaves and flowers"
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/lost-peoples.md",
+      "locator": "story/lore/topics/lost-peoples.md"
+     },
+     "section": "Kothringi",
+     "rests": "the Kothringi were peerless crafters who worked in glass"
+    },
+    {
+     "rests": "nobody has cut the mangroves back since 2E 560, so their roots have roofed an open shrine"
+    }
+   ],
+   "gives": [
+    {
+     "kind": "unique-item",
+     "detail": "the Leaf Pane, a pendant of dyed glass that makes its wearer more persuasive, which the youngest digger gives up for a safe way out",
+     "count": 1,
+     "sharp": true
+    },
+    {
+     "kind": "combat-foes",
+     "detail": "quarrelling diggers in the cellar",
+     "count": 3,
+     "reward": "unique-item"
+    },
+    {
+     "kind": "combat-creature",
+     "detail": "crocodiles in the channel beside the hummock",
+     "count": 2,
+     "reward": "treasure"
+    },
+    {
+     "kind": "treasure",
+     "detail": "the offerings on the cellar's shelves, silver mirrors, gems and scent jars",
+     "count": 1
+    },
+    {
+     "kind": "harvest-common",
+     "detail": "water flowers round the hummock",
+     "count": 4
+    }
+   ],
+   "made": {
+    "method": "kit",
+    "family": "living root",
+    "shape": "round hump of arched roots",
+    "crown": "broad leaves over a cage of roots",
+    "outline": "d0,27,15;-d-9,5,6;-d-2.6,5,7.5;-d4,5,7;-d10,4.4,5.4;e-6,13,6,12;e6,11,6,13;q-15,4,7,0,3;q15,4,8,0,-3;c-24,5,3;m0,56,1.4",
+    "materials": "Mangrove root, grey fieldstone, dyed glass, silver.",
+    "kits": [
+     {
+      "kit": "root-and-sap",
+      "part": "the cage of roots"
+     },
+     {
+      "kit": "kothringi-stone",
+      "part": "the ring, the floor and the altar"
+     },
+     {
+      "kit": "kothringi-deep",
+      "part": "the cellar"
+     }
+    ],
+    "interiors": "The caged ring, open to the air, and a cellar of two rooms.",
+    "pieces": [
+     "root dome over a ring of columns",
+     "tall pane of dyed glass gripped by roots, whole and broken",
+     "leaf-carved floor with one slab up",
+     "votive shelf with sealed jars"
+    ]
+   },
+   "terrain_needs": [
+    {
+     "id": "entrance-in-slope",
+     "radius_m": 50,
+     "facing_deg": 180,
+     "why": "the ruin's entrance is cut into a bank"
+    }
+   ]
+  },
+  {
+   "id": "outpost-m25-m90",
+   "name": "Ropewalk",
+   "what": "house coiled from Kothringi ship's cable",
+   "place_kind_id": "station",
+   "status": "inhabited",
+   "held_by": "four Naka-Desh",
+   "footprint_radius_m": 40,
+   "siting": "swamp",
+   "danger_band_id": "D2",
+   "importance": 1,
+   "statement_tier_id": "EXTRAPOLATED",
+   "lore_page": null,
+   "aliases": [],
+   "summary": "The round house at Ropewalk has a wall of ship's cable, coiled from the deck to the eaves. Wire shines in every turn. The floor inside has a shaft in it. Below is a hall as straight and long as a street, with cables still stretched from end to end.",
+   "name_from": {
+    "from": "built",
+    "by": "the Naka-Desh who live over it",
+    "language": "english",
+    "words": [
+     {
+      "word": "ropewalk",
+      "means": "a long straight place where rope is laid and twisted",
+      "source": "plain English"
+     }
+    ],
+    "means": "the hall below and what is sold above",
+    "like": "Hatching Pools (docs/research/place-names.md): what is done there"
+   },
+   "under": "large",
+   "notes": [
+    {
+     "aspect": "look",
+     "text": "The house stands on a deck in the shallows, squat, black with tar and ridged from foot to top. One plain beam juts out over the roof. Racks of split fish line the landing. A clump of mangroves stands within sight of the door, with roots that a man can walk under. The whole place smells of tar.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "under",
+     "text": "A ledge goes down round the shaft to a single vaulted gallery. Its floor has fallen away in the middle. Half-made cable hangs on hooks along both walls. Thick web fills the near half. The plain rope has gone to dust.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "people",
+     "text": "An old woman, her nephew, his wife and her brother. They are Naka-Desh, river Argonians who care little for strangers but love a riddle. A guest is expected to bring one to supper.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "economy",
+     "text": "Fish and old rope, sold to the boats that come from Gideon.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "present",
+     "text": "The family has sold every length near the shaft. The good cable hangs beyond a nest of giant spiders. The nephew got halfway over the gap on the stretched cables and came back bitten.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "history",
+     "text": "Kothringi cut the hall to lay out ship's cable in the dry. The Flu emptied it in 2E 560. The Naka-Desh had been their friends and came for the rope.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "dangers",
+     "text": "Giant spiders in the near half of the hall. A long drop in the middle. Crocodiles in the channel.",
+     "tier": "EXTRAPOLATED"
+    }
+   ],
+   "lore": [
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/kothringi.md",
+      "locator": "story/lore/topics/kothringi.md"
+     },
+     "section": "1. How they built",
+     "rests": "the Kothringi made rope woven with metal strands"
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/tribes.md",
+      "locator": "story/lore/tribes.md"
+     },
+     "rests": "the Naka-Desh care for no outsider's ways except riddles"
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/kothringi.md",
+      "locator": "story/lore/topics/kothringi.md"
+     },
+     "section": "3. Music and chimes",
+     "rests": "the Naka-Desh loved the Kothringi's music and feasted with them"
+    },
+    {
+     "rests": "so much of the rope was left in one hall in 2E 560 that a house has been built of it"
+    }
+   ],
+   "gives": [
+    {
+     "kind": "unique-item",
+     "detail": "the Hauler's Gloves, of wire and gut, which let their wearer carry more, on the last hook of the hall",
+     "count": 1,
+     "sharp": true
+    },
+    {
+     "kind": "combat-creature",
+     "detail": "giant spiders in the near half of the hall",
+     "count": 5,
+     "reward": "treasure",
+     "setting": "interior"
+    },
+    {
+     "kind": "treasure",
+     "detail": "the rope-master's box at the far end, with silver wire, coin and gems",
+     "count": 1
+    },
+    {
+     "kind": "trader-general",
+     "detail": "the nephew's wife sells arrows, leather, tools, lanterns and dried fish",
+     "count": 1
+    },
+    {
+     "kind": "free-bed",
+     "detail": "a cable coil with a mattress in it",
+     "count": 1
+    },
+    {
+     "kind": "cooking-pot",
+     "detail": "the pot on the landing",
+     "count": 1
+    },
+    {
+     "kind": "fishing",
+     "detail": "off the fish-racks",
+     "count": 1
+    }
+   ],
+   "quest_needs": [
+    {
+     "asked_by": [
+      "Merchants 1, The Ruction Ring"
+     ],
+     "needs": "A clump of mangrove roots within sight of the house with a cache in it, a crate of the Company's wine and standing room for two Brethren sailors, reached on foot or by wading."
+    }
+   ],
+   "made": {
+    "method": "kit",
+    "family": "rope",
+    "shape": "squat ridged drum",
+    "crown": "one hoist-beam over a coil",
+    "outline": "v0,26,3.4;b0,24.5,2.6,3.4;b0,23,2.6,6;b0,21,2.4,8.6;b0,18,2,11;L2,1.6,6,13,8;k21,14,3.4;b24,6,2,3.4;m0,50,1",
+    "materials": "Tarred cable with wire in it, planks, fieldstone.",
+    "kits": [
+     {
+      "kit": "woven-reed",
+      "part": "the coiled house"
+     },
+     {
+      "kit": "argonian-stilt-reed",
+      "part": "the deck and the racks"
+     },
+     {
+      "kit": "kothringi-deep",
+      "part": "the shaft and the long hall"
+     }
+    ],
+    "interiors": "One round house of two floors, the shaft and one very long straight hall.",
+    "pieces": [
+     "wall of coiled cable with a door",
+     "shaft with a ledge round it",
+     "vaulted hall in lengths, sound and fallen",
+     "cable stretched across a gap that can be walked",
+     "hook wall with cable, half made and rotted"
+    ]
+   },
+   "demographics": {
+    "basis": "planned",
+    "reasoning": "One Naka-Desh family.",
+    "counts": {
+     "ArgonianRace": 4
+    },
+    "why": {}
+   },
+   "terrain_needs": [
+    {
+     "id": "flat-pad",
+     "radius_m": 40,
+     "why": "platform and landing"
+    }
+   ]
+  },
+  {
+   "id": "outpost-m16-m87",
+   "name": "Standing Skins",
+   "what": "great bells stitched from shed skin",
+   "place_kind_id": "hamlet",
+   "status": "inhabited",
+   "held_by": "a Mine-Burner family",
+   "footprint_radius_m": 40,
+   "siting": "riverbank",
+   "danger_band_id": "D4",
+   "importance": 1,
+   "statement_tier_id": "EXTRAPOLATED",
+   "lore_page": null,
+   "aliases": [],
+   "summary": "Three great bells of stitched skin hang at Standing Skins, each from its own bent pole and lit from within. A bell is made of the scales that one person shed in a lifetime. The largest is as big as a hut. Its lower lights are out.",
+   "name_from": {
+    "from": "built",
+    "by": "boatmen who pass it on the river",
+    "language": "english",
+    "words": [
+     {
+      "word": "standing",
+      "means": "upright",
+      "source": "plain English"
+     },
+     {
+      "word": "skins",
+      "means": "what the bells are made of",
+      "source": "plain English"
+     }
+    ],
+    "means": "the skins that stand on the bank",
+    "like": "Broken Tusk (docs/research/place-names.md): what is to be seen there"
+   },
+   "under": "small",
+   "notes": [
+    {
+     "aspect": "look",
+     "text": "The seams run round each bell in rings like a tree's. The scales are small and pale at the crown and wide and dark at the hem. Jars of torchbugs hang inside, which throw a honey-coloured light on the river. Pegs go up the poles. A low house stands among the three. Its yard smells of lacquer.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "under",
+     "text": "A cool clay room behind the house, with shelves of tall jars. The sheddings of each living person are stored there under a sign that stands for that person.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "people",
+     "text": "A widow, her daughter, her son and his wife, all Mine-Burners, the tribes who burned the Empire's mines. A visitor may walk in under a dead person's bell. To open a living person's jar is an insult.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "economy",
+     "text": "Skin lacquer, torchbug jars and light armour, sold to boats from Gul-Tej.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "present",
+     "text": "A giant snake has coiled up in the mother's bell, out of the rain. The torchbugs are dying and cannot be changed. The widow is about to send to Jarecai for hunters.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "history",
+     "text": "The family's dead go home to Jarecai, so no stake stands on this bank. The bells of a mother, a father and a husband stand here instead.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "dangers",
+     "text": "A giant snake in the largest bell. Crocodiles and marsh snakes on the bank.",
+     "tier": "EXTRAPOLATED"
+    }
+   ],
+   "lore": [
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/material-culture.md",
+      "locator": "story/lore/topics/material-culture.md"
+     },
+     "rests": "Argonians moult and need thick brushes to shed"
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/material-culture.md",
+      "locator": "story/lore/topics/material-culture.md"
+     },
+     "rests": "a carved stake stands at an Argonian's grave"
+    },
+    {
+     "rests": "one family has saved what each person shed and stitched it together, because their dead lie elsewhere"
+    }
+   ],
+   "gives": [
+    {
+     "kind": "unique-item",
+     "detail": "Second Skin, a light cuirass lacquered from the daughter's own sheddings, which makes its wearer better in light armour, given for the death of the snake",
+     "count": 1,
+     "sharp": true
+    },
+    {
+     "kind": "combat-boss",
+     "detail": "the giant snake in the largest bell",
+     "count": 1,
+     "reward": "unique-item",
+     "setting": "interior"
+    },
+    {
+     "kind": "trainer",
+     "detail": "Journeyman Light Armor, taught by the daughter in the lacquer yard",
+     "count": 1
+    },
+    {
+     "kind": "trader-blacksmith",
+     "detail": "the son sells scaled and hide armour, leather and lacquered shields",
+     "count": 1
+    },
+    {
+     "kind": "free-bed",
+     "detail": "a bed in the low house",
+     "count": 1
+    },
+    {
+     "kind": "tanning-rack",
+     "detail": "the rack in the lacquer yard",
+     "count": 1
+    },
+    {
+     "kind": "fishing",
+     "detail": "off the bank",
+     "count": 1
+    }
+   ],
+   "made": {
+    "method": "kit",
+    "family": "hide and pole",
+    "shape": "three hung bells",
+    "crown": "the crook of the tallest pole over the largest bell",
+    "outline": "B-16,15,17,1;q-24,2.6,22,0,6;b-20,8,1.4,20.5;B5,11,11.5,1;q12,2,15,0,-4;B21,8,8,1;q26,1.8,11,0,-3;G-3,8,4.6;m0,64,1",
+    "materials": "Shed scale-skin, lacquer, bent poles, clay.",
+    "kits": [
+     {
+      "kit": "argonian-stilt-reed",
+      "part": "the poles and the house, with the Mine-Burner set"
+     },
+     {
+      "kit": "outdoor-dressing",
+      "part": "the lacquer yard"
+     }
+    ],
+    "interiors": "One low house of three rooms, the clay store and the inside of the largest bell.",
+    "pieces": [
+     "bell of stitched scale-skin in three sizes, the largest entered",
+     "bent pole with pegs",
+     "jar of torchbugs, lit and dark",
+     "shedding jar with a personal sign"
+    ]
+   },
+   "demographics": {
+    "basis": "planned",
+    "reasoning": "One family of the basin's own tribes.",
+    "counts": {
+     "ArgonianRace": 4
+    },
+    "why": {}
+   },
+   "terrain_needs": [
+    {
+     "id": "flat-pad",
+     "radius_m": 40,
+     "why": "platform and landing"
+    }
+   ]
+  },
+  {
+   "id": "outpost-m17-m97",
+   "name": "Xal-Gah",
+   "what": "hatchery hung inside a hollow cypress",
+   "place_kind_id": "station",
+   "status": "inhabited",
+   "held_by": "four Root-Folk egg-tenders",
+   "footprint_radius_m": 40,
+   "siting": "swamp",
+   "danger_band_id": "D3",
+   "importance": 1,
+   "statement_tier_id": "EXTRAPOLATED",
+   "lore_page": null,
+   "aliases": [],
+   "summary": "Eggs hang in baskets up the inside of a dead cypress at Xal-Gah, ring above ring, round one great lamp. Their shadows lie on the wall, each with a tail. A tender reads aloud to them day and night. In the lowest ring some of the baskets are empty.",
+   "name_from": {
+    "from": "built",
+    "by": "the Root-Folk tenders who hung the first eggs there",
+    "language": "jel",
+    "words": [
+     {
+      "word": "xal",
+      "means": "sacred",
+      "source": "docs/research/place-names.md, section 4"
+     },
+     {
+      "word": "gah",
+      "means": "basket",
+      "source": "docs/research/place-names.md, section 4"
+     }
+    ],
+    "means": "sacred basket",
+    "like": "Xal-uxith, sacred nest (docs/research/place-names.md)"
+   },
+   "under": "small",
+   "notes": [
+    {
+     "aspect": "look",
+     "text": "The trunk is as wide as a barn and swollen like a bottle, with a thin open neck. Lightning has split it down one side. Lamplight comes through the crack at night. Roots of Jarecai's Hist hump out of the mud all round it and weep amber sap. A soft flute can be heard from the landing.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "under",
+     "text": "The roots come together under the floor, over a pool of Hist sap. The split in the trunk goes down as far as this. Cast snake skins hang on the roots.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "people",
+     "text": "Four Root-Folk egg-tenders from Helstrom's forest. They read nursery rhymes and play flutes to the eggs. A visitor speaks low and touches no basket. Each one is tied with the knot of the town that sent it.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "economy",
+     "text": "Jarecai and Soulrest send food and cloth with their eggs. A yearly gift goes to Helstrom.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "present",
+     "text": "Three mornings running the tenders have found a basket empty. Tree-vipers come up by the split. The tenders dare not leave the eggs to go down after them.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "history",
+     "text": "Soulrest has no Hist, so its eggs come to Jarecai's. When that ground was full, its elders asked for tenders here, where the tree's far roots surface.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "dangers",
+     "text": "Tree-vipers under the floor. Crocodiles and giant snakes in the reeds.",
+     "tier": "EXTRAPOLATED"
+    }
+   ],
+   "lore": [
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/hist-and-sap.md",
+      "locator": "story/lore/topics/hist-and-sap.md"
+     },
+     "rests": "egg-tenders read nursery rhymes and play flutes to a tribe's eggs at its Hist"
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "newworld/sources/research/cultures.json",
+      "locator": "newworld/sources/research/cultures.json"
+     },
+     "section": "steel-blue",
+     "rests": "Soulrest's Argonians must go to the Mine-Burners' Hist to hatch their young"
+    },
+    {
+     "rests": "the eggs hang up the walls of a hollow tree, because two towns' eggs are too many for the ground"
+    }
+   ],
+   "gives": [
+    {
+     "kind": "unique-item",
+     "detail": "the Brood-Wrap, an egg-tender's robe in which wounds close faster, given by the oldest tender when the vipers are dead",
+     "count": 1,
+     "sharp": true
+    },
+    {
+     "kind": "combat-creature",
+     "detail": "tree-vipers among the roots under the floor",
+     "count": 5,
+     "reward": "treasure",
+     "setting": "interior"
+    },
+    {
+     "kind": "treasure",
+     "detail": "the hatching gifts that have fallen through the floor, beads, silver and small gems",
+     "count": 1
+    },
+    {
+     "kind": "trader-apothecary",
+     "detail": "a tender sells healing potions, herbs and an antidote for viper bite",
+     "count": 1
+    },
+    {
+     "kind": "free-bed",
+     "detail": "a mat behind the reader's seat",
+     "count": 1
+    },
+    {
+     "kind": "harvest-common",
+     "detail": "reeds and herbs round the roots",
+     "count": 4
+    }
+   ],
+   "made": {
+    "method": "kit",
+    "family": "hollow tree",
+    "shape": "swollen bottle",
+    "crown": "the narrow open neck of a cypress",
+    "outline": "e0,17,20;b0,7,3;q0,9,5;q0,5,7,18;e0,8,5,23;m0,26,1.4;k15,8,2.4;c15,8,4,2.4",
+    "materials": "Grey cypress, baskets, eggshell, amber sap.",
+    "kits": [
+     {
+      "kit": "canopy",
+      "part": "the trunk outside and the stair within"
+     },
+     {
+      "kit": "root-and-sap",
+      "part": "the roots and the pool of sap"
+     }
+    ],
+    "interiors": "One tall room with a stair round its wall and a reader's floor half-way, and the root cave below.",
+    "pieces": [
+     "swollen cypress with a split down one side",
+     "round trunk room with a stair up its wall",
+     "ring of hung egg baskets, full and empty",
+     "great lamp on a chain that throws the shadows"
+    ]
+   },
+   "demographics": {
+    "basis": "planned",
+    "reasoning": "A station of Helstrom's Root-Folk.",
+    "counts": {
+     "ArgonianRace": 4
+    },
+    "why": {}
+   },
+   "terrain_needs": [
+    {
+     "id": "flat-pad",
+     "radius_m": 40,
+     "why": "platform and landing"
+    }
+   ]
+  },
+  {
+   "id": "outpost-m19-m103",
+   "name": "Glasswood",
+   "what": "hollow black glass trunks with homes inside",
+   "place_kind_id": "hamlet",
+   "status": "inhabited",
+   "held_by": "a Mine-Burner family and their neighbours",
+   "footprint_radius_m": 40,
+   "siting": "riverbank",
+   "danger_band_id": "D2",
+   "importance": 2,
+   "statement_tier_id": "EXTRAPOLATED",
+   "lore_page": null,
+   "aliases": [],
+   "summary": "A dozen hollow trunks of black glass stand on red clay at Glasswood. The print of bark is on the inside of every wall. Fire under the ground burned the trees out of their own moulds. People live in them now. One trunk has gone cold.",
+   "name_from": {
+    "from": "built",
+    "by": "the Mine-Burners who moved into it",
+    "language": "english",
+    "words": [
+     {
+      "word": "glasswood",
+      "means": "a wood of glass",
+      "source": "plain English"
+     }
+    ],
+    "means": "the wood of glass",
+    "like": "Murkwood (docs/research/place-names.md): two plain words joined"
+   },
+   "under": "large",
+   "notes": [
+    {
+     "aspect": "look",
+     "text": "The trunks are straight, of different heights and open at the top. At sunset light comes through the thin places, dark red. Steam rises from cracks between them. Hides hang over the gaps that serve as doors. The clay is dry, swept bare and warm through a boot. It smells like a kiln.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "under",
+     "text": "Galleries run from trunk to trunk where the fire ate the ground away, among glass casts of roots. One side glows red. The other is flooded. Three Legion soldiers of the First Era stand in the glass of the wall, packs and all.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "people",
+     "text": "Five Mine-Burners, the tribes who burned the Empire's mines. No flame is carried past the first trunk, since gas leaks from the ground. A visitor puts his torch out with the wet hide that hangs there.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "economy",
+     "text": "They knap black glass into blades and arrowheads and bake eels on the warm ground.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "present",
+     "text": "Water got into the seam and put out the fire under one trunk. Voriplasm, a green slime that eats flesh, came in with it. Two brothers have had to move out of that trunk.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "history",
+     "text": "The Great Burn, a peat fire lit at Stormhold in 1E 2828, reached this clay under the ground. Legionaries were sent from Soulrest to look at it.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "dangers",
+     "text": "Voriplasm in the flooded galleries. Gas burns at the red end.",
+     "tier": "EXTRAPOLATED"
+    }
+   ],
+   "lore": [
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/regions/shadowfen.md",
+      "locator": "story/lore/regions/shadowfen.md"
+     },
+     "rests": "the peat fire of 1E 2828 went by a vast underground network as far as Soulrest"
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/loading-facts.md",
+      "locator": "story/lore/topics/loading-facts.md"
+     },
+     "rests": "legionaries reported fires from the Great Burn as far off as Soulrest, and hundreds died"
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/fauna-hazards.md",
+      "locator": "story/lore/topics/fauna-hazards.md"
+     },
+     "section": "Apex and set-piece creatures",
+     "rests": "voriplasm is a moving pool of green slime that strips flesh"
+    },
+    {
+     "rests": "one stand of trees grew in clean clay and sand over the fire, so the ground round each trunk was fired to glass"
+    }
+   ],
+   "gives": [
+    {
+     "kind": "unique-item",
+     "detail": "Emberglass, a short sword of black glass that burns what it cuts, on the ledge under the soldiers in the wall",
+     "count": 1,
+     "sharp": true
+    },
+    {
+     "kind": "combat-boss",
+     "detail": "the voriplasm in the flooded gallery",
+     "count": 1,
+     "reward": "unique-item",
+     "setting": "interior"
+    },
+    {
+     "kind": "trader-fletcher",
+     "detail": "the glass-knapper sells black arrows, daggers and hunting bows",
+     "count": 1
+    },
+    {
+     "kind": "free-bed",
+     "detail": "a bed in the knapper's trunk, on the warm side",
+     "count": 1
+    },
+    {
+     "kind": "cooking-pot",
+     "detail": "the baking pit between the trunks",
+     "count": 1
+    },
+    {
+     "kind": "harvest-rare",
+     "detail": "fire salts on the red side of the galleries",
+     "count": 2
+    }
+   ],
+   "made": {
+    "method": "kit",
+    "family": "fired glass",
+    "shape": "stand of open tubes",
+    "crown": "a dozen open tops at a dozen heights",
+    "outline": "m0,50,2.6;b-22,3,9,1;b-17.5,3.4,17,1.6;b-12.5,2.6,12,2;b-8.5,3.6,22,2;b-4,2.4,14,2;b0,3.8,19,2;b4.6,2.8,10,2;b8.6,3.4,24,2;b13,2.6,15,2;b17,3.2,20,1.6;b21.5,2.6,8,1;b25,2.4,12,.6",
+    "materials": "Black glass, red clay, hide.",
+    "kits": [
+     {
+      "kit": "argonian-stilt-reed",
+      "part": "the homes, with the Mine-Burner set"
+     },
+     {
+      "kit": "wild-deep",
+      "part": "the glass trunks and the galleries, with the Fire-Vein set"
+     }
+    ],
+    "interiors": "Three trunks lived in, with one round room over another in each, and the burnt galleries.",
+    "pieces": [
+     "hollow glass trunk in five heights, bark-printed within",
+     "glass root cast",
+     "gallery wall with a soldier in the glass, three poses",
+     "glowing seam"
+    ]
+   },
+   "demographics": {
+    "basis": "planned",
+    "reasoning": "Two families of the basin's own tribes.",
+    "counts": {
+     "ArgonianRace": 5
+    },
+    "why": {}
+   },
+   "terrain_needs": [
+    {
+     "id": "flat-pad",
+     "radius_m": 40,
+     "why": "platform and landing"
+    }
+   ]
+  },
+  {
+   "id": "hixinoag",
+   "name": "Hixinoag",
+   "what": "raft of other towns' house-fronts",
+   "place_kind_id": "village",
+   "status": "inhabited",
+   "held_by": "five households, each from a different place",
+   "footprint_radius_m": 60,
+   "siting": "swamp",
+   "danger_band_id": "D1",
+   "importance": 2,
+   "statement_tier_id": "EXTRAPOLATED",
+   "lore_page": null,
+   "aliases": [],
+   "summary": "A boatman's tall house-front, a plantation porch, a ferry's wheelhouse and a hut on stilts stand shoulder to shoulder on one raft at Hixinoag. Rope marks are still on the beams. The raft drifted for centuries. This summer it ran aground on the brow of a stone head.",
+   "name_from": {
+    "from": "lore",
+    "source": "The Argonian Account, Book Two (story/lore/regions/secondary-settlements.md)"
+   },
+   "under": "small",
+   "notes": [
+    {
+     "aspect": "look",
+     "text": "Mud and reed close the raw back of every piece. The porch has white wooden columns, but the house behind it is a hut. Washing hangs from gable to gable. Punts are tied along one side. On the other, mud has come up over the planks. The place smells of fish and wet rope.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "under",
+     "text": "The head is the top of a xanmeer sunk in the silt. Its mouth is open, a short dive from the raft. One flooded chamber lies behind the teeth, with a chest among old ballast stones.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "people",
+     "text": "Eight people of five households: an innkeeper, a fisher and his wife, a herb-woman and her brother, two woodcutters and an old boatman. Each household will tell a guest where its piece came from. It is rude not to ask.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "economy",
+     "text": "Herbs and trodh, a crunchy marsh fish, go to Gideon for salt. Red Wallow's hunters bring skins.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "present",
+     "text": "The mud is rising along the low side. The households argue over which piece to cut loose first. The woodcutters fled from Aithros and left their saws there. They would pay to have them back.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "history",
+     "text": "A drifting village of poor huts took in families who fled the river country in 4E 48. They came on rafts built from their own houses.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "dangers",
+     "text": "Mudcrabs in the stone head. Kothringi dead walk at Eurydike, up the hill.",
+     "tier": "EXTRAPOLATED"
+    }
+   ],
+   "lore": [
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/regions/secondary-settlements.md",
+      "locator": "story/lore/regions/secondary-settlements.md"
+     },
+     "rests": "Hixinoag is a drifting village, a jumble of huts half sunk in mud"
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/regions/middle-argonia.md",
+      "locator": "story/lore/regions/middle-argonia.md"
+     },
+     "rests": "most villages in Argonia do not stay in one place for very long"
+    },
+    {
+     "rests": "its huts are built of pieces of other places' houses, which refugees floated there in 4E 48"
+    }
+   ],
+   "gives": [
+    {
+     "kind": "unique-item",
+     "detail": "the Poler's Bracers, which put more force into a two-handed weapon, in the ballast chest behind the stone teeth",
+     "count": 1,
+     "sharp": true
+    },
+    {
+     "kind": "combat-creature",
+     "detail": "mudcrabs in the flooded chamber",
+     "count": 3,
+     "reward": "unique-item",
+     "setting": "interior"
+    },
+    {
+     "kind": "trader-innkeeper",
+     "detail": "the innkeeper sells stew, bread-root, ale and smoked fish behind the boatman's front",
+     "count": 1
+    },
+    {
+     "kind": "inn-room",
+     "detail": "the upstairs room, with a window over nothing but reeds",
+     "count": 1
+    },
+    {
+     "kind": "trader-apothecary",
+     "detail": "the herb-woman sells healing potions, herbs and mortars",
+     "count": 1
+    },
+    {
+     "kind": "cooking-pot",
+     "detail": "the pot on the plantation porch",
+     "count": 1
+    },
+    {
+     "kind": "fishing",
+     "detail": "off the punts",
+     "count": 1
+    },
+    {
+     "kind": "harvest-common",
+     "detail": "marsh herbs on the mudbank",
+     "count": 4
+    }
+   ],
+   "made": {
+    "method": "kit",
+    "family": "house pieces on a raft",
+    "shape": "row of unlike fronts",
+    "crown": "a town-house gable beside a porch, a wheelhouse and a hut on stilts",
+    "outline": "b0,56,1.6;b-20,9,14,1.6;G-20,10,7,15.6;a-6,14,8,1.6;g-6,16,4.6,9.6;b7,7,8,1.6;v7,9,4,9.6;k20,10,8,1.6;c20,12,8,9.6",
+    "materials": "House timber of four makes, white paint, mud, reed.",
+    "kits": [
+     {
+      "kit": "floating",
+      "part": "the raft and the wheelhouse"
+     },
+     {
+      "kit": "imperial-frontier",
+      "part": "the boatman's front and the porch"
+     },
+     {
+      "kit": "woven-reed",
+      "part": "the backs and the hut on stilts"
+     },
+     {
+      "kit": "drowned-xanmeer",
+      "part": "the stone head and its chamber"
+     }
+    ],
+    "interiors": "An inn of three rooms, three single rooms, each with another town's front, and one flooded chamber.",
+    "pieces": [
+     "raft base that lies aground",
+     "half house with a raw side closed in mud and reed, four makes",
+     "carved reptile head with an open mouth, sunk to the brow"
+    ]
+   },
+   "demographics": {
+    "basis": "planned",
+    "reasoning": "Five households of river-country families and old villagers, all Argonians.",
+    "counts": {
+     "ArgonianRace": 8
+    },
+    "why": {}
+   },
+   "terrain_needs": [
+    {
+     "id": "flat-pad",
+     "radius_m": 60,
+     "why": "stilt platform and ferry landing"
+    },
+    {
+     "id": "shore-access",
+     "radius_m": 60,
+     "why": "rafts moor at the channel bank"
+    }
+   ]
+  },
+  {
+   "id": "olvani",
+   "name": "Olvani",
+   "what": "fishing village under a tent of nets",
+   "place_kind_id": "village",
+   "status": "inhabited",
+   "held_by": "fishing families",
+   "footprint_radius_m": 60,
+   "siting": "coast",
+   "danger_band_id": "D1",
+   "importance": 2,
+   "statement_tier_id": "EXTRAPOLATED",
+   "lore_page": null,
+   "aliases": [],
+   "summary": "Nets hang to dry from six leaning masts over all the huts of Olvani, like one great tent. A white stone woman as long as a punt lies on her back in the harbour, among sunken lanterns. A groove round her brow is empty. The lanterns are going out.",
+   "name_from": {
+    "from": "map"
+   },
+   "under": "small",
+   "notes": [
+    {
+     "aspect": "look",
+     "text": "The masts came out of ships that the bar wrecked, whose names are still cut in the wood. Low huts on posts stand in a ring under the nets, with an ale-house by the jetty. That runs out across the flat to the deep channel. Upturned punts lie on the mud. At night the water glows green from below.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "under",
+     "text": "The statue is Kynareth, patron of sailors, in white moonstone. She lies among the last timbers of her barge. Lanterns of wamasu organ, which burn without flame, stand round her. Fish crowd to the light.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "people",
+     "text": "An ale-wife and her brother, two families of fishers, a divers' household, a Khajiit net-mender and an Imperial boatman. Most are Lukiul, Argonians of Imperial habits. Whoever sails from here dives first to touch the stone hand.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "economy",
+     "text": "Fish and eel go up the road to Gideon. Its eggs go to Gideon's tree by cart.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "present",
+     "text": "The net across the harbour gap was cut. Slaughterfish have come in, so the lanterns cannot be changed. Two families blame each other. The divers' grown son did it, to take a boat out by night.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "history",
+     "text": "A Kothringi barge foundered at its moorings with the statue aboard. Fishers settled round it later. They hung their nets high because the mud rots them.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "dangers",
+     "text": "Slaughterfish in the harbour and past the bar. The jetty and the flat are safe.",
+     "tier": "EXTRAPOLATED"
+    }
+   ],
+   "lore": [
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/lost-peoples.md",
+      "locator": "story/lore/topics/lost-peoples.md"
+     },
+     "section": "Kothringi",
+     "rests": "the Kothringi carved statues in moonstone"
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/loading-facts.md",
+      "locator": "story/lore/topics/loading-facts.md"
+     },
+     "rests": "wamasu organs give light and are prized for lanterns"
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "newworld/sources/research/cultures.json",
+      "locator": "newworld/sources/research/cultures.json"
+     },
+     "section": "pale-green",
+     "rests": "the villagers of the Gideon frontier are mostly Lukiul"
+    },
+    {
+     "rests": "one statue lies on a harbour bed, because the barge that carried it foundered there"
+    }
+   ],
+   "gives": [
+    {
+     "kind": "unique-item",
+     "detail": "Kynareth's Band, a circlet of copper and moonstone that makes Alteration spells cost less, in the silt behind the statue's head",
+     "count": 1,
+     "sharp": true
+    },
+    {
+     "kind": "combat-creature",
+     "detail": "slaughterfish in the harbour",
+     "count": 4,
+     "reward": "unique-item"
+    },
+    {
+     "kind": "boat-stop",
+     "detail": "the ferryman at the jetty takes passengers across the strait to Aphon Isle",
+     "count": 1
+    },
+    {
+     "kind": "trader-innkeeper",
+     "detail": "the ale-wife sells ale, wine, eel stew and fried fish",
+     "count": 1
+    },
+    {
+     "kind": "trader-general",
+     "detail": "the net-mender sells leather, daggers, arrows, oilskins and torches",
+     "count": 1
+    },
+    {
+     "kind": "cooking-pot",
+     "detail": "the pot under the middle mast",
+     "count": 1
+    },
+    {
+     "kind": "fishing",
+     "detail": "the jetty and the flat",
+     "count": 1
+    }
+   ],
+   "quest_needs": [
+    {
+     "asked_by": [
+      "Pirates 1, A Drink and a Brawl",
+      "Pirates 2, The Grey Heron"
+     ],
+     "needs": "The ale-house as an interior with Ma'jirra at a table, Gallus Ostorius at the next and a second Company sailor at the bar; the jetty, from which the player wades out to the Grey Heron."
+    },
+    {
+     "asked_by": [
+      "Pirates 6, Bramman's Watch"
+     ],
+     "needs": "The Brethren's boatman at the jetty, who crosses to Aphon Isle."
+    },
+    {
+     "asked_by": [
+      "Merchants 2, Iron from the Heron",
+      "Merchants 13, The Landing"
+     ],
+     "needs": "The jetty, with the Company's boatman at the other end of it from the Brethren's."
+    }
+   ],
+   "made": {
+    "method": "kit",
+    "family": "mast and net",
+    "shape": "tent on leaning masts",
+    "crown": "six mast heads with nets slung between them",
+    "outline": "k0,58,3;q-20,1.6,24,0,7;q-9,1.6,29,0,4;q0,1.7,33,0,1;q10,1.6,28,0,-4;q21,1.6,22,0,-7;W-10,20,10,18;c0,22,14,17;G-25,8,6,3;G25,9,6,3;c14,7,5,3;c-14,7,5,3",
+    "materials": "Ships' masts, nets, planks, moonstone.",
+    "kits": [
+     {
+      "kit": "wreck-timber",
+      "part": "the masts and the barge"
+     },
+     {
+      "kit": "argonian-stilt-reed",
+      "part": "the huts, the ale-house and the jetty"
+     }
+    ],
+    "interiors": "The ale-house, with a bar and tables, and four huts of one room.",
+    "pieces": [
+     "leaning ship's mast with a name cut in it",
+     "fishing net slung between masts, five spans",
+     "reclining moonstone Kynareth",
+     "sunken lantern, lit and dark"
+    ]
+   },
+   "demographics": {
+    "basis": "planned",
+    "reasoning": "A Lukiul fishing village on the coast road from Gideon, with two who came by sea.",
+    "counts": {
+     "ArgonianRace": 8,
+     "KhajiitRace": 1,
+     "ImperialRace": 1
+    },
+    "why": {
+     "KhajiitRace": "A net-mender who came with a trading boat from the bay and stayed.",
+     "ImperialRace": "The Company's boatman, posted from Gideon to the jetty."
+    }
+   },
+   "terrain_needs": [
+    {
+     "id": "flat-pad",
+     "radius_m": 60,
+     "why": "stilt houses on the mudflat"
+    },
+    {
+     "id": "shore-access",
+     "radius_m": 60,
+     "why": "boat landing and slipway"
+    }
+   ]
+  }
+ ]
+}
