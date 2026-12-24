@@ -1028,7 +1028,7 @@
     },
     {
      "kind": "treasure",
-     "detail": "bronze tools in the bar-room behind the ninth bar",
+     "detail": "bronze tools in the chamber of the ninth bar",
      "count": 1
     },
     {
@@ -1136,7 +1136,7 @@
     },
     {
      "aspect": "under",
-     "text": "The tallest tower was the captain's, who led the settlers. A stair in it goes down to one long silted hall under all the houses. Riding-hollows cut from striders' shells hang there on chains, with benches, curtains and drivers' hooks. His crypt is at the far end.",
+     "text": "The tallest tower belonged to the captain who led the settlers. A stair in it goes down to one long silted hall under all the houses. Riding-hollows cut from striders' shells hang there on chains, with benches, curtains and drivers' hooks. The captain's crypt is at the far end.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1151,7 +1151,7 @@
     },
     {
      "aspect": "present",
-     "text": "Men hired by House Cardruhn, Dunmer necromancers, use the captain's tower at night. The house has raised the captain in his crypt. A woman of Ayiin dropped her daughter's egg-charm through a crack in the street last week.",
+     "text": "Men hired by the Dunmer necromancers of House Cardruhn use the captain's tower at night. The necromancers have raised the captain in his crypt. A woman of Ayiin dropped her daughter's egg-charm through a crack in the street last week.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1214,7 +1214,7 @@
     },
     {
      "kind": "combat-boss",
-     "detail": "the raised Velothi captain, a skeleton in bronze, in the crypt under his tower",
+     "detail": "the raised Velothi captain, a skeleton in bronze, in the crypt at the far end of the harness hall",
      "count": 1,
      "reward": "boss-chest"
     },
@@ -1277,7 +1277,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "The good stone lay at the bottom of this hill, so the quarrymen of Oxayo took the bottom and left the top. A wood grows on a slab of rock as thick as a house, which stands on uncut legs. The best stone left is in the legs.",
+   "summary": "The good stone lay at the bottom of this hill, so the quarrymen of Oxayo took the bottom and left the top. The top is a wooded slab of rock, as thick as a house, on legs of uncut rock. The best stone left is in the legs.",
    "name_from": {
     "from": "built",
     "by": "the quarry crews of Oxayo, for their own work",
@@ -1321,7 +1321,7 @@
     },
     {
      "aspect": "present",
-     "text": "One leg has cracked and needs a prop. The cousin went down to the old hall for timber. Giant spiders had come up from the caves, and he hangs in their web, alive. The foreman will show strangers the ramp.",
+     "text": "One leg has cracked. The cousin went down to the old hall for timber to prop it. Giant spiders have come up from the caves. He hangs in their web, alive. The foreman will show strangers the ramp.",
      "tier": "EXTRAPOLATED"
     },
     {

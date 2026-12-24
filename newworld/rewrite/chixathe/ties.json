@@ -22,9 +22,9 @@
    "other": "balormaak",
    "kind": "hook",
    "people": [],
-   "tie": "Ayiin's people leave a shell at Balormaak's gate for each hatchling, because the first of them to come to the mesa sheltered in its cellars. A woman of Ayiin dropped her daughter's egg-charm there last week, and it fell through to the harness hall.",
+   "tie": "Ayiin's people leave a shell at the foot of Balormaak's street for each hatchling, because the first of them to come to the mesa sheltered in the hall under it. A woman of Ayiin dropped her daughter's egg-charm there last week. It fell through to the harness hall.",
    "home_owed": "The mother who wants the charm back, and talk of the shells.",
-   "other_owed": "The gate with its shells, and the egg-charm in the harness hall.",
+   "other_owed": "The foot of the street with its shells, and the egg-charm in the harness hall.",
    "open": null,
    "said": [
     "place_note:balormaak/people",
