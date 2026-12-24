@@ -427,3 +427,12 @@ What was found on the way:
   each section, and every one is met. The lane may want the check to say so for every rewritten record.
 - `said` of the ties that pointed to sections which the form no longer has now points to the section that says the thing.
 - The old rows of `place_designs.jsonl` and `place_checks.jsonl` for these places are overtaken by `made` and `quest_needs`.
+
+After the readings of the records:
+
+- **Coiled Mound**: the two caged hatchlings stand only in the quest's need, because no child is met in the set and the quest page of the Shadowscales has them.
+  How they are shown is the quest's to settle.
+- **Daubed Hall**: the record tells the place before *The Walled Cellar*; the prised boards and the dead watchman are in the quest's need.
+- **Southwatch Keep**: the great bow cannot be pointed down at the kraken, so the trouble follows from the form.
+- **Palmwine House** has seven people: its two oarsmen were missing.
+- **Singing Farm** has a small guar pen, since the quest says that the neighbour lost a guar.

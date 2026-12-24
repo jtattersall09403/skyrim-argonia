@@ -221,7 +221,7 @@
     },
     {
      "aspect": "under",
-     "text": "The steps, the kitchen and the wine vault on the sand are the planter's first house. Seawater stands waist-deep in the vault and cools the jars. In the house above, one upper bedroom is locked. The steward says that it is empty.",
+     "text": "The steps, the kitchen and the wine vault on the sand are the first house. Seawater stands waist-deep in the vault and cools the jars. In the house above, one upper bedroom is locked. The steward says that it is empty.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -241,7 +241,7 @@
     },
     {
      "aspect": "history",
-     "text": "An Archein, one of the Argonians who ran the countryside for the Empire, lost his house to floods. Cut posts rot in salt water. Murkmire builders hung another on palms.",
+     "text": "An Archein, one of the Argonians who ran the countryside for the Empire, lost his house to floods. Cut posts rot in salt water, so Murkmire builders used palms.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -411,7 +411,7 @@
     },
     {
      "aspect": "people",
-     "text": "A farmer, her mate and his brother. They light the comb with jars of glowing fungus, because paper burns. A visitor who climbs up with a lit torch is shouted at. The farmer's own egg hatched at Lilmoth.",
+     "text": "A farmer, her mate and his brother. They light the comb with jars of glowing fungus, because paper burns. A visitor who climbs up with a lit torch is shouted at. The farmer was hatched at Lilmoth.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2045,7 +2045,7 @@
    "gives": [
     {
      "kind": "unique-item",
-     "detail": "the Glowgill Mark, a yellow tattoo that teaches the Candlelight spell, inked by the farmer's mother for whoever brings her bone needle up from the mouth of the spring",
+     "detail": "the Glowgill Mark, yellow ink of guar blood that teaches the Candlelight spell, pricked in by the farmer's mother for whoever brings her bone needle up from the mouth of the spring",
      "count": 1,
      "sharp": true
     },
@@ -2922,7 +2922,7 @@
     },
     {
      "aspect": "present",
-     "text": "A kraken has taken the cave below. The great bow cannot be pointed down at it. No boat has used the landing since. The captain has promised a crossbow that the bow-maker built first to whoever kills the beast.",
+     "text": "A kraken has taken the cave below. The great bow cannot be pointed down at it. No boat has used the landing since. The captain will give whoever kills the beast the bow-maker's first crossbow.",
      "tier": "EXTRAPOLATED"
     },
     {
