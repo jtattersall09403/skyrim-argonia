@@ -198,6 +198,22 @@
      "ysan.POTPLACE"
     ],
     "why": "the pot hangs from the bar of the cook fire's own stand, over its flame"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "ysan.TENTBURNERPLACE",
+     "ysan.9JKCTJ2ERAJ46XHA4NGJAA3S5W"
+    ],
+    "why": "only their bounds meet: the chips lie at the feet of the block piles, and no corner of them is within 260 units of the tent's middle"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "ysan.TENTTRADERPLACE",
+     "ysan.WYY91RNJFSB3TBE4XD39HC4F88"
+    ],
+    "why": "only their bounds meet: the fallen blocks lie in the sand 14 to 33 units under the tent's floor, below the giant's hand"
    }
   ]
  },
