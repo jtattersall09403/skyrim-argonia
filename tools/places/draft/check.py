@@ -303,7 +303,9 @@ def _check(place_id: str, bundles: Path, places: Path, gives: list | None, mode:
         p = door_end(d, ends)
         if place.get("kit") and not paths:
             continue        # a kit's streets are its own paving, never paths of ours: `places reach` proves each door on the walking mesh
-        if p is None or dist_to_paths(p, paths) > DOOR_REACH:
+        if G.swum_to(d["pos"]):
+            reached.add(d["id"])       # a drowned door is swum to
+        elif p is None or dist_to_paths(p, paths) > DOOR_REACH:
             bad.append(f"door {d['id']} reached by no path")
         else:
             reached.add(d["id"])
@@ -443,7 +445,8 @@ def _check(place_id: str, bundles: Path, places: Path, gives: list | None, mode:
               and not (len(a) > 2 and G.water(a[0], a[1]) is not None and a[2] > G.water(a[0], a[1]))):
             bad.append(f"door {d['id']} arrival is in the water")
         pl = geom.plane(bases.get(d["base"]) or {})
-        if pl and not geom.load_box(bases.get(d["base"]) or {}) and math.dist(a[:2], d["pos"][:2]) > 16:
+        if pl and not G.swum_to(d["pos"]) and not geom.load_box(bases.get(d["base"]) or {}) and \
+                math.dist(a[:2], d["pos"][:2]) > 16:
             n_ = geom.turn((1.0, 0.0) if pl["axis"] == 0 else (0.0, 1.0), d["rot"][2])
             out = ((a[0] - d["pos"][0]) / math.dist(a[:2], d["pos"][:2]), (a[1] - d["pos"][1]) / math.dist(a[:2], d["pos"][:2]))
             if abs(n_[0] * out[0] + n_[1] * out[1]) < 0.5:
@@ -497,7 +500,8 @@ def _check(place_id: str, bundles: Path, places: Path, gives: list | None, mode:
     bad += roadway.place_faults(place_id, places)
     # 14c. each street's edges dressed and each door's apron dressed as Skyrim's are (tools/places/draft/edges.py)
     from tools.places.draft import edges
-    bad += edges.ratchet(edges.faults(refs, paths, world, cleared), pdir)
+    dry = [r for r in refs if not (r.get("kind") == "door" and r.get("pos") and G.swum_to(r["pos"]))]   # no apron under water
+    bad += edges.ratchet(edges.faults(dry, paths, world, cleared), pdir)
     # 14d. every door of every space, outside and in, by the recipe (the skill place-doors, tools/places/draft/doors.py):
     # each leaf against a person, its building and its opening, read from the meshes and the ground as built; a frame
     # its sources fill standing empty. A finding a walk's open fault row holds is owed to that row (doors_owed.jsonl).
@@ -1099,7 +1103,7 @@ def scoped(place_id: str, names: set[str], bundles: Path = io.BUNDLES, places: P
                                     if not f.startswith(("R33 idle markers", "R33 seats"))], pdir)[0]
     if "doors" in names:
         from tools.places.draft import doors
-        out += doors.place_faults(place_id, places, bundles, spaces=spaces)
+        out += doors.accepted_split(doors.place_faults(place_id, places, bundles, spaces=spaces), pdir)[0]
     if "glaze" in names:
         from tools.places import rulings
         out += rulings.check_place(place_id, places)

@@ -214,10 +214,10 @@
      "why": "farmer; grows saltrice in the flooded fields and marshmerrow and hackle-lo in the beds by the house: a dagger of T1, flint (a knife, kit resident) (from far away (no maker or gate on the roads))"
     },
     {
-     "item": "Dragonborn.esm:03706A",
+     "item": "Skyrim.esm:0209A6",
      "count": 1,
      "worn": true,
-     "why": "farmer; grows saltrice in the flooded fields and marshmerrow and hackle-lo in the beds by the house: Dunmer Outfit (fine-cloth; Telvanni robes, the Dunmer household's dress, kit dunmer-household) (from far away (no maker or gate on the roads))"
+     "why": "plain work clothes, patched, for wading the saltrice fields: a poor farm affords no fine cloth"
     },
     {
      "item": "Skyrim.esm:03B97C",
@@ -304,6 +304,16 @@
      "item": "ccBGSSSE037-Curios.esl:00081A",
      "count": 6,
      "why": "raw saltrice, for a cook's pot or an alchemist's table"
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 4,
+     "why": "torches wound here from reed and lamp fat, for a traveller on the causeway after dark"
+    },
+    {
+     "item": "ccBGSSSE037-Curios.esl:00082E",
+     "count": 3,
+     "why": "hackle-lo leaf from the beds by the house, dried: an alchemist's ingredient"
     }
    ],
    "why": "Weelasha sells what the farm cooks, brews and grows, and buys fresh fish: vanilla's trader-innkeeper gold times P1's 0.5; tier T1, within a list value of 400",

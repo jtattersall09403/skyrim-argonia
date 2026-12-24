@@ -14,7 +14,7 @@ import re
 
 # a trap, a hazard or a trap field's own piece, by editor id (Skyrim's Trap*, Dawnguard's poison bloom, the marsh's
 # vine traps, gas fissures and pustules)
-TRAP = re.compile(r"(^|[a-z0-9])trap|gasfissure|pustule|poisonbloom|beartrap|tripwire|pressureplate", re.I)
+TRAP = re.compile(r"(^|[a-z0-9])trap(?!-?_?doors?)|gasfissure|pustule|poisonbloom|beartrap|tripwire|pressureplate", re.I)
 # words of a record's dangers that name such a thing
 TRAP_WORDS = re.compile(r"\btraps?\b(?! (?:are|were|is) (?:robbed|kept))|\bsnares?\b|\bgas\b|\bvents?\b|\bspikes?\b|"
                         r"\bpoison\w*|\bblooms?\b|\bfissures?\b|\bpustules?\b|\btripwires?\b", re.I)

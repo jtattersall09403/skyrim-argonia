@@ -198,7 +198,7 @@
 {"place_id":"shipwreck-25-m111","open_tier_id":"T2","ceiling_tier_id":"T3","why":"sunken: no residents' wealth; the reward band D3 sets it (T3 at the hardest spot, T2 along the way)","by":"derived"}
 {"place_id":"shipwreck-25-m95","open_tier_id":"T1","ceiling_tier_id":"T2","why":"ruined: no residents' wealth; the reward band D2 sets it (T2 at the hardest spot, T1 along the way)","by":"derived"}
 {"place_id":"shipwreck-32-m62","open_tier_id":"T3","ceiling_tier_id":"T4","why":"sunken: no residents' wealth; the reward band D4 sets it (T4 at the hardest spot, T3 along the way)","by":"derived"}
-{"place_id":"shipwreck-33-m67","open_tier_id":"T2","ceiling_tier_id":"T3","why":"sunken: no residents' wealth; the reward band D3 sets it (T3 at the hardest spot, T2 along the way)","by":"derived"}
+{"place_id":"shipwreck-33-m67","open_tier_id":"T1","ceiling_tier_id":"T2","why":"sunken: no residents' wealth; the reward band D2 sets it (T2 at the hardest spot, T1 along the way)","by":"derived"}
 {"place_id":"shipwreck-35-m71","open_tier_id":"T3","ceiling_tier_id":"T4","why":"sunken: no residents' wealth; the reward band D4 sets it (T4 at the hardest spot, T3 along the way)","by":"derived"}
 {"place_id":"shipwreck-36-m82","open_tier_id":"T2","ceiling_tier_id":"T3","why":"ruined: no residents' wealth; the reward band D3 sets it (T3 at the hardest spot, T2 along the way)","by":"derived"}
 {"place_id":"shipwreck-42-m78","open_tier_id":"T3","ceiling_tier_id":"T4","why":"sunken: no residents' wealth; the reward band D4 sets it (T4 at the hardest spot, T3 along the way)","by":"derived"}

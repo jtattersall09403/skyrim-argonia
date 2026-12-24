@@ -71,9 +71,11 @@ def has(p: dict, ws) -> bool:
 
 
 def effect(p: dict) -> bool:
-    """A game effect (mist, fire, spray): no body; nothing holds it up and it holds nothing up."""
+    """A game effect (mist, fire, spray, a creature's flying effect: Tropical Skyrim's gull): no body; nothing holds it
+    up and it holds nothing up."""
     m, e = str(p.get("model") or "").lower().replace("\\", "/"), str(p.get("edid") or "").lower()
-    return m.startswith(("effects/", "fx")) or "/fx" in m or e.startswith("fx")
+    return m.startswith(("effects/", "fx")) or "/fx" in m or e.startswith("fx") or \
+        (m.startswith("actors/") and "fx" in m.rsplit("/", 1)[-1])
 
 
 def post(p: dict) -> bool:
