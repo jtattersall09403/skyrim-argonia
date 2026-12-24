@@ -33,6 +33,7 @@
     "MN07",
     "MN08",
     "MN10",
+    "MN13",
     "MN19"
    ],
    "planned_by": [
@@ -49,6 +50,7 @@
     "MN07",
     "MN10",
     "MN12",
+    "MN13",
     "MN15"
    ],
    "planned_by": [
@@ -92,6 +94,7 @@
     "MN04",
     "MN07",
     "MN10",
+    "MN11",
     "MN12",
     "MN13",
     "MN14"
@@ -143,6 +146,7 @@
     "MN08",
     "MN10",
     "MN12",
+    "MN13",
     "MN14",
     "MN15",
     "MN17",
@@ -414,7 +418,8 @@
   },
   "result.give_ownership:thing@outside": {
    "used_by": [
-    "MN05"
+    "MN05",
+    "MN13"
    ]
   },
   "result.join_faction": {
@@ -517,6 +522,7 @@
     "MN09",
     "MN10",
     "MN12",
+    "MN13",
     "MN17",
     "MN19"
    ],
