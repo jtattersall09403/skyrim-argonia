@@ -205,8 +205,9 @@ inside the place.
 
 | Form | Planned | What it is, and the lore it stands on | What the kit makes | What the ground must have |
 |---|---|---|---|---|
-| **Cut into a cliff** | 5 | Rooms, stairs and galleries cut back into a rock face, with fronts, ledges and hung walks outside. Mazzatun's nests "hung along the cliffs" (`fact.mazzatun-uxith`); Bright-Throat and Root-Whisper stood on rocky cliffs (`regions/murkmire.md`); the marsh lies on "soft white limestone" and some Argonians live in caves (UESP Lore:Argonian). Real ones: Vardzia in Georgia, nineteen tiers of rooms along 500 metres of cliff; Uçhisar in Cappadocia, a 60-metre rock full of rooms; the Bandiagara cliffs in Mali | a rock face in sections with the openings modelled in it, ledges, stairs, hung walks; each deep room is a cell behind a door, so it goes as far in as the design wants | a rise of 12 metres or more close by. A sheer or overhanging face is always a rock model, set against the slope |
-| **Down a pit or a sinkhole** | 7 | Homes, ledges or steps going down and round the sides of a hole, with light at the top and water, garden or a door at the bottom. The Swallowed Grove is "a subterranean jungle formed from a sinkhole" with an old ritual chamber deep in it (`fact.swallowed-grove-sinkhole`). Real ones: the cenotes of Yucatán, where a limestone roof has fallen in; Chand Baori in India, thirteen storeys of steps down to a tank | the rock wall in a ring, one spiral ramp or stair wide enough for two, house fronts on the wall, bridges across, the bottom | a patch that digs a bowl. **It is dry only down to the province's one water level**, so its dry depth is the height of the ground there; below that it is a pool. Ground has one height for each 1.8 metres, so the sheer wall is a rock model standing in a wider bowl |
+| **Cut into a cliff** | 5 | Rooms, stairs and galleries cut back into a rock face, with fronts, ledges and hung walks outside. Mazzatun's nests "hung along the cliffs" (`fact.mazzatun-uxith`); Bright-Throat and Root-Whisper stood on rocky cliffs (`regions/murkmire.md`); the marsh lies on "soft white limestone" and some Argonians live in caves (UESP Lore:Argonian). Real ones: Vardzia in Georgia, nineteen tiers of rooms along 500 metres of cliff; Uçhisar in Cappadocia, a 60-metre rock full of rooms; the Bandiagara cliffs in Mali | a rock face in sections with the openings modelled in it, ledges, stairs, hung walks; each deep room is a cell behind a door, so it goes as far in as the design wants | a rise of 12 metres or more close by, or high ground for a crack whose two walls are the face (The Red Chimney, 24 metres above the water). A sheer or overhanging face is always a rock model, set against the slope |
+| **Down a pit or a sinkhole** | 5 | Homes, ledges or steps going down and round the sides of a hole, with light at the top and water, garden or a door at the bottom. The Swallowed Grove is "a subterranean jungle formed from a sinkhole" with an old ritual chamber deep in it (`fact.swallowed-grove-sinkhole`). Real ones: the cenotes of Yucatán, where a limestone roof has fallen in; Chand Baori in India, thirteen storeys of steps down to a tank | the rock wall in a ring, one spiral ramp or stair wide enough for two, house fronts on the wall, bridges across, the bottom | a patch that digs a bowl. **It is dry only down to the province's one water level**, so its dry depth is the height of the ground there, and that is ten metres or more; below that it is a pool. Ground has one height for each 1.8 metres, so the sheer wall is a rock model standing in a wider bowl |
+| **Round a flooded pit** | 2 | Low ground dug or fallen in, so that the hole is a deep clear pool: the top ledge is dry and the rings below it go down under the water to a door or a hall. Joxhi is a village round one, with a tower standing up out of it; Daystone Cut is a quarry that the water has taken, with the buried hall beyond its lowest ring | the ringed wall, the ledges, what stands in the pool | any low ground; a patch that digs a bowl about 60 metres across and at most ten metres deep. The deep rings are extra, for who can swim; anything that everybody needs is on the dry ledge |
 | **Inside a hollow trunk** | 5 | A whole community, or a hall, inside one tree: floors one over another round an open middle, windows through the bark. The marsh's old trees are cypress, bog willow and mangrove (UESP Lore:Black Marsh), and the Kothringi made drums as large as a wamasu from hollow logs (`topics/kothringi.md`); a trunk of a size to live in is our one change, and its cause is said. It is never a Hist: a Hist is always the held model, and nobody hollows a living one | the trunk outside; inside, one tall cell with a ramp or stair round the wall and rooms off it | flat ground or an island; the trunk is the mass |
 | **In the canopy** | 6 | Houses hung from or built on living trees, on more than one level, joined by bridges, with nothing on the ground but the way up. Murkmire's platforms "sometimes extend high into the air" and climb from the ground (`topics/material-culture.md`); mangroves stand like spiders on their legs (`topics/fauna-hazards.md`) | trunks and crowns, decks, hung round rooms, rope bridges that stand still, a walked stair or ramp up | open water or swamp below; a clear way in |
 | **Living root** | 7 | Rooms between and under great roots, walls trained and pared. Bright-Throat growers pare roots into shapes (`topics/material-culture.md`) | root arches, woven walls, root tunnels | swamp or a bank |
@@ -215,7 +216,7 @@ inside the place.
 | **Shaped earth** | 10 | Connected clay: domes, stairs, walls, kilns, tunnels. Shadowfen's mud huts (`topics/material-culture.md`) | clay masses with rooms in them | a bank or a mound |
 | **Woven reed** | 9 | One very large light thing of reed over bent poles. Murkmire weaves its houses (`topics/material-culture.md`) | hoops, thatch, screens | any low ground |
 | **On, in or under a xanmeer** | 6 | A pyramid lived in, buried, cut open, stormed, flooded or upside down (`topics/material-culture.md`) | stepped stone, halls, reed houses upon it | a mound, or ground to bury it in |
-| **Bone, shell and carapace** | 9 | Lived in or worked. Rats hollow out a swamp leviathan's remains (`topics/fauna-hazards.md`); a strider's shell carries passengers | the remains at a size that the lore records | shore, mire or bank |
+| **Bone, shell and carapace** | 10 | Lived in or worked. Rats hollow out a swamp leviathan's remains (`topics/fauna-hazards.md`); a strider's shell carries passengers | the remains at a size that the lore records | shore, mire or bank |
 | **Under great fungus** | 2 | Halls beneath caps, with lit gardens. The Telvanni way of building is never copied | stems, caps, white halls | damp dark ground |
 | **Ships on land** | 6 | Hulls upturned, stranded, sliced or taken apart and lived in | hulls and parts of them | a shore, or a river that has moved |
 | **A delve** | 28 | Little stands above and the place is below: see the next table | the kit of its kind ([underground](underground.md)) | nothing: it is a cell behind a door, a hatch or a cave mouth |
@@ -251,32 +252,34 @@ places of a rare form (cliff, pit, trunk, canopy, half in the water) are within 
 |---|---|---|
 | Althii Archipelago | 18 | pit or sinkhole: Fort Reedmoth; hollow trunk: The Horned Barn; canopy: Palmwine House; half in the water: **Sal-Axan**; shaped earth: Dunhallow; delve: Little Ashiit, The Sleeping Fox, The Gold-Ringed Bull, Tailfall Mound |
 | Arnesian Jungle | 6 | hollow trunk: The Warm Seed, Cutbank Camp; xanmeer: Tselan |
-| Aunike Ridge | 4 | cliff: Tydeos |
+| Aunike Ridge | 4 | cliff: Tydeos, **Nacydes** |
 | Banujha Basin | 11 | hollow trunk: Olaxa; living root: Rootsling; shaped earth: The Breath Houses, The Black Mouths; bone and shell: The Basin Horn |
 | Barsaebica | 10 | living root: Vel-Sapha Stand; delve: Orimel, Mirasel, Gandranen, Gemin, Loriasel |
 | Benthic Yobesh | 5 | none: its five are ruins and a trench on the sea floor |
 | Blackwood | 6 | delve: Meliton, Aithros, The House of Doors |
 | Cape Percar | 13 | cliff: The Red Chimney; pit or sinkhole: The Empty Pyramid, Ashfall Cut; woven reed: Naxan; fungus: Blackdrift; ships on land: Acra-Tiin, Chasepoint, Xal-Tarek; delve: Ninth Shaft |
-| Chixathe Mesa | 13 | cliff: Sahlpesh Cave; pit or sinkhole: **Reeka-Veesa**, **Hirecan** (also half in the water), Daystone Cut; canopy: **Yuvexa**; xanmeer: Ayiin; bone and shell: Skull Kiln; delve: Xanuc Diggings |
+| Chixathe Mesa | 13 | cliff: Sahlpesh Cave; pit or sinkhole: **Reeka-Veesa**, **Hirecan** (also half in the water); flooded pit: Daystone Cut; canopy: **Yuvexa**; xanmeer: Ayiin; bone and shell: Skull Kiln; delve: Xanuc Diggings |
 | Hatandros Bight | 8 | canopy: Yuva-Goli; delve: Coldbrine Mine |
 | Kotherra Mangroves | 5 | living root: Calyphe; afloat: Hixinoag; delve: Teth-Kasa |
 | Lake Ulaish | 7 | hollow trunk: **Neexa-Lul**; shaped earth: Marzai; bone and shell: The Ribcage |
 | Murkwood | 11 | living root: Tseli-Oon, The Spine; half in the water: **Nemeon**; shaped earth: Mud-Croak Mere; xanmeer: The Naga's Throat; bone and shell: Tzel-Haar; delve: Hutan-Ketu, Salt-Tooth Mound, The Smiling Stones, Gaxu-Reet |
-| Nha Enasa | 10 | cliff: Mnemosa; half in the water: **The Hatch**; shaped earth: Armanias; woven reed: Sarth-Hul Station, The Long Blind; delve: Pelaxis, Dorianth, Nul-Sakeesh Camp |
+| Nha Enasa | 10 | half in the water: **The Hatch**; shaped earth: Armanias; woven reed: Sarth-Hul Station, The Long Blind; delve: Pelaxis, Dorianth, Nul-Sakeesh Camp |
 | Nushara Bayou | 9 | canopy: Oju; afloat: Xi-Inou; shaped earth: Badal; woven reed: Siluo, Tapauo; bone and shell: Inoio, Shalaia; delve: Nyrath-Ven |
-| Okuwun Rahei | 18 | cliff: Seafalls; pit or sinkhole: Joxhi; living root: Tazhul; half in the water: Yina; afloat: Xibcan, Icalca; shaped earth: Gaweja, Redclay Watch, Renhu; ships on land: Khiar |
+| Okuwun Rahei | 18 | cliff: **Mazurath**; flooded pit: Joxhi; bone and shell: Seafalls; living root: Tazhul; half in the water: Yina; afloat: Xibcan, Icalca; shaped earth: Gaweja, Redclay Watch, Renhu; ships on land: Khiar |
 | Sea of Mists | 1 | bone and shell: Mistfall Light |
 | Tulmek Washes | 18 | canopy: Ka-Asei, Natai; living root: Tailhollow; half in the water: Lujei; woven reed: Amalaja; xanmeer: Bucalos, Tarak Shan; bone and shell: Sheh-Ara; ships on land: Khariton, Salaxul; delve: The Kite Hollow, Brushmound, Mudmoth |
 | Ultherus Swamp | 3 | fungus: Orji-Hael |
 | Valley of Storms | 9 | woven reed: Weaverbird, Sedge-Kal Camp, Surkina; xanmeer: The Smallest Gate; bone and shell: Ranvos Landing; delve: Tenmal Pits |
 
-Four of the places in bold are the leading examples of forms that the first draft had only in part:
+Six of the places in bold are the leading examples of forms that the first draft had only in part:
 
 - **Reeka-Veesa**: the spiral village. Its ground is 11 metres above the water and climbs to 40 within 100 metres. A limestone roof has
   fallen in, and the homes go down and round the sides to a pool.
 - **Hirecan**: the drowned stair. Its ground is 11 metres up in a river's bend. The upper terraces are dry and the lowest rooms are
   reached by swimming.
 - **Neexa-Lul**: the community in a trunk. It is on an island four metres high in a lake, so the one trunk stands alone over the water.
+- **Nacydes**: the smiths' hamlet cut into a face. Its ground climbs from 27 metres to 46 within 100 metres, 14 of them in one steep rise.
+- **Mazurath**: the tomb cut into a sea cliff, dropping 19 metres to the water, with the smugglers' cave at its foot.
 - **Yuvexa**: the canopy village on several levels. Its three trees stand at a lip.
 
 ## Stone
