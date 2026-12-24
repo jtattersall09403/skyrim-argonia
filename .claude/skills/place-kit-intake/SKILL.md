@@ -387,10 +387,14 @@ no bed or patrol, a place with no source of its own) is settled once by a rule i
 case, with its test, never accepted row by row; the kit place's source bundle (`src.kit.<place>`) is made from the
 kit table and the place's ground on demand, so every tool reads a kit place as it reads a carried one.
 
-A model shaped or clad wrong (a wall's stained material laid as a floor, a repair that ignores its courses, a carving
-whose parts do not meet, one stain in every bay) is cured in the kit's own code, never on our side: read the kit's
-pictures as a stranger before the intake, from the street and close to, send each fault to the kit's session with its
-place in kit metres, and take in what its hand-over lists by `python -m tools.places.kit_intake changed`.
+A model shaped or clad wrong is cured in the kit's own code, never on our side. Before a hand-over is taken, a reader
+with no brief looks at its streets drawn at eye height (`tools.kits.shot`), and is shown at least one stand in each
+street, at each gate and at the foot of each stair and terrace. What such a fault looks like: a face of one plain colour
+with no joints; one mark or bay repeated along a wall; a pier or a post that ends in the air; stones that stand up
+through the paving, or a paving edge that ends in points; a kerb that stops at nothing; courses that do not meet at a
+seam; a hole. For each, draw the kit's own model from the same stand first: what shows there too goes to the kit's
+session with its place in kit metres, and what shows only on our side is the intake's or the street cut's. Then take in
+what its hand-over lists by `python -m tools.places.kit_intake changed`.
 
 ## Tested on
 
