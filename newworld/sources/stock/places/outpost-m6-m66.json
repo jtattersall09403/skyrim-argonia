@@ -1,70 +1,112 @@
 {
  "place_id": "outpost-m6-m66",
- "about": "Teel-Fen's stock (place-stock skill): derived by `stock derive`, read against the place's facts. The camp chest by the wardens' beds is the household's store; the Owing's goods chest under the ground is the jail stage's and holds nothing; the sap-takers' pack at the reed hide delivers the treasure. Who the people are is newworld/sources/people/outpost-m6-m66.json.",
+ "about": "Teel-Fen's stock (place-stock skill), read against the place's record of 24 December 2026. The chest in the house like an egg is the three wardens' store. The sap-takers' knapsack in the hollow beast, the closed hands of the room under the twentieth figure and the dead man there are the finds. Who the people are is newworld/sources/people/outpost-m6-m66.json.",
  "facts": {
-  "wealth": "P1",
-  "ceiling": "T1",
+  "wealth": "P2",
+  "ceiling": "T2",
   "open": "T1",
-  "danger": "D3",
-  "why": "score 26 = outpost 6 + importance 1 5 + population 5 8 + trade 4 (1 roads, 1 traders) + economy +3 (+market) -> P1 Poor; ceiling T1 (the database's place_wealth row: the record's population is 5)",
-  "mix_why": "metal 0% against an expected 24%: bog iron stands at T2 on the ladder and the weir's ceiling is T1, so its wardens carry the marsh's own bone, flint and wood; their only bought make is the levy's Saxhleel issue"
+  "danger": "D2",
+  "why": "score 31 = outpost 6 + importance 3 15 + population 3 6 + trade 4 (1 roads, 1 traders) + economy +0 (no telling words) -> P2 Modest; ceiling T2 (friendly: its people's own goods, its wealth's T2; reward band D2 T2)",
+  "mix_why": "metal is bought in: the three wardens carry the marsh's own bone and wood, and their only bought make is the levy's Saxhleel issue"
  },
  "goods": [
   {
-   "good": "river-fish",
+   "good": "swamp-fungus",
    "relation": "makes",
-   "why": "Eels and gar from the traps are sold up river (place note: economy)",
+   "why": "swamp fungus grows on the young Hist's roots; Heem-Jasa gathers it with a wooden spoon and sells it beside the tree",
    "cites": [
-    "place_note:outpost-m6-m66/economy"
+    "place_give:outpost-m6-m66/1"
    ]
   }
  ],
  "containers": [
   {
-   "ref": "outpost-m6-m66.TF16PACK",
+   "ref": "outpost-m6-m66.KNAPSACKPLACE",
    "space": "exterior",
    "kind": "satchel",
    "lock": null,
    "security": "S0",
-   "tier": "T1",
-   "gold": 30,
-   "items": [],
-   "why": "the sap-takers' pack at the reed hide (treasure: 'jars of sap and the sap-takers' packs at the reed hide'): nobody's (the Unbound are outlaws), so it holds what lies open (T1), kept by the three sap-takers the quest places round it; its jar of sap is the quest's own thing",
+   "tier": "T2",
+   "gold": 46,
+   "items": [
+    {
+     "item": "Skyrim.esm:03EADE",
+     "count": 1,
+     "why": "a healing draught for whoever is cut"
+    },
+    {
+     "item": "Skyrim.esm:065A64",
+     "count": 1,
+     "why": "a cure for poison: they work with a paste they do not trust"
+    },
+    {
+     "item": "Skyrim.esm:00000A",
+     "count": 3,
+     "why": "lockpicks"
+    },
+    {
+     "item": "Skyrim.esm:03AD5F",
+     "count": 1,
+     "why": "a soul gem, part of what they were paid"
+    }
+   ],
+   "why": "the sap-takers' knapsack beside the crate in the hollow beast (give 7): the wage of three outlaws and what they would want on the road; nobody's goods, so taking them is no theft",
    "cites": [
-    "place_give:outpost-m6-m66/6",
+    "place_give:outpost-m6-m66/7",
     "newworld/story/quests/main/mn03.yaml"
    ]
   },
   {
-   "ref": "outpost-m6-m66.TF41CHEST",
-   "space": "exterior",
-   "kind": "chest",
-   "owner_household": "outpost-m6-m66.household.exterior",
-   "security": "S1",
-   "tier": "T1",
-   "gold": 8,
-   "items": [],
-   "why": "the household store of Heem-Jasa (W2 Poor, head of 3): the camp chest by the wardens' beds; gold 8 of 0-15 by household size; best tier T1; unlocked",
-   "cites": [
-    "place_wealth:outpost-m6-m66",
-    "person:outpost-m6-m66.YD5KBEBAEJ872QV0FZ3X1W0D5V"
+   "ref": "outpost-m6-m66.DEADMANPLACE",
+   "space": "RoomOfHands",
+   "kind": "corpse",
+   "lock": null,
+   "security": "S0",
+   "tier": "T2",
+   "gold": 31,
+   "items": [
+    {
+     "item": "Skyrim.esm:03EADE",
+     "count": 1,
+     "why": "a healing draught he had no hand free to drink"
+    },
+    {
+     "item": "Skyrim.esm:00000A",
+     "count": 2,
+     "why": "lockpicks"
+    },
+    {
+     "item": "PrvtI_ArgonianWeapons.esp:00082D",
+     "count": 1,
+     "why": "his bone dagger"
+    }
    ],
-   "lock": null
+   "why": "the Unbound man who came to spy on the tree a month ago and sat down to rest against the wall: his purse and what was on his belt",
+   "cites": [
+    "place_note:outpost-m6-m66/look"
+   ]
   },
   {
    "ref": "LAYEA9264B9B6PLACE",
    "space": "exterior",
    "kind": "chest",
+   "owner_household": "outpost-m6-m66.household.exterior",
    "security": "S1",
    "tier": "T1",
-   "gold": 0,
-   "items": [],
-   "owner_household": "outpost-m6-m66.household.exterior-f",
-   "why": "what the three of them have, and nobody has ever tried the lid: best tier T1, owned and unlocked (S1)",
+   "gold": 12,
+   "items": [
+    {
+     "item": "Skyrim.esm:034CD6",
+     "count": 3,
+     "why": "linen for the poultices"
+    }
+   ],
+   "why": "the household store of Heem-Jasa, Hulzeeth and Paa-shei, inside the house like an egg; unlocked, since none of the three has ever tried the lid",
    "cites": [
-    "fill:words",
+    "place_wealth:outpost-m6-m66",
     "person:outpost-m6-m66.YD5KBEBAEJ872QV0FZ3X1W0D5V"
-   ]
+   ],
+   "lock": null
   }
  ],
  "loose": [],
@@ -76,13 +118,13 @@
      "item": "King of the Murkmire.esp:08666E",
      "count": 1,
      "worn": true,
-     "why": "her clothes: a plain short Brown Tunic of the Saxhleel villages (cloth, T1; kit host's plain clothes), brown to hide the soot and fish-blood of the pot by the drying rack"
+     "why": "her clothes: a plain short Brown Tunic of the Saxhleel villages (cloth, T1; kit host's plain clothes), brown to hide the soot and fish-blood of the pot by the door of the house"
     },
     {
      "item": "PrvtI_ArgonianWeapons.esp:000826",
      "count": 1,
      "worn": true,
-     "why": "the cook's knife for the day's eels and gar: an Argonian fishing knife (wood, T1; kit host: a kitchen knife), not the Naga's flint tecpatl: the Naga are the marsh's brigands, no people of the weir and none it trades with"
+     "why": "the cook's knife: an Argonian fishing knife (wood, T1), not the Naga's flint tecpatl, since the Naga are the marsh's brigands"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -91,7 +133,7 @@
      "why": "carried gold, 2-10 for W2 Poor"
     }
    ],
-   "why": "Paa-shei: resident, cook at the pot by the drying rack, W2; best tier T1"
+   "why": "Paa-shei: resident, cook at the pot by the door of the house, W2; best tier T1"
   },
   {
    "person": "outpost-m6-m66.BNWFXXF0AM8MRVF4KM7MPGHHVD",
@@ -100,7 +142,7 @@
      "item": "PrvtI_ArgonianWeapons.esp:00082E",
      "count": 1,
      "worn": true,
-     "why": "the night watch's weapon within the weir's T1 ceiling: an Argonian wooden club (wood, T1); he walks the log boom in the dark with a club, not a blade (kit guard: a flint blade), and not the Naga's flint-edged macana: the Naga are the marsh's brigands, no people of the weir"
+     "why": "the night warden's weapon: an Argonian wooden club (wood, T1); he walks the line of figures in the dark with a club, not a blade (kit guard: a flint blade), and not the Naga's flint-edged macana: the Naga are the marsh's brigands"
     },
     {
      "item": "King of the Murkmire.esp:00ADB1",
@@ -139,7 +181,7 @@
      "why": "carried gold, 2-10 for W2 Poor"
     }
    ],
-   "why": "Hulzeeth: guard, weir-warden of the levy, night watch; leads the wardens on watch, W2; best tier T2"
+   "why": "Hulzeeth: warden, walks the line of figures from nine at night to nine in the morning, W2; best tier T2"
   },
   {
    "person": "outpost-m6-m66.YD5KBEBAEJ872QV0FZ3X1W0D5V",
@@ -148,13 +190,13 @@
      "item": "King of the Murkmire.esp:08666F",
      "count": 1,
      "worn": true,
-     "why": "her clothes: a short green Saxhleel tunic (plain cloth, T1; kit priest), the Hist's green the one mark that she is the tree's minder, in a poor camp whose T1 ceiling stops short of the sashed fine-cloth tunics (T2)"
+     "why": "her clothes: a short green Saxhleel tunic (plain cloth, T1; kit priest), the Hist's green the one mark that she is the tree's minder, in a small home with no money for a sashed fine-cloth tunic (T2)"
     },
     {
      "item": "PrvtI_ArgonianWeapons.esp:00082D",
      "count": 1,
      "worn": true,
-     "why": "the tree-minder's knife for drawing sap at the scar and cutting fungus: an Argonian bone dagger (bone, T1); nothing forged is carried at the Hist (kit priest)"
+     "why": "the tree-minder's knife for cutting herbs and scraping bark: an Argonian bone dagger (bone, T1); nothing forged is carried at the Hist (kit priest)"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -169,1510 +211,124 @@
  "traders": [
   {
    "person": "outpost-m6-m66.YD5KBEBAEJ872QV0FZ3X1W0D5V",
-   "give_seq": 3,
+   "give_seq": 1,
    "gold": 375,
    "items": [
     {
+     "item": "Skyrim.esm:07E8B7",
+     "count": 6,
+     "why": "swamp fungus from the young Hist's roots"
+    },
+    {
+     "item": "Skyrim.esm:065A64",
+     "count": 3,
+     "why": "her cure for poison"
+    },
+    {
+     "item": "Skyrim.esm:0AE723",
+     "count": 3,
+     "why": "her cure for rot-lung and the other sicknesses of the marsh"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:0B8A86",
+     "count": 4,
+     "why": "frog, dried on a line"
+    },
+    {
+     "item": "Skyrim.esm:0F2012",
+     "count": 5,
+     "why": "empty bottles for a buyer who mixes his own"
+    },
+    {
      "item": "Skyrim.esm:03EADD",
-     "count": 2,
-     "why": "T1 RestoreHealth (grade 1)"
+     "count": 3,
+     "why": "a small healing draught"
     },
     {
      "item": "Skyrim.esm:03EAE0",
      "count": 2,
-     "why": "T1 RestoreMagicka (grade 1)"
+     "why": "a small draught for magicka"
     },
     {
      "item": "Skyrim.esm:03EAE5",
      "count": 2,
-     "why": "T1 RestoreStamina (grade 1)"
+     "why": "a small draught for stamina"
     },
     {
      "item": "Skyrim.esm:03EADE",
-     "count": 1,
-     "why": "T2 RestoreHealth (grade 2)"
-    },
-    {
-     "item": "Skyrim.esm:03EAE1",
-     "count": 1,
-     "why": "T2 RestoreMagicka (grade 2)"
+     "count": 2,
+     "why": "a healing draught"
     },
     {
      "item": "Skyrim.esm:039BE8",
      "count": 1,
-     "why": "T2 RestoreStamina (grade 2)"
-    },
-    {
-     "item": "Skyrim.esm:07E8B7",
-     "count": 5,
-     "why": "swamp fungus cut from the Hist's roots and the cypress platforms (the record's give: she sells swamp fungus)"
+     "why": "a draught for stamina"
     }
    ],
-   "why": "Heem-Jasa, the tree's minder, selling swamp fungus and remedies: vanilla's trader-apothecary gold times P2's 0.75; tiers T1 to T2, fewer of each tier upward, within a list value of 900",
+   "why": "Heem-Jasa beside the tree (give 1): swamp fungus, cures for poison and rot-lung, dried frog and empty bottles; vanilla's trader-apothecary gold times P2's 0.75; tiers T1 to T2",
    "cites": [
     "place_wealth:outpost-m6-m66",
-    "place_give:outpost-m6-m66/3"
+    "place_give:outpost-m6-m66/1"
    ]
   }
  ],
  "deliveries": [
   {
    "give_seq": 0,
-   "by": "ref",
-   "ref": "outpost-m6-m66.TF10FISH",
-   "status": "delivered",
-   "why": "the traps: a fishing spot stands on the woven weir across the creek (draft.add, need 0), where eels and carp are taken"
-  },
-  {
-   "give_seq": 5,
-   "by": "record",
-   "status": "delivered",
-   "why": "combat-foes 'three Unbound sap-takers at the reed hide': the quest's own placements at a fixed level (main quest 3: three hostile sap-takers at the hide), each standing at its spot in the studio's Quests layer: quest.main.mn03/npc.mn03.sap-taker-1, quest.main.mn03/npc.mn03.sap-taker-2, quest.main.mn03/npc.mn03.sap-taker-3"
-  },
-  {
-   "give_seq": 6,
-   "by": "container",
-   "ref": "outpost-m6-m66.TF16PACK",
-   "status": "delivered",
-   "why": "the sap-takers' pack stands at the reed hide (draft.add, need 1), stocked at T2"
-  },
-  {
-   "give_seq": 7,
    "by": "person",
    "person": "outpost-m6-m66.YD5KBEBAEJ872QV0FZ3X1W0D5V",
    "status": "delivered",
-   "why": "MN03's learnPower: its stages 90 and 91 have the young tree give the Wall of Trees once the player tells Heem-Jasa the truth about her tree or a comfort; the scar is MN03's sealed scar on the trunk's east face, where Heem-Jasa works"
+   "why": "MN03's learnPower: stages 90 and 91 have the young tree give the Wall of Trees once the player has spoken with Heem-Jasa"
+  },
+  {
+   "give_seq": 2,
+   "by": "person",
+   "person": "outpost-m6-m66.YD5KBEBAEJ872QV0FZ3X1W0D5V",
+   "status": "delivered",
+   "why": "she teaches Alchemy to Adept beside the tree by day and at the pot in the evening"
+  },
+  {
+   "give_seq": 3,
+   "by": "ref",
+   "ref": "outpost-m6-m66.SPEARONEPLACE",
+   "status": "delivered",
+   "why": "three fishing spears lean on the forked rest at the head of the creek"
+  },
+  {
+   "give_seq": 4,
+   "by": "ref",
+   "ref": "LAY5E1DDDA5BAPLACE",
+   "status": "delivered",
+   "why": "Paa-shei's pot under the lip of the house, an open cooking station"
+  },
+  {
+   "give_seq": 5,
+   "by": "ref",
+   "ref": "outpost-m6-m66.RACKPLACE",
+   "status": "delivered",
+   "why": "a tanning rack beside the house"
+  },
+  {
+   "give_seq": 6,
+   "by": "record",
+   "status": "delivered",
+   "why": "three Unbound at a fixed level, placed by main quest 3 in the hollow of the wooden beast: quest.main.mn03/npc.mn03.sap-taker-1, -2 and -3"
+  },
+  {
+   "give_seq": 7,
+   "by": "container",
+   "ref": "outpost-m6-m66.KNAPSACKPLACE",
+   "status": "delivered",
+   "why": "the sap-takers' knapsack beside the crate; the jars of sap stand next to it"
+  },
+  {
+   "give_seq": 8,
+   "by": "ref",
+   "ref": "outpost-m6-m66.HANDCPLACE",
+   "status": "delivered",
+   "why": "eight small finds, each in a closed hand of the room under the twentieth figure"
   }
  ],
- "taken_out": [
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:063B45",
-   "edid": "GemGarnet",
-   "chance": 0.03
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:063B46",
-   "edid": "GemAmethyst",
-   "chance": 0.03
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:063B45",
-   "edid": "GemGarnet",
-   "chance": 0.03
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:063B46",
-   "edid": "GemAmethyst",
-   "chance": 0.03
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:063B45",
-   "edid": "GemGarnet",
-   "chance": 0.03
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0877D5",
-   "edid": "JewelryNecklaceGold",
-   "chance": 0.001
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:09171B",
-   "edid": "JewelryNecklaceSilver",
-   "chance": 0.001
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0877D5",
-   "edid": "JewelryNecklaceGold",
-   "chance": 0.001
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:09171B",
-   "edid": "JewelryNecklaceSilver",
-   "chance": 0.001
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0877D5",
-   "edid": "JewelryNecklaceGold",
-   "chance": 0.001
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:09171B",
-   "edid": "JewelryNecklaceSilver",
-   "chance": 0.001
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0877D5",
-   "edid": "JewelryNecklaceGold",
-   "chance": 0.001
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:09171B",
-   "edid": "JewelryNecklaceSilver",
-   "chance": 0.001
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:03B97C",
-   "edid": "JewelryRingSilver",
-   "chance": 0.001
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0877AB",
-   "edid": "JewelryRingSilverGarnet",
-   "chance": 0.001
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:03B97C",
-   "edid": "JewelryRingSilver",
-   "chance": 0.001
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0877AB",
-   "edid": "JewelryRingSilverGarnet",
-   "chance": 0.001
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:03B97C",
-   "edid": "JewelryRingSilver",
-   "chance": 0.001
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0877AB",
-   "edid": "JewelryRingSilverGarnet",
-   "chance": 0.001
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:03B97C",
-   "edid": "JewelryRingSilver",
-   "chance": 0.001
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0877AB",
-   "edid": "JewelryRingSilverGarnet",
-   "chance": 0.001
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0166FF",
-   "edid": "ClothesCirclet05",
-   "chance": 0.01
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0877D5",
-   "edid": "JewelryNecklaceGold",
-   "chance": 0.001
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:09171B",
-   "edid": "JewelryNecklaceSilver",
-   "chance": 0.001
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0877D5",
-   "edid": "JewelryNecklaceGold",
-   "chance": 0.001
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:09171B",
-   "edid": "JewelryNecklaceSilver",
-   "chance": 0.001
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0877D5",
-   "edid": "JewelryNecklaceGold",
-   "chance": 0.001
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:09171B",
-   "edid": "JewelryNecklaceSilver",
-   "chance": 0.001
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0877D5",
-   "edid": "JewelryNecklaceGold",
-   "chance": 0.001
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:09171B",
-   "edid": "JewelryNecklaceSilver",
-   "chance": 0.001
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:03B97C",
-   "edid": "JewelryRingSilver",
-   "chance": 0.001
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0877AB",
-   "edid": "JewelryRingSilverGarnet",
-   "chance": 0.001
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:03B97C",
-   "edid": "JewelryRingSilver",
-   "chance": 0.001
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0877AB",
-   "edid": "JewelryRingSilverGarnet",
-   "chance": 0.001
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:03B97C",
-   "edid": "JewelryRingSilver",
-   "chance": 0.001
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0877AB",
-   "edid": "JewelryRingSilverGarnet",
-   "chance": 0.001
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:03B97C",
-   "edid": "JewelryRingSilver",
-   "chance": 0.001
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0877AB",
-   "edid": "JewelryRingSilverGarnet",
-   "chance": 0.001
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0166FF",
-   "edid": "ClothesCirclet05",
-   "chance": 0.01
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0877D5",
-   "edid": "JewelryNecklaceGold",
-   "chance": 0.001
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:09171B",
-   "edid": "JewelryNecklaceSilver",
-   "chance": 0.001
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0877D5",
-   "edid": "JewelryNecklaceGold",
-   "chance": 0.001
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:09171B",
-   "edid": "JewelryNecklaceSilver",
-   "chance": 0.001
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0877D5",
-   "edid": "JewelryNecklaceGold",
-   "chance": 0.001
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:09171B",
-   "edid": "JewelryNecklaceSilver",
-   "chance": 0.001
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0877D5",
-   "edid": "JewelryNecklaceGold",
-   "chance": 0.001
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:09171B",
-   "edid": "JewelryNecklaceSilver",
-   "chance": 0.001
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:03B97C",
-   "edid": "JewelryRingSilver",
-   "chance": 0.001
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0877AB",
-   "edid": "JewelryRingSilverGarnet",
-   "chance": 0.001
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:03B97C",
-   "edid": "JewelryRingSilver",
-   "chance": 0.001
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0877AB",
-   "edid": "JewelryRingSilverGarnet",
-   "chance": 0.001
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:03B97C",
-   "edid": "JewelryRingSilver",
-   "chance": 0.001
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0877AB",
-   "edid": "JewelryRingSilverGarnet",
-   "chance": 0.001
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:03B97C",
-   "edid": "JewelryRingSilver",
-   "chance": 0.001
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0877AB",
-   "edid": "JewelryRingSilverGarnet",
-   "chance": 0.001
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0166FF",
-   "edid": "ClothesCirclet05",
-   "chance": 0.01
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0877D5",
-   "edid": "JewelryNecklaceGold",
-   "chance": 0.001
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:09171B",
-   "edid": "JewelryNecklaceSilver",
-   "chance": 0.001
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0877D5",
-   "edid": "JewelryNecklaceGold",
-   "chance": 0.001
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:09171B",
-   "edid": "JewelryNecklaceSilver",
-   "chance": 0.001
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0877D5",
-   "edid": "JewelryNecklaceGold",
-   "chance": 0.001
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:09171B",
-   "edid": "JewelryNecklaceSilver",
-   "chance": 0.001
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0877D5",
-   "edid": "JewelryNecklaceGold",
-   "chance": 0.001
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:09171B",
-   "edid": "JewelryNecklaceSilver",
-   "chance": 0.001
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:03B97C",
-   "edid": "JewelryRingSilver",
-   "chance": 0.001
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0877AB",
-   "edid": "JewelryRingSilverGarnet",
-   "chance": 0.001
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:03B97C",
-   "edid": "JewelryRingSilver",
-   "chance": 0.001
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0877AB",
-   "edid": "JewelryRingSilverGarnet",
-   "chance": 0.001
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:03B97C",
-   "edid": "JewelryRingSilver",
-   "chance": 0.001
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0877AB",
-   "edid": "JewelryRingSilverGarnet",
-   "chance": 0.001
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:03B97C",
-   "edid": "JewelryRingSilver",
-   "chance": 0.001
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0877AB",
-   "edid": "JewelryRingSilverGarnet",
-   "chance": 0.001
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0166FF",
-   "edid": "ClothesCirclet05",
-   "chance": 0.01
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0C8911",
-   "edid": "ReligiousAkatoshTime",
-   "chance": 0.003
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0CC848",
-   "edid": "ReligiousArkayLifeDeath",
-   "chance": 0.003
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0C8915",
-   "edid": "ReligiousDibellaBeauty",
-   "chance": 0.003
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0C8917",
-   "edid": "ReligiousJulianosMagic",
-   "chance": 0.003
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0C8919",
-   "edid": "ReligiousKynarethAir",
-   "chance": 0.003
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0C891B",
-   "edid": "ReligiousMaraLove",
-   "chance": 0.003
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0CC844",
-   "edid": "ReligiousStendarrMercy",
-   "chance": 0.003
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0CC846",
-   "edid": "ReligiousTalosMankind",
-   "chance": 0.003
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0878BB",
-   "edid": "ReligiousZenitharCommerce",
-   "chance": 0.003
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:063B45",
-   "edid": "GemGarnet",
-   "chance": 0.2
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:063B46",
-   "edid": "GemAmethyst",
-   "chance": 0.2
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:063B45",
-   "edid": "GemGarnet",
-   "chance": 0.2
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:063B46",
-   "edid": "GemAmethyst",
-   "chance": 0.2
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:063B45",
-   "edid": "GemGarnet",
-   "chance": 0.2
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0877D5",
-   "edid": "JewelryNecklaceGold",
-   "chance": 0.008
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:09171B",
-   "edid": "JewelryNecklaceSilver",
-   "chance": 0.008
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0877D5",
-   "edid": "JewelryNecklaceGold",
-   "chance": 0.008
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:09171B",
-   "edid": "JewelryNecklaceSilver",
-   "chance": 0.008
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0877D5",
-   "edid": "JewelryNecklaceGold",
-   "chance": 0.008
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:09171B",
-   "edid": "JewelryNecklaceSilver",
-   "chance": 0.008
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0877D5",
-   "edid": "JewelryNecklaceGold",
-   "chance": 0.008
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:09171B",
-   "edid": "JewelryNecklaceSilver",
-   "chance": 0.008
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:03B97C",
-   "edid": "JewelryRingSilver",
-   "chance": 0.008
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0877AB",
-   "edid": "JewelryRingSilverGarnet",
-   "chance": 0.008
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:03B97C",
-   "edid": "JewelryRingSilver",
-   "chance": 0.008
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0877AB",
-   "edid": "JewelryRingSilverGarnet",
-   "chance": 0.008
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:03B97C",
-   "edid": "JewelryRingSilver",
-   "chance": 0.008
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0877AB",
-   "edid": "JewelryRingSilverGarnet",
-   "chance": 0.008
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:03B97C",
-   "edid": "JewelryRingSilver",
-   "chance": 0.008
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0877AB",
-   "edid": "JewelryRingSilverGarnet",
-   "chance": 0.008
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0166FF",
-   "edid": "ClothesCirclet05",
-   "chance": 0.067
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0877D5",
-   "edid": "JewelryNecklaceGold",
-   "chance": 0.008
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:09171B",
-   "edid": "JewelryNecklaceSilver",
-   "chance": 0.008
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0877D5",
-   "edid": "JewelryNecklaceGold",
-   "chance": 0.008
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:09171B",
-   "edid": "JewelryNecklaceSilver",
-   "chance": 0.008
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0877D5",
-   "edid": "JewelryNecklaceGold",
-   "chance": 0.008
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:09171B",
-   "edid": "JewelryNecklaceSilver",
-   "chance": 0.008
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0877D5",
-   "edid": "JewelryNecklaceGold",
-   "chance": 0.008
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:09171B",
-   "edid": "JewelryNecklaceSilver",
-   "chance": 0.008
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:03B97C",
-   "edid": "JewelryRingSilver",
-   "chance": 0.008
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0877AB",
-   "edid": "JewelryRingSilverGarnet",
-   "chance": 0.008
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:03B97C",
-   "edid": "JewelryRingSilver",
-   "chance": 0.008
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0877AB",
-   "edid": "JewelryRingSilverGarnet",
-   "chance": 0.008
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:03B97C",
-   "edid": "JewelryRingSilver",
-   "chance": 0.008
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0877AB",
-   "edid": "JewelryRingSilverGarnet",
-   "chance": 0.008
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:03B97C",
-   "edid": "JewelryRingSilver",
-   "chance": 0.008
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0877AB",
-   "edid": "JewelryRingSilverGarnet",
-   "chance": 0.008
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0166FF",
-   "edid": "ClothesCirclet05",
-   "chance": 0.067
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0877D5",
-   "edid": "JewelryNecklaceGold",
-   "chance": 0.008
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:09171B",
-   "edid": "JewelryNecklaceSilver",
-   "chance": 0.008
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0877D5",
-   "edid": "JewelryNecklaceGold",
-   "chance": 0.008
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:09171B",
-   "edid": "JewelryNecklaceSilver",
-   "chance": 0.008
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0877D5",
-   "edid": "JewelryNecklaceGold",
-   "chance": 0.008
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:09171B",
-   "edid": "JewelryNecklaceSilver",
-   "chance": 0.008
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0877D5",
-   "edid": "JewelryNecklaceGold",
-   "chance": 0.008
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:09171B",
-   "edid": "JewelryNecklaceSilver",
-   "chance": 0.008
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:03B97C",
-   "edid": "JewelryRingSilver",
-   "chance": 0.008
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0877AB",
-   "edid": "JewelryRingSilverGarnet",
-   "chance": 0.008
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:03B97C",
-   "edid": "JewelryRingSilver",
-   "chance": 0.008
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0877AB",
-   "edid": "JewelryRingSilverGarnet",
-   "chance": 0.008
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:03B97C",
-   "edid": "JewelryRingSilver",
-   "chance": 0.008
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0877AB",
-   "edid": "JewelryRingSilverGarnet",
-   "chance": 0.008
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:03B97C",
-   "edid": "JewelryRingSilver",
-   "chance": 0.008
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0877AB",
-   "edid": "JewelryRingSilverGarnet",
-   "chance": 0.008
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0166FF",
-   "edid": "ClothesCirclet05",
-   "chance": 0.067
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0877D5",
-   "edid": "JewelryNecklaceGold",
-   "chance": 0.008
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:09171B",
-   "edid": "JewelryNecklaceSilver",
-   "chance": 0.008
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0877D5",
-   "edid": "JewelryNecklaceGold",
-   "chance": 0.008
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:09171B",
-   "edid": "JewelryNecklaceSilver",
-   "chance": 0.008
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0877D5",
-   "edid": "JewelryNecklaceGold",
-   "chance": 0.008
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:09171B",
-   "edid": "JewelryNecklaceSilver",
-   "chance": 0.008
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0877D5",
-   "edid": "JewelryNecklaceGold",
-   "chance": 0.008
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:09171B",
-   "edid": "JewelryNecklaceSilver",
-   "chance": 0.008
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:03B97C",
-   "edid": "JewelryRingSilver",
-   "chance": 0.008
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0877AB",
-   "edid": "JewelryRingSilverGarnet",
-   "chance": 0.008
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:03B97C",
-   "edid": "JewelryRingSilver",
-   "chance": 0.008
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0877AB",
-   "edid": "JewelryRingSilverGarnet",
-   "chance": 0.008
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:03B97C",
-   "edid": "JewelryRingSilver",
-   "chance": 0.008
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0877AB",
-   "edid": "JewelryRingSilverGarnet",
-   "chance": 0.008
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:03B97C",
-   "edid": "JewelryRingSilver",
-   "chance": 0.008
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0877AB",
-   "edid": "JewelryRingSilverGarnet",
-   "chance": 0.008
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0166FF",
-   "edid": "ClothesCirclet05",
-   "chance": 0.067
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0C8911",
-   "edid": "ReligiousAkatoshTime",
-   "chance": 0.022
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0CC848",
-   "edid": "ReligiousArkayLifeDeath",
-   "chance": 0.022
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0C8915",
-   "edid": "ReligiousDibellaBeauty",
-   "chance": 0.022
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0C8917",
-   "edid": "ReligiousJulianosMagic",
-   "chance": 0.022
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0C8919",
-   "edid": "ReligiousKynarethAir",
-   "chance": 0.022
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0C891B",
-   "edid": "ReligiousMaraLove",
-   "chance": 0.022
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0CC844",
-   "edid": "ReligiousStendarrMercy",
-   "chance": 0.022
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0CC846",
-   "edid": "ReligiousTalosMankind",
-   "chance": 0.022
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "Skyrim.esm:0878BB",
-   "edid": "ReligiousZenitharCommerce",
-   "chance": 0.022
-  },
-  {
-   "holder": "container",
-   "where": "outpost-m6-m66.TF41CHEST",
-   "item": "ccBGSSSE025-AdvDSGS.esm:000BC6",
-   "edid": "ccBGSSSE025_OreAmber",
-   "chance": 0.05
-  },
-  {
-   "holder": "person",
-   "where": "outpost-m6-m66.BNWFXXF0AM8MRVF4KM7MPGHHVD",
-   "item": "King of the Murkmire.esp:098EC5",
-   "edid": "SaxhleelSword",
-   "chance": 1.0
-  },
-  {
-   "holder": "person",
-   "where": "outpost-m6-m66.BNWFXXF0AM8MRVF4KM7MPGHHVD",
-   "item": "Skyrim.esm:063B45",
-   "edid": "GemGarnet",
-   "chance": 0.05
-  },
-  {
-   "holder": "person",
-   "where": "outpost-m6-m66.BNWFXXF0AM8MRVF4KM7MPGHHVD",
-   "item": "Skyrim.esm:063B46",
-   "edid": "GemAmethyst",
-   "chance": 0.05
-  },
-  {
-   "holder": "person",
-   "where": "outpost-m6-m66.BNWFXXF0AM8MRVF4KM7MPGHHVD",
-   "item": "Skyrim.esm:063B45",
-   "edid": "GemGarnet",
-   "chance": 0.05
-  },
-  {
-   "holder": "person",
-   "where": "outpost-m6-m66.BNWFXXF0AM8MRVF4KM7MPGHHVD",
-   "item": "Skyrim.esm:063B46",
-   "edid": "GemAmethyst",
-   "chance": 0.05
-  },
-  {
-   "holder": "person",
-   "where": "outpost-m6-m66.BNWFXXF0AM8MRVF4KM7MPGHHVD",
-   "item": "Skyrim.esm:063B45",
-   "edid": "GemGarnet",
-   "chance": 0.05
-  },
-  {
-   "holder": "person",
-   "where": "outpost-m6-m66.BNWFXXF0AM8MRVF4KM7MPGHHVD",
-   "item": "King of the Murkmire.esp:090C03",
-   "edid": "SaxhleelAmulet02",
-   "chance": 0.2
-  },
-  {
-   "holder": "person",
-   "where": "outpost-m6-m66.BNWFXXF0AM8MRVF4KM7MPGHHVD",
-   "item": "King of the Murkmire.esp:090C04",
-   "edid": "SaxhleelAmulet03",
-   "chance": 0.2
-  },
-  {
-   "holder": "person",
-   "where": "outpost-m6-m66.BNWFXXF0AM8MRVF4KM7MPGHHVD",
-   "item": "King of the Murkmire.esp:090C05",
-   "edid": "SaxhleelAmulet04",
-   "chance": 0.2
-  },
-  {
-   "holder": "person",
-   "where": "outpost-m6-m66.BNWFXXF0AM8MRVF4KM7MPGHHVD",
-   "item": "King of the Murkmire.esp:090C06",
-   "edid": "SaxhleelAmulet05",
-   "chance": 0.2
-  },
-  {
-   "holder": "person",
-   "where": "outpost-m6-m66.BNWFXXF0AM8MRVF4KM7MPGHHVD",
-   "item": "King of the Murkmire.esp:090C07",
-   "edid": "SaxhleelAmulet06",
-   "chance": 0.2
-  },
-  {
-   "holder": "person",
-   "where": "outpost-m6-m66.BNWFXXF0AM8MRVF4KM7MPGHHVD",
-   "item": "King of the Murkmire.esp:098EC1",
-   "edid": "SaxhleelBowGreen",
-   "chance": 0.25
-  },
-  {
-   "holder": "person",
-   "where": "outpost-m6-m66.BNWFXXF0AM8MRVF4KM7MPGHHVD",
-   "item": "King of the Murkmire.esp:098ECA",
-   "edid": "SaxhleelBowRed",
-   "chance": 0.25
-  },
-  {
-   "holder": "person",
-   "where": "outpost-m6-m66.BNWFXXF0AM8MRVF4KM7MPGHHVD",
-   "item": "King of the Murkmire.esp:098ECB",
-   "edid": "SaxhleelBowPlain",
-   "chance": 0.25
-  },
-  {
-   "holder": "person",
-   "where": "outpost-m6-m66.BNWFXXF0AM8MRVF4KM7MPGHHVD",
-   "item": "King of the Murkmire.esp:57AA41",
-   "edid": "SaxhleelBowOrnate",
-   "chance": 0.25
-  },
-  {
-   "holder": "person",
-   "where": "outpost-m6-m66.BNWFXXF0AM8MRVF4KM7MPGHHVD",
-   "item": "King of the Murkmire.esp:098EB4",
-   "edid": "SaxhleelArrowBarbed",
-   "chance": 0.375
-  },
-  {
-   "holder": "person",
-   "where": "outpost-m6-m66.BNWFXXF0AM8MRVF4KM7MPGHHVD",
-   "item": "King of the Murkmire.esp:5B39BA",
-   "edid": "SaxhleelArrowForked",
-   "chance": 0.375
-  },
-  {
-   "holder": "person",
-   "where": "outpost-m6-m66.BNWFXXF0AM8MRVF4KM7MPGHHVD",
-   "item": "King of the Murkmire.esp:0AD634",
-   "edid": "SaxhleelArmorSleeve01",
-   "chance": 1.0
-  },
-  {
-   "holder": "person",
-   "where": "outpost-m6-m66.BNWFXXF0AM8MRVF4KM7MPGHHVD",
-   "item": "King of the Murkmire.esp:000D6B",
-   "edid": "SaxhleelGloves",
-   "chance": 1.0
-  },
-  {
-   "holder": "person",
-   "where": "outpost-m6-m66.YD5KBEBAEJ872QV0FZ3X1W0D5V",
-   "item": "King of the Murkmire.esp:10C484",
-   "edid": "SaxhleelCeremonialMacuahuitl",
-   "chance": 1.0
-  },
-  {
-   "holder": "person",
-   "where": "outpost-m6-m66.YD5KBEBAEJ872QV0FZ3X1W0D5V",
-   "item": "Skyrim.esm:063B45",
-   "edid": "GemGarnet",
-   "chance": 0.05
-  },
-  {
-   "holder": "person",
-   "where": "outpost-m6-m66.YD5KBEBAEJ872QV0FZ3X1W0D5V",
-   "item": "Skyrim.esm:063B46",
-   "edid": "GemAmethyst",
-   "chance": 0.05
-  },
-  {
-   "holder": "person",
-   "where": "outpost-m6-m66.YD5KBEBAEJ872QV0FZ3X1W0D5V",
-   "item": "Skyrim.esm:063B45",
-   "edid": "GemGarnet",
-   "chance": 0.05
-  },
-  {
-   "holder": "person",
-   "where": "outpost-m6-m66.YD5KBEBAEJ872QV0FZ3X1W0D5V",
-   "item": "Skyrim.esm:063B46",
-   "edid": "GemAmethyst",
-   "chance": 0.05
-  },
-  {
-   "holder": "person",
-   "where": "outpost-m6-m66.YD5KBEBAEJ872QV0FZ3X1W0D5V",
-   "item": "Skyrim.esm:063B45",
-   "edid": "GemGarnet",
-   "chance": 0.05
-  },
-  {
-   "holder": "person",
-   "where": "outpost-m6-m66.YD5KBEBAEJ872QV0FZ3X1W0D5V",
-   "item": "King of the Murkmire.esp:090C03",
-   "edid": "SaxhleelAmulet02",
-   "chance": 0.2
-  },
-  {
-   "holder": "person",
-   "where": "outpost-m6-m66.YD5KBEBAEJ872QV0FZ3X1W0D5V",
-   "item": "King of the Murkmire.esp:090C04",
-   "edid": "SaxhleelAmulet03",
-   "chance": 0.2
-  },
-  {
-   "holder": "person",
-   "where": "outpost-m6-m66.YD5KBEBAEJ872QV0FZ3X1W0D5V",
-   "item": "King of the Murkmire.esp:090C05",
-   "edid": "SaxhleelAmulet04",
-   "chance": 0.2
-  },
-  {
-   "holder": "person",
-   "where": "outpost-m6-m66.YD5KBEBAEJ872QV0FZ3X1W0D5V",
-   "item": "King of the Murkmire.esp:090C06",
-   "edid": "SaxhleelAmulet05",
-   "chance": 0.2
-  },
-  {
-   "holder": "person",
-   "where": "outpost-m6-m66.YD5KBEBAEJ872QV0FZ3X1W0D5V",
-   "item": "King of the Murkmire.esp:090C07",
-   "edid": "SaxhleelAmulet06",
-   "chance": 0.2
-  },
-  {
-   "holder": "person",
-   "where": "outpost-m6-m66.YD5KBEBAEJ872QV0FZ3X1W0D5V",
-   "item": "King of the Murkmire.esp:735242",
-   "edid": "SaxhleelStaffParalyze",
-   "chance": 1.0
-  },
-  {
-   "holder": "person",
-   "where": "outpost-m6-m66.YD5KBEBAEJ872QV0FZ3X1W0D5V",
-   "item": "King of the Murkmire.esp:090C03",
-   "edid": "SaxhleelAmulet02",
-   "chance": 0.2
-  },
-  {
-   "holder": "person",
-   "where": "outpost-m6-m66.YD5KBEBAEJ872QV0FZ3X1W0D5V",
-   "item": "King of the Murkmire.esp:090C04",
-   "edid": "SaxhleelAmulet03",
-   "chance": 0.2
-  },
-  {
-   "holder": "person",
-   "where": "outpost-m6-m66.YD5KBEBAEJ872QV0FZ3X1W0D5V",
-   "item": "King of the Murkmire.esp:090C05",
-   "edid": "SaxhleelAmulet04",
-   "chance": 0.2
-  },
-  {
-   "holder": "person",
-   "where": "outpost-m6-m66.YD5KBEBAEJ872QV0FZ3X1W0D5V",
-   "item": "King of the Murkmire.esp:090C06",
-   "edid": "SaxhleelAmulet05",
-   "chance": 0.2
-  },
-  {
-   "holder": "person",
-   "where": "outpost-m6-m66.YD5KBEBAEJ872QV0FZ3X1W0D5V",
-   "item": "King of the Murkmire.esp:090C07",
-   "edid": "SaxhleelAmulet06",
-   "chance": 0.2
-  },
-  {
-   "holder": "person",
-   "where": "outpost-m6-m66.YD5KBEBAEJ872QV0FZ3X1W0D5V",
-   "item": "King of the Murkmire.esp:086671",
-   "edid": "SaxhleelTunicBlue01",
-   "chance": 0.333
-  },
-  {
-   "holder": "person",
-   "where": "outpost-m6-m66.YD5KBEBAEJ872QV0FZ3X1W0D5V",
-   "item": "King of the Murkmire.esp:086672",
-   "edid": "SaxhleelTunicBlue02",
-   "chance": 0.333
-  },
-  {
-   "holder": "person",
-   "where": "outpost-m6-m66.YD5KBEBAEJ872QV0FZ3X1W0D5V",
-   "item": "King of the Murkmire.esp:086673",
-   "edid": "SaxhleelTunicBlue03",
-   "chance": 0.333
-  }
- ],
+ "taken_out": [],
  "owner_kept": []
 }
