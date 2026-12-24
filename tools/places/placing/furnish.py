@@ -701,6 +701,9 @@ def goods(furnish: dict, room, roles: dict, table: dict | None = None) -> tuple[
         if (under := room.things.get(w.get("on"))) is not None and under.piece.get("lid"):
             odd.append(f"{r['id']}: nothing lies on '{w['on']}', whose lid opens")
             continue
+        if under is not None and not under.piece["tops"] and under.piece["kind"] != "shelf":
+            odd.append(f"{r['id']}: '{w['on']}' has no flat top to lay things on: put them on another thing")
+            continue
         run = room.things.get(r["id"])
         at = w.get("on") or w.get("in") if run is None else r["id"]
         kind, much = kinds.get(r.get("goods")), table["amounts"].get(r.get("amount", "some"))

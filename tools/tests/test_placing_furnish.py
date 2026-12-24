@@ -439,3 +439,10 @@ def test_a_word_of_ours_the_city_has_not_been_given_is_still_placed(monkeypatch)
     monkeypatch.setattr(table, "kept", lambda w, said: dict(said, measured=True))
     got = furnish.known({"rug": 1}, [dict(id="a", piece="company banner"), dict(id="b", piece="rug"), dict(id="c", piece="unheard of"), dict(id="d", goods="tools")])
     assert got == {"rug": 1, "company banner": dict(base="B", measured=True)}
+
+
+def test_goods_on_a_thing_with_no_flat_top_are_said_back():
+    from types import SimpleNamespace as N
+    room = N(record={}, parts={}, things={"heap": N(piece=dict(kind="store", tops=[]))})
+    _, _, odd = furnish.goods({"things": [{"id": "iron", "role": "goods", "goods": "stores", "put": {"on": "heap"}, "why": "."}]}, room, {})[:3]
+    assert any("iron: 'heap' has no flat top" in q for q in odd)
