@@ -58,7 +58,7 @@
     },
     {
      "aspect": "present",
-     "text": "The warden carves a stake for each of the dead and puts back those that are pulled up. She pays visitors to copy the marks that captives scratched inside their collars. A Tum-Deek hunter took a stone here and wants it put back.",
+     "text": "The warden carves a stake for each of the dead and resets any that are pulled up. She pays visitors to copy the marks that captives scratched inside their collars. A Tum-Deek hunter wants to return a stone.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1670,7 +1670,7 @@
      }
     }
    ],
-   "summary": "There is no lamp bracket anywhere in the Vaults of Gemin, on any of five levels. The vaults were cut by the Orma, a people born without eyes. Scholars came later, and the drowned ones still walk. A visitor finds the way by listening.",
+   "summary": "There is no lamp bracket anywhere in the Vaults of Gemin, on any of five levels. The vaults were cut by the Orma, a people born without eyes. Scholars came later. The drowned ones still walk. A visitor finds the way by listening.",
    "name_from": {
     "from": "map"
    },
@@ -1703,7 +1703,7 @@
     },
     {
      "aspect": "history",
-     "text": "The Orma were gone when the Conclave of Baal at Stormhold stored its tablets here. An initiate's failed spell sank the vaults. Scholars drowned going back for the fragments.",
+     "text": "The Orma were gone when the Conclave of Baal at Stormhold stored its tablets here. A failed spell sank the vaults. Scholars drowned going back for the fragments.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1729,7 +1729,7 @@
       "locator": "Lore:Vaults of Gemin",
       "url": "https://en.uesp.net/wiki/Lore:Vaults_of_Gemin"
      },
-     "rests": "The vaults belonged to the Conclave of Baal, and a failed spell sank them."
+     "rests": "The vaults belonged to the Conclave of Baal. A failed spell sank them."
     },
     {
      "rests": "The Orma cut these vaults before the Conclave of Baal had them, so there is no light in them."
@@ -1850,7 +1850,7 @@
     },
     {
      "aspect": "history",
-     "text": "Barsaebic Ayleids built it for the Ten Ancestors. They drew the magicka of captives into keystones. Their lord bound his knights by enchantment, and his Enchanter had them kill him.",
+     "text": "Barsaebic Ayleids built it for the Ten Ancestors. They drew the magicka of captives into keystones. Their lord bound his knights by enchantment. His Enchanter had them kill him.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2247,7 +2247,7 @@
       "locator": "story/lore/tribes.md"
      },
      "section": "Naga; Sul-Xan",
-     "rests": "Most of the native robbers are tribeless Naga, and some Naga wear jade death masks."
+     "rests": "Most of the native robbers are tribeless Naga. Some Naga wear jade death masks."
     },
     {
      "source": {
@@ -2602,7 +2602,7 @@
      "rests": "Nagas of the Dead-Water tribe sometimes killed swamp leviathans as a rite of passage."
     },
     {
-     "rests": "Tumnatu hunters took up the rite, and with no dry ground near their kill they roofed its ribs and stayed."
+     "rests": "Tumnatu hunters took up the rite. With no dry ground near their kill, they roofed its ribs and stayed."
     }
    ],
    "gives": [
@@ -2728,7 +2728,7 @@
     },
     {
      "aspect": "present",
-     "text": "The egg is due. A swamp leviathan has dug nearer to it every week. A farmer took his axe down her tunnel and never returned. Both families will pay to be rid of her. They may refuse the garrison its grain.",
+     "text": "The egg is due. A swamp leviathan has dug nearer to it every week. A farmer took his axe down her tunnel and never returned. Both families will pay to be rid of her and may refuse the garrison grain.",
      "tier": "EXTRAPOLATED"
     },
     {

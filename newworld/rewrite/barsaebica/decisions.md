@@ -409,7 +409,7 @@ without this file or `review.md`. No idea failed. What changed:
 - **Names against the other regions**, whose records came after ours: Chixathe has Leaning Tree, Murkwood Leaning Stakes and Percar Leaning Idols, so
   Leaning Willow is Basket Willow. Nha-Enasa has the Heartwood Axe, so Kaj-Uxith's bow is the Drowned Bow. The look of Kaj-Uxith no longer
   opens with the words of Snakeskin Hollow's. Both are the trunks which the share gives them; ours is an island tower with a ramp, theirs a snake's den.
-- **Gemin**: the vaults belonged to the Conclave of Baal, and a failed spell of an initiate sank them (UESP, Lore:Vaults of Gemin and
+- **Gemin**: the vaults belonged to the Conclave of Baal, and a failed spell sank them (UESP, Lore:Vaults of Gemin and
   Arena:Vaults of Gemin, read in a search engine's summary, since the site refuses a direct reading). The record had said that the lore knows only the
   tablet. The Orma still cut them, which is our one change; the sinking now explains the leaning slabs and the flooded level.
 - **Gandranen** had Gemin's story, a missing scholar and a colleague who waits. Gemin's is owed to a tie, so Gandranen's three dead are brothers who sold the books.
@@ -419,3 +419,5 @@ without this file or `review.md`. No idea failed. What changed:
 - Left as it is: the reason of Slough Point's first terrain need still names a customs house, since the terrain needs stay.
 - Outlines were compared with the records on the branches of Chixathe, Hatandros, Nha-Enasa, Okuwun and the Valley of Storms: none above 0.78, and the limit is 0.80.
   Althii, Banujha, Murkwood, Nushara, Percar and Tulmek had no records to compare yet.
+- For the lane, a gap in `place_record check --base`: it applies the limits in words and the rule of one extrapolation only where the old record already
+  had `lore`, so a place written for the first time in the one form is not judged by them. `written()` was called on the seventeen directly: no fault.
