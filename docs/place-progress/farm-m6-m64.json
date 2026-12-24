@@ -1,7 +1,7 @@
 {
  "place": "farm-m6-m64",
- "at": "2026-12-24T17:40:00Z",
- "by": "read from the ledgers of 24 December",
+ "at": "2026-12-24T23:41:53Z",
+ "by": "furnishing, Tsonac",
  "items": {
   "outside": {
    "pct": 95,
@@ -17,9 +17,8 @@
   },
   "furnishing": {
    "pct": 90,
-   "why": "house and barn furnished",
-   "from": "~/.argonia/state/urvyn-farm-dec24.md:10",
-   "at": "2026-12-24T17:40:00Z"
+   "why": "house and stables furnished, landing with Tsonac's rooms",
+   "at": "2026-12-24T23:41:53Z"
   },
   "people": {
    "pct": 90,
@@ -35,7 +34,7 @@
   },
   "stock": {
    "pct": 95,
-   "why": "the food seller’s list",
+   "why": "the food seller\u2019s list",
    "from": "~/.argonia/state/urvyn-farm-dec24.md:11",
    "at": "2026-12-24T17:40:00Z"
   },
@@ -59,7 +58,7 @@
   },
   "law": {
    "none": true,
-   "why": "one family’s farm: no guard and no ruler",
+   "why": "one family\u2019s farm: no guard and no ruler",
    "from": "newworld/places/farm-m6-m64/STATE.md:11",
    "at": "2026-12-24T17:40:00Z"
   },

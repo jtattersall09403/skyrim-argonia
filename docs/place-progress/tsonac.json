@@ -1,11 +1,11 @@
 {
  "place": "tsonac",
- "at": "2026-12-24T12:50:00Z",
- "by": "read from the ledgers of 24 December",
+ "at": "2026-12-24T23:41:52Z",
+ "by": "furnishing, Tsonac",
  "items": {
   "outside": {
    "pct": 97,
-   "why": "taken in; the streets’ loose things were being placed",
+   "why": "taken in; the streets\u2019 loose things were being placed",
    "from": "~/.argonia/state/tsonac-intake-dec24.md:14",
    "at": "2026-12-24T09:12:49Z"
   },
@@ -35,7 +35,7 @@
   },
   "quests": {
    "pct": 100,
-   "why": "main quest 7’s spots set",
+   "why": "main quest 7\u2019s spots set",
    "from": "~/.argonia/state/tsonac-intake-dec24.md:20",
    "at": "2026-12-24T09:12:49Z"
   },
@@ -62,6 +62,11 @@
    "why": "built, walkable, on main",
    "from": "~/.argonia/state/tsonac-intake-dec24.md:22",
    "at": "2026-12-24T09:12:49Z"
+  },
+  "furnishing": {
+   "pct": 85,
+   "why": "the kit's new room shells are taken in; the furnishing run of all 27 rooms is going",
+   "at": "2026-12-24T23:41:52Z"
   }
  }
 }
