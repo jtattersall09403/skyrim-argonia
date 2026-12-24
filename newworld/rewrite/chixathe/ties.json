@@ -27,8 +27,8 @@
    "other_owed": "The gate with its shells, and the egg-charm in the harness hall.",
    "open": null,
    "said": [
-    "place_note:balormaak/faith",
-    "place_note:balormaak/hooks"
+    "place_note:balormaak/people",
+    "place_note:balormaak/present"
    ]
   },
   {
@@ -77,7 +77,7 @@
    "open": null,
    "said": [
     "place_note:mine-16-m69/people",
-    "place_note:mine-16-m69/faith",
+    "place_note:mine-16-m69/people",
     "place_note:oxayo/people"
    ]
   },
@@ -93,7 +93,7 @@
    "other_owed": "The basket of eggs in a nest on the third turn of the shaft.",
    "open": null,
    "said": [
-    "place_note:cave-11-m71/hooks",
+    "place_note:cave-11-m71/present",
     "place_note:oxayo/present"
    ]
   },
@@ -104,13 +104,13 @@
    "other": "oxayo",
    "kind": "hook",
    "people": [],
-   "tie": "The herbalist asks for a sick Stone-Sleeper child to be carried to her from Oxayo. The child is hurt, not sick: a hackwing struck her. Her mother has never met the herbalist and will not send her.",
+   "tie": "The herbalist asks for a sick Stone-Sleeper child to be carried to her from Oxayo. The child is hurt, not sick: a hackwing struck her. Her mother has never met the herbalist and has sent the child to kin at Tsonac.",
    "home_owed": "The herbalist who asks.",
-   "other_owed": "A mother at Oxayo who speaks of her hurt child, who is not met, and of the herbalist's messages.",
+   "other_owed": "A mother at Oxayo who speaks of her hurt child, who is not there, and of the herbalist's messages.",
    "open": null,
    "said": [
     "place_note:kaochalit/hooks",
-    "place_note:oxayo/hooks"
+    "place_note:oxayo/present"
    ]
   },
   {
@@ -125,8 +125,8 @@
    "other_owed": "The son's body on the second ledge, with his sack of feathers.",
    "open": null,
    "said": [
-    "place_note:outpost-7-m69/hooks",
-    "place_note:cave-11-m71/hooks"
+    "place_note:outpost-7-m69/present",
+    "place_note:cave-11-m71/present"
    ]
   },
   {
@@ -157,7 +157,7 @@
    "other_owed": "Talk of Cypress Edge at Helstrom, and a tree that receives the eggs.",
    "open": null,
    "said": [
-    "place_note:outpost-25-m71/faith"
+    "place_note:outpost-25-m71/people"
    ]
   },
   {
@@ -172,7 +172,7 @@
    "other_owed": "Place the spot in Vorannuhl where the ring came from.",
    "open": null,
    "said": [
-    "place_note:outpost-25-m71/hooks"
+    "place_note:outpost-25-m71/present"
    ]
   },
   {
@@ -238,7 +238,7 @@
    "open": null,
    "said": [
     "place_note:tribal-camp-4-m91/economy",
-    "place_note:tribal-camp-4-m91/hooks"
+    "place_note:tribal-camp-4-m91/present"
    ]
   },
   {
@@ -254,7 +254,7 @@
    "open": null,
    "said": [
     "place_note:myroleon/present",
-    "place_note:myroleon/hooks"
+    "place_note:myroleon/present"
    ]
   },
   {
@@ -264,13 +264,13 @@
    "other": "korydon",
    "kind": "works",
    "people": [],
-   "tie": "The Root-Folk of Three Caps go to the Korydon tree for hatching and burial. A herb-gatherer wants dragon's-tongue taken to Korydon before it spoils.",
+   "tie": "The Root-Folk of Three Caps go to the Korydon tree for hatching and burial. A herb-gatherer wants glowing caps taken to Korydon before they spoil.",
    "home_owed": "A herb-gatherer who asks for the delivery.",
-   "other_owed": "A hatching tree at Korydon, and a buyer of dragon's-tongue.",
+   "other_owed": "A hatching tree at Korydon, and a buyer of glowing caps.",
    "open": null,
    "said": [
-    "place_note:outpost-2-m96/faith",
-    "place_note:outpost-2-m96/hooks"
+    "place_note:outpost-2-m96/people",
+    "place_note:outpost-2-m96/present"
    ]
   }
  ],
