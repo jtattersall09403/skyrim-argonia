@@ -24,9 +24,11 @@ in a source and rebuilt, never in a table.
 from __future__ import annotations
 
 import glob
+import hashlib
 import json
 import math
 import re
+import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -35,6 +37,7 @@ from PIL import Image
 
 from tools.argonia_world import db
 from tools.newworld import atmosphere
+from tools.newworld import build_keep
 from tools.newworld import danger
 from tools.newworld import discovery
 from tools.newworld import flora
@@ -45,6 +48,7 @@ from tools.newworld import place_law
 from tools.newworld import stockdb
 from tools.newworld import place_designs, stylesdb
 from tools.newworld import tiesdb
+from tools.newworld import wealth
 from tools.newworld import wfcdb
 from tools.newworld.water_db import terrain_and_water
 from tools.newworld import travel
@@ -219,7 +223,47 @@ def place_rows(syms: list[dict], places_r: dict[str, dict], key: dict) -> list[d
     return rows
 
 
-def build() -> db.World:
+def region_hexes(boxes: dict[str, list]) -> dict[str, str]:
+    """Each region's tint on the region map: the median over its cells' plain ground, kept by the two maps and the
+    cells' boxes."""
+    def make():
+        # the two maps kept as bytes, each cell's box widened to int when read: whole maps as int were 0.48 GB of the 1.0 GB peak
+        g = np.asarray(Image.open(f.REGION_MAP).convert("RGB"))
+        a = np.asarray(Image.open(f.BASE_MAP).convert("RGB"))
+        out = {}
+        for rid, bs in boxes.items():
+            cols = []
+            for l, t, rr, b in bs:
+                A, G = a[t:b, l:rr].astype(int), g[t:b, l:rr].astype(int)
+                plain = (np.abs(A - (216, 193, 177)).sum(-1) < 20)
+                if plain.any():
+                    cols.append(np.median(G[plain], 0))
+            if not cols:
+                cols = [np.median(g[t:b, l:rr].astype(int).reshape(-1, 3), 0) for l, t, rr, b in bs]
+            out[rid] = hexrgb(np.median(cols, 0))
+        return out
+    plain_boxes = {rid: [[int(v) for v in b] for b in bs] for rid, bs in boxes.items()}
+    return build_keep.kept("region-hex", [f.REGION_MAP, f.BASE_MAP, plain_boxes, build_keep.version("numpy"),
+                                          build_keep.code("tools.newworld.build_db", "region_hexes")], make, keep=8)
+
+
+def land_shares(water: np.ndarray, boxes: list) -> list[float]:
+    """Each cell box's share of land on the map carried past its edge (terrain_beyond), kept by the water raster and
+    the boxes: the raster and the cells are the province's fixed base, and carrying it is most of a whole build."""
+    def make():
+        from tools.newworld import terrain_beyond as tb
+        water_ext, pad = tb.extend_water(water)
+        return [round(tb.cell_land_share(water_ext, pad, b), 3) for b in boxes]
+    return build_keep.kept("land-share", [hashlib.sha256(np.packbits(water).tobytes()).hexdigest(), list(water.shape),
+                                          [[int(v) for v in b] for b in boxes], build_keep.version("numpy"),
+                                          build_keep.version("scipy"),
+                                          build_keep.code("tools.newworld.terrain_beyond", "extend_water", "cell_land_share")],
+                           make, keep=8)
+
+
+def build(derive_wealth: bool = False) -> db.World:
+    """`derive_wealth`: each place's wealth derived and written (place_wealth.json) before the tables that read it, so
+    one pass leaves tables and wealth level (tools/newworld/refresh.py)."""
     key = json.loads((SRC / "key.json").read_text())
     syms = json.loads((f.OUT / "symbols.json").read_text())
     cell_region = {tuple(map(int, k.split(","))): v for k, v in json.loads((f.OUT / "cell_region.json").read_text()).items()}
@@ -285,9 +329,6 @@ def build() -> db.World:
                  why=r.get("why", "unresearched"), statement_tier_id=r.get("statement_tier_id", "EXTRAPOLATED"))
 
     # regions
-    # the two maps kept as bytes, each cell's box widened to int when read: whole maps as int were 0.48 GB of the 1.0 GB peak
-    g = np.asarray(Image.open(f.REGION_MAP).convert("RGB"))
-    a = np.asarray(Image.open(f.BASE_MAP).convert("RGB"))
     by_region = defaultdict(list)
     xs_on, ys_on = f.cell_range()
     for c, r in cell_region.items():
@@ -295,35 +336,22 @@ def build() -> db.World:
             by_region[r].append(c)
     region_cols = ("summary", "landform", "elevation_floor_m", "elevation_summit_m", "roughness_m", "cliff_share",
                    "wetness", "biome", "climate", "culture_id", "danger_band_id", "statement_tier_id")
+    hexes = region_hexes({rid: [f.cell_px_box(*c) for c in by_region[rid]] for rid, *_ in REGIONS})
     for rid, name, label, px, py, kind in REGIONS:
-        cols = []
-        for c in by_region[rid]:
-            l, t, rr, b = f.cell_px_box(*c)
-            A, G = a[t:b, l:rr].astype(int), g[t:b, l:rr].astype(int)
-            plain = (np.abs(A - (216, 193, 177)).sum(-1) < 20)
-            if plain.any():
-                cols.append(np.median(G[plain], 0))
-        if not cols:
-            for c in by_region[rid]:
-                l, t, rr, b = f.cell_px_box(*c)
-                cols.append(np.median(g[t:b, l:rr].astype(int).reshape(-1, 3), 0))
         r = regions_r.get(rid, {})
-        w.insert("region", id=rid, name=name, map_label=label, kind=kind, map_hex=hexrgb(np.median(cols, 0)),
+        w.insert("region", id=rid, name=name, map_label=label, kind=kind, map_hex=hexes[rid],
                  label_px=px, label_py=py, **{k: r.get(k) for k in region_cols})
         write_notes(w, "region", rid, r, source)
-
-    del g, a
 
     # cells (their danger bands are set by danger.py once places and roads are in); margin cells are border scenery
     mfile = f.OUT / "margin_cells.json"
     margin = {tuple(c) for c in json.loads(mfile.read_text())} if mfile.exists() else set()
     # land share on the map carried past its edge (terrain_beyond), so a cell past the picture reads what the
     # terrain build lays there
-    from tools.newworld import terrain_beyond as tb
-    water_ext, pad = tb.extend_water(water)
-    for (x, y), rid in sorted(cell_region.items()):
-        land = tb.cell_land_share(water_ext, pad, f.cell_px_box(x, y))
-        w.insert("cell", x=x, y=y, region_id=rid, land_share=round(land, 3), margin=int((x, y) in margin))
+    cells = sorted(cell_region.items())
+    shares = land_shares(water, [f.cell_px_box(x, y) for (x, y), _ in cells])
+    for ((x, y), rid), land in zip(cells, shares):
+        w.insert("cell", x=x, y=y, region_id=rid, land_share=land, margin=int((x, y) in margin))
 
     # places
     rows = place_rows(syms, places_r, key)
@@ -366,6 +394,8 @@ def build() -> db.World:
     place_law.assign(w)
     atmosphere.load(w)
     w.insert_many("source", sorted(sources.values(), key=lambda r: r["id"]))
+    if derive_wealth:
+        wealth.write(wealth.derive(w))
     stockdb.load(w)
     needsdb.load(w)
     tiesdb.load(w)
@@ -621,7 +651,7 @@ def source_match(w: db.World) -> None:
 
 
 def main() -> None:
-    w = build()
+    w = build(derive_wealth="--wealth" in sys.argv[1:])
     n = {t: len(w.rows(t)) for t in ("region", "cell", "place", "culture", "symbol", "road", "road_vertex",
                                      "place_note", "region_note")}
     print(n)

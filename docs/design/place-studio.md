@@ -411,8 +411,7 @@ regions are. Placement lives in the place files. Each fact has one home:
 | The exceptional: uniques and every T6 thing, counted game-wide | `newworld/sources/stock/unique.json` | `unique_item` |
 | Where a person sleeps, works and walks; the refs, rooms, stations | the place files (`people.jsonl`, `spaces/`, `place.json`) | none: the build reads them |
 
-`python3 -m tools.newworld.refresh` brings everything generated from these sources level, in order: the tables (`build_db`, `wealth derive`,
-`stockdb load`), the story digest, the story explorer; it says what changed and whether the story explorer or the
+`python3 -m tools.newworld.refresh` brings everything generated from these sources level, in order: the tables (the changed source's own loader where it alone reads it, else `build_db --wealth`), the story digest, the story explorer; it says what changed and whether the story explorer or the
 Atlas needs republishing, and runs nothing when nothing changed. `python3 -m tools.newworld.stockdb load` rewrites
 these tables alone from their sources (a whole build needs the map's extraction). Every column is described in
 `newworld/story/data/schema.sql`. A person id and a ref id are the place files' own (`<place_id>.<ulid>`, or a copied room's source key), so a

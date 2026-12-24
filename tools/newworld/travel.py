@@ -27,6 +27,7 @@ from collections import defaultdict
 
 import numpy as np
 
+from tools.newworld import build_keep
 from tools.newworld import frame as f
 
 NETWORK = f.ROOT / "sources" / "travel" / "network.json"
@@ -103,12 +104,21 @@ def reach_m(p) -> float:
     return min(p.footprint_radius_m or 60.0, 200.0) + 80.0
 
 
+_SEARCH: list = [None, None]     # the last start's search, for the next route from the same place
+
+
+def _search(nav, start):
+    if _SEARCH[0] is None or _SEARCH[0][0] is not nav or _SEARCH[0][1] != start:
+        from skimage.graph import MCP_Geometric
+        mcp = MCP_Geometric(np.where(nav, 1.0, np.inf))
+        _SEARCH[:] = [(nav, start), (mcp, mcp.find_costs(start)[0])]
+    return _SEARCH[1]
+
+
 def water_paths(nav, sea, start, ends: dict[str, list]) -> dict[str, tuple[float, float]]:
     """From one place's water to each other place's: (metres along the water, metres of it over open sea). One search
     over the whole water from the start's cells; each end is its nearest reached cell."""
-    from skimage.graph import MCP_Geometric
-    mcp = MCP_Geometric(np.where(nav, 1.0, np.inf))
-    acc, _ = mcp.find_costs(start)
+    mcp, acc = _search(nav, start)
     out = {}
     for pid, cs in ends.items():
         if not cs:
@@ -203,6 +213,27 @@ def load(w) -> None:
         w.insert("travel_approach", **row)
 
 
+def water_reads(w, kinds_key: tuple) -> str:
+    """The digest of all a boat route is measured on but its two landings: the classified water, the bodies as the
+    database has them, the mode's kinds and the code that searches."""
+    png, rows = f.OUT / "water_classified.png", f.OUT / "water_classified.json"
+    return build_keep.key([png, rows, kinds_key, sorted([r.id, r.water_kind_id, r.width_m] for r in w.rows("water_body")),
+                           build_keep.version("scikit-image"), build_keep.version("numpy"),
+                           build_keep.code("tools.newworld.travel", "boat_route", "reach_m")])
+
+
+def boat_route(w, mid: str, p, q) -> tuple[float, float]:
+    """One boat route measured: (metres along the water, metres of it over open sea)."""
+    nav, sea = _water(w, _water_key(w, mid))
+    start = water_access(nav, p.px, p.py, reach_m(p))
+    if not start:
+        raise ValueError(f"boat route from {p.id}: no navigable water within {reach_m(p):.0f} m")
+    got = water_paths(nav, sea, start, {q.id: water_access(nav, q.px, q.py, reach_m(q))})
+    if q.id not in got:
+        raise ValueError(f"boat route {p.id} - {q.id}: no water path between them")
+    return got[q.id]
+
+
 def measure(w, N: dict, places: dict) -> dict:
     """Each authored route's distance by its mode's way, and its open-sea share; a route the ground does not carry
     raises (a boat route with no water path, a coach route with no road of the mode's class)."""
@@ -213,20 +244,12 @@ def measure(w, N: dict, places: dict) -> dict:
     for mid, rts in by_mode.items():
         mode = next(m for m in N["modes"] if m["id"] == mid)
         if mode.get("water"):
-            nav, sea = _water(w, _water_key(w, mid))
-            acc = {pid: water_access(nav, places[pid].px, places[pid].py, reach_m(places[pid]))
-                   for rt in rts for pid in (rt["a"], rt["b"])}
-            by_a = defaultdict(list)
-            for rt in rts:
-                by_a[rt["a"]].append(rt["b"])
-            for a, bs in by_a.items():
-                if not acc[a]:
-                    raise ValueError(f"boat route from {a}: no navigable water within {reach_m(places[a]):.0f} m")
-                got = water_paths(nav, sea, acc[a], {b: acc[b] for b in bs})
-                for b in bs:
-                    if b not in got:
-                        raise ValueError(f"boat route {a} - {b}: no water path between them")
-                    out[(a, b, mid)] = got[b]
+            ground = water_reads(w, _water_key(w, mid))
+            for rt in sorted(rts, key=lambda r: r["a"]):   # each route kept by the water and its two landings: a new one is measured alone
+                a, b = rt["a"], rt["b"]
+                out[(a, b, mid)] = tuple(build_keep.kept(
+                    "boat-route", [ground, *([places[p].px, places[p].py, reach_m(places[p])] for p in (a, b))],
+                    lambda: boat_route(w, mid, places[a], places[b])))
         elif mode.get("road_class_id"):
             adj, node_of = road_graph(w, {mode["road_class_id"]})
             for rt in rts:

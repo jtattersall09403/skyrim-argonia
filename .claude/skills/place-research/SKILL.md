@@ -6,7 +6,7 @@ description: Research places and regions of the new world (Project Tamriel's Bla
 # Research places and regions of the new world
 
 The records are JSON under `newworld/sources/research/` and are built into the database by
-`python3 -m tools.newworld.build_db` (each record fills the row its `id` names). The exact record formats, the
+`python3 -m tools.newworld.refresh` (each record fills the row its `id` names). The exact record formats, the
 grounding sources and the tiers are in `newworld/sources/research/FORMAT.md`; read it first. The record is the
 first step of the work on a place: the order is in the skill `place-system`.
 
@@ -198,7 +198,8 @@ before the one thing is settled; `python3 -m tools.newworld.discovery measure` c
 ## Finish
 
 1. Save after every few places; on a restart continue from what the file holds.
-2. Build (`python3 -m tools.newworld.build_db`) and check: no note text appears twice across all research files,
+2. Build (`python3 -m tools.newworld.refresh`: the tables, each place's wealth and the story digest, seconds for one
+   changed record; commit what it says changed with the record) and check: no note text appears twice across all research files,
    nor the same sentence with only names swapped; the build runs with no place left unresearched;
    `python3 -m tools.newworld.place_danger check`, `python3 -m tools.newworld.travel check`,
    `python3 -m tools.newworld.place_designs check` (every place designed, no two outlines alike),

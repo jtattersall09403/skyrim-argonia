@@ -7,9 +7,10 @@
 A change to a place's story-facing data (its research record, its people source, its needs judgements, its stock)
 reaches three generated things, each read from the one before:
 
-1. the database tables (newworld/story/data/db): `build_db`, whole (it loads the stock, people and needs tables
-   too), then `wealth derive` (each place's wealth, from the tables), then `stockdb load` when the wealth file
-   changed. Run only when a source the world rebuild's db stage reads (rebuild.DB_SOURCES) or a table differs from
+1. the database tables (newworld/story/data/db): the loader of the changed sources alone where no other table is
+   made from them (LOADERS: people and stock, needs, ties, building styles, block generator scores), else `build_db`
+   `--wealth` (each place's wealth derived on the way; its slow measured parts kept by their own reads,
+   tools/newworld/build_keep.py). Run only when a source the world rebuild's db stage reads (rebuild.DB_SOURCES) or a table differs from
    the last refresh's stamp (out/newworld/refresh/stamp.json): quick when nothing changed.
 2. the story digest (story/design/world, `story_digest`): rewritten only when a fresh generation differs, dates aside.
 3. the story explorer page (`story_explorer build`, out/story-explorer): built when the published page is behind.
@@ -82,8 +83,34 @@ def _run(*args: str, root: Path) -> None:
         raise SystemExit(f"refresh: `python -m {' '.join(args)}` failed (exit {r.returncode}):\n{r.stdout[-2000:]}{r.stderr[-2000:]}")
 
 
-# the sources `stockdb load` alone reads into its own tables (seconds), never anything build_db's other tables read
-STOCK_ONLY = ("newworld/sources/stock/", "newworld/sources/people/", "newworld/places/")
+# the sources one loader alone reads into its own tables, which no other table is made from: a change to them runs that
+# loader, never the whole build. Any other source (a place record, the map, the code) runs build_db, whose slow measured
+# parts are kept by their own reads (build_keep)
+LOADERS = (("tools.newworld.stockdb", ("newworld/sources/stock/", "newworld/sources/people/", "newworld/places/")),
+           ("tools.newworld.needsdb", ("newworld/sources/needs/",)),
+           ("tools.newworld.tiesdb", ("newworld/sources/ties/",)),
+           ("tools.newworld.stylesdb", ("newworld/sources/styles/building_styles.jsonl",)),
+           ("tools.newworld.wfcdb", ("newworld/sources/wfc/",)))
+
+
+def loaders(changed: list[str]) -> list[str] | None:
+    """The loaders whose tables alone the changed sources feed, in build_db's order; None when a table outside them
+    is made from one."""
+    if not changed or not all(any(c.startswith(srcs) for _, srcs in LOADERS) for c in changed):
+        return None
+    return [m for m, srcs in LOADERS if any(c.startswith(srcs) for c in changed)]
+
+
+def _make(root: Path, changed: list[str] | None) -> None:
+    """The tables made again from the changed sources: their loaders alone, or the build with the places' wealth
+    derived on the way."""
+    alone = loaders(changed or [])
+    if alone:
+        print(f"tables: {len(changed)} source(s) changed, read by {', '.join(m.rsplit('.', 1)[1] for m in alone)} alone", flush=True)
+        for m in alone:
+            _run(m, "load", root=root)
+        return
+    _run("tools.newworld.build_db", "--wealth", root=root)
 
 
 def _file_shas(root: Path) -> dict[str, str]:
@@ -94,17 +121,11 @@ def _file_shas(root: Path) -> dict[str, str]:
 
 def refresh_tables(root: Path, dry: bool, changed_paths: list[str] | None = None) -> tuple[bool, list[str]]:
     """(stale, committed files changed). `changed_paths` (a lane's or a range's changed files, from git) stands in for
-    the stamp, which a fresh worktree lacks: people or stock sources alone reload their tables, anything else rebuilds."""
+    the stamp, which a fresh worktree lacks."""
     stamp = root / STAMP
     if changed_paths is not None and not dry:
         before = _snapshot(table_files(root) + [root / WEALTH])
-        if all(m.startswith(STOCK_ONLY) for m in changed_paths):
-            print(f"tables: only people or stock sources changed ({len(changed_paths)}): stockdb load alone", flush=True)
-            _run("tools.newworld.stockdb", "load", root=root)
-            return True, _changed(before, _snapshot(table_files(root) + [root / WEALTH]), root)
-        _run("tools.newworld.build_db", root=root)
-        _run("tools.newworld.wealth", "derive", root=root)
-        _run("tools.newworld.stockdb", "load", root=root)
+        _make(root, changed_paths)
         return True, _changed(before, _snapshot(table_files(root) + [root / WEALTH]), root)
     key = tables_key(root)
     held = json.loads(stamp.read_text()).get("tables") if stamp.exists() else None
@@ -121,17 +142,7 @@ def refresh_tables(root: Path, dry: bool, changed_paths: list[str] | None = None
     now = _file_shas(root)
     was = json.loads(stamp.read_text()).get("files") if stamp.exists() else None
     moved = sorted(k for k in set(now) | set(was or {}) if (was or {}).get(k) != now.get(k)) if was is not None else None
-    if moved and all(m.startswith(STOCK_ONLY) for m in moved):
-        print(f"tables: only people or stock sources changed ({len(moved)}): stockdb load alone", flush=True)
-        _run("tools.newworld.stockdb", "load", root=root)
-        changed = _changed(before, _snapshot(table_files(root) + [root / WEALTH]), root)
-        stamp.write_text(json.dumps({"tables": tables_key(root), "files": now}) + "\n")
-        return True, changed
-    _run("tools.newworld.build_db", root=root)
-    w0 = _snapshot([root / WEALTH])
-    _run("tools.newworld.wealth", "derive", root=root)
-    if _snapshot([root / WEALTH]) != w0:
-        _run("tools.newworld.stockdb", "load", root=root)
+    _make(root, moved)
     changed = _changed(before, _snapshot(table_files(root) + [root / WEALTH]), root)
     stamp.parent.mkdir(parents=True, exist_ok=True)
     stamp.write_text(json.dumps({"tables": tables_key(root), "files": _file_shas(root)}) + "\n")

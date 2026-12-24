@@ -23,9 +23,8 @@ def world(tmp_path, monkeypatch):
 
     def run(*args, root):
         calls.append(args[0] + (" " + args[1] if len(args) > 1 else ""))
-        if args[0] == "tools.newworld.build_db":   # the tables follow the source
+        if args[:2] == ("tools.newworld.build_db", "--wealth"):   # the tables and the wealth follow the source
             (root / R.DB / "place.jsonl").write_text(json.dumps({"id": "a", "src": src.read_text()}) + "\n")
-        if args[:2] == ("tools.newworld.wealth", "derive"):
             (root / R.WEALTH).write_text(json.dumps({"places": [len(src.read_text())]}) + "\n")
     monkeypatch.setattr(R, "_run", run)
 
@@ -47,8 +46,7 @@ def test_the_chain_runs_in_order_then_is_idempotent(tmp_path, monkeypatch):
     root, src, calls, state = world(tmp_path, monkeypatch)
     said = []
     got = R.refresh(root, say=said.append)
-    assert calls == ["tools.newworld.build_db", "tools.newworld.wealth derive", "tools.newworld.stockdb load",
-                     "digest temp", "digest write", "explorer build"]
+    assert calls == ["tools.newworld.build_db --wealth", "digest temp", "digest write", "explorer build"]
     assert got["changed"] == ["newworld/sources/stock/place_wealth.json", "newworld/story/data/db/place.jsonl"]
     assert got["digest"] == ["story/design/world/places.md"]
     assert any("story explorer: NEEDS REPUBLISHING" in s for s in said) and said[-1].startswith("commit by path:")
@@ -101,7 +99,7 @@ def test_a_people_source_change_reloads_the_stock_tables_alone(tmp_path, monkeyp
     ran = []
     monkeypatch.setattr(R, "_run", lambda *a, root: ran.append(a[0]))
     R.refresh_tables(root, False)
-    assert ran == ["tools.newworld.build_db", "tools.newworld.wealth"]
+    assert ran == ["tools.newworld.build_db"]
     ran.clear()
     (root / "newworld/sources/people/a.json").write_text('{"x": 1}')
     R.refresh_tables(root, False)
@@ -123,4 +121,11 @@ def test_a_lanes_changed_paths_choose_the_reload(tmp_path, monkeypatch):
     assert ran == ["tools.newworld.stockdb"]
     ran.clear()
     R.refresh_tables(tmp_path, False, ["newworld/sources/key.json"])
-    assert ran == ["tools.newworld.build_db", "tools.newworld.wealth", "tools.newworld.stockdb"]
+    assert ran == ["tools.newworld.build_db"]
+    # each source one loader alone reads runs that loader, in the build's order; one read by more runs the build
+    ran.clear()
+    R.refresh_tables(tmp_path, False, ["newworld/sources/ties/ties.jsonl", "newworld/sources/needs/gideon.json"])
+    assert ran == ["tools.newworld.needsdb", "tools.newworld.tiesdb"]
+    assert R.loaders(["newworld/sources/styles/building_styles.jsonl"]) == ["tools.newworld.stylesdb"]
+    assert R.loaders(["newworld/sources/styles/place_designs.jsonl"]) is None
+    assert R.loaders(["newworld/sources/ties/ties.jsonl", "newworld/sources/research/places/west.json"]) is None
