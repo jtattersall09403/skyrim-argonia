@@ -4236,22 +4236,22 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "Eleven years ago a young Hist came up beside the creek here from a root of Jal-Veesa's own tree. Its wardens have grown a guard for it. They are seed dolls, reared from the seed as Bright-Throat growers rear them, but as large as people, and they stand in a line from the marsh to the foot of the tree. The oldest have too many hands, because the roots forked, and each is better made than the one before it. The last kneels by the sap pool with its face not yet cut. Work on it stopped on the night when strangers cut the tree.",
+   "summary": "A young Hist stands beside the creek with thirty-four wooden people round it. Its wardens grew them from seed, life-size, to guard the tree. The oldest have too many hands. The last kneels by the sap pool with no face. Work on it stopped when strangers cut the tree.",
    "under": "small",
    "notes": [
     {
      "aspect": "look",
-     "text": "One small round-headed tree with a smooth egg beside it, a ragged line of crooked figures going off to the left with arms at every angle, and at the far end a long low hump with thick legs sticking out of its side. The tree stands at the head of a creek with its sap pool on the east side. The house is beside it, a smooth hollow egg of root with an open doorway, reared from a seed like the rest and pared out inside. Thirty-four figures straggle away from the tree across the flat to the west, close together at first and further apart as they get older. The furthest are hardly more than posts with fingers, from the years when Heem-Jasa was learning. Beyond them, over a low rise and beside another water, is the first thing that she grew. It is a crocodile as big as a barn, made after the great crocodiles that lived round Helstrom until the Great Burn. It is hollow and lies on its side. Its tail is as thick as its four legs, and at a distance it looks like a fifth. The head rotted off years ago. Fish broth, wet wood and fresh shavings, and a great many wooden people looking outwards.",
+     "text": "One small round-headed tree with a smooth egg beside it, a ragged line of crooked figures going off to the left with arms at every angle, and at the far end a long low hump with thick legs sticking out of its side. The tree stands at the head of a creek with its sap pool on the east side.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "under",
-     "text": "Behind the twentieth figure the mud has fallen in, and a slope goes down between two roots to the room where the seeds are reared. The roots grow along the walls, and the wardens train them into hands and pare them there before a hand goes on a figure. There are nearly two hundred, mittens and paddles by the way in and nearly perfect ones at the back. Visitors have been leaving things in them for years, and some have grown shut on a ring, a lockpick, a flute or a spoon. The player goes in by lamplight between two walls of open hands and takes what he likes out of them. In the furthest corner a pair of boots is sticking out, under the two empty sockets that the last figure's hands came from. The boots belong to an Unbound man. He was the fourth of the strangers who cut the tree. Hulzeeth threw a spear at him in the dark, and he got as far as the root room and died there. The spear is beside him. Hulzeeth is still looking for it.",
+     "text": "Behind the twentieth figure a slope goes down between two roots to the room where the seeds are reared. Nearly two hundred wooden hands grow from its walls. Some have closed on rings, lockpicks and spoons that visitors left there. A pair of boots sticks out of the furthest corner.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "Heem-Jasa tends the tree and kneels beside it from morning to dusk. Hulzeeth walks the line of figures all night with a lantern, because strangers have been about. Paa-shei cooks, spears fish in the creek and pares the rough work on the figures. Visitors from Jal-Veesa leave a ring, a coin or a spoon in one of the wooden hands, because a seed doll protects the people who honour it. The wardens stand each new figure closer to the tree than the last. The tree grew from a root of Jal-Veesa's own Hist, and a clutch of eggs is hatching in its pool. A seed doll protects the people who honour it, so visitors from the town leave a ring, a coin or a spoon in one of the wooden hands.",
+     "text": "Heem-Jasa, Hulzeeth and Paa-shei are wardens from Jal-Veesa. They believe that a seed doll protects the people who honour it, so visitors leave a ring or a coin in a wooden hand. Strangers often take these for lost things.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -4261,17 +4261,17 @@
     },
     {
      "aspect": "present",
-     "text": "A few nights ago the tree was cut and its sap was drained. The cut has closed over a grey paste that none of the wardens put there. The newest figure still has no face, because the work stopped that night. Four strangers came to cut the tree and three are left in the crocodile. The fourth is dead in the root room with Hulzeeth's spear beside him. A ward-stake has been pulled up at Mirasel, and Hulzeeth thinks that the same strangers did it.",
+     "text": "Four strangers drained the tree's sap a few nights ago. Three of them are hiding in the great wooden crocodile. Hulzeeth threw his spear at the fourth in the dark, and he is still looking for it.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "The tree is eleven years old. Heem-Jasa learnt to rear seed dolls from a Bright-Throat grower when she was a girl, and in the tree's first summer she grew a wooden crocodile to protect it, the largest seed doll that anybody here had seen. The ground was too soft for the weight. It fell on its side in its second year, and the head rotted off. Since then she and the other wardens have grown figures of people, three or four in a year. A root of Jal-Veesa's Hist came up here beside the creek and made a tree of its own. A young Hist is easily killed, so the town sent wardens to live beside it, and the wardens grew it a guard.",
+     "text": "The tree came up eleven years ago from a root of Jal-Veesa's own Hist. Heem-Jasa grew the crocodile first. It fell on its side and its head rotted off.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "dangers",
-     "text": "The wardens are wary and do no harm to anybody who leaves the tree alone. They do not go near the great crocodile, because its wood is rotten and pieces come down. Three armed strangers have been sleeping in it for a week.",
+     "text": "Three armed strangers sleep in the crocodile. Its wood is rotten and pieces come down, so the wardens stay away.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -4302,9 +4302,6 @@
     },
     {
      "rests": "seed dolls reared as large as people and stood as a guard round a young Hist (one change: the size)"
-    },
-    {
-     "rests": "the Veesa-Teeleel, sedge-wardens of the west, are a tribe of ours"
     }
    ],
    "gives": [
