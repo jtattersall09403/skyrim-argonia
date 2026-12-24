@@ -63,7 +63,7 @@ def rounds(rows: list[dict]) -> dict[str, dict]:
             r["start"], r["end"] = min(r["start"], at), max(r["end"], at)
     for r in rows:
         note((r.get("spot") or {}).get("session"), _t((r.get("spot") or {}).get("taken")))
-        for ev in r["log"][1:]:
+        for ev in (r.get("log") or [])[1:]:
             if ev.get("state") in ("seen", "reopened", "open") and ev.get("session"):
                 note(ev["session"], _t(ev["at"]))
     return dict(sorted(out.items()))
@@ -335,7 +335,7 @@ def proven(w: dict | None) -> bool:
 def churn_place(rows: list[dict], walks: list[dict] | None = None, place: str | None = None) -> list[dict]:
     """Per walk round of one place: rows found by origin, cures landed (before it), seen, reopened, the rates,
     net progress and the verdict; a round whose build is not proven is listed and not judged."""
-    rows = [dict(r, log=[ev for ev in r["log"] if not ev.get("void")]) for r in rows]
+    rows = [dict(r, log=[ev for ev in r.get("log") or [] if not ev.get("void")]) for r in rows]
     rs = rounds(rows)
     days = list(rs)
     from tools.ingame.faults import of_day

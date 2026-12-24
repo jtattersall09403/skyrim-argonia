@@ -840,3 +840,9 @@ def test_class_sets_an_existing_rows_class(env):
     assert r["class"] == "a disc on its rim" and r["class_log"][-1]["class"] == "a disc on its rim"
     assert F.read("town", places)[0]["class"] == "a disc on its rim"
     assert not F.bad_events(F.read("town", places))
+
+
+def test_churn_reads_a_row_whose_log_is_null():
+    from tools.ingame import fault_origin as FO
+    rows = [{"id": "F1", "log": None, "spot": {"session": "d1", "taken": "2026-12-23T18:00:00Z"}}]
+    assert [r["found"] for r in FO.churn_place(rows, [], "somewhere")] == [1]

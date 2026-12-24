@@ -16,7 +16,7 @@ place is in the skill `place-system`.
 
 ## Before the first row
 
-A cast is made from the built place, by `place-design`, The cast and Built things first. Do not write a person until
+A cast is made from the built place, by `place-design`, Built things first. Do not write a person until
 all three are there:
 
 1. every room of the place has its row in the programme's `rooms`, with its `use`, its `gives` and its built `beds`
