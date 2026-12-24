@@ -569,10 +569,11 @@ the place is first built, as the innkeeper's `room_bed`: the build stops without
 
 `~/.argonia/bin/heavy python -m tools.kits.view_cost <place[,place]>`, the places a player sees together in one run, counts
 the heaviest view with everything in it: kit, dressing, plants, lamps. Run it when a kit is taken in and again when its dressing is in; `--check` fails over the
-budget (2,000 draws, 1.5 million triangles, 330 textures, 35 lamps, no lamp that casts a shadow outdoors), which stands
-at what Skyrim's walled cities draw. It prints which things make the draws. Then, in this order:
+budget (1,520 draws, 1.5 million triangles, 330 textures, 35 lamps, no lamp that casts a shadow outdoors), which is the
+heaviest view of Jal-Veesa, the frame rate every place of ours meets: 38 to 41 frames a second over a walk by day, 33 to
+39 by night, no steady view under 30. It prints which things make the draws. Then, in this order:
 
-1. The kit's own share (1,000 draws, 1.0 million triangles, 90 sheets) is its session's: put the figures on its pull
+1. The kit's own share (750 draws, 1.0 million triangles, 90 sheets) is its session's: put the figures on its pull
    request with the model that costs most. `tools/handover.py check` there fails over it, so a new hand-over is inside.
 2. The build joins all fixed dressing of a kit place by squares of 20 m (`tools/places/joined.py`); there is nothing to run.
    It joins a row only when it is a plain static with no more to it than its place: a thing that opens, sways, burns,

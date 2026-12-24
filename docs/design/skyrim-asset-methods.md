@@ -77,7 +77,20 @@ included; people do not.
 | Open Tamriel, middle / nine in ten under / most | 897,690 / 1,383,654 / 2,320,455 | 2,238 / 4,031 / 7,374 | 1,007 / 1,630 / 2,586 | 174 / 273 / 408 | 5.5 / 8.3 | 0 / 9 / 31 | 183 / 288 / 413; 379 / 540 / 728 MB |
 | An interior, middle / nine in ten under / most | 266,763 / 1,351,043 / 2,964,582 | 916 / 3,612 / 7,987 | 418 / 1,486 / 3,093 | 136 / 305 / 530 | 3.2 / 5.6 | with rooms and portals: see 2.9 | 151 / 260 / 445; 211 / 316 / 538 MB |
 | **A kit city of ours, the budget** | **aim 1,000,000, never over 1,400,000** | **aim 3,000, never over 4,000** | **aim 1,200, never over 1,650** | **under 350** | **3.5 or more** | **40 or more** | **under 340, 540 MB** |
-| **of that, the kit's own part** (the rest is dressing and plants) | **1,000,000** | **2,000 before we join them, 1,000 after** | | | | | **90 textures, 340 MB** |
+| **of that, the kit's own part** (the rest is dressing and plants) | **1,000,000** | **1,500 before we join them, 750 after** | | | | | **90 textures, 340 MB** |
+
+### What stands in one view: the bar is Jal-Veesa and Helstrom
+
+Every place of ours runs as well as those two do. Walked by hand on the play machine on 2026-12-24, by day and by night,
+in frames a second: Jal-Veesa 41 and 39, Helstrom 37 and 33, no steady view under 30. One thread of the
+processor was 88 to 100 in 100 busy in every reading and the graphics card 38 to 50, so what binds is what that thread
+does for each thing drawn. Jal-Veesa's emptiest view (53 draws) took 22.1 ms and its heaviest (1,514 draws) 26.9: some
+3 ms for each 1,000 draws, and the same over seventeen stands with Gideon's among them. So in its heaviest view, dressing
+and plants and lamps counted (`python -m tools.kits.view_cost <place>`), a place has at most:
+
+| Draws | Triangles | Textures | Lamps | Lamps that cast a shadow outdoors |
+|---|---|---|---|---|
+| **1,520, the kit's own 750** | 1.5 M, the kit's own 1.0 M | 330, the kit's own 90 | 35 | none |
 
 ### A room's empty shell, before furniture
 

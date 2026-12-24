@@ -6,7 +6,7 @@ The heaviest single view (from each door and from spots all over the place, twel
 the picture and that stands in the five by five squares of ground round the eye, walls in between or not) and all of the five
 by five heaviest squares, which is what stands loaded at full detail at once. Neighbours that a player sees together are
 counted together. Streets count as the models they are joined into (kit_blocks.json) and the fixed dressing as the build
-joins it (tools/places/joined.py). People, grass and the far landscape are not in it. BUDGET is measured: the kit repository's docs/cost.md
+joins it (tools/places/joined.py). People, grass and the far landscape are not in it, and the frame time it prints is a guide only. BUDGET is measured: the kit repository's docs/cost.md
 says on what. `--check` ends with an error where a figure is over."""
 from __future__ import annotations
 
@@ -20,7 +20,9 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
-BUDGET = {"draws": 2000, "triangles": 1_500_000, "textures": 330, "lamps": 35, "shadow lamps": 0}
+# Jal-Veesa's heaviest view has 1,514 draws and stood at 26.9 ms on the play machine (24 December 2026, by day), its emptiest at 22.1.
+BUDGET = {"draws": 1520, "triangles": 1_500_000, "textures": 330, "lamps": 35, "shadow lamps": 0}
+BARE, PER_DRAW = 24.4, .00315        # ms a frame, fitted to seventeen stands in Helstrom, Jal-Veesa and Gideon: within 2.5 on average, 4.4 at worst
 SKYRIM = "Skyrim's five walled cities: 2,099 to 2,890 draws, 0.54 to 0.92 M triangles, 280 to 364 textures, 20 to 34 lamps, no shadow lamp"
 CELL, EYE, FAR = 4096.0, 120.0, 10240.0
 
@@ -94,7 +96,7 @@ def things(places: list[str], root: Path = ROOT, join: bool = True):
         eyes += [r["pos"] for r in rows if r.get("kind") == "door"]
         rows = [r | {"space": "exterior"} for r in rows if r.get("kind") not in ("light", "marker") and r["id"] not in done]
         M = Meshes({r["base"] for r in rows})
-        if join:
+        if join and any(r.get("kit") for r in rows):
             for sq in joined.squares(rows, M.j).values():
                 got = [(r, M.cost(r["base"])) for r in sq]
                 at = np.array([(*turned(r, m)[0], turned(r, m)[1]) for r, m in got])
@@ -110,6 +112,15 @@ def things(places: list[str], root: Path = ROOT, join: bool = True):
             else:
                 lost[M.name(r["base"]) or r["base"]] += 1
     return out, lamps, eyes, lost
+
+
+def lit_from(e, way: float, L: np.ndarray) -> np.ndarray:
+    """Which lamps' light can meet the picture."""
+    return in_view(e, way, L, np.full(len(L), 512.)) & (np.linalg.norm(L[:, :2] - e[:2], axis=1) < FAR) if len(L) else np.zeros(0, bool)
+
+
+def frame(view: dict) -> float:
+    return BARE + PER_DRAW * view["draws"]
 
 
 def shadows(lamps: list[dict]) -> np.ndarray:
@@ -139,7 +150,7 @@ def measure(got, lamps, eyes) -> dict:
             if best is None or w > best[0]:
                 best = (w, e, h, k)
     _, e, h, k = best
-    lit = in_view(e, h, L, np.full(len(L), 512.)) if len(L) else np.zeros(0, bool)
+    lit = lit_from(e, h, L)
     by, kinds = Counter(), Counter()
     for i in np.flatnonzero(k):
         by[got[i][1]] += len(got[i][5])
@@ -166,6 +177,7 @@ def main(argv=None) -> int:
     m = measure(got, lamps, eyes)
     said = lambda n: ", ".join(f"{v:,} {k}" for k, v in n.items())
     print(f"{a.places}: heaviest view {said(m['view'])}\n  stand {m['stand']}\n  heaviest squares {said(m['squares'])}")
+    print(f"  about {frame(m['view']):.0f} ms a frame by day; the bar is 24 to 26 over a walk and under 33 in any one view")
     print("  draws by kind: " + ", ".join(f"{k} {v:,}" for k, v in m["kinds"].most_common()))
     print("  most draws: " + ", ".join(f"{k} {v}" for k, v in m["most"]))
     if m["shadow"]:
