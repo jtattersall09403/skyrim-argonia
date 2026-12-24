@@ -6,19 +6,21 @@ without redoing what a lane is doing and without burning the owner's allowance.
 **Which lanes.** The complicated ones: design, proposals, new mechanisms, anything where a wrong early choice is
 costly. Simple lanes (a fix, a setting, a clean-up) get the tick and the landing read only.
 
-**In the brief.** Every lane's brief says which sections of the rulings list it is held to (the skill
-[rulings-ledger](../.claude/skills/rulings-ledger/SKILL.md), The brief). Every complicated lane's brief also says:
+**In the brief.** Every lane's brief carries the owner's own words whole and the sections of the rulings list it is held to
+(the skill [rulings-ledger](../.claude/skills/rulings-ledger/SKILL.md), The brief). For each call the lane will meet it gives
+the rule, the check and where the records are, so the lane decides, writes the decision down with its reason and carries on.
+A brief never tells a lane to wait for a list, an answer or a go-ahead of the lead's. Every complicated lane's brief also says:
 - When your research has become a design, and before you write the long text or build in bulk, commit a short
-  design note (the shape chosen and why, what was rejected, one or two fully worked examples, and whatever calls
-  are still open, each with your leaning) and send the lead one line with its path. Keep working meanwhile on what
-  the answer cannot change.
-- After that, come back with a few lines at any point where you are choosing between approaches, where a call
+  design note (the shape chosen and why, what was rejected, one or two fully worked examples, and each call you made that
+  could have gone another way, with its reason) and send the lead one line with its path. Go on by those calls; the lead's
+  answer, when it comes, changes them where it must.
+- After that, send a few lines, and keep working, at any point where you chose between approaches, where a call
   would be costly to reverse, where something measured surprises you, or where a draft table of the whole (all the
   rows, before the prose is polished) is ready.
 
-**What the lead does with a note.** Reads it whole and answers the same hour: a ruling on each open call, the
+**What the lead does with a note.** Reads it whole and answers the same hour: its view of each call, the
 flaws in the design (a contradiction, a requirement of the owner's not answered, a cheaper way, how Bethesda does
-it), and what to bring back next. It asks for as many open calls as there are, never a fixed number. It writes
+it), and what to bring back next. It writes
 nothing the lane is writing.
 
 **At every tick.** The [tick](tick.md) carries the same conversation on between the milestones: every 20 minutes
@@ -26,7 +28,8 @@ the lead asks each lane about its approach and about the quality of what is comi
 evidence, and guides it. The design note and the tick are one practice, not two.
 
 **Later points.** The lead reads again when a lane sends a draft table or a change of shape, and reads the
-finished output critically before landing it; a shortfall goes straight back to the same agent. For a place lane
+landed output itself, not the lane's account of it, beside the owner's own words, sentence by sentence, before calling it
+done; a shortfall goes straight back to the same agent with the words it misses. For a place lane
 that read starts from `python -m tools.places rulings <place>`: each structure the hand-back names is judged against
 the rows it touches, the still included, before any praise, and the lane's own ledger is read beside it (rulings-ledger).
 

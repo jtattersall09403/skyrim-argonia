@@ -23,11 +23,14 @@ Ask each lane by SendMessage, in a few words (verdict, item, sha), and it keeps 
 
 An agent that waits on you for a decision it could make from the files is told so at once: the rule, the check and the
 paths go to it, it decides, writes the decision down and carries on (owner, chat, 2026-12-24).
+A lane, local or cloud, that has moved nothing since the last tick is explained in this one: read its last output, its
+branch, its job and its session until you know why it is quiet (in a long step, waiting, stopped, out of allowance), and
+act on that cause now. "Asked it" and "look again next tick" are not answers.
 The cloud kit sessions are lanes like any other, and theirs is the same conversation: run
 `~/.argonia/bin/cloud_sessions.sh` and read `~/.argonia/state/cloud-sessions-owed.md` (what each owes, and how to tell a
 stopped session from a working one). One whose turn has ended with work owed is sent its whole owed list in one message
-that tells it to finish and push every item without stopping to report; one that has not moved by the next tick is taken
-over by a local Opus 5.6 agent on its branch (fetch first, never force-push). Bring the file up to date. A stopped
+that tells it to finish and push every item without stopping to report; one that cannot be woken, or was woken and has
+not moved by the next tick, is taken over by a local Opus 5.6 agent on its branch (fetch first, never force-push). Bring the file up to date. A stopped
 session is never reported to the owner as his to restart.
 Rulings (skill rulings-ledger): read your own ledger, ~/.argonia/state/lead-rulings.md, whole at a session's first tick
 and at the first after a compaction. Read "Likely being broken now" in docs/rulings-for-current-work.md and ask the
@@ -74,6 +77,9 @@ Then act on every owed line of the readings, that tick, each by giving it an own
   with its evidence, where the work is finished, or given to the agent whose set it belongs to.
 - inbox: each owner reply split into items and acknowledged on its issue; nothing is confirmed when it lands
   (confirmation is one comment per issue at the close); no status comments, ever.
+- pages: a page owed is published this tick, by you, from the levelled main tree: `python3 tooling/pages.py owed`, publish
+  what it prints, `mark` it (skill world-build, section 7, step 2). What landed on a place's record reaches the owner only
+  then: open the page and see that it shows what the lane says it changed.
 - memory: read the machine's line (memory available, swap, load against the cores) and the memory reading (each
   command family's newest peak and trend, the tools not yet optimised by rank, processes over 0.5 GB outside the
   admission with their lane); stop or queue a job that got past the admission and cure the gap in the tool that tick;

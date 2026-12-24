@@ -488,7 +488,8 @@ sitting with no brief (`place-system`, The 90 per cent bar) looks at its streets
 street, at each gate and at the foot of each stair and terrace. What such a fault looks like: a face of one plain colour
 with no joints; one mark or bay repeated along a wall; a pier or a post that ends in the air; stones that stand up
 through the paving, or a paving edge that ends in points; a kerb that stops at nothing; courses that do not meet at a
-seam; a hole. For each, draw the kit's own model from the same stand first: what shows there too goes to the kit's
+seam; a hole, looked for above all behind a cut-out sheet (fallen plaster, lattice, leaves), which hides nothing of the wall it
+lies on; a door's leaf with its own house's wall in front of it, looked for from the step before each door. For each, draw the kit's own model from the same stand first: what shows there too goes to the kit's
 session with its place in kit metres, and what shows only on our side is the intake's or the street cut's. Then take in
 what its hand-over lists by `python -m tools.places.kit_intake changed`. A light kit's hand-over is exported whole and taken by
 `data`, `statics`, `refs`, `planes` and `clear-ways`, in that order: `refs` leaves our own rows, door pairs and the pieces

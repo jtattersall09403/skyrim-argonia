@@ -150,36 +150,43 @@ One researcher per batch of about 30 places, grouped by neighbouring regions, ea
 
 ## A minor place is a discovery
 
-A minor place is every place but a city or a town. Each is a find of its own: a player who has seen it could tell a
-friend about it in a sentence that fits nowhere else. Write these five things in this order, from the design's
-landmark, the region's and the people's lore (cited in the notes as step 5 says) and the places either side.
+A minor place is every place but a city or a town. Each is a find of its own: strange, exciting, grounded in Black
+Marsh's lore, and remembered by a player who saw it once. [What a minor place is authored to](../../../docs/design/minor-places.md)
+has the owner's words, the sixteen rules and the ten questions; read it whole before the first place of a batch. FORMAT.md
+says which field each answer below is written in. The order is:
 
-1. **The one thing.** Decide what is here and nowhere else in the province: a way of living, a thing left behind, a
-   twist on its kind (a farm whose family has bees in the crown of its house; a toll bar whose counterweight is the
-   stones taken in toll). It is something done, made or left that can be seen on arrival, and Skyrim can show it. Say
-   it in `discovery.only` as one plain phrase for the thing itself ("Forty lanterns from forty captured ships, hung on
-   one tower"), never as a riddle ("the sky, twice") or a claim ("the only fort with curtains"); the design's `offers`
-   agrees with it. A
-   thing that would do for another place of the kind ("a small watch post that guards the channel") is not it yet:
-   ask what these watchers did here last month, what they took and where they put it.
-2. **What it is** (`discovery.what`), in two to seven plain words: "house built into a guar pen", "bandit tower with
-   giant reeds". The Atlas shows it in place of the kind, on the map, in the lists and in the search, so it says the
-   one thing and never the kind alone ("small outpost"). The kind itself is what the ground and the markers read.
-3. **The name.** A name on Project Tamriel's map stays. For the rest, name the place as travellers would after they
-   have been: by the one thing (the Purse Beam, Honeytree, the Coil). An Argonian name is good where the people name
-   it for themselves; then the traveller's name leads and theirs is an alias. A type word at the end (Post, Camp,
-   Farm, Station) is a sign that the one thing is missing; at most six places of ours share one.
-4. **The summary**, two to four short sentences for a reader who will remember one of them. Open on the thing itself
-   and never on "X is a ...". Say what people do here with it, then one plain fact that is left open: what is under
-   the ford, which door stays shut. Where it lies comes in on the way. Read the summaries of its region before and
-   after: no two take the same shape.
-5. **The give to go there for.** Mark one give `"sharp": true`: a thing got, a service used or knowledge acted on,
-   fit for its role (place-design, "What a minor place gives the player") and unlike the marked give of the places
-   next to it. Its detail says what it is, by whom or from where ("the drowned cellar behind the iron door, with the
-   garrison's steel, still in its grease, and its pay"), never "boss chest" and never a view. Its kind is one of the `kinds` of `give_kinds.json`, never `follower` (the game has no
-   companions); news, a tune or a way
-   past a guard that comes with it is said in the detail. The role itself is derived
-   by the build from the ground's danger and the distance to the main quest's first places.
+1. **What the place must carry.** Read when a player finds it and its role (place-design, "What a minor place gives the
+   player"), the records and designs of its neighbours, and its people's and region's lore. Where the main quest comes here
+   (the `placements` rows of `newworld/story/quests/main/` anchored at the place, and the line pages in
+   `story/design/quests/lines/`), list what it needs of the place: the people, rooms, things and ways in, and what has to be
+   true there at each stage. The design is built to deliver that list, and the record says each thing on it.
+2. **The one thing.** From how these people live and what the swamp does here, find what is here and nowhere else: grown,
+   shed, hunted or inherited, strange with a logic of its own, and something the player does, takes or sees happen. It is
+   said in one breath and never as a riddle. A fee, an office, a count or a guard's duty is never it.
+3. **Above and below.** The kind says only how much stands above the ground, and changes where the design wants another. What
+   lies under is designed for this place, of whatever size the idea asks for, and is a different sort of space from what shows.
+4. **The outline, from the ground up.** The one thing gives the place its largest mass, and that mass is like no other
+   place's. An outline or a picture already made for it is a start, changed freely: the design leads
+   ([province-silhouettes](../../../docs/design/province-silhouettes.md), "Changing a design").
+5. **What is happening now, the custom a stranger would break, and the sound, light or smell** found nowhere near. The reason
+   for the strange thing is left to be pieced together on the spot; the people there find it ordinary.
+6. **What it is**, in two to seven plain words that say the one thing, never the kind alone. The Atlas shows it in place of
+   the kind, on the map, in the lists and in the search.
+7. **The name** promises the one thing. A Project Tamriel name stays or is changed a little. An Argonian name is good where the
+   people call it so themselves; then the traveller's name leads and theirs is an alias. At most six places of ours end in one
+   type word (Post, Camp, Farm, Station).
+8. **The summary**, two to four short sentences that open on the thing itself, never on "X is a ...", and leave one plain fact
+   open. Read its neighbours' summaries before and after: no two take the same shape.
+9. **The give to go there for.** Mark one give `"sharp": true`: a thing to carry away that belongs to this place alone, a service
+   or knowledge acted on, fit for its role and unlike the marked give of the places next to it. Its detail says what it is and
+   by whom or from where, never "boss chest" and never a view. Its kind is one of the `kinds` of `give_kinds.json`, never
+   `follower` (the game has no companions).
+10. **The test.** Put the ten questions to the record, then have a fresh reader do the same with no word of yours. A record that
+    fails one is designed again from step 2. Authoring has no 90 per cent stop: it is finished when every answer is right and
+    every sentence can be built.
+
+A change to one part is carried through all of them: record, design row, gives, dangers, travel, quests that send a player there
+([consistency](../../../docs/design/consistency.md)).
 
 `python3 -m tools.newworld.discovery check --base origin/main` fails a changed place whose summary, name, type or
 marked give repeats another's; `python3 -m tools.newworld.discovery measure` counts how alike the minor places are.
@@ -203,8 +210,9 @@ marked give repeats another's; `python3 -m tools.newworld.discovery measure` cou
    or changed prose (`python3 -m tools.newworld.prose_lint --dump FILE` lists the fields) against the writing rules;
    the writer rewrites each flagged field whole, facts unchanged; then `python3 -m tools.newworld.prose_lint --base
    origin/main` reads 0 hard hits (the lane check runs it too).
-4. Whenever the places or the travel network changed, the landing records the Atlas as owed and the lead
-   republishes it (`python3 tooling/pages.py owed`, then `mark atlas`; the `world-build` skill, section 7, step 2).
+4. The Atlas is where the owner reads these records. Build it in your worktree (`python -m tools.newworld.map_page`) and read
+   some changed places' pages as he would: what changed shows at a glance. The landing records the page as owed, and the lead
+   publishes it at the next tick (`world-build`, section 7, step 2).
 
 ## Change a record narrowly
 

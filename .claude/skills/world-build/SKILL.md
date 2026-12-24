@@ -650,8 +650,8 @@ stale beyond this build. The order keeps every long job on a world file that can
    and says so; after a red run, or where it prints `NOT COMMITTED`, commit them by path at once, before anything
    else. That commit starts the shared test, so no pass judges main's old copies against the new world file.
 2. The Atlas is the lead's to republish, never a lane's: a landing that changed what it shows records it as owed,
-   and the lead runs `python3 tooling/pages.py owed` on the levelled main tree, which builds it once and
-   prints the changed files, the url and the version to publish over; then publishes and marks it (below). A change to the page's own code is checked in the lane like this before it lands; the publish stays the
+   and at the next tick, which prints it as owed, the lead runs `python3 tooling/pages.py owed` on the levelled main
+   tree, which builds it once and prints the changed files, the url and the version to publish over; then publishes and marks it (below). A change to the page's own code is checked in the lane like this before it lands; the publish stays the
    lead's. A row written of the Atlas's sources gives each path as it stands in the repository (the worldspaces plan
    is `out/newworld/plugin/worldspaces.json`; `tooling/tests/test_dead_paths.py` refuses one that does not exist).
    The Atlas is a page and its files (index.html, js/, css/, places/, stills/, tiles/, the water files):

@@ -1,6 +1,6 @@
 ---
 name: rulings-ledger
-description: The owner's rulings a stretch of work is held to - the scout that reads every ruling source in full and writes the list for the work, the sections a brief passes on, and the ledger each planner and deliverer writes from it, reads again after every compaction and settles row by row before landing. Use when a stretch of work starts, when a brief is written or received, when the owner gives a ruling, after a compaction, and before a landing or a hand-over.
+description: The owner's rulings a stretch of work is held to - the scout that reads every ruling source in full and writes the list for the work, what a brief passes on (his exact words whole, and the sections), and the ledger each planner and deliverer writes from it, reads again after every compaction and settles row by row before landing. Use when a stretch of work starts, when a brief is written or received, when the owner gives a ruling, after a compaction, and before a landing or a hand-over.
 ---
 
 # The rulings the work is held to
@@ -30,8 +30,15 @@ Two readers, two jobs:
 
 ## The brief
 
-A brief for a place, a kit, a room, a quest or a tool that makes them says which sections of the list are the
-agent's, by their headings. It does not retell them: the agent takes them word for word.
+1. **His words go with the order.** Work that comes from something he wrote or said is sent with it whole: every comment and
+   message on the subject, copied entire with its date into one file (`~/.argonia/state/<subject>-owner-words.md`), whose path
+   opens the brief. A summary, a list of items or a quotation cut short never stands in for it. An agent that passes part
+   of the work on passes the same file. Where the brief and his words differ, his words are the order.
+2. **The sections of the list** that are the agent's are given by their headings. The brief does not retell them: the
+   agent takes them word for word.
+3. **Both ends read the work against his words.** The agent reads the file before its first change and again before it hands
+   over, sentence by sentence, looking in the finished thing itself for what each asks; a sentence not met is work still to
+   do. The lead does the same with what landed before calling it done (`tooling/lead-guidance.md`, Later points).
 
 ## The ledger, one for each agent
 

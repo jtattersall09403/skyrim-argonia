@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import tick_readings as T  # noqa: E402
 
 DUTIES = ("jobs", "lost", "skills", "churn", "gap", "ended", "cures", "reds", "inbox", "walk", "bypass", "memory",
-          "shared_test", "lane_reds", "mains_findings", "rulings")
+          "shared_test", "lane_reds", "mains_findings", "rulings", "pages")
 
 
 def _fake(monkeypatch, owed_skill=()):
@@ -140,3 +140,10 @@ def test_a_shared_test_run_over_its_kinds_expected_time_is_owed_with_the_part_th
     assert len(got) == 2 and "step menus-build ran though none of its inputs had moved" in got[0]
     assert "abc123456 (a tool, nothing remade): 400 s of processor against 40 s expected; most in `quests` (380 s)" in got[1]
     assert run_summary.over(4e9, runs, exp) == []                    # only the runs since the last tick
+
+
+def test_a_page_behind_main_is_owed_at_the_tick(monkeypatch):
+    monkeypatch.setattr(T, "run", lambda argv, timeout=300: (0, "pages owed: atlas, explorer"))
+    assert [x.split(":")[0] for x in T.duty_pages()[1]] == ["atlas", "explorer"]
+    monkeypatch.setattr(T, "run", lambda argv, timeout=300: (0, "pages owed: none"))
+    assert T.duty_pages()[1] == []

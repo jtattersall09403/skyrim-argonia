@@ -190,7 +190,9 @@ only, and nothing comes near them.
 
 ## 7. Changing a design
 
-1. Edit the place's row in `place_designs.jsonl`. Change the mass before the words.
+1. Settle what the place is first ([what a minor place is authored to](minor-places.md)): the design leads, and the outline
+   and any picture made for it are a start that changes with it. Then edit the place's row in `place_designs.jsonl`, the mass
+   before the words.
 2. Run `python3 -m tools.newworld.place_designs check`. A pair that is too alike is cured by changing the mass, height or
    roof line of one of them; ornament does not cure it.
 3. Run `python3 -m tools.newworld.place_designs kits` if its kits changed.

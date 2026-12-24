@@ -83,8 +83,9 @@ Each step's output is a file in the lane's scratch, so an interrupted loop resum
 2. **Each room's plan.** From the whole plan, by the hierarchy (parts, large pieces, surfaces, groups, things), each
    group written as an arrangement (its anchor, the wall or corner it belongs to, what stands at it and on it), with
    the census for its kind read first and two or three makers' rooms of that kind looked at. A bare shell's parts come from the kit's views and reserves; a carried
-   room's plan is a decision per maker's piece and group (starting point). The first room of each kind in a place
-   goes to the lead before any placing. Every thing has a living user named in the plan and a reason, or is what time, the
+   room's plan is a decision per maker's piece and group (starting point). The plan of the first room
+   of each kind in a place is sent to the lead as its placing begins; the placing waits for no answer. A thing made to
+   hang is written with what it hangs from ([setting things](references/setting-things.md), rule 3). Every thing has a living user named in the plan and a reason, or is what time, the
    dead or the last users left; a space nobody tends gets decay, growth and wreckage, never fresh things.
 3. **The held pieces for the room**, read from the catalogue by `tally` children as
    [what goes in a room](../../../docs/design/room-programme.md), The plan, says; the list is saved as `held.md`.
@@ -183,7 +184,7 @@ Each step's output is a file in the lane's scratch, so an interrupted loop resum
 7. **Inspect.** Same views as the studies, drawn lit (`--lit`) so every thing's shape and seat read, plus one still
    per view in the room's own light to show how it is truly lit. First cold, the batch's one sitting (`place-system`, The 90 per cent bar): an `inspector` agent, given only the room's kind of place in
    one line, opens every still cut into enlarged tiles (a dark room's darkness is judged in the game) and lists what is placed badly (clipping, hovering, sunk,
-   floating, nonsensical, alone, blocking a way), ranked by how fast a player sees it. Then beside the studies, by the
+   floating, on the floor when it is made to hang, nonsensical, alone, blocking a way), ranked by how fast a player sees it. Then beside the studies, by the
    placing agent: composition, grouping, fullness for the family, the walls; a carried room also before against after
    (starting point). Then
    `python -m tools.places interiors <place> check --space <room> --session`. In a room with pieces a kit made, also
@@ -197,9 +198,9 @@ Each step's output is a file in the lane's scratch, so an interrupted loop resum
    counts. A cure that does not take changes the method (another arrangement, another face, another part of the plan),
    never the same line again; a composition that reads poorly is laid out again from the plan, not mended thing by
    thing.
-9. **Pictures to the lead** at hand-over: a batch of stills, each beside the study of its
-   view, captioned (place, room, view, what changed), by absolute path, as many as the lead can read in one
-   look; the lead shows them to the owner.
+9. **Pictures to the lead** at hand-over: a batch of stills, each beside the study of its view, by absolute path, as many as
+   the lead can read in one look, with the place, room, view and what changed said beside each and never on it
+   (`place-look`, Stills for the owner).
 10. **Commit** the session room by room (`look commit`), then the hand-over look for a room (`place-look`).
 
 **Cost.** A whole room is one layout check (about thirty things in half a minute) and one apply; stills after

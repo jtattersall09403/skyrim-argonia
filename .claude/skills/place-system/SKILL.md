@@ -58,7 +58,7 @@ placement read before Black Marsh & Valenwood's), or is swapped or left out. The
   written at `place-plan` step 1 (`docs/design/town-character.md`). People, routines, rooms, dressing, stock, story
   and talk are each made against them.
 - **The lead designs a city** as a place in a game (`place-design`): what each building is for, who works it, when
-  it is open. A town's or village's design is the drafter's, read by the lead before rooms are made.
+  it is open. A town's or village's design is the drafter's: it goes to the lead when written, and the drafter carries on.
 - **The drafter** makes the judgement calls: the source, its grade, how much of its ground to bring, the transform, every
   adaptation, where an added building stands, people's spots, quest spots, what is accepted after looking.
 - **The tools** lay the baseline, carry what works, measure and check. Their checks are the floor, never the finish.
@@ -207,8 +207,9 @@ run it in your worktree before you commit the place's files; it is safe to run a
 
 ## The 90 per cent bar
 
-Every piece of work (a place's outside, a batch of rooms, a kit's cost pass) is taken to 90 per cent and handed over.
-This is the one bar for every sitting and loop of the place and kit skills.
+Building is taken to 90 per cent and handed over: each piece of work on a kit, a place's outside, its rooms or its furnishing.
+This is the one bar for every sitting and loop of the skills that build. Authoring is outside it: a place's record and design
+are finished only when they are right (`place-research`, A minor place is a discovery).
 
 - **One reader sitting** with no brief (an `inspector` or a `reader`), which returns every finding.
 - **Cured from it:** what is plainly broken (a thing floating, sunk, through a wall, on the floor when it is made to
@@ -259,7 +260,8 @@ with builds and checks run beside his editing:
 - **Start a stretch of place work with the scout** ([rulings-ledger](../rulings-ledger/SKILL.md), The list): the list is fresh before the first brief goes out.
 - **Brief a `place-drafter`** with: the place id and its record; the source chosen, or the ask to choose it by
   `place-plan`; the path of the place's STATE.md; what "done" is (the hand-over bar above: every check, the read
-  survey, the captures); its sections of the rulings list, by their headings (`rulings-ledger`, The brief). Never offer running short of room as a reason to stop.
+  survey, the captures); the owner's own words and its sections of the rulings list (`rulings-ledger`, The brief); and the rule,
+  the check and the paths for each call it will meet (`tooling/lead-guidance.md`, In the brief). Never offer running short of room as a reason to stop.
 - **Continue the drafter while it is warm, succeed it when cold.** Before more work on its place goes to it (the
   owner's notes, a walk's faults), `python3 tooling/agent_idle.py <id>`: exit 0, SendMessage to it; exit 3 (idle past
   the hour its stored context lasts), never wake it: start a new `place-drafter` briefed as above plus

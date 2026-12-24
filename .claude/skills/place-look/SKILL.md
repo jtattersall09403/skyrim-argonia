@@ -403,7 +403,8 @@ Before a place goes to the owner (the bar in `place-system`):
 
 A still anyone else sees (the owner's gallery, a hand-over, a post) is shot `--clean`: `look <place> at <thing>
 [--stand x,y,z] --clean --clear`, or `look <place> in <room> at|view <name> --clean --clear`. It carries no commit
-stamp, caption, label, marker or box. Add the png the answer names to your lane's gallery, saying in the words what
+stamp, caption, label, marker or box. A furnished room or a dressed space is shown only with its real pieces drawn: a still
+with a stand-in or a missing piece is taken again once they load. Add the png the answer names to your lane's gallery, saying in the words what
 the picture shows: `python3 tooling/gallery.py add <lane> <png> --title "<thing>" --note "<one sentence>"`. Your own
 working stills are shot without `--clean`: the stamp says which files they drew.
 

@@ -13,16 +13,19 @@ its heat. A sick house: beds in a row, the healer's table, what is kept from the
 
 **Layers.** Usually one. A works abandoned or a stall shut keeps the trade's large pieces and loses its goods.
 
-**What is on show.** Goods on a counter, rack or stand are the trader's own list (`place-stock`, Goods on show), in
-the trader's culture: an Argonian smith shows Argonian arms. A sign or a banner only where it was made for this
+**What is on show.** First list every top and shelf goods could stand on, those built into the room with the rest: a
+kit's shell is one mesh, so its counter, pigeonholes and wall shelves are found from its real triangles, whatever the kit's
+records say of them. Each is then filled from the trader's own list (`place-stock`, Goods on show), in the trader's culture:
+an Argonian smith shows Argonian arms. The counter is set out for the buyer and the shelves behind it are stocked. A sign or a banner only where it was made for this
 trade (`place-signs`).
 
 **Measure from.** Census kinds `shop or trader` (23 rooms), `inn or tavern` (27), `smithy` (8), `apothecary or
 healer` (7), `works` (25), `warehouse or store` (16), `office or company house` (11), `bath house` (2); the kind's
 row in interior kinds gives which.
 
-**Views that judge it.** From the door as a customer; the counter or stall from the customer's side; the work part
-from where the worker stands; the stores.
+**Views that judge it.** First the counter or stall from the customer's side, at a customer's eye height, with the
+seller's place and the shelves behind it in the picture: a shop is judged and shown by this view. Then from the door as a
+customer; the work part from where the worker stands; the stores.
 
 **Full enough.** Fuller than a home of the same band in its stores and goods (the census's middle inn holds 235
 things, shop 139, home 109); the work part shows the work under way.

@@ -317,6 +317,17 @@ def duty_rulings() -> tuple[list[str], list[str], list[str]]:
     return owed or ["every ledger settled"], owed, []
 
 
+def duty_pages() -> tuple[list[str], list[str], list[str]]:
+    """The Atlas and the story explorer, where main is ahead of what is published: only the lead publishes them."""
+    rc, out = run([PY, "tooling/pages.py", "owe"])
+    if rc:
+        raise RuntimeError(out[-200:])
+    behind = out.rsplit("pages owed: ", 1)[-1].strip()
+    owed = [] if behind == "none" else [f"{p}: the published page is behind main (the lead: python3 tooling/pages.py owed, "
+                                        "publish, mark)" for p in behind.split(", ")]
+    return owed or ["every page as main has it"], owed, []
+
+
 def readings(now: float | None = None, ledger: Path = LEDGER) -> dict:
     now = now or time.time()
     prev = last_row(ledger)
@@ -325,7 +336,7 @@ def readings(now: float | None = None, ledger: Path = LEDGER) -> dict:
               "ended": duty_ended, "cures": lambda: duty_cures(since), "reds": duty_reds, "lane_reds": duty_lane_reds,
               "mains_findings": duty_mains_findings, "inbox": duty_inbox, "walk": duty_walk,
               "bypass": duty_bypass, "memory": duty_memory, "shared_test": lambda: duty_shared_test(since),
-              "rulings": duty_rulings}
+              "rulings": duty_rulings, "pages": duty_pages}
     got = {}
     for name, fn in duties.items():
         try:
