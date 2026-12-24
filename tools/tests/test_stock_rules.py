@@ -158,3 +158,14 @@ def test_the_containers_that_stand_in_a_place_get_their_rows(tmp_path):
 def test_a_street_barrels_words(words, none):
     table = json.loads((rules.ROOT / "tools/places/stock/fill.json").read_text())
     assert fill.things(words, "food", table)[1] is none
+
+
+def test_a_thing_of_ours_worth_taking_with_no_row_is_said(tmp_path, monkeypatch):
+    """The build takes a loose thing with no row out of the game: a quest's spear and 175 pieces of Tsonac's stood in the studio alone."""
+    from tools.places.placing import loose
+    monkeypatch.setattr(loose, "judge", lambda bases: lambda b: b == BONE)
+    d, b = place(tmp_path, loose=[{"id": "ROW", "space": "exterior", "item": BONE, "why": "w"}])
+    lie = [{"id": "ROW", "base": BONE}, {"id": "NEW", "base": BONE}, {"id": "STEW", "base": STEW}, {"id": "SRC", "base": BONE, "src": "A.esp:1"}]
+    (tmp_path / "newworld/places/p/spaces/exterior/refs.jsonl").write_text("".join(json.dumps(dict(r, layer="place", kind="clutter")) + "\n" for r in lie))
+    P = rules.Place("p", tmp_path / "newworld/places", W(), d, b)
+    assert [f[1] for f in rules.judge(P, {"laid"})] == ["laid NEW in exterior"]

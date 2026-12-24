@@ -4,7 +4,8 @@ The build takes every significant loose thing out of a place unless its stock so
 split.py), so a counter would stand full in the studio and bare in the game. A run gives each one it laid its row, owned by
 who keeps the room or the stall, and drops the row of each it took up.
 
-    python -m tools.places.placing loose <place> [--write]
+    python -m tools.places.placing loose <place> [--write]            what a run laid
+    python -m tools.places.placing loose <place> --every [--write]    and every other thing of ours, a hand's among them
 """
 from __future__ import annotations
 
@@ -31,15 +32,15 @@ def owner(place: str, space: str, pos: list, folk: list, homes: dict) -> dict:
     return dict(owner_faction=homes.get(space) or f"{place}.town")
 
 
-def rows(place: str, places: Path = ROOT / "newworld/places", significant=None) -> list:
-    """A row for each significant item standing in the place by a layout of ours."""
+def rows(place: str, places: Path = ROOT / "newworld/places", significant=None, every: bool = False) -> list:
+    """A row for each significant item standing in the place by a layout of ours; `every`: and by any hand of ours."""
     base = places / place
     folk = [json.loads(x) for x in (base / "people.jsonl").read_text().splitlines() if x.strip()] if (base / "people.jsonl").exists() else []
     homes = {p["home"]: p["household"]["id"] for p in folk if p.get("home") and (p.get("household") or {}).get("id")}
     laid = [(f.parent.name, r) for f in sorted((base / "spaces").glob("*/refs.jsonl")) for r in map(json.loads, filter(str.strip, f.read_text().splitlines()))
-            if r["id"].split(".")[-1].startswith("LAY") and r.get("layout") and r.get("kind") != "container" and not r["base"].startswith("ArgoniaOwn")]
+            if (r["id"].split(".")[-1].startswith("LAY") and r.get("layout") or every and r.get("layer") == "place" and not r.get("src") and not r.get("removed")) and r.get("kind") != "container" and not r["base"].startswith("ArgoniaOwn")]
     significant = significant or judge({r["base"] for _, r in laid})
-    return [dict(id=r["id"], space=s, item=r["base"], count=1, **owner(place, s, r["pos"], folk, homes), why=WHY + str(r.get("why") or "goods"))
+    return [dict(id=r["id"], space=s, item=r["base"], count=1, **owner(place, s, r["pos"], folk, homes), why=(WHY if r.get("layout") else "") + str(r.get("why") or "goods"))
             for s, r in laid if significant(r["base"])]
 
 
@@ -70,6 +71,6 @@ def level(place: str, write: bool = True, stock: Path = ROOT / "newworld/sources
 
 
 def main(argv: list) -> int:
-    new, gone = level(argv[0], "--write" in argv)
+    new, gone = level(argv[0], "--write" in argv, every="--every" in argv)
     print(f"{argv[0]}: {new} things worth taking given their stock row, {gone} rows dropped")
     return 0

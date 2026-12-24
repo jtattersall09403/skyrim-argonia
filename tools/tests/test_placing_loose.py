@@ -31,6 +31,10 @@ def test_each_thing_worth_taking_has_a_row_owned_by_who_keeps_the_room(tmp_path)
     assert set(got) == {"hand", "p.LAY1PLACE", "p.LAY4PLACE", "p.LAY5PLACE"}
     assert got["p.LAY1PLACE"]["owner_person"] == "smith" and got["p.LAY4PLACE"]["owner_person"] == "fish" and got["p.LAY5PLACE"]["owner_faction"] == "p.town"
     assert loose.level("p", stock=stock, **dear) == (0, 0)
+    f = base / "spaces/Shop/refs.jsonl"          # what a hand laid is a row too, by `every`; a carried place's own piece is not
+    f.write_text(f.read_text() + "".join(json.dumps(dict(ref, layout=None, layer="place", base="A.esp:000001", **k)) + "\n" for k in (dict(id="p.LOOK1"), dict(id="p.X", src="A.esp:9"))))
+    assert loose.level("p", stock=stock, every=True, **dear) == (1, 0)
+    assert loose.level("p", stock=stock, **dear) == (0, 0)
 
 
 def test_no_list_lays_an_enchanted_thing_a_skill_book_or_one_worth_more_than_a_counter_shows():

@@ -217,6 +217,10 @@ tools at a bench. Each lies on a ref or at a position, with an owner where peopl
 - Decide each significant loose thing of the source one by one. To keep it, write a row whose `id` is its ref
   (no `on`, no `pos`) with an owner and the reason. To replace it, keep none and add a new row. Anything without a
   row is not built; list it under `removed` with the reason.
+- Everything of ours that is worth taking (a weapon, a potion, a jewel, an offering, a quest's spear) and lies in the
+  place has its row too, or the build leaves it out of the game. A furnishing run writes its own; after laying anything by
+  hand run `python -m tools.places.placing loose <place> --every --write` and read each new row: its owner, and a thing the
+  place may not hold (a unique, a mesh on the never list) swapped in the place's `refs.jsonl`.
 - A thing in a home is the household's: give `owner_faction` the household's id. A thing in a shared room is the
   town's (`<place>.town`). A thing in a body's hall (place-design, Who runs it) is the hall household's; its
   members' chest and its officers' things say whose they are by what they are (the council's sealed jars, a warden's

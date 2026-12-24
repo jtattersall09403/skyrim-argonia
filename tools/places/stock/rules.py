@@ -63,7 +63,7 @@ TABLE = [
     (21, "C-room-goods-and-lights", "none: whether a room's dressing fits its people's culture is a look; docs/design/room-goods.md"),
     (22, "C-homes-lock-as-skyrim", "locks"),
     (23, "C-nothing-far-underground", "the built ground: python -m tools.places check <place>"),
-    (24, "loose-things-picked-up-chests-open", "empty (a chest with no row), stands; the prompt itself: the built takeable check"),
+    (24, "loose-things-picked-up-chests-open", "empty (a chest with no row), laid (goods with no row), stands; the prompt itself: the built takeable check"),
     (25, "hostile-chests-hold-the-reward", "reward"),
     (26, "no-skyrim-quest-books", "script"),
     (27, "D-landmark-hidden-rewards", "python3 -m tools.newworld.caches check"),
@@ -459,6 +459,28 @@ def empty(P: Place) -> list[Found]:
             if str(r.get("base")).startswith(KIT_CHEST) and (P.bases.get(r["base"]) or {}).get("type") == "CONT" and (space, r["id"]) not in have]
 
 
+GOODS = {"WEAP", "ARMO", "AMMO", "ALCH", "INGR", "BOOK", "MISC", "SCRL", "SLGM", "KEYM", "LIGH", "LVLI"}
+
+
+def laid(P: Place) -> list[Found]:
+    """A thing of ours worth taking that lies in the place has its row: the build takes one with no row out of the game (a
+    carried place's own pieces are taken out so by choice)."""
+    if not P.doc:
+        return []
+    have = {x["id"] for x in P.doc.get("loose") or []} | {x.get("where") for x in P.doc.get("taken_out") or []}
+    lie = [(space, r) for (space, _), r in P.refs.items() if r.get("layer") == "place" and not r.get("src") and r.get("kind") != "container" and (P.bases.get(r.get("base")) or {}).get("type") in GOODS
+           and r["id"] not in have]
+    if not lie:
+        return []
+    from tools.places.placing import loose
+    try:
+        worth_it = loose.judge({r["base"] for _, r in lie})
+    except FileNotFoundError:      # a machine without the game's files: the built stock check still says it
+        return []
+    return [(f"laid {r['id']} in {space}", r["base"], f"{P.name(r['base'])} ({r.get('why')}) has no `loose` row, so the build takes it out of the game: "
+             f"python -m tools.places.placing loose {P.pid} --every --write, or a row with its owner and reason") for space, r in lie if worth_it(r["base"])]
+
+
 def reward(P: Place) -> list[Found]:
     """A place that fights the player pays for it: its best chest at its reward band's tier, nobody's, with goods in it."""
     if not P.danger or P.danger.disposition_id != "hostile" or not P.doc:
@@ -487,7 +509,7 @@ def script(P: Place) -> list[Found]:
 
 
 RULES = {f.__name__: f for f in (useful, food, province, offered, arms, worth, armour, reason, show, levelled, make, never, region,
-                                 alike, ceiling, budget, people, held, locks, stands, empty, reward, script)}
+                                 alike, ceiling, budget, people, held, locks, stands, empty, laid, reward, script)}
 
 
 def judge(P: Place, only: set[str] | None = None) -> list[tuple[str, str, str, str]]:

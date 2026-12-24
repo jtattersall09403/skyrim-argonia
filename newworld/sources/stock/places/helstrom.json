@@ -1428,6 +1428,126 @@
    "count": 1,
    "owner_person": "helstrom.94S90JY82158FHN5AY5YP5ZZDD",
    "why": "serpent plumes, on show on Ishaxa's bench at the Feather Exchange and owned by her: taking it is stealing (place-stock, Goods on show)"
+  },
+  {
+   "id": "helstrom.RP23058",
+   "space": "CarversHall",
+   "item": "BosmerHeaddresses.esp:000D6B",
+   "count": 1,
+   "owner_person": "helstrom.7WFCYXX7WMX5J34QXE0FQZ3P04",
+   "why": "a feather for the charms, on the counter"
+  },
+  {
+   "id": "helstrom.RP23104",
+   "space": "CarversHall",
+   "item": "King of the Murkmire.esp:1C1C5F",
+   "count": 1,
+   "owner_person": "helstrom.7WFCYXX7WMX5J34QXE0FQZ3P04",
+   "why": "a sheaf of carved bone points: depth-sticks and needles cut and ready"
+  },
+  {
+   "id": "helstrom.RP23107",
+   "space": "CarversHall",
+   "item": "King of the Murkmire.esp:1C1C5F",
+   "count": 1,
+   "owner_person": "helstrom.7WFCYXX7WMX5J34QXE0FQZ3P04",
+   "why": "more cut bone points on the high shelf"
+  },
+  {
+   "id": "helstrom.RP23110",
+   "space": "CarversHall",
+   "item": "King of the Murkmire.esp:1C1C5F",
+   "count": 1,
+   "owner_person": "helstrom.7WFCYXX7WMX5J34QXE0FQZ3P04",
+   "why": "bone needles and points laid out on the counter's door end"
+  },
+  {
+   "id": "helstrom.RP23115",
+   "space": "CarversHall",
+   "item": "King of the Murkmire.esp:1C1C5F",
+   "count": 1,
+   "owner_person": "helstrom.7WFCYXX7WMX5J34QXE0FQZ3P04",
+   "why": "carved wares and feathers set out on the tall shelf where the door's eye lands"
+  },
+  {
+   "id": "helstrom.RPHR06003",
+   "space": "HR06HideHouse",
+   "item": "King of the Murkmire.esp:000A09",
+   "count": 1,
+   "owner_person": "helstrom.HPK0Z430HKWAS1WJSNGNNCN7GZ",
+   "why": "crocodile hides from the hunters, waiting for the frame"
+  },
+  {
+   "id": "helstrom.RPHR06004",
+   "space": "HR06HideHouse",
+   "item": "King of the Murkmire.esp:000A09",
+   "count": 1,
+   "owner_person": "helstrom.HPK0Z430HKWAS1WJSNGNNCN7GZ",
+   "why": "another on the pile"
+  },
+  {
+   "id": "helstrom.XANBOOKSPEECH",
+   "space": "HelstromXanmeer",
+   "item": "Skyrim.esm:01B00A",
+   "count": 1,
+   "owner_person": "helstrom.JTM30R0H4G18Z3F47P0AS01C6B",
+   "why": "the Xanmeer's records shelf in the Lamp Walk, where people with business wait: books a visitor may read: The Buying Game, for those Hixee-Ra teaches to speak well"
+  },
+  {
+   "id": "helstrom.RPSGE2007",
+   "space": "SGE2Hut",
+   "item": "King of the Murkmire.esp:000A09",
+   "count": 1,
+   "owner_faction": "helstrom.household.SGE2Hut",
+   "why": "crocodile hides brought in from the hunters, piled by the wall beside the frame, clear of the way to the bed"
+  },
+  {
+   "id": "helstrom.RPSGE2008",
+   "space": "SGE2Hut",
+   "item": "King of the Murkmire.esp:000A09",
+   "count": 1,
+   "owner_faction": "helstrom.household.SGE2Hut",
+   "why": "another on the pile"
+  },
+  {
+   "id": "helstrom.RP30060",
+   "space": "SithisHut",
+   "item": "King of the Murkmire.esp:394B35",
+   "count": 1,
+   "owner_faction": "helstrom.town",
+   "why": "a jar of Hist sap left as an offering: the sap-gatherers come here"
+  },
+  {
+   "id": "helstrom.RP30061",
+   "space": "SithisHut",
+   "item": "BosmerHeaddresses.esp:000D6B",
+   "count": 1,
+   "owner_faction": "helstrom.town",
+   "why": "feathers left as an offering: the trappers come here"
+  },
+  {
+   "id": "helstrom.RP30062",
+   "space": "SithisHut",
+   "item": "BosmerHeaddresses.esp:000D6B",
+   "count": 1,
+   "owner_faction": "helstrom.town",
+   "why": "a second feather with the first"
+  },
+  {
+   "id": "helstrom.LOOK002ZJPLACE",
+   "space": "XeechLeelWardensQuarters",
+   "item": "King of the Murkmire.esp:1C1C5F",
+   "count": 1,
+   "owner_faction": "helstrom.household.XeechLeelWardensQuarters",
+   "why": "the council wardens' spears: a watch barracks, not a family home (#128 item 39, near copy of Jaxuul-Em's house)"
+  },
+  {
+   "id": "helstrom.LOOK003ZJPLACE",
+   "space": "XeechLeelWardensQuarters",
+   "item": "King of the Murkmire.esp:1C1C5F",
+   "count": 1,
+   "owner_faction": "helstrom.household.XeechLeelWardensQuarters",
+   "why": "the council wardens' spears: a watch barracks, not a family home (#128 item 39, near copy of Jaxuul-Em's house)"
   }
  ],
  "possessions": [
