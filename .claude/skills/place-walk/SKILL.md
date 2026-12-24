@@ -112,7 +112,12 @@ build VM, a timeout. Its work is saved as it goes and never held only in memory 
   `~/.argonia/state/walk-session/memory-<date>.tsv` (time, GB, what was done). The same reading is taken at every
   save load and every hour of the session after, so the play that grows it shows by its rows. When the walk stops, `walkfilm stop`
   keeps the session's Papyrus, SKSE and plugin logs under `~/.argonia/state/walk-logs/<session>/` with each log's
-  size and most repeated lines in its `summary.json`.
+  size and most repeated lines in its `summary.json`; a warning or error repeated by the thousand there is a fault, given
+  its row like any other.
+- A frame rate is read with the processor time of every other process beside it, over at least six minutes, so a task
+  that runs every five falls inside. A reading taken while something else works is marked with its name. A task of our
+  own that shows there is a fault of that task: a script that runs beside the game ends at once when nothing it
+  carries has changed, before it loads or lists anything (`infra/gpu-box/saves-sync.ps1` is the pattern).
 
 The session is filmed whole: `python3 -m tools.ingame.walkfilm start --session --hours N` once the game is loaded (N is the round's length in hours,
 sized from its cards; the disk room asked on each machine is N hours at the rate of past session recordings, twice over, and

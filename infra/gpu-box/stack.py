@@ -1497,7 +1497,7 @@ def cmd_push(a):
     run("put", str(ini), "C:/argonia/MO2/ModOrganizer.ini")
     (out / "portable.txt").write_text("")
     run("put", str(out / "portable.txt"), "C:/argonia/MO2/portable.txt")
-    for f in ("stack.ps1", "splash.ps1", "display.ps1", "sunshine-apps.json", "make-cards.ps1"):
+    for f in ("stack.ps1", "splash.ps1", "display.ps1", "sunshine-apps.json", "make-cards.ps1", "saves-sync.ps1"):
         run("put", str(HERE / f), f"C:/argonia/infra/{f}")
     if todo:  # what changed is laid into Data at once when the profile is on
         run("ps", r"if (Test-Path C:\argonia\stack-state\mode-on) { & C:\argonia\infra\stack.ps1 on | Out-Null }")

@@ -372,6 +372,10 @@ starts, core holds, speaks first, hostiles at switch-on, reach, start states), t
   includes --with <scratch stage of its row>` ends at 0 missing (about a second; world-build, changes.md, A shader mod).
   The start check then reads Community Shaders' log and fails on a shader that did not compile.
 
+- A scheduled task on the play machine runs beside the game: `pytest tooling/tests/test_saves_sync.py` holds the saves
+  push to doing nothing when nothing changed. A change to such a script is timed there against folders of its own
+  (`saves-sync.ps1 -SavesDir <dir> -StateDir <dir>`), seconds and processor seconds, before it lands.
+
 ## Our SKSE plugins
 
 - A change to a plugin under `skse/` lands with its pure core tested (`bash skse/check.sh`, run by `make land`); the
