@@ -113,6 +113,7 @@ def walls(places: list[str]):
     return shut
 
 
+@__import__("tools.places.heavy_lock", fromlist=["heavy_main"]).heavy_main("kit_ends")
 def main(argv: list[str] | None = None) -> int:
     from scipy.interpolate import RegularGridInterpolator
     ap = argparse.ArgumentParser(prog="python -m tools.places.kit_ends", description=__doc__,

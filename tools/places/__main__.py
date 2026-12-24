@@ -19,7 +19,7 @@ def is_verb(m) -> bool:
 # verbs that load a whole place and ran outside the heavy lock (2026-12-07: `draft check helstrom` at 3.4 GB while the
 # machine swapped): they take it themselves; a build plans a whole place in this process (Gideon 1.8 GB, Giovesse 1.1 GB
 # measured 2026-12-20, outside the admission), so it runs inside it whole; check and refresh take it for their heavy steps
-HEAVY_VERBS = ("draft", "rulings", "rest", "layout", "build")
+HEAVY_VERBS = ("draft", "rest", "layout", "build")
 
 
 VENV = Path.home() / ".argonia/venv"
@@ -80,7 +80,7 @@ def main(argv: list[str]) -> int:
     from tools.places import timelog
     st, rc = timelog.begin(argv), 1
     try:
-        if name in HEAVY_VERBS:   # a verb that loads a whole place runs inside the machine-wide memory admission
+        if name in HEAVY_VERBS and not {"-h", "--help"} & set(argv[1:]):   # a verb that loads a whole place runs inside the machine-wide memory admission
             from tools.places.heavy_lock import heavy_lock
             kind = ["places", name, *[a for a in argv[1:] if not a.startswith("-") and "/" not in a][:2]]
             if "--only" in argv:   # a few rules alone: its own measured kind, far lighter than the whole check

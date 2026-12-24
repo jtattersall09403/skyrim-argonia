@@ -890,6 +890,7 @@ def ensure_bundle(bundle_id: str, root: Path) -> bool:
     return True
 
 
+@__import__("tools.places.heavy_lock", fromlist=["heavy_main"]).heavy_main("kit_intake")
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="kit_intake")
     sub = ap.add_subparsers(dest="cmd", required=True)

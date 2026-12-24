@@ -725,7 +725,6 @@ def test_a_light_kind_never_measured_is_charged_what_it_declares(tmp_path, monke
     run = HL.acquire("places rulings x", wait=False, declared=0.2 * HL.GB)
     assert json.loads(run.read_text())["est"] == 0.2 * HL.GB
     run.unlink()
-    assert HL.LIGHT_GB["rulings"] == 0.2
 
 
 def test_a_writer_short_of_memory_bars_new_readers_once_it_has_waited_its_pass_time(tmp_path, monkeypatch):
@@ -1457,3 +1456,129 @@ def test_readers_wait_for_an_update_with_mods_to_lay_and_the_update_for_none_of_
     assert HL.world_free(d, lane, dict(le, ancestors=[os.getpid()]), _queue(HL, d))[0]      # its own step
     (tmp_path / HL.UPDATE_LAYS).write_text("999999999\n")                                  # an update that died
     assert HL.world_free(d, lane, le, _queue(HL, d))[0]
+
+
+def _held(d, n, est=1.0):
+    for i in range(n):
+        (d / "running" / f"1-{i}-1{i}").write_text(json.dumps({"kind": f"never seen {i}", "pid": 10 + i, "cwd": "/w",
+                                                              "est": est * 2**30, "t0": 0}))
+
+
+def test_a_light_job_passes_at_once_whatever_the_machine_holds(tmp_path, monkeypatch):
+    """2026-12-24 09:58: `places rulings <place>`, a ledger read never run for that place, waited 497 s and `places extract
+    ysan` 442 s for cores: a place step's runs for the other places say what it takes."""
+    HL, d = _first(tmp_path, monkeypatch)
+    monkeypatch.setattr(HL, "_alive", lambda pid: True)
+    monkeypatch.setattr(HL, "stopped", lambda pid: False)
+    monkeypatch.setattr(HL, "tree_rss", lambda pid: 0.0)
+    monkeypatch.setenv("ARGONIA_HEAVY_MEM_GB", "0.5")                      # less than the reserve
+    _held(d, 5)
+    HL.record(d, "places rest gideon", 0.05 * HL.GB, cores=0.1, run_s=1.0)
+    HL.record(d, "tools.places rest helstrom", 0.4 * HL.GB, cores=0.9, run_s=20.0)
+    HL.record(d, "places extract gideon --ground", 1.5 * HL.GB, cores=0.9, run_s=9.0)
+    HL.record(d, "places draft gideon", 0.1 * HL.GB, cores=0.9, run_s=9.0)
+    HL.record(d, "places draft helstrom", 0.1 * HL.GB, cores=0.9, run_s=900.0)
+    HL.record(d, "script a x.py", 0.1 * HL.GB, cores=0.9, run_s=9.0)
+    row = lambda k: {"kind": k, "pid": 5, "cwd": "/w", "world": "none"}   # noqa: E731
+
+    def runs(kind):
+        t, head = d / "queue" / "1-2-5", (d / "queue" / "1-1-4", row("never seen 9"))
+        me = row(kind)
+        ok = HL._fits(d, kind)[0]
+        return ok and HL.may_run(d, t, kind, [head, (t, me)], ok, time.time()) and HL.cpu_turn(d, me, [], 0, "1")[0]
+    assert runs("places rest ysan")
+    assert not runs("places extract ysan") and HL.cpu_turn(d, row("places extract ysan"), [], 0, "1")[0]   # brief: memory alone
+    assert not HL.brief(d, "places draft ysan")                            # one place's run was long
+    assert not HL.brief(d, "script a y.py")                                # a script says nothing of another
+
+
+def test_a_running_job_is_charged_the_cores_it_uses_never_its_kinds_guess(tmp_path, monkeypatch):
+    """2026-12-24 10:02: jobs charged 5.2 of 4 cores used 2.4: each never measured was charged a whole core."""
+    HL, d = _first(tmp_path, monkeypatch)
+    e = {"kind": "x", "pid": 7, "t0": 1.0}
+    use = lambda used, alone, draws=False, t0=1.0: {"7": {"t0": t0, "uses": [   # noqa: E731
+        [100.0 + 5 * i, 105.0 + 5 * i, used, alone, draws] for i in range(6)]}}
+    assert HL.cpu_now(e, use(0.0, 0.05), 1.0, 131.0) == 0.05               # it waits on a disk or a child: next to nothing
+    assert HL.cpu_now(e, use(0.3, 0.9), 1.0, 131.0) == 0.9                 # it stood short of cores: what it would keep busy
+    assert HL.cpu_now(e, use(0.3, 5.0), 1.0, 131.0) == 1.0                 # never past its kind's measure for what it did not get
+    assert HL.cpu_now(e, use(2.5, 2.5), 1.0, 131.0) == 2.5                 # and all it truly takes
+    assert HL.cpu_now(e, {}, 1.0, 131.0) == 1.0 == HL.cpu_now(e, use(0.0, 0.0), 1.0, 200.0)   # no look, or an old one
+    assert HL.cpu_now(e, use(0.0, 0.0, t0=2.0), 1.0, 131.0) == 1.0         # another job's looks
+    assert HL.cpu_now({**e, "draws": True}, use(0.0, 0.0), 1.3, 131.0) == 1.3   # a draw begun since: a draw's measure
+
+
+def test_of_two_waiters_the_shorter_takes_the_cores_that_hold_one(tmp_path, monkeypatch):
+    HL, d = _first(tmp_path, monkeypatch)
+    monkeypatch.setattr(HL, "_alive", lambda pid: True)
+    monkeypatch.setattr(HL, "stopped", lambda pid: False)
+    monkeypatch.setattr(HL, "tree_rss", lambda pid: 0.0)
+    monkeypatch.setenv("ARGONIA_HEAVY_MEM_GB", "12")
+    _held(d, 3, 0.3)
+    HL.record(d, "long", HL.GB, cores=1.0, run_s=2000.0)
+    HL.record(d, "short", HL.GB, cores=1.0, run_s=100.0)
+    row = lambda k, pid: {"kind": k, "pid": pid, "cwd": "/w", "world": "none"}   # noqa: E731
+    now = time.time_ns()
+    q = [(d / "queue" / f"1-{now}-5", row("long", 5)), (d / "queue" / f"1-{now + 1}-6", row("short", 6))]
+    ok, why = HL.cpu_turn(d, q[0][1], q, 0, "1")
+    assert not ok and "shorter short pid 6" in why
+    assert HL.cpu_turn(d, q[1][1], q, 0, "1")[0]
+    assert HL.cpu_turn(d, q[0][1], q, HL.CPU_WAIT_S, "1")[0]               # passed for its wait, never for ever
+    (d / "running" / "1-2-12").unlink()
+    assert HL.cpu_turn(d, q[0][1], q, 0, "1")[0]                           # room for both: neither waits
+
+
+def test_asking_a_step_for_its_help_waits_for_nothing(monkeypatch):
+    """2026-12-24: `places build --help` waited 156 s for a core."""
+    from tools.places import heavy_lock as HL
+    monkeypatch.setattr(HL, "acquire", lambda *a, **k: 1 / 0)
+    assert HL.heavy_main("units")(lambda argv: 0)(["--help"]) == 0
+
+
+def test_two_looks_give_a_jobs_own_use(tmp_path):
+    from tools.places import heavy_lock as HL
+    was = {"at": 0.0, "total": 10.0, "threads": {"1": [5.0, 5.0]}, "inner": {"9": 40.0}}
+    now = {"at": 10.0, "total": 54.0, "threads": {"1": [7.0, 11.0]}, "inner": {}}
+    used, alone = HL.use_between(was, now)                                 # the inner job's 40 s joined its parent's account
+    assert abs(used - 0.4) < 1e-6 and abs(alone - 0.5) < 1e-6              # 2 s run, 6 of 10 stood ready: 2 of 4 alone
+
+
+def test_a_sleeping_job_and_a_busy_one_are_told_apart(tmp_path, monkeypatch):
+    HL, d = _first(tmp_path, monkeypatch)
+    busy = subprocess.Popen([sys.executable, "-c", "while True: pass"])
+    idle = subprocess.Popen(["sleep", "60"])
+    try:
+        for n, p in ((1, busy), (2, idle)):
+            (d / "running" / f"1-{n}-{p.pid}").write_text(json.dumps({"kind": f"k{n}", "pid": p.pid, "cwd": "/w", "t0": 1.0}))
+        HL.sample_cpu(d)
+        time.sleep(1.0)
+        HL.sample_cpu(d)
+        got = json.loads((d / "cpu.json").read_text())
+        (_, _, used, alone, _), = got[str(busy.pid)]["uses"]
+        assert used > 0 and alone > 0.5                                    # however loaded the machine is
+        assert got[str(idle.pid)]["uses"][0][3] < 0.05
+    finally:
+        busy.kill()
+        idle.kill()
+        busy.wait()
+        idle.wait()
+
+
+def test_a_command_keeps_its_kind_however_it_is_fronted():
+    """2026-12-24: `env PYTHONPATH=<a lane's tree> python ...` and `time -f %e ...` were each a kind of their own, never
+    measured before, and charged a whole core."""
+    from tools.places import heavy_lock as HL
+    plain = HL.command_kind(["python3", "-m", "tools.places", "reach", "gideon"])
+    assert plain == "tools.places reach gideon"
+    for front in (["env", "PYTHONPATH=/w/a", "X=1"], ["PYTHONPATH=."], ["time", "-f", "%e"], ["nice", "-n", "10"],
+                  ["timeout", "-k", "5", "600"], ["/usr/bin/env", "-u", "Y", "nice", "-19"]):
+        assert HL.command_kind([*front, "python3", "-m", "tools.places", "reach", "gideon"]) == plain, front
+    assert HL.command_kind(["python", "-c", "import sys;exec(open('/w/kits/sh.py').read())", "Bath"]) == "sh.py Bath"
+
+
+def test_each_admission_leaves_its_wait(tmp_path, monkeypatch):
+    from tools.places import heavy_lock as HL
+    HL.note_wait(tmp_path, "a", 3.21, "cores")
+    (tmp_path / "waits.jsonl").write_text((tmp_path / "waits.jsonl").read_text() + '{"wait_s": 1}\n' * 90000)
+    HL.note_wait(tmp_path, "b", 0.0, "")
+    rows = [json.loads(x) for x in (tmp_path / "waits.jsonl").read_text().splitlines()]
+    assert rows[-1]["kind"] == "b" and len(rows) < 50000

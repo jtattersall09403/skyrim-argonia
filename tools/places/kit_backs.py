@@ -179,6 +179,7 @@ def tell(bad: dict, head: str) -> None:
         print(f"  {m} {t}: {v[0]:.2f} m2 in {v[1]} faces, met {v[2]} times; {v[3]} at {v[4]}")
 
 
+@__import__("tools.places.heavy_lock", fromlist=["heavy_main"]).heavy_main("kit_backs")
 def main(argv: list[str] | None = None) -> int:
     a = argparse.ArgumentParser(prog="python -m tools.places.kit_backs", description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)

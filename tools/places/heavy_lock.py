@@ -17,13 +17,16 @@ reader is not admitted while a writer runs, nor after an older writer that waits
 of memory bars no reader). A job started inside a world grant (`ARGONIA_WORLD_GRANT`, set for the holder's children)
 declares no world of its own: its parent's covers it, and it waits for memory alone.
 
-The processors are admitted as memory is, by measured charges (cpu_fits): each running job is charged the cores its
-kind keeps busy (its runs' processor seconds over their wall seconds), and a job starts when its own fit beside them
-within the machine's cores. What is charged is what was admitted, never the load or the runnable tasks of the moment:
+The processors are admitted as memory is, by measured charges (cpu_fits): each running job is charged what its own
+process tree used of them over the last CPU_WINDOW_S (cpu_now: a job that sits waiting on a child or on disk holds no
+core), its kind's measure (its runs' processor seconds over their wall seconds) until it has run that long; a job
+starts when its kind's cores fit beside them within the machine's. Never the load or the runnable tasks of the moment:
 those count disk waits and passing work, and a gate on them held every job for an hour (2026-12-15). A job that has
-waited CPU_WAIT_S starts as soon as any core is unspoken for, so a big one is never passed for ever. Three start at
-once: what the play machine waits on and the first lanes' jobs (class 0), a step of a running holder, and a look
-daemon (an agent waits on its every answer), which is charged the cores of a draw while it draws (drawing).
+waited CPU_WAIT_S starts as soon as any core is unspoken for, so a big one is never passed for ever. Four start at
+once: what the play machine waits on and the first lanes' jobs (class 0), a step of a running holder, a look
+daemon (an agent waits on its every answer), which is charged the cores of a draw while it draws (drawing), and a
+brief job (a measured core-minute at most). A light one (brief, and 0.5 GB at most: `light`) waits for memory neither:
+the admission is for jobs over half a gigabyte. Every admission's wait and its reason is a row of waits.jsonl.
 
 The class is the processor priority too (cpu_class): a class 0 job runs in a control group of its own whose share of a
 busy core is PLAY_WEIGHT (what the play machine waits on) or FIRST_WEIGHT (a first lane) to everything else's 100 and is never niced; it takes the cores it can use and leaves the
@@ -238,8 +241,20 @@ def _read(p: Path) -> dict | None:
         return None
 
 
+_RECORD: dict = {}
+
+
 def estimates(d: Path) -> dict:
-    return _read(d / "estimates.json") or {}
+    """Every kind's record, for reading: parsed again only when the file has changed (1.2 MB, asked many times a poll)."""
+    f = d / "estimates.json"
+    try:
+        st = f.stat()
+    except OSError:
+        return {}
+    key = (str(f), st.st_mtime_ns, st.st_ino, st.st_size)
+    if _RECORD.get("key") != key:
+        _RECORD.update(key=key, raw=_read(f) or {})
+    return _RECORD["raw"]
 
 
 
@@ -603,6 +618,8 @@ def may_run(d: Path, ticket: Path, kind: str, q: list, fits: bool, now: float) -
                       # a writer that waits for the holder to end (2026-12-10: 25 minutes stalled in that shape)
     if not world_free(d, ticket, me, q)[0]:
         return False   # the world is not free for it: memory and the world are granted together or not at all
+    if me.get("fixed") is None and light(d, kind):
+        return True    # seconds of one core and under the admission's half gigabyte: it never waits its turn
     if ticket.name.startswith("2-") and any(f.name.startswith("0-") for f, _ in q + _entries(d, "running")):
         return False   # the lowest class never runs beside, or ahead of, what the play machine waits on
     # the background never waits for a class: under pressure the brake pauses it (brake_step), never a standing yield
@@ -787,15 +804,103 @@ def cpu_need(d: Path, kind: str) -> float:
     return max(LEAST_CORES, *runs) if runs else 1.0
 
 
+CPU_WINDOW_S = 30.0   # what a running job is charged is its use over this long: six looks, STRAY_EVERY_S apart
+
+
+def _tree_use(pid: int, leave: set) -> tuple[float, dict]:
+    """The processor seconds a job's tree has had, its ended children's among them, less every tree in `leave` (jobs
+    admitted on their own); and each live thread's seconds run and seconds it stood ready with no core."""
+    total, threads, seen, todo = 0.0, {}, set(leave), [pid]
+    while todo:
+        p = todo.pop()
+        if p in seen:
+            continue
+        seen.add(p)
+        try:
+            with open(f"/proc/{p}/stat") as f:
+                total += sum(int(x) for x in f.read().rsplit(")", 1)[1].split()[11:15]) / os.sysconf("SC_CLK_TCK")
+            tasks = os.listdir(f"/proc/{p}/task")
+        except (OSError, IndexError, ValueError):
+            continue
+        for t in tasks:
+            try:
+                with open(f"/proc/{p}/task/{t}/schedstat") as f:
+                    run, ready = f.read().split()[:2]
+                threads[t] = [int(run) / 1e9, int(ready) / 1e9]
+                with open(f"/proc/{p}/task/{t}/children") as f:
+                    todo += [int(x) for x in f.read().split()]
+            except (OSError, ValueError):
+                continue
+    return total, threads
+
+
+def use_between(was: dict, now: dict) -> tuple[float, float]:
+    """Two looks at a job -> the cores it used between them, and the cores it would have kept busy with none to share: a
+    thread that ran r seconds of dt and stood ready for w of them does the same work alone in dt - w."""
+    dt = max(now["at"] - was["at"], 0.001)
+    # a job admitted on its own that ended since passes its seconds to its parent's account: not this job's use
+    gone = sum(t for p, t in was["inner"].items() if p not in now["inner"])
+    used = max(0.0, now["total"] - was["total"] - gone) / dt
+    alone = 0.0
+    for t, (run, ready) in now["threads"].items():
+        r0, w0 = was["threads"].get(t, (0.0, 0.0))
+        r, w = max(run - r0, 0.0), max(ready - w0, 0.0)
+        alone += min(1.0, r / max(dt - w, r, 0.001))
+    return used, max(used, alone)
+
+
+def sample_cpu(d: Path, now: float | None = None) -> None:
+    """One look at every running job's processor use, kept in cpu.json: every running and waiting job looks, by the rule
+    installed now (catch), so one admitted by older code is measured too."""
+    now = now or time.time()
+    old, new = _read(d / "cpu.json") or {}, {}
+    entries = [e for _, e in _entries(d, "running")]
+    pids = {int(e["pid"]) for e in entries}
+    for e in entries:
+        pid = int(e["pid"])
+        inner = (_descendants(pid) & pids) - {pid}
+        total, threads = _tree_use(pid, inner)
+        look = {"at": now, "total": total, "threads": threads, "inner": {str(p): _tree_use(p, set())[0] for p in inner}}
+        row = old.get(str(pid)) or {}
+        same = row.get("t0") == e.get("t0")
+        uses = [u for u in row.get("uses", []) if now - u[0] < CPU_WINDOW_S] if same else []
+        if same and now > row["look"]["at"]:
+            uses.append([row["look"]["at"], now, *use_between(row["look"], look), bool(e.get("draws"))])
+        new[str(pid)] = {"t0": e.get("t0"), "look": look, "uses": uses}
+    tmp = d / f"cpu.json.{os.getpid()}"
+    tmp.write_text(json.dumps(new))
+    tmp.replace(d / "cpu.json")
+
+
+def cpu_now(e: dict, samples: dict, need: float, now: float | None = None) -> float:
+    """The cores a running job is charged: what it used over the window; when it stood short of cores, what it would
+    have kept busy alone, up to its kind's measure `need`. Until it has been looked at over half the window (or when
+    nobody has looked since), its kind's measure."""
+    now = now or time.time()
+    row = samples.get(str(e.get("pid"))) or {}
+    if row.get("t0") != e.get("t0"):
+        return need
+    uses = []
+    for u in reversed(row.get("uses", [])):
+        if u[4] != bool(e.get("draws")):
+            break                               # a daemon's draw is measured by its draw alone
+        uses.append(u)
+    span = sum(u[1] - u[0] for u in uses)
+    if span < CPU_WINDOW_S / 2 or now - uses[0][1] > CPU_WINDOW_S / 2:
+        return need
+    used, alone = (sum((u[1] - u[0]) * u[i] for u in uses) / span for i in (2, 3))
+    return max(used, min(alone, need))
+
+
 def cpu_charged(d: Path) -> tuple[float, list[str]]:
-    """The cores the running jobs are charged and who holds them: each its kind's measured cores; a look
-    daemon what a draw was measured to take, while it draws, and nothing between; nothing for a holder whose steps are admitted themselves, or a job that is stopped; and one for
+    """The cores the running jobs are charged and who holds them: each what it uses (cpu_now); a look daemon nothing
+    between its draws; nothing for a holder whose steps are admitted themselves, or a job that is stopped; and one for
     each test run that holds a turn of its own (tooling/cpu_turn.py)."""
-    total, who = 0.0, []
+    total, who, samples = 0.0, [], _read(d / "cpu.json") or {}
     for _, e in _entries(d, "running"):
         if long_lived(e.get("kind")) and not e.get("draws") or holds_children(e) or e.get("braked") or stopped(int(e["pid"])):
             continue
-        n = cpu_need(d, DRAW if long_lived(e["kind"]) else e["kind"])
+        n = cpu_now(e, samples, cpu_need(d, DRAW if long_lived(e["kind"]) else e["kind"]))
         total += n
         who.append(f"{e['kind'][:60]} {n:.1f}")
     tests = d.parent.glob("cpu.run.*") if d == lock_dir() else ()
@@ -872,11 +977,52 @@ BRIEF_CORE_S = 60.0   # a job of at most a core-minute, measured, never waits fo
                       # by 2026-12-23, 5.8% of the processor time of one run of each
 
 
-def brief(d: Path, kind: str) -> bool:
-    """Whether every measured run of the kind took at most BRIEF_CORE_S of processor (its cores by its seconds)."""
-    raw = estimates(d)
+def _core_s(raw: dict, kind: str) -> list[float]:
+    """The processor seconds of a kind's measured runs (its cores by its seconds)."""
     cpu, dur = ((raw.get(k) or {}).get(kind) or [] for k in ("_cpu", "_dur"))
-    return bool(cpu and dur) and max(c * s for c, s in zip(cpu[-len(dur):], dur[-len(cpu):])) <= BRIEF_CORE_S
+    return [c * s for c, s in zip(cpu[-len(dur):], dur[-len(cpu):])] if cpu and dur else []
+
+
+def _step(kind: str, places: set[str]) -> tuple:
+    """The place step a kind is a run of, whatever place it names (`places extract`, `places kit_intake changed`), under
+    any of its names; () for any other command: only a place step's runs say what another place's will take (of 218
+    kinds so foretold brief from the machine's record of 2026-12-24, 207 were; of 543 when scripts and commands foretold
+    each other, 480)."""
+    w = kind.split()
+    if w and w[0].startswith("tools.places."):
+        w = ["places", w[0][len("tools.places."):], *w[1:]]
+    if len(w) < 3 or w[0] not in ("places", "tools.places", "place"):
+        return ()
+    more = next((x for x in w[2:] if x.startswith("--") or x not in places and x.replace("-", "_").isidentifier()), "")
+    return ("place" if w[0] == "place" else "places", w[1].replace("-", "_"), more)
+
+
+def _measured_like(raw: dict, kind: str) -> list[str]:
+    """The kinds whose runs say what this one takes: itself once measured, else every measured run of its place step (of
+    the verb whole where its second word was never seen: a place not yet drafted, a new sub-command)."""
+    if _core_s(raw, kind):
+        return [kind]
+    places = known_places()
+    step = _step(kind, places)
+    if not step:
+        return []
+    runs = [(k, s) for k in raw.get("_cpu") or {} if (s := _step(k, places)) and s[:2] == step[:2] and _core_s(raw, k)]
+    return [k for k, s in runs if s == step] or [k for k, _ in runs]
+
+
+def brief(d: Path, kind: str, raw: dict | None = None) -> bool:
+    """Whether every measured run of the kind took at most BRIEF_CORE_S of processor; a place step never measured for
+    this place, whether every run of the step for the others did."""
+    raw = estimates(d) if raw is None else raw
+    like = _measured_like(raw, kind)
+    return bool(like) and all(max(_core_s(raw, k)) <= BRIEF_CORE_S for k in like)
+
+
+def light(d: Path, kind: str) -> bool:
+    """A brief job whose measured runs held at most STRAY, the line over which a job is the admission's: it passes at
+    once, for it takes seconds of one core and less memory than what never asks."""
+    raw = estimates(d)
+    return brief(d, kind, raw) and all(max(runs_of(raw, k), default=GB) * GB <= STRAY for k in _measured_like(raw, kind))
 
 
 def first_share(pid: int) -> bool:
@@ -912,7 +1058,26 @@ def cpu_turn(d: Path, me: dict, q: list, waited: float, cls: str = "") -> tuple[
     if cls == "0" or is_first(me) or long_lived(me["kind"]) or holds_children(me) or holder_of(d, me) \
             or brief(d, me["kind"]):
         return True, ""
-    return cpu_fits(d, me["kind"], waited)
+    ok, why = cpu_fits(d, me["kind"], waited)
+    if ok and waited < CPU_WAIT_S and (o := shorter(d, me, q)):
+        return False, f"the cores free now go first to the shorter {o['kind']} pid {o['pid']}"
+    return ok, why
+
+
+def shorter(d: Path, me: dict, q: list) -> dict | None:
+    """The waiter that starts before this one though both fit alone: its kind's measured work is less, the cores free
+    now do not hold both, and it could start now (memory, the world, its turn). None once this one has waited CPU_WAIT_S."""
+    raw, held = estimates(d), cpu_charged(d)[0]
+    cores = float(os.environ.get("ARGONIA_HEAVY_CORES") or os.cpu_count() or 1) + 0.05
+    work = lambda k: max(_core_s(raw, k), default=float("inf"))   # noqa: E731
+    mine, need = work(me["kind"]), cpu_need(d, me["kind"])
+    for f, e in q:
+        theirs = cpu_need(d, e["kind"])
+        if e.get("pid") != me.get("pid") and not long_lived(e["kind"]) and work(e["kind"]) < mine \
+                and held + theirs <= cores < held + theirs + need \
+                and may_run(d, f, e["kind"], q, _fits_entry(d, e)[0], time.time()):
+            return e
+    return None
 
 
 def cpu_class(cls: str, kind: str) -> None:
@@ -1013,6 +1178,8 @@ def first_charge(d: Path, kind: str) -> float:
 
 
 def _fits(d: Path, kind: str, fixed: float | None = None, pid: int | None = None) -> tuple[bool, str]:
+    if fixed is None and light(d, kind):
+        return True, f"{kind} is light"
     running = _entries(d, "running")
     names = "; ".join(f"{e['kind']} pid {e['pid']} in {e['cwd']}" for _, e in running) or "none"
     est = admit_estimate(d, kind) if fixed is None else fixed
@@ -1133,6 +1300,11 @@ def catch(d: Path | None = None, pythons=None, say=None) -> list[str]:
         except OSError:
             return []
         os.utime(mark)
+        if pythons is None:
+            try:
+                sample_cpu(d)
+            except (OSError, ValueError, KeyError, TypeError):   # a look lost: the next takes it
+                pass
         return _catch(d, _pythons() if pythons is None else pythons, say or _tell)
 
 
@@ -1230,7 +1402,7 @@ def acquire(kind: str, wait: bool = True, world: str = "read", fixed: float | No
           **({"fixed": fixed} if fixed is not None else {})}
     ticket = d / "queue" / name
     ticket.write_text(json.dumps(me))
-    t0, said, cycled = time.time(), "", False
+    t0, said, cycled, waited_for = time.time(), "", False, ""
     _brake_since = [0.0]
     need = estimate(d, kind) if fixed is None else fixed
     if need is not None:
@@ -1293,6 +1465,7 @@ def acquire(kind: str, wait: bool = True, world: str = "read", fixed: float | No
                     run.write_text(json.dumps({**me, "est": est, "t0": time.time(),
                                                "since": time.strftime("%H:%M:%S"), **({"measuring": True} if first else {})}))
                     WAITED += time.time() - t0
+                    note_wait(d, kind, time.time() - t0, waited_for)
                     if hasattr(rules, "cpu_class"):
                         rules.cpu_class(asked, kind)
                     print(f"heavy: admitted {kind} at {time.strftime('%H:%M:%S')} after {time.time() - t0:.0f} s waiting (admission {VERSION}, expects {(est or 0) / GB:.1f} GB)", file=sys.stderr, flush=True)
@@ -1302,7 +1475,7 @@ def acquire(kind: str, wait: bool = True, world: str = "read", fixed: float | No
             if first and (prio == "0" or time.time() - t0 > PASS_HEAD_S.get(prio, 600.0)) and time.time() - release_asked() > 60:
                 ask_release(kind)   # what the play machine waits on: every look daemon finishes its call and quits
             line = why if first else f"{why}; queue head {q[0][1]['kind']} pid {q[0][1]['pid']}"
-            head = _gist(line)
+            head, waited_for = _gist(line), line.split("; running:")[0][:200]
             if head != said:
                 print(f"heavy: waiting: {line}", flush=True)
                 said = head
@@ -1310,6 +1483,22 @@ def acquire(kind: str, wait: bool = True, world: str = "read", fixed: float | No
             time.sleep(2.0)
     finally:
         ticket.unlink(missing_ok=True)
+
+
+def note_wait(d: Path, kind: str, waited: float, why: str) -> None:
+    """One row an admission: when, what, the seconds it waited and what for last. Past a megabyte the older half goes."""
+    f = d / "waits.jsonl"
+    try:
+        if f.is_file() and f.stat().st_size > 2**20:
+            rows = f.read_text().splitlines(keepends=True)
+            tmp = f.with_name("waits.jsonl.tmp")
+            tmp.write_text("".join(rows[len(rows) // 2:]))
+            tmp.replace(f)
+        with open(f, "a") as h:
+            h.write(json.dumps({"at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "kind": kind,
+                                "wait_s": round(waited, 1), **({"why": why} if why else {})}) + "\n")
+    except OSError:
+        pass
 
 
 def _gist(line: str) -> str:
@@ -1326,7 +1515,7 @@ def record(d: Path, kind: str, peak: float, cores: float | None = None, to_peak:
            run_s: float | None = None) -> None:
     with open(d / "admit.lock", "w") as m:
         fcntl.flock(m, fcntl.LOCK_EX)
-        e = estimates(d)
+        e = _read(d / "estimates.json") or {}
         e.pop("_code", None)
         e.pop("_max", None)   # the largest ever seen is no longer kept: a lighter program's runs replace a heavier's
         old = e.get(kind) or []
@@ -1546,13 +1735,37 @@ def flags_of(argv) -> list[str]:
     return sorted({str(x).split("=")[0] for x in argv if str(x).startswith("--") and str(x) != "--only"})
 
 
+FRONTS = {"env": ("-u", "-C", "-S"), "nice": ("-n",), "ionice": ("-c", "-n"), "time": ("-f", "-o"), "timeout": ("-k", "-s"),
+          "stdbuf": ("-i", "-o", "-e")}   # a command that only runs another -> its switches that take a value
+
+
+def _bare(argv: list[str]) -> list[str]:
+    """A command without what only fronts it (`env X=1`, `X=1`, `nice -n 10`, `time -f %e`, `timeout 600`): one command
+    is one kind however it is fronted, so its next run finds its measure. Inline code that runs a file is that file."""
+    while argv:
+        front = argv[0].rsplit("/", 1)[-1]
+        if re.match(r"[A-Za-z_]\w*=", argv[0]):
+            argv = argv[1:]
+        elif front in FRONTS and len(argv) > 1:
+            argv = argv[1:]
+            while argv and argv[0].startswith("-"):
+                argv = argv[2 if argv[0] in FRONTS[front] else 1:]
+            argv = argv[1:] if front == "timeout" else argv
+        else:
+            break
+    if len(argv) > 2 and argv[1] == "-c" and (m := re.search(r"open\(['\"]([^'\"]+\.py)['\"]\)", argv[2])):
+        argv = [argv[0], m.group(1), *argv[3:]]
+    return argv
+
+
 def command_kind(argv) -> str:
     """The kind of any command run through `heavy`: its words, an interpreter dropped, a path by its last part, a
     lane's scratch script as `script <lane> <name>` (its first run waits for the largest
     peak of that lane's scripts, else of every script), at most six words: each family of command keeps its own measured peak."""
     out = []
     scratch = str(Path.home() / ".argonia" / "scratch") + "/"
-    for x in map(str, argv):
+    argv = _bare(list(map(str, argv)))
+    for x in argv:
         base = x.rsplit("/", 1)[-1]
         if not out and (base.startswith("python") or base in ("env", "nice", "ionice", "bash", "sh")):
             continue
@@ -1584,7 +1797,6 @@ def alone_word(kind: str) -> str:
     return kind
 
 
-LIGHT_GB = {"rulings": 0.2}   # verbs that read a few small files: what each declares until its runs are measured
 
 
 def heavy_main(verb: str, world: str | None = None):
@@ -1597,13 +1809,15 @@ def heavy_main(verb: str, world: str | None = None):
     def deco(f):
         def main(argv=None, *a, **k):
             av = [str(x) for x in (sys.argv[1:] if argv is None else argv)]
+            if {"-h", "--help"} & set(av):      # its words on itself: no work to admit
+                return f(argv, *a, **k)
             vals = {i + 1 for i, x in enumerate(av) if x in ("--only", "--out", "--places-dir")}   # a switch's value
             args = [x for i, x in enumerate(av) if i not in vals and not x.startswith("-") and "/" not in x]
             args = args[:2]
             if "--only" in av and av.index("--only") + 1 < len(av):   # a subset is its own kind, after the place
                 args.append("only=" + ",".join(sorted(av[av.index("--only") + 1].split(","))))
             kind = alone_word(" ".join(["places", verb, *args, *flags_of(av)]))
-            with heavy_lock(kind, declared_gb=LIGHT_GB.get(verb), world=world):
+            with heavy_lock(kind, world=world):
                 return f(argv, *a, **k)
         main.__wrapped__ = f
         main.__doc__ = f.__doc__

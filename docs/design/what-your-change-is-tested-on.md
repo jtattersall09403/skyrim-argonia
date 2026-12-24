@@ -239,8 +239,9 @@ starts, core holds, speaks first, hostiles at switch-on, reach, start states), t
   same commit as the rule; an owed room passes whatever it measures until the commit that cures it deletes its row,
   and only a room not listed fails. Before landing such a rule, run `rulings.check_place` fresh on every drafted place.
 - A module of tools/places with a `main` that opens a `Scene(` or runs dotnet takes the heavy lock
-  (tools/tests/test_places_heavy_lock.py): put scene work in a module that already does (`interiors`), and give a light
-  sub-command of a heavy verb its measured charge (`heavy_main(verb, expect={sub: GB})`).
+  (tools/tests/test_places_heavy_lock.py): put scene work in a module that already does (`interiors`), or its `main`
+  under `heavy_main("<verb>")`. A light sub-command needs nothing of its own: the admission passes a job whose measured
+  runs, or whose step's runs for other places, took a core-minute and 0.5 GB at most.
 
 - A change to tools/places, or to a shared source every place's build reads (the stock tables and `scale.json`, the
   travel network, the people lookups, the world records), can change every place: each place's built check stops
@@ -293,7 +294,7 @@ starts, core holds, speaks first, hostiles at switch-on, reach, start states), t
 
 - A change from a branch that started cards names each in a commit message: `Cures: <card>` when this change fixes it (the landing marks it), `Open: <card> - <why>` when it does not (the board then reads it fixed, unproven, until it is reopened or a lane marks it started again); `make land` refuses one that names neither; a change that works on no card says `Cards: none - <why>` (`python3 tooling/card_marks.py check origin/main` before it). The card a `Cures:` line names is one that exists (an ask, quest, talk or station card of the board, a fault row of the place's walk): `make land` refuses a card no ledger holds; never invent one for a commit.
 
-- A new heavy step (a new kind of the machine's memory admission) runs its first time alone, as its measuring run: nothing charged runs beside it and nothing else is admitted until it ends; its peak is its charge from then on. Never give a step a charge by hand.
+- Only a job over about 0.5 GB is put through the admission (`~/.argonia/bin/heavy`, `heavy_lock`, `HEAVY_VERBS`): a read of ledgers or place files is run plainly. A new heavy step runs its first time on the typical peak of its family and is charged what it is measured to hold and use from then on. Never give a step a charge by hand.
 
 - A lane whose lane check goes red twice in a day is written as owed at the lead's tick with each red's cause (own
   work found late, main moved, tool) (`tooling/lane_reds.py`): the cure is the change to a tool or skill that stops
