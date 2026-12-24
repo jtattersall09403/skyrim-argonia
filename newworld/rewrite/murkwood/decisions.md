@@ -100,24 +100,24 @@ Checked again before the end; the result is at the foot of the page.
 - **Form**: A form found: a camp under one standing beast's tail.
 - **Met**: From afar: a black jointed hook, twice the height of the huts, on a bare river bank.
 - **Rule 2**: The lore has wamasu whose black bones hold a charge for years; here, because storms used to strike the huts on this bare bank, the Hutan-Tzel have pinned the tail bones of many beasts end to end into one mast, and it takes the lightning. (One change: the use of the bone.)
-- **Cites**: story/lore/topics/fauna-hazards.md:14 "Bones are black and hold a charge for years"; fact.wamasu-bones; docs/design/wonders.md, the storm masts of the Hutan-Tzel; story/lore/topics/material-culture.md: "Hist-sap rubber"; fact.hist-sap-rubber "insulated against electrical discharge".
+- **Cites**: story/lore/topics/fauna-hazards.md:14 "Bones are black and hold a charge for years"; fact.wamasu-bones; docs/design/wonders.md, the storm masts of the Hutan-Tzel.
 - **Made by, and why here**: The Hutan-Tzel, adding a joint for every beast killed on this reach. The bank is high and bare, so storms strike it, and it is the only firm landing for hunters coming down to Umpholo.
 - **Where the player finds that out**: The pins between the joints are in plain sight, each joint is a different size, and the naheesh tells which beast each came from.
-- **The body's act**: Climbs the joints of the mast by its bone pegs and drives a new pin through the loose one under the tip.
+- **The body's act**: Climbs a stair of clay and rib-bone that winds up round the mast, and drives a new pin through the loose one under the tip.
 - **Taken (the sharp give first)**: The Storm-Bone Axe, a war axe of black bone with held shock damage, which hangs under the tip to take its charge; the naheesh gives it to whoever climbs up and drives the pin. Also a trader's arrows and hides, a bed and a tanning rack.
 - **Under it**: None: the bank is clay, burnt hard.
 - **Outline**: One black column of jointed bone, thick at the root and curled over at the tip, in a ring of stakes.
 - **Going on now**: The joint under the tip has worked loose. In the last storm the lightning jumped from it to the smoke-house and killed the woman who worked there.
 - **Owed to others**: Hides and smoked fish go to Umpholo (tie). The naheesh also wants the trench at Moonstone Hill stopped, because its raiders come down on the camp (tie).
 - **Needs magic**: Nothing.
-- **Delivered by**: Kit argonian-stilt-reed, Storm Mast set (jointed mast with pegs and a platform). The pin is one use step. Held war axe with shock damage, renamed.
+- **Delivered by**: Kit argonian-stilt-reed, Storm Mast set (jointed mast, with a walked stair round it at an easy slope up to a platform under the tip). The pin is one use step. Held war axe with shock damage, renamed.
 - **Name**: English, tribal, for what the thing is. The old name without its article. Pattern: Broken Tusk.
 
 ### Umpholo (`umpholo`; new idea)
 
 - **Form**: A form found: a village of stilt houses inside a roofless Imperial chapel.
 - **Met**: From afar: a tall stone gable with an empty round window, and thatch showing over the walls behind it.
-- **Rule 2**: The lore has a Temple of Mara at Umpholo whose missionaries all died of swamp rot within a month and whose books were carried off; here, because its walls still stand on a bank where everything else floods, river families have set their stilt houses in its nave. (One change: what the dead mission is used for.)
+- **Rule 2**: The lore has a Temple of Mara at Umpholo whose missionaries all died of swamp rot within a month and whose books were carried off; here, because its walls still break the river's floods, river families have set their stilt houses in its nave. (One change: what the dead mission is used for.)
 - **Cites**: story/lore/regions/middle-argonia.md:80 "site of a Temple of Mara built ~3E 378; the missionaries all died of swamp rot in the first month, 'but they left behind some excellent books'"; tribes.md:92 the Agaceph "looted the dead Maran monastery at Umpholo for its books"; fact.seasonal-floods. Another people's stone was standing there: fact.pf-border-ruin-housing, border tribes of Blackwood live in ruins.
 - **Made by, and why here**: The mission built it about 3E 378. The Agaceph who came for the books laid the dead on the crypt shelves and cut their names. Naka-Desh and lukiul families of the river moved in later, because the walls break the floods and the wind. They have laid no stone; their houses are on stilts, because the river comes up through the floor when it floods.
 - **Where the player finds that out**: The names and the one month of the deaths are cut over the crypt door in two languages, and flood lines run round the walls.
@@ -162,9 +162,9 @@ Checked again before the end; the result is at the foot of the page.
 - **Under it**: Large: five galleries of red clay, the oldest deepest, knee to waist deep in water with dry ledges. The last is a round hall with the totem that the band made before this one, a seated clay figure twice the height of a Naga, given up when the water reached it. The goods of a caravan are heaped in its lap.
 - **Outline**: One huge low dome with a wide mouth and two round eye-holes on top, two small domes beside it.
 - **Going on now**: The face has split from the lip to one eye. Until the crack is filled the band is at its most dangerous: every stranger is taken for the one who did it, and new clay has to come from the deepest gallery, where the hoppers have bred.
-- **Owed to others**: Leaves frogspawn and mudpots at the edge of the chime-maker's field at Nacydes (tie). The old errand of a tuned chime is dropped, because its cause was the giant elder.
+- **Owed to others**: Leaves frogspawn and mudpots at the edge of the chime-maker's field at Nacydes (tie).
 - **Needs magic**: Nothing.
-- **Delivered by**: Kits red-clay-mound (face, domes) and drowned-xanmeer Silted set or red-clay-mound (galleries). The figure is a made statue. Held Paatru, death hoppers, light armour with Resist Poison.
+- **Delivered by**: Kits red-clay-mound (face, domes) and drowned-xanmeer Silted set or red-clay-mound (galleries). The figure is a made statue. Held Paatru, death hoppers, light armour with stamina regeneration.
 - **Name**: English, as the river people say it, for the thing seen. Pattern: Toad-Tongue War Camp, Dead-Water Village.
 
 ### White-Tooth Mound (`tribal-camp-m7-m80`; was Salt-Tooth Mound; new idea)
@@ -189,7 +189,7 @@ Checked again before the end; the result is at the foot of the page.
 
 - **Form**: Delve: the Kothringi Deep. Above it, four hills of broken pottery.
 - **Met**: From afar: four smooth hills side by side, red, blue, green and white, and wet with light after rain.
-- **Rule 2**: The lore has the red clay of Blackwood, and pottery made from its like that is known by sight; here, because four Kothringi potteries fired it on one bank for four hundred years and threw their broken ware out at the back, the waste stands in four hills. (One change: how much of it there is.)
+- **Rule 2**: The lore has Blackwood's red clay and the distinctive pottery that such clay makes; here, because four Kothringi potteries fired it on one bank for four hundred years and threw their broken ware out at the back, the waste stands in four hills. (One change: how much of it there is.)
 - **Cites**: fact.blackwood-red-clay "Red clay is common in Blackwood, especially north-east of Gideon"; story/lore/topics/material-culture.md:71-72 "Ceramic is commonplace; the red clay of the Onkobra delta makes distinctive pottery"; story/lore/topics/lost-peoples.md:29 the Kothringi, "peerless crafters", "wove metal strands into stronger nautical rope".
 - **Made by, and why here**: Four families of Kothringi potters, until 2E 560. The clay is in the stream bank, the wood was on the slope and boats could come up to the yard.
 - **Where the player finds that out**: Each hill is one glaze and has its own kiln door at the foot, and the shards are kiln waste: warped, cracked, stuck to each other.
@@ -208,7 +208,7 @@ Checked again before the end; the result is at the foot of the page.
 - **Form**: A form found: seven warriors of living willow on a river bank.
 - **Met**: From afar, across the border river: a line of giants with spears.
 - **Rule 2**: The lore has the Hutan-Tzel's rune totems, which mark the tribe's ground; here, because carved posts rot in this wet bank within a few years, the tribe has made its totems out of living bog willow, trained and pruned into warriors. (One change: the material, which is alive.)
-- **Cites**: story/lore/tribes.md:106 the Hutan-Tzel, "totems carry runes only they know"; story/lore/regions/blackwood-and-gloommire.md and tribes.md, the Panther River country; story/lore/topics/fauna-hazards.md, Flora: "bog willow".
+- **Cites**: story/lore/tribes.md:106 the Hutan-Tzel, "totems carry runes only they know"; newworld/sources/research/cultures.json, The Hutan-Tzel: "They mark their ground with carved totems"; story/lore/regions/blackwood-and-gloommire.md and tribes.md, the Panther River country; story/lore/topics/fauna-hazards.md, Flora: "bog willow".
 - **Made by, and why here**: The Hutan-Tzel, beginning thirty years ago. The river is narrow here and can be waded in a dry month, so this is where the tribe's ground has to be marked for people who come over from Cyrodiil.
 - **Where the player finds that out**: The stumps of the rotted posts stand at the willows' feet, with the same runes on them, and the ties, props and pruning cuts are in plain sight from behind.
 - **The body's act**: Climbs the pruning steps up the back of the tallest willow to the look-out behind its shoulder.
@@ -266,7 +266,7 @@ Checked again before the end; the result is at the foot of the page.
 - **Made by, and why here**: The medusa wedges what she kills between the trunks, out of reach of crocodiles, and the spring does the rest: lime water coats a thing within a year. She hunts here because every traveller on the river stops at the one dry hummock on the bend.
 - **Where the player finds that out**: The white crust is thin on last winter's hunters, whose buckles still show, and thick on the oldest, who are only shapes. The same crust is on the roots, the fallen figs and a forgotten boot.
 - **The body's act**: Goes between the crusted dead and down a cleft in the roots, and gets behind the medusa before she turns.
-- **Taken (the sharp give first)**: The Fellrunner Armband, a band of pale down with the held enchantment that muffles its wearer, on the arm of a dead hunter by the last pool. Also what the stone people carried, and fellrunner feathers on the racks.
+- **Taken (the sharp give first)**: The Fellrunner Armband, a band of pale down with the held enchantment that muffles its wearer, on the arm of a dead hunter by the last pool. Also rings and knives that have dropped from the dead, and fellrunner feathers on the racks.
 - **Under it**: Large: a cleft between roots, a gallery where the lime has made curtains and pillars over older dead, and a high grotto with dry ledges round the last pool.
 - **Outline**: One very wide flat crown on a ring of straight trunks.
 - **Going on now**: Four Root-Folk hunters came last winter and stand on the landing side, already white. A fifth got as far as the last pool, unseen, and was bitten there.
@@ -278,7 +278,7 @@ Checked again before the end; the result is at the foot of the page.
 ### Black-Bone Ferry (`outpost-m13-m79`; was Tzel-Haar; mend)
 
 - **Form**: Bone, shell and carapace: houses skinned in hide on uprights of bone.
-- **Met**: From afar on the river: five round huts of dark hide, each halfway up a black post.
+- **Met**: From afar on the river: five round huts of dark wamasu hide, each halfway up a post of black wamasu bone.
 - **Rule 2**: The lore has Hist-sap rubber that insulates a handler's prod against a wamasu's lightning; here, because storms strike the bone posts at this crossing, the Hutan-Tzel hang whole houses from them on collars of the same rubber, and the lightning goes down past the people inside. (One change: the size of the thing that the rubber protects.)
 - **Cites**: fact.hist-sap-rubber "telescoping wamasu prods insulated against electrical discharge"; story/lore/topics/hist-and-sap.md, "Hist-sap rubber is a mundane Murkmire product (insulated wamasu prods)"; docs/design/wonders.md, masts of black bone on every hut of the post.
 - **Made by, and why here**: The Hutan-Tzel. The Panther River is slow here, so travellers cross, and the bank floods, so the houses are hung high.
@@ -299,11 +299,11 @@ Checked again before the end; the result is at the foot of the page.
 - **Met**: At the rim, through reeds: ten carved stakes as tall as masts, leaning every way over a bare mound with open hollows in it.
 - **Rule 2**: The lore has Argonian dead who rise as bog blights when their grave-stake comes loose; here, because the village that buried on this mound moved away down the river two generations ago, all its stakes have worked loose. (One change: the number.)
 - **Cites**: story/lore/topics/sithis-nisswo-shadowscales.md:123-129 "Pull a stake loose and you get a bog blight"; story/lore/topics/material-culture.md:47 "Most Argonian villages 'don't stay put for very long'"; story/lore/topics/fauna-hazards.md:26 wisps and the wispmother "Lure travellers to drown".
-- **Made by, and why here**: A Root-Folk village that no longer stands here. It laid its dead in one long chamber roofed with logs, so that floods could not lift them, heaped the mound over it, and drove each stake down through the roof into the body that it pins. The chiefs' stakes were cut tall so as to be found in high water.
-- **Where the player finds that out**: The lives carved on the stakes stop at one year, the village's own house posts are rotting in the reeds below, and in the chamber each stake can be followed down from the roof to its hollow.
-- **The body's act**: Takes a man-high stake that has fallen over in the chamber and drives it back through the dead chief whom it used to pin.
+- **Made by, and why here**: A Root-Folk village that no longer stands here. It laid its dead in one long chamber roofed with logs, heaped the mound over it so that floods could not lift them, and pinned each with a stake as high as a man. For a chief it drove a stake as tall as a mast down through the mound and the roof, to be found in high water.
+- **Where the player finds that out**: The lives carved on the stakes stop at one year, the village's own house posts are rotting in the reeds below, and in the chamber each tall stake can be followed down from the roof to its hollow.
+- **The body's act**: Takes up a man-high stake that has fallen in the chamber and drives it back through the dead whom it used to pin.
 - **Taken (the sharp give first)**: The Stake-Cutter's Axe, a battle axe with the held enchantment that turns the undead, beside the first chief. Also his grave-goods and the packs of three dead travellers.
-- **Under it**: Large: a long low chamber under rotting logs, with the points of the stakes coming down through its roof, each over a hollow in the shape of a body; some hollows are full, most are empty. Beyond it is the first chief's room, where the wispmother is.
+- **Under it**: Large: a long low chamber under rotting logs, with the chiefs' stakes coming down through its roof and rows of hollows in the clay, each in the shape of a body; some are full with the stake upright, most are empty with the stake fallen. Beyond it is the first chief's room, where the wispmother is.
 - **Outline**: A low round mound with ten very tall poles leaning at all angles.
 - **Going on now**: A guide from Nacydes and his two travellers took the wisps over the hollows for a camp and walked in. Their bodies lie in the reeds.
 - **Owed to others**: The guide's pouch and letter for his daughter at Nacydes, in reach from outside the mound (tie).
@@ -321,11 +321,11 @@ Checked again before the end; the result is at the foot of the page.
 - **Where the player finds that out**: The split is scorched from top to foot with no tool mark, the runes run across the break, and tracks from every side end at the hole. Shell and scale are stacked for carrying in the canoe shed.
 - **The body's act**: Crosses a flooded cave from ledge to ledge by the light of the eggs, giving a wide berth to those that have gone dark.
 - **Taken (the sharp give first)**: The Shed-Scale Coat, a robe sewn with storm scale whose wearer pays less for Destruction spells (the held enchantment), on the high shelf of the last cavern, where the last of the post made his stand. Also storm scale to sell and the tribe's chest.
-- **Under it**: Sprawling: a pool with forty eggs, flickering; a wide low cavern of standing stones where the males lie; one great dome over deep water, with a dry shelf round its wall, where the largest female is.
+- **Under it**: Sprawling: a pool with forty eggs, flickering; a wide low cavern of standing stones where the males lie; one great dome over deep water, with a dry shelf round its wall, where the mother of the oldest nest lies.
 - **Outline**: One tall black fang split in two, the halves leaning apart, over charred stakes.
-- **Going on now**: The six people of the post are dead, and more wamasu come each week. Nine of the forty eggs are dark, and what was in them is out.
+- **Going on now**: The six people of the post are dead, and more wamasu come each week. Nine of the forty eggs are dark.
 - **Owed to others**: The naheesh at Black-Bone Ferry has had no word from the post and wants to know what happened (new tie).
-- **Needs magic**: Nothing beyond the eggs and the rune totem as the lore has them. The review counts this place among those allowed a marvel.
+- **Needs magic**: Nothing beyond the eggs and the rune totem as the lore has them.
 - **Delivered by**: Kits argonian-stilt-reed, Storm Mast set, and wild-deep, wamasu nest set; eggs lit and dark are lights and a made shell. A wamasu of the held size comes at the dark end of the pool (arrive, switch on). Held robe with Fortify Destruction.
 - **Name**: Jel, given by the Hutan-Tzel: wamasu, and uxith, nest. Pattern: Xal-uxith.
 
@@ -356,10 +356,10 @@ Checked again before the end; the result is at the foot of the page.
 - **Made by, and why here**: The ancient Argonians built it; the ground overturned it. The gate stood on the firm court in front and did not move. A Naga band camps on the square because it is dry and the gate is the only way up.
 - **Where the player finds that out**: Paving, drains and the masons' lifting-holes, which belong underneath a building, are on top. The white broken edge of the sinkhole shows along one side. Inside, stairs run along the ceilings and stone lamp-bowls hang mouth down.
 - **The body's act**: Climbs down through a temple by its ceilings, with the stairs, altars and floors overhead.
-- **Taken (the sharp give first)**: The Collar of the Nisswo-Kings, black onyx, whose wearer pays less for Conjuration spells (the held enchantment), on the ceiling below the high altar. Also gold offerings that fell from the altars.
+- **Taken (the sharp give first)**: The Nisswo-King's Onyx, a neck-stone whose wearer pays less for Conjuration spells (the held enchantment), on the ceiling below the high altar. Also gold offerings that fell from the altars.
 - **Under it**: Sprawling: a broken drain down into five storeys, each smaller than the last. The lowest is the peak room, under water to the waist. A split in the rock comes out behind the mound.
 - **Outline**: Two leaning gate-posts with a fanged lintel, beside a low tilted slab.
-- **Going on now**: The band's old leader has gone down to live in the lowest room, and has told the others to follow her into what she calls the mouth of Sithis. Half of the band mean to go. The rest want to cut her rope.
+- **Going on now**: The band's old leader has gone down to live in the lowest room, and has told the others to follow her into what she calls the mouth of Sithis. Half of the band mean to go. The rest want to wall up the way down.
 - **Owed to others**: A Root-Folk sap-gatherer is being held for ransom in a side cellar with its own door, and his kin at Ixu-Maan will pay (tie).
 - **Needs magic**: Nothing.
 - **Delivered by**: Kits xanmeer-stone, Broken set, and drowned-xanmeer; made: overturned stair, altar and lamp-bowl, the fanged gate. The way in is a held hatch. Held Naga, centipedes, slaughterfish; necklace with Fortify Conjuration.
