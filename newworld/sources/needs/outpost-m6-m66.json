@@ -22,8 +22,8 @@
      "detail": "Heem-Jasa, the tree's minder, kneels on the young Hist's west side by day and shows the player the scar"
     }
    ],
-   "met": false,
-   "why": "Not met until the place is built again to its new record of 24 December 2026: the draft that stands is the old weir. The scar is the quest's own thing, low on the trunk's east side over the sap pool, with room to stand and look at it.",
+   "met": true,
+   "why": "The young Hist stands at the head of the creek with its wooden people going away west from it. The scar is the quest's own thing, 1.4 m up the trunk's east side over the sap pool, with bare ground in front of it to stand and look.",
    "tier": "AGENT_INVENTED"
   },
   {
@@ -35,7 +35,7 @@
    "line": "main",
    "rests": {
     "space": "exterior",
-    "ref": "outpost-m6-m66.TF12HIDE"
+    "ref": "outpost-m6-m66.7KJ58GFY6RSKR110G8E3P264WY"
    },
    "signs": [
     {
@@ -47,8 +47,8 @@
      "detail": "Heem-Jasa sends the player along the line of figures to it"
     }
    ],
-   "met": false,
-   "why": "Not met until the place is built again to its new record of 24 December 2026: the draft that stands is the old weir. The beast is to lie some 180 m west of the tree with its back to it, out of the tree's sight; the crate, the note and the jars stand inside by the round hole of the neck, and the three Unbound are among the legs, facing the water and the south.",
+   "met": true,
+   "why": "The beast lies some 180 m west of the tree over a low rise, with its back to the tree and out of its sight. The crate, the note and the five clay jars stand inside by the round hole of the neck, and the three Unbound are among the legs, facing the water and the south.",
    "tier": "AGENT_INVENTED"
   },
   {
@@ -68,8 +68,8 @@
      "detail": "the same young Hist dead, grey and leafless, in the living tree's place"
     }
    ],
-   "met": false,
-   "why": "Not met until the place is built again to its new record of 24 December 2026: the draft that stands is the old weir. The dead twin is to stand in the living tree's place, shown by an ending, which also takes away the three people.",
+   "met": true,
+   "why": "The dead twin stands in the living tree's place under the state hist-dead, which an ending of the main quest shows and which also takes away the three people. The figures and the beast stand in every state.",
    "tier": "AGENT_INVENTED"
   },
   {
@@ -81,7 +81,7 @@
    "line": "main",
    "rests": {
     "space": "exterior",
-    "ref": "outpost-m6-m66.TF70YOUNGHIST"
+    "ref": "outpost-m6-m66.D38A9WYEHA1FFD674BQ2PEGM0H"
    },
    "signs": [
     {
@@ -89,8 +89,8 @@
      "detail": "the young Hist green again with its sap pool amber, and by the pool the newest wooden figure, which now has Heem-Jasa's face"
     }
    ],
-   "met": false,
-   "why": "Not met until the place is built again to its new record of 24 December 2026. The healed tree stands under the place's state hist-healed; the last figure by the pool is to have a smooth face in every other state, and a twin with Heem-Jasa's face under hist-healed.",
+   "met": true,
+   "why": "The healed tree stands under the state hist-healed. The last figure by the pool has a smooth face in every other state, and its twin with Heem-Jasa's face stands there under hist-healed.",
    "tier": "AGENT_INVENTED"
   }
  ]
