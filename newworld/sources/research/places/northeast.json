@@ -2495,7 +2495,7 @@
    "name": "Tsonac",
    "status": "inhabited",
    "held_by": "The Stone-Sleepers of Tsonac, whose council of elders and tree-minder rule the city",
-   "population": 49,
+   "population": 57,
    "footprint_radius_m": 160,
    "siting": "riverbank",
    "danger_band_id": "D0",
@@ -2975,7 +2975,7 @@
     "basis": "as-built",
     "reasoning": "The Stone-Sleepers' own city, far from any road but Thorn's track: nearly everyone is Argonian. Two Dunmer buyers from Thorn lodge by the quay, as the record says.",
     "counts": {
-     "ArgonianRace": 47,
+     "ArgonianRace": 55,
      "DarkElfRace": 2
     },
     "why": {

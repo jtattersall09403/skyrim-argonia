@@ -52,7 +52,7 @@ The quarters follow where the kit put each building (measured from the door posi
 ## Who runs it
 
 The civic council runs Gideon and shows it fully (`runner.json`): its Speaker, steward, judge and clerks work on the
-civic hill, its toll clerks at the gates, and its watch (a captain and two warders; a quest that needs more guards enables them) answers to it. The council denies the
+civic hill, its toll clerks at the gates, and its watch (a captain and twenty-one guards, two of them the jail's warders) answers to it. The council denies the
 Xeech-Leel's claim and carries no banner of theirs; the city's own heron and reed devices, set by the kit, are its
 marks. The Topal Bay Company has its own hall on the harbour (its master, its factor, its mage and a sworn guard). The Ruction Ring
 is a presence under the arena and runs nothing above ground.
@@ -84,8 +84,7 @@ stations in those rooms stay as the old trade's things.
 ### Who runs what here
 
 - **The civic council** governs: the Speaker Aurelia Hul-Keeth, the judge Hortensia Vel, the broker Cassius Nerva
-  (who teaches Speech), the toll clerks, the harbour officer and the watch (a captain and two warders; a quest that
-  needs more guards enables them). The kit's council fronds hang at the mansion, the courthouse and every gate.
+  (who teaches Speech), the toll clerks, the harbour officer and the watch (a captain and twenty-one guards, two of them the jail's warders). The kit's council fronds hang at the mansion, the courthouse and every gate.
 - **The Topal Bay Company** has its headquarters in the kit's Company house on the harbour (its sail sign, its cog
   cloth, its mage counter, strongroom and guard post): Opilia Cassena, its master; Nuxal-Tei, its factor, who signs the
   player on; Earanwe, its mage; Hamid al-Tarik, its sworn guard; the general store's Titus Faenius and the smith Gaxeel

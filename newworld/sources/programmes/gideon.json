@@ -16,7 +16,7 @@
  "rule": [
   "A civic council rules, with a Speaker. It sits in public in the Governor's Mansion. There is no governor any more.",
   "A judge hears cases in open court at the courthouse, and clerks keep every deed in the Hall of Records.",
-  "The watch is a captain and two warders. They keep the custody house, which is the city's jail. A person who breaks the law goes to a cell there.",
+  "The watch is a captain and twenty-one guards, two of them the warders of the custody house, which is the city's jail. A person who breaks the law goes to a cell there.",
   "The Topal Bay Company, a merchant house, has its hall on the harbour. It is rich and does not rule.",
   "The Ruction Ring is a fighting den under the arena. The council knows about it and looks away."
  ],
@@ -1689,6 +1689,25 @@
    "source": "newworld/sources/research/places/west.json (gideon gives)",
    "gives": [
     "gideon/19"
+   ]
+  },
+  {
+   "id": "castle-gate-herbs",
+   "kind": "trade",
+   "what": "The herb dryer's stall in the Castle Gate court",
+   "must": [
+    "a standing spot for the seller and one for a customer"
+   ],
+   "firm": "firm",
+   "where": [
+    "exterior"
+   ],
+   "state": "met",
+   "todo": "",
+   "by": "",
+   "source": "newworld/sources/research/places/west.json (gideon gives)",
+   "gives": [
+    "gideon/20"
    ]
   },
   {

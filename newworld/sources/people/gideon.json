@@ -2,6 +2,7 @@
  "place_id": "gideon",
  "about": "The people of Gideon, the Imperial-Lukiul walled city the owner's kit built: the cast as built, 55 people across 48 households, one per kit room that holds a household or a trade (the rooms hold no furniture yet, so no bed is placed).",
  "guard_body": "watch",
+ "cast_from": "6f4dc071a59a",
  "households": [
   {
    "id": "gideon.household.Home36",
@@ -241,6 +242,16 @@
   {
    "id": "gideon.household.Lodge9",
    "home_space": "Lodge9",
+   "name": null
+  },
+  {
+   "id": "gideon.household.watch",
+   "home_space": null,
+   "name": null
+  },
+  {
+   "id": "gideon.household.RiverCabin",
+   "home_space": "RiverCabin",
    "name": null
   }
  ],
@@ -2447,6 +2458,728 @@
     "cares": "the tide watcher, the household's living and the city's quarrel over the Hist cutting",
     "register": "plain",
     "why": "follows from the trade (tide watcher), their standing in the city and their own lot"
+   }
+  },
+  {
+   "id": "gideon.4AJCH74W8CPKMNGTDHAGR5ZZWV",
+   "name": "Quintus Varonne",
+   "sex": "male",
+   "race": "ImperialRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "gideon.household.watch",
+    "role": "head"
+   },
+   "role": "guard",
+   "trade": "guard of the Gideon watch, at the Coach Gate",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He wanted to be a horse soldier and grew too heavy for the horse. He now meets every horse that comes over the East Bridge.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:gideon/people",
+      "place_note:gideon/present"
+     ]
+    }
+   ],
+   "relations": [],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "He wanted to be a horse soldier and grew too heavy for the horse. He now meets every horse that comes over the East Bridge.",
+    "attitude": "warm",
+    "cares": "the horses that come through the Coach Gate, and an apple in his pocket for each",
+    "register": "plain",
+    "why": "follows from the post and the story they tell of themselves"
+   }
+  },
+  {
+   "id": "gideon.Q7KHGAQ72BH50QW8A7N78HS6VM",
+   "name": "Nesh-Tulan",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "gideon.household.watch",
+    "role": "levy"
+   },
+   "role": "guard",
+   "trade": "guard of the Gideon watch, at the Coach Gate",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She swam under the East Bridge as a hatchling for a wager and saw something large asleep in the mud. She has watched the water from the bridge end ever since.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:gideon/people",
+      "place_note:gideon/present"
+     ]
+    }
+   ],
+   "relations": [],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "She swam under the East Bridge as a hatchling for a wager and saw something large asleep in the mud. She has watched the water from the bridge end ever since.",
+    "attitude": "curt",
+    "cares": "the thing in the mud under the East Bridge",
+    "register": "plain",
+    "why": "follows from the post and the story they tell of themselves"
+   }
+  },
+  {
+   "id": "gideon.95JX7X9W41HWRDHK04G9YTCCAA",
+   "name": "Adrusca Celer",
+   "sex": "female",
+   "race": "ImperialRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "gideon.household.watch",
+    "role": "levy"
+   },
+   "role": "guard",
+   "trade": "guard of the Gideon watch, at the Causeway Gate",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "Her family has guarded the Causeway Gate for five generations, through one empire, one treaty and one council. She shows the oldest arrow holes to children.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:gideon/people",
+      "place_note:gideon/present"
+     ]
+    }
+   ],
+   "relations": [],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "Her family has guarded the Causeway Gate for five generations, through one empire, one treaty and one council. She shows the oldest arrow holes to children.",
+    "attitude": "civil",
+    "cares": "the Causeway Gate and the old scars in its stone",
+    "register": "plain",
+    "why": "follows from the post and the story they tell of themselves"
+   }
+  },
+  {
+   "id": "gideon.WPS56B7QBNRYSTQSRAA41D8N91",
+   "name": "Wades-at-Dusk",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "gideon.household.watch",
+    "role": "levy"
+   },
+   "role": "guard",
+   "trade": "guard of the Gideon watch, at the Causeway Gate",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He was a guide on the Blackwood road until a party paid him in false coin and left him in the deep water. He likes strangers better when he is the one with the spear.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:gideon/people",
+      "place_note:gideon/present"
+     ]
+    }
+   ],
+   "relations": [],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "He was a guide on the Blackwood road until a party paid him in false coin and left him in the deep water. He likes strangers better when he is the one with the spear.",
+    "attitude": "curt",
+    "cares": "the causeway, and the faces of the men who left him",
+    "register": "plain",
+    "why": "follows from the post and the story they tell of themselves"
+   }
+  },
+  {
+   "id": "gideon.PEK5CMF5642CQ5GET596ZTQ1DP",
+   "name": "Ixeel-Nah",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "gideon.household.watch",
+    "role": "levy"
+   },
+   "role": "guard",
+   "trade": "guard of the Gideon watch, at the Water Gate",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He can tell a boat by the sound of its poles in the fog. He has only once been wrong, and that one was a crocodile.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:gideon/people",
+      "place_note:gideon/present"
+     ]
+    }
+   ],
+   "relations": [],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "He can tell a boat by the sound of its poles in the fog. He has only once been wrong, and that one was a crocodile.",
+    "attitude": "warm",
+    "cares": "the sound of the landing in fog",
+    "register": "plain",
+    "why": "follows from the post and the story they tell of themselves"
+   }
+  },
+  {
+   "id": "gideon.RFV06C589M8F00C4JP772PYPTJ",
+   "name": "Crispia Vannus",
+   "sex": "female",
+   "race": "ImperialRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "gideon.household.watch",
+    "role": "levy"
+   },
+   "role": "guard",
+   "trade": "guard of the Gideon watch, at the Water Gate",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She joined the watch the week after smugglers sank her brother's skiff off the delta. She knows the skiff that did it and is waiting for it to come back.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:gideon/people",
+      "place_note:gideon/present"
+     ]
+    }
+   ],
+   "relations": [],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "She joined the watch the week after smugglers sank her brother's skiff off the delta. She knows the skiff that did it and is waiting for it to come back.",
+    "attitude": "curt",
+    "cares": "one black skiff with a patched bow",
+    "register": "plain",
+    "why": "follows from the post and the story they tell of themselves"
+   }
+  },
+  {
+   "id": "gideon.3N1RWWPSBK3N2Y1QAGKKQXY8DY",
+   "name": "Deem-Ruka",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "gideon.household.watch",
+    "role": "levy"
+   },
+   "role": "guard",
+   "trade": "guard of the Gideon watch, at the Market Gate",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She was a wrestler at the arena and lost only to a woman twice her weight. Drunks who meet her at the gate go home quietly.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:gideon/people",
+      "place_note:gideon/present"
+     ]
+    }
+   ],
+   "relations": [],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "She was a wrestler at the arena and lost only to a woman twice her weight. Drunks who meet her at the gate go home quietly.",
+    "attitude": "warm",
+    "cares": "a rematch at the arena",
+    "register": "plain",
+    "why": "follows from the post and the story they tell of themselves"
+   }
+  },
+  {
+   "id": "gideon.GNVT5AAHAFQFW917P3RQ2W3942",
+   "name": "Olus Praxo",
+   "sex": "male",
+   "race": "ImperialRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "gideon.household.watch",
+    "role": "levy"
+   },
+   "role": "guard",
+   "trade": "guard of the Gideon watch, at the Market Gate",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He came down from Leyawiin with a caravan, caught marsh fever at the gate and was nursed there by the watch. He put on their armour the day he could stand.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:gideon/people",
+      "place_note:gideon/present"
+     ]
+    }
+   ],
+   "relations": [],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "He came down from Leyawiin with a caravan, caught marsh fever at the gate and was nursed there by the watch. He put on their armour the day he could stand.",
+    "attitude": "civil",
+    "cares": "the people who sat up with him through the fever",
+    "register": "plain",
+    "why": "follows from the post and the story they tell of themselves"
+   }
+  },
+  {
+   "id": "gideon.X1PG3EY1RSPZ20V2JECVEK9WCT",
+   "name": "Tilm-Kaj",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "gideon.household.Custody",
+    "role": "levy"
+   },
+   "role": "guard",
+   "trade": "guard of the Gideon watch, at the Castle Gate by day",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He hunts hackwings off the Castle Gate with a sling and gives the meat to the eel seller's cat.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:gideon/people",
+      "place_note:gideon/present"
+     ]
+    }
+   ],
+   "relations": [],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "He hunts hackwings off the Castle Gate with a sling and gives the meat to the eel seller's cat.",
+    "attitude": "warm",
+    "cares": "his sling and the hackwings that nest in the gate tower",
+    "register": "plain",
+    "why": "follows from the post and the story they tell of themselves"
+   }
+  },
+  {
+   "id": "gideon.4Q7E76C9JQTWDTVVWD0GJ61EPR",
+   "name": "Sabina Orvo",
+   "sex": "female",
+   "race": "ImperialRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "gideon.household.Custody",
+    "role": "levy"
+   },
+   "role": "guard",
+   "trade": "guard of the Gideon watch, at the Castle Gate by night",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She has seen a lantern move along the closed ruins north of the wall on four nights this month. Nobody has believed her yet.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:gideon/people",
+      "place_note:gideon/present"
+     ]
+    }
+   ],
+   "relations": [],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "She has seen a lantern move along the closed ruins north of the wall on four nights this month. Nobody has believed her yet.",
+    "attitude": "civil",
+    "cares": "the lantern in the ruins",
+    "register": "plain",
+    "why": "follows from the post and the story they tell of themselves"
+   }
+  },
+  {
+   "id": "gideon.TD4BFG9HGQDEJGH22XD9J4TZFY",
+   "name": "Lucan Teevus",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "gideon.household.Custody",
+    "role": "levy"
+   },
+   "role": "guard",
+   "trade": "guard of the Gideon watch, at the council seat by day",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "A Lukiul with an Imperial name, he stands at the door of the hall where his grandfather was once forbidden to use the front steps.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:gideon/people",
+      "place_note:gideon/present"
+     ]
+    }
+   ],
+   "relations": [],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "A Lukiul with an Imperial name, he stands at the door of the hall where his grandfather was once forbidden to use the front steps.",
+    "attitude": "grand",
+    "cares": "the front steps of the council seat, which anyone may now climb",
+    "register": "plain",
+    "why": "follows from the post and the story they tell of themselves"
+   }
+  },
+  {
+   "id": "gideon.W71RKHERV2EWDTCZTTS3S7PFGR",
+   "name": "Peek-Shaleeth",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "gideon.household.Custody",
+    "role": "levy"
+   },
+   "role": "guard",
+   "trade": "guard of the Gideon watch, at the council seat by night",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She hears the old mansion at night. There is a floor in it where someone still walks, and the councillors have all gone home.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:gideon/people",
+      "place_note:gideon/present"
+     ]
+    }
+   ],
+   "relations": [],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "She hears the old mansion at night. There is a floor in it where someone still walks, and the councillors have all gone home.",
+    "attitude": "curt",
+    "cares": "the footsteps on the upper floor",
+    "register": "plain",
+    "why": "follows from the post and the story they tell of themselves"
+   }
+  },
+  {
+   "id": "gideon.5557EC9C42YRJ5316AE3QV92CY",
+   "name": "Sneezes-at-Nothing",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "gideon.household.Custody",
+    "role": "levy"
+   },
+   "role": "guard",
+   "trade": "guard of the Gideon watch, in the Spice market by day",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He was a pepper diver who lost his sense of smell in a burst cask. He says it makes the Spice Market the best post in the city.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:gideon/people",
+      "place_note:gideon/present"
+     ]
+    }
+   ],
+   "relations": [],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "He was a pepper diver who lost his sense of smell in a burst cask. He says it makes the Spice Market the best post in the city.",
+    "attitude": "warm",
+    "cares": "pickpockets, whom he catches by the tail",
+    "register": "plain",
+    "why": "follows from the post and the story they tell of themselves"
+   }
+  },
+  {
+   "id": "gideon.QMV5ZZWAFGWP1T2JG7DAPSR5EQ",
+   "name": "Junia Keeltul",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "gideon.household.Custody",
+    "role": "levy"
+   },
+   "role": "guard",
+   "trade": "guard of the Gideon watch, in the Spice market by night",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She sleeps by day and has not seen a full noon in six years. She raises moths in a jar and lets them go at dawn.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:gideon/people",
+      "place_note:gideon/present"
+     ]
+    }
+   ],
+   "relations": [],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "She sleeps by day and has not seen a full noon in six years. She raises moths in a jar and lets them go at dawn.",
+    "attitude": "civil",
+    "cares": "her moths, and the dark corners under the stalls",
+    "register": "plain",
+    "why": "follows from the post and the story they tell of themselves"
+   }
+  },
+  {
+   "id": "gideon.87W8KT7WSDXBYR9PPV862M9F1R",
+   "name": "Rashad at-Toreen",
+   "sex": "male",
+   "race": "RedguardRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "gideon.household.RiverCabin",
+    "role": "head"
+   },
+   "role": "guard",
+   "trade": "guard of the Gideon watch, on the harbour quay by day",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He jumped ship here from a Stros M'Kai trader whose captain meant to sell the crew. He watches every captain who ties up for the same look in the eye.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:gideon/people",
+      "place_note:gideon/present"
+     ]
+    }
+   ],
+   "relations": [],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "He jumped ship here from a Stros M'Kai trader whose captain meant to sell the crew. He watches every captain who ties up for the same look in the eye.",
+    "attitude": "curt",
+    "cares": "sailors who look afraid of their captain",
+    "register": "plain",
+    "why": "follows from the post and the story they tell of themselves"
+   }
+  },
+  {
+   "id": "gideon.31E5QSP9BHDSW42BA37MP3YG9C",
+   "name": "Muzeel-Ra",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "gideon.household.RiverCabin",
+    "role": "levy"
+   },
+   "role": "guard",
+   "trade": "guard of the Gideon watch, on the harbour quay by night",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She walks the piles below the quay with her head under the water, listening for knives being drawn on wet rope.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:gideon/people",
+      "place_note:gideon/present"
+     ]
+    }
+   ],
+   "relations": [],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "She walks the piles below the quay with her head under the water, listening for knives being drawn on wet rope.",
+    "attitude": "curt",
+    "cares": "cut mooring ropes, and who cuts them",
+    "register": "plain",
+    "why": "follows from the post and the story they tell of themselves"
+   }
+  },
+  {
+   "id": "gideon.5MWFZW7NYWCYG8S9EA2H7DJQDW",
+   "name": "Titianus Ebbe",
+   "sex": "male",
+   "race": "ImperialRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "gideon.household.watch",
+    "role": "levy"
+   },
+   "role": "guard",
+   "trade": "guard of the Gideon watch, on the round from the arena to the gatehouse",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He whistles the same marching song on every round, so that people know where he is. Thieves know it too, and he has learnt to stop whistling and wait.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:gideon/people",
+      "place_note:gideon/present"
+     ]
+    }
+   ],
+   "relations": [],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "He whistles the same marching song on every round, so that people know where he is. Thieves know it too, and he has learnt to stop whistling and wait.",
+    "attitude": "warm",
+    "cares": "the hiding places between the arena and the gatehouse",
+    "register": "plain",
+    "why": "follows from the post and the story they tell of themselves"
+   }
+  },
+  {
+   "id": "gideon.SP53J40YC7VJ04F1DHH4VKVABG",
+   "name": "Otumi-Lah",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "gideon.household.watch",
+    "role": "levy"
+   },
+   "role": "guard",
+   "trade": "guard of the Gideon watch, on the north round",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She was a roof thief in Soulrest and was good at it. She walks the north streets looking up.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:gideon/people",
+      "place_note:gideon/present"
+     ]
+    }
+   ],
+   "relations": [],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "She was a roof thief in Soulrest and was good at it. She walks the north streets looking up.",
+    "attitude": "civil",
+    "cares": "roofs, gutters and open upper windows",
+    "register": "plain",
+    "why": "follows from the post and the story they tell of themselves"
+   }
+  },
+  {
+   "id": "gideon.81SP43Y1QXFZK58QPG2PDBBHQC",
+   "name": "Weleeth-Jai",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "pale-green",
+   "household": {
+    "id": "gideon.household.watch",
+    "role": "levy"
+   },
+   "role": "guard",
+   "trade": "guard of the Gideon watch, on the harbour round",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He speaks to the rootworm at its stop in the Hist garden and swears that it answers. The rest of the watch lets him take the harbour round because he is happier near it.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:gideon/people",
+      "place_note:gideon/present"
+     ]
+    }
+   ],
+   "relations": [],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "He speaks to the rootworm at its stop in the Hist garden and swears that it answers. The rest of the watch lets him take the harbour round because he is happier near it.",
+    "attitude": "warm",
+    "cares": "the harbour streets and the old rootworm",
+    "register": "plain",
+    "why": "follows from the post and the story they tell of themselves"
    }
   }
  ]

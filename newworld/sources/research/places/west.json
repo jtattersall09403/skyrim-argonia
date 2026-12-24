@@ -5,18 +5,18 @@
    "name": "Gideon",
    "status": "inhabited",
    "held_by": "The Gideon civic council in the old Governor's Mansion, over a Lukiul Argonian majority with Nibenese-descended families",
-   "population": 55,
+   "population": 74,
    "demographics": {
     "basis": "as-built",
     "reasoning": "Gideon is the city Imperials built and Lukiul Argonians kept, so three in five of its people are Argonian where the region round it is about three in four, and a quarter are Nibenese. The Nibenese hold the posts that Cyrodiil set up here: the court, the records, the bank, the watch, the temple and the Company's chair. The road, the bank and the Company brought the few others.",
     "counts": {
-     "ArgonianRace": 34,
-     "ImperialRace": 13,
+     "ArgonianRace": 46,
+     "ImperialRace": 19,
      "KhajiitRace": 3,
-     "RedguardRace": 2,
-     "HighElfRace": 1,
      "WoodElfRace": 1,
-     "BretonRace": 1
+     "HighElfRace": 1,
+     "BretonRace": 1,
+     "RedguardRace": 3
     },
     "why": {
      "ImperialRace": "Nibenese families two centuries settled, who hold the bench, the bank, the watch and the temple and keep shops on Blackwood Way.",

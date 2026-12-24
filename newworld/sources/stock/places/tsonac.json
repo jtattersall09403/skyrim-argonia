@@ -2846,6 +2846,342 @@
     }
    ],
    "why": "Akeeta-Sul: priest, tree-minder of the sleeping Hist; the Sisei-Xul's teacher of Alteration, W4; best tier T3"
+  },
+  {
+   "person": "tsonac.3HZX2MGJA57HAZ6MAVC06ZRJZE",
+   "items": [
+    {
+     "item": "PrvtI_HeavyArmory.esp:000D6F",
+     "count": 1,
+     "worn": true,
+     "why": "guard of the elders' watch, at the Thorn Gate by day: a sword of T2, bog-iron (the issue's blade (scale.json guard_issue), kit guard) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Black Marsh North.esp:037DF0",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Tsonac's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Black Marsh North.esp:037DF3",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Tsonac's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "King of the Murkmire.esp:27F428",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Tsonac's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 1,
+     "worn": false,
+     "why": "the levy's torch: Every guard carries one plain torch, as Skyrim's guards do through their gear lists: the night watch lights its way after dark. The torch itself, never a levelled list (decision 0035)."
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 2,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Tzeel-Mota: guard, guard of the elders' watch, at the Thorn Gate by day, W2; best tier T2"
+  },
+  {
+   "person": "tsonac.M7SB8PS35TGJHR1J0F82V2SP53",
+   "items": [
+    {
+     "item": "PrvtI_HeavyArmory.esp:000D6F",
+     "count": 1,
+     "worn": true,
+     "why": "guard of the elders' watch, at the Thorn Gate by night: a sword of T2, bog-iron (the issue's blade (scale.json guard_issue), kit guard) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Black Marsh North.esp:037DF0",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Tsonac's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Black Marsh North.esp:037DF3",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Tsonac's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "King of the Murkmire.esp:27F428",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Tsonac's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 1,
+     "worn": false,
+     "why": "the levy's torch: Every guard carries one plain torch, as Skyrim's guards do through their gear lists: the night watch lights its way after dark. The torch itself, never a levelled list (decision 0035)."
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 7,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Nahkeesh: guard, guard of the elders' watch, at the Thorn Gate by night, W2; best tier T2"
+  },
+  {
+   "person": "tsonac.KK95DFECKJKS12N1HNJ7Z6QKTP",
+   "items": [
+    {
+     "item": "PrvtI_HeavyArmory.esp:000D6F",
+     "count": 1,
+     "worn": true,
+     "why": "guard of the elders' watch, at the Tselan gate by day: a sword of T2, bog-iron (the issue's blade (scale.json guard_issue), kit guard) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Black Marsh North.esp:037DF0",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Tsonac's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Black Marsh North.esp:037DF3",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Tsonac's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "King of the Murkmire.esp:27F428",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Tsonac's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 1,
+     "worn": false,
+     "why": "the levy's torch: Every guard carries one plain torch, as Skyrim's guards do through their gear lists: the night watch lights its way after dark. The torch itself, never a levelled list (decision 0035)."
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 3,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Paluxa: guard, guard of the elders' watch, at the Tselan gate by day, W2; best tier T2"
+  },
+  {
+   "person": "tsonac.5WRRCFVV286GKT4ZSZ5PCDX82B",
+   "items": [
+    {
+     "item": "PrvtI_HeavyArmory.esp:000D6F",
+     "count": 1,
+     "worn": true,
+     "why": "guard of the elders' watch, at the Tselan gate by night: a sword of T2, bog-iron (the issue's blade (scale.json guard_issue), kit guard) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Black Marsh North.esp:037DF0",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Tsonac's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Black Marsh North.esp:037DF3",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Tsonac's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "King of the Murkmire.esp:27F428",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Tsonac's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 1,
+     "worn": false,
+     "why": "the levy's torch: Every guard carries one plain torch, as Skyrim's guards do through their gear lists: the night watch lights its way after dark. The torch itself, never a levelled list (decision 0035)."
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 8,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Gelmeen-Xo: guard, guard of the elders' watch, at the Tselan gate by night, W2; best tier T2"
+  },
+  {
+   "person": "tsonac.T1ARF9NVKN3FS7EPADB2JSPHYS",
+   "items": [
+    {
+     "item": "PrvtI_HeavyArmory.esp:000D6F",
+     "count": 1,
+     "worn": true,
+     "why": "guard of the elders' watch, at the Xanmeer's door: a sword of T2, bog-iron (the issue's blade (scale.json guard_issue), kit guard) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Black Marsh North.esp:037DF0",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Tsonac's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Black Marsh North.esp:037DF3",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Tsonac's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "King of the Murkmire.esp:27F428",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Tsonac's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 1,
+     "worn": false,
+     "why": "the levy's torch: Every guard carries one plain torch, as Skyrim's guards do through their gear lists: the night watch lights its way after dark. The torch itself, never a levelled list (decision 0035)."
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 4,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Bexul-Teht: guard, guard of the elders' watch, at the Xanmeer's door, W2; best tier T2"
+  },
+  {
+   "person": "tsonac.K1WFVTPY5ZJ4B19D7G69PWEGEZ",
+   "items": [
+    {
+     "item": "PrvtI_HeavyArmory.esp:000D6F",
+     "count": 1,
+     "worn": true,
+     "why": "guard of the elders' watch, at the Xanmeer's door: a sword of T2, bog-iron (the issue's blade (scale.json guard_issue), kit guard) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Black Marsh North.esp:037DF0",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Tsonac's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Black Marsh North.esp:037DF3",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Tsonac's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "King of the Murkmire.esp:27F428",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Tsonac's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 1,
+     "worn": false,
+     "why": "the levy's torch: Every guard carries one plain torch, as Skyrim's guards do through their gear lists: the night watch lights its way after dark. The torch itself, never a levelled list (decision 0035)."
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 9,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Shuvu-Lei: guard, guard of the elders' watch, at the Xanmeer's door, W2; best tier T2"
+  },
+  {
+   "person": "tsonac.JBHBVMP3KABSKZVSN2YBZ5Z5QH",
+   "items": [
+    {
+     "item": "PrvtI_HeavyArmory.esp:000D6F",
+     "count": 1,
+     "worn": true,
+     "why": "guard of the elders' watch, on the raft quay: a sword of T2, bog-iron (the issue's blade (scale.json guard_issue), kit guard) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Black Marsh North.esp:037DF0",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Tsonac's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Black Marsh North.esp:037DF3",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Tsonac's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "King of the Murkmire.esp:27F428",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Tsonac's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 1,
+     "worn": false,
+     "why": "the levy's torch: Every guard carries one plain torch, as Skyrim's guards do through their gear lists: the night watch lights its way after dark. The torch itself, never a levelled list (decision 0035)."
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 5,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Kaltul-Ja: guard, guard of the elders' watch, on the raft quay, W2; best tier T2"
+  },
+  {
+   "person": "tsonac.K0A6NNHENSGKZEMYYG6TP9DA3A",
+   "items": [
+    {
+     "item": "PrvtI_HeavyArmory.esp:000D6F",
+     "count": 1,
+     "worn": true,
+     "why": "guard of the elders' watch, on the round of the quay and the market: a sword of T2, bog-iron (the issue's blade (scale.json guard_issue), kit guard) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Black Marsh North.esp:037DF0",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Tsonac's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Black Marsh North.esp:037DF3",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Tsonac's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "King of the Murkmire.esp:27F428",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Tsonac's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 1,
+     "worn": false,
+     "why": "the levy's torch: Every guard carries one plain torch, as Skyrim's guards do through their gear lists: the night watch lights its way after dark. The torch itself, never a levelled list (decision 0035)."
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 10,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Meesh-Nakal: guard, guard of the elders' watch, on the round of the quay and the market, W2; best tier T2"
   }
  ],
  "traders": [

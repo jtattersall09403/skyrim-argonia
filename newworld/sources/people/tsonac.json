@@ -2,6 +2,7 @@
  "place_id": "tsonac",
  "about": "The people of Tsonac, the Stone-Sleepers' stepped stone city, cast from its record and from the rooms the owner's kit built for it (codex-city-kit-builder, build/tsonac-interior and build/tsonac-exterior): each home space is a room of the kit. Bed ids, spots and faces wait for the kit's intake.",
  "guard_body": "watch",
+ "cast_from": "f08ab7d656a0",
  "households": [
   {
    "id": "tsonac.household.TreeMindersHall",
@@ -111,6 +112,11 @@
   {
    "id": "tsonac.household.DreamLodgings",
    "home_space": "DreamLodgings",
+   "name": null
+  },
+  {
+   "id": "tsonac.household.watch",
+   "home_space": null,
    "name": null
   }
  ],
@@ -2217,7 +2223,7 @@
     "role": "head"
    },
    "role": "guard",
-   "trade": "captain of the elders' watch, who leads its four spears",
+   "trade": "captain of the elders' watch, who leads its eleven spears",
    "wealth": "W3",
    "level": null,
    "status": "alive",
@@ -2225,7 +2231,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "She leads the four spears of the elders' watch and keeps the key of the high cistern. In eleven years she has drawn a blade inside the city twice.",
+     "text": "She leads the eleven spears of the elders' watch and keeps the key of the high cistern. In eleven years she has drawn a blade inside the city twice.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:tsonac/dangers",
@@ -2246,7 +2252,7 @@
    "age_band": "grown",
    "age_band_why": "a working adult",
    "personality": {
-    "situation": "she has four people to watch a city and a road, and the caravan owners want two of them",
+    "situation": "she has eleven people to watch a city and a road, and the caravan owners want two of them",
     "attitude": "civil",
     "cares": "the terraces at night; the road; not frightening people",
     "register": "official",
@@ -2470,6 +2476,310 @@
     "cares": "his dream; the big steps; going fishing again",
     "register": "plain",
     "why": "he is the calmest person in the lodgings"
+   }
+  },
+  {
+   "id": "tsonac.3HZX2MGJA57HAZ6MAVC06ZRJZE",
+   "name": "Tzeel-Mota",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "sky-blue",
+   "household": {
+    "id": "tsonac.household.LowWatch",
+    "role": "levy"
+   },
+   "role": "guard",
+   "trade": "guard of the elders' watch, at the Thorn Gate by day",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He was a caravan spear on the Thorn road until a wamasu took the front wagon. He will tell you where on the road it happened and which side to walk.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:tsonac/people",
+      "place_note:tsonac/present"
+     ]
+    }
+   ],
+   "relations": [],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "He was a caravan spear on the Thorn road until a wamasu took the front wagon. He will tell you where on the road it happened and which side to walk.",
+    "attitude": "warm",
+    "cares": "travellers who mean to walk to Thorn alone",
+    "register": "plain",
+    "why": "follows from the post and the story they tell of themselves"
+   }
+  },
+  {
+   "id": "tsonac.M7SB8PS35TGJHR1J0F82V2SP53",
+   "name": "Nahkeesh",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "sky-blue",
+   "household": {
+    "id": "tsonac.household.LowWatch",
+    "role": "levy"
+   },
+   "role": "guard",
+   "trade": "guard of the elders' watch, at the Thorn Gate by night",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She heard singing from the river under the rope bridge on her first night. She has learnt the tune since and has told nobody the words.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:tsonac/people",
+      "place_note:tsonac/present"
+     ]
+    }
+   ],
+   "relations": [],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "She heard singing from the river under the rope bridge on her first night. She has learnt the tune since and has told nobody the words.",
+    "attitude": "curt",
+    "cares": "the river under the bridge",
+    "register": "plain",
+    "why": "follows from the post and the story they tell of themselves"
+   }
+  },
+  {
+   "id": "tsonac.KK95DFECKJKS12N1HNJ7Z6QKTP",
+   "name": "Paluxa",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "sky-blue",
+   "household": {
+    "id": "tsonac.household.HighWatch",
+    "role": "levy"
+   },
+   "role": "guard",
+   "trade": "guard of the elders' watch, at the Tselan gate by day",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "Her mother built the Tselan gate's lintel, and she will not let a cart scrape it.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:tsonac/people",
+      "place_note:tsonac/present"
+     ]
+    }
+   ],
+   "relations": [],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "Her mother built the Tselan gate's lintel, and she will not let a cart scrape it.",
+    "attitude": "civil",
+    "cares": "her mother's stonework",
+    "register": "plain",
+    "why": "follows from the post and the story they tell of themselves"
+   }
+  },
+  {
+   "id": "tsonac.5WRRCFVV286GKT4ZSZ5PCDX82B",
+   "name": "Gelmeen-Xo",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "sky-blue",
+   "household": {
+    "id": "tsonac.household.HighWatch",
+    "role": "levy"
+   },
+   "role": "guard",
+   "trade": "guard of the elders' watch, at the Tselan gate by night",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He hunted haj motas alone for years and finds a city wall a soft life. He still sleeps with his back to stone.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:tsonac/people",
+      "place_note:tsonac/present"
+     ]
+    }
+   ],
+   "relations": [],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "He hunted haj motas alone for years and finds a city wall a soft life. He still sleeps with his back to stone.",
+    "attitude": "curt",
+    "cares": "tracks in the mud outside the gate",
+    "register": "plain",
+    "why": "follows from the post and the story they tell of themselves"
+   }
+  },
+  {
+   "id": "tsonac.T1ARF9NVKN3FS7EPADB2JSPHYS",
+   "name": "Bexul-Teht",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "sky-blue",
+   "household": {
+    "id": "tsonac.household.watch",
+    "role": "head"
+   },
+   "role": "guard",
+   "trade": "guard of the elders' watch, at the Xanmeer's door",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He climbs the Xanmeer's steps before dawn to clear the snakes that come up to warm themselves on the stone. He carries each one down by hand.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:tsonac/people",
+      "place_note:tsonac/present"
+     ]
+    }
+   ],
+   "relations": [],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "He climbs the Xanmeer's steps before dawn to clear the snakes that come up to warm themselves on the stone. He carries each one down by hand.",
+    "attitude": "civil",
+    "cares": "the snakes on the temple steps",
+    "register": "plain",
+    "why": "follows from the post and the story they tell of themselves"
+   }
+  },
+  {
+   "id": "tsonac.K1WFVTPY5ZJ4B19D7G69PWEGEZ",
+   "name": "Shuvu-Lei",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "sky-blue",
+   "household": {
+    "id": "tsonac.household.watch",
+    "role": "levy"
+   },
+   "role": "guard",
+   "trade": "guard of the elders' watch, at the Xanmeer's door",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She once followed a light down a stair behind the Xanmeer that is not there by day. She has looked for the stair every night since.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:tsonac/people",
+      "place_note:tsonac/present"
+     ]
+    }
+   ],
+   "relations": [],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "She once followed a light down a stair behind the Xanmeer that is not there by day. She has looked for the stair every night since.",
+    "attitude": "curt",
+    "cares": "a stair that she cannot find again",
+    "register": "plain",
+    "why": "follows from the post and the story they tell of themselves"
+   }
+  },
+  {
+   "id": "tsonac.JBHBVMP3KABSKZVSN2YBZ5Z5QH",
+   "name": "Kaltul-Ja",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "sky-blue",
+   "household": {
+    "id": "tsonac.household.watch",
+    "role": "levy"
+   },
+   "role": "guard",
+   "trade": "guard of the elders' watch, on the raft quay",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He fell in love with a raft pilot who comes up the river twice a year. He asked for the quay and got it.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:tsonac/people",
+      "place_note:tsonac/present"
+     ]
+    }
+   ],
+   "relations": [],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "He fell in love with a raft pilot who comes up the river twice a year. He asked for the quay and got it.",
+    "attitude": "warm",
+    "cares": "a raft with a green sail",
+    "register": "plain",
+    "why": "follows from the post and the story they tell of themselves"
+   }
+  },
+  {
+   "id": "tsonac.K0A6NNHENSGKZEMYYG6TP9DA3A",
+   "name": "Meesh-Nakal",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "sky-blue",
+   "household": {
+    "id": "tsonac.household.watch",
+    "role": "levy"
+   },
+   "role": "guard",
+   "trade": "guard of the elders' watch, on the round of the quay and the market",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She lost two fingers to a slaughterfish and feeds the same fish every night from the end of the quay. She says they have an understanding.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:tsonac/people",
+      "place_note:tsonac/present"
+     ]
+    }
+   ],
+   "relations": [],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "She lost two fingers to a slaughterfish and feeds the same fish every night from the end of the quay. She says they have an understanding.",
+    "attitude": "civil",
+    "cares": "the slaughterfish, and what else is in the water",
+    "register": "plain",
+    "why": "follows from the post and the story they tell of themselves"
    }
   }
  ]
