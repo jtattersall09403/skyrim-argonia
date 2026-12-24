@@ -74,3 +74,15 @@ def test_a_fault_of_the_form_is_red_and_says_what_it_is():
     ok, out = qp.rows("quest.main.mn97: does not fit (check:not-placed, check:journal-text)\n"
                       "  check:not-placed: ref a: set its spot at old-ruin in the studio\n  check:journal-text: stage 5 too long\n")
     assert not ok and "journal-text: stage 5 too long" in out[0] and "old-ruin" not in out[0]
+
+
+def test_the_places_of_the_built_quests_alone_are_used(tmp_path, monkeypatch):
+    """2026-12-24: the set's reach check stopped on a place a built quest is placed in and no tree held a plan of."""
+    monkeypatch.chdir(tmp_path)
+    for n, place in (("98", "ruin-a"), ("99", "ruin-b")):
+        rec = Path(f"newworld/story/quests/main/mn{n}.yaml")
+        rec.parent.mkdir(parents=True, exist_ok=True)
+        rec.write_text(f"id: quest.main.mn{n}\nplacements:\n- anchor: {{place: {place}}}\n")
+        Path(f"newworld/places/{place}").mkdir(parents=True)
+        Path(f"newworld/places/{place}/place.json").write_text("{}")
+    assert qp.used('{"dial:quest.main.mn99:x": "0x800001"}') == ["ruin-b"]

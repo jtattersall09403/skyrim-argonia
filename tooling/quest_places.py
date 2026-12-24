@@ -9,6 +9,8 @@ check_my_place.sh, and the quest check takes it from the shared test's plans.
     ... | python3 tooling/quest_places.py --quests                  the ids of the quests whose record or lines changed
     ... | python3 tooling/quest_places.py --left <compile output>   the changed paths the game files read, once the
                                                                     quests that wait on a place not made are taken out
+    python3 tooling/quest_places.py --used                          the drafted places the quests in the game files are
+                                                                    placed in: the set's reach check reads each one's plan
     python3 tooling/quest_places.py --rows <compile output>         one verdict row for each quest the compiler left
                                                                     out of the game files; exit 1 on a red one
 
@@ -90,6 +92,10 @@ def had_ids(q: str, built: str) -> bool:
     return bool(re.search(re.escape(q) + r"(?![\w.])", built))
 
 
+def used(built: str, places: Path = PLACES) -> list[str]:
+    return quest_places((str(r) for r in RECORDS.glob("*/*.yaml") if had_ids(quest_of(str(r)) or "-", built)), places)
+
+
 def unfit(log: str) -> dict[str, tuple[set[str], list[str]]]:
     """{quest: (its owed terms, one line per fault)} of every quest the compiler left out, from its output."""
     out, cur = {}, None
@@ -136,6 +142,8 @@ def main(argv: list[str]) -> int:
         print(" ".join(sorted({q for p in sys.stdin if (q := quest_of(p.strip()))})))
     elif argv[:1] == ["--left"]:
         print("\n".join(left(sys.stdin, Path(argv[1]).read_text(encoding="utf-8"), built)))
+    elif argv[:1] == ["--used"]:
+        print(" ".join(used(built)))
     elif argv[:1] == ["--rows"]:
         ok, out = rows(Path(argv[1]).read_text(encoding="utf-8"), built)
         print("\n".join(out))

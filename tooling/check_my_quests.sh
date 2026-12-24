@@ -66,6 +66,13 @@ for pid in "${!from[@]}"; do
   [ "${from[$pid]}" = "out/places/shards/$pid" ] && continue
   rm -rf "out/places/shards/$pid"; cp -a "${from[$pid]}" "out/places/shards/$pid"
 done
+# a place a built quest is placed in and no tree holds a plan of is planned too: the set's reach check reads its walking
+# mesh, and stops without it
+if [ -n "${changed// }" ]; then
+  for pid in $("$py" tooling/quest_places.py --used); do
+    [ -f "out/places/shards/$pid/plan.json" ] || case " $changed " in *" $pid "*) ;; *) changed="$changed $pid" ;; esac
+  done
+fi
 # the places' own checks are check_my_place.sh's and none of their rows is printed here: built, never checked
 export ARGONIA_REFRESH_NO_CHECKS=1
 if [ -n "${changed// }" ]; then

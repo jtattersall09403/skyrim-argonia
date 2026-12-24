@@ -293,7 +293,8 @@ says how many spots and doors wait and at which places, and where nothing else t
 ends there, in under a minute; it is built, and read back, by the change that sets its last spot. A quest that is in
 the game files and loses a spot is red. For any other change the places the change uses (quest spots,
 people, a room's references, stock) are planned through the machine's admission, only where the newest plan made of
-them (the shared test's tree, the main tree) is not of your tree's files; a place's own checks are
+them (the shared test's tree, the main tree) is not of your tree's files, and so is any place a quest in the game files is placed
+in that has no plan yet (the reach check reads it); a place's own checks are
 `tooling/check_my_place.sh`'s. The run gives
 new form ids (`newworld/story/quests/formids.json`, `newworld/story/scenes/formids.json`, a place's `formids*.json`):
 leave them in the worktree as the run wrote them, never discarded, and run `make land`, which commits them by path
