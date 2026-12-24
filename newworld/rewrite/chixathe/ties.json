@@ -8,7 +8,7 @@
    "kind": "works",
    "people": [],
    "tie": "A cutter from Ayiin, her grown daughter and two men of the village work Daystone Cut. They sleep in the hut above the pool and go home to Ayiin when the ledge is cleared.",
-   "home_owed": "Homes for the crew at Ayiin, and talk of the stones that shine.",
+   "home_owed": "Kin of the crew at Ayiin, and talk of the stones that shine.",
    "other_owed": "The crew on the dry ledge, the hut with its cot and the cart track down to the Ayiin road.",
    "open": null,
    "said": [
@@ -38,8 +38,8 @@
    "other": "mine-20-m70",
    "kind": "works",
    "people": [],
-   "tie": "A kiln-master, his wife, their grown daughter and her husband the carter burn lime in the throat of a dead swamp leviathan. They are Noota Nara's people.",
-   "home_owed": "Homes at Noota Nara for the lime-burners.",
+   "tie": "A kiln-master, his wife, their grown daughter and her husband the carter burn lime in the throat of a dead swamp leviathan. They are Noota Nara's people and sleep at the kiln on working days.",
+   "home_owed": "Kin of the lime-burners at Noota Nara.",
    "other_owed": "The kiln in the beast's throat and the working face.",
    "open": null,
    "said": [
@@ -76,7 +76,6 @@
    "other_owed": "The cairn of chips and the ox track down to the river.",
    "open": null,
    "said": [
-    "place_note:mine-16-m69/people",
     "place_note:mine-16-m69/people",
     "place_note:oxayo/people"
    ]
@@ -190,8 +189,7 @@
    "open": null,
    "said": [
     "place_note:outpost-6-m65/people",
-    "place_note:outpost-6-m65/economy",
-    "place_note:outpost-6-m65/faith"
+    "place_note:outpost-6-m65/economy"
    ]
   },
   {
@@ -222,7 +220,7 @@
    "other_owed": "Hunters who say that they never had the chime.",
    "open": null,
    "said": [
-    "place_note:tribal-camp-4-m91/hooks"
+    "place_note:tribal-camp-4-m91/present"
    ]
   },
   {
@@ -253,7 +251,6 @@
    "other_owed": "The moored boat and the body at the landing.",
    "open": null,
    "said": [
-    "place_note:myroleon/present",
     "place_note:myroleon/present"
    ]
   },
@@ -271,6 +268,176 @@
    "said": [
     "place_note:outpost-2-m96/people",
     "place_note:outpost-2-m96/present"
+   ]
+  },
+  {
+   "id": "ayiin.elder-dreams",
+   "who": "The Ayiin elder",
+   "home": "ayiin",
+   "other": "tsonac",
+   "kind": "knows",
+   "people": [],
+   "tie": "The Ayiin elder reports dreams to Tsonac.",
+   "home_owed": "The elder's talk of the dreams.",
+   "other_owed": "A listener at Tsonac, most likely its tree-minder.",
+   "open": "The record does not say who at Tsonac hears the dreams.",
+   "said": [
+    "place_note:ayiin/people"
+   ]
+  },
+  {
+   "id": "mine-5-m64.pit-crews-owe-iron",
+   "who": "the pit crews of Tenmal Pits",
+   "home": "mine-5-m64",
+   "other": "outpost-6-m65",
+   "kind": "owes",
+   "people": [],
+   "tie": "The crew of Tenmal Pits owe Leaning Tree for last year's hides and put off paying.",
+   "home_owed": "Give the pit crews who owe and put off paying.",
+   "other_owed": "Give Leaning Tree people who talk of the debt.",
+   "open": null,
+   "said": [
+    "place_note:mine-5-m64/economy",
+    "place_note:outpost-6-m65/present"
+   ]
+  },
+  {
+   "id": "myroleon.herbs-and-eggs-to-korydon",
+   "who": "the healers of Myroleon",
+   "home": "myroleon",
+   "other": "korydon",
+   "kind": "trades",
+   "people": [],
+   "tie": "The healers of Myroleon send cures and dragon's-tongue up to Korydon and lay their eggs at the tree there.",
+   "home_owed": "Healers who take cures, dragon's-tongue and eggs upriver.",
+   "other_owed": "A buyer of dragon's-tongue and the tree where the eggs are laid.",
+   "open": null,
+   "said": [
+    "place_note:myroleon/economy",
+    "place_note:myroleon/people"
+   ]
+  },
+  {
+   "id": "outpost-2-m96.blackrose-boat-never-put-in",
+   "who": "a boat of Blackrose",
+   "home": "outpost-2-m96",
+   "other": "blackrose",
+   "kind": "hook",
+   "people": [],
+   "tie": "A boat from Blackrose never put in at the station, and robbers pick over the wreck of that boat on the open water.",
+   "home_owed": "Place robbers at the wreck, and give the station talk of the boat that never arrived.",
+   "other_owed": "Give Blackrose talk of the missing boat and of who was aboard.",
+   "open": null,
+   "said": [
+    "place_note:outpost-2-m96/present",
+    "place_give:outpost-2-m96/3"
+   ]
+  },
+  {
+   "id": "outpost-25-m71.grandson-guides-to-balormaak",
+   "who": "the silent grandson of Cypress Edge",
+   "home": "outpost-25-m71",
+   "other": "balormaak",
+   "kind": "works",
+   "people": [],
+   "tie": "The silent grandson of Cypress Edge knows quiet ways into Balormaak, and he teaches Sneak to the Journeyman rank.",
+   "home_owed": "The grandson who teaches Sneak.",
+   "other_owed": "The quiet ways into the ruin.",
+   "open": null,
+   "said": [
+    "place_note:outpost-25-m71/present"
+   ]
+  },
+  {
+   "id": "outpost-6-m65.hides-to-tenmal",
+   "who": "the hunters of Leaning Tree",
+   "home": "outpost-6-m65",
+   "other": "tenmal",
+   "kind": "trades",
+   "people": [],
+   "tie": "The hunters of Leaning Tree send hides and reeds to Tenmal, and lamp oil and iron come back.",
+   "home_owed": "Give the post hunters who carry goods out.",
+   "other_owed": "Give Tenmal buyers of hides and reeds, and sellers of lamp oil and iron.",
+   "open": null,
+   "said": [
+    "place_note:outpost-6-m65/economy",
+    "place_note:outpost-6-m65/present"
+   ]
+  },
+  {
+   "id": "outpost-7-m69.families-and-eggs-from-jal-veesa",
+   "who": "the wardens of Sunken Grove",
+   "home": "outpost-7-m69",
+   "other": "jal-veesa",
+   "kind": "kin",
+   "people": [
+    "jal-veesa.2W0S9FR08886SKP3HS2VPP27C9"
+   ],
+   "tie": "Sedge-Warden families come from Jal-Veesa to Sunken Grove, and the post sends its eggs north to the sap pool at Jal-Veesa. The post answers to the Jal-Veesa wardens, and youths go back north to marry.",
+   "home_owed": "Give the post egg carriers, and youths who will go north.",
+   "other_owed": "Give Jal-Veesa the wardens whom the post answers to, the families of the post, and the tree-minder at the sap pool; Weeltul is the tree-minder.",
+   "open": null,
+   "said": [
+    "place_note:outpost-7-m69/people",
+    "place_note:outpost-7-m69/present"
+   ]
+  },
+  {
+   "id": "oxayo.oxayo-elder-dreams",
+   "who": "Oxayo watch-elder",
+   "home": "oxayo",
+   "other": "tsonac",
+   "kind": "knows",
+   "people": [
+    "tsonac.CM1AFV4DAD88B2XEJMJNQD63N2",
+    "tsonac.4MDJGQHEPG6KSBKM9PZQ8KY7Y3"
+   ],
+   "tie": "The people of Oxayo walk their dreams to Tsonac to be told to the tree-minder, and lately four sleepers have had the same one, about sand.",
+   "home_owed": "An elder who speaks of the dreams that are walked to Tsonac.",
+   "other_owed": "A tree-minder who hears the dream about sand.",
+   "open": null,
+   "said": [
+    "place_note:oxayo/people"
+   ]
+  },
+  {
+   "id": "thorn.bronze-smith",
+   "who": "A smith of Thorn",
+   "home": "thorn",
+   "other": "balormaak",
+   "kind": "trades",
+   "people": [
+    "thorn.VFH1WE474HYHY3JT1HHZ3R0AEE"
+   ],
+   "tie": "A smith of Thorn will pay for the chest of Velothi bronze that hangs in a cabin in the harness hall under Balormaak.",
+   "home_owed": "A smith who buys the metal.",
+   "other_owed": "The chest of bronze in a hanging cabin.",
+   "open": null,
+   "said": [
+    "place_note:balormaak/present",
+    "place_note:balormaak/history"
+   ]
+  },
+  {
+   "id": "tsonac.tsonac-caravan-bodies",
+   "who": "Tsonac stone caravan owners and the dead guards' families",
+   "home": "tsonac",
+   "other": "tribal-camp-12-m71",
+   "kind": "hook",
+   "people": [
+    "tsonac.3TRG2SYGEV16114WN2X99SBBMA",
+    "tsonac.FDQ1GD32SDQSGJXS55YN5SVMFQ",
+    "tsonac.S4E6S8E8RSCEVQM792XN8S8180"
+   ],
+   "tie": "A Tsonac stone caravan lost three guards below the shelf, and their bodies hang on the feather poles.",
+   "home_owed": "Give Tsonac caravan owners and the dead guards' families, who ask for the bodies.",
+   "other_owed": "Place three bodies on the feather poles.",
+   "open": null,
+   "said": [
+    "place_note:tribal-camp-12-m71/present",
+    "person:tsonac.3TRG2SYGEV16114WN2X99SBBMA/backstory",
+    "person:tsonac.FDQ1GD32SDQSGJXS55YN5SVMFQ/trade",
+    "person:tsonac.S4E6S8E8RSCEVQM792XN8S8180/trade"
    ]
   }
  ],
