@@ -377,14 +377,14 @@ Giovesse, South Watch) read one grid, so one formula gives every place the same 
    d. `tools.kits.shot` compares both from the same stands: an outline change under 0.2 in 100, nothing seen from
       behind, and a reader who cannot tell which is which. The stands include a banner, a lit lantern, a thatched roof
       and a tree's moss close to, since those are what a cut spoils.
-   e. `blocks` with the same `--mend` and `--write` makes the game models and the place's `kit_blocks.json`. A piece
-      changed later is drawn alone, right but dear, until this step runs again, so a hand-over's pieces and the
-      streets drawn from them land in one landing, never the pieces first. Each written cut leaves its
+   e. `blocks` with the same `--mend` and `--write` makes the game models and each place's `kit_blocks.json`, all the
+      kit's places in one run. It is the last step of any change to a kit place's fixed pieces or their models, the
+      windows' glow included, and lands with that change: until it has run the changed pieces are drawn alone, right
+      but dear, and the draft check and `tooling/check_my_place.sh` fail on each square that is behind. Each written cut leaves its
       `leaks.json` for the next one, which starts from it without `--mend`; only the squares that changed are looked at again.
 
 A light kit (its shade in its models' corners) is right-sized as made, so nothing of it is cut and a to e are one command of
-seconds, `python -m tools.kits.economy.blocks <place> --write`, run after every hand-over and after the windows' glow, and
-landed with it.
+seconds, `python -m tools.kits.economy.blocks <place> --write`, run and landed as e says.
 
 A light kit places its own street lights, one row each in `fires.json`: `kit_fires` lays them and gives them the night,
 so `kit_lights --outside --write` is not run for it. Its windows still take their night glow

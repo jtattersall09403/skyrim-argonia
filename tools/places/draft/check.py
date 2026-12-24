@@ -529,6 +529,8 @@ def _check(place_id: str, bundles: Path, places: Path, gives: list | None, mode:
     from tools.places import kit_plants
     for room, rrefs in {**built_spaces, "exterior": refs}.items():
         bad += kit_plants.footing(rrefs, bases, "" if room == "exterior" else f" ({room})")
+    from tools.places import kit_blocks
+    bad += kit_blocks.stale(pdir, refs)          # its street blocks, drawn from the pieces and models as they are now
     # 15d. every stall someone's: a service-giver at it by day and goods on it (tools/places/draft/stalls.py)
     from tools.places.draft import stalls
     bad += stalls.faults(built_spaces, bases, io.read_jsonl(pdir / "people.jsonl"))
@@ -1022,7 +1024,7 @@ def _read_only(fn):
         io._LOADED.clear()
 
 
-SCOPES = ("seat", "life", "doors", "glaze", "floating", "lights", "signs", "ways", "promises", "rooms")   # `--only a,b`: seconds
+SCOPES = ("seat", "life", "doors", "glaze", "floating", "lights", "signs", "ways", "promises", "rooms", "blocks")   # `--only a,b`: seconds
 
 
 NEAR = 2100.0   # units (30 m): the pieces and world trees that can hold up a changed piece, for `floating` over rows
@@ -1034,7 +1036,8 @@ def scoped(place_id: str, names: set[str], bundles: Path = io.BUNDLES, places: P
     its seat rule gives), life (people at their work, shops open, R28 to R34), doors (every door of every space),
     glaze (the rooms' plain walls), floating (nothing floating, buried or a stand-in), lights (each light with its
     fixture, a hanging lantern on its limb), signs (each sign and post fixed by its triangles, clear of a head),
-    ways (every walk clear of solid pieces by their real shapes, tools/places/ways.py), promises (the promise list). `spaces`:
+    ways (every walk clear of solid pieces by their real shapes, tools/places/ways.py), promises (the promise list),
+    blocks (a kit city's street blocks as its pieces stand and are modelled, tools/places/kit_blocks.py). `spaces`:
     the doors of those spaces alone; `rows`: floating judged for those exterior rows alone, over the pieces within
     NEAR of them. The lane
     check (tools/places/lanecheck.py) runs those a change's rows reach; the full check runs after landing."""
@@ -1091,6 +1094,9 @@ def scoped(place_id: str, names: set[str], bundles: Path = io.BUNDLES, places: P
     if "ways" in names:
         from tools.places import ways
         out += ways.place_faults(place_id, places, bundles, only=rows)
+    if "blocks" in names:          # a kit city's streets drawn as they stand (tools/places/kit_blocks.py)
+        from tools.places import kit_blocks
+        out += kit_blocks.stale(pdir, refs)
     if "promises" in names:
         from tools.places import promises as promise_list
         out += promise_list.faults(place_id, pdir)

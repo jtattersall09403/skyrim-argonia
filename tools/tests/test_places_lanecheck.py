@@ -31,7 +31,8 @@ def _repo(tmp: Path) -> Path:
 
 
 def test_rules_reached():
-    assert L.rules_reached(["spaces/exterior/refs.jsonl"]) == {"seat", "lights", "signs", "ways", "doors"}
+    assert L.rules_reached(["spaces/exterior/refs.jsonl"]) == {"seat", "lights", "signs", "ways", "doors", "blocks"}
+    assert L.rules_reached(["kit_blocks.json"]) == {"blocks"}
     assert L.rules_reached(["promises.jsonl"]) == {"promises"}
     assert L.rules_reached(["place.json"]) == set(L.ALL)
 

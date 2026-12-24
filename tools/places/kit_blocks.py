@@ -2,20 +2,24 @@
 as Skyrim ships its own streets (docs/design/skyrim-asset-methods.md, 2.8), each piece left as its collision alone.
 
 The place's `kit_blocks.json` lists its blocks as tools/kits/economy made them: {"namespace", "blocks": [{"name", "pos",
-"model", "bounds", "far", "members": {row id: pose key}}]}. The place's own rows never change. `apply` runs in the build
+"model", "bounds", "drawn": the key of the models it was drawn from, "members": {row id: pose key}}]}. The place's own rows never change. `apply` runs in the build
 after the walking mesh and before the bases are made: a block whose members all stand as they stood when it was made
 becomes one static of ours, and each member's base its collision-only copy. A block with a member moved, added to its
-square by the kit or taken away, or whose model is newer than the block's, is left out and its pieces are drawn as they are: right, only dearer, until the blocks
-are made again."""
+square by the kit or taken away, or a piece's model changed since, is left out and its pieces are drawn as they are: right, only dearer, until the blocks
+are made again. `stale` is that judgement alone, over the place's rows: the draft check and the lane check fail on it."""
 from __future__ import annotations
 
+import hashlib
 import json
+import os
+from collections import defaultdict
 from pathlib import Path
 
-from tools.places.kit_intake import DERIVED, load, pose_key
+from tools.places.kit_intake import DERIVED, UNITS, load, pose_key
 
 FILE = "kit_blocks.json"
 SQUARE = 40.0        # metres of ground a side: Gideon's 13,526 draws come to about 860 (20 m: 1,993; 30 m: 1,167)
+FEW = 50             # a place with fewer kit pieces and no list of blocks draws each alone: South Watch has 19
 
 
 def solid_model(model: str) -> str:
@@ -43,10 +47,57 @@ def on_disk(model: str) -> bool:
     return (DERIVED / f"argonia-{ns}" / "meshes" / model.removeprefix("meshes/")).is_file()
 
 
-def made(model: str) -> float:
-    ns = model.removeprefix("meshes/").split("/")[1].lower()
-    f = DERIVED / f"argonia-{ns}" / "meshes" / model.removeprefix("meshes/")
-    return f.stat().st_mtime if f.is_file() else 0.
+def drawn(models) -> str | None:
+    """The key of some models' content; None where this machine lacks one, and nothing can be said. A file's sha is
+    kept by its size and time, so a city's thousand models are read once."""
+    kept = Path.home() / ".argonia" / "cache" / "kit-blocks-sha.json"
+    try:
+        known = json.loads(kept.read_text())
+    except (OSError, ValueError):
+        known = {}
+    h, new = hashlib.sha1(), False
+    for m in sorted({m.removeprefix("meshes/") for m in models}):
+        f = DERIVED / f"argonia-{m.split('/')[1].lower()}" / "meshes" / m
+        if not f.is_file():
+            return None
+        st = f.stat()
+        was = known.get(str(f))
+        if not was or was[:2] != [st.st_size, st.st_mtime_ns]:
+            was = known[str(f)] = [st.st_size, st.st_mtime_ns, hashlib.sha1(f.read_bytes()).hexdigest()]
+            new = True
+        h.update(f"{m} {was[2]}\n".encode())
+    if new:
+        kept.parent.mkdir(parents=True, exist_ok=True)
+        part = kept.with_suffix(f".{os.getpid()}")
+        part.write_text(json.dumps(known))
+        part.replace(kept)
+    return h.hexdigest()[:12]
+
+
+def why_not(block: dict, by_id: dict, table: dict) -> str | None:
+    """Why a block no longer shows what stands in its square, or None."""
+    rows = [by_id.get(i) for i in block["members"]]
+    for (i, key), r in zip(block["members"].items(), rows):
+        if r is None:
+            return f"{i} is gone"
+        if not member(r) or pose_key(r) != key:
+            return f"{i} has moved or changed"
+    now = drawn(table[r["base"]]["model"] for r in rows)
+    return "a model in it was made again after it" if now and now != block.get("drawn") else None
+
+
+def stale(place_dir: Path, rows: list[dict]) -> list[str]:
+    """The place's squares whose block is no longer what stands there, and the kit pieces no block draws."""
+    f, mine = place_dir / FILE, {r["id"]: r for r in rows if member(r)}
+    if not f.exists() and len(mine) < FEW:
+        return []
+    table, blocks = load(), json.loads(f.read_text())["blocks"] if f.exists() else []
+    cure = f"(python -m tools.kits.economy.blocks <every place of its kit> --write, skill place-kit-intake 5a; land {FILE} with the change)"
+    out = [f"street block {b['name']} is stale: {why} {cure}" for b in blocks if (why := why_not(b, {r["id"]: r for r in rows}, table))]
+    alone = defaultdict(list)
+    for i in mine.keys() - {i for b in blocks for i in b["members"]}:
+        alone[tuple(int(v // (SQUARE * UNITS)) for v in mine[i]["pos"][:2])].append(i)
+    return out + [f"street blocks leave out {len(v)} kit pieces, {min(v)} the first {cure}" for _, v in sorted(alone.items())]
 
 
 def apply(refs: list[dict], place_dir: Path, ids, by_cell: dict, cell_of) -> tuple[list[dict], list[str]]:
@@ -60,13 +111,9 @@ def apply(refs: list[dict], place_dir: Path, ids, by_cell: dict, cell_of) -> tup
     solids: dict[str, str] = {}
     for b in json.loads(f.read_text())["blocks"]:
         rows = [by_id.get(i) for i in b["members"]]
-        why = next((f"{i} is gone" if r is None else f"{i} has moved or changed" for (i, key), r in zip(b["members"].items(), rows)
-                    if r is None or not member(r) or pose_key(r) != key), None)
+        why = why_not(b, by_id, table)
         models = {table[r["base"]]["model"] for r in rows if r} if why is None else set()
         lost = [m for m in [b["model"], *map(solid_model, sorted(models))] if not on_disk(m)] if why is None else []
-        if why is None and not lost:     # a model taken in again under its old name: the block still draws the old one
-            newer = [m for m in sorted(models) if made(m) > made(b["model"]) + 1]
-            why = f"{newer[0]} was made again after it" if newer else None
         if why or lost:
             notes.append(f"kit block {b['name']} is not used, its pieces are drawn one by one: {why or f'no file {lost[0]}'}")
             continue

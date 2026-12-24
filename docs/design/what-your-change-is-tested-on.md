@@ -48,7 +48,8 @@ The lane check judges the rows your branch changed: `tooling/check_my_place.sh <
 runs, `python -m tools.places.lanecheck`). It takes every row changed since your branch left main, runs the draft
 check's rules those rows reach (seat, lights, signs, ways, doors of the changed rooms, rooms (every thing of
 ours in a changed room on a real surface and cut into nothing, by its triangles; cured by the room's `settle`), life, glaze,
-promises) and prints each finding of your branch as `FAIL`; a finding main already has is printed apart as main's
+promises, blocks (a kit city's street blocks as its pieces now stand and are modelled; cured by its last intake step,
+`python -m tools.kits.economy.blocks <the kit's places> --write`)) and prints each finding of your branch as `FAIL`; a finding main already has is printed apart as main's
 and never blocks. Run it after each hand change, not once at the end: a fault is cheapest the minute it is made.
 Helstrom with a change to its outdoor pieces: measured below. Nothing is built before landing; the place's game files
 and every built check (footing, streets, navmesh, people on the walking mesh) run after landing in the shared test,

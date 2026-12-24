@@ -77,3 +77,45 @@ def test_a_light_kits_pieces_are_joined_as_they_are_made():
     donor, p, u, n, i, c = got["wall.dds", "x"]
     assert donor == "a.nif|0" and i.tolist() == [[0, 1, 2], [3, 4, 5]] and p[4].tolist() == [7, 0, 0]
     assert np.allclose(np.linalg.norm(n, axis=1), 1) and c[:, 0].tolist() == [.5] * 3 + [.25] * 3
+
+
+def test_street_blocks_that_no_longer_show_what_stands_there_fail_the_place(tmp_path, monkeypatch):
+    """A rewrite remembered by hand is forgotten: a moved piece, a new one and a model made again each turn the check red."""
+    _plan(tmp_path, monkeypatch, files=("Wall.nif", "blocks/a.nif", "solids/Wall.nif"))
+    monkeypatch.setattr(B.Path, "home", lambda: tmp_path)
+    monkeypatch.setattr(B, "FEW", 5)
+    d = tmp_path / "p"
+    rows = [{"id": f"p.{i}", "base": "W", "kind": "static", "pos": [i, 0, 0], "rot": [0, 0, 0], "scale": 1, "kit": {"id": str(i)}} for i in range(2)]
+    plan = json.loads((d / B.FILE).read_text())
+    plan["blocks"][0]["drawn"] = B.drawn([WALL["model"]])
+    (d / B.FILE).write_text(json.dumps(plan))
+    assert B.stale(d, rows) == []
+    assert "p.1 has moved" in B.stale(d, [rows[0], {**rows[1], "pos": [9, 0, 0]}])[0]
+    assert "leave out 1 kit pieces, p.7" in B.stale(d, [*rows, {**rows[0], "id": "p.7"}])[0]
+    (tmp_path / "derived/argonia-x/meshes/Argonia/X/Wall.nif").write_bytes(b"glowing")
+    assert "made again" in B.stale(d, rows)[0]
+    (tmp_path / "derived/argonia-x/meshes/Argonia/X/Wall.nif").unlink()
+    assert B.stale(d, rows) == []                     # a machine without the kit's models judges the placements alone
+    (d / B.FILE).unlink()
+    assert B.stale(d, rows) == [] and "leave out 6" in B.stale(d, [{**rows[0], "id": f"q{i}"} for i in range(6)])[0]
+
+
+def test_a_few_shaded_pieces_do_not_make_a_kit_light(monkeypatch):
+    """Some of Gideon's models carry colours in their corners; joined whole for it, its streets were 11.6 million triangles."""
+    from tools.kits.economy import blocks as E
+    monkeypatch.setattr(E, "shaded", lambda f: f.startswith("s"))
+    assert not E.light({"s1", "a", "b"}) and E.light({"s1", "s2", "a"})
+
+
+def test_a_painted_part_of_a_cut_kit_keeps_its_paint(tmp_path, monkeypatch):
+    """The red strakes of Gideon's boats were plain cedar once their street was one model."""
+    import numpy as np
+
+    from tools.kits.economy import blocks as E
+    P, U, tri = np.eye(3, dtype="f4"), np.zeros((3, 2), "f4"), np.array([0, 1, 2])
+    np.savez(tmp_path / "a.npz", **{f"{k}{i}": v for i in (0, 1) for k, v in (("P", P), ("U", U), ("I", tri))},
+             C0=np.ones((3, 4), "f4"), C1=np.tile(np.array([.72, .18, .18, 1], "f4"), (3, 1)))
+    monkeypatch.setattr(E.K, "decoded", lambda f: (tmp_path / "a.npz", ["t/cedar.dds", "t/cedar.dds"]))
+    plain, red = E.shapes(tmp_path / "a.nif")
+    assert plain == "t/cedar.dds" and E.Path(red).stem == "cedar" and not E.paint(plain, 3)
+    assert np.allclose(E.paint(red, 3)[0][0], [.72, .18, .18, 1], atol=.04)

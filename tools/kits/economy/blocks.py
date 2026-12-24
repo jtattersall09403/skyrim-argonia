@@ -71,10 +71,13 @@ def short(*what) -> str:
 # ---- 1. each model once --------------------------------------------------------------------------------------------
 
 def shapes(f: Path) -> dict:
-    """A model's shapes joined by texture: {texture: (first shape's number, P, U, I)}"""
+    """A model's shapes joined by texture: {texture: (first shape's number, P, U, I)}. A shape painted in its corners'
+    colours (a boat's red strake) stands apart, its texture followed by `#` and its paint, the mean of them."""
     npz, tex = K.decoded(f)
     z, got = np.load(npz), defaultdict(list)
     for i, t in enumerate(tex):
+        if f"C{i}" in z and (z[f"C{i}"][:, :3] < .97).any():
+            t += "#" + bytes(np.minimum(np.round(z[f"C{i}"][:, :3].mean(0) * 16) * 16, 255).astype("u1").tolist()).hex()
         got[t].append((i, z[f"P{i}"], z[f"U{i}"], z[f"I{i}"].reshape(-1, 3)))
     out = {}
     for t, v in got.items():
@@ -84,9 +87,14 @@ def shapes(f: Path) -> dict:
     return out
 
 
+def paint(t: str, n: int) -> list:
+    """[the corners' colours] of `n` corners under a key of `shapes`, or none where it is not painted."""
+    return [np.tile(np.array([*bytes.fromhex(t.partition("#")[2]), 255], "f4") / 255, (n, 1))] if "#" in t else []
+
+
 def once(f: Path) -> tuple[str, Path]:
     st = f.stat()
-    out = CACHE / f"{f.stem}-{short('c6', st.st_mtime_ns, st.st_size, FIRST)}.npz"
+    out = CACHE / f"{f.stem}-{short('c6', st.st_mtime_ns, st.st_size, FIRST, *(['paint'] if shaded(f) else []))}.npz"
     if out.exists():
         return f.name, out
     far_file, near, arr, tex, donor = f.with_name(f.stem + "_lod_0.nif"), shapes(f), {}, [], []
@@ -395,6 +403,11 @@ def shaded(f: Path) -> bool:
     return any(k.startswith("C") for k in np.load(K.decoded(f)[0]).files)
 
 
+def light(files: set[Path]) -> bool:
+    """Whether a place is of a light kit: most of its models are shaded so. A few of Gideon's plants are too, and it is cut."""
+    return sum(map(shaded, files)) * 2 > len(files)
+
+
 def as_made(f: Path) -> list:
     """A model's drawn shapes: [((picture, its look), "model|shape", P metres, UV, N, I, C)]"""
     from tools.places.assets import nifglb
@@ -454,7 +467,7 @@ def make(places: list[str], o: dict, jobs: int = 2, plugin: Path | None = None,
     t0, table = time.time(), load()
     rows = [(p, r, model_file(r, table)) for p in places for r in rows_of(p)]
     org = origin(places[0])
-    if any(shaded(f) for f in {f for *_, f in rows}):
+    if light({f for *_, f in rows}):
         squares, memo = defaultdict(list), {}
         for p, r, f in rows:
             pos = np.array(r["pos"]) / UNITS - org
@@ -525,12 +538,13 @@ def write(places: list[str], got: dict, org, jobs: int = 3) -> None:
         name = f"{sq[0]}_{sq[1]}"
         model = f"{folder}/blocks/{place}_{name.replace('-', 'm')}.nif"
         P = np.concatenate([g[1] for g in groups.values()]) * UNITS
-        models.append(dict(path=home / model, name=f"{place}_{name}", groups=[(home / folder / (d := (g[0] or donors[t]).split("|"))[0], int(d[1]), *g[1:]) for t, g in groups.items()]))
+        models.append(dict(path=home / model, name=f"{place}_{name}", groups=[(home / folder / (d := (g[0] or donors[t]).split("|"))[0], int(d[1]), *g[1:], *(paint(t, len(g[1])) if isinstance(t, str) else [])) for t, g in groups.items()]))
         for r in rows:
             m = table[r["base"]]["model"].removeprefix("meshes/")
             solids[m] = (home / m, home / B.solid_model(m))
         lists[place].append({"name": name, "pos": [round(float(v), 2) for v in (mid + org) * UNITS], "model": model,
                              "bounds": [np.floor(P.min(0)).astype(int).tolist(), np.ceil(P.max(0)).astype(int).tolist()],
+                             "drawn": B.drawn(table[r["base"]]["model"] for r in rows),
                              "members": {r["id"]: pose_key(r) for r in rows}})
     nifs.write_blocks(models, jobs)
     nifs.write_solids(list(solids.values()), jobs)
@@ -546,7 +560,7 @@ def leave(got: dict, org, out: Path) -> None:
     listed = {}
     for (place, sq), (mid, groups, rows) in got.items():
         name = f"{place}_{sq[0]}_{sq[1]}"
-        np.savez(out / f"{name}.npz", tex=np.array([t if isinstance(t, str) else t[0] for t in groups]),
+        np.savez(out / f"{name}.npz", tex=np.array([t.partition("#")[0] if isinstance(t, str) else t[0] for t in groups]),
                  **{f"{k}{i}": x for i, g in enumerate(groups.values()) for k, x in zip("PUNIC", g[1:])})
         listed[name] = [(mid + org).tolist(), sum(len(g[4]) for g in groups.values()), len(groups), len(rows)]
     (out / "blocks.json").write_text(json.dumps(listed))
