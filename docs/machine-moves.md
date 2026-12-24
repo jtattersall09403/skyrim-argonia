@@ -257,14 +257,17 @@ anything else a lane runs that may pass 0.5 GB (a scratch script, a render, a ca
    work runs in its own admitted children is owed nothing), whatever waits ahead of it. The safety is a brake, not a
    reservation: memory pressure (`/proc/pressure/memory` some avg10) past 10% stops new starts, and past it for a
    minute the youngest measurement or background job is paused (SIGSTOP) until pressure is under half (SIGCONT); never
-   a kill, never work. Full processors never hold a job: it starts at a lower priority. A head short of memory past
+   a kill, never work. Full processors hold only a job whose own
+   runs, or runs like it, were measured over a core-minute, ten minutes at most. A head short of memory past
    its pass time drains the machine (no new start above 1.5 GB) only when every job that must end has a measured
    duration due within that time; a look daemon at the head never drains. A job alone always starts.
 3. A lane's studio and a look daemon are admitted, charged what they hold, and leave after five minutes with no
    request; the owner's studio (port 8765) is never queued or closed.
 4. What escapes it is seen: the tick lists every process over 0.5 GB outside the admission with its lane
-   (`python3 tooling/machine_memory.py bypass`), and a script in a scratch folder that passes 0.5 GB outside it says
-   so on its own stderr (`tooling/scratch_guard.py`, loaded by the venv). The tick also ranks every command family by
+   (`python3 tooling/machine_memory.py bypass`), and no script of a lane does: one in `~/.argonia/scratch`,
+   `~/.argonia/state` or the session scratchpad is admitted in its own process before its first line runs, as is any
+   script measured over 0.5 GB or a core-minute (`tooling/scratch_guard.py`, loaded by the venv), and the same script on
+   the same arguments never runs twice at once. The tick also ranks every command family by
    measured peak times runs (`machine_memory.py memory`); the family at the top not yet in
    `tools/places/memory_optimised.json` is the next to be made lighter, its before and after measured.
 5. The lane check's test budget is seconds of a machine of its own: wall time counts at the share of a core one task

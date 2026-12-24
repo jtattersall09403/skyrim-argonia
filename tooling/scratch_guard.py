@@ -1,17 +1,20 @@
 """Installed into the machine's venv as argonia_scratch_guard (tooling/heavy_install.sh), loaded at every start of
-its python by a .pth line: no script of a lane's scratch
-holds more than 0.5 GB unknown to the machine's admission.
+its python by a .pth line: no script of a lane runs unknown to the machine's admission (tools/places/heavy_lock.py).
 
-- A script of a lane's scratch folder (~/.argonia/scratch/<lane>/) whose kind has been measured over 0.5 GB before
-  starts again as `~/.argonia/bin/heavy <the same command>`: it waits its turn like any heavy job.
-- Any other python started from there is watched, and once it holds more than 0.5 GB outside the admission it is booked
-  and told so by the admission itself (heavy_lock.catch), whether or not a job of the admission is there to look; every
-  other python of the machine is caught by the jobs that run and wait."""
+- A script of a lane's folders (FOLDERS: ~/.argonia/scratch, ~/.argonia/state, the session scratchpad) is admitted before
+  its first line runs, and so is one that lies anywhere else once a run of it has taken over 0.5 GB or a core-minute. The
+  admission lets a light one, or one nothing has measured, start as soon as memory holds it, and measures the run.
+- It is admitted in its own process: its pid, its input and what stops it stay its own. What it starts asks for itself.
+- The same script on the same arguments never runs twice at once: the second starts when the first has ended.
+- Any other python started from a lane's folder (inline code, a module) is watched, and once it holds more than 0.5 GB
+  outside the admission it is booked and told so (heavy_lock.catch); every other python of the machine is caught by the
+  jobs that run and wait."""
 import os
+import re
 import sys
 
 _HOME = os.path.expanduser("~")
-_SCRATCH = _HOME + "/.argonia/scratch/"
+FOLDERS = re.compile(rf"(?:{re.escape(_HOME)}/\.argonia/(?:scratch|state)|/tmp/claude-\d+/.+/scratchpad)/")
 _OVER = 0.5 * 2**30
 _EVERY = float(os.environ.get("ARGONIA_GUARD_EVERY", "3"))
 
@@ -34,14 +37,62 @@ def _command() -> list:
 
 
 def _script(argv: list) -> str:
-    """The scratch script a command runs, or ''."""
+    """The script a command runs, whole path, or '' (inline code, a module, a tool of the venv's own)."""
+    value = False
     for x in argv[1:]:
-        if x == "-c" or x == "-m" or x == "-":
+        if value:                       # the value of -X or -W
+            value = False
+        elif x in ("-c", "-m", "-"):
             return ""
-        if not x.startswith("-"):
+        elif x in ("-X", "-W"):
+            value = True
+        elif not x.startswith("-"):
             p = os.path.abspath(x)
-            return p if p.startswith(_SCRATCH) else ""
+            return p if p.endswith(".py") and not p.startswith(sys.prefix + "/") else ""
     return ""
+
+
+def _named(script: str) -> bool:
+    """Whether the admission's record speaks of a script of this name at all: read as bytes, for every start asks."""
+    d = os.environ.get("ARGONIA_PLACES_LOCK_FILE")
+    d = os.path.splitext(d)[0] + ".pool" if d else _HOME + "/.argonia/locks/heavy"
+    try:
+        with open(d + "/estimates.json", "rb") as f:
+            return os.path.basename(script).encode() in f.read()
+    except OSError:
+        return False
+
+
+class _OnlyWaits:
+    """Stands for a stream while a script is admitted: a line that says it waits goes to its own errors, no other."""
+
+    def __init__(self, to):
+        self.to = to
+
+    def write(self, s):
+        if "waiting:" in s or "never" in s:
+            self.to.write(s.rstrip("\n") + "\n")
+        return len(s)
+
+    def flush(self):
+        self.to.flush()
+
+
+def _admit(lib, kind: str, call: str, world: str) -> None:
+    """This process admitted for its whole life; its run is measured when it ends."""
+    import atexit
+    import contextlib
+    job = lib.heavy_lock(kind, world=world, call=call, stray=True)
+    quiet = _OnlyWaits(sys.stderr)
+    with contextlib.redirect_stdout(quiet), contextlib.redirect_stderr(quiet):
+        job.__enter__()
+    me = os.getpid()
+
+    def end():
+        if os.getpid() == me:           # never a forked child's end
+            with contextlib.redirect_stdout(quiet), contextlib.redirect_stderr(quiet):
+                job.__exit__(None, None, None)
+    atexit.register(end)
 
 
 def _start() -> None:
@@ -50,18 +101,18 @@ def _start() -> None:
     here = os.getcwd() + "/"
     argv = _command()
     script = _script(argv)
-    if not (script or here.startswith(_SCRATCH)):
+    ours = bool(FOLDERS.match(script))
+    if script and (ours or _named(script)) and (lib := _lib()) is not None and hasattr(lib, "for_admission"):
+        full = [argv[0], *[script if os.path.abspath(x) == script else x for x in argv[1:]]]
+        d, kind = lib.lock_dir(), lib.command_kind(full)
+        up = set(lib.ancestors(os.getpid()))
+        inside = any(e["pid"] in up for _, e in lib._entries(d, "running"))
+        if not inside and (ours or lib.for_admission(d, kind)):
+            # one that has held over half a gigabyte is a job that may read the world, as `heavy` runs it
+            _admit(lib, kind, lib.call_of(full, here), "read" if (lib.estimate(d, kind) or 0) > _OVER else "none")
+            return
+    if not (ours or FOLDERS.match(here)):
         return
-    front = _HOME + "/.argonia/bin/heavy"
-    if script and os.path.isfile(front) and (lib := _lib()) is not None:
-        full = [argv[0], *[os.path.abspath(x) if os.path.abspath(x) == script else x for x in argv[1:]]]
-        d = lib.lock_dir()
-        inside = {e["pid"] for _, e in lib._entries(d, "running")} & set(lib.ancestors(os.getpid()))
-        if not inside and (lib.estimate(d, lib.command_kind(full)) or 0) > _OVER:
-            print(f"scratch guard: {os.path.basename(script)} has held over 0.5 GB before: run inside the admission",
-                  file=sys.stderr, flush=True)
-            exe = sys.executable
-            os.execv(exe, [exe, front, exe, *full[1:]])     # the front's own start is not a scratch script: no loop
     import threading
     import time
 

@@ -674,6 +674,8 @@ def owed(e: dict, d: Path | None = None) -> float:
         return 0.0
     held = tree_rss(e["pid"])
     ran = time.time() - float(e.get("t0") or time.time())
+    if e.get("stray") and e.get("measuring") and ran > YOUNG_S:
+        return 0.0   # a script nothing measured: no measure says it will grow, and what it holds is counted as it does
     if holds_children(e) or (ran > YOUNG_S and held < 0.1 * charge(e)):
         return 0.0   # a wrapper whose work runs in children admitted on their own (the shared test): owed nothing
     # owed for its whole run until it has reached its kind's measured peak (its charge): a job admitted on a small early
@@ -1087,7 +1089,7 @@ def shorter(d: Path, me: dict, q: list) -> dict | None:
     mine, need = work(me["kind"]), cpu_need(d, me["kind"])
     for f, e in q:
         theirs = cpu_need(d, e["kind"])
-        if e.get("pid") != me.get("pid") and not long_lived(e["kind"]) and work(e["kind"]) < mine \
+        if e.get("pid") != me.get("pid") and not long_lived(e["kind"]) and not twin(d, e) and work(e["kind"]) < mine \
                 and held + theirs <= cores < held + theirs + need \
                 and may_run(d, f, e["kind"], q, _fits_entry(d, e)[0], time.time()):
             return e
@@ -1388,8 +1390,41 @@ def _rules():
             return _RULES.get("mod") or sys.modules[__name__]
     return _RULES["mod"]
 
+def _root(cwd: str) -> str:
+    """The checkout a folder lies in, or ''."""
+    p = Path(cwd)
+    return next((str(x) for x in (p, *p.parents) if (x / ".git").exists()), "")
+
+
+def call_of(argv, cwd: str) -> str:
+    """What makes two runs of a script the same work: the script, its arguments (a file by its whole path) and the
+    checkout it is run in; '' for a command that is no script."""
+    argv = _bare(list(map(str, argv)))
+    at = next((i for i, a in enumerate(argv) if a.endswith((".py", ".sh")) and "=" not in a), None)
+    if at is None or at > 1 and any(not a.startswith("-") or a in ("-m", "-c") for a in argv[1:at]):
+        return ""
+    whole = [os.path.normpath(os.path.join(cwd, a)) for a in argv[at:]]
+    return "\0".join([_root(cwd), whole[0], *(w if os.path.exists(w) else a for w, a in zip(whole[1:], argv[at + 1:]))])
+
+
+def twin(d: Path, me: dict) -> dict | None:
+    """The running job that is this very call (call_of): this one starts when it has ended. Never a job this one was
+    started inside."""
+    if not me.get("call"):
+        return None
+    up = {me.get("pid"), *(me.get("ancestors") or [])}
+    return next((e for _, e in _entries(d, "running") if e.get("call") == me["call"] and e["pid"] not in up), None)
+
+
+def for_admission(d: Path, kind: str) -> bool:
+    """Whether what is measured of a script says it is the admission's: a run over half a gigabyte or a core-minute."""
+    raw = estimates(d)
+    like = _measured_like(raw, kind)
+    return (estimate(d, kind) or 0.0) > STRAY or any(max(_core_s(raw, k)) > BRIEF_CORE_S for k in like)
+
+
 def acquire(kind: str, wait: bool = True, world: str = "read", fixed: float | None = None,
-            declared: float | None = None) -> Path:
+            declared: float | None = None, call: str = "", stray: bool = False) -> Path:
     """Wait to be admitted, memory and the world together; return the running entry (the job counts as running while it
     exists). With wait False, admitted now or BlockingIOError."""
     global WAITED
@@ -1405,6 +1440,7 @@ def acquire(kind: str, wait: bool = True, world: str = "read", fixed: float | No
         fixed = declared
     for f, e in _entries(d, "running"):   # booked as a stray before it asked: from here its own entry stands for it
         if e.get("stray") and e["pid"] == os.getpid():
+            call = call or e.get("call", "")
             f.unlink(missing_ok=True)
     rules = _rules()
     first_lane = hasattr(rules, "is_first") and rules.is_first({"kind": kind, "cwd": os.getcwd()})
@@ -1413,7 +1449,8 @@ def acquire(kind: str, wait: bool = True, world: str = "read", fixed: float | No
     name = f"{asked}-{time.time_ns():020d}-{os.getpid()}"
     me = {"kind": kind, "pid": os.getpid(), "cwd": os.getcwd(), "world": world, "admission": VERSION,
           "ancestors": ancestors(os.getpid()), **({"holds_children": True} if os.environ.get(CHILDREN) == "1" else {}),
-          **({"fixed": fixed} if fixed is not None else {})}
+          **({"fixed": fixed} if fixed is not None else {}), **({"call": call} if call else {}),
+          **({"stray": True} if stray else {})}
     ticket = d / "queue" / name
     ticket.write_text(json.dumps(me))
     t0, said, cycled, waited_for = time.time(), "", False, ""
@@ -1469,6 +1506,8 @@ def acquire(kind: str, wait: bool = True, world: str = "read", fixed: float | No
                 if run_now and hasattr(rules, "cpu_turn"):
                     run_now, turn = rules.cpu_turn(d, me, q, time.time() - t0)
                     why = turn or why
+                if hasattr(rules, "twin") and (same := rules.twin(d, me)):
+                    run_now, why = False, f"the same call runs already, pid {same['pid']}: this one starts when it has ended"
                 if run_now:
                     est = (rules.admit_estimate(d, kind) if hasattr(rules, "admit_estimate") else estimate(d, kind)) \
                         if fixed is None else fixed
@@ -1631,9 +1670,11 @@ def settle() -> None:
 
 @contextmanager
 def heavy_lock(kind: str = "place build", expect_gb: float | None = None, wait: bool = True, world: str | None = None,
-               fixed_gb: float | None = None, declared_gb: float | None = None):
+               fixed_gb: float | None = None, declared_gb: float | None = None, call: str = "", stray: bool = False):
     """Admitted for memory and the world together. `world`: what the job does to the world (none, read, write; by default
-    by its kind, world_mode); `fixed_gb`: the peak it declares instead of its kind's measure (never recorded)."""
+    by its kind, world_mode); `fixed_gb`: the peak it declares instead of its kind's measure (never recorded); `call`: the
+    script and arguments it runs (call_of), never run twice at once; `stray`: a script the scratch guard brings in whole:
+    a job of its own that it admits by itself takes the entry's place."""
     for k, v in DOTNET_GC.items():   # the .NET tools it starts (an extract, a place build step)
         os.environ.setdefault(k, v)
     global _depth, _held
@@ -1651,7 +1692,7 @@ def heavy_lock(kind: str = "place build", expect_gb: float | None = None, wait: 
         if _depth == 0:
             t_ask = time.time()
             _held = acquire(kind, wait, mode, None if fixed_gb is None else fixed_gb * GB,
-                            None if declared_gb is None else declared_gb * GB)
+                            None if declared_gb is None else declared_gb * GB, call, stray)
             waited_s = time.time() - t_ask
             if mode in ("read", "write"):
                 os.environ[GRANT] = mode
@@ -1893,7 +1934,8 @@ def main(argv=None) -> int:
             waited = now - int(f.name.split("-")[1]) / 1e9
             wok, wwhy = world_free(d, f, e, q)
             tok, twhy = cpu_turn(d, e, q, waited)
-            state = twhy if not tok else "runs at its next poll" if may_run(d, f, e["kind"], q, ok, now) else (
+            same = twin(d, e)
+            state = f"the same call runs already, pid {same['pid']}" if same else twhy if not tok else "runs at its next poll" if may_run(d, f, e["kind"], q, ok, now) else (
                 why if not ok else wwhy if not wok else f"fits, but waits its turn behind {q[0][1]['kind']} pid {q[0][1]['pid']}")
             print(f"queue: {e['kind']} pid {e['pid']} (class {f.name[0]}, waited {waited:.0f} s): {state.split('; running:')[0]}")
         for line in [stalled(d)] + cycles(d, q, now):
@@ -1922,7 +1964,7 @@ def main(argv=None) -> int:
     if a.children:
         os.environ[CHILDREN] = "1"
     kind = command_kind(cmd) if a.kind == "heavy" else a.kind
-    with heavy_lock(kind, world=a.world, fixed_gb=a.gb, declared_gb=a.declare):
+    with heavy_lock(kind, world=a.world, fixed_gb=a.gb, declared_gb=a.declare, call=call_of(cmd, os.getcwd())):
         os.environ.pop(CHILDREN, None)
         env = dict(os.environ) if a.children else {**os.environ, "ARGONIA_HEAVY_HELD": "1"}
         return subprocess.run(cmd, env=env).returncode

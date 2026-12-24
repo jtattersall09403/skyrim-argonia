@@ -1,0 +1,110 @@
+"""The scratch guard, installed in a home of the test's own: which scripts it brings into the admission, and how."""
+import json
+import os
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+@pytest.fixture
+def home(tmp_path):
+    lib = tmp_path / ".argonia/lib/heavy_lock"
+    lib.mkdir(parents=True)
+    (lib / "heavy_lock.py").write_bytes((ROOT / "tools/places/heavy_lock.py").read_bytes())
+    site = tmp_path / "site"
+    site.mkdir()
+    (site / "sitecustomize.py").write_bytes((ROOT / "tooling/scratch_guard.py").read_bytes())
+    for d in ("scratch/lane", "state/lane"):
+        (tmp_path / ".argonia" / d).mkdir(parents=True)
+    return tmp_path
+
+
+def _env(home):
+    env = {k: v for k, v in os.environ.items() if not k.startswith(("ARGONIA_", "PYTEST_", "HEAVY_"))}
+    return {**env, "HOME": str(home), "PYTHONPATH": str(home / "site"), "ARGONIA_HEAVY_MEM_GB": "12", "ARGONIA_HEAVY_PSI": "0",
+            "ARGONIA_HEAVY_PSI_FULL": "0"}
+
+
+def _go(home, *cmd, **kw):
+    return subprocess.Popen([sys.executable, *map(str, cmd)], env=_env(home), stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                            text=True, cwd=kw.pop("cwd", home), **kw)
+
+
+def _record(home):
+    f = home / ".argonia/locks/heavy/estimates.json"
+    return json.loads(f.read_text()) if f.exists() else {}
+
+
+SAY = "import os, sys; print(os.getpid(), sys.stdin.read(), flush=True)"
+
+
+def test_a_script_of_state_or_scratch_is_measured_in_its_own_process_and_says_nothing_of_it(home):
+    for folder in ("scratch", "state"):
+        f = home / f".argonia/{folder}/lane/{folder}_x.py"
+        f.write_text(SAY)
+        p = _go(home, f, "one", stdin=subprocess.PIPE)
+        out, err = p.communicate("in", timeout=60)
+        assert out.split() == [str(p.pid), "in"] and err == "" and p.returncode == 0
+    kinds = set(_record(home))
+    assert {"script lane scratch_x.py one", "state_x.py one"} <= kinds
+    assert not list((home / ".argonia/locks/heavy/running").iterdir())
+
+
+def test_a_script_elsewhere_is_brought_in_once_measured_over_a_core_minute(home):
+    f = home / "repo_tool.py"
+    f.write_text(SAY)
+    _go(home, f, stdin=subprocess.PIPE).communicate("", timeout=60)
+    assert "repo_tool.py" not in _record(home)
+    pool = home / ".argonia/locks/heavy"
+    pool.mkdir(parents=True, exist_ok=True)
+    (pool / "estimates.json").write_text(json.dumps({"repo_tool.py big": [0.1], "_cpu": {"repo_tool.py big": [1.0]},
+                                                     "_dur": {"repo_tool.py big": [61.0]}}))
+    _go(home, f, stdin=subprocess.PIPE).communicate("", timeout=60)
+    assert "repo_tool.py" in _record(home)
+
+
+def test_the_same_call_waits_for_the_first_and_another_does_not(home):
+    """2026-12-24 12:21: 12 to 21 `sheet.py check` at once, bayou.json twice, at load 49."""
+    f = home / ".argonia/state/lane/sheet.py"
+    f.write_text("import sys, time, pathlib\nprint(time.time(), flush=True)\n"
+                 "time.sleep(6 if sys.argv[-1] == 'slow' else 0)\nprint(time.time())\n")
+    (home / "a.json").write_text("")
+    first = _go(home, f, "check", home / "a.json", "slow")
+    begun = float(first.stdout.readline())
+    same = _go(home, f, "check", "a.json", "slow")                  # the same file by its short name
+    other = _go(home, f, "check", "b.json")
+    assert float(other.communicate(timeout=60)[0].split()[0]) < begun + 6
+    out, err = same.communicate(timeout=60)
+    assert float(out.split()[0]) >= float(first.communicate(timeout=60)[0].split()[-1])
+    assert f"the same call runs already, pid {first.pid}" in err
+
+
+def test_a_killed_script_holds_nobody_and_what_a_script_starts_never_waits_for_it(home):
+    f = home / ".argonia/scratch/lane/again.py"
+    f.write_text("import subprocess, sys, os, time\nif os.environ.get('IN'):\n    print('inner'); sys.exit()\n"
+                 "print(subprocess.run([sys.executable, *sys.argv], env={**os.environ, 'IN': '1'}, capture_output=True, "
+                 "text=True).stdout, flush=True)\ntime.sleep(60)\n")
+    p = _go(home, f)
+    assert p.stdout.readline().strip() == "inner"
+    p.kill()
+    p.wait()
+    t = time.time()
+    q = _go(home, f)
+    assert q.stdout.readline().strip() == "inner" and time.time() - t < 30
+    q.kill()
+    q.wait()
+
+
+def test_the_session_scratchpad_is_a_lanes_folder_and_a_tool_of_the_venv_is_no_script():
+    code = ("import sys; sys.argv = ['x']; import importlib.util as u; s = u.spec_from_file_location('g', sys.orig_argv[-1]);"
+            "m = u.module_from_spec(s); s.loader.exec_module(m);"
+            "print(bool(m.FOLDERS.match('/tmp/claude-1000/s/2543/scratchpad/m.py')), bool(m.FOLDERS.match('/tmp/x/m.py')),"
+            "repr(m._script(['python', sys.prefix + '/bin/x.py'])), m._script(['python', '-X', 'dev', '/a/b.py', '-m']))")
+    out = subprocess.run([sys.executable, "-c", code, str(ROOT / "tooling/scratch_guard.py")], capture_output=True, text=True,
+                         cwd="/", env={**os.environ, "ARGONIA_HEAVY_HELD": "1"})
+    assert out.stdout.split() == ["True", "False", "''", "/a/b.py"], out.stderr

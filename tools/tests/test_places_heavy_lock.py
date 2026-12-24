@@ -1524,7 +1524,12 @@ def test_of_two_waiters_the_shorter_takes_the_cores_that_hold_one(tmp_path, monk
     assert not ok and "shorter short pid 6" in why
     assert HL.cpu_turn(d, q[1][1], q, 0, "1")[0]
     assert HL.cpu_turn(d, q[0][1], q, HL.CPU_WAIT_S, "1")[0]               # passed for its wait, never for ever
-    (d / "running" / "1-2-12").unlink()
+    f = d / "running" / "1-2-12"
+    f.write_text(json.dumps({**json.loads(f.read_text()), "call": "c"}))
+    q[1][1]["call"] = "c"
+    assert HL.cpu_turn(d, q[0][1], q, 0, "1")[0]                           # the shorter waits for its own twin to end
+    del q[1][1]["call"]
+    f.unlink()
     assert HL.cpu_turn(d, q[0][1], q, 0, "1")[0]                           # room for both: neither waits
 
 
