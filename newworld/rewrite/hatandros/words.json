@@ -2,7 +2,7 @@
  {
   "file": "story/design/quests/lines/house-cardruhn.md",
   "old": "at the top of Kornakim's tower holds a spell-lit fire that has never gone out, because a soul is bound in its\nfire-stone (a Skyrim black soul gem mesh under our name). Ervyn wants the stone (four round domes sunk in the dunes and a hooked black tower that pours white fire, with the inner hall and the ancestors' tablets beside the court; the brazier is added).",
-  "new": "at the top of Kornakim's tower once held a spell-lit fire, fed by a soul bound in its\nfire-stone (a Skyrim black soul gem mesh under our name). The soul is spent and the brazier is cold, but the stone is still in its socket and Ervyn wants it (four round domes sunk in the dunes and a hooked black tower; the inner hall is entered through the broken crown of a dome and is half full of sand).",
+  "new": "at the top of Kornakim's tower once held a spell-lit fire, fed by a soul bound in its\nfire-stone (a Skyrim black soul gem mesh under our name). The soul is spent and the brazier is cold, but the stone is still in its socket and Ervyn wants it (four round domes sunk in the dunes and a hooked black tower; the inner rooms are entered through the broken crown of a dome and are half full of sand, and a railed beam leads out from the watch-room to the brazier).",
   "why": "no fire burns for ever at Kornakim now; the errand, the captain, the hole and the cache stand"
  },
  {
@@ -19,26 +19,38 @@
  },
  {
   "file": "story/design/quests/lines/house-cardruhn.md",
-  "old": "(the halls are stacked inside the piers, and sea water covers the floor of the barred lowest hall to the knee)",
-  "new": "(the halls are stacked inside the towers, and sea water covers the floor of the barred lowest hall to the knee)",
-  "why": "as above"
- },
- {
-  "file": "story/design/quests/lines/house-cardruhn.md",
-  "old": "(three square courts lie one inside another, the tower is gone and a stair goes down into its shadow as far as a flooded cistern; the steward's ghost is the record's boss)",
-  "new": "(three square courts lie one inside another under sheets of spider silk, and behind a tall door frame in the inmost a ramp goes down a spiders' pit to the halls and a flooded cistern; the steward's ghost is the record's boss)",
-  "why": "the shadow of a tower is gone; courts, cistern and ghost stand"
- },
- {
-  "file": "story/design/quests/lines/house-cardruhn.md",
-  "old": "A Sarpa lookout (King of\nthe Murkmire's raider, as the ecology binds the Sarpa) shoots at anyone on the reed-path.",
-  "new": "A hired archer of Dalvela's (King of\nthe Murkmire's raider) shoots at anyone on the reed-path.",
+  "old": "Dalvela's apprentice and her dead, the Sarpa lookout on the reed-path",
+  "new": "Dalvela's apprentice and the dead he has raised, the hired archer on the reed-path",
   "why": "no Sarpa is met"
  },
  {
   "file": "story/design/quests/lines/house-cardruhn.md",
-  "old": "Dalvela's apprentice and her dead, the Sarpa lookout on the reed-path",
-  "new": "Dalvela's apprentice and the dead he has raised, the hired archer on the reed-path",
+  "old": "where knee-deep water has trapped\nslaughterfish (the halls are stacked inside the piers, and sea water covers the floor of the barred lowest hall to the knee)",
+  "new": "where slaughterfish are trapped in a\nflooded burial pit (the halls are stacked inside the towers; sea water covers the floor of the barred lowest hall to the knee, and the pit in it is deep)",
+  "why": "slaughterfish cannot live in water to the knee; and the ruin's new form"
+ },
+ {
+  "file": "story/design/quests/lines/house-cardruhn.md",
+  "old": "with knee-deep water and slaughterfish, and the chest",
+  "new": "with water to the knee, slaughterfish in its flooded pit, and the chest",
+  "why": "as above"
+ },
+ {
+  "file": "story/design/quests/lines/house-cardruhn.md",
+  "old": "and an apprentice of hers tends it with her\nraised dead (three square courts lie one inside another, the tower is gone and a stair goes down into its shadow as far as a flooded cistern; the steward's ghost is the record's boss). A Sarpa lookout (King of\nthe Murkmire's raider, as the ecology binds the Sarpa) shoots",
+  "new": "and an apprentice of hers tends it with the\ndead he has raised (three square courts lie one inside another under sheets of spider silk, and in the inmost a ramp goes down a spiders' pit to the halls and a flooded cistern; the steward's ghost is the record's boss). A hired archer (King of\nthe Murkmire's raider) shoots",
+  "why": "the shadow of a tower is gone and no Sarpa is met; the courts, the cistern and the ghost stand"
+ },
+ {
+  "file": "story/design/quests/lines/house-cardruhn.md",
+  "old": "They fight Dalvela's apprentice and her dead with Sun Fire and Turn Undead, or command her dead from under\nher (Command Undead)",
+  "new": "They fight Dalvela's apprentice and his dead with Sun Fire and Turn Undead, or command his dead from under\nhim (Command Undead)",
+  "why": "the apprentice is a man, as in the record"
+ },
+ {
+  "file": "story/design/quests/lines/house-cardruhn.md",
+  "old": "King of the Murkmire's Sarpa raiders (each bound in the ecology)",
+  "new": "King of the Murkmire's raiders (each bound in the ecology)",
   "why": "no Sarpa is met"
  },
  {
@@ -92,7 +104,7 @@
  {
   "file": "newworld/sources/demographics/regions.json",
   "old": "The clay-mound people, Stone-Sleepers, Root-Folk and Sarpa.",
-  "new": "The clay-mound people, Stone-Sleepers, Root-Folk and the descendants of the slaves who rose in the Arnesian War.",
+  "new": "The clay-mound people, Stone-Sleepers, Root-Folk and the descendants of those who took the ground back after the Arnesian War.",
   "why": "as above"
  },
  {
