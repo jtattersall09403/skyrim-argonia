@@ -176,6 +176,39 @@
     "place_note:tribal-camp-28-m76/economy",
     "place_note:virtluush/economy"
    ]
+  },
+  {
+   "id": "arorha.arorha-elders-council",
+   "who": "Arorha elders and egg-carriers",
+   "home": "arorha",
+   "other": "aroxhu",
+   "kind": "kin",
+   "people": [],
+   "tie": "Elders from Arorha sit on Aroxhu's council of seven, and Arorha families moved up to Aroxhu's mounds. Arorha's eggs go to the hatching-tree at Aroxhu, three days' walk inland.",
+   "home_owed": "Talk of the council seat and of eggs going to Aroxhu.",
+   "other_owed": "An elder from Arorha on the council, and the Hist that receives the eggs.",
+   "open": null,
+   "said": [
+    "place_note:aroxhu/history",
+    "place_note:aroxhu/people",
+    "place_note:aroxhu/present",
+    "place_note:arorha/people"
+   ]
+  },
+  {
+   "id": "tydeos.tydeos-chime-menders",
+   "who": "Tydeos chime-menders",
+   "home": "tydeos",
+   "other": "korydon",
+   "kind": "works",
+   "people": [],
+   "tie": "The menders of Tydeos mend chimes for Korydon and trade with the town.",
+   "home_owed": "Give Tydeos menders at the forge, and goods for passing parties.",
+   "other_owed": "Give Korydon people who send chimes for mending.",
+   "open": null,
+   "said": [
+    "place_note:tydeos/economy"
+   ]
   }
  ],
  "drop": [

@@ -118,5 +118,17 @@
   "old": "The Weapon Mat is nine Sarpa in reed tents, feathered poles and high perches on a rise, a tribal camp with no streets.",
   "new": "Field of Many Swords is three totems over one roofed trench, a camp with no streets.",
   "why": "the camp's new form"
+ },
+ {
+  "file": "newworld/sources/people/thorn.json",
+  "old": "\"place_note:bala-karag/hooks\"",
+  "new": "\"place_note:bala-karag/present\"",
+  "why": "the one form has no hooks; the relic-seller's buyer is told in present"
+ },
+ {
+  "file": "newworld/sources/people/thorn.json",
+  "old": "\"place_note:virtluush/hooks\"",
+  "new": "\"place_note:virtluush/present\"",
+  "why": "the one form has no hooks; the relic-seller's buyer is told in present"
  }
 ]
