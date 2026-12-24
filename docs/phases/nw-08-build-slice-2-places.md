@@ -95,7 +95,7 @@ travel stops, the places reached on foot, the places in sight of the way, the qu
 61. Soulrest (soulrest), not drafted: MN13: a travel stop
 62. Jal-Veesa (jal-veesa), drafted: MN15: a travel stop
 63. Urvyn Farm (farm-m6-m64), not drafted: MN15: passed near the end
-64. Calvian Waystation (imperial-ruin-m7-m61), not drafted: MN15: passed near the end
+64. Calvian Waystation (imperial-ruin-m7-m61), drafted to 93 per cent (f6f5f0092, 24 December): MN15: passed near the end
 65. Gemin (gemin), not drafted: MN15 stage 10: the quest's place
 66. Aroxhu (aroxhu), not drafted: MN16: a travel stop
 67. Hirecan (hirecan), not drafted: MN16: passed on the way from Aroxhu
