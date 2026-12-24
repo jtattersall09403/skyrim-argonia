@@ -227,6 +227,22 @@
    "said": [
     "place_note:yalugo/present"
    ]
+  },
+  {
+   "id": "outpost-m16-m68.well-at-agia-nero",
+   "who": "the Root-Folk of Tum-Deek",
+   "home": "outpost-m16-m68",
+   "other": "agia-nero",
+   "kind": "wanted",
+   "people": [],
+   "tie": "The Root-Folk of Tum-Deek drew their water from the well at Agia Nero until the drowned watch came out on its stair, and they want it cleared.",
+   "home_owed": "One of the four who asks for the well to be cleared and pays in salves.",
+   "other_owed": "The well with its stair, sweet water at the foot of it, and the drowned watch.",
+   "open": null,
+   "said": [
+    "place_note:outpost-m16-m68/history",
+    "place_note:agia-nero/present"
+   ]
   }
  ],
  "drop": []

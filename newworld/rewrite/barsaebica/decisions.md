@@ -383,3 +383,7 @@ All seventeen passed the independent reader on 2026-12-24, after six readings; t
 - The echo of the main quest's opening in a book at Gandranen is gone with the book, as the review orders. No quest record uses it.
 - For the lane of the minor places, since these are shared files: the old rows of `place_designs.jsonl` and `place_checks.jsonl` for these places are
   overtaken by each record's `made` and `quest_needs`; the tie `jal-veesa.ruin-wardens.gemin` still asks a question about a quest that no longer goes to Gemin.
+- The powers that the Hist at Marzai and the sapling at Tum-Deek give are rows of the province's communion table (`newworld/sources/magic/magic.json`), which
+  many settlements have and which this work does not own. They are not counted as marvels: neither place is about them.
+- After the first reading of the finished records: the raised slaves went from Vanua Nen (Aransel has them), the crabs from Agia Nero (Luntoc has them) and
+  two prizes are found and no longer handed over (Luntoc, Leaning Willow). A new tie joins Tum-Deek to the well at Agia Nero.

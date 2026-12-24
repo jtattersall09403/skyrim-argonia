@@ -14,7 +14,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "The Ayleid lord of this house made sculptures out of his Argonian slaves. They are standing yet, as bone on silver rods, in rows on both sides of a white court under the marsh. There are irons on their ankles. Some have a sword in the hand.",
+   "summary": "The Ayleid lord of this house made sculptures out of his Argonian slaves. They are standing yet, as bone on silver rods, in rows on both sides of a white court under the marsh. Swords have been put into the hands of some.",
    "name_from": {
     "from": "built",
     "by": "the Barsaebic lord who built it, soon after 1E 198",
@@ -38,12 +38,12 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "One white arch, tall and thin, stands on a bare mound in the reeds. Carved stakes lean toward it from all sides, with their faces turned inward. Behind the arch a white stair goes down round a shaft that is open to the sky. Water drips in the shaft, and daylight falls on the court at the bottom.",
+     "text": "One white arch, tall and thin, stands on a bare mound in the reeds. Carved stakes lean toward it from all sides, with their faces turned inward. Behind the arch a white stair goes down round a shaft that is open to the sky. Water drips in the shaft. Daylight falls on the court at the bottom.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "under",
-     "text": "A square court lies at the foot of the shaft, with a gallery of posed dead on each side. The lord's workroom and his tomb open off it. The servants whom he raised stand among the sculptures and cannot be told from them until they move.",
+     "text": "A square court lies at the foot of the shaft, with a gallery of posed dead on each side. All have irons round the neck and ankles. The lord's workroom and his tomb open off the court.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -58,7 +58,7 @@
     },
     {
      "aspect": "present",
-     "text": "The warden sets a carved ward-stake for each of the dead. Many are still blank. The captives scratched their marks inside their iron collars, so she pays for each collar and carves what she reads. Soldiers pull her stakes up.",
+     "text": "Many of the warden's stakes are still blank. The captives scratched marks inside their collars, so she pays a visitor for each one. The hunter of Tum-Deek took a carved stone from the mound and wants it put back.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -168,7 +168,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "The Ayleids sank this bath-house below the level of the marsh, so that it would fill by itself. The floods that come in each year have no way out. Every hall is under water now, with a dry ledge in each, a short swim from the last.",
+   "summary": "The Ayleids sank this bath-house below the level of the marsh, so that it would fill by itself. The floods that come in each year have no way out. Whoever goes through its halls now has to swim from one dry ledge to the next.",
    "name_from": {
     "from": "built",
     "by": "the Barsaebic Ayleids who built the bath, soon after 1E 198",
@@ -197,7 +197,7 @@
     },
     {
      "aspect": "under",
-     "text": "A stair goes down from the rim into a robing hall with a dry gallery. A warm hall, a cold hall and a sluice chamber lie beyond it, flooded to the lintels. Every dive between them is a short one. Green light comes down through the water.",
+     "text": "A stair goes down from the rim into a robing hall with a dry gallery. A warm hall, a cold hall and a sluice chamber lie beyond it under water, each with a dry ledge. Every dive is a short one. Green light comes down through the water.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -212,17 +212,17 @@
     },
     {
      "aspect": "present",
-     "text": "Relic-diggers pulled up the ward-stake on the west side to clear a path for a sledge. One of them lies dead on the rim, bitten through. Hulzeeth of Teel-Fen wants the stake put back.",
+     "text": "Relic-diggers pulled up the ward-stake on the west side to clear a path for a sledge. One of them lies dead on the rim, bitten through. Hulzeeth, a warden at Teel-Fen, wants the stake put back.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "Barsaebic Ayleids built it after 1E 198 for the lords of Loriasel. Its stone gate opens inward only, and it has been silted fast since they went.",
+     "text": "Barsaebic Ayleids built it after 1E 198 for the lords of Loriasel. Its stone gate opens only inward. Silt has blocked it since they went.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "dangers",
-     "text": "Crocodiles lie in the basin and slaughterfish in the halls. The raised bath slaves wait on the last dry floor.",
+     "text": "Crocodiles lie in the open basin. Slaughterfish swim in the drowned halls.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -243,7 +243,7 @@
    "gives": [
     {
      "kind": "unique-item",
-     "detail": "the Bather's Ring, whose wearer's wounds close faster, on a hook above the last warm pool",
+     "detail": "the Bather's Ring, whose wearer's wounds close faster, on a hook above the ledge of the warm hall",
      "count": 1,
      "sharp": true
     },
@@ -256,18 +256,12 @@
     {
      "kind": "combat-creature",
      "detail": "slaughterfish in the drowned halls",
-     "count": 4,
-     "reward": "treasure"
-    },
-    {
-     "kind": "combat-foes",
-     "detail": "Argonian skeletons, the raised bath slaves, on the dry floor of the last hall",
-     "count": 4,
+     "count": 6,
      "reward": "boss-chest"
     },
     {
      "kind": "boss-chest",
-     "detail": "the bath-mistress's chest beside the last pool, with oils, rings and elven silver",
+     "detail": "the bath-mistress's chest on the ledge of the sluice chamber, with oils, rings and elven silver",
      "count": 1
     },
     {
@@ -323,7 +317,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "A Hist died here in the First Era and left seven bare roots standing by a black lake, as high as a hall. A young Hist grows on top of them. It cannot yet fill its egg pool. Four gatherers fetch sap out of the dead ones.",
+   "summary": "Seven bare roots, each as high as a hall, stand by a black lake. The Hist that they belonged to has been dead since the First Era. A young one grows on top, too small to fill its own egg pool with sap. Some is left in the dead roots.",
    "name_from": {
     "from": "built",
     "by": "the gatherers who came from Helstrom to tend the young tree",
@@ -357,22 +351,22 @@
     },
     {
      "aspect": "people",
-     "text": "An old alchemist, two sisters who gather sap and a hunter, all Root-Folk of Helstrom. They believe that the old tree and the young one are of one mind, as all Hist are.",
+     "text": "An old alchemist, two sisters and a hunter, all Root-Folk of Helstrom. They fetch sap out of the dead roots for the pool. They believe that both trees are of one mind, as all Hist are.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "Salves of amber and lake herbs go north to Helstrom. Fort Rustmoth buys cures.",
+     "text": "Salves of amber and lake herbs go north to Helstrom and to the soldiers of Fort Rustmoth.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "present",
-     "text": "A rootworm came up the dead root this summer and could not pass the fallen end. The last full taps are behind it and the egg pool is low. The hunter wants a carved stone taken back to Aransel.",
+     "text": "A rootworm came up the dead root this summer and lies in front of the last full taps. The sisters want word of the first eggs taken to Helstrom. The hunter wants a carved stone returned to Aransel.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "The tribe went north when the old Hist died. The sapling took root within living memory, and Root-Folk came back to tend it.",
+     "text": "The tribe went north when the old Hist died. The sapling took root within living memory. Root-Folk came back to tend it. Until last winter they drank at Agia Nero.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -497,7 +491,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "A wide funnel of racks stands on its narrow end, matted on the outside with reed. Twelve rows lean outward round the hearth, so that each drips clear of the row beneath. There is one gap to walk in by. A low hut stands beside it. A causeway of stones comes out through the shallows. It smells of fish oil.",
+     "text": "A wide funnel of racks stands on its narrow end, matted on the outside with reed. Twelve rows lean outward round the hearth, so each drips clear of the row beneath. There is one gap to walk in by. A low hut stands beside it. A causeway of stones comes out through the shallows. The islet smells of fish oil.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -512,12 +506,12 @@
     },
     {
      "aspect": "economy",
-     "text": "Trodh oil, sold to hunters. Fort Gysilla sends a boat for perch, smoked on a separate frame.",
+     "text": "Trodh oil, sold to hunters. The garrison of Fort Gysilla sends a boat for perch, smoked on a separate frame.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "present",
-     "text": "Giant mudcrabs have bred among the warm bones and dug out the footing of the hearth. The fire is out and the season's catch hangs raw. Gysilla's boat has gone home half empty twice.",
+     "text": "Giant mudcrabs have bred among the warm bones and dug out the footing of the hearth. The fire is out and the season's catch hangs raw. The garrison's boat has gone home half empty twice.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -527,7 +521,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Cooked trodh kills travellers other than Argonians. Giant mudcrabs are in the cistern.",
+     "text": "Cooked trodh is deadly to all but Argonians. Giant mudcrabs are in the cistern.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -548,7 +542,7 @@
    "gives": [
     {
      "kind": "treasure",
-     "detail": "a stoppered horn of old trodh oil, a poison for a blade, stronger than what the family sells, given by the mother for clearing the cistern",
+     "detail": "a stoppered horn of old trodh oil, a poison for a blade, stronger than what the family sells, on the ledge of the cistern",
      "count": 1,
      "sharp": true
     },
@@ -561,7 +555,7 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "the grandfather's box on the ledge of the cistern, with orcish arms and pearls",
+     "detail": "the grandfather's box behind the last heap of bones, with orcish arms and pearls",
      "count": 1
     },
     {
@@ -647,7 +641,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "One kiln climbs the whole hill at Marzai, twelve red chambers from the landing to the top. The lake floods its shore every year and no timber grows there. The village burns one fire at the foot of the hill. Its heat goes up through all twelve.",
+   "summary": "One kiln climbs the whole hill at Marzai, twelve red chambers from the landing to the top. The lake floods its shore every year and no timber grows there. The stokers burn one fire at the foot of the hill. Its heat goes up through all twelve.",
    "name_from": {
     "from": "map"
    },
@@ -655,12 +649,12 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "Red humps climb the slope, each higher than the last, with smoke along the ridge and a small Hist at the summit in a ring of tiles. Houses lean on both flanks for the warmth. A stair runs up beside them. Pots dry on every roof, and the beach below is made of shards.",
+     "text": "Red humps climb the slope, each higher than the last, with smoke along the ridge and a small Hist at the summit in a ring of tiles. Houses lean on both flanks for the warmth. A stair runs up beside them. Pots dry on every roof. The beach below is made of shards.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "under",
-     "text": "The chambers open into one another by doors of full height, so the hill can be climbed inside the kiln. Under it are the clay diggings, propped galleries on two levels. Their mouth, behind the seventh chamber, has been bricked up.",
+     "text": "The chambers open into one another by doors of full height, so the hill can be climbed inside the kiln. Under it are the clay diggings, propped galleries on two levels. The potters bricked up their mouth. The floor of the seventh chamber has since split open above them.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -670,12 +664,12 @@
     },
     {
      "aspect": "economy",
-     "text": "Pots go to Truowa and Aroxhu for salt and tin. Kaj-Uxith sells them cypress for the fire.",
+     "text": "Pots go to Truowa and Aroxhu for salt and tin. Carvers at Kaj-Uxith sell them cypress to burn.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "present",
-     "text": "A voriplasm, a crawling green slime, got into the diggings and killed the best stoker. The props gave, and the red-glaze chamber has split. At night there is a light on the lake where no boat should be.",
+     "text": "A voriplasm, a crawling green slime, killed a stoker in the diggings. The split chamber is for the red glaze. At night a barge shows a lantern below the kiln. A wisp farther out draws egg-carriers into deep water.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -685,7 +679,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "The lowest chamber is alight. A voriplasm is in the diggings, a wisp on the lake and slaughterfish off the jetty.",
+     "text": "The lowest chamber is alight. A voriplasm is in the diggings, a wisp on the lake, slaughterfish off the jetty.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -861,7 +855,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "One thick grey trunk stands on an islet, bare of branches and broken off flat at the top, with lit windows at five heights. Inside, a ramp winds up round an open middle, past carved rooms, to the sky. Every wall has adze marks on it, and the air smells of fresh-cut wood.",
+     "text": "One thick grey trunk stands on an islet, bare of branches and broken off flat at the top, with lit windows at five heights. Inside, a ramp winds up round an open middle, past carved rooms, to the sky. Every wall has adze marks on it. The air smells of fresh-cut wood.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -871,7 +865,7 @@
     },
     {
      "aspect": "people",
-     "text": "A bow-maker, two carvers, a boat-woman and an old man who cooks. The tree was never a Hist, so they go home to Helstrom to hatch and to be buried.",
+     "text": "A bow-maker, two carvers, a boat-woman and an old man who cooks. The tree was never a Hist. Their eggs and their dead both go home to Helstrom.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -912,7 +906,7 @@
    "gives": [
     {
      "kind": "unique-item",
-     "detail": "the Heartwood Bow, of black drowned cypress, which does the damage of a far costlier bow, made by the bow-maker for whoever brings the heartwood",
+     "detail": "the Heartwood Bow, of black drowned cypress, which hits as hard as an ebony bow, made by the bow-maker for whoever brings the heartwood",
      "count": 1,
      "sharp": true
     },
@@ -1011,7 +1005,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "A sandbar in the lake will not bear a post, so the family there grew a house. Four round rooms of living willow stand one on another. Its roots were trained as well, into an eel-trap as large as a room. The third room is dying.",
+   "summary": "A sandbar in the lake will not bear a post, so the family there grew a house. Four round rooms of living willow stand one on another. The third is dying. The cause is under water, where the roots have been trained into an eel-trap.",
    "name_from": {
     "from": "built",
     "by": "the boatmen of the lake, who steer by it",
@@ -1035,7 +1029,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "A leaning stack of green baskets stands in the shallows under a wide crown that hangs to the water. Each room is a ball of woven living stems with a door of full height. A stair of stems winds up the outside. Eel-smoke comes out of the lowest door. Yellow leaves are falling from the third room.",
+     "text": "A leaning stack of green baskets stands in the shallows under a wide crown that hangs to the water. Each room is a ball of woven living stems, high enough to stand in. A stair of stems winds up the outside. Eel-smoke comes out of the lowest door. Yellow leaves are falling from the third room.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1055,7 +1049,7 @@
     },
     {
      "aspect": "present",
-     "text": "Ripper eels came into the trap two years ago, so the roots have not been cut back since. They have choked one another, and the room that they feed is dying. The father will pay whoever clears the trap.",
+     "text": "Ripper eels came into the trap two years ago, so the roots have not been cut back since. They have choked one another and no longer feed the third room. The father will pay whoever clears the trap.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1086,7 +1080,7 @@
    "gives": [
     {
      "kind": "unique-item",
-     "detail": "the Green Shield, a light round shield grown in one piece on the tree, which makes its bearer better at blocking, given by the father for clearing the trap",
+     "detail": "the Green Shield, a light round shield grown in one piece on the tree, which makes its bearer better at blocking, still on its stem above the dry shelf of the trap",
      "count": 1,
      "sharp": true
     },
@@ -1191,7 +1185,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "The tower at Agia Nero sank, and the spring that it was built for went down with it. Each garrison put another storey on top and carried the well up through it. The well goes down through seven storeys now, with a stair round it, to the first yard.",
+   "summary": "The tower at Agia Nero sank. The spring that it was built for went down with it. Each garrison put another storey on top and carried the well up through it, until the well was seven storeys deep. A stair still goes round it to the first yard.",
    "name_from": {
     "from": "map"
    },
@@ -1199,7 +1193,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "Three fat stone drums lean out of the reeds, one on another, each a different way. A slope of fallen stone goes up to a window. Inside, every storey is one round room with a hearth, and an arch in its inner wall opens on the well. A cold breath comes up the shaft from the water below.",
+     "text": "Three fat stone drums lean out of the reeds, one on another, each a different way. A slope of fallen stone goes up to a window. Inside, every storey is one round room with a hearth. An arch in its inner wall opens on the well. Cool air comes up the shaft from the water below.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1209,7 +1203,7 @@
     },
     {
      "aspect": "people",
-     "text": "None live here. The gatherers of Tum-Deek came down the stair for water until the winter.",
+     "text": "None live here. The Root-Folk of Tum-Deek came down the stair for water until the winter.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1219,7 +1213,7 @@
     },
     {
      "aspect": "present",
-     "text": "Each floor was bricked off when it was given up. One wall gave way last winter, and the drowned watch behind it are on the stair. The gatherers of Tum-Deek will pay in salves to have their well back.",
+     "text": "Each floor was bricked off when it was given up. One wall gave way last winter. The drowned watch behind it are on the stair now. The Root-Folk of Tum-Deek would like their well back.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1229,7 +1223,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Skeletons of the watch are on the stair and their captain is below. Giant mudcrabs live in the flooded room.",
+     "text": "Skeletons of the watch are on the stair. Their captain is below. Slaughterfish swim in the flooded guardroom.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -1262,8 +1256,8 @@
     },
     {
      "kind": "combat-creature",
-     "detail": "giant mudcrabs in the flooded floor",
-     "count": 2,
+     "detail": "slaughterfish in the flooded guardroom",
+     "count": 3,
      "reward": "treasure"
     },
     {
@@ -1333,7 +1327,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "Red water comes up under the east wall of Fort Rustmoth, and iron grows wherever it dries. It has been climbing the stone since the Legion laid it. The smith does not send for ore. A soldier with a pick breaks it off the tower.",
+   "summary": "Red water comes up under the east wall of Fort Rustmoth. Where it dries it leaves iron. The iron has been climbing the walls since the Legion built them. The smith does not send for ore. A soldier with a pick breaks it off the tower.",
    "name_from": {
     "from": "map"
    },
@@ -1341,7 +1335,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "The fort is square and grey, on a red hill above the road. Three of its towers are neat. The fourth is swollen to twice their girth, black and lumpy to the top. Iron has closed the windows on that side. Red water runs down every gully of the hill, and a pick rings on the wall.",
+     "text": "The fort is square and grey, on a red hill above the road. Three of its towers are neat. The fourth is swollen to twice their girth, black and lumpy to the top. Iron has closed the windows on that side. Red water runs down every gully of the hill. A pick rings on the wall.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1361,7 +1355,7 @@
     },
     {
      "aspect": "present",
-     "text": "With the drain blocked, the spring has come up under the armoury, and racks of spears are crusting to the wall. A soldier who went to clear it is missing. A sergeant asks about the stakes at Aransel.",
+     "text": "With the drain blocked, the spring has come up under the armoury. Spears are crusting to the wall. The soldier sent to clear it is missing. A sergeant asks who sets carved stakes on the mound at Aransel.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1523,7 +1517,7 @@
     },
     {
      "aspect": "under",
-     "text": "Tunnels as high as a door go down through pressed books, then scrolls, then clay tablets. Behind the tablets is the door of a far older tomb. Hammers can be heard beyond it, in high white halls that are still being cut.",
+     "text": "Tunnels as high as a door go down through pressed books, then scrolls, then clay tablets. Behind the tablets is the door of a far older tomb. The Fenlord's dead slaves are still cutting stone there for new halls, with hammers that can be heard from the door.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1671,7 +1665,7 @@
      }
     }
    ],
-   "summary": "There is no lamp bracket anywhere in the Vaults of Gemin, on any of five levels. The Orma cut them, a people born without eyes. The way down is found by listening. Scholars came after them with torches. They drowned there, and a light brings them.",
+   "summary": "There is no lamp bracket anywhere in the Vaults of Gemin, on any of five levels. The vaults were cut by the Orma, a people born without eyes. Scholars came after them with torches and drowned there. Their bodies still walk. A visitor finds the way by listening.",
    "name_from": {
     "from": "map"
    },
@@ -1684,7 +1678,7 @@
     },
     {
      "aspect": "under",
-     "text": "A drip leads across the first level, falling water across the second and a low hum across the third. The fourth is flooded and has dry landings a short dive apart. The vault is on the fifth, broken open, with pieces of a tablet on the floor.",
+     "text": "The visitor follows a drip across the first level, falling water across the second and a low hum across the third. The fourth is under water, but short dives lead from one dry landing to the next. From the last landing a stair goes over a sill to a vault.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1704,12 +1698,12 @@
     },
     {
      "aspect": "history",
-     "text": "The Orma were gone by the late Third Era. The Conclave of Baal stored a tablet here that shows where Murkwood lies. The lower levels flooded on its scholars.",
+     "text": "The tablet by which the Conclave of Baal, scholars of Stormhold, finds Murkwood came out of these vaults. Scholars who went back for more drowned when the fourth level filled.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "dangers",
-     "text": "The drowned scholars come sooner for a torch. Slaughterfish swim on the fourth level. A dread wraith guards the vault.",
+     "text": "The drowned scholars walk the third and fifth levels. Slaughterfish swim the fourth. A wraith guards the vault.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -1745,7 +1739,7 @@
     },
     {
      "kind": "combat-foes",
-     "detail": "skeletons of the drowned scholars, on the third and fifth levels",
+     "detail": "skeletons of the drowned scholars, who attack on the third and fifth levels",
      "count": 6,
      "reward": "boss-chest"
     },
@@ -1818,7 +1812,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": "Lore:Loriasel",
    "aliases": [],
-   "summary": "The Ayleids cut a theatre out of a hilltop and hid a stair behind its stage for singers. It goes down to caverns where lamias live now, and their noise comes up out of the empty stage. Looters have broken the door that shut the stair.",
+   "summary": "The Ayleids cut a theatre out of a hilltop and hid a stair behind its stage for singers. The stair goes down to caverns where lamias live now. Their noise comes up out of the empty stage. The door that shut them in has been broken.",
    "name_from": {
     "from": "map"
    },
@@ -1826,7 +1820,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "A broad hill over the fens has a white half-circle cut out of its top. Rows of seats look down on a round stage with one tall stone upright in it. Behind the stage is a wall of ten tall niches. Nine have bronze gratings. In the tenth a bronze door lies broken, and hissing comes out of the dark.",
+     "text": "A broad hill over the fens has a white half-circle cut out of its top. Rows of seats look down on a round stage with one tall stone upright in it. Behind the stage is a wall of ten tall niches. Nine have bronze gratings. In the tenth a bronze door lies broken. Hissing comes out from behind it.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1836,7 +1830,7 @@
     },
     {
      "aspect": "people",
-     "text": "Azhuuk-Ma and Keeshu-Ra, ruin-wardens of Jal-Veesa, take turns at a post at the foot of the hill. They stay outside. A shoot of the Hist grows beside the post, and they lay flowers there for the captives.",
+     "text": "Azhuuk-Ma and Keeshu-Ra, ruin-wardens of Jal-Veesa, take turns at a post at the foot of the hill and warn travellers off. A shoot of the Hist grows beside it. They lay flowers there for the captives.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1846,12 +1840,12 @@
     },
     {
      "aspect": "present",
-     "text": "The lamias have begun to come up on to the stage. One looter was caught, and the two wardens disagree about what to do with him. The rest of the band went down and are still in the caverns.",
+     "text": "Looters broke the door. One was caught and taken to Jal-Veesa. The rest of the band went down and are still in the caverns. The lamias have begun to come up on to the stage.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "Barsaebic Ayleids built it to honour the Ten Ancestors. They wrung keystones out of Argonian captives. The lord's Enchanter had him killed by his own bound knights.",
+     "text": "Barsaebic Ayleids built it to honour the Ten Ancestors. They made keystones from Argonian captives. The liege lord bound his knights by their arms. His Enchanter turned them on him.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1972,7 +1966,7 @@
   {
    "id": "slough-point",
    "name": "Slough Point",
-   "what": "village under half a drowned bridge",
+   "what": "village under a half-drowned bridge",
    "culture_id": "pale-green",
    "status": "inhabited",
    "held_by": "Its own people",
@@ -1983,7 +1977,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "Half of the white bridge at Slough Point is under the river. One wet season took the ground from beneath its eastern piers. The road runs down a slope into the water and on along the bed, with carts still on it. People live under the half that stands.",
+   "summary": "Half of the white bridge at Slough Point is under the river. One year the floods washed the ground from beneath its eastern piers. The road runs down a slope into the river and on along the bed, with carts still on it. People live beneath the rest.",
    "name_from": {
     "from": "map"
    },
@@ -1991,12 +1985,12 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "Four white arches stand in a row over the black river, crowded underneath with hanging houses. A fifth span tips down into the water. The inn hangs in the widest arch, the shops in the next and the homes over the river. Stairs come down to them through a hatch at each pier. Wheels rumble overhead.",
+     "text": "Four white arches stand in a row over the black river, crowded underneath with hanging houses. A fifth span tips down into the water. The inn hangs in the widest arch, the shops in the next and the homes over the river. Stairs come down to them through a hatch at each pier. Carts turn round on the road overhead.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "under",
-     "text": "The drowned road goes on along the river bed, a short dive down, past carts, bones in Legion armour and a black coach. The gatehouse at its end stands up out of the river, and its upper room is dry.",
+     "text": "The drowned road goes on along the river bed, a short dive down, past carts, bones in Legion armour and a black coach. The gatehouse at its end stands up out of the river. Its upper room is dry.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2011,12 +2005,12 @@
     },
     {
      "aspect": "present",
-     "text": "Fishing lines let down over the road come up cut, because a dreugh has denned in the drowned gatehouse. A Gideon trader, brother of Titus Faenius, has been locked in the third pier since a fight at the inn.",
+     "text": "Fishing lines let down over the road come up cut, because a dreugh has denned in the drowned gatehouse. The innkeeper has locked up a Gideon trader for a fight, in the third pier. His brother is Titus Faenius.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "An Imperial commission built it for the Gideon road. A Legion column was crossing when the eastern half went. The masons' families moved in under the rest.",
+     "text": "An Imperial commission built it for the Gideon road. A Legion column was taking the governor across when the eastern half went. The masons' families moved in under the rest.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2197,7 +2191,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "The spears lean outward in rows, tallest at the far side, with cloth and shields still tied to some. The one gap is as wide as a Naga, and snapped shafts lie in it. Inside are hide shelters, a fire and a square court sunk in steps to a sand floor. A drum sounds over the swamp.",
+     "text": "The spears lean outward in rows, tallest at the far side, with cloth and shields still tied to some. The one gap is as wide as a Naga. Snapped shafts lie in it. Inside are hide shelters, a fire and a square court sunk in steps to a sand floor. A drum sounds over the swamp.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2217,12 +2211,12 @@
     },
     {
      "aspect": "present",
-     "text": "Bouts used to end at the first fall. The champion has killed two of his own band in a month, and two more would be glad to see him beaten.",
+     "text": "Bouts used to end at the first fall. The champion has killed two of his own band in a month. Two more would be glad to see him beaten.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "The court belonged to a xanmeer that has gone under the mud. The marsh tribes will not use it, which is why the first band did.",
+     "text": "The court belonged to a xanmeer that has gone under the mud. The marsh tribes will not use it. The first band settled here for that reason.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2336,7 +2330,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "From across the lake Fort Gysilla is a hill of straw. Its garrison never had enough hands to strip the old thatch between two rains, so each new coat went on over the last. The roof is three times as high as the fort. The soldiers live in it.",
+   "summary": "From across the lake Fort Gysilla is a hill of straw. Each new coat of thatch was laid over the last, because the garrison never had hands enough to strip the roof between two rains. It is three times as high as the fort now. The soldiers live in it.",
    "name_from": {
     "from": "map"
    },
@@ -2344,17 +2338,17 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "A low round wall stands at the water with a stone keep inside it, and the straw peak rises out of the keep with a lantern in its point. The gate has a landing and a boat-shed beside it. No guard walks the wall on the reed side. Ramps wind up through the thatch, past rooms cut between the coats.",
+     "text": "A low round wall stands at the water with a stone keep inside it. The straw peak rises out of the keep, with a jar of torchbugs in its point. The gate has a landing and a boat-shed beside it. No guard walks the reed side. Ramps wind up through the thatch, past rooms cut between the coats.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "under",
-     "text": "The vault has a barred lock-room at its end. Past an arch lie the oldest coats, thrown down there when the keep was widened, crushed and charred with their beams in them. A passage goes down between them past three iron lids.",
+     "text": "The vault has a barred lock-room at its end. Past an arch lie the oldest coats, crushed under the others and charred, with their beams in them. A passage goes down between them past three iron lids.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "A captain, a commander, a quartermaster, a smith and sixteen soldiers and kin. All are Archein, an Argonian tribe that served the Empire. Torches are forbidden above the first ramp.",
+     "text": "A captain, a commander, an officer with the key of the chest, a smith and sixteen soldiers and kin. All are Archein, an Argonian tribe that served the Empire. Torches are forbidden above the first ramp.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2364,12 +2358,12 @@
     },
     {
      "aspect": "present",
-     "text": "Reed that is packed wet heats by itself, and the oldest coats have caught. A guard opened the lids to warm three prisoners and has told no officer. Smoke has been in the lowest rooms for three days.",
+     "text": "Wet reed heats by itself. The oldest coats have caught, because a guard opened the iron lids to warm three prisoners. Smoke has been in the lowest rooms for three days. Truowa's council wants the garrison replaced.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "The Empire built the fort to guard the lake. Its last soldiers stayed when it left, and their families moved up into the roof.",
+     "text": "The Empire built the fort to guard the lake. Its last soldiers stayed when it left. Their families moved up into the roof.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2560,12 +2554,12 @@
     },
     {
      "aspect": "present",
-     "text": "Hackwings have taken to the backbone, where the catch is dried, and have killed a netter. The headwoman offers the spear of the kill to whoever drives them off. She also wants a go-between to Marzai over a cut net-line.",
+     "text": "Hackwings have taken to the backbone, where the catch is dried. They have killed a netter. The headwoman offers the spear of the kill to whoever drives them off. A net-line was cut. She blames Marzai and wants a go-between.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "Some hunters of the marsh win their name by killing a leviathan. The marks of these hunters' spears are on the bones.",
+     "text": "Some hunters of the marsh win their name by killing a leviathan. The camp's grandparents killed this one. The marks of their spears are on the bones.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2683,7 +2677,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "Two families farm rice on a clay bank by the lake. The sheds were there when they came. They are broken eggshells, each as big as a cart. This spring the rain washed the earth off a whole egg in the yard, and it is warm.",
+   "summary": "Two families farm rice on a clay bank by the lake. They found their sheds here, broken eggshells as big as carts. This spring the rain washed the earth off a whole egg in the yard. The shell is warm.",
    "name_from": {
     "from": "map"
    },
@@ -2701,7 +2695,7 @@
     },
     {
      "aspect": "people",
-     "text": "Two farm families of four, who do not speak, and a cook of Archein descent who retired here from Fort Gysilla.",
+     "text": "Two farm families of four, lake Argonians, live here and do not speak to each other. A cook of Archein descent has retired here from Fort Gysilla.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2711,7 +2705,7 @@
     },
     {
      "aspect": "present",
-     "text": "The egg is due, and the mother's tunnel has come nearer every week. One family wants to break the egg. The other has begun to pack. Both will pay to be rid of her. Gysilla may get no more grain.",
+     "text": "The egg is due. The mother has dug nearer to it every week. A farmer took his axe down her tunnel and has not returned. Both families will pay to be rid of her. The garrison may lose its grain.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2742,7 +2736,7 @@
    "gives": [
     {
      "kind": "unique-item",
-     "detail": "the Egg-Tooth, an axe edged with a hatchling's tooth that heals its bearer with each wound, beside the dead farmer in the tunnel",
+     "detail": "the Egg-Tooth, an axe edged with a hatchling's tooth that heals its bearer with each wound, beside the farmer who took it down the tunnel",
      "count": 1,
      "sharp": true
     },
