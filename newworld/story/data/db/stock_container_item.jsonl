@@ -56,8 +56,6 @@
 {"place_id":"gideon","space_id":"Home18","ref_id":"LAY626812AF60PLACE","item_id":"Skyrim.esm:03133B","count":2,"why":"a bottle put by"}
 {"place_id":"gideon","space_id":"Home18","ref_id":"LAY8A348E3D8FPLACE","item_id":"Skyrim.esm:034D22","count":2,"why":"garlic"}
 {"place_id":"gideon","space_id":"Home18","ref_id":"LAY8A348E3D8FPLACE","item_id":"Skyrim.esm:065C97","count":2,"why":"bread"}
-{"place_id":"gideon","space_id":"Home18","ref_id":"LAYEC7FD25E51PLACE","item_id":"Skyrim.esm:04B0BA","count":3,"why":"grain"}
-{"place_id":"gideon","space_id":"Home18","ref_id":"LAYEC7FD25E51PLACE","item_id":"Skyrim.esm:065C97","count":3,"why":"today's bread"}
 {"place_id":"gideon","space_id":"Home19","ref_id":"LAY6DF77C65CEPLACE","item_id":"Skyrim.esm:06C1DA","count":1,"why":"clean, and folded away"}
 {"place_id":"gideon","space_id":"Home20","ref_id":"LAY061C86FC60PLACE","item_id":"Skyrim.esm:0F5CAF","count":1,"why":"a recipe worth having"}
 {"place_id":"gideon","space_id":"Home20","ref_id":"LAY061C86FC60PLACE","item_id":"Skyrim.esm:0F5CBB","count":1,"why":"among the papers"}
@@ -151,7 +149,6 @@
 {"place_id":"gideon","space_id":"HomeUpperGateHerbDryer","ref_id":"LAYA95AA068F5PLACE","item_id":"Skyrim.esm:077E1E","count":2,"why":"dried flowers"}
 {"place_id":"gideon","space_id":"HomeUpperGateHerbDryer","ref_id":"LAYD8ABB17C13PLACE","item_id":"Skyrim.esm:045C28","count":3,"why":"lavender"}
 {"place_id":"gideon","space_id":"HomeUpperGateHerbDryer","ref_id":"LAYD8ABB17C13PLACE","item_id":"Skyrim.esm:077E1E","count":2,"why":"dried flowers"}
-{"place_id":"gideon","space_id":"HomeWeaver","ref_id":"LAY0561E12109PLACE","item_id":"Skyrim.esm:034CD6","count":2,"why":"folded linen"}
 {"place_id":"gideon","space_id":"HomeWeaver","ref_id":"LAY24C84EAADDPLACE","item_id":"Skyrim.esm:034CD6","count":2,"why":"folded linen"}
 {"place_id":"gideon","space_id":"HomeWeaver","ref_id":"LAY24C84EAADDPLACE","item_id":"Skyrim.esm:0CEE80","count":1,"why":"the fine linen dress she wove for her own wedding"}
 {"place_id":"gideon","space_id":"Lodge4","ref_id":"LAY36EA219886PLACE","item_id":"Skyrim.esm:034D22","count":2,"why":"garlic, kept dry"}
