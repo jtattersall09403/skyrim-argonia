@@ -44,7 +44,7 @@
    "open": null,
    "said": [
     "place_note:tydeos/people",
-    "place_note:tydeos/hooks",
+    "place_note:tydeos/present",
     "place_note:peak-m4-m90/present"
    ]
   },
@@ -60,8 +60,7 @@
    "other_owed": "Give Nacydes a caster who can make it.",
    "open": "",
    "said": [
-    "place_note:tribal-camp-m13-m77/present",
-    "place_note:tribal-camp-m13-m77/hooks"
+    "place_note:tribal-camp-m13-m77/present"
    ]
   },
   {
@@ -92,8 +91,8 @@
    "other_owed": "The household's wall of tablets with one missing.",
    "open": null,
    "said": [
-    "place_note:arorha/hooks",
-    "place_note:virtluush/faith"
+    "place_note:arorha/present",
+    "place_note:virtluush/people"
    ]
   },
   {
@@ -108,8 +107,8 @@
    "other_owed": "Give Helstrom the tree that the jar's sap came from.",
    "open": null,
    "said": [
-    "place_note:yuva-goli/faith",
-    "place_note:yuva-goli/hooks"
+    "place_note:yuva-goli/people",
+    "place_note:yuva-goli/present"
    ]
   },
   {
@@ -125,7 +124,7 @@
    "open": null,
    "said": [
     "place_note:yuva-goli/history",
-    "place_note:yuva-goli/faith"
+    "place_note:yuva-goli/people"
    ]
   },
   {
@@ -152,13 +151,13 @@
    "other": "arorha",
    "kind": "hook",
    "people": [],
-   "tie": "A potter at Arorha bought a Dunmer sword from a scavenger. It came from the totem that fell at Field of Many Swords, and the people there want it hung again.",
+   "tie": "A potter at Arorha bought a Dunmer sword from a scavenger. It came from the smallest totem at Field of Many Swords, which a storm stripped on one side. The people there want it hung again.",
    "home_owed": "Give the camp somebody who asks after the stolen swords.",
    "other_owed": "Give Arorha a potter who has the sword.",
    "open": null,
    "said": [
-    "place_note:tribal-camp-28-m76/hooks",
-    "place_note:arorha/hooks"
+    "place_note:tribal-camp-28-m76/present",
+    "place_note:arorha/present"
    ]
   },
   {

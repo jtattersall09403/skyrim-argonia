@@ -1,6 +1,12 @@
 [
  {
   "file": "story/design/quests/lines/house-cardruhn.md",
+  "old": "Household ghosts walk the inner hall, and the\nwatch-captain's ghost stands",
+  "new": "Household ghosts walk the inner rooms. The\nwatch-captain's ghost stands",
+  "why": "the house has rooms and no hall"
+ },
+ {
+  "file": "story/design/quests/lines/house-cardruhn.md",
   "old": "at the top of Kornakim's tower holds a spell-lit fire that has never gone out, because a soul is bound in its\nfire-stone (a Skyrim black soul gem mesh under our name). Ervyn wants the stone (four round domes sunk in the dunes and a hooked black tower that pours white fire, with the inner hall and the ancestors' tablets beside the court; the brazier is added).",
   "new": "at the top of Kornakim's tower once held a spell-lit fire, fed by a soul bound in its\nfire-stone (a Skyrim black soul gem mesh under our name). The soul is spent and the brazier is cold, but the stone is still in its socket and Ervyn wants it (four round domes sunk in the dunes and a hooked black tower; the inner rooms are entered through the broken crown of a dome and are half full of sand, and a railed beam leads out from the watch-room to the brazier).",
   "why": "no fire burns for ever at Kornakim now; the errand, the captain, the hole and the cache stand"

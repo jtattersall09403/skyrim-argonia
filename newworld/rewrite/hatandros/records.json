@@ -3,249 +3,89 @@
   {
    "id": "nacydes",
    "name": "Nacydes",
+   "what": "street in an emptied seam of ore",
+   "place_kind_id": "hamlet",
    "status": "inhabited",
    "held_by": "the chime-founder who heads one Chime-Keeper family",
-   "population": 5,
    "footprint_radius_m": 40,
    "siting": "inland",
    "danger_band_id": "D4",
    "importance": 1,
-   "summary": "A green stain runs slantwise up the grey cliff at Nacydes. Lit doors stand along it. The Kothringi dug a sheet of ore out of the rock there and lived in the gap that it left. A family of chime-casters has it now. At the bottom of the old mine they have broken through a clay wall with hand prints all over the near side. They have stopped digging.",
-   "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
+   "lore_page": null,
    "aliases": [],
-   "place_kind_id": "hamlet",
+   "summary": "A green stain runs slantwise up the grey cliff at Nacydes. Lit doors stand along it. Miners took a sheet of ore out of the rock and lived in the gap that it left. Their mine ends at a clay wall with hand prints all over the near side.",
    "name_from": {
     "from": "map"
    },
+   "under": "large",
    "notes": [
     {
-     "aspect": "overview",
-     "text": "One family lives and casts chimes in an old Kothringi working. The seam slants from the grass at the cliff's foot nearly to its top. Three house fronts and a forge stand along it.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "uesp",
-       "title": "Lore:Argonian",
-       "locator": "Lore:Argonian",
-       "url": "https://en.uesp.net/wiki/Lore:Argonian"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/kothringi.md",
-       "locator": "story/lore/topics/kothringi.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: homes in the gap that a mined-out seam of ore left in a cliff"
-      }
-     ]
+     "aspect": "look",
+     "text": "House fronts of old fieldstone, patched with wood and thatch, close the wide places of the slot one above another. The hanging rock is their roof. An open forge glows halfway up. On the turf at the foot stands a huddle of crooked masts hung with new chimes, which knock together in the wind.",
+     "tier": "EXTRAPOLATED"
     },
     {
-     "aspect": "history",
-     "text": "Kothringi miners followed the ore in from the open face and lived in the space behind them as they went. In 2E 560 the Flu reached the lower gallery. Those who were still well walled it shut with wet clay. Chime-Keepers found the seam empty and moved in.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "uesp",
-       "title": "Lore:Argonian",
-       "locator": "Lore:Argonian",
-       "url": "https://en.uesp.net/wiki/Lore:Argonian"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/kothringi.md",
-       "locator": "story/lore/topics/kothringi.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: homes in the gap that a mined-out seam of ore left in a cliff"
-      }
-     ]
-    },
-    {
-     "aspect": "present",
-     "text": "Last month the chime-founder's nephew broke a hole in the clay wall. He took it for the end of a gallery. The dead behind it are up. The tin that is left lies beyond them. The family cannot barter enough for the chimes that Helstrom expects.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "uesp",
-       "title": "Lore:Argonian",
-       "locator": "Lore:Argonian",
-       "url": "https://en.uesp.net/wiki/Lore:Argonian"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/kothringi.md",
-       "locator": "story/lore/topics/kothringi.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: homes in the gap that a mined-out seam of ore left in a cliff"
-      }
-     ]
+     "aspect": "under",
+     "text": "Galleries follow the seam down into the hill between pillars that the miners left. The last had been walled shut with clay, smoothed by many palms. There is a hole in it now. Behind it lie the tin, the miners' chest and the people who were shut in.",
+     "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "The chime-founder, his sister, his nephew and the nephew's wife cast and hang the chimes. A guide's grown daughter has lodged with them since the autumn and waits for word of her father. A cousin of theirs stands the watch at Four Smokes. They send him bread, reed and pitch and look for his white smoke each evening.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "uesp",
-       "title": "Lore:Argonian",
-       "locator": "Lore:Argonian",
-       "url": "https://en.uesp.net/wiki/Lore:Argonian"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/kothringi.md",
-       "locator": "story/lore/topics/kothringi.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: homes in the gap that a mined-out seam of ore left in a cliff"
-      }
-     ]
+     "text": "The chime-founder, his sister, his nephew and the nephew's wife are Chime-Keepers, Argonians who live in old Kothringi towns. They honour Z'en, the god of toil. A guide's grown daughter lodges here. A cousin stands watch at Four Smokes.",
+     "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "Chimes go to Korydon and, at the Root Talk, to Helstrom. By night Paatru leave river tin at the edge of the turf and take away a chime that has been hung out for them. Neither side has spoken to the other.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "uesp",
-       "title": "Lore:Argonian",
-       "locator": "Lore:Argonian",
-       "url": "https://en.uesp.net/wiki/Lore:Argonian"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/kothringi.md",
-       "locator": "story/lore/topics/kothringi.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: homes in the gap that a mined-out seam of ore left in a cliff"
-      }
-     ]
+     "text": "They cast chimes for Korydon and Helstrom. By night Paatru leave river tin and take a hung chime.",
+     "tier": "EXTRAPOLATED"
     },
     {
-     "aspect": "faith",
-     "text": "The three-legged wheel of Z'en, the Kothringi god of toil, is cut over the forge. The family honours him for the ore and Sithis for the melting.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "uesp",
-       "title": "Lore:Argonian",
-       "locator": "Lore:Argonian",
-       "url": "https://en.uesp.net/wiki/Lore:Argonian"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/kothringi.md",
-       "locator": "story/lore/topics/kothringi.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: homes in the gap that a mined-out seam of ore left in a cliff"
-      }
-     ]
+     "aspect": "present",
+     "text": "The nephew broke through the clay last month. The dead are up. The tin is out of reach. The guide was last seen walking toward a fire at Vesh-Aneel. The chime-founder would pay to see the Naga of Salt-Tooth gone.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "history",
+     "text": "Kothringi miners followed the ore in from the cliff. When the Flu came in 2E 560, the healthy walled up the sick. Chime-Keepers later moved into the empty street.",
+     "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "dangers",
-     "text": "Flu-dead walk the lower galleries of the mine. Giant snakes hunt the ridge path. Naga from Salt-Tooth Mound rob travellers at the edge of the wood.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "uesp",
-       "title": "Lore:Argonian",
-       "locator": "Lore:Argonian",
-       "url": "https://en.uesp.net/wiki/Lore:Argonian"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/kothringi.md",
-       "locator": "story/lore/topics/kothringi.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: homes in the gap that a mined-out seam of ore left in a cliff"
-      }
-     ]
-    },
-    {
-     "aspect": "hooks",
-     "text": "The chime-founder wants the dead put down and the wall closed. The guide was last seen walking toward a fire at Vesh-Aneel. The family would pay to see the Naga of Salt-Tooth gone.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "uesp",
-       "title": "Lore:Argonian",
-       "locator": "Lore:Argonian",
-       "url": "https://en.uesp.net/wiki/Lore:Argonian"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/kothringi.md",
-       "locator": "story/lore/topics/kothringi.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: homes in the gap that a mined-out seam of ore left in a cliff"
-      }
-     ]
+     "text": "Flu-dead in the mine, giant snakes on the ridge path and Naga robbers at the edge of the wood.",
+     "tier": "EXTRAPOLATED"
     }
    ],
-   "terrain_needs": [
+   "lore": [
     {
-     "id": "flat-pad",
-     "radius_m": 40,
-     "why": "the hamlet on a ridge shoulder"
+     "source": {
+      "kind": "uesp",
+      "title": "Lore:Argonian",
+      "locator": "Lore:Argonian",
+      "url": "https://en.uesp.net/wiki/Lore:Argonian"
+     },
+     "rests": "some reclusive Argonians live in underground caves"
     },
     {
-     "id": "rise",
-     "radius_m": 40,
-     "why": "the cliff with the slanting slot"
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/lost-peoples.md",
+      "locator": "story/lore/topics/lost-peoples.md"
+     },
+     "section": "Kothringi",
+     "rests": "the Kothringi hung tin and copper chimes by the hundred; the Flu killed them"
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/kothringi.md",
+      "locator": "story/lore/topics/kothringi.md"
+     },
+     "section": "2. Faith and shrines",
+     "rests": "Z'en was the Kothringi's chief god"
+    },
+    {
+     "rests": "the cave is the gap that a mined-out seam of ore left in a cliff"
     }
    ],
    "gives": [
@@ -295,6 +135,36 @@
      "count": 1
     }
    ],
+   "made": {
+    "method": "kit",
+    "family": "cut into a cliff",
+    "shape": "cliff with a slanting slot",
+    "crown": "the upper end of the slot, under the cliff top",
+    "outline": "D6,46,17;-W4,34,11,2.5;W4,34,8.5,2.2;q-25,2.2,9,0,1;q-21.5,2,7,0,-1.2;q-28.5,2,6,0,1.4;b-25,8,1.5,6.5",
+    "materials": "Grey rock stained green, fieldstone, wood, thatch, tin and copper.",
+    "kits": [
+     {
+      "kit": "kothringi-stone",
+      "part": "house fronts and the forge"
+     },
+     {
+      "kit": "kothringi-deep",
+      "part": "the galleries"
+     },
+     {
+      "kit": "outdoor-dressing",
+      "part": "the forge and the masts"
+     }
+    ],
+    "interiors": "Three houses, the forge store and the mine, which has two galleries and the one behind the wall.",
+    "pieces": [
+     "cliff in sections with the slanting seam open along it",
+     "house front to close a gap in rock, three widths",
+     "casting floor with clay moulds",
+     "crooked mast hung with new chimes",
+     "clay wall with palm prints, whole and broken"
+    ]
+   },
    "demographics": {
     "basis": "planned",
     "reasoning": "One Chime-Keeper family and their lodger, all Argonians, in a place that few outsiders reach.",
@@ -303,560 +173,96 @@
     },
     "why": {}
    },
-   "lore": {
-    "has": "Some reclusive Argonians live in underground caves.",
-    "source": "UESP Lore:Argonian, quoted in docs/research/places-of-wonder.md:417",
-    "changed": "what made the cave, because miners dug a slanting seam of ore out of a cliff and the homes are in the gap",
-    "also": "tin and copper chimes hung by the hundred: story/lore/topics/lost-peoples.md:25-26"
-   },
-   "design": {
-    "what": "homes in an emptied seam of ore",
-    "landmark": "A green-stained slot slants up a grey cliff with a street of houses climbing inside it under the hanging rock.",
-    "met": "from afar",
-    "silhouette": "A slab of cliff with one slanting slot cut through its face, and a low huddle of crooked masts at the slot's foot.",
-    "outline": "D6,46,17;-W4,34,11,2.5;W4,34,8.5,2.2;q-25,2.2,9,0,1;q-21.5,2,7,0,-1.2;q-28.5,2,6,0,1.4;b-25,8,1.5,6.5",
-    "approach": "The path comes out of the wood on to turf. Chimes can be heard before the cliff is seen. After dark the forge shows red halfway up it.",
-    "form": "The street is the floor of the seam. House fronts of old fieldstone, patched in wood and thatch, close off the wide places one above another. The forge is open to the air with moulds of river clay drying along its wall. New chimes hang on the masts to be tried in the wind. The mine goes on down from the top of the street.",
-    "under": {
-     "scale": "large",
-     "text": "Galleries follow the seam down into the hill, between pillars of rock that the miners left. The last is closed with a wall of clay as thick as a man's arm is long. The palm prints of the people who smoothed it are on the outside, one beside another from floor to roof."
-    },
-    "reason": "The ore lay in one sheet. Taking it out left a roofed space with a view down the path. A visitor can tell how it was made by the green stain, the pick marks overhead and the pillars.",
-    "water": "A drip from the roof fills a stone trough beside the forge.",
-    "plants": "Short turf below and ferns along the lip of the slot.",
-    "now": "A cart of rubble has been pushed across the mouth of the mine. A person can get past it.",
-    "sense": "Metal tubes knocking in the wind, and the smell of hot copper.",
-    "trick": {
-     "mass": "a cliff cut by one slanting slot",
-     "odd": "a street climbs inside a worked-out seam",
-     "under": "a gallery sealed with clay and palm prints",
-     "does": "walks up inside a cliff and through a broken plague wall",
-     "takes": "Smithing lessons at a casting floor"
-    },
-    "quest_needs": [
-     {
-      "quest": "Vesh-Aneel tie (lost guide)",
-      "needs": "The guide's grown daughter is here to be given the pouch and the letter."
-     },
-     {
-      "quest": "Salt-Tooth tie (bounty)",
-      "needs": "The founder offers pay against the Naga of Salt-Tooth."
-     },
-     {
-      "quest": "Helstrom tie (Root Talk)",
-      "needs": "Chimes are carried from here to Helstrom at the Root Talk."
-     },
-     {
-      "quest": "Four Smokes tie",
-      "needs": "The family speaks of the sentry and of his smoke."
-     },
-     {
-      "quest": "Mud-Croak Mere tie",
-      "needs": "A caster here can make the shaman's chime."
-     }
-    ],
-    "kits": [
-     "kothringi-stone",
-     "kothringi-deep",
-     "outdoor-dressing"
-    ],
-    "made": {
-     "pieces": [
-      "cliff in sections with the slanting seam open along it",
-      "house front to close a gap in rock, three widths",
-      "casting floor with clay moulds",
-      "crooked mast hung with new chimes",
-      "clay wall with palm prints, whole and broken"
-     ]
-    },
-    "interiors": "Three houses, the forge store and the mine, which has two galleries and the one behind the wall."
-   }
-  },
-  {
-   "id": "peak-m4-m90",
-   "name": "Aunike Crown",
-   "status": "abandoned",
-   "held_by": "giant snakes",
-   "population": 0,
-   "footprint_radius_m": 30,
-   "siting": "hilltop",
-   "danger_band_id": "D4",
-   "importance": 1,
-   "summary": "The highest summit of Aunike Ridge is bare rock with a mast on it. The ropes that stay the mast are strung with glass beads. The mast was a hoist. The Kothringi let their dead down by it, through a crack, into a cavern where the fallen stone lay ready for cairns. Two robbers came for the beads this week and cut one of the ropes. The mast has dropped a yard toward the crack.",
-   "lore_page": null,
-   "statement_tier_id": "EXTRAPOLATED",
-   "aliases": [],
-   "place_kind_id": "peak",
-   "name_from": {
-    "from": "built",
-    "by": "the Chime-Keepers of the ridge's hamlets, when they settled there after 2E 560",
-    "language": "english",
-    "words": [
-     {
-      "word": "Aunike",
-      "means": "the ridge on which it stands",
-      "source": "Project Tamriel's map: Aunike Ridge"
-     },
-     {
-      "word": "crown",
-      "means": "the top of a hill",
-      "source": "plain English"
-     }
-    ],
-    "means": "the top of Aunike Ridge",
-    "like": "Rockpoint (Arena:Black Marsh)"
-   },
-   "notes": [
-    {
-     "aspect": "overview",
-     "text": "The Kothringi of Aunike Ridge let their dead down through a crack in its highest summit and built their cairns in the cavern below. The hoist still leans over the crack.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/kothringi.md",
-       "locator": "story/lore/topics/kothringi.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: cairns raised in a cavern under a summit, since the loose stone lay there"
-      }
-     ]
-    },
-    {
-     "aspect": "history",
-     "text": "Every hamlet of the ridge brought its dead here until 2E 560. The deepest cairns are the oldest. The last were built in haste during the Flu, with no beads at all.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/kothringi.md",
-       "locator": "story/lore/topics/kothringi.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: cairns raised in a cavern under a summit, since the loose stone lay there"
-      }
-     ]
-    },
-    {
-     "aspect": "present",
-     "text": "Two bead-robbers from the south cut a stay and went down with sacks. They opened six cairns before the snakes that live among them woke. The old woman who lights the summit fire went down after the robbers. She saw what became of them and shut herself in the vault. That was two nights ago.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/kothringi.md",
-       "locator": "story/lore/topics/kothringi.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: cairns raised in a cavern under a summit, since the loose stone lay there"
-      }
-     ]
-    },
-    {
-     "aspect": "people",
-     "text": "None live here. An old mender from Tydeos climbs up at dusk to light the watchfire, which burns beside the crack as a light for the dead below. She goes home at dawn.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/kothringi.md",
-       "locator": "story/lore/topics/kothringi.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: cairns raised in a cavern under a summit, since the loose stone lay there"
-      }
-     ]
-    },
-    {
-     "aspect": "economy",
-     "text": "The hamlets left their dead with the beads and arms that they had worn. The Chime-Keepers have not touched them.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/kothringi.md",
-       "locator": "story/lore/topics/kothringi.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: cairns raised in a cavern under a summit, since the loose stone lay there"
-      }
-     ]
-    },
-    {
-     "aspect": "faith",
-     "text": "The dead lie with their feet toward the crack, where daylight comes in. Mother-gods of the Kothringi are scratched on the older stones.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/kothringi.md",
-       "locator": "story/lore/topics/kothringi.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: cairns raised in a cavern under a summit, since the loose stone lay there"
-      }
-     ]
-    },
-    {
-     "aspect": "dangers",
-     "text": "Giant snakes lie among the cairns and in the thorn scrub on the path. They came in long ago by a second crack in the south slope. The way down is steep and has no rail.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/kothringi.md",
-       "locator": "story/lore/topics/kothringi.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: cairns raised in a cavern under a summit, since the loose stone lay there"
-      }
-     ]
-    },
-    {
-     "aspect": "hooks",
-     "text": "The mender's people at Tydeos want her brought home. She calls from behind the vault's gate that the largest snake lies across the floor in front of it. If the other stays go, the mast will fall across the crack and close it.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/kothringi.md",
-       "locator": "story/lore/topics/kothringi.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: cairns raised in a cavern under a summit, since the loose stone lay there"
-      }
-     ]
-    }
-   ],
-   "terrain_needs": [
-    {
-     "id": "rise",
-     "radius_m": 30,
-     "why": "the summit rises above the marsh"
-    }
-   ],
-   "gives": [
-    {
-     "kind": "unique-item",
-     "detail": "the Headman's Axe, a war axe with a moonstone head that strikes with frost, on the bier in the vault at the end of the cairn hall",
-     "count": 1,
-     "sharp": true
-    },
-    {
-     "kind": "combat-creature",
-     "detail": "giant snakes coiled among the cairns",
-     "count": 3,
-     "reward": "treasure"
-    },
-    {
-     "kind": "treasure",
-     "detail": "a robber's sack among the opened cairns, with silver, coloured glass beads and small gems",
-     "count": 1
-    },
-    {
-     "kind": "combat-boss",
-     "detail": "the largest snake, across the floor in front of the vault's gate",
-     "count": 1,
-     "reward": "unique-item"
-    }
-   ],
-   "lore": {
-    "has": "The Kothringi buried their dead in cairns adorned with glass beads.",
-    "source": "story/lore/topics/lost-peoples.md:37",
-    "changed": "where the cairns stand, because the summit is bare rock and the fallen stone lay in the cavern beneath it"
-   },
-   "design": {
-    "what": "cairn hall under a bare summit",
-    "landmark": "A mast strung with glass beads leans over a crack in the rock, above the cairns of the ridge's dead.",
-    "met": "from afar, and again inside",
-    "silhouette": "A low bald hill with one stout mast leaning on it, and straight stays spreading from its head to the ground.",
-    "outline": "M0,64,15;q3,3,25,14,-6;L-13,1.8,20,12,12;L12,1.8,20,12,-14;e0,6,5,13;b-14,2.4,3,11;b14,2.4,3,11",
-    "approach": "A steep path climbs from the south through thorn scrub. The mast shows over the skyline first. Then the beads on its stays flash.",
-    "form": "The mast is stepped in a socket cut in the rock. Its head hangs over the crack with an iron hook. The ropes have worn grooves in the lip. The stays are twisted from strands of metal and run to a ring of stone posts. An iron fire-basket stands on the flat rock behind. Steps go down one side of the crack.",
-    "under": {
-     "scale": "large",
-     "text": "The cavern is as wide as the hill. Cairns taller than a man stand in it so close together that a walker has to turn sideways between some of them. Beads are set in all but the last of them and in the walls behind. They shine only where a torch is carried close. At the far end is a small vault with a bronze gate, where the headmen lie."
-    },
-    "reason": "The soil of the ridge is too thin for a grave. Slabs that had fallen from the cavern's roof were there to build with. The hook is still in the mast, the grooves are worn deep and a sling of metal rope lies at the bottom.",
-    "water": "Rain in hollows of the rock.",
-    "plants": "Thorn scrub below the summit, and none on it.",
-    "now": "One stay lies cut on the rock with half its beads gone. The fire-basket is cold and the mender's blanket is beside it.",
-    "sense": "Beads clicking on metal rope. Below, a dry sliding sound among the cairns.",
-    "trick": {
-     "mass": "a leaning mast with a wide spread of stays",
-     "odd": "a hoist for the dead, strung with their beads",
-     "under": "a cavern packed with beaded cairns",
-     "does": "threads between cairns past sleeping snakes",
-     "takes": "a moonstone axe that strikes with frost"
-    },
-    "quest_needs": [
-     {
-      "quest": "Tydeos tie",
-      "needs": "The elder mender of Tydeos sits behind the bronze gate of the vault and calls out through it as the player comes near."
-     }
-    ],
-    "kits": [
-     "kothringi-stone",
-     "kothringi-deep",
-     "wild-deep"
-    ],
-    "made": {
-     "pieces": [
-      "leaning hoist mast with bead-strung stays",
-      "tall cairn set with glass beads, four shapes",
-      "cavern wall set with beads",
-      "bronze vault gate"
-     ]
-    },
-    "interiors": "One cavern and the headmen's vault."
-   }
-  },
-  {
-   "id": "tydeos",
-   "name": "Tydeos",
-   "status": "inhabited",
-   "held_by": "the elder mender and the hunters' uncle, of two Chime-Keeper families",
-   "population": 6,
-   "footprint_radius_m": 40,
-   "siting": "inland",
-   "danger_band_id": "D4",
-   "importance": 1,
-   "summary": "Barbed iron sticks out of the cliff at Tydeos in pairs, all the way up, with a plank across each pair. Snakes hunt the ground below, so the Kothringi hunters of this ledge built their stair high on the face. Timber pegs slid out of the cracks. Their harpoons stayed in. The iron is rusting through now. The hunters' store fell into the hill this year with every spare harpoon in it.",
-   "lore_page": null,
-   "statement_tier_id": "EXTRAPOLATED",
-   "aliases": [],
-   "place_kind_id": "hamlet",
-   "name_from": {
-    "from": "map"
-   },
-   "notes": [
-    {
-     "aspect": "overview",
-     "text": "Two families of Chime-Keepers live on a ledge high in a sheer face. The one way up from the path is a stair of planks laid across iron harpoons that the Kothringi drove into the cracks.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "newworld/sources/ecology/regions/aunike-ridge.json",
-       "locator": "newworld/sources/ecology/regions/aunike-ridge.json"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: harpoons driven into a cliff as the brackets of a stair"
-      }
-     ]
-    },
-    {
-     "aspect": "history",
-     "text": "Kothringi hunters built the round houses on the ledge to sleep out of reach of the snakes. They tried timber pegs first. The rotted stubs are still in the lower cracks. The Flu killed the hunters in 2E 560. Chime-Keepers climbed up to the empty houses a generation later.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "newworld/sources/ecology/regions/aunike-ridge.json",
-       "locator": "newworld/sources/ecology/regions/aunike-ridge.json"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: harpoons driven into a cliff as the brackets of a stair"
-      }
-     ]
-    },
-    {
-     "aspect": "present",
-     "text": "In the storm at the end of the rains the third flight lost a dozen planks. The families now cross it on a single beam. The only harpoons still whole were in the hunters' old store, a rift at the back of the ledge. Its floor gave way this year. They lie at the bottom of the hole.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "newworld/sources/ecology/regions/aunike-ridge.json",
-       "locator": "newworld/sources/ecology/regions/aunike-ridge.json"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: harpoons driven into a cliff as the brackets of a stair"
-      }
-     ]
-    },
-    {
-     "aspect": "people",
-     "text": "Six people live on the ledge. They are two hunters, the uncle who taught them to shoot, two menders and the elder mender, who has a house of her own.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "newworld/sources/ecology/regions/aunike-ridge.json",
-       "locator": "newworld/sources/ecology/regions/aunike-ridge.json"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: harpoons driven into a cliff as the brackets of a stair"
-      }
-     ]
-    },
-    {
-     "aspect": "economy",
-     "text": "The menders repair chimes and tools for Korydon. The hunters sell hides, horn and arrows to parties that cross the ridge.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "newworld/sources/ecology/regions/aunike-ridge.json",
-       "locator": "newworld/sources/ecology/regions/aunike-ridge.json"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: harpoons driven into a cliff as the brackets of a stair"
-      }
-     ]
-    },
-    {
-     "aspect": "faith",
-     "text": "The hunters thank Kynareth for a shot that goes home, as the Kothringi did. They leave the first joint of the meat on the ledge for the hackwings.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "newworld/sources/ecology/regions/aunike-ridge.json",
-       "locator": "newworld/sources/ecology/regions/aunike-ridge.json"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: harpoons driven into a cliff as the brackets of a stair"
-      }
-     ]
-    },
-    {
-     "aspect": "dangers",
-     "text": "Giant centipedes live in the cave under the fallen floor. Smoke turns them back, so a fire of green wood burns at the edge of the hole. Giant snakes hunt the foot of the cliff. A fall from the upper flights kills.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "newworld/sources/ecology/regions/aunike-ridge.json",
-       "locator": "newworld/sources/ecology/regions/aunike-ridge.json"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: harpoons driven into a cliff as the brackets of a stair"
-      }
-     ]
-    },
-    {
-     "aspect": "hooks",
-     "text": "The menders want twelve harpoons brought up before the third flight goes. The elder mender climbed Aunike Crown to light its fire and has not been home for two mornings.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "newworld/sources/ecology/regions/aunike-ridge.json",
-       "locator": "newworld/sources/ecology/regions/aunike-ridge.json"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: harpoons driven into a cliff as the brackets of a stair"
-      }
-     ]
-    }
-   ],
    "terrain_needs": [
     {
      "id": "flat-pad",
      "radius_m": 40,
-     "why": "the hamlet at the ridge foot"
+     "why": "the hamlet on a ridge shoulder"
     },
     {
      "id": "rise",
      "radius_m": 40,
-     "why": "the sheer face with the ledge and the stair"
+     "why": "the cliff with the slanting slot"
+    }
+   ]
+  },
+  {
+   "id": "tydeos",
+   "name": "Tydeos",
+   "what": "cliff ledge up a harpoon stair",
+   "place_kind_id": "hamlet",
+   "status": "inhabited",
+   "held_by": "the elder mender and the hunters' uncle, of two Chime-Keeper families",
+   "footprint_radius_m": 40,
+   "siting": "inland",
+   "danger_band_id": "D4",
+   "importance": 1,
+   "statement_tier_id": "EXTRAPOLATED",
+   "lore_page": null,
+   "aliases": [],
+   "summary": "Barbed iron sticks out of the cliff at Tydeos in pairs, with a plank across each pair. The Kothringi hunters who lived on the ledge drove their harpoons into the rock for a stair. The iron is rusting through. Every spare harpoon fell into the hill this year.",
+   "name_from": {
+    "from": "map"
+   },
+   "under": "large",
+   "notes": [
+    {
+     "aspect": "look",
+     "text": "A sheer grey face stands over the path with four flights of planks folded back and forth across it. A rope of metal strands is the rail. High up, round stone houses stand on a broad ledge with their backs to the rock. Ferns grow in the cracks. The planks creak underfoot.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "under",
+     "text": "A rift behind the houses was the hunters' store. Its floor of slabs has dropped into a long wet cave. Harpoons and racks lie where they fell, at the bottom of a slope of broken rock. Centipedes' holes pit the far wall.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "people",
+     "text": "Two hunters, the uncle who taught them to shoot, two menders and an elder mender, all Chime-Keepers. The hunters thank Kynareth for a good shot. They leave the first joint of the meat on the ledge for the hackwings.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "economy",
+     "text": "The menders repair chimes for Korydon. The hunters sell hides, horn and arrows to parties that cross the ridge.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "present",
+     "text": "A storm took a dozen planks from the third flight, now crossed on one beam. The menders want twelve harpoons brought up out of the cave. The elder mender climbed Aunike Crown two evenings ago and has not come home.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "history",
+     "text": "The hunters built here to sleep out of reach of snakes. Timber pegs slid out of the cracks, but barbed iron stayed. The Flu killed them in 2E 560.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "dangers",
+     "text": "Giant centipedes in the cave, turned back by a smoky fire at its edge. Snakes below. A long fall.",
+     "tier": "EXTRAPOLATED"
+    }
+   ],
+   "lore": [
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/lost-peoples.md",
+      "locator": "story/lore/topics/lost-peoples.md"
+     },
+     "section": "Kothringi",
+     "rests": "the Kothringi used throwing knives, axes and harpoons"
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/fauna-hazards.md",
+      "locator": "story/lore/topics/fauna-hazards.md"
+     },
+     "section": "Apex and set-piece creatures",
+     "rests": "giant snakes as long as a dozen cattle hunt the province"
+    },
+    {
+     "rests": "the harpoons were put to another use, as the brackets of a stair up a cliff"
     }
    ],
    "gives": [
@@ -904,6 +310,35 @@
      "count": 1
     }
    ],
+   "made": {
+    "method": "kit",
+    "family": "cut into a cliff",
+    "shape": "face with a folded stair",
+    "crown": "round houses on a ledge",
+    "outline": "b-11,20,40;b3,12,27;L-23,8,26,0,3;d2,12,8,27;d-4.5,7,6,27;b14,14,1.8,4;b16,16,1.8,10;b14,14,1.8,16;b16,16,1.8,22;b9,6,2,27;e13,7,7,23.5",
+    "materials": "Grey rock, rusted iron, planks, fieldstone, thatch.",
+    "kits": [
+     {
+      "kit": "kothringi-stone",
+      "part": "the round houses"
+     },
+     {
+      "kit": "wild-deep",
+      "part": "the rift and the cave"
+     },
+     {
+      "kit": "outdoor-dressing",
+      "part": "the forge and the racks"
+     }
+    ],
+    "interiors": "Four small round houses and the rift, which has the broken store above and the cave below.",
+    "pieces": [
+     "sheer cliff in sections with a ledge",
+     "stair flight of planks on harpoons, whole and broken",
+     "rift with a fallen floor",
+     "fallen harpoon racks"
+    ]
+   },
    "demographics": {
     "basis": "planned",
     "reasoning": "Two Chime-Keeper families on a ledge that outsiders pass and do not settle.",
@@ -912,76 +347,192 @@
     },
     "why": {}
    },
-   "lore": {
-    "has": "The Kothringi used throwing knives, axes and harpoons.",
-    "source": "story/lore/topics/lost-peoples.md:34-35",
-    "changed": "their use: timber slipped out of the cliff's cracks and barbed iron did not, so the harpoons became the brackets of a stair"
-   },
-   "design": {
-    "what": "cliff ledge up a harpoon stair",
-    "landmark": "A stair of planks laid on barbed iron harpoons folds back and forth up a sheer cliff to a row of round houses.",
-    "met": "from afar",
-    "silhouette": "A tall sheer face with a zigzag down it and a row of small domes along a ledge near the top.",
-    "outline": "b-11,20,40;b3,12,27;L-23,8,26,0,3;d2,12,8,27;d-4.5,7,6,27;b14,14,1.8,4;b16,16,1.8,10;b14,14,1.8,16;b16,16,1.8,22;b9,6,2,27;e13,7,7,23.5",
-    "approach": "The path comes round a shoulder of the ridge to the foot of the cliff. Bent iron shafts lie in a heap where the rock would not take them.",
-    "form": "Two harpoons carry each plank, with a rope of metal strands for a rail on the open side. Four flights go up to a broad ledge. The round houses stand there with their backs to the rock. The forge is at one end and the hide racks are at the other. Behind the houses a rift goes into the hill.",
-    "under": {
-     "scale": "large",
-     "text": "The rift was the hunters' store. Its floor of slabs has dropped into a cave beneath, with racks and harpoons lying where they fell. A slope of broken rock goes down. The cave is long and wet. The far wall is pitted with the centipedes' holes."
+   "terrain_needs": [
+    {
+     "id": "flat-pad",
+     "radius_m": 40,
+     "why": "the hamlet at the ridge foot"
     },
-    "reason": "Snakes as long as a boat hunt the ground below. They do not climb a sheer face. Bent shafts lie in a heap at the bottom and rotted pegs stick in the lower cracks, left from the first tries.",
-    "water": "A wet seam in the rock fills a trough on the ledge.",
-    "plants": "Ferns in the cracks, and grass on the ledge.",
-    "now": "The third flight is crossed on one beam with a rope beside it.",
-    "sense": "Planks creaking on iron, and a long drop between them.",
-    "trick": {
-     "mass": "small domes on a ledge above a zigzag stair",
-     "odd": "every step rests on two harpoons",
-     "under": "a store that fell into a centipedes' cave",
-     "does": "climbs planks over a drop and goes down a fallen floor",
-     "takes": "a bow that puts its mark to flight"
-    },
-    "quest_needs": [
-     {
-      "quest": "Aunike Crown tie",
-      "needs": "The elder mender has a house here and people who miss her."
-     },
-     {
-      "quest": "Korydon tie",
-      "needs": "The menders at the forge take work from Korydon."
-     }
-    ],
-    "kits": [
-     "kothringi-stone",
-     "wild-deep",
-     "outdoor-dressing"
-    ],
-    "made": {
-     "pieces": [
-      "sheer cliff in sections with a ledge",
-      "stair flight of planks on harpoons, whole and broken",
-      "rift with a fallen floor",
-      "fallen harpoon racks"
-     ]
-    },
-    "interiors": "Four small round houses and the rift, which has the broken store above and the cave below."
-   }
+    {
+     "id": "rise",
+     "radius_m": 40,
+     "why": "the sheer face with the ledge and the stair"
+    }
+   ]
   },
   {
-   "id": "peak-m11-m84",
-   "name": "Four Smokes",
-   "status": "garrisoned",
-   "held_by": "a sentry of the Chime-Keepers",
-   "population": 1,
+   "id": "peak-m4-m90",
+   "name": "Aunike Crown",
+   "what": "cairn hall under a bare summit",
+   "place_kind_id": "peak",
+   "status": "abandoned",
+   "held_by": "giant snakes",
+   "population": 0,
    "footprint_radius_m": 30,
    "siting": "hilltop",
    "danger_band_id": "D4",
    "importance": 1,
-   "summary": "Four chimneys stand on a bald hill with turf up to the foot of each. The huts are underneath, dug in out of the wind by Kothringi watchmen. Wet reed makes white smoke. The ridge takes it to mean that all is well. Pitch makes black, which is the call for help. The sentry who lives there has burned nothing in the black hearth since the autumn. A giant snake has its nest in the flue.",
-   "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
+   "lore_page": null,
    "aliases": [],
+   "summary": "A mast leans over a crack in the highest rock of Aunike Ridge. Glass beads are strung on the ropes that stay it. The Kothringi let their dead down from its head into the dark. One of the ropes has been cut this week. The mast has dropped a yard.",
+   "name_from": {
+    "from": "built",
+    "by": "the Chime-Keepers of the ridge's hamlets, when they settled there after 2E 560",
+    "language": "english",
+    "words": [
+     {
+      "word": "Aunike",
+      "means": "the ridge on which it stands",
+      "source": "Project Tamriel's map: Aunike Ridge"
+     },
+     {
+      "word": "crown",
+      "means": "the top of a hill",
+      "source": "plain English"
+     }
+    ],
+    "means": "the top of Aunike Ridge",
+    "like": "Rockpoint (Arena:Black Marsh)"
+   },
+   "under": "large",
+   "notes": [
+    {
+     "aspect": "look",
+     "text": "The summit is bald and dry. The mast has an iron hook at its head. The lip of the crack is grooved where ropes ran over it. Straight stays of twisted metal go down to a ring of stone posts. Their beads click in the wind and flash in the sun. Mourners' steps go down one side.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "under",
+     "text": "Cairns taller than a man crowd a cavern as wide as the hill. Beads are set in them and in the walls. They shine only where a torch is carried close. The headmen lie at the far end, in a vault with a bronze gate.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "people",
+     "text": "None live here. An old mender of Tydeos climbs up at dusk to light the watchfire, which burns by the crack as a light for the dead. She goes home at dawn.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "economy",
+     "text": "The Kothringi left their dead with beads and arms. Robbers want both.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "present",
+     "text": "Two robbers went down with sacks and opened six cairns before the snakes woke. The mender went after them. She has shut herself in the vault and calls out. If more stays go, the mast will close the crack.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "history",
+     "text": "Every ridge hamlet brought its dead here until 2E 560. The soil above was too thin for graves. Slabs had fallen from the cavern's roof, ready to build with.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "dangers",
+     "text": "Giant snakes lie among the cairns and in the thorn scrub on the path. The steps have no rail.",
+     "tier": "EXTRAPOLATED"
+    }
+   ],
+   "lore": [
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/lost-peoples.md",
+      "locator": "story/lore/topics/lost-peoples.md"
+     },
+     "section": "Kothringi",
+     "rests": "the Kothringi buried their dead in cairns adorned with glass beads"
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/kothringi.md",
+      "locator": "story/lore/topics/kothringi.md"
+     },
+     "section": "1. How they built",
+     "rests": "their rope of woven metal strands"
+    },
+    {
+     "rests": "the cairns stand in a cavern under a bare summit, where the loose stone lay"
+    }
+   ],
+   "gives": [
+    {
+     "kind": "unique-item",
+     "detail": "the Headman's Axe, a war axe with a moonstone head that strikes with frost, on the bier in the vault at the end of the cairn hall",
+     "count": 1,
+     "sharp": true
+    },
+    {
+     "kind": "combat-creature",
+     "detail": "giant snakes coiled among the cairns",
+     "count": 3,
+     "reward": "treasure"
+    },
+    {
+     "kind": "treasure",
+     "detail": "a robber's sack among the opened cairns, with silver, coloured glass beads and small gems",
+     "count": 1
+    },
+    {
+     "kind": "combat-boss",
+     "detail": "the largest snake, across the floor in front of the vault's gate",
+     "count": 1,
+     "reward": "unique-item"
+    }
+   ],
+   "made": {
+    "method": "kit",
+    "family": "Kothringi burial ground",
+    "shape": "leaning mast with a spread of stays",
+    "crown": "the head of the hoist mast",
+    "outline": "M0,64,15;q3,3,25,14,-6;L-13,1.8,20,12,12;L12,1.8,20,12,-14;e0,6,5,13;b-14,2.4,3,11;b14,2.4,3,11",
+    "materials": "Bare rock, metal rope, coloured glass, iron, bronze.",
+    "kits": [
+     {
+      "kit": "kothringi-stone",
+      "part": "the mast, the posts and the steps"
+     },
+     {
+      "kit": "kothringi-deep",
+      "part": "the cairn hall and the vault"
+     },
+     {
+      "kit": "wild-deep",
+      "part": "the cavern"
+     }
+    ],
+    "interiors": "One cavern and the headmen's vault.",
+    "pieces": [
+     "leaning hoist mast with bead-strung stays",
+     "tall cairn set with glass beads, four shapes",
+     "cavern wall set with beads",
+     "bronze vault gate"
+    ]
+   },
+   "terrain_needs": [
+    {
+     "id": "rise",
+     "radius_m": 30,
+     "why": "the summit rises above the marsh"
+    }
+   ]
+  },
+  {
+   "id": "peak-m11-m84",
+   "name": "Four Smokes",
+   "what": "watch-huts sunk in a hilltop",
    "place_kind_id": "peak",
+   "status": "garrisoned",
+   "held_by": "a sentry of the Chime-Keepers",
+   "footprint_radius_m": 30,
+   "siting": "hilltop",
+   "danger_band_id": "D4",
+   "importance": 1,
+   "statement_tier_id": "EXTRAPOLATED",
+   "lore_page": null,
+   "aliases": [],
+   "summary": "Four chimneys stand on a bald hill with turf up to the foot of each. The huts are underneath, dug in from the wind. Wet reed makes white smoke, burned when all is well. Pitch makes black, the call for help. The black hearth has been cold since the autumn.",
    "name_from": {
     "from": "built",
     "by": "the Chime-Keepers of Nacydes, when they took up the watch on the hill",
@@ -1001,141 +552,56 @@
     "means": "the hill of the four signal smokes",
     "like": "Tomb of Many Spears (Online:Tomb of Many Spears)"
    },
+   "under": "small",
    "notes": [
     {
-     "aspect": "overview",
-     "text": "Four Kothringi watch-huts are dug into the top of this hill in a row. What stands above the turf is their chimneys. One sentry lives below and watches the ridge.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/kothringi.md",
-       "locator": "story/lore/topics/kothringi.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: huts sunk in a windy hilltop with only their chimneys above it"
-      }
-     ]
+     "aspect": "look",
+     "text": "The chimneys are thin stone, no two of a height, set wide apart along the crown of the hill. Grey smoke stands over the lowest and white over the next. The turf is dark with soot on the side away from the wind. A door with a chime on its post is cut in the north slope.",
+     "tier": "EXTRAPOLATED"
     },
     {
-     "aspect": "history",
-     "text": "Kothringi watchmen dug the huts to be out of the wind. Each hearth burned one thing whose smoke the hamlets knew: dry wood for cooking, wet reed when all was well, green bark for strangers and pitch for help. The Chime-Keepers took up the watch after the Flu.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/kothringi.md",
-       "locator": "story/lore/topics/kothringi.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: huts sunk in a windy hilltop with only their chimneys above it"
-      }
-     ]
-    },
-    {
-     "aspect": "present",
-     "text": "The pitch hearth has been cold since the autumn, when a giant snake came in by the crevice and nested in the flue. The sentry burns wet reed every evening and hopes that he will not have to call for help, because he has no way to do it.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/kothringi.md",
-       "locator": "story/lore/topics/kothringi.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: huts sunk in a windy hilltop with only their chimneys above it"
-      }
-     ]
+     "aspect": "under",
+     "text": "Four round stone huts in a row, joined by low passages. Soot has coated them grey, white, brown and black. Beside each signal hearth is a drawing of a calm man, a walking man or a running one. A crevice behind the black hut goes out among boulders.",
+     "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "One sentry, a cousin of the family at Nacydes. The last sentry has not been found.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/kothringi.md",
-       "locator": "story/lore/topics/kothringi.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: huts sunk in a windy hilltop with only their chimneys above it"
-      }
-     ]
+     "text": "One sentry, a Chime-Keeper and a cousin of the family at Nacydes. He asks Kynareth for a steady wind, because smoke that lies flat cannot be read.",
+     "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
      "text": "Bread, reed and pitch come up from Nacydes. The sentry sends down soot for dye.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/kothringi.md",
-       "locator": "story/lore/topics/kothringi.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: huts sunk in a windy hilltop with only their chimneys above it"
-      }
-     ]
+     "tier": "EXTRAPOLATED"
     },
     {
-     "aspect": "faith",
-     "text": "He asks Kynareth for a steady wind, because smoke that lies flat cannot be read.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/kothringi.md",
-       "locator": "story/lore/topics/kothringi.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: huts sunk in a windy hilltop with only their chimneys above it"
-      }
-     ]
+     "aspect": "present",
+     "text": "A giant snake has nested in the flue of the black hearth. The sentry burns wet reed each evening and has no way to call for help. He wants it killed. The sentry before him has not been found.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "history",
+     "text": "Kothringi watchmen dug the huts where every hamlet of the ridge could see the smoke. Chime-Keepers took up the watch some years after the Flu.",
+     "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "dangers",
-     "text": "A giant snake lies in the last hut. Naga of Salt-Tooth Mound come as far as the foot of the hill.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/kothringi.md",
-       "locator": "story/lore/topics/kothringi.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: huts sunk in a windy hilltop with only their chimneys above it"
-      }
-     ]
-    },
-    {
-     "aspect": "hooks",
-     "text": "The sentry wants the snake killed and the last hearth cleared. He also wants to know what became of the sentry before him.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/kothringi.md",
-       "locator": "story/lore/topics/kothringi.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: huts sunk in a windy hilltop with only their chimneys above it"
-      }
-     ]
+     "text": "The snake in the last hut. Naga of Salt-Tooth Mound come as far as the foot of the hill.",
+     "tier": "EXTRAPOLATED"
     }
    ],
-   "terrain_needs": [
+   "lore": [
     {
-     "id": "rise",
-     "radius_m": 30,
-     "why": "the summit rises above the marsh"
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/kothringi.md",
+      "locator": "story/lore/topics/kothringi.md"
+     },
+     "section": "1. How they built",
+     "rests": "the Kothringi lived in round stone huts with chimneys"
+    },
+    {
+     "rests": "the huts are sunk in a windy hilltop, so that only their chimneys stand out of it"
     }
    ],
    "gives": [
@@ -1173,6 +639,30 @@
      "count": 1
     }
    ],
+   "made": {
+    "method": "kit",
+    "family": "Kothringi watch post",
+    "shape": "four towers wide apart",
+    "crown": "the tallest of four thin chimneys",
+    "outline": "M0,66,11;b-24,3,19,0;b-9,3,27,0;b8,3,34,0;b24,3,39,0",
+    "materials": "Fieldstone, turf, soot.",
+    "kits": [
+     {
+      "kit": "kothringi-stone",
+      "part": "the chimneys"
+     },
+     {
+      "kit": "kothringi-deep",
+      "part": "the huts and passages"
+     }
+    ],
+    "interiors": "Four small round huts joined by passages and the crevice.",
+    "pieces": [
+     "free-standing chimney in four heights",
+     "round sunk hut in four colours of soot",
+     "brown and black chimney smoke"
+    ]
+   },
    "demographics": {
     "basis": "planned",
     "reasoning": "One Chime-Keeper on watch.",
@@ -1181,253 +671,91 @@
     },
     "why": {}
    },
-   "lore": {
-    "has": "The Kothringi lived in round stone huts with chimneys.",
-    "source": "story/lore/topics/kothringi.md:16-17",
-    "changed": "where the huts are, because the hilltop is swept by the wind; they are sunk in it and only the chimneys stand out"
-   },
-   "design": {
-    "what": "watch-huts sunk in a hilltop",
-    "landmark": "Four thin stone chimneys stand wide apart on a bald hill with no house near them.",
-    "met": "from afar",
-    "silhouette": "Four thin upright chimneys spaced out along a low hill, each taller than the last.",
-    "outline": "M0,66,11;b-24,3,19,0;b-9,3,27,0;b8,3,34,0;b24,3,39,0",
-    "approach": "A grey smoke and a white one stand over the hill in the evening. Closer in there is turf up to the foot of each chimney, and a door in the north slope with a chime on its post.",
-    "form": "The door opens on the first hut, where the sentry lives. A low passage joins it to the next, and so on to the fourth. A bench on the turf is set against the warmest chimney.",
-    "under": {
-     "scale": "small",
-     "text": "Four round stone huts in a row under the hill, roofed with corbelled slabs. Soot has coated each in its own colour: grey, white, brown and black. In the black one the snake lies across the hearth with its tail up the flue. A crevice behind it goes out among the boulders."
-    },
-    "reason": "A chimney on this skyline can be seen from every hamlet of the ridge. Beside each of the three signal hearths a drawing is scratched in the soot. One is of a calm man, one of a walking man and one of a running man.",
-    "water": "A rain-butt by the door.",
-    "plants": "Short turf, dark with soot on the side away from the wind.",
-    "now": "The two tallest chimneys are cold.",
-    "sense": "Wet reed smouldering, and under it the smell of snake.",
-    "trick": {
-     "mass": "four thin chimneys wide apart on a hill",
-     "odd": "each chimney burns one thing and says one thing",
-     "under": "four round huts in four colours of soot",
-     "does": "goes from hut to hut to a cold hearth",
-     "takes": "a stoker's ring out of a dead hearth"
-    },
-    "quest_needs": [
-     {
-      "quest": "Nacydes tie",
-      "needs": "The sentry comes from Nacydes."
-     }
-    ],
-    "kits": [
-     "kothringi-stone",
-     "kothringi-deep"
-    ],
-    "made": {
-     "pieces": [
-      "free-standing chimney in four heights",
-      "round sunk hut in four colours of soot",
-      "brown and black chimney smoke"
-     ]
-    },
-    "interiors": "Four small round huts joined by passages, and the crevice."
-   }
+   "terrain_needs": [
+    {
+     "id": "rise",
+     "radius_m": 30,
+     "why": "the summit rises above the marsh"
+    }
+   ]
   },
   {
    "id": "arorha",
    "name": "Arorha",
+   "what": "harbour inside a clay hill",
+   "place_kind_id": "village",
    "status": "inhabited",
    "held_by": "the pot-painter elder and the six families of the ring",
-   "population": 12,
    "footprint_radius_m": 60,
    "siting": "coast",
    "danger_band_id": "D1",
    "importance": 4,
-   "summary": "From the sea there is a red hill with smoke along its rim, and a hole at the waterline big enough for a boat with its mast down. Behind the hole is daylight, a round green harbour and a village on its walls. The potters of Arorha dug there for clay until the sea broke in. They breathe water and dive for old pots. For people who do not, they make a jar to wear on the head.",
-   "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
+   "lore_page": null,
    "aliases": [],
-   "place_kind_id": "village",
+   "summary": "From the sea there is a red hill with a hole at the waterline big enough for a boat with its mast down. Behind the hole is daylight, a round green harbour and a village on its walls. The potters dug there for clay until the sea broke in.",
    "name_from": {
     "from": "map"
    },
+   "under": "large",
    "notes": [
     {
-     "aspect": "overview",
-     "text": "Six families of potters live round the inside of a red clay hill. The sea stands in the bottom of their pit. Boats come in through the hill.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "docs/design/province-silhouettes.md",
-       "locator": "docs/design/province-silhouettes.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a clay pit dug below the sea and used as a harbour"
-      }
-     ]
+     "aspect": "look",
+     "text": "Seven short kiln chimneys smoke along a flat, ragged rim where samphire grows. Inside, a steep lane winds down past house fronts of painted tile to a quay. The kilns stand behind it. The tree-minder's hut at the end has her name over the door. Voices and paddle-knocks go round and round the clay walls.",
+     "tier": "EXTRAPOLATED"
     },
     {
-     "aspect": "history",
-     "text": "The Oxhu-Teeleel, the clay-mound people, came down to this coast after the Knahaten Flu had killed the Velothi who lived on it. They will not dig on the headlands where the Velothi lie. All their pots have come out of this one pit.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "docs/design/province-silhouettes.md",
-       "locator": "docs/design/province-silhouettes.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a clay pit dug below the sea and used as a harbour"
-      }
-     ]
-    },
-    {
-     "aspect": "present",
-     "text": "A kiln at the water's edge burst last week and burnt three potters. Divers from here emptied the cabins of a drowned freighter up the coast last year. The potters are glazing a new batch of diving jars for the next dry-lander who wants to look at a wreck.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "docs/design/province-silhouettes.md",
-       "locator": "docs/design/province-silhouettes.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a clay pit dug below the sea and used as a harbour"
-      }
-     ]
+     "aspect": "under",
+     "text": "Old cuttings go down in steps under the water to a slope of broken pots. At the bottom is the open mouth of the lowest kiln, which the sea put out. Its last firing is still stacked inside, in a blue that has not been matched since.",
+     "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "Six families of potters, divers and fishers, with a pot-painter for their elder. One of the elders of the village sits on Aroxhu's council. The tree-minder Deegla-Tsei lives at the end of the quay. A boatman sleeps aboard his boat. An old Dunmer trader has the loft over the elder's store.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "docs/design/province-silhouettes.md",
-       "locator": "docs/design/province-silhouettes.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a clay pit dug below the sea and used as a harbour"
-      }
-     ]
+     "text": "Six families of potters, divers and fishers live here under a pot-painter elder. One of them sits on Aroxhu's council. Deegla-Tsei, the tree-minder, takes the eggs to Aroxhu's Hist. An old Dunmer trader buys jars for Tear.",
+     "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "Pots go out by the boatload to Thorn and Archon. Ground salt comes in from Coldbrine to cure the catch. The Yuva-Goli people bring kelp and sea-birds' eggs for clay. The wardens of Marshgate buy bread and fish here and pay the divers in jars of glowing fish.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "docs/design/province-silhouettes.md",
-       "locator": "docs/design/province-silhouettes.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a clay pit dug below the sea and used as a harbour"
-      }
-     ]
+     "text": "Pots go to Thorn and Archon, bread and fish to Marshgate. Coldbrine sends salt. Yuva-Goli sends kelp and eggs.",
+     "tier": "EXTRAPOLATED"
     },
     {
-     "aspect": "faith",
-     "text": "There is no Hist here. The village's eggs go to the tree at Aroxhu. Deegla-Tsei goes with them. She and her order, the Sisei-Xul, stake the dead. The fishers leave a knotted cord on the shore for the crew of the Brindle Gull.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "docs/design/province-silhouettes.md",
-       "locator": "docs/design/province-silhouettes.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a clay pit dug below the sea and used as a harbour"
-      }
-     ]
+     "aspect": "present",
+     "text": "A kiln burst last week and burnt three potters. The divers, who emptied a drowned freighter last year, sell jars to dry-landers. One potter has a sword stolen from Field of Many Swords. The clay has yielded a Velothi tablet.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "history",
+     "text": "The clay-mound people came after the Flu had killed the Velothi of this coast. It has clay and no stone. They will not dig where the Velothi lie.",
+     "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "dangers",
-     "text": "Giant snakes and mudcrabs on the shore road north. The harbour itself is safe.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "docs/design/province-silhouettes.md",
-       "locator": "docs/design/province-silhouettes.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a clay pit dug below the sea and used as a harbour"
-      }
-     ]
-    },
-    {
-     "aspect": "hooks",
-     "text": "A potter bought a Dunmer sword from a scavenger. The people of Field of Many Swords want it back. A broken Velothi tablet has turned up in the clay. The old Dunmer trader will not say what sign is on it. The elder will pay for a cup from the drowned kiln, because the blue of its glaze has been lost.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "docs/design/province-silhouettes.md",
-       "locator": "docs/design/province-silhouettes.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a clay pit dug below the sea and used as a harbour"
-      }
-     ]
+     "text": "Giant snakes and mudcrabs on the shore road north. The harbour is safe.",
+     "tier": "EXTRAPOLATED"
     }
    ],
-   "terrain_needs": [
+   "lore": [
     {
-     "id": "flat-pad",
-     "radius_m": 60,
-     "why": "the hill's inner lane and quay"
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/material-culture.md",
+      "locator": "story/lore/topics/material-culture.md"
+     },
+     "section": "Craft and materials",
+     "rests": "ceramic is commonplace among Argonians"
     },
     {
-     "id": "shore-access",
-     "radius_m": 60,
-     "why": "the boat landing"
+     "source": {
+      "kind": "dossier",
+      "title": "docs/design/province-silhouettes.md",
+      "locator": "docs/design/province-silhouettes.md"
+     },
+     "section": "3. What each people builds",
+     "rests": "the clay-mound people build in the ground itself"
+    },
+    {
+     "rests": "one clay pit was dug so deep that the sea broke in, and it is used as a harbour"
     }
    ],
    "gives": [
@@ -1479,6 +807,67 @@
      "setting": "nearby"
     }
    ],
+   "quest_needs": [
+    {
+     "asked_by": [
+      "mn11"
+     ],
+     "needs": "Arorha's Quay with Arorha's boat to Skeith Isle, and boats to Archon and Inoja, all at the harbour inside the hill, reached on foot by the lane over the rim"
+    },
+    {
+     "asked_by": [
+      "mn07"
+     ],
+     "needs": "the divers of Arorha who emptied the deck cabins of the Pale Harvest"
+    },
+    {
+     "asked_by": [
+      "Sisei-Xul 1"
+     ],
+     "needs": "Deegla-Tsei's hut with her name over the door, three burnt potters on bed-mats and an alchemy table; kilns at the water's edge; fungal pods and butterflies on the shore road north among mudcrabs and giant snakes"
+    },
+    {
+     "asked_by": [
+      "Merchants 7"
+     ],
+     "needs": "a boatman of the Company at the quay"
+    },
+    {
+     "asked_by": [
+      "Pirates 7"
+     ],
+     "needs": "the quay"
+    }
+   ],
+   "made": {
+    "method": "kit",
+    "family": "shaped earth",
+    "shape": "ring",
+    "crown": "kiln chimneys smoking on a red rim",
+    "outline": "W-27,14,15;b0,40,15;S27,14,15,12;b-15,3,4,14.8;b-7,3,6,14.8;b3,3,4,14.8;b13,3,5.5,14.8;-d0,7,5",
+    "materials": "Red clay, blue slip, painted tile, driftwood.",
+    "kits": [
+     {
+      "kit": "red-clay-mound",
+      "part": "the hill, the homes and the kilns"
+     },
+     {
+      "kit": "wild-deep",
+      "part": "the slope of pots"
+     },
+     {
+      "kit": "outdoor-dressing",
+      "part": "the quay"
+     }
+    ],
+    "interiors": "Six homes cut in the clay wall, the tree-minder's hut and the elder's store with the trader's loft. The boatman sleeps aboard. The drowned kiln is open to the harbour.",
+    "pieces": [
+     "ring hill with a stepped inner wall and a boat hole",
+     "slope of broken pots",
+     "drowned kiln with stacked blue ware",
+     "diver's jar"
+    ]
+   },
    "demographics": {
     "basis": "planned",
     "reasoning": "Clay-mound potters, with the one Dunmer who buys for Tear.",
@@ -1490,76 +879,24 @@
      "DarkElfRace": "An old trader who settled here to buy jars for Tear at the kiln mouth."
     }
    },
-   "lore": {
-    "has": "Ceramic is commonplace among Argonians.",
-    "source": "story/lore/topics/material-culture.md:71-72",
-    "changed": "how deep the clay was dug, because the coast has clay and no stone and one pit went down until the sea broke in"
-   },
-   "design": {
-    "what": "harbour inside a clay hill",
-    "landmark": "The potters of Arorha dug clay from one hole until the sea came in at the bottom. Now the hole is their harbour.",
-    "met": "from afar, and again inside",
-    "silhouette": "A broad red hill with a flat, ragged rim, seven short kiln chimneys smoking along it and one round black hole at the foot.",
-    "outline": "W-27,14,15;b0,40,15;S27,14,15,12;b-15,3,4,14.8;b-7,3,6,14.8;b3,3,4,14.8;b13,3,5.5,14.8;-d0,7,5",
-    "approach": "Smoke stands over the hill long before the shore road reaches it. Then comes the smell of wet clay, and voices that seem to rise out of the ground.",
-    "form": "A steep lane comes from the road over the rim and winds down inside in three turns. Each turn has two house fronts faced with painted tile. The quay runs half round the water at the bottom with the kilns behind it. Their flues climb the clay wall to seven short chimneys on the rim. The tree-minder's hut stands at the end of the quay with her name painted over its door.",
-    "under": {
-     "scale": "large",
-     "text": "The harbour floor is a slope of broken pots, thrown in ever since the sea came. A swimmer who follows it down finds the lowest cuttings and the open mouth of a kiln. The sea put its fire out. The last firing is still stacked on its shelves under the water, in a blue that the potters above cannot make any more."
+   "terrain_needs": [
+    {
+     "id": "flat-pad",
+     "radius_m": 60,
+     "why": "the hill's inner lane and quay"
     },
-    "reason": "The potters dug down until sea water broke through the side of the pit. They lost their lowest kiln and gained the best shelter between Thorn and Archon. The old cuttings can be seen going down in steps under the water.",
-    "water": "Still, green and as deep as a house is high. The sea comes in by the hole.",
-    "plants": "Samphire and sea-lavender on the rim, and fungal pods in the wet of the old cuttings.",
-    "now": "One kiln on the quay lies open and black. The burnt potters are in the tree-minder's hut.",
-    "sense": "Voices and paddle-knocks going round and round the clay walls.",
-    "trick": {
-     "mass": "a red clay hill hollowed to the sea",
-     "odd": "a clay pit dug so deep that it is a harbour",
-     "under": "a drowned kiln with its last firing",
-     "does": "swims down a slope of pots to a kiln",
-     "takes": "a diver's jar worn on the head"
-    },
-    "quest_needs": [
-     {
-      "quest": "MN11",
-      "needs": "Arorha's Quay with Arorha's boat to Skeith Isle, and boats to Archon and Inoja, all at the harbour inside the hill, reached on foot by the lane over the rim"
-     },
-     {
-      "quest": "MN07",
-      "needs": "the divers of Arorha who emptied the deck cabins of the Pale Harvest"
-     },
-     {
-      "quest": "Sisei-Xul 1",
-      "needs": "Deegla-Tsei's hut with her name over the door, three burnt potters on bed-mats and an alchemy table; kilns at the water's edge; fungal pods and butterflies on the shore road north among mudcrabs and giant snakes"
-     },
-     {
-      "quest": "Merchants 7",
-      "needs": "a boatman of the Company at the quay"
-     },
-     {
-      "quest": "Pirates 7",
-      "needs": "the quay"
-     }
-    ],
-    "kits": [
-     "red-clay-mound",
-     "wild-deep",
-     "outdoor-dressing"
-    ],
-    "made": {
-     "pieces": [
-      "ring hill with a stepped inner wall and a boat hole",
-      "slope of broken pots",
-      "drowned kiln with stacked blue ware",
-      "diver's jar"
-     ]
-    },
-    "interiors": "Six homes cut in the clay wall, the tree-minder's hut and the elder's store with its loft. The drowned kiln is open to the harbour."
-   }
+    {
+     "id": "shore-access",
+     "radius_m": 60,
+     "why": "the boat landing"
+    }
+   ]
   },
   {
    "id": "bala-karag",
    "name": "Bala Karag",
+   "what": "seven tombs standing in the sea",
+   "place_kind_id": "velothi-ruin",
    "status": "ruined",
    "held_by": "the ghosts of the Velothi lords",
    "population": 0,
@@ -1567,208 +904,72 @@
    "siting": "island",
    "danger_band_id": "D3",
    "importance": 3,
-   "summary": "Seven black towers stand in a line in the sea south of Thorn, each taller than the one nearer the shore. They are graves. The Velothi on the rock had no ground to bury in. Each lord built his tomb in the sea past his father's tomb, with its door at the height of that tomb's roof. The seventh was never finished. The Flu came while the masons were on it. The master mason's bones lie on the scaffold.",
-   "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
+   "lore_page": null,
    "aliases": [],
-   "place_kind_id": "velothi-ruin",
+   "summary": "Seven black towers stand in a line in the sea south of Thorn, each taller than the one nearer the shore. They are graves. Each lord built his in the water past his father's, with its door at the height of his father's roof. The seventh has no top.",
    "name_from": {
     "from": "map"
    },
+   "under": "large",
    "notes": [
     {
-     "aspect": "overview",
-     "text": "Seven black tombs stand in the sea off a small rock, each a storey higher than the last. The Velothi lords of the rock buried one generation in each.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "uesp",
-       "title": "Lore:Dunmer",
-       "locator": "Lore:Dunmer",
-       "url": "https://en.uesp.net/wiki/Lore:Dunmer"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: ancestral tombs raised in the sea because a rock had no room for them"
-      }
-     ]
+     "aspect": "look",
+     "text": "Square towers rise straight out of the surf with light between them. An arch without a parapet joins each roof to the next door. A causeway with a fire on it runs from the beach to the rock where they begin. The footings of a house cover the rock from edge to edge. Surf booms in the arches.",
+     "tier": "EXTRAPOLATED"
     },
     {
-     "aspect": "history",
-     "text": "The lords of the rock were Cantemiric Velothi, settlers from the north. The rock had room for one house and none for graves. Each lord founded his tomb on the sea bed beside his father's and set its door level with his father's roof. The household died of the Flu of 2E 560 while the seventh was being built. The masons laid the last lord's urn in the hall under the sixth before they died too.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "uesp",
-       "title": "Lore:Dunmer",
-       "locator": "Lore:Dunmer",
-       "url": "https://en.uesp.net/wiki/Lore:Dunmer"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: ancestral tombs raised in the sea because a rock had no room for them"
-      }
-     ]
-    },
-    {
-     "aspect": "present",
-     "text": "Four runaways from an Owing, a debt worked off in days of labour, are hiding in the upper halls. They are waiting for a boat that has not arrived. The catchers who followed them have lit a fire on the causeway.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "uesp",
-       "title": "Lore:Dunmer",
-       "locator": "Lore:Dunmer",
-       "url": "https://en.uesp.net/wiki/Lore:Dunmer"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: ancestral tombs raised in the sea because a rock had no room for them"
-      }
-     ]
+     "aspect": "under",
+     "text": "Narrow halls are stacked round a stair in each tower, with the lords' names cut over their ash pits. Water stands to the knee in the lowest, which is barred. A sunk pit in its floor is far deeper. The master mason's bones lie on the seventh scaffold.",
+     "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "None live here.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "uesp",
-       "title": "Lore:Dunmer",
-       "locator": "Lore:Dunmer",
-       "url": "https://en.uesp.net/wiki/Lore:Dunmer"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: ancestral tombs raised in the sea because a rock had no room for them"
-      }
-     ]
+     "text": "None live here. The dead lie in ash and urns with a bowl before each, as in the tombs of Morrowind.",
+     "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "The household lived by selling salt fish and cut stone. Now Dunmer dealers in Thorn pay for what is brought out of its tombs.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "uesp",
-       "title": "Lore:Dunmer",
-       "locator": "Lore:Dunmer",
-       "url": "https://en.uesp.net/wiki/Lore:Dunmer"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: ancestral tombs raised in the sea because a rock had no room for them"
-      }
-     ]
+     "text": "The household sold salt fish and cut stone. Dunmer dealers in Thorn now pay for its grave goods.",
+     "tier": "EXTRAPOLATED"
     },
     {
-     "aspect": "faith",
-     "text": "The dead lie in ash pits and urns, as they do in the tombs of Morrowind, with a bowl set before each.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "uesp",
-       "title": "Lore:Dunmer",
-       "locator": "Lore:Dunmer",
-       "url": "https://en.uesp.net/wiki/Lore:Dunmer"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: ancestral tombs raised in the sea because a rock had no room for them"
-      }
-     ]
+     "aspect": "present",
+     "text": "Four runaways from an Owing, a debt worked off in labour, hide in the upper halls, waiting for a boat. Catchers have lit the fire on the causeway. A relic-seller in Thorn has a buyer for the last lord's urn.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "history",
+     "text": "Velothi from the north settled the rock, which had no room for graves. The Flu of 2E 560 killed them with the seventh tomb unfinished.",
+     "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "dangers",
-     "text": "Ghosts and skeletons walk the halls. Hackwings nest on the roofs. Slaughterfish live in the flooded pit at the bottom. The catchers attack on sight.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "uesp",
-       "title": "Lore:Dunmer",
-       "locator": "Lore:Dunmer",
-       "url": "https://en.uesp.net/wiki/Lore:Dunmer"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: ancestral tombs raised in the sea because a rock had no room for them"
-      }
-     ]
-    },
-    {
-     "aspect": "hooks",
-     "text": "A relic-seller in Thorn has a buyer for the last lord's ash urn. The lord's ghost has the key to the hall where it lies.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "uesp",
-       "title": "Lore:Dunmer",
-       "locator": "Lore:Dunmer",
-       "url": "https://en.uesp.net/wiki/Lore:Dunmer"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: ancestral tombs raised in the sea because a rock had no room for them"
-      }
-     ]
+     "text": "Ghosts and skeletons in the halls, hackwings on the roofs and slaughterfish in the pit. The catchers attack on sight.",
+     "tier": "EXTRAPOLATED"
     }
    ],
-   "terrain_needs": [
+   "lore": [
     {
-     "id": "island",
-     "radius_m": 80,
-     "why": "the ruin stands on its rocky island"
+     "source": {
+      "kind": "uesp",
+      "title": "Lore:Dunmer",
+      "locator": "Lore:Dunmer",
+      "url": "https://en.uesp.net/wiki/Lore:Dunmer"
+     },
+     "rests": "Velothi style is seen in ancestral tombs and ancient towers; the dead are laid in ash pits"
     },
     {
-     "id": "entrance-in-slope",
-     "radius_m": 60,
-     "why": "the hall entrance is cut into the rock",
-     "facing_deg": 270
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/lost-peoples.md",
+      "locator": "story/lore/topics/lost-peoples.md"
+     },
+     "section": "Cantemiric Velothi",
+     "rests": "the Velothi of the coast between Archon, Arnesia and Thorn, killed by the Flu"
     },
     {
-     "id": "shore-access",
-     "radius_m": 60,
-     "why": "the causeway to the shore"
+     "rests": "the tombs stand in the sea, because the rock had no ground to bury in"
     }
    ],
    "gives": [
@@ -1809,68 +1010,75 @@
      "count": 1
     }
    ],
-   "lore": {
-    "has": "Velothi style is seen in ancestral tombs, ancient towers and Temple buildings.",
-    "source": "UESP Lore:Dunmer",
-    "changed": "where the tombs stand, because the rock had no room for graves and they were raised in the sea",
-    "also": "the settlers of this coast: story/lore/topics/lost-peoples.md:122-124"
-   },
-   "design": {
-    "what": "seven tombs standing in the sea",
-    "landmark": "Seven black towers go out to sea in a file, each a storey taller than the one before and tied to it by an arch.",
-    "met": "from afar",
-    "silhouette": "A rising row of seven separate square towers with light between them. The tallest is at the seaward end and has a ragged top.",
+   "quest_needs": [
+    {
+     "asked_by": [
+      "mn07"
+     ],
+     "needs": "a landmark seen from the road"
+    },
+    {
+     "asked_by": [
+      "House Cardruhn 5"
+     ],
+     "needs": "the lord's ghost with the key; the barred lowest hall with water to the knee, a deep pit in it for the slaughterfish and a chest with the lord's ash urn"
+    },
+    {
+     "asked_by": [
+      "Chainbreakers 7"
+     ],
+     "needs": "catchers at the fire on the causeway and a shelf of rock above it; four runaways in the upper halls; the signal brazier at the causeway's island end; room for a Brethren boat beside it"
+    }
+   ],
+   "made": {
+    "method": "kit",
+    "family": "Velothi black stone",
+    "shape": "file of rising towers",
+    "crown": "the ragged top of the seventh tower",
     "outline": "b-33,6,7;b-23.5,6,11;b-14,6,15;b-4.5,6,19;b5,6,23;b14.5,6,27;b24,6,29;q22.5,2.5,3,29;b0,46,1.6",
-    "approach": "The towers are seen from Thorn's shore on a clear day. A low causeway runs from the beach to the rock, with a fire burning at the near end of it. A shelf of rock stands over the landward side.",
-    "form": "A signal brazier stands where the causeway meets the rock, beside the footings of the house. The first tower is entered from the rock and the rest from the roof of the one before, across an arch with no parapet. The seventh is open to the sky. Cut stones for it lie stacked on the sixth roof with the masons' marks still sharp.",
-    "under": {
-     "scale": "large",
-     "text": "Each tower is a narrow stack of tomb halls round one stair. The halls of the last three run together at the bottom. The lowest is shut with a barred door. Sea water covers its floor to the knee. A sunk burial pit in the middle of it is deep enough for slaughterfish."
-    },
-    "reason": "House footings cover the rock from edge to edge, so there was nowhere on it to dig. The sea bed falls away beyond. A tomb had to be a tower to stand clear of the water. Every hall has a lord's name cut over its ash pits, father before son.",
-    "water": "Deep water round all but the first two towers.",
-    "plants": "Orange lichen on the sunward side of the stone.",
-    "now": "The catchers sit at their fire and watch the causeway.",
-    "sense": "Surf booming in the arches. Cold air on the stairs.",
-    "trick": {
-     "mass": "seven black towers rising out to sea",
-     "odd": "each tomb is entered off the roof of the last",
-     "under": "tomb halls stacked down to the sea",
-     "does": "crosses from roof to roof over the sea",
-     "takes": "boots that walk on water"
-    },
-    "quest_needs": [
+    "materials": "Black stone, orange lichen, ash.",
+    "kits": [
      {
-      "quest": "MN07",
-      "needs": "seen from the road, a landmark"
+      "kit": "velothi-stone",
+      "part": "the towers and arches"
      },
      {
-      "quest": "House Cardruhn 5",
-      "needs": "the lord's ghost with the key; the barred lowest hall with water to the knee, a deep pit in it for the slaughterfish and a chest with the lord's ash urn"
-     },
-     {
-      "quest": "Chainbreakers 7",
-      "needs": "catchers at the fire on the causeway and a shelf of rock above it; four runaways in the upper halls; the signal brazier at the causeway's island end; room for a Brethren boat beside it"
+      "kit": "drowned-xanmeer",
+      "part": "the flooded hall"
      }
     ],
-    "kits": [
-     "velothi-stone",
-     "drowned-xanmeer"
-    ],
-    "made": {
-     "pieces": [
-      "square tomb tower in seven heights",
-      "arch from roof to door",
-      "unfinished tower top with scaffold and stacked stone",
-      "ash pit with a name cut over it"
-     ]
+    "interiors": "Tomb halls in the seven towers, joined at the bottom of the last three where the barred hall is.",
+    "pieces": [
+     "square tomb tower in seven heights",
+     "arch from roof to door",
+     "unfinished tower top with scaffold and stacked stone",
+     "ash pit with a name cut over it"
+    ]
+   },
+   "terrain_needs": [
+    {
+     "id": "island",
+     "radius_m": 80,
+     "why": "the ruin stands on its rocky island"
     },
-    "interiors": "Tomb halls in the seven towers, joined at the bottom of the last three, and the barred hall."
-   }
+    {
+     "id": "entrance-in-slope",
+     "radius_m": 60,
+     "why": "the hall entrance is cut into the rock",
+     "facing_deg": 270
+    },
+    {
+     "id": "shore-access",
+     "radius_m": 60,
+     "why": "the causeway to the shore"
+    }
+   ]
   },
   {
    "id": "kornakim",
    "name": "Kornakim",
+   "what": "house drowned in a dune",
+   "place_kind_id": "velothi-ruin",
    "status": "ruined",
    "held_by": "the ghosts of the household",
    "population": 0,
@@ -1878,195 +1086,71 @@
    "siting": "coast",
    "danger_band_id": "D3",
    "importance": 3,
-   "summary": "Four black domes stand in the sand at Kornakim under a bent tower. One dome is broken. Sand has poured through the break and made a slope down into a house. The table is laid there. The sand comes up to the window sills. A Velothi household lived in it until the Flu. Its people burned a fire on the tower for ships that came near the shoals. The dead of the house walk on the beach at night and leave footprints there.",
-   "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
+   "lore_page": null,
    "aliases": [],
-   "place_kind_id": "velothi-ruin",
+   "summary": "Four black domes stand in the sand at Kornakim under a bent tower. One dome is broken. Sand has poured through the break and made a slope down into a house. The table there is laid. In the mornings footprints lead out of the dome.",
    "name_from": {
     "from": "map"
    },
+   "under": "large",
    "notes": [
     {
-     "aspect": "overview",
-     "text": "A Velothi watch-house lies under a dune on the headland with its four domes showing. Its tower bends out past the cliff edge. An iron basket at the tip once burned as a warning to ships.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/history-timeline.md",
-       "locator": "story/lore/topics/history-timeline.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a house on a sandy headland buried to its roofs"
-      }
-     ]
+     "aspect": "look",
+     "text": "The domes look like boulders in the dune until a walker is among them. The tower is seen from far out to sea. It hooks out past the cliff edge with a cold iron basket at its tip, reached by a railed beam. Sea-holly and marram bind the sand, which hisses down through the broken roof.",
+     "tier": "EXTRAPOLATED"
     },
     {
-     "aspect": "history",
-     "text": "Cantemiric Velothi built the house and lit its fire with a soul bound in a stone. The Flu, which had begun at Stormhold, reached this coast in 2E 560. The household died indoors. Blown sand covered the house, which was never lived in again.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/history-timeline.md",
-       "locator": "story/lore/topics/history-timeline.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a house on a sandy headland buried to its roofs"
-      }
-     ]
-    },
-    {
-     "aspect": "present",
-     "text": "The dune is moving. This year it uncovered the crown of the seaward dome, which has fallen in, so there is a way down. The household's dead have found it too and walk on the beach at night.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/history-timeline.md",
-       "locator": "story/lore/topics/history-timeline.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a house on a sandy headland buried to its roofs"
-      }
-     ]
+     "aspect": "under",
+     "text": "Five round rooms are half full of sand, deeper toward the sea. One door opens on a wall of it. The tower stair goes up from the innermost room, where the ancestors' tablets are. A hatch in the court goes down to a sea cave.",
+     "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "None live here. Smugglers from the bight come and go by the sea cave under the court.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/history-timeline.md",
-       "locator": "story/lore/topics/history-timeline.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a house on a sandy headland buried to its roofs"
-      }
-     ]
+     "text": "None alive. The household's dead walk on the beach at night. Smugglers come and go by the cave and dig the court clear.",
+     "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "Ships from Morrowind paid the household for its light. The potters of Arorha will not dig near the house, because the dead lie close under the sand.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/history-timeline.md",
-       "locator": "story/lore/topics/history-timeline.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a house on a sandy headland buried to its roofs"
-      }
-     ]
+     "text": "Ships paid the household for its light. Smugglers now leave goods on the ledge in the cave.",
+     "tier": "EXTRAPOLATED"
     },
     {
-     "aspect": "faith",
-     "text": "The ancestors' tablets are set in the wall of the inner room, above the sand. The household called on its dead for help, as Velothi do.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/history-timeline.md",
-       "locator": "story/lore/topics/history-timeline.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a house on a sandy headland buried to its roofs"
-      }
-     ]
+     "aspect": "present",
+     "text": "The dune is moving. It uncovered the seaward dome this year. The stone whose soul once fed the fire is still in its socket and could be filled again. A dealer in Thorn has asked for it.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "history",
+     "text": "Velothi built here to warn ships off the shoals, whose names are cut in the watch-room wall. The Flu of 2E 560 killed them. Blown sand covered the empty house.",
+     "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "dangers",
-     "text": "Mudcrabs and hackwings on the beach and more mudcrabs in the sea cave. The household's ghosts are in the buried rooms. The watch-captain's ghost is on the tower stair.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/history-timeline.md",
-       "locator": "story/lore/topics/history-timeline.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a house on a sandy headland buried to its roofs"
-      }
-     ]
-    },
-    {
-     "aspect": "hooks",
-     "text": "The stone that fed the fire is still in its socket in the cold basket. It is as large as a fist and could be filled again. A dealer in Thorn has asked for it.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/history-timeline.md",
-       "locator": "story/lore/topics/history-timeline.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a house on a sandy headland buried to its roofs"
-      }
-     ]
+     "text": "Mudcrabs and hackwings on the beach, ghosts in the rooms and the watch-captain's ghost on the stair.",
+     "tier": "EXTRAPOLATED"
     }
    ],
-   "terrain_needs": [
+   "lore": [
     {
-     "id": "rise",
-     "radius_m": 70,
-     "why": "stands on the headland above the beach"
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/lost-peoples.md",
+      "locator": "story/lore/topics/lost-peoples.md"
+     },
+     "section": "Build implications",
+     "rests": "the villages of this coast went quiet in the Flu and were never lived in again"
     },
     {
-     "id": "entrance-in-slope",
-     "radius_m": 50,
-     "why": "hall entrance in the headland's landward slope",
-     "facing_deg": 300
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/history-timeline.md",
+      "locator": "story/lore/topics/history-timeline.md"
+     },
+     "rests": "the Flu began at Stormhold in 2E 560"
+    },
+    {
+     "rests": "the house stands on a headland of blown sand, which has buried it to the roofs"
     }
    ],
    "gives": [
@@ -2107,83 +1191,80 @@
      "count": 1
     }
    ],
-   "lore": {
-    "has": "Villages of this coast went quiet when the Flu came and were never lived in again.",
-    "source": "story/lore/topics/lost-peoples.md:134-137",
-    "changed": "how much of the house still shows, because it stands on a headland of blown sand that has buried it to the roofs"
-   },
-   "design": {
-    "what": "house drowned in a dune",
-    "landmark": "Four black domes stand up out of the sand. Under the broken one lies a whole house.",
-    "met": "from afar, and again inside",
-    "silhouette": "Low round domes in a dune under one tall black tower that is bent at the top like a hook.",
+   "quest_needs": [
+    {
+     "asked_by": [
+      "mn07"
+     ],
+     "needs": "a landmark in the distance"
+    },
+    {
+     "asked_by": [
+      "House Cardruhn 3"
+     ],
+     "needs": "the cold fire-basket at the tower top, reached by a railed beam, with the fire-stone in its socket; the watch-captain's ghost on the stair; household ghosts in the inner rooms; the hatch in the court down to the sea cave with the smugglers' sea-chest and mudcrabs"
+    },
+    {
+     "asked_by": [
+      "Pirates 8"
+     ],
+     "needs": "open shore below, for the Water Walking lesson"
+    }
+   ],
+   "made": {
+    "method": "kit",
+    "family": "Velothi black stone",
+    "shape": "hook over low domes",
+    "crown": "the bent tip of the tower",
     "outline": "m-4,60,5;d-19,16,7,3;d-7,11,5,4.2;d17,13,6,3;L4,7,22,3,4;L9.5,5,7,24,6;b17,5,3,28;-b17,2,2,27.5",
-    "approach": "The tower is seen from the water and from most of the beach. The domes look like boulders until the player is among them.",
-    "form": "The crown of the seaward dome has fallen in. A slope of sand goes down through it. The tower rises from a court that the smugglers dig clear. An iron fire-basket is fixed to its tip. A railed beam leads out to it from the watch-room. There is a hatch in the court.",
-    "under": {
-     "scale": "large",
-     "text": "The rooms are round and joined by short passages. Sand fills them to the window sills and lies deeper toward the sea. A table shows only its top, with the bowls still on it. One door opens on a wall of sand. The tower stair goes up from the innermost room. The hatch in the court goes down to a sea cave, with a smugglers' ledge above the pool."
-    },
-    "reason": "The house had to be close to the shoals. The tower leans so that its fire hung clear of the cliff edge. The names of the shoals are cut round the wall of the watch-room, each facing its own water. With the doors unswept, blown sand has buried the house.",
-    "water": "Surf on the beach. A pool in the cave under the court.",
-    "plants": "Sea-holly and marram on the dune.",
-    "now": "Footprints come out of the broken dome and go down to the tide line.",
-    "sense": "Sand hissing down through the broken roof.",
-    "trick": {
-     "mass": "sunk domes under a hooked tower",
-     "odd": "a whole house lies inside a dune",
-     "under": "round rooms filled with sand to the sills",
-     "does": "climbs in through a roof and crosses rooms of sand",
-     "takes": "a ring for calling the dead"
-    },
-    "quest_needs": [
+    "materials": "Black stone, blown sand, iron.",
+    "kits": [
      {
-      "quest": "MN07",
-      "needs": "a landmark in the distance"
+      "kit": "velothi-stone",
+      "part": "the domes, the rooms and the tower"
      },
      {
-      "quest": "House Cardruhn 3",
-      "needs": "the cold fire-basket at the tower top, reached by a railed beam, with the fire-stone in its socket; the watch-captain's ghost on the stair; household ghosts in the inner rooms; the hatch in the court down to the sea cave with the smugglers' sea-chest and mudcrabs"
-     },
-     {
-      "quest": "Pirates 8",
-      "needs": "open shore below, for the Water Walking lesson"
-     },
-     {
-      "quest": "Arorha",
-      "needs": "ground where Arorha's potters will not dig"
+      "kit": "wild-deep",
+      "part": "the sea cave"
      }
     ],
-    "kits": [
-     "velothi-stone",
-     "wild-deep"
-    ],
-    "made": {
-     "pieces": [
-      "hooked tower with a hanging fire-basket",
-      "dome sunk in a dune, whole and broken",
-      "round room filled with sand, three depths",
-      "track of bare footprints in sand"
-     ]
+    "interiors": "Five round rooms under the domes, the tower stair with its watch-room and the sea cave.",
+    "pieces": [
+     "hooked tower with a hanging fire-basket",
+     "dome sunk in a dune, whole and broken",
+     "round room filled with sand, three depths",
+     "track of bare footprints in sand"
+    ]
+   },
+   "terrain_needs": [
+    {
+     "id": "rise",
+     "radius_m": 70,
+     "why": "stands on the headland above the beach"
     },
-    "interiors": "Five round rooms under the domes, the tower stair with its watch-room and the sea cave."
-   }
+    {
+     "id": "entrance-in-slope",
+     "radius_m": 50,
+     "why": "hall entrance in the headland's landward slope",
+     "facing_deg": 300
+    }
+   ]
   },
   {
    "id": "tribal-camp-28-m76",
    "name": "Field of Many Swords",
+   "what": "totems feathered with swords",
+   "place_kind_id": "tribal-camp",
    "status": "inhabited",
    "held_by": "the war-teacher and three other heads of families",
-   "population": 9,
    "footprint_radius_m": 45,
    "siting": "inland",
    "danger_band_id": "D3",
    "importance": 3,
-   "summary": "The totems here have steel for feathers. Hundreds of swords hang from three tall crooked poles, points down, over bare ground that is red with rust. The swords were left here in 3E 396, when a Dunmer army came to put down a rising of slaves and both sides died here by the hundred. Argonians later took the land back and hung up the steel that they dug out of it. Half of the smallest totem is bare. Its swords were stolen this month.",
-   "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
+   "lore_page": null,
    "aliases": [],
-   "place_kind_id": "tribal-camp",
+   "summary": "The totems here have steel for feathers. Hundreds of swords hang from three crooked poles, points down, over bare ground that is red with rust. A Dunmer army left them here in 3E 396, beside the slaves whom it had fought. Half of the smallest is bare since a storm.",
    "name_from": {
     "from": "built",
     "by": "travellers on the road between Arorha and Inoja, in the Fourth Era",
@@ -2208,181 +1289,65 @@
     "means": "the grassland where many swords hang",
     "like": "Tomb of Many Spears (Online:Tomb of Many Spears)"
    },
+   "under": "small",
    "notes": [
     {
-     "aspect": "overview",
-     "text": "Three totems stand in open grass with hundreds of swords hung on them in place of feathers. The families who raised them live underneath, in a roofed war trench.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/thornmarsh-and-east.md",
-       "locator": "story/lore/regions/thornmarsh-and-east.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: totems plumed with the steel of a lost battle"
-      }
-     ]
+     "aspect": "look",
+     "text": "Yoke stands above yoke on each pole, with a mud head and a crocodile's skull at the top. The swords hang on silk cords in overlapping rows, so that the poles look like hunched birds in long yellow grass. Slave irons are nailed round the foot of each. There is a dry clatter overhead in the wind.",
+     "tier": "EXTRAPOLATED"
     },
     {
-     "aspect": "history",
-     "text": "In 3E 396 the slaves of House Dres rose. An army came out of Morrowind to put them down. The rebels dug this trench and died in it. So many of the army fell that its dead were left with their arms where they lay. Argonians took the ground back from 3E 432. They found the steel at every post-hole and hung it where riders from Thorn would see it.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/thornmarsh-and-east.md",
-       "locator": "story/lore/regions/thornmarsh-and-east.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: totems plumed with the steel of a lost battle"
-      }
-     ]
-    },
-    {
-     "aspect": "present",
-     "text": "Half the blades came off the smallest totem in the last storm. Scavengers carried a bundle of them away before morning.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/thornmarsh-and-east.md",
-       "locator": "story/lore/regions/thornmarsh-and-east.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: totems plumed with the steel of a lost battle"
-      }
-     ]
+     "aspect": "under",
+     "text": "An old war trench runs from pole to pole under a roof of turf. Dunmer shields shore its sides with their House marks turned inward. Beds and cooking fires fill the near half. A hurdle of thorn shuts off the rest.",
+     "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "Nine people of four families live here, descended from those who took the ground back. A war-teacher drills the young. An old woman ties the cords. Two hunters range as far as Virtluush and warn travellers of the spiders there. The families give runaways a night's shelter and send them on.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/thornmarsh-and-east.md",
-       "locator": "story/lore/regions/thornmarsh-and-east.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: totems plumed with the steel of a lost battle"
-      }
-     ]
+     "text": "Nine people of four families, descended from those who took the ground back. All who sleep under a totem give it something. A war-teacher drills the young. Two hunters warn travellers of the spiders at Virtluush. Runaways are sheltered.",
+     "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "They hunt kagouti and alit and sell the hides at Arorha. Rope rots, so they twist the cords for the swords from old silk pulled off the outer wall of Virtluush.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/thornmarsh-and-east.md",
-       "locator": "story/lore/regions/thornmarsh-and-east.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: totems plumed with the steel of a lost battle"
-      }
-     ]
+     "text": "They sell hides at Arorha. The cords are twisted from old silk off the walls of Virtluush, because rope rots.",
+     "tier": "EXTRAPOLATED"
     },
     {
-     "aspect": "faith",
-     "text": "A totem is given something each year by everybody who sleeps under it. The slave irons nailed round the foot of the poles were the first gifts.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/thornmarsh-and-east.md",
-       "locator": "story/lore/regions/thornmarsh-and-east.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: totems plumed with the steel of a lost battle"
-      }
-     ]
+     "aspect": "present",
+     "text": "A storm shook the blades off one side of the smallest totem. Scavengers carried a bundle away before morning. One sword was sold at Arorha. An old woman wants them back. The families want the dead behind the hurdle destroyed.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "history",
+     "text": "The rebels of the Arnesian War dug the trench and died in it. Argonians retook the ground from 3E 432 and hung up the steel that they dug out.",
+     "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "dangers",
-     "text": "Alit and kagouti hunt the long grass. The Dres dead whom the returning families tipped into the far half of the trench have risen. The families will fight a thief who takes a blade.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/thornmarsh-and-east.md",
-       "locator": "story/lore/regions/thornmarsh-and-east.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: totems plumed with the steel of a lost battle"
-      }
-     ]
-    },
-    {
-     "aspect": "hooks",
-     "text": "The old woman wants the stolen bundle back. She knows that one of the swords was sold at Arorha. The families want the dead in the shut half of the trench destroyed.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/thornmarsh-and-east.md",
-       "locator": "story/lore/regions/thornmarsh-and-east.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: totems plumed with the steel of a lost battle"
-      }
-     ]
+     "text": "Alit in the grass and risen Dres dead behind the hurdle. The families fight thieves.",
+     "tier": "EXTRAPOLATED"
     }
    ],
-   "terrain_needs": [
+   "lore": [
     {
-     "id": "flat-pad",
-     "radius_m": 40,
-     "why": "the camp"
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/material-culture.md",
+      "locator": "story/lore/topics/material-culture.md"
+     },
+     "section": "Building",
+     "rests": "Argonian totems of wood, mud and plumage; metal is almost unheard of"
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/regions/thornmarsh-and-east.md",
+      "locator": "story/lore/regions/thornmarsh-and-east.md"
+     },
+     "section": "Arnesia",
+     "rests": "the Arnesian War of 3E 396 and the ground retaken from 3E 432"
+    },
+    {
+     "rests": "the totems' plumage is swords, because a battle left its steel in this ground"
     }
    ],
    "gives": [
@@ -2431,6 +1396,31 @@
      "setting": "nearby"
     }
    ],
+   "made": {
+    "method": "kit",
+    "family": "tribal totems",
+    "shape": "three hunched figures",
+    "crown": "the skull on the tallest totem",
+    "outline": "q-9,3,14;v-9,9,8,5;e-10,6,5,11.5;q2,3.4,19;v2,12,10,7.5;e3.5,7,6,16.5;q13,2.6,9;v13,7,5,3.5;e12,5,4,7.5;m0,40,2",
+    "materials": "Crooked trunks, mud, old steel, silk cord, turf.",
+    "kits": [
+     {
+      "kit": "argonian-stilt-reed",
+      "part": "the totems and the trench roof"
+     },
+     {
+      "kit": "outdoor-dressing",
+      "part": "the camp in the trench"
+     }
+    ],
+    "interiors": "The trench, half of it lived in and half shut.",
+    "pieces": [
+     "hunched totem trunk with yokes, three heights",
+     "rows of hanging swords on cords",
+     "trench wall shored with shields",
+     "turf trench roof"
+    ]
+   },
    "demographics": {
     "basis": "planned",
     "reasoning": "Descendants of the Argonians who retook the ground from House Dres. They let no outsider settle.",
@@ -2439,55 +1429,19 @@
     },
     "why": {}
    },
-   "lore": {
-    "has": "Argonian totems of wood, mud and plumage rear up \"like a malformed golem\".",
-    "source": "story/lore/topics/material-culture.md:30-31",
-    "changed": "the material of the plumage, because a battle left its swords in this ground",
-    "also": "the Arnesian War: story/lore/regions/thornmarsh-and-east.md:45-49"
-   },
-   "design": {
-    "what": "totems feathered with swords",
-    "landmark": "Three tall crooked totems stand in open grass, hung so thick with swords that they look feathered.",
-    "met": "from afar",
-    "silhouette": "Three tall crooked poles with heavy hunched shoulders, of three heights, standing close together in flat grass.",
-    "outline": "q-9,3,14;v-9,9,8,5;e-10,6,5,11.5;q2,3.4,19;v2,12,10,7.5;e3.5,7,6,16.5;q13,2.6,9;v13,7,5,3.5;e12,5,4,7.5;m0,40,2",
-    "approach": "Grey steel glints over the grass. A stone's throw out, the ground turns red with rust. From there the blades can be seen, points down.",
-    "form": "Each totem is a crooked trunk with yoke above yoke, a mud head and a crocodile's skull for a face. The swords hang on silk cords in overlapping rows, the longest at the bottom. Slave irons are nailed round the foot. The trench mouth is between the two tallest, with a hide over it.",
-    "under": {
-     "scale": "small",
-     "text": "The trench runs from totem to totem under a roof of poles and turf. Dunmer shields shore its sides, with their House marks turned inward. Beds and cooking fires fill the near half. A hurdle of thorn closes the rest."
-    },
-    "reason": "The tribes make almost nothing of metal. The families use a few of the swords and have hung the rest where riders from Thorn would see them, so that they would be left alone. A visitor can learn whose they were from the House marks on the shields and the irons on the poles.",
-    "water": "A hide cistern at the trench mouth.",
-    "plants": "Long yellow grass. The ground under the blades is bare.",
-    "now": "A litter of cut cord lies under the smallest totem, where one side of it is bare.",
-    "sense": "A dry clatter overhead in the wind.",
-    "trick": {
-     "mass": "three hunched figures feathered in steel",
-     "odd": "swords hang for plumage on a totem",
-     "under": "a war trench shored with enemy shields",
-     "does": "walks in under the blades and down a trench",
-     "takes": "One-Handed lessons from a war-teacher"
-    },
-    "quest_needs": [],
-    "kits": [
-     "argonian-stilt-reed",
-     "outdoor-dressing"
-    ],
-    "made": {
-     "pieces": [
-      "hunched totem trunk with yokes, three heights",
-      "rows of hanging swords on cords",
-      "trench wall shored with shields",
-      "turf trench roof"
-     ]
-    },
-    "interiors": "The trench, half of it lived in and half shut."
-   }
+   "terrain_needs": [
+    {
+     "id": "flat-pad",
+     "radius_m": 40,
+     "why": "the totems and the trench"
+    }
+   ]
   },
   {
    "id": "virtluush",
    "name": "Virtluush",
+   "what": "Velothi house roofed in silk",
+   "place_kind_id": "velothi-ruin",
    "status": "ruined",
    "held_by": "giant spiders, and an apprentice of House Cardruhn below",
    "population": 0,
@@ -2495,291 +1449,81 @@
    "siting": "inland",
    "danger_band_id": "D3",
    "importance": 3,
-   "summary": "The black walls at Virtluush stand one inside another with the spaces between them full of silk. It hangs in sheets from court to court, grey with more than nine hundred summers of dust. The Velothi who lived here served the Spider and fed her creatures in a pit. When the Flu killed them the pit was left open. A fresh hole has been burnt in the silk by the first gate.",
-   "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
+   "lore_page": null,
    "aliases": [],
-   "place_kind_id": "velothi-ruin",
+   "summary": "The black walls at Virtluush stand one inside another with the spaces between them full of silk. It hangs in sheets from court to court, grey with nine hundred summers of dust. Its people fed spiders in a pit. A hole has been burnt by the first gate.",
    "name_from": {
     "from": "map"
    },
+   "under": "large",
    "notes": [
     {
-     "aspect": "overview",
-     "text": "A great Velothi house stands in the river bend, three courts one inside another. Its people reared giant spiders for Mephala. The spiders have overrun it since the Flu.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "uesp",
-       "title": "Lore:Mephala",
-       "locator": "Lore:Mephala",
-       "url": "https://en.uesp.net/wiki/Lore:Mephala"
-      },
-      {
-       "kind": "uesp",
-       "title": "Lore:Cantemiric Velothi",
-       "locator": "Lore:Cantemiric Velothi",
-       "url": "https://en.uesp.net/wiki/Lore:Cantemiric_Velothi"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a house of Mephala's followers spun over by the spiders that they had bred"
-      }
-     ]
+     "aspect": "look",
+     "text": "From across the grass the walls look half full of fog that does not blow away. Each is higher than the one outside it. The gates face three ways, so a visitor must walk round every court. In the inmost a tall frame with a stone pulley and a carved spider stands over the pit. No birds sing.",
+     "tier": "EXTRAPOLATED"
     },
     {
-     "aspect": "history",
-     "text": "According to a Chimeri myth, Mephala the Webspinner led a third of the Velothi into Black Marsh. The richest family on the bight built her a shrine inside its own walls and called it a Nest. They fed captives to the spiders in the shrine's pit until the Flu of 2E 560 killed them.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "uesp",
-       "title": "Lore:Mephala",
-       "locator": "Lore:Mephala",
-       "url": "https://en.uesp.net/wiki/Lore:Mephala"
-      },
-      {
-       "kind": "uesp",
-       "title": "Lore:Cantemiric Velothi",
-       "locator": "Lore:Cantemiric Velothi",
-       "url": "https://en.uesp.net/wiki/Lore:Cantemiric_Velothi"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a house of Mephala's followers spun over by the spiders that they had bred"
-      }
-     ]
-    },
-    {
-     "aspect": "present",
-     "text": "Dalvela, bone-mistress of House Cardruhn, has bound the steward's ghost to guard her own store below. Her apprentice tends it with a few dead that he has raised. He burns a way through the silk each time he goes in. By the next night the spiders have closed it.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "uesp",
-       "title": "Lore:Mephala",
-       "locator": "Lore:Mephala",
-       "url": "https://en.uesp.net/wiki/Lore:Mephala"
-      },
-      {
-       "kind": "uesp",
-       "title": "Lore:Cantemiric Velothi",
-       "locator": "Lore:Cantemiric Velothi",
-       "url": "https://en.uesp.net/wiki/Lore:Cantemiric_Velothi"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a house of Mephala's followers spun over by the spiders that they had bred"
-      }
-     ]
+     "aspect": "under",
+     "text": "A ramp winds down the pit past iron cages. Two upper halls open from its foot. A flooded cistern lies between these and the two lower ones, where Dalvela's store and the box of the ring are. The vault is beyond. Silk covers every ceiling.",
+     "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "None live here but the apprentice and the archer who watches the reed path for him.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "uesp",
-       "title": "Lore:Mephala",
-       "locator": "Lore:Mephala",
-       "url": "https://en.uesp.net/wiki/Lore:Mephala"
-      },
-      {
-       "kind": "uesp",
-       "title": "Lore:Cantemiric Velothi",
-       "locator": "Lore:Cantemiric Velothi",
-       "url": "https://en.uesp.net/wiki/Lore:Cantemiric_Velothi"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a house of Mephala's followers spun over by the spiders that they had bred"
-      }
-     ]
+     "text": "None live here but an apprentice of House Cardruhn and his hired archer. The household served Mephala, the Spider, and scratched her sign beside each name on its wall of tablets. One tablet is missing.",
+     "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "The people of Field of Many Swords pull silk off the outer wall for cord. They go no further in.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "uesp",
-       "title": "Lore:Mephala",
-       "locator": "Lore:Mephala",
-       "url": "https://en.uesp.net/wiki/Lore:Mephala"
-      },
-      {
-       "kind": "uesp",
-       "title": "Lore:Cantemiric Velothi",
-       "locator": "Lore:Cantemiric Velothi",
-       "url": "https://en.uesp.net/wiki/Lore:Cantemiric_Velothi"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a house of Mephala's followers spun over by the spiders that they had bred"
-      }
-     ]
+     "text": "The people of Field of Many Swords pull silk off the outer wall. They go no further in.",
+     "tier": "EXTRAPOLATED"
     },
     {
-     "aspect": "faith",
-     "text": "The household's tablets are set in the wall of the second court, each with a spider scratched beside the name. One is missing. Its pieces have turned up in the clay at Arorha.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "uesp",
-       "title": "Lore:Mephala",
-       "locator": "Lore:Mephala",
-       "url": "https://en.uesp.net/wiki/Lore:Mephala"
-      },
-      {
-       "kind": "uesp",
-       "title": "Lore:Cantemiric Velothi",
-       "locator": "Lore:Cantemiric Velothi",
-       "url": "https://en.uesp.net/wiki/Lore:Cantemiric_Velothi"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a house of Mephala's followers spun over by the spiders that they had bred"
-      }
-     ]
+     "aspect": "present",
+     "text": "Dalvela of House Cardruhn has bound the steward's ghost to guard her store. Her apprentice burns a way in through the silk, which the spiders close by the next night. A relic-seller in Thorn will pay for the ghost's ring.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "history",
+     "text": "A rich Velothi family hid a shrine of Mephala from the Argonians behind three walls. They fed captives to its spiders until the Flu killed them in 2E 560.",
+     "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "dangers",
-     "text": "Giant spiders under the silk and in the pit. A hired archer on the reed path shoots at strangers. The steward's ghost bars the way to the vault.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "uesp",
-       "title": "Lore:Mephala",
-       "locator": "Lore:Mephala",
-       "url": "https://en.uesp.net/wiki/Lore:Mephala"
-      },
-      {
-       "kind": "uesp",
-       "title": "Lore:Cantemiric Velothi",
-       "locator": "Lore:Cantemiric Velothi",
-       "url": "https://en.uesp.net/wiki/Lore:Cantemiric_Velothi"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a house of Mephala's followers spun over by the spiders that they had bred"
-      }
-     ]
-    },
-    {
-     "aspect": "hooks",
-     "text": "A relic-seller in Thorn will pay for the ring that the steward's ghost wears.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "uesp",
-       "title": "Lore:Mephala",
-       "locator": "Lore:Mephala",
-       "url": "https://en.uesp.net/wiki/Lore:Mephala"
-      },
-      {
-       "kind": "uesp",
-       "title": "Lore:Cantemiric Velothi",
-       "locator": "Lore:Cantemiric Velothi",
-       "url": "https://en.uesp.net/wiki/Lore:Cantemiric_Velothi"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a house of Mephala's followers spun over by the spiders that they had bred"
-      }
-     ]
+     "text": "Giant spiders in the courts and the pit, an archer on the reed path and a ghost before the vault.",
+     "tier": "EXTRAPOLATED"
     }
    ],
-   "terrain_needs": [
+   "lore": [
     {
-     "id": "rise",
-     "radius_m": 90,
-     "why": "the ruin stands on the river bend's bank"
+     "source": {
+      "kind": "uesp",
+      "title": "Lore:Mephala",
+      "locator": "Lore:Mephala",
+      "url": "https://en.uesp.net/wiki/Lore:Mephala"
+     },
+     "rests": "spider cults keep giant spiders and feed them on the living; her shrines were called Nests"
     },
     {
-     "id": "entrance-in-slope",
-     "radius_m": 60,
-     "why": "hall entrance cut into the bank",
-     "facing_deg": 200
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/loading-facts.md",
+      "locator": "story/lore/topics/loading-facts.md"
+     },
+     "section": "fact.cantemiric-mephala",
+     "rests": "a Chimeri myth says that Mephala led Velothi into Black Marsh"
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/lost-peoples.md",
+      "locator": "story/lore/topics/lost-peoples.md"
+     },
+     "section": "Cantemiric Velothi",
+     "rests": "the Velothi of this coast, killed by the Flu"
+    },
+    {
+     "rests": "the spiders outlived the household and have spun its house over from wall to wall"
     }
    ],
    "gives": [
@@ -2826,258 +1570,139 @@
      "count": 1
     }
    ],
-   "lore": {
-    "has": "A Chimeri myth says that Mephala led Velothi into Black Marsh. Her spider cults keep giant spiders that they feed on the living.",
-    "source": "story/lore/topics/loading-facts.md:704; UESP Lore:Mephala",
-    "changed": "how the house stands now, because the Flu killed the people and left the spiders, which have spun it over from wall to wall"
-   },
-   "design": {
-    "what": "Velothi house roofed in silk",
-    "landmark": "Grey silk hangs from wall to wall over three black courts, sheet over sheet, with one tall door frame standing up through it.",
-    "met": "from afar",
-    "silhouette": "Square black walls, each higher than the one outside it, with sagging grey between them and one lone tall frame in the middle.",
+   "quest_needs": [
+    {
+     "asked_by": [
+      "House Cardruhn 10"
+     ],
+     "needs": "three nested courts; the steward's ghost with the ring of the lord's house; the ring's box with Ervyn's letter in Dalvela's store; Dalvela's apprentice with his raised dead; a hired archer on the reed path; the water-filled cistern that is swum to reach the lower halls"
+    }
+   ],
+   "made": {
+    "method": "kit",
+    "family": "Velothi black stone",
+    "shape": "nested walls",
+    "crown": "a lone tall door frame",
     "outline": "b-34,5,7;b34,5,6;b-20,5,12;b20,5,11;V-27,9,5,3;V27,9,4.5,3;V0,35,9,4;A0,10,27,2.4;b0,50,3",
-    "approach": "Over the grass the walls look half full of fog. Closer in, the fog has edges and does not blow away. Dry husks of deer and guar lie along the reed path.",
-    "form": "The gates of the three courts face three ways, so a visitor must walk round each court to reach the next gate. Under the silk it is dim and white. In the inmost court the tall frame stands at the edge of a pit, with a stone pulley at its head and a spider carved over it. A ramp goes down.",
-    "under": {
-     "scale": "large",
-     "text": "The pit is round and hung with iron cages. The ramp winds down past them. Two upper halls open from its foot. A cistern has flooded the way between these and the two lower ones, so that a short swim lies between. Dalvela's store and the box of the ring are in the last hall with the steward's ghost, before the vault. Silk covers the ceilings and stops at the water."
-    },
-    "reason": "The household hid its goddess behind three walls from the Argonians on the river. The cages, the pulley and the spiders on the tablets are all still there to be read.",
-    "water": "A deep cistern under the inner court, and the river in its bend beyond the walls.",
-    "plants": "Yellow grass up to the outer wall.",
-    "now": "There is a burnt lane through the silk of the first court, half closed again.",
-    "sense": "No wind and no birds. Loose threads hang at the height of a face.",
-    "trick": {
-     "mass": "nested square walls filled with grey silk",
-     "odd": "spiders have roofed a house from wall to wall",
-     "under": "a pit of cages and a flooded hall",
-     "does": "walks under sheets of silk to a feeding pit",
-     "takes": "a glass spider worn for illusion"
-    },
-    "quest_needs": [
+    "materials": "Black stone, old silk, iron.",
+    "kits": [
      {
-      "quest": "House Cardruhn 10",
-      "needs": "three nested courts; the steward's ghost with the ring of the lord's house; the ring's box with Ervyn's letter in Dalvela's store; Dalvela's apprentice with his raised dead; a hired archer on the reed path; the water-filled cistern that is swum to reach the lower halls"
+      "kit": "velothi-stone",
+      "part": "the courts, the pit and the halls"
      },
      {
-      "quest": "Arorha's tablet",
-      "needs": "the wall of tablets that the broken one came from"
+      "kit": "drowned-xanmeer",
+      "part": "the cistern"
      }
     ],
-    "kits": [
-     "velothi-stone",
-     "drowned-xanmeer"
-    ],
-    "made": {
-     "pieces": [
-      "sheet of old silk between walls, four spans",
-      "silk ceiling and hanging silk for halls",
-      "round pit with ramp and hung cages",
-      "tall door frame with a pulley"
-     ]
+    "interiors": "The pit, four halls, the cistern and the vault.",
+    "pieces": [
+     "sheet of old silk between walls, four spans",
+     "silk ceiling and hanging silk for halls",
+     "round pit with ramp and hung cages",
+     "tall door frame with a pulley"
+    ]
+   },
+   "terrain_needs": [
+    {
+     "id": "rise",
+     "radius_m": 90,
+     "why": "the ruin stands on the river bend's bank"
     },
-    "interiors": "The pit, four halls, the cistern and the vault."
-   }
+    {
+     "id": "entrance-in-slope",
+     "radius_m": 60,
+     "why": "hall entrance cut into the bank",
+     "facing_deg": 200
+    }
+   ]
   },
   {
    "id": "yuva-goli",
    "name": "Yuva-Goli",
+   "what": "nest-houses hung in one tree",
+   "place_kind_id": "hamlet",
    "status": "inhabited",
    "held_by": "the elder",
-   "population": 5,
    "footprint_radius_m": 40,
    "siting": "coast",
    "danger_band_id": "D2",
    "importance": 2,
-   "summary": "A tree leans over the sea at Yuva-Goli with houses hanging in it. They are round and shaggy, woven of withies. Elsewhere Argonians have hung their nests on cliffs. This shore is flat. The elders of Helstrom sent the forebears of these five Root-Folk to plant it. No other tree stood here then. Outlaws have cut the bark all the way round two of its legs by night. Both are dead.",
-   "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
+   "lore_page": null,
    "aliases": [],
-   "place_kind_id": "hamlet",
+   "summary": "A tree leans over the sea at Yuva-Goli with houses hanging in it. They are round, shaggy and as large as cottages. Elsewhere Argonians have hung their nests on cliffs, but this shore is flat. Two of the tree's legs are dead, with the bark cut all round.",
    "name_from": {
     "from": "map"
    },
+   "under": "none",
    "notes": [
     {
-     "aspect": "overview",
-     "text": "Five round nests, each as large as a cottage, hang under the boughs of one old mangrove that leans out over the sea. Root-Folk from Helstrom live in them and plant the shore.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: nest-houses hung from a tree where there is no cliff to hang them on"
-      }
-     ]
+     "aspect": "look",
+     "text": "The old mangrove stands in clear shallows on arched legs at the end of a sandy point. Five nests of woven withies hang at five heights, loose with bark rope, each tied back so that it does not swing. Plank bridges rise from one to the next. A stair of root and driftwood climbs to the first.",
+     "tier": "EXTRAPOLATED"
     },
     {
-     "aspect": "history",
-     "text": "They were sent three lifetimes ago to plant this point with trees before the storms cut through it. Their mangroves stand in rows along it and are still too thin to bear a house. The great mangrove was already growing there.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: nest-houses hung from a tree where there is no cliff to hang them on"
-      }
-     ]
-    },
-    {
-     "aspect": "present",
-     "text": "Outlaws strip bark off the tree's legs at night to tan their sails. A leg that is barked all round dies. Two are dead. The tree leans further than it did in the spring. The floor of the topmost nest has begun to tilt. The pair who lived in it have moved in with the brothers.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: nest-houses hung from a tree where there is no cliff to hang them on"
-      }
-     ]
+     "aspect": "under",
+     "text": "Nothing is under the nests but the tree's legs, with canoes and fish-pens moored between them. Storms have left a line there above the height of a man.",
+     "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "An elder, two brothers who fish, and a pair who have just come back from carrying their eggs to Helstrom.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: nest-houses hung from a tree where there is no cliff to hang them on"
-      }
-     ]
+     "text": "Root-Folk: an elder, two brothers who fish and a pair just back from carrying their eggs to Helstrom. The elder tastes sap from Helstrom's Hist for counsel. Her jar has gone cloudy. She has told only the brothers.",
+     "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
      "text": "Kelp, sea salt and sea-birds' eggs go to Arorha for clay.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: nest-houses hung from a tree where there is no cliff to hang them on"
-      }
-     ]
+     "tier": "EXTRAPOLATED"
     },
     {
-     "aspect": "faith",
-     "text": "The elder has a jar of sap from Helstrom's Hist and tastes it when she needs counsel. It has gone cloudy. She has told only the brothers.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: nest-houses hung from a tree where there is no cliff to hang them on"
-      }
-     ]
+     "aspect": "present",
+     "text": "Outlaws strip the tree's bark at night to tan their sails. The tree leans further than in spring. The pair now sleep in the guest nest. The elder wants word taken to Helstrom and fresh sap brought back.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "history",
+     "text": "Helstrom's elders sent their forebears three lifetimes ago to plant this point against storms. Rows of young mangroves stand along it. The great one was already here.",
+     "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "dangers",
-     "text": "Hackwings and mudcrabs on the shore. The outlaws come over the point from a cove to the south-east. They carry axes and will use them.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: nest-houses hung from a tree where there is no cliff to hang them on"
-      }
-     ]
-    },
-    {
-     "aspect": "hooks",
-     "text": "The elder wants word of the cloudy sap carried to Helstrom and a fresh jar brought back. The brothers want the bark-cutters stopped before a third leg dies.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: nest-houses hung from a tree where there is no cliff to hang them on"
-      }
-     ]
+     "text": "Hackwings and mudcrabs on the shore. The outlaws carry axes and come from a cove to the south-east.",
+     "tier": "EXTRAPOLATED"
     }
    ],
-   "terrain_needs": [
+   "lore": [
     {
-     "id": "flat-pad",
-     "radius_m": 40,
-     "why": "stilt houses"
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/loading-facts.md",
+      "locator": "story/lore/topics/loading-facts.md"
+     },
+     "section": "fact.mazzatun-uxith",
+     "rests": "the nests of Mazzatun hung along its cliffs"
     },
     {
-     "id": "shore-access",
-     "radius_m": 40,
-     "why": "canoe landing"
+     "source": {
+      "kind": "dossier",
+      "title": "docs/research/place-names.md",
+      "locator": "docs/research/place-names.md"
+     },
+     "section": "4. Jel lexicon",
+     "rests": "an uxith is a nest, a home and a bed, which are one thing to the Saxhleel"
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/material-culture.md",
+      "locator": "story/lore/topics/material-culture.md"
+     },
+     "section": "Building",
+     "rests": "woven houses raised high over the water on the coast"
+    },
+    {
+     "rests": "the nest-houses hang from a tree, because the shore has no cliff"
     }
    ],
    "gives": [
@@ -3119,6 +1744,31 @@
      "setting": "nearby"
     }
    ],
+   "made": {
+    "method": "kit",
+    "family": "canopy",
+    "shape": "leaning crown hung with globes",
+    "crown": "the seaward boughs of the mangrove",
+    "outline": "L-8,5,15,2,9;F-9,14,6;d4,36,8,17;e-9,8,8,7;e-1,7,7,10.5;e7,8,8,8;e15,7,7,11.5;e22,6,6,13;b-20,5,2",
+    "materials": "Living mangrove, withies, bark rope, driftwood.",
+    "kits": [
+     {
+      "kit": "canopy",
+      "part": "the tree, the nests and the bridges"
+     },
+     {
+      "kit": "outdoor-dressing",
+      "part": "the shore"
+     }
+    ],
+    "interiors": "Five round nests. They are the elder's with its shelf, the brothers', one for guests, the one for sale and the topmost, which stands empty.",
+    "pieces": [
+     "great leaning mangrove on arched legs",
+     "hung nest-house, three sizes",
+     "stair of root and driftwood",
+     "mangrove leg with its bark stripped"
+    ]
+   },
    "demographics": {
     "basis": "planned",
     "reasoning": "Root-Folk posted from Helstrom. No outsider has reason to live on the point.",
@@ -3127,60 +1777,18 @@
     },
     "why": {}
    },
-   "lore": {
-    "has": "At Mazzatun the Argonians' uxith hung along the cliffs. An uxith is a nest and also a home.",
-    "source": "story/lore/topics/loading-facts.md:255; an uxith is \"nest, home, bed\", which are one thing to the Saxhleel: docs/research/place-names.md:353",
-    "changed": "what they hang from, because the shore is flat sand with one great tree leaning over it",
-    "also": "woven houses on the coast: story/lore/topics/material-culture.md:25-28"
-   },
-   "design": {
-    "what": "nest-houses hung in one tree",
-    "landmark": "Five round nests as big as cottages hang at five heights under one leaning mangrove, over the sea.",
-    "met": "from afar",
-    "silhouette": "One heavy tree on arched legs leaning seaward, with five great globes hung clear of the water under its boughs.",
-    "outline": "L-8,5,15,2,9;F-9,14,6;d4,36,8,17;e-9,8,8,7;e-1,7,7,10.5;e7,8,8,8;e15,7,7,11.5;e22,6,6,13;b-20,5,2",
-    "approach": "The point is bare sand with thin young trees in rows. At the end of it the old tree stands in the water with lit doorways high among its boughs.",
-    "form": "The nests are woven of withies and hung all over with loose bark rope. Each hangs from two boughs and is tied back to a third, so that it does not swing. Plank bridges join them, rising from the first to the last. A stair of root and driftwood climbs from the sand.",
-    "under": {
-     "scale": "none",
-     "text": "The legs of the tree stand in clear shallows, with canoes and fish-pens between them. The pale ring where the bark has gone can be seen on two."
+   "terrain_needs": [
+    {
+     "id": "flat-pad",
+     "radius_m": 40,
+     "why": "the foot of the stair and the landing"
     },
-    "reason": "A round nest sheds the wind and hangs clear of storm water. Storms have left a line on the tree's legs above the height of a man.",
-    "water": "Shallow, warm and clear over sand, with kelp beyond.",
-    "plants": "The great mangrove, rows of young ones and sea-grapes.",
-    "now": "Fresh chips of bark float under the tree in the mornings.",
-    "sense": "Bark rope creaking. The sea moving under the floor.",
-    "trick": {
-     "mass": "a leaning tree hung with five globes",
-     "odd": "whole houses hang like nests over the sea",
-     "under": "none",
-     "does": "crosses bridges from nest to nest over water",
-     "takes": "a hung nest to live in"
-    },
-    "quest_needs": [
-     {
-      "quest": "Helstrom's stations",
-      "needs": "the elder with a clouded jar of Helstrom's sap, who sends word there twice a year"
-     },
-     {
-      "quest": "Arorha",
-      "needs": "trade of kelp, salt and eggs for clay"
-     }
-    ],
-    "kits": [
-     "canopy",
-     "outdoor-dressing"
-    ],
-    "made": {
-     "pieces": [
-      "great leaning mangrove on arched legs",
-      "hung nest-house, three sizes",
-      "stair of root and driftwood",
-      "mangrove leg with its bark stripped"
-     ]
-    },
-    "interiors": "Five round nests. They are the elder's with its shelf, the brothers', one for guests, the one for sale and the topmost, which stands empty."
-   }
+    {
+     "id": "shore-access",
+     "radius_m": 40,
+     "why": "canoe landing"
+    }
+   ]
   }
  ]
 }

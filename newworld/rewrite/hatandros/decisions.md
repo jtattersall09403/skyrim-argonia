@@ -272,10 +272,9 @@ No place has a marvel. The dead of five of them only fight.
 - The creature list of the bight (`newworld/sources/ecology/regions/hatandros-bight.json`) still has "Sarpa raiders on the inland margin". No Sarpa
   is met there now. The group is bound in shared tables, so it is left for the lane to drop.
 - Chimes are cast at Nacydes by the README's ruling, and the Banujha set casts them at Oeneas as well.
-- `docs/design/place-record.md` and the tool `place_record` were not on `main` or on any branch when the records were written (last looked on
-  24 December 2026, 19:25 UTC). The records follow FORMAT.md, the form that `region_rewrite` names, with `name_from`, `lore` (what is documented,
-  its source, what is changed) and `design` (the fields that FORMAT.md lists for a design, with `kits` and `made.pieces`) inside each record. The
-  Okuwun records are laid out the same way.
+- The records are in the one form of `docs/design/place-record.md` (on `main` since 24 December 2026). The ties of this region say the sections
+  of that form: what was said in hooks, faith and overview is now in present, people and look. Rows of `ties.jsonl` that this region does not
+  change still say the old sections.
 - `newworld/places/helstrom/promises.jsonl` (p222, p238, p239) quotes three ties word for word: the chimes from Nacydes, and Yuva-Goli's jar and
   station. Their words change with `ties.json`, so Helstrom's rows are taken again after the merge. What Helstrom owes does not change.
 - The brief's `git restore` line is refused by the repository's shell guard. The checks were run in throwaway worktrees of this branch.
