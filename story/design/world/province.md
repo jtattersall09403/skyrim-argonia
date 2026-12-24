@@ -573,6 +573,6 @@ What a story writer will want and the database does not hold. These are for the 
 - How many live in Gideon South Watch: the place row says 0 (its source's residents), the person table names 4.
 - How many live in Calvian Waystation: the place row says 0 (its source's residents), the person table names 5.
 - How many live in Highwater: the place row says 4 (its source's residents), the person table names 3.
-- Built places: only Ashgate Landing, Calvian Waystation, Gideon, Gideon South Watch, Giovesse, Helstrom, Highwater, Jal-Veesa, Karsh-Naal Camp, Proving Ground, Teel-Fen, Tsonac and Ysan is drafted; every other place is a record and a source, not yet ground a quest can be checked against.
+- Built places: only Ashgate Landing, Calvian Waystation, Gideon, Gideon South Watch, Giovesse, Helstrom, Highwater, Jal-Veesa, Karsh-Naal Camp, Nenria, Proving Ground, Teel-Fen, Tsonac and Ysan is drafted; every other place is a record and a source, not yet ground a quest can be checked against.
 
 The region files list 813 hooks the notes already hold.
