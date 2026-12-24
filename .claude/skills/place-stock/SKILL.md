@@ -26,6 +26,9 @@ piece is worth making). Never write mod record content into a source: ids, count
   <place_id>`), and its place files: rooms, containers, beds, who lives where.
 - Vanilla's yields as a check: `docs/research/skyrim/stocking-yields.md`.
 - The lore for every world call (decision 0032): `story/lore/` and the place's own notes.
+- The owner's rules on stock, in his words: `docs/rulings-for-current-work.md`, section Stock and goods.
+  `python -m tools.places.stock.rules --table` says what judges each. Your ledger has their rows before the first stock row is
+  written (skill `rulings-ledger`).
 
 ## 1. Be sure of the facts first
 
@@ -53,9 +56,19 @@ author it back with a reason.
 It writes a first stock source: a store per household by the head's band and the household's size, bodies' few
 things, each person's tool or weapon, the guard's gear, jewellery and carried gold by band, and each trader's gold and
 list, all with reasons. It also lists what it leaves open. Treat it as a draft: read every row against the facts and
-change what the facts say otherwise. A trader's list comes from the trade's kind alone, so set it beside what the
-seller is said to sell (the place record's give, the person's trade and talk) and make the list hold each thing
-named there and nothing a reader of those words would not expect.
+change what the facts say otherwise. The draft picks a trader's gear by tier and trade alone, so a seller's list is written
+again from section 5, Traders' lists: a make its people do not hold here, a thing above the ceiling or a list like another
+seller's is changed as the list is written, before the next seller's.
+
+Judge the source after each kind of holder you write, and not once at the end:
+
+`python -m tools.places.stock.rules <place>`
+
+It reads the source rows alone, needs no built place, takes seconds, and says for each break the rule, whose row it is, the
+item and the cure. `tooling/check_my_place.sh <place>` and the lane check judge the same rules on every change of the stock
+source, the people source, the people or the refs, and a new break stops the landing. Change the row; only where the record
+itself gives a reason does the item row take an `exception` with that reason. What waits on another step (a store in a room not yet
+furnished) is a row of the place's `stock_owed.jsonl` (`--owe <place>` writes them), deleted with its cure.
 
 A container a story, faction or service needs is one the place already has, given out by `place-design`, Built
 things first; a climb's end (a tower top, a crow's nest) holds a reward worth the climb.
@@ -138,7 +151,9 @@ a trader sells first what the place itself makes, and each household keeps the t
   says Naga visit it or are fought from it (the people's `secondhand` row in `item_material.json`), priced as
   carried-in goods, the list row's `why` saying second-hand; never new from a smith, never from a Naga seller. Where a kit's material has only a people's make (flint knives are the Naga's), the next material serves
   (bone, wood), and a hand pick follows the same rule. A new piece whose make names a people or office is tagged.
-  `dress.misdressed(<place>)` lists every breach of the committed stock; it must be empty (tested).
+  `stock.rules <place>` lists every breach (its rule `people`).
+- What a person holds stops at their own wealth band's top tier as well as at the place's ceiling: a poor carrier's knife
+  is flint or bone.
 - A guard's worn issue may stand above a poor place's ceiling, up to the guard faction's issue tier (T2): the levy
   issues it, the place does not buy it. Everything else a person holds stays within the place's ceiling.
 - Guards carry the guard's issue, a table of ours (scale.json `guard_issue.table`, which the derive applies and
@@ -157,13 +172,15 @@ a trader sells first what the place itself makes, and each household keeps the t
   clothing make the outfit.
 
 **Containers' contents** follow from what the container is, where it stands and whose it is.
-- Every chest, barrel, sack and urn the furnishing placed has a row, a kit's own (`ArgoniaOwn.esp`) included, in the
-  ref's own words (`why`, "clothes and the forge's money"). A written furnishing run writes them (`python -m
-  tools.places.stock.fill <place> --rooms <the run's folder>` does it by itself): the words say what is in it, its owner's
-  wealth and its lock say how much, and a key goes to the person its words give it to. Read the locked rows and write
-  by hand those a quest, a promise or a jail speaks of; a hand's row is never written over. A word the tool does not
-  know is added to `tools/places/stock/fill.json`. The build notes how many of a kit's own stand empty for want of a
-  row; the count is none before the place is handed on.
+- Every chest, barrel, sack and urn that stands in the place has a row, indoors and in the street, a kit's own
+  (`ArgoniaOwn.esp`) included, in the ref's own words (`why`, "clothes and the forge's money"). Two commands write them:
+  a written furnishing run writes its rooms' (`python -m tools.places.stock.fill <place> --rooms <the run's folder>`,
+  which it runs by itself), and `python -m tools.places.stock.fill <place> --placed` writes every other one that stands in the
+  place's files (the kit's street barrels, a hand-laid chest); run it after the intake and after any chest is laid by
+  hand. The words say what is in it, its owner's wealth and its lock say how much, and a key goes to the person its
+  words give it to. A thing with nothing to take (water, an empty barrel) has its row all the same, with no items.
+  Write by hand, before the command, the rows a quest, a promise, a give or a jail speaks of and any strongbox;
+  a hand's row is never written over. A word the tool does not know is added to `tools/places/stock/fill.json`.
 - A container is keyed by its space and its ref: houses copied from one source share ref ids, so each row names its `space` and one row is written per space.
 - A household has one store, its best-kept container, at the head's band. Its other containers keep their set
   dressing only.
@@ -183,6 +200,9 @@ a trader sells first what the place itself makes, and each household keeps the t
 - An encounter near a settlement (a fight with `setting: nearby`) keeps its reward with it, outside the settlement
   and nobody's: the loot give marked `nearby` is stocked at the highest reward band of the nearby fights that name
   it (`place_encounter`, in `place_danger show <place>`), never at the settlement's ceiling.
+- A room whose programme row gives a `treasure` has a locked container with something in it worth the lock, and one that gives a
+  `skill-book` has that book in it (section 6): settle these before the rest of the room's containers.
+- A container of S2 or more is locked, at its own lock or, indoors, at its room's door; one with a lock is S2 or more.
 - Locks follow the place's wealth: a village's best store is S2 (Novice or Apprentice), a town's S3 (Adept), a city's S4
   (Expert, a guarded or private upper room). A capital (P5) holds at least one S5 store, a Master or key-only lock
   that someone guards, holding goods of its ceiling tier and gold at that tier's range, two to four things, beside an
@@ -251,30 +271,42 @@ value, so it leaves every room, container and body unless a row authors it back;
 `carries its maker's story script` and record each such loose thing under `taken_out` with its reason. A thing of our
 own made for the room (a named ledger, a household key) is a new row with its reason, named for the place.
 
-**Traders' lists.** What a seller offers is chosen for the player and for the seller together:
+**Traders' lists.** A list is written whole, seller by seller, in this order. Each step says what the list must be when it
+is done; `stock.rules` names the seller and the row that is not.
 
-- **Of use to the player.** The large majority of a list, three rows in four or more, is something the player uses:
-  worn or wielded, shot, eaten or drunk for its effect, read to learn a spell or a recipe, crafted or brewed with,
-  cast, filled, or wanted by a quest or a recipe (the row's `use` says which, where its record type does not show
-  it). Plain goods of no use are a small remainder. `python3 -m tools.places.stock.useful <place>` gives each
-  seller's share; the stock check fails a seller under it.
-- **Offered at all.** A seller offers only the wares whose keywords stand on their trade's vendor list
-  (`tools/places/people.py`, VENDOR_WORDS): an innkeeper's list is food alone, a smith's never a potion or an
-  ingredient. Write the list, then give a seller who deals in more than their trade the service field `deals`, the
-  trade whose list covers all they sell (a fishmonger with scales: `trader-apothecary`; an inn with torches and
-  potions: `trader-general`); a ware that fits no such trade goes to another seller. The stock check names each ware
-  nobody would see.
-- **Fits who the seller is.** The list follows the seller's people, faction, origin and trade: an Argonian mage of
-  the order of magic sells its spells, scrolls and reagents; an Imperial merchant in Gideon, Cyrodiilic goods and
-  Imperial gear; a Dunmer trader in Archon, Morrowind's trade goods; a Khajiit caravan, Elsweyr's. Where a person's
-  trade yields only goods of little use (a potter, a net-mender), the person is given a trade of use that still fits
-  them (`place-people`), never a padded list or a useless one.
-- **Of our province.** The large majority of goods are authored as Black Marsh's own, by region and place
-  (section 4); imports from Morrowind, Cyrodiil and Elsweyr and old relics appear where the seller's origin or the
-  place brings them. Things made here come first and in number; carried-in things are rarer, by road distance.
-- **What a settlement offers.** A city or town offers armour, light and heavy, at one seller at least, within its
-  ceiling and its region's materials, as it offers weapons, food, potions and spells (`place-design` sets which
+1. **Who the seller is.** Read their row of the people source, the place's give and what they say they sell. Write down the trade
+   and the three to six things such a person has to sell: an Argonian mage of the order of magic, its spells, scrolls and
+   reagents; an Imperial merchant in Gideon, Cyrodiilic goods; a Dunmer trader in Archon, Morrowind's; a Khajiit
+   caravan, Elsweyr's; a cook on a work barge, hot food, the herbs she cooks with and a remedy. Weapons, armour and ammunition
+   belong to a smith, a fletcher, a hunter, a clothier or a general trader, never to a cook, an apothecary or a bookseller (a fish
+   seller's gutting knife is the kind of thing an `exception` is for).
+2. **Enough of use to the player.** Three rows in four or more are things the player uses: worn or wielded, shot, eaten or
+   drunk for its effect, read to learn a spell or a recipe, crafted or brewed with, cast, filled, or wanted by a quest or a
+   recipe (the row's `use` says which, where its record type does not show it). Food is only of minor use, so half the list
+   or more of any seller but an innkeeper is something else, and an innkeeper or cook has at least two rows beyond food
+   (torches, a cure for the fever, ingredients, a small draught). Where a trade gives nothing of use that fits the person
+   (a potter, a net-mender), the person is given a trade that does (`place-people`), never a padded list.
+3. **Of our province.** Take each make from the region's own materials and goods (section 4). Things made here come first and in
+   number. Another land's make (a material of group `foreign`) is at most a quarter of all a market's rows, and at most half of any one
+   seller's, an Imperial quartermaster's or a Dunmer trader's included. A list with eight pieces of gear or more in a place has some
+   of the region's own makes among them. A people's own make (Kothringi, Naga) is on no list outside that people's places, but for
+   the second-hand row above.
+4. **No list twice.** Two sellers with the same trade sell different things of it: what each makes, buys or is known for.
+5. **Offered at all.** A seller offers only wares whose keywords stand on their trade's vendor list (`tools/places/people.py`,
+   VENDOR_WORDS): an innkeeper's is food alone, a smith's never a potion. A seller who deals in more has the service field
+   `deals`, the trade whose list covers all they sell (a fishmonger with scales, `trader-apothecary`; an inn with torches
+   and potions, `trader-general`); a ware that fits no such trade goes to another seller.
+6. **Within the ceiling, and up to it.** No row stands above the place's ceiling tier, whatever the seller's trade (a grand soul
+   gem in a T4 city is above it), and a T6 thing is there only by its story (The exceptional, below).
+7. **What lies on the stall is on the list.** After a kit's intake or a furnishing run, read what gear lies within reach of the seller
+   (`python -m tools.places.displays <place>`): each such item is a row of the list, or it is taken off the stall (Goods on show).
+
+Then the place as a whole, once every list stands:
+
+- A city or town offers light armour and heavy armour, weapons, food, potions and spells (`place-design` sets which
   building sells what).
+- It is worth coming to early, late and in between: goods of every tier from T1 to the band's own, that tier at as many
+  sellers as the band asks, and in a capital one thing at least worth 2,000 gold or more (`reach.json` `traders.reach`).
 
 A list is fixed: a trader's merchant chest restocks to its own list and nothing else; nothing on it reads the
 player's level, so a dear thing is seen early and bought later. The gold is the scale's vanilla figure times the
@@ -296,7 +328,7 @@ stands before any hearing.
 
 Price every choice by its **provenance**. Something made here is common. Something carried in counts against the budget at its value times the scale's `cost`, and is stocked at the made-here number times the scale's `count`. The derive's reason gives the distance.
 
-**The exceptional** (a unique, anything of T6) goes in only by story. It needs a row in
+**The exceptional** (a unique, anything of T6, a black soul gem among them) goes in only by story. It needs a row in
 `newworld/sources/stock/unique.json` naming the story that puts it there, and the game-wide count stays within
 `ledger.caps`.
 
@@ -377,7 +409,9 @@ place's goods reach, `reach.json`) lives in a file the build never reads, so cha
 1. `python3 -m tools.newworld.stockdb items` (adds every item you named to the catalogue), then
    `python3 -m tools.newworld.refresh` (the tables, the story digest and the story explorer, in order). A load error reports the row and the
    column: fix the source, never the table.
-2. `python3 -m tools.newworld.stockdb promises <place>`: nothing open. `python -m tools.places stock reach
+2. `python -m tools.places.stock.rules <place>`: 0 breaks, each owed row with its reason.
+   `python -m tools.places serves <place> --owed`: no line marked `stock` for a room that is furnished.
+   `python3 -m tools.newworld.stockdb promises <place>`: nothing open. `python -m tools.places stock reach
    <place>`: no row flagged; `stock mix <place>`: each share as expected or explained. A place pinned in
    `tools/tests/data/stock_six_places_pin.json` (the six Act I places) whose rows changed has its pin row taken
    again from `reach.mix` and `reach.flagged` in the same commit, that place's row only, and
@@ -403,7 +437,10 @@ row as it stands.
   `traders` row if they trade, so the list holds what the words now say.
 - A fact of the place changes (its wealth, its reward band, a promise): rewrite the rows whose reason names that
   fact.
+- A person moves in or out, or a stall's or a room's things change: judge the place's lists and containers again
+  (`stock.rules <place>`); a new container has its row in the same commit.
 - The owner changed contents in the studio: those rows are the owner's and stand as finalised.
 
 Run `stock derive` to a scratch path to see what the facts give, and carry over only the rows you are
-changing; never write a fresh derive over the stock source. Then run section 8 again.
+changing; never write a fresh derive over the stock source. Then `python -m tools.places.stock.rules <place>`, and
+section 8 again.

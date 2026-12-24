@@ -31,7 +31,7 @@ def _repo(tmp: Path) -> Path:
 
 
 def test_rules_reached():
-    assert L.rules_reached(["spaces/exterior/refs.jsonl"]) == {"seat", "lights", "signs", "ways", "doors", "blocks", "kits"}
+    assert L.rules_reached(["spaces/exterior/refs.jsonl"]) == {"seat", "lights", "signs", "ways", "doors", "blocks", "kits", "stock"}
     assert L.rules_reached(["kit_blocks.json"]) == {"blocks"}
     assert L.rules_reached(["promises.jsonl"]) == {"promises"}
     assert L.rules_reached(["place.json"]) == set(L.ALL)
@@ -153,3 +153,21 @@ def test_land_change_reaches_only_refs_on_moved_vertices(tmp_path):
                                      '{"cell": [0, 0], "verts": [[3, 3, 6.0]]}\n')
     assert L.land_refs("p", mb, r) == {"near"}
     assert L.kw("seat", None, {"near"}) == {"rows": {"near"}}
+
+
+def test_a_change_of_the_stock_source_alone_reaches_the_stock_rules_and_no_other(tmp_path, capsys):
+    """Goods live outside the place's folder: a wrong ware reached main because no lane check looked there."""
+    r = _repo(tmp_path)
+    src = r / "newworld/sources/stock/places/p.json"
+    src.parent.mkdir(parents=True)
+    src.write_text('{"traders": []}')
+    mb = L.merge_base("base", r)
+    assert L.changed_files("p", mb, r) == [L.STOCK] and L.rules_reached([L.STOCK]) == {"stock"}
+    assert L.rules_reached(["stock_owed.jsonl"]) == {"stock"}
+
+    def scoped(pid, rules, places=None, spaces=None, rows=None):
+        assert rules == {"stock"}
+        return ["stock ceiling: trader p.a: old"] + ([] if places else ["stock never: trader p.a: new"])
+    assert L.run("p", "base", r, scoped) == 1
+    out = capsys.readouterr().out
+    assert "FAIL stock never: trader p.a: new" in out and "main's: stock ceiling" in out and "FAIL stock ceiling" not in out

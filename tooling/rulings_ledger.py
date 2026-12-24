@@ -12,7 +12,8 @@ The recipe is the skill rulings-ledger; this is its hands.
   rulings_ledger.py form [LIST]
         the list's form: each row its id, the owner's words, its source and what it holds the agent to
   rulings_ledger.py take LEDGER SECTION...
-        writes the rows of the sections (a number or a word of the heading; "Every agent" always with them) into the
+        writes the rows of the sections (a number or a word of the heading; "Every agent" always with them, and
+        a section whose `With:` line has the number of one of them) into the
         ledger's section "Rulings I am held to", his words as the list has them; a status already written stays
   rulings_ledger.py check LEDGER
         the rows with no status, the list's new rows not taken, words that differ; exit 1 when any
@@ -208,6 +209,11 @@ def pick(list_text: str, asked: list[str]) -> list[tuple[str, dict[str, str]]]:
         if not hit:
             raise SystemExit(f"no section {a!r}; the list has: " + "; ".join(h for h, _ in secs))
         out += [s for s in hit if s not in out]
+    # a section every agent of some kinds is held to says which: `With: 3; 4` brings it with sections 3 and 4
+    for h, b in secs:
+        m = re.search(r"(?m)^With: (.+)$", b)
+        if m and (h, b) not in out and any(o.startswith(f"{n.strip()}. ") for o, _ in out for n in m.group(1).split(";")):
+            out.append((h, b))
     return [(h, rows(b)) for h, b in out]
 
 

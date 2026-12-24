@@ -3,13 +3,57 @@
 {"place_id":"farm-m6-m64","space_id":"SolitudeStables","ref_id":"farm-m6-m64.TRAVCHEST","item_id":"King of the Murkmire.esp:005C43","count":2,"why":"flatbread Weelasha puts in for whoever sleeps here"}
 {"place_id":"farm-m6-m64","space_id":"SolitudeStables","ref_id":"farm-m6-m64.TRAVCHEST","item_id":"Skyrim.esm:01397D","count":12,"why":"a dozen arrows a hunter left"}
 {"place_id":"farm-m6-m64","space_id":"SolitudeStables","ref_id":"farm-m6-m64.TRAVCHEST","item_id":"Skyrim.esm:03EADD","count":2,"why":"left by travellers who had more than they needed: what an early player most lacks before main quest 3's fight"}
-{"place_id":"giovesse","space_id":"Gaol","ref_id":"giovesse.342J0SYVE1DH3HAF8EGCZWM242","item_id":"Skyrim.esm:02E4E4","count":1,"why":"a lesser soul gem the gaolers kept against a mage prisoner, T2"}
+{"place_id":"gideon","space_id":"Home21","ref_id":"LAY3A8CBB36E3PLACE","item_id":"Skyrim.esm:034D22","count":2,"why":"garlic"}
+{"place_id":"gideon","space_id":"Home21","ref_id":"LAY3A8CBB36E3PLACE","item_id":"Skyrim.esm:065C97","count":2,"why":"bread"}
+{"place_id":"gideon","space_id":"Home21","ref_id":"LAY5A0979E6D6PLACE","item_id":"Skyrim.esm:04B0BA","count":2,"why":"grain"}
+{"place_id":"gideon","space_id":"Home21","ref_id":"LAY5A0979E6D6PLACE","item_id":"Skyrim.esm:065C97","count":3,"why":"today's bread"}
+{"place_id":"gideon","space_id":"Home21","ref_id":"LAY62CE32DD99PLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"dried fish"}
+{"place_id":"gideon","space_id":"Home21","ref_id":"LAY62CE32DD99PLACE","item_id":"Skyrim.esm:064B40","count":3,"why":"vegetables for the pot"}
+{"place_id":"gideon","space_id":"Home21","ref_id":"LAY6304AB3ADDPLACE","item_id":"King of the Murkmire.esp:0AD638","count":1,"why":"clean, and folded away"}
+{"place_id":"gideon","space_id":"Home21","ref_id":"LAY7838533495PLACE","item_id":"King of the Murkmire.esp:0AD638","count":1,"why":"clean, and folded away"}
+{"place_id":"gideon","space_id":"Home21","ref_id":"LAY81B83DA37DPLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"dried fish"}
+{"place_id":"gideon","space_id":"Home21","ref_id":"LAY81B83DA37DPLACE","item_id":"Skyrim.esm:064B40","count":3,"why":"vegetables for the pot"}
+{"place_id":"gideon","space_id":"Home21","ref_id":"LAY8ED8FB50D1PLACE","item_id":"Skyrim.esm:04B0BA","count":2,"why":"grain"}
+{"place_id":"gideon","space_id":"Home21","ref_id":"LAY8ED8FB50D1PLACE","item_id":"Skyrim.esm:065C97","count":3,"why":"today's bread"}
+{"place_id":"gideon","space_id":"Home21","ref_id":"LAYF75409FC4CPLACE","item_id":"Skyrim.esm:064B40","count":3,"why":"vegetables for the pot"}
+{"place_id":"gideon","space_id":"Home21","ref_id":"LAYF75409FC4CPLACE","item_id":"Skyrim.esm:106E18","count":2,"why":"dried fish"}
+{"place_id":"gideon","space_id":"exterior","ref_id":"LAY0BECD164AEPLACE","item_id":"Skyrim.esm:045C28","count":3,"why":"lavender"}
+{"place_id":"gideon","space_id":"exterior","ref_id":"LAY0BECD164AEPLACE","item_id":"Skyrim.esm:077E1C","count":2,"why":"dried flowers"}
+{"place_id":"gideon","space_id":"exterior","ref_id":"LAY1D8FC315E9PLACE","item_id":"King of the Murkmire.esp:0FD88B","count":1,"why":"smoked michinitl"}
+{"place_id":"gideon","space_id":"exterior","ref_id":"LAY1D8FC315E9PLACE","item_id":"Skyrim.esm:106E1A","count":1,"why":"fish, salted down"}
+{"place_id":"gideon","space_id":"exterior","ref_id":"LAY2F8DE9EDFEPLACE","item_id":"Skyrim.esm:0F5CBB","count":1,"why":"among the papers"}
+{"place_id":"gideon","space_id":"exterior","ref_id":"LAY3A2BE441DDPLACE","item_id":"King of the Murkmire.esp:005C43","count":2,"why":"bread for the way"}
+{"place_id":"gideon","space_id":"exterior","ref_id":"LAY3A2BE441DDPLACE","item_id":"Skyrim.esm:03EADD","count":1,"why":"a draught against the road"}
+{"place_id":"gideon","space_id":"exterior","ref_id":"LAY4DF9F59296PLACE","item_id":"Skyrim.esm:04B0BA","count":3,"why":"grain"}
+{"place_id":"gideon","space_id":"exterior","ref_id":"LAY4DF9F59296PLACE","item_id":"Skyrim.esm:065C97","count":3,"why":"today's bread"}
+{"place_id":"gideon","space_id":"exterior","ref_id":"LAY55C93F0905PLACE","item_id":"Here There Be Monsters - Curse of Cipactli.esp:85C5A9","count":2,"why":"the catch"}
+{"place_id":"gideon","space_id":"exterior","ref_id":"LAY57DEC340B2PLACE","item_id":"Here There Be Monsters - Curse of Cipactli.esp:85C5AB","count":2,"why":"smoked eelfin, put by"}
+{"place_id":"gideon","space_id":"exterior","ref_id":"LAY6133C34907PLACE","item_id":"Skyrim.esm:0F5CAD","count":1,"why":"among the papers"}
+{"place_id":"gideon","space_id":"exterior","ref_id":"LAY6ABA1E9013PLACE","item_id":"Skyrim.esm:045C28","count":3,"why":"lavender"}
+{"place_id":"gideon","space_id":"exterior","ref_id":"LAY6ABA1E9013PLACE","item_id":"Skyrim.esm:077E1E","count":3,"why":"dried flowers"}
+{"place_id":"gideon","space_id":"exterior","ref_id":"LAY80F89E1817PLACE","item_id":"Skyrim.esm:0800E4","count":4,"why":"cord, coiled"}
+{"place_id":"gideon","space_id":"exterior","ref_id":"LAY85DB618817PLACE","item_id":"King of the Murkmire.esp:005C43","count":2,"why":"bread for the way"}
+{"place_id":"gideon","space_id":"exterior","ref_id":"LAY85DB618817PLACE","item_id":"Skyrim.esm:03EADD","count":1,"why":"a draught against the road"}
+{"place_id":"gideon","space_id":"exterior","ref_id":"LAY98DB00846DPLACE","item_id":"Skyrim.esm:0800E4","count":4,"why":"cord, coiled"}
+{"place_id":"gideon","space_id":"exterior","ref_id":"LAY9B8673A949PLACE","item_id":"King of the Murkmire.esp:0FD88B","count":1,"why":"smoked michinitl"}
+{"place_id":"gideon","space_id":"exterior","ref_id":"LAYB6D3FBF598PLACE","item_id":"Skyrim.esm:045C28","count":3,"why":"lavender"}
+{"place_id":"gideon","space_id":"exterior","ref_id":"LAYB6D3FBF598PLACE","item_id":"Skyrim.esm:077E1E","count":3,"why":"dried flowers"}
+{"place_id":"gideon","space_id":"exterior","ref_id":"LAYBF53AA0C0APLACE","item_id":"Skyrim.esm:0800E4","count":2,"why":"cord, coiled"}
+{"place_id":"gideon","space_id":"exterior","ref_id":"LAYE42FE830E8PLACE","item_id":"Here There Be Monsters - Curse of Cipactli.esp:85C5AB","count":2,"why":"smoked eelfin, put by"}
+{"place_id":"gideon","space_id":"exterior","ref_id":"LAYFF731E8ACAPLACE","item_id":"Skyrim.esm:0800E4","count":2,"why":"cord, coiled"}
+{"place_id":"giovesse","space_id":"Gaol","ref_id":"giovesse.342J0SYVE1DH3HAF8EGCZWM242","item_id":"Skyrim.esm:02E4E2","count":2,"why":"petty soul gems the gaolers kept against a mage prisoner"}
 {"place_id":"giovesse","space_id":"Gaol","ref_id":"giovesse.342J0SYVE1DH3HAF8EGCZWM242","item_id":"Skyrim.esm:03B97C","count":1,"why":"a silver ring taken from a prisoner and never given back"}
 {"place_id":"giovesse","space_id":"Gaol","ref_id":"giovesse.342J0SYVE1DH3HAF8EGCZWM242","item_id":"Skyrim.esm:03EADE","count":1,"why":"a restore-health potion, the last of the gaol's stores"}
-{"place_id":"giovesse","space_id":"Gaol","ref_id":"giovesse.342J0SYVE1DH3HAF8EGCZWM242","item_id":"Skyrim.esm:063B45","count":1,"why":"a garnet among the gaol's old takings, T2"}
+{"place_id":"giovesse","space_id":"Gaol","ref_id":"giovesse.342J0SYVE1DH3HAF8EGCZWM242","item_id":"Skyrim.esm:05ACE3","count":1,"why":"a bar of silver among the gaol's old takings"}
 {"place_id":"giovesse","space_id":"Outshut2","ref_id":"giovesse.9J81BB0SG3XXV5PGZ7H30E755K","item_id":"King of the Murkmire.esp:005C43","count":2,"why":"saltrice flatbread, the household's food"}
 {"place_id":"giovesse","space_id":"Outshut3","ref_id":"giovesse.259HQPY8PP7P0R48ZKBKDZ6Z5W","item_id":"Here There Be Monsters - Curse of Cipactli.esp:85C5A9","count":2,"why":"eelfin meat for Gideon's gate, with the yams (economy note: eels)"}
 {"place_id":"giovesse","space_id":"Outshut3","ref_id":"giovesse.259HQPY8PP7P0R48ZKBKDZ6Z5W","item_id":"Skyrim.esm:07E8B7","count":2,"why":"swamp fungal pods from the castle wall (economy note: herbs)"}
+{"place_id":"giovesse","space_id":"exterior","ref_id":"LAY532C848590PLACE","item_id":"Here There Be Monsters - Curse of Cipactli.esp:85C5A9","count":3,"why":"the catch"}
+{"place_id":"giovesse","space_id":"exterior","ref_id":"LAYE4425E60EDPLACE","item_id":"Skyrim.esm:0209A6","count":1,"why":"clean, and folded away"}
+{"place_id":"giovesse","space_id":"exterior","ref_id":"LAYE4425E60EDPLACE","item_id":"Skyrim.esm:034D22","count":3,"why":"garlic, kept dry"}
+{"place_id":"giovesse","space_id":"exterior","ref_id":"LAYE4425E60EDPLACE","item_id":"Skyrim.esm:0669A5","count":2,"why":"leeks"}
+{"place_id":"giovesse","space_id":"exterior","ref_id":"giovesse.LOOK025FTPLACE","item_id":"Skyrim.esm:0669A5","count":3,"why":"vegetables for the pot"}
+{"place_id":"giovesse","space_id":"exterior","ref_id":"giovesse.LOOK025FTPLACE","item_id":"Skyrim.esm:106E18","count":2,"why":"dried fish"}
 {"place_id":"helstrom","space_id":"01ArgonianHouseinside","ref_id":"King of the Murkmire.esp:1C1C95","item_id":"Skyrim.esm:03EADD","count":1,"why":"a healing draught kept for the river"}
 {"place_id":"helstrom","space_id":"01ArgonianHouseinside.10","ref_id":"King of the Murkmire.esp:19DFDF","item_id":"Skyrim.esm:03EADD","count":1,"why":"a healing draught kept for the river, bought at the tree-minders' hall (river fisher)"}
 {"place_id":"helstrom","space_id":"01ArgonianHouseinside.11","ref_id":"King of the Murkmire.esp:1C6F26","item_id":"Skyrim.esm:03B97C","count":1,"why":"an old ring of the household, kept in the store and not worn"}
@@ -42,6 +86,13 @@
 {"place_id":"helstrom","space_id":"exterior","ref_id":"helstrom.86CBE7ZFHVE5RE15Q94RB2FF14","item_id":"Skyrim.esm:03EADD","count":2,"why":"the levy's field dressings"}
 {"place_id":"imperial-ruin-m25-m85","space_id":"WatchCellar","ref_id":"imperial-ruin-m25-m85.LOOK006XCPLACE","item_id":"Skyrim.esm:0B91D7","count":1,"why":"a bottle of Cyrodilic brandy drawn off for the buyers to taste: the Cellar Tally's 'brandy, eleven casks' (MN06) stand as the casks beside it; one bottle keeps the barrel within T2"}
 {"place_id":"imperial-ruin-m25-m85","space_id":"WatchCellar","ref_id":"imperial-ruin-m25-m85.LOOK007XCPLACE","item_id":"Skyrim.esm:0D8E3F","count":4,"why":"moon sugar kept dry: the Cellar Tally's 'Moon sugar, four sacks, dry' (MN06)"}
+{"place_id":"imperial-ruin-m25-m85","space_id":"exterior","ref_id":"LAY28B8E00EA4PLACE","item_id":"Skyrim.esm:0B91D7","count":1,"why":"the good bottle"}
+{"place_id":"imperial-ruin-m25-m85","space_id":"exterior","ref_id":"LAY3DA2165411PLACE","item_id":"Skyrim.esm:034D22","count":3,"why":"garlic, kept dry"}
+{"place_id":"imperial-ruin-m25-m85","space_id":"exterior","ref_id":"LAY3DA2165411PLACE","item_id":"Skyrim.esm:0669A5","count":2,"why":"leeks"}
+{"place_id":"imperial-ruin-m25-m85","space_id":"exterior","ref_id":"LAY3DA2165411PLACE","item_id":"Skyrim.esm:0D8E3F","count":2,"why":"moon sugar, under the salt"}
+{"place_id":"imperial-ruin-m25-m85","space_id":"exterior","ref_id":"LAY4D8446C2BEPLACE","item_id":"Here There Be Monsters - Curse of Cipactli.esp:85C5A9","count":3,"why":"the catch"}
+{"place_id":"imperial-ruin-m25-m85","space_id":"exterior","ref_id":"LAYB2032096A6PLACE","item_id":"Skyrim.esm:063B42","count":1,"why":"a ruby, one buyer's whole payment, T3"}
+{"place_id":"imperial-ruin-m25-m85","space_id":"exterior","ref_id":"LAYB2032096A6PLACE","item_id":"Skyrim.esm:0877B1","count":1,"why":"a silver ring set with a ruby, taken in trade, T3"}
 {"place_id":"imperial-ruin-m25-m85","space_id":"exterior","ref_id":"imperial-ruin-m25-m85.LOOK018XCPLACE","item_id":"Skyrim.esm:063B45","count":1,"why":"a garnet a buyer paid with, kept back from the tally"}
 {"place_id":"imperial-ruin-m25-m85","space_id":"exterior","ref_id":"imperial-ruin-m25-m85.LOOK018XCPLACE","item_id":"Skyrim.esm:0D8E3F","count":2,"why":"the lookout's own cut of the moon sugar"}
 {"place_id":"imperial-ruin-m25-m85","space_id":"exterior","ref_id":"imperial-ruin-m25-m85.LOOK019XCPLACE","item_id":"Skyrim.esm:0D8E3F","count":3,"why":"moon sugar landed from a boat and not yet carried up"}
@@ -129,17 +180,22 @@
 {"place_id":"tsonac","space_id":"HighWatch","ref_id":"LAY32814A4678PLACE","item_id":"Here There Be Monsters - Curse of Cipactli.esp:445196","count":2,"why":"smoked hard"}
 {"place_id":"tsonac","space_id":"HighWatch","ref_id":"LAY32814A4678PLACE","item_id":"King of the Murkmire.esp:005C43","count":5,"why":"bread for a night on the wall"}
 {"place_id":"tsonac","space_id":"HighWatch","ref_id":"LAYFB9DCEA7E0PLACE","item_id":"Here There Be Monsters - Curse of Cipactli.esp:1B0F7D","count":12,"why":"bamboo arrows for the wall"}
+{"place_id":"tsonac","space_id":"HighWatch","ref_id":"LAYFB9DCEA7E0PLACE","item_id":"King of the Murkmire.esp:57AA3E","count":1,"why":"a spare iron knife of the watch, T2"}
 {"place_id":"tsonac","space_id":"HighWatch","ref_id":"LAYFB9DCEA7E0PLACE","item_id":"Skyrim.esm:01D4EC","count":3,"why":"for the night round"}
 {"place_id":"tsonac","space_id":"HighWatch","ref_id":"LAYFB9DCEA7E0PLACE","item_id":"Skyrim.esm:03EADD","count":1,"why":"for a spear who comes back cut"}
+{"place_id":"tsonac","space_id":"HighWatch","ref_id":"LAYFB9DCEA7E0PLACE","item_id":"Skyrim.esm:03EAF6","count":1,"why":"a draught that a fighter pays well for, kept for the watch captain, T3"}
 {"place_id":"tsonac","space_id":"HuntersHouse","ref_id":"LAY427116BFFEPLACE","item_id":"Skyrim.esm:106E18","count":2,"why":"under the salt"}
-{"place_id":"tsonac","space_id":"HuntersHouse","ref_id":"LAYB343BAA4ECPLACE","item_id":"King of the Murkmire.esp:005BCC","count":1,"why":"a swamp stalker hide, dressed and waiting for a buyer"}
+{"place_id":"tsonac","space_id":"HuntersHouse","ref_id":"LAYB343BAA4ECPLACE","item_id":"Skyrim.esm:01B26D","count":1,"why":"the hunters' book on the bow, locked up with the good skins (programme: HuntersHouse, skill-book)"}
+{"place_id":"tsonac","space_id":"HuntersHouse","ref_id":"LAYB343BAA4ECPLACE","item_id":"Skyrim.esm:0DB5D2","count":5,"why":"dressed skins, the best of the season"}
 {"place_id":"tsonac","space_id":"HuntersHouse","ref_id":"LAYD3355224D0PLACE","item_id":"PrvtI_ArgonianWeapons.esp:00082B","count":8,"why":"bone-headed arrows, bundled"}
 {"place_id":"tsonac","space_id":"HuntersHouse","ref_id":"LAYD3355224D0PLACE","item_id":"Skyrim.esm:0800E4","count":2,"why":"for snares"}
 {"place_id":"tsonac","space_id":"LowWatch","ref_id":"LAYF21A19F500PLACE","item_id":"Here There Be Monsters - Curse of Cipactli.esp:213FC0","count":4,"why":"old coins a digger could not explain"}
 {"place_id":"tsonac","space_id":"LowWatch","ref_id":"LAYF21A19F500PLACE","item_id":"Skyrim.esm:00000A","count":3,"why":"taken from a man who said he was a locksmith"}
 {"place_id":"tsonac","space_id":"LowWatch","ref_id":"LAYF21A19F500PLACE","item_id":"Skyrim.esm:03B97C","count":1,"why":"taken at the gate from a hand it did not fit"}
+{"place_id":"tsonac","space_id":"LowWatch","ref_id":"LAYF21A19F500PLACE","item_id":"Skyrim.esm:0877B1","count":1,"why":"a silver ring set with a ruby, taken off a thief, T3"}
 {"place_id":"tsonac","space_id":"MarketHomes","ref_id":"LAY1E20910B1APLACE","item_id":"King of the Murkmire.esp:27A2BB","count":1,"why":"a pair held back from the stall"}
 {"place_id":"tsonac","space_id":"MarketHomes","ref_id":"LAYA5A267FC6FPLACE","item_id":"Skyrim.esm:03B97C","count":1,"why":"her one silver ring, put away on market days"}
+{"place_id":"tsonac","space_id":"MarketHomes","ref_id":"LAYA5A267FC6FPLACE","item_id":"Skyrim.esm:09171B","count":1,"why":"a silver necklace, the innkeeper's own, T2"}
 {"place_id":"tsonac","space_id":"MarketHomes","ref_id":"LAYF40B8EFCF0PLACE","item_id":"Journey to Baan Malur.esp:19D459","count":3,"why":"for the stall and the pot"}
 {"place_id":"tsonac","space_id":"MarketHomes","ref_id":"LAYF40B8EFCF0PLACE","item_id":"Skyrim.esm:10D666","count":3,"why":"for the stall and the pot"}
 {"place_id":"tsonac","space_id":"MasonEast","ref_id":"LAY04A1DCDA25PLACE","item_id":"Skyrim.esm:063B45","count":1,"why":"a deposit on a doorway, held until the work is done"}
@@ -179,3 +235,13 @@
 {"place_id":"tsonac","space_id":"Xanmeer","ref_id":"LAY59C5420E9APLACE","item_id":"Skyrim.esm:063B45","count":1,"why":"set in a stone face the masons lifted out of a filled stair"}
 {"place_id":"tsonac","space_id":"Xanmeer","ref_id":"LAYC21EBFB521PLACE","item_id":"Skyrim.esm:063B42","count":1,"why":"given with the quarters' first oath"}
 {"place_id":"tsonac","space_id":"Xanmeer","ref_id":"LAYC21EBFB521PLACE","item_id":"Skyrim.esm:063B44","count":1,"why":"given with the quarters' first oath"}
+{"place_id":"tsonac","space_id":"exterior","ref_id":"LAY272AB7DBD4PLACE","item_id":"PrvtI_ArgonianWeapons.esp:00082D","count":2,"why":"a blade nobody bought today"}
+{"place_id":"tsonac","space_id":"exterior","ref_id":"LAY3B86938ED4PLACE","item_id":"Skyrim.esm:06F993","count":2,"why":"wood for the next burning"}
+{"place_id":"tsonac","space_id":"exterior","ref_id":"LAY5C1C87B5E6PLACE","item_id":"Here There Be Monsters - Curse of Cipactli.esp:85C5A9","count":3,"why":"the catch"}
+{"place_id":"tsonac","space_id":"exterior","ref_id":"LAY7BB18531E8PLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"smoked michinitl"}
+{"place_id":"tsonac","space_id":"exterior","ref_id":"LAY7BB18531E8PLACE","item_id":"Skyrim.esm:106E1A","count":3,"why":"fish, salted down"}
+{"place_id":"tsonac","space_id":"exterior","ref_id":"LAYAE96C99B68PLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"dried fish"}
+{"place_id":"tsonac","space_id":"exterior","ref_id":"LAYAE96C99B68PLACE","item_id":"Skyrim.esm:0669A5","count":3,"why":"vegetables for the pot"}
+{"place_id":"tsonac","space_id":"exterior","ref_id":"LAYBB37186882PLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"smoked michinitl"}
+{"place_id":"tsonac","space_id":"exterior","ref_id":"LAYBB37186882PLACE","item_id":"Skyrim.esm:106E1A","count":3,"why":"fish, salted down"}
+{"place_id":"tsonac","space_id":"exterior","ref_id":"LAYBE9F96D69CPLACE","item_id":"Skyrim.esm:063B5F","count":3,"why":"resin, sealed"}

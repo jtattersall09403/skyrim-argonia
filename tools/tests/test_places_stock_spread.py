@@ -10,14 +10,11 @@ def stock(list_tiers, store):
             "containers": [{"security": store, "tier": "T5", "items": [{"item": "I5"}]}]}
 
 
-def test_a_capital_reaches_its_top_at_several_sellers_and_owes_a_vault(tmp_path):
+def test_a_capital_reaches_its_top_at_several_sellers_and_owes_a_vault():
     tiers = {f"I{t}": t for t in range(1, 6)}
-    ok = spread.faults("cap", stock([5, 5, 2], "S5"), SC, "P5", tiers, tmp_path)
+    ok = spread.shortfalls("cap", stock([5, 5, 2], "S5"), SC, "P5", tiers)
     assert ok == []
-    short = spread.faults("cap", stock([3, 2], "S3"), SC, "P5", tiers, tmp_path)
-    assert len(short) == 2 and "reach T3" in short[0] and "owes one at S5" in short[1]
-    assert "1 seller(s)" in spread.faults("cap", stock([5, 3], "S5"), SC, "P5", tiers, tmp_path)[0]
-    assert spread.faults("town", stock([3], "S2"), SC, "P3", tiers, tmp_path) == []
-    (tmp_path / "cap").mkdir()
-    (tmp_path / "cap" / spread.OWED).write_text('{"key": "lists"}\n{"key": "store"}\n')
-    assert spread.faults("cap", stock([3, 2], "S3"), SC, "P5", tiers, tmp_path) == []   # owed: said, not failed
+    short = spread.shortfalls("cap", stock([3, 2], "S3"), SC, "P5", tiers)
+    assert len(short) == 2 and "reach T3" in short[0][1] and "owes one at S5" in short[1][1]
+    assert "1 seller(s)" in spread.shortfalls("cap", stock([5, 3], "S5"), SC, "P5", tiers)[0][1]
+    assert spread.shortfalls("town", stock([3], "S2"), SC, "P3", tiers) == []

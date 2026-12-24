@@ -52,13 +52,14 @@
   "flagged": [],
   "mix": {
    "by_material": {
-    "bog-iron": 11,
-    "bone": 8,
-    "bonemold": 1,
-    "flint": 5,
-    "hide": 2,
+    "bog-iron": 10,
     "saxhleel": 10,
-    "wood": 7
+    "bone": 8,
+    "wood": 7,
+    "hide": 6,
+    "flint": 6,
+    "chitin": 2,
+    "bonemold": 1
    },
    "targets": [
     [
@@ -67,14 +68,14 @@
       "plate"
      ],
      67,
-     73
+     78
     ],
     [
      [
       "metal"
      ],
      24,
-     25
+     20
     ],
     [
      [

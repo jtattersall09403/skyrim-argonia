@@ -551,8 +551,8 @@
    "ref": "LAYFB9DCEA7E0PLACE",
    "space": "HighWatch",
    "kind": "chest",
-   "security": "S1",
-   "tier": "T1",
+   "security": "S3",
+   "tier": "T3",
    "gold": 0,
    "items": [
     {
@@ -569,13 +569,24 @@
      "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F7D",
      "count": 12,
      "why": "bamboo arrows for the wall"
+    },
+    {
+     "item": "King of the Murkmire.esp:57AA3E",
+     "count": 1,
+     "why": "a spare iron knife of the watch, T2"
+    },
+    {
+     "item": "Skyrim.esm:03EAF6",
+     "count": 1,
+     "why": "a draught that a fighter pays well for, kept for the watch captain, T3"
     }
    ],
    "owner_faction": "tsonac.guard",
-   "why": "oil, bandage and the watch's stores: best tier T1, owned and unlocked",
+   "why": "oil, bandage and the watch's stores: the tower's arms chest, best tier T3, behind an Adept lock (S3)",
    "cites": [
     "place_wealth:tsonac"
-   ]
+   ],
+   "lock": "Adept"
   },
   {
    "ref": "LAY427116BFFEPLACE",
@@ -607,9 +618,14 @@
    "gold": 0,
    "items": [
     {
-     "item": "King of the Murkmire.esp:005BCC",
+     "item": "Skyrim.esm:0DB5D2",
+     "count": 5,
+     "why": "dressed skins, the best of the season"
+    },
+    {
+     "item": "Skyrim.esm:01B26D",
      "count": 1,
-     "why": "a swamp stalker hide, dressed and waiting for a buyer"
+     "why": "the hunters' book on the bow, locked up with the good skins (programme: HuntersHouse, skill-book)"
     }
    ],
    "lock": "Apprentice",
@@ -650,9 +666,9 @@
    "ref": "LAYF21A19F500PLACE",
    "space": "LowWatch",
    "kind": "chest",
-   "security": "S1",
-   "tier": "T1",
-   "gold": 0,
+   "security": "S3",
+   "tier": "T3",
+   "gold": 60,
    "items": [
     {
      "item": "Skyrim.esm:00000A",
@@ -668,13 +684,19 @@
      "item": "Skyrim.esm:03B97C",
      "count": 1,
      "why": "taken at the gate from a hand it did not fit"
+    },
+    {
+     "item": "Skyrim.esm:0877B1",
+     "count": 1,
+     "why": "a silver ring set with a ruby, taken off a thief, T3"
     }
    ],
    "owner_faction": "tsonac.guard",
-   "why": "what was taken at the gate: best tier T1, owned and unlocked",
+   "why": "what was taken at the gate: best tier T3, behind an Adept lock (S3)",
    "cites": [
     "place_wealth:tsonac"
-   ]
+   ],
+   "lock": "Adept"
   },
   {
    "ref": "LAY1E20910B1APLACE",
@@ -701,22 +723,28 @@
    "ref": "LAYA5A267FC6FPLACE",
    "space": "MarketHomes",
    "kind": "chest",
-   "security": "S1",
-   "tier": "T1",
-   "gold": 30,
+   "security": "S2",
+   "tier": "T2",
+   "gold": 45,
    "items": [
     {
      "item": "Skyrim.esm:03B97C",
      "count": 1,
      "why": "her one silver ring, put away on market days"
+    },
+    {
+     "item": "Skyrim.esm:09171B",
+     "count": 1,
+     "why": "a silver necklace, the innkeeper's own, T2"
     }
    ],
    "owner_household": "tsonac.household.MarketHomes",
-   "why": "clothes and coin of Veelah-Mai (W3): best tier T1, owned and unlocked",
+   "why": "clothes and coin of Veelah-Mai (W3): best tier T2, behind an Apprentice lock (S2)",
    "cites": [
     "place_wealth:tsonac",
     "person:tsonac.55YSKDJKXHVT4WBRBQH70N0MJ3"
-   ]
+   ],
+   "lock": "Apprentice"
   },
   {
    "ref": "LAYF40B8EFCF0PLACE",
@@ -1366,6 +1394,308 @@
    "why": "the urn of water every quarter pours together when an oath is sworn: water, and nothing in it to take: best tier T1, open to anyone",
    "cites": [
     "place_wealth:tsonac"
+   ]
+  },
+  {
+   "ref": "LAY236D5CC088PLACE",
+   "space": "exterior",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_faction": "tsonac.town",
+   "why": "the smith's household water: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY272AB7DBD4PLACE",
+   "space": "exterior",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "PrvtI_ArgonianWeapons.esp:00082D",
+     "count": 2,
+     "why": "a blade nobody bought today"
+    }
+   ],
+   "owner_household": "tsonac.household.CarversHomes2",
+   "why": "unsold blades overnight: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:tsonac.GW0RC6GTASP1932D9W0RJMHN46"
+   ]
+  },
+  {
+   "ref": "LAY30EB45DBFDPLACE",
+   "space": "exterior",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_faction": "tsonac.town",
+   "why": "a household's water: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY3B86938ED4PLACE",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:06F993",
+     "count": 2,
+     "why": "wood for the next burning"
+    }
+   ],
+   "owner_household": "tsonac.household.CarversHomes",
+   "why": "charcoal: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:tsonac.124CWKGV5XB1GBJ1SP6NVHVKRF"
+   ]
+  },
+  {
+   "ref": "LAY4148B2B721PLACE",
+   "space": "exterior",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_faction": "tsonac.town",
+   "why": "water for the grinding: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY4A85997A60PLACE",
+   "space": "exterior",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_faction": "tsonac.town",
+   "why": "water with something in it: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY5C1C87B5E6PLACE",
+   "space": "exterior",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:85C5A9",
+     "count": 3,
+     "why": "the catch"
+    }
+   ],
+   "owner_faction": "tsonac.town",
+   "why": "the catch: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY668F08E16BPLACE",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "tsonac.household.CaravanHouse",
+   "why": "caravan water: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:tsonac.MV8RVX63EAJZQK0E5QBN24KG4M"
+   ]
+  },
+  {
+   "ref": "LAY7BB18531E8PLACE",
+   "space": "exterior",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:106E1A",
+     "count": 3,
+     "why": "fish, salted down"
+    },
+    {
+     "item": "King of the Murkmire.esp:0FD88B",
+     "count": 2,
+     "why": "smoked michinitl"
+    }
+   ],
+   "owner_household": "tsonac.household.QuayHouse",
+   "why": "eels, still wet: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:tsonac.871Z6ERJKT3Q2MGT8KYR8EX5CK"
+   ]
+  },
+  {
+   "ref": "LAY90CF06059EPLACE",
+   "space": "exterior",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_faction": "tsonac.town",
+   "why": "too tall for the counter: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAYAC31DF7432PLACE",
+   "space": "exterior",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_faction": "tsonac.town",
+   "why": "drinking water: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAYAE96C99B68PLACE",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:0669A5",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "King of the Murkmire.esp:0FD88B",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_household": "tsonac.household.RaftStore",
+   "why": "bound for Thorn: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:tsonac.PXZYMDXM6BRRWCRS99K19QCJ5Y"
+   ]
+  },
+  {
+   "ref": "LAYBB37186882PLACE",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:106E1A",
+     "count": 3,
+     "why": "fish, salted down"
+    },
+    {
+     "item": "King of the Murkmire.esp:0FD88B",
+     "count": 2,
+     "why": "smoked michinitl"
+    }
+   ],
+   "owner_faction": "tsonac.town",
+   "why": "salted fish: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAYBE9F96D69CPLACE",
+   "space": "exterior",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:063B5F",
+     "count": 3,
+     "why": "resin, sealed"
+    }
+   ],
+   "owner_faction": "tsonac.town",
+   "why": "sap for the hall: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAYDFFCDD4B58PLACE",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_faction": "tsonac.town",
+   "why": "oak bark in water: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAYEB97BD2BA9PLACE",
+   "space": "exterior",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "tsonac.household.QuayHouse",
+   "why": "the caller wets the mud from it: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:tsonac.871Z6ERJKT3Q2MGT8KYR8EX5CK"
+   ]
+  },
+  {
+   "ref": "LAYED6F8B0C8BPLACE",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "tsonac.household.MarketHomes",
+   "why": "brine: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:tsonac.WNX1GBYXT093KF3JK72HTQPYD5"
    ]
   }
  ],
@@ -4267,6 +4597,26 @@
      "item": "Skyrim.esm:0DB5D2",
      "count": 4,
      "why": "leather, for the smith's recipes"
+    },
+    {
+     "item": "King of the Murkmire.esp:57AA3C",
+     "count": 6,
+     "why": "flint fishing knives, laid out on the stall"
+    },
+    {
+     "item": "King of the Murkmire.esp:57AA3D",
+     "count": 4,
+     "why": "Saxhleel bone daggers, laid out on the stall"
+    },
+    {
+     "item": "Black Marsh weapons 2K.esp:000D66",
+     "count": 2,
+     "why": "a flint spear with a marsh-wood haft, stood by the stall"
+    },
+    {
+     "item": "King of the Murkmire.esp:0AD638",
+     "count": 4,
+     "why": "woven sandals, laid with the cloth"
     }
    ],
    "why": "a market stall of goods off the Thorn raft: iron, tools, lamps and woven clothes: vanilla's trader-general gold times P4's 1.25; tiers T1 to T4, fewer of each tier upward, within a list value of 3000",
@@ -4430,6 +4780,11 @@
      "item": "Skyrim.esm:034D22",
      "count": 5,
      "why": "garlic"
+    },
+    {
+     "item": "Skyrim.esm:03EADD",
+     "count": 2,
+     "why": "a small healing draught, for the quarry hands who eat at the hearths"
     }
    ],
    "why": "the cook of Cook Row, who sells hot food at the row's hearths and in the market at noon (give 23): vanilla's food-seller gold 100 times P5's 1.5; a poor household's short list",

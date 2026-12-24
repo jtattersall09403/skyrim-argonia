@@ -197,3 +197,14 @@ def test_a_step_of_the_place_tools_is_not_asked_in_a_tree_without_them(tmp_path,
     assert g.step("sources in use", cmd, "")
     (tmp_path / "tools/places").mkdir(parents=True)
     assert not g.place_tool_absent(cmd) and not g.place_tool_absent(["bash", "x.sh"])
+
+
+def test_a_stock_source_or_a_people_source_picks_its_place(tmp_path, monkeypatch):
+    """Goods are written outside the place's folder: a change of them alone picked no place, and wrong wares reached main."""
+    monkeypatch.setattr(g, "REPO", tmp_path)
+    for f in ("newworld/sources/stock/places/a.json", "newworld/sources/stock/places/b.json", "newworld/places/a/place.json"):
+        (tmp_path / f).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / f).write_text("{}")
+    assert g.stocked(["newworld/sources/stock/places/a.json"]) == ["a"]
+    assert g.stocked(["newworld/sources/people/b.json", "newworld/sources/people/none.json"]) == ["b"]
+    assert g.places_of(["newworld/sources/stock/places/a.json", "newworld/sources/people/b.json"]) == ["a"]

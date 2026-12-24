@@ -70,7 +70,9 @@ Each step's output is a file in the lane's scratch, so an interrupted loop resum
    what it gives the player (`for_the_player`, `place-design`'s row for it), and the look of the people or faction it
    belongs to (`whose`). What it gives is planned first, where a
    player who walks in finds it: the counter with room in front of it, the teacher's floor, the bed apart from the
-   keeper's, the locked chest in its corner, the book on its shelf. A room with no row is not furnished: it goes back
+   keeper's, the locked chest in its corner, the book on its shelf. A `treasure` or a `skill-book` in the row is a real
+   chest or book among the room's first pieces, before any dressing, and the room is done when `python -m tools.places
+   serves <place> --owed` has no `stock` line for it. A room with no row is not furnished: it goes back
    to `place-design`
    ([what a description takes from the records](../../../docs/design/place-programme.md)). `python -m tools.places building <place> <room>` lists the cells and floors that make the
    one place this room belongs to; the source's or kit's records say how they join. Write the whole-place plan by

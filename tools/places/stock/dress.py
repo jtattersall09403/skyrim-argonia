@@ -69,27 +69,32 @@ def may_stock(garment_row: dict, place_id: str | None, secondhand: bool = False,
 
 
 def misdressed(place_id: str) -> list[str]:
-    """Every worn piece of the place's stock source (`newworld/sources/stock/places/<place>.json` possessions) that
-    its wearer has no claim to by `may_wear` (a people's dress or arms on someone not of that people, an office's on
-    someone who does not hold it), and every people's piece a container, the ground or a trader's list holds outside
-    that people's places (`may_stock`). Empty when everyone is dressed as their people and office allow."""
-    from types import SimpleNamespace
+    """Every breach of the place's stock source, in words (`breaches`). Empty when everyone is dressed as their people
+    and office allow."""
     sp, pp = split.STOCK / "places" / f"{place_id}.json", PEOPLE / f"{place_id}.json"
     if not sp.exists():
         return []
-    who = {r["id"]: r for r in (json.loads(pp.read_text(encoding="utf-8")).get("people", []) if pp.exists() else [])}
+    who = json.loads(pp.read_text(encoding="utf-8")).get("people", []) if pp.exists() else []
+    return [f"{place_id}: {h}: {why}" for h, _, why in breaches(place_id, json.loads(sp.read_text(encoding="utf-8")), who)]
+
+
+def breaches(place_id: str, st: dict, folk: list[dict]) -> list[tuple[str, str, str]]:
+    """(holder, item, why) for every worn piece of the stock source `st` that its wearer has no claim to by `may_wear`
+    (a people's dress or arms on someone not of that people, an office's on someone who does not hold it), and every
+    people's piece a container, the ground or a trader's list holds outside that people's places (`may_stock`)."""
+    from types import SimpleNamespace
+    who = {r["id"]: r for r in folk}
     gear = split.item_materials()["gear"]
     bad = []
-    st = json.loads(sp.read_text(encoding="utf-8"))
-    held = [(f"container {c.get('ref')}", c.get("items", []), False) for c in st.get("containers", [])] + \
-        [("loose", st.get("loose", []), False)] + \
+    held = [(f"container {c.get('ref')} in {c.get('space')}", c.get("items", []), False) for c in st.get("containers", [])] + \
+        [(f"loose {x.get('id')} in {x.get('space')}", [x], False) for x in st.get("loose", [])] + \
         [(f"trader {t.get('person')}", t.get("items", []), True) for t in st.get("traders", [])]
     for where, items, trader in held:
         for i in items:
             g = gear.get(i["item"]) or {}
             sh = trader and "second-hand" in str(i.get("why") or "").lower()
             if g.get("people") and not may_stock(g, place_id, sh, int(i.get("count") or 1)):
-                bad.append(f"{place_id}: {where} holds {i['item']} ({g['people']} gear) outside that people's places")
+                bad.append((where, i["item"], f"{i['item']} ({g['people']} gear) outside that people's places"))
     for h in st.get("possessions", []):
         r = who.get(h.get("person"), {})
         person = SimpleNamespace(id=h.get("person"), place_id=place_id, race_id=r.get("race"),
@@ -97,8 +102,8 @@ def misdressed(place_id: str) -> list[str]:
         for i in h.get("items", []):
             g = gear.get(i["item"]) or {}
             if i.get("worn") and (g.get("people") or g.get("office")) and not may_wear(g, person):
-                bad.append(f"{place_id}: {r.get('name') or h.get('person')} wears {i['item']} "
-                           f"({g.get('people') or g.get('office')} dress) with no claim to it")
+                bad.append((f"person {h.get('person')}", i["item"], f"{r.get('name') or h.get('person')} wears {i['item']} "
+                            f"({g.get('people') or g.get('office')} dress) with no claim to it"))
     return bad
 
 

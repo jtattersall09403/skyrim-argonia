@@ -35,8 +35,8 @@
  },
  "places-check": {
   "version": 2,
-  "why": "people 3 and navmesh 3 (2026-12-23): in a kit-built place every spot of a person is judged a body close to the mesh the arrival reaches, and a shut shell carries no mesh; 2026-12-15 (#128 item 9): the takeable check (a thing to take or open is named; no clutter rolls untakeable), and the dump carries base_name; parity 3 (2026-12-18, #128 item 72): a texture the base's alternate textures replace is never owed",
-  "checks": {"parity": 3, "people": 3, "navmesh": 3},
+  "why": "stock 2 (2026-12-24): the owner's stock rules on the source rows; people 3 and navmesh 3 (2026-12-23): in a kit-built place every spot of a person is judged a body close to the mesh the arrival reaches, and a shut shell carries no mesh; 2026-12-15 (#128 item 9): the takeable check (a thing to take or open is named; no clutter rolls untakeable), and the dump carries base_name; parity 3 (2026-12-18, #128 item 72): a texture the base's alternate textures replace is never owed",
+  "checks": {"stock": 2, "parity": 3, "people": 3, "navmesh": 3},
   "code": [
    "tools/places/check.py",
    "tools/places/footing.py",

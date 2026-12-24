@@ -34,7 +34,8 @@ keep=(); named=(); whole=""
 while [ $# -gt 0 ]; do case "$1" in --keep) keep=(--keep "$2"); shift 2 ;; --whole) whole=1; shift ;; *) named+=("$1"); shift ;; esac; done
 if [ -z "$whole" ]; then
   if [ ${#named[@]} -eq 0 ]; then
-    mapfile -t named < <(git diff --name-only "$(git merge-base HEAD origin/main)" -- newworld/places/ | awk -F/ 'NF>3{print $3}' | sort -u)
+    mapfile -t named < <(git diff --name-only "$(git merge-base HEAD origin/main)" -- newworld/places/ newworld/sources/stock/places/ newworld/sources/people/ \
+      | awk -F/ '$2=="places" && NF>3{print $3} $2=="sources" && /\.json$/{sub(/\.json$/,"",$NF); print $NF}' | sort -u)
   fi
   [ ${#named[@]} -gt 0 ] || { echo "check_my_place: no place's files changed on this branch: nothing to judge"; exit 0; }
   exec "$py" -m tools.places.lanecheck "${named[@]}" --base origin/main

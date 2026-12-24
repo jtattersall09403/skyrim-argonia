@@ -5137,6 +5137,16 @@
      "item": "Skyrim.esm:03133C",
      "count": 3,
      "why": "wine carried in by the rafts"
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 6,
+     "why": "torches for raft crews who go on by night"
+    },
+    {
+     "item": "Skyrim.esm:0AE723",
+     "count": 2,
+     "why": "a cure for the marsh fevers, for the outsiders the rafts bring"
     }
    ],
    "why": "the boatmen's lodge, where raft crews and the few outsiders eat: food of the city's own goods, nothing significant; vanilla's inn gold 100 times P4's 1.25",
@@ -5207,6 +5217,16 @@
      "item": "Skyrim.esm:064B3B",
      "count": 4,
      "why": "cooked river fish (river fish is made here)"
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 6,
+     "why": "torches for pilgrims going on by night"
+    },
+    {
+     "item": "Skyrim.esm:0AE723",
+     "count": 2,
+     "why": "a cure for the marsh fevers, for pilgrims from the dry lands"
     }
    ],
    "why": "the host of the Pilgrims' Rest, who lets its mats and sells the cook's soup and the city's eggs and fish: made here first; vanilla's innkeeper gold 100 times P4's 1.25"
@@ -5604,6 +5624,16 @@
      "item": "Skyrim.esm:0800E4",
      "count": 6,
      "why": "leather strips for snares"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:0F5791",
+     "count": 2,
+     "why": "a brushboar's tusk, which alchemists buy (made here)"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F7D",
+     "count": 30,
+     "why": "bamboo arrows for small game (made here)"
     }
    ],
    "why": "the snare-maker of the Trappers' Hut: feathers and small game from the traplines, strips for snares, all made here; vanilla's hunter gold 100 times P4's 1.25"
@@ -5843,6 +5873,21 @@
      "item": "Skyrim.esm:07E8B7",
      "count": 5,
      "why": "swamp fungal pods Zhasa-Lok brings in with the lumberries (made here)"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:02D173",
+     "count": 5,
+     "why": "swamp leaf Zhasa-Lok picks on the way home, for the pot or a potion (made here)"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:04A97B",
+     "count": 4,
+     "why": "dried swamp herbs from the house bed, which alchemists buy (made here)"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:02A2E3",
+     "count": 4,
+     "why": "marsh herbs by the bundle, for a potion (made here)"
     }
    ],
    "why": "Chuxee minds her household's stall on the Market Cave Square and weighs out what Zhasa-Lok's house bakes and cooks (person backstory p058); a household stall's small gold, T1 food and what the household gathers for it",

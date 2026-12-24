@@ -1036,7 +1036,7 @@ def _read_only(fn):
         io._LOADED.clear()
 
 
-SCOPES = ("seat", "life", "doors", "glaze", "floating", "lights", "signs", "ways", "promises", "rooms", "blocks", "kits")   # `--only a,b`: seconds
+SCOPES = ("seat", "life", "doors", "glaze", "floating", "lights", "signs", "ways", "promises", "rooms", "blocks", "kits", "stock")   # `--only a,b`: seconds
 
 
 NEAR = 2100.0   # units (30 m): the pieces and world trees that can hold up a changed piece, for `floating` over rows
@@ -1049,14 +1049,20 @@ def scoped(place_id: str, names: set[str], bundles: Path = io.BUNDLES, places: P
     glaze (the rooms' plain walls), serves (what each building gives the player), floating (nothing floating, buried or a stand-in), lights (each light with its
     fixture, a hanging lantern on its limb), signs (each sign and post fixed by its triangles, clear of a head),
     ways (every walk clear of solid pieces by their real shapes, tools/places/ways.py), promises (the promise list),
+    stock (the owner's stock rules on the place's source rows, tools/places/stock/rules.py),
     blocks (a kit city's street blocks as its pieces stand and are modelled, tools/places/kit_blocks.py), kits (every
     kit it stands on has its row in the register, tools/newworld/place_designs.py). `spaces`:
     the doors of those spaces alone; `rows`: floating judged for those exterior rows alone, over the pieces within
     NEAR of them. The lane
     check (tools/places/lanecheck.py) runs those a change's rows reach; the full check runs after landing."""
     pdir = places / place_id
-    place = json.loads((pdir / "place.json").read_text())
     out: list[str] = []
+    if "stock" in names:   # a place may be stocked before it is drafted
+        from tools.places.stock import rules as stock_rules
+        out += stock_rules.faults(place_id, places)
+        if names == {"stock"}:
+            return out
+    place = json.loads((pdir / "place.json").read_text())
     refs = [r for r in io.read_jsonl(pdir / "spaces" / "exterior" / "refs.jsonl") if not r.get("removed")]
     G = grd = bases = None
     if names & {"seat", "floating", "life", "lights", "signs", "ways"}:

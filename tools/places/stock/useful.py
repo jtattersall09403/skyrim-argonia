@@ -3,11 +3,10 @@ the player"). Each trader's list in a place's stock source is read row by row: a
 wear or wield it, shoot it, drink or eat it for its effect, craft or brew with it, read it to learn a spell or a
 recipe, cast it, fill or use it, or when the row says what use it has (`use`: a quest or recipe that wants it). The
 large majority of a list's rows must be of use (USEFUL_SHARE), and food and plain wares alone are of only minor use
-(owner, 2026-12-09), so a list with nothing beyond them falls short too; a list that falls short is a finding, unless the place owes it
-(`useful_owed.jsonl`, written by --baseline and cured row by row by the place's agent: a ratchet, as edges are).
+(owner, 2026-12-09), so a list with nothing beyond them falls short too. The place's check asks this through `rules.py` (rules `useful`
+and `food`), which holds what a place owes.
 
     python3 -m tools.places.stock.useful [place_id ...]            the share per seller and the sellers under it
-    python3 -m tools.places.stock.useful --baseline place_id ...   write the place's sellers under it as owed
 """
 from __future__ import annotations
 
@@ -18,7 +17,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 STOCK = ROOT / "newworld" / "sources" / "stock" / "places"
 PLACES = ROOT / "newworld" / "places"
-OWED = "useful_owed.jsonl"
 USEFUL_SHARE = 0.75   # "the large majority" (owner, 2026-12-08), read as three rows in four
 
 USE_TYPES = {"WEAP", "ARMO", "AMMO", "ALCH", "INGR", "SCRL", "SLGM", "KEYM", "LIGH"}
@@ -75,22 +73,6 @@ def under(s: dict) -> str | None:
     return None
 
 
-def hidden(stock: dict, folk: list[dict], bases: dict) -> list[str]:
-    """Each ware its seller's vendor list never offers (people.offered): it lies in the chest and no player sees it."""
-    from tools.places.people import TRADE, offered, vendor_list
-    serves = {(p["id"], s.get("seq")): s for p in folk for s in p.get("services") or []}
-    out = []
-    for t in stock.get("traders") or []:
-        s = serves.get((t.get("person"), t.get("give_seq")))
-        if not s or s.get("kind") not in TRADE:
-            continue
-        out += [f"seller {t['person']}: {b.get('name') or r['item']} is never offered: a {s.get('deals') or s['kind']}'s list "
-                f"names none of its keywords; swap the ware, or give the service `deals` with the trade whose list "
-                f"covers all they sell (place-stock, Traders' lists)"
-                for r in t.get("items") or [] if (b := bases.get(r["item"])) and not offered(vendor_list(s), b.get("keywords"))]
-    return out
-
-
 def _load(place_id: str):
     from tools.places.draft import io
     p = STOCK / f"{place_id}.json"
@@ -101,37 +83,9 @@ def _load(place_id: str):
     return st, io.catalogue_bases(keys)
 
 
-def owed(place_id: str, places: Path = PLACES) -> set[str]:
-    p = places / place_id / OWED
-    return {json.loads(line)["person"] for line in p.read_text().splitlines() if line.strip()} if p.exists() else set()
-
-
-def faults(place_id: str, places: Path = PLACES) -> list[str]:
-    """A seller under the share that the place does not owe."""
-    st, bases = _load(place_id)
-    if st is None:
-        return []
-    o = owed(place_id, places)
-    f = places / place_id / "people.jsonl"
-    folk = [json.loads(line) for line in f.read_text().splitlines() if line.strip()] if f.exists() else []
-    return [f"seller {s['person']}: {under(s)}; give the list goods of use that fit who the seller is (place-stock, "
-            f"Traders' lists)" for s in shares(st, bases) if under(s) and s["person"] not in o] + hidden(st, folk, bases)
-
-
-def baseline(place_id: str, places: Path = PLACES) -> int:
-    st, bases = _load(place_id)
-    short = [s["person"] for s in shares(st, bases) if under(s)] if st else []
-    (places / place_id / OWED).write_text("".join(json.dumps({"person": p}) + "\n" for p in short))
-    return len(short)
-
-
 def main(argv: list[str]) -> int:
-    base = "--baseline" in argv
-    pids = [a for a in argv if a != "--baseline"] or sorted(p.stem for p in STOCK.glob("*.json"))
+    pids = argv or sorted(p.stem for p in STOCK.glob("*.json"))
     for pid in pids:
-        if base:
-            print(f"{pid}: {baseline(pid)} seller(s) owed")
-            continue
         st, bases = _load(pid)
         for s in shares(st, bases) if st else []:
             why = under(s)

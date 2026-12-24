@@ -105,3 +105,24 @@ def test_a_place_lane_with_no_ledger_is_told_and_any_other_is_not(tmp_path, monk
     assert "3 rows to settle" in H.lane_warning(place, "thorn-intake")
     led.write_text(led.read_text().replace("status: owed", "status: met: looked"))
     assert H.lane_warning(place, "thorn-intake") == ""
+
+
+def test_a_section_with_a_with_line_comes_with_the_kinds_of_agent_it_binds():
+    goods = LIST.replace("## Likely", '''## 3. Music (1)
+
+- **M-one** "Drums."
+  - 2026-12-04; owner, chat
+  - holds the agent to: drums.
+
+## 4. Stock and goods (1)
+
+With: 2
+
+- **S-one** "Of use to the player."
+  - 2026-12-05; owner, chat
+  - holds the agent to: use.
+
+## Likely''', 1)
+    assert H.form(goods) == []
+    assert [h for h, _ in H.pick(goods, ["furnishing"])][-1].startswith("4. Stock")
+    assert not any("Stock" in h for h, _ in H.pick(goods, ["music"]))

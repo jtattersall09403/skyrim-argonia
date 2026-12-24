@@ -4,7 +4,7 @@ place agent runs after each hand change. It judges only what this branch changed
 1. the place's rows changed since the merge base (every *.jsonl row by its id; any other place file reaches every
    rule), from this branch's own commit plus the working tree;
 2. the draft check's scoped rules those rows reach (tools/places/draft/check.py `scoped`: seat, lights, signs,
-   ways, doors, life, glaze, promises, rooms, blocks), in seconds; `floating` (a support chain over the town's meshes, 86 to 784 s
+   ways, doors, life, glaze, promises, rooms, blocks, stock), in seconds; `floating` (a support chain over the town's meshes, 86 to 784 s
    for Helstrom) is the full draft check's, after landing, or `check_my_place.sh <place> --only floating` by hand;
 3. the same rules over the place's files as they stand at the merge base (exported from git, never another tree),
    so each finding is attributed: new at this branch's commit is the lane's own and blocks; one the merge base
@@ -35,8 +35,9 @@ def _state() -> Path:
 
 STATE = _state()
 MAINS = "mains-findings.jsonl"
-ALL = ("seat", "lights", "signs", "ways", "doors", "life", "glaze", "promises", "rooms", "serves", "cast", "blocks", "kits")
+ALL = ("seat", "lights", "signs", "ways", "doors", "life", "glaze", "promises", "rooms", "serves", "cast", "blocks", "kits", "stock")
 PROGRAMMES = "newworld/sources/programmes"
+STOCK = "stock.json"           # and here a change to its stock source, or to its people source (who holds and sells it)
 PROGRAMME = "programme.json"   # the name a change to the place's programme goes by here
 # the place files no rule reads (logs, notes, owed lists the built checks read, form ids): they reach nothing
 QUIET = re.compile(r"(^|/)(edits|agent-edits)/|timelog.*\.jsonl$|walk-faults\.jsonl$|formids(\.\d+)?\.json$|\.md$|"
@@ -44,15 +45,16 @@ QUIET = re.compile(r"(^|/)(edits|agent-edits)/|timelog.*\.jsonl$|walk-faults\.js
 # which rules a changed file reaches (the first match); a file matched by none reaches every rule
 REACH = (
     (re.compile(rf"^{PROGRAMME}$"), {"serves", "cast"}),
+    (re.compile(rf"^{STOCK}$|^stock_owed\.jsonl$"), {"stock"}),
     (re.compile(r"^spaces/[^/]+/space\.json$"), {"doors", "glaze", "serves", "cast"}),
-    (re.compile(r"^spaces/exterior/refs\.jsonl$"), {"seat", "lights", "signs", "ways", "doors", "blocks", "kits"}),
-    (re.compile(r"^spaces/[^/]+/refs\.jsonl$"), {"lights", "signs", "doors", "glaze", "rooms", "cast", "serves", "kits"}),
+    (re.compile(r"^spaces/exterior/refs\.jsonl$"), {"seat", "lights", "signs", "ways", "doors", "blocks", "kits", "stock"}),
+    (re.compile(r"^spaces/[^/]+/refs\.jsonl$"), {"lights", "signs", "doors", "glaze", "rooms", "cast", "serves", "kits", "stock"}),
     (re.compile(r"^spaces/"), {"doors", "glaze"}),
     (re.compile(r"^kit_blocks\.json$"), {"blocks"}),
     (re.compile(r"^land\.jsonl$"), {"seat", "signs", "ways"}),
     (re.compile(r"^clear\.jsonl$|^paint\.jsonl$"), {"ways"}),
     (re.compile(r"^paths\.jsonl$|^approaches\.json$"), {"ways", "doors"}),
-    (re.compile(r"^people\.jsonl$|^states\.jsonl$|^runner\.json$"), {"life", "promises", "serves", "cast"}),
+    (re.compile(r"^people\.jsonl$|^states\.jsonl$|^runner\.json$"), {"life", "promises", "serves", "cast", "stock"}),
     (re.compile(r"^promises\.jsonl$|^quests\.jsonl$"), {"promises"}),
     (re.compile(r"^rulings\.jsonl$|^glaze_owed\.jsonl$"), {"glaze"}),
     (re.compile(r"^signs?_owed\.jsonl$|^scales_owed\.jsonl$|^edges_owed\.jsonl$"), {"signs"}),
@@ -81,6 +83,10 @@ def speaks_of(pid: str, mb: str, repo: Path = ROOT) -> bool:
     return False
 
 
+def stock_files(pid: str) -> tuple[str, str]:
+    return f"newworld/sources/stock/places/{pid}.json", f"newworld/sources/people/{pid}.json"
+
+
 def changed_files(pid: str, mb: str, repo: Path = ROOT) -> list[str]:
     """The place's files this branch changed since `mb` (its commits and its working tree), relative to the place."""
     pre = f"newworld/places/{pid}/"
@@ -89,6 +95,9 @@ def changed_files(pid: str, mb: str, repo: Path = ROOT) -> list[str]:
     files = sorted(f[len(pre):] for f in out if not QUIET.search(f[len(pre):]))
     if speaks_of(pid, mb, repo):
         files.append(PROGRAMME)
+    if git("diff", "--name-only", mb, "--", *stock_files(pid), repo=repo).split() or \
+            git("ls-files", "--others", "--exclude-standard", "--", *stock_files(pid), repo=repo).split():
+        files.append(STOCK)
     if "place.json" in files and place_keys(pid, mb, repo) <= QUIET_KEYS:
         files.remove("place.json")   # only its bookkeeping moved (the agent saves it has applied)
     return files
@@ -213,7 +222,7 @@ def door_spaces(pid: str, mb: str, files: list[str], repo: Path = ROOT) -> set[s
 def export_base(pid: str, mb: str, dest: Path, repo: Path = ROOT) -> Path:
     """The place's files at the merge base, from git (the place folder and the shared rulings), under dest."""
     for path in (f"newworld/places/{pid}", "newworld/places/rulings.jsonl", PROGRAMMES, "newworld/sources/cast_owed.json",
-                 f"newworld/sources/people/{pid}.json"):
+                 *stock_files(pid)):
         blob = subprocess.run(["git", "-C", str(repo), "archive", mb, "--", path], capture_output=True).stdout
         if blob:
             with tarfile.open(fileobj=BytesIO(blob)) as t:
@@ -242,7 +251,8 @@ RULE_SRC = {"seat": ["tools/places/seat.py"], "lights": ["tools/places/draft/han
             "signs": ["tools/places/signhang.py"], "ways": ["tools/places/ways.py"], "doors": ["tools/places/draft/doors.py"],
             "life": ["tools/places/life.py"], "glaze": ["tools/places/rulings.py"],
             "promises": ["tools/places/promises.py"], "serves": ["tools/places/serves.py", "tools/places/whose.py"],
-            "cast": ["tools/places/built_first.py"], "rooms": ["tools/places/rooms_rest.py"]}
+            "cast": ["tools/places/built_first.py"], "rooms": ["tools/places/rooms_rest.py"],
+            "stock": ["tools/places/stock/rules.py", "newworld/sources/stock/reach.json", "newworld/sources/stock/items.json"]}
 
 
 def owner_of(rule: str, pid: str, mb: str, repo: Path = ROOT) -> tuple[str, str]:
@@ -347,7 +357,7 @@ def cure_mains(pid: str, judged: set[str], ids: set[str], found: list[str], stat
             open_.pop(norm(r["finding"]), None)
         else:
             open_[norm(r["finding"])] = r
-    gone = [r for k, r in open_.items() if k not in now and ids & set(named.findall(r["finding"]))
+    gone = [r for k, r in open_.items() if k not in now and (ids & set(named.findall(r["finding"])) or r.get("rule") == "stock")
             and r.get("rule", rule_of(r["finding"])) in judged]
     with led.open("a") as fh:
         for r in gone:
@@ -411,14 +421,15 @@ def run(pid: str, base: str = "origin/main", repo: Path = ROOT, scoped=None) -> 
         by_rule[rule] = got
     # a finding that names a row this branch changed is the branch's own; any other is judged at the merge base
     named = re.compile(r"[\w.]+")
-    ours = [f for f in head if ids & set(named.findall(f))]
+    # (a stock finding names its holder, whose place may have moved with the row untouched: judged at the base always)
+    ours = [f for f in head if ids & set(named.findall(f)) and f not in by_rule.get("stock", ())]
     rest = [f for f in head if f not in ours]
     red = {rule for rule, fs in by_rule.items() if set(fs) & set(rest)}
     base_found: list[str] = []
     if red:
         with tempfile.TemporaryDirectory(prefix="lanecheck-") as tmp:
             bplaces = export_base(pid, mb, Path(tmp), repo)
-            if (bplaces / pid / "place.json").exists():
+            if red == {"stock"} or (bplaces / pid / "place.json").exists():
                 t = time.time()
                 base_found = [f for rule in sorted(red) for f in scoped(pid, {rule}, places=bplaces, **kw(rule, spaces, own, room_spaces(files)))]
                 took.append(f"merge base ({','.join(sorted(red))}) {time.time() - t:.0f}s")

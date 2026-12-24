@@ -273,6 +273,11 @@
      "item": "Skyrim.esm:03EADE",
      "count": 1,
      "why": "T2 Restore Health potion, bought from Jal-Veesa, the market town up the river"
+    },
+    {
+     "item": "Skyrim.esm:0B91D7",
+     "count": 1,
+     "why": "T2: a bottle of brandy off a trading raft, the dearest thing in her hold, for a cold night on the river"
     }
    ],
    "why": "the cook's stall in the barge's hold: cooked fish and stew that restore health, dried fish and salted meat, a few healing potions bought from Jal-Veesa, and cooking herbs (owner, #128 item 12); vanilla's trader-general gold times P2's 0.75; tiers T1 to T2, nothing levelled",

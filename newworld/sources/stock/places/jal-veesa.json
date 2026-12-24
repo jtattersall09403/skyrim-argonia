@@ -476,10 +476,10 @@
      "why": "a plain Saxhleel tunic (kit resident: plain woven clothes): the carrier on the Stormhold road"
     },
     {
-     "item": "King of the Murkmire.esp:57AA3E",
+     "item": "King of the Murkmire.esp:57AA3C",
      "count": 1,
      "worn": true,
-     "why": "carrier on the road to Stormhold: an iron knife bought there (bog iron), (from a neighbour (an import gate or maker, 7 km by road))"
+     "why": "carrier on the road to Stormhold: a flint fishing knife, made here"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -819,6 +819,26 @@
      "item": "Skyrim.esm:03EADF",
      "count": 1,
      "why": "T3 RestoreHealth (grade 3)"
+    },
+    {
+     "item": "Skyrim.esm:013911",
+     "count": 2,
+     "why": "T1 light: a hide coat for the weirs, sewn in the town"
+    },
+    {
+     "item": "King of the Murkmire.esp:27F428",
+     "count": 2,
+     "why": "T1 light: Saxhleel hide bracers, made here"
+    },
+    {
+     "item": "Dragonborn.esm:01CD82",
+     "count": 1,
+     "why": "T3 heavy: chitin boots through Stormhold's Dunmer trade"
+    },
+    {
+     "item": "Dragonborn.esm:01CD8C",
+     "count": 1,
+     "why": "T3 heavy: a chitin helmet through Stormhold's Dunmer trade"
     }
    ],
    "why": "reed boats, mats, rope and dried fish at the jetty market: vanilla's trader-general gold times P3's 1.0; tiers T1 to T3, fewer of each tier upward, within a list value of 1800",

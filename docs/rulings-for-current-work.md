@@ -519,7 +519,7 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
   - 2026-12-01; issue comments:927; owner, #94
   - holds the agent to: a sign's board fits the building it hangs on; one we hold first.
 
-## 3. Kit interiors and rooms (41)
+## 3. Kit interiors and rooms (36)
 
 - **P-frame-rate-of-helstrom-first-time** "For frame rate, whatever we get currently in Hellstrom and Jalvisa, that should be the target for our new built places. And once you've figured out the right reusable, shareable ways to get the right performance, get that shared across all kits, current and going forward, and in the right skills and whatever. So ideally, instead of creating everywhere and then having to spend ages cutting them, going forward we should be able to just create them as high performance first time. / It is absolutely critical we have good framerates everywhere so we need to be confident that our approaches will work across all places we're building. / (of taking those two places' cost as the budget) weeeeelll no not quite, I think frame rate is capped at 60fps in Skyrim? Those places might actually be light enough that in theory it could go beyond 60 and is capped, if you see what I mean? They might actually be lighter than they could be. So our new places probably could be heavier and still get to 60fps or whatever our target is"
   - 2026-12-24; docs/rulings-index.jsonl; owner, chat, 2026-12-24; docs/owner-rulings.md
@@ -530,30 +530,15 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
 - **I-furnished-by-whose-room-it-is** "Is something furnishing the House Cardruhn secret room/area to *look* and feel like a necromancers faction? (And the generalisable case of this sort of thing, like interiors furnished to look like they were furnished dby the people/factions they belong to?)"
   - 2026-12-24; docs/rulings-index.jsonl; owner, chat, 2026-12-24; docs/owner-rulings.md (the rule is the lead's reading)
   - holds the agent to: a room looks furnished by the people or faction it belongs to (docs/design/whose-room-it-is.md); a front shows two or three small wrong things, the hidden rooms show the owner plainly.
-- **NEW-every-interior-serves-the-player** "For all interiors agents: must obey my rulings about every interior serving a purpose for the player ... A city full of people's homes that affect nothing about what the player can *do* in their playthrough is boring."
-  - 2026-12-24; ~/.claude/projects/-home-ubuntu-skyrim-argonia/memory/every-interior-serves-the-player.md; ~/.argonia/state/handover.md:569; not yet in docs/rulings-index.jsonl
-  - holds the agent to: every building and room has a stated give to the player before rooms are made or finished; a plain home with nothing for the player is a fault (yardsticks: skill place-design, homes about a fifth of a city, four homes in five hold something, about 60% of doors open by day).
-- **D-city-designed-as-game-by-lead** "It needs to be designed as a city in a game and be fun to explore and interact with. I want you as the lead designer not to delegate that to Opus."
-  - 2026-12-03; docs/rulings-index.jsonl:193; docs/owner-rulings.md:1847
-  - holds the agent to: per building: what it is for to the player; a good share open by day; the lead designs this, not delegated.
 - **C-places-give-reasons-to-enter** "A place must give the player reasons to go into its buildings ('otherwise what's the point of having them?')"
   - 2026-11-30; docs/rulings-index.jsonl:158; docs/owner-rulings.md:1480
   - holds the agent to: each building and interior gives a reason to go in.
 - **B-places-promise-only-deliverable** "every place promises only what Skyrim's own systems can deliver (a "strong current" is not something the game does) / 2026-11-13: Everything described in all parts of the story need to be known to be deliverable"
   - 2026-11-09; docs/rulings-index.jsonl:96; docs/owner-rulings.md:625
   - holds the agent to: each place states hard gameplay it gives, deliverably.
-- **G-a-give-is-used-not-scenery** "Lol in what way is "a view" useful for a player?"
-  - 2026-12-20; docs/rulings-index.jsonl:454; owner, #131, 2026-12-20
-  - holds the agent to: a give is taken, used or acted on; a view is not one.
 - **D-every-building-has-a-room** recorded as: "Wait for one deploy"
   - 2026-12-03; docs/rulings-index.jsonl:194; docs/owner-rulings.md:1839
   - holds the agent to: a room behind every door.
-- **C-homes-lock-as-skyrim** recorded as: "Every lived-in home of a place is owned by its household and is private; its front door is locked on the inside, more strongly the richer the household."
-  - 2026-11-29; docs/rulings-index.jsonl:139; docs/owner-rulings.md:1238
-  - holds the agent to: homes locked by wealth; shops, inns, public places as Skyrim.
-- **C-room-goods-and-lights** recorded as: "A room never has more lights reaching one spot than any Skyrim room does: four that cast shadows, six in all."
-  - 2026-11-29; docs/rulings-index.jsonl:140; docs/owner-rulings.md:1249
-  - holds the agent to: goods fit the room; no near-copy; light caps (4 shadow, 6 in all).
 - **C-place-swaps-and-interiors-by-hand** recorded as: "The first step after a source place is carried is a like-for-like swap pass done by the drafter by hand; no two rooms may be near copies."
   - 2026-11-29; docs/rulings-index.jsonl:143; docs/owner-rulings.md:1303
   - holds the agent to: no near-copy rooms.
@@ -646,14 +631,11 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
   - 2026-12-01; docs/owner-items.jsonl:98
   - holds the agent to: a lodge or inn fits the number of people sent to it.
 
-## 4. Furnishing and dressing (49)
+## 4. Furnishing and dressing (39)
 
 - **I-furnished-by-whose-room-it-is** "Is something furnishing the House Cardruhn secret room/area to *look* and feel like a necromancers faction? (And the generalisable case of this sort of thing, like interiors furnished to look like they were furnished dby the people/factions they belong to?)"
   - 2026-12-24; docs/rulings-index.jsonl; owner, chat, 2026-12-24; docs/owner-rulings.md (the rule is the lead's reading)
   - holds the agent to: a room looks furnished by the people or faction it belongs to (docs/design/whose-room-it-is.md); a front shows two or three small wrong things, the hidden rooms show the owner plainly.
-- **NEW-every-interior-serves-the-player** "For all interiors agents: must obey my rulings about every interior serving a purpose for the player ... A city full of people's homes that affect nothing about what the player can *do* in their playthrough is boring."
-  - 2026-12-24; ~/.claude/projects/-home-ubuntu-skyrim-argonia/memory/every-interior-serves-the-player.md; ~/.argonia/state/handover.md:569; not yet in docs/rulings-index.jsonl
-  - holds the agent to: every building and room has a stated give to the player before rooms are made or finished; a plain home with nothing for the player is a fault (yardsticks: skill place-design, homes about a fifth of a city, four homes in five hold something, about 60% of doors open by day).
 - **F-furnishing-authored-then-placed-by-code** "2026-12-23 (chat): "The furnishings approach btw - it is really really important that it is fast, as we will have thousands of interiors in our game. So I am imagining something like, when we come to a new place, an agent works out what pieces we need, builds kits for them, authors what needs to be in each building and each room of the building, then can just run code to populate all of them. Or something along those lines, the lane agent will probably design better. I just don't want to be going slowly through laboriously hand placing everything, we are getting rid of that earlier ruling (check our rulings records) and aiming for a much faster automated high quality approach" / 2026-12-15 (#128): "every interior needs every room to be [dressed] for what it is supposed to be in game. Doesn't mean get rid of everything and start again. Means inventory, analyse, think critically, plan, follow the interior guidance, design""
   - 2026-12-23; docs/rulings-index.jsonl:412; owner, chat, 2026-12-23; docs/owner-rulings.md
   - holds the agent to: authored per place and room, placed by code in one run, thousands fast; never hand placing.
@@ -688,21 +670,12 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
 - **G-seams-dressed-full-length** "Dressing: agents on Giovesse and south watch should dress base of buildings and other built pieces meeting terrain at the seam along full length. Grass, plants, dirt, whatever, you decide. Same for Gideon curtain wall outside edge base and kit built road edges"
   - 2026-12-19; docs/rulings-index.jsonl:449; owner, chat, 2026-12-19
   - holds the agent to: every building, wall and road seam dressed full length.
-- **B-stock-authored-not-random** "2026-12-11: "The sword and dagger are also plainly wrong for our setting anyway. Just because something comes with the source doesn't mean we have to keep it. You know this already. It's in the interior skills. We dress interiors correctly for our place, right? So if the smith person there is selling Argonian weapons and armour, then anything on display should be Argonian weapons and armour. This should be the same for any trader who has wares on display." / 2026-12-09: "Happy with everything in the 'what we already have on sellers stock' list plus the new additions, make sure the full set of rules are all consistent with each other." / "Helstrom's ceiling : make it allow high level goods of an appropriate Argonian kind (including ability to buy high level Argonian style spells and potions and potion-making ingredients/equipment)" / 2026-12-09: "is there anywhere to buy armour in this city (light or heavy)? Remember with all these services, you've said most things you can buy need to be 'useful on the road' but then you've described potters and fishers and stuff, I can't totally imagine what they're going to sell that's useful. Do we have any rulings or stuff in skills or anything about sellers' stock generally as well? Search thoroughly and be sure. We should do. I'm basically thinking that most things anybody sells should have a use to the player. The stuff they sell should make sense for them and who they are. If it only makes sense for them to sell stuff that's not very useful for the player, then we can rewrite a bit who they are so that it does make sense for them to sell something that's useful for the player. When I say it makes sense with who they are, some different points on this spectrum. An Argonian mage from our Argonian magic faction is probably going to sell different things from an Imperial merchant in Gideon or a dark elf in Archon who has trade goods from Morrowind, or a Khajiit caravan seller coming from their province, and so on. Overall, we want the large majority of things that are being sold to be stuff that is, what's the right way of saying it? Something like authored to be part of our province. That doesn't mean everything has to be Argonian, just because it's Black Marsh. Like I said, there are some things that will make sense to have come as trade goods from Morrowind, or from the Imperial province, or from the Khajiit province. Or be ancient artifacts and relics, etc., etc. I'm sure we've discussed this kind of thing somewhere. Find it, and either add a new skill that is related to this, or find if we already have a skill where it would make sense for it to sit. But basically, for stocking what people who can sell you things have to sell, needs to follow a bunch of these sorts of rules." / "And yeah this sounds like an example of stuff mostly only minorly useful for the player: 'Each sells a different small thing a player wants on the road: food, a fisher's or forager's goods, plain wares.'" / "how will we get a full spectrum across the province and in our cities of usefulness for players of all levels? Much like Vivek in Morrowind, or other places, Hellstrom is the capital city, right? So it should have some high-level kind of end-game, high-level player stuff for sale, or, you know, available in locked chests with high-level locks and whatever else. But basically, it needs to be worth going to as a low-level player and as a high-level player and everything in between. And one of the things that makes it worth going to is availability of different types of goods that are useful for you at the level you're at and kind of affordable for you at the level you're at throughout the game. When I say goods available, there are various ways in which goods can be available. Skyrim did this through the much hated leveled chest and leveled merchant type approach, where the goods change throughout the game just based on what your level is. I don't want that. I want it to be like Morrowind, where nothing reads your level as the player, and you can see these high-level things, for example, early on, and have to go away and earn the money to be able to come back and buy them. But don't just think of things that people are selling. Look at Morrowind and how that does this across a range of types of accessibility." / anything more significant is authored on purpose from who owns it, what and where the container is, and the place's record; no random loot, nothing levelled. / 2026-11-22: Item types and frequency vary by region and locality as part of each region's identity / 2026-11-22: Gear and item rules are authored for our place ... never from what the source place's mods happened to supply"
-  - 2026-12-11; docs/rulings-index.jsonl:105; docs/owner-rulings.md:698
-  - holds the agent to: wares on display are what the trader sells.
 - **things-lie-as-they-would** "all these things need to be laid correctly, earlier I noticed salmon (*for example*) balanced on their fins not lying on their sides, somewhere."
   - 2026-12-09; newworld/places/rulings.jsonl:44
   - holds the agent to: loose things lie as they would.
-- **P-stall-wares-move-with-it** "anything on a stall should obviously be moved with it always if it moves."
-  - 2026-12-11; docs/rulings-index.jsonl:380; owner, chat, 2026-12-11
-  - holds the agent to: a moved stall takes its wares.
 - **P-cooking-pots-the-skyrim-way** "Ashgate barge hold now looks like the cook is stirring a fire??? ... The outdoor camp fire inside a wooden ship is clearly insane ... Generally though cooking pots should be done the Skyrim way everywhere else. We've got a load currently just placed next to clay ovens or fires or things and it looks silly. / the person using it (with the stirring animation etc) needs to be in the correct place for them too / (#128) Okeeh stiring the pot not over a fire does look stupid actually. Just have her standing behind her table/desk thing - there is already a cooking pot and ladle on it and food around. ... get rid of the cooking pot, and update the skill - we had an exception in somewhere about cooking pots with no fire being fine in ships - get rid of that, it's not fine. We can allow those braziers for warmth on deck though."
   - 2026-12-15; docs/rulings-index.jsonl:379; owner, chat, 2026-12-11; owner, #128 item 11, 2026-12-15; newworld/places/rulings.jsonl cooking-pots-the-skyrim-way
   - holds the agent to: pot hung over its own fire; cook stands right; nothing burning aboard ships.
-- **F-held-or-made-pieces** "I also don't want to abandon using our Skyrim and mod assets entirely! E.g. surely we don't need to remake new garlic bulb assets, what's the value add of that? The tables and stuff yes I get, the ones we have don't look right, but the garlic? We need a smart nuanced line for agents on this stuff. And loose collectible things generally should be the already owned ones I think? And all our lovely mod assets for Argonian things, weapons and armour... There's loads of other stuff. I'm not saying build everything ourselves, or always use owned assets if they exist, I'm saying something smarter in between"
-  - 2026-12-23; docs/rulings-index.jsonl:10; owner, chat, 2026-12-23; docs/owner-rulings.md
-  - holds the agent to: takeable loose things never remodelled.
 - **A-no-obviously-wrong-draft** recorded as: "A draft never holds an obviously wrong thing: a piece floating in mid-air, a bridge without two supports, a stand-in box"
   - 2026-11-19; docs/rulings-index.jsonl:48; docs/owner-rulings.md:270
   - holds the agent to: nothing floating, hollow or stand-in.
@@ -746,9 +719,6 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
 - **A-no-missing-texture-hide** recorded as: "A piece is never hidden by pointing it at a missing texture: the game draws that as a lilac block"
   - 2026-11-22; docs/rulings-index.jsonl:35; docs/owner-rulings.md:151
   - holds the agent to: hide pieces properly, never with a missing texture.
-- **A-gear-ladder-forward-only** recorded as: "A wider gear ladder ... is for places from here on: the six Act I places are not restocked for it"
-  - 2026-11-22; docs/rulings-index.jsonl:37; docs/owner-rulings.md:156
-  - holds the agent to: wider gear ladder for new places; the six Act I places not restocked.
 - **C-signs-count-is-drafters-judgment** "the default should be think about the place at every scale and holistically and use your judgment to decide what it needs"
   - 2026-12-01; docs/rulings-index.jsonl:170; docs/owner-rulings.md:1665
   - holds the agent to: no default or quota of signs and banners; judgement place by place.
@@ -758,9 +728,6 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
 - **A-mod-banners-replaced-levy-is-the-rulers** ""'the Stew Pot's inn board' we are dropping anyway aren't we, and replacing with our own inn sign? Banners taken from mods should generally be replaced with our own versions of them - e.g. the Xanmeer banners in Helstrom should be edited to carry our Xeech-Leel design. Clawed hide banner can be repurposed for something we need. Tapestries at the outposts - I'm not sure what these are, they're probably fine, they should have an appropriate label written for them though and put on when you point [...]"
   - 2026-12-07; docs/rulings-index.jsonl:331; owner, chat, 2026-12-07; docs/owner-rulings.md
   - holds the agent to: Mod banners replaced like for like with our own; levy flies the ruler's banner.
-- **A-guard-issue-above-ceiling** recorded as: "the studio and the stock check now allow a guard's worn issue up to the guard's issue tier (Sound) above a poor place's ceiling"
-  - 2026-11-29; docs/rulings-index.jsonl:82; docs/owner-rulings.md:191
-  - holds the agent to: guard issue may go above a poor place's gear ceiling.
 - **A-seat-by-sinking** recorded as: "A piece is seated by sinking it into the ground; nothing is "extended" to reach it"
   - 2026-11-20; docs/rulings-index.jsonl:52; docs/owner-rulings.md:282
   - holds the agent to: seat by sinking, never extend anything.
@@ -782,23 +749,11 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
 - **chairs-face-their-table** recorded as: "cure chair facing at tables (owner saw backs to table, custody house), plan Gideon's 62 rooms by family. Gallery 1798052234-801c, board 1798051917-ae7a."
   - 2026-12-23; handover.md:489
   - holds the agent to: a chair faces its table.
-- **loose-things-picked-up-chests-open** "Several loose items on the barge that I couldn't pick up, even though they could be moved around by nudging them. And a chest that couldn't be opened - no prompt comes up when you look at it."
-  - 2026-12-15; issue comments:1141; owner, #128
-  - holds the agent to: every loose thing that can be nudged can be picked up; every chest opens.
-- **hostile-chests-hold-the-reward** "Karsh naal long house had several chests with no option to open them too which is annoying. Should contain the place's \"reward\" per our rules and principles on hostile places rewards."
-  - 2026-12-15; issue comments:1183; owner, #128
-  - holds the agent to: a hostile place's chests open and hold its reward.
-- **no-skyrim-quest-books** "Long house has a book that starts a Skyrim quest."
-  - 2026-12-15; issue comments:1184; owner, #128
-  - holds the agent to: no book or thing that starts a Skyrim quest is laid in our places.
 - **bedrolls-on-purpose** recorded as: "Bedrolls are placed intentionally, at a hut's side, never loose beside a Hist or clipping a tent."
   - 2026-12-02; newworld/places/rulings.jsonl:13
   - holds the agent to: a bedroll lies at a hut's side on purpose, never loose beside a Hist or through a tent.
-- **xanmeer-obsidian-first** "The Xanmeer obsidian weapons are already in the gear tables, beside a second \"obsidian\" set that is a glass recolour (16 records). Mark the recolours as never stocked? - we should use the Xanmeer ones for everything they cover, and only use the recolours to fill any gaps if there are any."
-  - 2026-11-24; issue comments:560; owner, #94
-  - holds the agent to: the Xanmeer obsidian weapons for all they cover; the glass recolours only fill gaps.
 
-## 5. People (74)
+## 5. People (62)
 
 - **P-cast-designed-not-counted** "90 was only ever a rough early estimate. Design properly the cast of actual people to fit the built place and quests and story and culture and services etc etc. / That should be in the skills for creating places going forward as well (about the number of people) / The Gideon race split %s should be rough targets still but just approximate. The overall number of people from the early estimate is kind of irrelevant though / Faction and story checks when cast planning: this needs to be in the place building skills. So does the thing about the case by case reasoning about the ruling party (xeech leel) presence. Have you found all the stuff we decided before about how that analysis and reasoning should be done? I asked for it to be in the skills. / On the beds thing, get that in the skills too. Plain householders generally are the least interesting people in a place so they should be low priority (I'm not saying none, I'm saying low priority). For filling the built beds, priorities are quest story and faction people (including ruling parties and important civic characters and whatever), service providers, guards (do they need beds?) and any other necessary gameplay people. Then people who add particular local or cultural colour or identity. Plain householders fill in any remaining gaps. (Eventually we will add side quests and things involving these people so they don't end up completely plain, but not yet). / Gideon already has stalls. Are you saying you're adding a new one? We should prioritise using what has already been built / Just like how I'm saying we should prioritise allocating quest people to existing beds, we should allocate quest service-people to existing service spots too. And same for anything else of this shape / You should be able to build spice market stalls from pieces in the kit. / be careful with these, some things were only ever rough estimates to be overwritten - in particular, the number of people and the radius are completely arbitrary and shouldn't be taken as requirements / We must *not* be starting with the population estimate from the place record. I ruled some stuff about hierarchy. Figuring out who is *needed* for a place (services, quests, factions, story etc), allocating them to beds and buildings etc, then something else in the hierarchy, and finally filling in gaps with regular townsfolk ... I'm nervous you might be just creating a huge number of people kind of pointlessly and shoehorning them in and creating new beds for them! / If that beds and people stuff *was* being done wrong, find why - did it come from a ruling or a record or something - and fix it so this doesn't happen in future / (not just for thorn, for everywhere we are building now and going forward) / "one person for each bed and working spot the kit built" - This is not exactly what I ruled against ... I did say we should fill up the city, but I gave rulings about the order in which you place people. As in, we don't want to just create a whole cast of plain householders to meet the overall target number and then add in essential people. That's what was being done before at one point, and that's obviously insane. My point was, we do want to fill up the city, but we want to fill it in order of the importance of people and the necessity of people, and then only have plain householders to fill in the gaps at the end of that list. And later on we'll come back and make them less plain by giving them minor quests and stuff. / Review the number of guards per place as well. Measure against equivalent-sized Skyrim cities. E.g. 6 in Thorn feels a bit low. / And 2 in Gideon is obviously dumb"
   - 2026-12-19; docs/rulings-index.jsonl:445; owner, chat, 2026-12-19, 2026-12-23, 2026-12-24; docs/owner-rulings.md
@@ -845,15 +800,6 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
 - **D-always-hostile-no-dialogue** "people designed to always be hostile (I.e. we have no plans for them ever to be friendly, some are hostile by default but friendly when you've joined a faction I think) don't need dialogue and don't need it checked. / 2026-12-07: people designed to always be hostile … don't need dialogue and don't need it checked."
   - 2026-12-07; docs/rulings-index.jsonl:345; owner, chat, 2026-12-07; docs/owner-rulings.md
   - holds the agent to: always-hostile have no talk.
-- **sellers-stock-useful** "most things anybody sells should have a use to the player. The stuff they sell should make sense for them and who they are. ... we want the large majority of things that are being sold to be stuff that is ... authored to be part of our province."
-  - 2026-12-09; newworld/places/rulings.jsonl:43
-  - holds the agent to: three rows in four useful; authored for the province; fits the seller.
-- **stock-worth-it-at-every-level** "it needs to be worth going to as a low-level player and as a high-level player and everything in between."
-  - 2026-12-09; docs/owner-rulings.md:1916
-  - holds the agent to: traders worth visiting at any level, nothing levelled.
-- **F-no-levelling** recorded as: "Never level anything against the player. / 2026-11-01: Nothing is ever levelled against the player: creatures, enemies, loot, chests; danger bands are fixed and the player grows into them"
-  - 2026-11-12; docs/rulings-index.jsonl:8; CLAUDE.md (Never); decision 0035
-  - holds the agent to: nothing levelled against the player.
 - **B-owing-counted-in-days** "'Months owed' should always be days owed; months sounds silly, it's not granular enough. / 2026-12-11: "set me days of work" still sounds weird! ... I'd expect that sentence to be more like "The steward sentenced me to twenty days of labour on the estate to pay off my debt. That is my Owing. But every day I worked my debt grew - to pay for my food, my lodging." ... we should have a rough table for approximate standard sentence lengths ... But we must not overuse either a single specific number or any particular misdeed description / 2026-12-11: exact same misdeed should never be used more than once. Similar misdeeds are fine, but exactly the same is not. Get rid of the rule about same number being reused, this will be handled by the severity table. / these both reference just generic days of 'labour'. This is OK sometimes but will feel off if it's what's used in *every* reference, or most of them. There should be variety, expressed in the speaker's own voice, can be more specific about the type of labour too (lore and location consistent). / 2026-12-11: "fix a number of days" is nonsensical, it doesn't actually explain it ... "Weighs-Every-Coin paid the household that I wronged for the days that I owe them" too condensed, once again. And the concept of "buying days" makes no sense - you can buy debt though. / 2026-12-11: I do quite like the 'days of labour' phrase, I do think we should use it, what I mean is just that it will feel weird if *everyone* uses it all the time. / "spending days on the roof" or "spending days on the nets" just doesn't sound like somebody working to pay a debt ... I don't like the construction of the days being figuratively "on" something / no - it's of the wronged party's choosing."
   - 2026-12-05; docs/rulings-index.jsonl:267; owner, in session, 2026-12-05; docs/owner-rulings.md; story/design/owner-bar.md
   - holds the agent to: Owing as recorded.
@@ -872,30 +818,15 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
 - **P-facing-at-work-is-no-fault** "tbh don't think this necessarily sounds like a problem, people turn to face you when you speak to them, as long as she's not just face planted into a wall or something weird."
   - 2026-12-11; docs/rulings-index.jsonl:372; owner, chat, 2026-12-11; newworld/places/rulings.jsonl facing-at-work-is-no-fault; docs/owner-rulings.md
   - holds the agent to: facing is a fault only against a wall.
-- **P-same-headgear-authored** "this isn't necessarily a problem ... would be fine to deliberately author that if we wanted (e.g. if it's a uniform or local style or a trade signifier or something)"
-  - 2026-12-11; docs/rulings-index.jsonl:371; owner, chat, 2026-12-11; newworld/places/rulings.jsonl same-headgear-authored-or-varied; docs/owner-rulings.md
-  - holds the agent to: shared dress only when authored.
 - **C-late-evening-by-kind-of-place** "what, for everyone?? Always? Surely that can't be right. I mean, what if a place has no inn for example?? Think you've probably read too much into just one Skyrim place."
   - 2026-11-30; docs/rulings-index.jsonl:163; docs/owner-rulings.md:1526
   - holds the agent to: evenings by kind of place.
 - **P-cast-talk-quests-in-parallel** recorded as: "Can any of that also happen in parallel too? Creating the cast of people, dialogue, services, the main quest up to departure from thorn, etc etc. decide on the sensible sequencing for me, comparing against everything else also in the work pile"
   - 2026-12-23; docs/rulings-index.jsonl:485; owner, chat, 2026-12-23
   - holds the agent to: cast once a place's rooms are built; talk, services and the whole main quest beside the other building.
-- **A-gear-tailored-black-marsh** recorded as: "Items and gear are tailored to Black Marsh, with their data in the database ... Imperial gear is rare and situational"
-  - 2026-11-22; docs/rulings-index.jsonl:31; docs/owner-rulings.md:124
-  - holds the agent to: Black Marsh gear.
-- **A-naga-gear-naga-only** "2026-12-09: "'Naga gear is sold only at Naga camps' are there any non-hostile Naga camps for them to be sold at? If yes, fine, if not, this needs to be changed." / the Naga's own make is the Naga's alone, weapons and armour as well as clothes"
-  - 2026-12-09; docs/rulings-index.jsonl:80; docs/owner-rulings.md:192
-  - holds the agent to: Naga gear on Naga only.
 - **S-xanmeer-city-seat** "It feels like it should be an important seat of power building, or something other major thing like one of Vivec's cantons, and/or play some general important role in the lore of the city and in the player's journey/experience of the game (like the Jarl's seats in Skyrim). We will add side quests later but I want it integrated in the city properly from now"
   - 2026-12-05; docs/rulings-index.jsonl:256; docs/owner-rulings.md
   - holds the agent to: A city's great building is its seat with people, hours, services, designed into the whole city.
-- **A-gear-ladder-forward-only** recorded as: "A wider gear ladder ... is for places from here on: the six Act I places are not restocked for it"
-  - 2026-11-22; docs/rulings-index.jsonl:37; docs/owner-rulings.md:156
-  - holds the agent to: wider gear ladder for new places; the six Act I places not restocked.
-- **A-guard-issue-above-ceiling** recorded as: "the studio and the stock check now allow a guard's worn issue up to the guard's issue tier (Sound) above a poor place's ceiling"
-  - 2026-11-29; docs/rulings-index.jsonl:82; docs/owner-rulings.md:191
-  - holds the agent to: guard issue may go above a poor place's gear ceiling.
 - **B-city-no-hostiles-no-jail** recorded as: "A city has no hostile occupants unless it has dungeon-like interiors ... A native Argonian place has no jail"
   - 2026-11-10; docs/rulings-index.jsonl:106; docs/owner-rulings.md:717
   - holds the agent to: no hostiles inside a city unless dungeon-like interiors; native Argonian places have no jail.
@@ -995,21 +926,9 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
 - **gathering-place-fits-its-people** recorded as: "Helstrom at nine in the evening: a third of the town in the boatmen's lodge: do they fit, is the lodge a boat or a building, does Skyrim really do this; fix it"
   - 2026-12-01; docs/owner-items.jsonl:98
   - holds the agent to: a lodge or inn fits the number of people sent to it.
-- **stolen-goods-sold-to-anyone** "Make it so you can sell stolen goods to anyone not just special fences. I.e. normal traders don't have the setting that prevents you from being able to sell stolen things to them."
-  - 2026-12-15; issue comments:1181; owner, #128
-  - holds the agent to: an ordinary trader buys stolen goods, not only a fence.
-- **stock-fits-seller-and-useful** "she's an argonian cook on a work barge who says she sells dried fish, but she's selling healing potions, iron daggers and long bows and stuff. Just selling dried fish wouldn't meet our rule about sellingt hings that are actually useful though, so both need to meet in the middle. Food that restores health can count as 'useful' for example."
-  - 2026-12-15; issue comments:1147; owner, #128
-  - holds the agent to: a trader's stock fits who they say they are and is useful to the player; food that restores health counts.
 - **hostile-people-widely-varied** recorded as: "2026-11-12 (in session, nw-03b): hostile NPC bands are "widely varied (in a lore consistent way) in terms of appearance and gear", gear quality and value by danger band and by who they are (the owner's edit of the phase file)."
   - 2026-11-12; docs/owner-rulings.md:641
   - holds the agent to: a hostile band varies widely in looks and gear, inside the lore; gear by danger band and by who they are.
-- **xanmeer-obsidian-first** "The Xanmeer obsidian weapons are already in the gear tables, beside a second \"obsidian\" set that is a glass recolour (16 records). Mark the recolours as never stocked? - we should use the Xanmeer ones for everything they cover, and only use the recolours to fill any gaps if there are any."
-  - 2026-11-24; issue comments:560; owner, #94
-  - holds the agent to: the Xanmeer obsidian weapons for all they cover; the glass recolours only fill gaps.
-- **every-spell-obtainable** "Need to make sure every spell is learnable/buyable/findable. Look at how Skyrim does it, distribution across levels and difficulties and types."
-  - 2026-12-15; issue comments:1242; owner, #128
-  - holds the agent to: every spell can be learnt, bought or found, spread over levels and kinds as in Skyrim.
 - **no-sailed-boats** "Call the wind - we've dropped the idea of sailable boats haven't we? So this spell should come out."
   - 2026-11-29; issue comments:653; owner, #108
   - holds the agent to: no boat the player sails, and no spell or line that supposes one.
@@ -1023,7 +942,7 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
   - 2026-12-02; docs/owner-rulings.md:1483
   - holds the agent to: each city and town has its arrival moment and two or three overheard scenes, each a small quest of the one form.
 
-## 6. Talk, dialogue, quests and story (159)
+## 6. Talk, dialogue, quests and story (151)
 
 - **G-pale-harvest-source-shipwreck** "Overriding something I said earlier: you can actually deliver Ysan (custom build not source place, get one of the cloud sessions to do it when they're free; reason through what can be directly reused if anything from existing kits, per our kit and reuse strategy, building and material cultures etc) and pale harvest (use the source shipwreck; make it so it has its mast slanted poking out of the water, patch the seabed land if needed to raise it up). Sort out the question about undead and draugr and whether they're too Nordic or not. And deliver the whole of that main quest so it doesn't just end at the point of leaving thorn. With Ysan (and all other minor places that the main quest touches), factor quest requirements into the minor places reauthor that's happening, they can still be reauthored if we want but just need to also enable the main quest stuff as required."
   - 2026-12-24; docs/rulings-index.jsonl; owner, chat, 2026-12-24; docs/owner-rulings.md
@@ -1119,9 +1038,6 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
 - **B-lore-checked-first** "No lore claim without checking `story/lore/` and UESP first / 2026-11-19: You clearly have not checked the lore"
   - 2026-11-19; docs/rulings-index.jsonl:129; docs/owner-rulings.md:1180
   - holds the agent to: lore checked first.
-- **A-gear-ladder-forward-only** recorded as: "A wider gear ladder ... is for places from here on: the six Act I places are not restocked for it"
-  - 2026-11-22; docs/rulings-index.jsonl:37; docs/owner-rulings.md:156
-  - holds the agent to: wider gear ladder for new places; the six Act I places not restocked.
 - **S-named-person-topic** "2026-12-08: "Throughout, in cities and towns, if you ever hear someone's name in dialogue with someone, most other 'normal' people in the same place should gain a dialogue topic where you can ask them about who they are and where to find them. If they are linked to a hearing that has happened, the person could also tell you what they've heard about the outcome for that person, as a rumour." / When you've been given a specific person's name in a quest and told they're in a place (e.g. Helstrom), [...]"
   - 2026-12-08; docs/rulings-index.jsonl:295; owner, chat, 2026-12-06
   - holds the agent to: A heard person's name becomes a topic for most people in the place with where to find them.
@@ -1239,24 +1155,9 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
 - **E-faction-skill-leanings** "factions have their own build leanings"
   - 2026-11-12; docs/rulings-index.jsonl:220; story/design/owner-bar.md:51
   - holds the agent to: faction quests use faction skills.
-- **E-combat-reward-proportion** recorded as: "Combat is always paired with a reward in proportion to its difficulty"
-  - 2026-11-09; docs/rulings-index.jsonl:221; story/design/owner-bar.md:58
-  - holds the agent to: combat paired with proportionate reward.
-- **E-reward-ordinary-item** "about the strength of Fargoth's ring / 2026-11-19: A reward is an ordinary item unless the story needs a named one"
-  - 2026-11-19; docs/rulings-index.jsonl:222; story/design/owner-bar.md:59
-  - holds the agent to: rewards ordinary items unless story needs named.
-- **E-side-quests-on-main-road** "Majora's Mask's Fierce Deity mask"
-  - 2026-11-13; docs/rulings-index.jsonl:223; story/design/owner-bar.md:65
-  - holds the agent to: side quests on main road plainly side: riddle, no marker until found.
-- **E-rank-rewards-proportion** recorded as: "A faction's ranks bring rewards in proportion, and things unlocked, as Skyrim's guilds do"
-  - 2026-11-13; docs/rulings-index.jsonl:224; story/design/owner-bar.md:70
-  - holds the agent to: faction ranks give proportionate rewards, told before committing.
 - **E-explain-once** recorded as: "A power or rule of the story is explained to the player once, at the point it matters"
   - 2026-11-13; docs/rulings-index.jsonl:225; story/design/owner-bar.md:71
   - holds the agent to: explain a story rule once.
-- **E-hardness-ladder** "an objective hardness ladder in terms of what they *require*, regardless of the player's level"
-  - 2026-11-16; docs/rulings-index.jsonl:227; story/design/owner-bar.md:80
-  - holds the agent to: faction lines climb fixed hardness ladder; nothing levelled.
 - **E-quest-uses-what-it-teaches** recorded as: "A faction quest that teaches a spell, a recipe or a thing has the player use it in that quest"
   - 2026-11-16; docs/rulings-index.jsonl:228; story/design/owner-bar.md:85
   - holds the agent to: what a quest teaches the player uses in it.
@@ -1401,9 +1302,6 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
 - **S-quest-walk-is-the-block-proof** "if we're walking quests in the game anyway, then do we really need the proving ground at all? Aren't we kind of duplicating if we're testing something in the proving ground and then testing it on the actual quest as well? Why not just test it on the quest? / 2026-11-29: the quest blocks once owed are built as Skyrim's own quests build them, each with a station at the proving ground / 2026-11-29: A quest is built only from shapes a walk has proven, and a change to the builder or a generic script [...]"
   - 2026-12-07; docs/rulings-index.jsonl:314; owner, chat, 2026-12-07 (question); the lead's decision on his lean; docs/owner-rulings.md
   - holds the agent to: Quest walk is the block proof; proving ground only to narrow a fault.
-- **S-stock-line-varied-per-person** "'That is 25 gold, and you do not have it' breaks the 'overuse of comma + and' rule (that should be in the writing rules). Fix it. Different rootworm operators should have slight variants on something like 'it's 25 gold for the ride. Come back when you've got it', or 'The fare is 25 drakes. Come back when you can afford it', or 'You have 25 gold for the fare? No? Then you'd better have a good pair of boots for the walk'. Don't reuse any specifically, and the more idiomatic ones must only be used [...]"
-  - 2026-12-07; docs/rulings-index.jsonl:340; owner, chat, 2026-12-07; docs/owner-rulings.md
-  - holds the agent to: Stock service lines varied per person; his three examples once each.
 - **W-number-said-as-people-say-it** "'No 25 gold, no raft' sounds kind of dumb, no one would say 'no 25 gold' like that. It would be more like 'no gold, no raft' then specify the 25 as part of the next sentence."
   - 2026-12-07; docs/rulings-index.jsonl:342; owner, chat, 2026-12-07; docs/owner-rulings.md
   - holds the agent to: Figures go where a speaker would put them, in words.
@@ -1452,9 +1350,6 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
 - **A-dialogue-iterated-on-own-branch** "we are doing this outside of the game work by the way, separate this as a different branch of work, don't let it block the game work - you and I will iterate the dialogue separately then put it in later"
   - 2026-12-11; docs/rulings-index.jsonl:381; owner, chat, 2026-12-11; docs/owner-rulings.md
   - holds the agent to: Dialogue iteration on its own branch, never blocking game work.
-- **every-spell-obtainable** "Need to make sure every spell is learnable/buyable/findable. Look at how Skyrim does it, distribution across levels and difficulties and types."
-  - 2026-12-15; issue comments:1242; owner, #128
-  - holds the agent to: every spell can be learnt, bought or found, spread over levels and kinds as in Skyrim.
 - **an-introduction-first** "Heem jasa dialogue just goes straight into where are these strangers, no intros or anything."
   - 2026-12-15; issue comments:1166; owner, #128
   - holds the agent to: a person's talk opens with an introduction, never straight on the quest matter.
@@ -1504,7 +1399,7 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
   - owner, chat, 2026-12-24; docs/rulings-index.jsonl; newworld/places/rulings.jsonl too-many-weirs
   - holds the agent to: no dull repeats, weirs above all; both places overhauled, need not be weirs, main quest still served; moderate story and quest changes at them allowed.
 
-## 7. Taking a kit city into the world (92)
+## 7. Taking a kit city into the world (89)
 
 - **P-frame-rate-of-helstrom-first-time** "For frame rate, whatever we get currently in Hellstrom and Jalvisa, that should be the target for our new built places. And once you've figured out the right reusable, shareable ways to get the right performance, get that shared across all kits, current and going forward, and in the right skills and whatever. So ideally, instead of creating everywhere and then having to spend ages cutting them, going forward we should be able to just create them as high performance first time. / It is absolutely critical we have good framerates everywhere so we need to be confident that our approaches will work across all places we're building. / (of taking those two places' cost as the budget) weeeeelll no not quite, I think frame rate is capped at 60fps in Skyrim? Those places might actually be light enough that in theory it could go beyond 60 and is capped, if you see what I mean? They might actually be lighter than they could be. So our new places probably could be heavier and still get to 60fps or whatever our target is"
   - 2026-12-24; docs/rulings-index.jsonl; owner, chat, 2026-12-24; docs/owner-rulings.md
@@ -1560,9 +1455,6 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
 - **C-hostiles-not-in-friendly-places** recorded as: "Hostile people and creatures are never placed in or right beside a friendly place: it 'renders it not actually friendly'."
   - 2026-11-30; docs/rulings-index.jsonl:160; docs/owner-rulings.md:1487
   - holds the agent to: no hostiles in or beside friendly places.
-- **C-nothing-far-underground** recorded as: "Nothing of a place stands far under the ground (an evidence chest about 100 m underground at Teel-Fen Weir): checked at every place."
-  - 2026-11-30; docs/rulings-index.jsonl:162; docs/owner-rulings.md:1495
-  - holds the agent to: nothing far underground.
 - **B-atlas-republished-with-records** recorded as: "The Atlas is republished whenever the place records change"
   - 2026-11-17; docs/rulings-index.jsonl:131; docs/owner-rulings.md:1129
   - holds the agent to: Atlas republished with records.
@@ -1746,12 +1638,6 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
 - **inside-matches-outside** "Singing house interior needs to be swapped to one that fits it's exterior, currently is linked to wrong thing I think, big cavern network with no people or dressing. Tree minder's hall interior also felt wrong - wrong size/shape and very bare. Do an audit of all Helstrom interiors - which ones are obviously wrong (size, shape, type, etc) for their exteriors, and which have not yet been hand designed/dressed by agents per our interior skills? Sort these out. And figure out where bed placement is [...]"
   - 2026-12-15; issue comments:1205; owner, #128
   - holds the agent to: a building's inside matches its outside in size, shape and kind, and is furnished.
-- **loose-things-picked-up-chests-open** "Several loose items on the barge that I couldn't pick up, even though they could be moved around by nudging them. And a chest that couldn't be opened - no prompt comes up when you look at it."
-  - 2026-12-15; issue comments:1141; owner, #128
-  - holds the agent to: every loose thing that can be nudged can be picked up; every chest opens.
-- **no-skyrim-quest-books** "Long house has a book that starts a Skyrim quest."
-  - 2026-12-15; issue comments:1184; owner, #128
-  - holds the agent to: no book or thing that starts a Skyrim quest is laid in our places.
 - **people-active-in-every-place** "Have NPCs activities and active animations been planned? In Ashgate, they're all just standing around doing nothing apart from one person who sort of has their arms out horizontally or something weird. Study skyrim **in depth** for how all of this is done, design our equivalent, and implement it for all places (now and going forward). Study across the full breadth of skyrim places not just a couple."
   - 2026-12-02; issue comments:1000; owner, #118
   - holds the agent to: every person has things to do with active animations, as Skyrim's do; nobody stands about idle.
@@ -1783,7 +1669,7 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
   - 2026-12-19; issue comments:1384; owner, #131
   - holds the agent to: Imperial roads and bridges from the Gideon road kit, aged and mossy; Dunmer ones from the Dunmer kits; no jarring change between pieces.
 
-## 8. Minor places (92)
+## 8. Minor places (85)
 
 - **P-rock-and-cliff-kits** "Should also have something to the effect that agents building places are also allowed to build (and reuse, once they exist) kits for rocks and cliff pieces as required, e.g. Tsonac did already, and we need a good way of keeping track of those alongside our other kits"
   - 2026-12-24; docs/rulings-index.jsonl; owner, chat, 2026-12-24; docs/owner-rulings.md
@@ -1800,18 +1686,9 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
 - **P-minor-places-reauthored-province-wide** "add to your work pile - reauthoring and editing minor places province-wide. You have full freedom to change them completely including their type, as long as you obey all my rulings and work towards achieving all my goals and update all the records and data correctly. / I also skimmed the atlas and can't see any difference in it after our work on silhouettes, "each place is a discovery", and making minor places less boring. It's still loads of dull similar sounding hamlets, camps, mines etc. what's going on, sort it out. / This is unbelievably annoying. Go back to my original exact wording in my request from the comment. I wanted our set of minor places COMPLETELY OVERHAULED in line with what I said. Pass my exact wording onto the lane in addition to your brief for it. Sort this out. I want all their place records and data and atlas entries completely rewritten. We will be building all of these places with custom kits so we can be ambitious. / "Deshaa Post, a small watch post" is now "The Purse Beam, toll bridge with a wagon on top". This example is SO BORING. ENOUGH of the bureaucracy and tolls and tallies and records. This is BLACK MARSH we are talking about. Give me EXCITEMENT and uniqueness and wonder and discovery. Ground everything in lore. Yes you can keep project Tamriel names but can also tweak them if necessary, and you do not need to stick to the types (e.g. hamlet, outpost); they should be a rough guide to the size/scale of the *overworld* of the place only (but somewhere with a small above ground presence can still have any size of underground presence as we desire, designed place by place). / 90 percent bar doesn't apply to the minor places *authoring*, just to *building* places. The authoring must be perfect. The actual silhouette images should be treated as rough guides, and can be edited or changed - The main thing is that I want all of these places really properly authored and designed as exciting discoveries and experiences, in line with the verbatim comment I put on the issue, and designed in such a way that, from the ground up, metaphorically speaking, they will all have unique silhouettes. So you can use the existing generated silhouette stuff as a guide, but don't design exactly to it necessarily. Or at least, don't let it get in the way of interesting design. The interesting and exciting design is more important. And the end result needs to be unique silhouettes, but the current set of unique silhouettes we have can just be a starting point or an inspiration and can be changed. Do some more research on how Morrowind achieved its level of uniqueness, unusualness, alien experience, and feeling and vibe, and apply to this authoring design work too. / "a village whose first elder has grown to the size of a hall and wants to be told who is Emperor" that sounds stupid. And do we even have the ability to deliver giant people without causing issues? And everything needs to still be grounded in lore and extrapolation, random elders growing to giants surely is just completely made up?? Mainly (but not exclusively) I am interested in these places being *physically* places of wonder (because we now know we can do interesting physical building kits), although yes also with interesting local story hooks. The lore grounding is as crucial as ever. Get everywhere reviewed. / For the "places of wonder" thing, research how breath of the wild did this as well. The reviewing agent must read the research verbatim (botw, totk, Morrowind). Some of the stuff I've read so far in the atlas frankly sounds incredibly stupid. Like the argonians who live on the water lollies at highwater but then "hold their breath" when they come down? That is so dumb, not least because argonians can breathe underwater anyway! I don't know what the answer is but you need to set some much much better rules for this "wonder" stuff overall, grounded in lore and research, so it's not just random AI made up rubbish"
   - 2026-12-24; docs/rulings-index.jsonl:473; owner, #131, 2026-12-23; chat, 2026-12-24; docs/owner-rulings.md
   - holds the agent to: record, data and Atlas entry rewritten whole; wonder and discovery from lore, never tolls, tallies or records; Project Tamriel names may be tweaked; type guides only above-ground scale, underground designed place by place. Authoring is perfect, not 90 per cent; silhouette images are rough guides, design first, unique silhouettes at the end; research Morrowind's alien feel and apply it. The wonder is physical first, kit-built, seen from outside and walked through; every call cites the lore or the written extrapolation; no giant people or creatures, no actor, scale or behaviour not yet built and seen working; the design says what delivers it. Designs are written and reviewed by docs/design/places-of-wonder.md after reading docs/research/places-of-wonder.md whole; nothing contradicts what a people is.
-- **G-place-useful-to-the-player-at-its-point** "Urvyn farm - include but first plan consciously about how to make it actually useful/of interest to an early game player at that point in the main quest so it's not just a random pointless place ... Don't implement side quests yet though, can just leave hooks for them. | #131, 2026-12-20: "With these minor places, I think I said something to another agent about (re)designing/authoring what's in them to make them appropriate in what they 'give the player' for the point at which you are likely to find them. So if low danger band and near the early main quest locations, agent needs to reason about what role this place should be playing in a player's early game (ground this in research on good early game design for open world RPG games - find what research we have already, add to it if gaps). the higher the danger band and the further from the early main quest places the more you'd expect it to be found later on in a playthrough. Design accordingly.""
-  - 2026-12-20; docs/rulings-index.jsonl:401; owner, chat, 2026-12-14 (#125); owner, #131 item 46, 2026-12-20
-  - holds the agent to: a planned give for the player at that point in the game.
-- **G-a-give-is-used-not-scenery** "Lol in what way is "a view" useful for a player?"
-  - 2026-12-20; docs/rulings-index.jsonl:454; owner, #131, 2026-12-20
-  - holds the agent to: scenery is no give.
 - **D-lethal-band-places** "At most one of them should be a friendly place, it can act as a quest-giver location perhaps and a safe sanctuary in the dangerous area, a bit like ghostgate in Morrowind. The other places need to be reauthored as exciting, deep-marsh, dungeon-style locations ... most of them should probably have an above-ground and a below-ground element ... Make them all sufficiently different to each other to make them varied. Overhaul their place records completely and update the atlas."
   - 2026-12-18; docs/rulings-index.jsonl:427; owner, #128 comment, 2026-12-18
   - holds the agent to: lethal band as ruled.
-- **D-landmark-hidden-rewards** "2026-12-18 (chat): "most of this is nonsense ... I'm fine with chests and containers being the majority as long as there is still variety. And it is crucial that every reward is actually genuinely useful to the player, and that my previous rulings about rewards all hold" / 2026-12-18 (chat): "Find at least a few D5 and D1 'landmarks' to add finds too (you can expand the definition of 'landmark'). NO REPEATS. Including the repeating shape. I specifically asked for a wide variety. Don't mark these as needing in-game agent hand walks, I'll do them myself." / 2026-12-18 (#128): "Across the province, newly-interesting landmarks (due to new relief added) that don't currently have a place on/attached to them: give them all an interesting reward. "Herb patch" is not a good reward unless the herbs are very rare and valuable/powerful. Come up with a wide variety of genuinely useful hand-authored rewards, with their value linked to the danger of the cell they're in, and their type/vibe derived from the region and cell's identity, culture and local geography. ... Make them slightly hidden/tucked away.""
-  - 2026-12-18; docs/rulings-index.jsonl:426; owner, #128 comment and chat, 2026-12-18
-  - holds the agent to: rewards varied, useful, hidden.
 - **P-minor-place-insides-when-built** "No need to do this now, this comes when we actually come to building each place. Unless you're just doing very high level right now."
   - 2026-12-23; docs/rulings-index.jsonl:479; owner, chat, 2026-12-23; docs/owner-rulings.md
   - holds the agent to: insides designed when built.
@@ -1884,9 +1761,6 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
 - **A-mod-banners-replaced-levy-is-the-rulers** ""'the Stew Pot's inn board' we are dropping anyway aren't we, and replacing with our own inn sign? Banners taken from mods should generally be replaced with our own versions of them - e.g. the Xanmeer banners in Helstrom should be edited to carry our Xeech-Leel design. Clawed hide banner can be repurposed for something we need. Tapestries at the outposts - I'm not sure what these are, they're probably fine, they should have an appropriate label written for them though and put on when you point [...]"
   - 2026-12-07; docs/rulings-index.jsonl:331; owner, chat, 2026-12-07; docs/owner-rulings.md
   - holds the agent to: Mod banners replaced like for like with our own; levy flies the ruler's banner.
-- **A-guard-issue-above-ceiling** recorded as: "the studio and the stock check now allow a guard's worn issue up to the guard's issue tier (Sound) above a poor place's ceiling"
-  - 2026-11-29; docs/rulings-index.jsonl:82; docs/owner-rulings.md:191
-  - holds the agent to: guard issue may go above a poor place's gear ceiling.
 - **B-city-no-hostiles-no-jail** recorded as: "A city has no hostile occupants unless it has dungeon-like interiors ... A native Argonian place has no jail"
   - 2026-11-10; docs/rulings-index.jsonl:106; docs/owner-rulings.md:717
   - holds the agent to: no hostiles inside a city unless dungeon-like interiors; native Argonian places have no jail.
@@ -2004,15 +1878,6 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
 - **inside-matches-outside** "Singing house interior needs to be swapped to one that fits it's exterior, currently is linked to wrong thing I think, big cavern network with no people or dressing. Tree minder's hall interior also felt wrong - wrong size/shape and very bare. Do an audit of all Helstrom interiors - which ones are obviously wrong (size, shape, type, etc) for their exteriors, and which have not yet been hand designed/dressed by agents per our interior skills? Sort these out. And figure out where bed placement is [...]"
   - 2026-12-15; issue comments:1205; owner, #128
   - holds the agent to: a building's inside matches its outside in size, shape and kind, and is furnished.
-- **loose-things-picked-up-chests-open** "Several loose items on the barge that I couldn't pick up, even though they could be moved around by nudging them. And a chest that couldn't be opened - no prompt comes up when you look at it."
-  - 2026-12-15; issue comments:1141; owner, #128
-  - holds the agent to: every loose thing that can be nudged can be picked up; every chest opens.
-- **hostile-chests-hold-the-reward** "Karsh naal long house had several chests with no option to open them too which is annoying. Should contain the place's \"reward\" per our rules and principles on hostile places rewards."
-  - 2026-12-15; issue comments:1183; owner, #128
-  - holds the agent to: a hostile place's chests open and hold its reward.
-- **no-skyrim-quest-books** "Long house has a book that starts a Skyrim quest."
-  - 2026-12-15; issue comments:1184; owner, #128
-  - holds the agent to: no book or thing that starts a Skyrim quest is laid in our places.
 - **bedrolls-on-purpose** recorded as: "Bedrolls are placed intentionally, at a hut's side, never loose beside a Hist or clipping a tent."
   - 2026-12-02; newworld/places/rulings.jsonl:13
   - holds the agent to: a bedroll lies at a hut's side on purpose, never loose beside a Hist or through a tent.
@@ -2578,6 +2443,121 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
 - **G-weirs-built-by-cloud-agents** "Get cloud agents to do them"
   - owner, chat, 2026-12-24; docs/rulings-index.jsonl; docs/owner-rulings.md
   - holds the agent to: cloud kit sessions build Teel-Fen and Reed-Sill (the lead's reading).
+
+## 12. Stock and goods (36)
+
+With: 3; 4; 5; 6; 7; 8; 11
+
+What a person sells, wears, stores, gives or leaves lying, in a place, a kit's room, a landmark or a quest. Each is checked on the stock's own rows: `python -m tools.places.stock.rules --table` says by what.
+
+- **sellers-stock-useful** "most things anybody sells should have a use to the player. The stuff they sell should make sense for them and who they are. ... we want the large majority of things that are being sold to be stuff that is ... authored to be part of our province."
+  - 2026-12-09; newworld/places/rulings.jsonl:43
+  - holds the agent to: three rows in four useful; authored for the province; fits the seller.
+- **stock-fits-seller-and-useful** "she's an argonian cook on a work barge who says she sells dried fish, but she's selling healing potions, iron daggers and long bows and stuff. Just selling dried fish wouldn't meet our rule about sellingt hings that are actually useful though, so both need to meet in the middle. Food that restores health can count as 'useful' for example."
+  - 2026-12-15; issue comments:1147; owner, #128
+  - holds the agent to: a trader's stock fits who they say they are and is useful to the player; food that restores health counts.
+- **stock-worth-it-at-every-level** "it needs to be worth going to as a low-level player and as a high-level player and everything in between."
+  - 2026-12-09; docs/owner-rulings.md:1916
+  - holds the agent to: traders worth visiting at any level, nothing levelled.
+- **stock-seller-rewritten-when-useless** "If it only makes sense for them to sell stuff that's not very useful for the player, then we can rewrite a bit who they are"
+  - 2026-12-09; newworld/places/rulings.jsonl:43; the audit of 2026-12-24
+  - holds the agent to: a trade with nothing of use to sell is changed at the person, never padded with wares that do not fit them.
+- **stock-armour-on-sale-in-a-town** "is there anywhere to buy armour in this city (light or heavy)?"
+  - 2026-12-09; docs/rulings-index.jsonl (B-stock-authored-not-random)
+  - holds the agent to: every city and town sells light armour and heavy armour.
+- **B-stock-authored-not-random** "2026-12-11: "The sword and dagger are also plainly wrong for our setting anyway. Just because something comes with the source doesn't mean we have to keep it. You know this already. It's in the interior skills. We dress interiors correctly for our place, right? So if the smith person there is selling Argonian weapons and armour, then anything on display should be Argonian weapons and armour. This should be the same for any trader who has wares on display." / 2026-12-09: "Happy with everything in the 'what we already have on sellers stock' list plus the new additions, make sure the full set of rules are all consistent with each other." / "Helstrom's ceiling : make it allow high level goods of an appropriate Argonian kind (including ability to buy high level Argonian style spells and potions and potion-making ingredients/equipment)" / 2026-12-09: "is there anywhere to buy armour in this city (light or heavy)? Remember with all these services, you've said most things you can buy need to be 'useful on the road' but then you've described potters and fishers and stuff, I can't totally imagine what they're going to sell that's useful. Do we have any rulings or stuff in skills or anything about sellers' stock generally as well? Search thoroughly and be sure. We should do. I'm basically thinking that most things anybody sells should have a use to the player. The stuff they sell should make sense for them and who they are. If it only makes sense for them to sell stuff that's not very useful for the player, then we can rewrite a bit who they are so that it does make sense for them to sell something that's useful for the player. When I say it makes sense with who they are, some different points on this spectrum. An Argonian mage from our Argonian magic faction is probably going to sell different things from an Imperial merchant in Gideon or a dark elf in Archon who has trade goods from Morrowind, or a Khajiit caravan seller coming from their province, and so on. Overall, we want the large majority of things that are being sold to be stuff that is, what's the right way of saying it? Something like authored to be part of our province. That doesn't mean everything has to be Argonian, just because it's Black Marsh. Like I said, there are some things that will make sense to have come as trade goods from Morrowind, or from the Imperial province, or from the Khajiit province. Or be ancient artifacts and relics, etc., etc. I'm sure we've discussed this kind of thing somewhere. Find it, and either add a new skill that is related to this, or find if we already have a skill where it would make sense for it to sit. But basically, for stocking what people who can sell you things have to sell, needs to follow a bunch of these sorts of rules." / "And yeah this sounds like an example of stuff mostly only minorly useful for the player: 'Each sells a different small thing a player wants on the road: food, a fisher's or forager's goods, plain wares.'" / "how will we get a full spectrum across the province and in our cities of usefulness for players of all levels? Much like Vivek in Morrowind, or other places, Hellstrom is the capital city, right? So it should have some high-level kind of end-game, high-level player stuff for sale, or, you know, available in locked chests with high-level locks and whatever else. But basically, it needs to be worth going to as a low-level player and as a high-level player and everything in between. And one of the things that makes it worth going to is availability of different types of goods that are useful for you at the level you're at and kind of affordable for you at the level you're at throughout the game. When I say goods available, there are various ways in which goods can be available. Skyrim did this through the much hated leveled chest and leveled merchant type approach, where the goods change throughout the game just based on what your level is. I don't want that. I want it to be like Morrowind, where nothing reads your level as the player, and you can see these high-level things, for example, early on, and have to go away and earn the money to be able to come back and buy them. But don't just think of things that people are selling. Look at Morrowind and how that does this across a range of types of accessibility." / anything more significant is authored on purpose from who owns it, what and where the container is, and the place's record; no random loot, nothing levelled. / 2026-11-22: Item types and frequency vary by region and locality as part of each region's identity / 2026-11-22: Gear and item rules are authored for our place ... never from what the source place's mods happened to supply"
+  - 2026-12-11; docs/rulings-index.jsonl:105; docs/owner-rulings.md:698
+  - holds the agent to: wares on display are what the trader sells.
+- **F-no-levelling** recorded as: "Never level anything against the player. / 2026-11-01: Nothing is ever levelled against the player: creatures, enemies, loot, chests; danger bands are fixed and the player grows into them"
+  - 2026-11-12; docs/rulings-index.jsonl:8; CLAUDE.md (Never); decision 0035
+  - holds the agent to: nothing levelled against the player.
+- **A-gear-tailored-black-marsh** recorded as: "Items and gear are tailored to Black Marsh, with their data in the database ... Imperial gear is rare and situational"
+  - 2026-11-22; docs/rulings-index.jsonl:31; docs/owner-rulings.md:124
+  - holds the agent to: Black Marsh gear.
+- **stock-varies-by-region** recorded as: "Item types and frequency vary by region and locality as part of each region's identity"
+  - 2026-11-22; docs/rulings-index.jsonl (A-gear-tailored-black-marsh)
+  - holds the agent to: a list has something of its own region's makes, and no list is another seller's over again.
+- **A-gear-ladder-forward-only** recorded as: "A wider gear ladder ... is for places from here on: the six Act I places are not restocked for it"
+  - 2026-11-22; docs/rulings-index.jsonl:37; docs/owner-rulings.md:156
+  - holds the agent to: wider gear ladder for new places; the six Act I places not restocked.
+- **A-guard-issue-above-ceiling** recorded as: "the studio and the stock check now allow a guard's worn issue up to the guard's issue tier (Sound) above a poor place's ceiling"
+  - 2026-11-29; docs/rulings-index.jsonl:82; docs/owner-rulings.md:191
+  - holds the agent to: guard issue may go above a poor place's gear ceiling.
+- **stock-capped-by-wealth** recorded as: "a friendly place's goods are capped by its wealth as well as by the land round it"
+  - 2026-11-10; docs/owner-rulings.md:603; owner, #60
+  - holds the agent to: nothing on sale, worn or stored above the place's ceiling, nor a person's above their own.
+- **A-naga-gear-naga-only** "2026-12-09: "'Naga gear is sold only at Naga camps' are there any non-hostile Naga camps for them to be sold at? If yes, fine, if not, this needs to be changed." / the Naga's own make is the Naga's alone, weapons and armour as well as clothes"
+  - 2026-12-09; docs/rulings-index.jsonl:80; docs/owner-rulings.md:192
+  - holds the agent to: Naga gear on Naga only.
+- **xanmeer-obsidian-first** "The Xanmeer obsidian weapons are already in the gear tables, beside a second \"obsidian\" set that is a glass recolour (16 records). Mark the recolours as never stocked? - we should use the Xanmeer ones for everything they cover, and only use the recolours to fill any gaps if there are any."
+  - 2026-11-24; issue comments:560; owner, #94
+  - holds the agent to: the Xanmeer obsidian weapons for all they cover; the glass recolours only fill gaps.
+- **stolen-goods-sold-to-anyone** "Make it so you can sell stolen goods to anyone not just special fences. I.e. normal traders don't have the setting that prevents you from being able to sell stolen things to them."
+  - 2026-12-15; issue comments:1181; owner, #128
+  - holds the agent to: an ordinary trader buys stolen goods, not only a fence.
+- **every-spell-obtainable** "Need to make sure every spell is learnable/buyable/findable. Look at how Skyrim does it, distribution across levels and difficulties and types."
+  - 2026-12-15; issue comments:1242; owner, #128
+  - holds the agent to: every spell can be learnt, bought or found, spread over levels and kinds as in Skyrim.
+- **S-stock-line-varied-per-person** "'That is 25 gold, and you do not have it' breaks the 'overuse of comma + and' rule (that should be in the writing rules). Fix it. Different rootworm operators should have slight variants on something like 'it's 25 gold for the ride. Come back when you've got it', or 'The fare is 25 drakes. Come back when you can afford it', or 'You have 25 gold for the fare? No? Then you'd better have a good pair of boots for the walk'. Don't reuse any specifically, and the more idiomatic ones must only be used [...]"
+  - 2026-12-07; docs/rulings-index.jsonl:340; owner, chat, 2026-12-07; docs/owner-rulings.md
+  - holds the agent to: Stock service lines varied per person; his three examples once each.
+- **P-same-headgear-authored** "this isn't necessarily a problem ... would be fine to deliberately author that if we wanted (e.g. if it's a uniform or local style or a trade signifier or something)"
+  - 2026-12-11; docs/rulings-index.jsonl:371; owner, chat, 2026-12-11; newworld/places/rulings.jsonl same-headgear-authored-or-varied; docs/owner-rulings.md
+  - holds the agent to: shared dress only when authored.
+- **P-stall-wares-move-with-it** "anything on a stall should obviously be moved with it always if it moves."
+  - 2026-12-11; docs/rulings-index.jsonl:380; owner, chat, 2026-12-11
+  - holds the agent to: a moved stall takes its wares.
+- **F-held-or-made-pieces** "I also don't want to abandon using our Skyrim and mod assets entirely! E.g. surely we don't need to remake new garlic bulb assets, what's the value add of that? The tables and stuff yes I get, the ones we have don't look right, but the garlic? We need a smart nuanced line for agents on this stuff. And loose collectible things generally should be the already owned ones I think? And all our lovely mod assets for Argonian things, weapons and armour... There's loads of other stuff. I'm not saying build everything ourselves, or always use owned assets if they exist, I'm saying something smarter in between"
+  - 2026-12-23; docs/rulings-index.jsonl:10; owner, chat, 2026-12-23; docs/owner-rulings.md
+  - holds the agent to: held where it looks right; made where it sets the character, one line saying what was tried.
+- **C-room-goods-and-lights** recorded as: "A room never has more lights reaching one spot than any Skyrim room does: four that cast shadows, six in all."
+  - 2026-11-29; docs/rulings-index.jsonl:140; docs/owner-rulings.md:1249
+  - holds the agent to: goods fit the room; no near-copy; light caps (4 shadow, 6 in all).
+- **C-homes-lock-as-skyrim** recorded as: "Every lived-in home of a place is owned by its household and is private; its front door is locked on the inside, more strongly the richer the household."
+  - 2026-11-29; docs/rulings-index.jsonl:139; docs/owner-rulings.md:1238
+  - holds the agent to: homes locked by wealth; shops, inns, public places as Skyrim.
+- **C-nothing-far-underground** recorded as: "Nothing of a place stands far under the ground (an evidence chest about 100 m underground at Teel-Fen Weir): checked at every place."
+  - 2026-11-30; docs/rulings-index.jsonl:162; docs/owner-rulings.md:1495
+  - holds the agent to: nothing far underground.
+- **loose-things-picked-up-chests-open** "Several loose items on the barge that I couldn't pick up, even though they could be moved around by nudging them. And a chest that couldn't be opened - no prompt comes up when you look at it."
+  - 2026-12-15; issue comments:1141; owner, #128
+  - holds the agent to: every loose thing that can be nudged can be picked up; every chest opens.
+- **hostile-chests-hold-the-reward** "Karsh naal long house had several chests with no option to open them too which is annoying. Should contain the place's \"reward\" per our rules and principles on hostile places rewards."
+  - 2026-12-15; issue comments:1183; owner, #128
+  - holds the agent to: a hostile place's chests open and hold its reward.
+- **no-skyrim-quest-books** "Long house has a book that starts a Skyrim quest."
+  - 2026-12-15; issue comments:1184; owner, #128
+  - holds the agent to: no book or thing that starts a Skyrim quest is laid in our places.
+- **D-landmark-hidden-rewards** "2026-12-18 (chat): "most of this is nonsense ... I'm fine with chests and containers being the majority as long as there is still variety. And it is crucial that every reward is actually genuinely useful to the player, and that my previous rulings about rewards all hold" / 2026-12-18 (chat): "Find at least a few D5 and D1 'landmarks' to add finds too (you can expand the definition of 'landmark'). NO REPEATS. Including the repeating shape. I specifically asked for a wide variety. Don't mark these as needing in-game agent hand walks, I'll do them myself." / 2026-12-18 (#128): "Across the province, newly-interesting landmarks (due to new relief added) that don't currently have a place on/attached to them: give them all an interesting reward. "Herb patch" is not a good reward unless the herbs are very rare and valuable/powerful. Come up with a wide variety of genuinely useful hand-authored rewards, with their value linked to the danger of the cell they're in, and their type/vibe derived from the region and cell's identity, culture and local geography. ... Make them slightly hidden/tucked away.""
+  - 2026-12-18; docs/rulings-index.jsonl:426; owner, #128 comment and chat, 2026-12-18
+  - holds the agent to: rewards varied, useful, hidden.
+- **G-place-useful-to-the-player-at-its-point** "Urvyn farm - include but first plan consciously about how to make it actually useful/of interest to an early game player at that point in the main quest so it's not just a random pointless place ... Don't implement side quests yet though, can just leave hooks for them. | #131, 2026-12-20: "With these minor places, I think I said something to another agent about (re)designing/authoring what's in them to make them appropriate in what they 'give the player' for the point at which you are likely to find them. So if low danger band and near the early main quest locations, agent needs to reason about what role this place should be playing in a player's early game (ground this in research on good early game design for open world RPG games - find what research we have already, add to it if gaps). the higher the danger band and the further from the early main quest places the more you'd expect it to be found later on in a playthrough. Design accordingly.""
+  - 2026-12-20; docs/rulings-index.jsonl:401; owner, chat, 2026-12-14 (#125); owner, #131 item 46, 2026-12-20
+  - holds the agent to: a planned give for the player at that point in the game.
+- **G-a-give-is-used-not-scenery** "Lol in what way is "a view" useful for a player?"
+  - 2026-12-20; docs/rulings-index.jsonl:454; owner, #131, 2026-12-20
+  - holds the agent to: a give is taken, used or acted on; a view is not one.
+- **NEW-every-interior-serves-the-player** "For all interiors agents: must obey my rulings about every interior serving a purpose for the player ... A city full of people's homes that affect nothing about what the player can *do* in their playthrough is boring."
+  - 2026-12-24; ~/.claude/projects/-home-ubuntu-skyrim-argonia/memory/every-interior-serves-the-player.md; ~/.argonia/state/handover.md:569; not yet in docs/rulings-index.jsonl
+  - holds the agent to: every building and room has a stated give to the player before rooms are made or finished; a plain home with nothing for the player is a fault (yardsticks: skill place-design, homes about a fifth of a city, four homes in five hold something, about 60% of doors open by day).
+- **D-city-designed-as-game-by-lead** "It needs to be designed as a city in a game and be fun to explore and interact with. I want you as the lead designer not to delegate that to Opus."
+  - 2026-12-03; docs/rulings-index.jsonl:193; docs/owner-rulings.md:1847
+  - holds the agent to: per building: what it is for to the player; a good share open by day; the lead designs this, not delegated.
+- **E-combat-reward-proportion** recorded as: "Combat is always paired with a reward in proportion to its difficulty"
+  - 2026-11-09; docs/rulings-index.jsonl:221; story/design/owner-bar.md:58
+  - holds the agent to: combat paired with proportionate reward.
+- **E-reward-ordinary-item** "about the strength of Fargoth's ring / 2026-11-19: A reward is an ordinary item unless the story needs a named one"
+  - 2026-11-19; docs/rulings-index.jsonl:222; story/design/owner-bar.md:59
+  - holds the agent to: rewards ordinary items unless story needs named.
+- **E-rank-rewards-proportion** recorded as: "A faction's ranks bring rewards in proportion, and things unlocked, as Skyrim's guilds do"
+  - 2026-11-13; docs/rulings-index.jsonl:224; story/design/owner-bar.md:70
+  - holds the agent to: faction ranks give proportionate rewards, told before committing.
+- **E-side-quests-on-main-road** "Majora's Mask's Fierce Deity mask"
+  - 2026-11-13; docs/rulings-index.jsonl:223; story/design/owner-bar.md:65
+  - holds the agent to: side quests on main road plainly side: riddle, no marker until found.
+- **E-hardness-ladder** "an objective hardness ladder in terms of what they *require*, regardless of the player's level"
+  - 2026-11-16; docs/rulings-index.jsonl:227; story/design/owner-bar.md:80
+  - holds the agent to: faction lines climb fixed hardness ladder; nothing levelled.
 
 ## Likely being broken now
 

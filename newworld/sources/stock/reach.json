@@ -20,7 +20,8 @@
    },
    "P5": {
     "tier": "T5",
-    "sellers": 3
+    "sellers": 3,
+    "dearest": 2000
    }
   },
   "reach_why": "A place's open sale reaches its band's tier, not merely permits it (owner, 2026-12-09: a place must be 'worth going to as a low-level player and as a high-level player and everything in between'; the capital's high tier seen early and bought later, nothing reading the player's level, decision 0035). A capital's lists reach T4 and T5 at three sellers or more, a few units of each, at the item's own value; those top lines stand beside the band's list value, which budgets the rest. The traders' gold stays vanilla's times the band, so a dear thing cannot be sold back at once."

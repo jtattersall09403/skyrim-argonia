@@ -10,22 +10,22 @@
 {"person_id":"fort-thornmoth.5AH0BWGWS770QP6V43ENN5AFWZ","item_id":"Here There Be Monsters - Curse of Cipactli.esp:012438","count":2,"why":"a light Legion cuirass"}
 {"person_id":"fort-thornmoth.5AH0BWGWS770QP6V43ENN5AFWZ","item_id":"Here There Be Monsters - Curse of Cipactli.esp:01243A","count":2,"why":"a light Legion helmet"}
 {"person_id":"fort-thornmoth.5AH0BWGWS770QP6V43ENN5AFWZ","item_id":"Here There Be Monsters - Curse of Cipactli.esp:01243C","count":3,"why":"a heavy Legion helmet"}
-{"person_id":"fort-thornmoth.5AH0BWGWS770QP6V43ENN5AFWZ","item_id":"Here There Be Monsters - Curse of Cipactli.esp:012446","count":2,"why":"a Legion bow"}
 {"person_id":"fort-thornmoth.5AH0BWGWS770QP6V43ENN5AFWZ","item_id":"Here There Be Monsters - Curse of Cipactli.esp:035EA6","count":3,"why":"a Legion short sword"}
-{"person_id":"fort-thornmoth.5AH0BWGWS770QP6V43ENN5AFWZ","item_id":"Here There Be Monsters - Curse of Cipactli.esp:035EBE","count":4,"why":"a Legion spear"}
 {"person_id":"fort-thornmoth.5AH0BWGWS770QP6V43ENN5AFWZ","item_id":"Here There Be Monsters - Curse of Cipactli.esp:038DC9","count":2,"why":"a heavy Legion cuirass, oiled every winter"}
-{"person_id":"fort-thornmoth.5AH0BWGWS770QP6V43ENN5AFWZ","item_id":"Here There Be Monsters - Curse of Cipactli.esp:03BCA2","count":5,"why":"a gladius the Legion left behind"}
 {"person_id":"fort-thornmoth.5AH0BWGWS770QP6V43ENN5AFWZ","item_id":"Here There Be Monsters - Curse of Cipactli.esp:113E10","count":3,"why":"heavy Legion boots"}
 {"person_id":"fort-thornmoth.5AH0BWGWS770QP6V43ENN5AFWZ","item_id":"Here There Be Monsters - Curse of Cipactli.esp:113E11","count":3,"why":"heavy Legion bracers"}
-{"person_id":"fort-thornmoth.5AH0BWGWS770QP6V43ENN5AFWZ","item_id":"Here There Be Monsters - Curse of Cipactli.esp:113E18","count":2,"why":"a Legion pick-axe, good for heads too"}
-{"person_id":"fort-thornmoth.5AH0BWGWS770QP6V43ENN5AFWZ","item_id":"Here There Be Monsters - Curse of Cipactli.esp:113E1A","count":3,"why":"a Legion war axe"}
 {"person_id":"fort-thornmoth.5AH0BWGWS770QP6V43ENN5AFWZ","item_id":"Here There Be Monsters - Curse of Cipactli.esp:113E1E","count":5,"why":"a Legion dagger"}
 {"person_id":"fort-thornmoth.5AH0BWGWS770QP6V43ENN5AFWZ","item_id":"Here There Be Monsters - Curse of Cipactli.esp:118F4D","count":2,"why":"a heavy Legion shield"}
 {"person_id":"fort-thornmoth.5AH0BWGWS770QP6V43ENN5AFWZ","item_id":"Here There Be Monsters - Curse of Cipactli.esp:118F4E","count":3,"why":"a battered Legion shield"}
-{"person_id":"fort-thornmoth.5AH0BWGWS770QP6V43ENN5AFWZ","item_id":"NewArmoury.esp:019D0D","count":1,"why":"a steel rapier taken from a smuggler"}
+{"person_id":"fort-thornmoth.5AH0BWGWS770QP6V43ENN5AFWZ","item_id":"King of the Murkmire.esp:098EC5","count":4,"why":"a bog-iron sword of the marsh make the garrison buys in"}
+{"person_id":"fort-thornmoth.5AH0BWGWS770QP6V43ENN5AFWZ","item_id":"King of the Murkmire.esp:098ECB","count":3,"why":"a marsh-wood bow"}
+{"person_id":"fort-thornmoth.5AH0BWGWS770QP6V43ENN5AFWZ","item_id":"NewArmoury.esp:19AAA5","count":1,"why":"iron claws taken from a smuggler"}
 {"person_id":"fort-thornmoth.5AH0BWGWS770QP6V43ENN5AFWZ","item_id":"PrvtI_HeavyArmory.esp:000D6F","count":4,"why":"an iron shortsword"}
+{"person_id":"fort-thornmoth.5AH0BWGWS770QP6V43ENN5AFWZ","item_id":"PrvtI_HeavyArmory.esp:00A4EB","count":4,"why":"an iron spear for the wall"}
+{"person_id":"fort-thornmoth.5AH0BWGWS770QP6V43ENN5AFWZ","item_id":"Skyrim.esm:013790","count":3,"why":"an iron war axe"}
 {"person_id":"fort-thornmoth.5AH0BWGWS770QP6V43ENN5AFWZ","item_id":"Skyrim.esm:01397D","count":80,"why":"iron arrows"}
 {"person_id":"fort-thornmoth.5AH0BWGWS770QP6V43ENN5AFWZ","item_id":"Skyrim.esm:01397F","count":40,"why":"steel arrows"}
+{"person_id":"fort-thornmoth.5AH0BWGWS770QP6V43ENN5AFWZ","item_id":"Skyrim.esm:013988","count":2,"why":"a steel mace"}
 {"person_id":"fort-thornmoth.5AH0BWGWS770QP6V43ENN5AFWZ","item_id":"Skyrim.esm:01D4EC","count":10,"why":"torches"}
 {"person_id":"fort-thornmoth.5AH0BWGWS770QP6V43ENN5AFWZ","item_id":"Skyrim.esm:03EADD","count":4,"why":"a small healing draught for the garrison"}
 {"person_id":"fort-thornmoth.5AH0BWGWS770QP6V43ENN5AFWZ","item_id":"Skyrim.esm:05ACE4","count":6,"why":"iron ingots"}
@@ -46,17 +46,19 @@
 {"person_id":"gideon.23D4N8V7P82RYX1SDRK7SMEDF0","item_id":"Here There Be Monsters - Curse of Cipactli.esp:4A12F1","count":4,"why":"a bamboo hat that sheds the rain"}
 {"person_id":"gideon.2E9BT7RPCHVWY2MQ31H5FH0KJP","item_id":"Here There Be Monsters - Curse of Cipactli.esp:800BDF","count":3,"why":"cooked crocodile, the marsh's meat served plain for travellers (give 9; made here)"}
 {"person_id":"gideon.2E9BT7RPCHVWY2MQ31H5FH0KJP","item_id":"Here There Be Monsters - Curse of Cipactli.esp:805D0A","count":5,"why":"swamp-leaf soup from the bathhouse's pot: swamp food a foreign stomach can manage (give 9; made here)"}
+{"person_id":"gideon.2E9BT7RPCHVWY2MQ31H5FH0KJP","item_id":"Skyrim.esm:01D4EC","count":6,"why":"torches for guests who walk home after dark"}
 {"person_id":"gideon.2E9BT7RPCHVWY2MQ31H5FH0KJP","item_id":"Skyrim.esm:023D6F","count":5,"why":"marsh-bird eggs (made here)"}
 {"person_id":"gideon.2E9BT7RPCHVWY2MQ31H5FH0KJP","item_id":"Skyrim.esm:03133B","count":3,"why":"Alto wine, the wine the give names, carried in from Cyrodiil for Gideon's Imperials (carried in)"}
 {"person_id":"gideon.2E9BT7RPCHVWY2MQ31H5FH0KJP","item_id":"Skyrim.esm:034C5E","count":4,"why":"plain ale, the ale the give names, Cyrodiilic brew carried up Blackwood Way (carried in)"}
 {"person_id":"gideon.2E9BT7RPCHVWY2MQ31H5FH0KJP","item_id":"Skyrim.esm:064B3B","count":4,"why":"cooked river fish from the Topal Bay catch (give 9; made here)"}
 {"person_id":"gideon.2E9BT7RPCHVWY2MQ31H5FH0KJP","item_id":"Skyrim.esm:065C97","count":3,"why":"bread baked from Cyrodiil's wheat for the Imperial city's guests (carried in by Blackwood Way)"}
+{"person_id":"gideon.2E9BT7RPCHVWY2MQ31H5FH0KJP","item_id":"Skyrim.esm:0AE723","count":2,"why":"a cure for the swamp's fevers, asked for at any bathhouse"}
 {"person_id":"gideon.37JW3FXFASNX469PKCVWXRMFDV","item_id":"Apex_Khajiit.esp:00080F","count":3,"why":"T3 bow (made here (an import gate or maker, 0 km by road))"}
 {"person_id":"gideon.37JW3FXFASNX469PKCVWXRMFDV","item_id":"Apex_Khajiit.esp:00081D","count":3,"why":"T3 dagger (made here (an import gate or maker, 0 km by road))"}
-{"person_id":"gideon.37JW3FXFASNX469PKCVWXRMFDV","item_id":"BosmerArmorMATY743.esp:0089C2","count":2,"why":"T4 dagger (made here (an import gate or maker, 0 km by road))"}
-{"person_id":"gideon.37JW3FXFASNX469PKCVWXRMFDV","item_id":"BosmerArmorMATY743.esp:00948A","count":2,"why":"T4 bow (made here (an import gate or maker, 0 km by road))"}
 {"person_id":"gideon.37JW3FXFASNX469PKCVWXRMFDV","item_id":"Here There Be Monsters - Curse of Cipactli.esp:012446","count":4,"why":"T2 bow (made here (an import gate or maker, 0 km by road))"}
 {"person_id":"gideon.37JW3FXFASNX469PKCVWXRMFDV","item_id":"Here There Be Monsters - Curse of Cipactli.esp:113E1E","count":4,"why":"T2 dagger (made here (an import gate or maker, 0 km by road))"}
+{"person_id":"gideon.37JW3FXFASNX469PKCVWXRMFDV","item_id":"Here There Be Monsters - Curse of Cipactli.esp:1979D0","count":2,"why":"T4 bow: marsh wood and obsidian, the dearest the store has"}
+{"person_id":"gideon.37JW3FXFASNX469PKCVWXRMFDV","item_id":"Here There Be Monsters - Curse of Cipactli.esp:1979D8","count":2,"why":"T4 dagger: marsh obsidian, bought from the diggers who bring old stone in"}
 {"person_id":"gideon.37JW3FXFASNX469PKCVWXRMFDV","item_id":"Here There Be Monsters - Curse of Cipactli.esp:1B0F7F","count":5,"why":"T1 bow (made here (an import gate or maker, 0 km by road))"}
 {"person_id":"gideon.37JW3FXFASNX469PKCVWXRMFDV","item_id":"PrvtI_ArgonianWeapons.esp:000826","count":5,"why":"T1 dagger (made here (an import gate or maker, 0 km by road))"}
 {"person_id":"gideon.37JW3FXFASNX469PKCVWXRMFDV","item_id":"Skyrim.esm:00000A","count":12,"why":"lockpicks from Leyawiin, carried up the Blackwood Road (give 2)"}
@@ -108,7 +110,6 @@
 {"person_id":"gideon.BD6K01D3J37ETE5C6CPAFWWGKB","item_id":"PrvtI_ArgonianWeapons.esp:000809","count":1,"why":"a wooden quarterstaff, shaved like a paddle"}
 {"person_id":"gideon.BD6K01D3J37ETE5C6CPAFWWGKB","item_id":"PrvtI_ArgonianWeapons.esp:000828","count":1,"why":"a hunting bow"}
 {"person_id":"gideon.BD6K01D3J37ETE5C6CPAFWWGKB","item_id":"PrvtI_ArgonianWeapons.esp:00082B","count":20,"why":"arrows from Hixal's lodge"}
-{"person_id":"gideon.C9954SNWVQEPT7814WGPQKGDK6","item_id":"Here There Be Monsters - Curse of Cipactli.esp:035EF9","count":15,"why":"Kothringi arrows, their old heads on new shafts"}
 {"person_id":"gideon.C9954SNWVQEPT7814WGPQKGDK6","item_id":"Here There Be Monsters - Curse of Cipactli.esp:1979CE","count":10,"why":"stone-headed arrows in the old Xanmeer fashion"}
 {"person_id":"gideon.C9954SNWVQEPT7814WGPQKGDK6","item_id":"Here There Be Monsters - Curse of Cipactli.esp:1B0F7D","count":40,"why":"bamboo arrows, the cheap ones"}
 {"person_id":"gideon.C9954SNWVQEPT7814WGPQKGDK6","item_id":"King of the Murkmire.esp:57AA3D","count":1,"why":"a bone dagger with a carved grip"}
@@ -175,7 +176,7 @@
 {"person_id":"gideon.JXD2GWK7M0NZMHJ1HP1GXXRA4G","item_id":"Skyrim.esm:0F431E","count":4,"why":"soup from the garden ward's greens"}
 {"person_id":"gideon.KS1R8HH0ZFT652AQKRDQBFWNK8","item_id":"Skyrim.esm:01ACE7","count":2,"why":"the second book of The Argonian Account"}
 {"person_id":"gideon.KS1R8HH0ZFT652AQKRDQBFWNK8","item_id":"Skyrim.esm:01ACE8","count":1,"why":"the fourth book of The Argonian Account"}
-{"person_id":"gideon.KS1R8HH0ZFT652AQKRDQBFWNK8","item_id":"Skyrim.esm:01AFCB","count":1,"why":"a book left by a debtor and sold by the court"}
+{"person_id":"gideon.KS1R8HH0ZFT652AQKRDQBFWNK8","item_id":"Skyrim.esm:01AFC6","count":1,"why":"a book on alchemy left by a debtor and sold by the court"}
 {"person_id":"gideon.KS1R8HH0ZFT652AQKRDQBFWNK8","item_id":"Skyrim.esm:01AFD7","count":2,"why":"the first book of The Argonian Account, copied by him"}
 {"person_id":"gideon.KS1R8HH0ZFT652AQKRDQBFWNK8","item_id":"Skyrim.esm:01AFFC","count":2,"why":"the third book of The Argonian Account"}
 {"person_id":"gideon.KS1R8HH0ZFT652AQKRDQBFWNK8","item_id":"Skyrim.esm:01B00F","count":1,"why":"a book the court no longer needs"}
@@ -194,7 +195,6 @@
 {"person_id":"gideon.MF0PCH6NPS0GWH0EAP4QPPFRHP","item_id":"Apex_Khajiit.esp:00081D","count":3,"why":"T3 dagger (made here (an import gate or maker, 0 km by road))"}
 {"person_id":"gideon.MF0PCH6NPS0GWH0EAP4QPPFRHP","item_id":"Bamboo_Quarterstaffs_MasterCollection_4.5.esp:000D62","count":5,"why":"T1 sword (made here (an import gate or maker, 0 km by road))"}
 {"person_id":"gideon.MF0PCH6NPS0GWH0EAP4QPPFRHP","item_id":"Black Marsh weapons 2K.esp:000D6A","count":5,"why":"T1 waraxe (made here (an import gate or maker, 0 km by road))"}
-{"person_id":"gideon.MF0PCH6NPS0GWH0EAP4QPPFRHP","item_id":"BosmerArmorMATY743.esp:002DDC","count":2,"why":"T4 helmet (made here (an import gate or maker, 0 km by road))"}
 {"person_id":"gideon.MF0PCH6NPS0GWH0EAP4QPPFRHP","item_id":"EastEmpireCompanyArmor.esp:000801","count":4,"why":"T2 cuirass (made here (an import gate or maker, 0 km by road))"}
 {"person_id":"gideon.MF0PCH6NPS0GWH0EAP4QPPFRHP","item_id":"EastEmpireCompanyArmor.esp:000807","count":4,"why":"T2 helmet (made here (an import gate or maker, 0 km by road))"}
 {"person_id":"gideon.MF0PCH6NPS0GWH0EAP4QPPFRHP","item_id":"EastEmpireCompanyArmor.esp:000809","count":4,"why":"T2 boots (made here (an import gate or maker, 0 km by road))"}
@@ -205,6 +205,7 @@
 {"person_id":"gideon.MF0PCH6NPS0GWH0EAP4QPPFRHP","item_id":"Here There Be Monsters - Curse of Cipactli.esp:113E1A","count":4,"why":"T2 waraxe (made here (an import gate or maker, 0 km by road))"}
 {"person_id":"gideon.MF0PCH6NPS0GWH0EAP4QPPFRHP","item_id":"Here There Be Monsters - Curse of Cipactli.esp:113E1E","count":4,"why":"T2 dagger (made here (an import gate or maker, 0 km by road))"}
 {"person_id":"gideon.MF0PCH6NPS0GWH0EAP4QPPFRHP","item_id":"Here There Be Monsters - Curse of Cipactli.esp:1979CF","count":1,"why":"an obsidian blade, T5: rare marsh obsidian worked by the arena's smith for the Ruction Ring's fighters (carried in)"}
+{"person_id":"gideon.MF0PCH6NPS0GWH0EAP4QPPFRHP","item_id":"Here There Be Monsters - Curse of Cipactli.esp:197A0B","count":2,"why":"T4 helmet: a marsh obsidian eagle helm, to go with the smith's obsidian blade"}
 {"person_id":"gideon.MF0PCH6NPS0GWH0EAP4QPPFRHP","item_id":"King of the Murkmire.esp:00ADB0","count":1,"why":"masu-plate, T5: the capital's smith sells the province's top Argonian armour at its own value (place-stock, Traders' lists: a capital's T5 at its smith)"}
 {"person_id":"gideon.MF0PCH6NPS0GWH0EAP4QPPFRHP","item_id":"King of the Murkmire.esp:2565F1","count":5,"why":"T1 helmet (made here (an import gate or maker, 0 km by road))"}
 {"person_id":"gideon.MF0PCH6NPS0GWH0EAP4QPPFRHP","item_id":"King of the Murkmire.esp:27A2BB","count":5,"why":"T1 boots (made here (an import gate or maker, 0 km by road))"}
@@ -319,6 +320,7 @@
 {"person_id":"gideon.RWM7460DRZB3KHGBQR7Q168N89","item_id":"Skyrim.esm:03EAE6","count":1,"why":"T5 RestoreStamina (grade 5)"}
 {"person_id":"gideon.RWM7460DRZB3KHGBQR7Q168N89","item_id":"Skyrim.esm:03EAE7","count":3,"why":"T3 RestoreStamina (grade 3)"}
 {"person_id":"gideon.RWM7460DRZB3KHGBQR7Q168N89","item_id":"Skyrim.esm:03EAE8","count":2,"why":"T4 RestoreStamina (grade 4)"}
+{"person_id":"gideon.RWM7460DRZB3KHGBQR7Q168N89","item_id":"Skyrim.esm:03EB0C","count":1,"why":"T5: the great draught of regeneration, the dearest thing in the city's open sale, one at a time"}
 {"person_id":"gideon.RWM7460DRZB3KHGBQR7Q168N89","item_id":"Skyrim.esm:057F91","count":6,"why":"hanging moss from the cypresses by the causeway, a swamp herb (give 7; made here)"}
 {"person_id":"gideon.RWM7460DRZB3KHGBQR7Q168N89","item_id":"Skyrim.esm:06F950","count":4,"why":"scaly pholiota from fallen trunks (give 7; made here)"}
 {"person_id":"gideon.RWM7460DRZB3KHGBQR7Q168N89","item_id":"Skyrim.esm:07E8B7","count":5,"why":"swamp fungal pods, bought from the Hixinoag dealers (give 7; made here)"}
@@ -423,11 +425,10 @@
 {"person_id":"gideon.ZW43GDBJCWZH4V57HPXQH7AJXN","item_id":"1AncientImperial.esp:000004","count":1,"why":"an old legion helmet the diggers brought back"}
 {"person_id":"gideon.ZW43GDBJCWZH4V57HPXQH7AJXN","item_id":"1AncientImperial.esp:00000A","count":1,"why":"an old legion sword the diggers brought back"}
 {"person_id":"gideon.ZW43GDBJCWZH4V57HPXQH7AJXN","item_id":"Aves SkyAmulet.esp:00659D","count":1,"why":"a bronze necklace with an emerald, sold by a family of Leyawiin"}
-{"person_id":"gideon.ZW43GDBJCWZH4V57HPXQH7AJXN","item_id":"Here There Be Monsters - Curse of Cipactli.esp:035EEE","count":2,"why":"a Kothringi scimitar from the slip at Pelaxis"}
-{"person_id":"gideon.ZW43GDBJCWZH4V57HPXQH7AJXN","item_id":"Here There Be Monsters - Curse of Cipactli.esp:035EF9","count":20,"why":"arrows with old Kothringi heads"}
 {"person_id":"gideon.ZW43GDBJCWZH4V57HPXQH7AJXN","item_id":"Here There Be Monsters - Curse of Cipactli.esp:1979D1","count":1,"why":"a stone knife from a xanmeer"}
-{"person_id":"gideon.ZW43GDBJCWZH4V57HPXQH7AJXN","item_id":"Here There Be Monsters - Curse of Cipactli.esp:5A996D","count":1,"why":"a burial mask of the Kothringi"}
+{"person_id":"gideon.ZW43GDBJCWZH4V57HPXQH7AJXN","item_id":"King of the Murkmire.esp:030638","count":1,"why":"a wooden burial mask of the marsh's own dead, painted red"}
 {"person_id":"gideon.ZW43GDBJCWZH4V57HPXQH7AJXN","item_id":"King of the Murkmire.esp:090C04","count":1,"why":"an amulet of the Saxhleel"}
+{"person_id":"gideon.ZW43GDBJCWZH4V57HPXQH7AJXN","item_id":"PrvtI_ArgonianWeapons.esp:000825","count":1,"why":"an old bone spear, its haft renewed, from a drowned village on the Onkobra"}
 {"person_id":"gideon.ZW43GDBJCWZH4V57HPXQH7AJXN","item_id":"Skyrim.esm:03B97C","count":3,"why":"a plain silver ring"}
 {"person_id":"gideon.ZW43GDBJCWZH4V57HPXQH7AJXN","item_id":"Skyrim.esm:05ACE3","count":2,"why":"old silver melted down"}
 {"person_id":"gideon.ZW43GDBJCWZH4V57HPXQH7AJXN","item_id":"Skyrim.esm:0877AB","count":1,"why":"a silver ring with a garnet"}
@@ -447,12 +448,14 @@
 {"person_id":"helstrom.7WFCYXX7WMX5J34QXE0FQZ3P04","item_id":"Skyrim.esm:0877D5","count":1,"why":"a gold necklace, carried in"}
 {"person_id":"helstrom.7WFCYXX7WMX5J34QXE0FQZ3P04","item_id":"Skyrim.esm:0877F1","count":1,"why":"T5: a gold necklace set with a diamond, carried in by the rafts and sold at its own value"}
 {"person_id":"helstrom.7WFCYXX7WMX5J34QXE0FQZ3P04","item_id":"Skyrim.esm:09171B","count":3,"why":"silver necklaces, carried in"}
+{"person_id":"helstrom.8A62J4KYJ8DA3F58WKMRY3Y79F","item_id":"Skyrim.esm:01D4EC","count":6,"why":"torches for raft crews who go on by night"}
 {"person_id":"helstrom.8A62J4KYJ8DA3F58WKMRY3Y79F","item_id":"Skyrim.esm:023D6F","count":6,"why":"marsh-bird eggs (made here)"}
 {"person_id":"helstrom.8A62J4KYJ8DA3F58WKMRY3Y79F","item_id":"Skyrim.esm:03133C","count":3,"why":"wine carried in by the rafts"}
 {"person_id":"helstrom.8A62J4KYJ8DA3F58WKMRY3Y79F","item_id":"Skyrim.esm:064B3B","count":6,"why":"cooked river fish, the lodge's own dish (river fish is made here)"}
 {"person_id":"helstrom.8A62J4KYJ8DA3F58WKMRY3Y79F","item_id":"Skyrim.esm:065C97","count":4,"why":"bread"}
 {"person_id":"helstrom.8A62J4KYJ8DA3F58WKMRY3Y79F","item_id":"Skyrim.esm:065C9F","count":4,"why":"raw river fish (made here)"}
 {"person_id":"helstrom.8A62J4KYJ8DA3F58WKMRY3Y79F","item_id":"Skyrim.esm:0669A5","count":4,"why":"leeks"}
+{"person_id":"helstrom.8A62J4KYJ8DA3F58WKMRY3Y79F","item_id":"Skyrim.esm:0AE723","count":2,"why":"a cure for the marsh fevers, for the outsiders the rafts bring"}
 {"person_id":"helstrom.8A62J4KYJ8DA3F58WKMRY3Y79F","item_id":"Skyrim.esm:0F431E","count":4,"why":"soup for the raft crews"}
 {"person_id":"helstrom.94S90JY82158FHN5AY5YP5ZZDD","item_id":"Bamboo Bows.esp:000D64","count":40,"why":"bamboo arrows fletched at the Feather Exchange with Murkwood feathers (made here)"}
 {"person_id":"helstrom.94S90JY82158FHN5AY5YP5ZZDD","item_id":"Bamboo Bows.esp:002852","count":2,"why":"bamboo bows strung at the Feather Exchange (made here)"}
@@ -495,6 +498,8 @@
 {"person_id":"helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY","item_id":"Skyrim.esm:0FF9FD","count":1,"why":"T4: an elixir of extra magicka"}
 {"person_id":"helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY","item_id":"Skyrim.esm:0FFA00","count":1,"why":"T5: an elixir of lasting potency"}
 {"person_id":"helstrom.BHNM413RZTQSZ9GQEBBHED0W6G","item_id":"Here There Be Monsters - Curse of Cipactli.esp:0BDB9E","count":4,"why":"crocodile meat from the traplines (made here)"}
+{"person_id":"helstrom.BHNM413RZTQSZ9GQEBBHED0W6G","item_id":"Here There Be Monsters - Curse of Cipactli.esp:0F5791","count":2,"why":"a brushboar's tusk, which alchemists buy (made here)"}
+{"person_id":"helstrom.BHNM413RZTQSZ9GQEBBHED0W6G","item_id":"Here There Be Monsters - Curse of Cipactli.esp:1B0F7D","count":30,"why":"bamboo arrows for small game (made here)"}
 {"person_id":"helstrom.BHNM413RZTQSZ9GQEBBHED0W6G","item_id":"Here There Be Monsters - Curse of Cipactli.esp:37E802","count":4,"why":"duckbill meat, small game (made here)"}
 {"person_id":"helstrom.BHNM413RZTQSZ9GQEBBHED0W6G","item_id":"Here There Be Monsters - Curse of Cipactli.esp:43AECC","count":3,"why":"brushboar meat (made here)"}
 {"person_id":"helstrom.BHNM413RZTQSZ9GQEBBHED0W6G","item_id":"Skyrim.esm:0800E4","count":6,"why":"leather strips for snares"}
@@ -573,6 +578,9 @@
 {"person_id":"helstrom.JTM30R0H4G18Z3F47P0AS01C6B","item_id":"Skyrim.esm:023D6F","count":6,"why":"marsh-bird eggs, an offering for the Hist (made here)"}
 {"person_id":"helstrom.JTM30R0H4G18Z3F47P0AS01C6B","item_id":"Skyrim.esm:063B5F","count":6,"why":"sap in sealed gourds, an offering for the Hist (made here)"}
 {"person_id":"helstrom.JTM30R0H4G18Z3F47P0AS01C6B","item_id":"Skyrim.esm:0E7ED0","count":6,"why":"Murkwood feathers, an offering for the Hist (made here)"}
+{"person_id":"helstrom.KY2FC5T1DJ4T88SMA4X4W8QP7D","item_id":"Here There Be Monsters - Curse of Cipactli.esp:02A2E3","count":4,"why":"marsh herbs by the bundle, for a potion (made here)"}
+{"person_id":"helstrom.KY2FC5T1DJ4T88SMA4X4W8QP7D","item_id":"Here There Be Monsters - Curse of Cipactli.esp:02D173","count":5,"why":"swamp leaf Zhasa-Lok picks on the way home, for the pot or a potion (made here)"}
+{"person_id":"helstrom.KY2FC5T1DJ4T88SMA4X4W8QP7D","item_id":"Here There Be Monsters - Curse of Cipactli.esp:04A97B","count":4,"why":"dried swamp herbs from the house bed, which alchemists buy (made here)"}
 {"person_id":"helstrom.KY2FC5T1DJ4T88SMA4X4W8QP7D","item_id":"Here There Be Monsters - Curse of Cipactli.esp:800BD9","count":6,"why":"trogfish cooked at home and sold cold (made here)"}
 {"person_id":"helstrom.KY2FC5T1DJ4T88SMA4X4W8QP7D","item_id":"King of the Murkmire.esp:005C40","count":6,"why":"saltrice noodles for the pot (made here)"}
 {"person_id":"helstrom.KY2FC5T1DJ4T88SMA4X4W8QP7D","item_id":"King of the Murkmire.esp:005C43","count":12,"why":"saltrice flatbread baked in Zhasa-Lok's house: the household's cakes, as the held foods have them (made here)"}
@@ -636,9 +644,11 @@
 {"person_id":"helstrom.V7CK5843EKQS34ZEHS9HJ39CHN","item_id":"Skyrim.esm:0A2727","count":1,"why":"Restoration, Adept"}
 {"person_id":"helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN","item_id":"Here There Be Monsters - Curse of Cipactli.esp:800BDF","count":4,"why":"cooked crocodile, the pilgrims' meal (made here)"}
 {"person_id":"helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN","item_id":"Here There Be Monsters - Curse of Cipactli.esp:805D0A","count":5,"why":"swamp-leaf soup from the Pilgrims' Rest's pot, the cook Lumeexa's (made here)"}
+{"person_id":"helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN","item_id":"Skyrim.esm:01D4EC","count":6,"why":"torches for pilgrims going on by night"}
 {"person_id":"helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN","item_id":"Skyrim.esm:023D6F","count":6,"why":"marsh-bird eggs (made here)"}
 {"person_id":"helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN","item_id":"Skyrim.esm:064B3B","count":4,"why":"cooked river fish (river fish is made here)"}
 {"person_id":"helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN","item_id":"Skyrim.esm:065C97","count":3,"why":"bread"}
+{"person_id":"helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN","item_id":"Skyrim.esm:0AE723","count":2,"why":"a cure for the marsh fevers, for pilgrims from the dry lands"}
 {"person_id":"helstrom.WGTQZW29PT5EPQ7FYDC0CYG34Q","item_id":"Here There Be Monsters - Curse of Cipactli.esp:1B0F69","count":3,"why":"woven native clothes (made here)"}
 {"person_id":"helstrom.WGTQZW29PT5EPQ7FYDC0CYG34Q","item_id":"Here There Be Monsters - Curse of Cipactli.esp:1B0F6B","count":4,"why":"woven native clothes, dyed by Hurixa-Pen (made here)"}
 {"person_id":"helstrom.WGTQZW29PT5EPQ7FYDC0CYG34Q","item_id":"Here There Be Monsters - Curse of Cipactli.esp:1B0F6E","count":3,"why":"woven reed hats (made here)"}
@@ -654,13 +664,17 @@
 {"person_id":"jal-veesa.7GKGKQSG76DQJ4TY2QHMBQECQV","item_id":"Skyrim.esm:106E18","count":6,"why":"eels and gar from the weir channels (place record: fishing 'the weir channels: eels and gar'), made here"}
 {"person_id":"jal-veesa.7GKGKQSG76DQJ4TY2QHMBQECQV","item_id":"Skyrim.esm:106E1A","count":3,"why":"the weirs' rarer catch, made here"}
 {"person_id":"jal-veesa.HVXFP5GXQ7X8T0FBGN9T38CWQF","item_id":"BSMBonemoldSet.esp:000D70","count":1,"why":"T3 a bonemold dagger through Stormhold's Dunmer trade (bonemold reaches the region's Dunmer minority), 7 km by road"}
+{"person_id":"jal-veesa.HVXFP5GXQ7X8T0FBGN9T38CWQF","item_id":"Dragonborn.esm:01CD82","count":1,"why":"T3 heavy: chitin boots through Stormhold's Dunmer trade"}
+{"person_id":"jal-veesa.HVXFP5GXQ7X8T0FBGN9T38CWQF","item_id":"Dragonborn.esm:01CD8C","count":1,"why":"T3 heavy: a chitin helmet through Stormhold's Dunmer trade"}
 {"person_id":"jal-veesa.HVXFP5GXQ7X8T0FBGN9T38CWQF","item_id":"King of the Murkmire.esp:098ECB","count":3,"why":"T1 plain Saxhleel bows of marsh wood, made here"}
+{"person_id":"jal-veesa.HVXFP5GXQ7X8T0FBGN9T38CWQF","item_id":"King of the Murkmire.esp:27F428","count":2,"why":"T1 light: Saxhleel hide bracers, made here"}
 {"person_id":"jal-veesa.HVXFP5GXQ7X8T0FBGN9T38CWQF","item_id":"King of the Murkmire.esp:57AA3C","count":3,"why":"T1 flint fishing knives, the weirs' own, made here"}
 {"person_id":"jal-veesa.HVXFP5GXQ7X8T0FBGN9T38CWQF","item_id":"King of the Murkmire.esp:57AA3D","count":2,"why":"T2 Saxhleel bone daggers, made here"}
 {"person_id":"jal-veesa.HVXFP5GXQ7X8T0FBGN9T38CWQF","item_id":"King of the Murkmire.esp:57AA3E","count":3,"why":"T2 iron knives (bog iron), (from a neighbour (an import gate or maker, 7 km by road))"}
 {"person_id":"jal-veesa.HVXFP5GXQ7X8T0FBGN9T38CWQF","item_id":"King of the Murkmire.esp:57AA41","count":2,"why":"T2 ornate Saxhleel bows, made here"}
 {"person_id":"jal-veesa.HVXFP5GXQ7X8T0FBGN9T38CWQF","item_id":"PrvtI_ArgonianWeapons.esp:00080D","count":2,"why":"T1 bone fish-spears for the weir channels, made here"}
 {"person_id":"jal-veesa.HVXFP5GXQ7X8T0FBGN9T38CWQF","item_id":"Skyrim.esm:013790","count":2,"why":"T1 iron hand-axes (bog iron) for cutting sedge and poles, (from a neighbour (an import gate or maker, 7 km by road))"}
+{"person_id":"jal-veesa.HVXFP5GXQ7X8T0FBGN9T38CWQF","item_id":"Skyrim.esm:013911","count":2,"why":"T1 light: a hide coat for the weirs, sewn in the town"}
 {"person_id":"jal-veesa.HVXFP5GXQ7X8T0FBGN9T38CWQF","item_id":"Skyrim.esm:02E4E2","count":3,"why":"T1 soul gem"}
 {"person_id":"jal-veesa.HVXFP5GXQ7X8T0FBGN9T38CWQF","item_id":"Skyrim.esm:02E4E4","count":2,"why":"T2 soul gem"}
 {"person_id":"jal-veesa.HVXFP5GXQ7X8T0FBGN9T38CWQF","item_id":"Skyrim.esm:02E4E6","count":1,"why":"T3 soul gem"}
@@ -677,6 +691,7 @@
 {"person_id":"outpost-m13-m65.RP1ZWTTMYJ5QZ7EKY4SZEHE05S","item_id":"Skyrim.esm:03EADD","count":2,"why":"T1 Restore Health potion, bought from Jal-Veesa, the market town up the river"}
 {"person_id":"outpost-m13-m65.RP1ZWTTMYJ5QZ7EKY4SZEHE05S","item_id":"Skyrim.esm:03EADE","count":1,"why":"T2 Restore Health potion, bought from Jal-Veesa, the market town up the river"}
 {"person_id":"outpost-m13-m65.RP1ZWTTMYJ5QZ7EKY4SZEHE05S","item_id":"Skyrim.esm:065C9F","count":5,"why":"dried fish of the gang's catch, the store aboard a work barge (as Jal-Veesa's racks' dried fish)"}
+{"person_id":"outpost-m13-m65.RP1ZWTTMYJ5QZ7EKY4SZEHE05S","item_id":"Skyrim.esm:0B91D7","count":1,"why":"T2: a bottle of brandy off a trading raft, the dearest thing in her hold, for a cold night on the river"}
 {"person_id":"outpost-m13-m65.RP1ZWTTMYJ5QZ7EKY4SZEHE05S","item_id":"ccBGSSSE037-Curios.esl:00081D","count":3,"why":"Scrib Jerky, the salted meat a work barge keeps, bought from Jal-Veesa, the market town up the river"}
 {"person_id":"outpost-m13-m65.RP1ZWTTMYJ5QZ7EKY4SZEHE05S","item_id":"ccBGSSSE037-Curios.esl:00082E","count":2,"why":"Hackle-Lo Leaf, the marsh's cooking herb, gathered on the banks by the landing"}
 {"person_id":"outpost-m6-m66.YD5KBEBAEJ872QV0FZ3X1W0D5V","item_id":"Skyrim.esm:039BE8","count":1,"why":"T2 RestoreStamina (grade 2)"}
@@ -1280,6 +1295,7 @@
 {"person_id":"tsonac.GNB2AD1RETYEFKRBXD73J884PF","item_id":"King of the Murkmire.esp:102BED","count":3,"why":"fat sleeper stew"}
 {"person_id":"tsonac.GNB2AD1RETYEFKRBXD73J884PF","item_id":"King of the Murkmire.esp:1C1C86","count":6,"why":"the stew of the day"}
 {"person_id":"tsonac.GNB2AD1RETYEFKRBXD73J884PF","item_id":"Skyrim.esm:034D22","count":5,"why":"garlic"}
+{"person_id":"tsonac.GNB2AD1RETYEFKRBXD73J884PF","item_id":"Skyrim.esm:03EADD","count":2,"why":"a small healing draught, for the quarry hands who eat at the hearths"}
 {"person_id":"tsonac.K46QHX3HH2KB3P46H91BPPM0BA","item_id":"Here There Be Monsters - Curse of Cipactli.esp:0F5791","count":2,"why":"a brush boar's tusk, which alchemists buy"}
 {"person_id":"tsonac.K46QHX3HH2KB3P46H91BPPM0BA","item_id":"Here There Be Monsters - Curse of Cipactli.esp:43AECE","count":4,"why":"brush boar, smoked over his fire"}
 {"person_id":"tsonac.K46QHX3HH2KB3P46H91BPPM0BA","item_id":"Here There Be Monsters - Curse of Cipactli.esp:44001F","count":1,"why":"a jaguar pelt his sister brought in"}
@@ -1313,10 +1329,14 @@
 {"person_id":"tsonac.RY7PA4QF2DKPQC15BBECN877EN","item_id":"Skyrim.esm:0800E4","count":8,"why":"leather strips, every recipe's binding"}
 {"person_id":"tsonac.RY7PA4QF2DKPQC15BBECN877EN","item_id":"Skyrim.esm:0DB5D2","count":4,"why":"leather, for the smith's recipes"}
 {"person_id":"tsonac.RY7PA4QF2DKPQC15BBECN877EN","item_id":"Skyrim.esm:0E3C16","count":4,"why":"a pick for the quarries"}
+{"person_id":"tsonac.X23N13JSSCWTJBXFF69MF81ZJC","item_id":"Black Marsh weapons 2K.esp:000D66","count":2,"why":"a flint spear with a marsh-wood haft, stood by the stall"}
 {"person_id":"tsonac.X23N13JSSCWTJBXFF69MF81ZJC","item_id":"Dragonborn.esm:01CD7C","count":4,"why":"netch leather, brought by way of Thorn"}
+{"person_id":"tsonac.X23N13JSSCWTJBXFF69MF81ZJC","item_id":"King of the Murkmire.esp:0AD638","count":4,"why":"woven sandals, laid with the cloth"}
 {"person_id":"tsonac.X23N13JSSCWTJBXFF69MF81ZJC","item_id":"King of the Murkmire.esp:27A2BB","count":2,"why":"woven foot wraps"}
 {"person_id":"tsonac.X23N13JSSCWTJBXFF69MF81ZJC","item_id":"King of the Murkmire.esp:27F427","count":2,"why":"woven robes for the hamlets"}
 {"person_id":"tsonac.X23N13JSSCWTJBXFF69MF81ZJC","item_id":"King of the Murkmire.esp:27F429","count":1,"why":"a woven headband"}
+{"person_id":"tsonac.X23N13JSSCWTJBXFF69MF81ZJC","item_id":"King of the Murkmire.esp:57AA3C","count":6,"why":"flint fishing knives, laid out on the stall"}
+{"person_id":"tsonac.X23N13JSSCWTJBXFF69MF81ZJC","item_id":"King of the Murkmire.esp:57AA3D","count":4,"why":"Saxhleel bone daggers, laid out on the stall"}
 {"person_id":"tsonac.X23N13JSSCWTJBXFF69MF81ZJC","item_id":"PrvtI_HeavyArmory.esp:000D6F","count":2,"why":"an iron shortsword from Thorn"}
 {"person_id":"tsonac.X23N13JSSCWTJBXFF69MF81ZJC","item_id":"Skyrim.esm:00000A","count":12,"why":"lockpicks, which he sells without comment"}
 {"person_id":"tsonac.X23N13JSSCWTJBXFF69MF81ZJC","item_id":"Skyrim.esm:01397F","count":40,"why":"steel arrows from Thorn"}

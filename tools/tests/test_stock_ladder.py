@@ -111,7 +111,7 @@ def test_reach_fails_imperial_gear_where_the_record_gives_no_reason_and_passes_i
     assert not r["dwarven"][0] and not r["glass"][0] and r["flint"][0]
     assert reach.reaches(w, "outpost-m13-m65")["bonemold"][0]          # a stone-grey place: Dunmer make reaches it
     doc = {"possessions": [{"person": "x", "items": [{"item": "Here There Be Monsters - Curse of Cipactli.esp:012438", "count": 1}]}]}   # Legion cuirass (Imperial)
-    bad = reach.audit(w, "outpost-m13-m65", doc)
+    bad = reach.audit(w, "outpost-m6-m66", doc)
     assert {b["material"] for b in bad} == {"imperial"} and len(bad) == 1
 
 

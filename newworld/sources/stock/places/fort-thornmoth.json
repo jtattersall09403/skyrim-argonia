@@ -494,9 +494,9 @@
    "gold": 750,
    "items": [
     {
-     "item": "Here There Be Monsters - Curse of Cipactli.esp:03BCA2",
-     "count": 5,
-     "why": "a gladius the Legion left behind"
+     "item": "King of the Murkmire.esp:098EC5",
+     "count": 4,
+     "why": "a bog-iron sword of the marsh make the garrison buys in"
     },
     {
      "item": "Here There Be Monsters - Curse of Cipactli.esp:035EA6",
@@ -509,24 +509,24 @@
      "why": "a Legion dagger"
     },
     {
-     "item": "Here There Be Monsters - Curse of Cipactli.esp:113E1A",
+     "item": "Skyrim.esm:013790",
      "count": 3,
-     "why": "a Legion war axe"
+     "why": "an iron war axe"
     },
     {
-     "item": "Here There Be Monsters - Curse of Cipactli.esp:113E18",
+     "item": "Skyrim.esm:013988",
      "count": 2,
-     "why": "a Legion pick-axe, good for heads too"
+     "why": "a steel mace"
     },
     {
-     "item": "Here There Be Monsters - Curse of Cipactli.esp:035EBE",
+     "item": "PrvtI_HeavyArmory.esp:00A4EB",
      "count": 4,
-     "why": "a Legion spear"
+     "why": "an iron spear for the wall"
     },
     {
-     "item": "Here There Be Monsters - Curse of Cipactli.esp:012446",
-     "count": 2,
-     "why": "a Legion bow"
+     "item": "King of the Murkmire.esp:098ECB",
+     "count": 3,
+     "why": "a marsh-wood bow"
     },
     {
      "item": "PrvtI_HeavyArmory.esp:000D6F",
@@ -534,9 +534,9 @@
      "why": "an iron shortsword"
     },
     {
-     "item": "NewArmoury.esp:019D0D",
+     "item": "NewArmoury.esp:19AAA5",
      "count": 1,
-     "why": "a steel rapier taken from a smuggler"
+     "why": "iron claws taken from a smuggler"
     },
     {
      "item": "Here There Be Monsters - Curse of Cipactli.esp:038DC9",

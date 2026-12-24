@@ -37,9 +37,9 @@
    "gold": 160,
    "items": [
     {
-     "item": "Skyrim.esm:02E4E4",
-     "count": 1,
-     "why": "a lesser soul gem the gaolers kept against a mage prisoner, T2"
+     "item": "Skyrim.esm:02E4E2",
+     "count": 2,
+     "why": "petty soul gems the gaolers kept against a mage prisoner"
     },
     {
      "item": "Skyrim.esm:03B97C",
@@ -47,9 +47,9 @@
      "why": "a silver ring taken from a prisoner and never given back"
     },
     {
-     "item": "Skyrim.esm:063B45",
+     "item": "Skyrim.esm:05ACE3",
      "count": 1,
-     "why": "a garnet among the gaol's old takings, T2"
+     "why": "a bar of silver among the gaol's old takings"
     },
     {
      "item": "Skyrim.esm:03EADE",
@@ -112,6 +112,95 @@
    "cites": [
     "place_wealth:giovesse",
     "person:giovesse.N32HW063Z2M5289RBDN9JS8FPQ"
+   ]
+  },
+  {
+   "ref": "LAY532C848590PLACE",
+   "space": "exterior",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:85C5A9",
+     "count": 3,
+     "why": "the catch"
+    }
+   ],
+   "owner_faction": "giovesse.town",
+   "why": "last night’s catch: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAYD5DEA56FE0PLACE",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_faction": "giovesse.town",
+   "why": "an empty barrel stood on end for the tools: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAYE4425E60EDPLACE",
+   "space": "exterior",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:034D22",
+     "count": 3,
+     "why": "garlic, kept dry"
+    },
+    {
+     "item": "Skyrim.esm:0669A5",
+     "count": 2,
+     "why": "leeks"
+    },
+    {
+     "item": "Skyrim.esm:0209A6",
+     "count": 1,
+     "why": "clean, and folded away"
+    }
+   ],
+   "owner_faction": "giovesse.town",
+   "why": "salt, bells and his other coat: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "giovesse.LOOK025FTPLACE",
+   "space": "exterior",
+   "kind": "sack",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:0669A5",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_faction": "giovesse.town",
+   "why": "a sack of yams Meeka-Sul fills for the walk to Gideon: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
    ]
   }
  ],

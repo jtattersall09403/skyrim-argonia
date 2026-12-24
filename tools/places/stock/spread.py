@@ -5,10 +5,8 @@ lock that holds goods, each against its wealth band's minimum (reach.json `trade
 this check alone, never by the build, so the minimums never make a place's built plan stale).
 
     python3 -m tools.places.stock.spread [place_id ...]              the reach of each place and its shortfalls
-    python3 -m tools.places.stock.spread --baseline place_id ...     write the place's shortfalls as owed
 
-A shortfall the place owes (`spread_owed.jsonl`: "lists", "sellers", "store"), written when the rule came in, is
-said, not failed; the place's agent cures it and deletes the row (a ratchet, as edges and sellers' use are).
+The place's check asks this through `rules.py` (rule `worth`), which holds what a place owes.
 """
 from __future__ import annotations
 
@@ -21,7 +19,6 @@ ROOT = Path(__file__).resolve().parents[3]
 STOCK = ROOT / "newworld" / "sources" / "stock"
 WEALTH = ROOT / "newworld" / "story" / "data" / "db" / "place_wealth.jsonl"
 PLACES = ROOT / "newworld" / "places"
-OWED = "spread_owed.jsonl"
 SECURITY_RANK = {"S0": 0, "S1": 1, "S2": 2, "S3": 3, "S4": 4, "S5": 5}
 TIER = re.compile(r"\bT([1-6])\b")
 
@@ -63,17 +60,6 @@ def reach(stock: dict, tiers: dict[str, int]) -> dict:
             "top_security": (top or {}).get("security"), "top_tier": (top or {}).get("tier")}
 
 
-def owed(place_id: str, places: Path = PLACES) -> set[str]:
-    p = places / place_id / OWED
-    return {json.loads(line)["key"] for line in p.read_text().splitlines() if line.strip()} if p.exists() else set()
-
-
-def faults(place_id: str, stock: dict | None = None, sc: dict | None = None, band: str | None = None,
-           tiers: dict[str, int] | None = None, places: Path = PLACES) -> list[str]:
-    o = owed(place_id, places)
-    return [f for k, f in shortfalls(place_id, stock, sc, band, tiers) if k not in o]
-
-
 def shortfalls(place_id: str, stock: dict | None = None, sc: dict | None = None, band: str | None = None,
                tiers: dict[str, int] | None = None) -> list[tuple[str, str]]:
     sc = sc or scale()
@@ -104,17 +90,7 @@ def shortfalls(place_id: str, stock: dict | None = None, sc: dict | None = None,
     return bad
 
 
-def baseline(place_id: str, places: Path = PLACES) -> int:
-    keys = sorted({k for k, _ in shortfalls(place_id)})
-    (places / place_id / OWED).write_text("".join(json.dumps({"key": k}) + "\n" for k in keys))
-    return len(keys)
-
-
 def main(argv: list[str]) -> int:
-    if argv[:1] == ["--baseline"]:
-        for pid in argv[1:]:
-            print(f"{pid}: {baseline(pid)} shortfall(s) owed")
-        return 0
     pids = argv or sorted(p.stem for p in (STOCK / "places").glob("*.json"))
     tiers = tiers_of_items()
     for pid in pids:
@@ -122,9 +98,8 @@ def main(argv: list[str]) -> int:
         st = json.loads(p.read_text()) if p.exists() else {}
         r = reach(st, tiers)
         print(f"{pid}\t{band_of(pid)}\tlists to T{r['best_list']}\tbest store {r['top_security']} {r['top_tier']}")
-        o = owed(pid)
-        for k, f in shortfalls(pid, st, tiers=tiers):
-            print(f"  SHORT {f}" + ("  (owed)" if k in o else ""))
+        for _, f in shortfalls(pid, st, tiers=tiers):
+            print(f"  SHORT {f}")
     return 0
 
 

@@ -9,7 +9,942 @@
   "why": "score 112 = metropolis 40 + importance 5 25 + population 55 17 + trade 24 (3 roads, major, boat stop, 5 traders) + economy +6 (+trade +market) -> P5 Rich; ceiling T5 (friendly: its people's own goods, its wealth's T5; reward band D0 T1)"
  },
  "goods": [],
- "containers": [],
+ "containers": [
+  {
+   "ref": "LAY3A8CBB36E3PLACE",
+   "space": "Home21",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:065C97",
+     "count": 2,
+     "why": "bread"
+    },
+    {
+     "item": "Skyrim.esm:034D22",
+     "count": 2,
+     "why": "garlic"
+    }
+   ],
+   "owner_household": "gideon.household.Home21",
+   "why": "his ware, pots and dry goods, as a maker stocked a poor farmhouse cupboard: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.H0SZAYEXPN1TB6PCTY7S3F6CJF"
+   ]
+  },
+  {
+   "ref": "LAY5A0979E6D6PLACE",
+   "space": "Home21",
+   "kind": "sack",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:065C97",
+     "count": 3,
+     "why": "today's bread"
+    },
+    {
+     "item": "Skyrim.esm:04B0BA",
+     "count": 2,
+     "why": "grain"
+    }
+   ],
+   "owner_household": "gideon.household.Home21",
+   "why": "the day's flour by the oven, as a maker set a barrel with its flat sacks: laid as its maker laid it: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.H0SZAYEXPN1TB6PCTY7S3F6CJF"
+   ]
+  },
+  {
+   "ref": "LAY62CE32DD99PLACE",
+   "space": "Home21",
+   "kind": "sack",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B40",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "King of the Murkmire.esp:0FD88B",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_household": "gideon.household.Home21",
+   "why": "the dry stock of grain in the loft over the oven's warmth: laid as its maker laid it: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.H0SZAYEXPN1TB6PCTY7S3F6CJF"
+   ]
+  },
+  {
+   "ref": "LAY6304AB3ADDPLACE",
+   "space": "Home21",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 5,
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:0AD638",
+     "count": 1,
+     "why": "clean, and folded away"
+    }
+   ],
+   "owner_household": "gideon.household.Home21",
+   "why": "his few clothes and coin at the bed's foot: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.H0SZAYEXPN1TB6PCTY7S3F6CJF"
+   ]
+  },
+  {
+   "ref": "LAY7838533495PLACE",
+   "space": "Home21",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:0AD638",
+     "count": 1,
+     "why": "clean, and folded away"
+    }
+   ],
+   "owner_household": "gideon.household.Home21",
+   "why": "his clothes upstairs: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.H0SZAYEXPN1TB6PCTY7S3F6CJF"
+   ]
+  },
+  {
+   "ref": "LAY81B83DA37DPLACE",
+   "space": "Home21",
+   "kind": "sack",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B40",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "King of the Murkmire.esp:0FD88B",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_household": "gideon.household.Home21",
+   "why": "a sack beside the grain barrel: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.H0SZAYEXPN1TB6PCTY7S3F6CJF"
+   ]
+  },
+  {
+   "ref": "LAY89D51268EBPLACE",
+   "space": "Home21",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "gideon.household.Home21",
+   "why": "by the bed's head: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.H0SZAYEXPN1TB6PCTY7S3F6CJF"
+   ]
+  },
+  {
+   "ref": "LAY8ED8FB50D1PLACE",
+   "space": "Home21",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:065C97",
+     "count": 3,
+     "why": "today's bread"
+    },
+    {
+     "item": "Skyrim.esm:04B0BA",
+     "count": 2,
+     "why": "grain"
+    }
+   ],
+   "owner_household": "gideon.household.Home21",
+   "why": "the day's flour by the oven, as a maker set a barrel with its flat sacks: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.H0SZAYEXPN1TB6PCTY7S3F6CJF"
+   ]
+  },
+  {
+   "ref": "LAYF75409FC4CPLACE",
+   "space": "Home21",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B40",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_household": "gideon.household.Home21",
+   "why": "the dry stock of grain in the loft over the oven's warmth: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.H0SZAYEXPN1TB6PCTY7S3F6CJF"
+   ]
+  },
+  {
+   "ref": "LAY0BECD164AEPLACE",
+   "space": "exterior",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:045C28",
+     "count": 3,
+     "why": "lavender"
+    },
+    {
+     "item": "Skyrim.esm:077E1C",
+     "count": 2,
+     "why": "dried flowers"
+    }
+   ],
+   "owner_household": "gideon.household.HomeUpperGateHerbDryer",
+   "why": "with herbs: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.JVDBNYH7PMSBAM735PK943G7S9"
+   ]
+  },
+  {
+   "ref": "LAY11D1C375FCPLACE",
+   "space": "exterior",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_faction": "gideon.town",
+   "why": "pots stood out on the ground before the potter's shelves: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY1D8FC315E9PLACE",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:106E1A",
+     "count": 1,
+     "why": "fish, salted down"
+    },
+    {
+     "item": "King of the Murkmire.esp:0FD88B",
+     "count": 1,
+     "why": "smoked michinitl"
+    }
+   ],
+   "owner_household": "gideon.household.Home38",
+   "why": "fish put down in brine, out of the sun against the wall: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.HHJ0MD8K2G64TQGZZAE7AQ62F3"
+   ]
+  },
+  {
+   "ref": "LAY24B136C01APLACE",
+   "space": "exterior",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_faction": "gideon.town",
+   "why": "the garden is watered from these: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY2B4CEAD27BPLACE",
+   "space": "exterior",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_faction": "gideon.town",
+   "why": "the garden is watered from these: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY2F8DE9EDFEPLACE",
+   "space": "exterior",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:0F5CBB",
+     "count": 1,
+     "why": "among the papers"
+    }
+   ],
+   "owner_faction": "gideon.town",
+   "why": "with petitionersbench: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY386F9DA484PLACE",
+   "space": "exterior",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_faction": "gideon.town",
+   "why": "with readersbench: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY3A2BE441DDPLACE",
+   "space": "exterior",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:03EADD",
+     "count": 1,
+     "why": "a draught against the road"
+    },
+    {
+     "item": "King of the Murkmire.esp:005C43",
+     "count": 2,
+     "why": "bread for the way"
+    }
+   ],
+   "owner_faction": "gideon.town",
+   "why": "with pilgrimsbench: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY3C9DE87A30PLACE",
+   "space": "exterior",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_faction": "gideon.town",
+   "why": "with clayurns: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY42F78A15A1PLACE",
+   "space": "exterior",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_faction": "gideon.town",
+   "why": "with clayurns: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY432110D9E8PLACE",
+   "space": "exterior",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "gideon.household.Lodge1",
+   "why": "with readersbench: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.50ZYHSWK9FVTQ5K4P8Q4Z0F8F8"
+   ]
+  },
+  {
+   "ref": "LAY45B38E24BCPLACE",
+   "space": "exterior",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_faction": "gideon.town",
+   "why": "store jars kept cool under the wall: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY4DF9F59296PLACE",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:065C97",
+     "count": 3,
+     "why": "today's bread"
+    },
+    {
+     "item": "Skyrim.esm:04B0BA",
+     "count": 3,
+     "why": "grain"
+    }
+   ],
+   "owner_faction": "gideon.town",
+   "why": "with Home21-bakerydoor: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY55C93F0905PLACE",
+   "space": "exterior",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:85C5A9",
+     "count": 2,
+     "why": "the catch"
+    }
+   ],
+   "owner_household": "gideon.household.HomeUpperGateEelSeller",
+   "why": "with eels: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.X4BVTJG92MYC7NSKV32JWV7JS9"
+   ]
+  },
+  {
+   "ref": "LAY57DEC340B2PLACE",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:85C5AB",
+     "count": 2,
+     "why": "smoked eelfin, put by"
+    }
+   ],
+   "owner_household": "gideon.household.Home24",
+   "why": "with smoker: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.Z6PEPKXD510V8SKSGFF6T0NT8F"
+   ]
+  },
+  {
+   "ref": "LAY584A84F6BEPLACE",
+   "space": "exterior",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_faction": "gideon.town",
+   "why": "with clayurns: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY5D8284A4E7PLACE",
+   "space": "exterior",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_faction": "gideon.town",
+   "why": "visitors leave flowers and lights here: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY6133C34907PLACE",
+   "space": "exterior",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:0F5CAD",
+     "count": 1,
+     "why": "among the papers"
+    }
+   ],
+   "owner_faction": "gideon.town",
+   "why": "with petitionersbench: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY6ABA1E9013PLACE",
+   "space": "exterior",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:045C28",
+     "count": 3,
+     "why": "lavender"
+    },
+    {
+     "item": "Skyrim.esm:077E1E",
+     "count": 3,
+     "why": "dried flowers"
+    }
+   ],
+   "owner_household": "gideon.household.Home15",
+   "why": "with offeringseller: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.D93Y806C7C5RV77M0G8J0NV3W4"
+   ]
+  },
+  {
+   "ref": "LAY80F89E1817PLACE",
+   "space": "exterior",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:0800E4",
+     "count": 4,
+     "why": "cord, coiled"
+    }
+   ],
+   "owner_faction": "gideon.town",
+   "why": "with netmending: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY8198BE704BPLACE",
+   "space": "exterior",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_faction": "gideon.town",
+   "why": "the garden is watered from these: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY83D61A178FPLACE",
+   "space": "exterior",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_faction": "gideon.town",
+   "why": "with jarsintheshade: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY85DB618817PLACE",
+   "space": "exterior",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:03EADD",
+     "count": 1,
+     "why": "a draught against the road"
+    },
+    {
+     "item": "King of the Murkmire.esp:005C43",
+     "count": 2,
+     "why": "bread for the way"
+    }
+   ],
+   "owner_faction": "gideon.town",
+   "why": "with pilgrimsbench: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY9482CF31C6PLACE",
+   "space": "exterior",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_faction": "gideon.town",
+   "why": "with potsforsale: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY98DB00846DPLACE",
+   "space": "exterior",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:0800E4",
+     "count": 4,
+     "why": "cord, coiled"
+    }
+   ],
+   "owner_faction": "gideon.town",
+   "why": "with trapsandrope: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY99EED5A54FPLACE",
+   "space": "exterior",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_faction": "gideon.town",
+   "why": "with jarsintheshade: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY9B8673A949PLACE",
+   "space": "exterior",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:0FD88B",
+     "count": 1,
+     "why": "smoked michinitl"
+    }
+   ],
+   "owner_household": "gideon.household.Home29",
+   "why": "with brinecasks: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.E8AWFS8043Z8SHECCS9ZPVEGSE"
+   ]
+  },
+  {
+   "ref": "LAY9CF2125839PLACE",
+   "space": "exterior",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_faction": "gideon.town",
+   "why": "with jarsintheshade: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY9D550CF77APLACE",
+   "space": "exterior",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_faction": "gideon.town",
+   "why": "the garden is watered from these: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAYA7FA3871DFPLACE",
+   "space": "exterior",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_faction": "gideon.town",
+   "why": "store jars kept cool under the wall: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAYB6D3FBF598PLACE",
+   "space": "exterior",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:045C28",
+     "count": 3,
+     "why": "lavender"
+    },
+    {
+     "item": "Skyrim.esm:077E1E",
+     "count": 3,
+     "why": "dried flowers"
+    }
+   ],
+   "owner_faction": "gideon.town",
+   "why": "with Home19-templejars: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAYBF53AA0C0APLACE",
+   "space": "exterior",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:0800E4",
+     "count": 2,
+     "why": "cord, coiled"
+    }
+   ],
+   "owner_household": "gideon.household.Home29",
+   "why": "with netmending: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.E8AWFS8043Z8SHECCS9ZPVEGSE"
+   ]
+  },
+  {
+   "ref": "LAYC1A16D59C2PLACE",
+   "space": "exterior",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_faction": "gideon.town",
+   "why": "the garden is watered from these: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAYC27DDC16D4PLACE",
+   "space": "exterior",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_faction": "gideon.town",
+   "why": "with clayurns: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAYCB5708D96BPLACE",
+   "space": "exterior",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_faction": "gideon.town",
+   "why": "Ri'shana, seller of Onkobra pottery: the pots she has no room for inside: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAYDA46677FFFPLACE",
+   "space": "exterior",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_faction": "gideon.town",
+   "why": "Ysolde Marrec, the temple's bard and singer: sweet water for the temple: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAYE42FE830E8PLACE",
+   "space": "exterior",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:85C5AB",
+     "count": 2,
+     "why": "smoked eelfin, put by"
+    }
+   ],
+   "owner_household": "gideon.household.Home24",
+   "why": "with smoker: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.Z6PEPKXD510V8SKSGFF6T0NT8F"
+   ]
+  },
+  {
+   "ref": "LAYEB06DE3565PLACE",
+   "space": "exterior",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_faction": "gideon.town",
+   "why": "with clayurns: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAYF2C1769367PLACE",
+   "space": "exterior",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_faction": "gideon.town",
+   "why": "with readersbench: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAYFB9301BE7BPLACE",
+   "space": "exterior",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_faction": "gideon.town",
+   "why": "store jars kept cool under the wall: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAYFF731E8ACAPLACE",
+   "space": "exterior",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:0800E4",
+     "count": 2,
+     "why": "cord, coiled"
+    }
+   ],
+   "owner_household": "gideon.household.HomeUpperGateEelSeller",
+   "why": "with netmending: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.JTETGSPPCABYXBF660A51D1FHX"
+   ]
+  }
+ ],
  "loose": [],
  "possessions": [
   {
@@ -2414,14 +3349,14 @@
      "why": "T3 RestoreHealth (grade 3)"
     },
     {
-     "item": "BosmerArmorMATY743.esp:0089C2",
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1979D8",
      "count": 2,
-     "why": "T4 dagger (made here (an import gate or maker, 0 km by road))"
+     "why": "T4 dagger: marsh obsidian, bought from the diggers who bring old stone in"
     },
     {
-     "item": "BosmerArmorMATY743.esp:00948A",
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1979D0",
      "count": 2,
-     "why": "T4 bow (made here (an import gate or maker, 0 km by road))"
+     "why": "T4 bow: marsh wood and obsidian, the dearest the store has"
     },
     {
      "item": "Skyrim.esm:02E4F4",
@@ -2605,9 +3540,9 @@
      "why": "T3 boots (made here (an import gate or maker, 0 km by road))"
     },
     {
-     "item": "BosmerArmorMATY743.esp:002DDC",
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:197A0B",
      "count": 2,
-     "why": "T4 helmet (made here (an import gate or maker, 0 km by road))"
+     "why": "T4 helmet: a marsh obsidian eagle helm, to go with the smith's obsidian blade"
     },
     {
      "item": "Skyrim.esm:0800E4",
@@ -2785,6 +3720,11 @@
      "item": "Skyrim.esm:0AE723",
      "count": 3,
      "why": "her cure for marsh fever, brewed so that a foreigner can drink it (give 7; made here)"
+    },
+    {
+     "item": "Skyrim.esm:03EB0C",
+     "count": 1,
+     "why": "T5: the great draught of regeneration, the dearest thing in the city's open sale, one at a time"
     }
    ],
    "why": "a Lukiul herbalist selling swamp herbs and potions: vanilla's trader-apothecary gold times P5's 1.5; tiers T1 to T5, fewer of each tier upward, within a list value of 4500",
@@ -2832,6 +3772,16 @@
      "item": "Skyrim.esm:034C5E",
      "count": 4,
      "why": "plain ale, the ale the give names, Cyrodiilic brew carried up Blackwood Way (carried in)"
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 6,
+     "why": "torches for guests who walk home after dark"
+    },
+    {
+     "item": "Skyrim.esm:0AE723",
+     "count": 2,
+     "why": "a cure for the swamp's fevers, asked for at any bathhouse"
     }
    ],
    "why": "Junia Seeleesh's bathhouse inn on Blackwood Way (give 9): swamp food a foreign stomach can manage, wine and ale; made here first; vanilla's innkeeper gold 100 times P5's 1.5",
@@ -3653,7 +4603,8 @@
     {
      "item": "PrvtI_ArgonianWeapons.esp:000826",
      "count": 2,
-     "why": "T1 dagger: the fishing knife a smoker guts with"
+     "why": "T1 dagger: the fishing knife a smoker guts with",
+     "exception": "the bone knife of the fish trade, sold by the stall that guts with it: a tool, not arms"
     }
    ],
    "why": "a fish smoker's stall in the fish court: smoked eel and smoked river fish (give 21): vanilla's food-seller gold 100 times P5's 1.5; a poor stallholder's short list",
@@ -3700,7 +4651,8 @@
     {
      "item": "PrvtI_ArgonianWeapons.esp:000826",
      "count": 2,
-     "why": "T1 dagger: the fishing knife eels are opened with"
+     "why": "T1 dagger: the fishing knife eels are opened with",
+     "exception": "the bone knife of the fish trade, sold by the stall that guts with it: a tool, not arms"
     }
    ],
    "why": "an eel dealer's stall in the fish court: eel, salt-fish and shellfish from Olvani (give 22): vanilla's food-seller gold 100 times P5's 1.5; a poor stallholder's short list",
@@ -3872,9 +4824,9 @@
      "use": "a skill book: teaches Illusion"
     },
     {
-     "item": "Skyrim.esm:01AFCB",
+     "item": "Skyrim.esm:01AFC6",
      "count": 1,
-     "why": "a book left by a debtor and sold by the court",
+     "why": "a book on alchemy left by a debtor and sold by the court",
      "use": "a skill book: teaches Alteration"
     },
     {
@@ -4015,24 +4967,19 @@
      "why": "an old legion helmet the diggers brought back"
     },
     {
-     "item": "Here There Be Monsters - Curse of Cipactli.esp:035EEE",
-     "count": 2,
-     "why": "a Kothringi scimitar from the slip at Pelaxis"
+     "item": "PrvtI_ArgonianWeapons.esp:000825",
+     "count": 1,
+     "why": "an old bone spear, its haft renewed, from a drowned village on the Onkobra"
     },
     {
-     "item": "Here There Be Monsters - Curse of Cipactli.esp:5A996D",
+     "item": "King of the Murkmire.esp:030638",
      "count": 1,
-     "why": "a burial mask of the Kothringi"
+     "why": "a wooden burial mask of the marsh's own dead, painted red"
     },
     {
      "item": "Here There Be Monsters - Curse of Cipactli.esp:1979D1",
      "count": 1,
      "why": "a stone knife from a xanmeer"
-    },
-    {
-     "item": "Here There Be Monsters - Curse of Cipactli.esp:035EF9",
-     "count": 20,
-     "why": "arrows with old Kothringi heads"
     },
     {
      "item": "Aves SkyAmulet.esp:00659D",
@@ -4581,11 +5528,6 @@
      "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F7D",
      "count": 40,
      "why": "bamboo arrows, the cheap ones"
-    },
-    {
-     "item": "Here There Be Monsters - Curse of Cipactli.esp:035EF9",
-     "count": 15,
-     "why": "Kothringi arrows, their old heads on new shafts"
     },
     {
      "item": "Here There Be Monsters - Curse of Cipactli.esp:1979CE",

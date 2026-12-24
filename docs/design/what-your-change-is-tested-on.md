@@ -57,7 +57,7 @@ The lane check judges the rows your branch changed: `tooling/check_my_place.sh <
 runs, `python -m tools.places.lanecheck`). It takes every row changed since your branch left main, runs the draft
 check's rules those rows reach (seat, lights, signs, ways, doors of the changed rooms, rooms (every thing of
 ours in a changed room on a real surface and cut into nothing, by its triangles; cured by the room's `settle`), life, glaze,
-promises, serves, blocks (a kit city's street blocks as its pieces now stand and are modelled; cured by its last intake step,
+promises, serves, stock (below), blocks (a kit city's street blocks as its pieces now stand and are modelled; cured by its last intake step,
 `python -m tools.kits.economy.blocks <the kit's places> --write`)) and prints each finding of your branch as `FAIL`; a finding main already has is printed apart as main's
 and never blocks. Run it after each hand change, not once at the end: a fault is cheapest the minute it is made.
 Helstrom with a change to its outdoor pieces: measured below. Nothing is built before landing; the place's game files
@@ -84,6 +84,12 @@ command (`git rebase origin/main`, then `python -m tools.places refresh <place>`
   hall, inn, temple or barracks; anyone else sent to work there makes a player who follows them trespass. The draft
   check in `make land` runs it.
 - Every person has a face and clothes the player's files hold, and no two people of a place share one (**faces**).
+- What a person sells, wears, stores or leaves lying keeps the owner's 34 rules on stock (**stock**): `python -m
+  tools.places.stock.rules <place>` judges the stock source's own rows in seconds, with no built place, and names the rule, the
+  holder, the item and the cure (`--table`: what judges each of the 34, and why four cannot be judged by a tool). The lane check
+  runs it for a change to the place's stock source, people source, people or refs, `make land` runs it at every place for a change to
+  a rule or a scale, and the built stock check runs it after landing. A new break fails; one main already has is main's; one that waits
+  on another step is a row of the place's `stock_owed.jsonl`, and a row whose break is gone fails until it is deleted.
 - A trader, smith or innkeeper has their service, stock and hours (**services**, **stock**). A person's service
   and a promise row refer to the record's give by its seq, never copying its words, so a reworded give changes no
   place file and owes no place check; `make land` runs `python -m tools.places.services_match` (seconds) on every

@@ -211,7 +211,8 @@ def places_of(paths: list[str]) -> list[str]:
     if str(REPO) not in sys.path:
         sys.path.insert(0, str(REPO))
     said = [p for p in paths if p.startswith("newworld/sources/programmes/") and p.endswith(".json")]
-    if not said and not any(p.startswith("newworld/places/") for p in paths):
+    goods = stocked(paths)   # what is in the place and who holds it
+    if not said and not goods and not any(p.startswith("newworld/places/") for p in paths):
         return []   # no place file: nothing to import (a tree without the place tools, as a test's own repo, lands too)
     try:
         from tools.places.check import OWED_LISTS   # a built check's owed list: that check reads it, no draft check does
@@ -231,11 +232,23 @@ def places_of(paths: list[str]) -> list[str]:
                 and place_reads(p) \
                 and (REPO / "newworld/places" / parts[2] / "place.json").exists():
             out.add(parts[2])
+    out |= {s for s in goods if (REPO / "newworld/places" / s / "place.json").exists()}
     for p in said:   # a city's programme says what each room gives, the rooms of a fort built with it among them
         doc = json.loads((REPO / p).read_text()) if (REPO / p).exists() else {}
         out |= {s for s in {Path(p).stem, *(r.get("site") for r in doc.get("rooms") or [])}
                 if s and (REPO / "newworld/places" / s / "place.json").exists()}
     return sorted(out)
+
+
+STOCK_RULES = ("tools/places/stock/rules.py", "tools/places/stock/useful.py", "tools/places/stock/spread.py", "tools/places/stock/dress.py",
+               "tools/places/stock/reach.py", "newworld/sources/stock/reach.json", "newworld/sources/stock/items.json",
+               "newworld/sources/stock/item_material.json", "newworld/sources/stock/materials.json")
+
+
+def stocked(paths: list[str]) -> list[str]:
+    """The places whose stock or people source changed and that hold stock."""
+    pids = {Path(p).stem for p in paths if p.startswith(("newworld/sources/stock/places/", "newworld/sources/people/")) and p.endswith(".json")}
+    return sorted(p for p in pids if (REPO / "newworld/sources/stock/places" / f"{p}.json").exists())
 
 
 def stands_changed(paths: list[str]) -> bool:
@@ -1076,6 +1089,18 @@ def main(argv=None) -> int:
                   [_py(), "-m", "tools.places.lanecheck", *places_of(paths), "--base", a.base or "origin/main"],
                   "python -m tools.places.lanecheck <place>: mend each FAIL line (this branch's own); a line marked "
                   "main's is not this branch's and never blocks", budget=PLACE_BUDGET)
+    undrafted = [s for s in stocked(paths) if s not in places_of(paths)]
+    if ok and undrafted:   # a place stocked or peopled with no draft yet: its stock rules alone
+        ok = step(f"stock rows changed ({', '.join(undrafted)})",
+                  [_py(), "-m", "tools.places.lanecheck", *undrafted, "--base", a.base or "origin/main"],
+                  "python -m tools.places.stock.rules <place> names each row and its rule (place-stock)")
+    if ok and any(p.startswith(STOCK_RULES) for p in paths):   # a rule or a scale changed: every place, under a minute
+        ok = step("the stock rules at every place", [_py(), "-m", "tools.places.stock.rules"],
+                  "python -m tools.places.stock.rules names each break: cure it in the stock source, or, for a new rule, "
+                  "owe it (--owe <place>) and tell the place's agent")
+    if ok and any(p.startswith("newworld/story/quests/") or p == "tools/places/stock/rules.py" for p in paths):
+        ok = step("quest rewards are ordinary items", [_py(), "-m", "tools.places.stock.rules", "--quests"],
+                  "python -m tools.places.stock.rules --quests names each reward (quest-write)")
     if ok and stands_changed(paths):   # every drafted place, about 7 s
         ok = step("goods on show at every trader's stand", [_py(), "-m", "tools.places.displays"],
                   "python -m tools.places.displays names each piece: take out what the trader does not sell, or lay "

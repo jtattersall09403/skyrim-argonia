@@ -2241,12 +2241,10 @@ def check_levelled(ctx) -> list[str]:
 
 
 def check_stock(ctx) -> list[str]:
-    from tools.places.stock import useful, verify
+    from tools.places.stock import rules, verify
     bad = verify.check_stock(ctx)
     if ctx.get("stock"):
-        bad += useful.faults(ctx["place_id"])   # each seller's list of use to the player (place-stock, Traders' lists)
-        from tools.places.stock import spread
-        bad += spread.faults(ctx["place_id"])   # the place's goods reach its band (place-stock, Traders' lists)
+        bad += rules.faults(ctx["place_id"], notes=NOTES)   # the owner's stock rules, on the source rows (the lane check's own)
         from tools.places.stock import ground
         if ground.CATALOGUE.exists():   # the base catalogue a build makes; a test's tree has none
             bad += ground.faults(ctx["place_id"])   # every item it sells, sets out or hands out shows a model (place-stock)
@@ -3039,7 +3037,7 @@ CHECKS = {"plugin": check_plugin, "seat": check_seat, "overlap": check_overlap, 
 # on the day it lands, each cured by the place's agent and its row deleted), never red on them
 # (docs/design/what-your-change-is-tested-on.md; tools/tests/test_places_owed_lists.py)
 OWED_LISTS = {"footing": "footing_owed.jsonl", "owners": "owners_owed.jsonl", "takeable": "takeable_owed.jsonl",
-              "kitsigns": "kitsigns_owed.jsonl"}
+              "kitsigns": "kitsigns_owed.jsonl", "stock": "stock_owed.jsonl"}
 CHECKS_BEFORE_OWED = ("plugin", "seat", "overlap", "doors", "people", "population", "navmesh", "streets", "land", "clear",
                       "services", "nordic", "rulings", "rooms", "levelled", "jail", "primitives", "stock", "promises",
                       "parity", "faces", "wildlife")

@@ -500,6 +500,7 @@ vanilla's level gates (`docs/research/skyrim/stocking-yields.md`). How a place's
   number, by road distance to the nearest maker or import gate.
 - Budget: a container's significant things together stay within its tier's `value_max` times its owner's share.
 - Never: a `never_material` (judged on our material, not the keyword) or a Skyrim-only kit (decision 0006).
+- The owner's rules on goods (`python -m tools.places.stock.rules <place>`), judged on this source's own rows by the lane check and the built check.
 - The material checks (`python -m tools.places stock reach <place>`, required by `handover`): each row's material is one the place reaches (`material_reach`), its region does not mark absent, its place class holds at all, and its holder's trade kit would own; `stock mix <place>` prints the gear against the expected mix and the rule behind each share ([items](items.md)).
 
 **The split.** `python -m tools.places stock classify <place>` sorts every container, loose item and person's item

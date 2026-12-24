@@ -279,7 +279,9 @@ The kit's `reserves` (a bed, a chest, a seat, a sentry's or a follower's spot, a
 spots <room dir>` lists a room's spots, read only: each role, where the thing's underside stands (the kit's reserve
 height is an underside, never an origin), its turn and its extent. Each spot is filled from what is
 authored for its room, placed by code: by `place-interiors` (beds, chests, seats), `place-stock` (what is in them), `place-light` and `place-story`, as any
-room of ours is furnished. Every door, hatch and gate leaf the kit built (its DOOR rows and their slots) is the
+room of ours is furnished. The kit's street brings containers and goods on stalls of its own: after an intake `python -m
+tools.places.stock.fill <place> --placed` writes each new container's row, and `python -m tools.places.stock.rules <place>` names
+each ware on a stall its seller does not sell (`place-stock`, section 5). Every door, hatch and gate leaf the kit built (its DOOR rows and their slots) is the
 kit's, never placed, moved, swapped or fitted by us, and an opening it left without a leaf stays as built
 (`place-doors`, rule 3). A light kit models its leaf from the hinge; `refs` hangs it by its own edge, and every door of
 a room is paired, the second and the third with the first.

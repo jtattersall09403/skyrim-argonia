@@ -458,7 +458,7 @@ def formids_part(name: str) -> bool:
     from tools.places import formids
     return formids.is_part(name)
 CHECKED_TOO = ("promises.jsonl", "quests.jsonl", "footing_owed.jsonl", "owners_owed.jsonl", "takeable_owed.jsonl",
-               "kitsigns_owed.jsonl", "kit_services.json")
+               "kitsigns_owed.jsonl", "stock_owed.jsonl", "kit_services.json")
 # files the build once read into its key and reads no more: a plan keyed with them still stands (key_stands);
 # quests.jsonl is the quest spots (the quest plugin places them; the checks read them), posts.json the proving
 # ground's station posts (tools/questform/provingground/stations.py reads them)
@@ -468,7 +468,7 @@ ONCE_BUILT = ("quests.jsonl", "posts.json")
 # draft-check row's is read by the draft check alone, a built check's (check.OWED_LISTS) reruns that check
 CHECK_READS = {"promises.jsonl": ("promises",), "quests.jsonl": ("promises",), "footing_owed.jsonl": ("footing",),
                "owners_owed.jsonl": ("owners",), "takeable_owed.jsonl": ("takeable",), "talk": ("services",),
-               "kitsigns_owed.jsonl": ("kitsigns",), "kit_services.json": ("kitsigns",)}
+               "kitsigns_owed.jsonl": ("kitsigns",), "stock_owed.jsonl": ("stock",), "kit_services.json": ("kitsigns",)}
 CHECK_ONLY_SUFFIX = ("_owed.json", "_owed.jsonl")
 
 

@@ -109,6 +109,126 @@
    "cites": [
     "place_give:imperial-ruin-m25-m85/3"
    ]
+  },
+  {
+   "ref": "LAYB2032096A6PLACE",
+   "space": "exterior",
+   "kind": "chest",
+   "lock": "Adept",
+   "security": "S3",
+   "tier": "T3",
+   "gold": 240,
+   "items": [
+    {
+     "item": "Skyrim.esm:063B42",
+     "count": 1,
+     "worn": false,
+     "why": "a ruby, one buyer's whole payment, T3"
+    },
+    {
+     "item": "Skyrim.esm:0877B1",
+     "count": 1,
+     "worn": false,
+     "why": "a silver ring set with a ruby, taken in trade, T3"
+    }
+   ],
+   "why": "this week's money: the smugglers' strongbox at the hardest spot of a hostile place, at the reward band's own tier (D3, T3) and twice its gold; nobody's, as a hostile band's chests are; behind an Adept lock (S3)",
+   "cites": [
+    "place_give:imperial-ruin-m25-m85/1"
+   ]
+  },
+  {
+   "ref": "LAY28B8E00EA4PLACE",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S0",
+   "tier": "T2",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:0B91D7",
+     "count": 1,
+     "why": "the good bottle"
+    }
+   ],
+   "why": "brandy, the duty unpaid: best tier T2, no one owns it, and it is open (S0)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY3DA2165411PLACE",
+   "space": "exterior",
+   "kind": "sack",
+   "security": "S0",
+   "tier": "T2",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:0D8E3F",
+     "count": 2,
+     "why": "moon sugar, under the salt"
+    },
+    {
+     "item": "Skyrim.esm:034D22",
+     "count": 3,
+     "why": "garlic, kept dry"
+    },
+    {
+     "item": "Skyrim.esm:0669A5",
+     "count": 2,
+     "why": "leeks"
+    }
+   ],
+   "why": "salt on top, moon sugar under it: best tier T2, no one owns it, and it is open (S0)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY4D8446C2BEPLACE",
+   "space": "exterior",
+   "kind": "chest",
+   "security": "S0",
+   "tier": "T2",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:85C5A9",
+     "count": 3,
+     "why": "the catch"
+    }
+   ],
+   "why": "fish on top, so the pier smells of an honest trade: best tier T2, no one owns it, and it is open (S0)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY66E8D6B7EEPLACE",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S0",
+   "tier": "T2",
+   "gold": 0,
+   "items": [],
+   "why": "he rests the bow on it: best tier T2, no one owns it, and it is open (S0)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAYAECF51574CPLACE",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S0",
+   "tier": "T2",
+   "gold": 0,
+   "items": [],
+   "why": "its fellow: best tier T2, no one owns it, and it is open (S0)",
+   "cites": [
+    "fill:words"
+   ]
   }
  ],
  "loose": [

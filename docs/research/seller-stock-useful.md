@@ -38,7 +38,7 @@ Measured on 2026-12-09 by `python3 -m tools.places.stock.spread`, against `reach
 
 | Place | Band | Lists reach | Best store holding goods | Shortfall |
 |---|---|---|---|---|
-| helstrom | P5 (capital) | T3 | S3 (Adept), T3 | lists must reach T5 at three sellers; an S5 store of T5 goods is owed (both owed to Helstrom's agent in `spread_owed.jsonl`) |
+| helstrom | P5 (capital) | T3 | S3 (Adept), T3 | lists must reach T5 at three sellers; an S5 store of T5 goods is owed (both owed when this was measured; `python -m tools.places.stock.rules helstrom` says how it stands) |
 | jal-veesa | P3 | T3 | S2, T2 | none |
 | outpost-m11-m63 | P1 | no seller | S0, T1 | none |
 | outpost-m13-m65 | P1 | T2 | S2, T2 | none |
