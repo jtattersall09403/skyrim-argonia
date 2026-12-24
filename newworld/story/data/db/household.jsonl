@@ -105,7 +105,6 @@
 {"id":"thorn.household.Canal04","place_id":"thorn","home_space":"Canal04_1"}
 {"id":"thorn.household.Canal04Return1","place_id":"thorn","home_space":"Canal04Return1"}
 {"id":"thorn.household.Canal04Return1_1","place_id":"thorn","home_space":"Canal04Return1_1"}
-{"id":"thorn.household.Canal04Return1_3","place_id":"thorn","home_space":"Canal04Return1_3"}
 {"id":"thorn.household.Canal05","place_id":"thorn","home_space":"Canal05"}
 {"id":"thorn.household.Canal05Return1","place_id":"thorn","home_space":"Canal05Return1"}
 {"id":"thorn.household.Canal06","place_id":"thorn","home_space":"Canal06"}
@@ -124,6 +123,7 @@
 {"id":"thorn.household.Canal16Stilt","place_id":"thorn","home_space":"Canal16Stilt"}
 {"id":"thorn.household.Canal17","place_id":"thorn","home_space":"Canal17"}
 {"id":"thorn.household.Canal17Stilt","place_id":"thorn","home_space":"Canal17Stilt"}
+{"id":"thorn.household.Canal18","place_id":"thorn","home_space":"Canal18"}
 {"id":"thorn.household.Canal18Stilt","place_id":"thorn","home_space":"Canal18Stilt"}
 {"id":"thorn.household.Canal19","place_id":"thorn","home_space":"Canal19"}
 {"id":"thorn.household.Canal19_1","place_id":"thorn","home_space":"Canal19_1"}

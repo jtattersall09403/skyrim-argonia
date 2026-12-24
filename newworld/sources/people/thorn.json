@@ -45,8 +45,8 @@
    "name": null
   },
   {
-   "id": "thorn.household.Canal04Return1_3",
-   "home_space": "Canal04Return1_3",
+   "id": "thorn.household.Canal18",
+   "home_space": "Canal18",
    "name": null
   },
   {
@@ -1218,7 +1218,7 @@
    "race": "ArgonianRace",
    "culture_id": "crimson-red",
    "household": {
-    "id": "thorn.household.Canal04Return1_3",
+    "id": "thorn.household.Canal18",
     "role": "head"
    },
    "role": "resident",
