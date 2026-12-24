@@ -1332,3 +1332,4 @@
 {"item": "ask:i131-50:landed", "state": "done", "evidence": "759cc6500: Castle Giovesse's ward is level: its ground raised to the kit's own between the walls' feet, 1.6 m at the deepest", "at": "2026-12-24T08:28:34Z"}
 {"item": "ask:i131-52:landed", "state": "done", "evidence": "956de2ce8: Tsonac's streets are drawn in 16 blocks: 138 draws where its pieces took 1,015, not one face changed", "at": "2026-12-24T08:28:34Z"}
 {"item": "ask:i131-52:landed", "state": "done", "evidence": "21ac27f98: A kit city's street blocks are checked against its pieces and their models; Gideon's boats and signs keep their red pain", "at": "2026-12-24T09:02:03Z"}
+{"item": "ask:i131-51:landed", "state": "done", "evidence": "85056e025: A counter shows what its own seller sells, and each thing worth taking that a run lays down has its stock row, so the bu", "at": "2026-12-24T09:53:20Z"}
