@@ -331,3 +331,4 @@
 {"slug": "quest:MN15", "title": "MN15 on main as a record", "steps": ["landed", "deployed", "seen"], "evidence": "af7f0b762", "at": "2026-12-24T19:45:25Z"}
 {"slug": "quest:MN16", "title": "MN16 on main as a record", "steps": ["landed", "deployed", "seen"], "evidence": "af7f0b762", "at": "2026-12-24T19:46:49Z"}
 {"slug": "quest:MN17", "title": "MN17 on main as a record", "steps": ["landed", "deployed", "seen"], "evidence": "af7f0b762", "at": "2026-12-24T19:48:45Z"}
+{"slug": "mn02-moss-three-ways", "title": "MN02: the moss under Highwater taken three ways: taken from the satchel behind Wades-in-Late unseen (his band's theft law), given by him (Speech 20, the satchel turns the player's), and after a fight with him; reached dry-foot from the stone beach over the floating leaves", "steps": ["landed", "deployed", "seen"], "evidence": "lead's order for the owner's change to Highwater, kit pull request 12, 2026-12-24", "at": "2026-12-24T22:05:11Z"}
