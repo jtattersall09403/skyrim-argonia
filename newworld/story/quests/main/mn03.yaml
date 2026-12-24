@@ -54,7 +54,7 @@ startWhen:
   - 90
 start: 10
 recordStatus: design
-foundation: "Built from main-plot.md §5 quest 3. Vosh-Leera gives the player a cup of sap (Skyrim's potion bottle under our name); the player drinks it in front of her by a line. The stage it sets fades the screen to black and shows the vision's words on a message box while it is black (the approved fade-with-message block); the player then tells it to her line by line, and she names Teel-Fen, south of the town, whose young Hist grew from Jal-Veesa's roots. Heem-Jasa shows the grey paste in the young tree's closed scar and sends the player along the line of seed dolls as large as people that the wardens have grown to guard the tree, to the first one that Heem-Jasa grew, a hollow turtle that lies on its side with no head, where three Unbound sap-takers keep jars of sap. The player fights them, shoots them from cover or passes them by stealth to take the note (taking it moves the quest; a jar lies beside it to take as well). Back at the tree Heem-Jasa asks whether her tree will live: the truth opens her Alchemy training (Adept) and her stall; a comfort gives three potions of Cure Poison on the spot and leaves her training and stall closed. The note orders the crew to bring their jars to Karsh-Naal Camp, which starts MN04. Heem-Jasa is someone the main quest cannot go on without until the player holds the note: her death before then fails the quest with the main quest's message; after it, the note carries the player on."
+foundation: "Built from main-plot.md §5 quest 3. Vosh-Leera gives the player a cup of sap (Skyrim's potion bottle under our name); the player drinks it in front of her by a line. The stage it sets fades the screen to black and shows the vision's words on a message box while it is black (the approved fade-with-message block); the player then tells it to her line by line, and she names Teel-Fen, south of the town, whose young Hist grew from Jal-Veesa's roots. Heem-Jasa shows the grey paste in the young tree's closed scar and sends the player along the line of seed dolls as large as people that the wardens have grown to guard the tree, to the first one that Heem-Jasa grew, a hollow crocodile that lies on its side with no head, where three Unbound sap-takers keep jars of sap. The player fights them, shoots them from cover or passes them by stealth to take the note (taking it moves the quest; a jar lies beside it to take as well). Back at the tree Heem-Jasa asks whether her tree will live: the truth opens her Alchemy training (Adept) and her stall; a comfort gives three potions of Cure Poison on the spot and leaves her training and stall closed. The note orders the crew to bring their jars to Karsh-Naal Camp, which starts MN04. Heem-Jasa is someone the main quest cannot go on without until the player holds the note: her death before then fails the quest with the main quest's message; after it, the note carries the player on."
 recordSources:
   place: jal-veesa, outpost-m6-m66 (place cards --mined, 2026-11-17)
   lore:
@@ -65,16 +65,16 @@ centrepiece: INVESTIGATE
 actionPlan:
 - skill: One-Handed
   use: fight-people
-  reason: "three Unbound sap-takers in the hollow wooden turtle"
+  reason: "three Unbound sap-takers in the hollow wooden crocodile"
 - skill: Archery
   use: shoot-from-cover
-  reason: "the sedge on the slope south of the wooden turtle gives cover to shoot from"
+  reason: "the sedge on the slope south of the wooden crocodile gives cover to shoot from"
 - skill: Destruction
   use: fight-people
   reason: the sap-takers are light fighters at a fixed level
 - skill: Sneak
   use: steal-unseen
-  reason: "the note and the jars lie by the round hole of the turtle's neck, which the sap-takers do not watch"
+  reason: "the note and the jars lie by the round hole of the crocodile's neck, which the sap-takers do not watch"
 truth:
 - id: t1
   when: a few nights before
@@ -83,11 +83,11 @@ truth:
   - npc.mn03.sap-taker-2
   - npc.mn03.sap-taker-3
   where: "Teel-Fen"
-  what: "Three Unbound sap-takers came by night, cut the young Hist's scar, drained it into clay jars and pressed a grey paste into the cut, which closed over it. They keep the jars inside the hollow wooden turtle that Heem-Jasa grew in the tree's first summer, over the rise to the west, waiting for orders to carry them on."
+  what: "Three Unbound sap-takers came by night, cut the young Hist's scar, drained it into clay jars and pressed a grey paste into the cut, which closed over it. They keep the jars inside the hollow wooden crocodile that Heem-Jasa grew in the tree's first summer, over the rise to the west, waiting for orders to carry them on."
 - id: t2
   when: two nights before
   who: []
-  where: "the wooden turtle"
+  where: "the wooden crocodile"
   what: "A note from their crew's master reached the sap-takers, ordering them to bring their jars to Karsh-Naal Camp."
 - id: t3
   when: this day
@@ -107,7 +107,7 @@ facts:
   claim: The young tree's scar closed a few nights ago over a grey paste; someone drained it and sealed it.
   from: t1
 - id: fact.mn03.hide
-  claim: "Three strangers keep jars of sap inside the great wooden turtle, over the rise west of the young tree."
+  claim: "Three strangers keep jars of sap inside the great wooden crocodile, over the rise west of the young tree."
   from: t1
 - id: fact.mn03.karsh-naal
   claim: The note orders the sap-takers to bring their jars to Karsh-Naal Camp.
@@ -190,17 +190,17 @@ things:
   name: Note to the Sap-Takers
   source: 'new: Skyrim''s note under our name'
   states:
-    before-60: "in the wooden turtle"
+    before-60: "in the wooden crocodile"
     after-60: carried
-  where: "Teel-Fen, inside the wooden turtle"
+  where: "Teel-Fen, inside the wooden crocodile"
   text: "Bring the jars to Karsh-Naal Camp by the next dark moon. Stack them by the longhouse with the others. I will pay you there. Before you move on from a tree, seal the scar you drew its sap from, as she showed you. Leave nothing behind you. - K."
 - id: thing.mn.sap-jar
   kind: item
   name: Sap-Takers' Jar of Sap
   source: 'new: Skyrim''s clay jar under our name (main-plot §9)'
   states:
-    all: "in the wooden turtle, or carried"
-  where: "Teel-Fen, inside the wooden turtle"
+    all: "in the wooden crocodile, or carried"
+  where: "Teel-Fen, inside the wooden crocodile"
 - id: 065A64:Skyrim.esm
   kind: item
   name: Potion of Cure Poison
@@ -241,7 +241,7 @@ placements:
   anchor:
     place: outpost-m6-m66
     rule: navmesh
-    need: "among the legs of the great wooden turtle, some 180 m west of the young tree over the low rise, sitting and facing the water to the west"
+    need: "among the legs of the great wooden crocodile, some 180 m west of the young tree over the low rise, sitting and facing the water to the west"
   enabled: true
 - ref: npc.mn03.sap-taker-2
   kind: person
@@ -256,7 +256,7 @@ placements:
   anchor:
     place: outpost-m6-m66
     rule: navmesh
-    need: "standing among the turtle's legs, watching the slope to the south"
+    need: "standing among the crocodile's legs, watching the slope to the south"
   enabled: true
 - ref: npc.mn03.sap-taker-3
   kind: person
@@ -270,7 +270,7 @@ placements:
   anchor:
     place: outpost-m6-m66
     rule: navmesh
-    need: "asleep on the ground among the turtle's legs, beside the other two"
+    need: "asleep on the ground among the crocodile's legs, beside the other two"
   enabled: true
 - ref: thing.mn.cup-of-sap
   kind: thing
@@ -289,7 +289,7 @@ placements:
   anchor:
     place: outpost-m6-m66
     rule: surface
-    need: "on a crate deep in the turtle's body, by the round hole of its neck at the north end, beside the stacked jars, out of the sap-takers' sight lines"
+    need: "on a crate deep in the crocodile's body, by the round hole of its neck at the north end, beside the stacked jars, out of the sap-takers' sight lines"
   enabled: true
 - ref: thing.mn.sap-jar
   kind: thing
@@ -300,7 +300,7 @@ placements:
   anchor:
     place: outpost-m6-m66
     rule: surface
-    need: "beside the note, one of several clay jars stacked in the turtle's body (the rest clutter)"
+    need: "beside the note, one of several clay jars stacked in the crocodile's body (the rest clutter)"
   enabled: true
 - ref: door.mn02.vosh-leera-house
   kind: door
@@ -530,7 +530,7 @@ stages:
   place: outpost-m6-m66
   journal: text.journal.mn03.40
   sends: {"from": "jal-veesa", "to": "outpost-m6-m66", "lines": ["topic.mn03-tell-hide"], "routes": [[{"by": "foot", "way": "road", "heading": "south", "past": ["way:jal-veesa:south", "sign:16", "sign:36"]}]]}
-  journalText: "Vosh-Leera knew the place from what I told her. It is Teel-Fen, south of Jal-Veesa, where a young Hist grew from the roots of Jal-Veesa's own. Its minder has grown wooden figures to guard it. The hollow thing with five legs is a turtle, the first that she grew, and its tail looks like a leg. I go down the market lane past the smokers' racks to the south road. At the fork just outside town, and again at the next signpost, I take the arm for Teel-Fen. The first of the wooden figures stands beside the road. Heem-Jasa looks after the tree. She kneels on the west side of it. Vosh-Leera told me to see what she knows before I go near the turtle."
+  journalText: "Vosh-Leera knew the place from what I told her. It is Teel-Fen, south of Jal-Veesa, where a young Hist grew from the roots of Jal-Veesa's own. Its minder has grown wooden figures to guard it. The hollow thing with five legs is a wooden crocodile, the first figure that she grew. I go down the market lane past the smokers' racks to the south road. At the fork just outside town, and again at the next signpost, I take the arm for Teel-Fen. The first of the wooden figures stands beside the road. Heem-Jasa looks after the tree. She kneels on the west side of it. Vosh-Leera told me to see what she knows before I go near the crocodile."
   objectives:
   - id: heem
     text: text.objective.mn03.heem
@@ -569,11 +569,11 @@ stages:
 - id: 50
   place: outpost-m6-m66
   journal: text.journal.mn03.50
-  journalText: "Heem-Jasa showed me the scar on her young tree. It closed a few nights ago over a grey paste that none of her people put there. Someone drained the tree and then sealed the scar shut. Strangers who call themselves the Unbound are sleeping inside the hollow wooden turtle from my vision, and they have jars of sap in there. I follow the wooden figures west from the tree, over the rise, until I come to it. It is open between the legs, and at the neck on the north side, where they do not watch. I need one of their jars and any orders that they have. They will fight me if they spot me."
+  journalText: "Heem-Jasa showed me the scar on her young tree. It closed a few nights ago over a grey paste that none of her people put there. Someone drained the tree and then sealed the scar shut. Strangers who call themselves the Unbound are sleeping inside the hollow wooden crocodile from my vision, and they have jars of sap in there. I follow the wooden figures west from the tree, over the rise, until I come to it. It is open between the legs, and at the neck on the north side, where they do not watch. I need one of their jars and any orders that they have. They will fight me if they spot me."
   objectives:
   - id: hide
     text: text.objective.mn03.hide
-    objectiveText: "Take the note from the wooden turtle west of Teel-Fen."
+    objectiveText: "Take the note from the wooden crocodile west of Teel-Fen."
     target: thing.mn.unbound-note
     completeWhen:
       questStage:
@@ -594,10 +594,10 @@ stages:
   learns:
   - fact.mn03.paste
   - fact.mn03.hide
-  directions: "The wooden turtle lies on its side by the water, some 180 m west of the young tree. Follow the wooden figures west, each older than the last, and go on over the low rise. Its back is to the tree. It is open between the legs to the west and south, and at the neck to the north."
+  directions: "The wooden crocodile lies on its side by the water, some 180 m west of the young tree. Follow the wooden figures west, each older than the last, and go on over the low rise. Its back is to the tree. It is open between the legs to the west and south, and at the neck to the north."
   information:
-    going: "The young tree was drained and sealed with a grey paste by people, not by sickness. The strangers in the wooden turtle have jars of sap."
-    next: "Follow the wooden figures west to the turtle and take the note lying with the jars; take a jar too."
+    going: "The young tree was drained and sealed with a grey paste by people, not by sickness. The strangers in the wooden crocodile have jars of sap."
+    next: "Follow the wooden figures west to the crocodile and take the note lying with the jars; take a jar too."
     ways: "Fight the three, shoot them from the sedge on the slope to the south, or go in at the neck and take the note unseen."
     carriers:
     - know: the scar was sealed by someone
@@ -605,7 +605,7 @@ stages:
       - journal
       - look:thing.mn03.sealed-scar
       - line:topic.mn03-heem-scar
-    - know: "take the note in the wooden turtle"
+    - know: "take the note in the wooden crocodile"
       by:
       - journal
       - objective
@@ -615,7 +615,7 @@ stages:
       by:
       - journal
       - name:thing.mn.sap-jar
-    - know: "the wooden turtle is guarded"
+    - know: "the wooden crocodile is guarded"
       by:
       - journal
       - line:topic.mn03-heem-scar
@@ -632,17 +632,17 @@ stages:
     actions:
     - skill: Archery
       use: shoot-from-cover
-      target: "the three sap-takers from the sedge on the slope south of the turtle"
+      target: "the three sap-takers from the sedge on the slope south of the crocodile"
   - id: sneak
     actions:
     - skill: Sneak
       use: steal-unseen
-      target: "the note by the open neck at the turtle's north end"
-      note: "If the player is caught (a sap-taker sees them in the turtle), all three attack and it becomes a fight; the turtle has no door or lock, and the note can be taken from their bodies."
+      target: "the note by the open neck at the crocodile's north end"
+      note: "If the player is caught (a sap-taker sees them in the crocodile), all three attack and it becomes a fight; the crocodile has no door or lock, and the note can be taken from their bodies."
 - id: 60
   place: outpost-m6-m66
   journal: text.journal.mn03.60
-  journalText: "I took the note from the wooden turtle. The crew's master orders them to bring their jars to Karsh-Naal Camp, and to seal every scar behind them. I should take it to Heem-Jasa, the minder of the young tree at Teel-Fen, and tell her."
+  journalText: "I took the note from the wooden crocodile. The crew's master orders them to bring their jars to Karsh-Naal Camp, and to seal every scar behind them. I should take it to Heem-Jasa, the minder of the young tree at Teel-Fen, and tell her."
   objectives:
   - id: back
     text: text.objective.mn03.back
@@ -738,7 +738,7 @@ stages:
 - id: 92
   place: outpost-m6-m66
   journal: text.journal.mn03.92
-  journalText: "Heem-Jasa is dead. Nobody minds her young tree now. I took a note from the wooden turtle. Whoever wrote it wants the jars sent to Karsh-Naal Camp, so I will go there next."
+  journalText: "Heem-Jasa is dead. Nobody minds her young tree now. I took a note from the wooden crocodile. Whoever wrote it wants the jars sent to Karsh-Naal Camp, so I will go there next."
   ending: complete
   endingId: e-no-minder
   information:
@@ -888,7 +888,7 @@ topics:
   stages:
   - 30
   essential: true
-  intent: "Vosh-Leera. Tells: that is a turtle, and the fifth leg is its tail; it was the first seed doll that the tree's minder grew; the place is Teel-Fen, where three wardens live, south of the town, reached by the road south with the signposts' arms for Teel-Fen at both forks; the first of the wooden figures stands by the road. The young Hist grew from the roots of Jal-Veesa's own tree eleven years ago, and the figures were grown to protect it. Its minder is Heem-Jasa; she kneels on the west side of it. Nobody lives in the turtle, so whoever lit the light may be the one who knows why the trees are sick; the player is to hear what Heem-Jasa knows first, and be careful at the turtle. Does: sets stage 40. Checks: nothing."
+  intent: "Vosh-Leera. Tells: that is a crocodile, and the fifth leg is its tail; it was the first seed doll that the tree's minder grew; the place is Teel-Fen, where three wardens live, south of the town, reached by the road south with the signposts' arms for Teel-Fen at both forks; the first of the wooden figures stands by the road. The young Hist grew from the roots of Jal-Veesa's own tree eleven years ago, and the figures were grown to protect it. Its minder is Heem-Jasa; she kneels on the west side of it. Nobody lives in the crocodile, so whoever lit the light may be the one who knows why the trees are sick; the player is to hear what Heem-Jasa knows first, and be careful at the crocodile. Does: sets stage 40. Checks: nothing."
   uses:
   - fact.mn03.teel-fen
   new: true
@@ -900,7 +900,7 @@ topics:
   - 50
   - 60
   essential: false
-  intent: "Vosh-Leera. Tells: three wardens in an egg-shaped house of grown root, wary of strangers; their Hist came up from Jal-Veesa's roots eleven years ago, down the road where both signposts point to it; the seed dolls that Heem-Jasa grows to guard it stand in the order she grew them, the newest by the tree and the oldest furthest west; past them, over the rise, is the turtle, her first, which was too heavy for the ground and fell. Checks: nothing. Does: nothing."
+  intent: "Vosh-Leera. Tells: three wardens in an egg-shaped house of grown root, wary of strangers; their Hist came up from Jal-Veesa's roots eleven years ago, down the road where both signposts point to it; the seed dolls that Heem-Jasa grows to guard it stand in the order she grew them, the newest by the tree and the oldest furthest west; past them, over the rise, is the crocodile, her first, which was too heavy for the ground and fell. Checks: nothing. Does: nothing."
   new: true
 - id: topic.mn03-heem-who
   label: Who are you?
@@ -924,7 +924,7 @@ topics:
   stages:
   - 40
   essential: true
-  intent: "Heem-Jasa. Tells: first she welcomes the stranger to Teel-Fen and introduces herself, Heem-Jasa, who tends the young Hist (owner, #128); then she shows the player the young tree's scar, low on the trunk's east side above the sap pool: a few nights ago it closed over a grey paste, and none of her people put it there. Someone cut the tree, drained it and sealed the cut. Three strangers are sleeping in the great wooden turtle with jars of sap, and the wardens do not go near it, because its wood is rotten and pieces come down; it was the first seed doll that she grew. A warden heard one call the others \"Unbound\"; Heem-Jasa takes it to mean people with no tree and no kin to answer to, and knows nothing more of them. The player asks where the strangers are (a question; its answer is topic.mn03-heem-where). Does: nothing. Checks: nothing."
+  intent: "Heem-Jasa. Tells: first she welcomes the stranger to Teel-Fen and introduces herself, Heem-Jasa, who tends the young Hist (owner, #128); then she shows the player the young tree's scar, low on the trunk's east side above the sap pool: a few nights ago it closed over a grey paste, and none of her people put it there. Someone cut the tree, drained it and sealed the cut. Three strangers are sleeping in the great wooden crocodile with jars of sap, and the wardens do not go near it, because its wood is rotten and pieces come down; it was the first seed doll that she grew. A warden heard one call the others \"Unbound\"; Heem-Jasa takes it to mean people with no tree and no kin to answer to, and knows nothing more of them. The player asks where the strangers are (a question; its answer is topic.mn03-heem-where). Does: nothing. Checks: nothing."
   replies:
   - topic.mn03-heem-where
   uses:
@@ -937,24 +937,24 @@ topics:
   stages:
   - 40
   essential: true
-  intent: "Heem-Jasa. Tells: follow the wooden figures west from the tree, each older than the last, over the low rise to the turtle, lying on its side by the water with no head; the strangers are inside. They watch the water and the south from between its legs; there is sedge on the slope to the south for a bow; the neck is open at the north end, they do not watch it, and their jars stand just inside. Does: sets stage 50. Checks: nothing."
+  intent: "Heem-Jasa. Tells: follow the wooden figures west from the tree, each older than the last, over the low rise to the crocodile, lying on its side by the water with no head; the strangers are inside. They watch the water and the south from between its legs; there is sedge on the slope to the south for a bow; the neck is open at the north end, they do not watch it, and their jars stand just inside. Does: sets stage 50. Checks: nothing."
   uses:
   - fact.mn03.hide
   new: true
 - id: topic.mn03-heem-ask
-  label: "I have been inside the turtle."
+  label: "I have been inside the crocodile."
   person: npc.mn.heem-jasa
   core: true
   stages: [60]
   essential: true
-  intent: "Heem-Jasa. Tells: she sees the note the player took from the turtle. She asks whether her tree will live (a question; its answers are topic.mn03-truth and topic.mn03-comfort). Checks: nothing. Does: nothing."
+  intent: "Heem-Jasa. Tells: she sees the note the player took from the crocodile. She asks whether her tree will live (a question; its answers are topic.mn03-truth and topic.mn03-comfort). Checks: nothing. Does: nothing."
   replies:
   - topic.mn03-heem-jar
   - topic.mn03-truth
   - topic.mn03-comfort
   new: true
 - id: topic.mn03-heem-jar
-  label: "I brought a jar of sap from the turtle."
+  label: "I brought a jar of sap from the crocodile."
   person: npc.mn.heem-jasa
   replies:
   - topic.mn03-truth

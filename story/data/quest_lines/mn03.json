@@ -25,7 +25,7 @@
      "Be welcome at Teel-Fen, stranger. I am Heem-Jasa. I tend this young Hist.",
      "I do not know your face. Did Vosh-Leera, the root-herald of Jal-Veesa, send you to my tree? If she did, look at the trunk, low on its east side, above the sap pool.",
      "A few nights ago someone cut the tree there and drained its sap. Then they pressed a grey paste into the cut. The bark has since closed over the paste. None of my people did this.",
-     "Three strangers are sleeping inside the old wooden turtle with their jars of sap. That is the first seed doll that I grew for the tree. The wardens stay away from it now, because the wood is rotten and pieces of it come down.",
+     "Three strangers are sleeping inside the old wooden crocodile with their jars of sap. That is the first seed doll that I grew for the tree. The wardens stay away from it now, because the wood is rotten and pieces of it come down.",
      "A warden heard a stranger call the others 'Unbound'. I take it to mean that they have no tree and answer to no kin."
     ],
     "facts": [
@@ -45,7 +45,7 @@
     "prompt": "Where are these strangers?",
     "lines": [
      "Follow the wooden figures west, away from the tree. They get older as you go. I was still learning when I grew the far ones.",
-     "Go on over the low rise. The turtle is lying on its side by the water. It has no head now. Your strangers are inside.",
+     "Go on over the low rise. The crocodile is lying on its side by the water. It has no head now. Your strangers are inside.",
      "They watch the water and the south from between its legs. There is sedge on the south slope, if you have a bow.",
      "If you would come on them unseen, go round to the neck, at the north end. It is open there. They do not watch it. Their jars stand just inside."
     ],
@@ -60,7 +60,7 @@
   "infos": [
    {
     "variant": "main",
-    "prompt": "I have been inside the turtle.",
+    "prompt": "I have been inside the crocodile.",
     "lines": [
      "Then you have seen where they slept. You carry a note that you took from them.",
      "Tell me plainly. Will my tree live?"
@@ -206,10 +206,10 @@
     "variant": "main",
     "prompt": "Something hollow lay by the water. It had five legs, no head and a light inside.",
     "lines": [
-     "That is a turtle. The fifth leg is its tail. The place is Teel-Fen, where three of our wardens live, south of the town. From my door, take the lane through the market, past the smokers' racks. At its end you are on the south road.",
+     "That is a crocodile. The fifth leg is its tail. The place is Teel-Fen, where three of our wardens live, south of the town. From my door, take the lane through the market, past the smokers' racks. At its end you are on the south road.",
      "Just outside the town the road forks. Take the signpost's arm for Teel-Fen there, and again at the next signpost. The first of the wooden figures stands beside the road. It will do you no harm.",
-     "That young Hist grew from the roots of our own tree, eleven years ago. Its minder is Heem-Jasa. She grew the turtle and all the figures to protect it. You will find her kneeling on the west side of the tree.",
-     "No warden sleeps in the turtle. Whoever lit that light may know why the trees are sick. Hear what Heem-Jasa knows before you go near it. When you do go there, go carefully."
+     "That young Hist grew from the roots of our own tree, eleven years ago. Its minder is Heem-Jasa. She grew the crocodile and all the figures to protect it. You will find her kneeling on the west side of the tree.",
+     "No warden sleeps in the crocodile. Whoever lit that light may know why the trees are sick. Hear what Heem-Jasa knows before you go near it. When you do go there, go carefully."
     ],
     "facts": [
      "fact.mn03.teel-fen"
@@ -226,7 +226,7 @@
     "lines": [
      "Three wardens live there, in a house of grown root that is shaped like an egg. They are wary of strangers.",
      "Their Hist is a child of our own tree. It came up from its roots eleven years ago. To reach it, take the road south out of the town. It forks twice. At each fork, follow the signpost's arm marked Teel-Fen.",
-     "Heem-Jasa grows seed dolls as large as people to guard it. The newest are beside the tree. The oldest are furthest west. The first of all was the turtle, beyond them, over the low rise. It was too heavy for the ground, so it fell.",
+     "Heem-Jasa grows seed dolls as large as people to guard it. The newest are beside the tree. The oldest are furthest west. The first of all was the crocodile, beyond them, over the low rise. It was too heavy for the ground, so it fell.",
      "You cannot see the tree from down there, so go with care."
     ],
     "facts": []
@@ -253,7 +253,7 @@
   "infos": [
    {
     "variant": "main",
-    "prompt": "I brought a jar of sap from the turtle.",
+    "prompt": "I brought a jar of sap from the crocodile.",
     "lines": [
      "Show me. Yes, that is my tree's sap. I would know it anywhere.",
      "They drained it into jars like this one, as if it were lamp oil. Guard it well, for the tree bled to fill it."

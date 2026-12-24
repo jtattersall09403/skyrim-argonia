@@ -6320,7 +6320,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "Three wardens live beside a young Hist, in a house of root shaped like an egg. A long straggling crowd of wooden figures stands on guard round the tree. It ends at a hollow wooden turtle as big as a barn, which lies on its side and has lost its head.",
+     "text": "Three wardens live beside a young Hist, in a house of root shaped like an egg. A long straggling crowd of wooden figures stands on guard round the tree. It ends at a hollow wooden crocodile as big as a barn, which lies on its side and has lost its head.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6349,7 +6349,7 @@
     },
     {
      "aspect": "history",
-     "text": "The tree is eleven years old. Heem-Jasa learnt to rear seed dolls from a Bright-Throat grower when she was a girl, and in the tree's first summer she grew it a turtle to protect it, the largest that anybody here had seen. The ground was too soft for the weight. It fell on its side in its second year, and the head rotted off. Since then she and the other wardens have grown figures of people, three or four in a year.",
+     "text": "The tree is eleven years old. Heem-Jasa learnt to rear seed dolls from a Bright-Throat grower when she was a girl, and in the tree's first summer she grew it a crocodile to protect it, the largest that anybody here had seen. The ground was too soft for the weight. It fell on its side in its second year, and the head rotted off. Since then she and the other wardens have grown figures of people, three or four in a year.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6474,7 +6474,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "The wardens are wary and do no harm to anybody who leaves the tree alone. They do not go near the great turtle, because its wood is rotten and pieces come down. Three armed strangers have been sleeping in it for a week.",
+     "text": "The wardens are wary and do no harm to anybody who leaves the tree alone. They do not go near the great crocodile, because its wood is rotten and pieces come down. Three armed strangers have been sleeping in it for a week.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6499,7 +6499,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "Four strangers came to cut the tree and three are left in the turtle. The fourth is dead in the root room with Hulzeeth's spear beside him. A ward-stake has been pulled up at Mirasel, and Hulzeeth thinks that the same strangers did it.",
+     "text": "Four strangers came to cut the tree and three are left in the crocodile. The fourth is dead in the root room with Hulzeeth's spear beside him. A ward-stake has been pulled up at Mirasel, and Hulzeeth thinks that the same strangers did it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6564,17 +6564,17 @@
     },
     {
      "kind": "combat-foes",
-     "detail": "three Unbound sap-takers in the hollow of the great wooden turtle, over the rise to the west",
+     "detail": "three Unbound sap-takers in the hollow of the great wooden crocodile, over the rise to the west",
      "count": 3,
      "setting": "nearby",
-     "spot": "the hollow of the great wooden turtle, over the rise by the western water",
+     "spot": "the hollow of the great wooden crocodile, over the rise by the western water",
      "bearing_deg": 265,
      "distance_m": 186,
      "reward": "treasure"
     },
     {
      "kind": "treasure",
-     "detail": "the sap-takers' knapsack and their jars of sap inside the turtle",
+     "detail": "the sap-takers' knapsack and their jars of sap inside the crocodile",
      "count": 1
     },
     {

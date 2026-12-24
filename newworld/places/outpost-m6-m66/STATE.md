@@ -2,7 +2,7 @@
 
 **What it is.** Three wardens of Jal-Veesa beside a sick young Hist, with thirty-four life-size seed dolls that they
 grew round it as a guard, a house of root shaped like an egg, the root room where the hands are pared, and a hollow
-wooden turtle 180 m west with three Unbound in it. Main quest 3 needs it. The whole design is in [design.md](design.md).
+wooden crocodile 180 m west with three Unbound in it. Main quest 3 needs it. The whole design is in [design.md](design.md).
 
 **How it is made.** Custom kit Root and Sap: kit repository, branch `build/teel-fen`, PR 13, `cities/teel-fen`.
 Models `argonia-teelfen`, bases `kit_statics/teelfen.json`; the dead man is `tools/newart/posed` (`python -m
