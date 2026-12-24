@@ -37,7 +37,7 @@ No main quest names a place of this region, and none is owed to it. The Chainbre
 | Crooked Causeway | 4: Fenas Ulvarys and two men lodging, Saveri in the stone barn by night, crocodiles in the ditch | All stay. They are the overseer of an Owing and his hired men, which is lawful in 4E 201. Nobody is a slave-catcher. Saveri is a grown man |
 | Tenmal Pits | 3: a locked timber door in the miners' wall, its key in the pit-boss's hut, three delvers beyond it among giant spiders and a brood-mother | All stay, and the form now gives the reason: free miners will not work behind the wall |
 | Tenmal | 3: the wayhouse with a back room of four beds, Beeko-Raj | Both stay |
-| Ravos Landing | 5: the inn's room, two lodgers, a chest, Gulu-Tasa, a moored barge, Naga to the south | All stay |
+| Ranor Landing | 5: the inn's room, two lodgers, a chest, Gulu-Tasa, a moored barge, Naga to the south | All stay |
 
 ## Ideas
 
@@ -50,7 +50,7 @@ No main quest names a place of this region, and none is owed to it. The Chainbre
 | Surkina | woven reed; from afar | five low straw cones and a straw tower | climbs a stair round a roof, finds the odd stake, wades to it | a buried box of a planter's gold | none |
 | Crooked Causeway (was The Crooked Causeway) | a farm; from afar | three hide domes on a hooked bank, netch over them | wades under a low-hanging netch to kill what waits below her | netch jelly | none |
 | Tenmal Pits | delve; from afar, then inside | a cone of broken blue crystal | crosses a floor of buried stones behind a timber door | a healing necklace of filled crystal | sprawling crystal halls |
-| Ravos Landing (was Ranvos Landing) | shell; from afar | a shell on six tall legs | climbs round a leg into a dead beast and sleeps there | the driver's prod | none |
+| Ranor Landing (was Ranvos Landing) | shell; from afar | a shell on six tall legs | climbs round a leg into a dead beast and sleeps there | the driver's prod | none |
 | Turtle Gate (was The Smallest Gate) | xanmeer; at the rim, then inside | one small stone gate in flat grass | goes down the outside of a pyramid under the ground | amber turtles | a cavern with a whole pyramid |
 | Tall Sedge (was Sedge-Kal Camp) | woven reed; from afar | a flat-topped block of green | threads cut lanes to a hidden hollow | a cloak of sedge | a small peat hollow |
 | Tenmal | a wall lived on; from afar, then inside | a long black wall with houses along the top | walks beside a painted crowd into a hill | the painted leader's eyes | painted halls and a well |
@@ -180,21 +180,21 @@ does not count.
 - **Cut.** The voices, the wax, the wraith and the Listener.
 - **Name.** Tenmal Pits: the pits of Tenmal, whose name is on the map. The village's people gave it, in English.
 
-### Ravos Landing, `outpost-2-m68` (was Ranvos Landing; mended; bone and shell; met from afar)
+### Ranor Landing, `outpost-2-m68` (was Ranvos Landing; mended; bone and shell; met from afar)
 
 - **The sentence.** The lore has a compartment for passengers carved out of a silt strider's shell; here, because of the Red Year, one
   walked south with refugees and died standing in this river.
   `docs/research/places-of-wonder.md:343`, "a compartment carved out from the creature's shell"; UESP Lore:Silt Strider: they "grow to at
   least twenty feet tall, and commonly grow much taller". One change: its use after its death.
-- **Who made it, and why here.** Ravos and eleven passengers, in 4E 5. It is where she stopped, and the shell was the only roof they had.
+- **Who made it, and why here.** Ranor and eleven passengers, in 4E 5. It is where she stopped, and the shell was the only roof they had.
   The driver's seat, the hooks and the cut edge of the shell are all still there to see.
 - **Act.** The player climbs the stair round the foreleg into the shell and sleeps in the hollow of the tail.
-- **Prize.** Ravos's prod, the curved spike with which a driver touches a strider's nerves (UESP: "a curved vedran-prod"), a dagger with
+- **Prize.** Ranor's prod, the curved spike with which a driver touches a strider's nerves (UESP: "a curved vedran-prod"), a dagger with
   Skyrim's lowest shock enchantment.
 - **Trouble.** One leg has split at the joint where the flood drives timber against it. It is lashed with the barge's chain, and the shell has
   begun to lean. The two lodgers are the Chainbreakers' matter and stand in the people note.
 - **Cut.** The nerve that still answers, the call and the cooking.
-- **Name.** Ravos is the driver. It is a man's name on UESP's list Lore:Dunmer Names, and one letter from the old one, which is on no list.
+- **Name.** Ranor is the driver. It is a man's name on UESP's list Lore:Dunmer Names, close to the old one, which is on no list.
   Landing is what is done there. The ferry family gave it. Like Captain Bones' Ship, a place told by its owner.
 
 ### Turtle Gate, `outpost-m1-m61` (mended; xanmeer; met at the rim, then inside)
@@ -227,10 +227,10 @@ does not count.
 - **From afar.** A flat-topped green block standing out of the marsh with square notches in its edge.
 - **Act.** The player threads the lanes to a dead end that is only bundled sedge leaned across a gap, and goes through to the peat hollow
   behind.
-- **Under it.** A hollow in the peat at the head of the cutters' old drain. The drain is a ditch as wide as a barge, and a curtain of
-  hung sedge hides its mouth from the marsh. The cutters' lost barge floats at the end of it, beside a dry ledge.
+- **Under it.** A hollow in the peat at the head of a planter's old field drain, as wide as a barge. The sedge had closed over it before
+  any of the cutters was hatched, and they do not know that it is there. Their lost barge floats at the end of it, beside a dry ledge.
 - **Prize.** The Sedge Cloak, with Skyrim's Fortify Sneak. Runaways wore such cloaks when riders searched the beds.
-- **Trouble.** The barge has been missing for a week. Smugglers poled it up the drain. It lies in the hollow with their goods. The lanes are one fixed cut.
+- **Trouble.** The barge has been missing for a week. Smugglers know the drain and poled it up from the marsh. It lies in the hollow with their goods. The lanes are one fixed cut.
 - **Cut.** The girl, the game, the dolls and the walls that change.
 - **Name.** The mat-makers of Stormhold, in English, for the crop. Like Rockgrove and Percolating Mire, a place told by what is there.
 
@@ -240,8 +240,8 @@ does not count.
   they had to thank their princes for, they painted it on the inside of the temple's long front.
   `fact.ten-maur-wolk-origin`: "Dunmer dissidents fled south after the Tribunal's rise in 1E 700 and built it as a temple to Boethiah and
   Vaermina". Also `regions/shadowfen.md:72`. One change: what is on its inner face.
-- **Why it is a wall.** The front is what stands clear of the hill. The Empire's map-makers called the ruin Tenmar Wall
-  (`fact.tenmar-wall-renamed`), and a player who sees it knows why.
+- **Why it is a wall.** The front is what stands clear of the hill. The Empire's map-makers misheard Ten-Maur-Wolk as Tenmar Wall
+  (`fact.tenmar-wall-renamed`). That the look of it made the name stick is ours.
 - **Who made it, and why here.** The dissidents built it where their walk ended, against a hill by the river. Pit workers put mud houses on
   top because it stands above the floods. The painting tells its own story, and the painters put themselves at the end of it with brushes
   in their belts.
@@ -265,3 +265,11 @@ any inn, and a name on no list) and Tenmal (the lore's building is a temple). Tw
 - **Vandrel** is on no list of Dunmer names either. It is a family's name in two faction lines and not the name of a place, so it stays. The
   lane that owns those lines can change it by one command.
 - **Water breathing** as a prize is in four other regions' ideas, so Thatched Reach gives it up.
+
+The second reading passed all nine. It asked for three small cures, which are made above: the Empire's name for Tenmal, a drain that the
+cutters do not know of, and a driver whose name does not sound like Captain Dravos of the pirates' line (Ravos became Ranor, which is on the
+same list).
+
+For the lane that joins the regions: Balormaak (Chixathe) rests on the strider's carved compartment as Ranor Landing does. Ranor Landing is
+the rules' own worked example. A cutlass at Chasepoint (Percar) and a mace in Nha-Enasa have the fear enchantment of the Shackle Axe. The
+objects and places differ.
