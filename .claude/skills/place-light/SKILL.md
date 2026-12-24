@@ -60,7 +60,9 @@ plan's reason is written in the plan, none unaccounted.
   the opening or the canopy, and its faded foot reaches the ground (`probe` gives the foot's height over the ground:
   raise the shaft until it is 0). One sunk with its origin near the ground puts its bright core at eye level, a white
   glare with no source. The studio does not draw it (`look undrawn`): place it by the probe and judge it in the game.
-- Daylight in a room comes through a window the player sees: a lit pane in the wall, with its window light; a room
+- Daylight in a room comes through a window the player sees: a lit pane in the wall, with its window light, which
+  carries the `emittance` of Skyrim's sunlight (`Skyrim.esm:07548E`, or `075492` for a white one: full at noon, a dim
+  blue at night, as 130 of its 138 window lights do), or the room is brightest at its windows at midnight; a room
   with no opening (a mud dome, a root cave) is lit by its fixtures alone.
 - The mud hut's amber panes (`MudHutWindow01`, `MudHutWindow02`) carry a back-light map and glow by day as by night:
   use them small and sparingly, in a wall, never as a roof dome.
@@ -70,7 +72,9 @@ plan's reason is written in the plan, none unaccounted.
 
 A town's ways are lit as Skyrim's walled cities light theirs, measured in Riften and Solitude: the next street light
 10 to 13 m on at the median and never past 26 to 29 m; a walked spot's nearest light 7 to 9 m at the median and 19 m
-at nine spots in ten; at most 1 to 3 lights reaching a walked spot.
+at nine spots in ten; at most 1 to 3 lights reaching a walked spot. No two of Solitude's 28 street lights are nearer
+than 588 units (8.4 m): where lanterns stand closer, as a pair at a stair's foot, each has its glass aglow and one of
+them the light, or the wall between them burns white.
 
 1. Measure the place's ways the same way: the gaps from light to light along each named way, a fixture within 8 m
    of the way counting as lit. Light only the dark runs.

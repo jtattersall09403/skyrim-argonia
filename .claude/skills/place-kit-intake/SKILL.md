@@ -285,8 +285,9 @@ Giovesse, South Watch) read one grid, so one formula gives every place the same 
 ## 5a. Its lanterns, and its streets at Skyrim's cost
 
 1. `python -m tools.places.kit_lights <place> --outside --write` gives every pane of lantern glass the glow Skyrim gives
-   a lit window and sets Solitude's street light at the glass itself, brighter by night. The glass is the kit's texture
-   for it (`--glass`, Gideon's `amber`). It fails on a lantern left dark.
+   a lit window and sets Solitude's street light, brighter by night, at the glass of as many lanterns as can have one
+   8.4 m or more from the next. The glass is the kit's texture for it (`--glass`, Gideon's `amber`). It fails on a
+   lantern left dark or two lights too near.
 2. Last, once every piece, floor and light above is right, the streets are drawn as one model for each 40 m of ground,
    each part cut to the nearest spot a walker can see it from. A picture from a stand shows only what that stand sees,
    so the cut is proved by glances first and looked at second:

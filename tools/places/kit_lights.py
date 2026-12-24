@@ -8,11 +8,15 @@ Skyrim's own Solitude and Whiterun houses, the pair of kinds measured there most
 (134 rooms of the five walled towns: 12 lights a room in the middle, 62 at most). Lights of one kind closer than 2.2 m are
 one. Fires and lamps go in first, then windows, brightest first, and none where a spot of the room would be reached by more
 than six, or by more than four before a window's: the furnishing brings its own candles. A light the room already has
-within 0.8 m stands for the kit's.
+within 0.8 m stands for the kit's. A window's light goes with the sun: 130 of the 138 `WRWindowFill` in Skyrim.esm take
+their strength from its region of sunlight by the hour, and 472 other lights from the white one (full at noon, a dim blue
+at night); a daylight without one shines at midnight.
 
-Outside, every pane of lantern glass in a placed piece carries Solitude's street light at the glass itself (radius 512; 29
-of its 30 street lights take their strength by the hour from Skyrim's street light region, as these do), and the glass
-shines by itself. The check fails on a lantern whose glass does not, or that has no light."""
+Outside, every pane of lantern glass in a placed piece shines by itself, and Solitude's street light stands at the glass
+itself (radius 512; 29 of its 30 street lights take their strength by the hour from Skyrim's street light region, as these
+do) at as many lanterns as can have one with no two nearer than Solitude's nearest, 588 units: two lamps side by side burn
+the wall between them white, and a street's joined model is lit by every lamp that touches it. The check fails on a
+lantern whose glass is dark, or that has no light within that reach."""
 from __future__ import annotations
 
 import argparse
@@ -26,6 +30,7 @@ from tools.places.kit_intake import ROOT, UNITS, room_dir
 # kind -> (Skyrim's light, its radius in units)
 BASES = {"fire": ("Skyrim.esm:0CD065", 256), "lamp": ("Skyrim.esm:03611F", 256), "warm": ("Skyrim.esm:057A43", 224),
          "cool": ("Skyrim.esm:0B9522", 200)}
+SUN = {"warm": "Skyrim.esm:075492", "cool": "Skyrim.esm:07548E"}      # FXLightRegionSunlightWhite, FXLightRegionSunlight
 MOST, WINDOWS, APART, SAME = 6, 4, 2.2, .8
 
 
@@ -74,12 +79,30 @@ def rows(rec: dict, place: str, space: str, there: list[dict], radius=lambda bas
             if r.get("kind") == "light" and not r.get("removed") and not (r.get("kit") or {}).get("light")]
     return [{"id": mint(place, "kit-light", space, str(i)), "edid": None, "base": BASES[kind][0], "kind": "light",
              "pos": [round(float(v) * UNITS, 2) for v in p], "rot": [0, 0, 0], "scale": 1, "layer": "place", "flags": [],
-             "seat": {"mode": "free"}, "kit": {"room": rec["shell"], "light": kind}}
+             "seat": {"mode": "free"}, "kit": {"room": rec["shell"], "light": kind}, **({"emittance": SUN[kind]} if kind in SUN else {})}
             for i, (kind, p) in enumerate(chosen(read(rec), held))]
 
 
 GLASS = "amber"            # the picture a kit's lantern glass wears; a kit with another says so with --glass
 STREET = {"base": "Skyrim.esm:0B735D", "emittance": "Skyrim.esm:08282B"}   # SLightCandleStreet01, by the street lights' region
+
+
+NEAREST = 588.0            # units between two of Solitude's 28 street lights, the least; the middle is 1,808
+
+
+def spread(rows: list[dict]) -> list[dict]:
+    """As many of these lamps as can stand with none nearer than NEAREST to another, the least crowded first."""
+    if not rows:
+        return []
+    P = np.array([r["pos"] for r in rows], float)
+    near = np.linalg.norm(P[:, None] - P[None], axis=2) < NEAREST
+    left, out = np.ones(len(rows), bool), []
+    while left.any():
+        crowd = np.where(left, (near & left).sum(1), len(rows) + 1)
+        i = int(np.argmin(crowd))
+        out.append(rows[i])
+        left &= ~near[i]
+    return out
 
 
 def panes(model: Path, glass: str) -> list[np.ndarray]:
@@ -120,18 +143,20 @@ def outside(place: str, glass: str = GLASS, write: bool = False) -> int:
                         "pos": [round(float(v), 2) for v in at], "rot": [0, 0, 0], "scale": 1, "layer": "place", "flags": [],
                         "emittance": STREET["emittance"], "seat": {"mode": "on", "on": r["id"], "dz": round(float(at[2] - r["pos"][2]), 1)},
                         "kit": {"light": "lantern"}})
+    every, new = new, spread(new)
     old = [r for r in rows if r.get("kind") == "light" and ((r.get("seat") or {}).get("on") in lamps or (r.get("kit") or {}).get("light"))]
     dark = [m for m, p in seen.items() if p and not glows(m, glass)]
-    lit = {r["seat"].get("on") for r in old if r["base"] == STREET["base"]}
-    bare = [r for r in new if r["seat"]["on"] not in lit]
+    lit = np.array([r["pos"] for r in old if r["base"] == STREET["base"]], float).reshape(-1, 3)
+    bare = [r for r in every if not len(lit) or np.linalg.norm(lit - r["pos"], axis=1).min() > NEAREST]
+    close = len(lit) - len(spread([r for r in old if r["base"] == STREET["base"]]))
     if write:
         nifs.write_glow(dark, glass)
         gone = {r["id"] for r in old}
         write_rows(f, [r for r in rows if r["id"] not in gone] + new)
-        dark, bare = [m for m in dark if not glows(m, glass)], []
-    print(f"{place}: {len(new)} lanterns in {sum(bool(p) for p in seen.values())} models; {len(old)} lights stood at them; "
-          f"{len(dark)} models whose glass is dark, {len(bare)} lanterns with no light")
-    return len(dark) + len(bare)
+        dark, bare, close = [m for m in dark if not glows(m, glass)], [], 0
+    print(f"{place}: {len(every)} lanterns, {len(new)} with a light, in {sum(bool(p) for p in seen.values())} models; {len(old)} lights stood at them; "
+          f"{len(dark)} models whose glass is dark, {len(bare)} lanterns far from any light, {close} lights too near another")
+    return len(dark) + len(bare) + close
 
 
 def main(argv: list[str] | None = None) -> int:

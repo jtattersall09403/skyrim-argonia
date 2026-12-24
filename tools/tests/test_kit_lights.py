@@ -36,3 +36,17 @@ def test_a_light_the_room_has_already_stands_for_the_kits():
 @pytest.mark.parametrize("none", [{}, {"lights": []}])
 def test_a_room_drawn_with_no_light_gets_none(none):
     assert K.rows({"shell": "S", **none}, "gideon", "S", []) == []
+
+
+def test_a_windows_light_goes_with_the_sun_and_a_lamps_does_not():
+    """The windows of a hall shone at eleven at night, the brightest thing in it (Gideon, walk fault F021)."""
+    lamp = {"kind": "lamp", "at": [20, 0, 1.7], "colour": [1, .6, .3]}
+    got = K.rows({"shell": "S", "lights": [_day(0, 0), _day(9, 0, cool=False), lamp]}, "gideon", "S", [])
+    assert {r["kit"]["light"]: r.get("emittance") for r in got} == {**K.SUN, "lamp": None}
+
+
+def test_two_lanterns_side_by_side_share_one_light():
+    """Two street lights 157 units apart burnt a plaster wall white (F020)."""
+    P = np.array([[0, 0, 0], [157, 0, 0], [900, 0, 0], [1300, 0, 0], [1700, 0, 0]], float)
+    got = [r["pos"][0] for r in K.spread([{"pos": p.tolist()} for p in P])]
+    assert len(got) == 3 and 1300 not in got and min(np.diff(sorted(got))) >= K.NEAREST

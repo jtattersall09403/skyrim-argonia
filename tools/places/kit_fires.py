@@ -20,9 +20,12 @@ import json
 import math
 from pathlib import Path
 
+from tools.places.kit_lights import STREET as LAMP
+from tools.places.kit_lights import spread
 from tools.places.kit_intake import ROOT, UNITS, room_dir
 
 CANDLE, TORCH, STREET = "Skyrim.esm:03611F", "Skyrim.esm:088243", "Skyrim.esm:0C9F38"
+STREET_LAMP = LAMP["base"]
 FIRESIDE = {"plain": TORCH, "shadow": "Skyrim.esm:088242", "out": STREET}     # DefaultTorch01NS, DefaultTorch01, LightTorchOutdoors
 KINDS = {
     # FXfireWithEmbersLogs01 (201 placed): logs, coals and a camp fire's crackle. FarmInteriorFireLight01 by 66 of 87 lit
@@ -36,7 +39,7 @@ KINDS = {
     "coals": {"flame": "Skyrim.esm:03BD2E", "bed": 76, "scale": (.51, 1.72), "up": 42, **FIRESIDE},       # FXfireWithEmbersOut (437)
     # TESTCandleFlame01: the one candle flame Skyrim places by itself; its candles carry the same one inside their model
     "candle": {"flame": "Skyrim.esm:0B9FAD", "up": 10, "plain": CANDLE, "shadow": CANDLE, "out": "Skyrim.esm:088238"},
-    "lantern": {"up": 0, "plain": CANDLE, "shadow": CANDLE, "out": "Skyrim.esm:0B735D"},                  # SLightCandleStreet01
+    "lantern": {"up": 0, "plain": CANDLE, "shadow": CANDLE, "out": STREET_LAMP},                  # SLightCandleStreet01
     "torch": {"flame": "Skyrim.esm:101592", "up": 2, "ahead": 70,                                         # TorchPermanantOn
               "plain": "Skyrim.esm:0BCC9D", "shadow": "Skyrim.esm:0BCC9D", "out": "Skyrim.esm:0BCC9D"},
     "shut": {},                                                       # an oven or stove nobody can see into: nothing laid
@@ -95,8 +98,11 @@ def outside(draft: Path, place: str, prefixes: list[str] | None = None, exclude:
     from tools.places.kit_intake import in_sections
     f = draft / "fires.json"
     got = json.loads(f.read_text()) if f.exists() else []
-    return rows([x for x in got if not (prefixes and x.get("section")) or in_sections(x["section"], prefixes, exclude or [])],
-                place, "exterior")
+    out = rows([x for x in got if not (prefixes and x.get("section")) or in_sections(x["section"], prefixes, exclude or [])],
+               place, "exterior")
+    lamps = [r for r in out if r["base"] == STREET_LAMP]             # lanterns side by side share one light
+    lit = {r["id"] for r in spread(lamps)}
+    return [r for r in out if r["base"] != STREET_LAMP or r["id"] in lit]
 
 
 def main(argv: list[str] | None = None) -> int:
