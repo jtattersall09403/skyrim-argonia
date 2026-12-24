@@ -232,7 +232,8 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   consistent, never symptom by symptom (2026-11-19, #80).
 - The main quest is delivered as the owner authored it (main-plot.md and the MN records, Act I above all); places,
   records and sources are fitted to it, with only minor tweaks to the story where a place or the lore cannot carry
-  it (2026-11-19, #80).
+  it (2026-11-19, #80). At Teel-Fen Weir and Reed-Sill Weir the lead may make moderate changes to the story and quest
+  bits affecting them (2026-12-24, below).
 - A source place may serve several places, each adapted differently so no two feel alike, judged case by case: two
   stilt villages on one stilt-village source can be fine, many places on one source is not, and two mines on one
   source is not when another good mine source fits with light re-authoring; nothing may add a rule or tie-break
@@ -2398,3 +2399,10 @@ Owner, #131, 2026-12-19. Each is also a row in `docs/rulings-index.jsonl`.
 - An interior is furnished to look as if the people or faction it belongs to furnished it. Each faction and people that
   owns rooms has a look with its signature things in `docs/design/whose-room-it-is.md`; each room's row says whose it
   is; a respectable front shows two or three small wrong things, and the rooms behind it show the owner plainly.
+
+## 2026-12-24: Teel-Fen Weir and Reed-Sill Weir are overhauled (chat)
+
+- "As part of the minor places reauthoring, re-do Teel-Fen Weir and Reed-Sill Weir, both are super boring, overhaul them completely in line with all of the principles for that reauthoring work as discussed. Again, give the agent my full comment verbatim on it as well as your brief and whatever else it needs to know to make them unique and deliver what is needed for the main quest. They do not have to be weirs. Frankly there are too many weirs and they're all quite boring. Sort out any knock on impacts for quests and story stuff and anything else, I authorise you to make moderate changes to the bits of story and quests affecting those places."
+- No kind of minor place repeats dully, weirs above all. Teel-Fen Weir and Reed-Sill Weir are overhauled completely, by every rule of the minor places' reauthoring, need not stay weirs, are each made unique and still deliver what the main quest needs of them; every knock-on for quests, story and the rest is sorted, and the lead may make moderate changes to the bits of story and quests that affect those two places (never the main plot's structure or the lore).
+- An owner's order passed to an agent goes with his full comment verbatim, beside the lead's brief and whatever else the agent needs.
+- "Get cloud agents to do them" (said a minute later, of those two places). Cloud agents do the two places, Teel-Fen Weir and Reed-Sill Weir. The lead's reading: cloud kit sessions build them, as with Ysan.

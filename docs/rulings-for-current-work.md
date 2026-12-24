@@ -1002,7 +1002,7 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
   - 2026-12-02; docs/owner-rulings.md:1483
   - holds the agent to: each city and town has its arrival moment and two or three overheard scenes, each a small quest of the one form.
 
-## 6. Talk, dialogue, quests and story (158)
+## 6. Talk, dialogue, quests and story (159)
 
 - **G-pale-harvest-source-shipwreck** "Overriding something I said earlier: you can actually deliver Ysan (custom build not source place, get one of the cloud sessions to do it when they're free; reason through what can be directly reused if anything from existing kits, per our kit and reuse strategy, building and material cultures etc) and pale harvest (use the source shipwreck; make it so it has its mast slanted poking out of the water, patch the seabed land if needed to raise it up). Sort out the question about undead and draugr and whether they're too Nordic or not. And deliver the whole of that main quest so it doesn't just end at the point of leaving thorn. With Ysan (and all other minor places that the main quest touches), factor quest requirements into the minor places reauthor that's happening, they can still be reauthored if we want but just need to also enable the main quest stuff as required."
   - 2026-12-24; docs/rulings-index.jsonl; owner, chat, 2026-12-24; docs/owner-rulings.md
@@ -1022,7 +1022,7 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
   - holds the agent to: overall main and faction story is the lead's.
 - **A-main-quest-as-authored** recorded as: "The main quest is delivered as the owner authored it ... places, records and sources are fitted to it, with only minor tweaks"
   - 2026-11-19; docs/rulings-index.jsonl:45; docs/owner-rulings.md:262
-  - holds the agent to: main quest as authored.
+  - holds the agent to: main quest as authored; 2026-12-24: moderate changes to the story and quest bits of Teel-Fen Weir and Reed-Sill Weir allowed (G-weirs-overhauled).
 - **A-main-quest-deep-marsh-option-b** "Deep marsh and D5 in the late main quest: four options - option B. And just change the bit in the story where you're told to find and kill cuts the old knot; if we don't have a quest for doing that then change that bit."
   - 2026-12-18; docs/rulings-index.jsonl:428; owner, #128 comment, 2026-12-18
   - holds the agent to: option B.
@@ -1479,6 +1479,9 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
 - **real-morrowind-lines-as-model** recorded as: "verbatim real Morrowind lines matched to the speaker's race and personality are "the single most useful thing" for the writer."
   - 2026-10-18; docs/research/writing/owner-rulings-on-factions.md:360
   - holds the agent to: the writer works from real Morrowind lines matched to the speaker's race and manner.
+- **G-weirs-overhauled** "As part of the minor places reauthoring, re-do Teel-Fen Weir and Reed-Sill Weir, both are super boring, overhaul them completely in line with all of the principles for that reauthoring work as discussed. Again, give the agent my full comment verbatim on it as well as your brief and whatever else it needs to know to make them unique and deliver what is needed for the main quest. They do not have to be weirs. Frankly there are too many weirs and they're all quite boring. Sort out any knock on impacts for quests and story stuff and anything else, I authorise you to make moderate changes to the bits of story and quests affecting those places."
+  - owner, chat, 2026-12-24; docs/rulings-index.jsonl; newworld/places/rulings.jsonl too-many-weirs
+  - holds the agent to: no dull repeats, weirs above all; both places overhauled, need not be weirs, main quest still served; moderate story and quest changes at them allowed.
 
 ## 7. Taking a kit city into the world (88)
 
@@ -1747,7 +1750,7 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
   - 2026-12-19; issue comments:1384; owner, #131
   - holds the agent to: Imperial roads and bridges from the Gideon road kit, aged and mossy; Dunmer ones from the Dunmer kits; no jarring change between pieces.
 
-## 8. Minor places (89)
+## 8. Minor places (91)
 
 - **I-furnished-by-whose-room-it-is** "Is something furnishing the House Cardruhn secret room/area to *look* and feel like a necromancers faction? (And the generalisable case of this sort of thing, like interiors furnished to look like they were furnished dby the people/factions they belong to?)"
   - 2026-12-24; docs/rulings-index.jsonl; owner, chat, 2026-12-24; docs/owner-rulings.md (the rule is the lead's reading)
@@ -2016,6 +2019,12 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
 - **torchbugs-at-night** recorded as: "Torchbugs at night in sufficient numbers where Skyrim uses them (inland swampy water and pools), and round Hist trees and sap pools (session, 5 Dec)"
   - undated; docs/owner-items.jsonl:211
   - holds the agent to: torchbugs at night over inland swamp water and round Hist trees and sap pools.
+- **G-weirs-overhauled** "As part of the minor places reauthoring, re-do Teel-Fen Weir and Reed-Sill Weir, both are super boring, overhaul them completely in line with all of the principles for that reauthoring work as discussed. Again, give the agent my full comment verbatim on it as well as your brief and whatever else it needs to know to make them unique and deliver what is needed for the main quest. They do not have to be weirs. Frankly there are too many weirs and they're all quite boring. Sort out any knock on impacts for quests and story stuff and anything else, I authorise you to make moderate changes to the bits of story and quests affecting those places."
+  - owner, chat, 2026-12-24; docs/rulings-index.jsonl; newworld/places/rulings.jsonl too-many-weirs
+  - holds the agent to: no dull repeats, weirs above all; both places overhauled, need not be weirs, main quest still served; moderate story and quest changes at them allowed.
+- **G-weirs-built-by-cloud-agents** "Get cloud agents to do them"
+  - owner, chat, 2026-12-24; docs/rulings-index.jsonl; docs/owner-rulings.md
+  - holds the agent to: cloud kit sessions build Teel-Fen and Reed-Sill (the lead's reading).
 
 ## 9. Music and sound (10)
 
@@ -2308,7 +2317,7 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
   - 2026-10-28; docs/owner-rulings.md:86
   - holds the agent to: play latency is logged by the tools; he records nothing.
 
-## 11. The lead (72)
+## 11. The lead (74)
 
 - **NEW-lead-owns-every-agent** "You need to be staying on top of and keeping track of all these agents!" and "it's not about telling *me*, it's about _you_ being responsible for orchestrating and delivering all of this work with all of these agents. I am leaving it all with you. Do everything on your power"
   - 2026-12-24; ~/.claude/projects/-home-ubuntu-skyrim-argonia/memory/lead-owns-the-cloud-sessions.md; handover.md:568,570; not yet in docs/rulings-index.jsonl
@@ -2527,6 +2536,12 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
 - **pages-fit-his-phone** "Atlas - optimise the display for mobile (Honor magic V5 folded and unfolded viewports), flexibly so that it can display well on both desktop and mobile viewports of different sizes."
   - 2026-12-02; issue comments:1080; owner, #118
   - holds the agent to: his pages display well on his phone, folded and unfolded, and on a desktop.
+- **L-owner-words-go-whole-with-the-order** "Pass my exact wording onto the lane in addition to your brief for it. / (2026-12-24) give the agent my full comment verbatim on it as well as your brief and whatever else it needs to know"
+  - owner, chat, 2026-12-24; docs/rulings-index.jsonl; docs/owner-rulings.md
+  - holds the agent to: his full comment verbatim goes with any order passed on.
+- **G-weirs-built-by-cloud-agents** "Get cloud agents to do them"
+  - owner, chat, 2026-12-24; docs/rulings-index.jsonl; docs/owner-rulings.md
+  - holds the agent to: cloud kit sessions build Teel-Fen and Reed-Sill (the lead's reading).
 
 ## Likely being broken now
 
