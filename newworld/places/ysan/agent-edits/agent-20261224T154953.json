@@ -1,0 +1,373 @@
+{
+ "save_id": "agent-20261224T154953",
+ "place_id": "ysan",
+ "name": "The drowned hall furnished as its builder wrote it",
+ "at": "2026-12-24T15:49:53Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "DrownedHall",
+   "call": "fault",
+   "ref": {
+    "id": "LAYC68BBA7829PLACE",
+    "base": "King of the Murkmire.esp:030A3B",
+    "kind": "container",
+    "pos": [
+     -1484.0,
+     411.79,
+     30.64
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "DrownedHall",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the one chest of the drowned hall, on the dry floor of the side cell; its lock has no key",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-24T15:49:53Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "DrownedHall",
+   "call": "fault",
+   "ref": {
+    "id": "LAY3F26DF3760PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:4E84AD",
+    "kind": "container",
+    "pos": [
+     -1550.5,
+     336.0,
+     10.71
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "DrownedHall",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a temple jar, still stopped",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-24T15:49:53Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "DrownedHall",
+   "call": "fault",
+   "ref": {
+    "id": "LAY8FF9A3A82EPLACE",
+    "base": "ArgonianLakeHouse.esl:000004",
+    "kind": "container",
+    "pos": [
+     -1417.5,
+     350.0,
+     11.03
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "DrownedHall",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "another, empty",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-24T15:49:53Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "DrownedHall",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD5270A6E3DPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:4E84AF",
+    "kind": "container",
+    "pos": [
+     -2434.11,
+     -5.81,
+     87.78
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.45379
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "DrownedHall",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "water was carried up to the eye in it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-24T15:49:53Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "DrownedHall",
+   "call": "fault",
+   "ref": {
+    "id": "LAYF566C59684PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:4E84AD",
+    "kind": "container",
+    "pos": [
+     -2357.25,
+     -54.88,
+     87.71
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.90759
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "DrownedHall",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "stands where it was last set down",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-24T15:49:53Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "DrownedHall",
+   "call": "fault",
+   "ref": {
+    "id": "LAY0EA7B6FD39PLACE",
+    "base": "ArgonianLakeHouse.esl:000004",
+    "kind": "container",
+    "pos": [
+     -2673.44,
+     -43.82,
+     87.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.44539
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "DrownedHall",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "oil for the lamps that stood round the block",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-24T15:49:53Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "DrownedHall",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD45BD8DB7FPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:4E84AD",
+    "kind": "container",
+    "pos": [
+     -2423.05,
+     -364.35,
+     87.71
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.65289
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "DrownedHall",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "one of three in a row",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-24T15:49:53Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "DrownedHall",
+   "call": "fault",
+   "ref": {
+    "id": "LAY899BDC34D2PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:4E84AD",
+    "kind": "container",
+    "pos": [
+     -2366.56,
+     -320.18,
+     87.71
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.30379
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "DrownedHall",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the second of the row",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-24T15:49:53Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "DrownedHall",
+   "call": "fault",
+   "ref": {
+    "id": "LAYA01E461646PLACE",
+    "base": "King of the Murkmire.esp:0A3263",
+    "kind": "clutter",
+    "pos": [
+     -2603.72,
+     -221.06,
+     88.66
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.27609
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "DrownedHall",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a small offering, left at the block's foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-12-24T15:49:53Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "DrownedHall",
+   "call": "fault",
+   "ref": {
+    "id": "LAYA695BF0C7CPLACE",
+    "base": "King of the Murkmire.esp:0A3266",
+    "kind": "clutter",
+    "pos": [
+     -2591.82,
+     -246.61,
+     88.02
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.97939
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "DrownedHall",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "another beside it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 1,
+   "at": "2026-12-24T15:49:53Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "DrownedHall",
+   "call": "fault",
+   "ref": {
+    "id": "LAYC26A624CCBPLACE",
+    "base": "King of the Murkmire.esp:08EADD",
+    "kind": "clutter",
+    "pos": [
+     -2615.27,
+     -361.27,
+     106.16
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.63029
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "DrownedHall",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "its reeds have gone grey; whatever was in it is dust",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 1,
+   "at": "2026-12-24T15:49:53Z"
+  }
+ ]
+}

@@ -74,6 +74,19 @@ static class Stock
                 ctx.Localize(o);
                 ctx.Mod.Doors.Add(o);
             }
+        // a thing the place names that a player takes ("The Giant's Eye"): a copy of the held piece under that name, the
+        // mod's scripts and enchantment left with the mod's own
+        if (stock.TryGetProperty("named", out var things))
+            foreach (var d in things.EnumerateArray())
+            {
+                var o = (Armor)People.Cache.Resolve<IArmorGetter>(ctx.Link(d.GetProperty("from").GetString()!)).Duplicate(C.Fk(d.GetProperty("fk").GetString()!));
+                o.EditorID = d.GetProperty("edid").GetString();
+                o.Name = new Mutagen.Bethesda.Strings.TranslatedString(Mutagen.Bethesda.Strings.Language.English, d.GetProperty("name").GetString()!);
+                o.VirtualMachineAdapter = null;
+                o.ObjectEffect.Clear();
+                ctx.Localize(o);
+                ctx.Mod.Armors.Add(o);
+            }
         foreach (var f in stock.GetProperty("outfits").EnumerateArray())
         {
             var ot = new Outfit(C.Fk(f.GetProperty("fk").GetString()!), C.Rel) { EditorID = f.GetProperty("edid").GetString() };

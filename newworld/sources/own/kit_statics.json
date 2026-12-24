@@ -49858,13 +49858,13 @@
   "model": "Argonia/Tsonac/ARGYsaHead.nif",
   "bounds": [
    [
-    -292,
-    -568,
+    -294,
+    -570,
     -14
    ],
    [
     292,
-    593,
+    594,
     635
    ]
   ],
@@ -49877,13 +49877,13 @@
   "model": "Argonia/Tsonac/ARGYsaHeadHall.nif",
   "bounds": [
    [
-    -237,
-    -424,
-    8
+    -238,
+    -368,
+    66
    ],
    [
-    253,
-    81,
+    250,
+    115,
     445
    ]
   ],

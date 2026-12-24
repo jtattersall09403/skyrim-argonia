@@ -96,6 +96,22 @@ class Ways(unittest.TestCase):
         self.assertIn("way in 2 from way in 1", shuts([stood(1.0, 7.8, 1.1, (0.0, 0.0))]))
         self.assertIsNotNone(shuts([stood(1.0, 7.8, 1.1, (0.0, 0.0), yaw=30.0)]) or shuts([stood(1.0, 9.6, 1.1, (0.0, 0.0), yaw=30.0)]))
 
+    def test_a_spawner_and_a_mist_are_no_bodies(self):
+        from tools.places.placing import outdoors
+        self.assertTrue(all(outdoors.FX.search(e) for e in ("ANW_CritterRain_critterSpawnPond_Shallow", "FXMistLow01")))
+        self.assertFalse(outdoors.FX.search("ANW_KotM_ArgoniaRockPileL02Rainforest"))
+
+    def test_no_one_crosses_a_space_with_one_way_in_but_its_users_are_still_reached(self):
+        from tools.places.placing import outdoors
+        sp = court()
+        sp.scene.row = dict(one_way_in=True)
+        counter = stood(1.0, 7.8, 1.1, (0.0, 0.0))
+        self.assertEqual(outdoors.walk_proof(sp, {"counter": counter})["status"], "every way stays open")
+        self.assertEqual(list(outdoors._stations(sp)), ["way in 1"])       # the arrival's own end
+        from types import SimpleNamespace as N
+        self.assertIsNotNone(outdoors._shuts(sp)([counter], [N(centre=(3.0, 0.0), of="counter")]))
+        self.assertIsNone(outdoors._shuts(sp)([counter], [N(centre=(-3.0, 0.0), of="counter")]))
+
     def test_two_things_that_shut_a_way_between_them_are_told_by_the_last_put_there(self):
         from tools.places.placing import outdoors
         row = {"stall": stood(1.0, 7.0, 1.1, (0.0, 0.5)), "crate": stood(1.0, 1.0, 1.0, (0.0, -3.5))}

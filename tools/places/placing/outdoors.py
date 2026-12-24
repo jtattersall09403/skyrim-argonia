@@ -599,6 +599,8 @@ def gather(place: str, row: dict, ops=None, without=(), look=None) -> Scene:
     for b in row.get("lanes") or []:        # the free side of a pier, a bridge or a stair, end to end
         x0, y0, x1, y1 = ((np.asarray(b, float) - np.tile(origin[:2], 2)) / UNITS).tolist()
         s.kept.append(("lane/the free side of a narrow way", sh.box(x0, y0, x1, y1), 0.0))
+    if draft and any(r.get("one_way_in") for r in rows):       # a tent, a cave of a room: no one crosses it, they come in and go out by the one way
+        row = {**row, "one_way_in": True}
     out.site, out.area, out.row, out.exits = s, area, row, doors
     out.store, out.look, out.refs = store, near, refs
     from . import fronts
@@ -921,7 +923,7 @@ def _features(sp, ndimage) -> dict:
 
 
 # ---- what is under cover ----
-FX = re.compile(r"^fx|marker", re.I)
+FX = re.compile(r"critter|^fx|marker", re.I)
 ROOF = 5.0            # a built face within this over the floor is a roof over it
 LEAST = 1.5           # square metres: a smaller one is an eave or a sill
 POST = 0.8            # a solid no wider than this on a cover's rim is a post
@@ -1013,7 +1015,13 @@ def joined(sp, bodies=(), wide: float = CLEAR):
 
 
 def _stations(sp) -> dict:
-    return {**{f"way in {n + 1}": p for n, p in enumerate(sp.scene.features.get("way in", []))},
+    """The spots a person goes between: every way in and every door; of a space with one way in (a tent), the way in
+    nearest its arrival alone, so what stands inside is judged by its users and never by who would walk through."""
+    ways = {f"way in {n + 1}": p for n, p in enumerate(sp.scene.features.get("way in", []))}
+    if ways and (getattr(sp.scene, "row", None) or {}).get("one_way_in"):
+        at = (sp.scene.marks or {}).get("arrival") or next(iter(ways.values()))
+        ways = dict([min(ways.items(), key=lambda w: math.dist(w[1][:2], at[:2]))])
+    return {**ways,
             **{f"door {n + 1}": p for n, p in enumerate(sp.scene.features.get("door", []))}}
 
 

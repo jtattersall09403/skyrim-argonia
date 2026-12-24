@@ -268,8 +268,17 @@ def plan(P: dict, S: dict, people: dict, ids, problem, notes: list[str], st: "St
                                                 "from": base, "name": r["name"], "ref": r["fk"]})
             r["base"] = fk
             r["stock_base_from"] = base
+        elif r.get("name") and sig == "ARMO" and sref in st.loose:
+            # a thing of the place's own that a player takes ("The Giant's Eye"): a copy of the held piece under that name
+            row = st.loose[sref]
+            fk = ids(f"item:named:{r['space']}:{sref}")
+            out.setdefault("named", []).append({"fk": fk, "edid": f"ANP_{pid}_Item{len(out.get('named', [])) + 1:03d}",
+                                                "from": base, "name": r["name"], "ref": r["fk"]})
+            r["owner"] = owner(row.owner_person_id, None, row.owner_faction, f"loose {sref}")
+            r["base"], r["stock_base_from"] = fk, base
+            out["kept_loose"].append(sref)
         elif r.get("name"):
-            problem(f"stock: {sref} in {r['space']}: named {r['name']!r}, but only a container or a room's inner door "
+            problem(f"stock: {sref} in {r['space']}: named {r['name']!r}, but only a container, a room's inner door or a loose row's jewel "
                     f"carries a name of ours (its base {base} is a {sig})")
         elif (sig in ITEM_SIGS or sig == "LVLI") and r.get("kind") != "container":
             row = st.loose.get(sref)
