@@ -451,7 +451,7 @@ stages:
   place: tribal-camp-m2-m68
   journal: text.journal.mn04.10
   sends: {"from": "outpost-m6-m66", "to": "tribal-camp-m2-m68", "lines": ["mn03:topic.mn03-heem-karsh"], "routes": [[{"by": "foot", "way": "marsh", "heading": "south-east", "past": ["water:wb-1437-712", "place:nenria", "water:wb-1571-767"]}]]}
-  journalText: "The note I took from the wooden beast orders the crew to bring their jars to Karsh-Naal Camp. It is a Naga camp south-east of Teel-Fen. There is no road to it. I leave the young tree on its south-east side and wade the creek there. Then I go on south-east over open marsh to a second, wider stream. About halfway I pass the Ayleid ruin of Nenria off to the north-east. The camp's timber longhouse stands on a knoll beyond that stream. A high bank of earth rises beside the camp, and it should be on my left as I come in. I should go there and find out who takes the jars."
+  journalText: "The note I took from the wooden turtle orders the crew to bring their jars to Karsh-Naal Camp. It is a Naga camp south-east of Teel-Fen. There is no road to it. I leave the young tree on its south-east side and wade the creek there. Then I go on south-east over open marsh to a second, wider stream. About halfway I pass the Ayleid ruin of Nenria off to the north-east. The camp's timber longhouse stands on a knoll beyond that stream. A high bank of earth rises beside the camp, and it should be on my left as I come in. I should go there and find out who takes the jars."
   onEnter:
   - grantMapMarker: marker.mn04.karsh-naal
   objectives:

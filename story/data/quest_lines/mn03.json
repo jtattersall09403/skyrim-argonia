@@ -7,7 +7,7 @@
     "prompt": "Who are you?",
     "lines": [
      "Heem-Jasa. I am the minder of the young Hist. Every Hist is holy to my people, this young tree as much as the oldest. Because it is still young, it needs a minder.",
-     "This is Teel-Fen. The people you see round the tree are its own making. I tell each of them that it is very fine. Jal-Veesa lies to the north, along the road.",
+     "This is Teel-Fen. The wooden figures round the tree are seed dolls. I grew them from seed to protect it. Jal-Veesa lies to the north, along the road.",
      "The road forks twice on the way. Both times, a signpost has an arm for the town.",
      "I make remedies from the fungus on the tree's roots, never from its sap, and sell them to the wardens."
     ],
@@ -22,10 +22,10 @@
     "variant": "main",
     "prompt": null,
     "lines": [
-     "Be welcome at Teel-Fen, stranger. I am Heem-Jasa. I tend this young Hist and the people that it makes.",
+     "Be welcome at Teel-Fen, stranger. I am Heem-Jasa. I tend this young Hist.",
      "I do not know your face. Did Vosh-Leera, the root-herald of Jal-Veesa, send you to my tree? If she did, look at the trunk, low on its east side, above the sap pool.",
-     "A few nights ago someone cut the tree there and drained its sap. Then they pressed a grey paste into the cut. The bark has since closed over the paste. None of my people did this. The tree has made nothing since.",
-     "Three strangers are sleeping inside the great beast, and they have jars of sap in there. The wardens stay away from it. The tree is ashamed of that beast, and it is rude to stare.",
+     "A few nights ago someone cut the tree there and drained its sap. Then they pressed a grey paste into the cut. The bark has since closed over the paste. None of my people did this.",
+     "Three strangers are sleeping inside the old wooden turtle with their jars of sap. That is the first seed doll that I grew for the tree. The wardens stay away from it now, because the wood is rotten and pieces of it come down.",
      "A warden heard a stranger call the others 'Unbound'. I take it to mean that they have no tree and answer to no kin."
     ],
     "facts": [
@@ -44,10 +44,10 @@
     "variant": "main",
     "prompt": "Where are these strangers?",
     "lines": [
-     "Follow the wooden people west, away from the tree. You will see that each one is worse than the last. Do not say so aloud.",
-     "Go on over the low rise. The first thing that it ever made is lying on its side by the water. Paa-shei had told it about horses. Your strangers are inside.",
+     "Follow the wooden figures west, away from the tree. They get older as you go. I was still learning when I grew the far ones.",
+     "Go on over the low rise. The turtle is lying on its side by the water. It has no head now. Your strangers are inside.",
      "They watch the water and the south from between its legs. There is sedge on the south slope, if you have a bow.",
-     "If you would come on them unseen, go round to the neck, at the north end. It is open there, and they do not watch it. Their jars stand just inside."
+     "If you would come on them unseen, go round to the neck, at the north end. It is open there. They do not watch it. Their jars stand just inside."
     ],
     "facts": [
      "fact.mn03.hide"
@@ -60,9 +60,9 @@
   "infos": [
    {
     "variant": "main",
-    "prompt": "I have been inside the beast.",
+    "prompt": "I have been inside the turtle.",
     "lines": [
-     "Then you have seen its worst work. You carry a note that you took from those strangers.",
+     "Then you have seen where they slept. You carry a note that you took from them.",
      "Tell me plainly. Will my tree live?"
     ],
     "facts": []
@@ -192,7 +192,7 @@
     "variant": "main",
     "prompt": "There were wooden people round it, with too many hands.",
     "lines": [
-     "Too many hands. Then I know the tree. I have heard of no other that does that.",
+     "Too many hands. Then I think I know the tree. Its minder grows wooden figures to guard it.",
      "Before I tell you where it is, I want to be sure. What else did you see? Tell me all of it, even the parts that seemed strange to you."
     ],
     "facts": []
@@ -206,10 +206,10 @@
     "variant": "main",
     "prompt": "Something hollow lay by the water. It had five legs, no head and a light inside.",
     "lines": [
-     "That was meant to be a horse. The place is Teel-Fen, where three of our wardens live, south of the town. From my door, take the lane through the market, past the smokers' racks. At its end you are on the south road.",
-     "Just outside the town the road forks. Take the signpost's arm for Teel-Fen there, and again at the next signpost. The first of the wooden people stands beside the road. It will do you no harm.",
-     "That young Hist grew from the roots of our own tree. The Hist made our people, so it is trying to make people too. It is eleven years old. Its minder is Heem-Jasa. You will find her kneeling on the west side of the tree.",
-     "Nobody lives in the beast. Whoever lit that light may know why the trees are sick. Hear what Heem-Jasa knows before you go near it. When you do go there, go carefully."
+     "That is a turtle. The fifth leg is its tail. The place is Teel-Fen, where three of our wardens live, south of the town. From my door, take the lane through the market, past the smokers' racks. At its end you are on the south road.",
+     "Just outside the town the road forks. Take the signpost's arm for Teel-Fen there, and again at the next signpost. The first of the wooden figures stands beside the road. It will do you no harm.",
+     "That young Hist grew from the roots of our own tree, eleven years ago. Its minder is Heem-Jasa. She grew the turtle and all the figures to protect it. You will find her kneeling on the west side of the tree.",
+     "No warden sleeps in the turtle. Whoever lit that light may know why the trees are sick. Hear what Heem-Jasa knows before you go near it. When you do go there, go carefully."
     ],
     "facts": [
      "fact.mn03.teel-fen"
@@ -224,9 +224,9 @@
     "variant": "main",
     "prompt": "Tell me about Teel-Fen.",
     "lines": [
-     "Three wardens live there, in a house that the tree grew for them. It knew about eggs but not about houses, so the house is an egg. They are wary of strangers.",
+     "Three wardens live there, in a house of grown root that is shaped like an egg. They are wary of strangers.",
      "Their Hist is a child of our own tree. It came up from its roots eleven years ago. To reach it, take the road south out of the town. It forks twice. At each fork, follow the signpost's arm marked Teel-Fen.",
-     "The people that it makes stand in the order in which it made them. The best are beside the tree, and the worst are furthest west. The first thing of all is the beast, beyond them, over the low rise. Someone had told it about horses.",
+     "Heem-Jasa grows seed dolls as large as people to guard it. The newest are beside the tree. The oldest are furthest west. The first of all was the turtle, beyond them, over the low rise. It was too heavy for the ground, so it fell.",
      "You cannot see the tree from down there, so go with care."
     ],
     "facts": []
@@ -240,7 +240,7 @@
     "variant": "main",
     "prompt": "Who are you?",
     "lines": [
-     "This is Teel-Fen. My name is Heem-Jasa. My people worship the Hist, the sacred trees. Looking after this young one is my work. It made the people that you see round it. It is getting better.",
+     "This is Teel-Fen. My name is Heem-Jasa. My people worship the Hist, the sacred trees. Looking after this young one is my work. I grew the wooden figures that stand round it, to protect it.",
      "I make remedies from the fungus that grows on its roots. The wardens of Jal-Veesa buy them from me.",
      "My tree is not well. I will not speak of its troubles with someone I do not know."
     ],
@@ -253,7 +253,7 @@
   "infos": [
    {
     "variant": "main",
-    "prompt": "I brought a jar of sap from the beast.",
+    "prompt": "I brought a jar of sap from the turtle.",
     "lines": [
      "Show me. Yes, that is my tree's sap. I would know it anywhere.",
      "They drained it into jars like this one, as if it were lamp oil. Guard it well, for the tree bled to fill it."

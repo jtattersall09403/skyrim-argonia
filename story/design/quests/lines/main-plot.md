@@ -207,17 +207,17 @@ ahead cleanly, and Vosh-Leera greets them at the report; a player who goes to Vo
 and sent back for it; Weeltul talks of the tree only once the player stands at her pool with the moss. *Leads on:*
 once the player has said yes, Vosh-Leera has a second task for them there and then.
 
-**3. The First Dream** (Jal-Veesa; Teel-Fen, where a young Hist is teaching itself to make people). Vosh-Leera gives the
+**3. The First Dream** (Jal-Veesa; Teel-Fen, where a young Hist stands behind a guard of wooden figures). Vosh-Leera gives the
 player a cup of sap (Skyrim's potion bottle under our name). Tree-minders drink it, she says, to ask the trees a
 question. When the player drinks it, the screen goes black and the vision is shown as words on the black screen: a small tree, wooden people round it with too many hands, and a great hollow thing with five legs and no head,
 lying by water. The player tells
 Vosh-Leera what they saw, in dialogue, line by line. She knows the place. It is Teel-Fen, south of the town, where a
-young tree grew from the roots of Jal-Veesa's own. The journal marks it. Heem-Jasa, the minder there, kneels by her tree. Its scar closed a few nights ago. She shows the player the grey paste in it. The hollow beast from the vision lies over the rise to the west, with a marker. It is the first thing that the tree
-ever made. Three drainers wait inside it with jars of sap (Skyrim's clay jars
+young tree grew from the roots of Jal-Veesa's own. The journal marks it. Heem-Jasa, the minder there, kneels by her tree. Its scar closed a few nights ago. She shows the player the grey paste in it. The hollow thing from the vision lies over the rise to the west, with a marker. It is a wooden turtle on its side, the first seed doll that
+Heem-Jasa grew to protect the tree, and the fifth leg is its tail. Three drainers wait inside it with jars of sap (Skyrim's clay jars
 under our name). Heem-Jasa has heard them called the Unbound, which she takes to mean people with no tree and no kin.
 The player fights them, shoots them from cover or passes them by stealth to take the note that lies with the jars
-(a jar is theirs to take too). The beast has no door or lock; a player who is seen there has all three to fight. Back at the tree, Heem-Jasa asks whether her tree will live. *Out of order:* met before Vosh-Leera sends the player,
-Heem-Jasa says only that her tree is unwell and she does not tell its troubles to strangers; a player who finds the beast before speaking to her skips ahead, and she shows them the scar when they come to her with the note. The main
+(a jar is theirs to take too). The turtle has no door or lock; a player who is seen there has all three to fight. Back at the tree, Heem-Jasa asks whether her tree will live. *Out of order:* met before Vosh-Leera sends the player,
+Heem-Jasa says only that her tree is unwell and she does not tell its troubles to strangers; a player who finds the turtle before speaking to her skips ahead, and she shows them the scar when they come to her with the note. The main
 quest cannot go on without Heem-Jasa until the player holds the note. If she dies before then, the quest fails and
 the main quest's message says its thread is cut. If she dies after, the note carries the player on to quest 4.
 
@@ -646,7 +646,7 @@ places, which a later piece of work names and marks (section 9).
 
 - **Danger bands**, so that a new character can play Act I. Each is an owner's overrule in
   `newworld/sources/danger/owner.json`: Ashgate Landing to strength D1 with its way in at D1 (mudcrabs and one young
-  crocodile), Highwater to D1, Teel-Fen to strength D2 (three Unbound in the hollow beast) and
+  crocodile), Highwater to D1, Teel-Fen to strength D2 (three Unbound in the hollow turtle) and
   Karsh-Naal Camp to strength D3 (its Naga are the Unbound's hired guards, with no chief). Sedge-Kal Camp's overrule
   is gone with its part in the plot.
 - **The barge** (checked and measured on 2026-11-17, not yet built). The ship is Black Marsh & Valenwood's Imperial
@@ -737,9 +737,9 @@ place its rows, and the place is built to them.
 | Highwater | Sithis' beard, warm to the hand, hanging from the low rim of the ninth lily leaf, over the end of the pool where two young crocodiles lie | 2. The Dry Tree | The player kills the crocodiles, shoots them from the eighth leaf or walks softly down the ninth to pick the moss. | the game names the moss; a marker; Dralin tells them Vosh-Leera wants it |
 | Jal-Veesa | the town's Hist dry and dark, with dead roots round it and its pool cooling, which is also the rootworm's stop (the town's record has the tree, its pool and the rootworm stop) | 2. The Dry Tree; 4. The Sap Camp | The player sees a sick tree, hears what the town loses if it dies, and later rides the rootworm from its pool. | its look; Vosh-Leera sends them; Weeltul, the tree-minder and root-tender, tells them; a marker on Weeltul |
 | Jal-Veesa | a house for the root-herald (one of the source town's houses) | 2. The Dry Tree; 3. The First Dream; 4. The Sap Camp; Vosh-Leera's side quest | Vosh-Leera gives the player work, the cup of sap and the way to Helstrom. | its door shows her name; a marker |
-| Teel-Fen | the young Hist among its wooden people, with a grey paste in its closed scar | 3. The First Dream | Heem-Jasa shows the player the sealed scar. | Heem-Jasa tells them; the paste is a named thing |
-| Teel-Fen | the hollow wooden beast with five legs and no head, over the rise west of the tree, with three Unbound inside it, jars of sap and a note | 3. The First Dream | The player takes a jar and the note, past the Unbound or through them. | the vision's words describe it; a marker |
-| Teel-Fen | the healed Hist, and the last wooden figure by the pool, smooth-faced until then, with Heem-Jasa's face | the Use ending | The player sees what the healed tree has made. | its look |
+| Teel-Fen | the young Hist among its wooden figures, with a grey paste in its closed scar | 3. The First Dream | Heem-Jasa shows the player the sealed scar. | Heem-Jasa tells them; the paste is a named thing |
+| Teel-Fen | the hollow wooden turtle on its side, with no head and a tail like a fifth leg, over the rise west of the tree, with three Unbound inside it, jars of sap and a note | 3. The First Dream | The player takes a jar and the note, past the Unbound or through them. | the vision's words describe it; a marker |
+| Teel-Fen | the healed Hist, and the last wooden figure by the pool, finished, with Heem-Jasa's face | the Use ending | The player sees that the tree is well and the work on its guard has begun again. | its look |
 | Teel-Fen | the same Hist dead and blackened and the egg house empty, with the wooden figures still standing | the Take and Give endings | The player sees what parting the trees cost. | its look |
 | Jal-Veesa | its Hist dead and blackened, its people gone | the Take and Give endings | The player sees what parting the trees cost. | its look |
 | Marzai, Korydon, Sarth-Hul Station, Uluo | its living Hist, pool and people on one switch, and the dead, blackened tree in the same spot when it is off | the Take and Give endings | The player sees what parting the trees cost. | its look |

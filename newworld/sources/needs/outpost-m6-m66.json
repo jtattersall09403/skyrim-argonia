@@ -4,9 +4,9 @@
   {
    "seq": 0,
    "from": [
-    "c4a9ee3e4f"
+    "9cf333749e"
    ],
-   "thing": "the young Hist among its wooden people, with a grey paste in its closed scar",
+   "thing": "the young Hist among its wooden figures, with a grey paste in its closed scar",
    "line": "main",
    "rests": {
     "space": "exterior",
@@ -23,15 +23,15 @@
     }
    ],
    "met": true,
-   "why": "The young Hist stands at the head of the creek with its wooden people going away west from it. The scar is the quest's own thing, 1.4 m up the trunk's east side over the sap pool, with bare ground in front of it to stand and look.",
+   "why": "The young Hist stands at the head of the creek with its wooden figures going away west from it. The scar is the quest's own thing, 1.4 m up the trunk's east side over the sap pool, with bare ground in front of it to stand and look.",
    "tier": "AGENT_INVENTED"
   },
   {
    "seq": 1,
    "from": [
-    "f1cae76780"
+    "40b5a5ab87"
    ],
-   "thing": "the hollow wooden beast with five legs and no head, over the rise west of the tree, with three Unbound inside it, jars of sap and a note",
+   "thing": "the hollow wooden turtle on its side, with no head and a tail like a fifth leg, over the rise west of the tree, with three Unbound inside it, jars of sap and a note",
    "line": "main",
    "rests": {
     "space": "exterior",
@@ -40,7 +40,7 @@
    "signs": [
     {
      "sign": "look",
-     "detail": "at the end of the line of wooden figures, over the low rise, a hollow beast as big as a barn lying on its side by the water, open between its legs"
+     "detail": "at the end of the line of wooden figures, over the low rise, a hollow wooden turtle with no head, as big as a barn lying on its side by the water, open between its legs"
     },
     {
      "sign": "person",
@@ -48,7 +48,7 @@
     }
    ],
    "met": true,
-   "why": "The beast lies some 180 m west of the tree over a low rise, with its back to the tree and out of its sight. The crate, the note and the five clay jars stand inside by the round hole of the neck, and the three Unbound are among the legs, facing the water and the south.",
+   "why": "The turtle lies some 180 m west of the tree over a low rise, with its back to the tree and out of its sight. The crate, the note and the five clay jars stand inside by the round hole of the neck, and the three Unbound are among the legs, facing the water and the south.",
    "tier": "AGENT_INVENTED"
   },
   {
@@ -69,15 +69,15 @@
     }
    ],
    "met": true,
-   "why": "The dead twin stands in the living tree's place under the state hist-dead, which an ending of the main quest shows and which also takes away the three people. The figures and the beast stand in every state.",
+   "why": "The dead twin stands in the living tree's place under the state hist-dead, which an ending of the main quest shows and which also takes away the three people. The figures and the turtle stand in every state.",
    "tier": "AGENT_INVENTED"
   },
   {
    "seq": 3,
    "from": [
-    "098e67c823"
+    "d395f0f27d"
    ],
-   "thing": "the healed Hist, and the last wooden figure by the pool, smooth-faced until then, with Heem-Jasa's face",
+   "thing": "the healed Hist, and the last wooden figure by the pool, finished, with Heem-Jasa's face",
    "line": "main",
    "rests": {
     "space": "exterior",
@@ -90,7 +90,7 @@
     }
    ],
    "met": true,
-   "why": "The healed tree stands under the state hist-healed. The last figure by the pool has a smooth face in every other state, and its twin with Heem-Jasa's face stands there under hist-healed.",
+   "why": "The healed tree stands under the state hist-healed. The last figure by the pool has no face in every other state, and its twin with Heem-Jasa's face stands there under hist-healed.",
    "tier": "AGENT_INVENTED"
   }
  ]

@@ -1,15 +1,13 @@
-talk.greet-stranger	You moved. Good. The others out there do not.
-talk.greet-stranger	Stop there a moment, stranger. Let me look at your hands.
+talk.greet-stranger	You moved. Good. The wooden ones don't.
+talk.greet-stranger	Stop there a moment, stranger. Let me see your hands.
 talk.greet-stranger	Speak plainly. I walk all night, so I get little sleep.
-talk.greet-friend	I know your face now. It has the right number of everything.
+talk.greet-friend	I know your face now. Come closer to the light.
 talk.greet-friend	You are back. Good. Come out of the damp.
-talk.self	I am Hulzeeth, a warden of the Veesa-Teeleel, out of Jal-Veesa. I have the night watch here. I carry a lantern.
-talk.self	I say good evening to each of the wooden people as I pass. It costs me nothing. They were made to be people, after all.
-talk.place	There are thirty-four of them. The nearest to the tree are very like us. As you go west they have the hands in the wrong places. Further on they have too many hands.
-talk.place	Three of us live here: myself, my kin Paa-shei, and Heem-Jasa, who minds the young Hist.
-talk.place	Some strangers are sleeping in the great beast, over the rise. We don't go there. The tree is ashamed of that one. It is rude to stare. So nobody has told them to leave.
-talk.work	I walk the line from one end to the other until morning. The creek is quiet at night. I like it that way.
-talk.news	One night last week I came to the end of the line and found that I had said good evening thirty-five times.
-talk.news	A ward-stake has been pulled up at Mirasel. I think that the tree felt it.
-talk.name:outpost-m6-m66.BNWFXXF0AM8MRVF4KM7MPGHHVD	You want me. I am out along the wooden people after dark. Look for the lantern.
+talk.self	I am Hulzeeth, a warden of the Veesa-Teeleel, out of Jal-Veesa. I have the night watch here. I was on watch when the tree was cut.
+talk.place	There are thirty-four of them, all in one line. The ones near the tree are the newest. They are good work. The old ones are out to the west. They have too many hands.
+talk.place	Some strangers are sleeping in the old wooden turtle, over the rise. We don't go near it. The wood is rotten. Pieces of it come down.
+talk.work	I walk from the tree to the last of the figures and back again until morning. It's hard to see a man standing still among them. That is how the strangers got past me.
+talk.news	On the night when the tree was cut I saw a man run. I threw my spear at him, out by the twentieth figure. I heard it hit something. I have looked every night since. I can't find him. I can't find the spear either.
+talk.news	A ward-stake has been pulled up at Mirasel. I think the same strangers did it.
+talk.name:outpost-m6-m66.BNWFXXF0AM8MRVF4KM7MPGHHVD	You want me. I am out along the figures after dark. Look for the lantern.
 talk.name:outpost-m6-m66.BNWFXXF0AM8MRVF4KM7MPGHHVD	By day I am in my bed. I would rather not be woken.

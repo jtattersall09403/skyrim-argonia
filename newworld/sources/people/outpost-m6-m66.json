@@ -37,7 +37,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "A Bright-Throat grower who came north with the trading boats taught her as a girl to rear a seed and pare its roots. She has tended the young Hist for the eleven years of its life and grown every figure that guards it, with the other wardens to help. She sells remedies made from the fungus on its roots but never its sap, and she has not slept well since its cut closed over the grey paste.",
+     "text": "A Bright-Throat grower who came north with the trading boats taught her as a girl to rear a seed and pare its roots. She has tended the young Hist for the eleven years of its life and grown every figure that guards it; she sells remedies made from the fungus on its roots but never its sap, and she has not slept well since its cut closed over the grey paste.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:outpost-m6-m66/people"
@@ -80,7 +80,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "He walks from the tree to the end of the line of figures and back all night, because strangers have been about. On the night when the tree was cut he threw his spear at a man near the twentieth figure. He heard it strike, and he has found neither the man nor the spear.",
+     "text": "He walks from the tree to the end of the line of figures and back all night, because strangers have been about. On the night when the tree was cut he threw his spear at a man near the twentieth figure and heard it strike, and he has found neither the man nor the spear.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:outpost-m6-m66/people"
