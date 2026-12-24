@@ -1,6 +1,17 @@
 {
  "place_id": "outpost-m6-m66",
- "source_id": "kingofthemurkmire.huluxinoagvillagelocation",
+ "source_id": "kit.outpost-m6-m66",
+ "kind": "kit",
+ "kit": {
+  "repo": "jtattersall09403/codex-city-kit-builder",
+  "branch": "build/teel-fen",
+  "commit": "8109bda6",
+  "namespace": "teelfen",
+  "sections": [
+   "Teel-Fen"
+  ],
+  "why": "built custom for the place (owner, chat, 2026-12-24), in cities/teel-fen of the kit repository, and taken in by place-kit-intake"
+ },
  "similar": [],
  "draft": {
   "people_from": [
@@ -8,216 +19,109 @@
    "kingofthemurkmire.seekhatyollocation"
   ],
   "plan": {
-   "source": "Huluxinoag (King of the Murkmire): of the candidates, Huluxinoag alone has a Hist, which is the centre of the place and the object of the quest. The Hist's roots and glands come in a living and a dead state (the dead state is used for the Take and Give endings), and the source also has platforms, mud-hut walkways, a waterside landing and boats. Ree-An-Wo (a palisaded stockade hamlet with no Hist) is already the source for Highwater and Karsh-Naal Camp, and only its tents are used here; argoniaworld-29-29 (no camp) and Black Rose (marble arches) were looked at and rejected. No other place is made from Huluxinoag's exterior (only its Roots room is carried to Tailfall Mound), so no differs entry is owed. The source is placed turned 80 degrees at its own height, so that its waterfront wraps round our creek head.",
+   "source": "Built custom for this place in the owner's city kit (codex-city-kit-builder, branch build/teel-fen, cities/teel-fen), the first place of the family Root and Sap: thirty-four figures of grown root, a hollow beast with five legs, a house like an egg and a room walled with hands. The young Hist with its sick and dead forms, its pool and its clutch are the held pieces that stood here already.",
    "look": [
     {
-     "line": "a young Hist",
-     "by": "King of the Murkmire's young Hist (HistTree04) and its dead twin on Huluxinoag's own living/dead enable parent, in place of the source's great Hist, on the camp's west side within the source's walkways"
+     "line": "One small round-headed tree",
+     "by": "the held young Hist (HistTree04, 8.5 m), in its sick, healed and dead forms on one spot"
     },
     {
-     "line": "pale hide tents",
-     "by": "three Ree-An-Wo scale-hide tents added on the source's cypress platforms (ALPAScaleTent02 x2, ALPAScaleTent03)"
+     "line": "a smooth egg beside it",
+     "by": "the kit's egg house of root, 5.5 m across and 5 m high, with an open doorway"
     },
     {
-     "line": "a small cypress platform round the young Hist",
-     "by": "the source's cypress platforms and mud-hut walkways round the Hist, carried as built and seated on our ground"
+     "line": "a ragged line of crooked figures going off to the left with arms at every angle",
+     "by": "the kit's thirty-four figures in twelve kinds, the last kneeling by the pool"
     },
     {
-     "line": "a woven weir across the creek",
-     "by": "woven Saxhleel fences (ALPAFenceWoven04) added across the creek below the camp, with a fishing spot at it"
+     "line": "a long low hump with five thick legs sticking out of its side",
+     "by": "the kit's hollow beast, 22 m long, by the western water"
     },
     {
-     "line": "the log boom above the weir",
-     "by": "cypress cut logs added end to end across the creek just above the weir"
+     "line": "The tree stands at the head of a creek with its sap pool on the east side",
+     "by": "the held sap pool, fouled while the tree is sick, with the wardens' eggs and nests on its rim"
     },
     {
-     "line": "a reed hide by a lone dead tree at the edge of a pool, over the rise to the west",
-     "by": "an added scale-hide lean-to screened with woven reed fences and banked with reeds, beside King of the Murkmire's bare dead swamp tree at the east end of the pool some 180 m west of the camp, over the rise, with a crate, jars and the sap-takers' pack"
-    },
-    {
-     "line": "the landing (source note)",
-     "by": "the source's waterside platform, plank and boats on our creek head, unchanged from the source"
-    },
-    {
-     "line": "the drying rack with the cooking pot by it",
-     "by": "an added fish drying rack beside Ree-An-Wo's Argonian cooking stand and pot over a fire on the bank by the north platform"
+     "line": "whose the place is, at every scale",
+     "by": "no banner and no sign: three wardens live here and the crowd of figures says whose place it is; the Unbound in the beast are hiding"
     }
    ],
    "gives": [
     {
-     "kind": "fishing",
-     "by": "the source's fishing markers and gear on the waterside platform, and a fishing spot added at the weir (the traps: eels and carp)"
-    },
-    {
-     "kind": "cooking-pot",
-     "by": "Ree-An-Wo's Argonian cooking pot on its stand, added by the drying rack"
-    },
-    {
-     "kind": "tanning-rack",
-     "by": "Ree-An-Wo's scale tanning rack added on the waterside platform"
+     "kind": "communion",
+     "by": "the power Wall of Trees, learnt at the end of main quest 3 (learnPower)"
     },
     {
      "kind": "trader-apothecary",
-     "by": "Heem-Jasa, the tree's minder, at the Hist with her merchant chest (place-stock)"
+     "by": "Heem-Jasa at her kneel beside the tree"
     },
     {
      "kind": "trainer",
-     "by": "Heem-Jasa trains Alchemy (place-people)"
+     "by": "Heem-Jasa, Alchemy to Adept"
+    },
+    {
+     "kind": "fishing",
+     "by": "the spear rest at the head of the creek"
+    },
+    {
+     "kind": "cooking-pot",
+     "by": "Paa-shei's pot over its fire by the doorway of the house"
+    },
+    {
+     "kind": "tanning-rack",
+     "by": "the rack behind the house"
     },
     {
      "kind": "combat-foes",
-     "by": "the three Unbound sap-takers of main quest 3 at the reed hide (the quest's own people)"
+     "by": "the three Unbound sap-takers of main quest 3 inside the beast"
     },
     {
      "kind": "treasure",
-     "by": "jars of sap and the sap-takers' packs at the reed hide (place-stock)"
-    },
-    {
-     "kind": "communion",
-     "by": "the young Hist itself, by MN03's power reward: once the player tells Heem-Jasa the truth about her tree or a comfort, the tree gives the Wall of Trees once; its scar is MN03's sealed scar on the trunk's east face, over the sap pool, where Heem-Jasa works"
+     "by": "the knapsack beside the crate inside the beast; the finds in the closed hands of the room under the twentieth figure"
     }
    ],
    "structures": [
     {
-     "cluster": "b01",
-     "what": "the Hist with its roots, glands, root bases and the walkways and steps round it",
+     "structure": "the egg house",
+     "what": "a hollow egg of root with three beds in its wall",
      "verdict": "kept",
-     "why": "carried unchanged: the walkways, steps and root rocks round the tree; the great Hist (crowns, trunk bases, roots, glands) replaced by a young Hist, with its dead twin on the same enable parent; its hall entrance and door to Huluxinoag Roots pruned, because the record gives the place no room; three tall cliffs pruned, since their tops hung over our lower ground"
+     "why": "open at its doorway by design; no door"
     },
     {
-     "cluster": "b02",
-     "what": "the north cypress platforms: a thatch house and a thatch ruin on their platforms, furniture, crates, the workbench and fishing gear",
+     "structure": "the figures",
+     "what": "thirty-four figures of root",
      "verdict": "kept",
-     "why": "left as platforms with their furniture; the thatch house and ruin shells pruned, with hide tents put up in their place to match the look in the record"
+     "why": "solid; never designed for a door"
     },
     {
-     "cluster": "b03",
-     "what": "the south-west cypress platform with a thatch ruin, beds and a bench",
+     "structure": "the beast",
+     "what": "a hollow body with five legs, open at the neck and between the legs",
      "verdict": "kept",
-     "why": "carried and moved up 130 onto our higher ground; the ruin shell pruned and a hide tent set over its beds"
+     "why": "open by design; no door"
     },
     {
-     "cluster": "landing",
-     "what": "the waterside: boats, a walkway into the water, crates, the map marker",
+     "structure": "the slump",
+     "what": "the slope behind the twentieth figure down to the room of hands",
      "verdict": "kept",
-     "why": "carried as the landing in the record; a boat left on dry mud moved onto the creek; the map marker given the name Teel-Fen"
-    },
-    {
-     "cluster": "s01",
-     "what": "stairs, clay mud and gas traps across the source's channel",
-     "verdict": "kept",
-     "why": "the stairs and clay carried unchanged; the gas traps and stage triggers pruned, because the dangers in the record include neither"
+     "why": "its dark opening is the place's one door"
     }
    ],
+   "indoors": {
+    "kind": "camp",
+    "services": "none",
+    "day": "Heem-Jasa is at the tree, Paa-shei at the pot and the creek, and Hulzeeth asleep in the house by day",
+    "buildings": "one inside: the room of hands, entered by the opening behind the twentieth figure"
+   },
    "hostiles": [
     {
-     "what": "the three Unbound sap-takers of main quest 3 (hostile), with the reed hide they guard: the hide, its screens and reeds, the crate with the note and the jar, the pack and the lone dead tree, moved as one group",
-     "where": "the east end of the pool west of the camp, over the rise: the hide about 180 m west of Heem-Jasa's work spot at the Hist, the sap-takers 10 to 13 m south of the note's crate, the shooting reeds 7 to 10 m east of them",
-     "reasoning": "Who lives here, and what each of them sees. Heem-Jasa works all day on the walkway at the young Hist on the camp's west side and wanders east to the creek in the evening. From the Hist she looks west over open low ground, which climbs to a rise some 4 m higher than the camp, 80 to 120 m off; beyond its crest she sees only the top of the lone dead tree. Tsa-tah sets and empties the traps and wanders the north platform by day; Paa-shei works the tanning rack on the waterside platform; Vasha-Ree watches the north platform; Hulzeeth watches the weir and the traps by night, facing the creek. All of them stand east of the Hist, further from the rise. The Hist, its walkways and the tents stand between them and the rise. The old spot on the creek's west bank was 34 to 43 m from Paa-shei's bed and Hulzeeth's weir, in plain view. Any of the wardens would have walked over, found the jars and the note and fought three armed strangers; the camp could not have been friendly, nor the quest true. At the pool the hide and the three sap-takers who stay at it stand some 180 m from the nearest stop, below the far side of the rise. From every bed, work spot and wander stop on the camp's low ground, the hide is out of sight behind the rise; this was tested by a line of sight from each stop with no distance limit (the spacing check finds no stop within 60 m). Paa-shei's and Tsa-tah's beds, the two on the raised south-west platform, are 171 m off, and from them the view went over the crest. A person standing on that deck could see the hide's roof and two of the sap-takers on the bare rise. So cover from the place's own set was put on the crest in that line, as if it had always lain there. It is a fallen cypress along the crest, with two boulders against it and the stump from which it broke. When the line of sight was tested again from a standing eye on that deck, with no distance limit, no part of the hide group was in sight. From the camp, the top of the lone dead tree, a landmark, is all that shows over the rise. The wardens know of strangers over the rise only from what passes up the creek. Because of this, what Heem-Jasa says is true (strangers come and go there; the wardens stay away), though the wardens have never seen the jars. The player comes from the camp westward over the rise and down to the pool. The shooting reeds stand on that side, east of the sap-takers. The sap-takers sit, stand and sleep south of the hide with their backs to it, 10 to 13 m from the note. The note lies on the crate on the hide's west side, towards the pool, where the player can reach it unseen. No hostile creature of the world's ecology stands within 170 m of the walk from the camp to the pool."
+     "id": "npc.mn03.sap-taker-1, npc.mn03.sap-taker-2, npc.mn03.sap-taker-3",
+     "what": "the three Unbound sap-takers of main quest 3, with the crate, the note, the jars and the knapsack that they guard",
+     "where": "among the beast's legs at its south end, some 175 m west of Heem-Jasa's kneel",
+     "unseen": true,
+     "reasoning": "Who lives here and what each of them sees. Heem-Jasa kneels on the tree's west side by day and sleeps in the house. A low rise stands between, its crest about 100 m west of her: a line from her eyes to a standing man at the beast meets the ground (measured on the kit's height file, 24 December), and only the top of the beast's back shows. Paa-shei works at the pot and the creek, further east. Hulzeeth walks the line by night as far as the last figure, 65 m from the sap-takers, more than the 60 m that a place's people stay from an enemy, and the beast lies on its side with its smooth back towards him, so its body stands between his lantern and theirs. None of the wardens goes nearer, because they think that the tree is ashamed of it. The sap-takers face the water and the south, with their backs to the round hole of the neck."
     }
    ]
-  },
-  "roles": {
-   "apothecary": {
-    "space": "exterior",
-    "pos": [
-     -77148.0,
-     141466.0
-    ]
-   }
-  },
-  "accepted": [
-   {
-    "unit": "dock.01",
-    "flag": "floor under the ground",
-    "why": "the waterside platforms stand at the creek head's edge: their deck is over the water and the shallow mud, and only their landward corner meets the bank, 29 under its highest point (survey dock.01, sections west-east and south-north); set there so the plank to the north platform meets both decks"
-   },
-   {
-    "unit": "dock.01",
-    "flag": "foot buried deeper than its leg",
-    "why": "the waterside platforms' landward posts run into the rising bank, 11 deeper than their own leg, as the source's posts run into its bank; nothing shows"
-   },
-   {
-    "unit": "hist.07",
-    "flag": "root HistGland03Roots",
-    "why": "the roots hanging from the Hist's glands, as the source hangs them from its tree (scaled with it): they hang in the air under the glands by design"
-   },
-   {
-    "unit": "walkway.02",
-    "flag": "walkway end mismatched",
-    "why": "the plank from the Hist's walkways to the north platform meets its deck 14 under it (units --joints: QWWD4YCMBNK5 meets X6A0XR, dz -14), within a step; the unit's own figure is taken at its other end"
-   },
-   {
-    "unit": "added.small.01",
-    "flag": "foot not reaching the ground",
-    "why": "a scale-hide tent standing on the south-west cypress platform's deck, not on the ground"
-   },
-   {
-    "unit": "added.small.02",
-    "flag": "foot not reaching the ground",
-    "why": "a scale-hide tent standing on the waterside cypress platform's deck, not on the ground"
-   },
-   {
-    "unit": "added.small.03",
-    "flag": "foot not reaching the ground",
-    "why": "a scale-hide tent standing on the north cypress platform's deck, not on the ground"
-   }
-  ],
-  "accepted_checks": [
-   {
-    "check": "footing",
-    "ids": [
-     "outpost-m6-m66.TF91SAPPOT"
-    ],
-    "why": "the minder's sap pot sits in the crook of the young Hist's roots, its base on the root: the footing measure does not read a tree's mesh as a surface, so it sees 60 units of air to the ground below the root",
-    "still": "/home/ubuntu/.argonia/state/accepted-stills/outpost-m6-m66/e1cebaa2d18beeca.png"
-   }
-  ],
-  "fit_tilt_kept": [
-   {
-    "id": "outpost-m6-m66.XSFH9JZ5B3CRHJQ21W8H0YGSQE",
-    "why": "its source pose under the fit stands across the camp street and the two watchmen's patrol laid round its older pose (outpost-m6-m66 streets and people checks fail with it), so it keeps that pose"
-   }
-  ],
-  "accepted_faults": [
-   {
-    "id": "outpost-m6-m66.TF89SPIGOT",
-    "fault": "floats",
-    "why": "the sap spigot is driven into the young Hist's trunk on its east face (a section west to east through the spigot: its tapered end inside the bark at z 140); the probe lets no tree hold a thing, so a tap in a trunk reads as floating"
-   },
-   {
-    "id": "outpost-m6-m66.TF91SAPPOT",
-    "fault": "floats",
-    "why": "the sap pot stands on the Hist's root flare in the crook under the spigot (sections west to east and south to north through the pot: its base on the root's top at z 88 to 91); the probe lets no tree hold a thing up from below, so a pot on a root reads as floating"
-   }
-  ],
-  "owing_chest": {
-   "space": "exterior",
-   "pos": [
-    -74520.0,
-    142160.0,
-    90.5
-   ],
-   "rz": 2.2,
-   "why": "on the waterside platform's deck beside the wardens' tent, at the foot of Hulzeeth's and Vasha-Ree's sleeping mats: the weir-wardens keep the law here, and Hulzeeth leads them on watch (place-routines, The law)"
   }
- },
- "fit": {
-  "pivot": [
-   -124900.0,
-   -142700.0
-  ],
-  "anchor": [
-   -76077.1,
-   141066.2
-  ],
-  "rot_deg": 80,
-  "cost": 0.0,
-  "clusters": {},
-  "separated": [],
-  "clusters_info": [],
-  "relief_norm": 64.0,
-  "patch_max": 105.0
  },
  "factions": [
   {
@@ -225,15 +129,8 @@
    "kind": "crime",
    "name": "Teel-Fen",
    "jail": null,
-   "owing": {
-    "work": "outpost-m6-m66.FGJW9RNA2DP6V3RT3FGVEA2MR0",
-    "return": "outpost-m6-m66.AK1GWM5MSAQRNZ6SGRY4J1M0NT",
-    "bed": "outpost-m6-m66.LOOK039PLACE",
-    "stolen": "outpost-m6-m66.BMFRARB74875FFWDVTD53KYAXX",
-    "work_at": "the work stop 1 of the place's people share"
-   },
    "law": "native",
-   "law_why": "Argonian law, no cell: Veesa-Teeleel weir-wardens"
+   "law_why": "Argonian law, no cell: Jal-Veesa's wardens"
   },
   {
    "id": "outpost-m6-m66.guard",
@@ -260,208 +157,5 @@
    "person": "outpost-m6-m66.YD5KBEBAEJ872QV0FZ3X1W0D5V"
   }
  ],
- "ground": {
-  "bundle": "ground.outpost-m6-m66",
-  "sha": "11c7620cfe413d7645197adb9489af7a3473cfc872c99f5b1d6a37a5893a77b9",
-  "stamp": "1e55808f3184277b"
- },
- "radius_m": 65,
- "wholesale": {
-  "offset": 0.0,
-  "band": 664.0,
-  "pieces": 176,
-  "dropped": 70,
-  "raised_max": 210.6,
-  "lowered_max": 147.9,
-  "band_steepest_deg": 20.9,
-  "source_water_area_m2": 1174,
-  "held_by_water": 2,
-  "laid": "2026-11-21T15:01:39Z"
- },
- "agent_saves_applied": [
-  "agent-20261121T150341",
-  "agent-20261121T150431",
-  "agent-20261121T150648",
-  "agent-20261121T152009",
-  "agent-20261121T152114",
-  "agent-20261121T152629",
-  "agent-20261121T153945",
-  "agent-20261121T160535",
-  "agent-20261121T160841",
-  "agent-20261121T163626",
-  "agent-20261121T170630",
-  "agent-20261121T172846",
-  "agent-20261121T182331",
-  "agent-20261121T184007",
-  "agent-20261121T193243",
-  "agent-20261121T201331",
-  "agent-20261121T205527",
-  "agent-20261121T205650",
-  "agent-20261121T211426",
-  "agent-20261121T212737",
-  "agent-20261122T033055",
-  "agent-20261122T120000",
-  "agent-20261122T134711",
-  "agent-20261122T234319",
-  "agent-20261124T201930",
-  "agent-20261124T203550",
-  "agent-20261129T131935",
-  "agent-20261129T132921",
-  "agent-20261129T164634",
-  "agent-20261129T195601",
-  "agent-20261129T200343",
-  "agent-20261130T161658",
-  "agent-20261130T164924",
-  "agent-20261130T170315",
-  "agent-20261130T170328",
-  "agent-20261130T170728",
-  "agent-20261130T172437",
-  "agent-20261130T183941",
-  "agent-20261201T222249",
-  "agent-20261201T222351",
-  "agent-20261201T222724",
-  "agent-20261202T223541",
-  "agent-20261203T035121",
-  "agent-20261203T035250",
-  "agent-20261203T041036",
-  "agent-20261203T043931",
-  "agent-20261203T044312",
-  "agent-20261203T050128",
-  "agent-20261203T063652",
-  "agent-20261204T045052",
-  "agent-20261204T045235",
-  "agent-20261204T090802",
-  "agent-20261204T123500",
-  "agent-20261204T164306",
-  "agent-20261204T183126",
-  "agent-20261204T183342",
-  "agent-20261204T183401",
-  "agent-20261205T112722",
-  "agent-20261205T114123",
-  "agent-20261208T105412",
-  "agent-20261209T234330"
- ],
- "sap": {
-  "added": [
-   {
-    "id": "outpost-m6-m66.sap.TF70YOUNGHIST",
-    "on": "TF70YOUNGHIST"
-   }
-  ]
- },
- "clearance": {
-  "tree": {
-   "building": 0.0,
-   "door": 51.1,
-   "street": 0.0,
-   "samples": 112
-  },
-  "low": {
-   "building": 210.5,
-   "door": 487.2,
-   "street": 0.0,
-   "samples": 31
-  }
- },
- "hang": {
-  "added": [
-   {
-    "id": "outpost-m6-m66.hang.TF70YOUNGHIST.0",
-    "base": "King of the Murkmire.esp:1A845D",
-    "on": "outpost-m6-m66.TF70YOUNGHIST"
-   }
-  ]
- },
- "lights": {
-  "added": [
-   {
-    "id": "outpost-m6-m66.6E6B5HEG5GH43WHYA3E6ATPA9N",
-    "base": "Skyrim.esm:03F29D",
-    "on": "outpost-m6-m66.TF28STAND"
-   },
-   {
-    "id": "outpost-m6-m66.0VFFCGGVY0ZKTHYVG7DSHEVEJT",
-    "base": "Skyrim.esm:0AF8BA",
-    "on": "outpost-m6-m66.hang.TF70YOUNGHIST.0"
-   }
-  ]
- },
- "stations": {
-  "needed": [
-   "cooking-pot",
-   "tanning-rack"
-  ],
-  "found": {
-   "cooking-pot": [
-    "outpost-m6-m66.TF29POT"
-   ],
-   "tanning-rack": [
-    "outpost-m6-m66.TF33TANNING"
-   ]
-  },
-  "added": [],
-  "missing": []
- },
- "agent_answers": [
-  {
-   "save": "agent-20261129T195601",
-   "stroke": 1,
-   "answers": "lead-agent-20261129T195601",
-   "note": "C9 (#108, the owner's order): pieces plainly of another culture swapped for held ones that fit who lives here",
-   "owner_save": "open session",
-   "rows": [
-    "outpost-m6-m66.YTSFPTPFNAPWSXQPJKBTQ9FGNG"
-   ]
-  },
-  {
-   "save": "agent-20261129T200343",
-   "stroke": 1,
-   "answers": "lead-agent-20261129T200343",
-   "note": "n4 (#108): the sick Hist reads sick beside the healed one",
-   "owner_save": "open session",
-   "rows": [
-    "outpost-m6-m66.LOOK015PLACE"
-   ]
-  },
-  {
-   "save": "agent-20261129T200343",
-   "stroke": 2,
-   "answers": "lead-agent-20261129T200343",
-   "note": "n4 (#108): the sick Hist reads sick beside the healed one",
-   "owner_save": "open session",
-   "rows": [
-    "outpost-m6-m66.LOOK016PLACE"
-   ]
-  },
-  {
-   "save": "agent-20261129T200343",
-   "stroke": 3,
-   "answers": "lead-agent-20261129T200343",
-   "note": "n4 (#108): the sick Hist reads sick beside the healed one",
-   "owner_save": "open session",
-   "rows": [
-    "outpost-m6-m66.LOOK017PLACE"
-   ]
-  },
-  {
-   "save": "agent-20261129T200343",
-   "stroke": 4,
-   "answers": "lead-agent-20261129T200343",
-   "note": "n4 (#108): the sick Hist reads sick beside the healed one",
-   "owner_save": "open session",
-   "rows": [
-    "outpost-m6-m66.LOOK018PLACE"
-   ]
-  },
-  {
-   "save": "agent-20261129T200343",
-   "stroke": 5,
-   "answers": "lead-agent-20261129T200343",
-   "note": "n4 (#108): the sick Hist reads sick beside the healed one",
-   "owner_save": "open session",
-   "rows": [
-    "outpost-m6-m66.LOOK019PLACE"
-   ]
-  }
- ]
+ "agent_saves_applied": []
 }
