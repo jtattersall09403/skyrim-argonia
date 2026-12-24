@@ -167,13 +167,13 @@ gold in its place.
 gives Okeeh their name and trade in the hold. As they finish, the bar is lifted from the door outside, and Okeeh
 tells them they can go out onto the landing, where the gang-master waits. Dralin speaks first on the landing and frees
 them. He tells them only that Vosh-Leera of Jal-Veesa will have work for them if they bring her some Sithis' beard,
-a grey moss that hangs on the woven weir at Highwater, on the road to the town. Then he says the player will
+a grey moss that hangs from the last of the great lily leaves at Highwater, on the road to the town. Then he says the player will
 need to look after themselves on the road. He has not got much to spare, but he can offer one of the things dead
 cutters left behind, their pick of a Naga warhammer, a Naga sword, a bamboo bow with twenty flint arrows and a flint
 knife, or a spell tome of Sparks. The player takes one, which he hands over at once and puts the rest away, or goes
 without; the journal records the pick (Black Marsh flint, wood and bamboo of Here There Be Monsters: Curse of
 Cipactli at Skyrim's iron tier, and Skyrim's novice tome). The player's pack holds two lockpicks (Skyrim's). *Leads
-on:* Dralin's directions and a marker on the moss at the weir. The barge is Black Marsh & Valenwood's own Imperial
+on:* Dralin's directions and a marker on the moss at Highwater. The barge is Black Marsh & Valenwood's own Imperial
 ship. Its plugin has the hull as a building and a furnished hold as an interior cell, with chests, loose things and
 furniture in it (section 9 gives the measures).
 
@@ -186,9 +186,9 @@ his strongbox. Okeeh tells the player so. The player lifts the key from his belt
 Speech check is 20, so a new character who chose any of the three skills, as a profession's skill or one of their
 own five, passes. The main quest does not wait for it.
 
-**2. The Dry Tree** (Highwater, a weir-wardens' camp; Jal-Veesa, a town of the Sedge-Wardens). The journal
-sends the player to the moss first. Crocodiles lie in the shallows below the weir, where the moss hangs on its fences. The player kills them,
-shoots them from the log walk or slips past them to pick the moss (Here There Be Monsters' hanging moss, as an
+**2. The Dry Tree** (Highwater, where three lake-wardens live up on giant lily leaves that the lake left standing in the air; Jal-Veesa, a town of the Sedge-Wardens). The journal
+sends the player to the moss first. Two young crocodiles lie in the pool under the ninth leaf, where the moss hangs. The player kills them,
+shoots them from the eighth leaf or walks softly down the sloping ninth leaf to pick the moss (Here There Be Monsters' hanging moss, as an
 ingredient under our name); crocodiles that see the player attack. The journal then sends the player on to
 Vosh-Leera's house in Jal-Veesa. She greets them. She is the root-herald, who speaks for the town's elders and its
 tree to outsiders, and it was her order that struck their name. After a little talk she sends them to the tree-minder,
@@ -207,20 +207,17 @@ ahead cleanly, and Vosh-Leera greets them at the report; a player who goes to Vo
 and sent back for it; Weeltul talks of the tree only once the player stands at her pool with the moss. *Leads on:*
 once the player has said yes, Vosh-Leera has a second task for them there and then.
 
-**3. The First Dream** (Jal-Veesa; Teel-Fen, a weir-wardens' camp round a young Hist). Vosh-Leera gives the
+**3. The First Dream** (Jal-Veesa; Teel-Fen, where a young Hist is teaching itself to make people). Vosh-Leera gives the
 player a cup of sap (Skyrim's potion bottle under our name). Tree-minders drink it, she says, to ask the trees a
-question. When the player drinks it, the screen goes black and the vision is shown as words on the black screen: a
-young Hist beside a platform of tents and a woven weir, and a reed hide beside a lone dead tree. The player tells
+question. When the player drinks it, the screen goes black and the vision is shown as words on the black screen: a small tree, wooden people round it with too many hands, and a great hollow thing with five legs and no head,
+lying by water. The player tells
 Vosh-Leera what they saw, in dialogue, line by line. She knows the place. It is Teel-Fen, south of the town, where a
-young tree grew from the roots of Jal-Veesa's own. The journal marks it. Heem-Jasa, the minder there, stands by her
-tree on the platform. Its scar closed a few nights ago. She shows the player the grey paste in it. The hide from
-the vision stands west of the weir, with a marker. Three drainers wait there with jars of sap (Skyrim's clay jars
+young tree grew from the roots of Jal-Veesa's own. The journal marks it. Heem-Jasa, the minder there, kneels by her tree. Its scar closed a few nights ago. She shows the player the grey paste in it. The hollow beast from the vision lies over the rise to the west, with a marker. It is the first thing that the tree
+ever made. Three drainers wait inside it with jars of sap (Skyrim's clay jars
 under our name). Heem-Jasa has heard them called the Unbound, which she takes to mean people with no tree and no kin.
 The player fights them, shoots them from cover or passes them by stealth to take the note that lies with the jars
-(a jar is theirs to take too). The hide has no door or lock; a player who is seen there has all three to fight. Back
-on the platform, Heem-Jasa asks whether her tree will live. *Out of order:* met before Vosh-Leera sends the player,
-Heem-Jasa says only that her tree is unwell and she does not tell its troubles to strangers; a player who finds the
-hide before speaking to her skips ahead, and she shows them the scar when they come to her with the note. The main
+(a jar is theirs to take too). The beast has no door or lock; a player who is seen there has all three to fight. Back at the tree, Heem-Jasa asks whether her tree will live. *Out of order:* met before Vosh-Leera sends the player,
+Heem-Jasa says only that her tree is unwell and she does not tell its troubles to strangers; a player who finds the beast before speaking to her skips ahead, and she shows them the scar when they come to her with the note. The main
 quest cannot go on without Heem-Jasa until the player holds the note. If she dies before then, the quest fails and
 the main quest's message says its thread is cut. If she dies after, the note carries the player on to quest 4.
 
@@ -405,16 +402,15 @@ yard.
   ask. A Toh-Wo of the Toh-Reel-Ka may sleep in the barracks, but the keep is closed to strangers until the Sarpa
   raiders on the western approach stop robbing the chalk carts. The player kills the three raiders (King of the
   Murkmire's Argonian raiders, tied in our ecology to the Sarpa), and the captain gives them the keep's
-  key and 100 gold. The keep's door opens only to that key and cannot be picked. The journal also says a quiet
-  visitor might find another way in: the trapdoor in the yard behind the barracks, out of the walls' sight, has no
-  marker and is not locked, because the gaoler comes and goes by it. A player who goes that way (Sneak) and is seen
+  key and 100 gold. The keep's door opens only to that key and cannot be picked. He also grumbles that the order's gaoler comes and goes by a trapdoor of his own behind the barracks,
+  and the journal records it. The trapdoor is out of the walls' sight and is not locked, and it has no marker. A player who goes that way (Sneak) and is seen
   in the yard or the guardroom is attacked by the garrison. If the captain is killed, the keep's key is on his body, and the player can take it and open the
   keep's door, or use the trapdoor; either way the garrison attacks whoever it sees inside.
 - *The store by the stair.* The stair down to the cellar starts in the quartermaster's store, behind an Adept lock.
   The player picks the lock (Lockpicking) or lifts the store's key from the Dunmer quartermaster, Theyne Indarys
   (Pickpocket); a player caught at either is a thief to the garrison, which means a fine or a fight. A player with
   no stealth talks Theyne round (Speech 40) or pays him 150 gold, and he hands over the key. In the store, the player
-  finds jars of Hist sap stacked by the stair, marked with Jal-Veesa's knot, though the fort has no Hist and its
+  finds jars of Hist sap stacked by the stair, tagged as Jal-Veesa's, though the fort has no Hist and its
   people go to Noota Nara's tree. The journal marks it as strange. The Imperial strongbox in the store is the
   player's to rob.
 - *The gaoler.* At the foot of the stair, in the guardroom, a gaoler of the Toh-Reel-Ka, Tsleel-Vaku, stands before
@@ -432,13 +428,13 @@ back to the hunt: to Bell Station, or to the three stones if quest 13 is done.
 **13. The Kings' Gate** (Bell Station, a diving station in Benthic Yobesh; Teku-Sul Spire, a drowned tower). The
 station's steward, Meer-Tasi, tells the player which tower the stone marks, Teku-Sul, whose sealed gate her divers
 have never forced. She marks it. If she is dead, the head diver, Sees-Below, tells the player instead; if both are
-dead, the divers left at the station name the tower. Neither leads the player down. The dive is long. The player needs the Hist's blessing, a spell of waterbreathing, a potion (the
+dead, the divers' own chart on the steward's counter shows it. Neither leads the player down. The dive is long. The player needs the Hist's blessing, a spell of waterbreathing, a potion (the
 steward sells them) or an enchantment of their own. Being Argonian is enough. Inside the tower there is air. The
 drowned priests' attendants walk the east halls, and the player fights them, turns them with Restoration or slips
 past them; they attack whoever they see, and the tower's doors are not locked. Past them stands a
 great gate with three empty sockets (King of the Murkmire's crystal pedestals set in a gate of its Xanmeer pieces).
-The ghost of a priest of the old kings, Sul-Xeeth, stands before it and speaks first, and the player can ask him
-what the Eye is. He says that a seal-stone belongs in each socket. He names where each was taken when the last king
+The ghost of a priestess of the old kings, Sul-Xeeth, stands before it and speaks first, and the player can ask her
+what the Eye is. She says that a seal-stone belongs in each socket. She tells where each was taken when the last king
 fell: the warden's vault in Blackrose Prison, where a thief who died in its cells had carried one; Orestheia, the
 Kothringi capital in the heart of Murkwood, where the kings' Kothringi knights carried the second stone home and sealed
 it behind a door that only their music opens; and the deepest hall of Vorannuhl. The tower's stair spirals down to
@@ -451,9 +447,8 @@ any order. Orestheia is the biggest and deepest place of the hunt.
 **14. The Thief's Stone** (Blackrose Prison, in the Tulmek Washes). A masked thief who sought the Eye died in the
 Rose's cells, and his stone lies in the warden's vault. The Blackguards' heirs live in the prison under a Naga chief,
 who carries the vault's key. The garrison is hostile to strangers and attacks on sight. The gate-captain stands
-outside the gate, apart from them. Blackrose Prison has the chief's hall on the upper floor of its central drum and
-its lower cells drowned. The warden's vault is not in it
-and is added as a locked room off the hall, from Skyrim's Imperial fort pieces. The player has three ways in.
+outside the gate, apart from them. Blackrose Prison has the chief's hall and
+the warden's vault on the upper floor of its central drum. The player has three ways in.
 
 - *At the gate.* The gate-captain stops the player and speaks first. The player pays a toll of 300 gold, persuades
   him (Speech 75) or duels him. If persuasion fails, only the toll and the duel are left. In the duel he yields when
@@ -620,7 +615,7 @@ the player carries them to Never-Writes-Twice.
   rank, Knot-Breaker: one who has broken the old knot that tied every tree to every other. Their trainers and traders as friends. If Cuts-the-Old-Knot lives, she thanks the player.
 - *It costs:* every member and every friend of the Toh-Reel-Ka attacks on sight. No Hist gives the player its
   blessing again. About three trees in ten are dead when the player next sees them: blackened, with their villages
-  empty. Teel-Fen's and Jal-Veesa's are among them.
+  empty. Teel-Fen's and Jal-Veesa's are among them. At Teel-Fen the wooden figures still stand round the dead tree.
 
 **Give her the Eye.** Open only if Cuts-the-Old-Knot is alive. She lifts the Eye and keeps it.
 
@@ -640,7 +635,7 @@ places, which a later piece of work names and marks (section 9).
 
 - **Danger bands**, so that a new character can play Act I. Each is an owner's overrule in
   `newworld/sources/danger/owner.json`: Ashgate Landing to strength D1 with its way in at D1 (mudcrabs and one young
-  crocodile), Highwater to D1, Teel-Fen to strength D2 (wary wardens, and three Unbound at the hide) and
+  crocodile), Highwater to D1, Teel-Fen to strength D2 (three Unbound in the hollow beast) and
   Karsh-Naal Camp to strength D3 (its Naga are the Unbound's hired guards, with no chief). Sedge-Kal Camp's overrule
   is gone with its part in the plot.
 - **The barge** (checked and measured on 2026-11-17, not yet built). The ship is Black Marsh & Valenwood's Imperial
@@ -728,12 +723,13 @@ place its rows, and the place is built to them.
 |---|---|---|---|---|
 | Ashgate Landing | a barge moored in the river pool by the camp, with a furnished hold a person can stand in and a door that locks (Black Marsh & Valenwood's Imperial ship and its hold cell `01dock3to4`) | 1. No Name on the Work Roll | The player starts in the hold, gives their name and trade, and comes out to be freed. | Okeeh speaks in the hold; Dralin speaks first at the door |
 | Ashgate Landing | a strongbox with the easiest lock in the hut, its key on the gang-master's belt, holding 100 gold, an iron dagger, a Ring of Minor Health and a scroll each of firebolt and fast healing | What the Herald Sent | The player gets what Vosh-Leera sent them. | the game names it as Dralin's strongbox; Okeeh tells them of it |
-| Highwater | Sithis' beard hanging on the woven weir's fences, over the shallows where the crocodiles lie | 2. The Dry Tree | The player kills, shoots or slips past the crocodiles to pick the moss. | the game names the moss; a marker; Dralin tells them Vosh-Leera wants it |
+| Highwater | Sithis' beard, warm to the hand, hanging from the low rim of the ninth lily leaf, over the end of the pool where two young crocodiles lie | 2. The Dry Tree | The player kills the crocodiles, shoots them from the eighth leaf or walks softly down the ninth to pick the moss. | the game names the moss; a marker; Dralin tells them Vosh-Leera wants it |
 | Jal-Veesa | the town's Hist dry and dark, with dead roots round it and its pool cooling, which is also the rootworm's stop (the town's record has the tree, its pool and the rootworm stop) | 2. The Dry Tree; 4. The Sap Camp | The player sees a sick tree, hears what the town loses if it dies, and later rides the rootworm from its pool. | its look; Vosh-Leera sends them; Weeltul, the tree-minder and root-tender, tells them; a marker on Weeltul |
 | Jal-Veesa | a house for the root-herald (one of the source town's houses) | 2. The Dry Tree; 3. The First Dream; 4. The Sap Camp; Vosh-Leera's side quest | Vosh-Leera gives the player work, the cup of sap and the way to Helstrom. | its door shows her name; a marker |
-| Teel-Fen | the young Hist on the platform with a grey paste in its closed scar | 3. The First Dream | Heem-Jasa shows the player the sealed scar. | Heem-Jasa tells them; the paste is a named thing |
-| Teel-Fen | a reed hide beside a lone dead tree west of the weir, with three Unbound, jars of sap and a note | 3. The First Dream | The player takes a jar and the note, past the Unbound or through them. | the vision's words describe it; a marker |
-| Teel-Fen | the same Hist dead and blackened, its platform empty | the Take and Give endings | The player sees what parting the trees cost. | its look |
+| Teel-Fen | the young Hist among its wooden people, with a grey paste in its closed scar | 3. The First Dream | Heem-Jasa shows the player the sealed scar. | Heem-Jasa tells them; the paste is a named thing |
+| Teel-Fen | the hollow wooden beast with five legs and no head, over the rise west of the tree, with three Unbound inside it, jars of sap and a note | 3. The First Dream | The player takes a jar and the note, past the Unbound or through them. | the vision's words describe it; a marker |
+| Teel-Fen | the healed Hist, and the last wooden figure by the pool, smooth-faced until then, with Heem-Jasa's face | the Use ending | The player sees what the healed tree has made. | its look |
+| Teel-Fen | the same Hist dead and blackened and the egg house empty, with the wooden figures still standing | the Take and Give endings | The player sees what parting the trees cost. | its look |
 | Jal-Veesa | its Hist dead and blackened, its people gone | the Take and Give endings | The player sees what parting the trees cost. | its look |
 | Karsh-Naal Camp | a whole cage at the camp's west edge with Sesk in it, its key on a guard who stands at the fire (Skyrim's long metal cage, in the draft) | 4. The Sap Camp | The player sees the cage on arrival, speaks to Sesk, then opens the cage by picking it, stealing the key or killing the guards, and Sesk talks. | its look on arrival and the journal; markers on Sesk, then the cage and the guard |
 | Karsh-Naal Camp | jars of sap stacked by the longhouse | 4. The Sap Camp | The player sees the jars stacked by the longhouse and can tell that this is where the sap goes. | their look |
@@ -749,19 +745,19 @@ place its rows, and the place is built to them.
 | Thorn | a way on foot from the island quay over the bridge and through the city to the southern gate and the road through the saltrice, open in every state of the city | 7. The Pale Harvest | The player walks to Ysan. | Faldren tells them |
 | Ysan | a dry-stone jetty where the road comes down to the water, with knotted cords for sailors lost at sea and a diver, Tsatva-Ru, beside them | 7. The Pale Harvest | The player hears what is behind the hull's door and swims out. | Faldren tells them; a marker; Tsatva-Ru speaks first |
 | Wreck of the Pale Harvest | a ship that can be entered by a door in the hull, with air inside, the drowned crew and their mate in the hold and the captain's locked strongbox behind him, its key on the captain | 7. The Pale Harvest | The player swims from Ysan's jetty to the island, dives off its far shore and opens the strongbox. | Faldren and Tsatva-Ru tell them; the game names the wreck and the strongbox; a marker |
-| Toklea | the Chime-Keepers' elder, in the town's greathouse | 8. The Drowned Street | The elder trades the keystone's story for her family's grave-stake. | she speaks of the keystone; a marker |
+| Toklea | the Chime-Keepers' elder and her apprentice, in the old Kothringi greathouse in the middle of the town | 8. The Drowned Street | The elder trades the keystone's story for her family's grave-stake. | she speaks of the keystone; a marker |
 | Zul-Etha | a chest under water in the drowned street, holding the grave-stake, with crocodiles on the roof peaks above (the record has the chest and the crocodiles) | 8. The Drowned Street | The player kills, calms or swims under the crocodiles to the chest. | a marker; the stake is a named thing |
 | Eurydike | the knight-captain's tomb behind a sealed door that the keystone opens, with the bronze disc inside | 9. The Knights' Tomb | The player goes past the dead and the Unbound and opens the tomb. | the door is named; a marker |
-| Eurydike | the Unbound's packs in the barracks, with bottles of paralysis poison | 9. The Knights' Tomb | The player learns what the grey paste is. | the game names the bottles |
-| Vicrium | a locked timber door from the upper galleries to the lower, its key on the gallery-boss; the old lower adit on the creek bank with water in its first passage; the knights' strongbox past the smugglers | 10. Down into Vicrium | The player gets the key or swims the adit, and takes the parchment map. | the gallery-boss tells them of the door; markers; the map is a named thing |
-| The Grey Tooth | the Collector's men camped at the foot of the goat-path, and their dig in the small cave on the north face with a rubbing beside the empty niche (the design has a small cave high in the north face) | 11. The Grey Tooth | The player gets past the Collector's men and reads the rubbing. | a marker; the rubbing is a named thing |
-| Wreck of the Stormwidow | Unbound scouts camped in the sand-filled hold, a ballast crate with the kings' marker stone, the seal's recipe with three bottles, and a wounded scout on the beach below the bow | 11. The Grey Tooth | The player takes the stone and the recipe and hears of the cellar. | markers; the stone and the recipe are named things |
-| Fort Chalkmoth | the wall captain at the gate, who carries the keep's key; three Sarpa raiders on the western approach; the keep, whose door opens only to that key, with the quartermaster's store behind an Adept lock, its key on the quartermaster, jars of sap by the stair; the guardroom with a gaoler before a locked inner door whose key is not in the fort; an unlocked trapdoor in the yard behind the barracks into the guardroom, with no marker (Fort Neugrad's keep and prison interiors, and a door out of its prison) | 12. The Cellar Door | The player kills the raiders or sneaks in, opens the store by lock, key, words or gold, faces the gaoler and hears the moaning. | the gaoler speaks first; the captain answers when asked; markers |
+| Eurydike | a side room of the barracks wing, its door shut against the dead, with three Unbound at a fire and their packs with bottles of paralysis poison; five dead knights in the wing between it and the tomb | 9. The Knights' Tomb | The player learns what the grey paste is. | the game names the bottles |
+| Vicrium | a locked timber door, with no plug behind it, from the upper galleries to the lower, its key on the gallery-boss; the old lower adit on the creek bank with water in its first passage; the knights' strongbox past the smugglers | 10. Down into Vicrium | The player gets the key or swims the adit, and takes the parchment map. | the gallery-boss tells them of the door; markers; the map is a named thing |
+| The Grey Tooth | the Collector's men camped at the foot of the goat-path, and their dig in the small cave high in the north face, reached by a ledge from the goat-path, with a rubbing beside the empty niche; pirate lookouts only on the summit and the upper path | 11. The Grey Tooth | The player gets past the Collector's men and reads the rubbing. | a marker; the rubbing is a named thing |
+| Wreck of the Stormwidow | Unbound scouts camped in the sand-filled hold, away from its mudcrabs, a ballast crate with the kings' marker stone, the seal's recipe with three bottles, and a wounded scout on the beach below the bow | 11. The Grey Tooth | The player takes the stone and the recipe and hears of the cellar. | markers; the stone and the recipe are named things |
+| Fort Chalkmoth | the wall captain at the gate, who carries the keep's key; three Sarpa raiders on the western approach; the keep, whose door opens only to that key, with the quartermaster's store behind an Adept lock, its key on the quartermaster, jars of sap by the stair; the guardroom with a gaoler before a locked inner door whose key is not in the fort; an unlocked trapdoor in the yard behind the barracks into the guardroom, with no marker | 12. The Cellar Door | The player kills the raiders or sneaks in, opens the store by lock, key, words or gold, faces the gaoler and hears the moaning. | the gaoler speaks first; the captain answers when asked; markers |
 | Fort Chalkmoth | the keep with its trainer, smith, bed and benches (in the place's record) | the Use ending | The keep becomes the player's house. | Never-Writes-Twice gives it to them |
-| Bell Station | the station's steward, who sells potions of waterbreathing, and a head diver who knows the towers | 13. The Kings' Gate | The steward names Teku-Sul and marks it. | she speaks of the towers; a marker |
-| Teku-Sul Spire | east halls with air in them, a great gate with three sockets, the ghost of a priest before it, a great hall beyond the gate and a last chamber with a plinth | 13, 17, 18 and 19 | The ghost names where the stones went. Later the player sets them, fights the guardian and reaches the Eye. | the gate and its sockets are named; the ghost speaks; markers |
+| Bell Station | the station's steward, who sells potions of waterbreathing, a head diver who knows the towers, and the divers' chart on her counter | 13. The Kings' Gate | The steward says that the tower is Teku-Sul, and marks it. | she speaks of the towers; a marker |
+| Teku-Sul Spire | east halls with air in them, a great gate with three sockets, the ghost of a priestess before it, a great hall beyond the gate and a last chamber with a plinth | 13, 17, 18 and 19 | The ghost tells where the stones went. Later the player sets them, fights the guardian and reaches the Eye. | the gate and its sockets are named; the ghost speaks; markers |
 | Blackrose Prison | a gate-captain outside the gate, a hostile garrison in the yard, the chief's hall, the warden's vault behind an Expert lock off the hall, and the Collector in the hall | 14. The Thief's Stone | The player gets in as a guest, unseen or by force, and takes the stone from the vault. | the gate-captain speaks first; markers on the vault and the chief |
-| Kyrenos | the ghost of the chime-master, Thalia Anthemis, beside her empty chime-frame in the crypt below the stage; her four dead players walking the crypt; her chime-hammer at the crypt's far end (Teeth of Sithis's hall of columns; Nightcaller Temple's interior as the crypt) | 15. The Singing Door | The player lays the players to rest or brings the hammer, and she sings the door's order. | she speaks first; the hammer is a named thing; markers |
+| Kyrenos | the ghost of the chime-master, Thalia Anthemis, beside her empty chime-frame in the crypt below the stage; her four dead players walking the crypt; her chime-hammer at the crypt's far end  | 15. The Singing Door | The player lays the players to rest or brings the hammer, and she sings the door's order. | she speaks first; the hammer is a named thing; markers |
 | Orestheia | a ruined Kothringi city in the heart of Murkwood: the knights' dead in its streets and barracks; an Unbound rearguard camped before a great locked door with no lock to pick; four chimes before the door, each carved with its god's sign and named Chime of Kynareth, of Dibella, of Z'en and of Mara, hung out of the tune's order; deep halls with the hunt's richest hoard; the second seal-stone and the kings' tablet in the lowest hall, guarded by the knights' captain's wraith | 15. The Singing Door | The player strikes the chimes in the sung order, the door opens, and they take the stone past the dead and the wraith. | the map marker's name; each chime's name on sight; the stone and the tablet are named things; markers |
 | Vorannuhl | the third seal-stone in the vault that a bronze key opens, the key on a Sarpa raider in the outer yard | 16. The Deepest Hall | The player takes the key and the stone in the hunt's hardest place. | markers; the stone is a named thing |
 
@@ -797,8 +793,7 @@ Blackrose's garrison is placed hostile, and the gate's toll, persuasion or yield
   there; nothing here needs it ([chainbreakers-newworld](chainbreakers-newworld.md), section 9).
 - *The places.* The studio's story panel is made from the table above each time it opens, so every place shows
   its part in the plot without anyone having to remember. Changed with this page: Ashgate Post became Ashgate
-  Landing, the Owing reed-cutters' camp with the barge; Teel-Fen took the young sick Hist and the reed hide,
-  which Vel-Sapha Stand no longer has; Sedge-Kal Camp lost the barge; Jal-Veesa's blessing names the Argonian's
+  Landing, the Owing reed-cutters' camp with the barge; Teel-Fen took the young sick Hist, which Vel-Sapha Stand no longer has; Sedge-Kal Camp lost the barge; Jal-Veesa's blessing names the Argonian's
   blessing; the Grey Tooth and the Stormwidow carry quest 11's hooks.
 - *Place records still to correct to it:* Fort Chalkmoth (the store of sap by the stair), Teku-Sul Spire (the
   Root beyond the gate), Thul-Kesh Spire (no sealed door), Karsh-Naal Camp (the Unbound), Bell Station (an islet; its

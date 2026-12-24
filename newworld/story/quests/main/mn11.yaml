@@ -332,7 +332,7 @@ placements:
   name: Never-Writes-Twice
   anchor:
     place: helstrom
-    room: The Xanmeer
+    room: Runners' Room
     rule: navmesh
     need: Never-Writes-Twice at the back desk of the Runners' Room in the Xanmeer, apart from Nesh-Deeka
   enabled: true

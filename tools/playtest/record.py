@@ -33,7 +33,7 @@ ACT_TERMS = {"giveItem", "takeItem", "removeItem", "giveGold", "takeGold", "remo
              "disableRef", "giveOwnership", "setStage", "killRef", "showMessage", "fadeToBlack", "showChoice",
              "endingScene", "setPlayerName", "killNpc", "raiseSkill", "grantMapMarker", "setFactionRank", "makePeace",
              "makeEnemy", "grantAbility", "giveHome", "addCounter", "setDoorAccess", "learnPower",
-             "changeDisposition", "fightToYield"}
+             "changeDisposition", "fightToYield", "speakerHostile"}
 COMMANDS = ("look", "journal", "talk", "say", "take", "use", "read", "fight", "pick", "pickpocket", "go", "answer",
             "choose", "name")
 HELP = ("Commands: look, journal, talk <person>, say <topic or number> [pass|fail], take <thing>, use <thing or door>, "
@@ -238,6 +238,9 @@ class Record:
                 return str(t["term"])
         if ref in self.places():
             return self.place_name(ref)
+        if ":" in str(ref) and str(ref).split(":", 1)[0] in ("guard", "town"):   # a place's own watch or people
+            kind, pl = str(ref).split(":", 1)
+            return f"The {'watch' if kind == 'guard' else 'people'} of {self.place_name(pl)}"
         return humanize(ref)
 
     def message(self, ref) -> str:
@@ -675,6 +678,10 @@ class Game:
             elif k in ("makePeace", "makeEnemy"):
                 self.s["peace"][a[0]] = k == "makePeace"
                 out.append(f"{self.R.label(a[0])} is now {'friendly' if k == 'makePeace' else 'hostile'} to you")
+            elif k == "speakerHostile":     # a line's only: its speaker attacks
+                who = self.s["talking"]
+                self.s["peace"][who] = False
+                out.append(f"{self.R.must_name(who)} attacks you.")
             elif k == "learnPower":
                 if a[0] not in self.s["spells"]:
                     self.s["spells"].append(a[0])
@@ -985,7 +992,9 @@ class Game:
         if cands and t.get("fallback") and not any(self.holds(sc.get("when")) for sc in cands):
             self.s["heard"].remove(key)
             return [f"{self.R.must_name(who)}: {t['fallback']}"]
-        return [f"{self.R.must_name(who)}: {t.get('intent')}"]
+        # what saying the line does besides a stage: its `grants` actions (a bare topic id there is a topic, not an act)
+        return [f"{self.R.must_name(who)}: {t.get('intent')}"] + \
+            self.apply([g for g in t.get("grants") or [] if isinstance(g, dict)])
 
     def c_say(self, arg) -> str:
         who = self.s["talking"]

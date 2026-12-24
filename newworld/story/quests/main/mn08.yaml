@@ -323,7 +323,7 @@ placements:
   name: Nesh-Deeka
   anchor:
     place: helstrom
-    room: The Xanmeer
+    room: Runners' Room
     rule: navmesh
     need: Nesh-Deeka at the table of the Runners' Room in the Xanmeer, its door named "Runners' Room"
   enabled: true
@@ -710,7 +710,8 @@ stages:
   journal: text.journal.mn08.40
   journalText: Hums-the-Long-Note has her grave-stake back, and she told me about the keystone. It opens the tomb of a knight-captain
     at Eurydike, a ruined Kothringi hall north-east of Gideon. His knights were the last to guard the old kings' road to the
-    Root. I should tell Nesh-Deeka in Helstrom, by the boat from Blackrose to Korydon and the rootworm from there.
+    Root. I should tell Nesh-Deeka in Helstrom. I can take the boat from Blackrose to
+    Korydon and ride the rootworm from there.
   onEnter:
   - takeItem:
     - thing.mn.grave-stake

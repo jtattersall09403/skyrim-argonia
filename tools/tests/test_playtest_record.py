@@ -441,3 +441,14 @@ def test_a_chest_placed_as_a_thing_is_opened_never_carried_off():
                   "placements": [{"ref": "thing.a.chest", "kind": "thing", "name": "Chest"},
                                  {"ref": "thing.a.stake", "kind": "thing", "name": "Stake"}]})
     assert r.kind("thing.a.chest") == "container" and r.kind("thing.a.stake") == "thing"
+
+
+def test_a_line_gives_and_takes_what_its_grants_say():
+    q = copy.deepcopy(rec())
+    t = next(t for t in q["topics"] if t.get("kind") != "greeting")
+    t.update(grants=[{"takeGold": 5}, {"setFlag": ["flag.a", True]}], stages=[], when=None)
+    g, _ = started(q)
+    g.s["gold"], g.s["talking"] = 20, t["person"]
+    out = g._said(t)
+    assert out[1] == "5 gold removed" and g.s["gold"] == 15 and g.s["flags"]["flag.a"] is True
+    assert g.apply([{"speakerHostile": True}])[0].endswith("attacks you.")
