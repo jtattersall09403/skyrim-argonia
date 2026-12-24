@@ -712,18 +712,6 @@
      "why": "leader of the hunters: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit hunter) (from a neighbour (an import gate or maker, 5 km by road))"
     },
     {
-     "item": "King of the Murkmire.esp:0AD638",
-     "count": 1,
-     "worn": true,
-     "why": "leader of the hunters: Sandals (cloth; sets their dress apart from the others who wear the same garment) (from a neighbour (an import gate or maker, 5 km by road))"
-    },
-    {
-     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6C",
-     "count": 1,
-     "worn": true,
-     "why": "leader of the hunters: Rough Fiber Arm Wraps (cloth; sets their dress apart from the others who wear the same garment) (from a neighbour (an import gate or maker, 5 km by road))"
-    },
-    {
      "item": "Skyrim.esm:03B97C",
      "count": 1,
      "worn": true,
@@ -1162,10 +1150,10 @@
      "why": "timber-cutter: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit resident) (from a neighbour (an import gate or maker, 5 km by road))"
     },
     {
-     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6C",
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6E",
      "count": 1,
      "worn": true,
-     "why": "timber-cutter: Rough Fiber Arm Wraps (cloth; sets their dress apart from the others who wear the same garment) (from a neighbour (an import gate or maker, 5 km by road))"
+     "why": "timber-cutter: Leather Hat (cloth; sets their dress apart from the others who wear the same garment) (from a neighbour (an import gate or maker, 5 km by road))"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -1270,10 +1258,10 @@
      "why": "quarryman and finder of old carvings: Rough Fiber Boots (cloth; sets their dress apart from the others who wear the same garment) (from a neighbour (an import gate or maker, 5 km by road))"
     },
     {
-     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6C",
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6E",
      "count": 1,
      "worn": true,
-     "why": "quarryman and finder of old carvings: Rough Fiber Arm Wraps (cloth; sets their dress apart from the others who wear the same garment) (from a neighbour (an import gate or maker, 5 km by road))"
+     "why": "quarryman and finder of old carvings: Leather Hat (cloth; sets their dress apart from the others who wear the same garment) (from a neighbour (an import gate or maker, 5 km by road))"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -1306,10 +1294,10 @@
      "why": "the fruit seller's son: Rough Fiber Shoes (cloth; sets their dress apart from the others who wear the same garment) (from a neighbour (an import gate or maker, 5 km by road))"
     },
     {
-     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6C",
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6E",
      "count": 1,
      "worn": true,
-     "why": "the fruit seller's son: Rough Fiber Arm Wraps (cloth; sets their dress apart from the others who wear the same garment) (from a neighbour (an import gate or maker, 5 km by road))"
+     "why": "the fruit seller's son: Leather Hat (cloth; sets their dress apart from the others who wear the same garment) (from a neighbour (an import gate or maker, 5 km by road))"
     }
    ],
    "why": "Jootl: resident, the fruit seller's son, W1; best tier T1"

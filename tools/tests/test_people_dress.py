@@ -79,6 +79,7 @@ def test_wearers_of_one_garment_are_set_apart_by_plain_footwear_gloves_and_hats(
     dunmer = {i["key"] for s in _picker().trimmings(_who("x.a", race="DarkElfRace")) for i in s}
     assert "Dragonborn.esm:03705A" in dunmer and all("DarkElfRace" in gear[k]["races"] and not gear[k].get("office") for k in dunmer)
     assert _picker().trimmings(_who("x.a", race="KhajiitRace")) == [[]]
+    assert not any(gear[k].get("never") for s in keys for k in s)     # a piece the worn audit failed is barred by its row
 
 
 def test_without_a_place_the_pick_is_the_banded_one():

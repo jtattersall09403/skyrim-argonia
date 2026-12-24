@@ -910,10 +910,10 @@
      "why": "priest of the shrine of Saint Roris: a dagger of T1, bone (a ritual knife, kit priest) (made here (an import gate or maker, 0 km by road))"
     },
     {
-     "item": "Dragonborn.esm:01CDAB",
+     "item": "Skyrim.esm:10CFEF",
      "count": 1,
      "worn": true,
-     "why": "priest of the shrine of Saint Roris: Temple Priest Robes (fine-cloth; the vestments of the Temple's shrine) (made here (an import gate or maker, 0 km by road))"
+     "why": "priest of the shrine of Saint Roris: Monk Robes (cloth; the plain robes of the shrine's own people) (made here (an import gate or maker, 0 km by road))"
     },
     {
      "item": "Dragonborn.esm:03B04B",
@@ -958,10 +958,10 @@
      "why": "field-owner, head of the Vaxeel family: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit resident) (made here (an import gate or maker, 0 km by road))"
     },
     {
-     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6C",
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F67",
      "count": 1,
      "worn": true,
-     "why": "field-owner, head of the Vaxeel family: Rough Fiber Arm Wraps (cloth; sets their dress apart from the others who wear the same garment) (made here (an import gate or maker, 0 km by road))"
+     "why": "field-owner, head of the Vaxeel family: Rough Fiber Boots (cloth; sets their dress apart from the others who wear the same garment) (made here (an import gate or maker, 0 km by road))"
     },
     {
      "item": "Skyrim.esm:01CF2B",
@@ -1564,10 +1564,10 @@
      "why": "day watchman of the Ulvarys counting-house: Purple Tunic (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit resident) (made here (an import gate or maker, 0 km by road))"
     },
     {
-     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6C",
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6E",
      "count": 1,
      "worn": true,
-     "why": "day watchman of the Ulvarys counting-house: Rough Fiber Arm Wraps (cloth; sets their dress apart from the others who wear the same garment) (made here (an import gate or maker, 0 km by road))"
+     "why": "day watchman of the Ulvarys counting-house: Leather Hat (cloth; sets their dress apart from the others who wear the same garment) (made here (an import gate or maker, 0 km by road))"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -1834,16 +1834,10 @@
      "why": "saltrice cutter: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit resident) (made here (an import gate or maker, 0 km by road))"
     },
     {
-     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F67",
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6D",
      "count": 1,
      "worn": true,
-     "why": "saltrice cutter: Rough Fiber Boots (cloth; sets their dress apart from the others who wear the same garment) (made here (an import gate or maker, 0 km by road))"
-    },
-    {
-     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6C",
-     "count": 1,
-     "worn": true,
-     "why": "saltrice cutter: Rough Fiber Arm Wraps (cloth; sets their dress apart from the others who wear the same garment) (made here (an import gate or maker, 0 km by road))"
+     "why": "saltrice cutter: Rough Fiber Shoes (cloth; sets their dress apart from the others who wear the same garment) (made here (an import gate or maker, 0 km by road))"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -1960,10 +1954,10 @@
      "why": "fish seller: Rough Fiber Shoes (cloth; sets their dress apart from the others who wear the same garment) (made here (an import gate or maker, 0 km by road))"
     },
     {
-     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6C",
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6E",
      "count": 1,
      "worn": true,
-     "why": "fish seller: Rough Fiber Arm Wraps (cloth; sets their dress apart from the others who wear the same garment) (made here (an import gate or maker, 0 km by road))"
+     "why": "fish seller: Leather Hat (cloth; sets their dress apart from the others who wear the same garment) (made here (an import gate or maker, 0 km by road))"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -1996,10 +1990,10 @@
      "why": "diver: Sandals (cloth; sets their dress apart from the others who wear the same garment) (made here (an import gate or maker, 0 km by road))"
     },
     {
-     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6C",
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6E",
      "count": 1,
      "worn": true,
-     "why": "diver: Rough Fiber Arm Wraps (cloth; sets their dress apart from the others who wear the same garment) (made here (an import gate or maker, 0 km by road))"
+     "why": "diver: Leather Hat (cloth; sets their dress apart from the others who wear the same garment) (made here (an import gate or maker, 0 km by road))"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -2128,10 +2122,10 @@
      "why": "the divers' daughter: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit resident) (made here (an import gate or maker, 0 km by road))"
     },
     {
-     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6C",
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6D",
      "count": 1,
      "worn": true,
-     "why": "the divers' daughter: Rough Fiber Arm Wraps (cloth; sets their dress apart from the others who wear the same garment) (made here (an import gate or maker, 0 km by road))"
+     "why": "the divers' daughter: Rough Fiber Shoes (cloth; sets their dress apart from the others who wear the same garment) (made here (an import gate or maker, 0 km by road))"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -2158,16 +2152,10 @@
      "why": "deckhand of the Saltrice Queen: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit resident) (made here (an import gate or maker, 0 km by road))"
     },
     {
-     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F67",
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6E",
      "count": 1,
      "worn": true,
-     "why": "deckhand of the Saltrice Queen: Rough Fiber Boots (cloth; sets their dress apart from the others who wear the same garment) (made here (an import gate or maker, 0 km by road))"
-    },
-    {
-     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6C",
-     "count": 1,
-     "worn": true,
-     "why": "deckhand of the Saltrice Queen: Rough Fiber Arm Wraps (cloth; sets their dress apart from the others who wear the same garment) (made here (an import gate or maker, 0 km by road))"
+     "why": "deckhand of the Saltrice Queen: Leather Hat (cloth; sets their dress apart from the others who wear the same garment) (made here (an import gate or maker, 0 km by road))"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -2192,18 +2180,6 @@
      "count": 1,
      "worn": true,
      "why": "a Vicecanon's partner, herb gardener: Purple Tunic (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit gatherer) (made here (an import gate or maker, 0 km by road))"
-    },
-    {
-     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F67",
-     "count": 1,
-     "worn": true,
-     "why": "a Vicecanon's partner, herb gardener: Rough Fiber Boots (cloth; sets their dress apart from the others who wear the same garment) (made here (an import gate or maker, 0 km by road))"
-    },
-    {
-     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6C",
-     "count": 1,
-     "worn": true,
-     "why": "a Vicecanon's partner, herb gardener: Rough Fiber Arm Wraps (cloth; sets their dress apart from the others who wear the same garment) (made here (an import gate or maker, 0 km by road))"
     },
     {
      "item": "Skyrim.esm:03B97C",
@@ -2734,10 +2710,10 @@
      "why": "acolyte of the shrine: a dagger of T1, flint (a knife, kit resident) (made here (an import gate or maker, 0 km by road))"
     },
     {
-     "item": "Dragonborn.esm:01CDAB",
+     "item": "Skyrim.esm:10CFEF",
      "count": 1,
      "worn": true,
-     "why": "acolyte of the shrine: Temple Priest Robes (fine-cloth; the vestments of the Temple's shrine) (made here (an import gate or maker, 0 km by road))"
+     "why": "acolyte of the shrine: Monk Robes (cloth; the plain robes of the shrine's own people) (made here (an import gate or maker, 0 km by road))"
     },
     {
      "item": "Skyrim.esm:01BE1B",
@@ -2788,10 +2764,10 @@
      "why": "healer of the shrine: a dagger of T1, bone (a ritual knife, kit priest) (made here (an import gate or maker, 0 km by road))"
     },
     {
-     "item": "Dragonborn.esm:01CDAB",
+     "item": "Skyrim.esm:10CFF0",
      "count": 1,
      "worn": true,
-     "why": "healer of the shrine: Temple Priest Robes (fine-cloth; the vestments of the Temple's shrine) (made here (an import gate or maker, 0 km by road))"
+     "why": "healer of the shrine: Monk Robes (cloth; the plain robes of the shrine's own people) (made here (an import gate or maker, 0 km by road))"
     },
     {
      "item": "Dragonborn.esm:03B04B",
@@ -2860,10 +2836,10 @@
      "why": "saltrice hand working off an Owing: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit resident) (made here (an import gate or maker, 0 km by road))"
     },
     {
-     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6C",
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6E",
      "count": 1,
      "worn": true,
-     "why": "saltrice hand working off an Owing: Rough Fiber Arm Wraps (cloth; sets their dress apart from the others who wear the same garment) (made here (an import gate or maker, 0 km by road))"
+     "why": "saltrice hand working off an Owing: Leather Hat (cloth; sets their dress apart from the others who wear the same garment) (made here (an import gate or maker, 0 km by road))"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -2890,16 +2866,16 @@
      "why": "keeper of the reading room: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit resident) (made here (an import gate or maker, 0 km by road))"
     },
     {
-     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6D",
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F67",
      "count": 1,
      "worn": true,
-     "why": "keeper of the reading room: Rough Fiber Shoes (cloth; sets their dress apart from the others who wear the same garment) (made here (an import gate or maker, 0 km by road))"
+     "why": "keeper of the reading room: Rough Fiber Boots (cloth; sets their dress apart from the others who wear the same garment) (made here (an import gate or maker, 0 km by road))"
     },
     {
-     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6C",
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6E",
      "count": 1,
      "worn": true,
-     "why": "keeper of the reading room: Rough Fiber Arm Wraps (cloth; sets their dress apart from the others who wear the same garment) (made here (an import gate or maker, 0 km by road))"
+     "why": "keeper of the reading room: Leather Hat (cloth; sets their dress apart from the others who wear the same garment) (made here (an import gate or maker, 0 km by road))"
     },
     {
      "item": "Skyrim.esm:00000F",

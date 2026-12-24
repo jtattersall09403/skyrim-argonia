@@ -4211,7 +4211,7 @@
    "stock_tier_id": "T2",
    "enchanted": true,
    "significant": true,
-   "never": false
+   "never": true
   },
   {
    "id": "Dragonborn.esm:01CE07",
@@ -7271,7 +7271,7 @@
    "stock_tier_id": "T1",
    "enchanted": false,
    "significant": false,
-   "never": false
+   "never": true
   },
   {
    "id": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6D",

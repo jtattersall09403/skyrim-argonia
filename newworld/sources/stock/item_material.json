@@ -4046,7 +4046,8 @@
    "why": "native hood, hats, arm wraps, shoes, boots and sandals (An-Wamasu, HTBM natives, King of the Murkmire): clothing",
    "races": [
     "ArgonianRace"
-   ]
+   ],
+   "never": "its arm wraps draw bare hands tinted with a person's skin (femalehands_1.dds, malehands_1.dds), so an Argonian's own hands show as a man's or a woman's (the worn audit, tools/places/wornmesh.py)"
   },
   {
    "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6D",
@@ -4458,7 +4459,8 @@
     "DarkElfRace"
    ],
    "disenchant": true,
-   "office": "temple"
+   "office": "temple",
+   "never": "its thin and heavy meshes (templetorso, templepriestf) differ in their skin's bones or vertex counts, so it cannot be fitted between them (the worn audit, tools/places/wornmesh.py); a shrine's people wear the plain monk robes with the Temple's hood and boots"
   },
   {
    "item": "Dragonborn.esm:03B04B",

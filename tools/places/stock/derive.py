@@ -73,8 +73,10 @@ def ladder_records():
 
 
 def _plain(it: dict) -> bool:
-    """Unenchanted in our game: by its record, or because our copy of it is cleared (item_material `disenchant`)."""
-    return not it["ench"] or bool((split.item_materials()["gear"].get(it["key"]) or {}).get("disenchant"))
+    """A garment to issue: not one its row bars (item_material `never`), and unenchanted in our game, by its record or
+    because our copy of it is cleared (`disenchant`)."""
+    row = split.item_materials()["gear"].get(it["key"]) or {}
+    return not row.get("never") and (not it["ench"] or bool(row.get("disenchant")))
 
 
 class Picker:
