@@ -31,6 +31,8 @@
   "gate.alive": {
    "used_by": [
     "MN07",
+    "MN08",
+    "MN10",
     "MN19"
    ],
    "planned_by": [
@@ -45,6 +47,7 @@
   "gate.dead": {
    "used_by": [
     "MN07",
+    "MN10",
     "MN12",
     "MN15"
    ],
@@ -88,6 +91,9 @@
     "MN01",
     "MN04",
     "MN07",
+    "MN10",
+    "MN12",
+    "MN13",
     "MN14"
    ],
    "planned_by": [
@@ -107,7 +113,8 @@
   },
   "gate.stage": {
    "used_by": [
-    "MN07"
+    "MN07",
+    "MN12"
    ],
    "planned_by": [
     "story/design/quests/lines/*.md: the faction outlines"
@@ -123,6 +130,8 @@
     "MN01",
     "MN03",
     "MN04",
+    "MN12",
+    "MN13",
     "MN15"
    ]
   },
@@ -131,6 +140,9 @@
     "MN01",
     "MN04",
     "MN07",
+    "MN08",
+    "MN10",
+    "MN12",
     "MN14",
     "MN15",
     "MN17",
@@ -168,6 +180,7 @@
   },
   "must_live.until": {
    "used_by": [
+    "MN08",
     "MN10",
     "MN11",
     "MN12",
@@ -193,7 +206,6 @@
     "MN08",
     "MN09",
     "MN10",
-    "MN12",
     "MN14"
    ]
   },
@@ -222,6 +234,7 @@
     "MN04",
     "MN07",
     "MN11",
+    "MN13",
     "MN15"
    ]
   },
@@ -253,6 +266,7 @@
     "MN03",
     "MN05",
     "MN12",
+    "MN13",
     "MN15"
    ]
   },
@@ -360,6 +374,7 @@
     "MN08",
     "MN09",
     "MN10",
+    "MN11",
     "MN12",
     "MN13"
    ],
@@ -430,6 +445,7 @@
   },
   "result.make_enemy": {
    "used_by": [
+    "MN12",
     "MN19"
    ],
    "planned_by": [
@@ -438,6 +454,7 @@
   },
   "result.make_peace": {
    "used_by": [
+    "MN12",
     "MN14",
     "MN19"
    ],
@@ -448,6 +465,7 @@
   "result.mark_on_map:marker@outside": {
    "used_by": [
     "MN04",
+    "MN08",
     "MN11",
     "MN12",
     "MN13"
@@ -498,7 +516,7 @@
     "MN07",
     "MN09",
     "MN10",
-    "MN13",
+    "MN12",
     "MN17",
     "MN19"
    ],
@@ -565,7 +583,7 @@
     "story/design/quests/lines/*.md: the faction outlines"
    ]
   },
-  "result.switch_on:container@outside": {
+  "result.switch_on:container@inside": {
    "used_by": [
     "MN11"
    ]
@@ -583,7 +601,9 @@
   },
   "result.switch_on:person@inside": {
    "used_by": [
+    "MN09",
     "MN10",
+    "MN11",
     "MN17"
    ]
   },
@@ -597,7 +617,7 @@
     "story/design/quests/lines/*.md: the faction outlines"
    ]
   },
-  "result.switch_on:thing@outside": {
+  "result.switch_on:thing@inside": {
    "used_by": [
     "MN11"
    ]
@@ -605,6 +625,8 @@
   "result.take_gold": {
    "used_by": [
     "MN05",
+    "MN10",
+    "MN12",
     "MN14"
    ],
    "planned_by": [
@@ -779,7 +801,6 @@
   },
   "trigger.line:speaks_first:person@outside": {
    "used_by": [
-    "MN13",
     "MN17"
    ],
    "planned_by": [
@@ -802,7 +823,9 @@
     "MN07",
     "MN08",
     "MN09",
-    "MN10"
+    "MN10",
+    "MN11",
+    "MN13"
    ]
   },
   "trigger.line:topic:person@outside": {
@@ -907,9 +930,7 @@
    ]
   },
   "trigger.use:container@inside": {
-   "used_by": [
-    "MN12"
-   ],
+   "used_by": [],
    "planned_by": [
     "story/design/quests/lines/*.md: the faction outlines"
    ]
@@ -939,14 +960,21 @@
    ]
   },
   "trigger.use:read:book@inside": {
-   "used_by": [],
+   "used_by": [
+    "MN11"
+   ],
    "planned_by": [
     "story/design/quests/lines/*.md: the faction outlines"
    ]
   },
   "trigger.use:read:book@outside": {
    "used_by": [
-    "MN11"
+    "MN13"
+   ]
+  },
+  "trigger.use:thing@inside": {
+   "used_by": [
+    "MN12"
    ]
   },
   "trigger.wake": {
@@ -993,7 +1021,7 @@
     "MN17"
    ]
   },
-  "result.switch_on:thing@outside + trigger.use:read:book@outside": {
+  "result.switch_on:thing@inside + trigger.use:read:book@inside": {
    "used_by": [
     "MN11"
    ]
@@ -1093,7 +1121,6 @@
   },
   "trigger.line:speaks_first:person@outside > trigger.line:topic:person@outside": {
    "used_by": [
-    "MN13",
     "MN17"
    ],
    "planned_by": [
@@ -1117,7 +1144,8 @@
     "MN03",
     "MN05",
     "MN08",
-    "MN10"
+    "MN10",
+    "MN13"
    ]
   },
   "trigger.line:topic:person@inside > trigger.line:topic:person@outside": {
@@ -1127,19 +1155,34 @@
     "MN03",
     "MN04",
     "MN06",
-    "MN07"
+    "MN07",
+    "MN10",
+    "MN13"
    ]
   },
   "trigger.line:topic:person@inside > trigger.take:container@outside": {
    "used_by": [
     "MN05",
     "MN07",
-    "MN08"
+    "MN08",
+    "MN09",
+    "MN10",
+    "MN11"
    ]
   },
   "trigger.line:topic:person@inside > trigger.take:thing@outside": {
    "used_by": [
     "MN06"
+   ]
+  },
+  "trigger.line:topic:person@inside > trigger.use:read:book@inside": {
+   "used_by": [
+    "MN11"
+   ]
+  },
+  "trigger.line:topic:person@inside > trigger.use:read:book@outside": {
+   "used_by": [
+    "MN13"
    ]
   },
   "trigger.line:topic:person@outside > result.learn_power": {
@@ -1161,7 +1204,6 @@
   },
   "trigger.line:topic:person@outside > trigger.line:speaks_first:person@outside": {
    "used_by": [
-    "MN13",
     "MN17"
    ]
   },
@@ -1174,13 +1216,14 @@
    "used_by": [
     "MN02",
     "MN04",
-    "MN05"
+    "MN05",
+    "MN11",
+    "MN13"
    ]
   },
   "trigger.line:topic:person@outside > trigger.line:topic:person@outside": {
    "used_by": [
     "MN06",
-    "MN11",
     "MN12",
     "MN14",
     "MN15",
@@ -1200,6 +1243,11 @@
    ]
   },
   "trigger.line:topic:person@outside > trigger.use:door@outside": {
+   "used_by": [
+    "MN12"
+   ]
+  },
+  "trigger.line:topic:person@outside > trigger.use:thing@inside": {
    "used_by": [
     "MN12"
    ]
@@ -1318,11 +1366,6 @@
     "story/design/quests/lines/*.md: the faction outlines"
    ]
   },
-  "trigger.use:container@inside > trigger.use:door@inside": {
-   "used_by": [
-    "MN12"
-   ]
-  },
   "trigger.use:door@inside > result.fade_gone": {
    "used_by": [],
    "planned_by": [
@@ -1346,9 +1389,19 @@
     "MN18"
    ]
   },
-  "trigger.use:read:book@outside > trigger.take:container@outside": {
+  "trigger.use:read:book@inside > trigger.take:container@outside": {
    "used_by": [
     "MN11"
+   ]
+  },
+  "trigger.use:read:book@outside > trigger.line:topic:person@inside": {
+   "used_by": [
+    "MN13"
+   ]
+  },
+  "trigger.use:thing@inside > trigger.use:door@inside": {
+   "used_by": [
+    "MN12"
    ]
   },
   "trigger.wake > trigger.line:speaks_first:person@outside": {

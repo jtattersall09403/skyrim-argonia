@@ -53,7 +53,7 @@ startWhen:
   - '='
   - 90
 start: 0
-recordStatus: design
+recordStatus: reviewed
 foundation: 'Built from the main plot (main-plot.md §5 quest 13). The quest starts on MN11''s completed ending, beside the
   player''s own errand to Fort Chalkmoth (MN12); either may come first. The steward of Bell Station tells which tower it is
   and sells potions of waterbreathing; if she is dead her head diver tells it, and the station''s own dive chart tells it
@@ -61,7 +61,10 @@ foundation: 'Built from the main plot (main-plot.md §5 quest 13). The quest sta
   rope to the ledge, and the spires below it. The dead in the east halls are Xanmeer skeletons (ecology.md, The walking dead).
   The ghost speaks first; her answer to the player''s question moves the quest. She is a ghost as Skyrim''s are, whom no blow
   can hurt, so she needs no who-must-live row. The report gives the third rank, the armour and three hundred gold, marks the
-  four places and starts MN14, MN15 and MN16 together. Who the quest cannot go on without: Never-Writes-Twice.'
+  four places and starts MN14, MN15 and MN16 together. Who the quest cannot go on without: Never-Writes-Twice. The order''s
+  people sleep free in every Archwarden fort from the second rank (MN12), so the third gives the armour and the gold and no
+  bed. The steward''s own errand after this quest (main-plot.md §6) is owed as a record of its own. The gate, with its three
+  sockets, is one thing in MN13, MN17 and MN18: door.mn.kings-gate.'
 recordSources:
   places:
   - newworld place_card bell-station --mined
@@ -75,10 +78,8 @@ centrepiece: DIVE
 actionPlan:
 - skill: Alchemy
   use: brew-or-buy-a-potion
-  reason: the long dive needs waterbreathing; the steward sells the potion
-  an alchemist may brew it: null
-  and the Hist's blessing: null
-  a spell or an Argonian body serve too: null
+  reason: 'the long dive needs waterbreathing: the steward gives a necklace and sells potions, an alchemist may brew one,
+    and a spell, the Hist''s blessing at Lilmoth or an Argonian body serve too'
 - skill: Two-Handed
   use: fight-undead
   reason: the drowned priests' attendants in the east halls (One-Handed, Archery and Destruction alike)
@@ -146,8 +147,9 @@ facts:
     on the Lilmoth side. Its great gate has never been forced.
   from: t3
 - id: fact.mn13.dive
-  claim: The divers go down through the hole under the bell and follow a weighted rope to a ledge, and swim to the spires
-    from there. Anyone who can't breathe water needs a potion, a spell or something enchanted. There is air inside the tower.
+  claim: The divers go down through the hole under the bell and follow a weighted rope to a ledge. Teku-Sul is the farthest
+    spire, south-west past a trench and a wreck. Anyone who can't breathe water needs the necklace on the steward's counter,
+    a potion or a spell. There is air inside the tower.
   from: t3
 - id: fact.mn13.seal-stones
   claim: Three seal-stones, cut by the last king's priests, fit the three sockets of the great gate. The gate opens on the
@@ -253,25 +255,28 @@ things:
     Go down through the hole, keep a hand on the rope and rest on the ledge.
 
 
-    TEKU-SUL. South-west of the ledge, on the Lilmoth side. The one with its top broken off. Dry halls inside, on the east.
-    The dead in there do not lie still. Great gate at the bottom that will not open. Upper floors cleared, nothing left worth
-    a dive.
+    TEKU-SUL. South-west of the ledge, on the Lilmoth side. The one with its top broken off. Cross the black trench high up,
+    because of the dreugh, and go on past the wreck with the crane. The way in is beside the fallen top. Dry halls inside,
+    on the east. The dead in there do not lie still. Great gate at the bottom that will not open. Upper floors cleared, nothing
+    left worth a dive.
 
 
-    The other six are further out and longer dives.
+    The other six are nearer to us. Teku-Sul is the longest dive of them all.
 
 
-    We do not go in without waterbreathing. M.-T.'
+    Nobody goes in without a potion or the necklace. The necklace is here on the counter. M.-T.'
 - id: thing.mn13.reelka-cuirass
   kind: item
   name: Reel-Ka Cuirass
-  source: 'new: a copy of King of the Murkmire''s Argonian warrior cuirass (0206CC:ArgoniaNewWorld.esm) under our name'
+  source: 'new: a copy of the Stormhold Warrior armour (0214B9:ArgoniaNewWorld.esm) under our name (reward-gear.md)'
   where: given at stage 90
-- id: thing.mn13.reelka-bracers
+- id: thing.mn13.divers-necklace
   kind: item
-  name: Reel-Ka Bracers
-  source: 'new: a copy of King of the Murkmire''s Argonian warrior bracers (0206CE:ArgoniaNewWorld.esm) under our name'
-  where: given at stage 90
+  name: Diver's Necklace
+  source: a copy of Skyrim's own necklace of waterbreathing (0FC067:Skyrim.esm) under our name
+  where: on the steward's counter beside the dive chart
+  states:
+    all: lies there; it is Meer-Tasi's until she gives it to the player
 placements:
 - ref: npc.mn.never-writes-twice
   kind: person
@@ -552,17 +557,35 @@ placements:
     room: Teku-Sul Halls
     rule: navmesh
     need: before the gate, facing the way the player comes
+- ref: thing.mn13.divers-necklace
+  kind: thing
+  enabled: true
+  name: Diver's Necklace
+  base:
+    kind: item
+    id: thing.mn13.divers-necklace
+  owner: npc.mn.meer-tasi
+  anchor:
+    place: bell-station
+    rule: surface
+    need: on the steward's counter beside the dive chart, at the public side
 hooks:
 - thing: thing.mn13.dive-chart
   hook: read
   setsFlag: flag.mn13.chart-read
 conclusions:
 - id: c1
-  statement: The gate to the Root needs three seal-stones, and the player knows where each lies.
+  statement: The gate to the Root needs three seal-stones.
   clues:
   - k1
   - k2
   - k3
+- id: c2
+  statement: The marked tower is Teku-Sul Spire.
+  clues:
+  - k4
+  - k5
+  - k6
 clues:
 - id: k1
   form: thing
@@ -589,6 +612,30 @@ clues:
   supports:
   - c1
   kind: concept
+- id: k4
+  form: line
+  carrier: npc.mn.meer-tasi
+  gives:
+  - fact.mn13.teku-sul
+  supports:
+  - c2
+  kind: lead
+- id: k5
+  form: line
+  carrier: npc.mn.bell-diver
+  gives:
+  - fact.mn13.teku-sul
+  supports:
+  - c2
+  kind: lead
+- id: k6
+  form: thing
+  carrier: thing.mn13.dive-chart
+  gives:
+  - fact.mn13.teku-sul
+  supports:
+  - c2
+  kind: lead
 shapeData:
   rumour: the marker stone, and Never-Writes-Twice, who knows whom to ask
   route: the rootworm, the raft and boats by Archon and Lilmoth to Bell Station, then down the divers' rope to the ledge and
@@ -613,6 +660,25 @@ stages:
       topicHeardFrom:
       - topic.mn13-way
       - npc.mn.never-writes-twice
+  - to: 20
+    when:
+      topicHeardFrom:
+      - topic.mn13-which-tower
+      - npc.mn.meer-tasi
+  - to: 20
+    when:
+      topicHeardFrom:
+      - topic.mn13-diver-tower
+      - npc.mn.bell-diver
+  - to: 20
+    when:
+      flag: flag.mn13.chart-read
+    until: 20
+  - to: 30
+    when:
+      topicHeardFrom:
+      - topic.mn-seal-stones
+      - npc.mn.priest-ghost
   failForward:
   - to: 95
     when:
@@ -621,16 +687,17 @@ stages:
 - id: 10
   place: bell-station
   journal: text.journal.mn13.10
-  journalText: The seven towers on the marker stone are the drowned spires off Lilmoth, and Never-Writes-Twice wants to know
-    which of them is marked. Meer-Tasi, the steward of the divers at Bell Station, should be able to tell me. I go by the
-    rootworm to Tsonac and the raft to Thorn, then by boat to Archon and on to Lilmoth. Another boat runs from Lilmoth out
-    to the station. The fares come to a hundred and thirty gold. My own errand to Fort Chalkmoth can wait or come first.
+  journalText: One of the seven towers on the marker stone is cut deeper than the rest, and its top is cut off short. Never-Writes-Twice
+    wants to know which of the drowned spires off Lilmoth it is. Meer-Tasi, the steward of the divers at Bell Station, should
+    be able to tell me. I go by the rootworm to Tsonac and the raft to Thorn, then by boat to Archon and on to Lilmoth. Another
+    boat runs from Lilmoth out to the station. The fares come to a hundred and thirty gold. My own errand to Fort Chalkmoth
+    can wait or come first.
   onEnter:
   - grantMapMarker: marker.mn13.bell-station
   objectives:
   - id: steward
     text: text.objective.mn13.steward
-    objectiveText: Ask Meer-Tasi, the steward of Bell Station, which of the seven towers is marked on the stone.
+    objectiveText: Ask Meer-Tasi, the steward of Bell Station, which drowned tower has its top cut off.
     target: marker.mn13.lilmoth, npc.mn.meer-tasi, thing.mn13.dive-chart
     completeWhen:
       questStage:
@@ -647,6 +714,11 @@ stages:
     when:
       flag: flag.mn13.chart-read
     until: 20
+  - to: 30
+    when:
+      topicHeardFrom:
+      - topic.mn-seal-stones
+      - npc.mn.priest-ghost
   failForward:
   - to: 11
     when:
@@ -711,7 +783,7 @@ stages:
   objectives:
   - id: diver
     text: text.objective.mn13.diver
-    objectiveText: Ask Sees-Below, Bell Station's head diver, which of the seven towers is marked on the stone.
+    objectiveText: Ask Sees-Below, Bell Station's head diver, which drowned tower has its top cut off.
     target: npc.mn.bell-diver, thing.mn13.dive-chart
     completeWhen:
       questStage:
@@ -728,6 +800,11 @@ stages:
     when:
       flag: flag.mn13.chart-read
     until: 20
+  - to: 30
+    when:
+      topicHeardFrom:
+      - topic.mn-seal-stones
+      - npc.mn.priest-ghost
   failForward:
   - to: 15
     when:
@@ -770,6 +847,11 @@ stages:
   - to: 20
     when:
       flag: flag.mn13.chart-read
+  - to: 30
+    when:
+      topicHeardFrom:
+      - topic.mn-seal-stones
+      - npc.mn.priest-ghost
   failForward:
   - to: 95
     when:
@@ -791,12 +873,16 @@ stages:
 - id: 20
   place: sunken-ruin-23-m112
   journal: text.journal.mn13.20
-  journalText: The marked tower is Teku-Sul Spire, the one with its top broken off. The divers go down through the hole in
-    the rock under the bell and follow the weighted rope to a ledge. Teku-Sul stands south-west of the ledge, on the Lilmoth
-    side. There is air inside, but it's a long swim for anyone who can't breathe water. The dead in the east halls don't lie
-    still. I want the great gate at the bottom, which the divers have never been able to open.
+  journalText: The tower I want is Teku-Sul Spire, the one with its top broken off, and it is the farthest of the seven from
+    Bell Station. I go down through the hole in the rock under the bell and follow the weighted rope to a ledge, then swim
+    south-west. I stay high over a black trench, because of the dreugh along its edge, and go on past a wreck with a crane.
+    The way in is beside the fallen top. The necklace on the steward's counter lets its wearer breathe water. The dead in
+    the east halls don't lie still. I want the great gate at the bottom, which the divers have never been able to open.
   onEnter:
   - grantMapMarker: marker.mn13.teku-sul
+  - setFlag:
+    - flag.mn13.tower-known
+    - true
   objectives:
   - id: gate
     text: text.objective.mn13.gate
@@ -844,6 +930,7 @@ stages:
     - skill: Sneak
       use: sneak-past
       target: npc.mn.teku-attendant-1
+      note: If they see the player they attack, and it becomes the fight. Neither door is locked.
   - id: turn
     actions:
     - skill: Restoration
@@ -895,8 +982,9 @@ stages:
         to: sunken-ruin-23-m112
         way: swim
         heading: south-west
-        note: down through the hole in the rock under the bell and along the weighted rope to a ledge, then across to the
-          nearest spire
+        note: down through the hole in the rock under the bell and along the weighted rope to a ledge, then the long swim
+          south-west to the farthest spire, the one nearest Lilmoth, high over the trench of Echo Deep and past the wreck
+          with the crane
 - id: 30
   place: helstrom
   journal: text.journal.mn13.30
@@ -904,7 +992,8 @@ stages:
     set in its sockets, and only when all three are. Sul-Xeeth, the ghost of a priestess, stands in front of it, and she says
     that one stone is in the warden's vault at Blackrose Prison. One is in Orestheia, the Kothringi city in the heart of Murkwood,
     behind a door that opens to music. The last is in the deepest hall of Vorannuhl. I should tell Never-Writes-Twice in the
-    Runners' Room in Helstrom. From Lilmoth the boats go back by Archon and Thorn, the way I came.
+    Runners' Room in Helstrom. From Lilmoth the boats go back by Archon and Thorn, the way I came, for the same hundred and
+    thirty gold.
   objectives:
   - id: report
     text: text.objective.mn13.report
@@ -977,6 +1066,10 @@ stages:
       - by: rootworm
         to: helstrom
         fare: 25
+  onEnter:
+  - setFlag:
+    - flag.mn13.tower-known
+    - true
 - id: 90
   place: helstrom
   journal: text.journal.mn13.90
@@ -984,17 +1077,15 @@ stages:
     hundred gold and the armour that goes with it. She wants all three seal-stones, in any order, and she wants them before
     the Unbound have them. No one is to go near the gate until she has all three in her hands. The door in Orestheia opens
     to the knights' music, and that is still played in one place, the crypt under the stage of Kyrenos, a ruined music-hall.
-    The people living in Blackrose Prison attack strangers, but their gate-captain stands outside it, on the way from Blackrose,
-    and I may be able to deal with him.
+    Blackrose Prison is just east of Blackrose, over the marsh from the quay. Vorannuhl is on the south slope of the mesa,
+    east of Noota Nara. Orestheia is in the deep marsh south-east of Helstrom, past Ixu-Maan and Gaxu-Reet, and Kyrenos is
+    west of Kharaxos.
   onEnter:
   - setFactionRank:
     - faction.toh-reel-ka
     - 2
   - giveItem:
     - thing.mn13.reelka-cuirass
-    - 1
-  - giveItem:
-    - thing.mn13.reelka-bracers
     - 1
   - giveGold: 300
   - grantMapMarker: marker.mn13.blackrose-prison
@@ -1077,6 +1168,22 @@ terms:
   meets: 30 line
   told: 'topic.mn13-report: Warrior, the third rank of the order'
   ask: topic.mn-ranks
+- term: the Kings' Gate
+  meets: 20 line
+  told: 'topic.mn-seal-stones: the gate that shuts off the way to the Root'
+  ask: topic.mn13-stone-places
+- term: Blackrose Prison
+  meets: 20 line
+  told: 'topic.mn-seal-stones: where a thief died with a stone'
+  ask: topic.mn13-stone-places
+- term: Orestheia
+  meets: 20 line
+  told: 'topic.mn-seal-stones: the Kothringi knights'' city in the heart of Murkwood'
+  ask: topic.mn13-stone-places
+- term: Vorannuhl
+  meets: 20 line
+  told: 'topic.mn-seal-stones: a Velothi ruin in the east'
+  ask: topic.mn13-stone-places
 topics:
 - id: topic.mn13-way
   label: How do I get to Bell Station?
@@ -1129,20 +1236,26 @@ topics:
   person: npc.mn.meer-tasi
   core: true
   stages:
+  - 0
   - 10
   essential: true
   intent: 'Meer-Tasi, told of a carving of seven towers with one cut short. Tells: that''s Teku-Sul Spire, and it isn''t the
     carver''s mistake, because its top has broken off. Go down through the hole in the rock under the bell and follow the
-    weighted rope to the ledge. Teku-Sul stands south-west of there, on the Lilmoth side, with a green light in its highest
-    window. Her divers have cleared the upper floors. At the bottom is a great gate that they have never got open. There is
-    air in the halls, but it''s a long swim, so anyone who can''t breathe water needs a potion, a spell or something enchanted.
-    She sells the potion. The dead who served the priests walk the east halls, and they attack whoever they see. She won''t
-    send a diver down with the player. Does: sets stage 20.'
+    weighted rope to the ledge. Swim south-west from the ledge. There is a long black trench to cross, with dreugh along its
+    edge, so stay high above it. Past it is a wreck with a crane. Teku-Sul is the next thing standing, the farthest spire
+    of the seven, with its broken top lying beside it, and the way in is next to that. Her divers have cleared the upper floors.
+    At the bottom is a great gate that they have never got open. There is air in the halls, but it is the longest dive they
+    have. Anyone who can''t breathe water can take the necklace that is lying beside the chart on her counter. It belonged
+    to a diver who went down without it. The dead who served the priests walk the east halls, and they attack whoever they
+    see. She won''t send a diver down with the player. Does: gives the player the Diver''s Necklace on the counter as their
+    own, sets stage 20.'
   uses:
   - fact.mn13.teku-sul
   - fact.mn13.dive
   - fact.mn13.attendants
   new: true
+  grants:
+  - giveOwnership: thing.mn13.divers-necklace
 - id: topic.mn13-steward-after
   label: (greeting)
   person: npc.mn.meer-tasi
@@ -1208,33 +1321,48 @@ topics:
   intent: 'Sees-Below, by the racks. Tells: if the player wants something from the station, Meer-Tasi at the counter is the
     one to see. Does: nothing.'
   new: true
+  when:
+    npcAlive: npc.mn.meer-tasi
 - id: topic.mn13-diver-meets
   label: (greeting)
   person: npc.mn.bell-diver
   kind: greeting
   stages:
+  - 0
   - 11
   essential: false
   intent: 'Sees-Below, after the steward''s death. He leads: she is dead, and he doesn''t know who will weigh for them now;
     what does the player want. Does: nothing.'
   new: true
+  when:
+    not:
+      npcAlive: npc.mn.meer-tasi
 - id: topic.mn13-diver-tower
   label: Which of the drowned towers has its top cut off?
   person: npc.mn.bell-diver
   core: true
   stages:
+  - 0
   - 11
   essential: true
   intent: 'Sees-Below, once the steward is dead. Tells: Teku-Sul, the one with its top broken off. Down through the hole under
-    the bell, along the rope to the ledge, then south-west on the Lilmoth side; there is a green light in its highest window.
-    He has had his hand on the gate at the bottom, and it was warm. There is air inside, but anyone who can''t breathe water
-    needs a potion, a spell or something enchanted for the swim. The dead who served the priests walk the east halls and attack
-    whoever they see. Does: sets stage 20.'
+    the bell and along the rope to the ledge. Swim south-west from the ledge. There is a long black trench to cross, with
+    dreugh along its edge, so stay high above it. Past it is a wreck with a crane. Teku-Sul is the next thing standing, the
+    farthest spire of the seven, with its broken top lying beside it, and the way in is next to that. He has had his hand
+    on the gate at the bottom, and it was warm. There is air inside. For the swim, anyone who can''t breathe water can take
+    the steward''s necklace from her counter, where it lies beside the chart. The dead who served the priests walk the east
+    halls and attack whoever they see. Does: gives the player the Diver''s Necklace on the counter as their own, sets stage
+    20.'
   uses:
   - fact.mn13.teku-sul
   - fact.mn13.dive
   - fact.mn13.attendants
   new: true
+  when:
+    not:
+      npcAlive: npc.mn.meer-tasi
+  grants:
+  - giveOwnership: thing.mn13.divers-necklace
 - id: topic.mn13-diver-after
   label: (greeting)
   person: npc.mn.bell-diver
@@ -1254,8 +1382,9 @@ topics:
   - 30
   essential: false
   intent: 'Sees-Below, asked about the dead in the tower. Tells: they are bones, with the priests'' bronze still on them.
-    They walk the same way up and down, and they''re slow to turn round. He goes behind them. A priest who could turn the
-    dead once cleared the hall for him, for a while. Does: nothing.'
+    Two of them walk the same way up and down, and he waits until they have gone by. The third never leaves the far door.
+    He goes round behind the pillars there. A priest who could turn the dead once cleared the hall for him, for a while. Does:
+    nothing.'
   uses:
   - fact.mn13.attendants
   new: true
@@ -1274,6 +1403,10 @@ topics:
   person: npc.mn.priest-ghost
   core: true
   stages:
+  - 0
+  - 10
+  - 11
+  - 15
   - 20
   essential: true
   intent: 'The Ghost of Sul-Xeeth, before the gate, as the player comes along the gallery. She speaks first: someone with
@@ -1283,24 +1416,15 @@ topics:
   replies:
   - topic.mn-seal-stones
   new: true
-- id: topic.mn13-ghost-early
-  label: (greeting)
-  person: npc.mn.priest-ghost
-  kind: greeting
-  stages:
-  - 0
-  - 10
-  - 11
-  - 15
-  essential: false
-  intent: 'The Ghost of Sul-Xeeth, to a player who has dived here before anyone sent them. Tells: she says that the gate is
-    shut, and that she isn''t the one to open it. Does: nothing.'
-  new: true
 - id: topic.mn-seal-stones
   label: What are the three sockets for?
   person: npc.mn.priest-ghost
   core: true
   stages:
+  - 0
+  - 10
+  - 11
+  - 15
   - 20
   essential: true
   intent: 'The Ghost of Sul-Xeeth, first speaker of this shared topic. Tells: this is the Kings'' Gate, and behind it is the
@@ -1395,8 +1519,8 @@ topics:
   stages:
   - 30
   essential: false
-  intent: 'The Ghost of Sul-Xeeth. Tells: there is a beast behind the gate that the Root feeds, and the kings put it there.
-    She heard it when they shut the doors. Does: nothing.'
+  intent: 'The Ghost of Sul-Xeeth. Tells: a beast lives in the hall behind the gate. It was there before the kings were, and
+    none of the priests knew where it had come from. She heard it moving when they shut the gate. Does: nothing.'
   new: true
 - id: topic.mn13-ghost-guard-late
   label: What is behind the gate?
@@ -1405,8 +1529,8 @@ topics:
   - 90
   - 95
   essential: false
-  intent: 'The Ghost of Sul-Xeeth. Tells: there is a beast behind the gate that the Root feeds, and the kings put it there.
-    She heard it when they shut the doors. Does: nothing.'
+  intent: 'The Ghost of Sul-Xeeth. Tells: a beast lives in the hall behind the gate. It was there before the kings were, and
+    none of the priests knew where it had come from. She heard it moving when they shut the gate. Does: nothing.'
   new: true
 - id: topic.mn13-ghost-end
   label: (greeting)
@@ -1430,10 +1554,10 @@ topics:
     today, a Warrior, and here is the armour for it and three hundred gold. She wants all three stones, in any order, before
     the Unbound have so much as one. Blackrose Prison is just east of Blackrose, over the marsh from the quay. The people
     who live in it attack strangers, but their gate-captain stands outside, on the way from Blackrose, and may be open to
-    a deal. Vorannuhl is on the mesa south-east of Noota Nara. Orestheia is south-east of Helstrom, in deep marsh, past Ixu-Maan
-    and Gaxu-Reet; it is the worst of the three. Its door opens to the knights'' music, and the one place where the dead still
-    play that is Kyrenos, a ruined music-hall west of Kharaxos, in the crypt under its stage, so go there first. The stones
-    come to her. No one goes near the gate until she has all three in her hands. Does: sets stage 90.'
+    a deal. Vorannuhl is on the south slope of the mesa, east of Noota Nara. Orestheia is south-east of Helstrom, in deep
+    marsh, past Ixu-Maan and Gaxu-Reet; it is the worst of the three. Its door opens to the knights'' music, and the one place
+    where the dead still play that is Kyrenos, a ruined music-hall west of Kharaxos, in the crypt under its stage, so go there
+    first. The stones come to her. No one goes near the gate until she has all three in her hands. Does: sets stage 90.'
   uses:
   - fact.mn13.orders
   - fact.mn13.kyrenos
@@ -1445,9 +1569,13 @@ topics:
   stages:
   - 90
   essential: false
-  intent: 'Never-Writes-Twice, after the report. Tells: she asks which of the three stones the player is going for first.
-    Does: nothing.'
+  intent: 'Never-Writes-Twice, after the report. Tells: she asks how many of the stones the player has now, and says to bring
+    all three to her together. Does: nothing.'
   new: true
+  when:
+    flag:
+    - flag.main.three-stones
+    - false
 - id: topic.mn-ranks
   label: What does Reel-Ka mean?
   person: npc.mn.never-writes-twice
@@ -1482,14 +1610,45 @@ topics:
   intent: 'Never-Writes-Twice, the shared question once the seal-stones are known. Tells: the hunt is for the Eye of Argonia,
     the jewel cut by the old priest-kings from Hist amber (the trees no longer make solid sap); it lies at the Root, the place
     under the sea where the roots of every Hist meet, behind a gate the last king sealed; used where it sits it can heal every
-    sick tree. The Unbound drain sap for a draught strong enough to kill the beast that guards the Root, so they mean to reach
-    it first; the order''s aim is to find the Root before them and have the player use the Eye there. So far: the way to the
-    Root is behind the Kings'' Gate in Teku-Sul, and three seal-stones open it: one in Blackrose Prison, one in Orestheia
-    and one in Vorannuhl, to be taken in any order. Does: nothing.'
+    sick tree. Lifted out of its place, it cuts every tree off from every other for good, so nobody is to lift it. The Unbound
+    drain sap for a draught strong enough to kill the beast that guards the Root, so they mean to reach it first; the order''s
+    aim is to find the Root before them and have the player use the Eye there. So far: the way to the Root is behind the Kings''
+    Gate in Teku-Sul, and three seal-stones open it: one in Blackrose Prison, one in Orestheia and one in Vorannuhl, to be
+    taken in any order. Does: nothing.'
   when:
     flag:
     - flag.main.three-stones
     - false
+  new: true
+- id: topic.mn13-diver-who
+  label: Who are you?
+  person: npc.mn.bell-diver
+  stages:
+  - 20
+  - 30
+  essential: false
+  intent: 'Sees-Below, head diver of Bell Station. Tells: he has dived here since he was a boy, first for his father and now
+    for the merchants. He has a bad ear today, so he is minding the rope. Does: nothing.'
+  new: true
+- id: topic.mn13-steward-who-late
+  label: Who are you?
+  person: npc.mn.meer-tasi
+  stages:
+  - 90
+  - 95
+  essential: false
+  intent: 'Meer-Tasi. Tells: she is the steward here. The merchants of Lilmoth own the boat and the bell, so she weighs what
+    the divers bring up and puts the merchants'' share aside, and the crew sell the rest. Does: nothing.'
+  new: true
+- id: topic.mn13-diver-who-late
+  label: Who are you?
+  person: npc.mn.bell-diver
+  stages:
+  - 90
+  - 95
+  essential: false
+  intent: 'Sees-Below, head diver of Bell Station. Tells: he has dived here since he was a boy, first for his father and now
+    for the merchants. He has a bad ear today, so he is minding the rope. Does: nothing.'
   new: true
 review:
   findings:
@@ -1517,4 +1676,66 @@ review:
     ids:
     - stages.90
     finding: Reel-Ka, the third rank, and its armour.
-    answer: 'sourced: main-plot.md §5 (ranks); King of the Murkmire''s own Reel-ka cuirass and bracers'
+    answer: 'sourced: main-plot.md §5 (ranks); reward-gear.md (Stormhold Warrior Armor)'
+  - id: B1
+    severity: blocking
+    ids: []
+    finding: Teku-Sul is the farthest spire, not the nearest.
+    answer: The chart, the lines, the entry and the route say so.
+  - id: B2
+    severity: blocking
+    ids: []
+    finding: Where the beast comes from disagreed with MN18.
+    answer: It was there before the kings; nobody knows where it came from.
+  - id: B3
+    severity: blocking
+    ids: []
+    finding: The armour was another set than the plot gives.
+    answer: The Stormhold cuirass is back; the set has no helm, so none is given.
+  - id: B4
+    severity: blocking
+    ids: []
+    finding: A player who goes straight to Bell Station found nothing.
+    answer: The hidden start moves on by the steward, the diver, the chart or the ghost.
+  - id: B5
+    severity: blocking
+    ids: []
+    finding: The same question stood four times.
+    answer: One row, topic.mn13-hunt-late, until the stones are in hand; MN14 to MN16 have none.
+  - id: H1
+    severity: high
+    ids: []
+    finding: The dive outlasts every potion.
+    answer: The steward gives a necklace of waterbreathing that lies on her counter; it is there for a player who has killed
+      her.
+  - id: H2
+    severity: high
+    ids: []
+    finding: A player at the gate early was sent away.
+    answer: The ghost tells it at every stage.
+  - id: H3
+    severity: high
+    ids: []
+    finding: The cut top was not in the journal.
+    answer: Entry, objectives and MN11's line and entry have it.
+  - id: H4
+    severity: high
+    ids: []
+    finding: The swim had no landmark.
+    answer: Trench, dreugh, wreck and fallen top are told.
+  - id: H5
+    severity: high
+    ids: []
+    finding: The ways to the stones were written nowhere.
+    answer: The last entry has them.
+  - id: H6
+    severity: high
+    ids: []
+    finding: The third rank opened nothing.
+    answer: The free beds come with the second rank, as MN12 has them; main-plot.md says so.
+  - id: L
+    severity: low
+    ids: []
+    finding: Ten low findings.
+    answer: 'All taken: the action row, the sneak note, the third attendant, one gate id, the owed side quest, who-are-you
+      rows, two conclusions, the fare back, MN11''s greeting gate and four terms.'

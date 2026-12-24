@@ -15,8 +15,8 @@ from its plugin when it is fetched.
 |---|---|---|---|
 | Light Argonian armour set | Sign of Cipactli | light armour | Voh-Vastei, Apprentice (early) |
 | A rapier or a quarterstaff | Animated Armoury | weapon | Toh-Wo, Secret-Speaker (middle) |
-| Stormhold Warrior cuirass and helm | Stormhold Warrior Armor (new) | heavy armour | Reel-Ka, Warrior (middle) |
-| The rest of the Stormhold Warrior set, with an enchanted pike or claws | Stormhold Warrior Armor (new), Animated Armoury | heavy armour, weapon | Ka-Deelith, War-Teacher (late) |
+| Stormhold Warrior cuirass | Stormhold Warrior Armor (new) | heavy armour | Reel-Ka, Warrior (middle) |
+| The Stormhold Warrior gloves and leggings, with an enchanted pike or claws | Stormhold Warrior Armor (new), Animated Armoury | heavy armour, weapon | Ka-Deelith, War-Teacher (late) |
 
 ## The Lampbearers
 

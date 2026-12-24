@@ -40,7 +40,7 @@ startWhen:
   - '='
   - 90
 start: 10
-recordStatus: design
+recordStatus: reviewed
 foundation: 'Built from the main plot (main-plot.md §5 quest 12). The player''s own errand, begun by what Never-Writes-Twice
   and the wounded scout say of the cellar in MN11; it starts by itself as MN11 ends, runs beside MN13 (the hunt), and either
   may come first. Four steps: the way in (the captain''s price, or the trapdoor in the yard unseen), then the store, the gaoler

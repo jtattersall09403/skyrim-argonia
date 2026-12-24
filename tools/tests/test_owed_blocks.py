@@ -155,3 +155,18 @@ def test_a_place_s_watch_is_turned_by_the_place_s_name():
     assert qc.place_group("guard:gideon").endswith(":ArgoniaNWPlaces.esp")
     assert qc.place_group("guard:nowhere-yet") == "guard:nowhere-yet"      # undrafted: reported as not placed
     assert qc.place_group("039F26:Skyrim.esm") == "039F26:Skyrim.esm"
+
+
+def test_a_person_met_before_the_quest_sends_the_player_is_marked_only_where_it_does():
+    """MN13: the ghost before the gate answers a diver who comes to her before the steward has told of the tower."""
+    from types import SimpleNamespace
+
+    from tools.questform import rules as qr
+    ln = {"id": "a", "speaker": "npc.ghost", "results": [{"do": "set_stage", "stage": 30}]}
+    other = {**ln, "results": [{"do": "set_stage", "stage": 40}]}
+
+    def fm(later):
+        return SimpleNamespace(numbers=[10, 20, 30], open_lines=lambda n: [later] if n == 20 else [],
+                               active_objectives=lambda n: [{"targets": ["npc.ghost"]}] if n == 20 else [])
+    assert qr._told_ahead(fm(ln), ln, 10)
+    assert not qr._told_ahead(fm(other), ln, 10) and not qr._told_ahead(fm(ln), ln, 20)

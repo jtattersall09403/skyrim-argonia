@@ -153,8 +153,8 @@ pay for boats and the rootworm from the start (fares are 15 to 45 gold):
 | Rank | Given after | Reward |
 |---|---|---|
 | Voh-Vastei ("Apprentice") | quest 5 | a set of light Argonian armour (from Sign of Cipactli, under our name), the order's traders and 200 gold for the road |
-| Toh-Wo ("Secret-Speaker") | quest 10 | a rapier (from Animated Armoury, under our name) or a quarterstaff, as the player chooses, and 200 gold |
-| Reel-Ka ("Warrior") | quest 13 | a cuirass and helm of the order's heavier make (Stormhold Warrior Armor, under our name), free beds in every Archwarden fort that has no bounty on the player and 300 gold |
+| Toh-Wo ("Secret-Speaker") | quest 10 | a rapier (from Animated Armoury, under our name) or a quarterstaff, as the player chooses, a free bed in every Archwarden fort that has no bounty on the player, and 200 gold |
+| Reel-Ka ("Warrior") | quest 13 | the cuirass of the order's heavier make (Stormhold Warrior Armor, under our name) and 300 gold |
 | Ka-Deelith ("War-Teacher") | the three stones, at the report that opens quest 17 | the order's best: an enchanted pike or enchanted claws, as the player chooses, and the rest of the Stormhold Warrior set |
 | Toh-Nassa ("Leader of the Secret") | the Use ending | section 8 |
 
@@ -428,8 +428,9 @@ back to the hunt: to Bell Station, or to the three stones if quest 13 is done.
 **13. The Kings' Gate** (Bell Station, a diving station in Benthic Yobesh; Teku-Sul Spire, a drowned tower). The
 station's steward, Meer-Tasi, tells the player which tower the stone marks, Teku-Sul, whose sealed gate her divers
 have never forced. She marks it. If she is dead, the head diver, Sees-Below, tells the player instead; if both are
-dead, the divers' own chart on the steward's counter shows it. Neither leads the player down. The dive is long. The player needs the Hist's blessing, a spell of waterbreathing, a potion (the
-steward sells them) or an enchantment of their own. Being Argonian is enough. Inside the tower there is air. The
+dead, the divers' own chart on the steward's counter shows it. Neither leads the player down. The dive is the longest
+of the seven. The steward gives the player a necklace of waterbreathing that belonged to a diver who went down without
+it, and she sells potions; a spell or the blessing of a Hist serves too. Being Argonian is enough. Inside the tower there is air. The
 drowned priests' attendants walk the east halls, and the player fights them, turns them with Restoration or slips
 past them; they attack whoever they see, and the tower's doors are not locked. Past them stands a
 great gate with three empty sockets (King of the Murkmire's crystal pedestals set in a gate of its Xanmeer pieces).

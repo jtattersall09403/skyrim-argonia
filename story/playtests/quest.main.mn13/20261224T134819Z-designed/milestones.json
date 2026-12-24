@@ -1,0 +1,102 @@
+[
+ {
+  "stage": 10,
+  "kind": "start",
+  "ending": null,
+  "title": "The Kings' Gate",
+  "journal": "One of the seven towers on the marker stone is cut deeper than the rest, and its top is cut off short. Never-Writes-Twice wants to know which of the drowned spires off Lilmoth it is. Meer-Tasi, the steward of the divers at Bell Station, should be able to tell me. I go by the rootworm to Tsonac and the raft to Thorn, then by boat to Archon and on to Lilmoth. Another boat runs from Lilmoth out to the station. The fares come to a hundred and thirty gold. My own errand to Fort Chalkmoth can wait or come first.",
+  "objectives": [
+   "Ask Meer-Tasi, the steward of Bell Station, which drowned tower has its top cut off. (marker: Lilmoth, Meer-Tasi, Dive Chart)"
+  ],
+  "plan": {
+   "going": "The marker stone shows seven drowned towers off Lilmoth and one of them is marked. The hunt's aim: find the Eye of Argonia, the old kings' jewel that can heal every tree, at the Root, where all the trees' roots meet under the sea, before the Unbound do.",
+   "next": "Go by Thorn, Archon and Lilmoth to Bell Station and ask its steward which tower is marked.",
+   "ways": "none",
+   "terms": [
+    "Teku-Sul Spire: topic.mn13-which-tower: the drowned tower with its top broken off"
+   ]
+  },
+  "answers": [
+   "I seem to work for an order whose errands Never-Writes-Twice hands out from the back desk of the Runners Room. She has read a marker stone showing seven towers, one cut deeper than the rest with its top cut off short, and wants to know which of the drowned spires off Lilmoth it is. The game does not say here why it matters; I am only told not to tell the steward what the order wants it for. I also have an errand of my own to Fort Chalkmoth.",
+   "Ask Meer-Tasi, steward of the divers at Bell Station, which drowned tower has its top cut off. Route: rootworm to Tsonac, raft to Thorn, boat to Archon, boat to Lilmoth, then the station boat from Lilmoth quay. Look for a great bell on a bare rock.",
+   "Do the Bell Station errand now or go to Fort Chalkmoth first; the journal says either order is fine. Fares are 130 gold. I see only one way to get the answer so far, asking the steward; the marker also mentions a Dive Chart, which may be another source.",
+   "I do not know what the Kings Gate or the Kings in the quest title are, what the seven towers stand for, what the order is after, or what is at Fort Chalkmoth beyond it being my own errand. The Dive Chart is named by the marker but not explained. I could ask Never-Writes-Twice, Meer-Tasi, or look at the chart when I find it."
+  ],
+  "raw": "1. I seem to work for an order whose errands Never-Writes-Twice hands out from the back desk of the Runners Room. She has read a marker stone showing seven towers, one cut deeper than the rest with its top cut off short, and wants to know which of the drowned spires off Lilmoth it is. The game does not say here why it matters; I am only told not to tell the steward what the order wants it for. I also have an errand of my own to Fort Chalkmoth. 2. Ask Meer-Tasi, steward of the divers at Bell Station, which drowned tower has its top cut off. Route: rootworm to Tsonac, raft to Thorn, boat to Archon, boat to Lilmoth, then the station boat from Lilmoth quay. Look for a great bell on a bare rock. 3. Do the Bell Station errand now or go to Fort Chalkmoth first; the journal says either order is fine. Fares are 130 gold. I see only one way to get the answer so far, asking the steward; the marker also mentions a Dive Chart, which may be another source. 4. I do not know what the Kings Gate or the Kings in the quest title are, what the seven towers stand for, what the order is after, or what is at Fort Chalkmoth beyond it being my own errand. The Dive Chart is named by the marker but not explained. I could ask Never-Writes-Twice, Meer-Tasi, or look at the chart when I find it."
+ },
+ {
+  "stage": 20,
+  "kind": "stage",
+  "ending": null,
+  "title": "The Kings' Gate",
+  "journal": "The tower I want is Teku-Sul Spire, the one with its top broken off, and it is the farthest of the seven from Bell Station. I go down through the hole in the rock under the bell and follow the weighted rope to a ledge, then swim south-west. I stay high over a black trench, because of the dreugh along its edge, and go on past a wreck with a crane. The way in is beside the fallen top. The necklace on the steward's counter lets its wearer breathe water. The dead in the east halls don't lie still. I want the great gate at the bottom, which the divers have never been able to open.",
+  "objectives": [
+   "Dive to Teku-Sul Spire and find the great gate at the bottom of the tower. (marker: Door to Teku-Sul East Halls, Door to Teku-Sul Halls, Ghost of Sul-Xeeth)"
+  ],
+  "plan": {
+   "going": "The marked tower is Teku-Sul Spire, and a gate at the bottom of it has never been opened. The hunt's aim: find the Eye of Argonia, the old kings' jewel that can heal every tree, at the Root, where all the trees' roots meet under the sea, before the Unbound do.",
+   "next": "Dive to Teku-Sul and find the gate, beyond the east halls.",
+   "ways": "Fight the dead in the east halls, turn them, or go past unseen. The dive needs waterbreathing for anyone but an Argonian: a potion, a spell or an enchantment.",
+   "terms": [
+    "the seal-stones: topic.mn-seal-stones: three stones cut by the last king's priests that open the gate together",
+    "Sul-Xeeth: the ghost before the gate, a priestess of the last king",
+    "the Kings' Gate: topic.mn-seal-stones: the gate that shuts off the way to the Root",
+    "Blackrose Prison: topic.mn-seal-stones: where a thief died with a stone",
+    "Orestheia: topic.mn-seal-stones: the Kothringi knights' city in the heart of Murkwood",
+    "Vorannuhl: topic.mn-seal-stones: a Velothi ruin in the east"
+   ]
+  },
+  "answers": [
+   "I am on an errand for an order, sent by Never-Writes-Twice, to identify the tower cut short on the marker stone. Meer-Tasi says it is Teku-Sul Spire, whose top has broken off, the farthest of the seven from Bell Station. Her divers cleared the upper floors but never opened a great gate at the bottom. Why the order wants it, and what lies behind it, the game has not told me.",
+   "Dive to Teku-Sul Spire and find the great gate at the bottom. Go down the hole in the rock under the bell, follow the weighted rope to the ledge, swim south-west, stay high over the black trench with dreugh, pass the wreck with a crane, and enter beside the fallen top.",
+   "I need to breathe water: the Diver Necklace on the counter does that and the steward gives it to me. Inside there are two marked doors, the East Halls, where the dead attack whoever they see, and the other Halls, plus a marker for a Ghost of Sul-Xeeth. So I can go by the east halls and fight, or try the other halls or speak with the ghost. My character favours fighting. I may also read the Dive Chart, and Fort Chalkmoth can wait.",
+   "I do not know who Sul-Xeeth is, who the priests were whom the dead served, what the great gate holds or how it opens, or what Sees-Below has to say. I could find out by reading the chart, talking to Sees-Below and the ghost."
+  ],
+  "raw": "1. I am on an errand for an order, sent by Never-Writes-Twice, to identify the tower cut short on the marker stone. Meer-Tasi says it is Teku-Sul Spire, whose top has broken off, the farthest of the seven from Bell Station. Her divers cleared the upper floors but never opened a great gate at the bottom. Why the order wants it, and what lies behind it, the game has not told me. 2. Dive to Teku-Sul Spire and find the great gate at the bottom. Go down the hole in the rock under the bell, follow the weighted rope to the ledge, swim south-west, stay high over the black trench with dreugh, pass the wreck with a crane, and enter beside the fallen top. 3. I need to breathe water: the Diver Necklace on the counter does that and the steward gives it to me. Inside there are two marked doors, the East Halls, where the dead attack whoever they see, and the other Halls, plus a marker for a Ghost of Sul-Xeeth. So I can go by the east halls and fight, or try the other halls or speak with the ghost. My character favours fighting. I may also read the Dive Chart, and Fort Chalkmoth can wait. 4. I do not know who Sul-Xeeth is, who the priests were whom the dead served, what the great gate holds or how it opens, or what Sees-Below has to say. I could find out by reading the chart, talking to Sees-Below and the ghost."
+ },
+ {
+  "stage": 30,
+  "kind": "stage",
+  "ending": null,
+  "title": "The Kings' Gate",
+  "journal": "The Kings' Gate at the bottom of Teku-Sul shuts off the way to the Root. It opens when three seal-stones are set in its sockets, and only when all three are. Sul-Xeeth, the ghost of a priestess, stands in front of it, and she says that one stone is in the warden's vault at Blackrose Prison. One is in Orestheia, the Kothringi city in the heart of Murkwood, behind a door that opens to music. The last is in the deepest hall of Vorannuhl. I should tell Never-Writes-Twice in the Runners' Room in Helstrom. From Lilmoth the boats go back by Archon and Thorn, the way I came, for the same hundred and thirty gold.",
+  "objectives": [
+   "Tell Never-Writes-Twice in Helstrom where the three seal-stones are. (marker: Bell Station, Never-Writes-Twice)"
+  ],
+  "plan": {
+   "going": "The gate to the Root needs three seal-stones, and I know where each of them is. The hunt's aim: find the Eye of Argonia, the old kings' jewel that can heal every tree, at the Root, where all the trees' roots meet under the sea, before the Unbound do.",
+   "next": "Tell Never-Writes-Twice in the Runners' Room in Helstrom.",
+   "ways": "none",
+   "terms": [
+    "Reel-Ka: topic.mn13-report: Warrior, the third rank of the order"
+   ]
+  },
+  "answers": [
+   "I work for the order, through Never-Writes-Twice. At the bottom of Teku-Sul the Kings Gate shuts off the way to the Root, where the roots of every Hist meet and where the Eye is. Priests shut it when the last king fell and scattered three seal-stones; all three are needed to open it. Sul-Xeeth, a priestess ghost who helped cut them, told me where they are. I do not know why the order wants the gate opened.",
+   "Tell Never-Writes-Twice in the Runners Room in Helstrom where the three seal-stones are, going back by Lilmoth, Archon and Thorn for 130 gold.",
+   "The only step shown now is to report to her. The stones are in the warden vault at Blackrose Prison, in Orestheia behind a door that opens to music, and in the deepest hall of Vorannuhl; the order of getting them is not said yet. Fort Chalkmoth is still my own errand, before or after.",
+   "I do not fully understand what the Eye is or does, what the Root is beyond the meeting of Hist roots, who the last king or the Kothringi were, or the Unbound interest. I could ask Sul-Xeeth, Never-Writes-Twice, or read books about them."
+  ],
+  "raw": "1. I work for the order, through Never-Writes-Twice. At the bottom of Teku-Sul the Kings Gate shuts off the way to the Root, where the roots of every Hist meet and where the Eye is. Priests shut it when the last king fell and scattered three seal-stones; all three are needed to open it. Sul-Xeeth, a priestess ghost who helped cut them, told me where they are. I do not know why the order wants the gate opened. 2. Tell Never-Writes-Twice in the Runners Room in Helstrom where the three seal-stones are, going back by Lilmoth, Archon and Thorn for 130 gold. 3. The only step shown now is to report to her. The stones are in the warden vault at Blackrose Prison, in Orestheia behind a door that opens to music, and in the deepest hall of Vorannuhl; the order of getting them is not said yet. Fort Chalkmoth is still my own errand, before or after. 4. I do not fully understand what the Eye is or does, what the Root is beyond the meeting of Hist roots, who the last king or the Kothringi were, or the Unbound interest. I could ask Sul-Xeeth, Never-Writes-Twice, or read books about them."
+ },
+ {
+  "stage": 90,
+  "kind": "ending",
+  "ending": "complete",
+  "title": "The Kings' Gate",
+  "journal": "Never-Writes-Twice made me a Reel-Ka, a Warrior, which is the third rank of the Toh-Reel-Ka. She gave me three hundred gold and the armour that goes with it. She wants all three seal-stones, in any order, and she wants them before the Unbound have them. No one is to go near the gate until she has all three in her hands. The door in Orestheia opens to the knights' music, and that is still played in one place, the crypt under the stage of Kyrenos, a ruined music-hall. Blackrose Prison is just east of Blackrose, over the marsh from the quay. Vorannuhl is on the south slope of the mesa, east of Noota Nara. Orestheia is in the deep marsh south-east of Helstrom, past Ixu-Maan and Gaxu-Reet, and Kyrenos is west of Kharaxos.",
+  "objectives": [],
+  "plan": {
+   "going": "I am a Reel-Ka, and the order wants all three seal-stones before the Unbound have them. The hunt's aim: find the Eye of Argonia, the old kings' jewel that can heal every tree, at the Root, where all the trees' roots meet under the sea, before the Unbound do.",
+   "next": "Take the stones from Blackrose Prison, Orestheia and Vorannuhl, in any order (MN14, MN15, MN16).",
+   "ways": "any order; Orestheia needs the music from Kyrenos first"
+  },
+  "answers": [
+   "I work for the Toh-Reel-Ka through Never-Writes-Twice. I reported that the Kings Gate under Teku-Sul needs three seal-stones. She made me a Reel-Ka (Warrior), gave me the cuirass, helm and 300 gold, and wants all three stones before the Unbound get any. The gate leads to the Root and the Eye, a jewel that lets one hand strengthen every Hist at once, and Sul-Xeeth says an ancient beast lives in the hall behind it.",
+   "Collect the three seal-stones in any order and bring them to her. Nobody goes near the gate until she has all three.",
+   "Blackrose Prison east of Blackrose (hostile inmates, but the gate-captain outside may deal); Vorannuhl on the south slope of the mesa east of Noota Nara; Orestheia south-east of Helstrom, the worst, but first Kyrenos, west of Kharaxos, for the music in the crypt under its stage. Fort Chalkmoth is still my own errand.",
+   "I do not know what the order intends to do with the Eye, what the beast is, who the gate-captain or masked thief were, or what the Unbound plan beyond wanting stones. The screen said I am 2 of Toh-Reel-Ka while the journal says third rank, which I guess is counting from zero but do not know. I could ask Never-Writes-Twice, the gate-captain, or find out at the sites."
+  ],
+  "raw": "1. I work for the Toh-Reel-Ka through Never-Writes-Twice. I reported that the Kings Gate under Teku-Sul needs three seal-stones. She made me a Reel-Ka (Warrior), gave me the cuirass, helm and 300 gold, and wants all three stones before the Unbound get any. The gate leads to the Root and the Eye, a jewel that lets one hand strengthen every Hist at once, and Sul-Xeeth says an ancient beast lives in the hall behind it. 2. Collect the three seal-stones in any order and bring them to her. Nobody goes near the gate until she has all three. 3. Blackrose Prison east of Blackrose (hostile inmates, but the gate-captain outside may deal); Vorannuhl on the south slope of the mesa east of Noota Nara; Orestheia south-east of Helstrom, the worst, but first Kyrenos, west of Kharaxos, for the music in the crypt under its stage. Fort Chalkmoth is still my own errand. 4. I do not know what the order intends to do with the Eye, what the beast is, who the gate-captain or masked thief were, or what the Unbound plan beyond wanting stones. The screen said I am 2 of Toh-Reel-Ka while the journal says third rank, which I guess is counting from zero but do not know. I could ask Never-Writes-Twice, the gate-captain, or find out at the sites."
+ }
+]

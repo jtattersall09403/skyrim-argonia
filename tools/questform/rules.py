@@ -1007,6 +1007,15 @@ def _ahead(fm: Form, tr, n) -> bool:
                        for x in fm.open_triggers(m)) for m in fm.numbers)
 
 
+def _told_ahead(fm: Form, ln, n) -> bool:
+    """A person met before the quest sends the player to them: at a later stage an objective targets the person and the
+    same act of theirs sets the same stage. The earlier stage does not mark them, as `_ahead` has it for a thing."""
+    sets = set(_stage_sets(ln["results"]))
+    return any(m > n and any(ln["speaker"] in o["targets"] for o in fm.active_objectives(m))
+               and any(x["speaker"] == ln["speaker"] and set(_stage_sets(x["results"])) == sets
+                       for x in fm.open_lines(m)) for m in fm.numbers)
+
+
 def _asked(fm: Form):
     out = []
 
@@ -1025,7 +1034,7 @@ def _asked(fm: Form):
         if not _stage_sets(ln["results"]):
             continue
         for n in fm.numbers:
-            if fm.opens(ln, n) and asking(n) and not targeted(ln["speaker"], n):
+            if fm.opens(ln, n) and asking(n) and not targeted(ln["speaker"], n) and not _told_ahead(fm, ln, n):
                 out.append(("asked-is-target", f"line {ln['id']} moves the quest at stage {n} and no objective "
                             f"active there targets its speaker {ln['speaker']}"))
     return out
@@ -1147,7 +1156,8 @@ def _completes(fm: Form):
             for t in o["completed_at"]:
                 for ln in fm.open_lines(s):
                     concerns = {ln["speaker"]} | {x["item"] for x in ln["conditions"] + ln["results"] if "item" in x}
-                    if t in _stage_sets(ln["results"]) and not concerns & set(o["targets"]):
+                    if t in _stage_sets(ln["results"]) and not concerns & set(o["targets"]) \
+                            and not _told_ahead(fm, ln, s):
                         out.append(("completes-on-target", f"objective {o['number']} is completed by line "
                                     f"{ln['id']}, whose speaker {ln['speaker']} is not one of its targets"))
                 for tr in fm.open_triggers(s):

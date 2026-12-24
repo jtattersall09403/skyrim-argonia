@@ -49,7 +49,7 @@ startWhen:
   - '='
   - 90
 start: 0
-recordStatus: design
+recordStatus: reviewed
 foundation: 'Built from main-plot.md §5 quest 10 and the rank table. Kept: the miners in the upper galleries, the lower galleries
   shut behind a locked timber door after a roof fall, the gallery-boss''s key by Pickpocket, Speech or 100 gold, the old lower
   adit on the creek bank whose first passage stands in water where crocodiles nest, the smugglers in the lower galleries,

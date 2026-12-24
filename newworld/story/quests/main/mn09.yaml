@@ -44,7 +44,7 @@ startWhen:
   - '='
   - 90
 start: 0
-recordStatus: design
+recordStatus: reviewed
 foundation: 'Built from main-plot.md §5 quest 9 and §3. Kept: the knights'' restless dead in the barracks wing, the Unbound
   party that cannot open the tomb, the three ways (fight, slip past, turn the dead with Restoration), the tomb door locked
   with the keystone as its key, the bronze disc with a mine''s mark, the Unbound''s bottles that the game shows to be paralysis
@@ -992,7 +992,7 @@ review:
     severity: blocking
     ids: []
     finding: The mine was younger than the disc with its mark.
-    answer: Vicrium's place notes give the Imperial miners of the Second Era (sent to the places' agent).
+    answer: Vicrium was cut first by Kothringi knights, whose mark and strongbox they are, and worked again by an Imperial company late in the Third Era (place record).
   - id: H1
     severity: high
     ids: []

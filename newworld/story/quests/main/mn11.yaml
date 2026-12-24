@@ -55,7 +55,7 @@ startWhen:
   - '='
   - 90
 start: 0
-recordStatus: design
+recordStatus: reviewed
 foundation: 'Built from the main plot (main-plot.md §5 quest 11). The quest starts on MN10''s completed ending: Never-Writes-Twice
   has read the parchment map and tells the way to the Grey Tooth. It uses the crag''s small cave on the north face and the
   Stormwidow''s sand-filled hold only; the cairn, its cache and the stern''s strongbox belong to Bramman''s Brethren and are
@@ -1082,11 +1082,11 @@ stages:
 - id: 90
   place: helstrom
   journal: text.journal.mn11.90
-  journalText: The seven towers on the stone are the drowned spires off Lilmoth. The divers of Bell Station, east of Lilmoth,
-    will know which of them is marked, and Never-Writes-Twice wants me to find it. She paid me a hundred gold. Then she brought
-    up Fort Chalkmoth herself, a fort on the mesa above Noota Nara, two boats beyond Archon. The Unbound claim that something
-    moans in the cellar there, and she says that it's only the wind. I can go to Bell Station for the order, or look into
-    that cellar for myself. Neither has to come first.
+  journalText: The seven towers on the stone are the drowned spires off Lilmoth. One of them is cut deeper than the rest,
+    with its top cut off short. The divers of Bell Station, east of Lilmoth, will know which spire that is, and Never-Writes-Twice
+    wants me to find it. She paid me a hundred gold. Then she brought up Fort Chalkmoth herself, a fort on the mesa above
+    Noota Nara, two boats beyond Archon. The Unbound claim that something moans in the cellar there, and she says that it's
+    only the wind. I can go to Bell Station for the order, or look into that cellar for myself. Neither has to come first.
   onEnter:
   - takeItem:
     - thing.mn.marker-stone
@@ -1306,11 +1306,12 @@ topics:
   - 40
   essential: true
   intent: 'Never-Writes-Twice, given the marker stone. Tells: she knows these towers. They are the drowned spires off Lilmoth,
-    which stood on dry land in the old kings'' day. The player should go to Bell Station, the divers'' station east of Lilmoth,
-    because the divers there will know which spire is marked. She pays a hundred gold. Then, as if it hardly matters, she
-    says that she supposes the scouts talked about Fort Chalkmoth, up on the mesa above Noota Nara, two boats beyond Archon.
-    The Unbound like to say that something moans in the cellar. It''s the wind. Fort Chalkmoth is an Archwarden fort like
-    any other. Checks: the player has the stone. Does: sets stage 90, whose start takes the stone and gives the gold.'
+    which stood on dry land in the old kings'' day. One of them is cut deeper than the rest, with its top cut off short. The
+    player should go to Bell Station, the divers'' station east of Lilmoth, because the divers there will know which spire
+    is marked. She pays a hundred gold. Then, as if it hardly matters, she says that she supposes the scouts talked about
+    Fort Chalkmoth, up on the mesa above Noota Nara, two boats beyond Archon. The Unbound like to say that something moans
+    in the cellar. It''s the wind. Fort Chalkmoth is an Archwarden fort like any other. Checks: the player has the stone.
+    Does: sets stage 90, whose start takes the stone and gives the gold.'
   when:
     hasItem:
     - thing.mn.marker-stone
@@ -1354,6 +1355,10 @@ topics:
   essential: false
   intent: 'Never-Writes-Twice, after the report. Tells: Bell Station, before the Unbound think of it. Does: nothing.'
   new: true
+  when:
+    flag:
+    - flag.mn13.tower-known
+    - false
 - id: topic.mn-the-hunt
   label: Remind me what we are hunting, and why.
   person: npc.mn.never-writes-twice
