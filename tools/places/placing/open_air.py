@@ -261,14 +261,19 @@ def take(place: str, space: str, folder: Path, draft: Path, out: Path, look=None
     back = {i: w for i, w in back.items() if i not in {r["id"] for r in more}}       # ours to find a place for, nothing for him to mend
     got = dict(place=place, space=space, verdict="to mend" if must else "clear" if still else full["verdict"], back=back, owed=owed, moved=slid, stale=stale, goods_said=odd + lost + full["stood_up"] + [f"{i}: it stands on the free side of a narrow way: {w}"[:200] for i, w in on_the_way(place, asked["lanes"])],
                counts=full["counts"], walking=full["walking"].get("own") or [], seconds=round(time.time() - t0, 1), solve=full["seconds"], peak_gb=full["peak_gb"],
-               containers={r["id"]: dict(ref=layout.ref_id(f"exterior#{space}", r["id"]), **{k: r.get(k) for k in ("piece", "owner", "contents", "lock", "why")})
-                           for r in rows if r.get("role") == "container" and r["id"] not in back},
+               containers=holds(asked["name"], rows, {r["id"] for r in full["things"] if r["result"] == "PLACED"}),
                people=[dict(q, at=q["at"]) for q in record.get("people") or []], shots=drawn.get("shots") or [],
                loose=sorted(r["id"] for r in full["things"] if r["result"] == "PLACED" and r["id"] not in was and not r["id"].endswith((".cord", ".frame"))))
     if must:
         (out / "ops.json").unlink(missing_ok=True)
     (out / "taken.json").write_text(json.dumps(got, indent=1))
     return got
+
+
+def holds(name: str, rows: list, stood: set) -> dict:
+    """What each container that stands is said to hold, by the ref it stands as: its stock row is written from this (stock/fill.py)."""
+    return {r["id"]: dict(ref=layout.ref_id(f"exterior#{name}", r["id"]), **{k: r.get(k) for k in ("piece", "owner", "contents", "lock", "why")})
+            for r in rows if r.get("role") == "container" and r["id"] in stood}
 
 
 def main(argv: list[str]) -> int:

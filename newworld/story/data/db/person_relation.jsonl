@@ -302,3 +302,17 @@
 {"person_id":"tsonac.YNPEJ526S150ANBRVB55AZ5776","other_id":"tsonac.ATNDYX78KSBM78EPBVYCDJD21X","relation_kind_id":"kin-of"}
 {"person_id":"tsonac.YZGFSW6SN2VKJNTY6GT9B832NN","other_id":"tsonac.9AA0SPF7DH3PEX9EBK3AD0HM7N","relation_kind_id":"friend-of"}
 {"person_id":"tsonac.ZHTH9MTZNNPP9V1372VHBE413T","other_id":"tsonac.B5W8KE1TR6C74P340C05VKYAD1","relation_kind_id":"friend-of"}
+{"person_id":"ysan.34TR4J22TQA3PAD9WEX8TXG23D","other_id":"tsonac.ATNDYX78KSBM78EPBVYCDJD21X","relation_kind_id":"kin-of"}
+{"person_id":"ysan.34TR4J22TQA3PAD9WEX8TXG23D","other_id":"tsonac.YNPEJ526S150ANBRVB55AZ5776","relation_kind_id":"parent-of"}
+{"person_id":"ysan.34TR4J22TQA3PAD9WEX8TXG23D","other_id":"ysan.3MKV8S2WV05J7R2DW4XAXKYSBR","relation_kind_id":"rival-of"}
+{"person_id":"ysan.34TR4J22TQA3PAD9WEX8TXG23D","other_id":"ysan.VPSD8BEHAPEXEZT2DE9Z4S3004","relation_kind_id":"partner-of"}
+{"person_id":"ysan.3MKV8S2WV05J7R2DW4XAXKYSBR","other_id":"thorn.SQQ49TVXRTCJ5FWPNGX7BF63DG","relation_kind_id":"works-for"}
+{"person_id":"ysan.3MKV8S2WV05J7R2DW4XAXKYSBR","other_id":"ysan.34TR4J22TQA3PAD9WEX8TXG23D","relation_kind_id":"rival-of"}
+{"person_id":"ysan.GSZ2KPB534V0S8JTZADWDKCGBB","other_id":"tsonac.B5HC6DKJQKDZEFJX1F5PH6J13J","relation_kind_id":"friend-of"}
+{"person_id":"ysan.KXY0N9EQRAZA1BPRZP1FBVQ9K4","other_id":"tsonac.9AAAF05JP02BAF8SKNX52H16WJ","relation_kind_id":"friend-of"}
+{"person_id":"ysan.KXY0N9EQRAZA1BPRZP1FBVQ9K4","other_id":"ysan.SGB0PRQH1R828FKYCKVE2NVMZ6","relation_kind_id":"friend-of"}
+{"person_id":"ysan.KXY0N9EQRAZA1BPRZP1FBVQ9K4","other_id":"ysan.W3HE4PV1MJWMJ51R2BAZG1ZKQG","relation_kind_id":"works-for"}
+{"person_id":"ysan.SGB0PRQH1R828FKYCKVE2NVMZ6","other_id":"ysan.KXY0N9EQRAZA1BPRZP1FBVQ9K4","relation_kind_id":"friend-of"}
+{"person_id":"ysan.VPSD8BEHAPEXEZT2DE9Z4S3004","other_id":"tsonac.YNPEJ526S150ANBRVB55AZ5776","relation_kind_id":"parent-of"}
+{"person_id":"ysan.VPSD8BEHAPEXEZT2DE9Z4S3004","other_id":"ysan.34TR4J22TQA3PAD9WEX8TXG23D","relation_kind_id":"partner-of"}
+{"person_id":"ysan.W3HE4PV1MJWMJ51R2BAZG1ZKQG","other_id":"ysan.KXY0N9EQRAZA1BPRZP1FBVQ9K4","relation_kind_id":"friend-of"}

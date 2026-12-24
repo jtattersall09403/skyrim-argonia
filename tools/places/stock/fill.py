@@ -159,9 +159,12 @@ def fill(place: str, taken: Path | None, again: bool = False, root: Path = ROOT,
     bands = {b["id"]: b for b in scale["person_wealth_bands"]}
     doc = json.loads((root / "newworld/sources/stock/places" / f"{place}.json").read_text())
     ran = placed(place, doc, folk, table, bases, root) if taken is None else [json.loads(f.read_text()) for f in sorted(Path(taken).glob("*/taken.json"))]
-    stand: dict = {}
+    # an outdoor space (a tent in a yard) is a part of the exterior: its people are those whose bed it furnished
+    stands_in = {r["id"]: r.get("layout") for f in [root / "newworld/places" / place / "spaces/exterior/refs.jsonl"] if f.exists() for r in rows(f)}
+    abed = {stands_in.get((p.get("bed") or {}).get("ref")): p for p in reversed(folk)}
+    stand: dict[str, set] = {"exterior": set(stands_in)} if stands_in else {}      # a run of some yards leaves the others' rows
     for t in ran:
-        t.setdefault("room", "exterior")         # a space outdoors says its own name as `space`; its things stand in the exterior
+        t["yard"], t["room"] = (None, t["room"]) if t.get("room") else (t.get("space"), "exterior")
         stand.setdefault(t["room"], set()).update(c["ref"] for c in (t.get("containers") or {}).values() if "ref" in c)
     kept = [c for c in doc.get("containers") or []
             if taken is None or MARK not in (c.get("cites") or []) or not again and c["ref"] in stand.get(c["space"], {c["ref"]})]
@@ -170,11 +173,13 @@ def fill(place: str, taken: Path | None, again: bool = False, root: Path = ROOT,
         for cid, c in sorted((t.get("containers") or {}).items()):
             if "piece" not in c or (t["room"], c["ref"]) in have:
                 continue
-            who = c["who"] if "who" in c else owner_of(c.get("owner") or "", t["room"], folk, place)
+            sleeper = abed.get(t["yard"]) if t["yard"] else None
+            who = c["who"] if "who" in c else {"person": sleeper["id"], "owner_household": sleeper["household"]["id"]} if sleeper and sleeper.get("household") \
+                else owner_of(c.get("owner") or "", t["room"] if not t["yard"] else "", folk, place)
             house = [who_is[p["id"]] for p in folk if p["id"] in who_is and (p.get("household") or {}).get("id") == who.get("owner_household")]
             band = bands[max((p["person_wealth_band_id"] for p in house if p.get("person_wealth_band_id")), default="W3")]
             race = str((who_is.get(who.get("person")) or {}).get("race_id") or "").lower().removesuffix("race")
-            r = row(t["room"], cid, c, who, band, race, ceiling, scale, items, table)
+            r = row(t["room"], f"{t['yard']}/{cid}" if t["yard"] else cid, c, who, band, race, ceiling, scale, items, table)
             kept.append(r)
             n["written"] += 1
             n["empty"] += not r["items"] and not r["gold"]

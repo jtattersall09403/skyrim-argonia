@@ -189,3 +189,8 @@
 {"id":"tsonac.household.TreeMindersHall","place_id":"tsonac","home_space":"TreeMindersHall"}
 {"id":"tsonac.household.Wheelwright","place_id":"tsonac","home_space":"Wheelwright"}
 {"id":"tsonac.household.watch","place_id":"tsonac"}
+{"id":"ysan.household.Burner","place_id":"ysan","home_space":"exterior"}
+{"id":"ysan.household.Buyer","place_id":"ysan","home_space":"exterior"}
+{"id":"ysan.household.Hand","place_id":"ysan","home_space":"exterior"}
+{"id":"ysan.household.Head","place_id":"ysan","home_space":"exterior"}
+{"id":"ysan.household.Shed","place_id":"ysan","home_space":"exterior"}

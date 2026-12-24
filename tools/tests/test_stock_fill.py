@@ -84,3 +84,25 @@ def test_a_place_with_no_run_at_hand_reads_the_containers_that_stand_in_it(monke
     monkeypatch.setattr(fill, "placed", lambda *a: seen.append(a[0]) or [])
     fill.fill("gideon", None, bases=lambda keys: {})
     assert seen == ["gideon"]
+
+
+def test_a_tents_chest_is_a_row_of_the_exterior_and_belongs_to_who_sleeps_there(tmp_path):
+    for p in ("newworld/sources/stock/scale.json", "newworld/sources/stock/items.json"):
+        (tmp_path / p).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / p).write_text((ROOT / p).read_text())
+    src, db = tmp_path / "newworld/sources/stock/places/p.json", tmp_path / "newworld/story/data/db"
+    folk = {"id": "p.1", "name": "Haxu", "home": "exterior", "bed": {"ref": "BED"}, "household": {"id": "p.h"}}
+    refs = [{"id": "BED", "layout": "Tent"}, {"id": "N", "layout": "Tent"}, {"id": "OTHER", "layout": "Shed"}]
+    for f, t in {src: json.dumps({"containers": [{"space": "exterior", "ref": "OTHER", "cites": [fill.MARK]},
+                                                {"space": "exterior", "ref": "GONE", "cites": [fill.MARK]}]}),
+                 db / "person.jsonl": "", db / "place_wealth.jsonl": json.dumps({"place_id": "p", "ceiling_tier_id": "T3"}),
+                 tmp_path / "newworld/places/p/people.jsonl": json.dumps(folk),
+                 tmp_path / "newworld/places/p/spaces/exterior/refs.jsonl": "\n".join(map(json.dumps, refs)),
+                 tmp_path / "run/Tent/taken.json": json.dumps({"space": "Tent", "containers": {
+                     "n": {"ref": "N", "piece": "household chest", "contents": "clothes", "why": "her clothes", "lock": 1}}})}.items():
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text(t)
+    fill.level("p", tmp_path / "run", root=tmp_path)
+    got = json.loads(src.read_text())["containers"]
+    assert [c["ref"] for c in got] == ["OTHER", "N"]
+    assert got[1]["space"] == "exterior" and got[1]["owner_household"] == "p.h" and got[1]["key"]["person"] == "p.1"

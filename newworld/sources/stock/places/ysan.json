@@ -1,0 +1,5766 @@
+{
+ "place_id": "ysan",
+ "about": "Ysan's stock: possessions derived from the cast, the store's list authored to its give, each builder's chest filled from its own words, and the hidden rewards written by hand.",
+ "facts": {
+  "wealth": "P1",
+  "ceiling": "T1",
+  "open": "T1",
+  "danger": "D1",
+  "why": "score 29 = outpost 6 + importance 2 10 + population 7 9 + trade 4 (1 roads, 1 traders) + economy +0 (no telling words) -> P1 Poor; ceiling T1 (wary: its people's own goods, its wealth's T1; reward band D2 T2)"
+ },
+ "goods": [
+  {
+   "good": "timber-and-stone",
+   "relation": "makes",
+   "why": "They cut stone and burn lime and ship both to Thorn (place note: economy)",
+   "cites": [
+    "place_note:ysan/economy"
+   ]
+  }
+ ],
+ "containers": [
+  {
+   "ref": "ysan.4HQ8ZC1VWN5TBX9RDKPM6GJ2SC",
+   "space": "exterior",
+   "kind": "chest",
+   "security": "S2",
+   "tier": "T1",
+   "gold": 20,
+   "lock": "Apprentice",
+   "items": [
+    {
+     "item": "Skyrim.esm:00000A",
+     "count": 5,
+     "why": "lockpicks, wrapped in oilcloth"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:92C996",
+     "count": 1,
+     "why": "snake poison that pays no toll at Thorn"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E1",
+     "count": 1,
+     "why": "obsidian meant for a buyer up the coast"
+    }
+   ],
+   "why": "the smugglers' stash in the hollow under the jetty (give 5): small goods that pass Thorn's gate unseen; nobody's",
+   "cites": [
+    "place_give:ysan/5"
+   ]
+  },
+  {
+   "ref": "LAYC68BBA7829PLACE",
+   "space": "DrownedHall",
+   "kind": "chest",
+   "security": "S2",
+   "tier": "T2",
+   "gold": 60,
+   "lock": "Adept",
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:090C03",
+     "count": 1,
+     "why": "a stone amulet of the old carvers"
+    },
+    {
+     "item": "King of the Murkmire.esp:394B35",
+     "count": 1,
+     "why": "Hist sap in a sealed vial"
+    }
+   ],
+   "why": "the one chest of the drowned hall, in the side cell behind the third lintel, past the dreugh: the reward band's tier (D2, T2)",
+   "cites": [
+    "place_wealth:ysan"
+   ]
+  },
+  {
+   "ref": "LAY8060CA4041PLACE",
+   "space": "exterior",
+   "kind": "chest",
+   "security": "S2",
+   "tier": "T1",
+   "gold": 15,
+   "lock": "Novice",
+   "owner_household": "ysan.household.Shed",
+   "items": [
+    {
+     "item": "Skyrim.esm:0DB5D2",
+     "count": 2,
+     "why": "leather left for the next boat"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:0BDBA4",
+     "count": 1,
+     "why": "feathers wrapped for a buyer in Thorn"
+    }
+   ],
+   "key": {
+    "name": "Chest Key",
+    "person": "ysan.W3HE4PV1MJWMJ51R2BAZG1ZKQG",
+    "why": "the goods are left with her"
+   },
+   "why": "what Oleeta is given to look after until its boat comes",
+   "cites": [
+    "person:ysan.W3HE4PV1MJWMJ51R2BAZG1ZKQG"
+   ]
+  },
+  {
+   "ref": "LAY407D60A7F2PLACE",
+   "space": "exterior",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 2,
+   "owner_household": "ysan.household.Burner",
+   "items": [
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:43AECE",
+     "count": 1,
+     "why": "supper put by"
+    }
+   ],
+   "why": "Weejum's chest, with nothing in it worth a lock",
+   "cites": [
+    "person:ysan.GSZ2KPB534V0S8JTZADWDKCGBB"
+   ]
+  },
+  {
+   "ref": "LAY808357DF57PLACE",
+   "space": "exterior",
+   "kind": "chest",
+   "security": "S2",
+   "tier": "T1",
+   "gold": 25,
+   "lock": "Novice",
+   "owner_household": "ysan.household.Hand",
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:08666C",
+     "count": 1,
+     "why": "clothes, folded"
+    }
+   ],
+   "key": {
+    "name": "Chest Key",
+    "person": "ysan.34TR4J22TQA3PAD9WEX8TXG23D",
+    "why": "it is her own chest"
+   },
+   "why": "her clothes and the price of the last load, locked, the key on her",
+   "cites": [
+    "person:ysan.34TR4J22TQA3PAD9WEX8TXG23D"
+   ]
+  },
+  {
+   "ref": "LAYFA4BD7D319PLACE",
+   "space": "exterior",
+   "kind": "chest",
+   "security": "S2",
+   "tier": "T1",
+   "gold": 20,
+   "items": [
+    {
+     "item": "Skyrim.esm:045C28",
+     "count": 3,
+     "why": "lavender"
+    },
+    {
+     "item": "Skyrim.esm:077E1C",
+     "count": 3,
+     "why": "dried flowers"
+    }
+   ],
+   "lock": "Apprentice",
+   "owner_household": "ysan.household.Buyer",
+   "why": "the money offered for the head, and the key never leaves the buyer: best tier T1, behind an Apprentice lock (S2)",
+   "cites": [
+    "fill:words",
+    "person:ysan.3MKV8S2WV05J7R2DW4XAXKYSBR"
+   ],
+   "key": {
+    "name": "Chest Key",
+    "person": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+    "why": "it is their own chest"
+   }
+  },
+  {
+   "ref": "LAYAC3748D10EPLACE",
+   "space": "exterior",
+   "kind": "chest",
+   "security": "S2",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:0AD638",
+     "count": 1,
+     "why": "clean, and folded away"
+    }
+   ],
+   "lock": "Novice",
+   "owner_household": "ysan.household.Head",
+   "why": "dry clothes for two and what she will not sell; the key is on her belt: best tier T1, behind a Novice lock (S2)",
+   "cites": [
+    "fill:words",
+    "person:ysan.SGB0PRQH1R828FKYCKVE2NVMZ6"
+   ],
+   "key": {
+    "name": "Chest Key",
+    "person": "ysan.SGB0PRQH1R828FKYCKVE2NVMZ6",
+    "why": "it is their own chest"
+   }
+  },
+  {
+   "ref": "LAYB4DCDFDB16PLACE",
+   "space": "exterior",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:08666C",
+     "count": 1,
+     "why": "clean, and folded away"
+    }
+   ],
+   "owner_household": "ysan.household.Hand",
+   "why": "work clothes, and a coat for the top of the neck: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:ysan.VPSD8BEHAPEXEZT2DE9Z4S3004"
+   ]
+  },
+  {
+   "ref": "LAYB3EA275113PLACE",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B40",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "King of the Murkmire.esp:0FD88B",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_household": "ysan.household.Shed",
+   "why": "food for the boats' crews: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:ysan.W3HE4PV1MJWMJ51R2BAZG1ZKQG"
+   ]
+  }
+ ],
+ "loose": [
+  {
+   "id": "ysan.6K2TPNW94XGDQ7RMV0BHJ3YEYE",
+   "space": "DrownedHall",
+   "item": "King of the Murkmire.esp:090C07",
+   "count": 1,
+   "why": "The Giant's Eye, on the block in the dry chamber (give 3); nobody's",
+   "cites": [
+    "place_give:ysan/3"
+   ]
+  }
+ ],
+ "possessions": [
+  {
+   "person": "ysan.34TR4J22TQA3PAD9WEX8TXG23D",
+   "items": [
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F7F",
+     "count": 1,
+     "worn": true,
+     "why": "stone-trader at the landing: hide armour and hunting bows, iron tools and picks, Hist-sap and jungle ingredients, and Ysan's own cut stone and lime: a bow of T1, wood (the hunting bow, kit hunter) (from a neighbour (an import gate or maker, 1 km by road))"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F69",
+     "count": 1,
+     "worn": true,
+     "why": "stone-trader at the landing: hide armour and hunting bows, iron tools and picks, Hist-sap and jungle ingredients, and Ysan's own cut stone and lime: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit hunter) (from a neighbour (an import gate or maker, 1 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:03B97C",
+     "count": 1,
+     "worn": true,
+     "why": "modest: worn jewellery"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 8,
+     "worn": false,
+     "why": "carried gold, 8-25 for W3 Modest"
+    }
+   ],
+   "why": "Mureel-Ta: merchant, stone-trader at the landing: hide armour and hunting bows, iron tools and picks, Hist-sap and jungle ingredients, and Ysan's own cut stone and lime, W3; best tier T1"
+  },
+  {
+   "person": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "items": [
+    {
+     "item": "Here There Be Monsters.esp:053503",
+     "count": 1,
+     "worn": true,
+     "why": "buyer of stone for the broker Jeer-Moza of Thorn: a dagger of T1, flint (a knife, kit resident) (from a neighbour (an import gate or maker, 1 km by road))"
+    },
+    {
+     "item": "Dragonborn.esm:01CDAA",
+     "count": 1,
+     "worn": true,
+     "why": "buyer of stone for the broker Jeer-Moza of Thorn: Dunmer Outfit (fine-cloth; Telvanni robes, the Dunmer household's dress, kit dunmer-household) (from a neighbour (an import gate or maker, 1 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:03B97C",
+     "count": 1,
+     "worn": true,
+     "why": "modest: worn jewellery"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 25,
+     "worn": false,
+     "why": "carried gold, 8-25 for W3 Modest"
+    }
+   ],
+   "why": "Gilvas Drelen: resident, buyer of stone for the broker Jeer-Moza of Thorn, W3; best tier T1"
+  },
+  {
+   "person": "ysan.GSZ2KPB534V0S8JTZADWDKCGBB",
+   "items": [
+    {
+     "item": "Here There Be Monsters.esp:053503",
+     "count": 1,
+     "worn": true,
+     "why": "lime-burner at the kiln; has a spare bed for travellers: a dagger of T1, flint (a knife, kit resident) (from a neighbour (an import gate or maker, 1 km by road))"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6F",
+     "count": 1,
+     "worn": true,
+     "why": "lime-burner at the kiln; has a spare bed for travellers: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit resident) (from a neighbour (an import gate or maker, 1 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 10,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Weejum: resident, lime-burner at the kiln; has a spare bed for travellers, W2; best tier T1"
+  },
+  {
+   "person": "ysan.KXY0N9EQRAZA1BPRZP1FBVQ9K4",
+   "items": [
+    {
+     "item": "PrvtI_ArgonianWeapons.esp:00082D",
+     "count": 1,
+     "worn": true,
+     "why": "boatman who takes stone and lime to Thorn: a dagger of T1, bone (a rope knife, kit boatman) (from a neighbour (an import gate or maker, 1 km by road))"
+    },
+    {
+     "item": "King of the Murkmire.esp:08666B",
+     "count": 1,
+     "worn": true,
+     "why": "boatman who takes stone and lime to Thorn: Purple Tunic (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit boatman) (from a neighbour (an import gate or maker, 1 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 10,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Paddles-Both-Sides: resident, boatman who takes stone and lime to Thorn, W2; best tier T1"
+  },
+  {
+   "person": "ysan.SGB0PRQH1R828FKYCKVE2NVMZ6",
+   "items": [
+    {
+     "item": "Here There Be Monsters.esp:053503",
+     "count": 1,
+     "worn": true,
+     "why": "diver for sunken stone and salvage: a dagger of T1, flint (a knife, kit resident) (from a neighbour (an import gate or maker, 1 km by road))"
+    },
+    {
+     "item": "King of the Murkmire.esp:08666C",
+     "count": 1,
+     "worn": true,
+     "why": "diver for sunken stone and salvage: Orange Tunic (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit resident) (from a neighbour (an import gate or maker, 1 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 10,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Tsatva-Ru: resident, diver for sunken stone and salvage, W2; best tier T1"
+  },
+  {
+   "person": "ysan.VPSD8BEHAPEXEZT2DE9Z4S3004",
+   "items": [
+    {
+     "item": "Skyrim.esm:0E3C16",
+     "count": 1,
+     "worn": true,
+     "why": "a mason's pick for dressing the blocks"
+    },
+    {
+     "item": "King of the Murkmire.esp:08666D",
+     "count": 1,
+     "worn": true,
+     "why": "mason who sets the stones of the giant: Blue Tunic (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit resident) (from a neighbour (an import gate or maker, 1 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:03B97C",
+     "count": 1,
+     "worn": true,
+     "why": "modest: worn jewellery"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 16,
+     "worn": false,
+     "why": "carried gold, 8-25 for W3 Modest"
+    }
+   ],
+   "why": "Haxu: resident, mason who sets the stones of the giant, W3; best tier T1"
+  },
+  {
+   "person": "ysan.W3HE4PV1MJWMJ51R2BAZG1ZKQG",
+   "items": [
+    {
+     "item": "PrvtI_ArgonianWeapons.esp:00082D",
+     "count": 1,
+     "worn": true,
+     "why": "boatwoman who looks after the goods in the loading shed: a dagger of T1, bone (a rope knife, kit boatman) (from a neighbour (an import gate or maker, 1 km by road))"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6B",
+     "count": 1,
+     "worn": true,
+     "why": "boatwoman who looks after the goods in the loading shed: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit boatman) (from a neighbour (an import gate or maker, 1 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 10,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Oleeta: resident, boatwoman who looks after the goods in the loading shed, W2; best tier T1"
+  }
+ ],
+ "traders": [
+  {
+   "person": "ysan.34TR4J22TQA3PAD9WEX8TXG23D",
+   "give_seq": 0,
+   "gold": 375,
+   "items": [
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F7F",
+     "count": 1,
+     "why": "T1 bow (from a neighbour (an import gate or maker, 1 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:03EADD",
+     "count": 1,
+     "why": "T1 RestoreHealth (grade 1)"
+    },
+    {
+     "item": "Skyrim.esm:06F993",
+     "count": 3,
+     "why": "a smithing ingredient of the region (timber-and-stone)"
+    },
+    {
+     "item": "Skyrim.esm:0800E4",
+     "count": 6,
+     "why": "leather strips, every recipe's binding"
+    },
+    {
+     "item": "Skyrim.esm:013911",
+     "count": 1,
+     "why": "a hide coat from Tsonac's hunters"
+    },
+    {
+     "item": "Skyrim.esm:013910",
+     "count": 1,
+     "why": "hide boots from the same hunters"
+    },
+    {
+     "item": "Skyrim.esm:013912",
+     "count": 1,
+     "why": "hide bracers, one size for everybody"
+    },
+    {
+     "item": "Skyrim.esm:013914",
+     "count": 1,
+     "why": "a hide shield"
+    },
+    {
+     "item": "PrvtI_ArgonianWeapons.esp:000828",
+     "count": 1,
+     "why": "a hunting bow of wheel wood from Tsonac"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F7D",
+     "count": 30,
+     "why": "bamboo arrows, tied by the ten"
+    },
+    {
+     "item": "PrvtI_ArgonianWeapons.esp:00082D",
+     "count": 1,
+     "why": "a bone knife"
+    },
+    {
+     "item": "Skyrim.esm:0E3C16",
+     "count": 2,
+     "why": "an iron pick, the same as the masons use"
+    },
+    {
+     "item": "King of the Murkmire.esp:0FD88F",
+     "count": 4,
+     "why": "Hist-sap shiners, dried, sent down from Tsonac"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:0BDBA4",
+     "count": 1,
+     "why": "serpent feathers from the jungle"
+    },
+    {
+     "item": "Skyrim.esm:0DB5D2",
+     "count": 2,
+     "why": "leather"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E1",
+     "count": 1,
+     "why": "a lump of obsidian that a diver brought up"
+    }
+   ],
+   "why": "a Tsonac stone-trader's store at the landing: hide armour and hunting bows from Tsonac's hunters, iron tools and picks, Hist-sap and jungle ingredients carried down the river, with the landing's own cut stone and lime shipped out to Thorn; 750 gold: vanilla's trader-general gold times P1's 0.5; tiers T1 to T1, fewer of each tier upward, within a list value of 400",
+   "cites": [
+    "place_wealth:ysan",
+    "place_give:ysan/0"
+   ]
+  }
+ ],
+ "deliveries": [
+  {
+   "give_seq": 1,
+   "by": "ref",
+   "ref": "ysan.POTPLACE",
+   "status": "delivered",
+   "why": "the pot over the landing's cook fire"
+  },
+  {
+   "give_seq": 3,
+   "by": "ref",
+   "ref": "ysan.6K2TPNW94XGDQ7RMV0BHJ3YEYE",
+   "status": "delivered",
+   "why": "The Giant's Eye in the bowl of the block"
+  },
+  {
+   "give_seq": 4,
+   "by": "record",
+   "status": "delivered",
+   "why": "the dreugh of the drowned hall (foes.jsonl, hall-dreugh), in the channel between the sleepers"
+  },
+  {
+   "give_seq": 5,
+   "by": "container",
+   "ref": "ysan.4HQ8ZC1VWN5TBX9RDKPM6GJ2SC",
+   "status": "delivered",
+   "why": "the locked chest in the hollow on the jetty's south side"
+  }
+ ],
+ "taken_out": [
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.1
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.1
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.1
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.1
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.1
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.1
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.1
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.1
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.1
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 1.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.028
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.028
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.028
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.028
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.028
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.028
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.028
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.028
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:00000F",
+   "edid": "Gold001",
+   "chance": 0.028
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DF3",
+   "edid": "EnchRingBlock01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DF3",
+   "edid": "EnchRingBlock01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DF3",
+   "edid": "EnchRingBlock01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DF3",
+   "edid": "EnchRingBlock01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E0B",
+   "edid": "EnchRingHeavyArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E0B",
+   "edid": "EnchRingHeavyArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E0B",
+   "edid": "EnchRingHeavyArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E0B",
+   "edid": "EnchRingHeavyArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E23",
+   "edid": "EnchRingMarksman01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E23",
+   "edid": "EnchRingMarksman01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E23",
+   "edid": "EnchRingMarksman01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E23",
+   "edid": "EnchRingMarksman01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E29",
+   "edid": "EnchRingOneHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E29",
+   "edid": "EnchRingOneHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E29",
+   "edid": "EnchRingOneHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E29",
+   "edid": "EnchRingOneHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E4C",
+   "edid": "EnchRingTwoHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E4C",
+   "edid": "EnchRingTwoHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E4C",
+   "edid": "EnchRingTwoHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E4C",
+   "edid": "EnchRingTwoHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E3B",
+   "edid": "EnchRingSmithing01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E3B",
+   "edid": "EnchRingSmithing01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E3B",
+   "edid": "EnchRingSmithing01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E3B",
+   "edid": "EnchRingSmithing01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FF7DE",
+   "edid": "EnchRingAlteration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FF7DE",
+   "edid": "EnchRingAlteration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FF7DE",
+   "edid": "EnchRingAlteration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FF7DE",
+   "edid": "EnchRingAlteration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DF9",
+   "edid": "EnchRingConjuration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DF9",
+   "edid": "EnchRingConjuration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DF9",
+   "edid": "EnchRingConjuration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DF9",
+   "edid": "EnchRingConjuration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DFF",
+   "edid": "EnchRingDestruction01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DFF",
+   "edid": "EnchRingDestruction01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DFF",
+   "edid": "EnchRingDestruction01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DFF",
+   "edid": "EnchRingDestruction01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E11",
+   "edid": "EnchRingIllusion01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E11",
+   "edid": "EnchRingIllusion01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E11",
+   "edid": "EnchRingIllusion01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E11",
+   "edid": "EnchRingIllusion01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E34",
+   "edid": "EnchRingRestoration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E34",
+   "edid": "EnchRingRestoration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E34",
+   "edid": "EnchRingRestoration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E34",
+   "edid": "EnchRingRestoration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:10DFC8",
+   "edid": "EnchRingResistMagic01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E18",
+   "edid": "EnchRingLightArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E18",
+   "edid": "EnchRingLightArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E18",
+   "edid": "EnchRingLightArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E18",
+   "edid": "EnchRingLightArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E17",
+   "edid": "EnchRingLockpicking01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E17",
+   "edid": "EnchRingLockpicking01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E17",
+   "edid": "EnchRingLockpicking01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E17",
+   "edid": "EnchRingLockpicking01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E2F",
+   "edid": "EnchRingPickpocket01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E2F",
+   "edid": "EnchRingPickpocket01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E2F",
+   "edid": "EnchRingPickpocket01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E2F",
+   "edid": "EnchRingPickpocket01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E3A",
+   "edid": "EnchRingSneak01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E3A",
+   "edid": "EnchRingSneak01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E3A",
+   "edid": "EnchRingSneak01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E3A",
+   "edid": "EnchRingSneak01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FF7D2",
+   "edid": "EnchRingMagicka01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FF7D2",
+   "edid": "EnchRingMagicka01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FF7D2",
+   "edid": "EnchRingMagicka01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FF7D2",
+   "edid": "EnchRingMagicka01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FCEFD",
+   "edid": "EnchRingHealth01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FCEFD",
+   "edid": "EnchRingHealth01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FCEFD",
+   "edid": "EnchRingHealth01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FCEFD",
+   "edid": "EnchRingHealth01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FCEF7",
+   "edid": "EnchRingStamina01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FCEF7",
+   "edid": "EnchRingStamina01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FCEF7",
+   "edid": "EnchRingStamina01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FCEF7",
+   "edid": "EnchRingStamina01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DF3",
+   "edid": "EnchRingBlock01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DF3",
+   "edid": "EnchRingBlock01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DF3",
+   "edid": "EnchRingBlock01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DF3",
+   "edid": "EnchRingBlock01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E0B",
+   "edid": "EnchRingHeavyArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E0B",
+   "edid": "EnchRingHeavyArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E0B",
+   "edid": "EnchRingHeavyArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E0B",
+   "edid": "EnchRingHeavyArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E23",
+   "edid": "EnchRingMarksman01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E23",
+   "edid": "EnchRingMarksman01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E23",
+   "edid": "EnchRingMarksman01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E23",
+   "edid": "EnchRingMarksman01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E29",
+   "edid": "EnchRingOneHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E29",
+   "edid": "EnchRingOneHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E29",
+   "edid": "EnchRingOneHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E29",
+   "edid": "EnchRingOneHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E4C",
+   "edid": "EnchRingTwoHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E4C",
+   "edid": "EnchRingTwoHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E4C",
+   "edid": "EnchRingTwoHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E4C",
+   "edid": "EnchRingTwoHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E3B",
+   "edid": "EnchRingSmithing01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E3B",
+   "edid": "EnchRingSmithing01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E3B",
+   "edid": "EnchRingSmithing01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E3B",
+   "edid": "EnchRingSmithing01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FF7DE",
+   "edid": "EnchRingAlteration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FF7DE",
+   "edid": "EnchRingAlteration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FF7DE",
+   "edid": "EnchRingAlteration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FF7DE",
+   "edid": "EnchRingAlteration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DF9",
+   "edid": "EnchRingConjuration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DF9",
+   "edid": "EnchRingConjuration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DF9",
+   "edid": "EnchRingConjuration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DF9",
+   "edid": "EnchRingConjuration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DFF",
+   "edid": "EnchRingDestruction01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DFF",
+   "edid": "EnchRingDestruction01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DFF",
+   "edid": "EnchRingDestruction01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DFF",
+   "edid": "EnchRingDestruction01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E11",
+   "edid": "EnchRingIllusion01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E11",
+   "edid": "EnchRingIllusion01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E11",
+   "edid": "EnchRingIllusion01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E11",
+   "edid": "EnchRingIllusion01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E34",
+   "edid": "EnchRingRestoration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E34",
+   "edid": "EnchRingRestoration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E34",
+   "edid": "EnchRingRestoration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E34",
+   "edid": "EnchRingRestoration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:10DFC8",
+   "edid": "EnchRingResistMagic01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E18",
+   "edid": "EnchRingLightArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E18",
+   "edid": "EnchRingLightArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E18",
+   "edid": "EnchRingLightArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E18",
+   "edid": "EnchRingLightArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E17",
+   "edid": "EnchRingLockpicking01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E17",
+   "edid": "EnchRingLockpicking01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E17",
+   "edid": "EnchRingLockpicking01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E17",
+   "edid": "EnchRingLockpicking01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E2F",
+   "edid": "EnchRingPickpocket01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E2F",
+   "edid": "EnchRingPickpocket01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E2F",
+   "edid": "EnchRingPickpocket01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E2F",
+   "edid": "EnchRingPickpocket01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E3A",
+   "edid": "EnchRingSneak01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E3A",
+   "edid": "EnchRingSneak01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E3A",
+   "edid": "EnchRingSneak01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E3A",
+   "edid": "EnchRingSneak01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FF7D2",
+   "edid": "EnchRingMagicka01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FF7D2",
+   "edid": "EnchRingMagicka01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FF7D2",
+   "edid": "EnchRingMagicka01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FF7D2",
+   "edid": "EnchRingMagicka01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FCEFD",
+   "edid": "EnchRingHealth01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FCEFD",
+   "edid": "EnchRingHealth01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FCEFD",
+   "edid": "EnchRingHealth01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FCEFD",
+   "edid": "EnchRingHealth01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FCEF7",
+   "edid": "EnchRingStamina01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FCEF7",
+   "edid": "EnchRingStamina01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FCEF7",
+   "edid": "EnchRingStamina01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FCEF7",
+   "edid": "EnchRingStamina01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DF3",
+   "edid": "EnchRingBlock01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DF3",
+   "edid": "EnchRingBlock01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DF3",
+   "edid": "EnchRingBlock01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DF3",
+   "edid": "EnchRingBlock01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E0B",
+   "edid": "EnchRingHeavyArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E0B",
+   "edid": "EnchRingHeavyArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E0B",
+   "edid": "EnchRingHeavyArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E0B",
+   "edid": "EnchRingHeavyArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E23",
+   "edid": "EnchRingMarksman01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E23",
+   "edid": "EnchRingMarksman01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E23",
+   "edid": "EnchRingMarksman01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E23",
+   "edid": "EnchRingMarksman01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E29",
+   "edid": "EnchRingOneHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E29",
+   "edid": "EnchRingOneHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E29",
+   "edid": "EnchRingOneHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E29",
+   "edid": "EnchRingOneHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E4C",
+   "edid": "EnchRingTwoHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E4C",
+   "edid": "EnchRingTwoHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E4C",
+   "edid": "EnchRingTwoHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E4C",
+   "edid": "EnchRingTwoHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E3B",
+   "edid": "EnchRingSmithing01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E3B",
+   "edid": "EnchRingSmithing01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E3B",
+   "edid": "EnchRingSmithing01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E3B",
+   "edid": "EnchRingSmithing01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FF7DE",
+   "edid": "EnchRingAlteration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FF7DE",
+   "edid": "EnchRingAlteration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FF7DE",
+   "edid": "EnchRingAlteration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FF7DE",
+   "edid": "EnchRingAlteration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DF9",
+   "edid": "EnchRingConjuration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DF9",
+   "edid": "EnchRingConjuration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DF9",
+   "edid": "EnchRingConjuration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DF9",
+   "edid": "EnchRingConjuration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DFF",
+   "edid": "EnchRingDestruction01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DFF",
+   "edid": "EnchRingDestruction01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DFF",
+   "edid": "EnchRingDestruction01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DFF",
+   "edid": "EnchRingDestruction01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E11",
+   "edid": "EnchRingIllusion01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E11",
+   "edid": "EnchRingIllusion01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E11",
+   "edid": "EnchRingIllusion01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E11",
+   "edid": "EnchRingIllusion01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E34",
+   "edid": "EnchRingRestoration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E34",
+   "edid": "EnchRingRestoration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E34",
+   "edid": "EnchRingRestoration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E34",
+   "edid": "EnchRingRestoration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:10DFC8",
+   "edid": "EnchRingResistMagic01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E18",
+   "edid": "EnchRingLightArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E18",
+   "edid": "EnchRingLightArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E18",
+   "edid": "EnchRingLightArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E18",
+   "edid": "EnchRingLightArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E17",
+   "edid": "EnchRingLockpicking01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E17",
+   "edid": "EnchRingLockpicking01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E17",
+   "edid": "EnchRingLockpicking01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E17",
+   "edid": "EnchRingLockpicking01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E2F",
+   "edid": "EnchRingPickpocket01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E2F",
+   "edid": "EnchRingPickpocket01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E2F",
+   "edid": "EnchRingPickpocket01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E2F",
+   "edid": "EnchRingPickpocket01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E3A",
+   "edid": "EnchRingSneak01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E3A",
+   "edid": "EnchRingSneak01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E3A",
+   "edid": "EnchRingSneak01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E3A",
+   "edid": "EnchRingSneak01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FF7D2",
+   "edid": "EnchRingMagicka01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FF7D2",
+   "edid": "EnchRingMagicka01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FF7D2",
+   "edid": "EnchRingMagicka01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FF7D2",
+   "edid": "EnchRingMagicka01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FCEFD",
+   "edid": "EnchRingHealth01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FCEFD",
+   "edid": "EnchRingHealth01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FCEFD",
+   "edid": "EnchRingHealth01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FCEFD",
+   "edid": "EnchRingHealth01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FCEF7",
+   "edid": "EnchRingStamina01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FCEF7",
+   "edid": "EnchRingStamina01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FCEF7",
+   "edid": "EnchRingStamina01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FCEF7",
+   "edid": "EnchRingStamina01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DF3",
+   "edid": "EnchRingBlock01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DF3",
+   "edid": "EnchRingBlock01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DF3",
+   "edid": "EnchRingBlock01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DF3",
+   "edid": "EnchRingBlock01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E0B",
+   "edid": "EnchRingHeavyArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E0B",
+   "edid": "EnchRingHeavyArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E0B",
+   "edid": "EnchRingHeavyArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E0B",
+   "edid": "EnchRingHeavyArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E23",
+   "edid": "EnchRingMarksman01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E23",
+   "edid": "EnchRingMarksman01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E23",
+   "edid": "EnchRingMarksman01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E23",
+   "edid": "EnchRingMarksman01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E29",
+   "edid": "EnchRingOneHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E29",
+   "edid": "EnchRingOneHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E29",
+   "edid": "EnchRingOneHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E29",
+   "edid": "EnchRingOneHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E4C",
+   "edid": "EnchRingTwoHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E4C",
+   "edid": "EnchRingTwoHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E4C",
+   "edid": "EnchRingTwoHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E4C",
+   "edid": "EnchRingTwoHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E3B",
+   "edid": "EnchRingSmithing01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E3B",
+   "edid": "EnchRingSmithing01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E3B",
+   "edid": "EnchRingSmithing01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E3B",
+   "edid": "EnchRingSmithing01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FF7DE",
+   "edid": "EnchRingAlteration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FF7DE",
+   "edid": "EnchRingAlteration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FF7DE",
+   "edid": "EnchRingAlteration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FF7DE",
+   "edid": "EnchRingAlteration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DF9",
+   "edid": "EnchRingConjuration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DF9",
+   "edid": "EnchRingConjuration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DF9",
+   "edid": "EnchRingConjuration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DF9",
+   "edid": "EnchRingConjuration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DFF",
+   "edid": "EnchRingDestruction01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DFF",
+   "edid": "EnchRingDestruction01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DFF",
+   "edid": "EnchRingDestruction01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DFF",
+   "edid": "EnchRingDestruction01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E11",
+   "edid": "EnchRingIllusion01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E11",
+   "edid": "EnchRingIllusion01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E11",
+   "edid": "EnchRingIllusion01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E11",
+   "edid": "EnchRingIllusion01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E34",
+   "edid": "EnchRingRestoration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E34",
+   "edid": "EnchRingRestoration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E34",
+   "edid": "EnchRingRestoration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E34",
+   "edid": "EnchRingRestoration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:10DFC8",
+   "edid": "EnchRingResistMagic01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E18",
+   "edid": "EnchRingLightArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E18",
+   "edid": "EnchRingLightArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E18",
+   "edid": "EnchRingLightArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E18",
+   "edid": "EnchRingLightArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E17",
+   "edid": "EnchRingLockpicking01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E17",
+   "edid": "EnchRingLockpicking01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E17",
+   "edid": "EnchRingLockpicking01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E17",
+   "edid": "EnchRingLockpicking01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E2F",
+   "edid": "EnchRingPickpocket01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E2F",
+   "edid": "EnchRingPickpocket01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E2F",
+   "edid": "EnchRingPickpocket01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E2F",
+   "edid": "EnchRingPickpocket01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E3A",
+   "edid": "EnchRingSneak01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E3A",
+   "edid": "EnchRingSneak01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E3A",
+   "edid": "EnchRingSneak01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E3A",
+   "edid": "EnchRingSneak01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FF7D2",
+   "edid": "EnchRingMagicka01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FF7D2",
+   "edid": "EnchRingMagicka01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FF7D2",
+   "edid": "EnchRingMagicka01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FF7D2",
+   "edid": "EnchRingMagicka01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FCEFD",
+   "edid": "EnchRingHealth01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FCEFD",
+   "edid": "EnchRingHealth01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FCEFD",
+   "edid": "EnchRingHealth01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FCEFD",
+   "edid": "EnchRingHealth01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FCEF7",
+   "edid": "EnchRingStamina01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FCEF7",
+   "edid": "EnchRingStamina01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FCEF7",
+   "edid": "EnchRingStamina01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FCEF7",
+   "edid": "EnchRingStamina01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:03B97C",
+   "edid": "JewelryRingSilver",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0877AB",
+   "edid": "JewelryRingSilverGarnet",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:03B97C",
+   "edid": "JewelryRingSilver",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0877AB",
+   "edid": "JewelryRingSilverGarnet",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:03B97C",
+   "edid": "JewelryRingSilver",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0877AB",
+   "edid": "JewelryRingSilverGarnet",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:03B97C",
+   "edid": "JewelryRingSilver",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0877AB",
+   "edid": "JewelryRingSilverGarnet",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:03B97C",
+   "edid": "JewelryRingSilver",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0877AB",
+   "edid": "JewelryRingSilverGarnet",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:03B97C",
+   "edid": "JewelryRingSilver",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0877AB",
+   "edid": "JewelryRingSilverGarnet",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:03B97C",
+   "edid": "JewelryRingSilver",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0877AB",
+   "edid": "JewelryRingSilverGarnet",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:03B97C",
+   "edid": "JewelryRingSilver",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0877AB",
+   "edid": "JewelryRingSilverGarnet",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:03B97C",
+   "edid": "JewelryRingSilver",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0877AB",
+   "edid": "JewelryRingSilverGarnet",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:03B97C",
+   "edid": "JewelryRingSilver",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0877AB",
+   "edid": "JewelryRingSilverGarnet",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:03B97C",
+   "edid": "JewelryRingSilver",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0877AB",
+   "edid": "JewelryRingSilverGarnet",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:03B97C",
+   "edid": "JewelryRingSilver",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0877AB",
+   "edid": "JewelryRingSilverGarnet",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:03B97C",
+   "edid": "JewelryRingSilver",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0877AB",
+   "edid": "JewelryRingSilverGarnet",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:03B97C",
+   "edid": "JewelryRingSilver",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0877AB",
+   "edid": "JewelryRingSilverGarnet",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:03B97C",
+   "edid": "JewelryRingSilver",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0877AB",
+   "edid": "JewelryRingSilverGarnet",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:03B97C",
+   "edid": "JewelryRingSilver",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0877AB",
+   "edid": "JewelryRingSilverGarnet",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DF3",
+   "edid": "EnchRingBlock01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DF3",
+   "edid": "EnchRingBlock01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DF3",
+   "edid": "EnchRingBlock01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DF3",
+   "edid": "EnchRingBlock01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E0B",
+   "edid": "EnchRingHeavyArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E0B",
+   "edid": "EnchRingHeavyArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E0B",
+   "edid": "EnchRingHeavyArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E0B",
+   "edid": "EnchRingHeavyArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E23",
+   "edid": "EnchRingMarksman01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E23",
+   "edid": "EnchRingMarksman01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E23",
+   "edid": "EnchRingMarksman01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E23",
+   "edid": "EnchRingMarksman01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E29",
+   "edid": "EnchRingOneHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E29",
+   "edid": "EnchRingOneHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E29",
+   "edid": "EnchRingOneHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E29",
+   "edid": "EnchRingOneHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E4C",
+   "edid": "EnchRingTwoHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E4C",
+   "edid": "EnchRingTwoHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E4C",
+   "edid": "EnchRingTwoHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E4C",
+   "edid": "EnchRingTwoHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E3B",
+   "edid": "EnchRingSmithing01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E3B",
+   "edid": "EnchRingSmithing01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E3B",
+   "edid": "EnchRingSmithing01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E3B",
+   "edid": "EnchRingSmithing01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FF7DE",
+   "edid": "EnchRingAlteration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FF7DE",
+   "edid": "EnchRingAlteration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FF7DE",
+   "edid": "EnchRingAlteration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FF7DE",
+   "edid": "EnchRingAlteration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DF9",
+   "edid": "EnchRingConjuration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DF9",
+   "edid": "EnchRingConjuration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DF9",
+   "edid": "EnchRingConjuration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DF9",
+   "edid": "EnchRingConjuration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DFF",
+   "edid": "EnchRingDestruction01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DFF",
+   "edid": "EnchRingDestruction01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DFF",
+   "edid": "EnchRingDestruction01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DFF",
+   "edid": "EnchRingDestruction01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E11",
+   "edid": "EnchRingIllusion01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E11",
+   "edid": "EnchRingIllusion01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E11",
+   "edid": "EnchRingIllusion01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E11",
+   "edid": "EnchRingIllusion01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E34",
+   "edid": "EnchRingRestoration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E34",
+   "edid": "EnchRingRestoration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E34",
+   "edid": "EnchRingRestoration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E34",
+   "edid": "EnchRingRestoration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:10DFC8",
+   "edid": "EnchRingResistMagic01",
+   "chance": 0.001
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E18",
+   "edid": "EnchRingLightArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E18",
+   "edid": "EnchRingLightArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E18",
+   "edid": "EnchRingLightArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E18",
+   "edid": "EnchRingLightArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E17",
+   "edid": "EnchRingLockpicking01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E17",
+   "edid": "EnchRingLockpicking01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E17",
+   "edid": "EnchRingLockpicking01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E17",
+   "edid": "EnchRingLockpicking01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E2F",
+   "edid": "EnchRingPickpocket01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E2F",
+   "edid": "EnchRingPickpocket01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E2F",
+   "edid": "EnchRingPickpocket01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E2F",
+   "edid": "EnchRingPickpocket01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E3A",
+   "edid": "EnchRingSneak01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E3A",
+   "edid": "EnchRingSneak01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E3A",
+   "edid": "EnchRingSneak01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E3A",
+   "edid": "EnchRingSneak01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FF7D2",
+   "edid": "EnchRingMagicka01",
+   "chance": 0.001
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FF7D2",
+   "edid": "EnchRingMagicka01",
+   "chance": 0.001
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FF7D2",
+   "edid": "EnchRingMagicka01",
+   "chance": 0.001
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FF7D2",
+   "edid": "EnchRingMagicka01",
+   "chance": 0.001
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FCEFD",
+   "edid": "EnchRingHealth01",
+   "chance": 0.001
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FCEFD",
+   "edid": "EnchRingHealth01",
+   "chance": 0.001
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FCEFD",
+   "edid": "EnchRingHealth01",
+   "chance": 0.001
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FCEFD",
+   "edid": "EnchRingHealth01",
+   "chance": 0.001
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FCEF7",
+   "edid": "EnchRingStamina01",
+   "chance": 0.001
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FCEF7",
+   "edid": "EnchRingStamina01",
+   "chance": 0.001
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FCEF7",
+   "edid": "EnchRingStamina01",
+   "chance": 0.001
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FCEF7",
+   "edid": "EnchRingStamina01",
+   "chance": 0.001
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DF3",
+   "edid": "EnchRingBlock01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DF3",
+   "edid": "EnchRingBlock01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DF3",
+   "edid": "EnchRingBlock01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DF3",
+   "edid": "EnchRingBlock01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E0B",
+   "edid": "EnchRingHeavyArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E0B",
+   "edid": "EnchRingHeavyArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E0B",
+   "edid": "EnchRingHeavyArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E0B",
+   "edid": "EnchRingHeavyArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E23",
+   "edid": "EnchRingMarksman01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E23",
+   "edid": "EnchRingMarksman01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E23",
+   "edid": "EnchRingMarksman01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E23",
+   "edid": "EnchRingMarksman01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E29",
+   "edid": "EnchRingOneHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E29",
+   "edid": "EnchRingOneHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E29",
+   "edid": "EnchRingOneHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E29",
+   "edid": "EnchRingOneHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E4C",
+   "edid": "EnchRingTwoHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E4C",
+   "edid": "EnchRingTwoHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E4C",
+   "edid": "EnchRingTwoHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E4C",
+   "edid": "EnchRingTwoHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E3B",
+   "edid": "EnchRingSmithing01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E3B",
+   "edid": "EnchRingSmithing01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E3B",
+   "edid": "EnchRingSmithing01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E3B",
+   "edid": "EnchRingSmithing01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FF7DE",
+   "edid": "EnchRingAlteration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FF7DE",
+   "edid": "EnchRingAlteration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FF7DE",
+   "edid": "EnchRingAlteration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FF7DE",
+   "edid": "EnchRingAlteration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DF9",
+   "edid": "EnchRingConjuration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DF9",
+   "edid": "EnchRingConjuration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DF9",
+   "edid": "EnchRingConjuration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DF9",
+   "edid": "EnchRingConjuration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DFF",
+   "edid": "EnchRingDestruction01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DFF",
+   "edid": "EnchRingDestruction01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DFF",
+   "edid": "EnchRingDestruction01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DFF",
+   "edid": "EnchRingDestruction01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E11",
+   "edid": "EnchRingIllusion01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E11",
+   "edid": "EnchRingIllusion01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E11",
+   "edid": "EnchRingIllusion01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E11",
+   "edid": "EnchRingIllusion01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E34",
+   "edid": "EnchRingRestoration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E34",
+   "edid": "EnchRingRestoration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E34",
+   "edid": "EnchRingRestoration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E34",
+   "edid": "EnchRingRestoration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:10DFC8",
+   "edid": "EnchRingResistMagic01",
+   "chance": 0.001
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E18",
+   "edid": "EnchRingLightArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E18",
+   "edid": "EnchRingLightArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E18",
+   "edid": "EnchRingLightArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E18",
+   "edid": "EnchRingLightArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E17",
+   "edid": "EnchRingLockpicking01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E17",
+   "edid": "EnchRingLockpicking01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E17",
+   "edid": "EnchRingLockpicking01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E17",
+   "edid": "EnchRingLockpicking01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E2F",
+   "edid": "EnchRingPickpocket01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E2F",
+   "edid": "EnchRingPickpocket01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E2F",
+   "edid": "EnchRingPickpocket01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E2F",
+   "edid": "EnchRingPickpocket01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E3A",
+   "edid": "EnchRingSneak01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E3A",
+   "edid": "EnchRingSneak01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E3A",
+   "edid": "EnchRingSneak01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E3A",
+   "edid": "EnchRingSneak01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FF7D2",
+   "edid": "EnchRingMagicka01",
+   "chance": 0.001
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FF7D2",
+   "edid": "EnchRingMagicka01",
+   "chance": 0.001
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FF7D2",
+   "edid": "EnchRingMagicka01",
+   "chance": 0.001
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FF7D2",
+   "edid": "EnchRingMagicka01",
+   "chance": 0.001
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FCEFD",
+   "edid": "EnchRingHealth01",
+   "chance": 0.001
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FCEFD",
+   "edid": "EnchRingHealth01",
+   "chance": 0.001
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FCEFD",
+   "edid": "EnchRingHealth01",
+   "chance": 0.001
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FCEFD",
+   "edid": "EnchRingHealth01",
+   "chance": 0.001
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FCEF7",
+   "edid": "EnchRingStamina01",
+   "chance": 0.001
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FCEF7",
+   "edid": "EnchRingStamina01",
+   "chance": 0.001
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FCEF7",
+   "edid": "EnchRingStamina01",
+   "chance": 0.001
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FCEF7",
+   "edid": "EnchRingStamina01",
+   "chance": 0.001
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DF3",
+   "edid": "EnchRingBlock01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DF3",
+   "edid": "EnchRingBlock01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DF3",
+   "edid": "EnchRingBlock01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DF3",
+   "edid": "EnchRingBlock01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E0B",
+   "edid": "EnchRingHeavyArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E0B",
+   "edid": "EnchRingHeavyArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E0B",
+   "edid": "EnchRingHeavyArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E0B",
+   "edid": "EnchRingHeavyArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E23",
+   "edid": "EnchRingMarksman01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E23",
+   "edid": "EnchRingMarksman01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E23",
+   "edid": "EnchRingMarksman01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E23",
+   "edid": "EnchRingMarksman01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E29",
+   "edid": "EnchRingOneHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E29",
+   "edid": "EnchRingOneHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E29",
+   "edid": "EnchRingOneHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E29",
+   "edid": "EnchRingOneHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E4C",
+   "edid": "EnchRingTwoHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E4C",
+   "edid": "EnchRingTwoHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E4C",
+   "edid": "EnchRingTwoHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E4C",
+   "edid": "EnchRingTwoHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E3B",
+   "edid": "EnchRingSmithing01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E3B",
+   "edid": "EnchRingSmithing01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E3B",
+   "edid": "EnchRingSmithing01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E3B",
+   "edid": "EnchRingSmithing01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FF7DE",
+   "edid": "EnchRingAlteration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FF7DE",
+   "edid": "EnchRingAlteration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FF7DE",
+   "edid": "EnchRingAlteration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FF7DE",
+   "edid": "EnchRingAlteration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DF9",
+   "edid": "EnchRingConjuration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DF9",
+   "edid": "EnchRingConjuration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DF9",
+   "edid": "EnchRingConjuration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DF9",
+   "edid": "EnchRingConjuration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DFF",
+   "edid": "EnchRingDestruction01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DFF",
+   "edid": "EnchRingDestruction01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DFF",
+   "edid": "EnchRingDestruction01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DFF",
+   "edid": "EnchRingDestruction01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E11",
+   "edid": "EnchRingIllusion01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E11",
+   "edid": "EnchRingIllusion01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E11",
+   "edid": "EnchRingIllusion01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E11",
+   "edid": "EnchRingIllusion01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E34",
+   "edid": "EnchRingRestoration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E34",
+   "edid": "EnchRingRestoration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E34",
+   "edid": "EnchRingRestoration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E34",
+   "edid": "EnchRingRestoration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:10DFC8",
+   "edid": "EnchRingResistMagic01",
+   "chance": 0.001
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E18",
+   "edid": "EnchRingLightArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E18",
+   "edid": "EnchRingLightArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E18",
+   "edid": "EnchRingLightArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E18",
+   "edid": "EnchRingLightArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E17",
+   "edid": "EnchRingLockpicking01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E17",
+   "edid": "EnchRingLockpicking01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E17",
+   "edid": "EnchRingLockpicking01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E17",
+   "edid": "EnchRingLockpicking01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E2F",
+   "edid": "EnchRingPickpocket01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E2F",
+   "edid": "EnchRingPickpocket01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E2F",
+   "edid": "EnchRingPickpocket01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E2F",
+   "edid": "EnchRingPickpocket01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E3A",
+   "edid": "EnchRingSneak01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E3A",
+   "edid": "EnchRingSneak01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E3A",
+   "edid": "EnchRingSneak01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E3A",
+   "edid": "EnchRingSneak01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FF7D2",
+   "edid": "EnchRingMagicka01",
+   "chance": 0.001
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FF7D2",
+   "edid": "EnchRingMagicka01",
+   "chance": 0.001
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FF7D2",
+   "edid": "EnchRingMagicka01",
+   "chance": 0.001
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FF7D2",
+   "edid": "EnchRingMagicka01",
+   "chance": 0.001
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FCEFD",
+   "edid": "EnchRingHealth01",
+   "chance": 0.001
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FCEFD",
+   "edid": "EnchRingHealth01",
+   "chance": 0.001
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FCEFD",
+   "edid": "EnchRingHealth01",
+   "chance": 0.001
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FCEFD",
+   "edid": "EnchRingHealth01",
+   "chance": 0.001
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FCEF7",
+   "edid": "EnchRingStamina01",
+   "chance": 0.001
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FCEF7",
+   "edid": "EnchRingStamina01",
+   "chance": 0.001
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FCEF7",
+   "edid": "EnchRingStamina01",
+   "chance": 0.001
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FCEF7",
+   "edid": "EnchRingStamina01",
+   "chance": 0.001
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DF3",
+   "edid": "EnchRingBlock01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DF3",
+   "edid": "EnchRingBlock01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DF3",
+   "edid": "EnchRingBlock01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DF3",
+   "edid": "EnchRingBlock01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E0B",
+   "edid": "EnchRingHeavyArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E0B",
+   "edid": "EnchRingHeavyArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E0B",
+   "edid": "EnchRingHeavyArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E0B",
+   "edid": "EnchRingHeavyArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E23",
+   "edid": "EnchRingMarksman01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E23",
+   "edid": "EnchRingMarksman01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E23",
+   "edid": "EnchRingMarksman01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E23",
+   "edid": "EnchRingMarksman01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E29",
+   "edid": "EnchRingOneHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E29",
+   "edid": "EnchRingOneHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E29",
+   "edid": "EnchRingOneHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E29",
+   "edid": "EnchRingOneHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E4C",
+   "edid": "EnchRingTwoHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E4C",
+   "edid": "EnchRingTwoHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E4C",
+   "edid": "EnchRingTwoHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E4C",
+   "edid": "EnchRingTwoHanded01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E3B",
+   "edid": "EnchRingSmithing01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E3B",
+   "edid": "EnchRingSmithing01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E3B",
+   "edid": "EnchRingSmithing01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E3B",
+   "edid": "EnchRingSmithing01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FF7DE",
+   "edid": "EnchRingAlteration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FF7DE",
+   "edid": "EnchRingAlteration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FF7DE",
+   "edid": "EnchRingAlteration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FF7DE",
+   "edid": "EnchRingAlteration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DF9",
+   "edid": "EnchRingConjuration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DF9",
+   "edid": "EnchRingConjuration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DF9",
+   "edid": "EnchRingConjuration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DF9",
+   "edid": "EnchRingConjuration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DFF",
+   "edid": "EnchRingDestruction01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DFF",
+   "edid": "EnchRingDestruction01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DFF",
+   "edid": "EnchRingDestruction01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100DFF",
+   "edid": "EnchRingDestruction01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E11",
+   "edid": "EnchRingIllusion01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E11",
+   "edid": "EnchRingIllusion01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E11",
+   "edid": "EnchRingIllusion01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E11",
+   "edid": "EnchRingIllusion01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E34",
+   "edid": "EnchRingRestoration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E34",
+   "edid": "EnchRingRestoration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E34",
+   "edid": "EnchRingRestoration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E34",
+   "edid": "EnchRingRestoration01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:10DFC8",
+   "edid": "EnchRingResistMagic01",
+   "chance": 0.001
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E18",
+   "edid": "EnchRingLightArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E18",
+   "edid": "EnchRingLightArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E18",
+   "edid": "EnchRingLightArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E18",
+   "edid": "EnchRingLightArmor01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E17",
+   "edid": "EnchRingLockpicking01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E17",
+   "edid": "EnchRingLockpicking01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E17",
+   "edid": "EnchRingLockpicking01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E17",
+   "edid": "EnchRingLockpicking01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E2F",
+   "edid": "EnchRingPickpocket01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E2F",
+   "edid": "EnchRingPickpocket01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E2F",
+   "edid": "EnchRingPickpocket01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E2F",
+   "edid": "EnchRingPickpocket01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E3A",
+   "edid": "EnchRingSneak01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E3A",
+   "edid": "EnchRingSneak01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E3A",
+   "edid": "EnchRingSneak01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:100E3A",
+   "edid": "EnchRingSneak01",
+   "chance": 0.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FF7D2",
+   "edid": "EnchRingMagicka01",
+   "chance": 0.001
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FF7D2",
+   "edid": "EnchRingMagicka01",
+   "chance": 0.001
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FF7D2",
+   "edid": "EnchRingMagicka01",
+   "chance": 0.001
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FF7D2",
+   "edid": "EnchRingMagicka01",
+   "chance": 0.001
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FCEFD",
+   "edid": "EnchRingHealth01",
+   "chance": 0.001
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FCEFD",
+   "edid": "EnchRingHealth01",
+   "chance": 0.001
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FCEFD",
+   "edid": "EnchRingHealth01",
+   "chance": 0.001
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FCEFD",
+   "edid": "EnchRingHealth01",
+   "chance": 0.001
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FCEF7",
+   "edid": "EnchRingStamina01",
+   "chance": 0.001
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FCEF7",
+   "edid": "EnchRingStamina01",
+   "chance": 0.001
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FCEF7",
+   "edid": "EnchRingStamina01",
+   "chance": 0.001
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FCEF7",
+   "edid": "EnchRingStamina01",
+   "chance": 0.001
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:03B97C",
+   "edid": "JewelryRingSilver",
+   "chance": 0.019
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0877AB",
+   "edid": "JewelryRingSilverGarnet",
+   "chance": 0.019
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:03B97C",
+   "edid": "JewelryRingSilver",
+   "chance": 0.019
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0877AB",
+   "edid": "JewelryRingSilverGarnet",
+   "chance": 0.019
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:03B97C",
+   "edid": "JewelryRingSilver",
+   "chance": 0.019
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0877AB",
+   "edid": "JewelryRingSilverGarnet",
+   "chance": 0.019
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:03B97C",
+   "edid": "JewelryRingSilver",
+   "chance": 0.019
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0877AB",
+   "edid": "JewelryRingSilverGarnet",
+   "chance": 0.019
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:03B97C",
+   "edid": "JewelryRingSilver",
+   "chance": 0.019
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0877AB",
+   "edid": "JewelryRingSilverGarnet",
+   "chance": 0.019
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:03B97C",
+   "edid": "JewelryRingSilver",
+   "chance": 0.019
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0877AB",
+   "edid": "JewelryRingSilverGarnet",
+   "chance": 0.019
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:03B97C",
+   "edid": "JewelryRingSilver",
+   "chance": 0.019
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0877AB",
+   "edid": "JewelryRingSilverGarnet",
+   "chance": 0.019
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:03B97C",
+   "edid": "JewelryRingSilver",
+   "chance": 0.019
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0877AB",
+   "edid": "JewelryRingSilverGarnet",
+   "chance": 0.019
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:03B97C",
+   "edid": "JewelryRingSilver",
+   "chance": 0.019
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0877AB",
+   "edid": "JewelryRingSilverGarnet",
+   "chance": 0.019
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:03B97C",
+   "edid": "JewelryRingSilver",
+   "chance": 0.019
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0877AB",
+   "edid": "JewelryRingSilverGarnet",
+   "chance": 0.019
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:03B97C",
+   "edid": "JewelryRingSilver",
+   "chance": 0.019
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0877AB",
+   "edid": "JewelryRingSilverGarnet",
+   "chance": 0.019
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:03B97C",
+   "edid": "JewelryRingSilver",
+   "chance": 0.019
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0877AB",
+   "edid": "JewelryRingSilverGarnet",
+   "chance": 0.019
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:03B97C",
+   "edid": "JewelryRingSilver",
+   "chance": 0.019
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0877AB",
+   "edid": "JewelryRingSilverGarnet",
+   "chance": 0.019
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:03B97C",
+   "edid": "JewelryRingSilver",
+   "chance": 0.019
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0877AB",
+   "edid": "JewelryRingSilverGarnet",
+   "chance": 0.019
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:03B97C",
+   "edid": "JewelryRingSilver",
+   "chance": 0.019
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0877AB",
+   "edid": "JewelryRingSilverGarnet",
+   "chance": 0.019
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:03B97C",
+   "edid": "JewelryRingSilver",
+   "chance": 0.019
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0877AB",
+   "edid": "JewelryRingSilverGarnet",
+   "chance": 0.019
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FC037",
+   "edid": "EnchNecklaceHealth01",
+   "chance": 0.001
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FC037",
+   "edid": "EnchNecklaceHealth01",
+   "chance": 0.001
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FC037",
+   "edid": "EnchNecklaceHealth01",
+   "chance": 0.001
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FC037",
+   "edid": "EnchNecklaceHealth01",
+   "chance": 0.001
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FC043",
+   "edid": "EnchNecklaceResistFire01",
+   "chance": 0.001
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FC043",
+   "edid": "EnchNecklaceResistFire01",
+   "chance": 0.001
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FC043",
+   "edid": "EnchNecklaceResistFire01",
+   "chance": 0.001
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FC043",
+   "edid": "EnchNecklaceResistFire01",
+   "chance": 0.001
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FC049",
+   "edid": "EnchNecklaceResistFrost01",
+   "chance": 0.001
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FC049",
+   "edid": "EnchNecklaceResistFrost01",
+   "chance": 0.001
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FC049",
+   "edid": "EnchNecklaceResistFrost01",
+   "chance": 0.001
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FC049",
+   "edid": "EnchNecklaceResistFrost01",
+   "chance": 0.001
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FC067",
+   "edid": "EnchNecklaceWaterbreathing",
+   "chance": 0.003
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FC04F",
+   "edid": "EnchNecklaceResistShock01",
+   "chance": 0.001
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FC04F",
+   "edid": "EnchNecklaceResistShock01",
+   "chance": 0.001
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FC04F",
+   "edid": "EnchNecklaceResistShock01",
+   "chance": 0.001
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FC04F",
+   "edid": "EnchNecklaceResistShock01",
+   "chance": 0.001
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FC055",
+   "edid": "EnchNecklaceStamina01",
+   "chance": 0.001
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FC055",
+   "edid": "EnchNecklaceStamina01",
+   "chance": 0.001
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FC055",
+   "edid": "EnchNecklaceStamina01",
+   "chance": 0.001
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0FC055",
+   "edid": "EnchNecklaceStamina01",
+   "chance": 0.001
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:10DF45",
+   "edid": "EnchNecklaceAlchemy01",
+   "chance": 0.003
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:10DF1B",
+   "edid": "EnchNecklaceBlock01",
+   "chance": 0.003
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:10DF27",
+   "edid": "EnchNecklaceHeavyArmor01",
+   "chance": 0.003
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:10DF2D",
+   "edid": "EnchNecklaceLightArmor01",
+   "chance": 0.003
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:10DF39",
+   "edid": "EnchNecklaceLockpicking01",
+   "chance": 0.003
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:10DF51",
+   "edid": "EnchNecklaceMagicka01",
+   "chance": 0.003
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:10DF10",
+   "edid": "EnchNecklaceOneHanded01",
+   "chance": 0.003
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:10DF33",
+   "edid": "EnchNecklacePickpocket01",
+   "chance": 0.003
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:10DF21",
+   "edid": "EnchNecklaceSmithing01",
+   "chance": 0.003
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:10DF3F",
+   "edid": "EnchNecklaceSneak01",
+   "chance": 0.003
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:10DF4B",
+   "edid": "EnchNecklaceSpeechcraft01",
+   "chance": 0.003
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:10DF15",
+   "edid": "EnchNecklaceTwoHanded01",
+   "chance": 0.003
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0877D5",
+   "edid": "JewelryNecklaceGold",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:09171B",
+   "edid": "JewelryNecklaceSilver",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0877D5",
+   "edid": "JewelryNecklaceGold",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:09171B",
+   "edid": "JewelryNecklaceSilver",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0877D5",
+   "edid": "JewelryNecklaceGold",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:09171B",
+   "edid": "JewelryNecklaceSilver",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0877D5",
+   "edid": "JewelryNecklaceGold",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:09171B",
+   "edid": "JewelryNecklaceSilver",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0877D5",
+   "edid": "JewelryNecklaceGold",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:09171B",
+   "edid": "JewelryNecklaceSilver",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0877D5",
+   "edid": "JewelryNecklaceGold",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:09171B",
+   "edid": "JewelryNecklaceSilver",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0877D5",
+   "edid": "JewelryNecklaceGold",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:09171B",
+   "edid": "JewelryNecklaceSilver",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0877D5",
+   "edid": "JewelryNecklaceGold",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:09171B",
+   "edid": "JewelryNecklaceSilver",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0877D5",
+   "edid": "JewelryNecklaceGold",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:09171B",
+   "edid": "JewelryNecklaceSilver",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0877D5",
+   "edid": "JewelryNecklaceGold",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:09171B",
+   "edid": "JewelryNecklaceSilver",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0877D5",
+   "edid": "JewelryNecklaceGold",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:09171B",
+   "edid": "JewelryNecklaceSilver",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0877D5",
+   "edid": "JewelryNecklaceGold",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:09171B",
+   "edid": "JewelryNecklaceSilver",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0877D5",
+   "edid": "JewelryNecklaceGold",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:09171B",
+   "edid": "JewelryNecklaceSilver",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0877D5",
+   "edid": "JewelryNecklaceGold",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:09171B",
+   "edid": "JewelryNecklaceSilver",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0877D5",
+   "edid": "JewelryNecklaceGold",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:09171B",
+   "edid": "JewelryNecklaceSilver",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:0877D5",
+   "edid": "JewelryNecklaceGold",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:09171B",
+   "edid": "JewelryNecklaceSilver",
+   "chance": 0.006
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:063B45",
+   "edid": "GemGarnet",
+   "chance": 0.05
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:063B46",
+   "edid": "GemAmethyst",
+   "chance": 0.05
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:063B45",
+   "edid": "GemGarnet",
+   "chance": 0.05
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:063B46",
+   "edid": "GemAmethyst",
+   "chance": 0.05
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:063B45",
+   "edid": "GemGarnet",
+   "chance": 0.05
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Dragonborn.esm:018453",
+   "edid": "DLC2RRAlorHouseKey",
+   "chance": 1.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Skyrim.esm:013986",
+   "edid": "SteelDagger",
+   "chance": 1.0
+  },
+  {
+   "holder": "person",
+   "where": "ysan.3MKV8S2WV05J7R2DW4XAXKYSBR",
+   "item": "Dragonborn.esm:01CDAA",
+   "edid": "DLC2DarkElfOutfit",
+   "chance": 1.0
+  }
+ ]
+}

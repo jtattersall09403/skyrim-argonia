@@ -156,3 +156,12 @@ def test_what_a_promise_points_at_never_gives_way_as_a_plant():
     at = next(r for r in open_air.ours_of("imperial-ruin-m25-m85") if r["id"] == purse)["pos"]
     got = open_air.grown_over("imperial-ruin-m25-m85", [dict(base="b", put_at=dict(pose=[0, 0, 0, 0]))], np.array(at, float), {"b": (1.0, 1.0)})
     assert purse not in got
+
+
+def test_a_container_that_stands_is_told_by_its_ref_and_one_left_out_is_not():
+    from tools.places import layout
+    from tools.places.placing import open_air
+    rows = [dict(id="chest", role="container", piece="household chest", contents="household", lock=1, why="her clothes"),
+            dict(id="barrel", role="container", piece="barrel"), dict(id="mat", role="bed", piece="pallet")]
+    got = open_air.holds("Trader", rows, {"chest", "mat"})
+    assert list(got) == ["chest"] and got["chest"]["ref"] == layout.ref_id("exterior#Trader", "chest") and got["chest"]["why"] == "her clothes"
