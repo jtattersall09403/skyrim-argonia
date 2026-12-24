@@ -58,7 +58,7 @@
     },
     {
      "aspect": "present",
-     "text": "The last rains cut into the raw edge. The brothers want it closed before the next, but the old joists frighten them. A sword hilt has come out of the clay there. At night footsteps sound in the cellar.",
+     "text": "The last rains cut into the raw edge. The brothers want it closed before the next, but the old joists frighten them. A sword hilt has come out of the raw clay. At night footsteps sound in the cellar.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -241,7 +241,7 @@
     },
     {
      "aspect": "history",
-     "text": "A planter of the Archein, a landowning clan of Argonians, lost a house here to floods. Cut posts rot in salt water, so Murkmire builders hung another on living palms.",
+     "text": "An Archein, one of the Argonians who ran the countryside for the Empire, lost his house here to floods. Cut posts rot in salt water. Murkmire builders hung another on palms.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -411,7 +411,7 @@
     },
     {
      "aspect": "people",
-     "text": "A farmer, her mate and his brother. They light the comb with jars of glowing fungus, because paper burns. A visitor who climbs up with a lit torch is shouted at. The farmer has carried two eggs to Lilmoth's tree.",
+     "text": "A farmer, her mate and his brother. They light the comb with jars of glowing fungus, because paper burns. A visitor who climbs up with a lit torch is shouted at. The farmer's own egg hatched at Lilmoth.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -456,7 +456,7 @@
      "rests": "Gum from the depassa tree sets very hard."
     },
     {
-     "rests": "The wasps have left one of their nests to a family of farmers."
+     "rests": "A family of farmers lives in a nest that the wasps left."
     }
    ],
    "gives": [
@@ -939,7 +939,7 @@
     },
     {
      "aspect": "under",
-     "text": "Twelve bell-shaped pits are joined by cuts through the layered shell. Clay jars stand in the walls up to their necks, most of them full of dust. In the end pit lie fox-folk whom their healing paste did not save from the Flu, beside its open jars.",
+     "text": "Twelve bell-shaped pits are joined by cuts through the layered shell. Clay jars stand in the walls up to their necks, most of them full of dust. In the end pit, beside open jars of healing paste, lie fox-folk whom it did not save.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1099,7 +1099,7 @@
     },
     {
      "aspect": "under",
-     "text": "Water from ankle to waist deep covers the floors of six round halls. It doubles the light. The pegs on the walls are empty. On the clay of the last hall the clans cut the line of the coast and its dens. The mould shines brightest in the cuts.",
+     "text": "Water from ankle to waist deep covers the floors of six round halls. It doubles the light. The pegs on the walls are empty. On the clay of the last hall the fox clans cut the line of the coast and its dens. The mould shines brightest in the cuts.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1119,7 +1119,7 @@
     },
     {
      "aspect": "history",
-     "text": "Fox-folk clans dug it as a meeting place and withdrew inland before the Knahaten Flu. The first roof fell in later. Rain, bamboo and mould came in by the hole.",
+     "text": "Fox-folk clans dug it as a meeting place and withdrew inland before the Knahaten Flu. The roof fell in later. Rain, bamboo and mould came in by the hole.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1264,7 +1264,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "A long green hill lies in the marsh grass, split open from end to end. Saw-toothed plates stand in the split, tallest in the middle. Turf has crept up between them. The way in is a square-cut hole behind the last plate. Flies hang over it. It smells of mud and old fish.",
+     "text": "A long green hill lies in the marsh grass, split open from end to end. Saw-toothed plates stand in the split, tallest in the middle. Turf has crept up between them. The way in is a square-cut hole behind the last plate. Flies hang over it. The air smells of mud and old fish.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1445,7 +1445,7 @@
     },
     {
      "aspect": "under",
-     "text": "The outer turn is a hall with a stair and side rooms. The coil goes on behind it and ends one person wide. One post at the end is worn smooth, no higher than a fox-woman's shoulder. Behind it a straight gallery runs to the back of the smugglers' hall.",
+     "text": "The outer turn is a hall with a stair and side rooms. The coil goes on behind it, ending one person wide. One post there is worn smooth at the height of a fox-woman's shoulder. Behind it a straight gallery runs to the back of the smugglers' hall.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1836,7 +1836,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Fleshflies come to the pond at dusk. Little else here will hurt a visitor.",
+     "text": "Fleshflies come to the pond at dusk.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -1961,7 +1961,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "The herd at Guar Ring spends the night at the bottom of a spring. The guar are blue, glow and breathe water. Crocodiles walk the banks, so the family beds its herd inside a ring of stakes. Two guar have gone this season, but the stakes are whole.",
+   "summary": "The herd at Guar Ring spends the night at the bottom of a spring. These blue guar glow and breathe water. Crocodiles walk the banks, so the family beds its herd inside a ring of stakes. Two guar have gone this season, but the stakes are whole.",
    "name_from": {
     "from": "built",
     "by": "the farmers west of Lilmoth, for what stands there",
@@ -1995,7 +1995,7 @@
     },
     {
      "aspect": "people",
-     "text": "A farmer, his mate, his mother, their son and a hired hand. His mother tattoos with guar blood. Food in the pond brings crocodiles, so visitors may not throw any in. Lilmoth's tree has the family's eggs.",
+     "text": "A farmer, his mate, his mother, their son and a hired hand. His mother tattoos with guar blood. Food in the pond brings crocodiles, so visitors may not throw any in. The family's eggs lie at Lilmoth's tree.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2177,7 +2177,7 @@
     },
     {
      "aspect": "people",
-     "text": "An old shaper, her son and his mate, with a dog. Salt kills the slugs, so a visitor turns out his pockets at the barn door or stays outside. The young of the house were hatched at Lilmoth.",
+     "text": "An old shaper, her son and his mate, with a dog. Salt kills the slugs, so a visitor turns out his pockets at the barn door or stays outside. The son was hatched at Lilmoth.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2187,7 +2187,7 @@
     },
     {
      "aspect": "present",
-     "text": "The old shaper's hands have stiffened. One post is eaten so thin that the loft sits on props. She wants back a flint that was traded to the fort. A sergeant from there eats here every evening without paying.",
+     "text": "The old shaper's hands have stiffened. One post is eaten so thin that the loft sits on props. The shaper wants back a flint that was traded to the fort. A sergeant from there eats here every evening without paying.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2345,12 +2345,12 @@
     },
     {
      "aspect": "people",
-     "text": "Ten Archwardens, soldiers of the Xeech-Leel, the party that rules in Helstrom. The cook boils rice and crabs in the pool and lets no stranger near it with a dirty hand. Soldiers with eggs get leave for Lilmoth.",
+     "text": "Ten Archwardens, soldiers of the Xeech-Leel, the party that rules in Helstrom. The cook boils rice and crabs in the pool and lets no stranger with dirty hands near it. Soldiers get leave for a hatching at Lilmoth.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "Fishers of Sal-Axan sell the fort fish and rice. Horned Barn's family sends more. Travellers come for the smith.",
+     "text": "Fishers of Sal-Axan sell fish and rice here. Rice and eggs come from Horned Barn. Travellers come for the smith.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2912,7 +2912,7 @@
     },
     {
      "aspect": "people",
-     "text": "Eight Archwardens and a captain, heirs of Umbriel's survivors. They hatch their young and bury their dead at Lilmoth. On the day of its coming they stand at the south wall until dark and do not speak.",
+     "text": "Eight Archwardens and a captain, heirs of Umbriel's survivors. They hatch their young and bury their dead at Lilmoth. On the day of Umbriel's coming they stand silent at the south wall until dark.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2922,7 +2922,7 @@
     },
     {
      "aspect": "present",
-     "text": "A kraken has taken the cave below. The great bow cannot be pointed down at it. No boat has used the landing since. The captain has promised a crossbow, the bow-maker's first trial, to whoever kills the beast.",
+     "text": "A kraken has taken the cave below. The great bow cannot be pointed down at it. No boat has used the landing since. The captain has promised a crossbow that the bow-maker built first to whoever kills the beast.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -3092,7 +3092,7 @@
     },
     {
      "aspect": "present",
-     "text": "A neighbour pulled out one stake last month, because the life carved on it shamed him. The dead man under that house has got up. He stands in a drowned grove past the end of the rice.",
+     "text": "A neighbour pulled the stake from under one house last month, because the life carved on it shamed him. The dead man there has got up. He stands in a drowned grove past the end of the rice.",
      "tier": "EXTRAPOLATED"
     },
     {

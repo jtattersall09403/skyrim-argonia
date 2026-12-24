@@ -415,6 +415,21 @@
     "place_note:fort-reedmoth/economy",
     "place_note:sal-axan/economy"
    ]
+  },
+  {
+   "id": "estate-23-m106.rice-and-eggs",
+   "who": "the family of Palmwine House",
+   "home": "estate-23-m106",
+   "other": "lilmoth",
+   "kind": "carries",
+   "people": [],
+   "tie": "Palmwine House sends rice to Lilmoth by lighter. The family came from the Lilmoth coast and moved in after 4E 48.",
+   "home_owed": "The lighter landing.",
+   "other_owed": "A buyer of rice.",
+   "open": null,
+   "said": [
+    "place_note:estate-23-m106/economy"
+   ]
   }
  ],
  "drop": []
