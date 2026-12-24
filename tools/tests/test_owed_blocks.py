@@ -115,6 +115,15 @@ def test_record_terms_compile_to_their_blocks():
     assert list(c.casts.values())[0]["school"] == "Illusion"
 
 
+def test_a_fight_to_a_yield_compiles_to_its_start_and_its_trigger():
+    c = _compiler({"id": "quest.main.mnxx", "stages": []})
+    assert c.results([{"fightToYield": "npc.a"}], "stage 15") == [{"do": "fight_to_yield", "ref": "npc.a"}]
+    made = []
+    c._trigger = lambda *a: made.append(a)
+    c.mover({"yielded": "npc.a"}, 15, 20, "stage 15")
+    assert made == [("yield", "npc.a", 15, 20, None)]
+
+
 def test_a_choice_buttons_any_is_one_button_per_case_never_two_at_once():
     c = _compiler({"id": "quest.main.mnxx", "stages": []})
     ch = c.choice({"text": "Pick.", "buttons": [{"label": "Use", "sets": 31, "when": {"any": [

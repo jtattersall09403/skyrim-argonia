@@ -8,7 +8,6 @@ tier: 0
 status: concept
 shapes:
 - EXPEDITION
-- SMUGGLING
 region: okuwun-rahei
 settlement: vicrium
 anchorPlaces:
@@ -38,6 +37,8 @@ sources:
 - §5 quest 10
 - rank table
 essentialTopics:
+- topic.mn10-way
+- topic.mn10-door
 - topic.mn10-report
 - topic.mn10-rapier
 - topic.mn10-staff
@@ -47,20 +48,18 @@ startWhen:
   - quest.main.mn09
   - '='
   - 90
-start: 10
+start: 0
 recordStatus: design
-foundation: 'Built from main-plot.md §5 quest 10 and the rank table. Kept: the miners in the upper galleries (Gloombound
-  Mine''s interior), the lower galleries shut behind a locked timber door after a roof fall, the gallery-boss''s key by
-  Pickpocket, Speech or 100 gold, the old lower adit on the creek bank whose first passage stands in water where crocodiles
-  nest (Whistling Mine''s interior and its door out, a still water plane added), the smugglers in the lower galleries, the
-  knights'' strongbox and its parchment map of seven sea towers and a tooth-shaped crag; the rank of Toh-Wo with a rapier
-  or a quarterstaff and 200 gold; the hand-over to Never-Writes-Twice, her lie about Cuts-the-Old-Knot and her marking the
-  Grey Tooth. Never-Writes-Twice stands at the back of the Runners'' Room in the Xanmeer, where Nesh-Deeka works (owner, 2026-12-05); she is switched on by the map''s take, in another interior. Filled: the gallery-boss''s name (Ah-Zish),
-  the Speech level (40), the rank pay in place of the report''s 100 gold, and what Nesh-Deeka already knows (the Unbound
-  have not reached Vicrium; the smugglers there sell to anyone). Out of order: a player who goes into the mine before
-  Nesh-Deeka sends them may take the map then (the strongbox and the door are there from the start); when the quest
-  starts with the map already held, stage 10 moves straight to stage 20 and the journal sends them to Nesh-Deeka with
-  it.'
+foundation: 'Built from main-plot.md §5 quest 10 and the rank table. Kept: the miners in the upper galleries, the lower galleries
+  shut behind a locked timber door after a roof fall, the gallery-boss''s key by Pickpocket, Speech or 100 gold, the old lower
+  adit on the creek bank whose first passage stands in water where crocodiles nest, the smugglers in the lower galleries,
+  the knights'' strongbox and its parchment map of seven sea towers and a tooth-shaped crag; the rank of Toh-Wo with a rapier
+  or a quarterstaff and 200 gold; the hand-over to Never-Writes-Twice at the back of the Runners'' Room, her lie about Cuts-the-Old-Knot
+  and the Grey Tooth, which she recognises. She is there from the day the bronze disc leaves its tomb (MN09, stage 30). Filled:
+  the gallery-boss''s name (Ah-Zish), the Speech level (40), a miner (Tar-Weska) who tells what is below if Ah-Zish dies,
+  the rank pay in place of the report''s 100 gold, and what Nesh-Deeka already knows (the Unbound have not reached Vicrium).
+  Out of order: a player who goes into the mine before Nesh-Deeka sends them may take the map then (the strongbox and the
+  door are there from the start); when the quest starts with the map already in hand, stage 10 moves straight to stage 20.'
 recordSources:
   places:
   - vicrium
@@ -70,7 +69,7 @@ recordSources:
   - story/lore/extrapolation/argonia-4e201-state.md §2.5
   - §11.2
   - story/design/retired-names.json
-centrepiece: INFILTRATE
+centrepiece: STEALTH
 actionPlan:
 - skill: Pickpocket
   use: pickpocket
@@ -98,7 +97,7 @@ truth:
   who:
   - npc.mn.ah-zish
   where: Vicrium
-  what: A roof fall killed two men; the gallery-boss shut the lower galleries behind a locked timber door and keeps the
+  what: A roof fall killed two men. The gallery-boss shut the lower galleries behind a locked timber door and carries the
     key.
 - id: t3
   when: this season
@@ -111,32 +110,52 @@ truth:
   - npc.mn.never-writes-twice
   - npc.mn.cuts-the-old-knot
   where: Fort Chalkmoth
-  what: Never-Writes-Twice kept Cuts-the-Old-Knot as a dreamer in the fort's cellar for nine years (the player does not
-    learn this here).
+  what: Never-Writes-Twice had Cuts-the-Old-Knot chained in the fort's cellar for nine years as one of the order's dreamers
+    (the player does not learn this here).
 facts:
 - id: fact.mn10.map
-  claim: The knights' strongbox held a parchment map showing seven towers standing in the sea and a crag shaped like a tooth
-    on an island.
+  claim: The knights' strongbox had an old parchment map in it, showing seven towers standing in the sea and a crag shaped
+    like a tooth on an island.
   from: t1
 - id: fact.mn10.grey-tooth
   claim: The crag is the Grey Tooth, the seamark of Skeith Isle.
   from: t1
 - id: fact.mn10.lie
-  claim: Never-Writes-Twice says Cuts-the-Old-Knot was one of the Toh-Reel-Ka who went mad on sap and killed her minders.
+  claim: Never-Writes-Twice says that Cuts-the-Old-Knot was one of the Toh-Reel-Ka, who went mad on sap and killed the people
+    set to watch over her.
   from: t4
 - id: fact.mn10.not-yet
   claim: The Unbound have not reached Vicrium.
+  from: t3
+- id: fact.mn10.vicrium-road
+  claim: 'Vicrium lies up the road from Seafalls: the way to Redclay Watch at the signpost, past the White Pans and Redclay
+    Watch, to a hillside cut in bands of rust and yellow.'
+  from: t2
+- id: fact.mn10.door
+  claim: Ah-Zish carries the only key to the lower galleries, and no pick opens the door.
+  from: t2
+- id: fact.mn10.adit
+  claim: An old flooded adit on the creek bank below the headframe also leads into the lower galleries. Crocodiles nest in
+    it, and smugglers came in by it.
   from: t3
 cast:
 - id: npc.mn.nesh-deeka
   knowledge:
     fact.mn10.not-yet: knows
+    fact.mn10.vicrium-road: knows
+  wants: the knights' strongbox opened before the Unbound think of it
 - id: npc.mn.never-writes-twice
   wants: that no tree or anyone allied with one can make another Umbriel (plot §4)
   fears: Cuts-the-Old-Knot, because she knows what the cellar holds
   knowledge:
     fact.mn10.grey-tooth: knows
     fact.mn10.lie: 'hides: the truth is t4'
+  persona:
+    status: existing in the Helstrom draft (newworld/places/helstrom/people.jsonl)
+    race: Argonian
+    sex: female
+    role: the order's officer
+  name: Never-Writes-Twice
 - id: npc.mn.ah-zish
   persona:
     invented: true
@@ -145,14 +164,40 @@ cast:
     sex: male
     role: gallery-boss of Vicrium
     home: vicrium
-  wants: nobody else killed in the lower galleries
+    personality:
+      situation: he buried two of his men last year and still goes over the timbers every night
+      attitude: gruff
+      cares: his miners; sound timbers; not being hurried
+      register: brisk
+      why: he refuses before he is asked because the last man he said yes to died
+  wants: no one else killed in the lower galleries
   knowledge:
-    fact.mn10.not-yet: suspects
+    fact.mn10.door: knows
+    fact.mn10.adit: suspects
+  fears: another roof fall
+- id: npc.mn10.miner
+  persona:
+    invented: true
+    name: Tar-Weska
+    race: Argonian
+    sex: female
+    role: a miner of Vicrium who works the headframe
+    home: vicrium
+    personality:
+      situation: she hauls clay up all day and hears everything that is said at the shaft
+      attitude: easy
+      cares: her mates below; her pay; gossip
+      register: plain
+      why: she talks because the headframe is dull work
+  wants: the smugglers out from under the mine
+  knowledge:
+    fact.mn10.door: knows
+    fact.mn10.adit: knows
 things:
 - id: thing.mn10.timber-door
   kind: door
   name: Lower Galleries
-  source: a locked timber door from Skyrim's mine pieces, set between Gloombound's and Whistling Mine's interiors
+  source: the mine's own timber door in the custom-built place
   where: the upper galleries' far end
 - id: thing.mn10.door-key
   kind: item
@@ -162,13 +207,12 @@ things:
 - id: thing.mn10.adit
   kind: door
   name: Old Lower Adit
-  source: Whistling Mine's own door out
-  on the creek bank: null
+  source: the old adit's own door in the custom-built place
   where: the creek bank below the headframe
 - id: thing.mn10.strongbox
   kind: container
   name: Knights' Strongbox
-  source: existing base
+  source: Skyrim's strongbox
   where: past the smugglers in the lower galleries
 - id: thing.mn.parchment-map
   kind: item
@@ -179,11 +223,11 @@ things:
 - id: thing.mn10.rapier
   kind: item
   name: Toh-Wo's Rapier
-  source: Animated Armoury's rapier under our name
+  source: 'new: a copy of New Armoury''s Copper-edged Rapier (021294:ArgoniaNewWorld.esm) under our name'
 - id: thing.mn10.staff
   kind: item
   name: Toh-Wo's Quarterstaff
-  source: Animated Armoury's quarterstaff under our name
+  source: 'new: a copy of New Armoury''s Copper-edged Quarterstaff (0212AD:ArgoniaNewWorld.esm) under our name'
 placements:
 - ref: door.mn.tally-room
   kind: door
@@ -192,18 +236,24 @@ placements:
     rule: surface
     need: the east door behind the throne in Helstrom's Xanmeer, named "Runners' Room"
   placeName: Runners' Room
+  enabled: true
+  formKey: helstrom:ref:HelstromXanmeer/King of the Murkmire.esp:84072C
 - ref: npc.mn.ah-zish
   kind: person
   base:
     kind: template_person
-    id: Argonian miner template
+    id: the gallery-boss, cast from the people of Vicrium once it is drafted
   anchor:
     place: vicrium
     rule: navmesh
-    need: the gallery-boss standing by the timber door in the upper galleries
+    need: Ah-Zish, the gallery-boss, beside the timber door at the far end of the upper galleries, by day and by night
   name: Ah-Zish
-  level: 8
   enabled: true
+  killChoice: true
+  waits:
+    from: 10
+    to: 15
+    at: marker.mn10.boss
 - ref: thing.mn10.door-key
   kind: thing
   base:
@@ -216,79 +266,184 @@ placements:
   anchor:
     place: vicrium
     rule: surface
-    need: a locked timber door named "Lower Galleries"
+    need: a heavy timber door at the far end of the upper galleries, named "Lower Galleries", locked and opened only by its
+      key
   lock:
     level: key
     key: thing.mn10.door-key
   placeName: Lower Galleries
+  enabled: true
+  base:
+    kind: existing_base
+    id: the mine's own timber door, bound by its reference once Vicrium is drafted
 - ref: thing.mn10.adit
   kind: door
   anchor:
     place: vicrium
     rule: surface
-    need: the old adit's door on the creek bank, named "Old Lower Adit", its first passage under still water
-  name: Old Lower Adit
-  placeName: Lower Galleries
-- ref: npc.mn10.crocodiles
+    need: the old adit's mouth on the creek bank below the headframe, named "Old Lower Adit", unlocked, its first passage
+      under still water a swimmer crosses on one breath
+  placeName: Old Lower Adit
+  enabled: true
+  base:
+    kind: existing_base
+    id: the old adit's own door, bound by its reference once Vicrium is drafted
+- ref: npc.mn10.crocodiles-1
   kind: person
   base:
     kind: template_person
-    id: crocodile (ecology)
+    id: 02057E:ArgoniaNewWorld.esm
   anchor:
     place: vicrium
     rule: navmesh
-    need: three crocodiles nesting in the adit's flooded first passage
+    need: a crocodile in the flooded first passage of the old adit, just inside the mouth
   name: Crocodile
   level: 10
-  count: 3
   hostile: true
   enabled: true
-- ref: npc.mn10.smugglers
+- ref: npc.mn10.crocodiles-2
   kind: person
   base:
     kind: template_person
-    id: bandit template
+    id: 02057E:ArgoniaNewWorld.esm
+  anchor:
+    place: vicrium
+    rule: navmesh
+    need: a crocodile in the flooded first passage, on a mud bank at its side
+  name: Crocodile
+  level: 10
+  hostile: true
+  enabled: true
+- ref: npc.mn10.crocodiles-3
+  kind: person
+  base:
+    kind: template_person
+    id: 02057E:ArgoniaNewWorld.esm
+  anchor:
+    place: vicrium
+    rule: navmesh
+    need: a crocodile at the far end of the flooded passage, where it comes up to dry ground
+  name: Crocodile
+  level: 10
+  hostile: true
+  enabled: true
+- ref: npc.mn10.smugglers-1
+  kind: person
+  base:
+    kind: template_person
+    id: Skyrim.esm:0C3C9F
+    about: EncBandit01MagicArgonianM in its own kit
   anchor:
     place: vicrium
     room: Lower Galleries
     rule: navmesh
-    need: four smuggler guards and their captain in the lower galleries
+    need: a smuggler near the timber door in the lower galleries, watching it
   name: Smuggler
   level: 12
-  count: 5
   hostile: true
   enabled: true
+  weapons: 020827:ArgoniaNewWorld.esm
+- ref: npc.mn10.smugglers-2
+  kind: person
+  base:
+    kind: template_person
+    id: Skyrim.esm:0C3C9F
+    about: EncBandit01MagicArgonianM in its own kit
+  anchor:
+    place: vicrium
+    room: Lower Galleries
+    rule: navmesh
+    need: a smuggler at a table of goods in the lower galleries
+  name: Smuggler
+  level: 12
+  hostile: true
+  enabled: true
+  weapons: 02056A:ArgoniaNewWorld.esm
+- ref: npc.mn10.smugglers-3
+  kind: person
+  base:
+    kind: template_person
+    id: Skyrim.esm:0C3C9F
+    about: EncBandit01MagicArgonianM in its own kit
+  anchor:
+    place: vicrium
+    room: Lower Galleries
+    rule: navmesh
+    need: a smuggler sitting among the crates
+  name: Smuggler
+  level: 12
+  hostile: true
+  enabled: true
+  weapons: 021314:ArgoniaNewWorld.esm
+- ref: npc.mn10.smugglers-4
+  kind: person
+  base:
+    kind: template_person
+    id: Skyrim.esm:0C3C9F
+    about: EncBandit01MagicArgonianM in its own kit
+  anchor:
+    place: vicrium
+    room: Lower Galleries
+    rule: navmesh
+    need: a smuggler walking between the adit and the crates
+  name: Smuggler
+  level: 12
+  hostile: true
+  enabled: true
+  weapons: 0205A0:ArgoniaNewWorld.esm, 01397D:Skyrim.esm
+- ref: npc.mn10.smugglers-5
+  kind: person
+  base:
+    kind: template_person
+    id: Skyrim.esm:0C3C9F
+    about: EncBandit01MagicArgonianM in its own kit
+  anchor:
+    place: vicrium
+    room: Lower Galleries
+    rule: navmesh
+    need: the smugglers' captain a few steps from the knights' strongbox, with stacked crates a quiet player can stay behind
+  name: Smuggler Captain
+  level: 15
+  hostile: true
+  enabled: true
+  weapons: 021314:ArgoniaNewWorld.esm
 - ref: thing.mn10.strongbox
-  kind: container
+  kind: thing
   base:
     kind: existing_base
-    id: Skyrim strongbox
+    id: Skyrim.esm:09424C
   anchor:
     place: vicrium
     room: Lower Galleries
     rule: surface
-    need: the knights' old strongbox past the smugglers
+    need: the knights' old strongbox on a shelf of rock at the deepest end of the lower galleries, past the smugglers
   enabled: true
+  contents:
+  - item: Skyrim.esm:00000F
+    count: 150
+  - item: 063B46:Skyrim.esm
+    count: 1
 - ref: thing.mn.parchment-map
   kind: thing
   base:
     kind: template_item
-    id: Skyrim treasure map
+    id: Skyrim.esm:0F33E0
   container: thing.mn10.strongbox
   enabled: true
 - ref: npc.mn.never-writes-twice
   kind: person
-  base:
-    kind: template_person
-    id: Argonian officer template
   anchor:
     place: helstrom
     room: The Xanmeer
     rule: navmesh
-    need: Never-Writes-Twice standing at the back of the Runners' Room in the Xanmeer; by her place routine she works here 9 to 18, as Nesh-Deeka does, and lodges at Nesh-Deeka's house at night; the marker is on her, and no stage needs her at night
+    need: Never-Writes-Twice at the back desk of the Runners' Room in the Xanmeer, apart from Nesh-Deeka
   name: Never-Writes-Twice
-  level: 25
   enabled: false
+  formKey: helstrom:actor:helstrom.JVCV7101QV5QE2000KQ5RJ8WRY
+  waits:
+    from: 0
+    to: 90
+    at: helstrom:ref:helstrom.XANTALLYOFFICER
 - ref: npc.mn.nesh-deeka
   kind: person
   name: Nesh-Deeka
@@ -296,7 +451,64 @@ placements:
     place: helstrom
     room: The Xanmeer
     rule: navmesh
-    need: Nesh-Deeka in the Runners' Room of the Xanmeer
+    need: Nesh-Deeka at the table of the Runners' Room in the Xanmeer, its door named "Runners' Room"
+  enabled: true
+  formKey: helstrom:actor:helstrom.70XB8VD8S4A3J2CHESHXF26B2C
+  waits:
+    from: 0
+    to: 90
+    at: helstrom:ref:helstrom.XANTALLYNESH
+- ref: marker.mn10.boss
+  kind: marker
+  enabled: true
+  name: Gallery-Boss's Place
+  base:
+    kind: existing_base
+    id: Skyrim.esm:000034
+  anchor:
+    place: vicrium
+    rule: navmesh
+    need: where the gallery-boss stands beside the timber door at the far end of the upper galleries
+- ref: npc.mn10.miner
+  kind: person
+  enabled: true
+  base:
+    kind: template_person
+    id: a miner, cast from the people of Vicrium once it is drafted
+  name: Tar-Weska
+  anchor:
+    place: vicrium
+    rule: navmesh
+    need: Tar-Weska, a miner, at the headframe outside the mine, in plain sight of whoever comes up the road
+  waits:
+    from: 10
+    to: 16
+    at: marker.mn10.miner
+- ref: marker.mn10.miner
+  kind: marker
+  enabled: true
+  name: Miner's Place
+  base:
+    kind: existing_base
+    id: Skyrim.esm:000034
+  anchor:
+    place: vicrium
+    rule: navmesh
+    need: where a miner stands at the headframe outside the mine, in plain sight of the road
+- ref: thing.mn10.rapier
+  kind: thing
+  enabled: true
+  base:
+    kind: template_item
+    id: 021294:ArgoniaNewWorld.esm
+  carriedBy: npc.mn.nesh-deeka
+- ref: thing.mn10.staff
+  kind: thing
+  enabled: true
+  base:
+    kind: template_item
+    id: 0212AD:ArgoniaNewWorld.esm
+  carriedBy: npc.mn.nesh-deeka
 conclusions:
 - id: c1
   statement: On the map, the way to the Root is marked as running by a tooth-shaped crag and seven sea towers.
@@ -330,18 +542,42 @@ clues:
   supports:
   - c1
 shapeData:
-  destination: the knights' strongbox in the lower galleries
-  hazards: crocodiles in the adit; smugglers
-  prize: the parchment map
-  goods: the smugglers' stores (theirs to rob)
-  route: the timber door by the key, or the flooded adit round it
+  rumour: Nesh-Deeka, who knows the mark on the knight-captain's disc
+  route: the rootworm, the raft and a boat to Seafalls, then the road inland
+  gate: the timber door by its key, or the flooded adit and its crocodiles; then the smugglers in the lower galleries
+  prize: the knights' parchment map
+  prepHints:
+  - Ah-Zish, on the door and what is behind it
+  - Tar-Weska, if he is dead
+  pointOfNoReturn: none; the door and the adit both lead out again
+  nonLethalFailure: a player caught at Ah-Zish's belt answers to Vicrium's law and can still buy the key; one whom the smugglers
+    see has them to fight, and the strongbox stays where it is
+  return: the road down to Seafalls and the boats, the raft and the rootworm home
 stages:
+- id: 0
+  place: helstrom
+  hidden: 1
+  successors:
+  - to: 10
+    when:
+      topicHeardFrom:
+      - topic.mn10-way
+      - npc.mn.nesh-deeka
+  failForward:
+  - to: 95
+    when:
+      not:
+        npcAlive: npc.mn.nesh-deeka
 - id: 10
   place: vicrium
   journal: text.journal.mn10.10
-  journalText: "Nesh-Deeka knew the mark on the knight-captain's disc. It is Vicrium, an old mine behind Seafalls, where the knights kept a strongbox. I should go there and speak to Ah-Zish, the gallery-boss, who runs the miners."
-  directions: Poles-Upriver's raft runs from Helstrom to Truowa, and boats go on by Uluo and Archon up the coast to Seafalls, the village by the white
-    falls. From Seafalls follow the road inland to the hillside cut in rust and yellow bands with a timber headframe.
+  journalText: The knights had a strongbox in Vicrium, a mine behind Seafalls in the east. Nesh-Deeka wants whatever is in
+    it. Ah-Zish, the gallery-boss, runs the place and can tell me where to look. I go by the rootworm to Tsonac, the raft
+    to Thorn and a boat to Seafalls, for seventy-five gold in all. From Seafalls I follow the road inland, take the way to
+    Redclay Watch at the signpost, and go on past the White Pans and the watch until I see a hillside cut in bands of rust
+    and yellow.
+  directions: 'From far off: a hillside cut open in bands of rust and yellow, with a timber headframe standing over it and
+    a creek at its foot.'
   objectives:
   - id: ask
     text: text.objective.mn10.ask
@@ -373,34 +609,58 @@ stages:
       not:
         npcAlive: npc.mn.nesh-deeka
   information:
-    going: The disc points to Vicrium, where the knights kept a strongbox.
-    next: Go by boat to Seafalls and up the road to Vicrium, and ask the gallery-boss, Ah-Zish.
-    ways: One way, asking him.
+    going: 'The disc''s mark is Vicrium''s, where the knights had a strongbox. The hunt''s aim: find the Eye of Argonia, the
+      old kings'' jewel that can heal every tree, at the Root, where all the trees'' roots meet under the sea, before the
+      Unbound do.'
+    next: Go by Tsonac, Thorn and Seafalls to Vicrium and ask Ah-Zish.
+    ways: none
     carriers:
-    - know: the place and whom to ask
+    - know: the way
+      by:
+      - journal
+      - line:topic.mn10-way
+      - marker:npc.mn.ah-zish
+    - know: whom to ask
       by:
       - journal
       - objective
-      - marker:npc.mn.ah-zish
-      - name:npc.mn.ah-zish
+      - line:topic.mn10-way
+      - line:topic.mn10-miner-meets
+  sends:
+    from: helstrom
+    to: vicrium
+    lines:
+    - topic.mn10-way
+    routes:
+    - - by: rootworm
+        to: tsonac
+        fare: 25
+      - by: boat
+        to: thorn
+        fare: 15
+      - by: boat
+        to: seafalls
+        fare: 35
+      - by: foot
+        to: vicrium
+        way: road
+        heading: north-west
+        note: the way to Redclay Watch at the signpost, past the White Pans and Redclay Watch
+  learns:
+  - fact.mn10.vicrium-road
 - id: 15
   place: vicrium
   journal: text.journal.mn10.15
-  journalText: "After a roof fall, Ah-Zish shut the lower galleries behind a locked timber door. He carries its key on his belt. The door cannot be picked. He hears voices below. He thinks smugglers have come in by the old adit, a tunnel that opens on the creek bank. It is flooded and full of crocodiles. He will give me the key for a hundred gold. The adit is another way in. Past the door I need to find the knights' strongbox. The smugglers down there will attack anyone they see."
+  journalText: The lower galleries of Vicrium are shut. Two miners died there in a roof fall, and Ah-Zish locked a timber
+    door on the place. The key is on his belt, and he wants a hundred gold for it unless I can talk him round. He says that
+    no pick will open that door. He hears voices behind it and thinks that smugglers have got in by an old flooded adit on
+    the creek bank below the headframe, where the crocodiles nest. The knights' strongbox should be down there, at the deepest
+    end.
   objectives:
   - id: in
     text: text.objective.mn10.in
-    objectiveText: Get the key to the lower galleries from Ah-Zish.
-    target: npc.mn.ah-zish
-    completeWhen:
-      questStage:
-      - quest.main.mn10
-      - ≥
-      - 20
-  - id: box
-    text: text.objective.mn10.box
-    objectiveText: Search the knights' strongbox in the lower galleries.
-    target: thing.mn10.strongbox
+    objectiveText: Get into the lower galleries and search the knights' strongbox.
+    target: npc.mn.ah-zish, thing.mn10.strongbox, thing.mn.parchment-map
     completeWhen:
       questStage:
       - quest.main.mn10
@@ -418,25 +678,25 @@ stages:
       not:
         npcAlive: npc.mn.nesh-deeka
   information:
-    going: The knights' strongbox is in Vicrium's lower galleries, shut behind a timber door whose key Ah-Zish carries.
-      Smugglers have moved in below.
-    next: Get the key from Ah-Zish, go through the timber door and find the strongbox.
-    ways: Persuade Ah-Zish, pay him 100 gold or pick his pocket; or find the old adit on the creek bank and swim in past
-      the crocodiles. Below, fight the smugglers or sneak past them.
+    going: The knights' strongbox is in Vicrium's lower galleries, shut behind a timber door whose key Ah-Zish carries. Smugglers
+      have moved in below.
+    next: Get into the lower galleries and search the strongbox at their deepest end.
+    ways: Persuade Ah-Zish, pay him 100 gold or pick his pocket; or find the old adit on the creek bank and swim in past the
+      crocodiles. Below, fight the smugglers or sneak past them.
     carriers:
-    - know: the key is on Ah-Zish
+    - know: the key
       by:
       - journal
       - objective
       - line:topic.mn10-door
       - marker:npc.mn.ah-zish
       - name:thing.mn10.timber-door
-    - know: the adit is another way
+    - know: the adit
       by:
       - journal
       - line:topic.mn10-door
       - name:thing.mn10.adit
-    - know: smugglers inside; fight or sneak
+    - know: smugglers inside
       by:
       - journal
       - line:topic.mn10-door
@@ -446,41 +706,46 @@ stages:
     actions:
     - skill: Pickpocket
       use: pickpocket
-      target: Ah-Zish
-      note: "If the player is caught at his belt, Ah-Zish shouts for his miners: as in Skyrim, the player pays a fine
-        or fights them; he will still take words or 100 gold for the key."
+      target: npc.mn.ah-zish
+      note: 'If the player is caught at his belt, Ah-Zish shouts for his miners: as in Skyrim, the player pays a fine or fights
+        them; he will still take words or 100 gold for the key.'
     - skill: Speech
       use: persuade
-      target: Ah-Zish
+      target: npc.mn.ah-zish
       note: Speech 40; or 100 gold
   - id: adit
     actions:
     - skill: Archery
-      use: fight-at-range
-      target: crocodiles
+      use: kill-from-range
+      target: npc.mn10.crocodiles-1
     - skill: Sneak
       use: sneak-past
-      target: crocodiles
-      note: "If the crocodiles see the player in the adit's water, they attack and it becomes a fight; the adit has no
-        door to lock."
+      target: npc.mn10.crocodiles-1
+      note: If the crocodiles see the player in the adit's water, they attack and it becomes a fight; the adit has no door
+        to lock.
   - id: smugglers
     actions:
     - skill: One-Handed
       use: fight
-      target: smugglers
+      target: npc.mn10.smugglers-1
     - skill: Sneak
       use: sneak-past
-      target: smugglers
-      note: "If the player is caught by the smugglers, they all attack and it becomes a fight."
+      target: npc.mn10.smugglers-1
+      note: If the player is caught by the smugglers, they all attack and it becomes a fight.
+  learns:
+  - fact.mn10.door
+  - fact.mn10.adit
 - id: 16
   place: vicrium
   journal: text.journal.mn10.16
-  journalText: "Ah-Zish, the gallery-boss, is dead. His miners say the lower galleries are shut behind a timber door. He carried its key on his belt. They think smugglers have got in below, by the old adit on the creek bank. The knights' strongbox should be down there."
+  journalText: Ah-Zish is dead, so he can't tell me about the knights' strongbox. The key on his belt may open the timber
+    door at the far end of the galleries. Tar-Weska, the miner at the headframe, knows the mine as well, and I could ask her
+    what is behind that door.
   objectives:
   - id: box16
     text: text.objective.mn10.box16
-    objectiveText: Search the knights' strongbox in the lower galleries.
-    target: thing.mn10.strongbox
+    objectiveText: Find the knights' strongbox in Vicrium's lower galleries.
+    target: thing.mn10.strongbox, thing.mn.parchment-map
     completeWhen:
       questStage:
       - quest.main.mn10
@@ -498,21 +763,25 @@ stages:
       not:
         npcAlive: npc.mn.nesh-deeka
   information:
-    going: Ah-Zish is dead; the key to the lower galleries was on his belt, and smugglers are below.
-    next: Take the key from his body, or find the adit on the creek bank, and search the strongbox.
+    going: 'Ah-Zish is dead. The hunt''s aim: find the Eye of Argonia, the old kings'' jewel that can heal every tree, at
+      the Root, where all the trees'' roots meet under the sea, before the Unbound do.'
+    next: Take the key from his body or ask Tar-Weska, then search the strongbox in the lower galleries.
     ways: The key from his body, or the adit past the crocodiles; below, fight or sneak past the smugglers.
     carriers:
-    - know: the strongbox is below
+    - know: the strongbox and the ways
       by:
       - journal
       - objective
       - marker:thing.mn10.strongbox
+      - ask:topic.mn10-miner-below
+      - name:thing.mn10.timber-door
 - id: 20
   place: helstrom
   journal: text.journal.mn10.20
-  journalText: "I have the old parchment map from the knights' strongbox in Vicrium, the mine whose mark is on the knight-captain's disc. On it are seven towers standing in the sea and a crag shaped like a tooth on an island. Nesh-Deeka will want it in Helstrom."
-  onEnter:
-  - enableRef: npc.mn.never-writes-twice
+  journalText: I have an old parchment map from the knights' strongbox in Vicrium. Someone drew seven towers on it, standing
+    in the sea, and an island with a crag like a tooth. Nesh-Deeka should see it. I can go back to Helstrom the way I came,
+    by Seafalls, Thorn and Tsonac.
+  onEnter: []
   objectives:
   - id: report
     text: text.objective.mn10.report
@@ -541,10 +810,9 @@ stages:
   learns:
   - fact.mn10.map
   information:
-    going: 'I have a map of seven sea towers and a tooth-shaped crag. The hunt''s aim: find the Eye of Argonia, the old
-      kings'' jewel that can heal every tree, at the Root, where all the trees'' roots meet under the sea, before the Unbound
-      do.'
-    next: Bring it to Nesh-Deeka.
+    going: 'I have a map of seven sea towers and a tooth-shaped crag. The hunt''s aim: find the Eye of Argonia, the old kings''
+      jewel that can heal every tree, at the Root, where all the trees'' roots meet under the sea, before the Unbound do.'
+    next: Bring the map to Nesh-Deeka in Helstrom.
     ways: none
     carriers:
     - know: the map
@@ -556,15 +824,37 @@ stages:
       - journal
       - objective
       - marker:npc.mn.nesh-deeka
+  sends:
+    from: vicrium
+    to: helstrom
+    lines:
+    - topic.mn10-way
+    routes:
+    - - by: foot
+        to: seafalls
+        way: road
+        heading: south-east
+      - by: boat
+        to: thorn
+        fare: 35
+      - by: boat
+        to: tsonac
+        fare: 15
+      - by: rootworm
+        to: helstrom
+        fare: 25
 - id: 30
   place: helstrom
   journal: text.journal.mn10.30
-  journalText: "Nesh-Deeka had already learnt that the Unbound never reached Vicrium. Once again she would not tell me how she knew. She raised me to Toh-Wo, \"Secret-Speaker\", the second rank of the Toh-Reel-Ka, my own order. She gave me 200 gold and offered me a rapier or a quarterstaff as the order's gift."
+  journalText: Nesh-Deeka made me a Toh-Wo, a Secret-Speaker, which is the second rank of the Toh-Reel-Ka. She gave me two
+    hundred gold, and I can have a rapier or a quarterstaff as the order's gift. She already knew that the Unbound had never
+    got as far as Vicrium.
   onEnter:
   - giveGold: 200
   - setFlag:
     - flag.main.rank-toh-wo
     - true
+  - enableRef: npc.mn.never-writes-twice
   objectives:
   - id: gift
     text: text.objective.mn10.gift
@@ -595,29 +885,31 @@ stages:
   - fact.mn10.not-yet
   information:
     going: 'I am a Toh-Wo now. Nesh-Deeka again knew where the Unbound had not been and would not say how. The hunt''s aim:
-      find the Eye of Argonia, the old kings'' jewel that can heal every tree, at the Root, where all the trees'' roots
-      meet under the sea, before the Unbound do.'
+      find the Eye of Argonia, the old kings'' jewel that can heal every tree, at the Root, where all the trees'' roots meet
+      under the sea, before the Unbound do.'
     next: Choose the rank's weapon.
     ways: a rapier (one-handed) or a quarterstaff (two-handed)
     carriers:
-    - know: the rank and its meaning
+    - know: the rank
       by:
       - journal
       - line:topic.mn10-report
       - ask:topic.mn-ranks
-    - know: she turned the question aside
+    - know: she knew again
       by:
       - journal
       - line:topic.mn10-report
+      - ask:topic.mn-how-she-knows
     - know: the choice
       by:
+      - journal
       - objective
-      - line:topic.mn10-rapier
-      - line:topic.mn10-staff
+      - line:topic.mn10-report
 - id: 40
   place: helstrom
   journal: text.journal.mn10.40
-  journalText: "I took the rapier. Nesh-Deeka passed me to her officer, Never-Writes-Twice, who stands at the back of the same room. From now on I report to her. She wants to see the map."
+  journalText: I took the rapier. From now on I report to Never-Writes-Twice, Nesh-Deeka's officer, whose desk is at the back
+    of the same room. I should show her the map.
   onEnter:
   - giveItem:
     - thing.mn10.rapier
@@ -644,22 +936,23 @@ stages:
       not:
         npcAlive: npc.mn.never-writes-twice
   information:
-    going: 'I now answer to Never-Writes-Twice, the order''s officer. The hunt''s aim: find the Eye of Argonia, the old
-      kings'' jewel that can heal every tree, at the Root, where all the trees'' roots meet under the sea, before the Unbound
-      do.'
+    going: 'I now answer to Never-Writes-Twice, the order''s officer. The hunt''s aim: find the Eye of Argonia, the old kings''
+      jewel that can heal every tree, at the Root, where all the trees'' roots meet under the sea, before the Unbound do.'
     next: Show her the map, at the back of the room.
     ways: none
     carriers:
-    - know: the hand-over
+    - know: the hand over
       by:
       - journal
       - objective
+      - line:topic.mn10-rapier
       - marker:npc.mn.never-writes-twice
       - name:npc.mn.never-writes-twice
 - id: 41
   place: helstrom
   journal: text.journal.mn10.41
-  journalText: "I took the quarterstaff. Nesh-Deeka passed me to her officer, Never-Writes-Twice, who stands at the back of the same room. From now on I report to her. She wants to see the map."
+  journalText: I took the quarterstaff. From now on I report to Never-Writes-Twice, Nesh-Deeka's officer, whose desk is at
+    the back of the same room. I should show her the map.
   onEnter:
   - giveItem:
     - thing.mn10.staff
@@ -686,22 +979,24 @@ stages:
       not:
         npcAlive: npc.mn.never-writes-twice
   information:
-    going: 'I now answer to Never-Writes-Twice, the order''s officer. The hunt''s aim: find the Eye of Argonia, the old
-      kings'' jewel that can heal every tree, at the Root, where all the trees'' roots meet under the sea, before the Unbound
-      do.'
+    going: 'I now answer to Never-Writes-Twice, the order''s officer. The hunt''s aim: find the Eye of Argonia, the old kings''
+      jewel that can heal every tree, at the Root, where all the trees'' roots meet under the sea, before the Unbound do.'
     next: Show her the map, at the back of the room.
     ways: none
     carriers:
-    - know: the hand-over
+    - know: the hand over
       by:
       - journal
       - objective
+      - line:topic.mn10-staff
       - marker:npc.mn.never-writes-twice
       - name:npc.mn.never-writes-twice
 - id: 90
   place: helstrom
   journal: text.journal.mn10.90
-  journalText: "Never-Writes-Twice knew the crag on the map. It is the Grey Tooth, the seamark of Skeith Isle. She told me that Cuts-the-Old-Knot was once one of the order. Then she went mad from drinking sap and killed the people set to watch over her. Never-Writes-Twice marked the Grey Tooth on my map."
+  journalText: The crag on the map is the Grey Tooth, a seamark on Skeith Isle, and that is where Never-Writes-Twice wants
+    me to look next. She also warned me about the leader of the Unbound. She says that Cuts-the-Old-Knot was once one of the
+    order, until she went mad on sap and killed the people who were set to watch over her.
   learns:
   - fact.mn10.grey-tooth
   - fact.mn10.lie
@@ -709,9 +1004,9 @@ stages:
   endingId: e-toh-wo
   information:
     going: 'The map leads to the Grey Tooth on Skeith Isle. Never-Writes-Twice says Cuts-the-Old-Knot was one of the order
-      gone mad on sap. The hunt''s aim: find the Eye of Argonia, the old kings'' jewel that can heal every tree, at the
-      Root, where all the trees'' roots meet under the sea, before the Unbound do.'
-    next: MN11 starts; its first entry marks the Grey Tooth.
+      gone mad on sap. The hunt''s aim: find the Eye of Argonia, the old kings'' jewel that can heal every tree, at the Root,
+      where all the trees'' roots meet under the sea, before the Unbound do.'
+    next: MN11 starts; Never-Writes-Twice tells the way to the Grey Tooth.
     ways: none
     carriers:
     - know: Grey Tooth
@@ -726,7 +1021,7 @@ stages:
 - id: 95
   place: helstrom
   journal: text.journal.mn10.95
-  journalText: "Nesh-Deeka is dead. Since then no one in the Toh-Reel-Ka knows who I am. I have nowhere left to search for the Eye."
+  journalText: Nesh-Deeka is dead. Of all the Toh-Reel-Ka, only she knew me. I cannot follow the trail of the Eye any further.
   ending: failed
   endingId: e-thread
   information:
@@ -736,7 +1031,8 @@ stages:
 - id: 96
   place: helstrom
   journal: text.journal.mn10.96
-  journalText: Never-Writes-Twice is dead. Without the order's officer the hunt for the Eye goes no further.
+  journalText: Never-Writes-Twice is dead. She ran the hunt for the Eye, and there is no one else in the Toh-Reel-Ka to take
+    my reports or tell me where to look next.
   ending: failed
   endingId: e-thread
   information:
@@ -756,139 +1052,358 @@ endings:
     - true
   seen: the main quest's message
 terms:
+- term: Vicrium
+  meets: 0 line
+  told: 'topic.mn10-way: a mine behind Seafalls, a hillside cut in bands of rust and yellow'
+  ask: topic.mn10-ah-zish-who
 - term: Ah-Zish
-  meets: 10 journal
-  told: journal 10
+  meets: 0 line
+  told: 'topic.mn10-way: the gallery-boss of Vicrium'
   ask: topic.mn10-ah-zish-who
 - term: Toh-Wo
-  meets: 30 line
-  told: 'Nesh-Deeka: "Secret-Speaker", the order''s second rank'
+  meets: 20 line
+  told: 'topic.mn10-report: Secret-Speaker, the second rank of the Toh-Reel-Ka'
   ask: topic.mn-ranks
 - term: Never-Writes-Twice
-  meets: 40 line
-  told: 'Nesh-Deeka: her officer, to whom the player now reports'
+  meets: 30 line
+  told: 'topic.mn10-rapier: Nesh-Deeka''s officer, to whom the player reports from now on'
   ask: topic.mn10-nwt-who
 - term: the Grey Tooth and Skeith Isle
-  meets: 90 line
-  told: 'Never-Writes-Twice: a crag that is the seamark of Skeith Isle'
+  meets: 40 line
+  told: 'topic.mn10-nwt-meet: a crag that is a seamark on an island off the east coast'
   ask: topic.mn10-nwt-meet
+- term: Cuts-the-Old-Knot
+  meets: 40 line
+  told: 'topic.mn10-nwt-meet: the leader of the Unbound'
+  ask: topic.mn-cuts-the-old-knot
 topics:
-- id: topic.mn10-ah-zish-who
-  label: Who are you?
-  person: npc.mn.ah-zish
-  stages: [10, 15, 20, 90]
+- id: topic.mn10-way
+  label: How do I get to Vicrium?
+  person: npc.mn.nesh-deeka
+  core: true
+  stages:
+  - 0
+  essential: true
+  intent: 'Nesh-Deeka, in the Runners'' Room, once the disc''s mark is known for Vicrium''s (MN09 at 90). Tells: the knights
+    had a strongbox in Vicrium, and she wants whatever is in it. Ah-Zish is the gallery-boss there, so ask him where it is.
+    Go by the way the player already knows, the rootworm to Tsonac and the raft to Thorn, then take a boat from Thorn''s quay
+    to Seafalls for thirty-five gold. From Seafalls follow the road inland to the signpost, take the way to Redclay Watch,
+    and go on past the salt pans they call the White Pans and past the watch itself. The hillside is cut open in bands of
+    rust and yellow and has a timber headframe over it. Checks: nothing. Does: sets stage 10.'
+  uses:
+  - fact.mn10.vicrium-road
+  - fact.mn09.vicrium
+  new: true
+- id: topic.mn10-nesh-early
+  label: (greeting)
+  person: npc.mn.nesh-deeka
+  kind: greeting
+  stages:
+  - 10
+  - 15
+  - 16
   essential: false
-  intent: 'Ah-Zish, gallery-boss of Vicrium; his miners are Oxhu clay-diggers and Seafalls families; Umbriel in a line:
-    his grandfather said the sky went dark over the east. Does: nothing.'
+  intent: 'Nesh-Deeka, before the player brings anything from Vicrium. Tells: she asks whether the knights'' strongbox has
+    been found. Does: nothing.'
+  new: true
+- id: topic.mn10-nesh-back
+  label: (greeting)
+  person: npc.mn.nesh-deeka
+  kind: greeting
+  stages:
+  - 20
+  essential: false
+  intent: 'Nesh-Deeka, when the player comes back from Vicrium. She leads: she asks what was in the knights'' strongbox (its
+    answer is topic.mn10-report). Does: nothing.'
+  new: true
+- id: topic.mn10-nesh-choose
+  label: (greeting)
+  person: npc.mn.nesh-deeka
+  kind: greeting
+  stages:
+  - 30
+  essential: false
+  intent: 'Nesh-Deeka, waiting for the choice. Tells: she asks which it will be, the rapier or the quarterstaff. Does: nothing.'
+  new: true
+- id: topic.mn10-nesh-after
+  label: (greeting)
+  person: npc.mn.nesh-deeka
+  kind: greeting
+  stages:
+  - 40
+  - 41
+  essential: false
+  intent: 'Nesh-Deeka, after the hand-over. Tells: the player should talk to Never-Writes-Twice, who is over at the back desk.
+    Does: nothing.'
+  new: true
+- id: topic.mn10-miner-meets
+  label: (greeting)
+  person: npc.mn10.miner
+  kind: greeting
+  stages:
+  - 10
+  - 15
+  essential: false
+  intent: 'Tar-Weska, at the headframe. She leads: visitors want Ah-Zish; he is inside, at the far end of the galleries, beside
+    the timber door. Does: nothing.'
+  when:
+    npcAlive: npc.mn.ah-zish
+  new: true
+- id: topic.mn10-miner-alone
+  label: (greeting)
+  person: npc.mn10.miner
+  kind: greeting
+  stages:
+  - 16
+  essential: false
+  intent: 'Tar-Weska, after Ah-Zish''s death. She leads: Ah-Zish is dead, and she does not know who gives the orders now.
+    Does: nothing.'
+  new: true
+- id: topic.mn10-miner-below
+  label: What is behind the timber door?
+  person: npc.mn10.miner
+  stages:
+  - 16
+  essential: false
+  intent: 'Tar-Weska. Tells: two of them died back there in a roof fall, so Ah-Zish put in the timber door, and he always
+    had its key on his belt. She has heard voices behind it since. They must be smugglers, who got in by the old adit on the
+    creek bank below the headframe; it is flooded, and crocodiles nest in it. The knights'' old strongbox is at the deepest
+    end, and none of the miners ever got it open. Does: nothing.'
+  uses:
+  - fact.mn10.door
+  - fact.mn10.adit
+  new: true
+- id: topic.mn10-miner-end
+  label: (greeting)
+  person: npc.mn10.miner
+  kind: greeting
+  stages:
+  - 20
+  - 30
+  - 40
+  - 41
+  essential: false
+  intent: 'Tar-Weska, to a player who has been here before. Tells: she grumbles about the weight of wet clay. Does: nothing.'
+  new: true
+- id: topic.mn10-miner-who
+  label: Who are you?
+  person: npc.mn10.miner
+  stages:
+  - 10
+  - 15
+  - 16
+  essential: false
+  intent: 'Tar-Weska. Tells: she hauls ochre and alum up the headframe, from first light until her arms give out. Does: nothing.'
+  new: true
+- id: topic.mn10-boss-meets
+  label: (greeting)
+  person: npc.mn.ah-zish
+  kind: greeting
+  stages:
+  - 10
+  essential: false
+  intent: 'Ah-Zish, beside the timber door. He leads: the galleries behind this door are shut and nobody goes in. Does: nothing.'
   new: true
 - id: topic.mn10-door
-  label: "I am looking for the knights' old strongbox, in your lower galleries."
+  label: I'm looking for the knights' old strongbox.
   person: npc.mn.ah-zish
-  stages: [10, 15]
+  core: true
+  stages:
+  - 10
   essential: true
-  intent: "Ah-Zish. Tells: no; a roof fall killed two men down there and he locked the timber door himself; and lately
-    he hears voices below, smugglers, he thinks, come in by the old adit on the creek bank, which is flooded and full
-    of crocodiles. The key stays on his belt, and the door is not one a pick will open. The player can argue (Persuade)
-    or pay 100 gold; the adit is their own lookout. Does: sets stage 15."
+  intent: 'Ah-Zish. Tells: there is an old strongbox at the deepest end of the lower galleries, or there was, but the player
+    can''t go in. A roof fall killed two men down there and he put this timber door across it himself. No pick opens it, and
+    the only key is on his belt. Lately he hears voices behind it. Smugglers, he thinks, come in by the old adit on the creek
+    bank below the headframe, and he wishes them joy of it, because it is flooded and the crocodiles nest there. If the player
+    means to go in regardless, he wants a hundred gold for the key, for the two widows. Checks: nothing. Does: sets stage
+    15.'
+  uses:
+  - fact.mn10.door
+  - fact.mn10.adit
+  new: true
+- id: topic.mn10-boss-waiting
+  label: (greeting)
+  person: npc.mn.ah-zish
+  kind: greeting
+  stages:
+  - 15
+  essential: false
+  intent: 'Ah-Zish, with the price of the key still open. Tells: he asks if the player still wants to go in there. Does: nothing.'
+  new: true
+- id: topic.mn10-key
+  label: I want the key to the lower galleries.
+  person: npc.mn.ah-zish
+  stages:
+  - 15
+  essential: false
+  intent: 'Ah-Zish, asked for the key. Tells: a hundred gold, or a good reason why he should risk burying a third. Does: nothing.'
   replies:
   - topic.mn10-persuade
   - topic.mn10-pay
+  when:
+    flag:
+    - flag.mn10.key-given
+    - false
   new: true
 - id: topic.mn10-persuade
   label: (Persuade) If smugglers are under your feet, better I clear them than your miners.
   person: npc.mn.ah-zish
-  stages: [10, 15]
+  stages:
+  - 15
   essential: false
   when:
     skillAtLeast:
     - Speech
     - 40
-  intent: 'Ah-Zish. Gives the key. Does: gives thing.mn10.door-key.'
-  fallback: He has buried two men already; for 100 gold he will let a fool try.
+  intent: 'Ah-Zish, talked round. Tells: better the player than one of his; he gives the key. Checks: Speech 40. Does: gives
+    thing.mn10.door-key.'
+  fallback: 'Ah-Zish. Tells: he has buried two men already and he is not persuaded; a hundred gold.'
   new: true
+  grants:
+  - giveItem:
+    - thing.mn10.door-key
+    - 1
+  - setFlag:
+    - flag.mn10.key-given
+    - true
 - id: topic.mn10-pay
-  label: Here is 100 gold for the key. (100 gold)
+  label: Here is a hundred gold for the key. (100 gold)
   person: npc.mn.ah-zish
-  stages: [10, 15]
+  stages:
+  - 15
   essential: false
   when:
     goldAtLeast: 100
-  intent: 'Ah-Zish. Takes 100 gold and gives the key. Does: gives thing.mn10.door-key.'
-  fallback: "Ah-Zish. Tells: a hundred gold, not a coin less; without it the player can talk him round or find another
-    way in."
+  intent: 'Ah-Zish. Tells: he takes the hundred gold for the widows and gives the key. Checks: 100 gold. Does: takes 100 gold,
+    gives thing.mn10.door-key.'
+  fallback: 'Ah-Zish. Tells: that is not a hundred gold.'
+  new: true
+  grants:
+  - takeGold: 100
+  - giveItem:
+    - thing.mn10.door-key
+    - 1
+  - setFlag:
+    - flag.mn10.key-given
+    - true
+- id: topic.mn10-ah-zish-who
+  label: Who are you?
+  person: npc.mn.ah-zish
+  stages:
+  - 15
+  essential: false
+  intent: 'Ah-Zish, gallery-boss of Vicrium. Tells: he has worked these galleries since he could carry a basket. His miners
+    are clay-diggers of the hills and families from Seafalls. When Umbriel passed over, his grandfather came up out of the
+    shaft at noon and thought that it was night. Does: nothing.'
+  new: true
+- id: topic.mn10-boss-end
+  label: (greeting)
+  person: npc.mn.ah-zish
+  kind: greeting
+  stages:
+  - 20
+  - 30
+  - 40
+  - 41
+  essential: false
+  intent: 'Ah-Zish, to a player who has been here before. Tells: he is busy with the timbers. Does: nothing.'
   new: true
 - id: topic.mn10-report
-  label: The knights' strongbox held this map.
+  label: The knights' strongbox had this map in it.
   person: npc.mn.nesh-deeka
+  core: true
   stages:
   - 20
   essential: true
+  intent: 'Nesh-Deeka, shown the map. Tells: seven towers in the sea and a crag like a tooth; reading that is a job for her
+    officer. The Unbound have not been to Vicrium, so the order is ahead for once. She says it as a thing she simply knows.
+    Then she makes the player a Toh-Wo, a Secret-Speaker, the second rank of the Toh-Reel-Ka, gives two hundred gold with
+    it, and offers the order''s gift, a rapier or a quarterstaff. Checks: the player has the map. Does: sets stage 30.'
   when:
     hasItem:
     - thing.mn.parchment-map
     - 1
-  intent: "Nesh-Deeka. Tells: seven towers in the sea and a crag like a tooth: that is for her officer to read. She
-    says the Unbound have not reached Vicrium. She says it as a thing she simply knows, and does not say how; only if
-    the player asks how she knows does she answer \"We listen\" and change the subject. Then she names the player
-    Toh-Wo, \"Secret-Speaker\", the second rank of the Toh-Reel-Ka, the Xeech-Leel's secret warriors whose work the
-    player now does, with 200 gold, and offers the order's weapon: a rapier or a
-    quarterstaff. Does: sets stage 30."
-  new: true
-- id: topic.mn10-nesh-early
-  label: What do I do with the disc's mark?
-  person: npc.mn.nesh-deeka
-  stages: [10, 15]
-  essential: false
-  intent: "Nesh-Deeka, before the player brings anything from Vicrium. Tells: Vicrium first; the knights' strongbox is in
-    the mine behind Seafalls, and she wants whatever is in it. Checks: nothing. Does: nothing."
-  uses: []
-  new: true
-- id: topic.mn-how-she-knows
-  label: How did you know that?
-  person: npc.mn.nesh-deeka
-  stages: [30, 40, 41, 90]
-  essential: false
-  intent: "Nesh-Deeka, asked how she knew where the Unbound have or have not been. Tells: \"We listen.\" She says no more
-    and asks about the player's road. Does: nothing."
+  uses:
+  - fact.mn10.map
+  - fact.mn10.not-yet
   new: true
 - id: topic.mn10-rapier
   label: I'll take the rapier.
   person: npc.mn.nesh-deeka
+  core: true
   stages:
   - 30
   essential: true
-  intent: 'Nesh-Deeka. Gives the rapier; says that from now on the player reports to her officer, Never-Writes-Twice, who
-    stands at the back of this room; she has more than one hand to run. Does: sets stage 40.'
+  intent: 'Nesh-Deeka. Tells: she hands it over. From now on the player reports to her officer, Never-Writes-Twice, at the
+    back desk of this room; show her the map. Does: sets stage 40, whose start gives the rapier.'
   new: true
 - id: topic.mn10-staff
   label: I'll take the quarterstaff.
   person: npc.mn.nesh-deeka
+  core: true
   stages:
   - 30
   essential: true
-  intent: 'Nesh-Deeka. Gives the quarterstaff; the same hand-over to Never-Writes-Twice. Does: sets stage 41.'
+  intent: 'Nesh-Deeka. Tells: she hands it over. From now on the player reports to her officer, Never-Writes-Twice, at the
+    back desk of this room; show her the map. Does: sets stage 41, whose start gives the quarterstaff.'
+  new: true
+- id: topic.mn-ranks
+  label: What does Toh-Wo mean?
+  person: npc.mn.nesh-deeka
+  stages:
+  - 40
+  - 41
+  essential: false
+  intent: 'Nesh-Deeka, her row on the shared topic. Tells: Toh is secret and Wo is speaker, so a Toh-Wo is trusted to speak
+    for the order. The next rank is Reel-Ka, Warrior. Does: nothing.'
+  new: true
+- id: topic.mn10-nwt-first
+  label: (greeting)
+  person: npc.mn.never-writes-twice
+  kind: greeting
+  stages:
+  - 40
+  - 41
+  essential: false
+  intent: 'Never-Writes-Twice, at the back desk of the Runners'' Room. She leads: so this is the one who found the map; she
+    holds out her hand for it. Does: nothing.'
+  new: true
+- id: topic.mn10-nwt-meet
+  label: Nesh-Deeka says that I report to you now. Here is the map.
+  person: npc.mn.never-writes-twice
+  core: true
+  stages:
+  - 40
+  - 41
+  essential: true
+  intent: 'Never-Writes-Twice, shown the map. Tells: she looks once and has it. The crag is the Grey Tooth, a seamark on Skeith
+    Isle off the east coast, and the player will be going there. Then, unasked, she gives a warning about the leader of the
+    Unbound. Cuts-the-Old-Knot was once one of the order. She drank too much sap, went mad, and killed the people who were
+    set to watch over her. If the player meets her, they should not listen to a word. Checks: nothing. Does: sets stage 90.'
+  uses:
+  - fact.mn10.map
+  - fact.mn10.grey-tooth
+  - fact.mn10.lie
+  new: true
+- id: topic.mn10-nwt-after
+  label: (greeting)
+  person: npc.mn.never-writes-twice
+  kind: greeting
+  stages:
+  - 90
+  essential: false
+  intent: 'Never-Writes-Twice, once the map has been read. Tells: she asks if the player is ready to go to Skeith Isle. Does:
+    nothing.'
   new: true
 - id: topic.mn10-nwt-who
   label: Who are you?
   person: npc.mn.never-writes-twice
   stages:
-  - 40
-  - 41
   - 90
   essential: false
-  intent: 'Never-Writes-Twice, an officer of the Toh-Reel-Ka; she says what she must once and writes nothing down; she served
-    at Fort Chalkmoth, an Archwarden fort, for many years. Does: nothing.'
-  new: true
-- id: topic.mn10-nwt-meet
-  label: Nesh-Deeka says I answer to you now. Here is the map.
-  person: npc.mn.never-writes-twice
-  stages:
-  - 40
-  - 41
-  essential: true
-  intent: 'Never-Writes-Twice. Tells: the crag is the Grey Tooth, the seamark of Skeith Isle, reached by boat to Archon
-    and Arorha; she marks it. Then, unasked, she warns the player of Cuts-the-Old-Knot: once one of the order, who went
-    mad on sap and killed her minders; the player is not to listen to her. Does: sets stage 90.'
+  intent: 'Never-Writes-Twice, an officer of the Toh-Reel-Ka. Tells: she says a thing once and does not write it down, which
+    is where the name comes from. She served for many years at Fort Chalkmoth, a fort of the Archwardens, the soldiers who
+    man the marsh''s old forts. Does: nothing.'
   new: true
 - id: topic.mn-cuts-the-old-knot
   label: Tell me about Cuts-the-Old-Knot.
@@ -896,50 +1411,95 @@ topics:
   stages:
   - 90
   essential: false
-  intent: 'Never-Writes-Twice, her own row on the shared topic. Tells: the same account: one of the order who went mad on
-    sap and killed her minders, and has led the Unbound since. Does: nothing.'
-  new: false
-- id: topic.mn-ranks
-  label: What does Toh-Wo mean?
+  intent: 'Never-Writes-Twice, her own row on the shared topic. Tells: the same account, a little shorter: she drank sap until
+    she could not tell the tree''s dreams from her own, she killed her minders and ran, and the Unbound have followed her
+    ever since. Does: nothing.'
+  new: true
+- id: topic.mn-how-she-knows
+  label: How did you know that?
   person: npc.mn.nesh-deeka
   stages:
-  - 30
   - 40
   - 41
+  essential: false
+  intent: 'Nesh-Deeka, asked how she knew where the Unbound have or have not been. Tells: "We listen." She says no more and
+    asks about the player''s road. Does: nothing.'
+  new: true
+- id: topic.mn10-nesh-end
+  label: (greeting)
+  person: npc.mn.nesh-deeka
+  kind: greeting
+  stages:
   - 90
   essential: false
-  intent: 'Nesh-Deeka, her row on the shared topic. Tells: Toh, secret; Wo, speaker: a Secret-Speaker, trusted to speak
-    for the order; the next rank is Reel-Ka, Warrior. Does: nothing.'
-  new: false
+  intent: 'Nesh-Deeka, once the player works for Never-Writes-Twice. Tells: the player has a new master now, and should not
+    waste her time. Does: nothing.'
+  new: true
+- id: topic.mn10-miner-late
+  label: (greeting)
+  person: npc.mn10.miner
+  kind: greeting
+  stages:
+  - 90
+  - 95
+  - 96
+  essential: false
+  intent: 'Tar-Weska, to a player who has been here before. Tells: she asks if the player has come to do some of the hauling.
+    Does: nothing.'
+  new: true
+- id: topic.mn10-boss-late
+  label: (greeting)
+  person: npc.mn.ah-zish
+  kind: greeting
+  stages:
+  - 90
+  - 95
+  - 96
+  essential: false
+  intent: 'Ah-Zish, to a player who has been here before. Tells: he asks them to mind their head. Does: nothing.'
+  new: true
+- id: topic.mn10-nwt-early
+  label: (greeting)
+  person: npc.mn.never-writes-twice
+  kind: greeting
+  stages:
+  - 0
+  - 10
+  - 15
+  - 16
+  - 20
+  - 30
+  essential: false
+  intent: 'Never-Writes-Twice, at the back desk, to a player whom she has not been told to deal with. Tells: Nesh-Deeka gives
+    the player''s orders, over at the table. Does: nothing.'
+  new: true
 - id: topic.mn-the-hunt
   label: Remind me what we are hunting, and why.
   person: npc.mn.nesh-deeka
   stages:
   - 10
-  - 20
-  - 30
+  - 15
+  - 16
   essential: false
-  intent: 'Nesh-Deeka, her row on the shared topic. Tells: the hunt is for the Eye of Argonia, the old priest-kings'' jewel of Hist amber, solid sap that no tree makes now; it lies at the Root, the place under the sea where the
-    roots of every Hist meet, behind a gate the last king sealed; used where it sits it can heal every sick tree. The Unbound
-    drain sap for a draught strong enough to kill the beast that guards the Root, so they mean to reach it first; the order''s
-    aim is to find the Root before them and have the player use the Eye in place to heal the trees; so far: the knight-captain''s
-    bronze disc bears Vicrium''s mark, where the knights kept a strongbox; it held a map of seven sea towers and a crag
-    like a tooth. Does: nothing.'
+  intent: 'Nesh-Deeka, her row on the shared topic. Tells: the hunt is for the Eye of Argonia, the jewel cut by the old priest-kings
+    from Hist amber (the trees no longer make solid sap); it lies at the Root, the place under the sea where the roots of
+    every Hist meet, behind a gate the last king sealed; used where it sits it can heal every sick tree. The Unbound drain
+    sap for a draught strong enough to kill the beast that guards the Root, so they mean to reach it first; the order''s aim
+    is to find the Root before them and have the player use the Eye there. So far: the knight-captain''s bronze disc has Vicrium''s
+    mark on it, and the knights left a strongbox in that mine. Does: nothing.'
   new: false
 - id: topic.mn-the-hunt
   label: Remind me what we are hunting, and why.
   person: npc.mn.never-writes-twice
   stages:
-  - 40
-  - 41
   - 90
   essential: false
-  intent: 'Never-Writes-Twice, her row on the shared topic. Tells: the hunt is for the Eye of Argonia, a jewel cut by the old priest-kings from Hist amber, which is solid sap that no tree makes now; it lies at the Root, the place under the sea
-    where the roots of every Hist meet, behind a gate the last king sealed; used where it sits it can heal every sick tree.
-    The Unbound drain sap for a draught strong enough to kill the beast that guards the Root, so they mean to reach it first;
-    the order''s aim is to find the Root before them and have the player use the Eye in place to heal the trees; so far:
-    the knight-captain''s bronze disc bears Vicrium''s mark, where the knights kept a strongbox; it held a map of seven
-    sea towers and a crag like a tooth. Does: nothing.'
+  intent: 'Never-Writes-Twice, her row on the shared topic. Tells: the hunt is for the Eye of Argonia, the jewel cut by the
+    old priest-kings from Hist amber (the trees no longer make solid sap); it lies at the Root, the place under the sea where
+    the roots of every Hist meet, behind a gate the last king sealed; used where it sits it can heal every sick tree. The
+    Unbound drain sap for a draught strong enough to kill the beast that guards the Root, so they mean to reach it first;
+    the order''s aim is to find the Root before them and have the player use the Eye there. So far: the knights'' map shows
+    seven sea towers, and a crag that she knows for the Grey Tooth on Skeith Isle. Does: nothing.'
   new: false
 review:
   findings:
@@ -955,3 +1515,25 @@ review:
     - topics.topic.mn-ranks
     finding: Toh-Wo glossed Secret-Speaker.
     answer: 'sourced: main-plot.md Words; retired-names.json'
+  - id: L3
+    severity: lore
+    ids:
+    - truth.t2
+    - topics.topic.mn10-ah-zish-who
+    finding: Vicrium is an old ochre and alum mine of Okuwun Rahei with miners from Seafalls and the clay hills.
+    answer: 'sourced: place card vicrium'
+playerStart:
+- the Hist
+- the Toh-Reel-Ka
+- the Xeech-Leel
+- the Unbound
+- the Eye of Argonia
+- the Root
+- Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
+- the rootworm and Cheeval-Xu
+- Jal-Veesa's sick Hist, its scar and Weeltul's knotted jars
+- the grey paste in the scars
+- the Kothringi keystone from the Pale Harvest
+- Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there
+- the knight-captain's bronze disc with the mark of Vicrium
+- the grey paste is a paralysis poison

@@ -24,15 +24,16 @@ from tools.playtest import milestone as M
 from tools.playtest.game import HarnessError
 
 LOCKPICK = "item.lockpick"
-STATE_TERMS = {"all", "any", "not", "questStage", "stageEverReached", "hasItem", "flag", "counterAtLeast", "npcAlive"}
+STATE_TERMS = {"all", "any", "not", "questStage", "stageEverReached", "hasItem", "flag", "counterAtLeast", "npcAlive",
+               "yielded"}
 COND_TERMS = {"all", "any", "not", "topicHeardFrom", "hasItem", "goldAtLeast", "skillAtLeast", "npcAlive",
               "questStage", "stageEverReached", "flag", "objectiveComplete", "counterAtLeast", "spellCastNear",
-              "placeEntered", "sequenceStruck", "sequenceWrong"}
+              "placeEntered", "sequenceStruck", "sequenceWrong", "yielded"}
 ACT_TERMS = {"giveItem", "takeItem", "removeItem", "giveGold", "takeGold", "removeGold", "setFlag", "enableRef",
              "disableRef", "giveOwnership", "setStage", "killRef", "showMessage", "fadeToBlack", "showChoice",
              "endingScene", "setPlayerName", "killNpc", "raiseSkill", "grantMapMarker", "setFactionRank", "makePeace",
              "makeEnemy", "grantAbility", "giveHome", "addCounter", "setDoorAccess", "learnPower",
-             "changeDisposition"}
+             "changeDisposition", "fightToYield"}
 COMMANDS = ("look", "journal", "talk", "say", "take", "use", "read", "fight", "pick", "pickpocket", "go", "answer",
             "choose", "name")
 HELP = ("Commands: look, journal, talk <person>, say <topic or number> [pass|fail], take <thing>, use <thing or door>, "
@@ -143,8 +144,10 @@ class Record:
         return s if s in self.stages else min(self.stages) if s is None else s
 
     def kind(self, ref) -> str | None:
-        if ref in self.rows:
-            return self.rows[ref].get("kind")
+        if ref in self.rows:        # a chest is a chest, though its placement row can only say `thing`
+            k = self.rows[ref].get("kind")
+            box = (self.things.get(ref) or {}).get("kind") == "container" or self.rows[ref].get("contents")
+            return "container" if k == "thing" and box else k
         if ref in self.cast:
             return "person"
         if ref in self.things:
@@ -333,7 +336,7 @@ def _cond_faults(R, c, where) -> list[str]:
             elif len(args) > 1 and R.topic[args[0]].get("person") != args[1]:
                 bad.append(f"{where}: topicHeardFrom {args[0]} from {args[1]}, but the topic is "
                            f"{R.topic[args[0]].get('person')}'s")
-        if k in ("hasItem", "npcAlive") and args and not R.known(args[0]):
+        if k in ("hasItem", "npcAlive", "yielded") and args and not R.known(args[0]):
             bad.append(f"{where}: {k} {args[0]} is not a placement, thing or cast row")
     return bad
 
@@ -367,7 +370,7 @@ def _act_faults(R, v, where) -> list[str]:
             if not args[1]:
                 bad.append(f"{where}: endingScene {args[0]} has no messages")
             bad += _act_faults(R, args[2], f"{where} endingScene {args[0]} before")
-        if k in ("killNpc", "setDoorAccess") and args and not R.known(args[0]):
+        if k in ("killNpc", "setDoorAccess", "fightToYield") and args and not R.known(args[0]):
             bad.append(f"{where}: {k} {args[0]} is not a placement or cast row")
         if k in ("grantMapMarker", "giveHome") and args and not R.known(args[0]) and args[0] not in R.places():
             bad.append(f"{where}: {k} {args[0]} is not a placement or a place of the record")
@@ -472,7 +475,7 @@ class Game:
         """Things the player can take here: on the ground, in an opened container, on a body."""
         out = []
         for ref, r in self.R.rows.items():
-            if ref in self.s["taken"] or not self._enabled(ref) or r.get("kind") not in ("thing", None):
+            if ref in self.s["taken"] or not self._enabled(ref) or self.R.kind(ref) not in ("thing", None):
                 continue
             c, by = r.get("container"), r.get("carriedBy")
             if c:
@@ -532,6 +535,8 @@ class Game:
             return self.word == "pass"
         if k == "npcAlive":
             return self._alive(args[0])
+        if k == "yielded":
+            return args[0] in s.get("yielded", [])
         if k == "placeEntered":
             return self.s["at"] == args[0]
         if k in ("sequenceStruck", "sequenceWrong"):
@@ -651,6 +656,9 @@ class Game:
             elif k == "setPlayerName":
                 self.s["ask_name"] = True
                 out.append(self._prompt())
+            elif k == "fightToYield":
+                self.s.setdefault("yielding", []).append(a[0])
+                out.append(f"{self.R.must_name(a[0])} draws and comes at you.")
             elif k == "killNpc":
                 if a[0] not in self.s["dead"]:
                     self.s["dead"].append(a[0])
@@ -1088,6 +1096,10 @@ class Game:
             return f"There is nobody called '{text}' here to fight."
         if how == "lose":
             return "You fall. You load your last save; nothing has changed."
+        if who in self.s.get("yielding", []):       # a fight to a yield: beaten, never killed by it
+            self.s["yielding"].remove(who)
+            self.s.setdefault("yielded", []).append(who)
+            return f"{self.R.must_name(who)} drops to one knee and yields."
         self.s["dead"].append(who)
         on = [x for x, row in self.R.rows.items() if row.get("carriedBy") == who and x not in self.s["taken"]]
         return f"You kill {self.R.must_name(who)}." + (
@@ -1239,7 +1251,7 @@ def auto_after(path) -> list[str]:
 
 
 def new(path, *, root: Path, know=None, way=None, choose=None, model=None, effort=None,
-        max_commands=60, after=()) -> tuple[Path, str]:
+        max_commands=60, after=(), gold=0) -> tuple[Path, str]:
     """A new record session: (its run folder, the opening screen). A record with faults is refused, each fault
     a line of the HarnessError."""
     from tools.playtest import session as S
@@ -1254,6 +1266,11 @@ def new(path, *, root: Path, know=None, way=None, choose=None, model=None, effor
         from tools.playtest import record_after as A
         earlier, state = A.play_before([(load(p), n, p, g) for p, n, g in parse_after(after)])
     g = Game(q, state, earlier=[e["record"] for e in earlier])
+    if state is None:       # what the record says the player already carries, and the purse the run is given
+        for t in q.get("things") or []:
+            if str(t.get("where") or "").startswith("carried by the player"):
+                g.s["items"][g.R.item_id(t["id"])] = 1
+        g.s["gold"] = gold
     screen = g.begin()
     folder = Path(root) / q["id"] / f"{S.utc_stamp()}-designed"
     n = 1

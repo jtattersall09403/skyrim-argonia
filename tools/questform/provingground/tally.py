@@ -64,10 +64,10 @@ OP_OF = {
     "learnIngredient": "learn_ingredient", "giveHome": "own_room", "raiseSkill": "raise_skill",
     "expel": "leave_faction", "makeEnemy": "make_enemy", "makePeace": "make_peace", "showMessage": "show_message",
     "messages": "show_message",
-    "showChoice": "choice", "setPlayerName": "character_menu", "killNpc": "kill", "fadeToBlack": "fade",
+    "showChoice": "choice", "setPlayerName": "character_menu", "killNpc": "kill", "fightToYield": "fight_to_yield", "fadeToBlack": "fade",
 }
 REF_OPS = {"switch_on", "switch_off", "lock_door", "unlock_door", "give_ownership", "mark_on_map", "change_regard",
-           "kill"}
+           "kill", "fight_to_yield"}
 GATE_OF = {"questStage": "gate.stage", "stageEverReached": "gate.stage", "flag": "gate.number",
            "counterAtLeast": "gate.number", "factionRankAtLeast": "gate.rank", "hasItem": "gate.item",
            "goldAtLeast": "gate.gold", "skillAtLeast": "gate.skill", "npcAlive": "gate.alive",

@@ -409,3 +409,35 @@ def test_a_sequence_is_counted_as_the_game_counts_it():
                                 (["a", "c"], False, True), (["a", "c", "a", "b", "c"], True, True)):
         g.s = {"struck": struck}
         assert g.holds({"sequenceStruck": order}) is done and g.holds({"sequenceWrong": order}) is wrong, struck
+
+
+def test_a_fight_to_a_yield_moves_the_quest_and_kills_nobody():
+    q = copy.deepcopy(rec())
+    who = "npc.example.teeka"
+    q["stages"][0]["onEnter"] = [{"fightToYield": who}]
+    q["stages"][0]["successors"].insert(0, {"to": 20, "when": {"yielded": who}})
+    assert R.check(q) == []
+    g, _ = started(q)
+    g.do(A)
+    assert not g.holds({"yielded": who})
+    g.s["yielding"].remove(who)
+    g.s["yielded"] = [who]
+    assert g.holds({"yielded": who}) and who not in g.s["dead"]
+
+
+def test_a_run_starts_with_what_the_player_carries_and_the_purse_given(tmp_path):
+    q = copy.deepcopy(rec())
+    q["things"] = [*(q.get("things") or []), {"id": "thing.example.key", "kind": "item", "name": "Old Key",
+                                              "where": "carried by the player since the first quest"}]
+    p = tmp_path / "rec.yaml"
+    p.write_text(json.dumps(q), encoding="utf-8")
+    folder, _ = R.new(p, root=tmp_path, gold=300)
+    st = json.loads((folder / "session.json").read_text(encoding="utf-8"))["state"]
+    assert st["items"]["thing.example.key"] == 1 and st["gold"] == 300
+
+
+def test_a_chest_placed_as_a_thing_is_opened_never_carried_off():
+    r = R.Record({"id": "quest.example.box", "stages": [], "things": [{"id": "thing.a.chest", "kind": "container"}],
+                  "placements": [{"ref": "thing.a.chest", "kind": "thing", "name": "Chest"},
+                                 {"ref": "thing.a.stake", "kind": "thing", "name": "Stake"}]})
+    assert r.kind("thing.a.chest") == "container" and r.kind("thing.a.stake") == "thing"

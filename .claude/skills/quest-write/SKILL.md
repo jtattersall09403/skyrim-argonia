@@ -141,6 +141,8 @@ general.md's table of dramatic jobs, not scripted.
    interior). Nothing appears or vanishes in view, except behind a fade to black (`fadeToBlack`, or an
    `endingScene`'s `before`), where a person may go or come beside the player.
 7a. **The other moments a stage can stage:**
+   - `fightToYield` [person] on a stage, `yielded` [person] on its successor: a duel the person gives up when badly
+     hurt; nothing kills them while it runs.
    - `killNpc`: a person is killed (their who-must-live row closes at the stage before).
    - `showChoice`: a message box after the line has ended, one button per choice, each with its `when`.
    - `setPlayerName`: the character menu.

@@ -7,263 +7,687 @@ line: quest.line.main
 group: main
 tier: 0
 status: concept
-shapes: [EXPEDITION, THEFT]
+shapes:
+- EXPEDITION
 region: skeith-isle
 settlement: peak-39-m79
-anchorPlaces: [peak-39-m79, shipwreck-36-m82, helstrom, arorha]
-premise: The Toh-Reel-Ka's new Toh-Wo follows the parchment map to the Grey Tooth on Skeith Isle, gets past the
-  Collector's men to learn the kings' stone was carried off to the Stormwidow, takes it from under the Unbound scouts in
-  the beached wreck's hold, hears a wounded scout's word about the cellar of Fort Chalkmoth, and brings the stone to
-  Never-Writes-Twice.
+anchorPlaces:
+- peak-39-m79
+- shipwreck-36-m82
+- helstrom
+- arorha
+premise: The Toh-Reel-Ka's new Toh-Wo follows the parchment map to the Grey Tooth on Skeith Isle, gets past the Collector's
+  men to learn the kings' stone was carried off to the Stormwidow, takes it from under the Unbound scouts in the beached wreck's
+  hold, hears a wounded scout's word about the cellar of Fort Chalkmoth, and brings the stone to Never-Writes-Twice.
 costTier: M
 milestone: 2
 touches:
-- {id: npc.mn.never-writes-twice, access: write}
-- {id: npc.mn.nesh-deeka, access: read}
-- {id: npc.mn.ennodius-vanin, access: read}
-- {id: thing.mn.parchment-map, access: read}
-- {id: thing.mn.marker-stone, access: write}
-- {id: thing.mn.seal-recipe, access: write}
-- {id: thing.mn.paralysis-poison, access: write}
-- {id: topic.mn-fort-chalkmoth, access: write}
-- {id: quest.main.mn12, access: write}
-- {id: quest.main.mn13, access: write}
-sources: [story/design/quests/lines/main-plot.md §5 quest 11, story/design/quests/lines/main-plot.md §9]
-essentialTopics: [topic.mn11-errand, topic.mn11-scout-words, topic.mn11-give-stone]
+- id: npc.mn.never-writes-twice
+  access: write
+- id: npc.mn.nesh-deeka
+  access: read
+- id: npc.mn.ennodius-vanin
+  access: read
+- id: thing.mn.parchment-map
+  access: read
+- id: thing.mn.marker-stone
+  access: write
+- id: thing.mn.seal-recipe
+  access: write
+- id: thing.mn.paralysis-poison
+  access: write
+- id: topic.mn-fort-chalkmoth
+  access: write
+- id: quest.main.mn12
+  access: write
+- id: quest.main.mn13
+  access: write
+sources:
+- story/design/quests/lines/main-plot.md §5 quest 11
+- story/design/quests/lines/main-plot.md §9
+essentialTopics:
+- topic.mn11-way
+- topic.mn11-scout-words
+- topic.mn11-give-stone
 startWhen:
-  questStage: [quest.main.mn10, '=', 90]
-start: 10
+  questStage:
+  - quest.main.mn10
+  - '='
+  - 90
+start: 0
 recordStatus: design
-foundation: 'Built from the main plot (story/design/quests/lines/main-plot.md §5 quest 11, passed by the owner), and
-  invents nothing it does not give beyond the names listed in the review (L8). The quest starts on MN10''s last stage
-  (90, its completed ending): Never-Writes-Twice, now the player''s
-  officer at the back of the Runners'' Room in Helstrom''s Xanmeer, has read the parchment map and marked the Grey Tooth. It uses
-  the crag''s small cave on the north face and the Stormwidow''s sand-filled hold only; the cairn, its cache and the
-  stern''s strongbox belong to Bramman''s Brethren and are never named as targets. The Collector''s three hired men at
-  the foot of the goat-path and in the cave, and the three Unbound scouts and the wounded scout at the wreck, are
-  switched on by stage 10''s start (the player is in Helstrom, another cell far away), so a player of the Brethren''s
-  line who comes first meets neither. Each step is a thing read or taken or a line picked: reading the Collector''s
-  rubbing moves the player on to the wreck; taking the marker stone moves them to the wounded scout; her words (or, if
-  she is dead, the scrap of bark she carried) move them to the report; Never-Writes-Twice''s report line completes the
-  quest, which starts MN12 (the player''s own errand to the cellar of Fort Chalkmoth) and MN13 (the hunt: Bell
-  Station) together. The seal''s recipe is optional: reading it teaches the poison''s ingredients, and three bottles of
-  the poison lie with it. Who the quest cannot go on without: Never-Writes-Twice.'
+foundation: 'Built from the main plot (main-plot.md §5 quest 11). The quest starts on MN10''s completed ending: Never-Writes-Twice
+  has read the parchment map and tells the way to the Grey Tooth. It uses the crag''s small cave on the north face and the
+  Stormwidow''s sand-filled hold only; the cairn, its cache and the stern''s strongbox belong to Bramman''s Brethren and are
+  never named as targets. The Collector''s three hired men and the Unbound at the wreck are switched on by stage 10''s start
+  (the player is in Helstrom), so a player of the Brethren''s line who comes first meets neither. Reading the Collector''s
+  rubbing moves the player on to the wreck; taking the marker stone moves them to the wounded scout; her words, or her death,
+  move them to the report. Never-Writes-Twice herself brings up Fort Chalkmoth in the report, so the rumour of its cellar
+  reaches the player whether or not the scout lived. The report completes the quest, which starts MN12 (the player''s own
+  errand to the cellar) and MN13 (the hunt: Bell Station) together. The seal''s recipe is optional: imp stool and canis root
+  do make a paralysis poison in Skyrim. Who the quest cannot go on without: Never-Writes-Twice.'
 recordSources:
-  places: [newworld place_card peak-39-m79 --mined (Mount Moesring; the cave added from Skyrim's cave pieces), newworld
-      place_card shipwreck-36-m82 --mined (Icerunner's two interiors as the hold and the stern cabin), newworld
-      place_card arorha --mined]
+  places:
+  - newworld place_card peak-39-m79 --mined (Mount Moesring; the cave added from Skyrim's cave pieces)
+  - newworld place_card shipwreck-36-m82 --mined (Icerunner's two interiors as the hold and the stern cabin)
+  - newworld place_card arorha --mined
   plot: story/design/quests/lines/main-plot.md §3, §4, §5 quests 10 to 13, §9 (travel, what each quest needs)
-  lore: ['story/lore/extrapolation/argonia-4e201-state.md §1, §2.5, §11.2', story/lore/topics/hist-and-sap.md, story/lore/topics/umbriel.md,
-    story/design/retired-names.json]
-centrepiece: RECOVER
+  lore:
+  - story/lore/extrapolation/argonia-4e201-state.md §1, §2.5, §11.2
+  - story/lore/topics/hist-and-sap.md
+  - story/lore/topics/umbriel.md
+  - story/design/retired-names.json
+centrepiece: COMBAT
 actionPlan:
-- {skill: One-Handed, use: fight-guards, reason: the Collector's hired men camp at the foot of the goat-path and dig in
-    the cave; any melee build fights them (Two-Handed alike)}
-- {skill: Archery, use: shoot-from-cover, reason: the goat-path and the beach give range on the men and the scouts (Destruction
-    alike)}
-- {skill: Sneak, use: pass-unseen, reason: the men sit at their fire and the scouts dig at the ballast crates; a quiet
-    player reaches the rubbing and the crate past them}
-- {skill: Alchemy, use: learn-a-recipe, reason: 'the seal''s recipe teaches the paralysis poison''s ingredients, and
-    three bottles of it lie with it, for use on the scouts or later'}
+- skill: One-Handed
+  use: fight-guards
+  reason: the Collector's hired men camp at the foot of the goat-path and dig in the cave; any melee build fights them (Two-Handed
+    alike)
+- skill: Archery
+  use: shoot-from-cover
+  reason: the goat-path and the beach give range on the men and the scouts (Destruction alike)
+- skill: Sneak
+  use: pass-unseen
+  reason: the men sit at their fire and the scouts dig at the ballast crates; a quiet player reaches the rubbing and the crate
+    past them
+- skill: Alchemy
+  use: learn-a-recipe
+  reason: the seal's recipe teaches the paralysis poison's ingredients, and three bottles of it lie with it, for use on the
+    scouts or later
 truth:
 - id: t1
   when: 4E 181
-  who: [the Stormwidow's captain]
+  who:
+  - the Stormwidow's captain
   where: the small cave on the Grey Tooth's north face
-  what: The captain of the Stormwidow, a ship of Bramman's Brethren, found a carved stone of the old kings in a niche
-    of the cave and had it carried aboard. His men scratched on the niche's lintel in Cyrodilic that the stone went to
-    the Stormwidow by her captain's order. Weeks later the Archwardens' privateers ran the ship onto Skeith Isle's
-    south-west beach and killed her crew (the wreck's place history).
+  what: The captain of the Stormwidow, a ship of Bramman's Brethren, found a carved stone of the old kings in a niche of the
+    cave and had it carried aboard. His men scratched on the niche's lintel in Cyrodilic that the stone went to the Stormwidow
+    by her captain's order. Weeks later the Archwardens' privateers ran the ship onto Skeith Isle's south-west beach and killed
+    her crew (the wreck's place history).
 - id: t2
   when: a month before the quest
-  who: [npc.mn.ennodius-vanin, npc.mn.vanin-hireling-1, npc.mn.vanin-hireling-2, npc.mn.vanin-hireling-3]
+  who:
+  - npc.mn.ennodius-vanin
+  - npc.mn.vanin-hireling-1
+  - npc.mn.vanin-hireling-2
+  - npc.mn.vanin-hireling-3
   where: the Grey Tooth
   what: The Collector, who hunts the Eye, sent hired men to dig the cave. They found the empty niche. Vanin took a rubbing
-    of the lintel's scratch, wrote his own lines under it and left it in the cave for his men, then sold the wreck's
-    name to the Unbound for gold (plot §4, the Collector tells what he learns to whoever pays). His men still dig in
-    case the stone came back.
+    of the lintel's scratch, wrote his own lines under it and left it in the cave for his men, then sold the wreck's name
+    to the Unbound for gold (plot §4, the Collector tells what he learns to whoever pays). His men still dig in case the stone
+    came back.
 - id: t3
   when: days before the quest
-  who: [npc.mn.unbound-scout-1, npc.mn.unbound-scout-2, npc.mn.unbound-scout-3, npc.mn.tah-leesh]
+  who:
+  - npc.mn.unbound-scout-1
+  - npc.mn.unbound-scout-2
+  - npc.mn.unbound-scout-3
+  - npc.mn.tah-leesh
   where: the Wreck of the Stormwidow
-  what: Unbound scouts camped in the sand-filled hold and search its ballast crates for the stone. They carry their
-    leader's recipe for the seal and three bottles of it. Tah-Leesh, one of them, fell through a rotten deck onto the
-    beach below the bow, and the others left her there, unable to walk.
+  what: Unbound scouts camped in the sand-filled hold and search its ballast crates for the stone. They carry their leader's
+    recipe for the seal and three bottles of it. Tah-Leesh, one of them, fell through a rotten deck onto the beach below the
+    bow, and the others left her there, unable to walk.
 - id: t4
   when: before the quest
-  who: [npc.mn.tah-leesh]
+  who:
+  - npc.mn.tah-leesh
   where: the Unbound camps
   what: Tah-Leesh has heard Cuts-the-Old-Knot say that whoever serves the Toh-Reel-Ka should ask what moans in the cellar
-    of Fort Chalkmoth. She does not know the answer. She scratched the words on a scrap of bark to keep them.
+    of Fort Chalkmoth. She does not know the answer. She scratched the words on a scrap of bark so that she would not forget
+    them.
 - id: t5
   when: when the player reports
-  who: [npc.mn.never-writes-twice]
+  who:
+  - npc.mn.never-writes-twice
   where: the Runners' Room of the Xanmeer, Helstrom
-  what: Never-Writes-Twice reads the marker stone's seven towers as the drowned spires off Lilmoth and sends the player
-    to the divers of Bell Station. Asked about Fort Chalkmoth, she says it is a fort like any other. She lies (plot §3).
-playerStart: [The player is a Toh-Wo of the Toh-Reel-Ka and reports to Never-Writes-Twice at the back of the Runners' Room in Helstrom's Xanmeer., 'On the parchment map from Vicrium the player can see seven towers in the sea and a crag shaped like a tooth on
-    an island; Never-Writes-Twice named the crag as the Grey Tooth on Skeith Isle and marked it.', 'The Unbound, led by
-    Cuts-the-Old-Knot, drain Hist sap for a draught to kill whatever guards the Root, and seal each tree after draining it with
-    a grey paste, a paralysis poison; the player''s journal asks why they seal trees they drain.', 'Ennodius Vanin, the
-    Collector, an Imperial relic-hunter, hunts the Eye too.', 'Never-Writes-Twice says Cuts-the-Old-Knot was one of the
-    order''s own who went mad on sap and killed her minders.', Nesh-Deeka turns aside every question of how she knows
-    where the Unbound have been.]
+  what: Never-Writes-Twice reads the marker stone's seven towers as the drowned spires off Lilmoth and sends the player to
+    the divers of Bell Station. She brings up Fort Chalkmoth herself, to learn whether the scouts talked, and says that it
+    is a fort like any other. She lies (plot §3).
+playerStart:
+- the Hist
+- the Toh-Reel-Ka
+- the Xeech-Leel
+- the Unbound
+- the Eye of Argonia
+- the Root
+- Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
+- the rootworm and Cheeval-Xu
+- Jal-Veesa's sick Hist, its scar and Weeltul's knotted jars
+- the grey paste in the scars
+- the Kothringi keystone from the Pale Harvest
+- Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there
+- the knight-captain's bronze disc with the mark of Vicrium
+- the grey paste is a paralysis poison
+- Never-Writes-Twice, to whom the player reports
+- Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
+- the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
 facts:
-- {id: fact.mn11.collector-men, claim: 'The Collector''s hired men camp at the foot of the Grey Tooth''s goat-path and
-    dig in the small cave on its north face.', from: t2}
-- {id: fact.mn11.stone-to-ship, claim: 'The stone that stood in the cave''s niche was carried off to the Stormwidow by
-    her captain''s order.', from: t1}
-- {id: fact.mn11.wreck-where, claim: The Stormwidow lies beached on the south-west shore of Skeith Isle., from: t1}
-- {id: fact.mn11.collector-sold, claim: The Collector sold the wreck's name to people who would dig the sand for him.,
-  from: t2}
-- {id: fact.mn11.scouts-search, claim: Unbound scouts camp in the Stormwidow's sand-filled hold and search its ballast
-    crates., from: t3}
-- {id: fact.mn11.marker-stone, claim: 'The player can see on the kings'' marker stone seven drowned towers, with one of them marked.',
-  from: t1}
-- {id: fact.mn11.recipe, claim: 'The seal is Cuts-the-Old-Knot''s paralysis poison, made to her written recipe.', from: t3}
-- {id: fact.mn11.cellar-words, claim: 'Cuts-the-Old-Knot says that whoever serves the Toh-Reel-Ka should ask what moans
-    in the cellar of Fort Chalkmoth.', from: t4}
-- {id: fact.mn11.lilmoth-spires, claim: 'The marked tower is one of the drowned spires off Lilmoth, and the divers of
-    Bell Station will know which.', from: t5}
-- {id: fact.mn11.fort-like-any, claim: Never-Writes-Twice says Fort Chalkmoth is an Archwarden fort like any other.,
-  from: t5}
+- id: fact.mn11.collector-men
+  claim: The Collector's hired men camp at the foot of the Grey Tooth's goat-path and dig in the small cave on its north face.
+  from: t2
+- id: fact.mn11.stone-to-ship
+  claim: The stone that stood in the cave's niche was carried off to the Stormwidow by her captain's order.
+  from: t1
+- id: fact.mn11.wreck-where
+  claim: The Stormwidow lies beached on the south-west shore of Skeith Isle.
+  from: t1
+- id: fact.mn11.collector-sold
+  claim: The Collector sold the wreck's name to people who would dig the sand for him.
+  from: t2
+- id: fact.mn11.scouts-search
+  claim: Unbound scouts camp in the Stormwidow's sand-filled hold and search its ballast crates.
+  from: t3
+- id: fact.mn11.marker-stone
+  claim: The player can see on the kings' marker stone seven drowned towers, with one of them marked.
+  from: t1
+- id: fact.mn11.recipe
+  claim: The Unbound's seal is a paralysis poison made of imp stool and canis root, to Cuts-the-Old-Knot's recipe.
+  from: t3
+- id: fact.mn11.cellar-words
+  claim: Cuts-the-Old-Knot says that whoever serves the Toh-Reel-Ka should ask what moans in the cellar of Fort Chalkmoth.
+  from: t4
+- id: fact.mn11.lilmoth-spires
+  claim: The marked tower is one of the drowned spires off Lilmoth, and the divers of Bell Station will know which.
+  from: t5
+- id: fact.mn11.fort-like-any
+  claim: Never-Writes-Twice says that Fort Chalkmoth is a fort like any other, and that what moans in its cellar is the wind.
+  from: t5
+- id: fact.mn11.skeith-road
+  claim: Boats run from Thorn to Archon, from Archon to Arorha, and from Arorha to the south-west beach of Skeith Isle. The
+    Grey Tooth stands inland to the east of that beach, and smugglers camp above it.
+  from: t2
 cast:
 - id: npc.mn.never-writes-twice
   wants: no tree, and nobody allied with one, able to make another Umbriel (plot §4)
   fears: what Cuts-the-Old-Knot knows of the cellar
-  knowledge: {fact.mn11.lilmoth-spires: knows, fact.mn11.fort-like-any: knows, fact.mn11.cellar-words: 'hides: the cellar
-      holds the order''s dreamers'}
+  knowledge:
+    fact.mn11.lilmoth-spires: knows
+    fact.mn11.skeith-road: knows
+    fact.mn11.collector-men: knows
+    fact.mn11.fort-like-any: knows
+    fact.mn11.cellar-words: 'hides: the cellar has the order''s dreamers in it'
+  name: Never-Writes-Twice
+  persona:
+    status: existing in the Helstrom draft (newworld/places/helstrom/people.jsonl)
+    race: Argonian
+    sex: female
+    role: the order's officer
 - id: npc.mn.tah-leesh
-  persona: invented. A young Argonian of the Unbound, tribeless, a scout; she says what she was told and does not know
-    what it means
+  persona:
+    invented: true
+    name: Tah-Leesh
+    race: Argonian
+    sex: male
+    role: a young scout of the Unbound, tribeless
+    personality:
+      situation: he has lain here with a broken leg since the others left him, and he can hear them inside
+      attitude: afraid
+      cares: getting off this beach; being told that he did well
+      register: careful
+      why: he answers quickly because he thinks that silence will get him killed
   wants: to live, and to be carried off the beach
   fears: the order's people, who she has been told keep people in a cellar
-  knowledge: {fact.mn11.scouts-search: knows, fact.mn11.cellar-words: knows, fact.mn11.recipe: suspects}
+  knowledge:
+    fact.mn11.scouts-search: knows
+    fact.mn11.cellar-words: knows
+    fact.mn11.recipe: suspects
 - id: npc.mn.vanin-hireling-1
-  persona: invented. Collector's Hireling, Imperial sell-sword, hostile, level 18; the other two alike
+  persona:
+    invented: true
+    name: Collector's Hireling
+    race: Imperial
+    role: one of the Collector's three hired men
   wants: their pay
-  knowledge: {fact.mn11.collector-men: knows}
+  knowledge:
+    fact.mn11.collector-men: knows
 things:
 - id: thing.mn.collector-rubbing
   kind: item
   name: Vanin's Rubbing
   source: new (a note under our name, Skyrim's note)
   where: on a crate beside the empty niche in the Grey Tooth Cave
-  states: {all: 'in the cave until taken; reading it moves the quest'}
-  text: "Rubbing from the lintel over the niche, Grey Tooth, north face. Scratched in Cyrodilic, a sailor's hand: STONE TO THE STORMWIDOW BY HER CAPTAIN'S ORDER. 181. The niche is empty and has been for twenty years. The ship lies on the south-west beach of this island. I have sold word of where she lies to people who will dig the sand for me. I will buy their finds from whoever is left standing. Go on digging here in case I am wrong. E.V."
+  states:
+    all: in the cave until taken; reading it moves the quest
+  text: 'Rubbing taken from the lintel over the niche. Grey Tooth, north face. The letters are Cyrodilic, scratched by a sailor.
+
+
+    STONE TO THE STORMWIDOW BY HER CAPTAIN''S ORDER. 181.
+
+
+    So it has been gone for twenty years. The ship is lying on the south-west beach of this same island. I have sold that
+    news to some people who will do the digging for me, and I will buy the stone from whichever of them is left. Go on digging
+    here in case I am wrong.
+
+
+    E. V.'
 - id: thing.mn.marker-stone
   kind: item
   name: Kings' Marker Stone
-  source: 'new: a carved stone of King of the Murkmire''s, under our name, a quest item'
+  source: 'new: a misc item of ours on King of the Murkmire''s carved ghost token, a disc of stone in a wooden ring'
   where: in thing.mn.ballast-crate
-  states: {before-90: in the crate or carried, after-90: with Never-Writes-Twice}
-  text: The stone is carved with seven towers standing in water. One of them is cut deeper than the rest.
+  states:
+    before-90: in the crate or carried
+    after-90: with Never-Writes-Twice
 - id: thing.mn.ballast-crate
   kind: container
   name: Stormwidow's Ballast Crate
-  source: new (a crate of Skyrim's, unlocked, unowned)
+  source: Skyrim's empty chest under our name, unlocked, unowned
   where: in the Stormwidow's hold, among the other ballast crates, past the scouts' fire
 - id: thing.mn.seal-recipe
   kind: item
   name: Recipe for the Seal
-  source: new (a note under our name, Skyrim's note); reading it teaches the ingredients' paralysis effect
-  where: on the scouts' bedroll in the hold, with three bottles of the seal
-  text: "For the seal. Grind the grey caps and the dried root together and wet them with swamp water. Work it to a paste. It numbs whatever it touches. Press it thick into the scar after the drawing. The scar closes. Never more than a thumb's weight to a tree. - C."
-- id: thing.mn.paralysis-poison
-  kind: item
-  name: Grey Seal (Paralysis Poison)
-  source: Skyrim's poison of paralysis under our name (stated alike in MN09, where the player first met it)
-  where: three bottles beside the recipe in the Stormwidow's hold
+  source: new (a note under our name)
+  where: in thing.mn11.scout-pack
+  text: 'For the seal
+
+
+    Grind imp stool and canis root together. Wet them with swamp water and work it to a paste. It numbs whatever it touches,
+    so wear gloves.
+
+
+    When the sap has been drawn, press it thick into the scar until the scar closes. No more than a thumb''s weight to a tree.
+
+
+    C.'
 - id: thing.mn11.scout-scrap
   kind: item
   name: Tah-Leesh's Scrap of Bark
   source: new (a note under our name)
   where: carried by Tah-Leesh
   text: Ask what moans in the cellar of Fort Chalkmoth.
+- id: thing.mn11.scout-pack
+  kind: container
+  name: Scouts' Pack
+  source: Skyrim's knapsack container
+  where: beside the scouts' fire in the Stormwidow's hold
+  states:
+    all: unlocked; three bottles of paralysis poison, imp stool and canis root in it with the recipe
 placements:
-- {ref: marker.mn11.helstrom, kind: marker, placeName: Helstrom, anchor: {place: helstrom, rule: surface, need: the city}}
-- {ref: marker.mn11.arorha, kind: marker, name: "Arorha's Quay", placeName: Arorha, anchor: {place: arorha, rule: surface, need: the quay}}
-- {ref: marker.mn11.skeith-landing, kind: marker, name: Skeith Isle Landing, placeName: Hollow Tide Camp, anchor: {place: outlaw-camp-36-m80, rule: surface,
-    need: Arorha's boat on the south-west beach}}
-- {ref: npc.mn.never-writes-twice, kind: person, name: Never-Writes-Twice, base: {kind: template_person, id: as MN10 places her}, anchor: {place: helstrom,
-    rule: navmesh, need: 'the back of the Runners'' Room in the Xanmeer, standing apart from Nesh-Deeka; by her place routine she works here 9 to 18, as Nesh-Deeka does, and lodges at Nesh-Deeka''s house at night; the marker is on her, and no stage needs her at night'}, enabled: true}
-- {ref: door.mn.tally-room, kind: door, placeName: Runners' Room, anchor: {place: helstrom, rule: surface,
-    need: 'the east door behind the throne in Helstrom''s Xanmeer, showing "Runners'' Room"'}}
-- {ref: marker.mn11.grey-tooth, kind: marker, placeName: The Grey Tooth, anchor: {place: peak-39-m79, rule: surface, need: the foot of the goat-path
-      on the south face}}
-- {ref: door.mn11.tooth-cave, kind: door, placeName: Grey Tooth Cave, anchor: {place: peak-39-m79, rule: surface, need: 'the
-      mouth of the small cave on the north face (added from Skyrim''s cave pieces)'}}
-- {ref: npc.mn.vanin-hireling-1, kind: person, name: Collector's Hireling, level: 18, hostile: true, enabled: false, base: {
-    kind: template_person, id: 'Imperial sell-sword (bandit template under our name)'}, anchor: {place: peak-39-m79, rule: navmesh,
-    need: a campfire at the foot of the goat-path}}
-- {ref: npc.mn.vanin-hireling-2, kind: person, name: Collector's Hireling, level: 18, hostile: true, enabled: false, base: {
-    kind: template_person, id: 'Imperial sell-sword (bandit template under our name)'}, anchor: {place: peak-39-m79, rule: navmesh,
-    need: the same campfire}}
-- {ref: npc.mn.vanin-hireling-3, kind: person, name: Collector's Hireling, level: 18, hostile: true, enabled: false, base: {
-    kind: template_person, id: 'Imperial sell-sword, with a pick (bandit template under our name)'}, anchor: {place: peak-39-m79,
-    rule: navmesh, need: inside the Grey Tooth Cave, digging by the niche}}
-- {ref: thing.mn.collector-rubbing, kind: thing, base: {kind: template_item, id: 'Skyrim note'}, enabled: false, anchor: {
-    place: peak-39-m79, rule: surface, need: a crate beside the empty niche at the back of the cave}}
-- {ref: marker.mn11.stormwidow, kind: marker, placeName: Wreck of the Stormwidow, anchor: {place: shipwreck-36-m82, rule: surface, need: the beached hull on
-      the south-west shore}}
-- {ref: door.mn11.stormwidow-hold, kind: door, placeName: Stormwidow's Hold, anchor: {place: shipwreck-36-m82, rule: surface,
-    need: 'the door into the sand-filled hold (Icerunner''s first interior), never the stern cabin''s door'}}
-- {ref: npc.mn.unbound-scout-1, kind: person, name: Unbound Scout, level: 16, hostile: true, enabled: false, base: {kind: template_person,
-    id: 'tribeless Argonian (our Unbound template)'}, anchor: {place: shipwreck-36-m82, rule: navmesh, need: the scouts'
-      fire in the hold}}
-- {ref: npc.mn.unbound-scout-2, kind: person, name: Unbound Scout, level: 16, hostile: true, enabled: false, base: {kind: template_person,
-    id: 'tribeless Argonian (our Unbound template)'}, anchor: {place: shipwreck-36-m82, rule: navmesh, need: the scouts'
-      fire in the hold}}
-- {ref: npc.mn.unbound-scout-3, kind: person, name: Unbound Scout, level: 16, hostile: true, enabled: false, base: {kind: template_person,
-    id: 'tribeless Argonian (our Unbound template)'}, anchor: {place: shipwreck-36-m82, rule: navmesh, need: digging at
-      the ballast crates at the far end of the hold}}
-- {ref: thing.mn.ballast-crate, kind: container, base: {kind: existing_base, id: 'Skyrim crate'}, enabled: false, anchor: {
-    place: shipwreck-36-m82, rule: surface, need: among the ballast crates at the far end of the hold}}
-- {ref: thing.mn.marker-stone, kind: thing, base: {kind: template_item, id: 'King of the Murkmire carved stone'}, container: thing.mn.ballast-crate,
-  enabled: true}
-- {ref: thing.mn.seal-recipe, kind: thing, base: {kind: template_item, id: 'Skyrim note'}, enabled: false, anchor: {place: shipwreck-36-m82,
-    rule: surface, need: the scouts' bedroll by their fire}}
-- {ref: thing.mn.paralysis-poison, kind: thing, base: {kind: template_item, id: 'Skyrim poison of paralysis'}, count: 3,
-  enabled: false, anchor: {place: shipwreck-36-m82, rule: surface, need: beside the recipe}}
-- {ref: npc.mn.tah-leesh, kind: person, name: Tah-Leesh, level: 6, enabled: false, killChoice: true, base: {kind: template_person,
-    id: 'tribeless Argonian (our Unbound template), wounded idle'}, anchor: {place: shipwreck-36-m82, rule: navmesh, need: 'the
-      sand below the bow, outside the hull'}}
-- {ref: thing.mn11.scout-scrap, kind: thing, base: {kind: template_item, id: 'Skyrim note'}, carriedBy: npc.mn.tah-leesh,
-  enabled: true}
+- ref: marker.mn11.arorha
+  kind: marker
+  name: Arorha's Quay
+  placeName: Arorha
+  anchor:
+    place: arorha
+    rule: surface
+    need: the quay
+  enabled: true
+  base:
+    kind: existing_base
+    id: Skyrim.esm:000034
+- ref: marker.mn11.skeith-landing
+  kind: marker
+  name: Skeith Isle Landing
+  placeName: Hollow Tide Camp
+  anchor:
+    place: outlaw-camp-36-m80
+    rule: surface
+    need: the beach where Arorha's boat puts passengers ashore, at the water's edge
+  enabled: true
+  base:
+    kind: existing_base
+    id: Skyrim.esm:000034
+- ref: npc.mn.never-writes-twice
+  kind: person
+  name: Never-Writes-Twice
+  anchor:
+    place: helstrom
+    room: The Xanmeer
+    rule: navmesh
+    need: Never-Writes-Twice at the back desk of the Runners' Room in the Xanmeer, apart from Nesh-Deeka
+  enabled: true
+  formKey: helstrom:actor:helstrom.JVCV7101QV5QE2000KQ5RJ8WRY
+  waits:
+    from: 0
+    to: 90
+    at: helstrom:ref:helstrom.XANTALLYOFFICER
+- ref: door.mn.tally-room
+  kind: door
+  placeName: Runners' Room
+  anchor:
+    place: helstrom
+    rule: surface
+    need: the east door behind the throne in Helstrom's Xanmeer, named "Runners' Room"
+  enabled: true
+  formKey: helstrom:ref:HelstromXanmeer/King of the Murkmire.esp:84072C
+- ref: marker.mn11.grey-tooth
+  kind: marker
+  placeName: The Grey Tooth
+  anchor:
+    place: peak-39-m79
+    rule: surface
+    need: the foot of the goat-path on the south face
+  enabled: true
+  base:
+    kind: existing_base
+    id: Skyrim.esm:000034
+- ref: door.mn11.tooth-cave
+  kind: door
+  placeName: Grey Tooth Cave
+  anchor:
+    place: peak-39-m79
+    rule: surface
+    need: the mouth of the small cave on the north face, named "Grey Tooth Cave"
+  enabled: true
+  base:
+    kind: existing_base
+    id: the small cave's own way in, bound by its reference once the Grey Tooth is drafted
+- ref: npc.mn.vanin-hireling-1
+  kind: person
+  name: Collector's Hireling
+  level: 18
+  hostile: true
+  enabled: false
+  base:
+    kind: template_person
+    id: Skyrim.esm:039CFF
+    about: EncBandit02Melee1HImperialM in its own kit
+  anchor:
+    place: peak-39-m79
+    rule: navmesh
+    need: at a campfire at the foot of the goat-path on the south face
+- ref: npc.mn.vanin-hireling-2
+  kind: person
+  name: Collector's Hireling
+  level: 18
+  hostile: true
+  enabled: false
+  base:
+    kind: template_person
+    id: Skyrim.esm:037C02
+    about: EncBandit02MissileImperialM in its own kit
+  anchor:
+    place: peak-39-m79
+    rule: navmesh
+    need: at the same campfire, looking out over the way up from the beach
+- ref: npc.mn.vanin-hireling-3
+  kind: person
+  name: Collector's Hireling
+  level: 18
+  hostile: true
+  enabled: false
+  base:
+    kind: template_person
+    id: Skyrim.esm:039D07
+    about: EncBandit03Melee1HImperialM in its own kit
+  anchor:
+    place: peak-39-m79
+    rule: navmesh
+    need: inside the Grey Tooth Cave, digging near the empty niche, with rock beside him that a quiet player can go round
+      behind
+    room: Grey Tooth Cave
+- ref: thing.mn.collector-rubbing
+  kind: thing
+  base:
+    kind: item
+    id: thing.mn.collector-rubbing
+  enabled: false
+  anchor:
+    place: peak-39-m79
+    room: Grey Tooth Cave
+    rule: surface
+    need: on a crate beside the empty niche at the back of the cave
+- ref: marker.mn11.stormwidow
+  kind: marker
+  placeName: Wreck of the Stormwidow
+  anchor:
+    place: shipwreck-36-m82
+    rule: surface
+    need: the beached hull on the south-west shore
+  enabled: true
+  base:
+    kind: existing_base
+    id: Skyrim.esm:000034
+- ref: door.mn11.stormwidow-hold
+  kind: door
+  placeName: Stormwidow's Hold
+  anchor:
+    place: shipwreck-36-m82
+    rule: surface
+    need: the door in the side of the hull into the sand-filled hold, named "Stormwidow's Hold", never the stern cabin's door
+  enabled: true
+  base:
+    kind: existing_base
+    id: the door into the sand-filled hold, bound by its reference once the Stormwidow is drafted
+- ref: npc.mn.unbound-scout-1
+  kind: person
+  name: Unbound Scout
+  level: 16
+  hostile: true
+  enabled: false
+  base:
+    kind: template_person
+    id: Skyrim.esm:0C3C9F
+    about: EncBandit01MagicArgonianM in its own kit, as MN03's Unbound
+  anchor:
+    place: shipwreck-36-m82
+    room: Stormwidow's Hold
+    rule: navmesh
+    need: at the scouts' fire in the hold
+  weapons: 020827:ArgoniaNewWorld.esm
+- ref: npc.mn.unbound-scout-2
+  kind: person
+  name: Unbound Scout
+  level: 16
+  hostile: true
+  enabled: false
+  base:
+    kind: template_person
+    id: Skyrim.esm:0C3C9F
+    about: EncBandit01MagicArgonianM in its own kit, as MN03's Unbound
+  anchor:
+    place: shipwreck-36-m82
+    room: Stormwidow's Hold
+    rule: navmesh
+    need: at the scouts' fire in the hold, facing the door
+  weapons: 02056A:ArgoniaNewWorld.esm
+- ref: npc.mn.unbound-scout-3
+  kind: person
+  name: Unbound Scout
+  level: 16
+  hostile: true
+  enabled: false
+  base:
+    kind: template_person
+    id: Skyrim.esm:0C3C9F
+    about: EncBandit01MagicArgonianM in its own kit, as MN03's Unbound
+  anchor:
+    place: shipwreck-36-m82
+    room: Stormwidow's Hold
+    rule: navmesh
+    need: digging at the ballast crates at the far end of the hold, with crates that a quiet player can stay behind
+  weapons: 0205A0:ArgoniaNewWorld.esm, 01397D:Skyrim.esm
+- ref: thing.mn.ballast-crate
+  kind: thing
+  base:
+    kind: existing_base
+    id: Skyrim.esm:07AA90
+  enabled: false
+  anchor:
+    place: shipwreck-36-m82
+    room: Stormwidow's Hold
+    rule: surface
+    need: a chest-sized crate among the ballast crates at the far end of the hold
+  contents:
+  - item: Skyrim.esm:00000F
+    count: 60
+  - item: 063B44:Skyrim.esm
+    count: 1
+- ref: thing.mn.marker-stone
+  kind: thing
+  base:
+    kind: template_item
+    id: 021CE1:ArgoniaNewWorld.esm
+  container: thing.mn.ballast-crate
+  enabled: true
+- ref: thing.mn.seal-recipe
+  kind: thing
+  base:
+    kind: item
+    id: thing.mn.seal-recipe
+  enabled: true
+  container: thing.mn11.scout-pack
+- ref: npc.mn.tah-leesh
+  kind: person
+  name: Tah-Leesh
+  enabled: false
+  killChoice: true
+  base:
+    kind: template_person
+    id: Skyrim.esm:0C3C9F
+    about: EncBandit01MagicArgonianM, not hostile
+  anchor:
+    place: shipwreck-36-m82
+    rule: navmesh
+    need: Tah-Leesh, lying on a bedroll on the sand below the bow, outside the hull
+  waits:
+    from: 10
+    to: 40
+    at: marker.mn11.scout
+- ref: thing.mn11.scout-scrap
+  kind: thing
+  base:
+    kind: item
+    id: thing.mn11.scout-scrap
+  carriedBy: npc.mn.tah-leesh
+  enabled: true
+- ref: thing.mn11.scout-pack
+  kind: thing
+  enabled: false
+  base:
+    kind: existing_base
+    id: Skyrim.esm:0B7879
+    about: Skyrim knapsack
+  anchor:
+    place: shipwreck-36-m82
+    room: Stormwidow's Hold
+    rule: surface
+    need: the scouts' pack beside a bedroll at their fire
+  contents:
+  - item: Skyrim.esm:074A38
+    count: 3
+  - item: Skyrim.esm:04DA23
+    count: 2
+  - item: Skyrim.esm:06ABCB
+    count: 2
+- ref: marker.mn11.scout
+  kind: marker
+  enabled: true
+  name: Wounded Scout's Place
+  base:
+    kind: existing_base
+    id: Skyrim.esm:000034
+  anchor:
+    place: shipwreck-36-m82
+    rule: navmesh
+    need: where the wounded scout lies on a bedroll on the sand below the bow
 hooks:
-- {thing: thing.mn.collector-rubbing, hook: read, setsFlag: flag.mn11.rubbing-read}
-- {thing: thing.mn11.scout-scrap, hook: read, setsFlag: flag.mn11.scrap-read}
+- thing: thing.mn.collector-rubbing
+  hook: read
+  setsFlag: flag.mn11.rubbing-read
+- thing: thing.mn11.scout-scrap
+  hook: read
+  setsFlag: flag.mn11.scrap-read
 conclusions:
 - id: c1
   statement: The kings' stone went from the Grey Tooth to the Stormwidow.
-  clues: [k1, k2, k3]
+  clues:
+  - k1
+  - k2
+  - k3
 - id: c2
-  statement: Something the order keeps in the cellar of Fort Chalkmoth moans, and the Unbound's leader wants the order's
-    own people to ask about it.
-  clues: [k4, k5, k6]
+  statement: Something the order keeps in the cellar of Fort Chalkmoth moans, and the Unbound's leader wants the order's own
+    people to ask about it.
+  clues:
+  - k4
+  - k5
+  - k6
 clues:
-- {id: k1, form: thing, carrier: thing.mn.collector-rubbing, gives: [fact.mn11.stone-to-ship], supports: [c1]}
-- {id: k2, form: place, carrier: door.mn11.tooth-cave, gives: [fact.mn11.collector-men], supports: [c1]}
-- {id: k3, form: behaviour, carrier: npc.mn.unbound-scout-3, gives: [fact.mn11.scouts-search], supports: [c1]}
-- {id: k4, form: line, carrier: npc.mn.tah-leesh, gives: [fact.mn11.cellar-words], supports: [c2]}
-- {id: k5, form: thing, carrier: thing.mn11.scout-scrap, gives: [fact.mn11.cellar-words], supports: [c2]}
-- {id: k6, form: line, carrier: npc.mn.never-writes-twice, gives: [fact.mn11.fort-like-any], supports: [c2]}
+- id: k1
+  form: thing
+  carrier: thing.mn.collector-rubbing
+  gives:
+  - fact.mn11.stone-to-ship
+  supports:
+  - c1
+  kind: lead
+- id: k2
+  form: place
+  carrier: door.mn11.tooth-cave
+  gives:
+  - fact.mn11.collector-men
+  supports:
+  - c1
+  kind: lead
+- id: k3
+  form: behaviour
+  carrier: npc.mn.unbound-scout-3
+  gives:
+  - fact.mn11.scouts-search
+  supports:
+  - c1
+  kind: lead
+- id: k4
+  form: line
+  carrier: npc.mn.tah-leesh
+  gives:
+  - fact.mn11.cellar-words
+  supports:
+  - c2
+  kind: concept
+- id: k5
+  form: thing
+  carrier: thing.mn11.scout-scrap
+  gives:
+  - fact.mn11.cellar-words
+  supports:
+  - c2
+  kind: lead
+- id: k6
+  form: line
+  carrier: npc.mn.never-writes-twice
+  gives:
+  - fact.mn11.fort-like-any
+  supports:
+  - c2
+  kind: concept
 shapeData:
-  route: Helstrom by boat to Archon and on to Arorha; the boat from Arorha to Skeith Isle's south-west beach; on foot to
-    the Grey Tooth (about 300 m), then to the Stormwidow on the same beach (about 180 m from the landing), and back by the
-    boat to Arorha and the boats to Helstrom
-  hazards: the smugglers' lookouts of Hollow Tide Camp above the landing beach, who attack strangers; the Collector's three hired men at the goat-path and in the cave; three Unbound scouts and the hold's mudcrabs
-    at the wreck
-  goal: the kings' marker stone
-  prize: the marker stone, held in an unlocked ballast crate in the Stormwidow's hold; nobody carries a key
-  waysIn: through the men and the scouts by fighting (melee, Archery, Destruction), or past them by Sneak
-  whatGoesWrong: a seen player is attacked; the cave and the hold are tight, so a fight there is at close quarters
-  afterwards: the Unbound learn that the order has the stone; the Collector's men keep digging an empty cave
+  rumour: Never-Writes-Twice, who recognises the crag on the knights' map
+  route: the rootworm to Tsonac, the raft to Thorn and boats by Archon and Arorha to the beach of Skeith Isle; the Grey Tooth
+    inland, then the wreck along the beach
+  gate: the Collector's three men at the campfire and in the cave, then the Unbound in the wreck's hold
+  prize: the kings' marker stone
+  prepHints:
+  - Never-Writes-Twice, on the Collector's men and the smugglers on the beach
+  - the wounded scout outside the wreck, on who is inside
+  pointOfNoReturn: none
+  nonLethalFailure: a player who is seen has the men or the scouts to fight, and can run; the rubbing and the stone stay where
+    they are
+  return: the boats, the raft and the rootworm the same way back
 stages:
+- id: 0
+  place: helstrom
+  hidden: 1
+  successors:
+  - to: 10
+    when:
+      topicHeardFrom:
+      - topic.mn11-way
+      - npc.mn.never-writes-twice
+  failForward:
+  - to: 95
+    when:
+      not:
+        npcAlive: npc.mn.never-writes-twice
 - id: 10
   place: peak-39-m79
   journal: text.journal.mn11.10
-  journalText: "Never-Writes-Twice read the parchment map from Vicrium and knew the tooth-shaped crag on it at once. It is the Grey Tooth, the seamark of Skeith Isle. The Collector, Ennodius Vanin, is an Imperial relic-hunter who hunts the Eye too. His hired men are camped at the foot of the crag's goat-path and dig in a small cave on its north face. She wants to know what they found in the Grey Tooth Cave. If they see me, it will come to blows. She told me to take the boats down to Archon and along the coast to Arorha, whose boatmen cross to the isle's south-west beach. Smugglers have a camp above that beach. Their lookouts attack strangers."
+  journalText: The crag on the knights' map is the Grey Tooth, on Skeith Isle. Ennodius Vanin, the Collector, has sent hired
+    men to dig in a small cave on its north face, and Never-Writes-Twice wants to know what they found there. I go by the
+    rootworm to Tsonac and the raft to Thorn, then by boat to Archon, to Arorha and across to the south-west beach of the
+    isle. That is a hundred and thirty gold in fares. The Grey Tooth is the grey-green spire inland, to the east. The Collector's
+    men have a fire at the foot of the goat-path on its south side, and there are smugglers camped above the beach. None of
+    them like strangers.
   onEnter:
   - enableRef: npc.mn.vanin-hireling-1
   - enableRef: npc.mn.vanin-hireling-2
@@ -273,218 +697,425 @@ stages:
   - enableRef: npc.mn.unbound-scout-2
   - enableRef: npc.mn.unbound-scout-3
   - enableRef: thing.mn.ballast-crate
-  - enableRef: thing.mn.seal-recipe
-  - enableRef: thing.mn.paralysis-poison
   - enableRef: npc.mn.tah-leesh
   - grantMapMarker: marker.mn11.grey-tooth
   - grantMapMarker: marker.mn11.arorha
+  - enableRef: thing.mn11.scout-pack
   objectives:
   - id: rubbing
     text: text.objective.mn11.rubbing
-    objectiveText: Take the boat from Arorha's quay to Skeith Isle and find the Collector's rubbing in the Grey Tooth Cave.
+    objectiveText: Go by Arorha to the Grey Tooth on Skeith Isle and find out what the Collector's men dug up in the cave.
     target: marker.mn11.arorha, door.mn11.tooth-cave, thing.mn.collector-rubbing
     completeWhen:
-      questStage: [quest.main.mn11, ≥, 20]
+      questStage:
+      - quest.main.mn11
+      - ≥
+      - 20
   successors:
   - to: 20
-    when: {flag: flag.mn11.rubbing-read}
+    when:
+      flag: flag.mn11.rubbing-read
   failForward:
   - to: 95
     when:
-      not: {npcAlive: npc.mn.never-writes-twice}
-  directions: Take the boats from Helstrom by Truowa and Uluo down to Archon and on round the coast to Arorha. At Arorha's quay take the boat across to
-    Skeith Isle's south-west beach, below the smugglers' camp of Hollow Tide; the Grey Tooth is the grey-green spire
-    standing over the isle; walk to its south face, where a goat-path climbs from a campfire.
-    The cave is on the north face, round the foot of the crag.
-  actions:
-  - {skill: One-Handed, use: fight-guards, target: the Collector's hired men, note: three sell-swords of fixed level; Two-Handed,
-      Archery and Destruction alike}
-  - {skill: Sneak, use: pass-unseen, target: the men at the fire and the digger in the cave, note: 'If the player is caught, the Collector''s men attack and it becomes a fight; the cave has no door to lock.'}
-  learns: [fact.mn11.collector-men]
+      not:
+        npcAlive: npc.mn.never-writes-twice
+  directions: 'From far off: a grey-green spire of rock stands over the whole isle, like one tooth. The goat-path climbs its
+    south face from a campfire, and the cave is on the north face, round the foot of the crag.'
+  learns:
+  - fact.mn11.collector-men
+  - fact.mn11.skeith-road
   approaches:
   - id: fight
     actions:
-    - {skill: One-Handed, use: fight-guards, target: the Collector's hired men, note: 'Two-Handed, Archery and Destruction alike'}
+    - skill: One-Handed
+      use: fight
+      target: npc.mn.vanin-hireling-1
+      note: Two-Handed, Archery and Destruction alike
   - id: sneak
     actions:
-    - {skill: Sneak, use: pass-unseen, target: the Collector's hired men, note: 'If the player is caught, the Collector''s men attack and it becomes a fight; the cave has no door to lock.'}
+    - skill: Sneak
+      use: sneak-past
+      target: npc.mn.vanin-hireling-1
+      note: If the player is caught, the Collector's men attack and it becomes a fight; the cave has no door to lock.
   information:
-    going: The order hunts the Eye of Argonia, the old kings' jewel that can heal every sick Hist; it lies at the Root, where the roots of every Hist meet under the sea, and the Unbound want it first. I am a Toh-Wo of the Toh-Reel-Ka on the hunt for the Root and the Eye. The parchment map led to the Grey Tooth
-      on Skeith Isle, and the Collector's men got there first.
-    next: Go to the Grey Tooth (boat to Archon, then Arorha, then the boat across to the isle) and see what the Collector's men found in the
-      cave on its north face.
+    going: 'The knights'' map led to the Grey Tooth on Skeith Isle, and the Collector''s men got there first. The hunt''s
+      aim: find the Eye of Argonia, the old kings'' jewel that can heal every tree, at the Root, where all the trees'' roots
+      meet under the sea, before the Unbound do.'
+    next: Go by Thorn, Archon and Arorha to Skeith Isle and see what the Collector's men found in the cave on the north face
+      of the Grey Tooth.
     ways: Fight the three hired men (any weapon or magic), or pass them by stealth.
     carriers:
-    - {know: the Grey Tooth is the crag on the map, on Skeith Isle, by: [journal, 'marker:marker.mn11.grey-tooth', 'ask:topic.mn11-errand']}
-    - {know: the Collector's men are there and dig in the cave, by: [journal, 'name:npc.mn.vanin-hireling-1', 'ask:topic.mn11-errand']}
-    - {know: go to the cave and find what they found, by: [objective, 'marker:door.mn11.tooth-cave', 'marker:thing.mn.collector-rubbing',
-        'name:door.mn11.tooth-cave']}
-    - {know: how to get there, by: [journal, 'ask:topic.mn11-errand']}
-    - {know: who attacks on sight, by: [journal]}
+    - know: the Grey Tooth and the way
+      by:
+      - journal
+      - line:topic.mn11-way
+      - marker:marker.mn11.grey-tooth
+    - know: the Collectors men
+      by:
+      - journal
+      - line:topic.mn11-way
+      - ask:topic.mn11-collector
+      - name:npc.mn.vanin-hireling-1
+    - know: the cave
+      by:
+      - journal
+      - objective
+      - marker:door.mn11.tooth-cave
+      - name:door.mn11.tooth-cave
+  sends:
+    from: helstrom
+    to: peak-39-m79
+    lines:
+    - topic.mn11-way
+    routes:
+    - - by: rootworm
+        to: tsonac
+        fare: 25
+      - by: boat
+        to: thorn
+        fare: 15
+      - by: boat
+        to: archon
+        fare: 45
+      - by: boat
+        to: arorha
+        fare: 30
+      - by: boat
+        to: outlaw-camp-36-m80
+        fare: 15
+      - by: foot
+        to: peak-39-m79
+        way: country
+        heading: east
+        note: inland from the beach to the grey-green spire; the goat-path is on its south face and the cave on its north
+          face
 - id: 20
   place: shipwreck-36-m82
   journal: text.journal.mn11.20
-  journalText: "In the Grey Tooth Cave I found an empty niche and the Collector's rubbing of a sailor's scratch above it. The stone was carried off to the Stormwidow by her captain's order. The Stormwidow lies beached on the south-west shore of Skeith Isle. The Collector has sold word of where she lies to someone who will dig for him. Her hold is where I should search for the stone. I may not be alone aboard her. If anyone else is there and notices me, I will have to fight them."
+  journalText: The niche in the Grey Tooth Cave is empty. According to the Collector's own note, the captain of a ship called
+    the Stormwidow carried the stone away twenty years ago, and his ship is lying on the south-west beach of this island.
+    That is the beach where I came ashore, so she can't be far along it to the south. The Collector has sold the same news
+    to someone else, and they may be digging in her hold already.
   onEnter:
   - grantMapMarker: marker.mn11.stormwidow
   objectives:
   - id: stone
     text: text.objective.mn11.stone
-    objectiveText: Find the kings' stone in the hold of the Wreck of the Stormwidow.
-    target: door.mn11.stormwidow-hold, thing.mn.ballast-crate
+    objectiveText: Search the hold of the Stormwidow for the stone from the cave.
+    target: door.mn11.stormwidow-hold, thing.mn.ballast-crate, thing.mn.marker-stone
     completeWhen:
-      questStage: [quest.main.mn11, ≥, 30]
+      questStage:
+      - quest.main.mn11
+      - ≥
+      - 30
   successors:
   - to: 30
     when:
-      hasItem: [thing.mn.marker-stone, 1]
+      hasItem:
+      - thing.mn.marker-stone
+      - 1
   failForward:
   - to: 95
     when:
-      not: {npcAlive: npc.mn.never-writes-twice}
-  directions: The Stormwidow lies on the south-west beach of Skeith Isle, south-west of the Grey Tooth along the shore;
-    her hull is half buried in grey sand. The door into her hold is in the side of the hull.
-  actions:
-  - {skill: Archery, use: shoot-from-cover, target: the Unbound scouts, note: 'three scouts of fixed level at their fire
-      and the crates; melee and Destruction alike'}
-  - {skill: Sneak, use: pass-unseen, target: the scouts at the fire, note: 'If the player is caught, the scouts attack and it becomes a fight; the hold''s door is not locked.'}
-  - {skill: Alchemy, use: learn-a-recipe, target: thing.mn.seal-recipe, note: 'optional: reading the recipe teaches the
-      seal''s paralysis effect; three bottles lie beside it'}
-  learns: [fact.mn11.stone-to-ship, fact.mn11.wreck-where, fact.mn11.collector-sold]
+      not:
+        npcAlive: npc.mn.never-writes-twice
+  directions: 'From far off: a ship lies on the beach south of the landing with her hull half buried in grey sand. The door
+    into her hold is in the side of the hull.'
+  learns:
+  - fact.mn11.stone-to-ship
+  - fact.mn11.wreck-where
+  - fact.mn11.collector-sold
   approaches:
   - id: fight
     actions:
-    - {skill: One-Handed, use: fight-guards, target: the Unbound scouts, note: 'Two-Handed, Archery and Destruction alike'}
+    - skill: One-Handed
+      use: fight
+      target: npc.mn.unbound-scout-1
+      note: Two-Handed, Archery and Destruction alike
   - id: sneak
     actions:
-    - {skill: Sneak, use: pass-unseen, target: the Unbound scouts, note: 'If the player is caught, the scouts attack and it becomes a fight; the hold''s door is not locked.'}
+    - skill: Sneak
+      use: sneak-past
+      target: npc.mn.unbound-scout-1
+      note: If the player is caught, the scouts attack and it becomes a fight; the hold's door is not locked.
   information:
-    going: The stone from the cave's niche went to the Stormwidow twenty years ago; the Collector sold that to someone.
-    next: Search the hold of the Wreck of the Stormwidow, on the south-west beach, for the stone.
+    going: 'The stone from the cave''s niche went aboard the Stormwidow twenty years ago. The Collector has sold that news
+      to someone. The hunt''s aim: find the Eye of Argonia, the old kings'' jewel that can heal every tree, at the Root, where
+      all the trees'' roots meet under the sea, before the Unbound do.'
+    next: Search the hold of the Stormwidow, on the beach south of the landing.
     ways: Fight whoever is in the hold, or pass them by stealth.
     carriers:
-    - {know: the stone went to the Stormwidow, by: [journal, 'read:thing.mn.collector-rubbing']}
-    - {know: someone else may be digging there, by: [journal, 'read:thing.mn.collector-rubbing']}
-    - {know: where the wreck is, by: [journal, 'marker:marker.mn11.stormwidow', 'read:thing.mn.collector-rubbing']}
-    - {know: the stone is in the hold's crates, by: [objective, 'marker:door.mn11.stormwidow-hold', 'marker:thing.mn.ballast-crate',
-        'name:thing.mn.ballast-crate']}
-    - {know: who attacks on sight, by: [journal]}
+    - know: where the stone went
+      by:
+      - journal
+      - read:thing.mn.collector-rubbing
+    - know: someone may be digging
+      by:
+      - journal
+      - read:thing.mn.collector-rubbing
+    - know: the hold
+      by:
+      - journal
+      - objective
+      - marker:door.mn11.stormwidow-hold
+      - marker:thing.mn.ballast-crate
+      - name:door.mn11.stormwidow-hold
+  sends:
+    from: peak-39-m79
+    to: shipwreck-36-m82
+    lines:
+    - read:thing.mn.collector-rubbing
+    routes:
+    - - by: foot
+        to: outlaw-camp-36-m80
+        way: country
+        heading: west
+      - by: foot
+        to: shipwreck-36-m82
+        way: country
+        heading: south
+        note: along the beach from the landing
 - id: 30
   place: shipwreck-36-m82
   journal: text.journal.mn11.30
-  journalText: "Unbound scouts were searching the Stormwidow's hold. I took the kings' marker stone from a ballast crate before they could find it. It is carved with seven towers standing in water, one cut deeper than the rest. The scouts had the recipe for their seal with them. A wounded scout lies on the sand below the bow. She wants to talk."
+  journalText: I have the kings' marker stone from the Stormwidow's ballast. Seven towers standing in water are carved on
+    it, and one of them is cut deeper than the others. The Unbound were searching the hold for it. One of their scouts is
+    lying hurt on the sand below the bow, outside. He may know why they wanted it.
   objectives:
   - id: scout
     text: text.objective.mn11.scout
-    objectiveText: Speak to the wounded scout below the Stormwidow's bow.
+    objectiveText: Speak to the wounded scout on the sand below the Stormwidow's bow.
     target: npc.mn.tah-leesh
     completeWhen:
-      questStage: [quest.main.mn11, ≥, 35]
+      questStage:
+      - quest.main.mn11
+      - ≥
+      - 35
   successors:
   - to: 40
     when:
-      topicHeardFrom: [topic.mn11-scout-words, npc.mn.tah-leesh]
+      topicHeardFrom:
+      - topic.mn11-scout-words
+      - npc.mn.tah-leesh
   failForward:
   - to: 35
     when:
-      not: {npcAlive: npc.mn.tah-leesh}
+      not:
+        npcAlive: npc.mn.tah-leesh
   - to: 95
     when:
-      not: {npcAlive: npc.mn.never-writes-twice}
-  learns: [fact.mn11.marker-stone, fact.mn11.scouts-search]
+      not:
+        npcAlive: npc.mn.never-writes-twice
+  learns:
+  - fact.mn11.marker-stone
+  - fact.mn11.scouts-search
   information:
-    going: I have the marker stone, which shows seven towers in water with one marked. The Unbound wanted it too.
+    going: 'I have the marker stone, which shows seven towers in water with one of them marked. The Unbound wanted it too.
+      The hunt''s aim: find the Eye of Argonia, the old kings'' jewel that can heal every tree, at the Root, where all the
+      trees'' roots meet under the sea, before the Unbound do.'
     next: Speak to the wounded scout on the sand below the Stormwidow's bow.
     ways: Talk to her; she is unarmed and does not fight.
     carriers:
-    - {know: I have the stone and what it shows, by: [journal, 'name:thing.mn.marker-stone']}
-    - {know: the Unbound were after it, by: [journal, 'look:npc.mn.unbound-scout-3']}
-    - {know: a wounded scout waits below the bow, by: [journal, objective, 'marker:npc.mn.tah-leesh', 'name:npc.mn.tah-leesh']}
+    - know: I have the stone and what it shows
+      by:
+      - journal
+      - name:thing.mn.marker-stone
+    - know: the Unbound were after it
+      by:
+      - journal
+      - look:npc.mn.unbound-scout-3
+    - know: a wounded scout waits below the bow
+      by:
+      - journal
+      - objective
+      - marker:npc.mn.tah-leesh
+      - name:npc.mn.tah-leesh
 - id: 35
   place: shipwreck-36-m82
   journal: text.journal.mn11.35
-  journalText: "The wounded scout is dead. I should search her. Never-Writes-Twice will want the marker stone, so I must carry it back to Helstrom. She is in the Runners' Room of the Xanmeer there. Arorha's boat is still on the beach where I landed."
+  journalText: The wounded scout is dead, and I should look at what he had on him. After that the marker stone goes to Never-Writes-Twice
+    in the Runners' Room in Helstrom. The boat to Arorha is on the beach where I came ashore, and from Arorha I go back the
+    way I came, by Archon and Thorn.
   objectives:
   - id: report35
     text: text.objective.mn11.report35
-    objectiveText: Bring the marker stone to Never-Writes-Twice in the Runners' Room of the Xanmeer, Helstrom.
+    objectiveText: Bring the marker stone to Never-Writes-Twice in Helstrom.
     target: marker.mn11.skeith-landing, npc.mn.never-writes-twice
     completeWhen:
-      questStage: [quest.main.mn11, ≥, 90]
+      questStage:
+      - quest.main.mn11
+      - ≥
+      - 90
   successors:
   - to: 90
     when:
       all:
-      - topicHeardFrom: [topic.mn11-give-stone, npc.mn.never-writes-twice]
-      - hasItem: [thing.mn.marker-stone, 1]
+      - topicHeardFrom:
+        - topic.mn11-give-stone
+        - npc.mn.never-writes-twice
+      - hasItem:
+        - thing.mn.marker-stone
+        - 1
   failForward:
   - to: 95
     when:
-      not: {npcAlive: npc.mn.never-writes-twice}
-  learns: [fact.mn11.cellar-words]
-  directions: Boat from Skeith Isle to Arorha, then to Archon and up the rivers to Helstrom; Nesh-Deeka works in the Runners' Room, through the east door behind the throne of the Xanmeer, the great stone hall at the far end of the main street, and Never-Writes-Twice stands at its back.
+      not:
+        npcAlive: npc.mn.never-writes-twice
+  learns: []
   information:
-    going: I have the marker stone. The Unbound's leader wants the order's people to ask what moans in the cellar of Fort
-      Chalkmoth.
+    going: 'I have the marker stone. The scout who might have told me more is dead. The hunt''s aim: find the Eye of Argonia,
+      the old kings'' jewel that can heal every tree, at the Root, where all the trees'' roots meet under the sea, before
+      the Unbound do.'
     next: Bring the stone to Never-Writes-Twice at the back of the Runners' Room in Helstrom's Xanmeer.
-    ways: 'One way, the report. I may ask her about Fort Chalkmoth there.'
+    ways: none
     carriers:
-    - {know: the scrap's words, by: ['read:thing.mn11.scout-scrap']}
-    - {know: bring the stone to Never-Writes-Twice, by: [journal, objective, 'marker:npc.mn.never-writes-twice', 'name:door.mn.tally-room']}
+    - know: search her
+      by:
+      - journal
+      - name:thing.mn11.scout-scrap
+    - know: bring the stone
+      by:
+      - journal
+      - objective
+      - marker:npc.mn.never-writes-twice
+  sends:
+    from: shipwreck-36-m82
+    to: helstrom
+    lines:
+    - topic.mn11-way
+    routes:
+    - - by: boat
+        to: arorha
+        fare: 15
+      - by: boat
+        to: archon
+        fare: 30
+      - by: boat
+        to: thorn
+        fare: 45
+      - by: boat
+        to: tsonac
+        fare: 15
+      - by: rootworm
+        to: helstrom
+        fare: 25
 - id: 40
   place: helstrom
   journal: text.journal.mn11.40
-  journalText: "The wounded scout, Tah-Leesh, told me what her leader, Cuts-the-Old-Knot, says. Whoever serves the Toh-Reel-Ka, my order, should ask what moans in the cellar of Fort Chalkmoth. She did not know what it meant. The marker stone goes to Never-Writes-Twice. I will find her in Helstrom, at the Xanmeer, in the Runners' Room. Arorha's boat still lies on the beach where I came ashore."
+  journalText: The scout's name is Tah-Leesh. Cuts-the-Old-Knot, who leads the Unbound, says that whoever serves the Toh-Reel-Ka
+    should ask what moans in the cellar of Fort Chalkmoth. He doesn't know what she means by it. The marker stone goes to
+    Never-Writes-Twice in the Runners' Room in Helstrom. The boat to Arorha is on the beach where I came ashore, and from
+    there I go back the way I came, by Archon and Thorn.
   objectives:
   - id: report40
     text: text.objective.mn11.report40
-    objectiveText: Bring the marker stone to Never-Writes-Twice in the Runners' Room of the Xanmeer, Helstrom.
+    objectiveText: Bring the marker stone to Never-Writes-Twice in Helstrom.
     target: marker.mn11.skeith-landing, npc.mn.never-writes-twice
     completeWhen:
-      questStage: [quest.main.mn11, ≥, 90]
+      questStage:
+      - quest.main.mn11
+      - ≥
+      - 90
   successors:
   - to: 90
     when:
       all:
-      - topicHeardFrom: [topic.mn11-give-stone, npc.mn.never-writes-twice]
-      - hasItem: [thing.mn.marker-stone, 1]
+      - topicHeardFrom:
+        - topic.mn11-give-stone
+        - npc.mn.never-writes-twice
+      - hasItem:
+        - thing.mn.marker-stone
+        - 1
   failForward:
   - to: 95
     when:
-      not: {npcAlive: npc.mn.never-writes-twice}
-  learns: [fact.mn11.cellar-words]
-  directions: Boat from Skeith Isle to Arorha, then to Archon and up the rivers to Helstrom; Never-Writes-Twice stands at the back of the Runners' Room.
+      not:
+        npcAlive: npc.mn.never-writes-twice
+  learns:
+  - fact.mn11.cellar-words
   information:
-    going: I have the marker stone. Cuts-the-Old-Knot wants the order's people to ask what moans in the cellar of Fort
-      Chalkmoth, an Archwarden fort.
+    going: I have the marker stone. Cuts-the-Old-Knot wants the order's people to ask what moans in the cellar of Fort Chalkmoth,
+      an Archwarden fort.
     next: Bring the stone to Never-Writes-Twice at the back of the Runners' Room in Helstrom's Xanmeer.
-    ways: 'One way, the report. I may ask her about Fort Chalkmoth there.'
+    ways: none
     carriers:
-    - {know: Tah-Leesh's words about the cellar, by: [journal, 'line:topic.mn11-scout-words']}
-    - {know: bring the stone to Never-Writes-Twice, by: [journal, objective, 'marker:npc.mn.never-writes-twice', 'name:door.mn.tally-room']}
+    - know: Tah-Leesh's words about the cellar
+      by:
+      - journal
+      - line:topic.mn11-scout-words
+    - know: bring the stone to Never-Writes-Twice
+      by:
+      - journal
+      - objective
+      - marker:npc.mn.never-writes-twice
+      - name:door.mn.tally-room
+  sends:
+    from: shipwreck-36-m82
+    to: helstrom
+    lines:
+    - topic.mn11-way
+    routes:
+    - - by: boat
+        to: arorha
+        fare: 15
+      - by: boat
+        to: archon
+        fare: 30
+      - by: boat
+        to: thorn
+        fare: 45
+      - by: boat
+        to: tsonac
+        fare: 15
+      - by: rootworm
+        to: helstrom
+        fare: 25
 - id: 90
   place: helstrom
   journal: text.journal.mn11.90
-  journalText: "Never-Writes-Twice read the marker stone. The marked tower is one of the drowned spires off Lilmoth. The divers of Bell Station, east of Lilmoth, will know which. Finding that tower is the order's hunt. She paid me a hundred gold. I asked her about Fort Chalkmoth. She said it is a fort like any other. The scout told me to ask what moans in its cellar, though, so I mean to see it for myself, on my own account. I can go to Bell Station for the hunt or to Fort Chalkmoth first. Either one can wait while I do the other."
+  journalText: The seven towers on the stone are the drowned spires off Lilmoth. The divers of Bell Station, east of Lilmoth,
+    will know which of them is marked, and Never-Writes-Twice wants me to find it. She paid me a hundred gold. Then she asked
+    if the scouts had said anything about Fort Chalkmoth. The Unbound claim that something moans in the cellar there, and
+    she says that it's only the wind. I can go to Bell Station for the order, or look into that cellar for myself. Neither
+    has to come first.
   onEnter:
-  - takeItem: [thing.mn.marker-stone, 1]
-  learns: [fact.mn11.lilmoth-spires, fact.mn11.fort-like-any]
+  - takeItem:
+    - thing.mn.marker-stone
+    - 1
+  - giveGold: 100
+  learns:
+  - fact.mn11.lilmoth-spires
+  - fact.mn11.fort-like-any
   ending: complete
   endingId: e-reported
   information:
-    going: The marker on the stone points to a drowned spire off Lilmoth, and Bell Station's divers will know which. Never-Writes-Twice
-      calls Fort Chalkmoth a fort like any other, though the scout asked what moans in its cellar.
-    next: 'Two things are open, in either order: the order''s hunt, at Bell Station (MN13), and my own errand to see the
-      cellar of Fort Chalkmoth (MN12).'
-    ways: Either first; both are marked.
+    going: 'The marked tower is one of the drowned spires off Lilmoth, and Bell Station''s divers will know which. The Unbound
+      say that something moans in the cellar of Fort Chalkmoth, and Never-Writes-Twice says that it is the wind. The hunt''s
+      aim: find the Eye of Argonia, the old kings'' jewel that can heal every tree, at the Root, where all the trees'' roots
+      meet under the sea, before the Unbound do.'
+    next: 'Two things are open, in either order: Bell Station for the order (MN13), and the cellar of Fort Chalkmoth for myself
+      (MN12).'
+    ways: either first
     carriers:
-    - {know: the marked tower is off Lilmoth and Bell Station will know, by: [journal, 'line:topic.mn11-give-stone']}
-    - {know: Never-Writes-Twice's answer about Fort Chalkmoth, by: [journal, 'line:topic.mn11-give-stone', 'ask:topic.mn-fort-chalkmoth']}
-    - {know: both are open and which is which, by: [journal, 'line:topic.mn11-give-stone']}
+    - know: the spires and Bell Station
+      by:
+      - journal
+      - line:topic.mn11-give-stone
+      - ask:topic.mn11-bell-station
+    - know: the cellar
+      by:
+      - journal
+      - line:topic.mn11-give-stone
+      - ask:topic.mn-fort-chalkmoth
+    - know: both are open
+      by:
+      - journal
 - id: 95
   place: helstrom
   journal: text.journal.mn11.95
-  journalText: "I reported to Never-Writes-Twice, the order's officer. She is dead. I have no one left to report to, so I cannot carry the hunt on."
+  journalText: Never-Writes-Twice is dead. She ran the hunt for the Eye, and there is no one else in the Toh-Reel-Ka to take
+    my reports or tell me where to look next.
   ending: failed
   endingId: e-officer-dead
   information:
@@ -492,147 +1123,283 @@ stages:
     next: Nothing more in the main quest; the world stays open.
     ways: None.
     carriers:
-    - {know: the officer is dead and the hunt is over, by: [journal, 'message:95']}
+    - know: the officer is dead and the hunt is over
+      by:
+      - journal
+      - message:95
 endings:
 - id: e-reported
   when: the player gave Never-Writes-Twice the marker stone
-  world:
-  - {setFlag: [flag.mn11.done, true]}
-  seen: Never-Writes-Twice keeps the stone; MN12 and MN13 start at once, each with its journal entry and marker
-  rewards:
-  - {giveGold: 100}
+  seen: Never-Writes-Twice has the stone; MN12 and MN13 are both open
 - id: e-officer-dead
   when: Never-Writes-Twice died before the report
   world:
-  - {setFlag: [flag.main.thread-severed, true]}
+  - setFlag:
+    - flag.main.thread-severed
+    - true
   seen: the main quest's message that the thread of the hunt is broken; the world goes on
 terms:
-- {term: the Grey Tooth, meets: '10, journal', told: 'journal 10: the tooth-shaped crag, the seamark of Skeith Isle', ask: topic.mn11-errand}
-- {term: Skeith Isle, meets: '10, journal', told: 'journal 10 and topic.mn11-errand: the island where the crag stands, reached by the boat from Arorha', ask: topic.mn11-errand}
-- {term: the Stormwidow, meets: '20, read:thing.mn.collector-rubbing', told: 'the rubbing and journal 20: a ship beached
-    on Skeith Isle''s south-west shore', ask: topic.mn11-scout-who}
-- {term: the kings' marker stone, meets: '30, take', told: 'its name and journal 30: carved with seven towers in water,
-    one marked', ask: topic.mn11-give-stone}
-- {term: the seal's recipe, meets: '20, read:thing.mn.seal-recipe', told: 'its text: the grey paste, made to Cuts-the-Old-Knot''s
-    recipe', ask: topic.mn11-scout-who}
-- {term: Fort Chalkmoth, meets: '40, line:topic.mn11-scout-words', told: 'Tah-Leesh''s line: a fort of the Archwardens',
-  ask: topic.mn-fort-chalkmoth}
-- {term: the Archwardens, meets: '40, line:topic.mn11-scout-words', told: 'Never-Writes-Twice in topic.mn-fort-chalkmoth:
-    the Xeech-Leel''s wardens, whose garrisons man the old Imperial forts and roads', ask: topic.mn-fort-chalkmoth}
-- {term: Bell Station, meets: '90, line:topic.mn11-give-stone', told: 'her line: a divers'' station on an islet east of
-    Lilmoth, whose divers salvage the drowned spires', ask: topic.mn11-bell-station}
-- {term: the drowned spires off Lilmoth, meets: '90, line:topic.mn11-give-stone', told: 'her line: towers of the old kings''
-    land that sank, standing on the sea floor of Benthic Yobesh', ask: topic.mn11-bell-station}
+- term: the Grey Tooth and Skeith Isle
+  meets: 0 line
+  told: 'topic.mn11-way: a grey-green spire on an island off the east coast, reached by the boat from Arorha'
+  ask: topic.mn11-way
+- term: Ennodius Vanin, the Collector
+  meets: 0 line
+  told: 'topic.mn11-way: an Imperial relic-dealer who wants the Eye as well'
+  ask: topic.mn11-collector
+- term: the Stormwidow
+  meets: 10 read
+  told: 'the Collector''s note: a ship lying on the south-west beach of the same island'
+  ask: topic.mn11-scout-who
+- term: Fort Chalkmoth
+  meets: 30 line
+  told: 'topic.mn11-scout-words and topic.mn11-give-stone: an Archwarden fort with something moaning in its cellar'
+  ask: topic.mn-fort-chalkmoth
+- term: Bell Station and the drowned spires
+  meets: 40 line
+  told: 'topic.mn11-give-stone: a divers'' station east of Lilmoth; the spires stood on dry land in the old kings'' day'
+  ask: topic.mn11-bell-station
 topics:
-- id: topic.mn11-errand
-  label: Where am I to go now?
+- id: topic.mn11-way
+  label: How do I reach the Grey Tooth?
   person: npc.mn.never-writes-twice
-  stages: [10, 20, 30, 35, 40]
+  core: true
+  stages:
+  - 0
   essential: true
-  intent: 'Never-Writes-Twice. Tells: the crag on the map is the Grey Tooth, the seamark of Skeith Isle, a grey-green spire
-    sailors steer by; take the boat to Archon and on to Arorha, and the boat from Arorha across to the isle; the Collector''s hired men are
-    camped at the foot of its goat-path and dig in a small cave on its north face, so he knows something; find what they
-    found, and fight them or slip past as you like. Checks: nothing. Does: nothing.'
-  uses: [fact.mn11.collector-men]
+  intent: 'Never-Writes-Twice, at the back desk of the Runners'' Room, once she has recognised the crag (MN10 at 90). Tells:
+    the player goes to the Grey Tooth on Skeith Isle. Ennodius Vanin, the Imperial relic-dealer they call the Collector, wants
+    the Eye as well, and he has men digging in a small cave on the north face of the crag. She wants to know what they found.
+    Fight them or go round them, as the player likes. Go by Tsonac and Thorn, take the boat to Archon, another to Arorha,
+    and a third across to the south-west beach of the isle. The fares come to a hundred and thirty gold. Smugglers camp above
+    the beach and shoot at strangers. The Grey Tooth is the grey-green spire inland to the east; the Collector''s men have
+    a fire at the foot of the goat-path on its south side, and the cave is round on the north. Checks: nothing. Does: sets
+    stage 10.'
+  uses:
+  - fact.mn11.collector-men
+  - fact.mn11.skeith-road
+  - fact.mn10.grey-tooth
+  new: true
+- id: topic.mn11-collector
+  label: Who is Ennodius Vanin?
+  person: npc.mn.never-writes-twice
+  stages:
+  - 10
+  - 20
+  - 30
+  essential: false
+  intent: 'Never-Writes-Twice. Tells: he is an Imperial who buys and sells old things out of a warehouse full of them, and
+    he has wanted the Eye for longer than the Unbound have. He sells whatever he learns to whoever pays. He does his digging
+    with other people''s hands. Does: nothing.'
+  new: true
+- id: topic.mn11-nwt-waiting
+  label: (greeting)
+  person: npc.mn.never-writes-twice
+  kind: greeting
+  stages:
+  - 10
+  - 20
+  - 30
+  essential: false
+  intent: 'Never-Writes-Twice, while the player is still on the errand. Tells: she asks what the Collector''s men found at
+    the Grey Tooth. Does: nothing.'
+  new: true
+- id: topic.mn11-nwt-back
+  label: (greeting)
+  person: npc.mn.never-writes-twice
+  kind: greeting
+  stages:
+  - 35
+  - 40
+  essential: false
+  intent: 'Never-Writes-Twice, when the player comes back from Skeith Isle. She leads: she can see that the player has something
+    for her (its answer is topic.mn11-give-stone). Does: nothing.'
+  new: true
+- id: topic.mn11-scout-meets
+  label: (greeting)
+  person: npc.mn.tah-leesh
+  kind: greeting
+  stages:
+  - 10
+  - 20
+  - 30
+  essential: false
+  intent: 'Tah-Leesh, on the sand below the bow. He leads: he can''t stand and he hasn''t got a weapon, so please don''t.
+    Does: nothing.'
   new: true
 - id: topic.mn11-scout-who
   label: Who are you?
   person: npc.mn.tah-leesh
-  stages: [10, 20, 30]
+  stages:
+  - 10
+  - 20
   essential: false
-  intent: 'Tah-Leesh, lying on the sand below the bow. Tells: she is a scout of the Unbound, tribeless, sent with three
-    others to search the Stormwidow''s ballast for a stone of the old kings; she fell through a rotten deck and broke
-    her leg, and the others left her; they carry their leader''s recipe for the seal that closes a tree''s scar. She will
-    not fight; she cannot stand. Checks: nothing. Does: nothing.'
-  uses: [fact.mn11.scouts-search, fact.mn11.recipe]
+  intent: 'Tah-Leesh. Tells: he is a scout of the Unbound. Four of them were sent to search the ballast in this wreck for
+    a stone. He went through a rotten deck and broke his leg, and the others put him out here because of the noise he was
+    making. Does: nothing.'
+  uses:
+  - fact.mn11.scouts-search
   new: true
 - id: topic.mn11-scout-words
-  label: Your people wanted this stone. What else do you know?
+  label: Why did your people want this stone?
   person: npc.mn.tah-leesh
-  stages: [30]
+  core: true
+  stages:
+  - 30
   essential: true
-  intent: 'Tah-Leesh. Tells: she sees the player is of the Toh-Reel-Ka; her leader, Cuts-the-Old-Knot, says that whoever
-    serves the Toh-Reel-Ka should ask what moans in the cellar of Fort Chalkmoth, the Archwardens'' fort on the Chixathe
-    Mesa; she does not know what it means, only that her leader says it every time the order is named. Checks: nothing.
-    Does: sets stage 40.'
-  uses: [fact.mn11.cellar-words]
+  intent: 'Tah-Leesh, shown that the player has the stone. Tells: then he can stop hoping that the others find it. His name
+    is Tah-Leesh. He was only told that it shows where the Root is. He guesses that the player serves the Toh-Reel-Ka, because
+    the order is the only other one looking. There is a thing that Cuts-the-Old-Knot says about people like the player: whoever
+    serves the Toh-Reel-Ka should ask what moans in the cellar of Fort Chalkmoth. She says it whenever the order comes up.
+    He never dared ask her what it means. Checks: the player has the stone. Does: sets stage 40.'
+  when:
+    hasItem:
+    - thing.mn.marker-stone
+    - 1
+  uses:
+  - fact.mn11.cellar-words
+  - fact.mn11.scouts-search
+  new: true
+- id: topic.mn11-scout-after
+  label: (greeting)
+  person: npc.mn.tah-leesh
+  kind: greeting
+  stages:
+  - 40
+  essential: false
+  intent: 'Tah-Leesh, once he has talked. Tells: the smugglers might take him across to Arorha if he pays them, so the player
+    need not worry about him. Does: nothing.'
+  new: true
+- id: topic.mn11-scout-leader
+  label: What is Cuts-the-Old-Knot like?
+  person: npc.mn.tah-leesh
+  stages:
+  - 40
+  essential: false
+  intent: 'Tah-Leesh. Tells: she is the only one who ever told him what the trees go through. She is hard, but she eats last.
+    She is not mad, whatever the player has heard. Does: nothing.'
+  new: true
+- id: topic.mn11-scout-end
+  label: (greeting)
+  person: npc.mn.tah-leesh
+  kind: greeting
+  stages:
+  - 90
+  - 95
+  essential: false
+  intent: 'Tah-Leesh, still on the sand. Tells: he is waiting for a boat that will take him. Does: nothing.'
   new: true
 - id: topic.mn11-give-stone
-  label: Here is the stone from the Stormwidow, and a question about Fort Chalkmoth.
+  label: I found this stone aboard the Stormwidow.
   person: npc.mn.never-writes-twice
-  stages: [35, 40]
+  core: true
+  stages:
+  - 35
+  - 40
   essential: true
+  intent: 'Never-Writes-Twice, given the marker stone. Tells: she knows these towers. They are the drowned spires off Lilmoth,
+    which stood on dry land in the old kings'' day. The player should go to Bell Station, the divers'' station east of Lilmoth,
+    because the divers there will know which spire is marked. She pays a hundred gold. Then she asks, as if it hardly matters,
+    whether the scouts talked about Fort Chalkmoth, up on the mesa above Noota Nara. The Unbound like to say that something
+    moans in the cellar. It''s the wind. Fort Chalkmoth is an Archwarden fort like any other. Checks: the player has the stone.
+    Does: sets stage 90, whose start takes the stone and gives the gold.'
   when:
-    hasItem: [thing.mn.marker-stone, 1]
-  intent: "Never-Writes-Twice. Checks: hasItem [thing.mn.marker-stone, 1]. Tells: the seven towers are the drowned
-    spires off Lilmoth, towers of the old kings' land that sank, standing on the sea floor of Benthic Yobesh; the
-    divers of Bell Station, a salvage station on an islet east of Lilmoth, have dived them for years and will know
-    which tower this is; go there by boat from Lilmoth; that is the hunt, and it comes before anything. To the cellar:
-    Fort Chalkmoth is an Archwarden fort like any other, on the Chixathe Mesa above Noota Nara, and an Unbound scout's
-    words are worth nothing; carters hear the wind. She pays a hundred gold. Does: sets stage 90, whose start takes the
-    stone."
-  uses: [fact.mn11.lilmoth-spires, fact.mn11.fort-like-any]
+    hasItem:
+    - thing.mn.marker-stone
+    - 1
+  uses:
+  - fact.mn11.lilmoth-spires
+  - fact.mn11.fort-like-any
+  - fact.mn11.marker-stone
   new: true
 - id: topic.mn-fort-chalkmoth
   label: What is Fort Chalkmoth?
   person: npc.mn.never-writes-twice
-  stages: [40, 90]
+  stages:
+  - 90
   essential: false
-  intent: "Never-Writes-Twice, first speaker of this shared topic. Tells: an old Imperial fort on the Chixathe Mesa
-    above Noota Nara; the Archwardens, the Xeech-Leel's wardens, whose garrisons man the old Imperial forts and the
-    roads, have a garrison there and take a toll on the chalk carts; it is a fort like any other; a Toh-Wo may sleep in
-    its barracks. Checks: nothing. Does: nothing."
-  uses: [fact.mn11.fort-like-any]
+  intent: 'Never-Writes-Twice, first speaker of this shared topic. Tells: an old Legion fort on the Chixathe Mesa, just north-west
+    of Noota Nara, with chalk-white walls. Boats go from Archon to Inoja and from Inoja to Noota Nara. The Archwardens, the
+    soldiers who man the marsh''s old forts and roads for its rulers, have a garrison there and take a toll on the chalk carts.
+    She served there. There is nothing in the cellar but the cold. Does: nothing.'
+  uses:
+  - fact.mn11.fort-like-any
   new: true
 - id: topic.mn11-bell-station
   label: What is Bell Station?
   person: npc.mn.never-writes-twice
-  stages: [90]
+  stages:
+  - 90
   essential: false
-  intent: 'Never-Writes-Twice. Tells: a salvage station of huts on a bare islet east of Lilmoth, named for the
-    diving bell an Imperial salvage company once worked there; Lilmoth''s merchant council keeps a crew of divers there who bring up bronze and stones from the
-    drowned spires; its steward weighs every find and sells potions for breathing water; the boat goes from Lilmoth.
-    Checks: nothing. Does: nothing.'
-  uses: [fact.mn11.lilmoth-spires]
+  intent: 'Never-Writes-Twice. Tells: a few huts on a bare islet east of Lilmoth, with a boat from the city''s quay. The merchants
+    of Lilmoth pay a crew of divers there to bring up bronze and carved stone from the spires. Does: nothing.'
+  uses:
+  - fact.mn11.lilmoth-spires
   new: true
 - id: topic.mn11-nwt-greet
   label: (greeting)
   person: npc.mn.never-writes-twice
   kind: greeting
-  stages: [90]
+  stages:
+  - 90
   essential: false
-  intent: 'Never-Writes-Twice, after the report. Tells: Bell Station first; the Unbound will not wait. Checks: nothing.
-    Does: nothing.'
-  uses: [fact.mn11.lilmoth-spires]
+  intent: 'Never-Writes-Twice, after the report. Tells: Bell Station, before the Unbound think of it. Does: nothing.'
   new: true
 - id: topic.mn-the-hunt
   label: Remind me what we are hunting, and why.
   person: npc.mn.never-writes-twice
-  stages: [10, 20, 30, 35, 40, 90]
+  stages:
+  - 10
+  - 20
+  - 30
+  - 90
   essential: false
-  intent: 'Never-Writes-Twice answering the shared topic (first written by Nesh-Deeka in MN05). Tells: The Eye of Argonia is the lost jewel of the old priest-kings, cut from Hist amber; it sits at the Root, the place under the sea where the roots of every Hist meet, behind a gate the last king sealed; used where it sits it can heal every tree. The Unbound drain sap to brew a draught strong enough to kill whatever guards the Root, and their leader, Cuts-the-Old-Knot, wants the Eye. The order means to reach the Root first, use the Eye in place to heal the trees, and stop the Unbound. So far: the glass Eye in Gideon, its setting, the Pale Harvest''s keystone, the knights'' tomb and its disc, and the map from Vicrium, which points to the Grey Tooth. Checks: nothing. Does: nothing.'
-  uses: []
+  intent: 'Never-Writes-Twice, her row on the shared topic. Tells: the hunt is for the Eye of Argonia, the jewel cut by the
+    old priest-kings from Hist amber (the trees no longer make solid sap); it lies at the Root, the place under the sea where
+    the roots of every Hist meet, behind a gate the last king sealed; used where it sits it can heal every sick tree. The
+    Unbound drain sap for a draught strong enough to kill the beast that guards the Root, so they mean to reach it first;
+    the order''s aim is to find the Root before them and have the player use the Eye there. So far: the knights'' map led
+    to the Grey Tooth on Skeith Isle, where a carved stone of the old kings once stood that shows the way to the Root. Does:
+    nothing.'
   new: false
 review:
-  reviewer: writer's lore checks (quest-write §5); quest-reviewer round to follow
   findings:
-  - {id: L1, severity: lore, ids: [truth.t1], finding: 'The Stormwidow, Bramman''s Brethren''s ship, run aground in 4E
-      181.', answer: 'sourced: place record shipwreck-36-m82 (history)'}
-  - {id: L2, severity: lore, ids: [truth.t2, things.thing.mn.collector-rubbing], finding: The Collector sells what he learns
-      to whoever pays., answer: 'sourced: main-plot.md §4 (Ennodius Vanin)'}
-  - {id: L3, severity: lore, ids: [truth.t5, topics.topic.mn-fort-chalkmoth], finding: 'Fort Chalkmoth is the Archwardens''
-      fort; the order keeps dreamers in its cellar; Never-Writes-Twice hides it.', answer: 'sourced: argonia-4e201-state.md
-      §2.5, §11.2; main-plot.md §3, §4; place record fort-chalkmoth'}
-  - {id: L4, severity: lore, ids: [topics.topic.mn11-bell-station], finding: Bell Station and its steward., answer: 'sourced:
-      place record bell-station'}
-  - {id: L5, severity: lore, ids: [stages.10], finding: 'Rotten decks; the cave is an addition to the bare crag.', answer: 'sourced:
-      place records peak-39-m79 and shipwreck-36-m82 (sources, still to add)'}
-  - {id: L6, severity: lore, ids: [things.thing.mn.seal-recipe], finding: 'The seal''s recipe, grey caps and dried root:
-      the paste numbs the scar.', answer: 'sourced: main-plot.md §3 (a paralysis poison to her recipe); the ingredients
-      are the least reading and are fixed by the poison''s template at build'}
-  - {id: L7, severity: lore, ids: [things.thing.mn11.scout-scrap, stages.35], finding: 'Gap filled: the scrap of bark
-      that carries the scout''s words if she is dead.', answer: 'gap: the plot gives only her spoken words; the scrap keeps
-      MN12''s opening true when she dies'}
-  - {id: L8, severity: lore, ids: [cast.npc.mn.tah-leesh, placements], finding: 'Names filled: Tah-Leesh (the wounded
-      scout); Collector''s Hireling; Unbound Scout; Vanin''s Rubbing; Stormwidow''s Ballast Crate; Grey Tooth Cave.', answer: 'gap:
-      unnamed in the plot; checked against 86-never-reuse-names.md and story/data (no hit)'}
+  - id: L1
+    severity: lore
+    ids:
+    - truth.t1
+    finding: The Stormwidow, Bramman's Brethren's ship, run aground in 4E 181.
+    answer: 'sourced: place record shipwreck-36-m82 (history)'
+  - id: L2
+    severity: lore
+    ids:
+    - truth.t2
+    - things.thing.mn.collector-rubbing
+    finding: The Collector sells what he learns to whoever pays.
+    answer: 'sourced: main-plot.md §4 (Ennodius Vanin)'
+  - id: L3
+    severity: lore
+    ids:
+    - truth.t5
+    - topics.topic.mn-fort-chalkmoth
+    finding: Fort Chalkmoth is the Archwardens' fort; the order keeps dreamers in its cellar; Never-Writes-Twice hides it.
+    answer: 'sourced: argonia-4e201-state.md §2.5, §11.2; main-plot.md §3, §4; place record fort-chalkmoth'
+  - id: L4
+    severity: lore
+    ids:
+    - topics.topic.mn11-bell-station
+    finding: Bell Station and its steward.
+    answer: 'sourced: place record bell-station'
+  - id: L7
+    severity: lore
+    ids:
+    - things.thing.mn11.scout-scrap
+    - stages.35
+    finding: 'Gap filled: the scrap of bark that carries the scout''s words if she is dead.'
+    answer: 'gap: the plot gives only her spoken words; the scrap keeps MN12''s opening true when she dies'
+  - id: L8
+    severity: lore
+    ids:
+    - things.thing.mn.seal-recipe
+    finding: The seal is made of imp stool and canis root.
+    answer: 'sourced: both have Skyrim''s Paralysis effect (Skyrim.esm:04DA23, 06ABCB); main-plot.md §3 (a paralysis poison)'

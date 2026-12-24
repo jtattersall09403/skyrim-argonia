@@ -64,7 +64,7 @@ def moves_only(s, form) -> bool:
     # No successor in the record: the quest form's own ways on from this stage (a take or a use trigger, a line that
     # sets the stage), none of them a death or a skill check.
     n = s["id"]
-    ways = [t["kind"] for t in (form or {}).get("triggers", []) if t.get("prerequisite", 0) <= n < t["sets"]]
+    ways = [t["kind"] for t in (form or {}).get("triggers", []) if t.get("prerequisite", 0) <= n < t.get("sets", 0)]
     ways += ["skill" if any(c["is"] == "skill_at_least" for c in ln["conditions"]) else "line"
              for ln in (form or {}).get("lines", []) if ln["first_stage"] <= n <= ln["last_stage"]
              and any(r["do"] == "set_stage" for r in ln["results"])]

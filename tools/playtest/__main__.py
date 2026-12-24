@@ -50,6 +50,7 @@ def main(argv=None) -> int:
     rr.add_argument("--choose", help="the ending id the player means to take")
     rr.add_argument("--check", action="store_true", help="only validate the record: one line per fault")
     rr.add_argument("--new", action="store_true", help="make the session and print its opening; play it with do")
+    rr.add_argument("--gold", type=int, default=0, help="the player's purse at the start of a run with no --after")
     rr.add_argument("--after", nargs="+", default=[], metavar="EARLIER[@ENDING[!]]",
                     help="earlier records, each played to a completed ending (or the named ending stage) first; @STAGE! takes one as ended there unplayed")
     rr.add_argument("--max-commands", type=int, default=60)
@@ -91,12 +92,12 @@ def main(argv=None) -> int:
                 return 1 if bad else 0
             if a.new:
                 folder, screen = R.new(a.record, root=Path(a.out), know=a.know, way=a.way, choose=a.choose,
-                                       max_commands=a.max_commands, after=a.after)
+                                       max_commands=a.max_commands, after=a.after, gold=a.gold)
                 print(f"session: {folder}\n\n{screen}")
                 return 0
             from tools.playtest import runner
             folder = runner.run_record(a.record, know=a.know, way=a.way, choose=a.choose,
-                                       max_commands=a.max_commands, root=Path(a.out), after=a.after)
+                                       max_commands=a.max_commands, root=Path(a.out), after=a.after, gold=a.gold)
             print(f"run: {folder}")
             print((folder / "run.json").read_text())
             return 0

@@ -74,7 +74,8 @@ condition or action wants held, sets the flags a condition reads, hears the topi
 people a condition needs dead and presses each button of a choice. What carries into the played quest: things held,
 gold, flags, counters, the dead, faction ranks, enabled and disabled refs, doors, topics heard and each earlier quest's
 current stage (so `questStage` and `stageEverReached` on it hold); the played record's `startWhen`, when it has one, must
-hold of that state. The earlier quests' journals are not shown to the player (what it knows comes from `--know`).
+hold of that state. Without `--after`, the pack starts with each thing whose `where` begins "carried by the player"
+and the purse with `--gold <n>`. The earlier quests' journals are not shown to the player (what it knows comes from `--know`).
 After each action in the played quest every loaded quest's successors that depend only on state (`questStage`,
 `stageEverReached`, `hasItem`, `flag`, `counterAtLeast`, `npcAlive`) are tried and applied silently. A record that
 cannot reach the ending asked for stops the run with a harness error saying so. The run's `run.json` names the
@@ -104,6 +105,7 @@ on that word shows the topic's `fallback` and the topic is not heard.
 | `endingScene: <id>`, siblings `messages: [texts]`, `before: [actions]` | `before` applied silently, then "The screen fades to black." and each message in order |
 | `setPlayerName: true` | "What is your name?"; every command but `answer` is refused until `name <name>`, which `look` uses after |
 | `killNpc: <npc>` | "<name> is dead." |
+| `fightToYield: <npc>` | "<name> draws and comes at you."; `fight <name> win` then makes them yield, which `yielded` [npc] waits for |
 | `raiseSkill: [skill, n]` | "<Skill> increased by n." |
 | `grantMapMarker: <ref or place>` | "Map marker added: <name>" |
 | `setFactionRank: [faction, rank]` | "You are now <rank> of <faction>" |

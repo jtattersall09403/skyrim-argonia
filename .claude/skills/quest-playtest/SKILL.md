@@ -75,7 +75,9 @@ characters (one able in every skill, one new); an unreached stage is a finding b
   have, in their own words, and it is all the next quest's player is told. A line's first quest runs with none. A
   later quest takes `--after` the records before it so their state carries, as the form game does; where an earlier
   quest cannot be played on paper (its own record is still being fixed), `--after <earlier.yaml>@<ending>!` takes it
-  as ended there unplayed, and the player's `--know` says what that ending told them. A
+  as ended there unplayed, and the player's `--know` says what that ending told them. A run with no `--after`
+  starts with every thing whose `where` begins "carried by the player" in the pack and `--gold <n>` in the purse:
+  give what a player has by then, enough for the fares. A
   form-based run of a later quest also takes `--after` the quests before it, so its state and things are loaded.
 - **Ways and choices.** The player chooses freely. Where a stage has several ways through or the quest has a choice,
   one passing run per way and per ending is owed: a later run steers with `--way` or `--choose`, which tells the player only which way the game expects of their build.

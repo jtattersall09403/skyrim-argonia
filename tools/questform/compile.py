@@ -355,6 +355,8 @@ class Compiler:
             else:
                 self.death_moves.setdefault(npc, set()).add(frm)
                 self._trigger("death", npc, frm, to, until)
+        elif term == "yielded":                 # the end of the fight a stage's `fightToYield` starts
+            self._trigger("yield", self.use(a[0], where), frm, to, until)
         elif term in ("questStage", "stageEverReached"):
             q, n = (a[0], a[2]) if term == "questStage" else (a[0], a[1])
             if term == "questStage" and a[1] not in ("=", "≥"):
@@ -525,6 +527,8 @@ class Compiler:
             elif term == "fadeToBlack":
                 out.append({"do": "fade", "to": "black"})
                 clear = True
+            elif term == "fightToYield":        # a fight the person gives up when badly hurt; `yielded` moves on from it
+                out.append({"do": "fight_to_yield", "ref": self.use(a[0], where)})
             elif term == "killNpc":
                 out.append({"do": "kill", "ref": self.use(a[0], where)})
             elif term == "setPlayerName":
@@ -1097,11 +1101,10 @@ class Compiler:
                 # a person placed in a hostile-held place stands with its people, as Skyrim's bandits share one
                 # faction and hold their captives as friends (BanditFaction: CaptiveFaction, dunPrisonerFaction
                 # friends): the place's town faction, from its draft
-                # (a place with no people has no town faction and nobody to spare)
-                if not (NW_PLACES / r["place"] / "formids.json").exists():
-                    self.refuse("placement", where, f"{ref}: {r['place']} is not drafted yet, so its people's "
-                                "faction is not known")
-                elif (fac := _place_faction(r["place"], "town")) is not None:
+                # (a place with no people has no town faction and nobody to spare; a place not drafted yet has no
+                # faction to give, and the form stays unbuilt on the person's `not-placed` until it is)
+                if ((NW_PLACES / r["place"] / "formids.json").exists()
+                        and (fac := _place_faction(r["place"], "town")) is not None):
                     o["allies"] = [fac]
             elif r.get("band"):
                 # a band outside the place's law keeps a law of its own, as Skyrim's caravans and hirelings do
