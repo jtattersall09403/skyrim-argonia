@@ -27,7 +27,13 @@ MADE = Path.home() / ".argonia" / "cache" / "ware"
 
 
 # clay, cloth, basketry and iron round over their facets; past this angle between two faces an edge is an edge
-ROUNDED = dict(glaze=50, fired=48, smoked=48, ivory=62, wicker=48, rush=60, straw=62, cord=70, iron=40, madder=70)
+ROUNDED = dict(glaze=50, fired=48, smoked=48, ivory=62, wicker=48, rush=60, straw=62, cord=70, iron=40, madder=70, linen=62, indigo=70, fleece=70)
+
+# cloths the kit has no map for: its ivory cloth steeped in a colour the vertices carry (the kit's own stain, finish.py),
+# so a dye costs no texture. deep and worn are linear, 0 to 255
+DYES = dict(linen={"substrate": "ivory", "deep": [138, 111, 84], "worn": [168, 140, 110]},
+            indigo={"substrate": "ivory", "deep": [16, 33, 52], "worn": [30, 54, 74]},
+            fleece={"substrate": "ivory", "deep": [45, 30, 21], "worn": [70, 50, 36]})
 
 
 def kit_path():
@@ -36,6 +42,8 @@ def kit_path():
             sys.path.insert(0, str(p))
     if str(ROOT) not in sys.path:
         sys.path.append(str(ROOT))
+    import finish
+    finish.STAINS.update(DYES)
 
 
 def make(only=None) -> dict:
@@ -53,6 +61,7 @@ def make(only=None) -> dict:
     from .pieces import PIECES
     names = sorted(only or PIECES)
     meta = json.loads((SITE / "materials/index.json").read_text())
+    meta.update(finish.surfaces(meta, DYES))
     out = Path(tempfile.mkdtemp(prefix="stock-", dir=_dir(MADE)))
     (out / "atlas").mkdir()
     pieces, blocks, res = {}, ([], []), []
@@ -115,6 +124,7 @@ def install(out: Path) -> int:
     """The models set among our derived files, and each a static of ours (kit_statics.json, its key kept for life)."""
     from tools.navmesh.nif_bounds import bounds
     from tools.places import kit_intake
+    from tools.places.assets.resolve import remade
 
     from .pieces import PIECES
     dest = _dir(OUT / "meshes/Argonia/Townware")
@@ -132,6 +142,7 @@ def install(out: Path) -> int:
                 bases[name + "Store"] = {**row, **use["store"]}
         near = PIECES.get(name, {})
         (dest / f"{name}.nif").write_bytes(seated(f.read_bytes(), near["markers"]) if near.get("markers") else f.read_bytes())
+    remade(DERIVED)
     tmp = out / "bases.json"
     tmp.write_text(json.dumps(bases))
     kit_intake.statics(out, NAMESPACE, bases_file=tmp)

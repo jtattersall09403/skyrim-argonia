@@ -1,0 +1,569 @@
+"""A room whose builder furnished it: `furnish.json` beside `room.json`, taken in with one run.
+
+    python -m tools.places.placing furnish <place> <room> [--from FOLDER] [--out DIR] [--no-sheet]
+
+The builder said how each main piece stands to the room and to the others (`put`, docs/furnish-while-building.md in
+the city kit's repository). His pose is not used: the kit's own put.py works the same relation out again here on the
+room's drawn triangles with each piece's real reach. Each is then let down until it touches, the goods are laid on the
+real tops, the room is proved whole once, and only the rows that changed are written. What fails is one line for the
+builder (`back.txt`): a relation, a piece or the room is his to change, never the pose here.
+"""
+from __future__ import annotations
+
+import importlib.util
+import json
+import re
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+
+from .lay import number
+
+HERE = Path(__file__).parent
+MOVED = 0.05         # a piece that comes to stand this far from where the kit's check had it is said
+VARIED = 5           # fewer shapes than this on one top read as one thing copied
+OPEN = ("King of the Murkmire.esp:08EADD", "ware:DeepBasket", "ware:OpenCrate")      # what is seen into from above
+MUST = ("bed",)      # what a room is never without, said `must` or not
+
+
+def kit_put(folder: Path):
+    """The kit's put.py, of the same checkout the room came from."""
+    f = next((p / "kits/core/furnish/put.py" for p in folder.resolve().parents if (p / "kits/core/furnish/put.py").exists()), None)
+    if f is None:
+        raise SystemExit(f"furnish: no kits/core/furnish/put.py above {folder}: give the room's own folder in the kit's checkout (--from)")
+    spec = importlib.util.spec_from_file_location("kit_furnish_put", f)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+def out_of_reach(folder: Path, record: dict, furnish: dict, solids: list, pieces: dict) -> dict:
+    """{id: words} of the beds, seats and work places nobody can come to and use, by the kit's own check run here again:
+    a builder who hands over past his check is told the same thing by the intake."""
+    import copy
+    f = next(p / "kits/core/furnish/check.py" for p in folder.resolve().parents if (p / "kits/core/furnish/check.py").exists())
+    sys.path.insert(0, str(f.parents[1]))
+    try:
+        spec = importlib.util.spec_from_file_location("kit_furnish_check", f)
+        m = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(m)
+        faults = m.check(copy.deepcopy(record), copy.deepcopy(furnish), solids, dict(pieces=pieces, digest=furnish.get("table")))[0]
+    finally:
+        sys.path.remove(str(f.parents[1]))
+    return {i: w for i, w in faults if w.startswith("nobody ")}
+
+
+class Drawn:
+    """The room's drawn triangles, asked the way put.py asks its boxes."""
+
+    def __init__(self, rays, solids):
+        self.rays, self.solids = rays, solids
+
+    def cast(self, o, d, most=30.0):
+        t, _prim, _n = self.rays.cast(np.asarray(o, float).reshape(-1, 3), np.asarray(d, float), most)
+        return np.where(np.isfinite(t), t, most)
+
+    def inside(self, p, skin=0.0):
+        return self.solids.inside(p, skin)
+
+
+def real(words: list, table: dict) -> tuple[dict, list]:
+    """The table's rows of the pieces used, their outlines drawn from the real shape instead (table.py), and those
+    whose shape is no longer the one the table was measured from."""
+    from . import table as shapes
+    out, stale = {}, []
+    for w in dict.fromkeys(words):
+        if w in table and w in shapes.words():
+            out[w] = shapes.row(w, shapes.words()[w], exact=True)
+            if out[w]["digest"] != table[w].get("digest"):
+                stale.append(w)
+    return out, stale
+
+
+def moved_room(his: dict, ours: dict) -> list:
+    """The spots of the builder's record that are elsewhere in the room taken in here: he furnished another export of it."""
+    near = [q["position"][:3] for q in ours.get("reserves") or []]
+    lost = [q.get("id") or q["role"] for q in his.get("reserves") or [] if q["role"] != "light"
+            and min((float(np.linalg.norm(np.subtract(q["position"][:3], p))) for p in near), default=9.0) > MOVED]
+    if his.get("arrival") and ours.get("arrival") and np.linalg.norm(np.subtract(his["arrival"][:3], ours["arrival"][:3])) > MOVED:
+        lost.append("the way in")
+    return lost
+
+
+def said_wrong(rows: list, pieces: dict) -> dict:
+    """{id: words} of the rows that are not taken as they are written."""
+    bad = {}
+    for r in rows:
+        if r.get("made") and not r.get("piece"):
+            bad[r["id"]] = f"it is asked for and not made yet: {r['made']}"
+        elif not r.get("put"):
+            bad[r["id"]] = "it has no `put`: a pose with no relation is not taken"
+        elif r.get("role") != "goods" and r.get("piece") not in pieces:
+            bad[r["id"]] = f"no piece is called '{r.get('piece')}'"
+    return bad
+
+
+def _along(row: dict, t) -> list | None:
+    """The way a piece may slide a hand's breadth and still stand as its relation says: along its own back."""
+    if t.on is not None or not {"against", "hung", "at", "middle"} & set(row["put"]):
+        return None
+    v = t.way(t.piece["front"])
+    return [round(float(-v[1]), 4), round(float(v[0]), 4)]
+
+
+def tip(base: str) -> tuple:
+    """Where a hung thing is tied: the middle of its highest points, in its own frame."""
+    b = _body(base, lies=False)
+    q = b.tris.reshape(-1, 3)
+    return (*map(float, q[q[:, 2] > b.hi[2] - 0.02][:, :2].mean(0)), float(b.hi[2]))
+
+
+def let_down(room, t, z: float, top: tuple) -> dict:
+    """The cord that lets a hung thing down, and its place under it: cords are made in quarters of a metre, so the thing hangs
+    as near under the wanted height as one of them reaches, never lower. top: where its own highest point is, over its foot."""
+    from .proposal import CORDS
+    x, y = np.asarray(t.world(top[:2])).reshape(-1)[:2]
+    head = z + top[2]
+    gap = float(room.world.cast(np.array([[x, y, head - 0.02]]), [0.0, 0.0, 1.0])[0]) - 0.02
+    cm = max((c for c in CORDS if c / 100 <= gap), default=0)
+    up = gap - cm / 100 + 0.006
+    pose = [*t.pose[:2], z + up, float(np.degrees(t.pose[3]))]
+    return dict(pose=pose, **({"cord": [cm, [float(x), float(y), head + up - 0.006]]} if cm else {}))
+
+
+def things(record: dict, furnish: dict, room, laid_out: dict) -> list:
+    """The layout's things: each piece where its relation put it, with who stands at it."""
+    from . import table as shapes
+    held = list(dict.fromkeys(q["role"] for q in record.get("reserves") or [] if q["role"] != "light"))
+    held += [q["was"] for q in record.get("reserves") or [] if q.get("was")]
+    held += [i for r in furnish["things"] if (i := (r.get("put") or {}).get("fills"))]      # a sleeper gets up at the bed's own marker
+    sat_at = {(r.get("put") or {}).get("at") for r in furnish["things"] if r.get("role") == "seat"}
+    out = []
+    for r in furnish["things"]:
+        t = room.things.get(r["id"])
+        if t is None or t.piece.get("run"):      # what a run of goods is made of is laid out by `goods`
+            continue
+        w, k = r["put"], t.piece["kind"]
+        x, y, z, a = t.pose
+        on = t.on if t.on in room.things else None
+        row = dict(id=r["id"], base=laid_out[r["piece"]], word=r["piece"], role=r.get("role"), front=t.piece["front"], why=r["why"],
+                   put_at=dict(pose=[x, y, z, float(np.degrees(a))], on=on, air=k in ("hung", "over"), along=_along(r, t)))
+        if (lean := shapes.words().get(r["piece"], {}).get("tip")):      # a flat thing hung up: a map, a tapestry
+            row["tip"] = lean
+        if (room.parts.get(t.on) or {}).get("role") == "light":      # a pot on the fire stands where the fire is
+            row["put_at"]["fire"] = True
+        if not (r.get("must") or r.get("role") in MUST):
+            row["optional"] = True
+        if "use" in t.piece and r["id"] not in sat_at and t.on is None:
+            row["users"] = ["reach" if t.piece["kind"] in ("container", "shelf") else "front"]
+        if held:             # the reserves are the builder's own notes: his furniture stands where he put it, and the walk is proved
+            row["takes"] = held
+        if k == "over" and w.get("foot") is not None:      # let down on a cord of its own from what is over it
+            row["put_at"].update(let_down(room, t, z, tip(row["base"])))
+        out.append(row)
+    return out
+
+
+def spread(room, name: str, much: dict, seed: str, items: list, most=None) -> list:
+    """What stands on a top built into the room: each of its boards read as a surface from the drawn triangles
+    (lay.Ground.built), then things in twos and threes where there is room for them, as thick as `much` says.
+    items: [(base, Body)]. [(base, pose, the way it may slide)]."""
+    from . import lay as goods_
+    p = room.part(name)
+    a = p.get("turn", 0.0)
+    w, d, tall = p["extent"] if "extent" in p else (*p["size"], 1.3)
+    if d > w and "extent" not in p:       # a part drawn end on: things stand along its long side
+        a, w, d = a + np.pi / 2, d, w
+    t, f = np.array([np.cos(a), np.sin(a)]), np.array([-np.sin(a), np.cos(a)])
+    at = np.asarray(p["at"], float)
+    cast = room.world.cast
+    boards, z = [], at[2] + tall + 0.15
+    probe = np.array([at[:2] + t * w * u + f * d * v for u in (-0.3, 0.0, 0.3) for v in (-0.2, 0.0, 0.2)])
+    while z > at[2] + 0.3:        # each level below the last, down to what is no longer a top
+        top = z - float(np.median(cast(np.column_stack((probe, np.full(len(probe), z))), [0.0, 0.0, -1.0])))
+        if top < at[2] + 0.25:
+            break
+        boards.append(top)
+        z = top - 0.12
+    out = []
+    for b, top in enumerate(boards):
+        g = goods_.Ground.built(cast, [*at[:2], top], t, f, (w / 2, w / 2, d / 2, d / 2))
+        area = float(np.isfinite(g.first).sum()) * goods_.CELL ** 2
+        for base, (x, y, zz, yaw) in goods_.strew(g, items, [seed, b], max(much["least"], min(30, round(area * much["table"]))), much["cover"], most=most):
+            xy = at[:2] + t * x + f * y
+            out.append((base, [float(xy[0]), float(xy[1]), zz, float(np.degrees(a)) + yaw], [float(t[0]), float(t[1])]))
+    return out
+
+
+def _body(base: str, lies: bool = True):
+    """Its shape as it lies when put down (resting.py), or as it is modelled where it is hung."""
+    from tools.places.ware import key_of
+
+    from .body import Body
+    from .resting import tip as rest
+    base = key_of(base[5:]) if base.startswith("ware:") else base
+    return Body.of(base, rest(base) if lies else None)[1]
+
+
+def as_it_lies(row: dict) -> dict:
+    """A row of ours for a loose thing put down, with the turn it lies in."""
+    from tools.places.ware import key_of
+
+    from .resting import tip as rest
+    lean = rest(key_of(row["base"][5:]) if row["base"].startswith("ware:") else row["base"])
+    return dict(row, tip=list(lean)) if lean else row
+
+
+def size(base: str) -> tuple:
+    b = _body(base)
+    return tuple(float(v) for v in b.hi - b.lo)
+
+
+def ranged(t, bases: list, fill: float, seed: str) -> list:
+    """What a run of goods along a wall is made of: tall things at its back and smaller ones before them, or things hung
+    side by side, each at its own real size, together in groups. [(base, pose, the way it may slide)]."""
+    wide, deep, tall = t.piece["size"]
+    hung = t.piece["kind"] == "hung"
+    out_, back = t.way("-y"), t.way("+y")                 # into the room, and to the wall
+    way = np.array([out_[1], -out_[0]]) * -1.0            # left to right as one looks at the wall
+    foot = np.asarray(t.pose[:2], float) + back * deep / 2
+    boxes = {q: _body(q, lies=not hung) for q in dict.fromkeys(bases)}
+    out, lanes, last = [], [], None
+
+    def stand(base, u, off, yaw, z):
+        b = boxes[base]
+        a = np.radians(yaw)
+        P = b.tris.reshape(-1, 3)[:, :2] @ np.array([[np.cos(a), np.sin(a)], [-np.sin(a), np.cos(a)]])
+        x, y = P @ way, P @ back
+        at = foot + way * (u - x.min()) - back * (off + y.max())
+        return [float(at[0]), float(at[1]), z, float(yaw)], float(np.ptp(x)), off + float(np.ptp(y))
+
+    for lane in range(1 if hung else 2):
+        u, k = -wide / 2, 0
+        left = 2 + int(number(seed, lane, "first") * 3)
+        while u < wide / 2:
+            n = [number(seed, lane, k, q) for q in ("kind", "gap", "yaw", "off", "high", "bare")]
+            k += 1
+            big = max(float(np.prod((b.hi - b.lo)[:2])) for b in boxes.values())
+            fits = [q for q, b in boxes.items() if lane == 0 or (float(np.prod((b.hi - b.lo)[:2])) < 0.75 * big + 0.02 and b.hi[2] - b.lo[2] < 0.65)]
+            fits = [q for q in fits if q != last] or fits
+            if not fits:
+                break
+            base = last = fits[int(n[0] * len(fits))]
+            w, d, h = boxes[base].hi - boxes[base].lo
+            turned = np.degrees(t.pose[3]) + ((n[2] - 0.5) * (4 if hung else 360 if abs(w - d) < 0.04 else 18))
+            z = t.pose[2] + (max(0.0, min(tall - h, (tall - h) / 2 + (n[4] - 0.5) * 0.16)) if hung else 0.0)
+            behind = max([y for a0, a1, y in lanes if a0 < u + w and a1 > u], default=0.0) if lane else 0.0
+            pose, x, reach = stand(base, u, 0.01 if hung else behind + 0.02 + 0.05 * n[3], turned, z)
+            if u + x > wide / 2 + 0.04:
+                break
+            if reach < deep + (0.12 if lane else 9):
+                out.append((base, pose, way.tolist(), hung))
+                if lane == 0:
+                    lanes.append((u, u + x, reach))
+            left -= 1
+            u += x + 0.02 + 0.06 * n[1] + (0.12 * n[1] if hung else 0)
+            if left <= 0:
+                left, u = 2 + int(n[1] * 3), u + (1 - fill) / fill * (0.15 + 0.4 * n[5])
+        if fill < 0.5:
+            break
+    return out
+
+
+def bases_of(roles: dict, words) -> list:
+    """The pieces of the first of the roles the palette has, or of every role of a list."""
+    for q in words:
+        got = [b for w in (q if isinstance(q, list) else [q]) if w in roles for b in (roles[w] if isinstance(roles[w], list) else [roles[w]])]
+        if got:
+            return [b["base"] if isinstance(b, dict) else b for b in got]
+    return []
+
+
+def settings(room, table: str, seats: list, roles: dict, own: dict) -> list:
+    """What is wanted where on a laid table: a dish and a cup before each who sits at it, and what they share in the
+    middle. [{"of": roles, "at": [x, y] in the table's own frame, "turn"}]; lay.strew finds each the free place nearest."""
+    t = room.things[table]
+    q = np.array(t.piece["tops"][-1]["outline"], float)
+    mid, out = (q.min(0) + q.max(0)) / 2, []
+
+    def want(what, at, turn=None):
+        of = next(([w for w in v if w in roles] for v in ([v] if isinstance(v, str) else v for v in own[what]) if any(w in roles for w in v)), None)
+        if of:
+            out.append({"of": of, "at": [float(at[0]), float(at[1])], **({} if turn is None else {"turn": turn})})
+    for i in seats:
+        d = room.things[i].middle() - np.asarray(t.pose[:2], float)
+        s = np.array([d @ t.way("+x"), d @ t.way("+y")])               # where he sits, in the table's own frame
+        v = max(((1, 0), (-1, 0), (0, 1), (0, -1)), key=lambda d: float(np.dot(d, mid - s)))
+        v, across = np.array(v, float), np.array([-v[1], v[0]], float)
+        at = s + v * (float((q @ v).min() - s @ v) + 0.17)              # straight in from his side of it
+        want("dish", at, 0.0)
+        want("cup", at + v * 0.1 - across * 0.2)
+    want("shared", mid)
+    want("bread", mid + [0.22, 0.0])
+    return out
+
+
+def by_bed(room, bed: str, roles: dict, own: dict) -> list:
+    """What a sleeper keeps by his bed: a basket or a box of his things at one of its corners, by the wall."""
+    t = room.things[bed]
+    q = np.concatenate([np.array(o, float) for layer in t.piece["layers"] for o in layer["outlines"]])
+    lo, hi = q.min(0), q.max(0)
+    out = []
+
+    def tucked(p):       # how near the wall it is: a sleeper's things are at the wall's side of his bed, never out on the floor
+        at = np.array([[*map(float, t.world(p)), t.pose[2] + 0.3]])
+        return min(float(room.world.cast(at, [np.cos(a), np.sin(a), 0.0])[0]) for a in np.arange(0, 2 * np.pi, np.pi / 4))
+    for what, off in (("box", 0.3),):
+        of = bases_of(roles, own[what])
+        if not of:
+            continue
+        base = of[int(number(room.record.get("shell", ""), bed, what) * len(of))]
+        w = max(size(base)[:2]) / 2 + 0.04
+        spots = []
+        for x in (lo[0], hi[0]):
+            for y in (lo[1], hi[1]):
+                sx, sy = (-1 if x == lo[0] else 1), (-1 if y == lo[1] else 1)
+                spots += [(x + sx * w, y - sy * w), (x - sx * w, y + sy * w), (x - sx * (w + off), y + sy * w), (x + sx * w, y - sy * (w + off))]
+        spots.sort(key=lambda p: round(tucked(p), 1))
+        poses = [[*map(float, t.world(p)), t.pose[2], float(np.degrees(t.pose[3]) + (number(bed, what) - 0.5) * 30)] for p in spots]
+        out.append(dict(id=f"{bed}-{what}", base=base, role="goods", optional=True, why="what its sleeper keeps by the bed", put_at={"pose": poses[0], "or": poses[1:], "on": None}))
+        if base in OPEN and (inside := [w for w in own["keeps"] if w in roles]):
+            out[-1]["lay"] = [dict(of=inside, how="heap", on="in", n=4, why="what its sleeper keeps by the bed")]
+    return out
+
+
+def asked_for(rows: list) -> tuple[dict, list]:
+    """The roles of the goods rows that say their own `items` ({"<row> items": [bases]}), and what of them is not taken:
+    a thing of ours a player could not carry off, or one nobody holds."""
+    roles, odd = {}, []
+    for r in rows:
+        good = []
+        # a plugin's name may have blanks in it, and a list once split at blanks is told by where each id ends
+        for b in re.findall(r"\S[^:]*:\w+", " ".join(r.get("items") or [])) if r.get("role") == "goods" else ():
+            if b.startswith(("ware:", "ArgoniaOwn.esp:")):
+                odd.append(f"{r['id']}: {b} is a piece of ours and no item: goods are the game's own")
+                continue
+            try:
+                size(b)
+                good.append(b)
+            except Exception:  # noqa: BLE001 - an id with no model is told to its writer, the rest of his list lies there
+                odd.append(f"{r['id']}: {b} has no shape to lay")
+        if good:
+            roles[f"{r['id']} items"] = good
+    return roles, odd
+
+
+def goods(furnish: dict, room, roles: dict, table: dict | None = None) -> tuple[dict, list, list]:
+    """What lies on the furniture and on the room's own tops: ({thing: lay rows}, layout things for a built top, what
+    could not be understood)."""
+    table = table or json.loads((HERE / "goods.json").read_text())
+    kinds = {k: dict(v) for k, v in table["kinds"].items()}
+    for n in room.record.get("serves") or []:
+        for k, v in (table["trades"].get(n) or {}).items():
+            kinds[k] = {**kinds.get(k, {}), **v}
+    roles = {**table["roles"], **roles}
+    held = list(dict.fromkeys(q["role"] for q in room.record.get("reserves") or [] if q["role"] != "light"))
+    lay, built, odd = {}, [], []
+    shapes = {q: bases_of(roles, [q]) for q in roles}
+
+    def pick(kind, where, deep=None):
+        """The roles this kind lies there with, the trade's own first, until there are enough shapes that no top is one
+        thing over and over; only what the top has the depth for."""
+        got: list = []
+        for q in [*(kind.get(where) or ()), *([table["own"]["any"]] if kind.get(where) and where in ("top", "boards", "counter") else ())]:
+            if len(dict.fromkeys(b for v in got for b in shapes[v])) >= VARIED:
+                break
+            got += [v for v in (q if isinstance(q, list) else [q])
+                    if v in roles and v not in got and (deep is None or any(min(size(b)[:2]) < deep - 0.02 for b in shapes[v]))]
+        return got or None
+
+    def depth(i):
+        return max(float(np.ptp(np.asarray(q["outline"], float), axis=0).min()) for q in room.things[i].piece["tops"])
+
+    def count(area, much):
+        return max(much["least"], min(24, round(area * much["table"])))
+
+    def area(i):
+        return max(float(np.ptp(np.asarray(q["outline"], float), axis=0).prod()) for q in room.things[i].piece["tops"])
+    said = {(r.get("put") or {}).get("on") for r in furnish["things"] if r.get("role") == "goods"}
+    empty = {q.get("at") for q in furnish.get("left_free") or []}
+    seated, laid = {}, set()
+    for r in furnish["things"]:
+        if r.get("role") == "seat" and (at := (r.get("put") or {}).get("at")) in room.things and r["id"] in room.things:
+            seated.setdefault(at, []).append(r["id"])
+    for i, seats in seated.items():       # who eats where is known by who sits there: a table with seats and no trade's goods is laid
+        kind = next((r.get("goods") for r in furnish["things"] if r.get("role") == "goods" and (r.get("put") or {}).get("on") == i), "household")
+        if room.things[i].piece["kind"] == "table" and room.things[i].piece["tops"] and i not in empty and kind in ("household", "kitchen"):
+            few = table["amounts"]["few"]
+            lay[i] = [dict(of=pick(kinds["kitchen"], "top", depth(i)) or [], how="strew", on="top", wants=settings(room, i, seats, roles, table["own"]),
+                           n=count(area(i), few), cover=few["cover"] + 0.25, most=few["most"], why="a table laid for who sits at it")]
+            laid.add(i)
+    unsaid = [dict(id=f"{i}-goods", role="goods", put={"on": i}, goods="household", amount="few", why="what its people leave about")
+              for i, t in room.things.items() if t.piece["kind"] == "table" and t.piece["tops"] and i not in said | empty | laid]      # no table in a lived-in room is bare
+    for r in [*furnish["things"], *unsaid]:
+        if r.get("role") != "goods" or (r.get("put") or {}).get("on") in laid:
+            continue
+        w = r.get("put") or {}
+        if (under := room.things.get(w.get("on"))) is not None and under.piece.get("lid"):
+            odd.append(f"{r['id']}: nothing lies on '{w['on']}', whose lid opens")
+            continue
+        run = room.things.get(r["id"])
+        at = w.get("on") or w.get("in") if run is None else r["id"]
+        kind, much = kinds.get(r.get("goods")), table["amounts"].get(r.get("amount", "some"))
+        if kind is None or much is None or (at not in room.things and at not in room.parts):
+            odd.append(f"{r['id']}: goods are one of {', '.join(table['kinds'])}; few, some or full; on a thing or in a part")
+            continue
+
+        own = [f"{r['id']} items"] if f"{r['id']} items" in roles else None        # he said which items: those and no others
+        if run is not None:
+            of = own or pick(kind, "wall" if run.piece["kind"] == "hung" else "floor")
+            bases = [b for q in of or [] for b in (roles[q] if isinstance(roles[q], list) else [roles[q]])]
+            bases = [b["base"] if isinstance(b, dict) else b for b in bases]
+            for n, (base, pose, along, hung) in enumerate(ranged(run, bases, much["fill"], r["id"]) if of else []):
+                row = dict(id=f"{r['id']}.{n + 1}", base=base, role="goods", optional=True, why=r.get("why") or r["goods"],
+                           put_at=dict(pose=pose, on=None, along=along, air=hung), takes=held)
+                built.append(row if hung else as_it_lies(row))
+        elif at in room.things:
+            shelf = room.things[at].piece["kind"] == "shelf"
+            of = own or pick(kind, "boards" if shelf else "top", depth(at))
+            if of:
+                row = dict(of=of, why=r.get("why") or r["goods"], untidy=0.6, most=kind.get("most", much["most"]))
+                if shelf:
+                    row.update(how="row", on="boards" if w.get("board") is None else w["board"], fill=max(much["fill"], 0.5), mixed=len(of) > 1)
+                else:       # a table is used: things in twos and threes where hands left them, never ranks from edge to edge
+                    row.update(how="strew", on="top", n=count(area(at), much), cover=much["cover"])
+                lay.setdefault(at, []).append(row)
+        else:
+            of = own or pick(kind, "counter")
+            laid_out = spread(room, at, much, r["id"], [(b, _body(b)) for q in of or [] for b in shapes[q]], kind.get("most", much["most"])) if of else []
+            if of and not laid_out:
+                odd.append(f"{r['id']}: nothing of it fits on '{at}'")
+            for n, (base, pose, along) in enumerate(laid_out):
+                built.append(as_it_lies(dict(id=f"{r['id']}.{n + 1}", base=base, role="goods", optional=True, why=r.get("why") or r["goods"],
+                                       put_at=dict(pose=pose, on=None, along=along, built=True), takes=held)))
+        if not of:
+            odd.append(f"{r['id']}: this palette has no piece for {r['goods']}")
+    for i, t in room.things.items():
+        if t.piece["kind"] == "bed":
+            built += by_bed(room, i, roles, table["own"])
+    said |= set(lay)
+    for i, t in room.things.items():       # an open basket has something in it
+        if t.piece.get("open") and i not in said | empty and (of := pick(table["own"]["baskets"], "store")):
+            lay[i] = [dict(of=of, how="heap", on="in", n=5, why="what the basket is for")]
+    for t in built:
+        t.setdefault("takes", held)
+    return lay, built, odd
+
+
+def varied(rows: list, room: str) -> None:
+    """Pieces of one word are not all one shape: each is one of the word's shapes (words.json `or`), and no two of a word
+    listed one after the other are the same."""
+    from . import table as shapes
+    last: dict = {}
+    for r in rows:
+        said = shapes.words().get(r.get("word")) or {}
+        of = [said.get("base"), *said.get("or", ())]
+        if len(of) > 1:
+            pick = [b for b in of if b != last.get(r["word"])]
+            last[r["word"]] = b = pick[int(number(room, r["id"], "shape") * len(pick))]
+            r["base"] = b
+
+
+def take(place: str, room: str, folder: Path, out: Path, sheet: bool = True) -> dict:
+    """The room placed, proved and drawn from its builder's furnish.json. What is said back is in `back`."""
+    from tools.places import kit_intake, layout
+    from tools.places.ware import key_of
+
+    from . import compose, household, run, scene
+    from .space import Space
+    t0 = time.time()
+    put = kit_put(folder)
+    furnish = json.loads((folder / "furnish.json").read_text())
+    record = json.loads((folder / "room.json").read_text())
+    rd = kit_intake.room_dir(place, room)
+    if rd is None:
+        raise SystemExit(f"furnish: {place} {room} is not staged here: take the room in first")
+    if lost := moved_room(record, json.loads((rd / "room.json").read_text())):
+        raise SystemExit(f"furnish: {place} {room} here is not the room he furnished ({', '.join(lost[:4])} stand elsewhere): take the room in again")
+    table = put.table()["pieces"]
+    back = said_wrong(furnish["things"], table)
+    rows = [r for r in furnish["things"] if r["id"] not in back]
+    pieces, stale = real([r["piece"] for r in rows if r.get("piece")], table)
+    solids = [(r[:3], r[3:6], np.reshape(r[6:], (3, 3))) for r in json.loads((folder / "solids.json").read_text())]
+    house = household.describe(place, room, json.loads((rd / "room.json").read_text()))
+    sp = Space(scene.gather(place, room, layout.session_ops(place), without=set(house["replaces"])))
+    laid, why = put.lay(record, rows, Drawn(sp.fab_rays, put.Boxes(solids)), pieces)
+    back.update(why)
+    back.update(out_of_reach(folder, record, furnish, solids, table))
+    key = {w: (key_of(p["form"][5:]) if p["form"].startswith("ware:") else p["form"]) for w, p in pieces.items()}
+    stand = things(record, dict(furnish, things=rows), laid, key)
+    roles = {**compose.palette(house["palette"]), **(house.get("cast") or {})}
+    roles = {**json.loads((HERE / "goods.json").read_text())["roles"], **roles}
+    named, lost = asked_for(rows)
+    roles.update(named)
+    lay, built, odd = goods(dict(furnish, things=rows), laid, roles)
+    odd += lost
+    varied(stand, room)
+    for t in [*stand, *built]:
+        t["base"] = key_of(t["base"][5:]) if t["base"].startswith("ware:") else t["base"]
+    for t in [*stand, *built]:
+        if t["id"] in lay:
+            t["lay"] = lay[t["id"]]
+    asked = dict(palette=house["palette"], cast=roles, household=house["household"], narrow=furnish.get("narrow") or [], replaces=house["replaces"], things=[*stand, *built])
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "room.json").write_text(json.dumps(asked, indent=1))
+    drawn = {}
+
+    def after(space, refs, boxes, full):
+        from . import picture
+        drawn["shots"] = picture.shots(space, refs, boxes)
+        if sheet:
+            drawn.update(picture.draw(space, refs, boxes, f"{room}: furnished by its builder; {full['verdict']}, {full['counts']}", out / "sheet.jpg"))
+    full = run.place_layout(place, room, asked, out, after=after)
+    by, was = {r["id"]: r for r in full["things"]}, {r["id"]: r for r in rows}
+    moved = {}
+    for i, r in by.items():
+        if i in was and r["result"] not in ("PLACED", "OPTIONAL_OMITTED"):
+            back[i] = "; ".join(q["text"] for q in r["reasons"])[:300]
+        elif i in was and r["result"] == "OPTIONAL_OMITTED":
+            back[i] = "left out: " + "; ".join(q["text"] for q in r["reasons"])[:300]
+        elif i in was and was[i].get("pose"):
+            d = float(np.linalg.norm(np.array(r["position"][:2]) - was[i]["pose"][:2]))
+            if d > MOVED:
+                moved[i] = round(d, 3)
+    need = {r["id"] for r in furnish["things"] if r.get("must") or r.get("role") in MUST}
+    must = [i for i in back if (by[i]["result"] != "OPTIONAL_OMITTED" if i in by else i in need) and (i in need or not back[i].startswith("nobody "))]
+    holds = {r["id"]: {k: r.get(k) for k in ("owner", "contents", "lock")} for r in rows if r.get("role") == "container"}
+    got = dict(place=place, room=room, verdict=full["verdict"] if not must else "to mend", back=back, moved=moved, stale=stale, goods_said=odd + full["stood_up"],
+               counts=full["counts"], walking=full["walking"].get("own") or [], containers=holds, fullness=full["fullness"]["floors"],
+               seconds=round(time.time() - t0, 1), solve=full["seconds"], proof_rounds=full["proof_rounds"], peak_gb=full["peak_gb"], seen=drawn.get("seen"),
+               shots=drawn.get("shots") or [], loose=sorted(r["id"] for r in full["things"] if r["result"] == "PLACED" and r["id"] not in was and not r["id"].endswith(".cord")))
+    if must:        # a room is never left half laid
+        (out / "ops.json").unlink(missing_ok=True)
+    (out / "taken.json").write_text(json.dumps(got, indent=1))
+    (out / "back.txt").write_text("".join(f"{i}: {w}\n" for i, w in back.items()))
+    return got
+
+
+def main(argv: list[str]) -> int:
+    def opt(name):
+        return argv[argv.index(name) + 1] if name in argv else None
+    place, room = argv[:2]
+    from tools.places import kit_intake
+    folder = Path(opt("--from") or kit_intake.room_dir(place, room))
+    out = Path(opt("--out") or Path.home() / ".argonia/scratch/furnish" / place / room)
+    got = take(place, room, folder, out, "--no-sheet" not in argv)
+    for i, w in got["back"].items():
+        print(f"{i}: {w}")
+    for i, d in got["moved"].items():
+        print(f"{i}: stands {d * 100:.0f} cm from where the kit's check had it")
+    for w in [*got["walking"], *got["goods_said"], *(f"{w}: its shape is not the one the table was measured from: write the table again" for w in got["stale"])]:
+        print(w)
+    print(f"{place} {room}: {got['verdict']}, {got['counts']}, {got['seconds']} s, {got['peak_gb']} GB; {out}")
+    return 0 if got["verdict"] == "clear" else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

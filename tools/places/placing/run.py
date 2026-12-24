@@ -16,7 +16,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import compose, fullness, relations, scene, solver, validate
+from . import compose, fullness, relations, resting, scene, solver, validate
 from .body import SIDES, Body, Posed
 from .space import Space
 
@@ -24,10 +24,9 @@ from .space import Space
 def bodies_of(things: list, seen: dict | None = None) -> tuple[dict, dict, dict]:
     """Each thing's real shape ({id: Body}), its measure ({id: layout.measure's row}) and what could not be read
     ({id: words}). A thing with no piece chosen yet is the box of the size it gives."""
-    from tools.places import interiors, layout, use_space
+    from tools.places import interiors, use_space
     from tools.places.draft import falls
     bodies, meas, wrong = {}, {}, {}
-    shapes: dict = {}
     for t in things:
         tid = t.get("id")
         try:
@@ -36,10 +35,7 @@ def bodies_of(things: list, seen: dict | None = None) -> tuple[dict, dict, dict]
                 bodies[tid].furniture = False
             elif t.get("base"):
                 key = (t["base"], tuple(t["tip"]) if t.get("tip") else None)
-                if key not in shapes:
-                    m = layout.measure(t["base"])
-                    shapes[key] = (m, layout.shape_of(m, key[1]))
-                m, tri = shapes[key]
+                m, body = Body.of(*key)
                 meas[tid] = m
                 if t.get("laid") and seen and key in seen:   # measured already when it was laid
                     bodies[tid] = seen[key]
@@ -47,13 +43,18 @@ def bodies_of(things: list, seen: dict | None = None) -> tuple[dict, dict, dict]
                 # a seat or a bed set to a wall turns a side a person gets onto it from to the room: its entry
                 # sides are read from its own markers (the judge's reading), and its front is one of them
                 ways = _entries(m.get("model"), use_space)
-                if t.get("walls") is not None or t.get("corner") is not None:
+                looks = sees(m.get("model"), use_space)
+                if looks:
+                    t["front"] = looks
+                elif t.get("walls") is not None or t.get("corner") is not None:
                     if ways and t.get("front") not in ways:
                         t["front"] = ways[0]
                 elif t.get("at") is not None and len(ways) == 1:
                     # a seat drawn up to a thing is got onto from the side away from it
                     t["front"] = {"-y": "+y", "+y": "-y", "-x": "+x", "+x": "-x"}[ways[0]]
-                bodies[tid] = Body.measure(str(m.get("edid") or t["base"]), tri, front=t.get("front"))
+                bodies[tid] = body
+                body.front = t.get("front")
+                body.seat = bool(looks)
                 bodies[tid].moving = bool(m.get("model") and falls.moving(m["model"]))
                 row = {"m": 1, "kind": m.get("kind"), "edid": m.get("edid"), "model": m.get("model")}
                 bodies[tid].furniture = bool(interiors.furniture_like(row)) and not bodies[tid].flat
@@ -68,7 +69,18 @@ def bodies_of(things: list, seen: dict | None = None) -> tuple[dict, dict, dict]
     return bodies, meas, wrong
 
 
-ROUNDS = 4   # how many times a thing that fails its proof is given another place
+def sees(model, use_space) -> str | None:
+    """The side of a seat its sitter looks to, by its sit marker's own heading: never by its bounds or by custom, for
+    one maker's chair has its back at +y and another's at -y. None for what is no seat (a station is stood at: it is
+    entered from one side alone, and that side is its front)."""
+    marks = [q for q in use_space.markers(model) if q[4] == use_space.SIT]
+    if not marks or len(_entries(model, use_space)) < 2:
+        return None
+    v = (math.sin(marks[0][3]), math.cos(marks[0][3]))
+    return max(SIDES, key=lambda k: SIDES[k][0] * v[0] + SIDES[k][1] * v[1])
+
+
+ROUNDS = 8           # how many times the room is proved again after what failed was given another place, or let go
 NEAR_USE = 1.5   # a thing put this near a seat, a bed or a container may take its user's room
 
 
@@ -95,6 +107,12 @@ class Use:
                                 base=ref["base"], m=xform.matrix(ref["pos"], ref["rot"], 1.0))
         return self._m[key]
 
+    def on_fire(self, tid: str, faults: list) -> list:
+        """What is said of a pot on a fire, less what is only that: the hearth is under it, and it stands at its mouth."""
+        if not (self.by_raw[tid].get("put_at") or {}).get("fire"):
+            return faults
+        return [f for f in faults if "of its footprint has floor" not in f and "the mouth of" not in f]
+
     def used(self, tid: str) -> bool:
         m = self.meas.get(tid)
         return bool(m) and (self.by_raw[tid].get("kind") or m.get("kind")) in ("furniture", "container")
@@ -115,7 +133,7 @@ class Use:
             got = use_space.faults(piece, others + [me])     # seat bears on it all over is Space.rest's own measure
             return [w for w in got if "of its footprint has floor" not in w] if hasattr(self.sc, "homes") else got
         if self.used(t.id):
-            f = faults(me)
+            f = self.on_fire(t.id, faults(me))
             if f:
                 return no("NO_USE", "a person could not use it there: " + self.plain(f[0]), by=by(f[0]))
         lo, hi = p.box()
@@ -125,7 +143,7 @@ class Use:
             olo, ohi = po.box()
             if (olo > hi + NEAR_USE).any() or (ohi < lo - NEAR_USE).any():
                 continue
-            f = faults(self.piece(o, po))
+            f = self.on_fire(o, faults(self.piece(o, po)))
             if f:
                 return no("TAKES_USE", f"it would leave {o} with no use: " + self.plain(f[0]), by=o)
         return None
@@ -152,7 +170,7 @@ def _entries(model, use_space) -> list:
     return out
 
 
-def place_layout(place: str, room: str, lay: dict, out: Path | None = None, proof: bool = True, beside=()) -> dict:
+def place_layout(place: str, room: str, lay: dict, out: Path | None = None, proof: bool = True, after=None, beside=()) -> dict:
     from tools.places import layout
     from tools.places.look.verbs import _filed
     from tools.places.ware import key_of as ware_key
@@ -170,7 +188,7 @@ def place_layout(place: str, room: str, lay: dict, out: Path | None = None, proo
     owner = str(lay.get("name") or room)
     tag = room if not lay.get("name") else f"{room}#{lay['name']}"
     rid = {t["id"]: layout.ref_id(tag, t["id"]) for t in things if t.get("id")}
-    cord_of = {t["id"] + ".cord": t["id"] for t in things if t.get("id") and relations.kind_of(t) == "over"}
+    cord_of = {t["id"] + ".cord": t["id"] for t in things if t.get("id") and (relations.kind_of(t) == "over" or (t.get("put_at") or {}).get("cord"))}
     fires = json.loads((Path(__file__).parent / "fires.json").read_text())     # where the fire burns in a piece held cold
     cord_of.update({t["id"] + ".fire": t["id"] for t in things if t.get("id") and t.get("base") in fires})
     rid.update({c: layout.ref_id(tag, c) for c in cord_of})
@@ -191,8 +209,9 @@ def place_layout(place: str, room: str, lay: dict, out: Path | None = None, proo
     banned: dict = {}
     rounds, proofs, walking = 0, {}, dict(status="not run", why="no proof asked")
     use = Use(sc, meas, by_raw, rid, layout)
+    res, walked = None, {}
     while True:
-        res = solver.solve(sp, [t for t in raws if not t.get("laid")], bodies, banned=banned, use=use)
+        res = solver.solve(sp, [t for t in raws if not t.get("laid")], bodies, banned=banned, use=use, again=res)
         lay_on(res, [t for t in raws if t.get("laid")], bodies, banned)
         by = {r["id"]: r for r in res["things"]}
         refs = {tid: layout.ref_of(by_raw[tid], {"position": [*map(float, r["pose"].at), float(np.radians(r["pose"].yaw))]},
@@ -216,10 +235,15 @@ def place_layout(place: str, room: str, lay: dict, out: Path | None = None, proo
             break
         ops = _ops(place, room, owner, rid, refs, by_raw, old, set(), layout, _filed, lay)
         proofs = {} if out_ else validate.judge(place, room, session, ops, {rid[t] for t in refs})
-        taken = {x for t in raws for x in ([t["takes"]] if isinstance(t.get("takes"), str) else t.get("takes") or [])
-                 if by[t["id"]]["pose"] is not None}
-        walking = outdoors.walk_proof(sp, res["ctx"].placed) if out_ else \
-            validate.walk(sp, res["ctx"], res["compiled"], taken)
+        for tid in by_raw:
+            if rid.get(tid) in proofs:
+                kept = [f for f in proofs[rid[tid]] if use.on_fire(tid, [f["text"]])]
+                proofs.update({rid[tid]: kept}) if kept else proofs.pop(rid[tid])
+        taken = {x for i, t in res["compiled"].items() for x in t.takes if i in by and by[i]["pose"] is not None and "slot" not in dict(by[i]["notes"])}
+        floor = repr(sorted((k, *np.round(p.at, 3), round(p.yaw, 2)) for k, p in res["ctx"].placed.items() if res["ctx"].on.get(k) is None))
+        if floor not in walked:     # the walk is of what stands on the floor: the same floor is walked once
+            walked[floor] = outdoors.walk_proof(sp, res["ctx"].placed) if out_ else validate.walk(sp, res["ctx"], res["compiled"], taken, lay.get("narrow") or ())
+        walking = walked[floor]
         back = {v: cord_of.get(k, k) for k, v in rid.items()}
         # a thing with no surface that holds it is not helped by another place of the same kind: it is said at once
         bad = {back[i]: (0.12, " ; ".join(use.plain(f["text"].split(": settle it")[0].split(": place it again")[0])
@@ -231,8 +255,18 @@ def place_layout(place: str, room: str, lay: dict, out: Path | None = None, proo
         if not bad or rounds >= ROUNDS:
             break
         rounds += 1
+        let_go: list = []
         for tid, (near, words) in bad.items():   # that place, and near it, is refused; the thing is placed again
+            top = tid
+            while not res["compiled"][top].optional and res["compiled"][top].parent in res["compiled"]:
+                top = res["compiled"][top].parent
+            if banned.get(tid) and res["compiled"][top].optional:      # it failed at another place already: the room does without it
+                banned.setdefault(top, []).append((np.array(by[tid]["pose"].at), np.inf, "its proof failed wherever it stood: " + words))
+                if top not in bad:
+                    let_go.append(top)
+                continue
             banned.setdefault(tid, []).append((np.array(by[tid]["pose"].at), near, "its proof failed there: " + words))
+        res["kept"]["refused"] = [t for t in [*bad, *let_go] if not by_raw[t].get("laid")]
         if all(by_raw[tid].get("laid") for tid in bad):     # a loaf or a jar is left out where it lies: nothing else moves
             for tid, (_near, words) in bad.items():
                 by[tid].update(result="OPTIONAL_OMITTED", pose=None, reasons=[no("PROOF", "its proof failed there: " + words)])
@@ -290,6 +324,10 @@ def place_layout(place: str, room: str, lay: dict, out: Path | None = None, proo
     if out_:
         full["posts"] = outdoors.posts_of(sp, res["ctx"].placed, list(by_raw.values()), sc.origin)
     full["fullness"] = fullness.read(sp, res["ctx"].placed, rows)
+    full["stood_up"] = resting.stood_up([t for t in things if t.get("id") in good])
+    if after is not None:       # what stands, for whoever draws or measures it: nothing is read again
+        after(sp, {k: v for k, v in refs.items() if k in good},
+              {r["id"]: r["box"] for r in rows if r["result"] == PLACED and r.get("box")}, full)
     if out is not None:
         out.mkdir(parents=True, exist_ok=True)
         # strokes only when every required thing is placed and proved: a room is never left half laid
@@ -342,8 +380,7 @@ def lay_on(res: dict, laid: list, bodies: dict, banned: dict) -> None:
 
 def _old(place: str, room: str, session, ids: set, owner: str, replaces=()) -> list:
     """The rows an earlier run of this layout left in the room, and the rows the layout says it replaces."""
-    from tools.places.look.scene import Scene as Look
-    sc = Look(place, session or None, space=room)
+    sc = scene.look_of(place, room, session)
     refs = sc.refs.values() if isinstance(sc.refs, dict) else sc.refs
     gone = set(replaces) | {str(r).split(".")[-1] for r in replaces}
     return [r for r in refs if r.get("space", room) == room and (

@@ -44,7 +44,8 @@ lights.
 
 Leave to the furnishing: beds, tables, chairs and stools, chests, cupboards, dressers, shelves on brackets, racks,
 barrels, baskets, tools, rugs, hangings, ware, food, clothes, and lights that stand or hang. A room is delivered
-empty of these. Mark where they are used instead.
+empty of these. Mark where they are used instead. No dyed cloth, mat, rug or hanging is part of the shell: whose colours a
+room wears is settled by who lives there now.
 
 A fixed counter or shelf needs a real flat top of 0.25 or deeper. Goods are laid on its triangles.
 

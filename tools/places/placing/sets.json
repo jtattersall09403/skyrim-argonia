@@ -2447,5 +2447,578 @@
    "optional": true
   },
   "parts": []
+ },
+ "trade bench": {
+  "about": "where the work of the house is done",
+  "anchor": {
+   "role": "trade bench",
+   "users": [
+    "front"
+   ],
+   "stands": {
+    "as": "wall",
+    "floor": "any",
+    "like": {
+     "~idle": 4,
+     "~marker": 3,
+     "~station": 2,
+     "~work": 3,
+     "~access": 0.5,
+     "window": 0.6,
+     "bed": -0.4,
+     "door": -0.3
+    }
+   },
+   "lay": [
+    {
+     "of": "trade goods",
+     "how": "row",
+     "on": "top",
+     "fill": [
+      0.6,
+      0.9
+     ],
+     "deep": 1,
+     "untidy": 0.9
+    }
+   ]
+  },
+  "parts": [
+   {
+    "part": "seat",
+    "role": "stool",
+    "at": {
+     "of": "@",
+     "side": "-y",
+     "gap": -0.1
+    },
+    "optional": true
+   }
+  ]
+ },
+ "trade shelf": {
+  "about": "what the trade needs at hand",
+  "anchor": {
+   "role": "trade shelf",
+   "users": [
+    "front"
+   ],
+   "stands": {
+    "as": "wall",
+    "floor": "any",
+    "like": {
+     "trade bench": 1.2,
+     "~idle": 0.6,
+     "~station": 0.6,
+     "bed": -0.3
+    }
+   },
+   "lay": [
+    {
+     "of": "trade shelf goods",
+     "how": "row",
+     "on": "boards",
+     "fill": [
+      0.55,
+      0.9
+     ],
+     "untidy": 0.6
+    }
+   ]
+  },
+  "parts": []
+ },
+ "trade stand": {
+  "about": "the trade's large gear",
+  "anchor": {
+   "role": "trade stand",
+   "users": [
+    "front"
+   ],
+   "stands": {
+    "as": "wall",
+    "floor": "any",
+    "like": {
+     "~loom": 6,
+     "~armour": 2,
+     "~idle": 0.5,
+     "trade bench": 0.6,
+     "bed": -0.3
+    }
+   }
+  },
+  "parts": []
+ },
+ "trade stock": {
+  "about": "the trade's stock and stores",
+  "anchor": {
+   "role": "trade stock",
+   "stands": {
+    "as": "corner",
+    "floor": "any",
+    "like": {
+     "trade bench": 0.8,
+     "~container": 0.6,
+     "bed": -0.4
+    }
+   }
+  },
+  "parts": [
+   {
+    "part": "b",
+    "role": "trade stock",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.05
+    },
+    "walls": {
+     "@wall": 0.03
+    },
+    "optional": true
+   },
+   {
+    "part": "c",
+    "role": "trade stock",
+    "at": {
+     "of": "@b",
+     "side": "@free",
+     "gap": 0.06
+    },
+    "walls": {
+     "@wall": 0.03
+    },
+    "optional": true
+   }
+  ]
+ },
+ "trade hung": {
+  "about": "the trade's things on the wall",
+  "anchor": {
+   "role": "trade hung",
+   "stands": {
+    "as": "hung",
+    "height": 1.4,
+    "floor": "any",
+    "like": {
+     "trade bench": 1,
+     "door": 0.3
+    }
+   }
+  },
+  "parts": []
+ },
+ "trade over": {
+  "about": "what the trade dries overhead",
+  "anchor": {
+   "role": "trade over",
+   "stands": {
+    "as": "over",
+    "floor": "any",
+    "like": {
+     "trade bench": 1.5,
+     "~idle": 0.6,
+     "middle": 0.3,
+     "bed": -0.4
+    }
+   }
+  },
+  "parts": [
+   {
+    "part": "b",
+    "role": "trade over",
+    "over": {
+     "of": "@",
+     "own": [
+      0.45,
+      0
+     ],
+     "snap": 0.5,
+     "above": 0.05,
+     "foot": 0.0
+    },
+    "turn": 35,
+    "optional": true
+   },
+   {
+    "part": "c",
+    "role": "trade over",
+    "over": {
+     "of": "@",
+     "own": [
+      -0.45,
+      0.05
+     ],
+     "snap": 0.5,
+     "above": 0.05,
+     "foot": 0.0
+    },
+    "turn": -25,
+    "optional": true
+   },
+   {
+    "part": "d",
+    "role": "trade over",
+    "over": {
+     "of": "@",
+     "own": [
+      0,
+      0.45
+     ],
+     "snap": 0.5,
+     "above": 0.05,
+     "foot": 0.0
+    },
+    "turn": 80,
+    "optional": true
+   }
+  ]
+ },
+ "kept chest": {
+  "about": "where the house's things are kept",
+  "anchor": {
+   "role": "chest",
+   "users": [
+    "front"
+   ],
+   "stands": {
+    "as": "spot",
+    "role": [
+     "container",
+     "chest",
+     "storage",
+     "inventory",
+     "wardrobe"
+    ],
+    "floor": "any",
+    "like": {
+     "~container": 4,
+     "~chest": 4,
+     "~storage": 4,
+     "bed": 0.3
+    }
+   }
+  },
+  "parts": []
+ },
+ "kept seat": {
+  "about": "a seat where the room has one",
+  "anchor": {
+   "role": "chair",
+   "stands": {
+    "as": "spot",
+    "role": [
+     "seat",
+     "stool",
+     "chair"
+    ],
+    "floor": "any",
+    "like": {
+     "~seat": 4,
+     "~stool": 4
+    }
+   }
+  },
+  "parts": []
+ },
+ "wall benches": {
+  "about": "where people wait and sit",
+  "anchor": {
+   "role": "bench",
+   "stands": {
+    "as": "wall",
+    "floor": "any",
+    "like": {
+     "door": 0.4,
+     "~spectator": 1,
+     "middle": 0.2
+    }
+   }
+  },
+  "parts": []
+ },
+ "standing candles": {
+  "about": "light for a large room",
+  "anchor": {
+   "role": "candelabra",
+   "stands": {
+    "as": "corner",
+    "floor": "any",
+    "like": {
+     "middle": 0.3,
+     "trade bench": 0.6,
+     "door": -0.3
+    },
+    "hot": true
+   }
+  },
+  "parts": []
+ },
+ "wall picture": {
+  "about": "a picture, for those who can pay for one",
+  "anchor": {
+   "role": "picture",
+   "stands": {
+    "as": "hung",
+    "height": 1.45,
+    "floor": "any",
+    "like": {
+     "writing table": 0.6,
+     "table for two": 0.6,
+     "bed": 0.3
+    }
+   }
+  },
+  "parts": []
+ },
+ "shrine": {
+  "about": "the goddess's shrine",
+  "anchor": {
+   "base": "Skyrim.esm:0D9881",
+   "stands": {
+    "as": "spot",
+    "role": [
+     "shrine"
+    ],
+    "floor": "any",
+    "like": {
+     "~shrine": 5
+    }
+   }
+  },
+  "parts": []
+ },
+ "filled shelves": {
+  "about": "what is kept on the room's own shelves",
+  "anchor": {
+   "role": "trade shelf goods",
+   "stands": {
+    "as": "counter",
+    "band": [
+     0.12,
+     2.05
+    ],
+    "narrow": true,
+    "floor": "any",
+    "like": {}
+   }
+  },
+  "parts": []
+ },
+ "filled shelves of a home": {
+  "about": "the house's things on its own shelves",
+  "anchor": {
+   "role": "small goods",
+   "stands": {
+    "as": "counter",
+    "band": [
+     0.9,
+     2.05
+    ],
+    "narrow": true,
+    "floor": "any",
+    "like": {}
+   }
+  },
+  "parts": []
+ },
+ "smith's wheel": {
+  "about": "blades are ground here",
+  "anchor": {
+   "base": "Skyrim.esm:06E9C2",
+   "users": [
+    "front"
+   ],
+   "stands": {
+    "as": "spot",
+    "role": [
+     "wheel"
+    ],
+    "floor": "any",
+    "like": {
+     "~wheel": 5,
+     "~forge": 1
+    }
+   }
+  },
+  "parts": []
+ },
+ "smith's bench": {
+  "about": "armour is mended here",
+  "anchor": {
+   "base": "Skyrim.esm:0D932F",
+   "users": [
+    "front"
+   ],
+   "stands": {
+    "as": "spot",
+    "role": [
+     "armour"
+    ],
+    "floor": "any",
+    "like": {
+     "~armour": 5,
+     "~forge": 1
+    }
+   }
+  },
+  "parts": []
+ },
+ "linen chest": {
+  "about": "linen and clothes put by",
+  "anchor": {
+   "role": "chest",
+   "users": [
+    "front"
+   ],
+   "stands": {
+    "as": "wall",
+    "floor": "any",
+    "like": {
+     "bed": 0.5,
+     "window": 0.3
+    }
+   }
+  },
+  "parts": [
+   {
+    "part": "hamper",
+    "role": "store basket",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.1
+    },
+    "walls": {
+     "@wall": 0.04
+    },
+    "optional": true
+   }
+  ]
+ },
+ "window bench": {
+  "about": "a seat in the light",
+  "anchor": {
+   "role": "bench",
+   "stands": {
+    "as": "wall",
+    "floor": "any",
+    "like": {
+     "window": 1.2
+    }
+   }
+  },
+  "parts": [
+   {
+    "part": "pot",
+    "role": "store basket",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.12
+    },
+    "walls": {
+     "@wall": 0.04
+    },
+    "optional": true
+   }
+  ]
+ },
+ "side table": {
+  "about": "a small table with what is in use on it",
+  "anchor": {
+   "role": "small table",
+   "users": [
+    "front"
+   ],
+   "stands": {
+    "as": "wall",
+    "floor": "any",
+    "like": {
+     "window": 0.7,
+     "trade bench": 0.2
+    }
+   },
+   "lay": [
+    {
+     "of": "small goods",
+     "how": "row",
+     "on": "top",
+     "fill": [
+      0.3,
+      0.6
+     ],
+     "untidy": 0.8
+    }
+   ]
+  },
+  "parts": [
+   {
+    "part": "seat",
+    "role": "stool",
+    "at": {
+     "of": "@",
+     "side": "-y",
+     "gap": -0.1
+    },
+    "optional": true
+   }
+  ]
+ },
+ "spare mat": {
+  "about": "a mat on the boards",
+  "anchor": {
+   "role": "mat",
+   "stands": {
+    "as": "free",
+    "floor": "any",
+    "like": {
+     "middle": 0.6,
+     "window bench": 0.5
+    }
+   }
+  },
+  "parts": []
+ },
+ "store corner": {
+  "about": "what a house puts by upstairs",
+  "anchor": {
+   "role": "crate",
+   "stands": {
+    "as": "corner",
+    "floor": "any",
+    "like": {
+     "stair": 0.4
+    }
+   }
+  },
+  "parts": [
+   {
+    "part": "sack",
+    "role": "full sack",
+    "at": {
+     "of": "@",
+     "side": "@free",
+     "gap": 0.05
+    },
+    "walls": {
+     "@wall": 0.03
+    },
+    "optional": true
+   },
+   {
+    "part": "basket",
+    "role": "store basket",
+    "at": {
+     "of": "@sack",
+     "side": "@free",
+     "gap": 0.08
+    },
+    "walls": {
+     "@wall": 0.04
+    },
+    "optional": true
+   }
+  ]
  }
 }

@@ -1,6 +1,16 @@
 """The placing tool's command. Any python starts it; it runs itself in the owner's city kit's interpreter, under
 the machine's admission tool.
 
+    python -m tools.places.placing place <place> [--rooms A,B] [--workers N] [--fresh] [--no-sheets] [--table]
+        every room of the place described, placed, proved, measured and drawn (fleet.py): the way a place is furnished
+    python -m tools.places.placing furnish <place> <room> [--from FOLDER] [--out DIR]
+        a room its builder furnished (furnish.json beside room.json): placed, proved and drawn in one run (furnish.py)
+    python -m tools.places.placing space <place> <space> --from <his outdoors/<space> folder> --draft <ProjectDraft> [--out DIR]
+        an outdoor space its builder furnished: placed and proved in one run (open_air.py)
+    python -m tools.places.placing rooms <place> --from <folder of room folders> [--rooms A,B] [--views N] [--again]
+        every room its builder handed over: taken in, drawn with its real pieces, put into the gallery (rooms.py)
+    python -m tools.places.placing table <out.json>
+        the shape table a room's builder furnishes with (words.json, table.py), for the kit's repository
     python -m tools.places.placing plan  <place> <room> [--out DIR]
         the room as an author needs it: faces with their lengths and free runs, floors, points, what is kept
         free, what stands; plan.json and a picture a floor
@@ -32,15 +42,18 @@ def _opt(rest: list, name: str, many: bool = False):
 
 
 def main(argv: list[str]) -> int:
-    if not argv or argv[0] not in ("describe", "plan", "sizes", "fit", "check"):
+    if not argv or argv[0] not in ("place", "table", "furnish", "describe", "plan", "sizes", "fit", "check", "rooms", "space"):
         print(__doc__)
         return 2
+    if argv[0] == "rooms":           # it starts each room's own run, and each comes through admission by itself
+        from . import rooms
+        return rooms.main(argv[1:])
     if Path(sys.prefix) != KIT_PY.parent.parent and not os.environ.get("PLACING_IN_KIT"):
         if not KIT_PY.exists():
             print(f"the kit's interpreter is not at {KIT_PY}: the placing tool runs in it (ARGONIA_KIT says where)")
             return 2
         cmd = [str(KIT_PY), "-m", "tools.places.placing", *argv]
-        if HEAVY.exists() and argv[0] not in ("sizes", "describe"):
+        if HEAVY.exists() and argv[0] not in ("place", "sizes", "describe"):
             cmd = [str(HEAVY), *cmd]
         os.execvpe(cmd[0], cmd, dict(os.environ, PLACING_IN_KIT="1"))
     verb, rest = argv[0], argv[1:]
@@ -49,6 +62,20 @@ def main(argv: list[str]) -> int:
         for r in queries.sizes([dict(id=b, base=b) for b in rest if not b.startswith("--")]):
             print(json.dumps(r))
         return 0
+    if verb == "furnish":
+        from . import furnish
+        return furnish.main(rest)
+    if verb == "space":
+        from . import open_air
+        return open_air.main(rest)
+    if verb == "table":
+        from . import table
+        d = table.build(Path(rest[0]))
+        print(f"{len(d['pieces'])} pieces, table {d['digest']}, {Path(rest[0]).stat().st_size / 1000:.0f} KB")
+        return 0
+    if verb == "place":
+        from . import fleet
+        return fleet.main(rest)
     place, room = rest[0], rest[1]
     out = _opt(rest, "--out")
     if verb == "describe":

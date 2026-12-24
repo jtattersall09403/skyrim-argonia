@@ -26,6 +26,8 @@ def _map(site: Path, extra: Path, name: str):
 
 
 def view(site: Path, stock: Path, maps: Path, key: str, size=360, yaw=-32.0, pitch=22.0, span=None):
+    import finish
+
     from tools.places.placing.geom import Rays
     model = json.loads((stock / "atlas/city.json").read_text())
     raw = np.memmap(stock / "atlas/city0.bin", mode="r", dtype="<f4").reshape(-1, 8)
@@ -69,6 +71,8 @@ def view(site: Path, stock: Path, maps: Path, key: str, size=360, yaw=-32.0, pit
             tex = _map(site, maps, m)
             s = tex.shape[0]
             rgb[q] = tex[(A[q, 7] * s).astype(int) % s, (A[q, 6] * s).astype(int) % s]
+            if m in finish.STAINS:
+                rgb[q, :3] *= finish.pigment(m, A[q, 6:8]) ** (1 / 2.2)
         solid = rgb[:, 3] > .5
         sun = np.array([-.45, -.62, .64])
         nn = np.where(((nn @ fwd) > 0)[:, None], -nn, nn)

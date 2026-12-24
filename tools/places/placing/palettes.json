@@ -11,17 +11,17 @@
    "empty trough": "ware:DoughTrough",
    "dough board": "ware:DoughBoard",
    "rolling pin": "ware:RollingPin",
-   "flour bowl": "ware:FlourBowl",
-   "bowl": "ware:ClayBowl",
-   "jug": "ware:ClayJug",
-   "jar": "ware:ClayJar",
-   "lidded jar": "ware:LiddedJar",
+   "flour bowl": "Skyrim.esm:03199A",
+   "bowl": "Skyrim.esm:03199A",
+   "jug": "Skyrim.esm:0B9BDE",
+   "jar": "_ResourcePack.esl:00011A",
+   "lidded jar": "_ResourcePack.esl:000119",
    "tin": "ware:LoafTin",
    "crate": "ware:OpenCrate",
    "hamper": "ware:LiddedHamper",
    "bread basket": "ware:BreadBasket",
    "lined basket": "ware:BreadBasketLinen",
-   "round basket": "ware:RoundBasket",
+   "round basket": "_ResourcePack.esl:000115",
    "flour basket": "ware:DeepBasketFlour",
    "deep basket": "ware:DeepBasket",
    "open sack": "ware:FlourSack",
@@ -37,7 +37,7 @@
     ]
    },
    "broom": {
-    "base": "ware:Besom",
+    "base": "Skyrim.esm:06717F",
     "tip": [
      -10,
      0,
@@ -65,7 +65,7 @@
    "tankard": "Skyrim.esm:0319E3",
    "ladle": "Skyrim.esm:0319E5",
    "pot": "Skyrim.esm:0318FA",
-   "bucket": "ware:OakPail",
+   "bucket": "Skyrim.esm:012FDF",
    "barrel": "ware:OakBarrel",
    "flour barrel": "ware:OakBarrelStore",
    "firewood": "ware:SplitLogs",
@@ -79,28 +79,28 @@
    "garlic": "Skyrim.esm:034D30",
    "ladles": "ware:HungLadles",
    "fish": "Valenwood.esp:091DC9",
-   "cup": "ware:ClayCup",
-   "bottle": "ware:GlazedBottle",
-   "pot of preserve": "ware:TiedPot",
-   "scoop": "ware:Scoop",
+   "cup": "Skyrim.esm:0B9BDC",
+   "bottle": "Skyrim.esm:0F2012",
+   "pot of preserve": "_ResourcePack.esl:000118",
+   "scoop": "Skyrim.esm:0319E5",
    "flour drift": "ware:FlourDrift",
    "shelf goods": [
-    "ware:LiddedJar",
-    "ware:TiedPot",
-    "ware:ClayJug",
-    "ware:TiedPot",
-    "ware:GlazedBottle",
-    "ware:ClayCup",
-    "ware:LiddedJar",
-    "ware:ClayBowl"
+    "_ResourcePack.esl:000119",
+    "_ResourcePack.esl:000118",
+    "Skyrim.esm:0B9BDE",
+    "_ResourcePack.esl:000118",
+    "Skyrim.esm:0F2012",
+    "Skyrim.esm:0B9BDC",
+    "_ResourcePack.esl:000119",
+    "Skyrim.esm:03199A"
    ],
    "small goods": [
-    "ware:TiedPot",
-    "ware:ClayCup",
-    "ware:ClayCup",
-    "ware:GlazedBottle",
-    "ware:TiedPot",
-    "ware:LiddedJar"
+    "_ResourcePack.esl:000118",
+    "Skyrim.esm:0B9BDC",
+    "Skyrim.esm:0B9BDC",
+    "Skyrim.esm:0F2012",
+    "_ResourcePack.esl:000118",
+    "_ResourcePack.esl:000119"
    ],
    "fowl": "Skyrim.esm:038B0D",
    "game": [
@@ -113,7 +113,34 @@
     "Dawn of Skyrim.esp:0F2229"
    ],
    "cloak rail": "ware:CloakRail",
-   "writing table": "ware:SmallTable"
+   "writing table": "ware:SmallTable",
+   "wall basket": [
+    "King of the Murkmire.esp:0157E5",
+    "King of the Murkmire.esp:0157E8",
+    "King of the Murkmire.esp:0157EA"
+   ],
+   "wind chimes": "King of the Murkmire.esp:198D13",
+   "store basket": "King of the Murkmire.esp:08EADC",
+   "wall hanging": [
+    "King of the Murkmire.esp:0C1E68",
+    "King of the Murkmire.esp:0C1E6C"
+   ],
+   "feathers": "King of the Murkmire.esp:0C1E5C",
+   "book shelf": "King of the Murkmire.esp:0259F2",
+   "trade bench": "ware:SmallTable",
+   "trade shelf": "King of the Murkmire.esp:08EAC5",
+   "bench": "Skyrim.esm:02E6CF",
+   "candelabra": "Skyrim.esm:05F222",
+   "catch basket": "ccBGSSSE001-Fish.esm:000D6E",
+   "net basket": "ccBGSSSE001-Fish.esm:000D6F",
+   "fishing pole": {
+    "base": "Skyrim.esm:0E8B39",
+    "tip": [
+     -80,
+     0,
+     0
+    ]
+   }
   }
  },
  "imperial poor": {
@@ -126,18 +153,25 @@
  },
  "reed lodge": {
   "roles": {
+   "meal": ["King of the Murkmire.esp:005C41", "King of the Murkmire.esp:005C40", "King of the Murkmire.esp:102BED"],
+   "drink": ["King of the Murkmire.esp:0F7A99", "King of the Murkmire.esp:1C6F52", "King of the Murkmire.esp:00AF47"],
+   "small food": ["King of the Murkmire.esp:005C43", "Here There Be Monsters - Curse of Cipactli.esp:800BD9", "Skyrim.esm:064B3B", "King of the Murkmire.esp:000A14", "ccBGSSSE037-Curios.esl:00081D"],
+   "raw fish": ["King of the Murkmire.esp:0FD88D", "King of the Murkmire.esp:0FD88F", "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5", "Skyrim.esm:106E18"],
+   "keepsake": ["King of the Murkmire.esp:098ECC", "King of the Murkmire.esp:19DFC9", "King of the Murkmire.esp:0B7A9B", "Here There Be Monsters - Curse of Cipactli.esp:0B8A8F", "Here There Be Monsters - Curse of Cipactli.esp:0B8A8C"],
+   "pebble": ["Here There Be Monsters - Curse of Cipactli.esp:0FA8E5", "Here There Be Monsters - Curse of Cipactli.esp:0AE83D", "Skyrim.esm:07E8C8", "Here There Be Monsters - Curse of Cipactli.esp:440029"],
+   "plate": ["ArgonianLakeHouse.esl:00000C", "ArgonianLakeHouse.esl:000009"],
    "bed": "ware:ReedPallet",
    "wood burner": "King of the Murkmire.esp:1AD5CF",
    "cooking pot": "King of the Murkmire.esp:1AD5D1",
    "firewood": "ware:SplitLogs",
    "stool": "King of the Murkmire.esp:08EAD4",
-   "bowl": "ArgonianLakeHouse.esl:00000B",
+   "bowl": ["Skyrim.esm:03199A", "ArgonianLakeHouse.esl:00000C"],
    "cup": "ArgonianLakeHouse.esl:00000B",
    "water urn": "ArgonianLakeHouse.esl:000004",
    "meal pot": [
-    "King of the Murkmire.esp:0A3263",
-    "King of the Murkmire.esp:0A3266",
-    "King of the Murkmire.esp:0A3265"
+    "_ResourcePack.esl:000119",
+    "_ResourcePack.esl:000118",
+    "Skyrim.esm:03199A"
    ],
    "store basket": "King of the Murkmire.esp:08EADC",
    "wide basket": "King of the Murkmire.esp:08EADD",
@@ -168,7 +202,17 @@
    ],
    "rope": "ware:RopeCoil",
    "fish": "ccBGSSSE001-Fish.esm:000882",
-   "shell": "King of the Murkmire.esp:0B7A9B"
+   "shell": "King of the Murkmire.esp:0B7A9B",
+   "trade bench": "King of the Murkmire.esp:08EAC6",
+   "trade shelf": "King of the Murkmire.esp:08EAC5",
+   "chair": "King of the Murkmire.esp:08EAD4",
+   "chest": "King of the Murkmire.esp:08EADC",
+   "bench": "King of the Murkmire.esp:08EACA",
+   "wall hanging": [
+    "King of the Murkmire.esp:0C1E68",
+    "King of the Murkmire.esp:0C1E6C"
+   ],
+   "feathers": "King of the Murkmire.esp:0C1E5C"
   }
  },
  "reed lodge poor": {
@@ -191,15 +235,16 @@
    "open shelf": "King of the Murkmire.esp:08EAC5",
    "book shelf": "King of the Murkmire.esp:0259F2",
    "sap jar": [
-    "King of the Murkmire.esp:0A3261",
-    "King of the Murkmire.esp:0A3262"
+    "_ResourcePack.esl:000119",
+    "_ResourcePack.esl:000118"
    ],
    "resin bowl": "King of the Murkmire.esp:080CB0",
    "amber": "King of the Murkmire.esp:095FB8",
    "shelf jar": [
-    "King of the Murkmire.esp:0A3261",
-    "King of the Murkmire.esp:0A3262",
-    "King of the Murkmire.esp:0A3265"
+    "_ResourcePack.esl:000119",
+    "_ResourcePack.esl:000118",
+    "Skyrim.esm:0B9BDE",
+    "Skyrim.esm:0F2012"
    ],
    "still": "King of the Murkmire.esp:080C70",
    "mortar": "Journey to Baan Malur.esp:0A91A4",
@@ -219,14 +264,40 @@
    "mat": "ware:RushRug",
    "book": "Skyrim.esm:01ACB9",
    "ladles": "ware:HungLadles",
-   "work bowl": "ware:ClayBowl",
+   "work bowl": "Skyrim.esm:03199A",
    "dough board": "ware:DoughBoard",
-   "flour bowl": "ware:FlourBowl",
+   "flour bowl": "Skyrim.esm:03199A",
    "store jar": [
-    "King of the Murkmire.esp:0A3263",
-    "King of the Murkmire.esp:0A3264"
+    "ware:StoreJar",
+    "ware:OilJar",
+    "ware:OilJarDark",
+    "ware:OilJarBanded",
+    "ware:StoreJarDark",
+    "_ResourcePack.esl:00011A"
    ],
-   "cup": "ware:ClayCup"
+   "cup": "Skyrim.esm:0B9BDC"
+  }
+ },
+ "well-off town": {
+  "takes": [
+   "marsh town"
+  ],
+  "roles": {
+   "cot": "Skyrim.esm:0D8E99",
+   "writing table": "Skyrim.esm:0D70EC",
+   "chair": "Skyrim.esm:0C2A01",
+   "small table": "Skyrim.esm:0D4A2C",
+   "chest": "Skyrim.esm:0C2A05",
+   "bedside": "Skyrim.esm:0C2A06",
+   "trade bench": "Skyrim.esm:0D70EC",
+   "trade shelf": "King of the Murkmire.esp:08EAC5",
+   "mat": [
+    "ccBGSSSE001-Fish.esm:000D73",
+    "ccBGSSSE001-Fish.esm:000D6B"
+   ],
+   "low cupboard": "Skyrim.esm:0C29DD",
+   "cup": "Skyrim.esm:098620",
+   "jug": "Skyrim.esm:0C5348"
   }
  }
 }

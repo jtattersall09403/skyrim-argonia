@@ -33,6 +33,7 @@ class Collision:
     tris: np.ndarray  # (n, 3, 3) mesh units
     layers: np.ndarray  # (n,) the body's SkyrimLayer per triangle
     skipped: dict = field(default_factory=dict)
+    parts: list = field(default_factory=list)  # how many triangles each shape of it has, in order
 
 
 class Nif:
@@ -391,4 +392,4 @@ def collision(data: bytes) -> Collision:
     for i in roots[:1] + roots[1:]:  # the root first; any other unparented tree after
         r.walk(i, np.eye(4), seen)
     tris = np.concatenate(r.tris) if r.tris else np.zeros((0, 3, 3))
-    return Collision(tris, np.array(r.layers, np.uint8), r.skipped)
+    return Collision(tris, np.array(r.layers, np.uint8), r.skipped, [len(t) for t in r.tris])

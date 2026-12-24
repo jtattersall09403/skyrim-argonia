@@ -26,6 +26,8 @@ import shutil
 from collections import Counter
 from pathlib import Path
 
+from tools.places.assets.resolve import remade
+
 ROOT = Path(__file__).resolve().parents[2]
 KIT_FILE = ROOT / "newworld" / "sources" / "own" / "kit_statics.json"
 KIT_BASE = 0x0E0000          # the kit block of ArgoniaOwn.esp's pseudo keys (pack statics 00C000, banners 00D000)
@@ -73,6 +75,7 @@ def data(draft: Path, namespace: str) -> Path:
         src = draft / "Data" / sub
         if src.is_dir():
             shutil.copytree(src, dest / sub, dirs_exist_ok=True)
+    remade(DERIVED)
     return dest
 
 
@@ -257,16 +260,19 @@ def room_rows(room: Path, place_id: str, space: str, outside_door: str, namespac
     return rows, {"to_space": space, "to_ref": door_id, **inside}
 
 
-def solid_boxes(tris) -> list[list[float]]:
+def solid_boxes(tris, parts=()) -> list[list[float]]:
     """Each solid of a model's collision (its triangles, game units) as the box the kit's room reader takes: middle
-    and size in metres, then its three axes as the columns of a matrix written by rows. The solids are told apart by
-    the corners they share. A box, tilted or not, comes back exactly; any other solid is boxed about its longest level
+    and size in metres, then its three axes as the columns of a matrix written by rows. `parts` is how many
+    triangles each shape has (`Collision.parts`): a doorway's posts and lintel meet at their corners and are three. What
+    one shape holds is told apart by the corners it shares. A box, tilted or not, comes back exactly; any other solid is boxed about its longest level
     edge."""
     import numpy as np
     from scipy.sparse import coo_matrix
     from scipy.sparse.csgraph import connected_components
     if not len(tris):
         return []
+    if len(parts) > 1:
+        return [b for t in np.split(tris, np.cumsum(parts)[:-1]) for b in solid_boxes(t)]
     pts, ix = np.unique(np.round(tris.reshape(-1, 3), 2), axis=0, return_inverse=True)
     ix = ix.reshape(-1, 3)
     a, b = np.r_[ix[:, 0], ix[:, 1]], np.r_[ix[:, 1], ix[:, 2]]
@@ -321,7 +327,7 @@ def room_atlas(rec: dict, placements: list[dict], mesh_dir: Path, dest: Path) ->
             blob.append(v.astype("<f4").tobytes())
             runs.append([Path(sh["tex"][0].replace("\\", "/")).stem, at, len(v)])
             at += len(v) * 32
-        pieces[m] = {"0": runs, "1": [], "hulls": solid_boxes(collision(raw).tris), "sockets": []}
+        pieces[m] = {"0": runs, "1": [], "hulls": solid_boxes((c := collision(raw)).tris, c.parts), "sockets": []}
     layout = [[p["mesh"], *(float(v) / UNITS for v in p["position"]), -float(p["yaw"]), rec["shell"], *[float(p["scale"])] * 3]
               for p in placements if p["mesh"] in pieces]
     (dest / "atlas").mkdir(parents=True, exist_ok=True)
@@ -581,6 +587,7 @@ def main(argv: list[str] | None = None) -> int:
         for sub_ in ("meshes", "textures"):
             if (a.room / "Data" / sub_).is_dir():
                 shutil.copytree(a.room / "Data" / sub_, DERIVED / f"argonia-{a.namespace}" / sub_, dirs_exist_ok=True)
+        remade(DERIVED)
         rows, outside = room_rows(a.room, a.place, a.space, a.door, a.namespace)
         pdir = ROOT / "newworld" / "places" / a.place
         sdir = pdir / "spaces" / a.space

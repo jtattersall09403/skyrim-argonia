@@ -17,8 +17,8 @@ def judge(place: str, room: str, session_ops, ops: list, ids: set) -> dict:
     """The judge's findings on the layout's own things, with the room as the strokes would leave it:
     {ref id: [{rule, into, text}]}."""
     from tools.places import rooms_rest
-    from tools.places.look.scene import Scene as Look
-    sc = Look(place, session_ops or None, space=room)
+    from .scene import look_of
+    sc = look_of(place, room, session_ops)
     v = rooms_rest.after(sc, ops)
     out: dict = {}
     for f in rooms_rest.judge(v, also=set(ids), only=set(ids)):
@@ -26,10 +26,11 @@ def judge(place: str, room: str, session_ops, ops: list, ids: set) -> dict:
     return out
 
 
-def walk(space, ctx, things: dict, taken=()) -> dict:
+def walk(space, ctx, things: dict, taken=(), narrow=()) -> dict:
     """The kit's walking check of the room with the layout's floor things solid: {status, issues, own (the issues
     the layout's things make), cut_by {thing id: [issues it alone makes]}, stations}. A room the kit did not
-    build has no stations of the kit's: {status: "not run"}."""
+    build has no stations of the kit's: {status: "not run"}. `narrow`: the spots its builder's own check found are come to past a
+    bed on the place built for it, by less than this walker's metre and no less than 0.6 m: a way to them is no way cut."""
     sc = space.scene
     if sc.work is None or sc.city is None:
         return dict(status="not run", why="the kit did not build this room: its ways are the judge's to read")
@@ -62,28 +63,35 @@ def walk(space, ctx, things: dict, taken=()) -> dict:
 
         def run(ids):
             mesh = np.ascontiguousarray(np.concatenate(room + [ctx.placed[i].tris().astype("f") for i in ids]), "f")
-            return nav.validate(mesh, driver, 4, marks, lines, sc.room)
+            got = nav.validate(mesh, driver, 4, marks, lines, sc.room)
+            got["issues"] = [i for i in got["issues"] if not _brush(i, got["direct"]) and i.partition("/")[2] not in narrow]
+            return got
         scan = run(floor)
         issues = list(scan["issues"])
         res = dict(status="every station reached" if not issues else "review", issues=issues, own=[], cut_by={},
                    stations=len(marks))
         if issues:
             bare = set(run([])["issues"])
-            res["own"] = sorted(set(issues) - bare)
+            # a route that is walked but steps on a kerb on its way (floor/) is no way cut
+            res["own"] = sorted(i for i in set(issues) - bare if not i.startswith("floor/"))
             res["rooms_own"] = sorted(bare & set(issues))
             left, runs = set(res["own"]), 0
             for issue in res["own"]:   # which thing makes it: those nearest where it is, taken away one by one
                 if issue not in left or runs >= MOST_RUNS:
                     continue
-                for tid in _nearest(issue, marks, lines, ctx, floor):
+                # the fewest of the nearest that must go for the way to open: the last of them is the one that cuts it,
+                # found by halves (two things may cut a way that neither cuts alone)
+                near = _nearest(issue, marks, lines, ctx, floor)
+                lo, hi, freed = 0, len(near), {issue}
+                while hi - lo > 1:
+                    mid = min((lo + hi) // 2, lo + 2) if hi == len(near) else (lo + hi) // 2
                     runs += 1
-                    freed = set(res["own"]) - set(run([i for i in floor if i != tid])["issues"])
-                    if freed:
-                        res["cut_by"].setdefault(tid, [])
-                        res["cut_by"][tid] = sorted(set(res["cut_by"][tid]) | freed)
-                        left -= freed
-                    if issue not in left or runs >= MOST_RUNS:
-                        break
+                    got = set(res["own"]) - set(run([i for i in floor if i not in near[:mid]])["issues"])
+                    lo, hi, freed = (lo, mid, got) if issue in got else (mid, hi, freed)
+                if near:
+                    tid = near[hi - 1]
+                    res["cut_by"][tid] = sorted(set(res["cut_by"].get(tid) or []) | freed)
+                    left -= freed
             if not res["own"]:
                 res["status"] = "every station the room itself reaches is reached"
         return res
@@ -91,6 +99,18 @@ def walk(space, ctx, things: dict, taken=()) -> dict:
         return dict(status="not run", why=f"{type(e).__name__}: {e}"[:400])
     finally:
         os.chdir(here)
+
+
+BRUSH = 0.06     # m: a walked route is drawn on cells of 0.057 m, so it is that near to what it goes round
+
+
+def _brush(issue: str, swept: dict) -> bool:
+    """A route the walker does walk, whose drawn line comes less than a cell too near a jamb, is no way cut."""
+    kind, _, name = issue.partition("/")
+    if kind != "body" or not name.startswith("route/"):
+        return False
+    from headroom import RADIUS  # noqa: PLC0415 - the kit's own, on the path with its nav
+    return all(c["distance"] >= RADIUS - BRUSH for c in swept[name]["contacts"])
 
 
 def _nearest(issue: str, marks: dict, lines: dict, ctx, floor: list) -> list:

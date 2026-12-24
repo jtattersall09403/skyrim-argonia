@@ -614,7 +614,7 @@ def besom(f, L=1.42):
 
 
 @piece("a ladder-backed chair with a woven rush seat", kind="chair", sig="FURN", copy="Skyrim.esm:02EC1C", name="Chair",
-       markers=[(0.0, 0.0, 34.0033, 0.0, 1, 13)])
+       markers=[(0.0, 0.0, 34.0033, pi, 1, 13)])      # its back is at +y: whoever sits in it looks along -y
 def rush_chair(f, w=.46, d=.43, seat=.47, h=1.02):
     # its seat's height, its origin and its front are vanilla's common chair's (furniture/common/commonchair01.nif)
     for i in (-1, 1):
@@ -733,6 +733,76 @@ def split_logs(f, w=1.0, d=.42, rows=5):
     f.hit(0, 0, rows * r * .8, w, d, rows * r * 1.6)
 
 
+def _tied_mouth(f, z, r, cloth_="rush", n=16):
+    """A jar's mouth closed: a cloth drawn over it and tied under its lip."""
+    f.loft(cloth_, [ring(r * 1.10, r * 1.10, z - .055, n), ring(r * 1.05, r * 1.05, z - .012, n), ring(r * .96, r * .96, z + .010, n), ring(r * .4, r * .4, z + .020, n)], cap=False)
+    f.face(cloth_, ring(r * .4, r * .4, z + .020, n))
+    strap(f, "cord", [(r * 1.09 * cos(tau * i / 12), r * 1.09 * sin(tau * i / 12), z - .034) for i in range(13)], .008, 5)
+
+
+@piece("a tall clay jar for oil, sap or water, its mouth tied shut", kind="store",
+       why="the held tall jars are polished pale stone and read as steel in stills")
+def oil_jar(f):
+    vessel(f, "fired", [(0, .115), (.02, .128), (.25, .200), (.52, .248), (.74, .236), (.90, .172), (.97, .128), (1.0, .136), (1.02, .146), (1.02, .124), (.96, .110), (.88, .150)], 24)
+    for z, r in ((.60, .252), (.80, .222)):
+        f.loft("smoked", [ring(r - .004, r - .004, z - .020, 24), ring(r + .006, r + .006, z, 24), ring(r - .008, r - .008, z + .020, 24)], cap=False)
+    _tied_mouth(f, 1.02, .140)
+    f.hit(0, 0, .51, .40, .40, 1.02)
+
+
+@piece("a tall dark jar with two small ears, open at the mouth", kind="store", why="no two jars of a row are one shape")
+def oil_jar_dark(f):
+    vessel(f, "smoked", [(0, .125), (.02, .136), (.20, .190), (.44, .236), (.62, .232), (.76, .170), (.83, .112), (.88, .108), (.92, .128), (.92, .108), (.88, .092), (.78, .140)], 24)
+    for s in (-1, 1):
+        strap(f, "smoked", [(s * .104, 0, .865), (s * .165, 0, .850), (s * .190, 0, .790), (s * .176, 0, .735)], .014, 6)
+    f.hit(0, 0, .46, .40, .40, .92)
+
+
+@piece("a slim clay jar banded with white slip, stoppered", kind="store", why="no two jars of a row are one shape")
+def oil_jar_banded(f):
+    vessel(f, "fired", [(0, .100), (.02, .112), (.22, .168), (.48, .206), (.66, .188), (.80, .122), (.86, .092), (.89, .104), (.89, .086), (.84, .080)], 22)
+    for z, r in ((.44, .204), (.50, .206), (.62, .196)):
+        f.loft("plaster", [ring(r - .006, r - .006, z - .014, 22), ring(r + .003, r + .003, z, 22), ring(r - .008, r - .008, z + .014, 22)], cap=False)
+    f.turn("cedar", 0, 0, [(.870, .084), (.900, .092), (.925, .086), (.930, .010)], 12)
+    f.hit(0, 0, .46, .36, .36, .92)
+
+
+@piece("a broad clay jar for dry stores, a wooden lid on it", kind="store",
+       why="the held wide jars are polished pale stone and read as steel in stills")
+def store_jar(f):
+    vessel(f, "fired", [(0, .150), (.02, .165), (.18, .232), (.34, .246), (.46, .206), (.51, .168), (.535, .178), (.55, .182), (.55, .160), (.50, .150)], 22)
+    f.turn("cedar", 0, 0, [(.546, .184), (.560, .190), (.576, .186), (.582, .050), (.600, .030), (.618, .036), (.626, .014)], 14)
+    f.hit(0, 0, .30, .40, .40, .60)
+
+
+@piece("a round-bellied dark jar, a clay dish turned over its mouth", kind="store", why="no two jars of a row are one shape")
+def store_jar_dark(f):
+    vessel(f, "smoked", [(0, .130), (.02, .142), (.14, .214), (.27, .238), (.38, .200), (.43, .150), (.45, .158), (.46, .160), (.46, .140), (.42, .134)], 22)
+    vessel(f, "fired", [(.455, .172), (.462, .176), (.492, .110), (.505, .052), (.516, .050)], 18, soft=False)
+    f.hit(0, 0, .26, .40, .40, .51)
+
+
+@piece("beads of tree resin strung on a cord to dry, three strings from one loop", kind="hung", hung=True,
+       why="nothing held is resin or amber on a string; a sap seller's drying stock")
+def resin_string(f):
+    for j, (x, y, L) in enumerate(((-.075, .0, .62), (.0, -.03, .74), (.075, .01, .55))):
+        strap(f, "cord", [(0, 0, 0), (x * .7, y * .7, -.10), (x, y, -.22), (x, y, -L)], .005, 4)
+        k, z = 0, -.20
+        while z > -L:
+            r = .017 + .012 * f.r.random()
+            n = 5 if f.lod else 7
+            a = f.r.random() * tau
+            rings_ = [[(x + q * r * cos(a + tau * i / n), y + q * r * sin(a + tau * i / n), z + h * r) for i in range(n)] for h, q in ((-1.1, .35), (-.3, 1.0), (.5, .9), (1.2, .3))]
+            f.loft("amber", rings_)
+            z -= r * 2.5 + .010
+            k += 1
+
+
+@piece("split firewood, a short stack for a small hearth", kind="store")
+def split_logs_short(f):
+    split_logs(f, .62, .36, 4)
+
+
 @piece("a candle lantern hung on its chain", kind="hung", hung=True, light=True)
 def hung_lantern(f):
     from light_stock import lantern
@@ -804,31 +874,8 @@ def register(lib: dict) -> dict:
     return lib
 
 
-# ---- the reed lodges' own ----
-@piece("a narrow bed of lashed poles, a woven deck and a rush mattress, a red cloth folded at its foot", kind="bed",
-       sig="FURN", copy="Skyrim.esm:030091", name="Bed", markers=[(0.0, 4.55, 37.0931, pi, 2, 12)],
-       why="the held rustic Argonian bed is 1.48 m wide and stood across both sleeping places of a lodge, which are 0.84 m")
-def reed_pallet(f, w=.80, d=2.0, deck=.36, top=.52, cloth="madder"):
-    for i in (-1, 1):
-        x = i * (w / 2 - .035)
-        for y, h in ((-d / 2 + .06, deck + .14), (d / 2 - .06, deck + .52)):
-            f.beam("oak", (x, y, 0), (x * .99, y, h), .064, .060, 0, rounds=7)
-            if not f.lod:       # the lashing where the side pole crosses the post
-                for k in range(3):
-                    z = deck - .045 + .028 * k
-                    strap(f, "cord", [(x + .040 * cos(a), y + .040 * sin(a), z + .004 * sin(2 * a)) for a in
-                                      [tau * n / 8 for n in range(9)]], .010, 5)
-        f.beam("oak", (x, -d / 2, deck - .02), (x, d / 2, deck - .01), .050, .046, 0, rounds=7)
-    for y, z in ((-d / 2 + .06, deck - .06), (d / 2 - .06, deck - .06), (d / 2 - .06, deck + .30), (d / 2 - .06, deck + .47)):
-        f.beam("oak", (-w / 2 + .02, y, z), (w / 2 - .02, y, z), .040, .038, 0, rounds=6)
-    # the head's woven panel, and the deck
-    for m, box in (("wicker", (-w / 2 + .07, d / 2 - .068, deck - .02, w - .14, .016, .31)),
-                   ("wicker", (-w / 2 + .05, -d / 2 + .05, deck, w - .10, d - .10, .022))):
-        x, y, z, a, b, c = box
-        f.loft(m, [[(x, y, z), (x + a, y, z), (x + a, y + b, z), (x, y + b, z)],
-                   [(x, y, z + c), (x + a, y, z + c), (x + a, y + b, z + c), (x, y + b, z + c)]])
-    # the mattress: a stuffed mat, rounded at its edges and hollowed where a person lies
-    a, b = w / 2 - .045, d / 2 - .075
+def stuffed(f, m, a, b, deck, top):
+    """A stuffed mattress 2a wide and 2b long: rounded at its edges and hollowed where a person lies."""
     n = 9 if not f.lod else 4
     rows = []
     for k in range(n):
@@ -838,26 +885,233 @@ def reed_pallet(f, w=.80, d=2.0, deck=.36, top=.52, cloth="madder"):
         g = a * (.96 + .04 * end)
         rows.append([(-g, y, deck + .024), (g, y, deck + .024), (g + .006, y, deck + .08), (g - .03, y, crown - .006),
                      (g * .4, y, crown), (-g * .4, y, crown), (-g + .03, y, crown - .006), (-g - .006, y, deck + .08)])
-    f.loft("rush", rows, wrap=True)
-    with f.at(-.24, b - .13, top + .045, 0, axes=lie()):       # a rolled mat for the head
-        thrown(f, "rush", [ring(r, r, z, 12) for z, r in ((0, .01), (.004, .055), (.03, .066), (.45, .066), (.476, .055), (.48, .01))],
-               2 * pi * .066)
-    # the cloth, folded twice across the foot and hanging a little over both sides
-    y0, y1 = -b + .10, -b + .56
-    for lift, g in ((.012, 0), (.027, .02)):
-        z = top + lift
-        f.loft(cloth, [[(x, y0 + g, zz - .010), (x, y1 - g, zz - .010), (x, y1 - g, zz), (x, y0 + g, zz)] for x, zz in
-                          ((-a - .035, z - .13), (-a - .022, z - .035), (-a + .02, z), (0, z - .004), (a - .02, z), (a + .022, z - .035),
-                           (a + .035, z - .12))], wrap=True)
-    f.hit(0, 0, top / 2, w, d, top)
-    f.hit(0, d / 2 - .06, (top + deck + .5) / 2, w, .07, deck + .5 - top)
+    f.loft(m, rows, wrap=True)
 
 
-@piece("the same narrow bed with a cloth never dyed, for a house with no money for red", kind="bed",
-       sig="FURN", copy="Skyrim.esm:030091", name="Bed", markers=[(0.0, 4.55, 37.0931, pi, 2, 12)],
+# ---- the reed lodges' own ----
+def pole(f, m, pts, r, sides=7, end=.03):
+    """A peeled pole a little crooked, its two ends cut and eased: rings about a soft line, one chart round it."""
+    import numpy as np
+    P = np.asarray(curve(pts, 2 if len(pts) > 3 and not f.lod else 1), float)
+    d = np.gradient(P, axis=0)
+    d /= np.linalg.norm(d, axis=1)[:, None]
+    side = np.cross(d, (0, 0, 1.0) if abs(d[:, 2]).mean() < .8 else (1.0, 0, 0))
+    side /= np.linalg.norm(side, axis=1)[:, None]
+    up = np.cross(side, d)
+    n = max(5, sides - 3) if f.lod else sides
+    turn = [tau * i / n for i in range(n)]
+    rings = [[p + (cos(t) * u + sin(t) * v) * r * k * (1 + .06 * sin(2 * t + 9 * i)) for t in turn]
+             for i, (p, u, v, k) in enumerate(zip(P, side, up, [.80, *[1.0] * (len(P) - 2), .80]))]
+    if not f.lod:      # the cut's eased edge
+        for i, j in ((0, 1), (-1, -2)):
+            q = P[i] + (P[j] - P[i]) * min(.012 / np.linalg.norm(P[j] - P[i]), .3)
+            rings.insert(1 if i == 0 else len(rings) - 1, [q + (cos(t) * side[i] + sin(t) * up[i]) * r for t in turn])
+    thrown(f, m, rings, tau * r)
+
+
+def lashed(f, at, r, along, turns=4, m="cord", t=.0055):
+    """Split cane wound round a joint, crossing over itself once."""
+    import numpy as np
+    if f.lod:
+        return
+    a = np.asarray(along, float) / np.linalg.norm(along)
+    u = np.cross(a, (0, 0, 1.0) if abs(a[2]) < .8 else (1.0, 0, 0))
+    u /= np.linalg.norm(u)
+    v = np.cross(a, u)
+    c = np.asarray(at, float)
+    k = 6 * turns
+    strap(f, m, [tuple(c + (cos(tau * i / 6) * u + sin(tau * i / 6) * v) * (r + t * .6) + a * (i / k - .5) * t * 2.2 * turns) for i in range(k + 1)], t, 3)
+
+
+class Tick:
+    """A stuffed sack: a coarse tick filled with rushes, tied through in a few places and sunk where people lie."""
+
+    def __init__(self, a, b, z0, z1, y=0.0, ties=(), sag=.034):
+        self.a, self.b, self.z0, self.z1, self.y, self.ties, self.sag = a, b, z0, z1, y, ties, sag
+
+    def top(self, x, y):
+        u, v = min(1.0, abs(x) / self.a), min(1.0, abs(y - self.y) / self.b)
+        z = self.z1 - .030 * u ** 3 - .022 * u ** 9 - .040 * v ** 12
+        z -= self.sag * max(0.0, 1 - (x / (self.a * .8)) ** 2) * max(0.0, 1 - (v * .95) ** 4)
+        z += .005 * sin(9 * x + 2.2 * y) * sin(6.3 * y + 1.0)
+        for tx, ty in self.ties:
+            z -= .036 * 2.718 ** (-((x - tx) ** 2 + (y - ty) ** 2) / .0042)
+            z -= .012 * 2.718 ** (-((y - ty) / .030) ** 2) * max(0.0, 1 - abs(x - tx) / .16)      # the crease the tie pulls
+        return z
+
+    def make(self, f, m, nx=10, ny=19):
+        if f.lod:
+            nx, ny = 4, 6
+        a, b, y0 = self.a, self.b, self.y
+        xs = [-a + 2 * a * i / nx for i in range(nx + 1)]
+        ys = [y0 - b + 2 * b * j / ny for j in range(ny + 1)]
+        def round_(x, y):       # the corners are not square
+            c = .05
+            dx, dy = max(0.0, abs(x) - (a - c)), max(0.0, abs(y - y0) - (b - c))
+            h = hypot(dx, dy)
+            if dx and dy and h > 0:
+                k = max(dx, dy) / h
+                return (x - (1 - k) * dx * (1 if x > 0 else -1), y - (1 - k) * dy * (1 if y > y0 else -1))
+            return x, y
+        P = [[(*round_(x, y), self.top(x, y)) for y in ys] for x in xs]
+        for i in range(nx):
+            for j in range(ny):
+                f.face(m, [P[i][j], P[i + 1][j], P[i + 1][j + 1], P[i][j + 1]], uv=[(xs[a_], ys[b_]) for a_, b_ in ((i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1))])
+        rim = [P[i][0] for i in range(nx)] + [P[nx][j] for j in range(ny)] + [P[i][ny] for i in range(nx, 0, -1)] + [P[0][j] for j in range(ny, 0, -1)]
+        def out(p, by, z):
+            x, y, _ = p
+            dx, dy = x / a, (y - y0) / b
+            w = max(abs(dx), abs(dy))
+            return (x + by * (dx if abs(dx) > .9 * w else 0), y + by * (dy if abs(dy) > .9 * w else 0), z)
+        wave = [.004 * sin(1.7 * k) + .003 * sin(.6 * k) for k in range(len(rim))]
+        # its side is a bag's: it leaves the top in a round shoulder, swells between the ties and draws in to the cords it lies on
+        belt = [rim, [out(p, .013 + w, p[2] - .012) for p, w in zip(rim, wave)], [out(p, .022 + 1.5 * w, p[2] - .036) for p, w in zip(rim, wave)],
+                [out(p, .024 + 2 * w, p[2] * .42 + self.z0 * .58) for p, w in zip(rim, wave)], [out(p, .002, self.z0 + .008) for p in rim]] if not f.lod else [rim, [out(p, .018, (p[2] + self.z0) / 2) for p in rim], [out(p, .004, self.z0 + .012) for p in rim]]
+        n = len(rim)
+        for r0, r1 in zip(belt[1:], belt):
+            for k in range(n):
+                q = (k + 1) % n
+                f.face(m, [r0[k], r0[q], r1[q], r1[k]], uv=[(k * .07, r0[k][2]), (k * .07 + .07, r0[k][2]), (k * .07 + .07, r1[k][2]), (k * .07, r1[k][2])])
+        f.face(m, belt[-1][::-1])
+        if not f.lod:           # the knots of the ties
+            for x, y in self.ties:
+                z = self.top(x, y)
+                q = [(x + .011 * cos(tau * k / 5), y + .011 * sin(tau * k / 5), z - .002) for k in range(5)]
+                for k in range(5):
+                    f.face("cord", [q[k], q[(k + 1) % 5], (x, y, z + .007)])
+
+
+def stuffed_pillow(f, m, w, d, h, at, turn=.05):
+    """A stuffed bag of two sheets sewn at the edge, its corners drawn out, dented where a head has lain."""
+    nx, ny = (10, 6) if not f.lod else (4, 3)
+    c, s = cos(turn), sin(turn)
+    def put(i, j, face):
+        u, v = 2 * i / nx - 1, 2 * j / ny - 1
+        pin = 1 - .085 * (1 - (u * u if abs(v) > abs(u) else v * v))      # the sides draw in between the corners
+        full = (max(0.0, 1 - u ** 4) * max(0.0, 1 - v ** 4)) ** .5
+        z = h * .62 * full - .034 * 2.718 ** (-(((u - .1) / .42) ** 2 + ((v + .05) / .55) ** 2)) + .005 * sin(7 * u + 3 * v) * full if face else -h * .26 * full
+        x, y = u * w / 2 * pin, v * d / 2 * pin
+        return at[0] + x * c - y * s, at[1] + x * s + y * c, at[2] + h * .28 + z - .030 * (1 - (1 - u ** 4) * (1 - v ** 4)) + .02 * max(0, v)
+    for face in (1, 0):
+        for i in range(nx):
+            for j in range(ny):
+                q = [put(i, j, face), put(i + 1, j, face), put(i + 1, j + 1, face), put(i, j + 1, face)]
+                uv = [(a_ * w / nx, b_ * d / ny) for a_, b_ in ((i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1))]
+                f.face(m, q if face else q[::-1], uv=uv if face else uv[::-1])
+    if not f.lod:
+        rim = [put(i, 0, 1) for i in range(0, nx, 2)] + [put(nx, j, 1) for j in range(0, ny, 2)] + [put(i, ny, 1) for i in range(nx, 0, -2)] + [put(0, j, 1) for j in range(ny, 0, -2)]
+        strap(f, m, [*rim, rim[0]], .0045, 3)
+
+
+def thrown_blanket(f, m, mark, bed, y0, y1, rail, falls=(.20, .30), lift=.019):
+    """A woven blanket thrown across the bed: it lies on the mattress as that lies, breaks over its two edges and hangs in
+    uneven folds; a double line and steps of a second yarn run round it, and its upper edge is turned back once."""
+    import numpy as np
+    a = bed.a
+    over = [-1.0, -.82, -.6, -.38, -.13, .12, .36, .6, .82, 1.0] if not f.lod else [-1.0, -.4, .4, 1.0]
+    drop = [1.0, .93, .86, .60, .32, .10] if not f.lod else [1.0, .3]
+    rows = [0, .035, .07, .13, .20, .28, .36, .44, .52, .60, .68, .76, .84, .92, 1.0] if not f.lod else [0, .5, 1.0]
+    def line(v, up=0.0):
+        y = y0 + (y1 - y0) * v
+        out = []
+        for i in (-1, 1):
+            fall = falls[(i + 1) // 2] * (1 + .13 * sin(4.2 * v + 1.3 * i) + .05 * sin(13 * v))
+            side = []
+            for q in drop:
+                fold = (.020 * sin(19 * v + 2 * i) + .008 * sin(33 * v + i)) * q ** .7
+                side.append((i * (rail + .010 + up * .3 + max(fold, -.004 * q) + .006 * (1 - q)), y + .016 * sin(5 * v + i) * q, bed.top(i * a, y) + lift + up - .012 - fall * q))
+            out.append(side)
+        mid = []
+        for u in over:
+            x = u * (a + .004)
+            crease = .021 * max(0.0, sin(8 * v + 3.4 * u + 1.3 * sin(4 * u))) ** 3 + .014 * max(0.0, sin(12 * v - 4.4 * u + 2)) ** 4
+            crease *= max(.2, min(1.0, (.80 - v) / .12))         # under the turned back edge, and on it, the cloth is pressed flat
+            mid.append((x, y + .02 * sin(2.4 * u + 1) * (v - .5), bed.top(max(-a * .97, min(a * .97, x)), y) + lift + up + crease))
+        return np.array(out[0] + mid + out[1][::-1])
+    G = [line(v) for v in rows]
+    w = np.r_[0, np.cumsum(np.linalg.norm(np.diff(G[len(G) // 2], axis=0), axis=1))]
+    n = len(w)
+    def dye(i, j):
+        return mark if not f.lod and (i in (1, n - 3) and j > 0 or j == 1 and 0 < i < n - 2) else m
+    for j in range(len(rows) - 1):
+        for i in range(n - 1):
+            uv = np.array([[w[i], rows[j]], [w[i + 1], rows[j]], [w[i + 1], rows[j + 1]], [w[i], rows[j + 1]]]) * (1, y1 - y0)
+            q = [G[j][i], G[j][i + 1], G[j + 1][i + 1], G[j + 1][i]]
+            f.face(dye(i, j), q, uv=uv)
+            hung = i < len(drop) or i >= n - 1 - len(drop)
+            if hung and not f.lod:                 # its other side is seen where it hangs
+                back = [p - np.array([.007 * (1 if p[0] > 0 else -1), 0, 0]) for p in q]
+                f.face(m, back[::-1], uv=uv[::-1])
+    # the upper edge turned back on itself: a soft roll, then the fold's own flap
+    roll = [line(v, z) for v, z in ((.97, .004), (1.02, .012), (1.045, .026), (1.02, .040), (.95, .040), (.84, .037), (.78, .034), (.765, .014))] if not f.lod else [line(1.0, 0), line(1.02, .03), line(.76, .02)]
+    for j, (p, q) in enumerate(zip(roll, roll[1:])):
+        for i in range(n - 1):
+            uv = np.array([[w[i], j * .06], [w[i + 1], j * .06], [w[i + 1], j * .06 + .06], [w[i], j * .06 + .06]])
+            f.face(mark if j == 5 and not f.lod else m, [p[i], p[i + 1], q[i + 1], q[i]], uv=uv)
+
+
+@piece("a narrow bed of peeled swamp poles lashed with cane, its head woven, a tied rush mattress in a linen tick, a dented pillow and a red blanket thrown over its foot", kind="bed",
+       sig="FURN", copy="Skyrim.esm:030091", name="Bed", markers=[(0.0, 0.35, 37.0931, pi, 2, 12)],
+       why="the held Argonian bed with its pillow and furs is 1.36 m wide and 2.64 long; a lodge's sleeping places are 0.84 by 2.05")
+def reed_pallet(f, d=2.0, rail=.335, top=.515, cloth="madder", mark="ivory", tick="linen", wood="drift"):
+    from fibre_stock import strand
+    X, Y, r = .355, d / 2 - .043, .034
+    for i in (-1, 1):
+        for y, h in ((-Y, .52), (Y, .93)):
+            pole(f, wood, [(i * X, y, 0), (i * (X + .006), y - .004, h * .35), (i * (X - .005), y + .005, h * .7), (i * X, y, h)], r)
+            lashed(f, (i * X, y, rail - .002), r + .002, (0, 0, 1), 4)
+            lashed(f, (i * X, y, rail - .002), r + .003, (0, .55, 1), 2)
+        pole(f, wood, [(i * (X + .004), -d / 2 + .004, rail), (i * (X - .002), -.45, rail - .012), (i * (X + .005), .2, rail + .004), (i * X, d / 2 - .004, rail - .004)], .029)
+    for y, z, s in ((-Y, rail - .052, 1), (Y, rail - .052, -1)):
+        pole(f, wood, [(-X - .036, y, z), (-.12, y + .008 * s, z - .014), (.15, y - .006, z + .006), (X + .036, y, z - .004)], .024)
+    if not f.lod:                                   # cane drawn side to side under the mattress
+        for k in range(9):
+            y = -.80 + .2 * k
+            strap(f, "cord", [(-X, y, rail + .026), (0, y + .02, rail + .008), (X, y, rail + .026)], .008, 4)
+    # the head: a pole bent to a low bow, canes bent over under it, reed woven through them
+    pole(f, wood, [(-X, Y, .79), (-.19, Y, .845), (0, Y, .862), (.2, Y, .845), (X, Y, .79)], .021)
+    n, low = 12, rail + .06
+    canes = [-.30 + .60 * k / (n - 1) for k in range(n)]
+    crest = lambda x: .855 - .055 * (abs(x) / X) ** 2          # noqa: E731
+    for x0, x1 in zip(canes[::2], canes[1::2]):
+        if f.lod:
+            continue
+        x = (x0 + x1) / 2
+        z = crest(x) - .024
+        strand(f, [(x0, Y, low - .05), (x0, Y, z - .09), (x0 + .012, Y, z - .03), (x, Y, z), (x1 - .012, Y, z - .03), (x1, Y, z - .09), (x1, Y, low - .05)], .0075, mat="cord", sides=5)
+        lashed(f, (x, Y, crest(x)), .021, (1, 0, 0), 2)
+    if f.lod:
+        f.box("wicker", 0, Y, low + .13, .66, .02, .27, 0)
+    else:
+        for k in range(9):
+            z, ph = low - .012 + .0325 * k, k % 2
+            edge = X - .004
+            pts = [(-edge, Y + (.012 if ph else -.012), z)] + [(x, Y + (.0125 if (j + ph) % 2 else -.0125), z + .002 * sin(3 * j + k)) for j, x in enumerate(canes)] + [(edge, Y + (.012 if (n + ph) % 2 else -.012), z)]
+            for i in range(len(pts) - 1):           # a flat split reed, over one cane and under the next
+                (xa, ya, za), (xb, yb, zb) = pts[i], pts[i + 1]
+                for s in (-1, 1):
+                    q = [(xa, ya + s * .003, za - .0115), (xb, yb + s * .003, zb - .0115), (xb, yb + s * .003, zb + .0115), (xa, ya + s * .003, za + .0115)]
+                    f.face("rush", q if s < 0 else q[::-1], uv=[(-.0115 + .1 * k, xa), (-.0115 + .1 * k, xb), (.0115 + .1 * k, xb), (.0115 + .1 * k, xa)])
+    ties = [(x, y) for y in (-.62, -.31, 0, .31) for x in ((-.17, .17) if round(y * 100) % 2 else (-.24, 0, .24))]
+    bed = Tick(.335, .905, rail + .024, top, y=-.012, ties=ties)
+    bed.make(f, tick)
+    stuffed_pillow(f, tick, .56, .34, .15, (.015, .735, bed.top(.12, .735) - .004))
+    thrown_blanket(f, cloth, mark, bed, -.80, -.22, .376)
+    f.hit(0, 0, top / 2, .80, d, top)
+    f.hit(0, Y, (top + .86) / 2, .80, .06, .86 - top)
+
+
+@piece("the same bed under a blue blanket", kind="bed", sig="FURN", copy="Skyrim.esm:030091", name="Bed",
+       markers=[(0.0, 0.35, 37.0931, pi, 2, 12)], why="as the reed pallet; a lodge of four beds under one cloth reads as copies")
+def reed_pallet_blue(f):
+    reed_pallet(f, cloth="indigo")
+
+
+@piece("the same bed under a blanket of brown wool never dyed, its border pale, for a house with no money for red", kind="bed",
+       sig="FURN", copy="Skyrim.esm:030091", name="Bed", markers=[(0.0, 0.35, 37.0931, pi, 2, 12)],
        why="as the reed pallet; dyed cloth over the bed of a household that lives on coins read as wealth")
 def reed_pallet_plain(f):
-    reed_pallet(f, cloth="ivory")
+    reed_pallet(f, cloth="fleece", mark="linen")
 
 
 @piece("a coil of mooring line laid down flat, its end tucked across it", kind="ware",
@@ -889,3 +1143,125 @@ for _cm in CORDS:
 
 
 from . import market  # noqa: E402,F401  (its pieces register themselves)
+
+
+# ---- narrow beds and a small chest: what a berth under a metre wide takes ----
+# the marker is 0.73 m from the pillow's middle and looks to the feet, as the game's beds have it (use.py)
+BED = dict(kind="bed", sig="FURN", copy="Skyrim.esm:030091", name="Bed", markers=[(0.0, 0.49, 37.0931, pi, 2, 12)])
+NARROW = "every held bed but the camp cot is 1.48 m wide and 2.54 long; the berths of the Imperial houses are 0.86 by 2.05 and the cot is 2.18 long"
+
+
+@piece("a narrow bed of oak boards on four posts, a straw mattress, a pillow and a grey wool blanket", why=NARROW, **BED)
+def narrow_bed(f, w=.82, d=2.0, rail=.27, deck=.34, top=.50, head=.80, foot=.56, wool="patina", tick="ivory", fine=0):
+    p = .066
+    for e, h in ((-1, foot), (1, head)):
+        y = e * (d / 2 - p / 2)
+        for i in (-1, 1):
+            x = i * (w - p) / 2
+            f.box("oak", x, y, h / 2, p, p, h, .008)
+            if fine:                               # a turned knob on a neck
+                f.turn("oak", x, y, [(h - .002, .020), (h + .012, .018), (h + .026, .030), (h + .046, .036), (h + .066, .028), (h + .078, .010)], 10 if not f.lod else 6)
+            else:                                  # the post's head cut to a blunt point
+                f.loft("oak", [[(x + a * r, y + b * r, z) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))] for z, r in ((h - .002, p / 2 - .004), (h + .022, .012))])
+        rows = [z for z in (rail + .10 + .145 * k for k in range(5)) if z + .06 < h]
+        for k, z in enumerate(rows):               # the end's boards, each a little out of line with the next
+            f.box("oak", .002 * sin(3 * k + e), y + .004 * sin(5 * k + e), z, w - 2 * p + .02, .024, .136, .005)
+        f.box("oak", 0, y, h - .035, w - 2 * p + .02, .040, .052, .010)
+        if fine and e > 0:                         # a raised panel framed on the head's inner face
+            f.box("oak", 0, y - .020, (rail + h) / 2 + .10, w - .30, .014, h - rail - .30, .006)
+    for i in (-1, 1):
+        x = i * (w - .036) / 2
+        f.box("oak", x, 0, rail + .055, .034, d - 2 * p + .01, .15, .007)
+        for y in (-d / 2 + p + .05, d / 2 - p - .05):  # the pegs that draw the joint tight
+            f.turn("smoked", i * (w / 2 + .001) - .006, y, [(rail + .048, .001), (rail + .050, .010), (rail + .066, .010), (rail + .068, .001)], 6)
+    n = 9 if not f.lod else 3
+    for k in range(n):                             # slats across, gaps between them
+        f.box("oak", 0, -d / 2 + .13 + (d - .26) * k / (n - 1), deck - .012, w - .08, .11, .020, .003)
+    a, b = w / 2 - .042, d / 2 - .078
+    stuffed(f, tick, a, b, deck - .02, top)
+    # the pillow, dented where a head lies
+    q = 10 if not f.lod else 5
+    rows = []
+    for k in range(q):
+        u = k / (q - 1)
+        g = (sin(pi * min(max(u, .04), .96))) ** .5
+        z = top + .010
+        dent = .022 * sin(pi * u) ** 4
+        rows.append([(-(a - .07) + 2 * (a - .07) * u, b - .185 + y * g, z + h * g - (dent if h > .06 else 0)) for y, h in
+                     ((-.135, .018), (-.10, .066), (0, .086), (.10, .070), (.135, .020), (.09, -.012), (-.09, -.012))])
+    f.loft("ivory", rows, wrap=True)
+    # the blanket: drawn up to the chest, turned back once, falling over both rails in uneven folds
+    y0, y1 = -b + .015, b - .56
+    m = 11 if not f.lod else 5
+    side = lambda i, v: .15 + .035 * sin(6.1 * v + i) + .02 * sin(17 * v - i)          # noqa: E731
+    for lift, u0, u1, mat, short in ((.012, y0, y1, wool, 0), (.030, y1 - .20, y1 + .015, "ivory" if fine else wool, .035)):
+        rows = []
+        for k in range(m if lift < .02 else 3):
+            v = k / ((m if lift < .02 else 3) - 1)
+            y = u0 + (u1 - u0) * v
+            z = top + lift - .012 * sin(pi * (y + b) / (2 * b))
+            up = [(i * x, z + dz + (.006 * sin(9 * y + 4 * x) if dz == 0 else 0)) for i, x, dz in
+                  ((-1, w / 2 + .012, -side(-1, y) + short), (-1, w / 2 + .010, -.05), (-1, a - .015, 0), (-1, .17, .002), (1, .0, -.004),
+                   (1, .17, .002), (1, a - .015, 0), (1, w / 2 + .010, -.05), (1, w / 2 + .012, -side(1, y) + short))]
+            rows.append([(x, y, zz) for x, zz in up] + [(x * (1 - .012 / max(abs(x), .2)), y, zz - .009) for x, zz in reversed(up)])
+        f.loft(mat, rows, wrap=True)
+    f.hit(0, 0, top / 2, w, d, top)
+    f.hit(0, d / 2 - .035, (top + head) / 2, w, .07, head - top)
+    f.hit(0, -d / 2 + .035, (top + foot) / 2, w, .07, foot - top + .02)
+
+
+@piece("a narrow bed of a house with money: turned knobs, a framed headboard, a red blanket with its sheet turned back", why=NARROW, **BED)
+def fine_narrow_bed(f):
+    narrow_bed(f, head=.98, foot=.60, wool="madder", fine=1)
+
+
+@piece("a small oak chest, its lid low-domed, iron-strapped", kind="chest", store=dict(sig="CONT", copy="Skyrim.esm:09AF19", name="Chest"),
+       why="the held chests are 1.4 m wide or more, but for a strongbox of 0.41; a sleeper's own chest at a bed's foot is 0.7")
+def oak_chest_small(f):
+    oak_chest(f, w=.70, d=.42, h=.34)
+
+
+@piece("a woven wool cloth hung from an oak rod on two pegs, a border and lozenges in a second dye, a knotted fringe", kind="wall", wall=True,
+       why="no held hanging under two metres high is Imperial: the small ones are the Argonian baskets, the rest are Nordic banners or temple cloths")
+def wall_cloth(f, w=.62, h=.98, ground="madder", mark="ivory", other="smoked"):
+    top = h + .09
+    f.beam("oak", (-w / 2 - .07, 0, top), (w / 2 + .07, 0, top), .026, .026, 0, rounds=8 if not f.lod else 5)
+    for i in (-1, 1):
+        x = i * (w / 2 + .035)
+        f.beam("oak", (x, .055, top - .02), (x, -.012, top - .012), .024, .022, 0, rounds=6)       # the peg the rod lies on
+        f.box("oak", i * (w / 2 + .076), 0, top, .012, .040, .040, .006)                          # the rod's end
+    nx, nz = (18, 26) if not f.lod else (6, 8)
+    def at(u, v):        # the cloth falls in shallow folds that open toward its foot
+        sag = .010 * sin(pi * u) * v
+        return (-w / 2 + w * u + .006 * sin(5 * v + 2) * v, -.016 - .014 * v * sin(3.2 * tau * u + .8 * v) - .006 * v, top - h * v - sag)
+    def dye(i, j):
+        u, v = (i + .5) / nx, (j + .5) / nz
+        if min(u, 1 - u) < 1.6 / nx or v < 2.1 / nz or v > 1 - 2.1 / nz:
+            return other
+        c = ((v - .5) * 3) % 1 - .5
+        d = abs(u - .5) * 1.7 + abs(c)
+        return mark if .30 < d < .44 else other if d < .15 else ground
+    P = {(i, j): at(i / nx, j / nz) for i in range(nx + 1) for j in range(nz + 1)}
+    back = {k: (x, y + .007, z) for k, (x, y, z) in P.items()}
+    for i in range(nx):
+        for j in range(nz):
+            uv = (i / nx * w, j / nz * h)
+            f.face(dye(i, j), [P[i, j + 1], P[i + 1, j + 1], P[i + 1, j], P[i, j]], uv)
+            if not f.lod:
+                f.face(ground, [back[i, j], back[i + 1, j], back[i + 1, j + 1], back[i, j + 1]], uv)
+    for j in range(nz):                                # the selvedges
+        for i, n in ((0, 1), (nx, 0)):
+            q = [P[i, j], back[i, j], back[i, j + 1], P[i, j + 1]]
+            f.face(other, q if n == 0 else q[::-1], (0, j / nz))
+    strap(f, other, [(-w / 2, -.004, top + .015), (0, -.004, top + .017), (w / 2, -.004, top + .015)], .020, 4)   # the sleeve over the rod
+    if not f.lod:                                      # knotted ends of the warp, in small bunches of uneven length
+        for k in range(15):
+            x, y, z = at((k + .5) / 15, 1)
+            n = .055 + .02 * sin(7.3 * k)
+            f.beam(mark if k % 3 else other, (x, y + .004, z + .004), (x + .006 * sin(5 * k), y + .002, z - n), .014, .008, 0)
+    f.hit(0, -.01, h / 2 + .05, w, .03, h)
+
+
+@piece("the same small wall cloth undyed, its lozenges red", kind="wall", wall=True, why="as the wall cloth; two in one street should not be one")
+def wall_cloth_pale(f):
+    wall_cloth(f, ground="ivory", mark="madder", other="smoked")

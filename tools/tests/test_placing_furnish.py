@@ -1,0 +1,151 @@
+"""What a room's fill lays on its furniture (tools/places/placing: lay.py's surfaces, furnish.py's goods) and what the
+rooms run says of its pictures (rooms.py), on made-up pieces."""
+import json
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+from tools.places.placing import furnish, lay, rooms
+from tools.places.placing.body import Body
+from tools.tests.placing_kit import box as box6
+
+PLACING = Path(furnish.__file__).parent
+
+
+def box(a, b):
+    return box6(*a, *b)
+
+
+def table(w=1.2, d=0.8, edge=0.0):
+    """A table of planks with a joint between them, its long edges `edge` proud of the planks."""
+    planks = [box((-w / 2, y, 0.7), (w / 2, y + d / 4 - 0.004, 0.75)) for y in np.arange(4) * d / 4 - d / 2]
+    rims = [box((-w / 2, s * d / 2 - 0.03, 0.7), (w / 2, s * d / 2 + 0.03, 0.75 + edge)) for s in (-1, 1)] if edge else []
+    return Body.measure("table", np.concatenate([*planks, *rims, box((-0.05, -0.05, 0.0), (0.05, 0.05, 0.7))]))
+
+
+def rects(got, shapes):
+    out = []
+    for key, (x, y, _z, yaw) in got:
+        f = lay.Form(shapes[key], yaw)
+        out.append((x + f.lo[0] * lay.CELL, y + f.lo[1] * lay.CELL, x + (f.lo[0] + f.mask.shape[0]) * lay.CELL, y + (f.lo[1] + f.mask.shape[1]) * lay.CELL))
+    return out
+
+
+@pytest.mark.parametrize("edge", [0.0, 0.03])
+def test_what_is_wanted_on_a_table_finds_the_free_place_nearest(edge):
+    g = lay.boards(table(edge=edge))[-1]
+    assert abs(g.z - 0.75) < 0.004                      # the planks are the board, not the edge round them
+    cup, dish = Body.box("cup", 0.1, 0.1, 0.12), Body.box("dish", 0.3, 0.3, 0.05)
+    shapes = {"cup": cup, "dish": dish}
+    got = lay.strew(g, [], ["t"], 0, wants=[([("dish", dish)], (0.0, 0.0), 0.0), ([("cup", cup)], (0.0, 0.0), 0.0)])
+    assert [k for k, _ in got] == ["dish", "cup"]        # both wanted at one point: the second stands beside the first
+    a, b = rects(got, shapes)
+    assert a[2] <= b[0] + 0.011 or b[2] <= a[0] + 0.011 or a[3] <= b[1] + 0.011 or b[3] <= a[1] + 0.011
+    assert np.hypot(*got[1][1][:2]) < 0.35
+    assert all(abs(p[2] - 0.751) < 0.014 for _k, p in got)
+
+
+def test_a_top_is_filled_where_there_is_room_and_no_thicker_than_said():
+    shapes = {k: Body.box(k, s, s, 0.1) for k, s in (("a", 0.12), ("b", 0.16), ("c", 0.2))}
+    few = lay.strew(lay.boards(table())[-1], list(shapes.items()), ["t"], 4, cover=0.6)
+    full = lay.strew(lay.boards(table())[-1], list(shapes.items()), ["t"], 60, cover=0.4)
+    assert len(few) == 4 and len(full) > 10
+    area = sum((c - a) * (d - b) for a, b, c, d in rects(full, {k: Body.box(k, *shapes[k].hi[:2] * 2, 0.1) for k in shapes}))
+    assert area < 0.4 * 0.96 * 2.2
+    assert len({k for k, _ in few}) > 1                 # never one thing over and over
+    assert all(k != j for (k, _), (j, _) in zip(full, full[1:]))
+
+
+def test_a_top_built_into_the_room_is_read_as_a_surface():
+    def cast(o, way, most):
+        o = np.asarray(o)
+        if way[2] > 0:
+            return np.full(len(o), most)
+        on = (np.abs(o[:, 0] - 5) < 0.5) & (np.abs(o[:, 1] - 3) < 0.2)         # a sill a metre long, half of what was drawn
+        return np.where(on, o[:, 2] - 1.0, most)
+    g = lay.Ground.built(cast, (5, 3, 1.0), np.array([1.0, 0]), np.array([0, 1.0]), (1, 1, 0.4, 0.4))
+    b = Body.box("jar", 0.2, 0.2, 0.3)
+    got = lay.strew(g, [("jar", b)], ["s"], 9, cover=0.9)
+    assert 2 <= len(got) <= 5
+    assert all(abs(x) < 0.41 and abs(y) < 0.11 and abs(z - 1.001) < 0.002 for _k, (x, y, z, _yaw) in got)
+
+
+def test_a_heap_takes_another_thing_where_one_has_no_room():
+    crate = Body.measure("crate", np.concatenate([box((-0.2, -0.2, 0), (0.2, 0.2, 0.02)), *(box(a, b) for a, b in (
+        ((-0.2, -0.2, 0), (-0.18, 0.2, 0.3)), ((0.18, -0.2, 0), (0.2, 0.2, 0.3)), ((-0.2, -0.2, 0), (0.2, -0.18, 0.3)), ((-0.2, 0.18, 0), (0.2, 0.2, 0.3))))]))
+    got = lay.heap(lay.vessel(crate), [("pole", Body.box("pole", 0.9, 0.05, 0.05)), ("egg", Body.box("egg", 0.1, 0.1, 0.1))], ["h"], 4)
+    assert [k for k, _ in got] == ["egg"] * 4
+
+
+# What a player expects to pick up is the game's own item. These are ours because nobody holds them and each is fixed or part of the work place:
+# a bakery's tools on its board, and lights.
+FIXED = {"CandleDish", "DoughBoard", "RollingPin", "BreadPeel", "LoafTin", "LeafTray", "BreadBasket", "BreadBasketLinen"}
+TAKEN = ("bowl", "cup", "jug", "bottle", "plate", "pot", "pin", "tin", "peel", "tray", "dish", "board", "scoop", "besom", "pail", "roundbasket", "breadbasket")
+
+
+def test_no_loose_thing_of_ours_is_laid_as_goods():
+    said = " ".join((PLACING / f).read_text() for f in ("goods.json", "palettes.json", "trades.json", "palettes_outdoors.json"))
+    ours = {w.split('"')[0] for w in said.split('ware:')[1:]}
+    bad = {w for w in ours if w.lower().endswith(TAKEN) and not w.endswith("Cupboard")} - FIXED
+    assert not bad, f"swap for the game's own items: {sorted(bad)}"
+
+
+def test_a_plugins_name_may_have_blanks_in_it():
+    from tools.places.placing.furnish import asked_for
+    rows = [dict(id="g", role="goods", items=["Black", "Marsh", "North.esp:03E3E4", "Skyrim.esm:0B9BCC"])]
+    named, odd = asked_for(rows)
+    assert (named, odd) == ({"g items": ["Black Marsh North.esp:03E3E4", "Skyrim.esm:0B9BCC"]}, [])
+
+
+def test_goods_name_only_roles_and_amounts_there_are():
+    g = json.loads((PLACING / "goods.json").read_text())
+    p = json.loads((PLACING / "palettes.json").read_text())
+    known = set(g["roles"]) | {r for q in p.values() for r in q.get("roles", {})}
+
+    def words(x):
+        return [x] if isinstance(x, str) else [] if isinstance(x, int) else [w for v in (x.values() if isinstance(x, dict) else x) for w in words(v)]
+    lost = {w for part in (g["kinds"], g["own"], g["trades"]) for w in words(part)} - known
+    assert lost <= {"trade shelf goods", "trade goods", "trade tools", "trade stock", "trade hung", "hung goods"}, lost
+    assert all(set(a) == {"fill", "table", "least", "cover", "most"} for a in g["amounts"].values())
+
+
+def test_a_room_is_done_again_only_when_what_it_follows_from_changed(tmp_path):
+    a, b = tmp_path / "A", tmp_path / "B"
+    for f in (a, b):
+        f.mkdir()
+        (f / "furnish.json").write_text("{}")
+    last = {"A": dict(stamp=rooms.stamp(a), verdict="clear"), "B": dict(stamp=rooms.stamp(b), verdict="to mend")}
+    assert rooms.due([a, b], last) == [b]                # a room sent back is tried again
+    (a / "furnish.json").write_text("[]")
+    assert rooms.due([a, b], last) == [a, b]
+
+
+def test_a_caption_says_what_the_picture_shows_and_no_more():
+    seen = [rooms.counted(dict(shown=["bed", "table", "table~0.0.1", "goods.2"]), ["table~0.0.1", "goods.2", "goods.3"])]
+    title, note = rooms.caption("gideon", dict(title="The guide's lodge"), "Lodge1", seen)
+    assert seen == [dict(pieces=2, loose=2)] and title == "The guide's lodge, Gideon"
+    assert note == "View 1 shows 2 pieces of furniture and stores and 2 loose things."
+
+
+def test_a_room_furnished_from_another_export_is_refused():
+    his = dict(arrival=[0, 0, 0, 0], reserves=[dict(id="berth-1", role="berth", position=[1, 2, 0, 0]), dict(role="light", position=[9, 9, 2, 0])])
+    assert furnish.moved_room(his, dict(arrival=[0, 0, 0, 0], reserves=[dict(role="berth", position=[1.01, 2, 0, 0])])) == []
+    assert furnish.moved_room(his, dict(arrival=[0, 0, 0, 0], reserves=[dict(role="berth", position=[1.5, 2, 0.4, 0])])) == ["berth-1"]
+
+
+def test_a_still_with_a_stand_in_is_no_still(tmp_path, monkeypatch):
+    said = json.dumps(dict(ok=True, png=str(tmp_path / "a.png"), census=dict(stand_in=1, failed=[dict(model="Argonia/X/Bench.nif", refs=1, why="not read")])), indent=1)
+    monkeypatch.setattr(rooms, "_look", lambda *a: said)
+    old = tmp_path / "view1.jpg"
+    old.write_bytes(b"last run's")
+    assert rooms.shoot("p", "R", dict(eye=[0, 0, 0], to=[1, 0, 0]), old) == (None, ["Bench.nif: not read"])
+    assert not old.exists()
+    assert rooms.not_real(json.dumps(dict(census=dict(stand_in=0, failed=[])))) == []
+
+
+def test_a_carvers_shop_sells_carvings_and_works_with_chisels():
+    from tools.places.placing import household
+    own = household.cast(dict(what="carvers' yard stone-carver and trader in the carvers' yard trader-general", race="Argonian", wealth=2))
+    pots = household.cast(dict(what="trader-general", race="Argonian", wealth=2))["trade goods"]
+    assert not set(own["trade goods"]) & set(pots) and own["trade tools"]

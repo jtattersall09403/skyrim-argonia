@@ -69,6 +69,15 @@ def test_a_plinth_under_the_wall_is_what_the_thing_meets(tmp_path):
 
 
 @needs_kit
+def test_what_hangs_has_whole_wall_behind_it(tmp_path):
+    # a recess 0.3 m deep in the middle of the north wall, from a metre up: Thorn's hangings hung half over theirs
+    shell = np.concatenate([room(6.0, 5.0), box(-3.0, 2.2, 0.0, -0.6, 2.5, 2.6), box(0.6, 2.2, 0.0, 3.0, 2.5, 2.6), box(-0.6, 2.2, 0.0, 0.6, 2.5, 1.0)])
+    _, by = run(tmp_path, [{"id": "web", "extent": [1.0, 0.05, 0.8], "hung": {"wall": "n", "height": 1.2}, "near": "arrival", "d": [0.4, 0]}], shell)
+    lo, hi = by["web"]["box"]
+    assert by["web"]["result"] == "PLACED" and (lo[0] > 0.44 or hi[0] < -0.44) and abs(hi[1] - 2.2) < 0.006, by["web"]
+
+
+@needs_kit
 def test_a_bench_moves_along_its_wall_so_the_urn_set_at_it_has_room(tmp_path):
     # the gaol's fault: the bench stood clear alone, at the end of its wall, and was refused once an urn was
     # placed beside it; one solve places both

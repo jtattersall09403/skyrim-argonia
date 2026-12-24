@@ -27,7 +27,8 @@ FAR, NEAREST = 9.0, 10   # a side of the room, or `wall`: its faces within this 
 PITCH = (0.2, 0.4, 0.7, 1.0)      # how far a stall may stand off the middle of a pitch in the open
 CORDS = tuple(range(25, 401, 25))      # the lengths a cord is made in (ware/pieces.py), in centimetres
 NEAR = 1.7               # how far from its set a part may stand when its own side there is taken
-AIR = ("hung", "over")   # nothing under it holds it
+SLIDE = 0.03         # a step along its wall for what the drawn shape does not quite let stand where it was put
+AIR = ("hung", "over", "pinned")   # nothing under it holds it
 AIRY = 0.12          # the least air between two hanging things
 STOOP = 0.8          # and between a hanging thing and the top of what a person works at
 BESIDE = 0.3         # how far from its neighbour a thing set `at` it may end up
@@ -206,12 +207,12 @@ class Placer:
                      "reserve": "in a place the kit reserved (`fills` or `takes` it)", "access": "where a person "
                      "stands to use a reserve", "user": f"where {k.of}'s user stands"}[k.kind]
             return no("KEPT_FREE", f"it stands {words}: {k.id}", by=k.of or k.id)
-        if p.body.furniture and (w := sp.in_way(p)):
+        if p.body.furniture and not (t.raw.get("put_at") or {}).get("fire") and (w := sp.in_way(p)):
             return no("IN_A_WAY", f"it stands in {w}")
         if (m := sp.meets_standing(p, floor=on is None and t.kind not in AIR)):
             return no("TAKEN", f"{m[0]} stands there" if m[1] != "under" else
                       f"it would stand under or over {m[0]}, in its leg room", by=m[0], how=m[1])
-        if (c := sp.cuts(p, floor, against)):
+        if (c := sp.cuts(p, floor, against, bool((t.raw.get("put_at") or {}).get("built")), bool(t.raw.get("put_at")))):
             return no("CUTS_ROOM", c)
         return None
 
@@ -249,6 +250,9 @@ class Placer:
             dirs = [p.side(k) for k in sides]
             f = p.side(front)
             back, steps = (-f[0], -f[1]), (0.0, 0.2, 0.4)
+        elif name == "reach":      # a chest or a shelf is opened from before it, not from its very middle
+            f = p.side(front)
+            dirs, back, steps = [f], (-f[1], f[0]), (0.0, 0.12, -0.12, 0.24, -0.24)
         elif name in ("front", "back"):
             f = p.side(front)
             dirs = [f if name == "front" else (-f[0], -f[1])]
@@ -307,6 +311,32 @@ class Placer:
         at = [d[0] + dx, d[1] + dy, d[2]]
         p = self._posed(t, at, self._yaw(t, ctx, at, 0.0))
         yield self._rest(t, p, d[2], down=4.0), None, [], self._allow(t, ctx)
+
+    def _put(self, t: Thing, ctx: Ctx):
+        """The one place its builder's relation gives, worked out on the drawn triangles (furnish.py), let down till
+        its feet touch; then a hand's breadth along the wall or side it stands at, where the real shape wants it."""
+        r = t.raw["put_at"]
+        o = self._parent(r["on"], ctx) if r.get("on") else None
+        why, none = None, True
+        slides = (0.0, *(k * SLIDE for k in (1, -1, 2, -2, 3, -3))) if r.get("along") else (0.0,)
+        for n, ((x, y, z, yaw), s) in enumerate((q, s) for q in (r["pose"], *(r.get("or") or ())) for s in slides):      # `or`: the other spots that would do as well
+            dx, dy = (v * s for v in r.get("along") or (0, 0))
+            p = self._posed(t, [x + dx, y + dy, z], yaw)
+            if not r.get("air"):
+                zz, why = self.space.rest(p, z, o, 0.12, 0.3)
+                if zz is None:
+                    continue
+                p = p.moved((x + dx, y + dy, zz))
+            none = False
+            notes = [("moved", round(abs(s), 2))] if n else []
+            if r.get("cord"):
+                cm, q = r["cord"]
+                notes.append(("cord", (cm, [q[0] + dx, q[1] + dy, q[2]])))
+            yield p, r.get("on"), notes, self._allow(t, ctx)
+        if none:
+            raise Unplaced(un("NO_SUPPORT", f"where it was put, {why}"))
+
+    _pinned = _put
 
     def _fills(self, t: Thing, ctx: Ctx):
         role = t.raw["fills"]
@@ -436,7 +466,9 @@ class Placer:
         elif walls:      # beside its neighbour on their wall: its back to that wall
             f = self._face(walls[0][0], o.at)
             yaw = yaw_to(f.into, front) if f is not None else 0.0
-        elif t.users:    # what a person uses faces its neighbour; a crate or a barrel beside one does not turn
+        elif t.body.seat and o.body.seat:       # a seat beside a seat looks the way that one does
+            yaw = yaw_to(o.side(o.body.front or "-y"), front)
+        elif t.users or t.body.seat:    # a seat, or what a person uses, faces its neighbour; a crate or a barrel beside one does not turn
             yaw = yaw_to(-d, front)
         else:
             yaw = 0.0
@@ -590,7 +622,8 @@ class Placer:
                 return None, "the wall stands back there (an opening, an alcove)"
             if not any_back:   # the wall is behind most of its back, not a window or a doorway
                 rear = (pts[:, :2] - xy) @ into <= -back + 0.08
-                if rear.any() and (tt[rear] <= tmin + 0.8).mean() < 0.5:
+                deep, least = (0.2, 0.85) if hung is not None else (0.8, 0.5)      # what hangs has whole wall behind it (the kit's BARE)
+                if rear.any() and (tt[rear] <= tmin + deep).mean() < least:
                     return None, "the wall is not behind it there (an opening, a window, a doorway)"
                 if self.space.before_panes(pts, into):
                     return None, "it would stand before a window's panes"
@@ -831,7 +864,7 @@ class Placer:
         users = self.user_spots(t, p, c)
         if isinstance(users, Why):
             return users
-        if not hung and on is None and not p.body.flat and not p.body.soft:
+        if not hung and on is None and not p.body.flat and not p.body.soft and not t.raw.get("put_at"):      # a builder's room has its ways proved whole
             floor = [o for k, o in c.placed.items() if c.on.get(k) is None and not o.body.flat and not o.body.soft
                      and self.things[k].kind not in AIR]
             shut = self.space.shuts_off([*floor, p], [*c.users, *users])
@@ -894,6 +927,15 @@ class Placer:
     def _near(self, m: Thing, t: Thing, c: Ctx):
         """A place of its own within a step of the thing it goes with, for one whose sides there are taken: the stool
         drawn up across the fire, the wood stacked at the next wall."""
+        if (m.users or m.body.seat) and not m.raw.get("walls") and c.placed[t.id].body.tops and not c.placed[t.id].body.seat:      # a chair is drawn up to another side of its table, facing it, or not at all
+            for side in SIDES:
+                try:
+                    for p, on, notes, allow in self._at(replace(m, raw=dict(m.raw, at={**m.raw["at"], "side": side})), c):
+                        if self._accept(m, p, on, notes, allow, c) is None:
+                            return p, on, notes
+                except Unplaced:
+                    pass
+            return None
         raw = {k: v for k, v in m.raw.items() if k not in ("at", "walls")}
         raw["stands"] = {"as": "wall" if m.raw.get("walls") else "free", "like": {t.id: 4}}
         q = type(m)(m.id, raw, "walls" if m.raw.get("walls") else "from", body=m.body, users=m.users, takes=m.takes)

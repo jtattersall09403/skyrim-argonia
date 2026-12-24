@@ -21,6 +21,9 @@ CLIMB = 0.12           # a surface that rises more than this from one part to an
 SIDES = {"-y": (0.0, -1.0), "+x": (1.0, 0.0), "+y": (0.0, 1.0), "-x": (-1.0, 0.0)}
 
 
+_KNOWN: dict = {}     # (base, tip) -> (row, Body): what this process has measured
+
+
 @dataclass
 class Top:
     id: str
@@ -53,6 +56,7 @@ class Body:
     furniture: bool = False                # it stands in a walker's way where it is put (the room's judge's test)
     soft: bool = False                     # a cloth or a heap (straw, a sack, a cobweb): it lies as what is under it
     #                                        lies and a thing may rest in it (the room's judge's word: interiors.soft)
+    seat: bool = False                     # a person sits on it, looking out over its front (its own sit marker's heading)
     moving: bool = False                   # the game moves it (a body that falls): it must rest on something
     _rays: object = field(default=None, repr=False)
     _pts: object = field(default=None, repr=False)
@@ -67,6 +71,22 @@ class Body:
         b._feet()
         b._tops()
         return b
+
+    @staticmethod
+    def of(base: str, tip=None) -> tuple:
+        """(a held piece's row, its shape), read and measured once however many rooms it stands in. The shape is the
+        asker's own to give a front to; its triangles and tops are shared and never written."""
+        import copy
+
+        from tools.places import layout
+        key = (base, tuple(tip) if tip else None)
+        if key not in _KNOWN:
+            m = layout.measure(base)
+            b = Body.measure(str(m.get("edid") or base), layout.shape_of(m, key[1]))
+            b.rays()
+            _KNOWN[key] = (m, b)
+        m, b = _KNOWN[key]
+        return m, copy.copy(b)
 
     @staticmethod
     def box(name: str, w: float, d: float, h: float, **kw) -> "Body":

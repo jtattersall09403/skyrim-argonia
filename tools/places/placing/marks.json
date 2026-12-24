@@ -1,0 +1,8 @@
+{
+ "about": "What a room must reach to pass unseen, by its use and its household's wealth. floor: the share of the floor a person could stand on that things stand on, of the fullest floor; walls: the share of its walls with a thing on or before them. The first row that holds is the room's.",
+ "rows": [
+  {"when": {"wealth": "<2"}, "floor": 0.1, "walls": 0.25},
+  {"when": {"wealth": "<3"}, "floor": 0.12, "walls": 0.3},
+  {"when": {}, "floor": 0.14, "walls": 0.35}
+ ]
+}

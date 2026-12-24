@@ -44,7 +44,9 @@ walkable, the check), walls of one colour, where people spend the day, point sou
 
 Every room also has one **starting point**, and its reference says where the loop's steps differ:
 [from a bare shell](references/from-a-bare-shell.md) (a kit-built room or one made new: nothing but the shell, the
-kit's reserves and views) or [from a carried room](references/from-a-carried-room.md) (a source room carried
+kit's reserves and views), [from its builder's furniture](references/from-its-builders-furniture.md) (a kit-built room
+or space handed over with its `furnish.json`: one run places, fills, proves and draws it, and steps 2 to 6 are the
+builder's) or [from a carried room](references/from-a-carried-room.md) (a source room carried
 furnished: read as its maker left it, then each piece kept, relabelled, swapped, moved, removed, or added to). A
 room is always one family and one starting point.
 

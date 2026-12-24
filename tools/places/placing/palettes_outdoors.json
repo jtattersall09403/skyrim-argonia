@@ -36,7 +36,7 @@
     "Valenwood.esp:091DC9"
    ],
    "fish frame": "ArgonianLakeHouse.esl:000036",
-   "basket": "ware:RoundBasket",
+   "basket": "_ResourcePack.esl:000115",
    "bench": "King of the Murkmire.esp:08EAC9",
    "wood stack": [
     "King of the Murkmire.esp:00AF41",
@@ -50,7 +50,7 @@
    "marsh town"
   ],
   "roles": {
-   "basket": "ware:RoundBasket",
+   "basket": "_ResourcePack.esl:000115",
    "bench": "King of the Murkmire.esp:08EAC9",
    "wall net": [
     "ccBGSSSE001-Fish.esm:000D6A",

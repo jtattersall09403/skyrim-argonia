@@ -1,0 +1,952 @@
+{
+ "about": "What a trade, a kind of room or a people brings into a room: pieces for the roles of the general sets (trade bench, trade shelf, trade stand, trade stock, trade hung, trade over). `what` is everything the records say of who lives and works there and what the room is. Every row that holds is laid over the palette, the later over the earlier.",
+ "rows": [
+  {
+   "when": {
+    "race": "Khajiit"
+   },
+   "cast": {
+    "mat": [
+     "Valenwood.esp:0D27CD"
+    ]
+   }
+  },
+  {
+   "when": {
+    "race": "Redguard"
+   },
+   "cast": {
+    "mat": [
+     "Journey to Baan Malur.esp:230F4A"
+    ]
+   }
+  },
+  {
+   "when": {
+    "race": [
+     "Imperial",
+     "Breton",
+     "HighElf"
+    ],
+    "wealth": ">2"
+   },
+   "cast": {
+    "picture": [
+     "Wyrmstooth.esp:5A6CA4",
+     "Wyrmstooth.esp:5A6C81",
+     "Wyrmstooth.esp:5A6C6D",
+     "Wyrmstooth.esp:5A6C73"
+    ]
+   }
+  },
+  {
+   "when": {
+    "what": [
+     "~carter",
+     "~coach"
+    ]
+   },
+   "cast": {
+    "trade goods": [
+     "ware:RopeCoil",
+     "Skyrim.esm:0800E4",
+     "ExploreSkyrim-ES.esp:0032F6"
+    ],
+    "trade stock": [
+     "ware:LiddedHamper",
+     "ware:TiedSack",
+     "Skyrim.esm:01722D"
+    ]
+   }
+  },
+  {
+   "when": {
+    "what": "~chandler"
+   },
+   "cast": {
+    "trade goods": [
+     "Skyrim.esm:0E42DF",
+     "Journey to Baan Malur.esp:2E4CB6",
+     "Skyrim.esm:0E42E1",
+     "ccbgssse037-curios.esl:000827"
+    ],
+    "trade shelf goods": [
+     "Skyrim.esm:0E42DF",
+     "Skyrim.esm:0E42E1",
+     "_ResourcePack.esl:000118"
+    ],
+    "trade stock": [
+     "Skyrim.esm:012FDF",
+     "ware:OpenCrate"
+    ]
+   }
+  },
+  {
+   "when": {
+    "what": "~relic"
+   },
+   "cast": {
+    "trade goods": [
+     "King of the Murkmire.esp:0611C6",
+     "King of the Murkmire.esp:5E24A7",
+     "_ResourcePack.esl:000119",
+     "ArgonianLakeHouse.esl:00000B"
+    ],
+    "trade shelf goods": [
+     "King of the Murkmire.esp:5E24A7",
+     "_ResourcePack.esl:000119",
+     "King of the Murkmire.esp:0611C9",
+     "_ResourcePack.esl:00011A"
+    ],
+    "trade stock": [
+     "ware:OilJar",
+     "ware:OpenCrate"
+    ],
+    "trade hung": [
+     "ArgonianLakeHouse.esl:000010",
+     "ArgonianLakeHouse.esl:000011",
+     "ArgonianLakeHouse.esl:000019"
+    ]
+   }
+  },
+  {
+   "when": {
+    "what": [
+     "~herb sorter",
+     "~herb dryer",
+     "~herbalist",
+     "~herb-boat"
+    ]
+   },
+   "cast": {
+    "trade goods": [
+     "Journey to Baan Malur.esp:0A91A4",
+     "_ResourcePack.esl:000115",
+     "Skyrim.esm:03199A",
+     "_ResourcePack.esl:000118"
+    ],
+    "trade shelf goods": [
+     "_ResourcePack.esl:000119",
+     "_ResourcePack.esl:00011A",
+     "_ResourcePack.esl:000118",
+     "_ResourcePack.esl:000119",
+     "Skyrim.esm:03199A"
+    ],
+    "trade stock": [
+     "Journey to Baan Malur.esp:2E4CF7",
+     "ware:DeepBasket",
+     "King of the Murkmire.esp:0C1E6C"
+    ],
+    "trade over": [
+     "Skyrim.esm:034D2D",
+     "Skyrim.esm:034D2C",
+     "Skyrim.esm:034D30"
+    ]
+   }
+  },
+  {
+   "when": {
+    "what": "~spice"
+   },
+   "cast": {
+    "trade goods": [
+     "_ResourcePack.esl:000119",
+     "_ResourcePack.esl:00011A",
+     "_ResourcePack.esl:000118",
+     "_ResourcePack.esl:000119",
+     "Skyrim.esm:03199A",
+     "Skyrim.esm:034CDF"
+    ],
+    "trade shelf goods": [
+     "_ResourcePack.esl:000119",
+     "_ResourcePack.esl:00011A",
+     "_ResourcePack.esl:000118",
+     "_ResourcePack.esl:000119",
+     "Skyrim.esm:03199A"
+    ],
+    "trade stock": [
+     "ExploreSkyrim-ES.esp:00346B",
+     "ware:FlourSack",
+     "ware:LiddedHamper"
+    ]
+   }
+  },
+  {
+   "when": {
+    "what": [
+     "~bard",
+     "~singer"
+    ]
+   },
+   "cast": {
+    "trade goods": [
+     "Skyrim.esm:0DABA7",
+     "Skyrim.esm:01ACB9",
+     "King of the Murkmire.esp:01ACD5"
+    ],
+    "trade stock": [
+     "King of the Murkmire.esp:01ACD5",
+     "ware:LiddedHamper"
+    ]
+   }
+  },
+  {
+   "when": {
+    "what": "~rootworm"
+   },
+   "cast": {
+    "trade goods": [
+     "ware:RopeCoil",
+     "_ResourcePack.esl:000115"
+    ],
+    "trade stock": [
+     "Journey to Baan Malur.esp:2E4CF7",
+     "Skyrim.esm:012FDF",
+     "ware:TiedSack"
+    ]
+   }
+  },
+  {
+   "when": {
+    "what": "~pottery"
+   },
+   "cast": {
+    "trade goods": [
+     "ware:StoreJar",
+     "Skyrim.esm:0B9BDE",
+     "_ResourcePack.esl:00011A",
+     "Skyrim.esm:0B9BDC",
+     "Skyrim.esm:03199A"
+    ],
+    "trade shelf goods": [
+     "ware:StoreJar",
+     "Skyrim.esm:0B9BDE",
+     "_ResourcePack.esl:00011A",
+     "Skyrim.esm:0B9BDC",
+     "Skyrim.esm:03199A"
+    ],
+    "trade stock": [
+     "ware:OilJar",
+     "ware:StoreJar",
+     "ware:OpenCrate"
+    ]
+   }
+  },
+  {
+   "when": {
+    "what": "~courier"
+   },
+   "cast": {
+    "trade goods": [
+     "Valenwood.esp:0CD527",
+     "Skyrim.esm:05B49E",
+     "ExploreSkyrim-ES.esp:0032F6",
+     "Skyrim.esm:060CC2"
+    ],
+    "trade stock": [
+     "Skyrim.esm:01722D",
+     "ware:LiddedHamper"
+    ]
+   }
+  },
+  {
+   "when": {
+    "what": [
+     "~fish",
+     "~eel "
+    ]
+   },
+   "cast": {
+    "trade goods": [
+     "ccBGSSSE001-Fish.esm:000882",
+     "_ResourcePack.esl:000115",
+     "Skyrim.esm:03199A"
+    ],
+    "trade stock": [
+     "ccBGSSSE001-Fish.esm:000D6E",
+     "ware:OakBarrel",
+     "Skyrim.esm:012FDF"
+    ],
+    "trade over": [
+     "Valenwood.esp:091DC9"
+    ]
+   }
+  },
+  {
+   "when": {
+    "what": [
+     "~counting",
+     "~tally",
+     "~toll",
+     "~factor",
+     "~clerk",
+     "~councillor",
+     "~judge",
+     "~scholar",
+     "~copyist",
+     "~speaker",
+     "~records",
+     "~court",
+     "~governor",
+     "~company house",
+     "~master of the"
+    ]
+   },
+   "cast": {
+    "trade goods": [
+     "King of the Murkmire.esp:03611A",
+     "Skyrim.esm:01ACF2",
+     "Skyrim.esm:04C3C6",
+     "Skyrim.esm:0ED030",
+     "King of the Murkmire.esp:0F26BF",
+     "Skyrim.esm:01ACB9"
+    ],
+    "trade shelf goods": [
+     "Skyrim.esm:0ED030",
+     "Skyrim.esm:01ACF2",
+     "Skyrim.esm:01B267",
+     "Skyrim.esm:01B00A",
+     "Skyrim.esm:0ED03A",
+     "Journey to Baan Malur.esp:2E4CD2",
+     "Valenwood.esp:0CD4BC"
+    ],
+    "trade stock": [
+     "Journey to Baan Malur.esp:2E4CFB",
+     "King of the Murkmire.esp:0F26C7"
+    ]
+   }
+  },
+  {
+   "when": {
+    "what": [
+     "~seed"
+    ]
+   },
+   "cast": {
+    "trade goods": [
+     "Journey to Baan Malur.esp:0A91A4",
+     "Skyrim.esm:03199A",
+     "_ResourcePack.esl:000115"
+    ],
+    "trade stock": [
+     "ware:BeanSack",
+     "ware:FlourSack",
+     "ware:DeepBasketFlour"
+    ],
+    "trade shelf goods": [
+     "_ResourcePack.esl:000119",
+     "_ResourcePack.esl:00011A",
+     "_ResourcePack.esl:000118",
+     "_ResourcePack.esl:000119",
+     "Skyrim.esm:03199A"
+    ]
+   }
+  },
+  {
+   "when": {
+    "what": "~mage"
+   },
+   "cast": {
+    "trade goods": [
+     "Skyrim.esm:02E4E4",
+     "Skyrim.esm:02E4E6",
+     "Skyrim.esm:01ACF2",
+     "King of the Murkmire.esp:080C70",
+     "Skyrim.esm:0A449B"
+    ],
+    "trade shelf goods": [
+     "Skyrim.esm:0ED030",
+     "Skyrim.esm:01ACF2",
+     "Skyrim.esm:01B267",
+     "Skyrim.esm:01B00A",
+     "Skyrim.esm:0ED03A",
+     "Journey to Baan Malur.esp:2E4CD2",
+     "Valenwood.esp:0CD4BC",
+     "Skyrim.esm:02E4E6"
+    ],
+    "trade stock": [
+     "Journey to Baan Malur.esp:2E4CFB"
+    ]
+   }
+  },
+  {
+   "when": {
+    "what": [
+     "~eating house",
+     "~cookhouse",
+     "~innkeeper"
+    ]
+   },
+   "cast": {
+    "trade goods": [
+     "Skyrim.esm:03199A",
+     "Skyrim.esm:0B9BDE",
+     "Journey to Baan Malur.esp:1DF6F6",
+     "Skyrim.esm:0B9BDC"
+    ],
+    "trade shelf goods": [
+     "Skyrim.esm:03199A",
+     "Skyrim.esm:0B9BDC",
+     "Skyrim.esm:0B9BDE",
+     "_ResourcePack.esl:000118"
+    ],
+    "trade stock": [
+     "ware:BeanSack",
+     "ware:OakBarrel",
+     "ware:DeepBasket"
+    ],
+    "trade over": [
+     "Skyrim.esm:034D30",
+     "Valenwood.esp:091DC9",
+     "ware:HungPan"
+    ]
+   }
+  },
+  {
+   "when": {
+    "what": [
+     "~mender",
+     "~weaver",
+     "~dyer",
+     "~vestry",
+     "~laundr",
+     "~bath"
+    ]
+   },
+   "cast": {
+    "trade goods": [
+     "Valenwood.esp:0CD4F1",
+     "Journey to Baan Malur.esp:07DC85",
+     "_ResourcePack.esl:000115"
+    ],
+    "trade shelf goods": [
+     "Valenwood.esp:0CD4F1"
+    ],
+    "trade stock": [
+     "ware:DeepBasket",
+     "ware:LiddedHamper"
+    ]
+   }
+  },
+  {
+   "when": {
+    "what": "~linen weaver"
+   },
+   "cast": {
+    "trade stand": [
+     "Valenwood.esp:03287A"
+    ]
+   }
+  },
+  {
+   "when": {
+    "what": [
+     "~dyer",
+     "~bath"
+    ]
+   },
+   "cast": {
+    "trade stand": [
+     "Black Marsh North.esp:03243C"
+    ]
+   }
+  },
+  {
+   "when": {
+    "what": [
+     "~canoe-cloth",
+     "~net-",
+     "~fibre",
+     "~cordage"
+    ]
+   },
+   "cast": {
+    "trade goods": [
+     "ware:RopeCoil",
+     "Journey to Baan Malur.esp:07DC85",
+     "_ResourcePack.esl:000115"
+    ],
+    "trade stock": [
+     "ware:RopeCoil",
+     "ware:DeepBasket",
+     "King of the Murkmire.esp:08EADC"
+    ]
+   }
+  },
+  {
+   "when": {
+    "what": "~smith"
+   },
+   "cast": {
+    "trade goods": [
+     "Skyrim.esm:05CAE0",
+     "Skyrim.esm:05ACE5",
+     "Skyrim.esm:05ACE5"
+    ],
+    "trade stand": [
+     "Valenwood.esp:22751F",
+     "Valenwood.esp:227528"
+    ],
+    "trade stock": [
+     "ware:OpenCrate",
+     "Skyrim.esm:012FDF"
+    ]
+   }
+  },
+  {
+   "when": {
+    "what": [
+     "~captain",
+     "~guard",
+     "~warder",
+     "~fighter",
+     "~ruction"
+    ]
+   },
+   "cast": {
+    "trade goods": [
+     "Skyrim.esm:0800E4",
+     "Skyrim.esm:0B9BDC",
+     "Skyrim.esm:05ACE5"
+    ],
+    "trade stand": [
+     "Valenwood.esp:227528"
+    ],
+    "trade stock": [
+     "ware:LiddedHamper"
+    ]
+   }
+  },
+  {
+   "when": {
+    "what": [
+     "~novice fig",
+     "~ruction ring west"
+    ]
+   },
+   "cast": {
+    "trade stand": [
+     "Skyrim.esm:0AAA35",
+     "Skyrim.esm:0AAA36"
+    ]
+   }
+  },
+  {
+   "when": {
+    "what": [
+     "~basket weaver",
+     "~plait"
+    ]
+   },
+   "cast": {
+    "trade goods": [
+     "_ResourcePack.esl:000115",
+     "ware:BreadBasket"
+    ],
+    "trade stock": [
+     "King of the Murkmire.esp:08EADC",
+     "ware:DeepBasket",
+     "King of the Murkmire.esp:08EADD"
+    ],
+    "trade hung": [
+     "King of the Murkmire.esp:0C1E68",
+     "King of the Murkmire.esp:0C1E6A"
+    ]
+   }
+  },
+  {
+   "when": {
+    "what": "~cobbler"
+   },
+   "cast": {
+    "trade goods": [
+     "Skyrim.esm:0800E4",
+     "Skyrim.esm:0209A5",
+     "Skyrim.esm:0DB5D2"
+    ],
+    "trade shelf goods": [
+     "Skyrim.esm:0209A5"
+    ],
+    "trade stock": [
+     "ware:LiddedHamper",
+     "ware:OpenCrate"
+    ]
+   }
+  },
+  {
+   "when": {
+    "what": "~paddle"
+   },
+   "cast": {
+    "trade goods": [
+     "ware:RopeCoil",
+     "Skyrim.esm:03199A"
+    ],
+    "trade stock": [
+     "ware:SplitLogs",
+     "Skyrim.esm:012FDF"
+    ]
+   }
+  },
+  {
+   "when": {
+    "what": "~fixer"
+   },
+   "cast": {
+    "trade goods": [
+     "Journey to Baan Malur.esp:2A6D94",
+     "Skyrim.esm:0B9BDC",
+     "Skyrim.esm:00000A",
+     "Skyrim.esm:01ACF2"
+    ],
+    "trade stock": [
+     "ware:LiddedHamper",
+     "ware:OakBarrel"
+    ]
+   }
+  },
+  {
+   "when": {
+    "what": [
+     "~priestess",
+     "~temple of dib"
+    ]
+   },
+   "cast": {
+    "trade goods": [
+     "King of the Murkmire.esp:198D15",
+     "Skyrim.esm:01ACB9",
+     "Journey to Baan Malur.esp:2E4CB6"
+    ],
+    "trade shelf goods": [
+     "Skyrim.esm:0ED030",
+     "Skyrim.esm:01ACF2",
+     "Skyrim.esm:01B267",
+     "Skyrim.esm:01B00A",
+     "Skyrim.esm:0ED03A",
+     "Journey to Baan Malur.esp:2E4CD2",
+     "Valenwood.esp:0CD4BC"
+    ],
+    "trade stand": [
+     "Skyrim.esm:05F222"
+    ]
+   }
+  },
+  {
+   "when": {
+    "what": [
+     "~provisions",
+     "~general"
+    ]
+   },
+   "cast": {
+    "trade goods": [
+     "_ResourcePack.esl:000118",
+     "Skyrim.esm:0B9BDE",
+     "_ResourcePack.esl:000115"
+    ],
+    "trade shelf goods": [
+     "_ResourcePack.esl:000118",
+     "_ResourcePack.esl:000119",
+     "Skyrim.esm:0F2012",
+     "Skyrim.esm:0B9BDE",
+     "Skyrim.esm:03199A"
+    ],
+    "trade stock": [
+     "ware:TiedSack",
+     "ware:OakBarrel",
+     "ware:OpenCrate",
+     "ware:DeepBasket"
+    ]
+   }
+  },
+  {
+   "when": {
+    "what": [
+     "~hold ",
+     "~lighter",
+     "~coaster's"
+    ]
+   },
+   "cast": {
+    "trade goods": [
+     "Skyrim.esm:060CC2",
+     "Skyrim.esm:0B9BDC",
+     "Skyrim.esm:01ACB9"
+    ],
+    "trade stock": [
+     "ware:TiedSack",
+     "ware:OakBarrel",
+     "ware:OpenCrate",
+     "Skyrim.esm:0C2C1E"
+    ]
+   }
+  },
+  {
+   "when": {
+    "what": [
+     "~landing guide",
+     "~pilot",
+     "~tide watcher",
+     "~canoe",
+     "~cabin"
+    ]
+   },
+   "cast": {
+    "trade goods": [
+     "ware:RopeCoil",
+     "Skyrim.esm:03199A"
+    ],
+    "trade stock": [
+     "ware:RopeCoil",
+     "King of the Murkmire.esp:08EADC"
+    ]
+   }
+  },
+  {
+   "when": {
+    "what": [
+     "~quarrym",
+     "~quarrywoman",
+     "~quarry crew",
+     "~stone porter",
+     "~master mason",
+     "~mason's house"
+    ]
+   },
+   "cast": {
+    "trade goods": [
+     "HearthFires.esm:00306C",
+     "Skyrim.esm:0800E4"
+    ],
+    "trade tools": [
+     "Journey to Baan Malur.esp:04EF1F",
+     "Skyrim.esm:05CAE1",
+     "Skyrim.esm:1019D4"
+    ],
+    "trade stock": [
+     "HearthFires.esm:00306C",
+     "ware:OpenCrate",
+     "Skyrim.esm:012FDF"
+    ],
+    "trade shelf goods": [
+     "HearthFires.esm:00306C",
+     "Skyrim.esm:0800E4"
+    ]
+   }
+  },
+  {
+   "when": {
+    "what": [
+     "~carver",
+     "~polisher of amulets"
+    ]
+   },
+   "cast": {
+    "trade goods": [
+     "King of the Murkmire.esp:0F7AE7",
+     "King of the Murkmire.esp:0A3267",
+     "King of the Murkmire.esp:0F7AE8",
+     "Journey to Baan Malur.esp:1F1B51",
+     "Dawnguard.esm:00A2A7",
+     "Skyrim.esm:0F6910"
+    ],
+    "trade shelf goods": [
+     "King of the Murkmire.esp:0A3267",
+     "King of the Murkmire.esp:0F7AE7",
+     "King of the Murkmire.esp:0F7AE8"
+    ],
+    "trade tools": [
+     "Journey to Baan Malur.esp:04EF1F",
+     "Skyrim.esm:05CAE1",
+     "HearthFires.esm:00306C"
+    ],
+    "trade stock": [
+     "HearthFires.esm:00306C",
+     "ware:OpenCrate"
+    ]
+   }
+  },
+  {
+   "when": {
+    "what": [
+     "~wheelwright"
+    ]
+   },
+   "cast": {
+    "trade goods": [
+     "Skyrim.esm:0800E4",
+     "Skyrim.esm:05CAE1"
+    ],
+    "trade tools": [
+     "Skyrim.esm:05CAE1",
+     "Skyrim.esm:0F5D0A",
+     "Skyrim.esm:02F2F4"
+    ],
+    "trade stock": [
+     "HearthFires.esm:00300E",
+     "ware:SplitLogs"
+    ],
+    "trade shelf goods": [
+     "Skyrim.esm:0800E4",
+     "Skyrim.esm:05CAE1"
+    ]
+   }
+  },
+  {
+   "when": {
+    "what": [
+     "~hunter",
+     "~hide-scraper",
+     "~tanning"
+    ]
+   },
+   "cast": {
+    "trade goods": [
+     "Skyrim.esm:0AD4AD",
+     "Skyrim.esm:0DB5D2",
+     "Skyrim.esm:0800E4",
+     "King of the Murkmire.esp:000964"
+    ],
+    "trade tools": [
+     "Skyrim.esm:104B40",
+     "Here There Be Monsters.esp:0043A7",
+     "Skyrim.esm:0800E4",
+     "Skyrim.esm:0DB5D2"
+    ],
+    "trade stock": [
+     "Skyrim.esm:0DB5D2",
+     "Skyrim.esm:012FDF",
+     "ware:DeepBasket"
+    ],
+    "trade shelf goods": [
+     "Skyrim.esm:0AD4AD",
+     "Skyrim.esm:0DB5D2",
+     "Skyrim.esm:0800E4",
+     "King of the Murkmire.esp:000964"
+    ]
+   }
+  },
+  {
+   "when": {
+    "what": [
+     "~raft"
+    ]
+   },
+   "cast": {
+    "trade goods": [
+     "ware:RopeCoil",
+     "Skyrim.esm:0800E4"
+    ],
+    "trade tools": [
+     "Skyrim.esm:05CAE1",
+     "Skyrim.esm:02F2F4",
+     "Skyrim.esm:0800E4"
+    ],
+    "trade stock": [
+     "ware:RopeCoil",
+     "ware:DeepBasket"
+    ],
+    "trade shelf goods": [
+     "ware:RopeCoil",
+     "Skyrim.esm:0800E4"
+    ]
+   }
+  },
+  {
+   "when": {
+    "what": [
+     "~caravan tools"
+    ]
+   },
+   "cast": {
+    "trade goods": [
+     "Skyrim.esm:0800E4",
+     "Skyrim.esm:0DB5D2",
+     "Skyrim.esm:05CAE1"
+    ],
+    "trade tools": [
+     "Skyrim.esm:05CAE1",
+     "Skyrim.esm:0800E4",
+     "Skyrim.esm:0DB5D2"
+    ],
+    "trade stock": [
+     "ware:TiedSack",
+     "ware:RopeCoil",
+     "ware:OpenCrate"
+    ],
+    "trade shelf goods": [
+     "Skyrim.esm:0800E4",
+     "Skyrim.esm:0DB5D2",
+     "Skyrim.esm:05CAE1"
+    ]
+   }
+  },
+  {
+   "when": {
+    "what": [
+     "~dream visitors"
+    ]
+   },
+   "cast": {
+    "trade goods": [
+     "ArgonianLakeHouse.esl:000008",
+     "King of the Murkmire.esp:098ECC",
+     "BosmerHeaddresses.esp:000D6B"
+    ],
+    "trade stock": [
+     "ware:DeepBasket",
+     "ware:LiddedHamper"
+    ],
+    "trade shelf goods": [
+     "ArgonianLakeHouse.esl:000008",
+     "King of the Murkmire.esp:098ECC",
+     "BosmerHeaddresses.esp:000D6B"
+    ]
+   }
+  },
+  {
+   "when": {
+    "what": [
+     "~spell trader",
+     "~trader-spells"
+    ]
+   },
+   "cast": {
+    "trade goods": [
+     "Skyrim.esm:0A271E",
+     "Skyrim.esm:0A271A"
+    ],
+    "trade shelf goods": [
+     "Skyrim.esm:0A271E",
+     "Skyrim.esm:0A271A",
+     "Skyrim.esm:01ACF2"
+    ],
+    "trade stock": [
+     "ware:LiddedHamper"
+    ]
+   }
+  },
+  {
+   "when": {
+    "what": [
+     "~fruit arcade"
+    ]
+   },
+   "cast": {
+    "trade goods": [
+     "ccbgssse037-curios.esl:000D62",
+     "King of the Murkmire.esp:005C43"
+    ],
+    "trade stock": [
+     "ware:DeepBasket",
+     "ware:OpenCrate"
+    ],
+    "trade shelf goods": [
+     "ccbgssse037-curios.esl:000D62",
+     "King of the Murkmire.esp:005C43"
+    ]
+   }
+  }
+ ]
+}

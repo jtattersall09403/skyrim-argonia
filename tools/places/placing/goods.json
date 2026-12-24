@@ -1,0 +1,519 @@
+{
+ "about": "What a room's builder means by a kind of goods, for furnish.py: the roles laid by where they lie. `boards` and `top` are laid in rows by lay.py, `counter` stands on a top built into the room, `floor` is a run along a wall and `wall` a run hung on it. `trades` says otherwise for a room that serves that need, and `roles` adds pieces the palettes have no word for. The first role the room's trade or palette has a piece for is used, a list means they are mixed. `own` is what a home's people leave about without its being said: a place laid at a table, what is kept by a bed, what is in an open basket. `amounts`: how much of a run or a row is filled, the fewest things on a top, how many to a square metre of it, and the share of it they may cover.",
+ "kinds": {
+  "for sale": {
+   "boards": [
+    "trade shelf goods",
+    "shelf jar",
+    "shelf goods"
+   ],
+   "top": [
+    "trade goods",
+    "sap jar",
+    "shelf goods"
+   ],
+   "counter": [
+    [
+     "trade goods"
+    ],
+    [
+     "sap jar",
+     "resin bowl",
+     "amber",
+     "shelf jar"
+    ],
+    [
+     "shelf goods"
+    ]
+   ],
+   "floor": [
+    [
+     "trade stock",
+     "store jar",
+     "store basket"
+    ],
+    [
+     "store jar",
+     "wide basket",
+     "store basket",
+     "crate"
+    ]
+   ],
+   "wall": [
+    [
+     "trade hung"
+    ],
+    [
+     "wall basket"
+    ]
+   ]
+  },
+  "household": {
+   "boards": [
+    [
+     "cup",
+     "shelf jar",
+     "shelf goods",
+     "drink",
+     "keepsake"
+    ],
+    [
+     "bowl",
+     "jug"
+    ]
+   ],
+   "top": [
+    [
+     "bowl",
+     "cup",
+     "drink",
+     "keepsake"
+    ],
+    [
+     "bottle",
+     "small food"
+    ]
+   ],
+   "counter": [
+    [
+     "shell dish",
+     "cup",
+     "meal pot",
+     "drink"
+    ],
+    [
+     "bowl",
+     "jug",
+     "cup",
+     "keepsake"
+    ]
+   ],
+   "floor": [
+    [
+     "store jar",
+     "store basket",
+     "wide basket"
+    ],
+    [
+     "crate",
+     "full sack",
+     "round basket",
+     "hamper"
+    ]
+   ],
+   "wall": [
+    [
+     "wall basket",
+     "ladles"
+    ],
+    [
+     "hung pan",
+     "ladles"
+    ]
+   ]
+  },
+  "kitchen": {
+   "boards": [
+    [
+     "shelf jar",
+     "shelf goods",
+     "cup",
+     "drink"
+    ],
+    [
+     "small food",
+     "bowl"
+    ]
+   ],
+   "top": [
+    [
+     "small food",
+     "cup",
+     "raw fish",
+     "meal"
+    ],
+    [
+     "bowl",
+     "jug",
+     "loaf"
+    ]
+   ],
+   "counter": [
+    [
+     "work bowl",
+     "meal pot",
+     "small food",
+     "raw fish",
+     "jug"
+    ],
+    [
+     "bowl",
+     "jug"
+    ]
+   ],
+   "floor": [
+    [
+     "store jar",
+     "store basket",
+     "firewood",
+     "bean sack"
+    ],
+    [
+     "bean sack",
+     "full sack",
+     "flour barrel",
+     "firewood"
+    ]
+   ],
+   "wall": [
+    [
+     "ladles",
+     "wall basket"
+    ],
+    [
+     "ladles",
+     "hung pan",
+     "garlic"
+    ]
+   ]
+  },
+  "papers": {
+   "boards": [
+    [
+     "scrolls",
+     "book",
+     "shelf jar"
+    ],
+    [
+     "book"
+    ]
+   ],
+   "top": [
+    [
+     "papers",
+     "scrolls"
+    ],
+    [
+     "book"
+    ]
+   ],
+   "counter": [
+    [
+     "papers",
+     "scrolls"
+    ],
+    [
+     "book"
+    ]
+   ]
+  },
+  "tools": {"most": 2, 
+   "boards": [
+    "trade tools",
+    "trade shelf goods",
+    [
+     "shelf jar",
+     "shelf goods",
+     "cord"
+    ]
+   ],
+   "top": [
+    "trade tools",
+    [
+     "mortar",
+     "shell dish"
+    ],
+    [
+     "trade goods"
+    ],
+    [
+     "cord",
+     "pebble"
+    ]
+   ],
+   "counter": [
+    "trade tools",
+    [
+     "mortar",
+     "work bowl"
+    ],
+    [
+     "trade goods"
+    ],
+    [
+     "cord",
+     "pebble",
+     "bowl"
+    ]
+   ],
+   "floor": [
+    [
+     "trade stock"
+    ],
+    [
+     "store basket",
+     "store jar",
+     "crate",
+     "bucket"
+    ]
+   ],
+   "wall": [
+    [
+     "trade hung"
+    ],
+    [
+     "wall basket",
+     "rope"
+    ]
+   ]
+  },
+  "offerings": {
+   "boards": [
+    [
+     "amber",
+     "resin bowl",
+     "sap jar"
+    ],
+    [
+     "candle"
+    ]
+   ],
+   "top": [
+    [
+     "amber",
+     "resin bowl",
+     "candle",
+     "shell",
+     "bowl"
+    ],
+    [
+     "candle",
+     "bowl"
+    ]
+   ],
+   "counter": [
+    [
+     "amber",
+     "resin bowl",
+     "candle",
+     "shell",
+     "bowl"
+    ],
+    [
+     "candle",
+     "bowl"
+    ]
+   ]
+  },
+  "stores": {
+   "floor": [
+    [
+     "store jar",
+     "store basket",
+     "wide basket",
+     "full sack"
+    ],
+    [
+     "full sack",
+     "barrel",
+     "crate",
+     "hamper",
+     "deep basket"
+    ]
+   ],
+   "boards": [
+    [
+     "shelf jar"
+    ],
+    [
+     "shelf goods"
+    ]
+   ]
+  },
+  "fuel": {
+   "floor": [
+    [
+     "firewood"
+    ]
+   ]
+  },
+  "clothes": {
+   "wall": [
+    [
+     "cloak rail"
+    ]
+   ]
+  }
+ },
+ "roles": {
+  "candle": "ware:CandleDish",
+  "jug": "Skyrim.esm:0B9BDE",
+  "round basket": "_ResourcePack.esl:000115",
+  "hamper": "ware:LiddedHamper",
+  "crate": "ware:OpenCrate",
+  "draught": [
+   "Skyrim.esm:03EADD",
+   "Skyrim.esm:03EADE",
+   "Skyrim.esm:03EAE7",
+   "Skyrim.esm:065A64"
+  ],
+  "salts": [
+   "Skyrim.esm:034CDF",
+   "Skyrim.esm:03AD5E"
+  ],
+  "meal": [
+   "Skyrim.esm:0F431E"
+  ],
+  "small food": [
+   "Skyrim.esm:064B3B",
+   "Skyrim.esm:065C97",
+   "Skyrim.esm:034D22",
+   "Here There Be Monsters - Curse of Cipactli.esp:800BD9"
+  ],
+  "raw fish": [
+   "Skyrim.esm:065C9F",
+   "Skyrim.esm:106E18",
+   "Skyrim.esm:106E1A"
+  ],
+  "keepsake": [
+   "Skyrim.esm:0E7ED0",
+   "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+   "Skyrim.esm:07E8C8"
+  ],
+  "cord": [
+   "Skyrim.esm:0800E4"
+  ],
+  "pebble": [
+   "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+   "Here There Be Monsters - Curse of Cipactli.esp:0AE83D",
+   "Skyrim.esm:07E8C8",
+   "Skyrim.esm:0E7ED0"
+  ]
+ },
+ "trades": {
+  "apothecary": {
+   "for sale": {
+    "boards": [
+     [
+      "draught",
+      "shelf jar",
+      "draught"
+     ]
+    ],
+    "top": [
+     [
+      "draught",
+      "mortar"
+     ]
+    ],
+    "counter": [
+     [
+      "draught",
+      "draught",
+      "sap jar",
+      "amber"
+     ]
+    ]
+   },
+   "tools": {
+    "boards": [
+     "shelf jar"
+    ],
+    "top": [
+     [
+      "mortar",
+      "draught"
+     ]
+    ],
+    "counter": [
+     [
+      "mortar",
+      "work bowl",
+      "resin bowl",
+      "draught",
+      "salts"
+     ]
+    ]
+   }
+  }
+ },
+ "own": {
+  "dish": [
+   "meal",
+   [
+    "plate",
+    "shell dish",
+    "bowl"
+   ]
+  ],
+  "cup": [
+   "cup",
+   "tankard"
+  ],
+  "shared": [
+   "drink",
+   [
+    "jug",
+    "bottle"
+   ]
+  ],
+  "bread": [
+   "small food",
+   [
+    "loaf",
+    "flat loaf"
+   ]
+  ],
+  "box": [
+   [
+    "wide basket",
+    "round basket"
+   ],
+   [
+    "round basket",
+    "hamper",
+    "crate"
+   ]
+  ],
+  "keeps": [
+   "pebble",
+   "keepsake",
+   "cord"
+  ],
+  "baskets": {
+   "store": [
+    [
+     "raw fish",
+     "small food"
+    ]
+   ]
+  },
+  "any": [
+   "cup",
+   "jug",
+   "bowl",
+   "small food",
+   "keepsake"
+  ]
+ },
+ "amounts": {
+  "few": {"most": 2, 
+   "fill": 0.3,
+   "table": 7,
+   "least": 3,
+   "cover": 0.25
+  },
+  "some": {"most": 3, 
+   "fill": 0.6,
+   "table": 12,
+   "least": 5,
+   "cover": 0.4
+  },
+  "full": {"most": 4, 
+   "fill": 0.92,
+   "table": 20,
+   "least": 8,
+   "cover": 0.6
+  }
+ }
+}

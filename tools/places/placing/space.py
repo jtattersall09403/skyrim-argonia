@@ -161,7 +161,7 @@ class Space:
                 yaw = math.degrees(math.atan2(s[1] - o[1], s[0] - o[0]))
                 self.kept.append(Kept(f"the doorway of door {d['id'].split('.')[-1]}", "door",
                                       np.array([(o[0] + s[0]) / 2, (o[1] + s[1]) / 2, d["at"][2] + 1.0]),
-                                      np.array([deep / 2, max(d["width"], 0.8) / 2, 0.95]), yaw))
+                                      np.array([deep / 2, min(max(d["width"], 0.8), 1.0) / 2, 0.95]), yaw))      # the leaf with its frame is wider than the way
         for name, v in (sc.programme.get("views") or {}).items():   # the kit judges the room from these eyes
             eye = v[0]
             h = self.heights(np.array([[eye[0], eye[1]]]), eye[2] - 1.3)[0]
@@ -270,16 +270,18 @@ class Space:
         # its points are over (whether the rim then cuts it is the clash test's to say)
         best = None
         top = float(np.nanmax(h))
-        for _ in range(4):
+        for _ in range(8):
             z, why, share = self._bears(b, h, got, top, on is not None)
             if z is not None:
                 return z, None
             if best is None or share > best[0]:
                 best = (share, why)
-            under = h[got & (h < top - DIP)]
+            under = h[got & (h < top - (DIP if on is not None else SEAT))]      # a pole's end under one foot is no floor for four
             if not len(under):
                 break
             top = float(under.max())
+            if on is None and (h[got] > top + 0.01).mean() > 0.2:       # and half its feet sunk in is no rest either
+                break
         if self.fall and got.all() and on is None:      # open ground falls: what is heavy settles to its lowest foot
             if float(np.ptp(h)) <= self.sunk(p):
                 return float(h.min()) - b.bed_z + 0.003, None
@@ -318,12 +320,13 @@ class Space:
         return top - b.bed_z + 0.003, None, share
 
     # ---- clear of the room ----
-    def cuts(self, p: Posed, floor: bool = True, against=()) -> str | None:
+    def cuts(self, p: Posed, floor: bool = True, against=(), niche: bool = False, drawn: bool = False) -> str | None:
         """What of the room's own fabric the thing shares space with, in words, or None. `floor`: it stands on
         what is under it, which is not counted. `against`: [(point, into)] wall planes it is set to, whose own
-        surface is not counted."""
+        surface is not counted. `drawn`: its place was worked out on the drawn triangles, which alone judge it: the
+        survey's cells are too coarse for a flat thing on a wall that runs aslant to them."""
         lo, hi = p.box()
-        fl = lo[2] + 0.02 + self.sunk(p) if floor else None
+        fl = lo[2] + (0.04 if drawn else 0.02) + self.sunk(p) if floor else None      # a lashing or a board's end under one foot is stood on
         if p.body.soft:
             return None if self.in_room(p) else "it would lie within the room's own fabric"
         if clash.through(p.tris(), self.fab_rays, floor=fl):
@@ -331,8 +334,10 @@ class Space:
         f = self.near(np.array([lo[0], lo[1], lo[2] if fl is None else fl]), hi)
         if len(f) and clash.through(f, p.rays(), floor=fl):
             return "the room's own fabric crosses it"
-        if not self.in_room(p):
+        if not niche and not self.in_room(p):        # in a recess of the wall no floor is seen
             return "it would stand within the room's own fabric (no floor of the room is seen from it)"
+        if drawn:
+            return None
         pts = p.points()
         c0, half = (lo + hi) / 2, ((hi - lo) / 2).clip(1e-6)
         core = c0 + (pts - c0) * ((half - 0.07).clip(0.0) / half)
@@ -440,8 +445,10 @@ class Space:
                                         for u in users if abs(u.centre[2] - u.half[2] - g["z"]) < 0.4})
             at = {k: _way_at(lab, c) for k, c in spots.items()}
             start = at.get("arrival") or next((at[k] for k in g["spots"] if at[k]), 0)
+            sat = [p.at[:2] for p in placed if p.body.seat]      # where a seat stands is come to as its user comes, which `users` has
             for k, v in at.items():
-                if v != start or not v:
+                if (v != start or not v) and not any(
+                        k in g["spots"] and np.hypot(*(self.survey.cell(np.array([*q, g["z"]]))[:2] - g["org"] - g["spots"][k])) < 3 for q in sat):
                     return k
         return None
 

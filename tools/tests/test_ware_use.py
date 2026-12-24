@@ -42,7 +42,7 @@ def test_a_row_that_does_not_say_how_it_is_used_is_sent_back():
 
 def test_our_own_beds_lie_head_to_pillow():
     pieces = pytest.importorskip("tools.places.ware.pieces", reason="the kit's geometry is not here")
-    for n, pillow in (("ReedPallet", .795), ("ReedPalletPlain", .795), ("NarrowBed", .737), ("FineNarrowBed", .737)):
+    for n, pillow in (("ReedPallet", .735), ("ReedPalletBlue", .735), ("ReedPalletPlain", .735), ("NarrowBed", .737), ("FineNarrowBed", .737)):
         if n not in pieces.PIECES:
             continue
         (_x, y, _z, h, *_), = pieces.PIECES[n]["markers"]

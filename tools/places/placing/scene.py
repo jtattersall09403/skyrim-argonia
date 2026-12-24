@@ -149,15 +149,35 @@ def kit_fabric(nav, atlas: Path, city: dict):
             cat(s_own, (0,), np.int32), names, cat(panes, (0,), bool), cat(cloth, (0,), bool))
 
 
+_LOOK: dict = {}
+
+
+def look_of(place: str, room: str, ops=None):
+    """The studio's own reading of the room, read once a run: whoever asks again is given the same one, and changes
+    nothing in it. The place's files are read lazily: the run writes none of them."""
+    import json
+
+    from tools.places import edits
+    from tools.places.look.scene import Scene as Look
+    key = (place, room, json.dumps(ops or [], sort_keys=True, default=str))
+    if key not in _LOOK:
+        _LOOK.clear()
+        lazy, edits.PEOPLE_LAZY = edits.PEOPLE_LAZY, True
+        try:
+            _LOOK[key] = Look(place, ops or None, space=room)
+        finally:
+            edits.PEOPLE_LAZY = lazy
+    return _LOOK[key]
+
+
 def gather(place: str, room: str, ops=None, without=()) -> Scene:
     """A room of a place of ours, as it stands (with the look session's strokes where `ops` gives them), less the
     pieces named in `without` (a layout's own earlier pieces, and what it replaces)."""
     from tools.places import interiors, kit_intake, layout
     from tools.places.look import outline
-    from tools.places.look.scene import Scene as Look
     rd = kit_intake.room_dir(place, room)
     here = Path.cwd()
-    sc = Look(place, ops or None, space=room)
+    sc = look_of(place, room, ops)
     refs = sc.refs if isinstance(sc.refs, dict) else {r["id"]: r for r in sc.refs}
     gone = set(without)
     pieces, unread, said = [], [], []

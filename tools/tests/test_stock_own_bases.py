@@ -42,12 +42,13 @@ def test_pack_statics_are_unique_own_keys_and_planned_as_model_statics():
     assert ps and all(ob.is_own(k) for k in ps)
     assert len({a["edid"] for a in ps.values()}) == len(ps)
     assert not set(ps) & (set(ob.TWINS) | set(ob.STATICS) | set(ob.FURNITURE) | set(ob.ACTIVATORS))
-    assert {a["pack"] for a in ps.values()} == {"ships-and-boats-of-tamriel", "incaendo-banner-resource",
+    assert all(ps[k].get("namespace") for k in ob.KIT_STATICS)      # a piece our kits made says whose it is, a pack's its pack
+    assert {a["pack"] for k, a in ps.items() if k not in ob.KIT_STATICS} == {"ships-and-boats-of-tamriel", "incaendo-banner-resource",
                                                 "morrowind-hlaalu-architecture", "gkb-green-trees", "harvestables",
                                                     "strotis-stilt-house", "argonian-war-tails", "ama-argonian-mercenary-armor",
                                                     "histbone-bonewood-argonian-armors", "ayleid-ruins-building-kit",
                                                     "jokerine-misc-resources", "king-of-the-murkmire", "mud-mother-grove"}
-    k = next(iter(ps))
+    k = next(k for k in ps if k not in ob.KIT_STATICS)
     refs = [{"base": k}]
     rows = ob.plan_own(refs, lambda n: f"Argonia.esp:{abs(hash(n)) % 0xFFFFFF:06X}", "test-place")
     assert rows[0]["kind"] == "modelstatic" and rows[0]["model"] == ps[k]["model"]

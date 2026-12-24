@@ -15,7 +15,7 @@ A set's part has the layout's own words, where `@` is the set's anchor and `@nam
     chance   how often the part is there (its own address in the household's seed says, so a change elsewhere
              never moves it)
     when     {household word: value or [values]}: only in such a household
-    lay      goods on it: [{"of": role or [roles], "how": "row" | "stack" | "heap" | "one", "on": "boards" | "top"
+    lay      goods on it: [{"of": role or [roles], "how": "row" | "strew" | "stack" | "heap" | "one", "on": "boards" | "top"
              | "in" | board number, "zone": [u0, v0, u1, v1], "n", "fill", "layers", "turn", "untidy", "deep"}]
 `@wall` in a part's `walls` is the wall its anchor stands against; `ware:Name` is a piece of our own town ware. A side `@free`
 is along that wall the way there is room (out of the corner, for an anchor in one), `@other` the other way.
@@ -90,15 +90,18 @@ class Room:
                             else (key(q["base"] if isinstance(q, dict) else q), None))
         return rows
 
+    def lying(self, role) -> list:
+        """The same as they lie when put down (resting.py): a hammer on its side, a jug on its foot."""
+        from .resting import tip
+        return [(b, t or tip(b)) for b, t in self.pieces(role)]
+
     def cast(self, role, *address):
         rows = self.pieces(role)
         return rows[int(self.number(*address, "cast") * len(rows)) % len(rows)]
 
     def body(self, piece) -> Body:
         if piece not in self.shapes:
-            from tools.places import layout
-            m = layout.measure(piece[0])
-            self.shapes[piece] = Body.measure(str(m.get("edid") or piece[0]), layout.shape_of(m, piece[1]))
+            self.shapes[piece] = Body.of(*piece)[1]
         return self.shapes[piece]
 
     # ---- the list ----
@@ -229,7 +232,7 @@ class Room:
                 # on several boards each board holds one kind, as a hand sorts them, unless the goods are mixed
                 roles = of if isinstance(of, list) and (len(grounds) == 1 or g.get("mixed")) else \
                     [of[(k + int(self.number(tid, n, "first") * len(of))) % len(of)]] if isinstance(of, list) else [of]
-                items = [(p, self.body(p)) for r in roles for p in self.pieces(r)]
+                items = [(p, self.body(p)) for r in roles for p in self.lying(r)]
                 tag = [self.seed, tid, n, k]
                 how = g.get("how") or "row"
                 loose = float(g.get("untidy", 0.35))
@@ -237,7 +240,10 @@ class Room:
                     fill = g.get("fill", 0.9)
                     fill = fill if not isinstance(fill, list) else fill[0] + (fill[1] - fill[0]) * lay.number(*tag, "fill")
                     got = lay.row(ground, items, tag, g.get("zone"), fill, float(g.get("turn") or 0), loose,
-                                  g.get("deep"), int(g.get("layers") or 1))
+                                  g.get("deep"), int(g.get("layers") or 1), g.get("most"))
+                elif how == "strew":
+                    wants = [([(p, self.body(p)) for r in q["of"] for p in self.lying(r)], q["at"], q.get("turn")) for q in g.get("wants") or []]
+                    got = lay.strew(ground, items, tag, self._n(g, tag), g.get("cover", 0.45), wants, g.get("most"))
                 elif how == "heap":
                     got = lay.heap(ground, items, tag, self._n(g, tag), g.get("zone"))
                 else:

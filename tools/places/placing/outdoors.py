@@ -144,11 +144,12 @@ class KeptGround(Kept):
         inside = ((ij >= 0) & (ij < g.kind.shape)).all(1)
         q = ij[inside]
         k = g.kind[q[:, 0], q[:, 1]]
-        bad = (k != BED) & (k != PAVEMENT)
+        bad = (k != BED) & (k != PAVEMENT) & ~g.graze()[q[:, 0], q[:, 1]]
         n = int(bad.sum()) + int((~inside).sum())
         if n and len(at) > 2 and len(q):
             z = g.z[q[:, 0], q[:, 1]]
-            if np.isfinite(z).any() and at[2] + body.lo[2] > float(np.nanmedian(z)) + 2.2:      # it hangs over the ground
+            up = at[2] + body.lo[2] - (float(np.nanmedian(z)) if np.isfinite(z).any() else 0.0)
+            if up > 2.2 or up > 0.5 and not (bad & (k != NONE)).any():      # it hangs over the ground, or over a stall and no way
                 return 0
         if n:
             what = g.names[int(np.bincount(g.name[q[bad, 0], q[bad, 1]]).argmax())] if bad.any() else "outside the space"
@@ -169,6 +170,15 @@ def outline_points(body) -> np.ndarray:
 
 class Ground:
     """What is underfoot over a space, on the survey's own cells."""
+    _graze = None
+
+    def graze(self) -> np.ndarray:
+        """The cells a wall or a post runs through at the edge of ground a thing may stand on: no floor is read in them, and a jar
+        set against that wall reaches into half of one. What stands in the wall itself is its triangles' to say."""
+        if self._graze is None:
+            ok = np.pad((self.kind == BED) | (self.kind == PAVEMENT), 1)
+            self._graze = (self.kind == NONE) & (ok[:-2, 1:-1] | ok[2:, 1:-1] | ok[1:-1, :-2] | ok[1:-1, 2:])
+        return self._graze
 
     def __init__(self, lo, shape, cell):
         self.lo, self.cell = np.asarray(lo, float), cell
@@ -350,9 +360,11 @@ def homes_in(row: dict, place: str, site: dict) -> list:
             and (not z or min(abs(q[2] - v) for v in z) < 2.5)]
 
 
-def draft_of(place: str):
-    """The city's draft, where our world does not hold the place yet."""
+def draft_of(place: str, row: dict | None = None):
+    """The city's draft, where our world does not hold the place yet, or the one the description says it is read from."""
     from . import drafted
+    if (row or {}).get("draft"):
+        return drafted.Draft(Path(row["draft"]))
     if (Path(__file__).parents[3] / "newworld" / "places" / place / "place.json").exists():
         return None
     root = drafted.folder(place)
@@ -363,9 +375,9 @@ def with_frames(lay: dict, place: str) -> tuple[dict, dict]:
     """The description with each stall the kit built standing as the thing its goods are laid on (`fills` the built
     stall, no piece of ours), and those stalls' shapes, cut out of the built pieces they are part of."""
     from . import drafted
-    draft = draft_of(place)
+    draft = draft_of(place, lay)
     asked = {t.get("fills") for t in lay.get("things") or [] if isinstance(t, dict)}
-    if not draft:
+    if not draft or lay.get("standing"):
         return _standing(lay, place, asked)
     site = draft.site(draft.rows(lay.get("zones") or []), (0.0, 0.0), 0.0)
     built = {r["role"]: r for r, _ in site.reserves() if r["built"] and r["role"] in asked}
@@ -419,11 +431,12 @@ def gather(place: str, row: dict, ops=None, without=(), look=None) -> Scene:
 
     from . import drafted
     from . import scene as scene_mod
-    draft = draft_of(place)
+    draft = draft_of(place, row)
     if draft:                    # drafted by its kit, not yet taken in: read from its own folder
         rows = draft.rows(row.get("zones") or [])
         work, project = draft.root.parent, draft.project
-        area_kit = sh.union_all([draft.zone(r) for r in rows]).buffer(0.4).buffer(-0.4)
+        area_kit = sh.union_all([*(draft.zone(r) for r in rows), *(sh.box(*draft.m([*b[:2], 0])[:2], *draft.m([*b[2:], 0])[:2]) for b in row.get("ground") or [])])
+        area_kit = area_kit.buffer(0.4).buffer(-0.4)
     else:
         site = layout.kit_site(place)
         if site is None or not site["dir"]:
@@ -441,7 +454,7 @@ def gather(place: str, row: dict, ops=None, without=(), look=None) -> Scene:
     mid = np.array([(x0 + x1) / 2, (y0 + y1) / 2])
     world = project[:2] + mid * UNITS
     if draft:
-        sc = look or draft.look()
+        sc = look or (Look(place, ops or None, space="exterior") if row.get("draft") else draft.look())     # its spaces read from the draft, its pieces as they are taken in
         zones = []
         trod = np.array([draft.m(w["at"]) for r in rows for w in r.get("ways_in") or []]).reshape(-1, 3)
         heights = [float(draft.m([0, 0, r["ground"]])[2]) for r in rows]
@@ -533,7 +546,8 @@ def gather(place: str, row: dict, ops=None, without=(), look=None) -> Scene:
                 s.kept.append((f"pitch/{p['role']} of {p.get('zone')}", shape, 0.3))
     reserves = []
     asked = {t.get("fills") for t in row.get("things") or [] if isinstance(t, dict)}
-    for r, actor in s.reserves():
+    sizes = row.get("sizes")        # taken in from its builder: his rows are how he filled its spots, so only what stands there already is asked
+    for r, actor in s.reserves() if sizes is None else ():
         x, y, z, a = r["position"]
         w = [actor[0] - x, actor[1] - y]          # its seller stands behind it: its front looks the other way
         if -math.sin(a) * w[0] + math.cos(a) * w[1] < 0:
@@ -552,6 +566,8 @@ def gather(place: str, row: dict, ops=None, without=(), look=None) -> Scene:
         a = math.atan2(M[1, 0], M[0, 0])
         reserves.append(dict(role=role, position=[float(x), float(y), float(z), a], extent=[3.0, 1.3, 2.0], built=True, trade=None,
                              access=[float(x) - 1.2 * math.sin(a), float(y) + 1.2 * math.cos(a), float(z), 0.0]))
+        if sizes is not None:
+            reserves[-1] = dict(role=role, position=reserves[-1]["position"], extent=sizes[role], built=True, trade=None)
         near_ = np.linalg.norm(fabric.mean(1)[:, :2] - [x, y], axis=1) < 2.5
         mine = near_ & (np.asarray([n == stem(q) for n in owners])[own])
         fabric, own = fabric[~mine], own[~mine]

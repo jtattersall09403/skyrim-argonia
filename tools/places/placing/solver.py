@@ -17,7 +17,7 @@ from .proposal import AIR, Ctx, Placer
 from .relations import compile_layout
 from .result import INTERNAL_ERROR, PLACED, Why, no, result_of
 
-FREEDOM = {"fills": 0, "from": 1, "on_room": 1, "on": 1, "at": 1, "walls": 2, "hung": 3, "over": 4}
+FREEDOM = {"put": 1, "pinned": 1, "fills": 0, "from": 1, "on_room": 1, "on": 1, "at": 1, "walls": 2, "hung": 3, "over": 4}
 BUDGET = 4000        # proposals one room may weigh before the search says it is not resolved
 SECONDS = 240.0      # and how long it may go on moving accepted groups to make room
 TRIES = 6            # the places of a set weighed against each other, where not all of it stands at the first
@@ -38,7 +38,8 @@ def order_roots(things: dict, roots: list) -> list:
         t = things[r]
         corner = t.kind == "walls" and len(t.raw.get("walls") or {}) == 2
         if t.raw.get("stands"):       # what finds its own place comes in the room's own order, the hung things last
-            return (2.5 + (t.kind in AIR), roots.index(r))
+            # what must stand first, then what may, and what is only there to fill the room last of all
+            return (2.5 + (0.1 if t.optional else 0) + (t.kind in AIR) + (2 if t.raw["stands"].get("fill") else 0), roots.index(r))
         return (1 if corner else FREEDOM[t.kind], roots.index(r))
     while left:
         ready = sorted((r for r in left if after[r] <= set(out)), key=free)
@@ -63,9 +64,10 @@ def fullest(placer, root: str, ctx):
     return best
 
 
-def solve(space, raws: list, bodies: dict, budget: int = BUDGET, banned: dict | None = None, use=None) -> dict:
+def solve(space, raws: list, bodies: dict, budget: int = BUDGET, banned: dict | None = None, use=None, again: dict | None = None) -> dict:
     """Place a layout's things. `bodies` {thing id: Body}. Returns {things: [row], search: {...}}: each row the
-    thing's id, its result, its reasons and, where placed, its Posed."""
+    thing's id, its result, its reasons and, where placed, its Posed. `again` is the last answer to the same layout:
+    all that came before the first thing with a place newly refused stands as it was."""
     t0 = time.time()
     things, roots, wrong = compile_layout(raws, standing={p.id for p in space.scene.pieces}
                                           | {p.short() for p in space.scene.pieces}
@@ -88,6 +90,12 @@ def solve(space, raws: list, bodies: dict, budget: int = BUDGET, banned: dict | 
     paired: set = set()
     spent = jumps = 0
     i = 0
+    if again:
+        order = list(again["kept"]["order"])
+        i = min((order.index(root_of(b)) for b in again["kept"]["refused"] if b in things), default=len(order))
+        ctxs = again["kept"]["ctxs"][:i + 1]
+        got = {r: again["kept"]["got"][r] for r in order[:i] if r in again["kept"]["got"]}
+        failed = {r: again["kept"]["failed"][r] for r in order[:i] if r in again["kept"]["failed"]}
     while i < len(order):
         r = order[i]
         del ctxs[i + 1:]
@@ -108,7 +116,8 @@ def solve(space, raws: list, bodies: dict, budget: int = BUDGET, banned: dict | 
             continue
         # no place, and groups accepted before it stood in its way: the nearest of them is moved through its
         # other places until this one has a place too, and the two are accepted together (once for each pair)
-        back = sorted({order.index(root_of(b)) for b in placer.blockers.get(r, ()) if b in things}
+        # (never for what the room can do without: nothing that stands is moved for it)
+        back = [] if things[r].optional else sorted({order.index(root_of(b)) for b in placer.blockers.get(r, ()) if b in things}
                       - set(range(i, len(order))), reverse=True)
         found = False
         for j in back:
@@ -160,7 +169,7 @@ def solve(space, raws: list, bodies: dict, budget: int = BUDGET, banned: dict | 
     for tid, why in wrong.items():
         rows[tid] = dict(pose=None, whys=[why])
     out = []
-    final = ctxs[-1]
+    final = ctxs[-1].copy()     # what is laid on the things is written on this one alone
     walls = placer.capacity(final.placed)
     for w in walls:   # a wall given more than its length: said on each thing of it that has no place
         if w["over"] > 0 and len(w["things"]) > 1:
@@ -179,5 +188,5 @@ def solve(space, raws: list, bodies: dict, budget: int = BUDGET, banned: dict | 
             res = INTERNAL_ERROR
         out.append(dict(id=tid, result=res, reasons=row["whys"], pose=row["pose"], on=row.get("on"),
                         notes=row.get("notes") or []))
-    return dict(things=out, ctx=final, placer=placer, walls=walls, compiled=things, search=dict(proposals=spent, went_back=jumps, unresolved=spent >= budget or time.time() - t0 > SECONDS,
+    return dict(things=out, ctx=final, kept=dict(order=order, ctxs=ctxs, got=got, failed=failed, refused=[]), placer=placer, walls=walls, compiled=things, search=dict(proposals=spent, went_back=jumps, unresolved=spent >= budget or time.time() - t0 > SECONDS,
                                                   seconds=round(time.time() - t0, 2), order=order))

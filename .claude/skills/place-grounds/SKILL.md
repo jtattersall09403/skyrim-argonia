@@ -11,6 +11,10 @@ Every thing is put in position as the owner's city kit places: said by its relat
 
 ## Dressing the outdoors
 
+A space of a kit-built place that its builder handed over with its `furnish.json` is placed, filled, proved and drawn in
+one run ([from its builder's furniture](../place-interiors/references/from-its-builders-furniture.md)); what stands in
+the city's own models is known to the run and never placed again. What follows is for every other space.
+
 A place's outdoors is dressed by the loop of `place-interiors` (whole place, each space's plan, held pieces, studies
 where they serve, design, place as one layout, inspect, loop, pictures to the lead), with the same rules for how a
 thing is set (its setting-things reference). What differs outside:

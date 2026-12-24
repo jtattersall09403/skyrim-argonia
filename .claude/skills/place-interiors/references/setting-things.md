@@ -23,14 +23,17 @@ source's display pieces.
    Shelved books look read: leaning on each other, at different depths, some laid flat, broken by a bookend, a pot
    or a candle of the room's own set, never a row squared to the shelf edge. Hangings: one tapestry or banner
    design in a room, or two alternating; a great hall may hold more; each hung centred on its wall section, its pole
-   and cords clear of the beams and ceiling. A loose thing that looks takeable is either an item a player takes or a
+   and cords clear of the beams and ceiling. A hanging, a rack or a wall shelf has wall behind all of its back: where an
+   arch, a window's bay or a corner is behind part of it, it goes along the wall or takes a smaller piece (the placing
+   code asks for wall within 20 cm behind 85% of it). A loose thing that looks takeable is either an item a player takes or a
    fixed static, never a moveable static made as clutter (a rag, a hook, a pot, a skull, a chisel: Skyrim's MSTT),
    which rolls when nudged and gives no prompt: swap it for the item of its model (`look swap`, the candidates tool),
    a static of it (Skyrim keeps one for most clutter pots: `RuinsPot02` has `RuinsPot02Static`), or take it out. A
    pot hung on a cook fire's spit (`SpitPotOpen01`) is hinged to its hook in its model and swings as a lantern does:
    it stays. The build's `takeable` check fails one, and a thing to take or open whose record carries no name.
 3. **Each thing rests as it lies under gravity, on a clear stretch of the real surface** (`place-look`, Placing a
-   thing, Laying a thing on a surface).
+   thing, Laying a thing on a surface), the way Skyrim's own cells lay that base (`resting.json`): nothing long and thin
+   stands on end unless a rack or a basket holds it, and one surface holds a few of one thing, never a row of copies.
 4. **Soft things give, hard things never.** A sack or a pillow sinks a little into what it leans on or lies on, as a
    filled sack would, but never along its sewn seam and never into the floor so its seam vanishes; a cushion sinks
    into nothing and nothing sinks into it but a sack or a pillow. Clothing laid on a chest or a bed may sink a little,

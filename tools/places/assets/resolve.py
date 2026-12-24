@@ -25,6 +25,7 @@ DATA = Path(os.environ.get("ARGONIA_DATA", HOME / "games" / "skyrimse" / "Data")
 ASSET_MODS = Path(os.environ.get("ARGONIA_NW_ASSETS", HOME / "games" / "skyrimse" / "newworld-assets"))
 PROFILE = "NewWorld"
 DERIVED = Path(os.environ.get("ARGONIA_DERIVED", HOME / ".argonia" / "derived"))
+REMADE = ".remade"         # its time: when a derived file was last written
 MADE_ON_ASK = "textures\\argonia\\hist\\"
 BANNERS_ON_ASK = "textures\\argonia\\banners\\"
 STILL_ON_ASK = ("meshes\\argonia\\still\\", "meshes\\argonia\\sway\\")
@@ -57,6 +58,13 @@ def _decompress(arc, key: str) -> bytes:
     return zlib.decompress(body)
 
 
+def remade(derived: Path = DERIVED) -> None:
+    """Said by whatever writes models or textures into a derived folder, once they are all there: every reader that is
+    running looks again (a look's server that had met a model before it was made showed its stand-in for good)."""
+    derived.mkdir(parents=True, exist_ok=True)
+    (derived / REMADE).touch()
+
+
 class Resolver:
     """read(path) -> bytes or None; where(path) -> 'mod:<id>' | 'bsa:<archive>' | None."""
 
@@ -72,19 +80,33 @@ class Resolver:
         self._idents: dict[str, tuple | None] = {}   # a path's ident in this process (made-on-ask paths never kept)
         self._arcs = None
         self._lock = threading.Lock()
+        self._remade = self._stamp()
+
+    def _stamp(self) -> int:
+        try:
+            return os.stat(self.derived / REMADE).st_mtime_ns if self.derived else 0
+        except OSError:
+            return 0
+
+    def _look_again(self) -> None:
+        """Forget what was read of the folders where a derived file was written since."""
+        if (now := self._stamp()) != self._remade:
+            self._dirs, self._idents = {}, {}
+            self._remade = now
 
     # ---- loose files
     def _ls(self, d: Path) -> dict[str, list[str]]:
         """A folder's entries by lower-case name: every spelling, since a mod may hold both `Meshes` and `meshes`."""
-        if d not in self._dirs:
-            names: dict[str, list[str]] = {}
+        names = self._dirs.get(d)
+        if names is None:
+            names = {}
             try:
                 for n in sorted(os.listdir(d)):
                     names.setdefault(n.lower(), []).append(n)
             except OSError:
                 pass
             self._dirs[d] = names
-        return self._dirs[d]
+        return names
 
     def _find(self, root: Path, key: str) -> Path | None:
         """The file a lower-case data path names under a mod's folder, whatever the case of any folder or of the file
@@ -102,6 +124,7 @@ class Resolver:
     def derived_file(self, key: str) -> Path | None:
         if self.derived is None:
             return None
+        self._look_again()
         if key.startswith(MADE_ON_ASK):
             from tools.places import hist_states
             if hist_states.ensure():
@@ -154,9 +177,11 @@ class Resolver:
         (a Helstrom streets check asked 10,935 times, 27 s of folder walks), except a path made on asking."""
         if key.startswith((MADE_ON_ASK, BANNERS_ON_ASK, *STILL_ON_ASK)):
             return self._ident(key)
-        if key not in self._idents:
-            self._idents[key] = self._ident(key)
-        return self._idents[key]
+        self._look_again()
+        if key in (kept := self._idents):
+            return kept[key]
+        got = kept[key] = self._ident(key)
+        return got
 
     def _ident(self, key: str) -> tuple | None:
         f = self.loose_file(key)

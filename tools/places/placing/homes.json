@@ -26,6 +26,12 @@
    "palette": "imperial poor"
   },
   {
+   "when": {
+    "wealth": ">2"
+   },
+   "palette": "well-off town"
+  },
+  {
    "palette": "marsh town"
   }
  ],
@@ -33,7 +39,8 @@
   {
    "set": "sleeping place",
    "when": {
-    "builder": "~saxhleel"
+    "builder": "~saxhleel",
+    "home": "yes"
    },
    "each": "sleeper",
    "why": "one for each who sleeps here",
@@ -42,7 +49,8 @@
   {
    "set": "cot",
    "when": {
-    "builder": "!saxhleel"
+    "builder": "!saxhleel",
+    "home": "yes"
    },
    "why": "where the householder sleeps",
    "must": true
@@ -52,10 +60,163 @@
    "when": {
     "builder": "~saxhleel",
     "fire": "none",
-    "uses": "!teach"
+    "uses": "!teach",
+    "home": "yes"
    },
    "why": "a reed house has no built hearth: the fire is in a clay burner",
    "must": true
+  },
+  {
+   "set": "shrine",
+   "when": {
+    "what": "~temple of dib"
+   },
+   "why": "the temple's shrine",
+   "each": "~shrine"
+  },
+  {
+   "set": "kept chest",
+   "when": {},
+   "why": "the room's own container",
+   "each": "~container|chest|storage|inventory"
+  },
+  {
+   "set": "kept seat",
+   "when": {
+    "builder": "!saxhleel"
+   },
+   "why": "the room's own seats",
+   "each": "~seat|stool|chair"
+  },
+  {
+   "set": "trade stand",
+   "when": {
+    "has": "~stand"
+   },
+   "why": "the trade's large gear"
+  },
+  {
+   "set": "trade bench",
+   "when": {
+    "has": "~bench",
+    "builder": "!saxhleel"
+   },
+   "why": "the trade's work"
+  },
+  {
+   "set": "trade bench",
+   "when": {
+    "has": "~bench",
+    "builder": "~saxhleel",
+    "uses": "!sell"
+   },
+   "why": "the trade's work"
+  },
+  {
+   "set": "trade shelf",
+   "when": {
+    "has": "~shelf"
+   },
+   "why": "the trade's things at hand"
+  },
+  {
+   "set": "trade stock",
+   "when": {
+    "has": "~stock"
+   },
+   "why": "the trade's stock"
+  },
+  {
+   "set": "trade shelf",
+   "when": {
+    "has": "~shelf",
+    "home": "no"
+   },
+   "why": "the trade's things at hand"
+  },
+  {
+   "set": "trade stock",
+   "when": {
+    "has": "~stock",
+    "home": "no"
+   },
+   "why": "the trade's stock",
+   "n": 2
+  },
+  {
+   "set": "trade stock",
+   "when": {
+    "what": [
+     "~hold ",
+     "~lighter"
+    ]
+   },
+   "why": "the hold's cargo",
+   "n": 4
+  },
+  {
+   "set": "filled shelves",
+   "when": {
+    "has": "~shelf"
+   },
+   "why": "the room's own shelves are in use",
+   "n": 8
+  },
+  {
+   "set": "filled shelves of a home",
+   "when": {
+    "home": "yes",
+    "has": "!shelf",
+    "builder": "!saxhleel"
+   },
+   "why": "the room's own shelves are in use",
+   "n": 5
+  },
+  {
+   "set": "smith's wheel",
+   "when": {
+    "what": "~grindstone"
+   },
+   "why": "the smith's grindstone",
+   "must": true
+  },
+  {
+   "set": "smith's bench",
+   "when": {
+    "what": "~armour-workbench"
+   },
+   "why": "the smith's bench for armour",
+   "must": true
+  },
+  {
+   "set": "wall benches",
+   "when": {
+    "home": "no",
+    "what": [
+     "~court",
+     "~temple",
+     "~ruction ring",
+     "~governor",
+     "~cookhouse"
+    ]
+   },
+   "why": "people wait here",
+   "n": 3
+  },
+  {
+   "set": "standing candles",
+   "when": {
+    "home": "no",
+    "what": [
+     "~court",
+     "~temple",
+     "~governor",
+     "~records",
+     "~ruction ring"
+    ]
+   },
+   "why": "light for a public room",
+   "n": 2
   },
   {
    "set": "still table",
@@ -221,14 +382,17 @@
    "set": "stocked dresser",
    "when": {
     "builder": "!saxhleel",
-    "race": "!Khajiit"
+    "race": "!Khajiit",
+    "home": "yes",
+    "wealth": ">1"
    },
    "why": "the household's crocks"
   },
   {
    "set": "table for two",
    "when": {
-    "builder": "!saxhleel"
+    "builder": "!saxhleel",
+    "home": "yes"
    },
    "why": "where they eat",
    "must": true
@@ -238,7 +402,8 @@
    "when": {
     "builder": "~saxhleel",
     "fire": "none",
-    "uses": "!teach"
+    "uses": "!teach",
+    "home": "yes"
    },
    "why": "they eat at the fire, off the floor",
    "must": true
@@ -253,7 +418,9 @@
   {
    "set": "marsh store",
    "when": {
-    "builder": "~saxhleel"
+    "builder": "~saxhleel",
+    "home": "yes",
+    "fire": "none"
    },
    "why": "water, meal and dried fish for the days between markets",
    "must": true
@@ -275,7 +442,8 @@
   {
    "set": "low cupboard",
    "when": {
-    "builder": "!saxhleel"
+    "builder": "!saxhleel",
+    "home": "yes"
    },
    "why": "plates and cloths"
   },
@@ -294,19 +462,22 @@
   {
    "set": "firewood",
    "when": {
-    "builder": "!saxhleel"
+    "builder": "!saxhleel",
+    "home": "yes"
    }
   },
   {
    "set": "broom and pail",
    "when": {
-    "builder": "!saxhleel"
+    "builder": "!saxhleel",
+    "home": "yes"
    }
   },
   {
    "set": "own basket",
    "when": {
-    "builder": "~saxhleel"
+    "builder": "~saxhleel",
+    "home": "yes"
    },
    "each": "sleeper",
    "why": "what each of them owns"
@@ -329,40 +500,47 @@
   {
    "set": "pot on the bench",
    "when": {
-    "builder": "~saxhleel"
+    "builder": "~saxhleel",
+    "home": "yes"
    },
    "why": "the day's water"
   },
   {
    "set": "shells on the bench",
    "when": {
-    "builder": "~saxhleel"
+    "builder": "~saxhleel",
+    "home": "yes"
    },
    "why": "what a marsh house brings home"
   },
   {
    "set": "clothes chest",
    "when": {
-    "builder": "!saxhleel"
+    "builder": "!saxhleel",
+    "home": "yes"
    }
   },
   {
    "set": "writing table",
    "when": {
     "builder": "!saxhleel",
-    "wealth": ">1"
+    "wealth": ">1",
+    "home": "yes",
+    "has": "!bench"
    }
   },
   {
    "set": "wash corner",
    "when": {
-    "builder": "!saxhleel"
+    "builder": "!saxhleel",
+    "home": "yes"
    }
   },
   {
    "set": "bedside",
    "when": {
-    "builder": "!saxhleel"
+    "builder": "!saxhleel",
+    "home": "yes"
    }
   },
   {
@@ -376,19 +554,22 @@
   {
    "set": "crate pile",
    "when": {
-    "builder": "!saxhleel"
+    "builder": "!saxhleel",
+    "home": "yes"
    }
   },
   {
    "set": "door mat",
    "when": {
-    "builder": "!saxhleel"
+    "builder": "!saxhleel",
+    "home": "yes"
    }
   },
   {
    "set": "bed mat",
    "when": {
-    "builder": "!saxhleel"
+    "builder": "!saxhleel",
+    "home": "yes"
    }
   },
   {
@@ -400,20 +581,24 @@
   {
    "set": "cloak pegs",
    "when": {
-    "builder": "!saxhleel"
+    "builder": "!saxhleel",
+    "home": "yes"
    }
   },
   {
    "set": "shelf of jars",
    "when": {
-    "builder": "!saxhleel"
+    "builder": "!saxhleel",
+    "home": "yes",
+    "wealth": ">0"
    },
    "n": 2
   },
   {
    "set": "wall baskets",
    "when": {
-    "builder": "~saxhleel"
+    "race": "Argonian",
+    "home": "yes"
    },
    "n": 2,
    "why": "flat baskets hung out of the damp, the lodges' own work"
@@ -423,7 +608,8 @@
    "when": {
     "builder": "~saxhleel",
     "fire": "none",
-    "uses": "!teach"
+    "uses": "!teach",
+    "home": "yes"
    },
    "why": "the catch in the fire's smoke"
   },
@@ -437,20 +623,24 @@
   {
    "set": "wind chimes",
    "when": {
-    "builder": "~saxhleel"
+    "race": "Argonian",
+    "home": "yes"
    },
-   "why": "hung where a door or a window moves them"
+   "why": "hung where a door or a window moves them",
+   "n": 1
   },
   {
    "set": "lantern over",
    "when": {
-    "builder": "!saxhleel"
+    "builder": "!saxhleel",
+    "home": "yes"
    }
   },
   {
    "set": "hung stores",
    "when": {
-    "builder": "!saxhleel"
+    "builder": "!saxhleel",
+    "home": "yes"
    }
   },
   {
@@ -472,17 +662,132 @@
   {
    "set": "wall hanging",
    "when": {
-    "place": "tsonac"
+    "race": "Argonian"
    },
    "why": "the family's weaving"
   },
   {
    "set": "feathers on the wall",
    "when": {
-    "place": "tsonac",
-    "sleepers": ">0"
+    "race": "Argonian",
+    "home": "yes"
    },
    "why": "for luck"
+  },
+  {
+   "set": "lantern over",
+   "when": {
+    "home": "yes",
+    "builder": "!saxhleel"
+   },
+   "why": "a light"
+  },
+  {
+   "set": "trade hung",
+   "when": {
+    "has": "~hung"
+   },
+   "why": "the trade on the wall",
+   "n": 2
+  },
+  {
+   "set": "trade over",
+   "when": {
+    "has": "~over"
+   },
+   "why": "dried overhead"
+  },
+  {
+   "set": "wall picture",
+   "when": {
+    "has": "~picture"
+   },
+   "why": "a well-off house",
+   "n": 2
+  },
+  {
+   "set": "lantern over",
+   "when": {
+    "home": "no",
+    "builder": "!saxhleel"
+   },
+   "why": "a light"
+  },
+  {
+   "set": "side table",
+   "when": {},
+   "why": "a storey with little on it is furnished further",
+   "n": 1,
+   "fill": true
+  },
+  {
+   "set": "linen chest",
+   "when": {
+    "home": "yes"
+   },
+   "why": "a storey with little on it is furnished further",
+   "n": 1,
+   "fill": true
+  },
+  {
+   "set": "window bench",
+   "when": {},
+   "why": "a storey with little on it is furnished further",
+   "n": 1,
+   "fill": true
+  },
+  {
+   "set": "store corner",
+   "when": {},
+   "why": "a storey with little on it is furnished further",
+   "n": 1,
+   "fill": true
+  },
+  {
+   "set": "spare mat",
+   "when": {},
+   "why": "a storey with little on it is furnished further",
+   "n": 1,
+   "fill": true
+  },
+  {
+   "set": "trade stock",
+   "when": {
+    "has": "~stock"
+   },
+   "why": "a storey with little on it is furnished further",
+   "n": 2,
+   "fill": true
+  },
+  {
+   "set": "window bench",
+   "when": {},
+   "why": "a storey with little on it is furnished further",
+   "n": 1,
+   "fill": true
+  },
+  {
+   "set": "linen chest",
+   "when": {
+    "home": "yes"
+   },
+   "why": "a storey with little on it is furnished further",
+   "n": 1,
+   "fill": true
+  },
+  {
+   "set": "side table",
+   "when": {},
+   "why": "a storey with little on it is furnished further",
+   "n": 1,
+   "fill": true
+  },
+  {
+   "set": "store corner",
+   "when": {},
+   "why": "a storey with little on it is furnished further",
+   "n": 1,
+   "fill": true
   }
  ]
 }

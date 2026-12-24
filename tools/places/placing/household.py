@@ -20,36 +20,66 @@ from pathlib import Path
 
 HERE = Path(__file__).parent
 ROOT = HERE.parents[2]
-BED = ("mat", "bed", "berth", "cot")
+BED = ("mat", "bed", "beds", "berth", "cot", "bedroll", "bunk", "bunks")
 
 
 def is_bed(role: str) -> bool:
     """Whether a kit's reserve is where someone sleeps: firstMat, berth; never the ground beside it."""
-    r = role.lower()
+    r = role.lower().rstrip("-0123456789 ")
     return any(r.endswith(b) or r.startswith(b + " ") for b in BED)
 
 
+def said_of(place: str, room: str) -> dict:
+    """What the place's records say of the room (tools/places/programme.py): who lives, works and calls there."""
+    from tools.places import programme
+    try:
+        return programme.room(place, room)
+    except (SystemExit, OSError, KeyError):       # a place whose records are not written yet: its shell says it all
+        return {}
+
+
 def facts(place: str, room: str, programme: dict, people: dict | None = None) -> dict:
-    """What is known of who lives there and of the house, in plain words: every word has its record."""
+    """What is known of who lives and works there and of the room, in plain words: every word has its record."""
     f = ROOT / "newworld/sources/people" / f"{place}.json"
     rec = people or (json.loads(f.read_text()) if f.exists() else {"people": []})
+    known = said_of(place, room) if people is None else {}
     ours = {h["id"] for h in rec.get("households") or [] if h.get("home_space") == room}
-    who = [p for p in rec["people"] if (p.get("household") or {}).get("id") in ours]
-    who.sort(key=lambda p: (p["household"].get("role") != "head", p["name"]))
+    lives = [p for p in rec["people"] if (p.get("household") or {}).get("id") in ours]
+    lives.sort(key=lambda p: (p["household"].get("role") != "head", p["name"]))
+    here = {p["id"]: p for p in known.get("people") or [] if p.get("works_here")}
+    works = [p for p in rec["people"] if p.get("id") in here]
     built = programme.get("built") or {}
-    if not who:         # a hall, a shop, a kitchen nobody lives in, or a place whose people are not written yet
-        who = [_from_room(room, programme)]
-    head = who[0]
-    said = " ".join(f"{p.get('trade') or ''} " + " ".join(n["text"] for n in p.get("notes") or []) for p in who).lower()
     beds = [q["role"] for q in programme.get("reserves") or [] if is_bed(q["role"])]
-    return dict(place=place, fire="built" if any(q.get("kind") == "fire" for q in programme.get("lights") or []) else "none",
-                seed=head["name"], people=len(who), children=sum(p["household"].get("role") == "child" for p in who),
-                sleepers=int(built["sleeps"]) if built.get("sleeps") is not None else len(who), beds=len(beds),
-                race=str(head.get("race") or "").replace("Race", ""), culture=head.get("culture_id") or "",
-                trade=head.get("trade") or "", does=said, wealth=int(str(head.get("wealth") or "W2")[1:]),
-                builder=str(built.get("by") or programme.get("exterior") or ""),
-                uses=" ".join(u["use"] for u in programme.get("uses") or []),
-                stations=" ".join(q["role"] for q in programme.get("reserves") or []))
+    # a hall, a shop, a kitchen nobody lives in is known by who works there, else by what it was built for
+    who = lives or works or [_from_room(room, programme)]
+    head = who[0]
+    if not lives and built.get("wealth"):
+        head = dict(head, wealth=built["wealth"])
+    said = " ".join(f"{p.get('trade') or ''} " + " ".join(n["text"] for n in p.get("notes") or []) for p in who).lower()
+    services = " ".join(s["kind"] for p in here.values() for s in p.get("services") or [])
+    builder = str(built.get("by") or programme.get("exterior") or "")
+    # the room's own use: who only sleeps there brings his trade home with him, who works there has it there
+    what = " ".join([known.get("name") or "", builder, str(built.get("for") or ""), *(str(p.get("trade") or "") for p in who), services]).lower() + " "
+    home = bool(lives) or bool(built.get("sleeps")) or (bool(beds) and not works)
+    out = dict(place=place, fire="built" if any(q.get("kind") == "fire" for q in programme.get("lights") or []) else "none",
+               seed=head["name"] if lives else f"{room} {head['name']}", people=len(lives), children=sum(p["household"].get("role") == "child" for p in lives),
+               home="yes" if home else "no", beds=len(beds),
+               sleepers=int(built["sleeps"]) if built.get("sleeps") is not None else max(len(lives), int(home)),
+               race=str(head.get("race") or "").replace("Race", ""), culture=head.get("culture_id") or "",
+               trade=head.get("trade") or "", does=said, what=what, wealth=int(str(head.get("wealth") or "W2")[1:]), builder=builder,
+               uses=" ".join(u["use"] for u in programme.get("uses") or []),
+               stations=" ".join(q["role"] for q in programme.get("reserves") or []))
+    return out
+
+
+def cast(f: dict, table: dict | None = None) -> dict:
+    """The pieces this trade, this kind of room and this people bring (trades.json), laid over the palette's."""
+    table = table or json.loads((HERE / "trades.json").read_text())
+    out: dict = {}
+    for r in table["rows"]:
+        if holds(r["when"], f):
+            out.update(r["cast"])
+    return out
 
 
 def _from_room(room: str, programme: dict) -> dict:
@@ -92,6 +122,11 @@ def stand_ins(place: str, room: str, rows=None) -> list:
 
 def describe(place: str, room: str, programme: dict, people: dict | None = None, table: dict | None = None) -> dict:
     f = facts(place, room, programme, people)
+    own = cast(f)
+    f["has"] = " ".join(["bench" if "trade goods" in own else "", *(k.removeprefix("trade ") for k in own)])
+    if "trade shelf goods" not in own:
+        f["has"] = f["has"].replace("shelf", "")
+    roles = [q["role"].lower() for q in programme.get("reserves") or []]
     table = table or json.loads((HERE / "homes.json").read_text())
     pal = next((p["palette"] for p in table["palettes"] if holds(p.get("when"), f)), None)
     if pal is None:
@@ -100,12 +135,19 @@ def describe(place: str, room: str, programme: dict, people: dict | None = None,
     for r in table["sets"]:
         if not holds(r.get("when"), f):
             continue
-        for _ in range(f["sleepers"] if r.get("each") == "sleeper" else int(r.get("n", 1))):
+        n = int(r.get("n", 1))
+        if r.get("each") == "sleeper":
+            n = f["sleepers"]
+        elif r.get("each"):         # one for each of the room's own spots of that word
+            n = sum(any(w in q for w in r["each"][1:].split("|")) and "access" not in q and not is_bed(q) for q in roles)
+        for _ in range(n):
             row = {"set": r["set"]}
             if r.get("in"):
                 row["stands"] = {"floor": r["in"]}
+            if r.get("fill"):
+                row["stands"] = {**row.get("stands", {}), "fill": True}
             if not r.get("must"):       # what the household can do without gives way where the room has no place for it
                 row["optional"] = True
             things.append(row if len(row) > 1 else r["set"])
         why[r["set"]] = r.get("why", "")
-    return dict(palette=pal, household=f, things=things, why=why, replaces=stand_ins(place, room))
+    return dict(palette=pal, cast=own, household=f, things=things, why=why, replaces=stand_ins(place, room))

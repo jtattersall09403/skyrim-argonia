@@ -227,9 +227,11 @@ def bundle_shift(bdir: Path, place_dir: Path, out: Path, sources: Path) -> tuple
     except (OSError, ValueError):
         pass
     box = extent(place_dir)
+    cur = current(sources)
+    if box is None and place_dir.is_dir():
+        return cur          # a place with rooms and nothing outdoors yet: none of its files is in any frame but the world's
     if not pts or box is None:
         return None
-    cur = current(sources)
     fits = [s for s in known(out, sources) if _inside(pts, box, (cur[0] - s[0], cur[1] - s[1]))]
     return fits[0] if len(fits) == 1 else None
 

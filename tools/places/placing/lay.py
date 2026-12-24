@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import copy
 import math
 
 import numpy as np
@@ -83,6 +84,8 @@ class Ground:
         t, _, nn = body.rays().cast(np.column_stack((xy, start)), (0.0, 0.0, -1.0), 1e3)
         h = np.where(np.isfinite(t), start - t, -np.inf)
         if z is not None:            # a board: what is under it is no part of it
+            near = h[(h > z - 0.06) & (h < z + 0.03)]        # planks between two raised edges are the board, and the edges are not
+            self.z = z = float(np.median(near)) if len(near) else z
             h = np.where(h < z - 0.03, -np.inf, h)
         h = h.reshape(n)
         h[post] = self.roof
@@ -93,6 +96,39 @@ class Ground:
         self.h = np.where(np.isfinite(h) & (tall > h + 0.03), tall, h)
         self.shape = tuple(n)
         self.first = self.h.copy()
+
+    @classmethod
+    def built(cls, cast, at, t, f, reach, head: float = 1.0) -> "Ground":
+        """A top built into the room (a sill, a counter, a ledge) as a surface: its heights read by rays let down in its
+        own frame. `cast(origins, way, most)` asks the room's drawn triangles; `at` is a point on the top, `t` and `f`
+        the ways along it and to its front, `reach` how far it goes: (back along, along, to the back, to the front)."""
+        g = cls.__new__(cls)
+        lo, hi = np.array([-reach[0], -reach[2]]), np.array([reach[1], reach[3]])
+        g.zone, g.lo, g.z = (lo, hi), np.floor(lo / CELL).astype(int), float(at[2])
+        n = np.maximum(np.ceil(hi / CELL).astype(int) - g.lo, 1)
+        i, j = np.meshgrid(np.arange(n[0]), np.arange(n[1]), indexing="ij")
+        uv = (np.stack([i, j], -1).reshape(-1, 2) + g.lo + 0.5) * CELL
+        xy = np.asarray(at[:2]) + uv[:, :1] * t + uv[:, 1:] * f
+        o = np.column_stack((xy, np.full(len(xy), g.z + 0.08)))
+        dn, up = cast(o, [0.0, 0.0, -1.0], 1.0), cast(o, [0.0, 0.0, 1.0], head)
+        g.h = (g.z + 0.08 - dn).reshape(n)
+        g.ceil = (g.z + 0.08 + up).reshape(n)
+        g.h[(np.abs(g.h - g.z) > 0.03)] = -np.inf
+        g.roof, g.shape, g.first = g.z + head, tuple(n), g.h.copy()
+        return g
+
+    def free(self, f: Form) -> np.ndarray:
+        """Every point of the surface the form can stand at, flat on the board and clear of all that is on it, a
+        finger's breadth round it: found at once for the whole surface, before anything is put there."""
+        from scipy import ndimage, signal
+        z = self.z if self.z is not None else float(np.median(self.h[np.isfinite(self.h)]))
+        whole = ndimage.binary_closing(np.pad(np.abs(self.first - z) < 0.012, 4), iterations=2)[4:-4, 4:-4]      # the joint between two planks is no hole
+        bad = ~whole | (self.h > self.first + 0.002) | (self.ceil < z + f.tall + 0.005)
+        m = ndimage.binary_fill_holes(f.mask)
+        if (np.array(m.shape) > self.shape).any() or not m.any():
+            return np.zeros((0, 2))
+        hit = signal.fftconvolve(ndimage.binary_dilation(bad & np.isfinite(self.h)) | bad, m[::-1, ::-1].astype(float), mode="valid")
+        return (np.argwhere(hit < 0.5) + self.lo - f.lo) * CELL
 
     def drop(self, f: Form, at):
         """Where the form comes to rest with its origin at that plan point: (z, share of it borne, whether it
@@ -119,6 +155,59 @@ class Ground:
         H[f.mask] = np.maximum(H[f.mask], f.over[f.mask] + z)
 
 
+def nearest(g: Ground, body: Body, at, yaws, far: float = math.inf):
+    """One thing at the free point of the surface nearest where it is wanted, turned the first of the ways it fits:
+    [x, y, z, yaw], or None where the surface has no room for it."""
+    for yaw in yaws:
+        f = Form(body, yaw)
+        P = g.free(f)
+        if not len(P):
+            continue
+        d = np.linalg.norm(P + f.mid * CELL + f.lo * CELL - np.asarray(at), axis=1)
+        for k in np.argsort(d)[:200:20]:
+            if d[k] > far:
+                break
+            got = g.drop(f, P[k])
+            if got and got[2]:
+                g.put(f, P[k], got[0])
+                return [float(P[k][0]), float(P[k][1]), got[0] + 0.001, yaw]
+    return None
+
+
+def strew(g: Ground, items: list, tag, n: int, cover: float = 0.45, wants=(), most: int | None = None):
+    """A surface as people leave it: first what is wanted at a point of it (`wants`: (items, point, yaw)), then up to
+    `n` more in twos and threes, each at the free place nearest its group, until the free part is `cover` used.
+    `most`: how many of one thing there are, where people have one or two of it and no heap (a craftsman's hammers). [(key, [x, y, z, yaw])]."""
+    out, last = [], None
+    lo, hi = g.zone
+    open_ = float(np.isfinite(g.first).sum()) * CELL ** 2
+
+    def used():
+        return float((np.isfinite(g.h) & (g.h > g.first + 0.004)).sum()) * CELL ** 2 / max(open_, 1e-6)
+    for k, (of, at, yaw) in enumerate(wants):
+        for q in range(len(of)):         # the first of its shapes there is room for, from one of its own choice
+            key, b = of[(int(number(tag, "want", k) * len(of)) + q) % len(of)]
+            turn = number(tag, "want", k, "turn") * 360 if yaw is None else yaw + (number(tag, "want", k, "turn") - 0.5) * 20
+            if p := nearest(g, b, at, (turn, turn + 90), 0.3):
+                out.append((key, p))
+                break
+    group, left = None, 0
+    for k in range(n):
+        if used() > cover or not items:
+            break
+        if left <= 0:
+            group, left = lo + (hi - lo) * [0.08 + 0.84 * number(tag, k, "x"), 0.12 + 0.76 * number(tag, k, "y")], 2 + int(number(tag, k, "group") * 2.99)
+        order = sorted((q for q in items if not most or sum(o[0] == q[0] for o in out) < most), key=lambda q: (q[0] == last, number(tag, k, str(q[0]))))
+        for key, b in order:
+            turn = number(tag, k, "turn") * 360
+            if p := nearest(g, b, group, (turn, turn + 90, turn + 45)):
+                out.append((key, p))
+                last = key
+                break
+        left -= 1
+    return out
+
+
 def _within(p, ij, slack: float = 1.5) -> bool:
     """Whether a point is over what the contact cells span (cells; their hull)."""
     if not len(ij):
@@ -133,6 +222,18 @@ def boards(body: Body) -> list[Ground]:
     over it (a shelf's boards, a table's top)."""
     if not body.tops:
         return []
+    got = getattr(body, "_boards", None)
+    if got is None:
+        got = body._boards = _boards(body)
+    out = []
+    for g in got:       # each asker lays its own things on it
+        c = copy.copy(g)
+        c.h = g.h.copy()
+        out.append(c)
+    return out
+
+
+def _boards(body: Body) -> list[Ground]:
     big = max(t.area for t in body.tops)
     out = []
     for t in body.tops:
@@ -180,7 +281,7 @@ def one(g: Ground, body: Body, at, yaw: float, flat: bool = True):
 
 
 def row(g: Ground, items: list, tag, zone=None, fill: float = 1.0, turn: float = 0.0, untidy: float = 0.3,
-        deep: int | None = None, layers: int = 1):
+        deep: int | None = None, layers: int = 1, most: int | None = None):
     """Things side by side along the surface's long way, in as many rows as its depth takes, each at its own real
     size with a hand's unevenness; the rest of the run left bare past `fill`. `items`: a choice of (key, Body) by
     number. With `layers`, more laid on those. [(key, [x, y, z, yaw])]."""
@@ -195,9 +296,13 @@ def row(g: Ground, items: list, tag, zone=None, fill: float = 1.0, turn: float =
             wide = 0.0
             k = 0
             end = lo[ax] + (hi[ax] - lo[ax]) * (fill if layer == 0 else fill * 0.75)
-            miss = 0
+            miss, last = 0, None
             while along < end and miss < 40:
-                key, b = items[int(number(tag, layer, lane, k, "which") * len(items)) % len(items)]
+                left = [q for q in items if not most or sum(o[0] == q[0] for o in out) < most]
+                if not left:
+                    return out
+                pick = [q for q in left if q[0] != last] or left       # no thing beside its twin where there is another
+                key, b = pick[int(number(tag, layer, lane, k, "which") * len(pick)) % len(pick)]
                 yaw = turn + (90.0 if ax else 0.0) + (number(tag, layer, lane, k, "turn") - 0.5) * 50 * untidy
                 f = Form(b, yaw)
                 k += 1
@@ -216,6 +321,7 @@ def row(g: Ground, items: list, tag, zone=None, fill: float = 1.0, turn: float =
                     continue
                 g.put(f, c, got[0])
                 out.append((key, [float(c[0]), float(c[1]), got[0] + 0.001, yaw]))
+                last = key
                 wide = max(wide, float(f.size[1 - ax]))
                 along += float(f.size[ax]) + 0.004 + number(tag, layer, lane, k, "gap") * 0.05 * untidy
             if not wide:
@@ -245,22 +351,25 @@ def heap(g: Ground, items: list, tag, n: int, zone=None, tries: int = 26, over: 
     rim = float(g.first[np.isfinite(g.first)].max()) if np.isfinite(g.first).any() else 0.0
     out = []
     for k in range(n):
-        key, b = items[int(number(tag, k, "which") * len(items)) % len(items)]
-        best = None
-        for q in range(tries):
-            if q % 4 == 0:
-                yaw = number(tag, k, q, "turn") * 360
-                f = Form(b, yaw)
-            c = lo + (hi - lo) * [number(tag, k, q, "x"), number(tag, k, q, "y")]
-            if (c + f.lo * CELL < lo - 0.02).any() or (c + (f.lo + f.mask.shape) * CELL > hi + 0.02).any():
-                continue        # it would hang out over the side
-            got = g.drop(f, c)
-            if got is None or not got[2]:
-                continue
-            if g.z is None and got[0] + f.tall > rim + over:
-                continue
-            if best is None or got[0] < best[0]:
-                best = (got[0], c, yaw, f)
+        first, best = int(number(tag, k, "which") * len(items)), None
+        for w in range(min(len(items), 4)):      # another of the goods where this one has no room
+            key, b = items[(first + w) % len(items)]
+            for q in range(tries):
+                if q % 4 == 0:
+                    yaw = number(tag, k, q, "turn") * 360
+                    f = Form(b, yaw)
+                c = lo + (hi - lo) * [number(tag, k, q, "x"), number(tag, k, q, "y")]
+                if (c + f.lo * CELL < lo - 0.02).any() or (c + (f.lo + f.mask.shape) * CELL > hi + 0.02).any():
+                    continue        # it would hang out over the side
+                got = g.drop(f, c)
+                if got is None or not got[2]:
+                    continue
+                if g.z is None and got[0] + f.tall > rim + over:
+                    continue
+                if best is None or got[0] < best[0]:
+                    best = (got[0], c, yaw, f)
+            if best is not None:
+                break
         if best is None:
             continue
         z, c, yaw, f = best

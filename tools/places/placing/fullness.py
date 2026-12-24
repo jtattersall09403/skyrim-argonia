@@ -30,7 +30,7 @@ def read(space, placed: dict, rows: list) -> dict:
             u = u[(into > -0.05) & (into < REACH) & (u > 0) & (u < f.length)]
             run += f.length
             on += len(np.unique(np.floor(u / CELL))) * CELL
-        floors.append(dict(z=round(float(s.z), 2), floor=round(len(cover) / max(1, len(cells)), 3),
+        floors.append(dict(z=round(float(s.z), 2), area=round(float(s.area), 1), floor=round(len(cover) / max(1, len(cells)), 3),
                            walls=round(min(1.0, on / run) if run else 0.0, 3), things=len(here)))
     sets: dict = {}
     for r in rows:

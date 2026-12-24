@@ -7,7 +7,7 @@ from dataclasses import dataclass, field
 
 from .result import Why, bad
 
-KINDS = ("fills", "hung", "over", "on_room", "on", "at", "walls", "from")
+KINDS = ("put", "pinned", "fills", "hung", "over", "on_room", "on", "at", "walls", "from")
 COMPASS = {"n": (0.0, 1.0), "e": (1.0, 0.0), "s": (0.0, -1.0), "w": (-1.0, 0.0)}
 
 
@@ -30,6 +30,8 @@ class Thing:
 
 
 def kind_of(raw: dict) -> str | None:
+    if raw.get("put_at"):     # the room's builder said how it stands and put.py worked it out (furnish.py)
+        return "pinned" if raw["put_at"].get("air") else "put"
     if raw.get("stands"):     # it finds its own place (stands.py), and is then a thing of that kind
         return {"free": "from", "hung": "hung", "over": "over", "counter": "on_room"}.get(raw["stands"].get("as"), "walls")
     if raw.get("fills"):
@@ -62,15 +64,17 @@ def compile_layout(raws: list, standing=()) -> tuple[dict, list, dict]:
             continue
         users = r.get("users") or []
         users = [users] if isinstance(users, str) else list(users)
-        odd = [u for u in users if isinstance(u, str) and u not in ("front", "back", "side") and u not in COMPASS]
+        odd = [u for u in users if isinstance(u, str) and u not in ("front", "back", "side", "reach") and u not in COMPASS]
         if odd:
-            wrong[tid] = bad("BAD_USER", f"a user at '{odd[0]}': front, back, side, n, e, s, w or a point [x, y]")
+            wrong[tid] = bad("BAD_USER", f"a user at '{odd[0]}': front, back, side, reach, n, e, s, w or a point [x, y]")
             continue
         takes = r.get("takes") or []
         t = Thing(tid, r, k, optional=bool(r.get("optional")), users=users,
                   takes=[takes] if isinstance(takes, str) else list(takes))
         if k == "on":
             t.parent = r["on"]
+        elif k in ("put", "pinned"):
+            t.parent = r["put_at"].get("on")
         elif k == "at":
             if not isinstance(r["at"], dict) or "of" not in r["at"] or "side" not in r["at"]:
                 wrong[tid] = bad("BAD_AT", "`at` needs {of, side}")
@@ -81,7 +85,7 @@ def compile_layout(raws: list, standing=()) -> tuple[dict, list, dict]:
         r = t.raw
         named = {t.parent, r.get("near"), r.get("facing"), r.get("before"), (r.get("from") or {}).get("of")
                  if isinstance(r.get("from"), dict) else None, (r.get("over") or {}).get("of")
-                 if isinstance(r.get("over"), dict) else None}
+                 if isinstance((r.get("over") or {}).get("of"), str) else None}
         named |= set((r.get("stands") or {}).get("like") or {})
         t.needs = {n for n in named if n in things and n != t.id}
         if t.parent is not None and t.parent not in things and t.parent not in standing:

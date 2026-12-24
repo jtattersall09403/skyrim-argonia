@@ -199,6 +199,18 @@ def test_a_solid_comes_back_as_its_own_box_tilted_or_not():
         assert all(np.linalg.norm(corners - p, axis=1).min() < 2e-3 for p in want.reshape(-1, 3))
 
 
+def test_a_doorways_posts_and_lintel_stay_three_solids():
+    """They meet at their corners: joined, they were one block that shut the doorway."""
+    import numpy as np
+
+    from tools.navmesh.nif import _box_tris
+    box = lambda a, b: _box_tris(np.array(a, float), np.array(b, float)) * K.UNITS   # noqa: E731
+    shapes = [box((0, 0, 0), (.3, .3, 3)), box((1.5, 0, 0), (1.8, .3, 3)), box((.3, 0, 2.3), (1.5, .3, 3))]
+    got = K.solid_boxes(np.concatenate(shapes), [len(s) for s in shapes])
+    assert [[round(v, 2) for v in h[3:6]] for h in got] == [[.3, .3, 3], [.3, .3, 3], [1.2, .3, .7]] or len(got) == 3
+    assert not any(h[0] - h[3] / 2 < .9 < h[0] + h[3] / 2 and h[2] - h[5] / 2 < 1 for h in got if abs(h[6]) > .9)
+
+
 def test_a_light_kits_own_form_is_read_and_its_stand_in_makes_no_base(tmp_path):
     """One `refs.jsonl` with keys and turns, a Hist with no model, ground said in plain words."""
     (tmp_path / "bases.json").write_text(json.dumps({

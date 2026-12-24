@@ -1,0 +1,2749 @@
+{
+ "schema": "argonia-place-programme-v1",
+ "place": "gideon",
+ "title": "Gideon",
+ "read_at": {
+  "claude/peaceful-feynman-lbjgmr": "94ea501"
+ },
+ "who": [
+  "Gideon is the one city of Black Marsh that still keeps written law: a walled Imperial town of brick and ochre plaster on a harbour. It is the easiest city in the province for a foreigner.",
+  "55 people live in it: 34 Argonians, 13 Imperials, three Khajiit, two Redguards, a Bosmer, an Altmer and a Breton. Most of the Argonians here are Lukiul, families who took up Cyrodilic habits generations ago.",
+  "What a room holds follows the building first, then the person. In the Imperial houses everyone, Argonians too, lives with Cyrodilic town furniture: beds on legs, tables and chairs, cupboards, pewter and glazed ware. Where someone comes from shows in a few of their own things: a hanging, a carved piece, a mat by the bed, a pot.",
+  "The nine reed lodges across the water are the other Gideon. The people there are Saxhleel of the marsh and own Argonian things: mats, baskets, low tables, clay and reed. Hardly any town furniture reaches them: a bought pot, a lamp.",
+  "The town is busy, civil and warm. It smells of bread, spice, tar and the harbour. Houses are lived in: work half done on the table, washing, the week's food, a mended chair.",
+  "The Khajiit, the Altmer, the Breton, the Bosmer and the Redguards each rent a room somebody else built, and brought what they could carry."
+ ],
+ "rule": [
+  "A civic council rules, with a Speaker. It sits in public in the Governor's Mansion. There is no governor any more.",
+  "A judge hears cases in open court at the courthouse, and clerks keep every deed in the Hall of Records.",
+  "The watch is a captain and two warders. They keep the custody house, which is the city's jail. A person who breaks the law goes to a cell there.",
+  "The Topal Bay Company, a merchant house, has its hall on the harbour. It is rich and does not rule.",
+  "The Ruction Ring is a fighting den under the arena. The council knows about it and looks away."
+ ],
+ "soft": [
+  "Where in a room each thing stands.",
+  "Which old trade a house was built for: several people live in rooms made for somebody else.",
+  "The names on the doors. If what you furnish says something better, tell us."
+ ],
+ "day": [
+  [
+   "Before dawn",
+   "the baker and the fishers work"
+  ],
+  [
+   "Morning, 7 to 12",
+   "shops open at 8; the council, the court and the bank sit"
+  ],
+  [
+   "Midday",
+   "a meal at the inn, at the eating house or at home"
+  ],
+  [
+   "Afternoon, 1 to 8",
+   "work and the stalls; bouts are practised in the Ring"
+  ],
+  [
+   "Evening, 8 to 11",
+   "the inn, the temple's music, the Ring, home"
+  ],
+  [
+   "Night",
+   "everyone is in a bed of their own apart from the night warder"
+  ]
+ ],
+ "forbidden": [
+  "Anything Nordic: no Nordic carving, dragon heads, longhouse benches, mead hall ware or Skyrim hold banners.",
+  "The banner or mark of any power but the city's own heron and reed and the Company's. Nothing of the Xeech-Leel.",
+  "A made model of the Hist or of a Hist cutting.",
+  "A bed for a person who is not in the table: 55 people, one bed each, the inn's one rented bed and the two cells.",
+  "Beggars' camps, cobwebs, skeletons and ruin dressing in lived rooms.",
+  "The look of Tsonac (stone ledges, dyed Argonian cloth, sunken floors) or of Thorn (Dunmer urns, shrines, red lamps and banners)."
+ ],
+ "needs": [
+  {
+   "id": "room-home16",
+   "kind": "people",
+   "what": "Letter Writer's House: Ovinius Calo, relic dealer at the south arena yard's stall",
+   "must": [
+    "a bed for Ovinius Calo",
+    "a table with a seat for its owner and one for a visitor",
+    "one main chest",
+    "somewhere to cook, or plain signs of eating elsewhere",
+    "built with spots for: scribe seat, writing idle. Keep that use where it fits whoever lives here now. Where the trade has changed, a few things are left of the old one"
+   ],
+   "firm": "soft",
+   "where": [
+    "Home16"
+   ],
+   "state": "part",
+   "todo": "The shell is built. The room is empty.",
+   "by": "interior",
+   "source": "newworld/places/gideon/design.md",
+   "quarter": "Arena and south plaza",
+   "door": "Letter Writer's House",
+   "open": "private home, locked by its household's lock",
+   "people": [
+    "ovinius-calo"
+   ]
+  },
+  {
+   "id": "room-home18",
+   "kind": "people",
+   "what": "Nerva House: Cassius Nerva, spice broker and merchant councillor",
+   "must": [
+    "a bed for Cassius Nerva",
+    "a table with a seat for its owner and one for a visitor",
+    "one main chest",
+    "somewhere to cook, or plain signs of eating elsewhere",
+    "built with spots for: buyer seat, sample container. Keep that use where it fits whoever lives here now. Where the trade has changed, a few things are left of the old one"
+   ],
+   "firm": "soft",
+   "where": [
+    "Home18"
+   ],
+   "state": "part",
+   "todo": "The shell is built. The room is empty.",
+   "by": "interior",
+   "source": "newworld/places/gideon/design.md",
+   "quarter": "Arena and south plaza",
+   "door": "Nerva House",
+   "open": "private home, locked by its household's lock",
+   "people": [
+    "cassius-nerva"
+   ]
+  },
+  {
+   "id": "room-home20",
+   "kind": "people",
+   "what": "Tsaxi House: Heem-Tolu, keeper of the rootworm stop",
+   "must": [
+    "a bed for Heem-Tolu",
+    "a table with a seat for its owner and one for a visitor",
+    "one main chest",
+    "somewhere to cook, or plain signs of eating elsewhere",
+    "built with spots for: cupboard container. Keep that use where it fits whoever lives here now. Where the trade has changed, a few things are left of the old one"
+   ],
+   "firm": "soft",
+   "where": [
+    "Home20"
+   ],
+   "state": "part",
+   "todo": "The shell is built. The room is empty.",
+   "by": "interior",
+   "source": "newworld/places/gideon/design.md",
+   "quarter": "Arena and south plaza",
+   "door": "Tsaxi House",
+   "open": "private home, locked by its household's lock",
+   "people": [
+    "heem-tolu"
+   ]
+  },
+  {
+   "id": "room-home21",
+   "kind": "people",
+   "what": "Arcade Bakery: Pullus Deeh, arcade baker",
+   "must": [
+    "a bed for Pullus Deeh",
+    "a table with a seat for its owner and one for a visitor",
+    "one main chest",
+    "somewhere to cook, or plain signs of eating elsewhere",
+    "built with spots for: baking station, prep idle. Keep that use where it fits whoever lives here now. Where the trade has changed, a few things are left of the old one"
+   ],
+   "firm": "soft",
+   "where": [
+    "Home21"
+   ],
+   "state": "part",
+   "todo": "The shell is built. The room is empty.",
+   "by": "interior",
+   "source": "newworld/places/gideon/design.md",
+   "quarter": "Arena and south plaza",
+   "door": "Arcade Bakery",
+   "open": "private home, locked by its household's lock",
+   "people": [
+    "pullus-deeh"
+   ]
+  },
+  {
+   "id": "room-home26",
+   "kind": "people",
+   "what": "Spice Mill: Vibius Tsaxi, seed sorter of the garden ward",
+   "must": [
+    "a bed for Vibius Tsaxi",
+    "a table with a seat for its owner and one for a visitor",
+    "one main chest",
+    "somewhere to cook, or plain signs of eating elsewhere",
+    "built with spots for: grinding station, grain container. Keep that use where it fits whoever lives here now. Where the trade has changed, a few things are left of the old one"
+   ],
+   "firm": "soft",
+   "where": [
+    "Home26"
+   ],
+   "state": "part",
+   "todo": "The shell is built. The room is empty.",
+   "by": "interior",
+   "source": "newworld/places/gideon/design.md",
+   "quarter": "Arena and south plaza",
+   "door": "Spice Mill",
+   "open": "private home, locked by its household's lock",
+   "people": [
+    "vibius-tsaxi"
+   ]
+  },
+  {
+   "id": "room-home28",
+   "kind": "trade",
+   "what": "The arcade eating house, with its keeper's bed above",
+   "must": [
+    "shared tables with seats for eight",
+    "the pot and the keeper's work table by the hearth",
+    "bowls, cups, bread and barrels to hand",
+    "a shelf that waits for the wine that never came: empty and dusted",
+    "her bed, chest and seat above"
+   ],
+   "firm": "firm",
+   "where": [
+    "Home28"
+   ],
+   "state": "part",
+   "todo": "The shell is built. The room is empty.",
+   "by": "interior",
+   "source": "newworld/places/gideon/design.md",
+   "quarter": "Arena and south plaza",
+   "door": "Arcade Eating House",
+   "open": "private home, locked by its household's lock",
+   "people": [
+    "sabina-hissel"
+   ]
+  },
+  {
+   "id": "room-home29",
+   "kind": "people",
+   "what": "Pilgrim Mender's: Faustina Ree, mender of pilgrims' and fighters' gear",
+   "must": [
+    "a bed for Faustina Ree",
+    "a table with a seat for its owner and one for a visitor",
+    "one main chest",
+    "somewhere to cook, or plain signs of eating elsewhere",
+    "built with spots for: personal chest. Keep that use where it fits whoever lives here now. Where the trade has changed, a few things are left of the old one"
+   ],
+   "firm": "soft",
+   "where": [
+    "Home29"
+   ],
+   "state": "part",
+   "todo": "The shell is built. The room is empty.",
+   "by": "interior",
+   "source": "newworld/places/gideon/design.md",
+   "quarter": "Arena and south plaza",
+   "door": "Pilgrim Mender's",
+   "open": "private home, locked by its household's lock",
+   "people": [
+    "faustina-ree"
+   ]
+  },
+  {
+   "id": "room-home30",
+   "kind": "people",
+   "what": "Lamp Repairer's House: Gaxeel Ironhand, the town smith by the arena, the Company's smith",
+   "must": [
+    "a bed for Gaxeel Ironhand",
+    "a table with a seat for its owner and one for a visitor",
+    "one main chest",
+    "somewhere to cook, or plain signs of eating elsewhere",
+    "built with spots for: oil container. Keep that use where it fits whoever lives here now. Where the trade has changed, a few things are left of the old one"
+   ],
+   "firm": "soft",
+   "where": [
+    "Home30"
+   ],
+   "state": "part",
+   "todo": "The shell is built. The room is empty.",
+   "by": "interior",
+   "source": "newworld/places/gideon/design.md",
+   "quarter": "Arena and south plaza",
+   "door": "Lamp Repairer's House",
+   "open": "private home, locked by its household's lock",
+   "people": [
+    "gaxeel-ironhand"
+   ]
+  },
+  {
+   "id": "room-home40",
+   "kind": "people",
+   "what": "Pilgrims' Wash Room: Drusus Faleria, a fixer of the Ruction Ring",
+   "must": [
+    "a bed for Drusus Faleria",
+    "a table with a seat for its owner and one for a visitor",
+    "one main chest",
+    "somewhere to cook, or plain signs of eating elsewhere",
+    "built with spots for: linen container. Keep that use where it fits whoever lives here now. Where the trade has changed, a few things are left of the old one"
+   ],
+   "firm": "soft",
+   "where": [
+    "Home40"
+   ],
+   "state": "part",
+   "todo": "The shell is built. The room is empty.",
+   "by": "interior",
+   "source": "newworld/places/gideon/design.md",
+   "quarter": "Arena and south plaza",
+   "door": "Pilgrims' Wash Room",
+   "open": "private home, locked by its household's lock",
+   "people": [
+    "drusus-faleria"
+   ]
+  },
+  {
+   "id": "room-home41",
+   "kind": "people",
+   "what": "Fighters' Lodging: Khajiit-Who-Strikes, the Ruction Ring's novice fighter",
+   "must": [
+    "a bed for Khajiit-Who-Strikes",
+    "a table with a seat for its owner and one for a visitor",
+    "one main chest",
+    "somewhere to cook, or plain signs of eating elsewhere",
+    "built with spots for: wraps chest. Keep that use where it fits whoever lives here now. Where the trade has changed, a few things are left of the old one"
+   ],
+   "firm": "soft",
+   "where": [
+    "Home41"
+   ],
+   "state": "part",
+   "todo": "The shell is built. The room is empty.",
+   "by": "interior",
+   "source": "newworld/places/gideon/design.md",
+   "quarter": "Arena and south plaza",
+   "door": "Fighters' Lodging",
+   "open": "private home, locked by its household's lock",
+   "people": [
+    "khajiit-who-strikes"
+   ]
+  },
+  {
+   "id": "room-ructionhall",
+   "kind": "quest",
+   "what": "The Ruction Ring: the fighting floor under the arena, and the fixer's counter",
+   "must": [
+    "the fighting floor stays bare: nothing stands on it",
+    "places where at least eight people stand or sit to watch, round the ring",
+    "both fighters' waiting spots and the yield spot stay free",
+    "the fixer behind his screened counter, with a customer's spot, and his locked goods behind him, stolen cargo from the quay among them",
+    "bandages, water, a slop bucket and a betting table: rough, dark and used"
+   ],
+   "firm": "firm",
+   "where": [
+    "RuctionHall"
+   ],
+   "state": "part",
+   "todo": "The shell is built. The room is empty.",
+   "by": "interior",
+   "source": "newworld/places/gideon/design.md",
+   "quarter": "Arena and south plaza",
+   "door": "Ruction Ring",
+   "open": "18-4 (bouts by night); the fixer's counter always",
+   "people": [
+    "drusus-faleria"
+   ]
+  },
+  {
+   "id": "room-smithyshop",
+   "kind": "service",
+   "what": "The town smith: forge, grindstone and armour bench",
+   "must": [
+    "the forge, the grindstone and the armour bench each usable by a visitor",
+    "the smith at the sales rail, a customer before it",
+    "iron, coal and finished arms in view",
+    "a locked chest of stock",
+    "nobody sleeps here"
+   ],
+   "firm": "firm",
+   "where": [
+    "SmithyShop"
+   ],
+   "state": "part",
+   "todo": "The shell is built. The room is empty.",
+   "by": "interior",
+   "source": "newworld/places/gideon/design.md",
+   "quarter": "Arena and south plaza",
+   "door": "Arena Forge",
+   "open": "8-20",
+   "people": [
+    "gaxeel-ironhand"
+   ]
+  },
+  {
+   "id": "room-archive",
+   "kind": "rule",
+   "what": "The Hall of Records: every deed and ruling the city keeps",
+   "must": [
+    "the intake counter where a paper is handed in",
+    "two copyists' desks with ink, quills and light",
+    "shelves full of rolls, folios and books, sorted",
+    "the dry stacks reached by their aisle"
+   ],
+   "firm": "firm",
+   "where": [
+    "Archive"
+   ],
+   "state": "part",
+   "todo": "The shell is built. The room is empty.",
+   "by": "interior",
+   "source": "newworld/places/gideon/design.md",
+   "quarter": "Civic hill",
+   "door": "Hall of Records",
+   "open": "8-18",
+   "people": [
+    "lucan-severinus"
+   ]
+  },
+  {
+   "id": "room-councilseat",
+   "kind": "rule",
+   "what": "The Governor's Mansion, where the city council sits in public",
+   "must": [
+    "the petition hall: the Speaker's chair, seats for four councillors and a clerk's desk facing open floor",
+    "standing room and benches for the public",
+    "the merchant councillor's spot, where he teaches Speech, with a clear spot before him",
+    "desks with papers in the minute room, at the dispatch desk and in the copy room",
+    "a receiving room with good seats",
+    "the stairs, galleries and all the marked spots stay clear",
+    "nobody sleeps here",
+    "the richest room in the city, and still a place of work"
+   ],
+   "firm": "firm",
+   "where": [
+    "CouncilSeat"
+   ],
+   "state": "part",
+   "todo": "The shell is built. The room is empty.",
+   "by": "interior",
+   "source": "newworld/places/gideon/design.md",
+   "quarter": "Civic hill",
+   "door": "Governor's Mansion",
+   "open": "8-18 public; locked by night",
+   "people": [
+    "aurelia-hul-keeth",
+    "cassius-nerva"
+   ]
+  },
+  {
+   "id": "room-hearinghall",
+   "kind": "law",
+   "what": "The courthouse: the judge hears cases in open court",
+   "must": [
+    "the judge's seat facing the hall",
+    "spots for a witness and for an escorted prisoner, both clear",
+    "benches for the public",
+    "a clerk's desk and the case files",
+    "the judge's chambers upstairs: a desk, a good seat and books",
+    "later in the story the player hands a letter to the judge here: keep a clear spot before her seat"
+   ],
+   "firm": "firm",
+   "where": [
+    "HearingHall"
+   ],
+   "state": "part",
+   "todo": "The shell is built. The room is empty.",
+   "by": "interior",
+   "source": "newworld/places/gideon/design.md",
+   "quarter": "Civic hill",
+   "door": "Gideon Courthouse",
+   "open": "8-18",
+   "people": [
+    "hortensia-vel"
+   ]
+  },
+  {
+   "id": "room-custody",
+   "kind": "law",
+   "what": "The custody house: two cells, the warders and the city's jail",
+   "must": [
+    "one bed or bedroll in each cell, and nothing in a cell a prisoner could use",
+    "one locked chest for a prisoner's own things and one for stolen goods, in the evidence cage, reached by its gate",
+    "the warders' desk and seat facing the way in",
+    "the two warders' bunks upstairs, a table, two seats and a chest",
+    "the release spot and the sentence spot stay clear",
+    "weapons on a rack out of a prisoner's reach"
+   ],
+   "firm": "firm",
+   "where": [
+    "Custody"
+   ],
+   "state": "part",
+   "todo": "The shell is built. The room is empty.",
+   "by": "interior",
+   "source": "newworld/places/gideon/design.md",
+   "quarter": "Coach Gate and the east curtain",
+   "door": "Custody House",
+   "open": "always (guards)",
+   "people": [
+    "gaius-torquis",
+    "seeka-neth"
+   ]
+  },
+  {
+   "id": "room-home14",
+   "kind": "people",
+   "what": "Carter's House: Ma'zahra, carter at the Coach Gate",
+   "must": [
+    "a bed for Ma'zahra",
+    "a table with a seat for its owner and one for a visitor",
+    "one main chest",
+    "somewhere to cook, or plain signs of eating elsewhere",
+    "built with spots for: harness idle. Keep that use where it fits whoever lives here now. Where the trade has changed, a few things are left of the old one"
+   ],
+   "firm": "soft",
+   "where": [
+    "Home14"
+   ],
+   "state": "part",
+   "todo": "The shell is built. The room is empty.",
+   "by": "interior",
+   "source": "newworld/places/gideon/design.md",
+   "quarter": "Coach Gate and the east curtain",
+   "door": "Carter's House",
+   "open": "private home, locked by its household's lock",
+   "people": [
+    "ma-zahra"
+   ]
+  },
+  {
+   "id": "room-home23",
+   "kind": "people",
+   "what": "Courier's House: Faendir, road courier",
+   "must": [
+    "a bed for Faendir",
+    "a table with a seat for its owner and one for a visitor",
+    "one main chest",
+    "somewhere to cook, or plain signs of eating elsewhere",
+    "built with spots for: dispatch container. Keep that use where it fits whoever lives here now. Where the trade has changed, a few things are left of the old one"
+   ],
+   "firm": "soft",
+   "where": [
+    "Home23"
+   ],
+   "state": "part",
+   "todo": "The shell is built. The room is empty.",
+   "by": "interior",
+   "source": "newworld/places/gideon/design.md",
+   "quarter": "Coach Gate and the east curtain",
+   "door": "Courier's House",
+   "open": "private home, locked by its household's lock",
+   "people": [
+    "faendir"
+   ]
+  },
+  {
+   "id": "room-home25",
+   "kind": "trade",
+   "what": "The Castle Bank's counting house, with its master's rooms above",
+   "must": [
+    "a counter or desk where a caller stands, three clerks' desks with ledgers",
+    "a strongbox, locked, behind the counter",
+    "her own good rooms above: a bed, a table, two seats and a chest"
+   ],
+   "firm": "firm",
+   "where": [
+    "Home25"
+   ],
+   "state": "part",
+   "todo": "The shell is built. The room is empty.",
+   "by": "interior",
+   "source": "newworld/places/gideon/design.md",
+   "quarter": "Coach Gate and the east curtain",
+   "door": "Castle Bank",
+   "open": "by day (its trade)",
+   "people": [
+    "flavia-castellan",
+    "wets-the-ink",
+    "yusra-at-hadri"
+   ]
+  },
+  {
+   "id": "room-home32",
+   "kind": "people",
+   "what": "Watch Lodging: Captain Severus Arrius, captain of the Gideon watch; leads the watch",
+   "must": [
+    "a bed for Captain Severus Arrius",
+    "a table with a seat for its owner and one for a visitor",
+    "one main chest",
+    "somewhere to cook, or plain signs of eating elsewhere",
+    "built with spots for: armour container. Keep that use where it fits whoever lives here now. Where the trade has changed, a few things are left of the old one"
+   ],
+   "firm": "soft",
+   "where": [
+    "Home32"
+   ],
+   "state": "part",
+   "todo": "The shell is built. The room is empty.",
+   "by": "interior",
+   "source": "newworld/places/gideon/design.md",
+   "quarter": "Coach Gate and the east curtain",
+   "door": "Watch Lodging",
+   "open": "private home, locked by its household's lock",
+   "people": [
+    "captain-severus-arrius"
+   ]
+  },
+  {
+   "id": "room-home33",
+   "kind": "people",
+   "what": "Packer's House: Hortensia Vel, judge of the civic court",
+   "must": [
+    "a bed for Hortensia Vel",
+    "a table with a seat for its owner and one for a visitor",
+    "one main chest",
+    "somewhere to cook, or plain signs of eating elsewhere",
+    "built with spots for: cargo container, packing marker. Keep that use where it fits whoever lives here now. Where the trade has changed, a few things are left of the old one"
+   ],
+   "firm": "soft",
+   "where": [
+    "Home33"
+   ],
+   "state": "part",
+   "todo": "The shell is built. The room is empty.",
+   "by": "interior",
+   "source": "newworld/places/gideon/design.md",
+   "quarter": "Coach Gate and the east curtain",
+   "door": "Packer's House",
+   "open": "private home, locked by its household's lock",
+   "people": [
+    "hortensia-vel"
+   ]
+  },
+  {
+   "id": "room-home37",
+   "kind": "people",
+   "what": "Cobbler's House: Uta-Meeh, cobbler of the east wall",
+   "must": [
+    "a bed for Uta-Meeh",
+    "a table with a seat for its owner and one for a visitor",
+    "one main chest",
+    "somewhere to cook, or plain signs of eating elsewhere",
+    "built with spots for: stool, leatherworking idle. Keep that use where it fits whoever lives here now. Where the trade has changed, a few things are left of the old one",
+    "the trade's work in view: a visitor sees what is made here and how"
+   ],
+   "firm": "soft",
+   "where": [
+    "Home37"
+   ],
+   "state": "part",
+   "todo": "The shell is built. The room is empty.",
+   "by": "interior",
+   "source": "newworld/places/gideon/design.md",
+   "quarter": "Coach Gate and the east curtain",
+   "door": "Cobbler's House",
+   "open": "private home, locked by its household's lock",
+   "people": [
+    "uta-meeh"
+   ]
+  },
+  {
+   "id": "room-homecastlebankfactors",
+   "kind": "people",
+   "what": "Factor's House: Nuxal-Tei, factor of the Topal Bay Company and Varro Hixeet, harbour officer of the port customs",
+   "must": [
+    "a bed for Nuxal-Tei and one for Varro Hixeet",
+    "a table with a seat for each of them and one for a visitor",
+    "one main chest",
+    "somewhere to cook, or plain signs of eating elsewhere",
+    "built with spots for: customs chest, ledger idle. Keep that use where it fits whoever lives here now. Where the trade has changed, a few things are left of the old one"
+   ],
+   "firm": "soft",
+   "where": [
+    "HomeCastleBankFactors"
+   ],
+   "state": "part",
+   "todo": "The shell is built. The room is empty.",
+   "by": "interior",
+   "source": "newworld/places/gideon/design.md",
+   "quarter": "Coach Gate and the east curtain",
+   "door": "Factor's House",
+   "open": "private home, locked by its household's lock",
+   "people": [
+    "nuxal-tei",
+    "varro-hixeet"
+   ]
+  },
+  {
+   "id": "room-homecastlebanktallyhouse",
+   "kind": "people",
+   "what": "Tally House: Wets-the-Ink, tally clerk of the Castle Bank and Yusra at-Hadri, tally clerk of the Castle Bank",
+   "must": [
+    "a bed for Wets-the-Ink and one for Yusra at-Hadri",
+    "a table with a seat for each of them and one for a visitor",
+    "one main chest",
+    "somewhere to cook, or plain signs of eating elsewhere",
+    "built with spots for: tally chest, writing idle. Keep that use where it fits whoever lives here now. Where the trade has changed, a few things are left of the old one"
+   ],
+   "firm": "soft",
+   "where": [
+    "HomeCastleBankTallyHouse"
+   ],
+   "state": "part",
+   "todo": "The shell is built. The room is empty.",
+   "by": "interior",
+   "source": "newworld/places/gideon/design.md",
+   "quarter": "Coach Gate and the east curtain",
+   "door": "Tally House",
+   "open": "private home, locked by its household's lock",
+   "people": [
+    "wets-the-ink",
+    "yusra-at-hadri"
+   ]
+  },
+  {
+   "id": "room-homecastlegatetollhouse",
+   "kind": "people",
+   "what": "Toll House: Teeka-Vel, toll clerk of the Coach Gate and Marcia Tullus, toll clerk of the Castle Gate",
+   "must": [
+    "a bed for Teeka-Vel and one for Marcia Tullus",
+    "a table with a seat for each of them and one for a visitor",
+    "one main chest",
+    "somewhere to cook, or plain signs of eating elsewhere",
+    "built with spots for: tally chest, writing idle. Keep that use where it fits whoever lives here now. Where the trade has changed, a few things are left of the old one"
+   ],
+   "firm": "soft",
+   "where": [
+    "HomeCastleGateTollHouse"
+   ],
+   "state": "part",
+   "todo": "The shell is built. The room is empty.",
+   "by": "interior",
+   "source": "newworld/places/gideon/design.md",
+   "quarter": "Coach Gate and the east curtain",
+   "door": "Toll House",
+   "open": "private home, locked by its household's lock",
+   "people": [
+    "marcia-tullus",
+    "teeka-vel"
+   ]
+  },
+  {
+   "id": "room-home17",
+   "kind": "people",
+   "what": "Herb Sorters' House: Oleen-Ta, herb sorter",
+   "must": [
+    "a bed for Oleen-Ta",
+    "a table with a seat for its owner and one for a visitor",
+    "one main chest",
+    "somewhere to cook, or plain signs of eating elsewhere",
+    "built with spots for: storage chest. Keep that use where it fits whoever lives here now. Where the trade has changed, a few things are left of the old one"
+   ],
+   "firm": "soft",
+   "where": [
+    "Home17"
+   ],
+   "state": "part",
+   "todo": "The shell is built. The room is empty.",
+   "by": "interior",
+   "source": "newworld/places/gideon/design.md",
+   "quarter": "North streets by the Castle Gate",
+   "door": "Herb Sorters' House",
+   "open": "private home, locked by its household's lock",
+   "people": [
+    "oleen-ta"
+   ]
+  },
+  {
+   "id": "room-home22",
+   "kind": "people",
+   "what": "Book Stitcher's Room: Ri'shana, seller of Onkobra pottery",
+   "must": [
+    "a bed for Ri'shana",
+    "a table with a seat for its owner and one for a visitor",
+    "one main chest",
+    "somewhere to cook, or plain signs of eating elsewhere",
+    "built with spots for: stitching marker. Keep that use where it fits whoever lives here now. Where the trade has changed, a few things are left of the old one"
+   ],
+   "firm": "soft",
+   "where": [
+    "Home22"
+   ],
+   "state": "part",
+   "todo": "The shell is built. The room is empty.",
+   "by": "interior",
+   "source": "newworld/places/gideon/design.md",
+   "quarter": "North streets by the Castle Gate",
+   "door": "Book Stitcher's Room",
+   "open": "private home, locked by its household's lock",
+   "people": [
+    "ri-shana"
+   ]
+  },
+  {
+   "id": "room-home31",
+   "kind": "people",
+   "what": "Copyist's House: Lucan Severinus, copyist and scholar of old inscriptions",
+   "must": [
+    "a bed for Lucan Severinus",
+    "a table with a seat for its owner and one for a visitor",
+    "one main chest",
+    "somewhere to cook, or plain signs of eating elsewhere",
+    "built with spots for: writing seats, scribe markers. Keep that use where it fits whoever lives here now. Where the trade has changed, a few things are left of the old one"
+   ],
+   "firm": "soft",
+   "where": [
+    "Home31"
+   ],
+   "state": "part",
+   "todo": "The shell is built. The room is empty.",
+   "by": "interior",
+   "source": "newworld/places/gideon/design.md",
+   "quarter": "North streets by the Castle Gate",
+   "door": "Copyist's House",
+   "open": "private home, locked by its household's lock",
+   "people": [
+    "lucan-severinus"
+   ]
+  },
+  {
+   "id": "room-home34",
+   "kind": "people",
+   "what": "Basket Weavers' House: Neeta Kur, herb-basket weaver",
+   "must": [
+    "a bed for Neeta Kur",
+    "a table with a seat for its owner and one for a visitor",
+    "one main chest",
+    "somewhere to cook, or plain signs of eating elsewhere",
+    "built with spots for: stool, weaving marker. Keep that use where it fits whoever lives here now. Where the trade has changed, a few things are left of the old one"
+   ],
+   "firm": "soft",
+   "where": [
+    "Home34"
+   ],
+   "state": "part",
+   "todo": "The shell is built. The room is empty.",
+   "by": "interior",
+   "source": "newworld/places/gideon/design.md",
+   "quarter": "North streets by the Castle Gate",
+   "door": "Basket Weavers' House",
+   "open": "private home, locked by its household's lock",
+   "people": [
+    "neeta-kur"
+   ]
+  },
+  {
+   "id": "room-home35",
+   "kind": "people",
+   "what": "Net Knotter's House: Hamid al-Tarik, the Company's sworn guard",
+   "must": [
+    "a bed for Hamid al-Tarik",
+    "a table with a seat for its owner and one for a visitor",
+    "one main chest",
+    "somewhere to cook, or plain signs of eating elsewhere",
+    "built with spots for: twine container, repair marker. Keep that use where it fits whoever lives here now. Where the trade has changed, a few things are left of the old one"
+   ],
+   "firm": "soft",
+   "where": [
+    "Home35"
+   ],
+   "state": "part",
+   "todo": "The shell is built. The room is empty.",
+   "by": "interior",
+   "source": "newworld/places/gideon/design.md",
+   "quarter": "North streets by the Castle Gate",
+   "door": "Net Knotter's House",
+   "open": "private home, locked by its household's lock",
+   "people": [
+    "hamid-al-tarik"
+   ]
+  },
+  {
+   "id": "room-home36",
+   "kind": "people",
+   "what": "Ink Maker's House: Aurelia Hul-Keeth, Speaker of the civic council",
+   "must": [
+    "a bed for Aurelia Hul-Keeth",
+    "a table with a seat for its owner and one for a visitor",
+    "one main chest",
+    "somewhere to cook, or plain signs of eating elsewhere",
+    "built with spots for: reader seat, study marker. Keep that use where it fits whoever lives here now. Where the trade has changed, a few things are left of the old one"
+   ],
+   "firm": "soft",
+   "where": [
+    "Home36"
+   ],
+   "state": "part",
+   "todo": "The shell is built. The room is empty.",
+   "by": "interior",
+   "source": "newworld/places/gideon/design.md",
+   "quarter": "North streets by the Castle Gate",
+   "door": "Ink Maker's House",
+   "open": "private home, locked by its household's lock",
+   "people": [
+    "aurelia-hul-keeth"
+   ]
+  },
+  {
+   "id": "room-homedyer",
+   "kind": "people",
+   "what": "Dye House: Dyes-Her-Hands, cloth dyer",
+   "must": [
+    "a bed for Dyes-Her-Hands",
+    "a table with a seat for its owner and one for a visitor",
+    "one main chest",
+    "somewhere to cook, or plain signs of eating elsewhere",
+    "built with spots for: stirring idle, ingredient container, kettle. Keep that use where it fits whoever lives here now. Where the trade has changed, a few things are left of the old one",
+    "the trade's work in view: a visitor sees what is made here and how"
+   ],
+   "firm": "soft",
+   "where": [
+    "HomeDyer"
+   ],
+   "state": "part",
+   "todo": "The shell is built. The room is empty.",
+   "by": "interior",
+   "source": "newworld/places/gideon/design.md",
+   "quarter": "North streets by the Castle Gate",
+   "door": "Dye House",
+   "open": "private home, locked by its household's lock",
+   "people": [
+    "dyes-her-hands"
+   ]
+  },
+  {
+   "id": "room-homeherbalist",
+   "kind": "service",
+   "what": "The herbalist and her alchemy bench",
+   "must": [
+    "the seller's counter with a customer's spot before it",
+    "an alchemy set a visitor reaches without passing the counter",
+    "herbs drying overhead and jars on the shelves",
+    "her bed, table, seat and her own chest, apart from the shop"
+   ],
+   "firm": "firm",
+   "where": [
+    "HomeHerbalist"
+   ],
+   "state": "part",
+   "todo": "The shell is built. The room is empty.",
+   "by": "interior",
+   "source": "newworld/places/gideon/design.md",
+   "quarter": "North streets by the Castle Gate",
+   "door": "Marsh Physic",
+   "open": "8-20",
+   "people": [
+    "meeh-sei"
+   ]
+  },
+  {
+   "id": "room-homeuppergateeelseller",
+   "kind": "people",
+   "what": "Eel Seller's House: Okeel-Wan, eel fisher and Neetra-Ussa, eel seller from Giovesse",
+   "must": [
+    "a bed for Okeel-Wan and one for Neetra-Ussa",
+    "a table with a seat for each of them and one for a visitor",
+    "one main chest",
+    "somewhere to cook, or plain signs of eating elsewhere",
+    "built with spots for: family chest, work idle. Keep that use where it fits whoever lives here now. Where the trade has changed, a few things are left of the old one"
+   ],
+   "firm": "soft",
+   "where": [
+    "HomeUpperGateEelSeller"
+   ],
+   "state": "part",
+   "todo": "The shell is built. The room is empty.",
+   "by": "interior",
+   "source": "newworld/places/gideon/design.md",
+   "quarter": "North streets by the Castle Gate",
+   "door": "Eel Seller's House",
+   "open": "private home, locked by its household's lock",
+   "people": [
+    "neetra-ussa",
+    "okeel-wan"
+   ]
+  },
+  {
+   "id": "room-homeuppergateherbdryer",
+   "kind": "people",
+   "what": "Herb Dryer's House: Hul-Xeeth, herb dryer and Tsalla-Mei, herb dryer",
+   "must": [
+    "a bed for Hul-Xeeth and one for Tsalla-Mei",
+    "a table with a seat for each of them and one for a visitor",
+    "one main chest",
+    "somewhere to cook, or plain signs of eating elsewhere",
+    "built with spots for: family chest, work idle. Keep that use where it fits whoever lives here now. Where the trade has changed, a few things are left of the old one",
+    "the trade's work in view: a visitor sees what is made here and how"
+   ],
+   "firm": "soft",
+   "where": [
+    "HomeUpperGateHerbDryer"
+   ],
+   "state": "part",
+   "todo": "The shell is built. The room is empty.",
+   "by": "interior",
+   "source": "newworld/places/gideon/design.md",
+   "quarter": "North streets by the Castle Gate",
+   "door": "Herb Dryer's House",
+   "open": "private home, locked by its household's lock",
+   "people": [
+    "hul-xeeth",
+    "tsalla-mei"
+   ]
+  },
+  {
+   "id": "room-homeweaver",
+   "kind": "people",
+   "what": "Weaver's House: Gemma Ruso, linen weaver",
+   "must": [
+    "a bed for Gemma Ruso",
+    "a table with a seat for its owner and one for a visitor",
+    "one main chest",
+    "somewhere to cook, or plain signs of eating elsewhere",
+    "built with spots for: weaving idle, stool, loom. Keep that use where it fits whoever lives here now. Where the trade has changed, a few things are left of the old one",
+    "the trade's work in view: a visitor sees what is made here and how"
+   ],
+   "firm": "soft",
+   "where": [
+    "HomeWeaver"
+   ],
+   "state": "part",
+   "todo": "The shell is built. The room is empty.",
+   "by": "interior",
+   "source": "newworld/places/gideon/design.md",
+   "quarter": "North streets by the Castle Gate",
+   "door": "Weaver's House",
+   "open": "private home, locked by its household's lock",
+   "people": [
+    "gemma-ruso"
+   ]
+  },
+  {
+   "id": "room-coasthold",
+   "kind": "travel",
+   "what": "The hold of the coaster to Soulrest",
+   "must": [
+    "Soulrest cargo lashed along the sides, a clear way down the middle",
+    "the ship's own stores: rope, water, sailcloth"
+   ],
+   "firm": "firm",
+   "where": [
+    "CoastHold"
+   ],
+   "state": "part",
+   "todo": "The shell is built. The room is empty.",
+   "by": "interior",
+   "source": "newworld/places/gideon/design.md",
+   "quarter": "Quay and moored boats",
+   "door": "Coaster's Hold",
+   "open": "private",
+   "people": []
+  },
+  {
+   "id": "room-plaitcabin",
+   "kind": "travel",
+   "what": "The reed shelter on a visiting twin canoe",
+   "must": [
+    "the family's dry baskets, mats and fishing gear, and nothing heavy: they carry it all",
+    "it belongs to Argonians of the river people, and looks unlike the town"
+   ],
+   "firm": "firm",
+   "where": [
+    "PlaitCabin"
+   ],
+   "state": "part",
+   "todo": "The shell is built. The room is empty.",
+   "by": "interior",
+   "source": "newworld/places/gideon/design.md",
+   "quarter": "Quay and moored boats",
+   "door": "Tide-Born Shelter",
+   "open": "private",
+   "people": []
+  },
+  {
+   "id": "room-rivercabin",
+   "kind": "travel",
+   "what": "The stern cabin of the coaster to Soulrest",
+   "must": [
+    "a chart table with a seat, the captain's strongbox, a berth",
+    "everything stowed so that it would not slide",
+    "no way out blocked: a passenger may be here"
+   ],
+   "firm": "firm",
+   "where": [
+    "RiverCabin"
+   ],
+   "state": "part",
+   "todo": "The shell is built. The room is empty.",
+   "by": "interior",
+   "source": "newworld/places/gideon/design.md",
+   "quarter": "Quay and moored boats",
+   "door": "Coaster's Cabin",
+   "open": "private",
+   "people": []
+  },
+  {
+   "id": "room-salthold",
+   "kind": "travel",
+   "what": "The hold of the salt lighter bound upriver",
+   "must": [
+    "salt in sacks and barrels and iron in bars, stowed low and even",
+    "a clear way down the middle"
+   ],
+   "firm": "firm",
+   "where": [
+    "SaltHold"
+   ],
+   "state": "part",
+   "todo": "The shell is built. The room is empty.",
+   "by": "interior",
+   "source": "newworld/places/gideon/design.md",
+   "quarter": "Quay and moored boats",
+   "door": "Salt Lighter's Hold",
+   "open": "private",
+   "people": []
+  },
+  {
+   "id": "room-bathinn",
+   "kind": "service",
+   "what": "The inn: a counter, food, a rented bed and the warm mud pools",
+   "must": [
+    "the keeper behind her counter, a clear spot for a customer before it",
+    "the cooking pot at the hearth, usable by a visitor",
+    "tables and seats for at least six who eat here",
+    "one rented bed a visitor sleeps in, with a chest at its foot",
+    "the keeper's own bed and her main chest, out of the guests' way",
+    "the pools stay open to walk into and get out of",
+    "a spot for a musician"
+   ],
+   "firm": "firm",
+   "where": [
+    "BathInn"
+   ],
+   "state": "part",
+   "todo": "The shell is built. The room is empty.",
+   "by": "interior",
+   "source": "newworld/places/gideon/design.md",
+   "quarter": "Temple, baths and harbour",
+   "door": "Blackwood Baths",
+   "open": "always",
+   "people": [
+    "junia-seeleesh"
+   ]
+  },
+  {
+   "id": "room-dibellaseum",
+   "kind": "faith",
+   "what": "The temple of Dibella: altar, blessing, spells, training and music",
+   "must": [
+    "the altar clear to walk up to and kneel at",
+    "the priestess's spot by the tome case, where she sells spells and teaches",
+    "benches for people who listen, and the singer's spot",
+    "many candles, flowers and offerings, always lit",
+    "the choir stair stays clear"
+   ],
+   "firm": "firm",
+   "where": [
+    "Dibellaseum"
+   ],
+   "state": "part",
+   "todo": "The shell is built. The room is empty.",
+   "by": "interior",
+   "source": "newworld/places/gideon/design.md",
+   "quarter": "Temple, baths and harbour",
+   "door": "Temple of Dibella",
+   "open": "always",
+   "people": [
+    "calvia-ennodius",
+    "ysolde-marrec"
+   ]
+  },
+  {
+   "id": "room-home15",
+   "kind": "people",
+   "what": "Chandler's House: Dips-the-Wick, chandler to the temple",
+   "must": [
+    "a bed for Dips-the-Wick",
+    "a table with a seat for its owner and one for a visitor",
+    "one main chest",
+    "somewhere to cook, or plain signs of eating elsewhere",
+    "built with spots for: candle dipping idle. Keep that use where it fits whoever lives here now. Where the trade has changed, a few things are left of the old one"
+   ],
+   "firm": "soft",
+   "where": [
+    "Home15"
+   ],
+   "state": "part",
+   "todo": "The shell is built. The room is empty.",
+   "by": "interior",
+   "source": "newworld/places/gideon/design.md",
+   "quarter": "Temple, baths and harbour",
+   "door": "Chandler's House",
+   "open": "private home, locked by its household's lock",
+   "people": [
+    "dips-the-wick"
+   ]
+  },
+  {
+   "id": "room-home19",
+   "kind": "people",
+   "what": "Quayside Laundry: Ysolde Marrec, the temple's bard and singer",
+   "must": [
+    "a bed for Ysolde Marrec",
+    "a table with a seat for its owner and one for a visitor",
+    "one main chest",
+    "somewhere to cook, or plain signs of eating elsewhere",
+    "built with spots for: stool, needlework idle. Keep that use where it fits whoever lives here now. Where the trade has changed, a few things are left of the old one"
+   ],
+   "firm": "soft",
+   "where": [
+    "Home19"
+   ],
+   "state": "part",
+   "todo": "The shell is built. The room is empty.",
+   "by": "interior",
+   "source": "newworld/places/gideon/design.md",
+   "quarter": "Temple, baths and harbour",
+   "door": "Quayside Laundry",
+   "open": "private home, locked by its household's lock",
+   "people": [
+    "ysolde-marrec"
+   ]
+  },
+  {
+   "id": "room-home24",
+   "kind": "people",
+   "what": "Fish Smokehouse: Smokes-the-Eel, fish smoker",
+   "must": [
+    "a bed for Smokes-the-Eel",
+    "a table with a seat for its owner and one for a visitor",
+    "one main chest",
+    "somewhere to cook, or plain signs of eating elsewhere",
+    "built with spots for: seat. Keep that use where it fits whoever lives here now. Where the trade has changed, a few things are left of the old one"
+   ],
+   "firm": "soft",
+   "where": [
+    "Home24"
+   ],
+   "state": "part",
+   "todo": "The shell is built. The room is empty.",
+   "by": "interior",
+   "source": "newworld/places/gideon/design.md",
+   "quarter": "Temple, baths and harbour",
+   "door": "Fish Smokehouse",
+   "open": "private home, locked by its household's lock",
+   "people": [
+    "smokes-the-eel"
+   ]
+  },
+  {
+   "id": "room-home27",
+   "kind": "people",
+   "what": "Rope Splicer's House: Earanwe, the Company's mage",
+   "must": [
+    "a bed for Earanwe",
+    "a table with a seat for its owner and one for a visitor",
+    "one main chest",
+    "somewhere to cook, or plain signs of eating elsewhere",
+    "built with spots for: stool, splicing idle. Keep that use where it fits whoever lives here now. Where the trade has changed, a few things are left of the old one"
+   ],
+   "firm": "soft",
+   "where": [
+    "Home27"
+   ],
+   "state": "part",
+   "todo": "The shell is built. The room is empty.",
+   "by": "interior",
+   "source": "newworld/places/gideon/design.md",
+   "quarter": "Temple, baths and harbour",
+   "door": "Rope Splicer's House",
+   "open": "private home, locked by its household's lock",
+   "people": [
+    "earanwe"
+   ]
+  },
+  {
+   "id": "room-home38",
+   "kind": "people",
+   "what": "Eel Dealer's House: Tavius Sharp-Tooth, quay eel dealer",
+   "must": [
+    "a bed for Tavius Sharp-Tooth",
+    "a table with a seat for its owner and one for a visitor",
+    "one main chest",
+    "somewhere to cook, or plain signs of eating elsewhere",
+    "built with spots for: food container. Keep that use where it fits whoever lives here now. Where the trade has changed, a few things are left of the old one"
+   ],
+   "firm": "soft",
+   "where": [
+    "Home38"
+   ],
+   "state": "part",
+   "todo": "The shell is built. The room is empty.",
+   "by": "interior",
+   "source": "newworld/places/gideon/design.md",
+   "quarter": "Temple, baths and harbour",
+   "door": "Eel Dealer's House",
+   "open": "private home, locked by its household's lock",
+   "people": [
+    "tavius-sharp-tooth"
+   ]
+  },
+  {
+   "id": "room-home39",
+   "kind": "trade",
+   "what": "The fish cutting room",
+   "must": [
+    "a cutting table with a clear spot at it, tubs, baskets and knives",
+    "fish hung and laid out",
+    "nobody sleeps here; it is wet, smelly and scrubbed"
+   ],
+   "firm": "firm",
+   "where": [
+    "Home39"
+   ],
+   "state": "part",
+   "todo": "The shell is built. The room is empty.",
+   "by": "interior",
+   "source": "newworld/places/gideon/design.md",
+   "quarter": "Temple, baths and harbour",
+   "door": "Fish Cutting Room",
+   "open": "open by day",
+   "people": []
+  },
+  {
+   "id": "room-homecompany",
+   "kind": "quest",
+   "what": "The Topal Bay Company's house: the hall where the player signs on, the mage's counter and the strongroom",
+   "must": [
+    "a desk where the factor signs the player on, with a seat and a clear spot before it",
+    "the Master's own room upstairs with a good bed, a desk and a chest: in one ending this bed becomes the player's",
+    "the mage's counter with a buyer's spot, spell books behind her",
+    "the strongroom stays locked, with a large chest for the Company's gold and letters",
+    "the guard's spot at the strongroom door",
+    "a long table where the Company meets"
+   ],
+   "firm": "firm",
+   "where": [
+    "HomeCompany"
+   ],
+   "state": "part",
+   "todo": "The shell is built. The room is empty.",
+   "by": "interior",
+   "source": "newworld/places/gideon/design.md",
+   "quarter": "Temple, baths and harbour",
+   "door": "Topal Bay Company House",
+   "open": "8-20 (hall and counter)",
+   "people": [
+    "earanwe",
+    "hamid-al-tarik",
+    "nuxal-tei",
+    "opilia-cassena"
+   ]
+  },
+  {
+   "id": "room-retreat",
+   "kind": "people",
+   "what": "The priestess's own cell",
+   "must": [
+    "a narrow bed, a prayer bench, her books and her chest, and very little else"
+   ],
+   "firm": "firm",
+   "where": [
+    "Retreat"
+   ],
+   "state": "part",
+   "todo": "The shell is built. The room is empty.",
+   "by": "interior",
+   "source": "newworld/places/gideon/design.md",
+   "quarter": "Temple, baths and harbour",
+   "door": "Priestess's Cell",
+   "open": "private",
+   "people": [
+    "calvia-ennodius"
+   ]
+  },
+  {
+   "id": "room-shopfloor",
+   "kind": "service",
+   "what": "The general store: Leyawiin's goods and red-clay pottery",
+   "must": [
+    "the keeper behind the counter, a customer before it",
+    "the stock seen by whoever buys: tools, torches, cloth, pots, provisions",
+    "one locked store chest behind the counter",
+    "the keeper's bed, table, seat and main chest in the rooms above"
+   ],
+   "firm": "firm",
+   "where": [
+    "Shopfloor"
+   ],
+   "state": "part",
+   "todo": "The shell is built. The room is empty.",
+   "by": "interior",
+   "source": "newworld/places/gideon/design.md",
+   "quarter": "Temple, baths and harbour",
+   "door": "Blackwood Way Provisions",
+   "open": "8-20",
+   "people": [
+    "titus-faenius"
+   ]
+  },
+  {
+   "id": "room-vesting",
+   "kind": "quest",
+   "what": "The vesting room, where the temple hides people it is helping to escape",
+   "must": [
+    "temple linen and vestments in store",
+    "bedding for two and some food, kept so that they pass for temple stores",
+    "a clear spot where two people stand and talk to the player"
+   ],
+   "firm": "firm",
+   "where": [
+    "Vesting"
+   ],
+   "state": "part",
+   "todo": "The shell is built. The room is empty.",
+   "by": "interior",
+   "source": "newworld/places/gideon/design.md",
+   "quarter": "Temple, baths and harbour",
+   "door": "Temple Vestry",
+   "open": "always",
+   "people": []
+  },
+  {
+   "id": "room-lodge1",
+   "kind": "people",
+   "what": "Jeela-Ruus's Lodge: Jeela-Ruus, landing guide and Paxa, the landing guide's child",
+   "must": [
+    "a bed for Jeela-Ruus and one for Paxa",
+    "a table with a seat for each of them and one for a visitor",
+    "one main chest",
+    "somewhere to cook, or plain signs of eating elsewhere",
+    "built with spots for: routeMarker. Keep that use where it fits whoever lives here now. Where the trade has changed, a few things are left of the old one",
+    "the trade's work in view: a visitor sees what is made here and how"
+   ],
+   "firm": "soft",
+   "where": [
+    "Lodge1"
+   ],
+   "state": "part",
+   "todo": "The shell is built. The room is empty.",
+   "by": "interior",
+   "source": "newworld/places/gideon/design.md",
+   "quarter": "Water district",
+   "door": "Jeela-Ruus's Lodge",
+   "open": "private home, locked by its household's lock",
+   "people": [
+    "jeela-ruus",
+    "paxa"
+   ]
+  },
+  {
+   "id": "room-lodge2",
+   "kind": "people",
+   "what": "Hixal's Lodge: Hixal, net-needle maker",
+   "must": [
+    "a bed for Hixal",
+    "a table with a seat for its owner and one for a visitor",
+    "one main chest",
+    "somewhere to cook, or plain signs of eating elsewhere",
+    "built with spots for: needleWork. Keep that use where it fits whoever lives here now. Where the trade has changed, a few things are left of the old one",
+    "the trade's work in view: a visitor sees what is made here and how"
+   ],
+   "firm": "soft",
+   "where": [
+    "Lodge2"
+   ],
+   "state": "part",
+   "todo": "The shell is built. The room is empty.",
+   "by": "interior",
+   "source": "newworld/places/gideon/design.md",
+   "quarter": "Water district",
+   "door": "Hixal's Lodge",
+   "open": "private home, locked by its household's lock",
+   "people": [
+    "hixal"
+   ]
+  },
+  {
+   "id": "room-lodge3",
+   "kind": "people",
+   "what": "Weesha-Tel's Lodge: Weesha-Tel, canoe-cloth mender",
+   "must": [
+    "a bed for Weesha-Tel",
+    "a table with a seat for its owner and one for a visitor",
+    "one main chest",
+    "somewhere to cook, or plain signs of eating elsewhere",
+    "built with spots for: stitchIdle. Keep that use where it fits whoever lives here now. Where the trade has changed, a few things are left of the old one",
+    "the trade's work in view: a visitor sees what is made here and how"
+   ],
+   "firm": "soft",
+   "where": [
+    "Lodge3"
+   ],
+   "state": "part",
+   "todo": "The shell is built. The room is empty.",
+   "by": "interior",
+   "source": "newworld/places/gideon/design.md",
+   "quarter": "Water district",
+   "door": "Weesha-Tel's Lodge",
+   "open": "private home, locked by its household's lock",
+   "people": [
+    "weesha-tel"
+   ]
+  },
+  {
+   "id": "room-lodge4",
+   "kind": "people",
+   "what": "Seeks-Kesh's Lodge: Seeks-Kesh, channel pilot and the Soulrest coaster's pilot",
+   "must": [
+    "a bed for Seeks-Kesh",
+    "a table with a seat for its owner and one for a visitor",
+    "one main chest",
+    "somewhere to cook, or plain signs of eating elsewhere",
+    "built with spots for: seat, watchMarker. Keep that use where it fits whoever lives here now. Where the trade has changed, a few things are left of the old one"
+   ],
+   "firm": "soft",
+   "where": [
+    "Lodge4"
+   ],
+   "state": "part",
+   "todo": "The shell is built. The room is empty.",
+   "by": "interior",
+   "source": "newworld/places/gideon/design.md",
+   "quarter": "Water district",
+   "door": "Seeks-Kesh's Lodge",
+   "open": "private home, locked by its household's lock",
+   "people": [
+    "seeks-kesh"
+   ]
+  },
+  {
+   "id": "room-lodge5",
+   "kind": "trade",
+   "what": "The water district's shared cookhouse",
+   "must": [
+    "the pot over the fire, seats on the floor round it for six",
+    "fish, roots and herbs hung and in baskets",
+    "bowls stacked for everyone",
+    "nobody sleeps here"
+   ],
+   "firm": "firm",
+   "where": [
+    "Lodge5"
+   ],
+   "state": "part",
+   "todo": "The shell is built. The room is empty.",
+   "by": "interior",
+   "source": "newworld/places/gideon/design.md",
+   "quarter": "Water district",
+   "door": "Water District Cookhouse",
+   "open": "private home",
+   "people": []
+  },
+  {
+   "id": "room-lodge6",
+   "kind": "people",
+   "what": "Tsux-Nei's Lodge: Tsux-Nei, fibre dresser",
+   "must": [
+    "a bed for Tsux-Nei",
+    "a table with a seat for its owner and one for a visitor",
+    "one main chest",
+    "somewhere to cook, or plain signs of eating elsewhere",
+    "built with spots for: splicingIdle, cordageContainer. Keep that use where it fits whoever lives here now. Where the trade has changed, a few things are left of the old one",
+    "the trade's work in view: a visitor sees what is made here and how"
+   ],
+   "firm": "soft",
+   "where": [
+    "Lodge6"
+   ],
+   "state": "part",
+   "todo": "The shell is built. The room is empty.",
+   "by": "interior",
+   "source": "newworld/places/gideon/design.md",
+   "quarter": "Water district",
+   "door": "Tsux-Nei's Lodge",
+   "open": "private home, locked by its household's lock",
+   "people": [
+    "tsux-nei"
+   ]
+  },
+  {
+   "id": "room-lodge7",
+   "kind": "people",
+   "what": "Ree-Sheeh's Lodge: Ree-Sheeh, herb-boat keeper",
+   "must": [
+    "a bed for Ree-Sheeh",
+    "a table with a seat for its owner and one for a visitor",
+    "one main chest",
+    "somewhere to cook, or plain signs of eating elsewhere",
+    "built with spots for: ingredientContainer. Keep that use where it fits whoever lives here now. Where the trade has changed, a few things are left of the old one",
+    "the trade's work in view: a visitor sees what is made here and how"
+   ],
+   "firm": "soft",
+   "where": [
+    "Lodge7"
+   ],
+   "state": "part",
+   "todo": "The shell is built. The room is empty.",
+   "by": "interior",
+   "source": "newworld/places/gideon/design.md",
+   "quarter": "Water district",
+   "door": "Ree-Sheeh's Lodge",
+   "open": "private home, locked by its household's lock",
+   "people": [
+    "ree-sheeh"
+   ]
+  },
+  {
+   "id": "room-lodge8",
+   "kind": "people",
+   "what": "Moon-Shell's Lodge: Moon-Shell, paddle maker",
+   "must": [
+    "a bed for Moon-Shell",
+    "a table with a seat for its owner and one for a visitor",
+    "one main chest",
+    "somewhere to cook, or plain signs of eating elsewhere",
+    "built with spots for: shavingIdle, stool. Keep that use where it fits whoever lives here now. Where the trade has changed, a few things are left of the old one",
+    "the trade's work in view: a visitor sees what is made here and how"
+   ],
+   "firm": "soft",
+   "where": [
+    "Lodge8"
+   ],
+   "state": "part",
+   "todo": "The shell is built. The room is empty.",
+   "by": "interior",
+   "source": "newworld/places/gideon/design.md",
+   "quarter": "Water district",
+   "door": "Moon-Shell's Lodge",
+   "open": "private home, locked by its household's lock",
+   "people": [
+    "moon-shell"
+   ]
+  },
+  {
+   "id": "room-lodge9",
+   "kind": "people",
+   "what": "Uxith-Tal's Lodge: Uxith-Tal, tide watcher",
+   "must": [
+    "a bed for Uxith-Tal",
+    "a table with a seat for its owner and one for a visitor",
+    "one main chest",
+    "somewhere to cook, or plain signs of eating elsewhere",
+    "built with spots for: watchMarker. Keep that use where it fits whoever lives here now. Where the trade has changed, a few things are left of the old one",
+    "the trade's work in view: a visitor sees what is made here and how"
+   ],
+   "firm": "soft",
+   "where": [
+    "Lodge9"
+   ],
+   "state": "part",
+   "todo": "The shell is built. The room is empty.",
+   "by": "interior",
+   "source": "newworld/places/gideon/design.md",
+   "quarter": "Water district",
+   "door": "Uxith-Tal's Lodge",
+   "open": "private home, locked by its household's lock",
+   "people": [
+    "uxith-tal"
+   ]
+  }
+ ],
+ "people": [
+  {
+   "id": "aurelia-hul-keeth",
+   "name": "Aurelia Hul-Keeth",
+   "role": "Speaker of the civic council",
+   "race": "Argonian, a woman",
+   "wealth": "rich",
+   "about": "A Lukiul elder of a spice family who lost her mother to the An-Xileel's weapon in 4E 48; she has spoken for the council for eleven years and has never once let an Archwarden past the city's gates.",
+   "sleeps": [
+    "Home36"
+   ],
+   "works": [
+    "CouncilSeat"
+   ],
+   "day": "sleep 23 to 6; eat 6 to 8; wander 18 to 23",
+   "firm": "firm",
+   "state": "met",
+   "todo": "",
+   "source": "newworld/places/gideon/people.jsonl",
+   "count": 1
+  },
+  {
+   "id": "calvia-ennodius",
+   "name": "Calvia Ennodius",
+   "role": "priestess of Dibella",
+   "race": "Imperial, a woman",
+   "wealth": "comfortable",
+   "about": "The temple's priestess, who teaches that Dibella was worshipped here by the Kothringi long before the Empire came.",
+   "sleeps": [
+    "Retreat"
+   ],
+   "works": [
+    "Dibellaseum"
+   ],
+   "day": "work 8 to 14; eat 14 to 15; work 15 to 20",
+   "firm": "firm",
+   "state": "met",
+   "todo": "",
+   "source": "newworld/places/gideon/people.jsonl",
+   "count": 1
+  },
+  {
+   "id": "captain-severus-arrius",
+   "name": "Captain Severus Arrius",
+   "role": "captain of the Gideon watch; leads the watch",
+   "race": "Imperial, a man",
+   "wealth": "comfortable",
+   "about": "He rows down to Gideon South Watch himself when the smugglers grow bold, and he wants the smuggler held at Fort Silvermoth handed over to Gideon's court.",
+   "sleeps": [
+    "Home32"
+   ],
+   "works": [
+    "outdoors"
+   ],
+   "day": "sleep 23 to 7; eat 7 to 8; wander 20 to 23",
+   "firm": "firm",
+   "state": "met",
+   "todo": "",
+   "source": "newworld/places/gideon/people.jsonl",
+   "count": 1
+  },
+  {
+   "id": "cassius-nerva",
+   "name": "Cassius Nerva",
+   "role": "spice broker and merchant councillor",
+   "race": "Imperial, a man",
+   "wealth": "well off",
+   "about": "A Nibenese spice broker who sits on the council; he teaches the art of the bargain and lost a whole cargo on the Pale Harvest. He keeps up the merchants' old quarrel with Soulrest's merchant council over which town ships the bay's trade, and airs it at the quay.",
+   "sleeps": [
+    "Home18"
+   ],
+   "works": [
+    "CouncilSeat"
+   ],
+   "day": "sleep 21 to 6; eat 6 to 8; wander 20 to 21",
+   "firm": "firm",
+   "state": "met",
+   "todo": "",
+   "source": "newworld/places/gideon/people.jsonl",
+   "count": 1
+  },
+  {
+   "id": "dips-the-wick",
+   "name": "Dips-the-Wick",
+   "role": "chandler to the temple",
+   "race": "Argonian, a man",
+   "wealth": "poor",
+   "about": "He dips the temple's candles and sells offerings at the temple entry.",
+   "sleeps": [
+    "Home15"
+   ],
+   "works": [
+    "outdoors"
+   ],
+   "day": "sleep 0 to 6; eat 6 to 7; wander 17 to 0",
+   "firm": "firm",
+   "state": "met",
+   "todo": "",
+   "source": "newworld/places/gideon/people.jsonl",
+   "count": 1
+  },
+  {
+   "id": "drusus-faleria",
+   "name": "Drusus Faleria",
+   "role": "a fixer of the Ruction Ring",
+   "race": "Imperial, a man",
+   "wealth": "well off",
+   "about": "A fixer who buys cheap and sells dear from a screened counter under the arena, and sleeps in the old pilgrims' wash room a short walk from the Ring.",
+   "sleeps": [
+    "Home40"
+   ],
+   "works": [
+    "RuctionHall"
+   ],
+   "day": "work 14 to 20; eat 20 to 21; work 21 to 2",
+   "firm": "firm",
+   "state": "met",
+   "todo": "",
+   "source": "newworld/places/gideon/people.jsonl",
+   "count": 1
+  },
+  {
+   "id": "dyes-her-hands",
+   "name": "Dyes-Her-Hands",
+   "role": "cloth dyer",
+   "race": "Argonian, a woman",
+   "wealth": "poor",
+   "about": "Her hands are red to the elbow from the madder vats; she dyes the weaver's linen.",
+   "sleeps": [
+    "HomeDyer"
+   ],
+   "works": [
+    "HomeDyer"
+   ],
+   "day": "sleep 21 to 6; eat 6 to 7; work 7 to 12; eat 12 to 13; work 13 to 17; wander 17 to 21",
+   "firm": "firm",
+   "state": "met",
+   "todo": "",
+   "source": "newworld/places/gideon/people.jsonl",
+   "count": 1
+  },
+  {
+   "id": "earanwe",
+   "name": "Earanwe",
+   "role": "the Company's mage",
+   "race": "Altmer, a woman",
+   "wealth": "well off",
+   "about": "An Altmer the Company hired out of Leyawiin; she sells the old schools of Destruction and Conjuration to anyone with Company coin.",
+   "sleeps": [
+    "Home27"
+   ],
+   "works": [
+    "HomeCompany"
+   ],
+   "day": "sleep 22 to 6; eat 6 to 8; wander 20 to 22",
+   "firm": "firm",
+   "state": "met",
+   "todo": "",
+   "source": "newworld/places/gideon/people.jsonl",
+   "count": 1
+  },
+  {
+   "id": "faendir",
+   "name": "Faendir",
+   "role": "road courier",
+   "race": "Bosmer, a man",
+   "wealth": "poor",
+   "about": "A Bosmer courier who runs letters to Leyawiin and carries the Naka-Desh of Reek-Anu's message to whoever will take it on.",
+   "sleeps": [
+    "Home23"
+   ],
+   "works": [
+    "outdoors"
+   ],
+   "day": "sleep 0 to 7; eat 7 to 8; wander 18 to 0",
+   "firm": "firm",
+   "state": "met",
+   "todo": "",
+   "source": "newworld/places/gideon/people.jsonl",
+   "count": 1
+  },
+  {
+   "id": "faustina-ree",
+   "name": "Faustina Ree",
+   "role": "mender of pilgrims' and fighters' gear",
+   "race": "Argonian, a woman",
+   "wealth": "very poor",
+   "about": "She patches the boots and cloaks of pilgrims and the fighters' wraps and padding at the cloth bay of the arena yard, under its shears sign.",
+   "sleeps": [
+    "Home29"
+   ],
+   "works": [
+    "outdoors"
+   ],
+   "day": "sleep 0 to 7; eat 7 to 8; wander 18 to 0",
+   "firm": "firm",
+   "state": "met",
+   "todo": "",
+   "source": "newworld/places/gideon/people.jsonl",
+   "count": 1
+  },
+  {
+   "id": "flavia-castellan",
+   "name": "Flavia Castellan",
+   "role": "master of the Castle Bank counting house",
+   "race": "Imperial, a woman",
+   "wealth": "well off",
+   "about": "She lends on the Leyawiin trade and sits on the council's lesser bench.",
+   "sleeps": [
+    "Home25"
+   ],
+   "works": [
+    "Home25"
+   ],
+   "day": "sleep 22 to 6; eat 6 to 8; work 8 to 13; eat 13 to 14; work 14 to 18; wander 18 to 22",
+   "firm": "firm",
+   "state": "met",
+   "todo": "",
+   "source": "newworld/places/gideon/people.jsonl",
+   "count": 1
+  },
+  {
+   "id": "gaius-torquis",
+   "name": "Gaius Torquis",
+   "role": "warder of the Gideon watch at the custody house; keeps the cells by day",
+   "race": "Imperial, a man",
+   "wealth": "poor",
+   "about": "He keeps the custody house's cells by day and signs in every prisoner the watch brings, in the Imperial hand he learned in a Leyawiin garrison.",
+   "sleeps": [
+    "Custody"
+   ],
+   "works": [
+    "Custody"
+   ],
+   "day": "sleep 21 to 5; eat 5 to 6; work 6 to 12; eat 12 to 13; work 13 to 18; wander 18 to 21",
+   "firm": "firm",
+   "state": "met",
+   "todo": "",
+   "source": "newworld/places/gideon/people.jsonl",
+   "count": 1
+  },
+  {
+   "id": "gaxeel-ironhand",
+   "name": "Gaxeel Ironhand",
+   "role": "the town smith by the arena, the Company's smith",
+   "race": "Argonian, a man",
+   "wealth": "comfortable",
+   "about": "A smith out of Gul-Tej who came downriver with the salt and iron trade and stayed in the lamp repairer's old house by the smithy; he works the Company's iron under contract and forges its banded shield, and mends the fighters' blades at the smith bay of the arena yard, under its anvil sign, in the afternoons.",
+   "sleeps": [
+    "Home30"
+   ],
+   "works": [
+    "SmithyShop"
+   ],
+   "day": "work 8 to 14; eat 14 to 15; work 15 to 20",
+   "firm": "firm",
+   "state": "met",
+   "todo": "",
+   "source": "newworld/places/gideon/people.jsonl",
+   "count": 1
+  },
+  {
+   "id": "gemma-ruso",
+   "name": "Gemma Ruso",
+   "role": "linen weaver",
+   "race": "Imperial, a woman",
+   "wealth": "poor",
+   "about": "She weaves linen for the baths and the temple.",
+   "sleeps": [
+    "HomeWeaver"
+   ],
+   "works": [
+    "HomeWeaver"
+   ],
+   "day": "sleep 22 to 6; eat 6 to 7; work 7 to 12; eat 12 to 13; work 13 to 17; wander 17 to 22",
+   "firm": "firm",
+   "state": "met",
+   "todo": "",
+   "source": "newworld/places/gideon/people.jsonl",
+   "count": 1
+  },
+  {
+   "id": "hamid-al-tarik",
+   "name": "Hamid al-Tarik",
+   "role": "the Company's sworn guard",
+   "race": "Redguard, a man",
+   "wealth": "poor",
+   "about": "A Redguard sellsword who watches the Company's strongroom door.",
+   "sleeps": [
+    "Home35"
+   ],
+   "works": [
+    "HomeCompany"
+   ],
+   "day": "work 8 to 14; eat 14 to 15; work 15 to 20",
+   "firm": "firm",
+   "state": "met",
+   "todo": "",
+   "source": "newworld/places/gideon/people.jsonl",
+   "count": 1
+  },
+  {
+   "id": "heem-tolu",
+   "name": "Heem-Tolu",
+   "role": "keeper of the rootworm stop",
+   "race": "Argonian, a woman",
+   "wealth": "poor",
+   "about": "She keeps the red-clay pool where the rootworm comes up and sends riders back to Helstrom; her family has held the deed to the Hist garden since the Empire wrote it, and she has brought it to the judge every week this season.",
+   "sleeps": [
+    "Home20"
+   ],
+   "works": [
+    "outdoors"
+   ],
+   "day": "sleep 0 to 7; eat 7 to 8; wander 20 to 0",
+   "firm": "firm",
+   "state": "met",
+   "todo": "",
+   "source": "newworld/places/gideon/people.jsonl",
+   "count": 1
+  },
+  {
+   "id": "hixal",
+   "name": "Hixal",
+   "role": "net-needle maker",
+   "race": "Argonian, a man",
+   "wealth": "very poor",
+   "about": "He cuts net needles from bone and reed.",
+   "sleeps": [
+    "Lodge2"
+   ],
+   "works": [
+    "Lodge2"
+   ],
+   "day": "sleep 21 to 6; eat 6 to 8; work 8 to 13; eat 13 to 14; work 14 to 18; wander 18 to 21",
+   "firm": "firm",
+   "state": "met",
+   "todo": "",
+   "source": "newworld/places/gideon/people.jsonl",
+   "count": 1
+  },
+  {
+   "id": "hortensia-vel",
+   "name": "Hortensia Vel",
+   "role": "judge of the civic court",
+   "race": "Imperial, a woman",
+   "wealth": "well off",
+   "about": "She trained under the last judge the Empire appointed and still signs her rulings in the Imperial form. The Hist-cutting case has sat on her bench a season.",
+   "sleeps": [
+    "Home33"
+   ],
+   "works": [
+    "HearingHall"
+   ],
+   "day": "sleep 23 to 6; eat 6 to 8; wander 18 to 23",
+   "firm": "firm",
+   "state": "met",
+   "todo": "",
+   "source": "newworld/places/gideon/people.jsonl",
+   "count": 1
+  },
+  {
+   "id": "hul-xeeth",
+   "name": "Hul-Xeeth",
+   "role": "herb dryer",
+   "race": "Argonian, a man",
+   "wealth": "very poor",
+   "about": "Her partner, who turns the drying herbs on the sill bench and carries them to the gate court.",
+   "sleeps": [
+    "HomeUpperGateHerbDryer"
+   ],
+   "works": [
+    "HomeUpperGateHerbDryer"
+   ],
+   "day": "sleep 22 to 6; eat 6 to 7; work 7 to 12; eat 12 to 13; wander 17 to 22",
+   "firm": "firm",
+   "state": "met",
+   "todo": "",
+   "source": "newworld/places/gideon/people.jsonl",
+   "count": 1
+  },
+  {
+   "id": "jeela-ruus",
+   "name": "Jeela-Ruus",
+   "role": "landing guide",
+   "race": "Argonian, a woman",
+   "wealth": "very poor",
+   "about": "She guides strangers across the rope walks to the right lodge for a coin.",
+   "sleeps": [
+    "Lodge1"
+   ],
+   "works": [
+    "outdoors"
+   ],
+   "day": "sleep 0 to 7; eat 7 to 8; wander 18 to 0",
+   "firm": "firm",
+   "state": "met",
+   "todo": "",
+   "source": "newworld/places/gideon/people.jsonl",
+   "count": 1
+  },
+  {
+   "id": "junia-seeleesh",
+   "name": "Junia Seeleesh",
+   "role": "keeper of the Blackwood Baths",
+   "race": "Argonian, a woman",
+   "wealth": "comfortable",
+   "about": "A Lukiul bath-keeper who learnt to cook for foreign stomachs from her grandmother and charges travellers double for the mud.",
+   "sleeps": [
+    "BathInn"
+   ],
+   "works": [
+    "BathInn"
+   ],
+   "day": "work 0 to 0",
+   "firm": "firm",
+   "state": "met",
+   "todo": "",
+   "source": "newworld/places/gideon/people.jsonl",
+   "count": 1
+  },
+  {
+   "id": "khajiit-who-strikes",
+   "name": "Khajiit-Who-Strikes",
+   "role": "the Ruction Ring's novice fighter",
+   "race": "Khajiit, a woman",
+   "wealth": "poor",
+   "about": "Jo'zhira, called Who-Strikes in the Ring, came up the Leyawiin road as a caravan cat and stayed for the fights; she fights the novice bouts and loses more than she wins.",
+   "sleeps": [
+    "Home41"
+   ],
+   "works": [
+    "outdoors"
+   ],
+   "day": "sleep 3 to 11; eat 11 to 12; wander 22 to 3",
+   "firm": "firm",
+   "state": "met",
+   "todo": "",
+   "source": "newworld/places/gideon/people.jsonl",
+   "count": 1
+  },
+  {
+   "id": "lucan-severinus",
+   "name": "Lucan Severinus",
+   "role": "copyist and scholar of old inscriptions",
+   "race": "Imperial, a man",
+   "wealth": "comfortable",
+   "about": "He copies the deeds the court files and, now and then, walks out to Dorianth to copy the carved lintel of its hall.",
+   "sleeps": [
+    "Home31"
+   ],
+   "works": [
+    "Archive"
+   ],
+   "day": "sleep 23 to 8; eat 8 to 9; wander 17 to 23",
+   "firm": "firm",
+   "state": "met",
+   "todo": "",
+   "source": "newworld/places/gideon/people.jsonl",
+   "count": 1
+  },
+  {
+   "id": "ma-zahra",
+   "name": "Ma'zahra",
+   "role": "carter at the Coach Gate",
+   "race": "Khajiit, a woman",
+   "wealth": "poor",
+   "about": "A Khajiit carter who drives the old roads to Gul-Tej, Slough Point and Soulrest and mends her own harness at home.",
+   "sleeps": [
+    "Home14"
+   ],
+   "works": [
+    "outdoors"
+   ],
+   "day": "sleep 22 to 6; eat 6 to 8; wander 20 to 22",
+   "firm": "firm",
+   "state": "met",
+   "todo": "",
+   "source": "newworld/places/gideon/people.jsonl",
+   "count": 1
+  },
+  {
+   "id": "marcia-tullus",
+   "name": "Marcia Tullus",
+   "role": "toll clerk of the Castle Gate",
+   "race": "Imperial, a woman",
+   "wealth": "comfortable",
+   "about": "She takes Giovesse's gate-toll and counts the eel baskets that pass the Castle Gate.",
+   "sleeps": [
+    "HomeCastleGateTollHouse"
+   ],
+   "works": [
+    "outdoors"
+   ],
+   "day": "sleep 0 to 6; eat 6 to 7; wander 17 to 0",
+   "firm": "firm",
+   "state": "met",
+   "todo": "",
+   "source": "newworld/places/gideon/people.jsonl",
+   "count": 1
+  },
+  {
+   "id": "meeh-sei",
+   "name": "Meeh-Sei",
+   "role": "herbalist of Marsh Physic",
+   "race": "Argonian, a woman",
+   "wealth": "comfortable",
+   "about": "A Lukiul herbalist who buys herbs from Hixinoag's dealers and sells potions a foreigner can drink.",
+   "sleeps": [
+    "HomeHerbalist"
+   ],
+   "works": [
+    "HomeHerbalist"
+   ],
+   "day": "sleep 21 to 6; eat 6 to 8; work 8 to 14; eat 14 to 15; work 15 to 20; wander 20 to 21",
+   "firm": "firm",
+   "state": "met",
+   "todo": "",
+   "source": "newworld/places/gideon/people.jsonl",
+   "count": 1
+  },
+  {
+   "id": "moon-shell",
+   "name": "Moon-Shell",
+   "role": "paddle maker",
+   "race": "Argonian, a man",
+   "wealth": "very poor",
+   "about": "He shapes paddles on his shaving horse and sells them to the Gideon boatmen. Now and then he paddles out to the old Kothringi slip at Pelaxis to study the hull design.",
+   "sleeps": [
+    "Lodge8"
+   ],
+   "works": [
+    "Lodge8"
+   ],
+   "day": "sleep 23 to 6; eat 6 to 7; work 7 to 12; eat 12 to 13; work 13 to 17; wander 17 to 23",
+   "firm": "firm",
+   "state": "met",
+   "todo": "",
+   "source": "newworld/places/gideon/people.jsonl",
+   "count": 1
+  },
+  {
+   "id": "neeta-kur",
+   "name": "Neeta Kur",
+   "role": "herb-basket weaver",
+   "race": "Argonian, a woman",
+   "wealth": "poor",
+   "about": "Her family came back from Hixinoag after Umbriel; she weaves herb baskets and sells herbs to pilgrims.",
+   "sleeps": [
+    "Home34"
+   ],
+   "works": [
+    "outdoors"
+   ],
+   "day": "sleep 21 to 6; eat 6 to 7; wander 17 to 21",
+   "firm": "firm",
+   "state": "met",
+   "todo": "",
+   "source": "newworld/places/gideon/people.jsonl",
+   "count": 1
+  },
+  {
+   "id": "neetra-ussa",
+   "name": "Neetra-Ussa",
+   "role": "eel seller from Giovesse",
+   "race": "Argonian, a woman",
+   "wealth": "very poor",
+   "about": "Her family came from Giovesse; she sells eels inside the Castle Gate and pays the gate-toll.",
+   "sleeps": [
+    "HomeUpperGateEelSeller"
+   ],
+   "works": [
+    "outdoors"
+   ],
+   "day": "sleep 0 to 6; eat 6 to 7; wander 17 to 0",
+   "firm": "firm",
+   "state": "met",
+   "todo": "",
+   "source": "newworld/places/gideon/people.jsonl",
+   "count": 1
+  },
+  {
+   "id": "nuxal-tei",
+   "name": "Nuxal-Tei",
+   "role": "factor of the Topal Bay Company",
+   "race": "Argonian, a woman",
+   "wealth": "well off",
+   "about": "A Lukiul factor of the Company who handles its newcomers and wants her own share of its trade. She goes down to Gideon South Watch to meet the boats that put in at the ruin and buys their cargo for the Company.",
+   "sleeps": [
+    "HomeCastleBankFactors"
+   ],
+   "works": [
+    "HomeCompany"
+   ],
+   "day": "work 8 to 13; eat 13 to 14; work 14 to 18",
+   "firm": "firm",
+   "state": "met",
+   "todo": "",
+   "source": "newworld/places/gideon/people.jsonl",
+   "count": 1
+  },
+  {
+   "id": "okeel-wan",
+   "name": "Okeel-Wan",
+   "role": "eel fisher",
+   "race": "Argonian, a man",
+   "wealth": "very poor",
+   "about": "He fishes the castle moat's eels at dawn.",
+   "sleeps": [
+    "HomeUpperGateEelSeller"
+   ],
+   "works": [
+    "outdoors"
+   ],
+   "day": "work 13 to 17",
+   "firm": "firm",
+   "state": "met",
+   "todo": "",
+   "source": "newworld/places/gideon/people.jsonl",
+   "count": 1
+  },
+  {
+   "id": "oleen-ta",
+   "name": "Oleen-Ta",
+   "role": "herb sorter",
+   "race": "Argonian, a woman",
+   "wealth": "poor",
+   "about": "She sorts the herbs Hixinoag sends and sells them from a stall in the Spice market.",
+   "sleeps": [
+    "Home17"
+   ],
+   "works": [
+    "outdoors"
+   ],
+   "day": "sleep 0 to 7; eat 7 to 8; wander 18 to 0",
+   "firm": "firm",
+   "state": "met",
+   "todo": "",
+   "source": "newworld/places/gideon/people.jsonl",
+   "count": 1
+  },
+  {
+   "id": "opilia-cassena",
+   "name": "Opilia Cassena",
+   "role": "Master of the Topal Bay Company",
+   "race": "Imperial, a woman",
+   "wealth": "rich",
+   "about": "The Company's master, who wants the bay's trade for the Company and the pirates gone.",
+   "sleeps": [
+    "HomeCompany"
+   ],
+   "works": [
+    "HomeCompany"
+   ],
+   "day": "sleep 22 to 7; eat 7 to 8; work 8 to 14; eat 14 to 15; work 15 to 20; wander 20 to 22",
+   "firm": "firm",
+   "state": "met",
+   "todo": "",
+   "source": "newworld/places/gideon/people.jsonl",
+   "count": 1
+  },
+  {
+   "id": "ovinius-calo",
+   "name": "Ovinius Calo",
+   "role": "relic dealer at the south arena yard's stall",
+   "race": "Imperial, a man",
+   "wealth": "comfortable",
+   "about": "A Nibenese-descended relic dealer who rents the old letter writer's rooms off the south plaza; he is selling a red stone he calls the Eye of Argonia. He goes out by flat boat with the Gideon diggers to the slip at Pelaxis and the shrine at Calyphe, and buys the leaf-carved stone they carry back.",
+   "sleeps": [
+    "Home16"
+   ],
+   "works": [
+    "outdoors"
+   ],
+   "day": "sleep 23 to 5; eat 5 to 6; wander 20 to 23",
+   "firm": "firm",
+   "state": "met",
+   "todo": "",
+   "source": "newworld/places/gideon/people.jsonl",
+   "count": 1
+  },
+  {
+   "id": "paxa",
+   "name": "Paxa",
+   "role": "the landing guide's child",
+   "race": "Argonian, a boy",
+   "wealth": "very poor",
+   "about": "He fishes from the lodge's landing.",
+   "sleeps": [
+    "Lodge1"
+   ],
+   "works": [
+    "Lodge1"
+   ],
+   "day": "sleep 21 to 5; eat 5 to 6; work 6 to 11; eat 11 to 12; work 12 to 16; wander 16 to 21",
+   "firm": "firm",
+   "state": "met",
+   "todo": "",
+   "source": "newworld/places/gideon/people.jsonl",
+   "count": 1
+  },
+  {
+   "id": "pullus-deeh",
+   "name": "Pullus Deeh",
+   "role": "arcade baker",
+   "race": "Argonian, a man",
+   "wealth": "poor",
+   "about": "He bakes for the arcade and the eating house before the city wakes, and sells bread and skewers to the arena crowd at the west vomitory's food stand after noon.",
+   "sleeps": [
+    "Home21"
+   ],
+   "works": [
+    "outdoors"
+   ],
+   "day": "sleep 21 to 4; eat 4 to 5; work 5 to 8; eat 8 to 9; work 9 to 12; wander 17 to 21",
+   "firm": "firm",
+   "state": "met",
+   "todo": "",
+   "source": "newworld/places/gideon/people.jsonl",
+   "count": 1
+  },
+  {
+   "id": "ree-sheeh",
+   "name": "Ree-Sheeh",
+   "role": "herb-boat keeper",
+   "race": "Argonian, a woman",
+   "wealth": "poor",
+   "about": "A Saxhleel of the water district who tends the Hist cutting in the garden and says no clerk's paper can own a Hist.",
+   "sleeps": [
+    "Lodge7"
+   ],
+   "works": [
+    "Lodge7"
+   ],
+   "day": "sleep 23 to 5; eat 5 to 6; eat 11 to 12; work 12 to 16; wander 16 to 23",
+   "firm": "firm",
+   "state": "met",
+   "todo": "",
+   "source": "newworld/places/gideon/people.jsonl",
+   "count": 1
+  },
+  {
+   "id": "ri-shana",
+   "name": "Ri'shana",
+   "role": "seller of Onkobra pottery",
+   "race": "Khajiit, a woman",
+   "wealth": "poor",
+   "about": "A Khajiit who brings red-clay pots from the Onkobra delta and sells them in the Spice market; her pots come up on the Soulrest coaster, and she lodges in the north streets.",
+   "sleeps": [
+    "Home22"
+   ],
+   "works": [
+    "outdoors"
+   ],
+   "day": "sleep 0 to 7; eat 7 to 8; wander 18 to 0",
+   "firm": "firm",
+   "state": "met",
+   "todo": "",
+   "source": "newworld/places/gideon/people.jsonl",
+   "count": 1
+  },
+  {
+   "id": "sabina-hissel",
+   "name": "Sabina Hissel",
+   "role": "keeper of the arcade eating house",
+   "race": "Argonian, a woman",
+   "wealth": "poor",
+   "about": "She serves the arcade's workers swamp stew and Leyawiin bread at shared tables. Her house is still waiting for the wine she paid for, which went down in the Grey Heron's hold.",
+   "sleeps": [
+    "Home28"
+   ],
+   "works": [
+    "Home28"
+   ],
+   "day": "sleep 23 to 7; eat 7 to 10; work 10 to 15; eat 15 to 16; work 16 to 21; wander 21 to 23",
+   "firm": "firm",
+   "state": "met",
+   "todo": "",
+   "source": "newworld/places/gideon/people.jsonl",
+   "count": 1
+  },
+  {
+   "id": "seeka-neth",
+   "name": "Seeka-Neth",
+   "role": "warder of the Gideon watch at the custody house; keeps the cells by night",
+   "race": "Argonian, a woman",
+   "wealth": "poor",
+   "about": "A Lukiul who took the night watch at the cells because she keeps her rest by day, and who knows every drunk of the quay by name.",
+   "sleeps": [
+    "Custody"
+   ],
+   "works": [
+    "Custody"
+   ],
+   "day": "work 18 to 6; eat 6 to 7; wander 7 to 8; sleep 8 to 16; wander 16 to 18",
+   "firm": "firm",
+   "state": "met",
+   "todo": "",
+   "source": "newworld/places/gideon/people.jsonl",
+   "count": 1
+  },
+  {
+   "id": "seeks-kesh",
+   "name": "Seeks-Kesh",
+   "role": "channel pilot and the Soulrest coaster's pilot",
+   "race": "Argonian, a man",
+   "wealth": "poor",
+   "about": "A Saxhleel channel pilot who steers the coasters and lighters through the harbour channels at the turn of the tide, and takes passengers to Soulrest on the coaster moored at the second pier for thirty gold. He buys fish and rope from the Naka-Desh of Teth-Kasa Station for the coasters he pilots.",
+   "sleeps": [
+    "Lodge4"
+   ],
+   "works": [
+    "outdoors"
+   ],
+   "day": "sleep 22 to 7; eat 7 to 8; wander 20 to 22",
+   "firm": "firm",
+   "state": "met",
+   "todo": "",
+   "source": "newworld/places/gideon/people.jsonl",
+   "count": 1
+  },
+  {
+   "id": "smokes-the-eel",
+   "name": "Smokes-the-Eel",
+   "role": "fish smoker",
+   "race": "Argonian, a man",
+   "wealth": "very poor",
+   "about": "He smokes eel and fish over green wood and sells them at the fish court.",
+   "sleeps": [
+    "Home24"
+   ],
+   "works": [
+    "outdoors"
+   ],
+   "day": "sleep 21 to 5; eat 5 to 6; wander 16 to 21",
+   "firm": "firm",
+   "state": "met",
+   "todo": "",
+   "source": "newworld/places/gideon/people.jsonl",
+   "count": 1
+  },
+  {
+   "id": "tavius-sharp-tooth",
+   "name": "Tavius Sharp-Tooth",
+   "role": "quay eel dealer",
+   "race": "Argonian, a man",
+   "wealth": "poor",
+   "about": "He buys the Olvani fishers' eel and salt-fish and sells it at the fish court, and pays the council's landing toll with bad grace.",
+   "sleeps": [
+    "Home38"
+   ],
+   "works": [
+    "outdoors"
+   ],
+   "day": "sleep 22 to 5; eat 5 to 6; wander 16 to 22",
+   "firm": "firm",
+   "state": "met",
+   "todo": "",
+   "source": "newworld/places/gideon/people.jsonl",
+   "count": 1
+  },
+  {
+   "id": "teeka-vel",
+   "name": "Teeka-Vel",
+   "role": "toll clerk of the Coach Gate",
+   "race": "Argonian, a man",
+   "wealth": "poor",
+   "about": "He reads every seal on the bales going out on the Blackwood Road and lets nothing through that he cannot read.",
+   "sleeps": [
+    "HomeCastleGateTollHouse"
+   ],
+   "works": [
+    "outdoors"
+   ],
+   "day": "sleep 22 to 6; eat 6 to 7; wander 17 to 22",
+   "firm": "firm",
+   "state": "met",
+   "todo": "",
+   "source": "newworld/places/gideon/people.jsonl",
+   "count": 1
+  },
+  {
+   "id": "titus-faenius",
+   "name": "Titus Faenius",
+   "role": "keeper of Blackwood Way Provisions",
+   "race": "Imperial, a man",
+   "wealth": "comfortable",
+   "about": "His family has kept the store for four generations, the last two for the Topal Bay Company, and still orders its lockpicks from the same Leyawiin smith. His brother, a trader who would not pay the Xeech-Leel's toll, is held at Slough Point, and Titus sends him food by the carters.",
+   "sleeps": [
+    "Shopfloor"
+   ],
+   "works": [
+    "Shopfloor"
+   ],
+   "day": "sleep 22 to 6; eat 6 to 8; work 8 to 14; eat 14 to 15; work 15 to 20; wander 20 to 22",
+   "firm": "firm",
+   "state": "met",
+   "todo": "",
+   "source": "newworld/places/gideon/people.jsonl",
+   "count": 1
+  },
+  {
+   "id": "tsalla-mei",
+   "name": "Tsalla-Mei",
+   "role": "herb dryer",
+   "race": "Argonian, a woman",
+   "wealth": "very poor",
+   "about": "She dries herbs in the north curtain and sells them beside the eel seller.",
+   "sleeps": [
+    "HomeUpperGateHerbDryer"
+   ],
+   "works": [
+    "outdoors"
+   ],
+   "day": "sleep 21 to 6; eat 6 to 7; wander 17 to 21",
+   "firm": "firm",
+   "state": "met",
+   "todo": "",
+   "source": "newworld/places/gideon/people.jsonl",
+   "count": 1
+  },
+  {
+   "id": "tsux-nei",
+   "name": "Tsux-Nei",
+   "role": "fibre dresser",
+   "race": "Argonian, a man",
+   "wealth": "very poor",
+   "about": "He scrapes reed fibre for the roper's cord.",
+   "sleeps": [
+    "Lodge6"
+   ],
+   "works": [
+    "Lodge6"
+   ],
+   "day": "sleep 21 to 6; eat 6 to 7; work 7 to 12; eat 12 to 13; work 13 to 17; wander 17 to 21",
+   "firm": "firm",
+   "state": "met",
+   "todo": "",
+   "source": "newworld/places/gideon/people.jsonl",
+   "count": 1
+  },
+  {
+   "id": "uta-meeh",
+   "name": "Uta-Meeh",
+   "role": "cobbler of the east wall",
+   "race": "Argonian, a woman",
+   "wealth": "poor",
+   "about": "She makes boots for the watch and the carters. She buys hides from the Paatru of Nul-Sakeesh Camp when their boats come in.",
+   "sleeps": [
+    "Home37"
+   ],
+   "works": [
+    "Home37"
+   ],
+   "day": "sleep 0 to 6; eat 6 to 7; work 7 to 12; eat 12 to 13; work 13 to 17; wander 17 to 0",
+   "firm": "firm",
+   "state": "met",
+   "todo": "",
+   "source": "newworld/places/gideon/people.jsonl",
+   "count": 1
+  },
+  {
+   "id": "uxith-tal",
+   "name": "Uxith-Tal",
+   "role": "tide watcher",
+   "race": "Argonian, a woman",
+   "wealth": "very poor",
+   "about": "She keeps the tide's ledger and signals the boats from the lodge's shelf.",
+   "sleeps": [
+    "Lodge9"
+   ],
+   "works": [
+    "Lodge9"
+   ],
+   "day": "sleep 23 to 5; eat 5 to 6; work 6 to 13; eat 13 to 14; work 14 to 20; wander 20 to 23",
+   "firm": "firm",
+   "state": "met",
+   "todo": "",
+   "source": "newworld/places/gideon/people.jsonl",
+   "count": 1
+  },
+  {
+   "id": "varro-hixeet",
+   "name": "Varro Hixeet",
+   "role": "harbour officer of the port customs",
+   "race": "Argonian, a man",
+   "wealth": "comfortable",
+   "about": "Her partner, the council's harbour officer, who inspects goods at the port customs, sold the Company the salvage of the Grey Heron, and receives the Brethren lookouts' count of ships in the bay.",
+   "sleeps": [
+    "HomeCastleBankFactors"
+   ],
+   "works": [
+    "outdoors"
+   ],
+   "day": "sleep 23 to 6; eat 6 to 8; wander 18 to 23",
+   "firm": "firm",
+   "state": "met",
+   "todo": "",
+   "source": "newworld/places/gideon/people.jsonl",
+   "count": 1
+  },
+  {
+   "id": "vibius-tsaxi",
+   "name": "Vibius Tsaxi",
+   "role": "seed sorter of the garden ward",
+   "race": "Argonian, a man",
+   "wealth": "poor",
+   "about": "Heem-Tolu's cousin of the garden ward, who grinds the ward's seed in the old spice mill and sells its produce and seeds from the stall of the east arena yard.",
+   "sleeps": [
+    "Home26"
+   ],
+   "works": [
+    "outdoors"
+   ],
+   "day": "sleep 0 to 6; eat 6 to 8; wander 18 to 0",
+   "firm": "firm",
+   "state": "met",
+   "todo": "",
+   "source": "newworld/places/gideon/people.jsonl",
+   "count": 1
+  },
+  {
+   "id": "weesha-tel",
+   "name": "Weesha-Tel",
+   "role": "canoe-cloth mender",
+   "race": "Argonian, a woman",
+   "wealth": "very poor",
+   "about": "She stitches the canoes' sail cloth on a rail by the water.",
+   "sleeps": [
+    "Lodge3"
+   ],
+   "works": [
+    "Lodge3"
+   ],
+   "day": "sleep 23 to 6; eat 6 to 7; work 7 to 12; eat 12 to 13; work 13 to 17; wander 17 to 23",
+   "firm": "firm",
+   "state": "met",
+   "todo": "",
+   "source": "newworld/places/gideon/people.jsonl",
+   "count": 1
+  },
+  {
+   "id": "wets-the-ink",
+   "name": "Wets-the-Ink",
+   "role": "tally clerk of the Castle Bank",
+   "race": "Argonian, a woman",
+   "wealth": "poor",
+   "about": "A quick Lukiul hand who copies the bank's folios; the name was meant as a joke and she kept it.",
+   "sleeps": [
+    "HomeCastleBankTallyHouse"
+   ],
+   "works": [
+    "Home25"
+   ],
+   "day": "sleep 23 to 6; eat 6 to 8; wander 18 to 23",
+   "firm": "firm",
+   "state": "met",
+   "todo": "",
+   "source": "newworld/places/gideon/people.jsonl",
+   "count": 1
+  },
+  {
+   "id": "ysolde-marrec",
+   "name": "Ysolde Marrec",
+   "role": "the temple's bard and singer",
+   "race": "Breton, a woman",
+   "wealth": "poor",
+   "about": "A Breton singer from Leyawiin who rents the old laundry rooms off the quay and sings at the temple; on some days she walks to the hall at Kyrenos to hear its columns sing.",
+   "sleeps": [
+    "Home19"
+   ],
+   "works": [
+    "Dibellaseum"
+   ],
+   "day": "work 10 to 14; eat 14 to 15; work 15 to 18",
+   "firm": "firm",
+   "state": "met",
+   "todo": "",
+   "source": "newworld/places/gideon/people.jsonl",
+   "count": 1
+  },
+  {
+   "id": "yusra-at-hadri",
+   "name": "Yusra at-Hadri",
+   "role": "tally clerk of the Castle Bank",
+   "race": "Redguard, a woman",
+   "wealth": "comfortable",
+   "about": "She keeps the bank's tally of coin owed on the Leyawiin trade.",
+   "sleeps": [
+    "HomeCastleBankTallyHouse"
+   ],
+   "works": [
+    "Home25"
+   ],
+   "day": "sleep 22 to 6; eat 6 to 8; wander 18 to 22",
+   "firm": "firm",
+   "state": "met",
+   "todo": "",
+   "source": "newworld/places/gideon/people.jsonl",
+   "count": 1
+  }
+ ],
+ "sites": [
+  "gideon"
+ ]
+}

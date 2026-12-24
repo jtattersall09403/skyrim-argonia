@@ -19617,13 +19617,13 @@
   "bounds": [
    [
     -30,
-    -70,
+    -71,
     -1
    ],
    [
     30,
     71,
-    62
+    66
    ]
   ],
   "sig": "FURN",
@@ -20197,9 +20197,9 @@
     -1
    ],
    [
-    29,
+    30,
     71,
-    62
+    66
    ]
   ],
   "sig": "FURN",
@@ -20283,5 +20283,279 @@
   "sig": "STAT",
   "kit": "MarketStallRed",
   "namespace": "townware"
+ },
+ "ArgoniaOwn.esp:0F004B": {
+  "edid": "ArgoniaKitTownware_OilJar",
+  "model": "Argonia/Townware/OilJar.nif",
+  "bounds": [
+   [
+    -19,
+    -18,
+    0
+   ],
+   [
+    18,
+    19,
+    73
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "OilJar",
+  "namespace": "townware"
+ },
+ "ArgoniaOwn.esp:0F004C": {
+  "edid": "ArgoniaKitTownware_ResinString",
+  "model": "Argonia/Townware/ResinString.nif",
+  "bounds": [
+   [
+    -8,
+    -5,
+    -52
+   ],
+   [
+    8,
+    3,
+    1
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "ResinString",
+  "namespace": "townware"
+ },
+ "ArgoniaOwn.esp:0F004D": {
+  "edid": "ArgoniaKitTownware_SplitLogsShort",
+  "model": "Argonia/Townware/SplitLogsShort.nif",
+  "bounds": [
+   [
+    -22,
+    -14,
+    -1
+   ],
+   [
+    22,
+    14,
+    19
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "SplitLogsShort",
+  "namespace": "townware"
+ },
+ "ArgoniaOwn.esp:0F004E": {
+  "edid": "ArgoniaKitTownware_StoreJar",
+  "model": "Argonia/Townware/StoreJar.nif",
+  "bounds": [
+   [
+    -18,
+    -18,
+    0
+   ],
+   [
+    18,
+    18,
+    44
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "StoreJar",
+  "namespace": "townware"
+ },
+ "ArgoniaOwn.esp:0F004F": {
+  "edid": "ArgoniaKitTownware_OilJarBanded",
+  "model": "Argonia/Townware/OilJarBanded.nif",
+  "bounds": [
+   [
+    -15,
+    -15,
+    0
+   ],
+   [
+    15,
+    15,
+    65
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "OilJarBanded",
+  "namespace": "townware"
+ },
+ "ArgoniaOwn.esp:0F0050": {
+  "edid": "ArgoniaKitTownware_OilJarDark",
+  "model": "Argonia/Townware/OilJarDark.nif",
+  "bounds": [
+   [
+    -17,
+    -17,
+    0
+   ],
+   [
+    17,
+    17,
+    65
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "OilJarDark",
+  "namespace": "townware"
+ },
+ "ArgoniaOwn.esp:0F0051": {
+  "edid": "ArgoniaKitTownware_StoreJarDark",
+  "model": "Argonia/Townware/StoreJarDark.nif",
+  "bounds": [
+   [
+    -17,
+    -17,
+    0
+   ],
+   [
+    17,
+    17,
+    37
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "StoreJarDark",
+  "namespace": "townware"
+ },
+ "ArgoniaOwn.esp:0F0052": {
+  "edid": "ArgoniaKitTownware_FineNarrowBed",
+  "model": "Argonia/Townware/FineNarrowBed.nif",
+  "bounds": [
+   [
+    -30,
+    -71,
+    -1
+   ],
+   [
+    30,
+    71,
+    75
+   ]
+  ],
+  "sig": "FURN",
+  "kit": "FineNarrowBed",
+  "namespace": "townware",
+  "copy": "Skyrim.esm:030091",
+  "name": "Bed"
+ },
+ "ArgoniaOwn.esp:0F0053": {
+  "edid": "ArgoniaKitTownware_NarrowBed",
+  "model": "Argonia/Townware/NarrowBed.nif",
+  "bounds": [
+   [
+    -30,
+    -71,
+    -1
+   ],
+   [
+    30,
+    71,
+    58
+   ]
+  ],
+  "sig": "FURN",
+  "kit": "NarrowBed",
+  "namespace": "townware",
+  "copy": "Skyrim.esm:030091",
+  "name": "Bed"
+ },
+ "ArgoniaOwn.esp:0F0054": {
+  "edid": "ArgoniaKitTownware_OakChestSmall",
+  "model": "Argonia/Townware/OakChestSmall.nif",
+  "bounds": [
+   [
+    -26,
+    -18,
+    -1
+   ],
+   [
+    26,
+    17,
+    37
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "OakChestSmall",
+  "namespace": "townware"
+ },
+ "ArgoniaOwn.esp:0F0055": {
+  "edid": "ArgoniaKitTownware_OakChestSmallStore",
+  "model": "Argonia/Townware/OakChestSmall.nif",
+  "bounds": [
+   [
+    -26,
+    -18,
+    -1
+   ],
+   [
+    26,
+    17,
+    37
+   ]
+  ],
+  "sig": "CONT",
+  "kit": "OakChestSmallStore",
+  "namespace": "townware",
+  "copy": "Skyrim.esm:09AF19",
+  "name": "Chest"
+ },
+ "ArgoniaOwn.esp:0F0056": {
+  "edid": "ArgoniaKitTownware_WallCloth",
+  "model": "Argonia/Townware/WallCloth.nif",
+  "bounds": [
+   [
+    -28,
+    -3,
+    0
+   ],
+   [
+    28,
+    4,
+    78
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "WallCloth",
+  "namespace": "townware"
+ },
+ "ArgoniaOwn.esp:0F0057": {
+  "edid": "ArgoniaKitTownware_WallClothPale",
+  "model": "Argonia/Townware/WallClothPale.nif",
+  "bounds": [
+   [
+    -28,
+    -3,
+    0
+   ],
+   [
+    28,
+    4,
+    78
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "WallClothPale",
+  "namespace": "townware"
+ },
+ "ArgoniaOwn.esp:0F0058": {
+  "edid": "ArgoniaKitTownware_ReedPalletBlue",
+  "model": "Argonia/Townware/ReedPalletBlue.nif",
+  "bounds": [
+   [
+    -30,
+    -71,
+    -1
+   ],
+   [
+    30,
+    71,
+    66
+   ]
+  ],
+  "sig": "FURN",
+  "kit": "ReedPalletBlue",
+  "namespace": "townware",
+  "copy": "Skyrim.esm:030091",
+  "name": "Bed"
  }
 }
