@@ -50,3 +50,18 @@ def test_two_lanterns_side_by_side_share_one_light():
     P = np.array([[0, 0, 0], [157, 0, 0], [900, 0, 0], [1300, 0, 0], [1700, 0, 0]], float)
     got = [r["pos"][0] for r in K.spread([{"pos": p.tolist()} for p in P])]
     assert len(got) == 3 and 1300 not in got and min(np.diff(sorted(got))) >= K.NEAREST
+
+
+def test_a_lantern_beside_a_lit_one_owes_no_light_of_its_own(monkeypatch, tmp_path):
+    """The spread of street lights and the station rule are one rule: 22 of Gideon's lanterns were called unlit."""
+    from types import SimpleNamespace
+
+    from tools.places.draft import check, lights
+    monkeypatch.setattr(lights, "off_fixture", lambda *a: [])
+    monkeypatch.setattr(lights, "fixtures", lambda *a: {})
+    monkeypatch.setattr(lights, "turn_of", lambda p: 0)
+    monkeypatch.setattr(lights, "station_lights", lambda *a: [
+        {"id": "near", "pos": [100, 0, 0], "seat": {"on": "a"}, "why": ""}, {"id": "far", "pos": [900, 0, 0], "seat": {"on": "b"}, "why": ""}])
+    bad = check.light_checks(tmp_path, {"place_id": "x"}, SimpleNamespace(exterior=SimpleNamespace(refs=[])), {},
+                             [{"id": "l", "kind": "light", "pos": [0, 0, 0]}])
+    assert len(bad) == 1 and "station b" in bad[0]

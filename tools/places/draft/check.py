@@ -875,14 +875,16 @@ def plan_checks(place: dict, refs: list[dict]) -> list[str]:
 
 def light_checks(pdir: Path, place: dict, src, bases: dict, refs: list[dict]) -> list[str]:
     """Every light with its fixture (within lights.OFFSET_TOL of its source offset from it); every added station that
-    Skyrim lights carrying its light."""
+    Skyrim lights carrying its light, or standing nearer than two street lights may (kit_lights.NEAREST) to one that has."""
     from tools.places.draft import lights
+    from tools.places.kit_lights import NEAREST
     ext = [r for r in src.exterior.refs]
     by_src = {r["id"]: r for r in ext}
     bad = lights.off_fixture(refs, by_src, lights.fixtures(ext, bases), lights.turn_of(place))
     have = {r["id"] for r in refs}
+    lit = [r["pos"] for r in refs if r.get("kind") == "light"]
     for r in lights.station_lights(place["place_id"], refs, place.get("stations")):
-        if r["id"] not in have:
+        if r["id"] not in have and not any(math.dist(r["pos"], q) < NEAREST for q in lit):
             bad.append(f"added station {r['seat']['on']} lacks its light ({r['why']})")
     return bad
 

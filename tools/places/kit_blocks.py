@@ -5,7 +5,7 @@ The place's `kit_blocks.json` lists its blocks as tools/kits/economy made them: 
 "model", "bounds", "far", "members": {row id: pose key}}]}. The place's own rows never change. `apply` runs in the build
 after the walking mesh and before the bases are made: a block whose members all stand as they stood when it was made
 becomes one static of ours, and each member's base its collision-only copy. A block with a member moved, added to its
-square by the kit or taken away is left out and its pieces are drawn as they are: right, only dearer, until the blocks
+square by the kit or taken away, or whose model is newer than the block's, is left out and its pieces are drawn as they are: right, only dearer, until the blocks
 are made again."""
 from __future__ import annotations
 
@@ -43,6 +43,12 @@ def on_disk(model: str) -> bool:
     return (DERIVED / f"argonia-{ns}" / "meshes" / model.removeprefix("meshes/")).is_file()
 
 
+def made(model: str) -> float:
+    ns = model.removeprefix("meshes/").split("/")[1].lower()
+    f = DERIVED / f"argonia-{ns}" / "meshes" / model.removeprefix("meshes/")
+    return f.stat().st_mtime if f.is_file() else 0.
+
+
 def apply(refs: list[dict], place_dir: Path, ids, by_cell: dict, cell_of) -> tuple[list[dict], list[str]]:
     """The blocks put into a plan's refs (changed in place). Returns (the statics to add to the plan's own bases, notes)."""
     f = place_dir / FILE
@@ -58,6 +64,9 @@ def apply(refs: list[dict], place_dir: Path, ids, by_cell: dict, cell_of) -> tup
                     if r is None or not member(r) or pose_key(r) != key), None)
         models = {table[r["base"]]["model"] for r in rows if r} if why is None else set()
         lost = [m for m in [b["model"], *map(solid_model, sorted(models))] if not on_disk(m)] if why is None else []
+        if why is None and not lost:     # a model taken in again under its old name: the block still draws the old one
+            newer = [m for m in sorted(models) if made(m) > made(b["model"]) + 1]
+            why = f"{newer[0]} was made again after it" if newer else None
         if why or lost:
             notes.append(f"kit block {b['name']} is not used, its pieces are drawn one by one: {why or f'no file {lost[0]}'}")
             continue

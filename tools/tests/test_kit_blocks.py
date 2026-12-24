@@ -40,6 +40,17 @@ def test_a_moved_piece_or_a_missing_file_leaves_the_block_out(tmp_path, monkeypa
     assert len(rows) == 3 and not own and "solids/Wall.nif" in notes[0]
 
 
+def test_a_model_taken_in_again_under_its_old_name_leaves_the_old_drawing_out(tmp_path, monkeypatch):
+    import os
+    _plan(tmp_path, monkeypatch)
+    new = tmp_path / "2" / "derived" / "argonia-x" / "meshes" / "Argonia" / "X" / "Wall.nif"
+    new.parent.mkdir(parents=True)
+    new.write_bytes(b"y")
+    os.utime(new, (4e9, 4e9))
+    rows, own, notes = _plan(tmp_path / "2", monkeypatch)
+    assert len(rows) == 3 and not own and "made again" in notes[0]
+
+
 def test_the_built_checks_read_what_stands_there_never_the_block_that_draws_it(tmp_path, monkeypatch):
     """An arrival in the open street lay inside the box of its 40 m block, and 109 doors were called blocked."""
     from tools.places import check as C
