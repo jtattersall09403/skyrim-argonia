@@ -1,0 +1,27 @@
+[
+ {
+  "id": "outpost-1-m67",
+  "old": "Weaverbird",
+  "new": "Thatched Reach"
+ },
+ {
+  "id": "farm-m1-m64",
+  "old": "The Crooked Causeway",
+  "new": "Crooked Causeway"
+ },
+ {
+  "id": "outpost-2-m68",
+  "old": "Ranvos Landing",
+  "new": "Ranor Landing"
+ },
+ {
+  "id": "outpost-m1-m61",
+  "old": "The Smallest Gate",
+  "new": "Turtle Gate"
+ },
+ {
+  "id": "outpost-m3-m60",
+  "old": "Sedge-Kal Camp",
+  "new": "Tall Sedge"
+ }
+]

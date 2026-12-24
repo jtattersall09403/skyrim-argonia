@@ -1,0 +1,179 @@
+{
+ "rows": [
+  {
+   "id": "fort-willowmoth.captain-and-vicecanons",
+   "who": "Fort Willowmoth captain",
+   "home": "fort-willowmoth",
+   "other": "stormhold",
+   "kind": "trades",
+   "people": [],
+   "tie": "The captain of Fort Willowmoth is on good terms with Stormhold's Vicecanons and has a barge tied up at his jetty at their word. Stormhold's traders send the fort steel, flour and lamp oil, and the wardens send back willow oil.",
+   "home_owed": "The captain's talk of the Vicecanons, and jars of willow oil in the store.",
+   "other_owed": "Vicecanons who deal with the fort, and a trader who sells willow oil.",
+   "open": null,
+   "said": [
+    "place_note:fort-willowmoth/economy"
+   ]
+  },
+  {
+   "id": "mine-5-m64.crystal-to-stormhold",
+   "who": "the crew of Tenmal Pits",
+   "home": "mine-5-m64",
+   "other": "stormhold",
+   "kind": "trades",
+   "people": [],
+   "tie": "The crew of Tenmal Pits sell clear crystal to the cutters of Stormhold, who send a boat for it.",
+   "home_owed": "Clear crystal set out for the boat.",
+   "other_owed": "Crystal-cutters at Stormhold who buy from the pits.",
+   "open": null,
+   "said": [
+    "place_note:mine-5-m64/economy"
+   ]
+  },
+  {
+   "id": "mine-5-m64.pit-crews-owe-iron",
+   "who": "the crew of Tenmal Pits",
+   "home": "mine-5-m64",
+   "other": "outpost-6-m65",
+   "kind": "owes",
+   "people": [],
+   "tie": "The crew of Tenmal Pits owe the hunters of Nuxhal for a winter's lamp oil and have promised them iron.",
+   "home_owed": "A miner who speaks of the iron they have promised.",
+   "other_owed": "Give Nuxhal people who talk of the debt.",
+   "open": null,
+   "said": [
+    "place_note:mine-5-m64/economy",
+    "place_note:outpost-6-m65/hooks"
+   ]
+  },
+  {
+   "id": "outpost-1-m67.eels-and-reed-to-stormhold",
+   "who": "the wardens of Thatched Reach",
+   "home": "outpost-1-m67",
+   "other": "stormhold",
+   "kind": "trades",
+   "people": [],
+   "tie": "The wardens of Thatched Reach send smoked eel, gar and spare sedge up the river to Stormhold.",
+   "home_owed": "Wardens who load eel and sedge for the city.",
+   "other_owed": "Give Stormhold buyers of smoked eel, gar and sedge.",
+   "open": null,
+   "said": [
+    "place_note:outpost-1-m67/economy"
+   ]
+  },
+  {
+   "id": "outpost-1-m67.wardens-rotate-from-jal-veesa",
+   "who": "the Sedge-Wardens of Thatched Reach",
+   "home": "outpost-1-m67",
+   "other": "jal-veesa",
+   "kind": "sent-from",
+   "people": [],
+   "tie": "Jal-Veesa sends a warden to Thatched Reach for a season, to learn from an old warden who knows every trap on the river.",
+   "home_owed": "A young warden from Jal-Veesa beside the old one.",
+   "other_owed": "Give Jal-Veesa families whose members are away on a turn at the post.",
+   "open": null,
+   "said": [
+    "place_note:outpost-1-m67/people"
+   ]
+  },
+  {
+   "id": "outpost-m3-m60.reed-to-jal-veesa-mat-market",
+   "who": "the cutters of Tall Sedge",
+   "home": "outpost-m3-m60",
+   "other": "jal-veesa",
+   "kind": "trades",
+   "people": [
+    "jal-veesa.HVXFP5GXQ7X8T0FBGN9T38CWQF"
+   ],
+   "tie": "The cutters of Tall Sedge send dried sedge to the mat-makers of Jal-Veesa, and an old watcher from Jal-Veesa lives at the camp.",
+   "home_owed": "A watcher from Jal-Veesa, and dried sedge bundled for the mat-makers.",
+   "other_owed": "Give Jal-Veesa a mat market that takes the reed.",
+   "open": null,
+   "said": [
+    "place_note:outpost-m3-m60/economy",
+    "place_note:outpost-m3-m60/people"
+   ]
+  },
+  {
+   "id": "outpost-m3-m60.reed-to-stormhold-sedge-kal",
+   "who": "the cutters of Tall Sedge",
+   "home": "outpost-m3-m60",
+   "other": "stormhold",
+   "kind": "trades",
+   "people": [],
+   "tie": "The cutters of Tall Sedge send dried sedge to the mat-makers of Stormhold.",
+   "home_owed": "Give the camp cutters who dry the sedge.",
+   "other_owed": "Give Stormhold mat-makers.",
+   "open": null,
+   "said": [
+    "place_note:outpost-m3-m60/economy"
+   ]
+  },
+  {
+   "id": "outpost-7-m69.goods-to-ranvos-landing",
+   "who": "the wardens of Reeka-Veesa",
+   "home": "outpost-7-m69",
+   "other": "outpost-2-m68",
+   "kind": "trades",
+   "people": [],
+   "tie": "The Sedge-Wardens of Reeka-Veesa send matting, rope, reed, feathers and hides to Ranor Landing, and lamp oil and salt come back.",
+   "home_owed": "Give the post wardens who carry goods out.",
+   "other_owed": "Give Ranor Landing buyers and sellers.",
+   "open": null,
+   "said": [
+    "place_note:outpost-7-m69/economy",
+    "place_note:outpost-2-m68/economy"
+   ]
+  },
+  {
+   "id": "outpost-7-m69.goods-to-tenmal-pits",
+   "who": "the wardens of Reeka-Veesa",
+   "home": "outpost-7-m69",
+   "other": "mine-5-m64",
+   "kind": "trades",
+   "people": [],
+   "tie": "The Sedge-Wardens of Reeka-Veesa send the Tenmal Pits sedge for baskets.",
+   "home_owed": "Wardens who carry sedge out.",
+   "other_owed": "Sedge baskets at the pits.",
+   "open": null,
+   "said": [
+    "place_note:outpost-7-m69/economy",
+    "place_note:mine-5-m64/economy"
+   ]
+  },
+  {
+   "id": "surkina.surkina-farm-goods",
+   "who": "Surkina farmers",
+   "home": "surkina",
+   "other": "stormhold",
+   "kind": "carries",
+   "people": [],
+   "tie": "The farmers of Surkina send saltrice, eels and beer to Stormhold.",
+   "home_owed": "Farmers who load rice, eels and beer.",
+   "other_owed": "Give Stormhold cooks and buyers.",
+   "open": null,
+   "said": [
+    "place_note:surkina/economy"
+   ]
+  },
+  {
+   "id": "farm-m1-m64.hide-for-rice",
+   "who": "Vandrel family",
+   "home": "farm-m1-m64",
+   "other": "surkina",
+   "kind": "trades",
+   "people": [],
+   "tie": "The Vandrels give the farmers of Surkina netch hide for rice.",
+   "home_owed": "Cured hide set aside for Surkina.",
+   "other_owed": "Netch hide in use at Surkina.",
+   "open": null,
+   "said": [
+    "place_note:farm-m1-m64/economy",
+    "place_note:surkina/economy"
+   ]
+  }
+ ],
+ "drop": [
+  "surkina.surkina-headman-reeve"
+ ]
+}
