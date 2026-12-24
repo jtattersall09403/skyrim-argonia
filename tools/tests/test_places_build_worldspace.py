@@ -56,6 +56,9 @@ def test_a_world_navmesh_two_places_carry_alike_is_written_once_and_unlike_fails
     got = json.loads(r.stdout.strip().splitlines()[-1])
     assert got["first"] is True and got["same"] is False and got["other"] is True
     assert "jal-veesa" in got["failed"] and "reed-sill" in got["failed"] and "W.esm:000A" in got["failed"]
+    # a copy that is the world's own mesh is no change: the place that did change the cell writes it, in either order
+    assert got["yields"] is False and got["takes"] is True and got["writes"] == ["jal-veesa", "camp"]
+    assert "camp and nenria both change it" in got["both"]
 
 
 @pytest.mark.skipif(shutil.which("dotnet", path=str(PB.Path.home() / ".dotnet")) is None, reason="no dotnet here")

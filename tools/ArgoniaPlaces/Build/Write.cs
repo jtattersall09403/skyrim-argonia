@@ -211,6 +211,23 @@ static class Write
         var worldRefs = new Dictionary<(int, int), Dictionary<FormKey, (IPlacedGetter rec, bool persistent)>>();
         Dictionary<FormKey, IPlacedGetter>? topRefs = null;
 
+        // which place writes each world navmesh is settled over every plan before any is written: a place's ring takes in
+        // cells it leaves as the world has them, and such a copy gives way to a neighbour that did change the cell
+        var worldMesh = worldCells.Values.SelectMany(c => c.NavigationMeshes).ToDictionary(m => C.Key(m.FormKey), m => m.Data);
+        var navKeys = new Dictionary<string, string>();   // a navmesh record's bytes -> its form key
+        foreach (var d in plans)
+        {
+            var nav = d.RootElement.GetProperty("navmesh");
+            var meta = Meta(nav.GetProperty("masters").EnumerateArray().Select(e => e.GetString()!), nav.GetProperty("self").GetString()!);
+            NavigationMesh Read(string raw) => NavigationMesh.CreateFromBinary(Frame(Convert.FromBase64String(raw), meta));
+            foreach (var n in nav.GetProperty("navm").EnumerateArray())
+            {
+                var raw = n.GetProperty("record").GetString()!;
+                var key = navKeys[raw] = C.Key(Read(raw).FormKey);
+                ClaimNav(navOf, key, d.RootElement.GetProperty("place_id").GetString()!, raw,
+                         r => worldMesh.TryGetValue(key, out var was) && was is not null && was.Equals(Read(r).Data));
+            }
+        }
         foreach (var doc in plans)
         {
             var plan = doc.RootElement;
@@ -396,11 +413,8 @@ static class Write
             var meta = Meta(nav.GetProperty("masters").EnumerateArray().Select(e => e.GetString()!), nav.GetProperty("self").GetString()!);
             foreach (var n in nav.GetProperty("navm").EnumerateArray())
             {
-                // a world cell two places' grounds both reach is carried by each plan: the same bytes are one record,
-                // written once; two places that changed it differently cannot both be written
                 var raw = n.GetProperty("record").GetString()!;
-                var navKey = C.Key(NavigationMesh.CreateFromBinary(Frame(Convert.FromBase64String(raw), meta)).FormKey);
-                if (!ClaimNav(navOf, navKey, pid, raw)) continue;
+                if (navOf[navKeys[raw]] != (pid, raw)) continue;   // another place writes this cell's mesh
                 var rec = NavigationMesh.CreateFromBinary(Frame(Convert.FromBase64String(raw), meta));
                 rec.IsCompressed = true;
                 var space = n.GetProperty("space").GetString()!;
@@ -753,14 +767,20 @@ static class Write
             throw new InvalidDataException($"{bad.Count} link(s) into a plugin that is not a master of {mod.ModKey.FileName}: " + string.Join("; ", bad.Take(20)));
     }
 
-    /// A world navmesh a place's plan carries: true to write it; false when another place already carries the same bytes
-    /// (logged, written once); throws naming both places when the bytes differ.
-    public static bool ClaimNav(Dictionary<string, (string pid, string raw)> navOf, string navKey, string pid, string raw)
+    /// A world navmesh a place's plan carries: true when this place is to write it, false when another is: the one that
+    /// already carries the same bytes, or the one that changed the cell where this place's copy is the world's own mesh
+    /// (`worlds` of its bytes). Where the earlier copy is the world's own, this place takes the cell over. Throws naming
+    /// both places when each changed it, differently.
+    public static bool ClaimNav(Dictionary<string, (string pid, string raw)> navOf, string navKey, string pid, string raw,
+                                Func<string, bool>? worlds = null)
     {
         if (navOf.TryGetValue(navKey, out var was))
         {
             if (was.raw == raw) { Console.WriteLine($"write: navmesh {navKey}: {pid} carries it as {was.pid} does; written once"); return false; }
-            throw new InvalidDataException($"navmesh {navKey}: {was.pid} and {pid} both change it, differently: one place's ground must stop short of the other's");
+            if (worlds?.Invoke(raw) == true) { Console.WriteLine($"write: navmesh {navKey}: {pid} leaves it as the world has it; {was.pid} writes it"); return false; }
+            if (worlds?.Invoke(was.raw) != true)
+                throw new InvalidDataException($"navmesh {navKey}: {was.pid} and {pid} both change it, differently: a world cell's mesh is changed by one place");
+            Console.WriteLine($"write: navmesh {navKey}: {was.pid} leaves it as the world has it; {pid} writes it");
         }
         navOf[navKey] = (pid, raw);
         return true;
@@ -863,7 +883,14 @@ static class Write
         var other = ClaimNav(d, "W.esm:000B", "reed-sill", "BBBB");
         string failed = "";
         try { ClaimNav(d, "W.esm:000A", "reed-sill", "CCCC"); } catch (InvalidDataException e) { failed = e.Message; }
-        Console.WriteLine(JsonSerializer.Serialize(new { first, same, other, failed }));
+        // DDDD is the world's own mesh: it gives way whichever place comes first
+        bool World(string raw) => raw == "DDDD";
+        var yields = ClaimNav(d, "W.esm:000A", "nenria", "DDDD", World);
+        ClaimNav(d, "W.esm:000C", "nenria", "DDDD", World);
+        var takes = ClaimNav(d, "W.esm:000C", "camp", "EEEE", World);
+        string both = "";
+        try { ClaimNav(d, "W.esm:000C", "nenria", "FFFF", World); } catch (InvalidDataException e) { both = e.Message; }
+        Console.WriteLine(JsonSerializer.Serialize(new { first, same, other, failed, yields, takes, writes = new[] { d["W.esm:000A"].pid, d["W.esm:000C"].pid }, both }));
         return 0;
     }
 
