@@ -1,6 +1,6 @@
 # Who the new world already names
 
-The person table holds 440 people. They are the people of the drafted places, given light identities when their place was drafted; their status is 'alive' unless the table says otherwise. Every other place's people are counted (its population) but not named.
+The person table holds 447 people. They are the people of the drafted places, given light identities when their place was drafted; their status is 'alive' unless the table says otherwise. Every other place's people are counted (its population) but not named.
 
 ## Ashgate Landing (Barsaebica)
 
@@ -511,6 +511,18 @@ The person table holds 440 people. They are the people of the drafted places, gi
 | Meesu Urvyn | male Argonian, resident | Galmis Urvyn's (grown child) | carter for the farm; takes the saltrice, the eels and Teel-Fen's gar to Stormhold | Poor | He drives the farm's cart to Stormhold and back, and he knows every inn yard on the way. He mends baskets upstairs in the evenings because his parents argue about the Hist shoot at the table. | <!-- person:farm-m6-m64.H5XGH0SDR1SZ2V8FNWRMKQKWEK -->
 | Weelasha | female Argonian, merchant | Galmis Urvyn's (partner) | cook at the farmhouse; sells cooked eel, saltrice dishes and drink for the road, and buys fresh fish | Modest | She is kin to the wardens who mind the young tree at Teel-Fen, and she brought the Hist shoot with her as a cutting when she married. She cooks for travellers because the road brings her news of the tree. The tips of the Hist shoot by the door have been drying since Jal-Veesa's tree sickened. | <!-- person:farm-m6-m64.1FFDRT41YS4TNYQA7WNF8TNK3Z -->
 | Talzeel-Dal | male Argonian, resident | Talzeel-Dal's (head) | hired hand; traps the ditch eels, smokes them on the racks and looks after the barn | Poor | He came to the farm for one harvest and stayed for four years. He lets travellers sleep on the mat in his loft and fills the chest beside it with whatever the last ones left. Strangers carrying jars go south along the road at dusk. They leave it just before Teel-Fen and go over the rise to the great wooden beast. | <!-- person:farm-m6-m64.13MS56JGDMBZ427BS8SPGDP6T2 -->
+
+## Ysan (Hatandros Bight)
+
+| Name | Who | Household | Trade | Means | What the data says of them |
+|---|---|---|---|---|---|
+| Weejum | male Argonian, resident | Weejum's (head) | lime-burner at the kiln; has a spare bed for travellers | Poor | He took over the kiln when the last burner's chest went bad, and he ties a wet cloth over his snout to work it. He gives his spare bed to anyone who comes in off the road. | <!-- person:ysan.GSZ2KPB534V0S8JTZADWDKCGBB -->
+| Gilvas Drelen | male Dark Elf, resident | Gilvas Drelen's (head) | buyer of stone for the broker Jeer-Moza of Thorn | Modest | He was sent from Thorn to buy stone and to find out what became of three carved lintels. He has offered twice for the giant's head on behalf of a client with a garden, and he sleeps in the tent furthest from it. He thinks that Mureel-Ta sold the lintels twice, and he has told her so in front of everybody. | <!-- person:ysan.3MKV8S2WV05J7R2DW4XAXKYSBR -->
+| Mureel-Ta | female Argonian, merchant | Mureel-Ta's (head) | stone-trader at the landing: hide armour and hunting bows, iron tools and picks, Hist-sap and jungle ingredients, and Ysan's own cut stone and lime | Modest | She sells what comes down from Tsonac out of a tent in the giant's hand, and she sets the price of the stone. Her daughter lives with an elder in Tsonac, and she goes home to see her between loads. Thorn has not paid us for a single block since those lintels went missing. She will not lower her price for Gilvas Drelen, because he asked her to sell him the giant's head for a garden. | <!-- person:ysan.34TR4J22TQA3PAD9WEX8TXG23D -->
+| Haxu | male Argonian, resident | Mureel-Ta's (partner) | mason who sets the stones of the giant | Modest | He has set the giant's knees, its back and one of its hands, and he is working on the other arm. He sleeps in its lap when the weather is dry so that he can start early. If anybody has our lintels it is that crew on Skeith. They pass here at night with no lamp lit. | <!-- person:ysan.VPSD8BEHAPEXEZT2DE9Z4S3004 -->
+| Tsatva-Ru | female Argonian, resident | Tsatva-Ru's (head) | diver for sunken stone and salvage | Poor | She dives for the giant's stones and brings up salvage between loads. She swam into the wreck in the bight once, heard feet on the planks of the hold and has not been back. | <!-- person:ysan.SGB0PRQH1R828FKYCKVE2NVMZ6 -->
+| Paddles-Both-Sides | male Argonian, resident | Tsatva-Ru's (lodger) | boatman who takes stone and lime to Thorn | Poor | He poles the stone boats up the coast to Thorn, and he sleeps in the giant's head because it is the driest roof at Ysan. He was a porter on Tsonac's quay stair until he found that boats do the carrying for him. | <!-- person:ysan.KXY0N9EQRAZA1BPRZP1FBVQ9K4 -->
+| Oleeta | female Argonian, resident | Oleeta's (head) | boatwoman who looks after the goods in the loading shed | Poor | She sleeps on a mat beside the goods and takes a boat out when there is more than one load. She is the first at Ysan to walk up to a trader who asks after labour, and she stands there until he has gone. | <!-- person:ysan.W3HE4PV1MJWMJ51R2BAZG1ZKQG -->
 
 ## Names the place notes give
 
