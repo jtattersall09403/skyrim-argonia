@@ -245,7 +245,7 @@ Candidates:
 - **Made by**: the tree. The Root-Folk's grandparents melted four rooms in it with hot irons, because the bank's snakes do not climb gum.
   The iron marks are in the walls.
 - **Does**: climbs through four see-through rooms, one above another, and lifts a bow out of the cracked wall of the top one.
-- **Takes**: the bow of a hunter who died on the bough and was covered as the gum ran.
+- **Takes**: the bow of a hunter who died on the bough and was covered as the gum ran. Its arrows burn (a held fire effect).
 - **Under it**: small. A hollow in the bank behind the tree, where a root of Helstrom's Hist comes up. The hamlet tends its eggs against
   it. All Hist are joined at the root, and the roots stretch far (`story/lore/topics/hist-and-sap.md:14-17`).
 - **Below the drop**: the smoking floor, where fish hang in the smoke. No flame is carried up.
@@ -290,7 +290,7 @@ Candidates:
   whose wall is scorched black: a wamasu got out of it.
 - **Outline**: a domed iron cage, higher than the trees, on a stone drum, with a hide tent on its shoulder.
 - **Trouble**: the sergeant has filled the pens and wants fighters. The guards stand at the grate in the floor and call down.
-- **Quest**: Chainbreakers 6 needs the four wardens and their sergeant, the chain, the pen with the carter's son, and the snakes at the
+- **Quest**: Chainbreakers 6 needs four wardens and their sergeant, so the garrison is five men and a runner, the chain, the pen with the carter's son, and the snakes at the
   well. All stay. The chain is the quest's and is no part of the idea.
 - **Gone**: guards who lie down on the floor, the riddle of what was in the fourth stall.
 - **Name**: English, from the garrison. The *Thorn way* is the road to Thorn, and this is its *watch*. It is spoken in MN07. Like
@@ -299,11 +299,10 @@ Candidates:
 ### 10. Ovezza (`ovezza`). Mend
 
 - **Form**: nine arches going down into a bay, a form that is found. Met from afar, and again inside.
-- **Sentence**: The lore has a xanmeer that lies under water; here, because a clay shore slid into the bay, it is a
-  harbour hall of the Velothi.
-- **X**: `story/lore/topics/loading-facts.md:478`: "Lakemire Xanmeer in the Deepmire was a picturesque underwater xanmeer". The one
-  change is which building went under. The builders are the Cantemiric Velothi of this shore (`story/lore/topics/lost-peoples.md:122-123`).
-  That the inner hall has air is what any room behind a door has in the game, and needs no more than a sound roof.
+- **Sentence**: The lore has much of the Hist's old land sunk in the eastern sea; here, because a clay shore slid in the plague year, one
+  harbour hall of the Velothi lies there whole.
+- **X**: `story/lore/regions/waters.md:26`: "Most of the Hist's original domain was sunk into it". The one change is what lies there. The
+  builders are the Cantemiric Velothi of this shore (`story/lore/topics/lost-peoples.md:122-123`).
 - **Made by**: the Velothi, who roofed their harbour in stone. The slide's long scar is still in the hill behind the town.
 - **Does**: wades in at a door in the fourth arch, swims a short way down the flooded passage and comes up inside a dark boat-hall.
 - **Takes**: the pilot's spell tome of Lesser Swift Swim.
@@ -324,6 +323,8 @@ Candidates:
 - **X**: `story/lore/topics/lost-peoples.md:130`: "sits on someone else's bones". The one change is how much of the older place is left.
 - **Stone in living hands**: reason 1. The Stone-Sleepers never gave it up (docs/design/places-of-wonder.md, "Stone"; UESP
   Lore:Stone-Nest). They build in steps, as the xanmeers are built.
+- **Form in the ground**: the hill is the lower half of a xanmeer that has silted up. The houses stand on its steps, and the Velothi street
+  runs along its foot.
 - **Made by**: Stone-Sleepers of Tsonac above, Velothi below. The line between pale stone and black is in the wall of the stair down.
 - **Does**: goes down from the lowest terrace into the roofed street and walks it by lamplight to a broken wall at the end.
 - **Takes**: the lamplighter's staff, which throws a light that sticks where it lands (the held Magelight staff).
@@ -450,7 +451,7 @@ Candidates:
 | Guxal | one drop hanging from a bough | climbs through rooms of clear gum | bow | place-names 178 |
 | Cutbank Camp | giant trunk with a square bite | climbs a tree's rotten heart | great axe | fauna-hazards 118 |
 | Thornway Watch | iron cage on a drum | opens a beast's gate | mace, fear | gideon 45 |
-| Ovezza | arches going down into a bay | swims a passage to a drowned hall | spell tome | loading-facts 478 |
+| Ovezza | arches going down into a bay | swims a passage to a drowned hall | spell tome | waters 26 |
 | Tselan | stair of flat roofs | walks a street under a street | staff of light | lost-peoples 130 |
 | Armanias | ring of glazed cones | comes up inside a sealed house | gloves, alchemy | material-culture 71 |
 | Boatbuilders' Slip | round hill with a dead tree | boards a ship under a hill | cloak against cold | lost-peoples 46 |
@@ -465,7 +466,8 @@ One place of the sixteen needs magic to be true.
 - Ovezza's nine arches and Bala Karag's arches (Hatandros Bight) are both Velothi arches that go out into water, and the review tells each
   region that they stay. They differ here by going down: Ovezza's are a roofed quay that sinks arch by arch, with one hall at the end.
   Bala Karag's climb and break off. If the two still read alike when both are written, one of them has to give way.
-- Ovezza's citation is not the one its review row proposes. The reader found that waters.md:26 does not document a drowned building.
+- Two readers disagreed on Ovezza's citation. The first refused waters.md:26, because it speaks of land and not of a building. The second
+  asked for it, because the region's page does ("Cite the drowned eastern land"). The region's page decides, so the record cites it.
 
 ## Needed outside this folder
 

@@ -36,7 +36,6 @@
    "other_owed": "The carved lintel must lie below the prow, and the scholar can be met before it on fine days.",
    "open": null,
    "said": [
-    "place_note:kothringi-ruin-m19-m79/people",
     "place_note:kothringi-ruin-m19-m79/present",
     "place_note:kothringi-ruin-m19-m79/hooks"
    ]
@@ -121,6 +120,55 @@
    "open": null,
    "said": [
     "place_note:outpost-m23-m80/economy"
+   ]
+  },
+  {
+   "id": "outpost-23-m64.thornway-guards-from-fort",
+   "who": "the soldiers of Thornway Watch",
+   "home": "outpost-23-m64",
+   "other": "fort-thornmoth",
+   "kind": "works",
+   "people": [
+    "fort-thornmoth.2P8DTX64M9TN484ZACF1JCT05X"
+   ],
+   "tie": "A sergeant and four soldiers from Fort Thornmoth each serve a season at Thornway Watch with a Dunmer runner, and the fort sends them flour. The runner sells dye and takes the bets on the fights in the pit.",
+   "home_owed": "Guards who serve a season and a runner who takes the bets.",
+   "other_owed": "Garrison members who go out to the watch for a season, and someone at the fort who speaks of them.",
+   "open": null,
+   "said": [
+    "place_note:outpost-23-m64/people",
+    "place_note:outpost-23-m64/economy"
+   ]
+  },
+  {
+   "id": "outpost-23-m64.carver-cart-abandoned",
+   "who": "a stone-carver of Tsonac",
+   "home": "outpost-23-m64",
+   "other": "tsonac",
+   "kind": "hook",
+   "people": [],
+   "tie": "A stone-carver of Tsonac left his cart on the track beyond the well at Thornway Watch, after a giant snake had killed its ox.",
+   "home_owed": "Place the abandoned cart on the track.",
+   "other_owed": "Give Tsonac the carver or his kin, who ask after the cart.",
+   "open": null,
+   "said": [
+    "place_note:outpost-23-m64/hooks"
+   ]
+  },
+  {
+   "id": "tselan.tselan-sealed-chamber",
+   "who": "Tselan's elder",
+   "home": "tselan",
+   "other": "tsonac",
+   "kind": "hook",
+   "people": [],
+   "tie": "Tselan's elder has sent for Akeeta-Sul, the tree-minder of Tsonac, who waits at the broken wall and will not have anything else opened. A hired man whom the elder does not know is already in the chamber with a chisel.",
+   "home_owed": "The elder, the sealed chamber and the hired man in it.",
+   "other_owed": "Give Tsonac the tree-minder Akeeta-Sul, who may travel to Tselan.",
+   "open": null,
+   "said": [
+    "place_note:tselan/hooks",
+    "place_note:tselan/present"
    ]
   }
  ],
