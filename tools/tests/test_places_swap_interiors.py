@@ -115,6 +115,10 @@ def test_a_piece_given_only_a_name_stands_as_its_maker_set_it(tmp_path):
     sc = SimpleNamespace(space="Crypt", refs={r["id"]: r for r in (named, moved)}, maker_src=tmp_path,
                          info={"copy_of": "src/Crypt"}, files={"spaces": {"Crypt": {"refs": [named, moved]}}})
     assert interiors.hand_made(sc) == {"S:2"}
+    ours = {**made, "id": "K:1", "why": "a kit's own row"}
+    sc = SimpleNamespace(space="Hall", refs={"K:1": ours}, maker_src=tmp_path, info={"copy_of": "Skyrim.esm/Prison", "cut": {"empty": True}},
+                         files={"spaces": {"Hall": {"refs": [ours]}}})
+    assert interiors.hand_made(sc) == {"K:1"}, "a kit's room that takes a cell's header alone has no source rows to read"
 
 
 def test_alike_flags_a_copied_room_and_passes_a_refurnished_one():

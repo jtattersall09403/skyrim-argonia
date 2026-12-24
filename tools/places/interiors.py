@@ -941,7 +941,7 @@ def _as_its_maker_set_it(sc) -> set[str]:
     from pathlib import Path
     own = {r.get("src") or r["id"]: r for r in (sc.files["spaces"].get(sc.space) or {}).get("refs") or []
            if r.get("pos") and not r.get("removed") and not r.get("added")}
-    if not (src and of and own):
+    if not (src and of and own) or ((sc.info.get("cut") or {}).get("empty")):      # a kit's room takes only a cell's header
         return set()
     out, at = set(), Path(src) / "spaces" / of.split("/", 1)[-1] / "refs.jsonl"
     if not at.exists():        # a kit's room: the cell it names lends its light and sound, and its maker set nothing in it
