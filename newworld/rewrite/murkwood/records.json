@@ -129,11 +129,6 @@
      "kind": "boss-chest",
      "detail": "the courier's strongbox on the top landing, with archer's gloves and silver in it",
      "count": 1
-    },
-    {
-     "kind": "free-bed",
-     "detail": "the scouts' bedding in the yard",
-     "count": 1
     }
    ],
    "made": {
@@ -1676,7 +1671,7 @@
     },
     {
      "aspect": "history",
-     "text": "Root-Folk gatherers tapped the root for three generations, because it ran shallow here and boats could load. When it died its own weight tore it from the undercut bank.",
+     "text": "Root-Folk gatherers tapped the root for three generations, because it ran shallow here and boats could load. When it died it broke out of the undercut bank.",
      "tier": "EXTRAPOLATED"
     },
     {
