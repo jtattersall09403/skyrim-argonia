@@ -20,6 +20,7 @@
   {
    "id": "outpost-m11-m63.PF9DWPC1Z8Q6BZZQGDCJPX7A7W",
    "name": "Zee-nassa",
+   "cast": "npc.mn02.zee-nassa",
    "sex": "female",
    "race": "ArgonianRace",
    "culture_id": "jade",
@@ -206,6 +207,7 @@
   {
    "id": "outpost-m11-m63.MJRXAYG82RBZK5KDN35979C2A5",
    "name": "Sinks-Slowly",
+   "cast": "npc.mn02.sinks-slowly",
    "sex": "female",
    "race": "ArgonianRace",
    "culture_id": "jade",
