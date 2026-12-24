@@ -15,6 +15,8 @@ marked fixed the moment its fix is on main. Only the cards named are marked: nev
 `make land` refuses a change from a branch that has started cards (`work_status.py start` there, or with the branch
 as its lane) and names neither `Cures:` nor `Open:` for each that is still unfixed.
 
+A `Cards:` line only says `none - <why>`: a card on one is marked being worked on, never fixed, and land says so.
+
     card_marks.py check BASE     the lane check's rule; exit 1 with one line a card to name
     card_marks.py mark BASE      land.sh: write the marks of every `Cures:` line in BASE..HEAD; prints what it marked
 """
@@ -264,6 +266,14 @@ NAMED = re.compile(r"\bask:([a-z0-9-]+)|\b(i\d+-[a-z0-9-]+)\b")
 ITEMS = re.compile(r"#(\d+)[,:]? items? (\d+(?:(?:, | and |, and )\d+)*)(?![\d-]| to )", re.I)
 
 
+def cards_line(base: str, cwd: Path = ROOT) -> list[str]:
+    """Cards a `Cards:` line names with neither `Cures:` nor `Open:`: named, and not said cured or part done."""
+    cures, opens = trailers(base, cwd)
+    body = _git("log", "--format=%B", f"{base}..HEAD", cwd=cwd)
+    named = [c for m in re.finditer(r"^\s*Cards:\s*(.+)$", body, re.M) for c in CARD.findall(m.group(1))]
+    return sorted({c for c in named if c not in cures and c not in opens and not settled(c, cwd)})
+
+
 def mentioned(base: str, cwd: Path = ROOT) -> dict[str, str]:
     """{card: the commit} of every ask a commit of base..HEAD names anywhere in its message, by its id (`ask:i131-50`,
     `i131-50`) or as the owner's item (`#131 items 50, 52`: its ask and its ledger row). Not a card on an `Open:` line of
@@ -353,6 +363,8 @@ def check(base: str, cwd: Path = ROOT) -> list[str]:
     if not mine and not cures and not opens and not none_said(base, cwd):
         bad.append("no card named: add to a commit message the card this change works on, `Cures: <card>` or "
                    "`Open: <card> - <why>`, or `Cards: none - <why>` when it works on no card of the board")
+    bad += [f"{c}: on a `Cards:` line, which only says `none - <why>`: write `Cures: {c}` (all of it is in this "
+            f"change) or `Open: {c} - <what is left>`" for c in cards_line(base, cwd) if c not in left]
     return bad + unknown(cures, cwd) + guard_faults(base, cwd)
 
 
@@ -465,6 +477,8 @@ def mark(base: str, cwd: Path = ROOT) -> list[str]:
     have = {r["item"] for r in _status(cwd) if r.get("state") == "start"}
     at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     with (cwd / "docs" / "work-status.jsonl").open("a") as h:
+        for card in cards_line(base, cwd):   # never left "not started"; land prints it to be settled
+            opens.setdefault(card, "named on a Cards line")
         for card in opens:   # a card cured here is fixed, never "being worked on": only an open one is started
             if card.startswith("red-"):
                 continue
@@ -525,7 +539,11 @@ def main(argv=None) -> int:
         for b in bad:
             print(f"card marks: {b}")
         return 1 if bad else 0
+    loose = cards_line(argv[1])
     got = mark(argv[1])
+    for c in loose:   # said by land.sh even while the lane check's rule is off
+        print(f"card marks: NOT MARKED FIXED {c}: named on a `Cards:` line; if all of it is in this change run "
+              f"`python3 tooling/work_status.py done {c}:landed --evidence <sha>`", file=sys.stderr)
     print(f"card marks: marked {', '.join(got)}" if got else "card marks: nothing named cured")
     return 0
 

@@ -86,6 +86,16 @@ def test_a_change_that_names_no_card_says_so_in_one_line(tmp_path):
     assert CM.check("origin/main", r) == []
 
 
+def test_a_card_on_a_cards_line_is_said_and_shown_being_worked_on_never_fixed(tmp_path, capsys, monkeypatch):
+    r = repo(tmp_path)
+    sh(r, f"{G} commit -q --allow-empty -m 'the map' -m 'Cards: ask:helstrom-local-map'")
+    assert CM.cards_line("origin/main", r) == ["ask:helstrom-local-map"]
+    assert any("Cards:" in b and "Cures: ask:helstrom-local-map" in b for b in CM.check("origin/main", r))
+    CM.mark("origin/main", r)
+    st = [json.loads(x) for x in (r / "docs/work-status.jsonl").read_text().splitlines() if x.strip()]
+    assert [x["state"] for x in st if x["item"] == "ask:helstrom-local-map"] == ["start"]
+
+
 def test_a_cure_names_its_guard_and_its_skill_and_a_red_always_a_skill_changed_with_it(tmp_path):
     """Owner, chat, 2026-12-08: "Put something in place that somehow enforces you not to do the 'Cured once, with
     nothing stopping a repeat' thing again"."""
