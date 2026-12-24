@@ -1,0 +1,152 @@
+{
+ "save_id": "agent-20261224T083126",
+ "place_id": "imperial-ruin-m25-m85",
+ "name": "The pier's own cargo now stands along its south side; the earlier crates and cask on its north side are taken up, so it is walked end to end",
+ "at": "2026-12-24T08:31:26Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "imperial-ruin-m25-m85.LOOK004PNPLACE",
+   "call": "fault",
+   "before": {
+    "id": "imperial-ruin-m25-m85.LOOK004PNPLACE",
+    "base": "Skyrim.esm:07A617",
+    "kind": "clutter",
+    "pos": [
+     -233420.0,
+     -13962.0,
+     105.32
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": [
+      "imperial-ruin-m25-m85.X7CQ7ZV71XT99EMD36VVNB6926",
+      "imperial-ruin-m25-m85.1MTS5VGP6DSJD1JXSNVMHQY0R1"
+     ]
+    },
+    "why": "tonight's landed goods at the pier's root, a second crate beside the long one; against the deck's north edge beside the cask, so the pier's width stays walkable past it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-24T08:31:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "imperial-ruin-m25-m85.LOOK005PNPLACE",
+   "call": "fault",
+   "before": {
+    "id": "imperial-ruin-m25-m85.LOOK005PNPLACE",
+    "base": "Skyrim.esm:08771D",
+    "kind": "container",
+    "pos": [
+     -233498.0,
+     -13960.0,
+     80.22
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": [
+      "imperial-ruin-m25-m85.X7CQ7ZV71XT99EMD36VVNB6926",
+      "imperial-ruin-m25-m85.1MTS5VGP6DSJD1JXSNVMHQY0R1"
+     ]
+    },
+    "why": "a cask of brandy landed tonight, stood at the pier's root with the crates",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-24T08:31:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "imperial-ruin-m25-m85.LOOK006PNPLACE",
+   "call": "fault",
+   "before": {
+    "id": "imperial-ruin-m25-m85.LOOK006PNPLACE",
+    "base": "Skyrim.esm:07A617",
+    "kind": "clutter",
+    "pos": [
+     -233914.0,
+     -13945.0,
+     104.78
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.34907
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "imperial-ruin-m25-m85.TTBTEP2V639Q0X8RDV0F0BKY0Y"
+    },
+    "why": "Marus Venatus's crossbow watch at the pier: a crate at his back to rest the bow and bolts on through the night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-24T08:31:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "imperial-ruin-m25-m85.LOOK009PNPLACE",
+   "call": "fault",
+   "before": {
+    "id": "imperial-ruin-m25-m85.LOOK009PNPLACE",
+    "base": "Skyrim.esm:07A60B",
+    "kind": "clutter",
+    "pos": [
+     -233185.0,
+     -13951.0,
+     99.85
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "imperial-ruin-m25-m85.X7CQ7ZV71XT99EMD36VVNB6926"
+    },
+    "why": "tonight's landed goods: a long crate laid along the pier's north edge, clear of the way, waiting to be carried up to the hatch; laid along the deck at its north edge, so the pier's width stays walkable past it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-24T08:31:26Z"
+  }
+ ]
+}

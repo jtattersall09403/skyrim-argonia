@@ -347,7 +347,7 @@
  },
  "roles": {
   "candle": "ware:CandleDish",
-  "show bowl": ["_ResourcePack.esl:000116", "_ResourcePack.esl:000117", "Skyrim.esm:03199A"],
+  "show bowl": ["ware:LeafTray", "King of the Murkmire.esp:08EADD", "Skyrim.esm:03199A", "Skyrim.esm:031941"],
   "jug": "_ResourcePack.esl:000118",
   "round basket": "_ResourcePack.esl:000115",
   "hamper": "ware:LiddedHamper",
@@ -516,5 +516,22 @@
    "least": 8,
    "cover": 0.6
   }
+ },
+ "frames": {
+  "about": "What dries on a frame modelled bare, hung along its rail",
+  "fish frame": {"hung": "Valenwood.esp:091DC9", "word": "hanging fish"}
+ },
+ "stalls": {
+  "about": "What a selling counter out of doors has round it beside what its builder wrote: things hung from its frame and stock at its back and ends, by what is sold there (`of`, words of its row, the first that fits); `sells` is laid beside a list too short to fill the top. Skyrim's own stocked stalls: 3 hung and 6 on the ground by the middle one (newworld/sources/life/skyrim_markets.json, stocked_hung, stocked_on_the_ground)",
+  "hung": 3,
+  "stock": 6,
+  "kinds": [
+   {"of": "fish|eel|catch", "hung": ["hanging fish", "hanging basket"], "stock": ["net basket", "wide basket", "deep basket", "tied sack"]},
+   {"of": "cooked|soup|noodle|supper|meal", "hung": ["hanging fish", "drying elves ear", "hanging basket"], "stock": ["tied sack", "wide jar", "short firewood", "wide basket"]},
+   {"of": "fruit|herb|root|leaf|yam|leek", "hung": ["drying elves ear", "hanging basket", "drying frost mirriam"], "stock": ["wide basket", "crate", "deep basket", "tied sack"]},
+   {"of": "pots?|jars?|glaze", "hung": ["hanging basket"], "stock": ["wide jar", "crate", "tall jar"], "sells": ["_ResourcePack.esl:000118", "_ResourcePack.esl:00011A", "Skyrim.esm:0B9BDC", "Skyrim.esm:03199A"]},
+   {"of": "baskets?", "hung": ["hanging basket"], "stock": ["lidded basket", "wide basket", "deep basket"], "sells": ["King of the Murkmire.esp:08EADD", "_ResourcePack.esl:000115"]},
+   {"of": "", "hung": ["hanging basket", "drying elves ear"], "stock": ["crate", "lidded basket", "wide jar", "deep basket"]}
+  ]
  }
 }

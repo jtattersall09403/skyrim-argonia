@@ -1,0 +1,2290 @@
+{
+ "source": "Skyrim.esm",
+ "unit": "things within 10 m of a village house's door",
+ "yards": [
+  {
+   "at": [
+    1672.3,
+    1610.8,
+    -66.3
+   ],
+   "things": 1,
+   "kinds": 1,
+   "hold": 0,
+   "sit": 1,
+   "what": {
+    "DragonPerchTower": 1
+   }
+  },
+  {
+   "at": [
+    1678.5,
+    1604.6,
+    -66.3
+   ],
+   "things": 1,
+   "kinds": 1,
+   "hold": 0,
+   "sit": 1,
+   "what": {
+    "DragonPerchTower": 1
+   }
+  },
+  {
+   "at": [
+    1675.0,
+    1613.3,
+    -98.7
+   ],
+   "things": 1,
+   "kinds": 1,
+   "hold": 0,
+   "sit": 0,
+   "what": {
+    "IcicleBigSingle": 1
+   }
+  },
+  {
+   "at": [
+    1680.9,
+    1607.3,
+    -98.7
+   ],
+   "things": 1,
+   "kinds": 1,
+   "hold": 0,
+   "sit": 0,
+   "what": {
+    "IcicleBigClump": 1
+   }
+  },
+  {
+   "at": [
+    -398.5,
+    -1258.1,
+    -39.9
+   ],
+   "things": 0,
+   "kinds": 0,
+   "hold": 0,
+   "sit": 0,
+   "what": {}
+  },
+  {
+   "at": [
+    -398.0,
+    -1258.4,
+    -43.1
+   ],
+   "things": 6,
+   "kinds": 5,
+   "hold": 0,
+   "sit": 1,
+   "what": {
+    "FirewoodPileLarge": 2,
+    "HandCart01Wheel": 1,
+    "FirewoodPileSmall": 1,
+    "FirewoodPileMedium": 1,
+    "FarmBench01F": 1
+   }
+  },
+  {
+   "at": [
+    -682.5,
+    1551.7,
+    -199.1
+   ],
+   "things": 0,
+   "kinds": 0,
+   "hold": 0,
+   "sit": 0,
+   "what": {}
+  },
+  {
+   "at": [
+    1662.6,
+    1549.8,
+    -98.7
+   ],
+   "things": 0,
+   "kinds": 0,
+   "hold": 0,
+   "sit": 0,
+   "what": {}
+  },
+  {
+   "at": [
+    1617.5,
+    1594.9,
+    -98.7
+   ],
+   "things": 1,
+   "kinds": 1,
+   "hold": 0,
+   "sit": 0,
+   "what": {
+    "IcicleBigClump": 1
+   }
+  },
+  {
+   "at": [
+    -1912.8,
+    536.0,
+    -82.9
+   ],
+   "things": 8,
+   "kinds": 8,
+   "hold": 0,
+   "sit": 2,
+   "what": {
+    "FoodWineAlto": 1,
+    "FoodWineAltoA": 1,
+    "GlazedBowl": 1,
+    "CommonTableThin": 1,
+    "FarmBench01F": 1,
+    "CandleLanternwithCandle": 1,
+    "UpperTableRound": 1,
+    "UpperChair01FL": 1
+   }
+  },
+  {
+   "at": [
+    -691.3,
+    1539.0,
+    -194.2
+   ],
+   "things": 25,
+   "kinds": 13,
+   "hold": 6,
+   "sit": 0,
+   "what": {
+    "CrateSmall": 4,
+    "CrateSmallLong": 4,
+    "NobleShelf": 4,
+    "MiscSack02LargeFlat": 3,
+    "ShipKatariahWoodBeamStraight": 2,
+    "MiscSackLarge": 1,
+    "MiscSackLargeFlat": 1,
+    "MeadBarrel": 1,
+    "Barrel02Static": 1,
+    "BarrelIngredientCommon": 1,
+    "ShipRowBoat": 1,
+    "ShipLargeKatariah": 1
+   }
+  },
+  {
+   "at": [
+    -703.2,
+    1513.3,
+    -194.2
+   ],
+   "things": 33,
+   "kinds": 20,
+   "hold": 8,
+   "sit": 0,
+   "what": {
+    "CrateSmallLong": 4,
+    "MeadBarrel": 3,
+    "Barrel02Static": 3,
+    "BasicTankard": 3,
+    "MiscSack02LargeFlat": 2,
+    "CrateSmall": 2,
+    "BasicWoodenPlate": 2,
+    "MiscSackLarge": 2,
+    "TreasCWImperialChest": 1,
+    "MiscSack02SmallFlat": 1,
+    "MiscSackLargeFlat": 1,
+    "UpperTable": 1
+   }
+  },
+  {
+   "at": [
+    -682.3,
+    1551.7,
+    -207.5
+   ],
+   "things": 0,
+   "kinds": 0,
+   "hold": 0,
+   "sit": 0,
+   "what": {}
+  },
+  {
+   "at": [
+    -682.3,
+    1551.7,
+    -198.9
+   ],
+   "things": 0,
+   "kinds": 0,
+   "hold": 0,
+   "sit": 0,
+   "what": {}
+  },
+  {
+   "at": [
+    2415.5,
+    -1385.8,
+    153.6
+   ],
+   "things": 4,
+   "kinds": 3,
+   "hold": 3,
+   "sit": 0,
+   "what": {
+    "BarrelFood": 2,
+    "MiscSack02LargeFlat": 1,
+    "Basket": 1
+   }
+  },
+  {
+   "at": [
+    -461.5,
+    -1272.3,
+    -41.2
+   ],
+   "things": 0,
+   "kinds": 0,
+   "hold": 0,
+   "sit": 0,
+   "what": {}
+  },
+  {
+   "at": [
+    2441.6,
+    -1425.3,
+    154.5
+   ],
+   "things": 0,
+   "kinds": 0,
+   "hold": 0,
+   "sit": 0,
+   "what": {}
+  },
+  {
+   "at": [
+    766.6,
+    -514.3,
+    336.9
+   ],
+   "things": 0,
+   "kinds": 0,
+   "hold": 0,
+   "sit": 0,
+   "what": {}
+  },
+  {
+   "at": [
+    2032.9,
+    526.0,
+    -199.3
+   ],
+   "things": 23,
+   "kinds": 7,
+   "hold": 15,
+   "sit": 1,
+   "what": {
+    "BarrelFood": 15,
+    "Basket": 3,
+    "WoodPile": 1,
+    "BasicTankard": 1,
+    "BasicWoodenBowl": 1,
+    "Bucket02a": 1,
+    "FrozenMarshIceFloeL": 1
+   }
+  },
+  {
+   "at": [
+    2009.9,
+    513.4,
+    -195.8
+   ],
+   "things": 4,
+   "kinds": 4,
+   "hold": 0,
+   "sit": 0,
+   "what": {
+    "CandleLanternwithCandle": 1,
+    "Bucket02b": 1,
+    "Bucket02a": 1,
+    "FishRack": 1
+   }
+  },
+  {
+   "at": [
+    1998.9,
+    502.6,
+    -199.4
+   ],
+   "things": 11,
+   "kinds": 8,
+   "hold": 0,
+   "sit": 3,
+   "what": {
+    "WoodPile": 2,
+    "BasicTankard": 2,
+    "Ale": 2,
+    "CraftingBlacksmithSharpeningWheel": 1,
+    "ArmorIronBoots": 1,
+    "ArmorHideHelmet": 1,
+    "Bucket02a": 1,
+    "UpperNightstand": 1
+   }
+  },
+  {
+   "at": [
+    1990.4,
+    494.4,
+    -199.4
+   ],
+   "things": 20,
+   "kinds": 13,
+   "hold": 2,
+   "sit": 3,
+   "what": {
+    "WoodPile": 3,
+    "Basket": 3,
+    "BasicTankard": 2,
+    "Ale": 2,
+    "BarrelFood": 2,
+    "ArmorIronBoots": 1,
+    "ArmorHideHelmet": 1,
+    "Bucket02a": 1,
+    "UpperNightstand": 1,
+    "Drum": 1,
+    "ClothesFarmBoots": 1,
+    "ClothesFarmClothes": 1
+   }
+  },
+  {
+   "at": [
+    1975.6,
+    538.1,
+    -181.3
+   ],
+   "things": 12,
+   "kinds": 9,
+   "hold": 1,
+   "sit": 0,
+   "what": {
+    "BasicWoodenBowl": 2,
+    "HandCart": 2,
+    "FishRack": 2,
+    "BasketClosed": 1,
+    "BasicTankard": 1,
+    "Barrel02Static": 1,
+    "BarrelFood": 1,
+    "CrateSmall01Weathered": 1,
+    "CommonCrate": 1
+   }
+  },
+  {
+   "at": [
+    752.0,
+    -523.0,
+    333.2
+   ],
+   "things": 0,
+   "kinds": 0,
+   "hold": 0,
+   "sit": 0,
+   "what": {}
+  },
+  {
+   "at": [
+    752.0,
+    -508.3,
+    333.2
+   ],
+   "things": 1,
+   "kinds": 1,
+   "hold": 0,
+   "sit": 0,
+   "what": {
+    "snowmelts": 1
+   }
+  },
+  {
+   "at": [
+    766.6,
+    -517.0,
+    336.9
+   ],
+   "things": 0,
+   "kinds": 0,
+   "hold": 0,
+   "sit": 0,
+   "what": {}
+  },
+  {
+   "at": [
+    770.0,
+    -488.7,
+    338.3
+   ],
+   "things": 0,
+   "kinds": 0,
+   "hold": 0,
+   "sit": 0,
+   "what": {}
+  },
+  {
+   "at": [
+    768.9,
+    -535.8,
+    338.2
+   ],
+   "things": 0,
+   "kinds": 0,
+   "hold": 0,
+   "sit": 0,
+   "what": {}
+  },
+  {
+   "at": [
+    516.2,
+    -1312.7,
+    194.3
+   ],
+   "things": 0,
+   "kinds": 0,
+   "hold": 0,
+   "sit": 0,
+   "what": {}
+  },
+  {
+   "at": [
+    505.0,
+    -1313.0,
+    188.1
+   ],
+   "things": 1,
+   "kinds": 1,
+   "hold": 0,
+   "sit": 0,
+   "what": {
+    "dunNeugradBanditJournal": 1
+   }
+  },
+  {
+   "at": [
+    475.0,
+    -1317.7,
+    188.3
+   ],
+   "things": 5,
+   "kinds": 4,
+   "hold": 1,
+   "sit": 0,
+   "what": {
+    "CrateSmall03Weathered": 2,
+    "MeadBarrel": 1,
+    "CrateSmallLong04Weathered": 1,
+    "MiscSackSmall": 1
+   }
+  },
+  {
+   "at": [
+    475.0,
+    -1347.9,
+    205.3
+   ],
+   "things": 2,
+   "kinds": 2,
+   "hold": 1,
+   "sit": 0,
+   "what": {
+    "TreasBanditChest": 1,
+    "dunTreasMapFortNeugrad": 1
+   }
+  },
+  {
+   "at": [
+    1672.7,
+    1600.8,
+    -161.0
+   ],
+   "things": 0,
+   "kinds": 0,
+   "hold": 0,
+   "sit": 0,
+   "what": {}
+  },
+  {
+   "at": [
+    1665.9,
+    1620.1,
+    -110.6
+   ],
+   "things": 0,
+   "kinds": 0,
+   "hold": 0,
+   "sit": 0,
+   "what": {}
+  },
+  {
+   "at": [
+    440.7,
+    883.3,
+    -136.9
+   ],
+   "things": 0,
+   "kinds": 0,
+   "hold": 0,
+   "sit": 0,
+   "what": {}
+  },
+  {
+   "at": [
+    314.2,
+    -652.6,
+    1.5
+   ],
+   "things": 6,
+   "kinds": 4,
+   "hold": 2,
+   "sit": 0,
+   "what": {
+    "Bucket": 2,
+    "BarrelFood": 2,
+    "FirewoodPileMedium": 1,
+    "FirewoodPileLarge": 1
+   }
+  },
+  {
+   "at": [
+    -2005.4,
+    110.0,
+    -53.6
+   ],
+   "things": 0,
+   "kinds": 0,
+   "hold": 0,
+   "sit": 0,
+   "what": {}
+  },
+  {
+   "at": [
+    -1998.9,
+    92.6,
+    -53.6
+   ],
+   "things": 0,
+   "kinds": 0,
+   "hold": 0,
+   "sit": 0,
+   "what": {}
+  },
+  {
+   "at": [
+    -2002.0,
+    101.0,
+    -53.6
+   ],
+   "things": 0,
+   "kinds": 0,
+   "hold": 0,
+   "sit": 0,
+   "what": {}
+  },
+  {
+   "at": [
+    -2003.1,
+    103.9,
+    -53.6
+   ],
+   "things": 0,
+   "kinds": 0,
+   "hold": 0,
+   "sit": 0,
+   "what": {}
+  },
+  {
+   "at": [
+    -2001.2,
+    98.1,
+    -53.6
+   ],
+   "things": 0,
+   "kinds": 0,
+   "hold": 0,
+   "sit": 0,
+   "what": {}
+  },
+  {
+   "at": [
+    2376.7,
+    -1064.5,
+    128.9
+   ],
+   "things": 0,
+   "kinds": 0,
+   "hold": 0,
+   "sit": 0,
+   "what": {}
+  },
+  {
+   "at": [
+    2387.4,
+    -1037.3,
+    120.8
+   ],
+   "things": 0,
+   "kinds": 0,
+   "hold": 0,
+   "sit": 0,
+   "what": {}
+  },
+  {
+   "at": [
+    2376.6,
+    -1052.8,
+    122.0
+   ],
+   "things": 4,
+   "kinds": 4,
+   "hold": 0,
+   "sit": 1,
+   "what": {
+    "IronWarAxe": 1,
+    "HotIron": 1,
+    "Bucket": 1,
+    "CraftingBlacksmithArmorWorkbench": 1
+   }
+  },
+  {
+   "at": [
+    2359.7,
+    -1062.9,
+    137.6
+   ],
+   "things": 0,
+   "kinds": 0,
+   "hold": 0,
+   "sit": 0,
+   "what": {}
+  },
+  {
+   "at": [
+    2452.6,
+    -1334.9,
+    159.1
+   ],
+   "things": 20,
+   "kinds": 13,
+   "hold": 1,
+   "sit": 2,
+   "what": {
+    "BasicTankard": 3,
+    "Barrel02Static": 3,
+    "FoodSalmonCooked": 2,
+    "BasicWoodenPlate": 2,
+    "Rug": 2,
+    "CommonTableSquare": 1,
+    "CommonChair01R": 1,
+    "CommonChair01L": 1,
+    "FoodMead": 1,
+    "BarrelFish": 1,
+    "weapBasicFork": 1,
+    "weapBasicKnife": 1
+   }
+  },
+  {
+   "at": [
+    -950.7,
+    -398.3,
+    9.5
+   ],
+   "things": 4,
+   "kinds": 4,
+   "hold": 0,
+   "sit": 0,
+   "what": {
+    "BoneHumanLegR": 1,
+    "BoneHumanFootR": 1,
+    "BoneHumanSkull": 1,
+    "BoneHumanArmR": 1
+   }
+  },
+  {
+   "at": [
+    -994.3,
+    -343.3,
+    0.9
+   ],
+   "things": 7,
+   "kinds": 7,
+   "hold": 0,
+   "sit": 1,
+   "what": {
+    "CWDummyWeapon2HSons": 1,
+    "CWDummyWeapon2HImperial": 1,
+    "CWDummyHelmetSons": 1,
+    "CWDummyHelmetImperial": 1,
+    "CWDummySwordImperial": 1,
+    "HandCart01Wheel": 1,
+    "CraftingBlacksmithArmorWorkbench": 1
+   }
+  },
+  {
+   "at": [
+    -1040.3,
+    -372.4,
+    6.3
+   ],
+   "things": 0,
+   "kinds": 0,
+   "hold": 0,
+   "sit": 0,
+   "what": {}
+  },
+  {
+   "at": [
+    -1041.2,
+    -362.8,
+    12.0
+   ],
+   "things": 0,
+   "kinds": 0,
+   "hold": 0,
+   "sit": 0,
+   "what": {}
+  },
+  {
+   "at": [
+    -961.4,
+    -385.1,
+    -0.3
+   ],
+   "things": 1,
+   "kinds": 1,
+   "hold": 0,
+   "sit": 0,
+   "what": {
+    "BasicTankard": 1
+   }
+  },
+  {
+   "at": [
+    -979.0,
+    -381.1,
+    19.0
+   ],
+   "things": 3,
+   "kinds": 3,
+   "hold": 1,
+   "sit": 0,
+   "what": {
+    "CrateSmall": 1,
+    "BarrelFood": 1,
+    "Lantern": 1
+   }
+  },
+  {
+   "at": [
+    -969.2,
+    -386.1,
+    11.9
+   ],
+   "things": 3,
+   "kinds": 2,
+   "hold": 0,
+   "sit": 2,
+   "what": {
+    "CommonChair": 2,
+    "CommonTableRound": 1
+   }
+  },
+  {
+   "at": [
+    -973.5,
+    -374.8,
+    12.0
+   ],
+   "things": 1,
+   "kinds": 1,
+   "hold": 0,
+   "sit": 0,
+   "what": {
+    "CandleLanternwithCandle": 1
+   }
+  },
+  {
+   "at": [
+    -1021.1,
+    -385.6,
+    9.1
+   ],
+   "things": 0,
+   "kinds": 0,
+   "hold": 0,
+   "sit": 0,
+   "what": {}
+  },
+  {
+   "at": [
+    -982.8,
+    -383.8,
+    30.4
+   ],
+   "things": 0,
+   "kinds": 0,
+   "hold": 0,
+   "sit": 0,
+   "what": {}
+  },
+  {
+   "at": [
+    522.0,
+    -1331.2,
+    167.1
+   ],
+   "things": 0,
+   "kinds": 0,
+   "hold": 0,
+   "sit": 0,
+   "what": {}
+  },
+  {
+   "at": [
+    -920.6,
+    -417.2,
+    -30.5
+   ],
+   "things": 0,
+   "kinds": 0,
+   "hold": 0,
+   "sit": 0,
+   "what": {}
+  },
+  {
+   "at": [
+    -950.9,
+    -391.8,
+    1.5
+   ],
+   "things": 0,
+   "kinds": 0,
+   "hold": 0,
+   "sit": 0,
+   "what": {}
+  },
+  {
+   "at": [
+    420.2,
+    854.3,
+    -129.1
+   ],
+   "things": 0,
+   "kinds": 0,
+   "hold": 0,
+   "sit": 0,
+   "what": {}
+  },
+  {
+   "at": [
+    400.4,
+    850.9,
+    -127.6
+   ],
+   "things": 0,
+   "kinds": 0,
+   "hold": 0,
+   "sit": 0,
+   "what": {}
+  },
+  {
+   "at": [
+    409.3,
+    906.4,
+    -127.2
+   ],
+   "things": 0,
+   "kinds": 0,
+   "hold": 0,
+   "sit": 0,
+   "what": {}
+  },
+  {
+   "at": [
+    385.9,
+    900.1,
+    -132.8
+   ],
+   "things": 0,
+   "kinds": 0,
+   "hold": 0,
+   "sit": 0,
+   "what": {}
+  },
+  {
+   "at": [
+    419.6,
+    913.4,
+    -115.8
+   ],
+   "things": 5,
+   "kinds": 4,
+   "hold": 1,
+   "sit": 1,
+   "what": {
+    "ResistFrost": 2,
+    "TreasBanditChestBoss": 1,
+    "FoodWineAlto": 1,
+    "CommonChair": 1
+   }
+  },
+  {
+   "at": [
+    -234.6,
+    -93.9,
+    -82.5
+   ],
+   "things": 0,
+   "kinds": 0,
+   "hold": 0,
+   "sit": 0,
+   "what": {}
+  },
+  {
+   "at": [
+    -212.7,
+    -147.0,
+    -70.7
+   ],
+   "things": 1,
+   "kinds": 1,
+   "hold": 0,
+   "sit": 0,
+   "what": {
+    "ImpWoodbeam": 1
+   }
+  },
+  {
+   "at": [
+    -224.6,
+    -113.1,
+    -70.2
+   ],
+   "things": 3,
+   "kinds": 3,
+   "hold": 1,
+   "sit": 0,
+   "what": {
+    "BarrelIngredientUncommon": 1,
+    "DummyPotion": 1,
+    "IronDagger": 1
+   }
+  },
+  {
+   "at": [
+    -1560.0,
+    564.5,
+    -72.2
+   ],
+   "things": 0,
+   "kinds": 0,
+   "hold": 0,
+   "sit": 0,
+   "what": {}
+  },
+  {
+   "at": [
+    2452.6,
+    -1382.3,
+    159.1
+   ],
+   "things": 0,
+   "kinds": 0,
+   "hold": 0,
+   "sit": 0,
+   "what": {}
+  },
+  {
+   "at": [
+    2430.3,
+    -1372.0,
+    155.4
+   ],
+   "things": 2,
+   "kinds": 2,
+   "hold": 0,
+   "sit": 1,
+   "what": {
+    "Broom": 1,
+    "CommonBench": 1
+   }
+  },
+  {
+   "at": [
+    2404.8,
+    -1378.6,
+    153.6
+   ],
+   "things": 6,
+   "kinds": 5,
+   "hold": 1,
+   "sit": 1,
+   "what": {
+    "Basket": 2,
+    "Broom": 1,
+    "CommonBench": 1,
+    "BarrelFish": 1,
+    "Bucket": 1
+   }
+  },
+  {
+   "at": [
+    2424.7,
+    -1406.5,
+    153.6
+   ],
+   "things": 2,
+   "kinds": 2,
+   "hold": 2,
+   "sit": 0,
+   "what": {
+    "MiscSack02Large": 1,
+    "MiscSackLarge": 1
+   }
+  },
+  {
+   "at": [
+    1934.6,
+    -505.6,
+    -123.4
+   ],
+   "things": 1,
+   "kinds": 1,
+   "hold": 1,
+   "sit": 0,
+   "what": {
+    "TreasBanditChest": 1
+   }
+  },
+  {
+   "at": [
+    1950.7,
+    -493.5,
+    -122.3
+   ],
+   "things": 5,
+   "kinds": 5,
+   "hold": 0,
+   "sit": 2,
+   "what": {
+    "CraftingCookingPotLG": 1,
+    "HayScatter": 1,
+    "Bedroll01L": 1,
+    "Campfire01Burning": 1,
+    "Spit": 1
+   }
+  },
+  {
+   "at": [
+    -1533.4,
+    551.5,
+    -70.9
+   ],
+   "things": 3,
+   "kinds": 2,
+   "hold": 0,
+   "sit": 1,
+   "what": {
+    "HagravenTusks": 2,
+    "Bedroll": 1
+   }
+  },
+  {
+   "at": [
+    -1554.2,
+    555.1,
+    -54.9
+   ],
+   "things": 7,
+   "kinds": 7,
+   "hold": 0,
+   "sit": 0,
+   "what": {
+    "DummyPotion": 1,
+    "HagravenDeadSkeeverHead": 1,
+    "HagravenDeadGoatPole": 1,
+    "HagravenTusks": 1,
+    "HuntingBow": 1,
+    "ExteriorWoodenTable": 1,
+    "CommonTableSquare": 1
+   }
+  },
+  {
+   "at": [
+    -1532.9,
+    544.1,
+    -54.9
+   ],
+   "things": 1,
+   "kinds": 1,
+   "hold": 0,
+   "sit": 0,
+   "what": {
+    "HagravenSticks": 1
+   }
+  },
+  {
+   "at": [
+    1568.3,
+    1442.6,
+    -127.0
+   ],
+   "things": 2,
+   "kinds": 2,
+   "hold": 1,
+   "sit": 0,
+   "what": {
+    "BarrelFood": 1,
+    "BoneDeerSkullHornedStatic": 1
+   }
+  },
+  {
+   "at": [
+    471.8,
+    1469.1,
+    -188.6
+   ],
+   "things": 0,
+   "kinds": 0,
+   "hold": 0,
+   "sit": 0,
+   "what": {}
+  },
+  {
+   "at": [
+    -527.4,
+    902.5,
+    -195.9
+   ],
+   "things": 1,
+   "kinds": 1,
+   "hold": 0,
+   "sit": 1,
+   "what": {
+    "FarmBench01F": 1
+   }
+  },
+  {
+   "at": [
+    -421.1,
+    -1253.5,
+    -42.3
+   ],
+   "things": 6,
+   "kinds": 3,
+   "hold": 0,
+   "sit": 0,
+   "what": {
+    "LeatherStrips": 4,
+    "CommonCrate": 1,
+    "FirewoodPileLarge": 1
+   }
+  },
+  {
+   "at": [
+    517.6,
+    1474.4,
+    -187.8
+   ],
+   "things": 0,
+   "kinds": 0,
+   "hold": 0,
+   "sit": 0,
+   "what": {}
+  },
+  {
+   "at": [
+    381.5,
+    1496.4,
+    -197.5
+   ],
+   "things": 0,
+   "kinds": 0,
+   "hold": 0,
+   "sit": 0,
+   "what": {}
+  },
+  {
+   "at": [
+    -205.9,
+    -138.7,
+    -79.6
+   ],
+   "things": 4,
+   "kinds": 3,
+   "hold": 0,
+   "sit": 0,
+   "what": {
+    "PracticeDummy": 2,
+    "CWFortGreymoorNoteArchery": 1,
+    "ArcheryTarget": 1
+   }
+  },
+  {
+   "at": [
+    -1160.6,
+    1663.3,
+    -30.3
+   ],
+   "things": 2,
+   "kinds": 1,
+   "hold": 0,
+   "sit": 0,
+   "what": {
+    "CandleLanternwithCandle": 2
+   }
+  },
+  {
+   "at": [
+    -1153.9,
+    1636.2,
+    -30.6
+   ],
+   "things": 1,
+   "kinds": 1,
+   "hold": 0,
+   "sit": 0,
+   "what": {
+    "CandleLanternwithCandle": 1
+   }
+  },
+  {
+   "at": [
+    -1136.9,
+    1640.8,
+    -30.6
+   ],
+   "things": 1,
+   "kinds": 1,
+   "hold": 0,
+   "sit": 0,
+   "what": {
+    "CandleLanternwithCandle": 1
+   }
+  },
+  {
+   "at": [
+    -1141.5,
+    1635.4,
+    -30.7
+   ],
+   "things": 2,
+   "kinds": 1,
+   "hold": 0,
+   "sit": 0,
+   "what": {
+    "CandleLanternwithCandle": 2
+   }
+  },
+  {
+   "at": [
+    444.9,
+    1542.9,
+    -196.7
+   ],
+   "things": 2,
+   "kinds": 2,
+   "hold": 0,
+   "sit": 0,
+   "what": {
+    "FirewoodPileMedium01_LightSN": 1,
+    "FirewoodPileLarge01_LightSN": 1
+   }
+  },
+  {
+   "at": [
+    295.3,
+    -662.8,
+    -1.7
+   ],
+   "things": 6,
+   "kinds": 4,
+   "hold": 2,
+   "sit": 1,
+   "what": {
+    "FirewoodPileLarge": 2,
+    "BarrelFood": 2,
+    "CommonChair01F": 1,
+    "FirewoodPileMedium": 1
+   }
+  },
+  {
+   "at": [
+    333.1,
+    -636.1,
+    -0.1
+   ],
+   "things": 8,
+   "kinds": 4,
+   "hold": 5,
+   "sit": 1,
+   "what": {
+    "BarrelFood": 5,
+    "Bucket": 1,
+    "FarmBench01F": 1,
+    "FirewoodPileLarge": 1
+   }
+  },
+  {
+   "at": [
+    336.5,
+    -675.1,
+    -0.3
+   ],
+   "things": 3,
+   "kinds": 1,
+   "hold": 0,
+   "sit": 0,
+   "what": {
+    "HayMound": 3
+   }
+  },
+  {
+   "at": [
+    305.2,
+    -639.1,
+    -1.2
+   ],
+   "things": 28,
+   "kinds": 16,
+   "hold": 1,
+   "sit": 2,
+   "what": {
+    "FoodCabbage": 6,
+    "WeaponRackMidACTIVATOR": 3,
+    "WeaponRackMid": 3,
+    "IngotSteel": 3,
+    "WeaponRackEndCap": 2,
+    "DummyWarhammer": 1,
+    "DummySword": 1,
+    "FarmBench01F": 1,
+    "FirewoodPileLarge": 1,
+    "Bucket": 1,
+    "Kettle": 1,
+    "BarrelFood": 1
+   }
+  },
+  {
+   "at": [
+    314.6,
+    -653.0,
+    -1.7
+   ],
+   "things": 16,
+   "kinds": 7,
+   "hold": 3,
+   "sit": 0,
+   "what": {
+    "FoodCabbage": 6,
+    "FirewoodPileLarge": 3,
+    "BarrelFood": 3,
+    "FirewoodPileMedium": 1,
+    "HandCart": 1,
+    "Kettle": 1,
+    "Bucket": 1
+   }
+  },
+  {
+   "at": [
+    309.5,
+    -687.6,
+    0.5
+   ],
+   "things": 5,
+   "kinds": 4,
+   "hold": 2,
+   "sit": 0,
+   "what": {
+    "BarrelFood": 2,
+    "FirewoodPileMedium": 1,
+    "FirewoodPileSmall": 1,
+    "FirewoodPileLarge": 1
+   }
+  },
+  {
+   "at": [
+    -1549.5,
+    568.0,
+    -79.5
+   ],
+   "things": 5,
+   "kinds": 2,
+   "hold": 0,
+   "sit": 0,
+   "what": {
+    "HagravenTusks": 3,
+    "HagravenSticks": 2
+   }
+  },
+  {
+   "at": [
+    -205.6,
+    -108.7,
+    -78.4
+   ],
+   "things": 4,
+   "kinds": 3,
+   "hold": 0,
+   "sit": 0,
+   "what": {
+    "Bucket": 2,
+    "CrateSmall": 1,
+    "Barrel02Static": 1
+   }
+  },
+  {
+   "at": [
+    395.2,
+    867.2,
+    -135.8
+   ],
+   "things": 2,
+   "kinds": 2,
+   "hold": 0,
+   "sit": 1,
+   "what": {
+    "TorchPermanantOn": 1,
+    "CraftingBlacksmithArmorWorkbench": 1
+   }
+  },
+  {
+   "at": [
+    2407.3,
+    -1027.0,
+    122.4
+   ],
+   "things": 0,
+   "kinds": 0,
+   "hold": 0,
+   "sit": 0,
+   "what": {}
+  },
+  {
+   "at": [
+    -991.1,
+    -358.1,
+    13.1
+   ],
+   "things": 5,
+   "kinds": 3,
+   "hold": 1,
+   "sit": 0,
+   "what": {
+    "Barrel02Static": 3,
+    "BarrelFood": 1,
+    "Bucket": 1
+   }
+  },
+  {
+   "at": [
+    1957.2,
+    -493.7,
+    -139.3
+   ],
+   "things": 1,
+   "kinds": 1,
+   "hold": 0,
+   "sit": 0,
+   "what": {
+    "TorchPermanantOn": 1
+   }
+  },
+  {
+   "at": [
+    1567.4,
+    1442.9,
+    -127.9
+   ],
+   "things": 3,
+   "kinds": 2,
+   "hold": 2,
+   "sit": 0,
+   "what": {
+    "BarrelFood": 2,
+    "BoneDeerSkullHornedStatic": 1
+   }
+  },
+  {
+   "at": [
+    1576.1,
+    1452.0,
+    -127.9
+   ],
+   "things": 10,
+   "kinds": 6,
+   "hold": 2,
+   "sit": 2,
+   "what": {
+    "FarmBench01F": 2,
+    "PeltHanging": 2,
+    "BoneDeerSkullHornedStatic": 2,
+    "BarrelFood": 2,
+    "Barrel02Static": 1,
+    "FirewoodPileLarge01_LightSN": 1
+   }
+  },
+  {
+   "at": [
+    1675.1,
+    1607.4,
+    -110.7
+   ],
+   "things": 0,
+   "kinds": 0,
+   "hold": 0,
+   "sit": 0,
+   "what": {}
+  },
+  {
+   "at": [
+    1549.8,
+    1471.4,
+    -128.7
+   ],
+   "things": 5,
+   "kinds": 2,
+   "hold": 0,
+   "sit": 0,
+   "what": {
+    "FirewoodPileLarge01_LightSN": 4,
+    "FirewoodPileMedium01_LightSN": 1
+   }
+  },
+  {
+   "at": [
+    1662.6,
+    1566.1,
+    -110.6
+   ],
+   "things": 1,
+   "kinds": 1,
+   "hold": 0,
+   "sit": 1,
+   "what": {
+    "NobleBench": 1
+   }
+  },
+  {
+   "at": [
+    1633.7,
+    1595.0,
+    -110.6
+   ],
+   "things": 1,
+   "kinds": 1,
+   "hold": 0,
+   "sit": 1,
+   "what": {
+    "NobleBench": 1
+   }
+  },
+  {
+   "at": [
+    1552.8,
+    1486.4,
+    -128.5
+   ],
+   "things": 4,
+   "kinds": 3,
+   "hold": 2,
+   "sit": 1,
+   "what": {
+    "BarrelFood": 2,
+    "FarmBench01F": 1,
+    "FirewoodPileMedium01_LightSN": 1
+   }
+  },
+  {
+   "at": [
+    -553.4,
+    905.4,
+    -196.7
+   ],
+   "things": 1,
+   "kinds": 1,
+   "hold": 0,
+   "sit": 1,
+   "what": {
+    "WoodPile": 1
+   }
+  },
+  {
+   "at": [
+    -541.5,
+    928.3,
+    -198.6
+   ],
+   "things": 2,
+   "kinds": 2,
+   "hold": 0,
+   "sit": 0,
+   "what": {
+    "FirewoodPileMedium01_LightSN": 1,
+    "FirewoodPileLarge01_LightSN": 1
+   }
+  },
+  {
+   "at": [
+    -546.6,
+    948.6,
+    -197.2
+   ],
+   "things": 3,
+   "kinds": 3,
+   "hold": 0,
+   "sit": 1,
+   "what": {
+    "FirewoodPileMedium01_LightSN": 1,
+    "FirewoodPileLarge01_LightSN": 1,
+    "FarmBench01F": 1
+   }
+  },
+  {
+   "at": [
+    -505.4,
+    941.1,
+    -198.8
+   ],
+   "things": 8,
+   "kinds": 7,
+   "hold": 1,
+   "sit": 2,
+   "what": {
+    "FarmBench01F": 2,
+    "BoneDeerSkullHornedStatic": 1,
+    "BoneDeerSkullStatic": 1,
+    "Bucket": 1,
+    "BarrelFood": 1,
+    "ShipRowBoat": 1,
+    "FrozenMarshIceFloeFrostS": 1
+   }
+  },
+  {
+   "at": [
+    -504.8,
+    915.6,
+    -197.3
+   ],
+   "things": 3,
+   "kinds": 2,
+   "hold": 2,
+   "sit": 1,
+   "what": {
+    "BarrelFood": 2,
+    "FarmBench01F": 1
+   }
+  },
+  {
+   "at": [
+    -526.1,
+    900.1,
+    -197.3
+   ],
+   "things": 3,
+   "kinds": 3,
+   "hold": 0,
+   "sit": 1,
+   "what": {
+    "FirewoodPileMedium01_LightSN": 1,
+    "FirewoodPileLarge01_LightSN": 1,
+    "FarmBench01F": 1
+   }
+  },
+  {
+   "at": [
+    -572.8,
+    936.4,
+    -197.2
+   ],
+   "things": 1,
+   "kinds": 1,
+   "hold": 0,
+   "sit": 1,
+   "what": {
+    "WoodPile": 1
+   }
+  },
+  {
+   "at": [
+    -1941.8,
+    581.4,
+    -82.4
+   ],
+   "things": 0,
+   "kinds": 0,
+   "hold": 0,
+   "sit": 0,
+   "what": {}
+  },
+  {
+   "at": [
+    -1913.1,
+    535.5,
+    -86.1
+   ],
+   "things": 0,
+   "kinds": 0,
+   "hold": 0,
+   "sit": 0,
+   "what": {}
+  },
+  {
+   "at": [
+    -1922.1,
+    553.9,
+    -84.1
+   ],
+   "things": 5,
+   "kinds": 5,
+   "hold": 0,
+   "sit": 2,
+   "what": {
+    "CraftingBlacksmithSharpeningWheel": 1,
+    "Axe": 1,
+    "FirewoodPileMedium": 1,
+    "HandCart01Wheel": 1,
+    "FarmBench01F": 1
+   }
+  },
+  {
+   "at": [
+    -441.0,
+    -1262.4,
+    -43.2
+   ],
+   "things": 7,
+   "kinds": 5,
+   "hold": 0,
+   "sit": 2,
+   "what": {
+    "FirewoodPileMedium": 2,
+    "FirewoodPileLarge": 2,
+    "FirewoodPileSmall": 1,
+    "CraftingBlacksmithArmorWorkbench": 1,
+    "FarmBench01F": 1
+   }
+  },
+  {
+   "at": [
+    -445.4,
+    -1236.0,
+    -44.6
+   ],
+   "things": 6,
+   "kinds": 6,
+   "hold": 0,
+   "sit": 1,
+   "what": {
+    "HorseTrough": 1,
+    "FirewoodPileLarge": 1,
+    "FirewoodPileSmall": 1,
+    "FirewoodPileMedium": 1,
+    "Barrel02Static": 1,
+    "FarmBench01F": 1
+   }
+  },
+  {
+   "at": [
+    -461.2,
+    -1272.8,
+    -44.4
+   ],
+   "things": 3,
+   "kinds": 3,
+   "hold": 1,
+   "sit": 1,
+   "what": {
+    "WoodChoppingBlock": 1,
+    "Barrel02Static": 1,
+    "BarrelFood": 1
+   }
+  },
+  {
+   "at": [
+    -420.3,
+    -1250.5,
+    -42.3
+   ],
+   "things": 2,
+   "kinds": 2,
+   "hold": 0,
+   "sit": 0,
+   "what": {
+    "FirewoodPileMedium": 1,
+    "FirewoodPileLarge": 1
+   }
+  },
+  {
+   "at": [
+    -460.3,
+    -1251.3,
+    -44.1
+   ],
+   "things": 11,
+   "kinds": 6,
+   "hold": 1,
+   "sit": 0,
+   "what": {
+    "FoodCabbage": 6,
+    "Broom": 1,
+    "Bucket": 1,
+    "HandCart01Wheel": 1,
+    "Barrel02Static": 1,
+    "BarrelFood": 1
+   }
+  },
+  {
+   "at": [
+    -436.5,
+    -1217.2,
+    -44.4
+   ],
+   "things": 7,
+   "kinds": 5,
+   "hold": 0,
+   "sit": 1,
+   "what": {
+    "Barrel02Static": 3,
+    "FarmBench01F": 1,
+    "FirewoodPileMedium": 1,
+    "FirewoodPileSmall": 1,
+    "FirewoodPileLarge": 1
+   }
+  },
+  {
+   "at": [
+    -1440.8,
+    1197.6,
+    -170.4
+   ],
+   "things": 3,
+   "kinds": 2,
+   "hold": 2,
+   "sit": 1,
+   "what": {
+    "BarrelFood": 2,
+    "WoodPile": 1
+   }
+  },
+  {
+   "at": [
+    -1471.0,
+    1193.8,
+    -171.8
+   ],
+   "things": 4,
+   "kinds": 4,
+   "hold": 0,
+   "sit": 1,
+   "what": {
+    "Ale": 1,
+    "DummyBook": 1,
+    "CommonTableRound": 1,
+    "WoodenChair": 1
+   }
+  },
+  {
+   "at": [
+    -1457.7,
+    1209.0,
+    -170.4
+   ],
+   "things": 2,
+   "kinds": 2,
+   "hold": 0,
+   "sit": 2,
+   "what": {
+    "FarmBench01F": 1,
+    "WoodChoppingBlock": 1
+   }
+  },
+  {
+   "at": [
+    470.8,
+    1514.6,
+    -196.7
+   ],
+   "things": 2,
+   "kinds": 2,
+   "hold": 0,
+   "sit": 0,
+   "what": {
+    "FirewoodPileMedium01_LightSN": 1,
+    "FirewoodPileLarge01_LightSN": 1
+   }
+  },
+  {
+   "at": [
+    472.3,
+    1498.7,
+    -195.7
+   ],
+   "things": 4,
+   "kinds": 4,
+   "hold": 0,
+   "sit": 1,
+   "what": {
+    "FirewoodPileSmall01_LightSN": 1,
+    "FirewoodPileMedium01_LightSN": 1,
+    "FirewoodPileLarge01_LightSN": 1,
+    "FarmBench01F": 1
+   }
+  },
+  {
+   "at": [
+    470.0,
+    1466.3,
+    -188.2
+   ],
+   "things": 0,
+   "kinds": 0,
+   "hold": 0,
+   "sit": 0,
+   "what": {}
+  },
+  {
+   "at": [
+    424.9,
+    1486.4,
+    -196.7
+   ],
+   "things": 7,
+   "kinds": 4,
+   "hold": 2,
+   "sit": 2,
+   "what": {
+    "BarrelFood": 2,
+    "FirewoodPileMedium01_LightSN": 2,
+    "FarmBench01F": 2,
+    "FirewoodPileLarge01_LightSN": 1
+   }
+  },
+  {
+   "at": [
+    452.3,
+    1489.7,
+    -197.2
+   ],
+   "things": 7,
+   "kinds": 4,
+   "hold": 2,
+   "sit": 1,
+   "what": {
+    "FirewoodPileLarge01_LightSN": 3,
+    "BarrelFood": 2,
+    "FarmBench01F": 1,
+    "FirewoodPileMedium01_LightSN": 1
+   }
+  },
+  {
+   "at": [
+    456.7,
+    1534.1,
+    -197.2
+   ],
+   "things": 6,
+   "kinds": 4,
+   "hold": 2,
+   "sit": 1,
+   "what": {
+    "BarrelFood": 2,
+    "FirewoodPileMedium01_LightSN": 2,
+    "FarmBench01F": 1,
+    "FirewoodPileLarge01_LightSN": 1
+   }
+  },
+  {
+   "at": [
+    446.3,
+    1454.5,
+    -189.4
+   ],
+   "things": 3,
+   "kinds": 2,
+   "hold": 0,
+   "sit": 0,
+   "what": {
+    "FirewoodPileLarge01_LightSN": 2,
+    "FirewoodPileMedium01_LightSN": 1
+   }
+  },
+  {
+   "at": [
+    502.4,
+    1503.7,
+    -189.2
+   ],
+   "things": 3,
+   "kinds": 2,
+   "hold": 2,
+   "sit": 1,
+   "what": {
+    "BarrelFood": 2,
+    "FarmBench01F": 1
+   }
+  },
+  {
+   "at": [
+    -411.1,
+    -1263.2,
+    -43.3
+   ],
+   "things": 5,
+   "kinds": 4,
+   "hold": 0,
+   "sit": 2,
+   "what": {
+    "FirewoodPileLarge": 2,
+    "FirewoodPileSmall": 1,
+    "WoodChoppingBlock": 1,
+    "FarmBench01F": 1
+   }
+  },
+  {
+   "at": [
+    419.4,
+    1457.6,
+    -188.7
+   ],
+   "things": 6,
+   "kinds": 5,
+   "hold": 2,
+   "sit": 2,
+   "what": {
+    "BarrelFood": 2,
+    "WoodPile": 1,
+    "FarmBench01F": 1,
+    "Barrel02Static": 1,
+    "FirewoodPileMedium01_LightSN": 1
+   }
+  },
+  {
+   "at": [
+    1952.5,
+    -516.1,
+    -107.1
+   ],
+   "things": 1,
+   "kinds": 1,
+   "hold": 0,
+   "sit": 0,
+   "what": {
+    "TorchPermanantOn": 1
+   }
+  },
+  {
+   "at": [
+    1929.8,
+    -513.7,
+    -107.1
+   ],
+   "things": 0,
+   "kinds": 0,
+   "hold": 0,
+   "sit": 0,
+   "what": {}
+  },
+  {
+   "at": [
+    -790.9,
+    1024.0,
+    -185.1
+   ],
+   "things": 2,
+   "kinds": 1,
+   "hold": 0,
+   "sit": 0,
+   "what": {
+    "ArcheryTarget": 2
+   }
+  },
+  {
+   "at": [
+    -793.7,
+    1037.2,
+    -199.1
+   ],
+   "things": 0,
+   "kinds": 0,
+   "hold": 0,
+   "sit": 0,
+   "what": {}
+  },
+  {
+   "at": [
+    -819.4,
+    989.8,
+    -175.0
+   ],
+   "things": 11,
+   "kinds": 7,
+   "hold": 4,
+   "sit": 1,
+   "what": {
+    "BarrelFood": 4,
+    "Basket": 2,
+    "FarmBench01F": 1,
+    "Lantern": 1,
+    "CaveLamp": 1,
+    "Imperialsword": 1,
+    "CWDummySwordSons": 1
+   }
+  },
+  {
+   "at": [
+    -810.9,
+    992.0,
+    -159.3
+   ],
+   "things": 0,
+   "kinds": 0,
+   "hold": 0,
+   "sit": 0,
+   "what": {}
+  },
+  {
+   "at": [
+    -809.4,
+    1000.0,
+    -167.3
+   ],
+   "things": 0,
+   "kinds": 0,
+   "hold": 0,
+   "sit": 0,
+   "what": {}
+  },
+  {
+   "at": [
+    -796.1,
+    1013.4,
+    -184.6
+   ],
+   "things": 9,
+   "kinds": 7,
+   "hold": 1,
+   "sit": 0,
+   "what": {
+    "ArcheryTarget": 2,
+    "LongBow": 2,
+    "FarmTable": 1,
+    "Bucket": 1,
+    "BarrelFood": 1,
+    "CaveLamp": 1,
+    "ImpWoodbeam": 1
+   }
+  },
+  {
+   "at": [
+    815.7,
+    -527.6,
+    343.9
+   ],
+   "things": 0,
+   "kinds": 0,
+   "hold": 0,
+   "sit": 0,
+   "what": {}
+  },
+  {
+   "at": [
+    815.4,
+    -527.5,
+    362.6
+   ],
+   "things": 0,
+   "kinds": 0,
+   "hold": 0,
+   "sit": 0,
+   "what": {}
+  },
+  {
+   "at": [
+    1550.4,
+    1471.5,
+    -125.5
+   ],
+   "things": 6,
+   "kinds": 4,
+   "hold": 3,
+   "sit": 1,
+   "what": {
+    "BarrelFood": 3,
+    "FarmBench01F": 1,
+    "PeltHanging": 1,
+    "BoneDeerSkullHornedStatic": 1
+   }
+  },
+  {
+   "at": [
+    446.3,
+    1455.1,
+    -186.2
+   ],
+   "things": 2,
+   "kinds": 1,
+   "hold": 0,
+   "sit": 2,
+   "what": {
+    "FarmBench01F": 2
+   }
+  },
+  {
+   "at": [
+    470.3,
+    1514.6,
+    -193.5
+   ],
+   "things": 2,
+   "kinds": 1,
+   "hold": 0,
+   "sit": 2,
+   "what": {
+    "FarmBench01F": 2
+   }
+  },
+  {
+   "at": [
+    -542.0,
+    928.3,
+    -195.4
+   ],
+   "things": 1,
+   "kinds": 1,
+   "hold": 0,
+   "sit": 1,
+   "what": {
+    "FarmBench01F": 1
+   }
+  }
+ ],
+ "said": {
+  "doors": 151,
+  "things": {
+   "low": 0.0,
+   "middle": 2.0,
+   "high": 5.0
+  },
+  "kinds": {
+   "low": 0.0,
+   "middle": 1.0,
+   "high": 4.0
+  },
+  "hold": {
+   "low": 0.0,
+   "middle": 0.0,
+   "high": 1.0
+  },
+  "sit": {
+   "low": 0.0,
+   "middle": 0.0,
+   "high": 1.0
+  }
+ }
+}

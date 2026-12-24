@@ -24,7 +24,6 @@ HERE = Path(__file__).parent
 GALLERY = Path.home() / ".argonia/state/gallery/furnishing"
 READ = ("furnish.json", "room.json", "solids.json")
 CODE = ("furnish.py", "scene.py", "open_air.py", "proposal.py", "space.py", "validate.py", "lay.py", "table.py", "compose.py", "resting.py", "resting.json", "goods.json", "story.json", "palettes.json", "trades.json", "words.json")
-LITTLE = 3        # a space whose own furniture stands in the city's refs is seen from its builder's eyes, not from about the one jar we added
 SIZE = (1280, 930)       # a still less the strip of text at its foot
 
 
@@ -149,11 +148,27 @@ def write(place: str, base: Path, rooms: list, why: str) -> dict:
     return verbs.write_agent_save(place, strokes, why) if strokes else {}
 
 
+def best_of(shots: list, n: int) -> list:
+    """The views that show the most between them: the fullest, then the one with the most the others missed. One that shows
+    nothing placed is never taken; where things are sold one of them is a buyer's."""
+    out, seen = [], set()
+    left = [q for q in shots if q["shown"]]
+    while left and len(out) < n:
+        q = max([p for p in left if p.get("sells") and not out] or left, key=lambda q: (len(set(q["shown"]) - seen), len(q["shown"])))
+        left.remove(q)
+        if any(q["eye"] == p["eye"] and q["to"] == p["to"] for p in out):
+            continue
+        out.append(q)
+        seen |= set(q["shown"])
+    return sorted(out, key=shots.index)         # a great room is seen from its door first
+
+
 def picture_of(place: str, room: str, folder: Path, out: Path, draft, views: int) -> dict:
     got = json.loads((out / "taken.json").read_text())
     record = json.loads((folder / "room.json").read_text())
-    shots = [*(q for q in got["shots"] if not draft or len(q["shown"]) >= LITTLE), *(dict(q, shown=[]) for q in got.get("eyes") or [])]
-    shots = list({(*q["eye"], *q["to"]): q for q in reversed(shots)}.values())[::-1][:views]      # two eyes in one place are one view
+    shots = best_of(got["shots"], views)
+    if not shots:                   # a picture with nothing of the room in it says nothing of it
+        return dict(stills=[], undrawn=["no view of it shows anything that was placed"])
     shot = [shoot(place, None if draft else room, s, out / f"view{k + 1}.jpg") for k, s in enumerate(shots)]
     stills, undrawn = [p for p, _ in shot], sorted({w for _, lost in shot for w in lost})
     if stills and all(stills):
@@ -173,7 +188,7 @@ def main(argv: list) -> int:
 
     def has_eyes(n):
         f = base / n / "taken.json"
-        return f.exists() and bool((q := json.loads(f.read_text())).get("shots") or q.get("eyes"))
+        return f.exists() and bool(json.loads(f.read_text()).get("shots"))
     todo = [f.name for f in due([src / n for n in names], last, "--again" in argv)]
     todo += [n for n in names if n in seen and n not in todo and not has_eyes(n)]
     print(f"{place}: {len(todo)} of {len(names)} rooms to place, {len(seen)} to draw", flush=True)

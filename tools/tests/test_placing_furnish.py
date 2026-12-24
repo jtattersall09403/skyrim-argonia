@@ -276,3 +276,67 @@ def test_a_pot_on_a_fire_may_be_turned_about_its_flame_and_a_bed_by_a_candle_is_
     record = dict(fires=[dict(kind="candle", at=[0.1, 0, 1]), dict(kind="hearth", at=[3.0, 2.0, 0])])
     assert furnish._over_fire(record, 0.0, 0.0) is None
     assert furnish._over_fire(record, 3.1, 2.0)["kind"] == "hearth"
+
+
+def test_a_room_waits_only_for_a_bed_and_the_work_place_its_builder_must_have():
+    assert furnish.needed(dict(role="bed")) and furnish.needed(dict(role="station", must=True))
+    assert not furnish.needed(dict(role="station")) and not furnish.needed(dict(role="container", must=True))
+
+
+def test_a_view_that_shows_nothing_placed_is_never_drawn():
+    """Tsonac's bank walk went to the gallery with two views said to show nothing."""
+    a, b, c = (dict(eye=[k, 0, 0], to=[k, 1, 0], shown=s) for k, s in ((0, []), (1, ["jar", "rack"]), (2, ["jar", "rack", "net"])))
+    assert rooms.best_of([a, b, c, dict(eye=[3, 0, 0], to=[3, 1, 0], shown=["bench"])], 2)[0] == c
+    assert [q["eye"][0] for q in rooms.best_of([a, b, c, dict(eye=[3, 0, 0], to=[3, 1, 0], shown=["bench"])], 2)] == [2, 3]
+    assert rooms.best_of([a], 2) == []
+
+
+def test_a_deep_counter_is_set_out_in_two_rows():
+    """The Lower Market's fish stall: a row of cuts down the middle of a stone slab, bare before and behind it."""
+    import numpy as np
+
+    from tools.places.placing import lay
+    from tools.places.placing.body import Body
+    g = lay.Ground.built(lambda o, d, most=30.0: np.full(len(o), 0.08 if d[2] < 0 else most), [0, 0, 0.9], np.array([1.0, 0]), np.array([0, 1.0]), (1.2, 1.2, 0.45, 0.45))
+    got = lay.show(g, [("cut", Body.box("cut", 0.13, 0.13, 0.03)), ("fish", Body.box("fish", 0.6, 0.2, 0.09))], [("tray", Body.box("tray", 0.45, 0.35, 0.09))], ["m"], 9.1)
+    y = [p[1] for _, p, into in got if into is None]
+    assert min(y) < -0.12 and max(y) > 0.12
+    cuts = [into for key, _, into in got if key == "cut"]
+    assert cuts and sum(into is not None and got[into][0] == "tray" for into in cuts) > len(cuts) / 2
+
+
+def test_a_stall_has_things_hung_from_it_and_stock_round_it():
+    record = dict(reserves=[dict(id="counter-fish", position=[2.0, 3.0, 0.0, 0.0], extent=[2.5, 0.6, 0.87])])
+    his = [dict(id="fish-goods", role="goods", goods="for sale", put={"on": "counter-fish"}, why="the night's catch"),
+           dict(id="fish-hang", role="dressing", piece="hanging fish", put={"over": "counter-fish", "where": [0.15, 0.4]}),
+           dict(id="barrel", role="store", piece="crate", put={"at": "counter-fish"}), dict(id="net", role="store", piece="crate", put={"at": "barrel"})]
+    got = furnish.stall_rows(dict(things=his), record, {k: {} for k in ("hanging fish", "wide basket", "crate")})
+    hung, stock = [r for r in got if "over" in r["put"]], [r for r in got if "at" in r["put"]]
+    assert len(hung) == 2 and len(stock) == 4                                    # with his own, three hung and six on the ground
+    assert all(abs(r["put"]["where"][0] - 0.15) > 0.14 and r["piece"] == "hanging fish" for r in hung)
+    assert not furnish.stall_rows(dict(things=[dict(his[0], goods="household")]), record, {"crate": {}})
+
+
+def test_a_selling_top_reaches_its_slabs_own_edge_and_its_underside_is_no_shelf():
+    """The Lower Market's slab is 2.9 by 0.78 m and 0.13 thick; its box said 2.5 by 0.6, and half its goods were asked to lie on its underside."""
+    import types
+
+    import numpy as np
+
+    from tools.places.placing.geom import Rays
+    from tools.tests.placing_kit import box
+    world = Rays(np.concatenate([np.asarray(box(-1.45, -0.2, 0.74, 1.45, 0.58, 0.87)), np.asarray(box(-4, -4, -0.1, 4, 4, 0.0))]).reshape(-1, 3, 3).astype("f4"))
+    room = types.SimpleNamespace(part=lambda _n: dict(at=[0.0, 0.0, 0.0], turn=0.0, extent=[2.5, 0.6, 0.87]),
+                                 world=types.SimpleNamespace(cast=lambda o, d, most=30.0: world.cast(o, d, most)[0]))
+    from tools.places.placing.body import Body
+    much = dict(metre=9.1, table=20, least=8, cover=0.6)
+    got = furnish.spread(room, "counter", much, "t", [("cut", Body.box("cut", 0.13, 0.13, 0.03))], None, [("tray", Body.box("tray", 0.45, 0.33, 0.09))])
+    tops = [p for _, p, slide, into in got if into is None]
+    assert {round(p[2], 2) for p in tops} == {0.87}
+    assert max(p[0] for p in tops) > 1.0 and min(p[0] for p in tops) < -1.0 and max(p[1] for p in tops) > 0.3
+
+
+def test_a_place_that_sells_is_seen_as_a_buyer_sees_it():
+    wide = dict(eye=[0, 0, 0], to=[0, 1, 0], shown=["a", "b", "c", "d"])
+    stall = dict(eye=[1, 0, 0], to=[1, 1, 0], shown=["a", "e"], sells=True)
+    assert rooms.best_of([wide, stall], 1) == [stall] and rooms.best_of([wide, stall], 2) == [wide, stall]

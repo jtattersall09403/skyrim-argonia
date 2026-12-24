@@ -93,6 +93,7 @@ const loaderFor = (kind) => new GLTFLoader().register((parser) => new QuietTextu
 // soft reflection of a plain room (ENV), so a dark lacquer reads as polished, never as untextured black.
 const matCache = new Map();
 const GLASS = '#d6e4e4';
+const SHEEN = 0.08;      // the game weighs the reflection by the normal map's alpha: a mean of 0.25 on its wooden bowls, 0.64 on glazed pots, 0.89 on silver
 const NORMAL_SCALE = new THREE.Vector2(1, 1);
 let envCube = null;
 // a room's reflection, plain: a lighter ceiling, mid walls, a dark floor (game z is up; three's cube faces are +x,
@@ -124,7 +125,10 @@ export function plainMaterial(m, kind, tint = null) {
   const key = `${blades}|${map?.uuid || '-'}|${colour}|${cut}|${m.side}|${m.vertexColors}|${look}|${add}|${glowMap?.uuid || "-"}|${glow}|${env}|${nmap?.uuid || '-'}`;
   if (!matCache.has(key)) {
     let made;
-    if (look === 'glass') {
+    if (look === 'glass' && add) {     // a jar that adds its light over a black map: a sheen where it turns from the eye, and nothing else
+      made = new THREE.MeshPhongMaterial({ color: '#000000', specular: '#3c4444', shininess: 60, envMap: envMap(), combine: THREE.AddOperation, reflectivity: 0.08,
+        transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.FrontSide, name: m.name });
+    } else if (look === 'glass') {
       made = new THREE.MeshLambertMaterial({ color: GLASS, transparent: true, opacity: 0.22, depthWrite: false, side: THREE.DoubleSide, name: m.name });
     } else if (look === 'effect') {
       made = new THREE.MeshBasicMaterial({ map, color: `#${colour}`, vertexColors: m.vertexColors, transparent: true, depthWrite: false,
@@ -140,7 +144,7 @@ export function plainMaterial(m, kind, tint = null) {
         alphaTest: cut && map ? Math.max(0.35, m.alphaTest || 0.5) : 0, name: m.name };
       if (nmap) Object.assign(o, { normalMap: nmap, normalScale: NORMAL_SCALE });
       made = env
-        ? new THREE.MeshPhongMaterial({ ...o, specular: '#6a6a6a', shininess: 48, envMap: envMap(), combine: THREE.AddOperation, reflectivity: 0.18 })
+        ? new THREE.MeshPhongMaterial({ ...o, specular: '#383838', shininess: 48, envMap: envMap(), combine: THREE.AddOperation, reflectivity: SHEEN })
         : new THREE.MeshLambertMaterial(o);
       if (glow) { made.emissive.set(`#${glow}`); made.emissiveMap = glowMap; }
     }

@@ -26,8 +26,11 @@ MOVED = 0.05         # a piece that comes to stand this far from where the kit's
 SOLD = 7             # kinds on a selling top: the middle of Skyrim's own shop counters (newworld/sources/life/skyrim_counters.json)
 OWN = 3              # a trade with this many kinds of its own sells those and nothing of the household's
 VARIED = 5           # fewer shapes than this on one top read as one thing copied
+GROWN = 0.4          # m: a selling top is dressed to its slab's own edge, which its builder's box may stop this far short of
+SLAB = 0.16          # m: less than this over a level is no shelf
+STEPPED = 1.0        # m: a stand of shelves lower than this is seen from over it and set out as a counter is
 OPEN = ("King of the Murkmire.esp:08EADD", "ware:DeepBasket", "ware:OpenCrate")      # what is seen into from above
-MUST = ("bed", "station")      # what a room is not written without; another thing its builder said `must` of is owed, and the rest stands
+MUST = ("bed", "station")      # what a room is not written without where its builder said `must`, and any bed; another `must` is owed, and the rest stands
 
 
 def kit_put(folder: Path):
@@ -101,6 +104,41 @@ def standing_as(rows: list, table: dict, back: dict, fine: dict | None = None) -
     return [r for r in rows if r["id"] not in back], pieces, stale, key
 
 
+def stall_kind(row: dict, said: dict) -> dict:
+    """What sort of stall a row for sale is, by its own words."""
+    return next(k for k in said["kinds"] if re.search(rf"\b({k['of']})", " ".join(str(row.get(w) or "") for w in ("id", "owner", "why"))))
+
+
+def stall_rows(furnish: dict, record: dict, table: dict) -> list:
+    """What each selling counter out of doors has hung over it and stocked at its back and its ends, by relation as a builder
+    writes it, up to what Skyrim's own stalls have (goods.json, `stalls`); what its builder wrote there counts first."""
+    said = json.loads((HERE / "goods.json").read_text())["stalls"]
+    spots, out = {q["id"]: q for q in record.get("reserves") or [] if q.get("id")}, []
+    for r in furnish["things"]:
+        at = (r.get("put") or {}).get("on")
+        if r.get("goods") != "for sale" or at not in spots or at in {q["put"]["over"] for q in out if "over" in q["put"]}:
+            continue
+        kind = stall_kind(r, said)
+        by = [q for q in furnish["things"] if q.get("role") not in ("goods", "seat", "light")]
+        hung = [q["put"]["where"] for q in by if (q.get("put") or {}).get("over") == at and q["put"].get("where")]
+        near = {at}
+        for _ in range(3):              # what stands by what stands by it is its stock too
+            near |= {q["id"] for q in by if (q.get("put") or {}).get("at") in near}
+        a, (w, d) = spots[at]["position"][3], spots[at]["extent"][:2]
+        k = int(abs(w * np.sin(a)) + abs(d * np.cos(a)) > abs(w * np.cos(a)) + abs(d * np.sin(a)))       # it runs north and south
+        words = [q for q in kind["hung"] if q in table]
+        free = [u for u in (0.5, 0.15, 0.85, 0.32, 0.68) if all(abs(u - h[k]) > 0.14 for h in hung)]
+        for n, u in enumerate(free[:max(0, said["hung"] - len(hung))] if words else ()):
+            out.append(dict(id=f"{at}-hung-{n + 1}", piece=words[n % len(words)], role="dressing", why="hung from the stall's frame",
+                            put=dict(over=at, where=[0.45, u] if k else [u, 0.45])))
+        words = [q for q in kind["stock"] if q in table]
+        sides = [dict(side="back", slide=1), dict(side="back", slide=-1), dict(side="left", slide=0.6), dict(side="right", slide=-0.6),
+                 dict(side="back", slide=1, gap=0.6), dict(side="back", slide=-1, gap=0.6), dict(side="left", slide=-0.6), dict(side="right", slide=0.6)]
+        for n, q in enumerate(sides[:max(0, said["stock"] - len(near) + 1)] if words else ()):
+            out.append(dict(id=f"{at}-stock-{n + 1}", piece=words[n % len(words)], role="store", why="the stall's stock", sells=r["id"], put={"at": at, "gap": 0.06, **q}))
+    return out
+
+
 def moved_room(his: dict, ours: dict) -> list:
     """The spots of the builder's record that are elsewhere in the room taken in here: he furnished another export of it."""
     near = [q["position"][:3] for q in ours.get("reserves") or []]
@@ -171,9 +209,45 @@ def let_down(room, t, z: float, top: tuple) -> dict:
     return dict(pose=pose, **({"cord": [cm, [float(x), float(y), head + up - 0.006]]} if cm else {}))
 
 
+def on_frame(row: dict) -> list:
+    """What dries on a frame that is modelled bare (goods.json, `frames`): hung along its own rail, each tied to the rail's
+    underside where the rail is, at the frame's own pose."""
+    said = json.loads((HERE / "goods.json").read_text())["frames"].get(row["word"])
+    if not said:
+        return []
+    b, hung = _body(row["base"], lies=False), _body(said["hung"], lies=False)
+    k = int(np.argmax((b.hi - b.lo)[:2]))
+    high = b.tris[b.tris[:, :, 2].min(1) > b.hi[2] * 0.8].reshape(-1, 3)      # the rail, over the legs' crossing
+    x, y, z, a = row["put_at"]["pose"]
+    c, s = np.cos(np.radians(a)), np.sin(np.radians(a))
+    out, wide = [], float((hung.hi - hung.lo)[:2].max()) + 0.12
+    ends = (np.percentile(high[:, k], 5) + 0.35, np.percentile(high[:, k], 95) - 0.35)
+    for n, u in enumerate(np.linspace(*ends, max(1, int((ends[1] - ends[0]) / wide) + 1))):
+        q = np.array([0.0, 0.0, 0.5])
+        q[k], q[1 - k] = u, np.median(high[:, 1 - k])
+        up = _hit_up(b.tris, q)
+        if up is None:
+            continue
+        top = q[2] + up + 0.01
+        out.append(dict(id=f"{row['id']}-hung-{n + 1}", base=said["hung"], word=said["word"], role="dressing", front="-y", why=f"hung on {row['word']}", optional=True,
+                        put_at=dict(pose=[x + q[0] * c - q[1] * s, y + q[0] * s + q[1] * c, z + top - float(hung.hi[2]), a + (37 * n) % 50 - 25], on=row["id"], air=True)))
+    return out
+
+
+def _hit_up(tris: np.ndarray, at: np.ndarray) -> float | None:
+    """How far straight up from a point the lowest of these triangles is."""
+    from .geom import Rays
+    got = float(Rays(tris).cast(at[None], np.array([0.0, 0.0, 1.0]))[0][0])
+    return got if np.isfinite(got) and got < 50 else None
+
+
 def _over_fire(record: dict, x: float, y: float) -> dict | None:
     """The hearth or oven a thing stands over, never the candle a bed stands by."""
     return next((f for f in record.get("fires") or [] if f["kind"] not in LITTLE_FLAMES and np.hypot(f["at"][0] - x, f["at"][1] - y) < OVER_FIRE), None)
+
+
+def needed(row: dict) -> bool:
+    return row.get("role") == "bed" or bool(row.get("must")) and row.get("role") in MUST
 
 
 def things(record: dict, furnish: dict, room, laid_out: dict) -> list:
@@ -204,7 +278,7 @@ def things(record: dict, furnish: dict, room, laid_out: dict) -> list:
                 fx, fy = fire["at"][:2]
                 row["put_at"]["or"] = [*row["put_at"].get("or", []), *([fx + (x - fx) * c - (y - fy) * s, fy + (x - fx) * s + (y - fy) * c, z, float(np.degrees(a)) + n]
                                        for n, c, s in ((180.0, -1, 0), (90.0, 0, 1), (270.0, 0, -1)))]
-        if r.get("role") not in MUST:
+        if not needed(r):
             row["optional"] = True
         if "use" in t.piece and r["id"] not in sat_at and t.on is None:
             row["users"] = ["reach" if t.piece["kind"] in ("container", "shelf") else "front"]
@@ -212,7 +286,7 @@ def things(record: dict, furnish: dict, room, laid_out: dict) -> list:
             row["takes"] = held
         if k == "over" and w.get("foot") is not None:      # let down on a cord of its own from what is over it
             row["put_at"].update(let_down(room, t, z, tip(row["base"])))
-        out.append(row)
+        out += [row, *on_frame(row)]
     return out
 
 
@@ -241,11 +315,15 @@ def spread(room, name: str, much: dict, seed: str, items: list, most=None, vesse
         top = z - float(np.median(cast(np.column_stack((probe, np.full(len(probe), z))), [0.0, 0.0, -1.0])))
         if top < at[2] + 0.25:
             break
-        boards.append(top)
+        if float(np.median(cast(np.column_stack((probe, np.full(len(probe), top + 0.01))), [0.0, 0.0, 1.0]))) > SLAB:      # else the underside of a thick slab, met from within it
+            boards.append(top)
         z = top - 0.12
     out = []
     for b, top in enumerate(boards):
-        g = goods_.Ground.built(cast, [*at[:2], top], t, f, (w / 2, w / 2, d / 2, d / 2))
+        more = GROWN if vessels is not None else 0.0
+        g = goods_.Ground.built(cast, [*at[:2], top], t, f, (w / 2 + more, w / 2 + more, d / 2 + more, d / 2 + more))
+        if more:
+            g.whole()
         area = float(np.isfinite(g.first).sum()) * goods_.CELL ** 2
         got = goods_.show(g, items, vessels, [seed, b], much["metre"]) if vessels is not None else [
             (*q, None) for q in goods_.strew(g, items, [seed, b], max(much["least"], min(30, round(area * much["table"]))), much["cover"], most=most)]
@@ -471,6 +549,9 @@ def goods(furnish: dict, room, roles: dict, table: dict | None = None) -> tuple[
                 his.setdefault(r["id"], []).append(f"{r['id']} told {n + 1}")
             if none:
                 odd.append(f"{r['id']}: no held piece for {', '.join(none)}: make it or say another thing")
+    for r in furnish["things"]:       # a list of two great jars sets out no stall: smaller ones of their sort stand between
+        if r.get("role") == "goods" and r.get("goods") == "for sale" and "stalls" in table and len(roles.get(f"{r['id']} items") or ()) < OWN and (more := stall_kind(r, table["stalls"]).get("sells")):
+            given[f"{r['id']} more"] = roles[f"{r['id']} more"] = list(more)
     shapes = {q: bases_of(roles, [q]) for q in roles}
 
     def pick(kind, where, deep=None):
@@ -524,6 +605,9 @@ def goods(furnish: dict, room, roles: dict, table: dict | None = None) -> tuple[
 
         own = [f"{r['id']} items"] if f"{r['id']} items" in roles else None        # he said which items: those and no others
         mine = his.get(r["id"], [])
+        more = [f"{r['id']} more"] if f"{r['id']} more" in roles else []
+        if own:
+            own += more
 
         def with_his(of, deep=None, low=0.0):
             """Kinds of things with what his words name first, and fewer of the general kind beside them."""
@@ -542,7 +626,9 @@ def goods(furnish: dict, room, roles: dict, table: dict | None = None) -> tuple[
             of = own or with_his(pick(kind, "boards" if shelf else "top", depth(at)), depth(at))
             if of:
                 row = dict(of=of, why=r.get("why") or r["goods"], untidy=0.6, most=kind.get("most", much["most"]))
-                if shelf:
+                if shelf and r["goods"] == "for sale" and room.things[at].piece["size"][2] < STEPPED:       # goods steps, looked down on
+                    row.update(how="show", on="boards", vessels="show bowl", rate=much["metre"], mixed=True)
+                elif shelf:
                     row.update(how="row", on="boards" if w.get("board") is None else w["board"], fill=max(much["fill"], 0.5), mixed=len(of) > 1)
                 elif r["goods"] == "for sale":
                     row.update(how="show", on="top", vessels="show bowl", rate=much["metre"])
@@ -552,7 +638,7 @@ def goods(furnish: dict, room, roles: dict, table: dict | None = None) -> tuple[
                         row["wants"] = along_top(room.things[at], [[q] for q in of if q in mine])
                 lay.setdefault(at, []).append(row)
         else:
-            of = own or with_his(pick(kind, "counter"))
+            of = own or [*(with_his(pick(kind, "counter")) or []), *more]
             laid_out = spread(room, at, much, r["id"], [(b, _body(b)) for q in of or [] for b in shapes[q]], kind.get("most", much["most"]),
                               [(b, _body(b)) for b in shapes["show bowl"]] if r["goods"] == "for sale" else None) if of else []
             if of and not laid_out:
@@ -569,7 +655,8 @@ def goods(furnish: dict, room, roles: dict, table: dict | None = None) -> tuple[
     said |= set(lay)
     for i, t in room.things.items():       # an open basket has something in it
         if t.piece.get("open") and i not in said | empty and (of := pick(table["own"]["baskets"], "store")):
-            lay[i] = [dict(of=of, how="heap", on="in", n=5, why="what the basket is for")]
+            sold = next((r["sells"] for r in furnish["things"] if r["id"] == i and r.get("sells")), None)
+            lay[i] = [dict(of=[f"{sold} items"] if f"{sold} items" in roles else of, how="heap", on="in", n=5, why="what the basket is for")]
     for t in built:
         t.setdefault("takes", held)
     return lay, built, odd
@@ -653,7 +740,7 @@ def take(place: str, room: str, folder: Path, out: Path, sheet: bool = True, eye
             d = float(np.linalg.norm(np.array(r["position"][:2]) - was[i]["pose"][:2]))
             if d > MOVED:
                 moved[i] = round(d, 3)
-    need = {r["id"] for r in furnish["things"] if r.get("role") in MUST}
+    need = {r["id"] for r in furnish["things"] if needed(r)}
     owed = [r["id"] for r in furnish["things"] if r.get("must") and r["id"] in back and r["id"] not in need]
     must = [i for i in back if (by[i]["result"] != "OPTIONAL_OMITTED" if i in by else i in need) and (i in need or not back[i].startswith("nobody "))]
     holds = {r["id"]: {k: r.get(k) for k in ("owner", "contents", "lock")} for r in rows if r.get("role") == "container"}

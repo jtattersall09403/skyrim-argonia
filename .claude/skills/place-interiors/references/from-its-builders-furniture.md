@@ -35,13 +35,22 @@ One room alone is `placing furnish <place> <room> --from <its folder>`; one spac
   says another. The same words stand in the kit's `kits/core/furnish/words.json`: change both together;
 - which make stands for a plain word: in a temple, a hall and a well-off house a chair, bench, table, bed or cupboard is
   the finer held make of the same size (`words.json`, `fine`); hill stone and reed lodges keep the plain one;
-- where it is drawn from: a room by the eyes that show most of it, a temple, hall, court or inn from its door and then by
+- where it is drawn from: a market by a buyer's eyes before each counter, a room by the eyes that show most of it, a temple, hall, court or inn from its door and then by
   its builder's own views; never with one piece over a third of the picture or a surface nearer than a metre;
 - how a selling top is set out (`goods: for sale` on a counter, a stall or a table): some of every kind all along it, small
   things in a bowl or a heap, jars two or three together, as many to a metre as Skyrim's shop counters and stalls hold
   (`goods.json`, `amounts`, `metre`; measured by `placing.markets --counters`). A trade with three kinds of its own or more
   sells those alone; one with fewer has the household's beside them, so give a trade its kinds in `trades.json`. A counter
   with no goods row stays bare;
+- what is round a selling counter out of doors: things hung from its frame and stock at its back and ends, by what it
+  sells (`goods.json`, `stalls`), added to what its builder wrote till there is as much as round Skyrim's own stocked
+  stalls (`newworld/sources/life/skyrim_markets.json`). A stepped stand is filled board by board, and a drying frame has
+  its fish hung along its rail;
+- how a pier, a bridge or a stair is dressed: along the side its builder's spots are on, the other side kept free from
+  end to end, each end of it proved joined to the rest. The run names what an earlier dressing left on the free side:
+  take it up (`place-look`);
+- what gives way out of doors: the low grass our own seam dressing put where a thing is set down. The ground is as it
+  stands, not the builder's level floor, so a thing goes to the nearest spot within a stride that bears it;
 - where a thing stands when its real shape does not quite fit its place: a bed at the nearest clear spot round its berth,
   a thing against a wall at the nearest clear spot along that same wall, a pot with its cook on the side clear of the flame;
 - what gives way: a bed or a layout a hand of ours stood there before, and the spots and ways the bare shell was first

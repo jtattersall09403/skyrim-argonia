@@ -168,6 +168,22 @@ def shadow(a, b, most: int = 240) -> float:
     return out
 
 
+HEADROOM = 1.7        # m from the floor: a thing whose lowest part over another is higher is a roof to it, not its legs
+
+
+def overhead(a, b, most: int = 120) -> float:
+    """How high over the floor the lowest part of either thing that is straight over the other is."""
+    out = np.inf
+    for x, y in ((a, b), (b, a)):
+        p = x.points()
+        p = p[np.linspace(0, len(p) - 1, min(len(p), most)).astype(int)]
+        t, _, _ = y.rays().cast(p, (0.0, 0.0, 1.0), 6.0)
+        k = np.isfinite(t)
+        if k.any():
+            out = min(out, float((p[k, 2] + t[k]).min() - min(x.box()[0][2], y.box()[0][2])))
+    return out
+
+
 def meets(a, b, resting: bool = False, soft: bool = False):
     """What two posed things share, or None: (kind, how many). `resting`: one stands on the other, so the face
     between them is not counted. `soft`: one of them is a cloth or a heap, which a thing may rest in."""

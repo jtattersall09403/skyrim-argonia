@@ -118,6 +118,25 @@ class Ground:
         g.roof, g.shape, g.first = g.z + head, tuple(n), g.h.copy()
         return g
 
+    def whole(self) -> None:
+        """The surface kept to the one slab its middle lies on, and its zone drawn in to that slab's own edges."""
+        from scipy import ndimage
+        named, n = ndimage.label(np.isfinite(self.h))
+        if not n:
+            return
+        mid = tuple((np.array(self.shape) / 2).astype(int))
+        k = named[mid] or int(np.bincount(named[named > 0]).argmax())
+        on = named == k
+        self.h[~on] = -np.inf
+        self.first = self.h.copy()
+        lo, hi = [], []
+        for ax in (0, 1):
+            share = on.sum(1 - ax)
+            at = np.flatnonzero(share > 0.5 * share.max())
+            lo.append((at[0] + self.lo[ax]) * CELL)
+            hi.append((at[-1] + 1 + self.lo[ax]) * CELL)
+        self.zone = (np.array(lo), np.array(hi))
+
     def free(self, f: Form) -> np.ndarray:
         """Every point of the surface the form can stand at, flat on the board and clear of all that is on it, a
         finger's breadth round it: found at once for the whole surface, before anything is put there."""
@@ -210,27 +229,26 @@ def strew(g: Ground, items: list, tag, n: int, cover: float = 0.45, wants=(), mo
 
 
 PITCH = 0.55         # metres of a counter one kind of goods takes
+LANE = 0.37          # a top this deep again has a second row behind the first: bare stone behind one row is an empty stall
 HANDFUL = 1.4        # a bowl or a heap of small things is more of them than a place of jars
-SMALL = (0.24, 0.22) # across and tall: what is sold by the handful, out of a bowl or a heap
+SMALL = (0.34, 0.32) # across and tall: what is sold by the handful, out of a bowl, a basket or a tray, or a heap
+HEAPED = 0.24        # across: what lies in a heap on the bare top where no vessel takes it
 
 
 def show(g: Ground, items: list, vessels: list, tag, rate: float):
     """A selling top set out along its whole length, as a stall is: one kind after the other, no kind beside itself; what is
-    sold by the handful in a bowl, then in a heap on the top itself; what is larger two or three together. `rate`: how many
+    sold by the handful in a bowl, a basket or a tray, or in a heap where none has room; what is larger two or three together; a deep
+    top in two rows. `rate`: how many
     things to a metre of it (Skyrim's own stalls and shop counters: markets.py).
     [(key, [x, y, z, yaw], which of them it lies in or on, or None)]."""
     lo, hi = g.zone
     ax = int(hi[1] - lo[1] > hi[0] - lo[0])
-    long, mid = float(hi[ax] - lo[ax]), float(lo[1 - ax] + hi[1 - ax]) / 2
-    n = max(1, round(long / PITCH))
-    out, order, bowls = [], [], 0
-
-    def at(along, across=0.0):
-        c = np.zeros(2)
-        c[ax], c[1 - ax] = along, mid + across
-        return c
-    for k in range(n):
-        want = int((k + 1) * rate * long / n + 0.5) - int(k * rate * long / n + 0.5)
+    long, deep = float(hi[ax] - lo[ax]), float(hi[1 - ax] - lo[1 - ax])
+    n, lanes = max(1, round(long / PITCH)), max(1, int(deep / LANE + 0.05))
+    out, order = [], []
+    for s in range(n * lanes):
+        k, lane = divmod(s, lanes)
+        want = int((s + 1) * rate * long / (n * lanes) + 0.5) - int(s * rate * long / (n * lanes) + 0.5)
         if want < 1 or not items:
             continue
         if not order:           # every kind has its place before any has a second
@@ -238,34 +256,42 @@ def show(g: Ground, items: list, vessels: list, tag, rate: float):
             if len(order) > 1 and out and items[order[0]][0] == out[-1][0]:
                 order.append(order.pop(0))
         key, b = items[order.pop(0)]
-        c = at(lo[ax] + long * (k + 0.5) / n, (number(tag, k, "in") - 0.5) * 0.12)
+        c = np.zeros(2)
+        c[ax] = lo[ax] + long * (k + 0.5 + (0.12 if lane % 2 else -0.12) * (lanes > 1)) / n
+        c[1 - ax] = lo[1 - ax] + deep * (lane + 0.5) / lanes + (number(tag, s, "in") - 0.5) * 0.12 / lanes
         size = b.hi - b.lo
-        if max(size[:2]) > SMALL[0] or size[2] > SMALL[1]:
-            for q in range(max(1, min(want, 3))):
-                turn = number(tag, k, q, "turn") * 60 - 30
-                if (p := nearest(g, b, c + (0 if not q else [(number(tag, k, q, "x") - 0.5) * 0.3, (number(tag, k, q, "y") - 0.5) * 0.3]), (turn, turn + 90), PITCH)) is None:
+        fits = [v for v in vessels if min((v[1].hi - v[1].lo)[:2]) > 1.35 * max(size[:2])] if max(size[:2]) <= SMALL[0] else []
+        want_, p, inside = max(4, round(want * HANDFUL)), None, []
+        turn = (90.0 if ax else 0.0) + (number(tag, s, "askew") - 0.5) * 24
+        last = next((q[0] for q in reversed(out) if q[2] is None), None)
+        if size[2] <= SMALL[1]:
+            for vk, vb in sorted(fits, key=lambda v: (v[0] == last, number(tag, s, str(v[0])))):        # the first of them that takes it and the top has room for, and not the last one's like
+                if (inside := heap(vessel(vb), [(key, b)], [tag, s], want_, over=1.1 * size[2])) and (p := nearest(g, vb, c, (turn, turn + 90), PITCH / 2)):
                     break
-                out.append((key, p, None))
-            continue
-        bowls += 1
-        fits = [v for v in vessels if min((v[1].hi - v[1].lo)[:2]) > 1.6 * max(size[:2])]
-        want, p = max(4, round(want * HANDFUL)), None
-        if bowls % 2:
-            turn = (90.0 if ax else 0.0) + (number(tag, k, "askew") - 0.5) * 24
-            for vk, vb in sorted(fits, key=lambda v: number(tag, k, str(v[0]))):        # the first of them the top is deep enough for
-                if p := nearest(g, vb, c, (turn, turn + 90), PITCH / 2):
-                    break
-        if p:
+        if p and inside:
             own = len(out)
             out.append((vk, p, None))
             a = math.radians(p[3])
-            inside = heap(vessel(vb), [(key, b)], [tag, k], want, over=1.1 * size[2])
             out += [(key, [p[0] + x * math.cos(a) - y * math.sin(a), p[1] + x * math.sin(a) + y * math.cos(a), p[2] + z, yaw + p[3]], own) for _, (x, y, z, yaw) in inside]
+            continue
+        if max(size[:2]) > HEAPED or size[2] > HEAPED:
+            for q in range(max(1, min(want, 3))):
+                turn = number(tag, s, q, "turn") * 60 - 30
+                if (p := nearest(g, b, c + (0 if not q else [(number(tag, s, q, "x") - 0.5) * 0.3, (number(tag, s, q, "y") - 0.5) * 0.3]), (turn, turn + 90), PITCH)) is None:
+                    break
+                out.append((key, p, None))
             continue
         half, whole = np.full(2, min(PITCH * 0.3, 1.6 * max(size[:2]))), hi - lo       # a heap: its foot no wider than makes two layers of it
         u, v = (c - half - lo) / whole, (c + half - lo) / whole
         own = len(out)
-        out += [(*q, own if n else None) for n, q in enumerate(heap(g, [(key, b)], [tag, k], want, (max(u[0], 0), max(u[1], 0), min(v[0], 1), min(v[1], 1)), high=1.9 * size[2]))]
+        out += [(*q, own if n_ else None) for n_, q in enumerate(heap(g, [(key, b)], [tag, s], want_, (max(u[0], 0), max(u[1], 0), min(v[0], 1), min(v[1], 1)), high=1.9 * size[2]))]
+    for q in range(3 * n * lanes if items else 0):       # what is sold by the piece fills what is still bare
+        if len(out) >= round(rate * long):
+            break
+        key, b = items[int(number(tag, q, "more") * len(items))]
+        turn = number(tag, q, "more turn") * 360
+        if p := nearest(g, b, lo + (hi - lo) * [number(tag, q, "more x"), number(tag, q, "more y")], (turn, turn + 90), PITCH):
+            out.append((key, p, None))
     return out
 
 

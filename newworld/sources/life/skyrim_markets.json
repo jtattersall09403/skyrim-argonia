@@ -20,6 +20,8 @@
     "hung": 8,
     "counter": 15
    },
+   "vessels": 1,
+   "covered": 0.3,
    "beside": {
     "+x": 1,
     "under": 3,
@@ -54,6 +56,8 @@
     "counter": 10,
     "hung": 5
    },
+   "vessels": 0,
+   "covered": 0.13,
    "beside": {
     "+y": 1
    },
@@ -85,6 +89,8 @@
    "goods": {
     "counter": 27
    },
+   "vessels": 4,
+   "covered": 0.24,
    "beside": {
     "under": 6,
     "-x": 11,
@@ -118,6 +124,8 @@
    "goods": {
     "counter": 27
    },
+   "vessels": 0,
+   "covered": 0.23,
    "beside": {
     "under": 11,
     "+y": 3,
@@ -151,6 +159,8 @@
     "hung": 1,
     "counter": 4
    },
+   "vessels": 0,
+   "covered": 0.44,
    "beside": {
     "-x": 3,
     "+y": 1
@@ -180,6 +190,8 @@
    "goods": {
     "counter": 3
    },
+   "vessels": 0,
+   "covered": 0.04,
    "beside": {
     "+x": 4,
     "under": 1,
@@ -209,6 +221,8 @@
    "goods": {
     "counter": 7
    },
+   "vessels": 1,
+   "covered": 0.4,
    "beside": {
     "under": 2,
     "-x": 1
@@ -239,6 +253,8 @@
    "goods": {
     "counter": 5
    },
+   "vessels": 1,
+   "covered": 0.51,
    "beside": {
     "+x": 2,
     "under": 4
@@ -268,6 +284,8 @@
    "goods": {
     "counter": 5
    },
+   "vessels": 1,
+   "covered": 0.17,
    "beside": {
     "+y": 1,
     "+x": 1,
@@ -295,6 +313,8 @@
    "goods": {
     "counter": 8
    },
+   "vessels": 0,
+   "covered": 0.15,
    "beside": {
     "-x": 1,
     "+x": 2,
@@ -330,6 +350,8 @@
    "goods": {
     "counter": 8
    },
+   "vessels": 1,
+   "covered": 0.09,
    "beside": {
     "-x": 1
    },
@@ -362,6 +384,8 @@
     "counter": 9,
     "hung": 4
    },
+   "vessels": 3,
+   "covered": 0.11,
    "beside": {
     "under": 1,
     "-x": 1,
@@ -396,6 +420,8 @@
     "counter": 11,
     "hung": 2
    },
+   "vessels": 2,
+   "covered": 0.51,
    "beside": {
     "-y": 1,
     "-x": 1,
@@ -430,6 +456,8 @@
     "counter": 19,
     "hung": 7
    },
+   "vessels": 2,
+   "covered": 0.1,
    "beside": {
     "+x": 1,
     "-x": 2,
@@ -464,6 +492,8 @@
     "counter": 16,
     "hung": 3
    },
+   "vessels": 1,
+   "covered": 0.2,
    "beside": {
     "under": 4,
     "+y": 8,
@@ -497,6 +527,8 @@
     "counter": 16,
     "hung": 8
    },
+   "vessels": 0,
+   "covered": 0.14,
    "beside": {
     "+x": 1,
     "under": 1,
@@ -531,6 +563,8 @@
    "goods": {
     "counter": 7
    },
+   "vessels": 1,
+   "covered": 0.11,
    "beside": {
     "+x": 3,
     "-x": 1,
@@ -550,6 +584,30 @@
    "low": 3.72,
    "middle": 5.0,
    "high": 9.12
+  },
+  "stocked_covered": {
+   "n": 11,
+   "low": 0.1,
+   "middle": 0.15,
+   "high": 0.3
+  },
+  "stocked_vessels_a_metre": {
+   "n": 11,
+   "low": 0.0,
+   "middle": 0.32,
+   "high": 0.59
+  },
+  "stocked_hung": {
+   "n": 11,
+   "low": 0.0,
+   "middle": 3.0,
+   "high": 8.0
+  },
+  "stocked_on_the_ground": {
+   "n": 11,
+   "low": 1.0,
+   "middle": 6.0,
+   "high": 21.0
   },
   "along_the_front": {
    "n": 17,

@@ -1,0 +1,439 @@
+{
+ "save_id": "agent-20261224T084658",
+ "place_id": "imperial-ruin-m25-m85",
+ "name": "South Watch's pier dressed along one side, its terrace dressed",
+ "at": "2026-12-24T08:46:58Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "imperial-ruin-m25-m85.LOOK025XCPLACE",
+   "call": "fault",
+   "before": {
+    "id": "imperial-ruin-m25-m85.LOOK025XCPLACE",
+    "base": "Skyrim.esm:0D8E7F",
+    "kind": "plant",
+    "pos": [
+     -233780.0,
+     -14040.0,
+     80.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a smuggler's purse dropped on the pier's tip deck by the moon-sugar sack (record give: a sack of moon sugar and a coin purse at the tip of the pier); Skyrim's own coin purse, picked for its gold",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-24T08:46:58Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYAECF51574CPLACE",
+    "base": "ArgoniaOwn.esp:0F0022",
+    "kind": "container",
+    "pos": [
+     -233524.45,
+     -14066.75,
+     81.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "watch-pier",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "its fellow",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-24T08:46:58Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY0218657334PLACE",
+    "base": "ArgoniaOwn.esp:0F004E",
+    "kind": "static",
+    "pos": [
+     -232584.61,
+     -14045.68,
+     291.67
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "watch-pier",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "drinking water for whoever has the watch",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-24T08:46:58Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "imperial-ruin-m25-m85.LOOK1198XCPLACE",
+   "call": "fault",
+   "before": {
+    "id": "imperial-ruin-m25-m85.LOOK1198XCPLACE",
+    "base": "King of the Murkmire.esp:0F0ABB",
+    "kind": "groundcover",
+    "pos": [
+     -231398.0,
+     -14193.0,
+     503.113
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 0.65,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 15.113
+    },
+    "why": "the rainforest lush grass is a grass record the game cannot place; the held Argonian marsh grass cluster, the same low green tuft, dresses the seam instead",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "CTQ_NewFoliage.esp:003F11"
+   },
+   "n": 4,
+   "stroke": 2,
+   "at": "2026-12-24T08:46:58Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "imperial-ruin-m25-m85.LOOK213XCPLACE",
+   "call": "fault",
+   "before": {
+    "id": "imperial-ruin-m25-m85.LOOK213XCPLACE",
+    "base": "King of the Murkmire.esp:0F0ABC",
+    "kind": "tree",
+    "pos": [
+     -231495.1,
+     -13944.8,
+     488.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.80355
+    ],
+    "scale": 0.86,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the drum's foot dressed along its seam (owner #131: dress the seams along full length)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 2,
+   "at": "2026-12-24T08:46:58Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "imperial-ruin-m25-m85.LOOK277XCPLACE",
+   "call": "fault",
+   "before": {
+    "id": "imperial-ruin-m25-m85.LOOK277XCPLACE",
+    "base": "King of the Murkmire.esp:0F0ABC",
+    "kind": "tree",
+    "pos": [
+     -231421.35,
+     -14087.55,
+     488.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.03564
+    ],
+    "scale": 0.97,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the drum's foot dressed along its seam (owner #131: dress the seams along full length)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 2,
+   "at": "2026-12-24T08:46:58Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "imperial-ruin-m25-m85.LOOK288XCPLACE",
+   "call": "fault",
+   "before": {
+    "id": "imperial-ruin-m25-m85.LOOK288XCPLACE",
+    "base": "King of the Murkmire.esp:0F0ABB",
+    "kind": "tree",
+    "pos": [
+     -231387.6,
+     -14031.3,
+     488.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.45632
+    ],
+    "scale": 0.9,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the drum's foot dressed along its seam (owner #131: dress the seams along full length); moved aside along its seam, out of a walk, stair mouth or door ground",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 2,
+   "at": "2026-12-24T08:46:58Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY07F3CEDDEAPLACE",
+    "base": "Skyrim.esm:05F227",
+    "kind": "clutter",
+    "pos": [
+     -231482.76,
+     -13954.2,
+     502.36
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "watch-terrace",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the walls hide it from the water",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 2,
+   "at": "2026-12-24T08:46:58Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY07F3CEDDEAPLACEL",
+    "base": "Skyrim.esm:088243",
+    "kind": "light",
+    "pos": [
+     -231569.66,
+     -13960.2,
+     506.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light Skyrim.esm:05F227 carries where the game places it",
+    "layout": "watch-terrace",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 2,
+   "at": "2026-12-24T08:46:58Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYED4879E867PLACE",
+    "base": "King of the Murkmire.esp:08EAD4",
+    "kind": "furniture",
+    "pos": [
+     -231420.55,
+     -13897.97,
+     501.96
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "watch-terrace",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "one stool",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 2,
+   "at": "2026-12-24T08:46:58Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY8BBEC47207PLACE",
+    "base": "ArgoniaOwn.esp:0F0026",
+    "kind": "static",
+    "pos": [
+     -231420.48,
+     -14070.58,
+     502.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "watch-terrace",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "and a crate for the other man",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 2,
+   "at": "2026-12-24T08:46:58Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY7A13A88095PLACE",
+    "base": "ArgoniaOwn.esp:0F004D",
+    "kind": "static",
+    "pos": [
+     -231444.94,
+     -14126.12,
+     502.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "watch-terrace",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "broken crates and driftwood",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 2,
+   "at": "2026-12-24T08:46:58Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYA74216C63FPLACE",
+    "base": "ArgoniaOwn.esp:0F002A",
+    "kind": "static",
+    "pos": [
+     -230949.37,
+     -14250.07,
+     480.63
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "watch-terrace",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for the hatch",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 13,
+   "stroke": 2,
+   "at": "2026-12-24T08:46:58Z"
+  }
+ ]
+}

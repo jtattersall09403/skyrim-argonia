@@ -98,5 +98,52 @@ class Few(unittest.TestCase):
             self.assertTrue(0 < keys.count("knife") <= 3 and 0 < keys.count("jug") <= 3, keys)
 
 
-if __name__ == "__main__":
-    unittest.main()
+
+def test_a_piece_taken_in_by_itself_is_known_by_where_it_stands(tmp_path, monkeypatch):
+    """Giovesse's ward: its mat shelter came in as a change to the city, with no word of which furniture it is."""
+    import json
+
+    from tools.places import kit_intake
+    from tools.places.placing import open_air
+    rows = [json.loads(x) for x in (open_air.HERE.parents[2] / "newworld/places/giovesse/spaces/exterior/refs.jsonl").read_text().splitlines()]
+    one = next(r for r in rows if "YardMatShelter" in str((r.get("kit") or {}).get("id")))
+    monkeypatch.setattr(kit_intake, "kit_refs", lambda _d: [])
+    assert open_air.refs_of("giovesse", "ward", tmp_path, ["roof"], {"roof": one["pos"]}) == {"roof": one["id"]}
+    try:
+        open_air.refs_of("giovesse", "ward", tmp_path, ["roof"], {"roof": [0, 0, 0]})
+    except SystemExit as e:
+        assert "roof" in str(e)
+    else:
+        raise AssertionError("a piece that stands nowhere was taken as standing")
+
+
+def test_a_pier_is_dressed_along_one_side_and_walked_along_the_other():
+    from tools.places.placing.open_air import lanes_of
+    spots = [dict(position=[x, -0.85, 0.0, 0.0], extent=[0.8, 0.75, 2.0]) for x in (-7.0, -3.0)]
+    pier = dict(zones=[dict(lo=[-11.0, -1.3, 0.0], hi=[2.0, 1.2, 3.0])], reserves=spots, doors=[dict(arrival=[1.4, 0.55, 0.0, 0.0])])
+    assert lanes_of(pier) == [[-11.0, -0.175, 2.0, 1.2]]
+    north = dict(pier, reserves=[dict(q, position=[q["position"][0], 0.75, 0.0, 0.0]) for q in spots])
+    assert lanes_of(north) == [[-11.0, -1.3, 2.0, 0.075]]
+    assert lanes_of(dict(pier, zones=[dict(lo=[-11.0, -5.0, 0.0], hi=[2.0, 5.0, 3.0])])) == []          # a yard has no side to keep
+    assert lanes_of(dict(pier, doors=[])) == []
+
+
+@unittest.skipUnless(HAVE, "run in the kit's interpreter")
+def test_a_roof_on_posts_is_no_leg_room():
+    from tools.places.placing import clash
+    from tools.places.placing.body import Body, Posed
+    chest = Posed(Body.measure("chest", block(0.6, 0.4, 0.5)), (0, 0, 0), 0.0)
+    roof = Posed(Body.measure("roof", block(3, 3, 0.1, (0, 0, 2.2))), (0, 0, 0), 0.0)
+    desk = Posed(Body.measure("desk", block(1.6, 0.8, 0.05, (0, 0, 0.75))), (0, 0, 0), 0.0)
+    assert clash.overhead(chest, roof) > clash.HEADROOM > clash.overhead(chest, desk)
+
+
+def test_the_grass_under_a_table_gives_way_and_the_tree_beside_it_stands(monkeypatch):
+    from tools.places import draft_bundle
+    from tools.places.placing import open_air
+    monkeypatch.setattr(draft_bundle, "catalogue", lambda: {"g": dict(kind="plant", bounds=[[0, 0, 0], [70, 70, 60]]), "t": dict(kind="tree", bounds=[[0, 0, 0], [70, 70, 900]])})
+    refs = [dict(id="under", base="g", pos=[70.0, 0.0, 0.0]), dict(id="far", base="g", pos=[700.0, 0.0, 0.0]), dict(id="tree", base="t", pos=[70.0, 0.0, 0.0]),
+            dict(id="citys", base="g", pos=[70.0, 0.0, 0.0], kit=dict(id="k"))]
+    monkeypatch.setattr(open_air, "ours_of", lambda place: refs)
+    things = [dict(base="table", put_at=dict(pose=[1.0, 0.0, 0.0, 0.0])), dict(base="table", put_at=dict(pose=[10.0, 0.0, 0.0, 0.0], air=True))]
+    assert open_air.grown_over("p", things, np.zeros(3), {"table": [1.0, 0.6]}) == ["under"]

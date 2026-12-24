@@ -192,7 +192,7 @@ class Placer:
                 return no("MEETS", f"it meets {oid}", by=oid, how=got[0])
             if not kin and not either and not p.body.flat and not o.body.flat and on is None and t.kind not in AIR \
                     and ctx.on.get(oid) is None and self.things[oid].kind not in AIR and abs(olo[2] - lo[2]) < 0.15 \
-                    and not ((olo[:2] > hi[:2]).any() or (ohi[:2] < lo[:2]).any()) and clash.shadow(p, o) > UNDER:
+                    and not ((olo[:2] > hi[:2]).any() or (ohi[:2] < lo[:2]).any()) and clash.shadow(p, o) > UNDER and clash.overhead(p, o) < clash.HEADROOM:
                 return no("MEETS", f"it would stand under or over {oid}, in its leg room", by=oid, how="under")
         allow = set(allow) | {k.id for k in ctx.users if k.of == t.id} \
             | {q["kept"].id for q in sp.reserves if q.get("open") and q["id"] in ctx.filled}      # a pitch taken is no longer kept
@@ -340,6 +340,15 @@ class Placer:
                 cm, q = r["cord"]
                 notes.append(("cord", (cm, [q[0] + dx, q[1] + dy, q[2]])))
             yield p, r.get("on"), notes, self._allow(t, ctx)
+        if self.space.fall and not o and not r.get("air"):      # open ground is not his level floor: the nearest that bears it
+            x, y, z, yaw = r["pose"]
+            for off, a in ((q, a) for q in (0.3, 0.6, 0.9, 1.2) for a in range(0, 360, 45)):
+                at = [x + off * math.cos(math.radians(a)), y + off * math.sin(math.radians(a)), z]
+                p = self._posed(t, at, yaw)
+                zz, _why = self.space.rest(p, z, o, 0.12, 0.3)
+                if zz is not None:
+                    none = False
+                    yield p.moved((at[0], at[1], zz)), None, [("moved", off)], self._allow(t, ctx)
         if none:
             raise Unplaced(un("NO_SUPPORT", f"where it was put, {why}"))
 

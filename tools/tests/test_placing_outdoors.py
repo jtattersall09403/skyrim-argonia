@@ -96,6 +96,19 @@ class Ways(unittest.TestCase):
         self.assertIn("way in 2 from way in 1", shuts([stood(1.0, 7.8, 1.1, (0.0, 0.0))]))
         self.assertIsNotNone(shuts([stood(1.0, 7.8, 1.1, (0.0, 0.0), yaw=30.0)]) or shuts([stood(1.0, 9.6, 1.1, (0.0, 0.0), yaw=30.0)]))
 
+    def test_two_things_that_shut_a_way_between_them_are_told_by_the_last_put_there(self):
+        from tools.places.placing import outdoors
+        row = {"stall": stood(1.0, 7.0, 1.1, (0.0, 0.5)), "crate": stood(1.0, 1.0, 1.0, (0.0, -3.5))}
+        got = outdoors.walk_proof(court(), row)
+        self.assertEqual(got["status"], "review")
+        self.assertTrue(got["cut_by"])
+
+    def test_what_the_city_stood_there_itself_is_no_fault_of_ours(self):
+        from tools.places.placing import outdoors
+        sp, wall = court(), {"wall": stood(1.0, 7.8, 1.1, (0.0, 0.0))}
+        sp.scene.row = dict(standing={"wall": "x"})
+        self.assertEqual(outdoors.walk_proof(sp, wall)["status"], "every way stays open")
+
     def test_a_mat_shuts_nothing(self):
         from tools.places.placing import outdoors
         self.assertEqual(outdoors.walk_proof(court(), {"mat": stood(1.5, 7.9, 0.01, (0.0, 0.0))})["status"], "every way stays open")

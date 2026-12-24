@@ -1,0 +1,1630 @@
+{
+ "save_id": "agent-20261224T085642",
+ "place_id": "giovesse",
+ "name": "Giovesse's ward dressed on its levelled ground, fish hung on the common's frame",
+ "at": "2026-12-24T08:56:42Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY184CFEBE7DPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY184CFEBE7DPLACE",
+    "base": "Skyrim.esm:034D22",
+    "kind": "clutter",
+    "pos": [
+     -234787.05,
+     3502.64,
+     943.52
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.30456
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "giovesse-common",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eel-net",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-24T08:56:42Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY1964477FE3PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY1964477FE3PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:800BD9",
+    "kind": "clutter",
+    "pos": [
+     -234790.23,
+     3515.14,
+     973.85
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.75374
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "giovesse-common",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eel-net",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-24T08:56:42Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY4570175EC1PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY4570175EC1PLACE",
+    "base": "ccBGSSSE001-Fish.esm:000D6F",
+    "kind": "clutter",
+    "pos": [
+     -234791.24,
+     3518.4,
+     934.09
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "giovesse-common",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the net, wrung and stuffed in wet",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-24T08:56:42Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAYC1E0D0C316PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYC1E0D0C316PLACE",
+    "base": "Skyrim.esm:064B3B",
+    "kind": "clutter",
+    "pos": [
+     -234801.92,
+     3520.35,
+     974.04
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.16114
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "giovesse-common",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eel-net",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-24T08:56:42Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAYFEF892338CPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYFEF892338CPLACE",
+    "base": "Skyrim.esm:065C97",
+    "kind": "clutter",
+    "pos": [
+     -234797.32,
+     3515.84,
+     967.79
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.44936
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "giovesse-common",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eel-net",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-24T08:56:42Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "giovesse.LOOK362DHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "giovesse.LOOK362DHPLACE",
+    "base": "King of the Murkmire.esp:0F0ABC",
+    "kind": "tree",
+    "pos": [
+     -234353.0,
+     3696.0,
+     912.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.41888
+    ],
+    "scale": 0.5,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "seam dressing: grass at the foot of arggidleanreed (GD3S4SDX)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-24T08:56:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYDB92DC5172PLACE",
+    "base": "Valenwood.esp:091DC9",
+    "kind": "clutter",
+    "pos": [
+     -234685.08,
+     3673.1,
+     1025.72
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.14872
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "giovesse-common",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "hung on fish frame",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-24T08:56:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY77069F5517PLACE",
+    "base": "Valenwood.esp:091DC9",
+    "kind": "clutter",
+    "pos": [
+     -234725.2,
+     3673.15,
+     1023.08
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.50295
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "giovesse-common",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "hung on fish frame",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-24T08:56:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY5AAC295DEAPLACE",
+    "base": "Valenwood.esp:091DC9",
+    "kind": "clutter",
+    "pos": [
+     -234764.8,
+     3673.16,
+     1022.49
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.72984
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "giovesse-common",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "hung on fish frame",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-12-24T08:56:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY710237BEE4PLACE",
+    "base": "Valenwood.esp:091DC9",
+    "kind": "clutter",
+    "pos": [
+     -234804.4,
+     3673.14,
+     1024.65
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.95673
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "giovesse-common",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "hung on fish frame",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 1,
+   "at": "2026-12-24T08:56:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY532C848590PLACE",
+    "base": "King of the Murkmire.esp:08EADB",
+    "kind": "container",
+    "pos": [
+     -234803.7,
+     3518.19,
+     972.92
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "giovesse-common",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "last night\u2019s catch",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 1,
+   "at": "2026-12-24T08:56:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY4570175EC1PLACE",
+    "base": "ccBGSSSE001-Fish.esm:000D6F",
+    "kind": "clutter",
+    "pos": [
+     -234761.54,
+     3548.1,
+     933.83
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "giovesse-common",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the net, wrung and stuffed in wet",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 1,
+   "at": "2026-12-24T08:56:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY56475EDF01PLACE",
+    "base": "Skyrim.esm:065C97",
+    "kind": "clutter",
+    "pos": [
+     -234806.0,
+     3530.28,
+     1007.24
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.25668
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "giovesse-common",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eel-basket",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 13,
+   "stroke": 1,
+   "at": "2026-12-24T08:56:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYB87C336B0APLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:800BD9",
+    "kind": "clutter",
+    "pos": [
+     -234796.84,
+     3516.12,
+     1008.96
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.08878
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "giovesse-common",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eel-basket",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 14,
+   "stroke": 1,
+   "at": "2026-12-24T08:56:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY701A671970PLACE",
+    "base": "Skyrim.esm:034D22",
+    "kind": "clutter",
+    "pos": [
+     -234819.52,
+     3517.19,
+     1008.35
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.28367
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "giovesse-common",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eel-basket",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 15,
+   "stroke": 1,
+   "at": "2026-12-24T08:56:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYF99A9776A3PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:800BD9",
+    "kind": "clutter",
+    "pos": [
+     -234804.42,
+     3512.87,
+     1011.08
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.84399
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "giovesse-common",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eel-basket",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 16,
+   "stroke": 1,
+   "at": "2026-12-24T08:56:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY8D61956ACAPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:800BD9",
+    "kind": "clutter",
+    "pos": [
+     -234801.11,
+     3516.94,
+     1013.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.50118
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "giovesse-common",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eel-basket",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 17,
+   "stroke": 1,
+   "at": "2026-12-24T08:56:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYFEF892338CPLACE",
+    "base": "Skyrim.esm:065C97",
+    "kind": "clutter",
+    "pos": [
+     -234767.62,
+     3545.54,
+     967.53
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.44936
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "giovesse-common",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eel-net",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 18,
+   "stroke": 1,
+   "at": "2026-12-24T08:56:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY1964477FE3PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:800BD9",
+    "kind": "clutter",
+    "pos": [
+     -234760.53,
+     3544.83,
+     973.59
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.75374
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "giovesse-common",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eel-net",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 19,
+   "stroke": 1,
+   "at": "2026-12-24T08:56:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYC1E0D0C316PLACE",
+    "base": "Skyrim.esm:064B3B",
+    "kind": "clutter",
+    "pos": [
+     -234772.22,
+     3550.05,
+     973.78
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.16114
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "giovesse-common",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eel-net",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 20,
+   "stroke": 1,
+   "at": "2026-12-24T08:56:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY184CFEBE7DPLACE",
+    "base": "Skyrim.esm:034D22",
+    "kind": "clutter",
+    "pos": [
+     -234757.35,
+     3532.34,
+     943.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.30456
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "giovesse-common",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eel-net",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 21,
+   "stroke": 1,
+   "at": "2026-12-24T08:56:42Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "giovesse.LOOK2352DHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "giovesse.LOOK2352DHPLACE",
+    "base": "King of the Murkmire.esp:0F0ABC",
+    "kind": "tree",
+    "pos": [
+     -232922.77,
+     4623.98,
+     1282.998
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.99718
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "grass, the smallest dressing, along a foot where ferns and stones cut the piece above the land (owner: dress the seam along its full length)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 22,
+   "stroke": 2,
+   "at": "2026-12-24T08:56:42Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "giovesse.LOOK266DHPLACE",
+   "call": "fault",
+   "before": {
+    "id": "giovesse.LOOK266DHPLACE",
+    "base": "King of the Murkmire.esp:0F0ABC",
+    "kind": "tree",
+    "pos": [
+     -233929.0,
+     5320.0,
+     1248.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.76794
+    ],
+    "scale": 0.55,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "seam dressing: grass at the foot of arggidducalreturn (RRWRVQST)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 23,
+   "stroke": 2,
+   "at": "2026-12-24T08:56:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYDF11CA50B7PLACE",
+    "base": "King of the Murkmire.esp:08EAC6",
+    "kind": "static",
+    "pos": [
+     -234544.7,
+     5107.4,
+     1268.92
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "giovesse-ward",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "set where he can see the hatch and still reach the gate",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 24,
+   "stroke": 2,
+   "at": "2026-12-24T08:56:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYAC55DBACECPLACE",
+    "base": "King of the Murkmire.esp:08EAD4",
+    "kind": "furniture",
+    "pos": [
+     -234596.83,
+     5107.31,
+     1239.79
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "giovesse-ward",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "his back to the wall, his face to the hatch",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 25,
+   "stroke": 2,
+   "at": "2026-12-24T08:56:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYF4ECEA8049PLACE",
+    "base": "Skyrim.esm:0C56C4",
+    "kind": "clutter",
+    "pos": [
+     -234557.3,
+     5090.88,
+     1298.14
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "giovesse-ward",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "he stays until the light goes",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 26,
+   "stroke": 2,
+   "at": "2026-12-24T08:56:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYF4ECEA8049PLACEL",
+    "base": "Skyrim.esm:03611F",
+    "kind": "light",
+    "pos": [
+     -234550.9,
+     5111.48,
+     1308.84
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light Skyrim.esm:0C56C4 carries where the game places it",
+    "layout": "giovesse-ward",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 27,
+   "stroke": 2,
+   "at": "2026-12-24T08:56:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYE4425E60EDPLACE",
+    "base": "ArgoniaOwn.esp:0F0055",
+    "kind": "container",
+    "pos": [
+     -234605.26,
+     5198.39,
+     1242.02
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "giovesse-ward",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "salt, bells and his other coat",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 28,
+   "stroke": 2,
+   "at": "2026-12-24T08:56:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYFE412D2022PLACE",
+    "base": "ArgoniaOwn.esp:0F0032",
+    "kind": "static",
+    "pos": [
+     -234604.91,
+     5146.37,
+     1240.52
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "giovesse-ward",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "salt for the threshold",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 29,
+   "stroke": 2,
+   "at": "2026-12-24T08:56:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY35C64A0C75PLACE",
+    "base": "Skyrim.esm:05F227",
+    "kind": "clutter",
+    "pos": [
+     -234691.7,
+     4890.4,
+     1247.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "giovesse-ward",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the garrison\u2019s own fire bowl, stood up again",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 30,
+   "stroke": 2,
+   "at": "2026-12-24T08:56:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY35C64A0C75PLACEL",
+    "base": "Skyrim.esm:088243",
+    "kind": "light",
+    "pos": [
+     -234778.6,
+     4884.4,
+     1251.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light Skyrim.esm:05F227 carries where the game places it",
+    "layout": "giovesse-ward",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 31,
+   "stroke": 2,
+   "at": "2026-12-24T08:56:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY0AEE351473PLACE",
+    "base": "ArgoniaOwn.esp:0F004D",
+    "kind": "static",
+    "pos": [
+     -234691.68,
+     4796.77,
+     1248.63
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "giovesse-ward",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "fallen lath, sorted dry from wet",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 32,
+   "stroke": 2,
+   "at": "2026-12-24T08:56:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY5F498B76B6PLACE",
+    "base": "ArgoniaOwn.esp:0F000C",
+    "kind": "static",
+    "pos": [
+     -233095.75,
+     4659.47,
+     1248.65
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "giovesse-ward",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the good corners of dressed stone go down in this",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 33,
+   "stroke": 2,
+   "at": "2026-12-24T08:56:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD5DEA56FE0PLACE",
+    "base": "ArgoniaOwn.esp:0F0022",
+    "kind": "container",
+    "pos": [
+     -233102.63,
+     4722.37,
+     1248.46
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "giovesse-ward",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "an empty barrel stood on end for the tools",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 34,
+   "stroke": 2,
+   "at": "2026-12-24T08:56:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY2F8405C092PLACE",
+    "base": "ArgoniaOwn.esp:0F0032",
+    "kind": "static",
+    "pos": [
+     -233055.32,
+     4703.94,
+     1257.23
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "giovesse-ward",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "lime mortar knocked off, kept for the yam bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 35,
+   "stroke": 2,
+   "at": "2026-12-24T08:56:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY5C45DF41D4PLACE",
+    "base": "ArgoniaOwn.esp:0F0032",
+    "kind": "static",
+    "pos": [
+     -232928.43,
+     4703.94,
+     1257.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "giovesse-ward",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "another",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 36,
+   "stroke": 2,
+   "at": "2026-12-24T08:56:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY2DCB8693C8PLACE",
+    "base": "King of the Murkmire.esp:0A3266",
+    "kind": "clutter",
+    "pos": [
+     -233935.7,
+     5261.4,
+     1248.19
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "giovesse-ward",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a flower jar at the foot of the ducal seat",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 37,
+   "stroke": 2,
+   "at": "2026-12-24T08:56:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYE83AA85696PLACE",
+    "base": "King of the Murkmire.esp:0A3265",
+    "kind": "clutter",
+    "pos": [
+     -233960.34,
+     5261.4,
+     1248.19
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "giovesse-ward",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "its fellow",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 38,
+   "stroke": 2,
+   "at": "2026-12-24T08:56:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY681D8D1513PLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     -234538.4,
+     5126.3,
+     1297.99
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.85865
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "giovesse-ward",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with watch-table",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 39,
+   "stroke": 2,
+   "at": "2026-12-24T08:56:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYDDE2D4120FPLACE",
+    "base": "Skyrim.esm:01ACB9",
+    "kind": "clutter",
+    "pos": [
+     -234555.15,
+     5118.6,
+     1299.99
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.19345
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "giovesse-ward",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with watch-table",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 40,
+   "stroke": 2,
+   "at": "2026-12-24T08:56:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY376FA5ABC3PLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     -234526.5,
+     5112.3,
+     1297.99
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.56349
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "giovesse-ward",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with watch-table",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 41,
+   "stroke": 2,
+   "at": "2026-12-24T08:56:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY8071529A8EPLACE",
+    "base": "Skyrim.esm:106E18",
+    "kind": "clutter",
+    "pos": [
+     -233094.03,
+     4660.3,
+     1250.48
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.41844
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "giovesse-ward",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with stone-basket",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 42,
+   "stroke": 2,
+   "at": "2026-12-24T08:56:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYED7BD641ABPLACE",
+    "base": "Skyrim.esm:106E1A",
+    "kind": "clutter",
+    "pos": [
+     -233099.05,
+     4660.55,
+     1251.71
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.60392
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "giovesse-ward",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with stone-basket",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 43,
+   "stroke": 2,
+   "at": "2026-12-24T08:56:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYC7B2A42D60PLACE",
+    "base": "Skyrim.esm:065C97",
+    "kind": "clutter",
+    "pos": [
+     -233097.57,
+     4664.83,
+     1285.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.85217
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "giovesse-ward",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with stone-basket",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 44,
+   "stroke": 2,
+   "at": "2026-12-24T08:56:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYF9FCF8AF9APLACE",
+    "base": "Skyrim.esm:106E18",
+    "kind": "clutter",
+    "pos": [
+     -233090.53,
+     4662.31,
+     1290.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.85416
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "giovesse-ward",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with stone-basket",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 45,
+   "stroke": 2,
+   "at": "2026-12-24T08:56:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYF916B47F91PLACE",
+    "base": "Skyrim.esm:065C9F",
+    "kind": "clutter",
+    "pos": [
+     -233098.7,
+     4647.29,
+     1287.24
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.92627
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "giovesse-ward",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with stone-basket",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 46,
+   "stroke": 2,
+   "at": "2026-12-24T08:56:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYEC034E393EPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0AE83D",
+    "kind": "clutter",
+    "pos": [
+     -233098.43,
+     4723.8,
+     1316.58
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.56281
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "giovesse-ward",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with stone-crate",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 47,
+   "stroke": 2,
+   "at": "2026-12-24T08:56:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY2AA9EE2393PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     -233097.73,
+     4729.4,
+     1316.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.60851
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "giovesse-ward",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with stone-crate",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 48,
+   "stroke": 2,
+   "at": "2026-12-24T08:56:42Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYAC251EF152PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0AE83D",
+    "kind": "clutter",
+    "pos": [
+     -233107.53,
+     4715.4,
+     1316.45
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.0696
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "giovesse-ward",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with stone-crate",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 49,
+   "stroke": 2,
+   "at": "2026-12-24T08:56:42Z"
+  }
+ ]
+}

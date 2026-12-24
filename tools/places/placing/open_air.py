@@ -16,7 +16,7 @@ from pathlib import Path
 
 import numpy as np
 
-from .furnish import HERE, MOVED, MUST, Drawn, asked_for, goods, kit_put, said_wrong, standing_as, things, varied
+from .furnish import HERE, MOVED, Drawn, _body, asked_for, goods, kit_put, needed, said_wrong, stall_rows, standing_as, things, varied
 
 UNITS = 70.0
 PACE = 1.0
@@ -44,15 +44,100 @@ def moved(rows: list, by) -> list:
     return rows
 
 
-def refs_of(place: str, space: str, draft: Path, ids: list) -> dict:
-    """{his row: our ref} of the furniture that stands in the city's refs, which say of each `what` it is."""
+def ours_of(place: str) -> list:
+    f = Path(__file__).resolve().parents[3] / "newworld/places" / place / "spaces/exterior/refs.jsonl"
+    return [json.loads(x) for x in f.read_text().splitlines()]
+
+
+def measured(place: str, rows: list, stands: dict, table: dict) -> dict:
+    """The table's rows of what the city modelled and stood itself without giving its measures: read off our own model of it."""
+    from . import table as shapes
+    lost = {r["piece"]: stands[r["id"]] for r in rows if r["id"] in stands and r.get("piece") and r["piece"] not in table}
+    base = {r["id"]: r["base"] for r in ours_of(place)} if lost else {}
+    return {w: shapes.row(w, {"base": base[i], "kind": "store", "for": "the city's own"}, exact=True) for w, i in lost.items()}
+
+
+def refs_of(place: str, space: str, draft: Path, ids: list, at: dict | None = None) -> dict:
+    """{his row: our ref} of the furniture that stands in the city's refs, which say of each `what` it is; in a city taken in
+    piece by piece, the piece of the kit's own that stands in our files on the very spot he gives (`at`: {his row: world place})."""
     from tools.places.draft.io import mint
     from tools.places.kit_intake import kit_refs
     by = {r.get("what") or r["id"]: r["id"] for r in kit_refs(draft)}
     lost = [i for i in ids if f"yard/{space}/{i}" not in by]
+    if lost and at:
+        ours = [r for r in ours_of(place) if "/changed/" in str((r.get("kit") or {}).get("id"))]
+        got = {i: r["id"] for i in ids for r in ours if i in at and np.abs(np.subtract(r["pos"], at[i])).max() < 0.05 * UNITS}
+        if set(got) == set(ids):
+            return got
     if lost:
         raise SystemExit(f"space: {space}: {', '.join(lost)} are said to stand in the city's refs and do not: export the city again")
     return {i: mint(place, "kit", by[f"yard/{space}/{i}"]) for i in ids}
+
+
+EASY = 0.3            # m: how far past its spot a thing may reach towards the free side
+NARROW, LONG = 3.6, 2.5      # m across at most, and so many times as long: a pier, a bridge, a flight, a landing's walk
+
+
+def lanes_of(record: dict) -> list:
+    """The free side of each narrow way of the space, [x0, y0, x1, y1] about its own middle: what is stood on a pier, a bridge or a
+    stair stands along one side of it, the side most of its builder's spots are on, and the other is walked end to end."""
+    out, ends = [], [np.asarray(d["arrival"][:2], float) for d in record.get("doors") or [] if d.get("arrival")]
+    for z in record.get("zones") or []:
+        lo, hi = np.asarray(z["lo"][:2], float), np.asarray(z["hi"][:2], float)
+        k = int(np.argmin(hi - lo))
+        if (hi - lo)[k] > NARROW or (hi - lo)[1 - k] < LONG * (hi - lo)[k]:
+            continue
+        if not any((e > lo - 0.5).all() and (e < hi + 0.5).all() for e in ends):       # a shelf or a row of beds, which nobody walks along
+            continue
+        mid = (lo[k] + hi[k]) / 2
+        spots = [q for q in record.get("reserves") or [] if (np.asarray(q["position"][:2]) > lo - 0.1).all() and (np.asarray(q["position"][:2]) < hi + 0.1).all()]
+        side = float(np.sign(sum(np.sign(q["position"][k] - mid) for q in spots)))
+        if not side:
+            continue
+        def deep(q):
+            a, (w, d) = q["position"][3], q["extent"][:2]
+            return (abs(w * np.cos(a)) + abs(d * np.sin(a)) if k == 0 else abs(w * np.sin(a)) + abs(d * np.cos(a))) / 2
+        edge = max(side * (mid - q["position"][k]) + deep(q) for q in spots if side * (q["position"][k] - mid) > 0) + EASY
+        a, b = sorted((mid - side * min(edge, 0.0), hi[k] if side < 0 else lo[k]))
+        box = [*lo, *hi]
+        box[k], box[2 + k] = a, b
+        out.append([round(float(v), 3) for v in box])
+    return out
+
+
+def in_world(record: dict, at: list) -> list:
+    return [round(float(v) * UNITS + record["world"][n % (2 if len(at) == 4 else 3)], 2) for n, v in enumerate(at)]
+
+
+def on_the_way(place: str, lanes: list) -> list:
+    """What was stood before on the free side of a narrow way, by hand or by an earlier dressing: [(id, why)]."""
+    return [(r["id"], r.get("why") or r["base"]) for r in ours_of(place) for x0, y0, x1, y1 in lanes
+            if not r.get("kit") and r["kind"] in ("static", "container", "clutter", "furniture", "misc") and x0 < r["pos"][0] < x1 and y0 < r["pos"][1] < y1]
+
+
+CLEARS = 0.7          # m about a thing: a clump is a metre and more across
+LOW = 1.5             # m: a grass or a flower lower than this gives way to what is set down on it
+
+
+def grown_over(place: str, things: list, origin, sizes: dict) -> list:
+    """The low plants our own dressing put where a thing is to stand: a person clears the ground he sets his table on."""
+    from tools.places.draft_bundle import catalogue
+    cat, out = catalogue(), []
+    plants = [r for r in ours_of(place) if not r.get("kit") and (b := cat.get(r["base"]) or {}).get("kind") in ("plant", "tree", "groundcover")
+              and b.get("bounds") and b["bounds"][1][2] * float(r.get("scale") or 1) < LOW * UNITS]
+    at = np.array([r["pos"] for r in plants], float).reshape(-1, 3)
+    for t in things:
+        if not (t.get("put_at") or {}).get("pose"):
+            continue
+        x, y, z, a = t["put_at"]["pose"]
+        if t["put_at"].get("air") or t["put_at"].get("on") or t["base"] not in sizes:
+            continue
+        w, d = sizes[t["base"]]
+        q = (at - origin) / UNITS - [x, y, z]
+        c, s = np.cos(np.radians(a)), np.sin(np.radians(a))
+        u, v = q[:, 0] * c + q[:, 1] * s, -q[:, 0] * s + q[:, 1] * c
+        out += [plants[i]["id"] for i in np.flatnonzero((np.abs(u) < w / 2 + CLEARS) & (np.abs(v) < d / 2 + CLEARS) & (np.abs(q[:, 2]) < 1.0))]
+    return sorted(set(out))
 
 
 def ground_of(record: dict, rows=()) -> list:
@@ -70,6 +155,17 @@ def size_of(piece: dict) -> list:
     return [*np.ptp(p, axis=0).round(3).tolist(), round(max(q["z"][1] for q in piece["layers"]), 3)]
 
 
+def as_a_buyer(furnish: dict, record: dict) -> list:
+    """[(eye, what it looks at)]: before each selling counter, a little to either side, as one who comes to buy sees it."""
+    spots, out = {q["id"]: q for q in record.get("reserves") or [] if q.get("id")}, []
+    for at in dict.fromkeys(r["put"].get("on") for r in furnish["things"] if r.get("goods") == "for sale" and r.get("put")):
+        if at in spots:
+            (x, y, z, a), (_w, d, tall) = spots[at]["position"], spots[at]["extent"]
+            f, t = np.array([-np.sin(a), np.cos(a), 0.0]), np.array([np.cos(a), np.sin(a), 0.0])
+            out += [(np.array([x, y, z + 1.7]) + f * (d / 2 + 1.7) + t * s, np.array([x, y, z + tall]) - t * s * 0.2) for s in (-1.3, 1.3)]
+    return out
+
+
 def take(place: str, space: str, folder: Path, draft: Path, out: Path, look=None, eyes: bool = True) -> dict:
     from tools.places.ware import key_of
 
@@ -82,12 +178,17 @@ def take(place: str, space: str, folder: Path, draft: Path, out: Path, look=None
         raise SystemExit(f"space: {space} is written about axes turned {record['turn']} against ours: write it about the world's own")
     own = folder.parent / "pieces.json"          # what the city modelled for its spaces, where it did
     table = {**put.table()["pieces"], **(json.loads(own.read_text())["pieces"] if own.exists() else {})}
+    stands = refs_of(place, space, draft, furnish.get("in_refs") or [],
+                     {r["id"]: np.asarray(record["world"], float) + np.asarray(r["pose"][:3]) * UNITS for r in furnish["things"] if r.get("pose")})
+    table.update(measured(place, furnish["things"], stands, table))
+    more = stall_rows(furnish, record, table)
+    furnish["things"] += more
     back = said_wrong(furnish["things"], table)
     rows = [r for r in furnish["things"] if r["id"] not in back]
     rows, pieces, stale, key = standing_as(rows, table, back)
     pieces = {**{r["piece"]: table[r["piece"]] for r in rows if r.get("piece")}, **pieces}
-    stands = refs_of(place, space, draft, furnish.get("in_refs") or [])
-    asked = dict(space=space, name=space, zones=[space], draft=str(draft), standing=stands, ground=ground_of(record, rows), sizes={i: size_of(pieces[r["piece"]]) for r in rows if (i := r["id"]) in stands}, palette=next(p["palette"] for p in json.loads((HERE / "homes.json").read_text())["palettes"]
+    asked = dict(space=space, name=space, zones=[space], draft=str(draft), standing=stands, ground=ground_of(record, rows), lanes=[in_world(record, b) for b in lanes_of(record)],
+                 ways=[in_world(record, d["arrival"][:3]) for d in record.get("doors") or [] if d.get("arrival")], sizes={i: size_of(pieces[r["piece"]]) for r in rows if (i := r["id"]) in stands}, palette=next(p["palette"] for p in json.loads((HERE / "homes.json").read_text())["palettes"]
                                                                                                           if household.holds(p.get("when"), dict(place=place, builder=str((record.get("built") or {}).get("by")).lower(), wealth=2, race="Argonian"))),
                  things=[dict(id=i, fills=i, role=next(r.get("role") for r in rows if r["id"] == i)) for i in stands])
     sc = outdoors.gather(place, asked, look=look)
@@ -97,6 +198,7 @@ def take(place: str, space: str, folder: Path, draft: Path, out: Path, look=None
     solids = [(r[:3], r[3:6], np.reshape(r[6:], (3, 3))) for r in json.loads((folder / "solids.json").read_text())]
     laid, why = put.lay(record, rows, Drawn(Shifted(sp.fab_rays, by), put.Boxes(solids)), pieces, standing=poses)
     back.update({i: w for i, w in why.items() if i not in stands})
+    key = {**{r["piece"]: None for r in rows if r["id"] in stands}, **key}      # what the city modelled stands there already, under its own ref
     new = [r for r in things(record, dict(furnish, things=rows), laid, key) if r["id"] not in stands]
     for r in new:
         r.pop("takes", None)
@@ -114,13 +216,22 @@ def take(place: str, space: str, folder: Path, draft: Path, out: Path, look=None
         if t["id"] in lay:
             t["lay"] = lay[t["id"]]
     asked["cast"] = roles
+    big = {t["base"]: (b.hi - b.lo)[:2].tolist() for t in [*new, *built] if (b := _body(t["base"])) is not None}
+    asked["replaces"] = grown_over(place, [*new, *built], sc.origin, big)
     out.mkdir(parents=True, exist_ok=True)
     (out / "space.json").write_text(json.dumps(asked, indent=1))
     drawn = {}
 
     def after(area, refs, boxes, full):
-        if eyes:
-            drawn["shots"] = picture.shots(area, refs, boxes)
+        if not eyes:
+            return
+        pic, o = picture.Picture(area, refs), np.asarray(area.scene.origin, float)
+        drawn["shots"] = picture.shots(area, refs, boxes, pic=pic, ways=[p for _w, p in area.ways_in])
+        for v in (record.get("views") or {}).values():      # his own eyes, and what of it each shows
+            eye, to = (np.asarray(q, float) + by for q in v[:2])
+            drawn["shots"].append(dict(eye=(eye * UNITS + o).round(1).tolist(), to=(to * UNITS + o).round(1).tolist(), shown=picture.in_view(pic, eye, to, boxes)))
+        for eye, to in as_a_buyer(furnish, record):
+            drawn["shots"].append(dict(eye=((eye + by) * UNITS + o).round(1).tolist(), to=((to + by) * UNITS + o).round(1).tolist(), shown=picture.in_view(pic, eye + by, to + by, boxes), sells=True))
     full = run.place_layout(place, "exterior", asked, out, after=after)
     was, was_put = {r["id"]: r for r in rows}, {t["id"]: t["put_at"]["pose"] for t in new}
     slid = {}
@@ -132,17 +243,16 @@ def take(place: str, space: str, folder: Path, draft: Path, out: Path, look=None
             d = float(np.linalg.norm(np.array(r["position"][:2]) - was_put[i][:2]))
             if d > MOVED:
                 slid[i] = round(d, 3)
-    need = {r["id"] for r in furnish["things"] if r.get("role") in MUST}
+    need = {r["id"] for r in furnish["things"] if needed(r)}
     owed = [r["id"] for r in furnish["things"] if r.get("must") and r["id"] in back and r["id"] not in need]
     must = [i for i in back if i in need]
-    his_eyes = [dict(eye=(np.asarray(v[0], float) * UNITS + record["world"]).round(1).tolist(), to=(np.asarray(v[1], float) * UNITS + record["world"]).round(1).tolist())
-            for v in (record.get("views") or {}).values()]
     # with nothing new on the ground there is no walk to prove: what stands is the city's
     still = all(r["result"] == "OPTIONAL_OMITTED" or r["id"] in stands and r["result"] in ("PLACED", "UNVERIFIED") for r in full["things"])
-    got = dict(place=place, space=space, verdict="to mend" if must else "clear" if still else full["verdict"], back=back, owed=owed, moved=slid, stale=stale, goods_said=odd + lost + full["stood_up"],
+    back = {i: w for i, w in back.items() if i not in {r["id"] for r in more}}       # ours to find a place for, nothing for him to mend
+    got = dict(place=place, space=space, verdict="to mend" if must else "clear" if still else full["verdict"], back=back, owed=owed, moved=slid, stale=stale, goods_said=odd + lost + full["stood_up"] + [f"{i}: it stands on the free side of a narrow way: {w}"[:200] for i, w in on_the_way(place, asked["lanes"])],
                counts=full["counts"], walking=full["walking"].get("own") or [], seconds=round(time.time() - t0, 1), solve=full["seconds"], peak_gb=full["peak_gb"],
                containers={r["id"]: {k: r.get(k) for k in ("owner", "contents", "lock")} for r in rows if r.get("role") == "container"},
-               people=[dict(q, at=q["at"]) for q in record.get("people") or []], shots=drawn.get("shots") or [], eyes=his_eyes,
+               people=[dict(q, at=q["at"]) for q in record.get("people") or []], shots=drawn.get("shots") or [],
                loose=sorted(r["id"] for r in full["things"] if r["result"] == "PLACED" and r["id"] not in was and not r["id"].endswith(".cord")))
     if must:
         (out / "ops.json").unlink(missing_ok=True)

@@ -1,0 +1,2452 @@
+{
+ "save_id": "agent-20261224T072248",
+ "place_id": "tsonac",
+ "name": "Tsonac's outdoor spaces dressed from their builder's hand-over",
+ "at": "2026-12-24T07:22:48Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY2F7C492D1BPLACE",
+    "base": "ArgoniaOwn.esp:0F002D",
+    "kind": "static",
+    "pos": [
+     126325.81,
+     143312.31,
+     496.22
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "dream-court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the listener sits on the ground",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-24T07:22:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY7738CCA3F7PLACE",
+    "base": "King of the Murkmire.esp:08EADC",
+    "kind": "clutter",
+    "pos": [
+     126531.76,
+     142993.14,
+     514.66
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "dream-court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a household's washing",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-24T07:22:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY30EB45DBFDPLACE",
+    "base": "ArgonianLakeHouse.esl:000004",
+    "kind": "container",
+    "pos": [
+     126796.29,
+     143002.52,
+     496.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "dream-court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a household's water",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-24T07:22:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY9296953D79PLACE",
+    "base": "ArgoniaOwn.esp:0F0030",
+    "kind": "static",
+    "pos": [
+     126863.72,
+     142999.48,
+     496.73
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "dream-court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a household's wood",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-24T07:22:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY4A85997A60PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:4E84AD",
+    "kind": "container",
+    "pos": [
+     127182.27,
+     143364.0,
+     496.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "dream-court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "water with something in it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-24T07:22:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY92F7C3E1E3PLACE",
+    "base": "ArgoniaOwn.esp:0F000C",
+    "kind": "static",
+    "pos": [
+     126556.91,
+     143030.03,
+     496.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "dream-court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "peelings for the garden",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-24T07:22:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYEB9D8DEF09PLACE",
+    "base": "ccBGSSSE037-Curios.esl:00081D",
+    "kind": "clutter",
+    "pos": [
+     126556.04,
+     143024.73,
+     497.65
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.3296
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "dream-court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with home-deep",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-24T07:22:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY651C608647PLACE",
+    "base": "Skyrim.esm:106E18",
+    "kind": "clutter",
+    "pos": [
+     126557.71,
+     143028.06,
+     498.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.04806
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "dream-court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with home-deep",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-24T07:22:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY8624C594EDPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     126552.23,
+     143036.15,
+     498.97
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.93444
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "dream-court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with home-deep",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-12-24T07:22:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYB51D429661PLACE",
+    "base": "King of the Murkmire.esp:005C43",
+    "kind": "clutter",
+    "pos": [
+     126559.07,
+     143028.05,
+     533.76
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.65775
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "dream-court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with home-deep",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 1,
+   "at": "2026-12-24T07:22:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY8F4E10C581PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:800BD9",
+    "kind": "clutter",
+    "pos": [
+     126558.46,
+     143020.47,
+     539.82
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.93774
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "dream-court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with home-deep",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 1,
+   "at": "2026-12-24T07:22:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY81BA042FF9PLACE",
+    "base": "King of the Murkmire.esp:08EADD",
+    "kind": "clutter",
+    "pos": [
+     128706.59,
+     144967.0,
+     386.66
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "market-north",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what is not yet sorted",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 2,
+   "at": "2026-12-24T07:22:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY9836989D5DPLACE",
+    "base": "ArgoniaOwn.esp:0F0016",
+    "kind": "static",
+    "pos": [
+     128398.09,
+     145013.2,
+     524.33
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "market-north",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the soft fruit",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 13,
+   "stroke": 2,
+   "at": "2026-12-24T07:22:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY158189B576PLACE",
+    "base": "Skyrim.esm:034D2D",
+    "kind": "plant",
+    "pos": [
+     128470.25,
+     145002.92,
+     512.19
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "market-north",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "sold by the bunch",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 14,
+   "stroke": 2,
+   "at": "2026-12-24T07:22:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY26989A7171PLACE",
+    "base": "Skyrim.esm:034D2C",
+    "kind": "plant",
+    "pos": [
+     128520.59,
+     145008.77,
+     484.94
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "market-north",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "sold by the bunch",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 15,
+   "stroke": 2,
+   "at": "2026-12-24T07:22:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY79C9701A1BPLACE",
+    "base": "ccBGSSSE001-Fish.esm:000D6F",
+    "kind": "clutter",
+    "pos": [
+     128963.35,
+     145066.26,
+     366.76
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "market-north",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the morning net, still wet",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 16,
+   "stroke": 2,
+   "at": "2026-12-24T07:22:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY3643A8EC9CPLACE",
+    "base": "Valenwood.esp:091DC9",
+    "kind": "clutter",
+    "pos": [
+     128795.54,
+     145013.26,
+     463.31
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "market-north",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the best of the catch where people see it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 17,
+   "stroke": 2,
+   "at": "2026-12-24T07:22:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY8C57222D6FPLACE",
+    "base": "ArgoniaOwn.esp:0F0032",
+    "kind": "static",
+    "pos": [
+     128705.8,
+     145002.57,
+     368.28
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "market-north",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "nuts",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 18,
+   "stroke": 2,
+   "at": "2026-12-24T07:22:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY5D098F4C9DPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:02D173",
+    "kind": "clutter",
+    "pos": [
+     128524.02,
+     145019.3,
+     439.8
+    ],
+    "rot": [
+     5.09555,
+     0.49091,
+     3.04202
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "market-north",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with fruit-goods",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 19,
+   "stroke": 2,
+   "at": "2026-12-24T07:22:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYA62AB37531PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:02D173",
+    "kind": "clutter",
+    "pos": [
+     128498.11,
+     145026.99,
+     439.83
+    ],
+    "rot": [
+     5.09333,
+     0.48043,
+     3.03726
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "market-north",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with fruit-goods",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 20,
+   "stroke": 2,
+   "at": "2026-12-24T07:22:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY799B751E7EPLACE",
+    "base": "_ResourcePack.esl:000117",
+    "kind": "clutter",
+    "pos": [
+     128476.43,
+     145011.69,
+     428.53
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.2077
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "market-north",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with fruit-goods",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 21,
+   "stroke": 2,
+   "at": "2026-12-24T07:22:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD5601D2105PLACE",
+    "base": "King of the Murkmire.esp:1C6F52",
+    "kind": "clutter",
+    "pos": [
+     128450.2,
+     145019.6,
+     428.63
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.82671
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "market-north",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with fruit-goods",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 22,
+   "stroke": 2,
+   "at": "2026-12-24T07:22:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY0D89BE6AD4PLACE",
+    "base": "King of the Murkmire.esp:1C6F52",
+    "kind": "clutter",
+    "pos": [
+     128432.67,
+     145027.13,
+     428.67
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.41812
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "market-north",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with fruit-goods",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 23,
+   "stroke": 2,
+   "at": "2026-12-24T07:22:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY9D6814036APLACE",
+    "base": "King of the Murkmire.esp:1C6F52",
+    "kind": "clutter",
+    "pos": [
+     128436.2,
+     145007.01,
+     428.67
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.7875
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "market-north",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with fruit-goods",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 24,
+   "stroke": 2,
+   "at": "2026-12-24T07:22:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY2D24A3A9C5PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:632A8E",
+    "kind": "clutter",
+    "pos": [
+     128420.04,
+     145017.18,
+     429.35
+    ],
+    "rot": [
+     1.84987,
+     6.01065,
+     2.41216
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "market-north",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with fruit-goods",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 25,
+   "stroke": 2,
+   "at": "2026-12-24T07:22:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYB030319CC4PLACE",
+    "base": "King of the Murkmire.esp:1C6F52",
+    "kind": "clutter",
+    "pos": [
+     128380.2,
+     145017.52,
+     428.79
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.76836
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "market-north",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with fruit-goods",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 26,
+   "stroke": 2,
+   "at": "2026-12-24T07:22:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY2988C4C287PLACE",
+    "base": "King of the Murkmire.esp:1C6F52",
+    "kind": "clutter",
+    "pos": [
+     128399.1,
+     145021.03,
+     428.75
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.73752
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "market-north",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with fruit-goods",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 27,
+   "stroke": 2,
+   "at": "2026-12-24T07:22:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY91BA09EA64PLACE",
+    "base": "Skyrim.esm:03199A",
+    "kind": "clutter",
+    "pos": [
+     128417.0,
+     145014.67,
+     420.01
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.28421
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "market-north",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with fruit-goods",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 28,
+   "stroke": 2,
+   "at": "2026-12-24T07:22:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYEF3F1731E0PLACE",
+    "base": "Skyrim.esm:03199A",
+    "kind": "clutter",
+    "pos": [
+     128882.43,
+     145013.97,
+     429.08
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.20711
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "market-north",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with fish-goods",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 29,
+   "stroke": 2,
+   "at": "2026-12-24T07:22:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY3E19A7A014PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:445196",
+    "kind": "clutter",
+    "pos": [
+     128853.41,
+     145010.79,
+     430.27
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.65156
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "market-north",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with fish-goods",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 30,
+   "stroke": 2,
+   "at": "2026-12-24T07:22:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY3B47F1ABB6PLACE",
+    "base": "Skyrim.esm:0F5ECA",
+    "kind": "plant",
+    "pos": [
+     128808.45,
+     145016.71,
+     432.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.94047
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "market-north",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with fish-goods",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 31,
+   "stroke": 2,
+   "at": "2026-12-24T07:22:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYDFDF48AA52PLACE",
+    "base": "Skyrim.esm:0F5ECA",
+    "kind": "plant",
+    "pos": [
+     128791.66,
+     145024.36,
+     432.28
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.89572
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "market-north",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with fish-goods",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 32,
+   "stroke": 2,
+   "at": "2026-12-24T07:22:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYE99260A216PLACE",
+    "base": "_ResourcePack.esl:000116",
+    "kind": "clutter",
+    "pos": [
+     128917.37,
+     145013.41,
+     420.01
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.10748
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "market-north",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with fish-goods",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 33,
+   "stroke": 2,
+   "at": "2026-12-24T07:22:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY6531742994PLACE",
+    "base": "Skyrim.esm:0F5ECA",
+    "kind": "plant",
+    "pos": [
+     128842.11,
+     145017.81,
+     423.23
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.67782
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "market-north",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with fish-goods",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 34,
+   "stroke": 2,
+   "at": "2026-12-24T07:22:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYB50C00A186PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:85C5A2",
+    "kind": "clutter",
+    "pos": [
+     128762.54,
+     145019.98,
+     421.14
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.83294
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "market-north",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with fish-goods",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 35,
+   "stroke": 2,
+   "at": "2026-12-24T07:22:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY2FEFABA4CEPLACE",
+    "base": "Skyrim.esm:034D22",
+    "kind": "clutter",
+    "pos": [
+     128606.16,
+     144942.9,
+     390.22
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.05431
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "market-north",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with fruit-steps",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 36,
+   "stroke": 2,
+   "at": "2026-12-24T07:22:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY3220243252PLACE",
+    "base": "Skyrim.esm:034D22",
+    "kind": "clutter",
+    "pos": [
+     128603.37,
+     144962.51,
+     409.32
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.22819
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "market-north",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with fruit-steps",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 37,
+   "stroke": 2,
+   "at": "2026-12-24T07:22:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYB11C667ACFPLACE",
+    "base": "Skyrim.esm:034D22",
+    "kind": "clutter",
+    "pos": [
+     128606.17,
+     144982.26,
+     428.05
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.11648
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "market-north",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with fruit-steps",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 38,
+   "stroke": 2,
+   "at": "2026-12-24T07:22:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYAFBDCBF1E6PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     128706.71,
+     144969.53,
+     371.16
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.0748
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "market-north",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with fruit-basket",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 39,
+   "stroke": 2,
+   "at": "2026-12-24T07:22:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYAE805894FFPLACE",
+    "base": "Skyrim.esm:106E18",
+    "kind": "clutter",
+    "pos": [
+     128699.68,
+     144967.85,
+     386.48
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.49891
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "market-north",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with fruit-basket",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 40,
+   "stroke": 2,
+   "at": "2026-12-24T07:22:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYFBB05A6D9BPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     128715.61,
+     144960.49,
+     388.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.05778
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "market-north",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with fruit-basket",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 41,
+   "stroke": 2,
+   "at": "2026-12-24T07:22:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY1FEA1AA411PLACE",
+    "base": "ccBGSSSE037-Curios.esl:00081D",
+    "kind": "clutter",
+    "pos": [
+     128713.69,
+     144971.47,
+     386.85
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.62722
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "market-north",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with fruit-basket",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 42,
+   "stroke": 2,
+   "at": "2026-12-24T07:22:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY2F58DB14E8PLACE",
+    "base": "Skyrim.esm:106E18",
+    "kind": "clutter",
+    "pos": [
+     128709.05,
+     144970.7,
+     387.23
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.36849
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "market-north",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with fruit-basket",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 43,
+   "stroke": 2,
+   "at": "2026-12-24T07:22:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY94D4909DE7PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     128964.97,
+     145078.17,
+     373.72
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.03472
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "market-north",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with fish-net",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 44,
+   "stroke": 2,
+   "at": "2026-12-24T07:22:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY6B5201DF01PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     128970.01,
+     145077.19,
+     375.61
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.49785
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "market-north",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with fish-net",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 45,
+   "stroke": 2,
+   "at": "2026-12-24T07:22:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYCB1467602EPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     128965.11,
+     145068.0,
+     401.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.15605
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "market-north",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with fish-net",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 46,
+   "stroke": 2,
+   "at": "2026-12-24T07:22:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYDF25447386PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     128956.57,
+     145078.68,
+     374.88
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.26809
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "market-north",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with fish-net",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 47,
+   "stroke": 2,
+   "at": "2026-12-24T07:22:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYF9BE0D7AEEPLACE",
+    "base": "ccBGSSSE037-Curios.esl:00081D",
+    "kind": "clutter",
+    "pos": [
+     128965.72,
+     145078.64,
+     376.04
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.20636
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "market-north",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with fish-net",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 48,
+   "stroke": 2,
+   "at": "2026-12-24T07:22:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY643867E30EPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:632A8E",
+    "kind": "clutter",
+    "pos": [
+     128478.74,
+     145013.19,
+     430.09
+    ],
+    "rot": [
+     1.84042,
+     0.09003,
+     2.51398
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "market-north",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with fruit-goods",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 49,
+   "stroke": 2,
+   "at": "2026-12-24T07:22:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY6CDBBAFFC4PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:632A8E",
+    "kind": "clutter",
+    "pos": [
+     128478.24,
+     145013.42,
+     431.61
+    ],
+    "rot": [
+     4.44324,
+     0.06792,
+     5.61201
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "market-north",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with fruit-goods",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 50,
+   "stroke": 2,
+   "at": "2026-12-24T07:22:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY6E01783759PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:632A8E",
+    "kind": "clutter",
+    "pos": [
+     128464.45,
+     145006.35,
+     440.46
+    ],
+    "rot": [
+     4.42423,
+     0.36667,
+     5.52487
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "market-north",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with fruit-goods",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 51,
+   "stroke": 2,
+   "at": "2026-12-24T07:22:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYAE5A9DA36BPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:632A8E",
+    "kind": "clutter",
+    "pos": [
+     128474.56,
+     145016.76,
+     433.0
+    ],
+    "rot": [
+     2.05837,
+     0.9688,
+     2.90118
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "market-north",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with fruit-goods",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 52,
+   "stroke": 2,
+   "at": "2026-12-24T07:22:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY64B0407CB0PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:632A8E",
+    "kind": "clutter",
+    "pos": [
+     128478.57,
+     145011.84,
+     433.0
+    ],
+    "rot": [
+     4.14326,
+     5.22711,
+     6.13882
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "market-north",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with fruit-goods",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 53,
+   "stroke": 2,
+   "at": "2026-12-24T07:22:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD4C9C77816PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:632A8E",
+    "kind": "clutter",
+    "pos": [
+     128416.71,
+     145022.23,
+     429.37
+    ],
+    "rot": [
+     4.43077,
+     0.30249,
+     5.54476
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "market-north",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with fruit-goods",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 54,
+   "stroke": 2,
+   "at": "2026-12-24T07:22:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYC4C8FA4CD1PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:632A8E",
+    "kind": "clutter",
+    "pos": [
+     128414.78,
+     145010.75,
+     429.37
+    ],
+    "rot": [
+     2.05105,
+     0.95914,
+     2.89227
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "market-north",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with fruit-goods",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 55,
+   "stroke": 2,
+   "at": "2026-12-24T07:22:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY4BF5B44B9CPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:632A8E",
+    "kind": "clutter",
+    "pos": [
+     128411.16,
+     145008.98,
+     429.42
+    ],
+    "rot": [
+     1.99967,
+     0.87894,
+     2.8277
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "market-north",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with fruit-goods",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 56,
+   "stroke": 2,
+   "at": "2026-12-24T07:22:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY9B93F66893PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:632A8E",
+    "kind": "clutter",
+    "pos": [
+     128411.99,
+     145020.72,
+     429.37
+    ],
+    "rot": [
+     1.85484,
+     5.95517,
+     2.39536
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "market-north",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with fruit-goods",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 57,
+   "stroke": 2,
+   "at": "2026-12-24T07:22:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY98B13793C2PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:632A8E",
+    "kind": "clutter",
+    "pos": [
+     128418.96,
+     145020.3,
+     430.7
+    ],
+    "rot": [
+     1.90793,
+     0.64014,
+     2.69553
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "market-north",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with fruit-goods",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 58,
+   "stroke": 2,
+   "at": "2026-12-24T07:22:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYE9B732D062PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:632A8E",
+    "kind": "clutter",
+    "pos": [
+     128423.48,
+     145011.74,
+     427.74
+    ],
+    "rot": [
+     1.95464,
+     5.49965,
+     2.21146
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "market-north",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with fruit-goods",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 59,
+   "stroke": 2,
+   "at": "2026-12-24T07:22:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY546A9702CDPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:85C5A2",
+    "kind": "clutter",
+    "pos": [
+     128876.01,
+     145020.44,
+     438.24
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.93435
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "market-north",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with fish-goods",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 60,
+   "stroke": 2,
+   "at": "2026-12-24T07:22:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY091D03CC96PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:85C5A2",
+    "kind": "clutter",
+    "pos": [
+     128889.87,
+     145019.76,
+     438.24
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.77712
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "market-north",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with fish-goods",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 61,
+   "stroke": 2,
+   "at": "2026-12-24T07:22:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY8AFED6DF32PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:85C5A2",
+    "kind": "clutter",
+    "pos": [
+     128890.26,
+     145010.58,
+     438.26
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.80584
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "market-north",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with fish-goods",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 62,
+   "stroke": 2,
+   "at": "2026-12-24T07:22:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY0146A0E0C9PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:85C5A2",
+    "kind": "clutter",
+    "pos": [
+     128876.71,
+     145006.5,
+     438.26
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.66522
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "market-north",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with fish-goods",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 63,
+   "stroke": 2,
+   "at": "2026-12-24T07:22:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY4970FD7ABAPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:445196",
+    "kind": "clutter",
+    "pos": [
+     128854.84,
+     145021.09,
+     430.27
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.74179
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "market-north",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with fish-goods",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 64,
+   "stroke": 2,
+   "at": "2026-12-24T07:22:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY16D8A6D17CPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:445196",
+    "kind": "clutter",
+    "pos": [
+     128841.97,
+     145021.75,
+     430.29
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.5722
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "market-north",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with fish-goods",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 65,
+   "stroke": 2,
+   "at": "2026-12-24T07:22:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY4D50D048D0PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:445196",
+    "kind": "clutter",
+    "pos": [
+     128841.51,
+     145010.14,
+     430.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.78596
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "market-north",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with fish-goods",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 66,
+   "stroke": 2,
+   "at": "2026-12-24T07:22:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY26F7C9525APLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:445196",
+    "kind": "clutter",
+    "pos": [
+     128925.1,
+     145005.15,
+     429.43
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.5312
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "market-north",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with fish-goods",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 67,
+   "stroke": 2,
+   "at": "2026-12-24T07:22:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY30378D8C38PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:445196",
+    "kind": "clutter",
+    "pos": [
+     128907.15,
+     145023.41,
+     429.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.36999
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "market-north",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with fish-goods",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 68,
+   "stroke": 2,
+   "at": "2026-12-24T07:22:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY7F5B8AB665PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:445196",
+    "kind": "clutter",
+    "pos": [
+     128908.51,
+     145005.41,
+     429.35
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.61793
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "market-north",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with fish-goods",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 69,
+   "stroke": 2,
+   "at": "2026-12-24T07:22:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY3CCF54E5EBPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:445196",
+    "kind": "clutter",
+    "pos": [
+     128918.39,
+     145012.67,
+     422.82
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.11026
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "market-north",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with fish-goods",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 70,
+   "stroke": 2,
+   "at": "2026-12-24T07:22:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYDE6CB2DAD4PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:85C5A2",
+    "kind": "clutter",
+    "pos": [
+     128755.36,
+     145013.54,
+     421.14
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.92192
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "market-north",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with fish-goods",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 71,
+   "stroke": 2,
+   "at": "2026-12-24T07:22:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYF0A29DE3CDPLACE",
+    "base": "ArgoniaOwn.esp:0F002A",
+    "kind": "static",
+    "pos": [
+     128593.15,
+     142693.82,
+     368.44
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "thorn-causeway",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "to haul out a cart",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 72,
+   "stroke": 3,
+   "at": "2026-12-24T07:22:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY6ADF06DA56PLACE",
+    "base": "ArgoniaOwn.esp:0F0050",
+    "kind": "static",
+    "pos": [
+     128979.39,
+     143046.67,
+     368.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.38283
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "thorn-causeway",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with thorn-floor",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 73,
+   "stroke": 3,
+   "at": "2026-12-24T07:22:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY038EE759ACPLACE",
+    "base": "ArgoniaOwn.esp:0F004B",
+    "kind": "static",
+    "pos": [
+     128977.91,
+     143007.06,
+     368.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.881
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "thorn-causeway",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with thorn-floor",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 74,
+   "stroke": 3,
+   "at": "2026-12-24T07:22:48Z"
+  }
+ ]
+}

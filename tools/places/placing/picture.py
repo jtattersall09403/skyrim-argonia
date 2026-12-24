@@ -298,11 +298,27 @@ def of_a_great_room(pic: Picture, said: dict, worth: dict, n: int = 2) -> list:
     return out
 
 
-def shots(space, refs: dict, boxes: dict, n: int = 2, great: bool = False) -> list:
+ENTERS = 6.0         # m: from this near where a street or a stair comes in, whoever walks in sees an outdoor space
+
+
+def in_view(pic: Picture, eye, to, boxes: dict) -> list:
+    """The things a view shows: what enough of its rays end on, by where they end, for what a city modelled stands in the
+    drawn fabric too and is met there first."""
+    d, _shape = pic.through(eye, to, 84.0)
+    o = np.tile(np.asarray(eye, float), (len(d), 1))
+    far = pic.look(o, d)[0]
+    k = np.isfinite(far)
+    at = o[k] + d[k] * far[k, None]
+    return sorted(i for i, (lo, hi) in boxes.items() if not i.endswith(".cord") and not i.startswith("room:")
+                  and ((at >= np.asarray(lo) - 0.03) & (at <= np.asarray(hi) + 0.03)).all(1).sum() >= 60)
+
+
+def shots(space, refs: dict, boxes: dict, n: int = 2, great: bool = False, pic: Picture | None = None, ways=()) -> list:
     """The views that show a furnished room best, the most of what stands in it first and then what those missed, each
     with what it shows: every thing with enough of the picture to be made out. The studio takes its stills from them.
-    A `great` room (a temple, a hall, a court) is seen first from its door, then from its midst."""
-    pic = Picture(space, refs)
+    A `great` room (a temple, a hall, a court) is seen first from its door, then from its midst; a space with `ways` in
+    from near one of them, where one shows it."""
+    pic = pic or Picture(space, refs)
     boxes = {**boxes, **fittings(space.scene)}
     names = [k for k, b in boxes.items() if not k.endswith(".cord")]
     trade = np.array([k.startswith("room:") for k in names])
@@ -329,6 +345,8 @@ def shots(space, refs: dict, boxes: dict, n: int = 2, great: bool = False) -> li
             ring = np.arange(0, 2 * np.pi, np.pi / 8)
             wall, _p, _n = pic.rays.cast(np.tile(eye, (16, 1)), np.column_stack((np.cos(ring), np.sin(ring), np.zeros(16))), 60)
             worth = free * np.clip(size / r / 0.09, 0, 1) * (r > 0.9) * np.where(trade, 3.0, 1.0)       # smaller than this in the picture it is a speck
+            if len(ways) and min(float(np.linalg.norm(np.asarray(q[:2]) - p)) for q in ways) > ENTERS:
+                worth = worth * 0.5
             a = np.arctan2(v[:, 1], v[:, 0])
             for c in np.arange(0, 2 * np.pi, np.pi / 8):
                 k = np.abs((a - c + np.pi) % (2 * np.pi) - np.pi) < np.radians(34)
@@ -355,7 +373,7 @@ def shots(space, refs: dict, boxes: dict, n: int = 2, great: bool = False) -> li
             ways.append(c)
         _img, who = pic.view(eye, to, [], fov=84.0)
         ids, px = np.unique(who[who >= 0], return_counts=True)
-        shown = sorted(pic.names[i] for i, q in zip(ids, px) if q >= 60 and pic.names[i] in names)
+        shown = sorted({pic.names[i] for i, q in zip(ids, px) if q >= 60 and pic.names[i] in names} | set(in_view(pic, eye, to, boxes)))
         o = np.asarray(space.scene.origin, float)
         out.append(dict(eye=(eye * UNITS + o).round(1).tolist(), to=(to * UNITS + o).round(1).tolist(), shown=shown))
         left = left * np.where(np.isin(names, shown) | trade & (worth > 0), 0.05, 1)

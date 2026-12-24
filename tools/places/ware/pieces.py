@@ -727,9 +727,9 @@ def split_logs(f, w=1.0, d=.42, rows=5):
             A = [(x + px, -L / 2 + .012 * sin(q), z + pz) for px, pz in prof]
             B = [(x + px, L / 2 + .012 * sin(q), z + pz) for px, pz in prof]
             for i in range(sides):
-                f.face("cedar" if i % 3 else "greyoak", [A[i], A[(i + 1) % sides], B[(i + 1) % sides], B[i]], (q % 1, .3 * k))
-            f.face("endgrain", A[::-1], (q % 1, (q * .7) % 1))
-            f.face("endgrain", B, (q % 1, (q * .7) % 1))
+                f.face("cedar" if i % 3 else "greyoak", [A[i], B[i], B[(i + 1) % sides], A[(i + 1) % sides]], (q % 1, .3 * k))
+            f.face("endgrain", A, (q % 1, (q * .7) % 1))
+            f.face("endgrain", B[::-1], (q % 1, (q * .7) % 1))
     f.hit(0, 0, rows * r * .8, w, d, rows * r * 1.6)
 
 

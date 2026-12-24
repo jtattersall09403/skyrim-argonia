@@ -596,6 +596,9 @@ def gather(place: str, row: dict, ops=None, without=(), look=None) -> Scene:
     out = Scene(place, str(row.get("space") or "exterior"), fabric, None, own, owners, pieces, {},
                 programme=dict(reserves=reserves, uses=list(row.get("uses") or [])), work=work, origin=origin,
                 unread=unread, doors=[])
+    for b in row.get("lanes") or []:        # the free side of a pier, a bridge or a stair, end to end
+        x0, y0, x1, y1 = ((np.asarray(b, float) - np.tile(origin[:2], 2)) / UNITS).tolist()
+        s.kept.append(("lane/the free side of a narrow way", sh.box(x0, y0, x1, y1), 0.0))
     out.site, out.area, out.row, out.exits = s, area, row, doors
     out.store, out.look, out.refs = store, near, refs
     from . import fronts
@@ -706,6 +709,11 @@ def read(sc: Scene):
     solid = _solid(sp, walk)
     sp.walked = walk & ~solid
     sp.features_out = sc.features = _features(sp, ndimage)
+    got = sc.features.setdefault("way in", [])
+    for w in (getattr(sc, "row", None) or {}).get("ways") or []:       # his own ends of it: a pier's tip is a way in by boat
+        p = (np.asarray(w, float) - sc.origin) / UNITS
+        if all(np.linalg.norm(np.subtract(q, p)[:2]) > 1.5 for q in got):
+            got.append(tuple(float(v) for v in p))
     for n, p in enumerate(sc.features.get("way in", [])):
         sc.marks[f"way in {n + 1}"] = p
     sp.shuts_off, sp.fall = _shuts(sp), FALL
@@ -1022,13 +1030,22 @@ def _pairs(sp, spots: dict, bodies, widths=(CLEAR, PERSON)) -> dict:
     return out
 
 
+def _own(sp) -> set:
+    """The city's own furniture of the space, by its thing's name: the ways are those it leaves, and what we add is judged."""
+    return set((getattr(sp.scene, "row", None) or {}).get("standing") or ())
+
+
 def _shuts(sp):
     """Space.shuts_off for open ground: the way between two of the space's own spots, or to a thing's user, that
     these things would close. Asked of each place a thing is offered, so no layout is made that the proof undoes."""
-    spots = _stations(sp)
-    before = _pairs(sp, spots, [])
+    spots, own, was = _stations(sp), _own(sp), {}
 
     def shuts(placed: list, users=()) -> str | None:
+        there = [p for p in placed if p.id in own]
+        key = tuple(sorted(p.id for p in there))
+        if key not in was:
+            was[key] = _pairs(sp, spots, there)
+        before = was[key]
         after = _pairs(sp, spots, placed)
         lost = next((k for k, w in sorted(before.items()) if after.get(k, 0.0) < w), None)
         if lost:
@@ -1049,16 +1066,24 @@ def walk_proof(sp, placed: dict, spots: dict | None = None) -> dict:
     cut_by {thing: [issue]}, stations}."""
     spots = {**_stations(sp), **(spots or {})}
     solid = {k: p for k, p in placed.items() if not (p.body.flat or p.body.soft)}
-    before, after = _pairs(sp, spots, []), _pairs(sp, spots, solid.values())
+    own = _own(sp)
+    before, after = _pairs(sp, spots, [p for k, p in solid.items() if k in own]), _pairs(sp, spots, solid.values())
     lost = {k: w for k, w in before.items() if after.get(k, 0.0) < w}
     issues = [f"{a} to {b}" for a, b in sorted(lost)]
     cut: dict = {}
     if lost:
-        for k in solid:
+        for k in (k for k in solid if k not in own):
             free = _pairs(sp, spots, [p for q, p in solid.items() if q != k])
             back = [f"{a} to {b}" for (a, b), w in sorted(lost.items()) if free.get((a, b), 0.0) >= w]
             if back:
                 cut[k] = back
+        if not cut:         # several shut it between them: the last put there go first, till it is open
+            left = dict(solid)
+            for k in [k for k in reversed(solid) if k not in own]:
+                left.pop(k)
+                if all(_pairs(sp, spots, left.values()).get(q, 0.0) >= w for q, w in lost.items()):
+                    cut[k] = issues
+                    break
     return dict(status="every way stays open" if not issues else "review", issues=issues, own=issues, cut_by=cut,
                 stations=len(spots), joined=len(before))
 

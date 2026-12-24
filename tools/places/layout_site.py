@@ -154,7 +154,7 @@ def plain(name):
     """A kept thing's name as a person reads it."""
     kind, _, rest = name.partition("/")
     words = {"road": "the street {0}", "walk": "the walk {0}", "arrival": "the arrival of {0}",
-             "entrance": "the door ground of {0}", "fitting": "a drain or cover ({0})"}
+             "entrance": "the door ground of {0}", "lane": "{0}", "fitting": "a drain or cover ({0})"}
     if kind in words:
         return words[kind].format(rest.rsplit("/", 1)[0] if kind == "entrance" else rest)
     parts = name.split("/")

@@ -37,3 +37,19 @@ def test_a_bed_in_a_berth_stands_as_near_its_box_as_the_real_walls_let_it():
     near = furnish._eased(dict(put=dict(fills="berth-1")), [1.0, 2.0, 0.0, 90.0])
     assert near[0][2:] == [0.0, 90.0] and max(abs(x - 1) for x, *_ in near) < .37 and abs(near[0][0] - 1) + abs(near[0][1] - 2) < .031
     assert furnish._eased(dict(put=dict(against="n")), [1, 2, 0, 0]) == []
+
+
+def test_every_face_of_a_made_piece_faces_out():
+    """Split logs were wound inside out: the game drew them as holes, twelve rooms over."""
+    import numpy as np
+
+    from tools.places.ware.build import faced_out
+    from tools.tests.placing_kit import box
+    t = np.asarray(box(-0.5, -0.5, 0.0, 0.5, 0.5, 1.0), float).reshape(-1, 3, 3)
+    t[[2, 7]] = t[[2, 7]][:, [0, 2, 1]]                      # two of its twelve wound the other way
+    n = np.repeat(np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0])[:, None], 3, 1)
+    got, said = faced_out({"oak": np.concatenate([t, n, np.zeros((12, 3, 2))], 2).reshape(-1, 8)}, 4000)
+    v = got["oak"].reshape(12, 3, 8)
+    face = np.cross(v[:, 1, :3] - v[:, 0, :3], v[:, 2, :3] - v[:, 0, :3])
+    assert (np.einsum("ij,ij->i", face, v[:, :, :3].mean(1) - [0, 0, 0.5]) > 0).all() and said == {"oak": 1.0}
+    assert (np.einsum("ij,ij->i", face, v[:, 0, 3:6]) > 0).all()

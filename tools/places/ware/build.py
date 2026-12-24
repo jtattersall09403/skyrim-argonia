@@ -46,6 +46,38 @@ def kit_path():
     finish.STAINS.update(DYES)
 
 
+def faced_out(groups: dict, rays: int = 60000) -> tuple[dict, dict]:
+    """The same faces, each turned to whoever looks at the piece: the game draws a face from its front alone, and one wound
+    the other way is a hole. {material: vertices (x, y, z, nx, ny, nz, u, v), three to a face} -> (the same, {material: the
+    square metres turned}). Read by looking at the piece from all round it: a face met from behind and never from before."""
+    import numpy as np
+
+    from tools.places.placing.geom import Rays
+    T = np.concatenate([v[:, :3].reshape(-1, 3, 3) for v in groups.values()]).astype(float)
+    n = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0])
+    area, g = np.linalg.norm(n, axis=1) / 2, np.random.default_rng(7)
+    lo, hi = T.reshape(-1, 3).min(0), T.reshape(-1, 3).max(0)
+    way = g.normal(size=(rays, 3))
+    way /= np.linalg.norm(way, axis=1)[:, None]
+    at = T[g.choice(len(T), rays, p=(area + 1e-9) / (area + 1e-9).sum())].mean(1)      # every face is aimed at, the small as the large
+    eye = at + way * (np.linalg.norm(hi - lo) + 1.0)
+    _t, tri, _n = Rays(T.astype("f4")).cast(eye, -way)
+    back = np.einsum("ij,ij->i", n[np.maximum(tri, 0)], -way) > 0
+    behind = np.bincount(tri[(tri >= 0) & back], minlength=len(T))
+    before = np.bincount(tri[(tri >= 0) & ~back], minlength=len(T))
+    turn, out, said, a = (behind > 1) & (behind > 9 * before), {}, {}, 0
+    for m, v in groups.items():
+        k = turn[a:a + len(v) // 3]
+        q = v.reshape(len(k), 3, -1).copy()
+        q[k] = q[k][:, [0, 2, 1]]
+        q[k, :, 3:6] *= -1
+        out[m] = q.reshape(v.shape)
+        if k.any():
+            said[m] = round(float(area[a:a + len(k)][k].sum()), 3)
+        a += len(k)
+    return out, said
+
+
 def make(only=None) -> dict:
     """The pieces built into MADE/stock-*, near and far, each NIF read back: {out, rows}. The kit's own steps are called
     one by one (`Fabric.pack`, `export.bake` with its detached bundle, `stock_build._readback`), without the source-detail
@@ -73,7 +105,10 @@ def make(only=None) -> dict:
             if not lod:
                 pieces[key] = dict(hulls=f.hulls, sockets=f.sockets)
             groups = pieces[key][str(lod)] = []
-            for m, v in f.pack(meta, detail="site").items():
+            packed, turned = faced_out({m: np.ascontiguousarray(v, dtype="<f4") for m, v in f.pack(meta, detail="site").items()})
+            if turned and not lod:
+                print(f"{key}: turned to face out, square metres: {turned}")
+            for m, v in packed.items():
                 v = np.ascontiguousarray(v, dtype="<f4").copy()
                 if m in ROUNDED and not lod:
                     smooth(v, ROUNDED[m])
