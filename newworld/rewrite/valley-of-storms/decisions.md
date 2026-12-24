@@ -37,7 +37,7 @@ No main quest names a place of this region, and none is owed to it. The Chainbre
 | Crooked Causeway | 4: Fenas Ulvarys and two men lodging, Saveri in the stone barn by night, crocodiles in the ditch | All stay. They are the overseer of an Owing and his hired men, which is lawful in 4E 201. Nobody is a slave-catcher. Saveri is a grown man |
 | Tenmal Pits | 3: a locked timber door in the miners' wall, its key in the pit-boss's hut, three delvers beyond it among giant spiders and a brood-mother | All stay, and the form now gives the reason: free miners will not work behind the wall |
 | Tenmal | 3: the wayhouse with a back room of four beds, Beeko-Raj | Both stay |
-| Ranor Landing | 5: the inn's room, two lodgers, a chest, Gulu-Tasa, a moored barge, Naga to the south | All stay |
+| Ranor Landing | 5: the inn's room, two lodgers, a chest, Gulu-Tasa, a moored barge, Naga on the road | All stay |
 
 ## Ideas
 
@@ -69,8 +69,8 @@ does not count.
 - **Who made it, and why here.** Legion carpenters of the Third Empire. They wanted posts that would not rot in a wet bank, and willow
   cut green roots where it is driven. A player sees it at once: the trunks stand shoulder to shoulder on four straight sides, with the
   Legion's iron bands sunk in the bark.
-- **From afar.** A square-shouldered dome of willow with its skirts to the ground, a flagpole out of the top and a corner of grey stone at
-  either side. **Inside**, a green-lit yard, a forge, and roots that have come through the barrack walls.
+- **From afar.** A square mass of willow with its skirts to the ground and a flagpole out of the top, between two taller towers of grey
+  stone. **Inside**, a green-lit yard, a forge, and roots that have come through the barrack walls.
 - **Act.** The roots have split the brick wall at the back of the cellar. The player goes down between them, through a gap two metres high,
   into the cells behind.
 - **Under it.** The Legion's cells and a store. When Umbriel's dead overran Stormhold in 4E 48 (`history-timeline.md`, the row 4E 48) the
@@ -81,7 +81,7 @@ does not count.
 - **Prize.** The Willow Shield, split from one of the living posts for the captain of 4E 48, with Skyrim's Fortify Health. It lies in the last
   cell beside him. (It strengthened blocking until a ring at Nuxhal, the next region's nearest place, was seen to do the same.)
 - **Trouble.** The gap in the wall is wider each week, and cutting the root would bring the cellar roof down.
-- **Outline.** A broad square-shouldered dome to the ground, a thin pole on top, a stone corner standing out at each side.
+- **Outline.** A broad flat-topped mass of green to the ground, with a stone tower rising above it at each side.
 - **Name.** Fort Willowmoth, from the map. The willow is now the thing the Legion built it of.
 - **Candidates.** (a) One willow left to grow over an abandoned fort. Plain, but nobody made it and it could stand over any ruin. (b) A
   fort whose moat has become a willow swamp, reached by its own drowned gate. That is water again, beside a region with two dives.
@@ -281,13 +281,27 @@ prize by a rule that no block delivers. Turtle Gate promised a missing warden an
 every fault of consistency and nearly every sentence that it marked. What was decided against its advice:
 
 - The names of the places in the quest pages are moved by the lane's own command from `names.json`, so they are not rows of `words.json`.
-- `words.json` is empty, because every passage of the quests and the lore stays true of the new records.
+- `words.json` has one row, for the page of the underground places. Every passage of the quests and the lore stays true of the new records.
+
+## The move to the one form
+
+The nine records were moved to the form of `docs/design/place-record.md`, each section within its limit. What was decided on the way:
+
+- **One extrapolation each.** Five records had two. The second one is now a cited row: the Sedge-Wardens are a tribe of ours with their row in
+  `cultures.json`, the dead of 4E 48 are allowed by `topics/umbriel.md`, and saltrice near Stormhold rests on `fact.thorn-saltrice`.
+- **Belief and hook** have no section of their own. What a place needs of them is in `people` and `present`, and the rest is cut. Each `people`
+  note says a custom that comes of the form: no torch among trees that sweat oil, no boat in the shade over the stakes, no stalk cut from a
+  wall of sedge.
+- **What a quest uses** (locks, rolls, who speaks first) is in `quest_needs`, under the quest's number and title in the Chainbreakers' line,
+  because those quests have no id yet.
+- **`held_by` stays** and no influence is written, since who has a hand in these places has not been researched.
+- **`under` is `none`** at Surkina, Crooked Causeway and Ranor Landing. Their note says what is inside.
+- **Three outlines are drawn afresh.** Fort Willowmoth has two towers taller than its trees, because a plain dome was 0.83 like Tenmal Pits, its
+  neighbour. Tenmal Pits is a steep cone with a scoop at the top. Tall Sedge is five metres high, as sedge grows, with deep notches.
 
 ## What the lane of the minor places has to know
 
-- **The record's form.** `docs/design/place-record.md` and its check were not on `main` when these records were written. They stand in the
-  form of `newworld/sources/research/FORMAT.md`, with `discovery` for the headline and the one thing. The mass, act, prize and outline of
-  each place are in the table and the sections above.
+- **The record's form.** The records are in the one form of `docs/design/place-record.md`, moved there on 24 December in a second session.
 - **The old design rows** in `place_designs.jsonl` and `place_checks.jsonl` describe the old ideas and are not this folder's to change.
 
 For the lane that joins the regions: Balormaak (Chixathe) rests on the strider's carved compartment as Ranor Landing does. Ranor Landing is

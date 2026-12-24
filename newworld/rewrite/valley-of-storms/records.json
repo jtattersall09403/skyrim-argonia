@@ -3,348 +3,114 @@
   {
    "id": "fort-willowmoth",
    "name": "Fort Willowmoth",
+   "what": "fort inside a stockade that took root",
+   "place_kind_id": "fort",
    "culture_id": "crimson-red",
    "status": "garrisoned",
    "held_by": "a captain of the Archwardens",
-   "population": 10,
    "footprint_radius_m": 60,
    "siting": "riverbank",
    "danger_band_id": "D3",
    "importance": 3,
-   "summary": "The Legion cut the stockade of Fort Willowmoth from green bog willow, a wood that does not rot. Every post took root. The fort stands now inside four straight rows of old trees, with a flagpole coming out of the top of the leaves. The roots have split the wall of the old cells, where the garrison of 4E 48 shut in the dead that Umbriel had raised.",
-   "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
+   "lore_page": null,
    "aliases": [],
+   "summary": "The Legion cut the stockade of Fort Willowmoth from green bog willow, a wood that does not rot. Every post took root. The fort stands now inside four straight rows of old trees. Their roots have split the wall of the cells, where the dead were once shut in.",
+   "name_from": {
+    "from": "map"
+   },
+   "under": "small",
    "notes": [
     {
-     "aspect": "overview",
-     "text": "A square fort of grey stone stands beside the river in the shade of the trees that were once its outer wall. The crowns have closed over the yard, so that the forge is lit at noon. A timber jetty runs out from the river gate.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md",
-       "section": "Flora"
-      },
-      {
-       "kind": "uesp",
-       "title": "Lore:Bog Willow",
-       "locator": "Lore:Bog Willow",
-       "url": "https://en.uesp.net/wiki/Lore:Bog_Willow"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/stormhold.md",
-       "locator": "story/lore/stormhold.md",
-       "section": "History additions: 4E 48"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md",
-       "section": "Bog blights"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a stockade of green bog willow that took root"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: some of the dead of 4E 48 are still where they were shut in"
-      }
-     ]
+     "aspect": "look",
+     "text": "From the river it is a square green mass with a flagpole out of the top, between two taller towers of grey stone. The trunks stand shoulder to shoulder, with the Legion's iron bands sunk in the bark. Inside them the yard is so dark that the forge is lit at noon. The air smells sweetly of willow oil.",
+     "tier": "EXTRAPOLATED"
     },
     {
-     "aspect": "history",
-     "text": "Legion carpenters drove the posts under the Third Empire. The Archwardens have garrisoned the fort since the Empire left. In 4E 48, when Umbriel's dead overran Stormhold, the wardens forced a band of them down into the cells and bricked up the door. Their captain was shut in with the dead. None of them was ever staked, so they have risen as bog blights.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md",
-       "section": "Flora"
-      },
-      {
-       "kind": "uesp",
-       "title": "Lore:Bog Willow",
-       "locator": "Lore:Bog Willow",
-       "url": "https://en.uesp.net/wiki/Lore:Bog_Willow"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/stormhold.md",
-       "locator": "story/lore/stormhold.md",
-       "section": "History additions: 4E 48"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md",
-       "section": "Bog blights"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a stockade of green bog willow that took root"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: some of the dead of 4E 48 are still where they were shut in"
-      }
-     ]
-    },
-    {
-     "aspect": "present",
-     "text": "A root as thick as a barrel has pushed through the bricks and left a gap wide enough for a warden. The wardens hear footsteps behind it at night. They cannot cut the root, because the cellar roof rests on it.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md",
-       "section": "Flora"
-      },
-      {
-       "kind": "uesp",
-       "title": "Lore:Bog Willow",
-       "locator": "Lore:Bog Willow",
-       "url": "https://en.uesp.net/wiki/Lore:Bog_Willow"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/stormhold.md",
-       "locator": "story/lore/stormhold.md",
-       "section": "History additions: 4E 48"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md",
-       "section": "Bog blights"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a stockade of green bog willow that took root"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: some of the dead of 4E 48 are still where they were shut in"
-      }
-     ]
+     "aspect": "under",
+     "text": "The cellar under the barracks has a store and a brick wall. A root as thick as a barrel has come through the bricks and left a gap as high as a door. Behind it a vaulted passage runs between eight cells to a ninth, where the captain is.",
+     "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "The captain, a quartermaster, a smith and seven wardens. Three are from Imperial families of Stormhold. Lawbreakers of the valley are locked in a barred room of the barracks, since the cells are lost.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md",
-       "section": "Flora"
-      },
-      {
-       "kind": "uesp",
-       "title": "Lore:Bog Willow",
-       "locator": "Lore:Bog Willow",
-       "url": "https://en.uesp.net/wiki/Lore:Bog_Willow"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/stormhold.md",
-       "locator": "story/lore/stormhold.md",
-       "section": "History additions: 4E 48"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md",
-       "section": "Bog blights"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a stockade of green bog willow that took root"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: some of the dead of 4E 48 are still where they were shut in"
-      }
-     ]
+     "text": "A captain, a quartermaster, a smith and seven wardens, three of them from Imperial families of Stormhold. The Argonians belong to the city's Hist. Strangers are told to leave their torches at the gate, because the trunks sweat oil.",
+     "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "Stormhold's traders send steel, flour and lamp oil. The wardens send back willow oil, pressed from the prunings, which they rub on anything that must not rot.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md",
-       "section": "Flora"
-      },
-      {
-       "kind": "uesp",
-       "title": "Lore:Bog Willow",
-       "locator": "Lore:Bog Willow",
-       "url": "https://en.uesp.net/wiki/Lore:Bog_Willow"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/stormhold.md",
-       "locator": "story/lore/stormhold.md",
-       "section": "History additions: 4E 48"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md",
-       "section": "Bog blights"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a stockade of green bog willow that took root"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: some of the dead of 4E 48 are still where they were shut in"
-      }
-     ]
+     "text": "Stormhold's traders send steel, flour and lamp oil. The wardens send back willow oil, pressed from the prunings.",
+     "tier": "EXTRAPOLATED"
     },
     {
-     "aspect": "faith",
-     "text": "The Argonian wardens belong to Stormhold's Hist. The Imperials pray to Zenithar at the old shrine on the tower above the fort.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md",
-       "section": "Flora"
-      },
-      {
-       "kind": "uesp",
-       "title": "Lore:Bog Willow",
-       "locator": "Lore:Bog Willow",
-       "url": "https://en.uesp.net/wiki/Lore:Bog_Willow"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/stormhold.md",
-       "locator": "story/lore/stormhold.md",
-       "section": "History additions: 4E 48"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md",
-       "section": "Bog blights"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a stockade of green bog willow that took root"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: some of the dead of 4E 48 are still where they were shut in"
-      }
-     ]
+     "aspect": "present",
+     "text": "At night the wardens hear footsteps behind the gap. They cannot cut the root, which bears the cellar roof. A Vicecanon has had a Dunmer trader's barge stopped at the jetty, with a covered cage on its deck.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "history",
+     "text": "Legion carpenters wanted posts that would not rot in a wet bank. In 4E 48, when Umbriel's dead overran Stormhold, the garrison bricked some of them into the cells.",
+     "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "dangers",
-     "text": "The yard is safe. The bog blights in the cells attack whoever goes through the gap, the captain of 4E 48 among them. Crocodiles lie upstream.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md",
-       "section": "Flora"
-      },
-      {
-       "kind": "uesp",
-       "title": "Lore:Bog Willow",
-       "locator": "Lore:Bog Willow",
-       "url": "https://en.uesp.net/wiki/Lore:Bog_Willow"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/stormhold.md",
-       "locator": "story/lore/stormhold.md",
-       "section": "History additions: 4E 48"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md",
-       "section": "Bog blights"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a stockade of green bog willow that took root"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: some of the dead of 4E 48 are still where they were shut in"
-      }
-     ]
-    },
-    {
-     "aspect": "hooks",
-     "text": "A Dunmer trader's flat barge is tied up at the jetty on the orders of a Vicecanon. Its master will not say what is in the cage under the tarpaulin.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md",
-       "section": "Flora"
-      },
-      {
-       "kind": "uesp",
-       "title": "Lore:Bog Willow",
-       "locator": "Lore:Bog Willow",
-       "url": "https://en.uesp.net/wiki/Lore:Bog_Willow"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/stormhold.md",
-       "locator": "story/lore/stormhold.md",
-       "section": "History additions: 4E 48"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md",
-       "section": "Bog blights"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a stockade of green bog willow that took root"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: some of the dead of 4E 48 are still where they were shut in"
-      }
-     ]
+     "text": "The yard is safe. Bog blights, the dead of 4E 48, fight whoever goes through the gap. Crocodiles lie upstream.",
+     "tier": "EXTRAPOLATED"
     }
    ],
-   "terrain_needs": [
+   "lore": [
     {
-     "id": "flat-pad",
-     "radius_m": 60,
-     "why": "the fort's yard and walls"
+     "source": {
+      "kind": "uesp",
+      "title": "Lore:Bog Willow",
+      "locator": "Lore:Bog Willow",
+      "url": "https://en.uesp.net/wiki/Lore:Bog_Willow"
+     },
+     "rests": "the tree, large and of the swamps, and the oil that protects it from rot"
     },
     {
-     "id": "shore-access",
-     "radius_m": 60,
-     "why": "the timber jetty on the river, deep enough for a flat barge"
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/stormhold.md",
+      "locator": "story/lore/stormhold.md"
+     },
+     "section": "History additions: 4E 48",
+     "rests": "Umbriel's dead, who overran the city beside the fort"
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/umbriel.md",
+      "locator": "story/lore/topics/umbriel.md"
+     },
+     "section": "the horde after Umbriel's removal",
+     "rests": "that some of those dead may still lie in buildings along the way that Umbriel took"
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/magic-practice.md",
+      "locator": "story/lore/topics/magic-practice.md"
+     },
+     "section": "grave-stakes",
+     "rests": "that a body without its grave-stake rises as a bog blight"
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/extrapolation/argonia-4e201-state.md",
+      "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+     },
+     "section": "§10.2",
+     "rests": "the Archwardens, who garrison the old Imperial forts"
+    },
+    {
+     "rests": "the trees stand in a line as a wall, because the Legion's posts were cut green and rooted where they were driven"
     }
    ],
    "gives": [
     {
      "kind": "unique-item",
-     "detail": "the Willow Shield, split from a living post of the stockade, which gives its bearer more health; it lies in the last cell, where the dead captain walks",
+     "detail": "the Willow Shield, split from a living post of the stockade, which gives its bearer more health and lies beside the dead captain in the last cell",
      "count": 1,
      "sharp": true
     },
@@ -357,7 +123,7 @@
     },
     {
      "kind": "combat-boss",
-     "detail": "the captain who was shut in with them, in the last cell",
+     "detail": "the captain of 4E 48, a bog blight like the rest, in the last cell",
      "count": 1,
      "setting": "interior",
      "reward": "unique-item"
@@ -393,7 +159,51 @@
      "count": 1
     }
    ],
-   "place_kind_id": "fort",
+   "quest_needs": [
+    {
+     "asked_by": [
+      "Chainbreakers 13, The Vicecanon's Price"
+     ],
+     "needs": "the timber jetty with the Dunmer trader's flat barge, its master, who speaks first, and one crewman awake at night; the cage on the deck with a Master lock, Dres shackles and three captive workers; a garrison that stands back; a captain on good terms with Stormhold's Vicecanons"
+    }
+   ],
+   "made": {
+    "method": "kit",
+    "family": "rooted stockade",
+    "shape": "dome",
+    "crown": "a flat green crown of willow between two grey towers",
+    "outline": "b0,48,13;d0,48,5,13;b-32,8,22;b32,8,22;p0,6,17",
+    "materials": "Living bog willow, rusted iron bands, grey Legion stone, brick.",
+    "kits": [
+     {
+      "kit": "imperial-frontier",
+      "part": "the stone fort, its two corner towers, barracks, cellar and cells"
+     },
+     {
+      "kit": "root-and-sap",
+      "part": "the roots through the barracks and the cellar"
+     },
+     {
+      "kit": "argonian-stilt-reed",
+      "part": "the timber jetty"
+     },
+     {
+      "kit": "furniture",
+      "part": "the rooms"
+     },
+     {
+      "kit": "outdoor-dressing",
+      "part": "the forge and the yard"
+     }
+    ],
+    "interiors": "The barracks with the captain's room and a barred room for lawbreakers; the cellar with its store; the cells behind the split wall, their floors heaved up by roots.",
+    "pieces": [
+     "willow trunks in runs, shoulder to shoulder with iron bands, with a corner and a gateway",
+     "a closed willow crown over a square yard",
+     "a brick wall split by a root, with a gap to walk through",
+     "the Willow Shield, a round shield with bark on its rim"
+    ]
+   },
    "demographics": {
     "basis": "planned",
     "reasoning": "an Archwarden garrison in an old Legion fort",
@@ -405,348 +215,131 @@
      "ImperialRace": "sons of Legion families who stayed after the secession"
     }
    },
-   "name_from": {
-    "from": "map"
-   },
-   "discovery": {
-    "what": "fort inside a stockade that grew",
-    "only": "Four rows of willow trunks, shoulder to shoulder, with the Legion's iron bands sunk in the bark."
-   }
+   "terrain_needs": [
+    {
+     "id": "flat-pad",
+     "radius_m": 60,
+     "why": "the fort's yard and walls"
+    },
+    {
+     "id": "shore-access",
+     "radius_m": 60,
+     "why": "the timber jetty on the river, deep enough for a flat barge"
+    }
+   ]
   },
   {
    "id": "outpost-1-m67",
    "name": "Thatched Reach",
+   "what": "river with a thatched roof",
+   "place_kind_id": "outpost",
    "culture_id": "jade",
    "status": "inhabited",
    "held_by": "the oldest of four Sedge-Wardens",
-   "population": 4,
    "footprint_radius_m": 40,
    "siting": "riverbank",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "The river goes in under one long roof of thatch and comes out at the other end. Slavers of House Dres used to bring captives up it by barge to Stormhold. Sedge-Wardens wove the roof across the water, so that a steersman coming in out of the sun could not see, and drove stakes under it. Four of the barges are still there.",
-   "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
+   "lore_page": null,
    "aliases": [],
+   "summary": "The river goes in under one long roof of thatch and comes out at the other end. House Dres used to bring captives up it by barge. Sedge-Wardens wove the roof to put the steersmen in the dark. They drove stakes under it. Four of the barges are still there.",
+   "name_from": {
+    "from": "built",
+    "by": "the rivermen of Stormhold, in the Second Era",
+    "language": "english",
+    "words": [
+     {
+      "word": "Thatched",
+      "means": "roofed with sedge",
+      "source": "plain English for what is seen there"
+     },
+     {
+      "word": "Reach",
+      "means": "a straight stretch of river",
+      "source": "plain English for a river's parts"
+     }
+    ],
+    "means": "the stretch of river that has a thatched roof",
+    "like": "Weeping Wamasu Falls (Online:Weeping Wamasu Falls), a water told by what is seen on it"
+   },
+   "under": "small",
    "notes": [
     {
-     "aspect": "overview",
-     "text": "The hall stands on thin posts from bank to bank. Inside, it is dark except at the two ends. A plank walk crosses above the water between racks of smoked eel.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md",
-       "section": "Building"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md",
-       "section": "Boats and waterway travel"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/stormhold.md",
-       "locator": "story/lore/stormhold.md",
-       "section": "Site and History additions"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.shadowfen-contested"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a woven settlement on stilts put across a river that slavers used"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: the Veesa-Teeleel, sedge-wardens of the west, are a tribe of ours"
-      }
-     ]
+     "aspect": "look",
+     "text": "A shaggy loaf of sedge as long as a street lies from bank to bank on thin posts, higher at one end. Inside, it is dark except at the two ends. A plank walk crosses above the water between racks of smoked eel. The thatch drips and smells of smoke. Uncut sedge crowds both banks.",
+     "tier": "EXTRAPOLATED"
     },
     {
-     "aspect": "history",
-     "text": "The Dres raided the southern villages in the Second Era and carried people to Stormhold by water. Sedge-Wardens waited for them on the plank walk in the dark. The thatch rots within a few years. The wardens then weave it afresh, since Argonians build to replace.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md",
-       "section": "Building"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md",
-       "section": "Boats and waterway travel"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/stormhold.md",
-       "locator": "story/lore/stormhold.md",
-       "section": "Site and History additions"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.shadowfen-contested"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a woven settlement on stilts put across a river that slavers used"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: the Veesa-Teeleel, sedge-wardens of the west, are a tribe of ours"
-      }
-     ]
-    },
-    {
-     "aspect": "present",
-     "text": "Irons are being taken from the sunken barges at night. The wardens found one hull stripped of its chains. They also found a stranger's rope tied to a post of the hall.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md",
-       "section": "Building"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md",
-       "section": "Boats and waterway travel"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/stormhold.md",
-       "locator": "story/lore/stormhold.md",
-       "section": "Site and History additions"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.shadowfen-contested"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a woven settlement on stilts put across a river that slavers used"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: the Veesa-Teeleel, sedge-wardens of the west, are a tribe of ours"
-      }
-     ]
+     "aspect": "under",
+     "text": "The river bed is a short dive below the plank walk. The barges lie on it among the stakes, one on another, with irons still ringed to their ribs. A swimmer can go in through the broken decks. In the lowest an axe is sunk in a rib.",
+     "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "An old warden, who knows every trap on the river, two who are learning from her and one sent from Jal-Veesa for a season.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md",
-       "section": "Building"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md",
-       "section": "Boats and waterway travel"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/stormhold.md",
-       "locator": "story/lore/stormhold.md",
-       "section": "Site and History additions"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.shadowfen-contested"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a woven settlement on stilts put across a river that slavers used"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: the Veesa-Teeleel, sedge-wardens of the west, are a tribe of ours"
-      }
-     ]
+     "text": "An old warden, who knows every trap on the river, two who are learning from her and one sent from Jal-Veesa for a season. A stranger's boat is stopped outside the shade, since the stakes are still sharp.",
+     "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "Eels like the dark under the roof. The wardens smoke them beside the gar from the same traps. Both go up to Stormhold with the spare sedge.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md",
-       "section": "Building"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md",
-       "section": "Boats and waterway travel"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/stormhold.md",
-       "locator": "story/lore/stormhold.md",
-       "section": "Site and History additions"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.shadowfen-contested"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a woven settlement on stilts put across a river that slavers used"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: the Veesa-Teeleel, sedge-wardens of the west, are a tribe of ours"
-      }
-     ]
+     "text": "The wardens trap eels, which like the dark, and gar. They smoke both for Stormhold and send spare sedge.",
+     "tier": "EXTRAPOLATED"
     },
     {
-     "aspect": "faith",
-     "text": "The wardens belong to Jal-Veesa's Hist. Their own dead from the fights under the roof were staked on the near bank. The wardens set a carved stake upright again whenever it leans.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md",
-       "section": "Building"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md",
-       "section": "Boats and waterway travel"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/stormhold.md",
-       "locator": "story/lore/stormhold.md",
-       "section": "Site and History additions"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.shadowfen-contested"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a woven settlement on stilts put across a river that slavers used"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: the Veesa-Teeleel, sedge-wardens of the west, are a tribe of ours"
-      }
-     ]
+     "aspect": "present",
+     "text": "Irons are being taken from the barges at night. One hull has been stripped. The wardens have found a stranger's rope tied to a post of the hall. The old warden wants to know who is buying the irons.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "history",
+     "text": "In the Second Era slavers raided the southern villages. The wardens waited for them on the plank walk. The thatch rots and is woven again, because Argonians build to replace.",
+     "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "dangers",
-     "text": "Slaughterfish live in the lowest barge. The plank walk above it is out of their reach. Crocodiles lie in the pool downstream, where the guts are thrown.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md",
-       "section": "Building"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md",
-       "section": "Boats and waterway travel"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/stormhold.md",
-       "locator": "story/lore/stormhold.md",
-       "section": "Site and History additions"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.shadowfen-contested"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a woven settlement on stilts put across a river that slavers used"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: the Veesa-Teeleel, sedge-wardens of the west, are a tribe of ours"
-      }
-     ]
-    },
-    {
-     "aspect": "hooks",
-     "text": "The old warden wants to know who is buying the irons.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md",
-       "section": "Building"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md",
-       "section": "Boats and waterway travel"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/stormhold.md",
-       "locator": "story/lore/stormhold.md",
-       "section": "Site and History additions"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.shadowfen-contested"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a woven settlement on stilts put across a river that slavers used"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: the Veesa-Teeleel, sedge-wardens of the west, are a tribe of ours"
-      }
-     ]
+     "text": "Slaughterfish live in the lowest barge, out of reach of the plank walk. Crocodiles lie in the pool downstream.",
+     "tier": "EXTRAPOLATED"
     }
    ],
-   "terrain_needs": [
+   "lore": [
     {
-     "id": "shore-access",
-     "radius_m": 40,
-     "why": "the hall's two ends and the boat landing; under the hall the river bed is a short dive down"
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/material-culture.md",
+      "locator": "story/lore/topics/material-culture.md"
+     },
+     "section": "Building",
+     "rests": "settlements woven of reed on wooden stilts over the water, which are built to be replaced"
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/material-culture.md",
+      "locator": "story/lore/topics/material-culture.md"
+     },
+     "section": "Boats and waterway travel",
+     "rests": "that people and goods go by small boats on the rivers"
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/stormhold.md",
+      "locator": "story/lore/stormhold.md"
+     },
+     "section": "Site and History additions",
+     "rests": "the Dres slavers of the city and their raids on the villages"
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "newworld/sources/research/cultures.json",
+      "locator": "newworld/sources/research/cultures.json"
+     },
+     "section": "jade, the Sedge-Wardens of Jal-Veesa",
+     "rests": "the Sedge-Wardens, a tribe of ours, and their memory of the Dunmer raids"
+    },
+    {
+     "rests": "the woven roof stands over a river, because slavers' barges came up it"
     }
    ],
    "gives": [
@@ -799,29 +392,42 @@
      "count": 1
     }
    ],
-   "place_kind_id": "outpost",
-   "name_from": {
-    "from": "built",
-    "by": "the rivermen of Stormhold, in the Second Era",
-    "language": "english",
-    "words": [
+   "made": {
+    "method": "kit",
+    "family": "woven river hall",
+    "shape": "canopy",
+    "crown": "a hump of thatch at the high end of a long roof",
+    "outline": "p-24,6;p-18,6;p-12,6;p-6,6;p0,6;p6,6;p12,6;p18,6;p24,6;b0,52,2.5,5;m-15,22,9,7.5;m4,24,5,7.5;m18,16,3.5,7.5",
+    "materials": "Sedge thatch, bent poles, plank, tarred barge timber.",
+    "kits": [
      {
-      "word": "Thatched",
-      "means": "roofed with sedge",
-      "source": "plain English for what is seen there"
+      "kit": "woven-reed",
+      "part": "the hall, its posts and thatch"
      },
      {
-      "word": "Reach",
-      "means": "a straight stretch of river",
-      "source": "plain English for a river's parts"
+      "kit": "wreck-timber",
+      "part": "the four barges"
+     },
+     {
+      "kit": "argonian-stilt-reed",
+      "part": "the plank walk and the boat landing"
+     },
+     {
+      "kit": "furniture",
+      "part": "the wardens' end"
+     },
+     {
+      "kit": "outdoor-dressing",
+      "part": "the eel racks and the bank"
      }
     ],
-    "means": "the stretch of river that has a thatched roof",
-    "like": "Weeping Wamasu Falls (Online:Weeping Wamasu Falls), a water told by what is seen on it"
-   },
-   "discovery": {
-    "what": "river with a thatched roof",
-    "only": "A woven hall as long as a street, built over a running river."
+    "interiors": "None behind a door. The hall is one long open space over the river, with a fire, hammocks and racks at the near end.",
+    "pieces": [
+     "a thatched hall in runs on posts, open at both ends, with a high end and a low end",
+     "sunken Dres barges with broken decks and ringed irons",
+     "sharpened river stakes",
+     "the Shackle Axe, a war axe with a notched blade"
+    ]
    },
    "demographics": {
     "basis": "planned",
@@ -829,347 +435,125 @@
     "counts": {
      "ArgonianRace": 4
     }
-   }
+   },
+   "terrain_needs": [
+    {
+     "id": "shore-access",
+     "radius_m": 40,
+     "why": "the hall's two ends and the boat landing, with the river bed a short dive down"
+    }
+   ]
   },
   {
    "id": "surkina",
    "name": "Surkina",
+   "what": "straw tower for the flood season",
+   "place_kind_id": "village",
    "status": "inhabited",
    "held_by": "the headman",
-   "population": 8,
    "footprint_radius_m": 60,
    "siting": "inland",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "One brown line runs across every roof at Surkina, at the height of a man's chest. The river comes up to it each year. Then five families leave their houses and climb into the straw tower in the middle of the village, where the boats are tied to rings in the thatch.",
-   "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
+   "lore_page": null,
    "aliases": [],
+   "summary": "One brown line runs across every roof at Surkina, at the height of a man's chest. The river comes up to it each year. Then five families leave their houses and climb into the straw tower in the middle, where rings for their boats hang in the thatch.",
+   "name_from": {
+    "from": "map"
+   },
+   "under": "none",
    "notes": [
     {
-     "aspect": "overview",
-     "text": "Five low cones of thatch stand on mounds in the flooded rice, with causeways between them. The sixth is three times as tall. Inside, it is hollow to the peak and ringed with sleeping shelves, one ring for each family.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.pf-red-dream-flood-homes"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.seasonal-floods"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.thorn-saltrice"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.pf-border-ruin-housing"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a flood home that stands in the middle of the dry village"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: saltrice in the valley of Stormhold, from the fields of Thorn"
-      }
-     ]
+     "aspect": "look",
+     "text": "Five low cones of thatch stand on mounds in flooded rice, joined by causeways. Among them is one three times as tall. A stair winds round it to a railed top, past a second door set above the flood line. Hundreds of stakes mark the rows of the fields. The air smells of mud and wet straw.",
+     "tier": "EXTRAPOLATED"
     },
     {
-     "aspect": "history",
-     "text": "A Dunmer planter dug these fields and left when his house fell down. The people who had worked them stayed. They set the feet of their own houses on his fallen stone. They wove the tower after the first flood that they had to sit out alone.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.pf-red-dream-flood-homes"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.seasonal-floods"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.thorn-saltrice"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.pf-border-ruin-housing"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a flood home that stands in the middle of the dry village"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: saltrice in the valley of Stormhold, from the fields of Thorn"
-      }
-     ]
-    },
-    {
-     "aspect": "present",
-     "text": "Neetra is away, working off a debt. A household's rice store burned down because she had left a lamp in it. The elders sentenced her to ninety days of labour for that household, which is called an Owing. A stranger bought the debt from the household and charges her for her food, so that she now owes two hundred and seventy days. Before his men came for her she sank a box in the rice.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.pf-red-dream-flood-homes"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.seasonal-floods"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.thorn-saltrice"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.pf-border-ruin-housing"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a flood home that stands in the middle of the dry village"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: saltrice in the valley of Stormhold, from the fields of Thorn"
-      }
-     ]
+     "aspect": "under",
+     "text": "There is nothing below the ground. The tower is hollow to the peak, with a hearth at its foot and rings of sleeping shelves above, one ring for each family. Each low house is one round room, except for the inn, which has two.",
+     "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "The headman, the farm wife who runs the inn, Neetra's mother and five field hands.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.pf-red-dream-flood-homes"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.seasonal-floods"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.thorn-saltrice"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.pf-border-ruin-housing"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a flood home that stands in the middle of the dry village"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: saltrice in the valley of Stormhold, from the fields of Thorn"
-      }
-     ]
+     "text": "The headman, the farm wife who runs the inn, Neetra's mother and five field hands. They have no Hist near and are buried under Stormhold's. A guest sleeps by the hearth, because each shelf is a family's own.",
+     "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "The farmers sell saltrice, eels and beer in Stormhold. The Vandrels at the Crooked Causeway give them netch hide for eels and beer.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.pf-red-dream-flood-homes"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.seasonal-floods"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.thorn-saltrice"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.pf-border-ruin-housing"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a flood home that stands in the middle of the dry village"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: saltrice in the valley of Stormhold, from the fields of Thorn"
-      }
-     ]
+     "text": "The farmers sell saltrice, eels and beer in Stormhold. The Vandrels give them netch hide for eels and beer.",
+     "tier": "EXTRAPOLATED"
     },
     {
-     "aspect": "faith",
-     "text": "They have no Hist of their own and are buried under Stormhold's. The first sheaf of each harvest is tied to the peak of the tower.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.pf-red-dream-flood-homes"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.seasonal-floods"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.thorn-saltrice"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.pf-border-ruin-housing"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a flood home that stands in the middle of the dry village"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: saltrice in the valley of Stormhold, from the fields of Thorn"
-      }
-     ]
+     "aspect": "present",
+     "text": "Neetra is away under an Owing, a debt of labour that has grown from ninety days to two hundred and seventy. She sank a box in the rice first. Her mother marked it with a stake out of line.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "history",
+     "text": "A Dunmer planter dug the fields and left when his house fell down. The field hands built on his stone. They wove the tower after the next great flood.",
+     "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "dangers",
-     "text": "Giant leeches in the outer fields. The village itself is safe.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.pf-red-dream-flood-homes"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.seasonal-floods"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.thorn-saltrice"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.pf-border-ruin-housing"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a flood home that stands in the middle of the dry village"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: saltrice in the valley of Stormhold, from the fields of Thorn"
-      }
-     ]
-    },
-    {
-     "aspect": "hooks",
-     "text": "Neetra's mother drove one stake out of line with the rest to mark the box. A person at the top of the stair can pick it out among the hundreds of others. The mother wants the box brought in before the next flood, when the stake may be lost. She asks only for the garnet ring that was Neetra's own and leaves the rest to whoever wades out for it.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.pf-red-dream-flood-homes"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.seasonal-floods"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.thorn-saltrice"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.pf-border-ruin-housing"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a flood home that stands in the middle of the dry village"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: saltrice in the valley of Stormhold, from the fields of Thorn"
-      }
-     ]
+     "text": "Giant leeches lie in the outer fields. The village is safe.",
+     "tier": "EXTRAPOLATED"
     }
    ],
-   "terrain_needs": [
+   "lore": [
     {
-     "id": "flat-pad",
-     "radius_m": 60,
-     "why": "the houses' mounds and the tower"
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/loading-facts.md",
+      "locator": "story/lore/topics/loading-facts.md"
+     },
+     "section": "fact.pf-red-dream-flood-homes",
+     "rests": "the Flood Home, which Argonians build for the wet season and leave in the dry"
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/loading-facts.md",
+      "locator": "story/lore/topics/loading-facts.md"
+     },
+     "section": "fact.seasonal-floods",
+     "rests": "the rivers that flood several feet each season"
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/loading-facts.md",
+      "locator": "story/lore/topics/loading-facts.md"
+     },
+     "section": "fact.thorn-saltrice",
+     "rests": "saltrice grown for the Dres, here by one planter of theirs near Stormhold"
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/loading-facts.md",
+      "locator": "story/lore/topics/loading-facts.md"
+     },
+     "section": "fact.pf-border-ruin-housing",
+     "rests": "border tribes who live in the stone that others left"
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/labour-and-bondage.md",
+      "locator": "story/lore/topics/labour-and-bondage.md"
+     },
+     "section": "How long an Owing is",
+     "rests": "the Owing, which is a debt paid in days of labour and can be sold on"
+    },
+    {
+     "rests": "the flood home stands in the middle of the dry village, because the rice has to be tended in both seasons"
     }
    ],
    "gives": [
     {
      "kind": "treasure",
-     "detail": "Neetra's box, sunk in the rice at the foot of the stake that stands out of its row, with Neetra's garnet ring and the planter's gold that she dug up under his house",
+     "detail": "Neetra's box, sunk in the rice at the foot of the stake that stands out of its row when seen from the top of the tower, with a planter's gold in it and a garnet ring that Neetra's mother wants back",
      "count": 1,
      "sharp": true
     },
@@ -1194,13 +578,38 @@
      "count": 1
     }
    ],
-   "place_kind_id": "village",
-   "name_from": {
-    "from": "map"
-   },
-   "discovery": {
-    "what": "straw tower for the flood season",
-    "only": "A straw tower with a stair wound round it and boat rings in its side above dry ground."
+   "made": {
+    "method": "kit",
+    "family": "straw flood tower",
+    "shape": "cone-group",
+    "crown": "one tall straw cone with a stair wound round it",
+    "outline": "b-29,8,2.5;c-29,10,7,2.5;b-17,8,2.5;c-17,10,8,2.5;b-2,13,3;c-2,17,24,3;b13,8,2.5;c13,10,7,2.5;b23,7,2.5;c23,9,8,2.5;b32,6,2;c32,8,6,2;b2,70,1.2",
+    "materials": "Straw thatch, bent poles, clay, the planter's cut stone.",
+    "kits": [
+     {
+      "kit": "woven-reed",
+      "part": "the tower, its stair and the five straw roofs"
+     },
+     {
+      "kit": "red-clay-mound",
+      "part": "the mounds and the clay floors"
+     },
+     {
+      "kit": "furniture",
+      "part": "the rooms"
+     },
+     {
+      "kit": "outdoor-dressing",
+      "part": "the fields, their stakes and the causeways"
+     }
+    ],
+    "interiors": "The tower, one tall round room with shelves in rings; four one-roomed houses; the inn with a second room.",
+    "pieces": [
+     "a tall straw cone with an outside stair, a railed top and mooring rings",
+     "rings of sleeping shelves round a wall",
+     "low straw cones on stone feet",
+     "saltrice in flooded rows with marker stakes"
+    ]
    },
    "demographics": {
     "basis": "planned",
@@ -1212,237 +621,126 @@
     "why": {
      "DarkElfRace": "a field hand whose family worked beside the Argonians for the same planter"
     }
-   }
+   },
+   "terrain_needs": [
+    {
+     "id": "flat-pad",
+     "radius_m": 60,
+     "why": "the houses' mounds and the tower"
+    }
+   ]
   },
   {
    "id": "farm-m1-m64",
    "name": "Crooked Causeway",
+   "what": "netch farm over flooded rice",
+   "place_kind_id": "farm",
    "status": "inhabited",
    "held_by": "the Vandrel family",
-   "population": 4,
    "footprint_radius_m": 25,
    "siting": "inland",
    "danger_band_id": "D3",
    "importance": 3,
-   "summary": "Netch hang over the rice here, pale and slow, with their tentacles trailing among the stalks. They belong on the other side of the border. A Dunmer family called Vandrel brought the first of them south four generations ago and lives under their hides, in three domes that glow like lamps after dark.",
-   "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
+   "lore_page": null,
    "aliases": [],
+   "summary": "Netch hang over the rice here, pale and slow, with their tentacles trailing among the stalks. They belong on the other side of the border. A Dunmer family brought the first of them south four generations ago and lives under their hides, in three domes that glow after dark.",
+   "name_from": {
+    "from": "built",
+    "by": "the rice farmers of the valley, when the Vandrels settled on it",
+    "language": "english",
+    "words": [
+     {
+      "word": "Crooked",
+      "means": "bent",
+      "source": "plain English for its shape: it hooks back on itself"
+     },
+     {
+      "word": "Causeway",
+      "means": "a raised road over wet ground",
+      "source": "plain English; the stone causeways of Stormhold, story/lore/regions/shadowfen.md"
+     }
+    ],
+    "means": "the causeway with the bend in it",
+    "like": "Broken Tusk (Online:Broken Tusk), a place told by the shape of what stands there"
+   },
+   "under": "none",
    "notes": [
     {
-     "aspect": "overview",
-     "text": "A stone causeway leaves the road, runs straight and then bends back on itself. The farmhouse, the curing house and the calf shed stand along the straight part, each under hides sewn over hoops. A square stone barn stands past the bend.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "uesp",
-       "title": "Lore:Netch",
-       "locator": "Lore:Netch",
-       "url": "https://en.uesp.net/wiki/Lore:Netch"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/stormhold.md",
-       "locator": "story/lore/stormhold.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a herd south of the border"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: saltrice in the valley of Stormhold, from the fields of Thorn"
-      }
-     ]
+     "aspect": "look",
+     "text": "A stone causeway leaves the road, runs straight and bends back on itself like a fish-hook. Three amber domes stand on the straight part, each of many hides sewn over hoops. A square stone barn stands past the bend. The herd drifts loose above the fields. The curing house smells of brine.",
+     "tier": "EXTRAPOLATED"
     },
     {
-     "aspect": "history",
-     "text": "The Dunmer who ruled Stormhold laid the causeway but never finished it. The first Vandrel found still water and flat ground there, both good for netch, a short walk from the leather-workers of the city.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "uesp",
-       "title": "Lore:Netch",
-       "locator": "Lore:Netch",
-       "url": "https://en.uesp.net/wiki/Lore:Netch"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/stormhold.md",
-       "locator": "story/lore/stormhold.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a herd south of the border"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: saltrice in the valley of Stormhold, from the fields of Thorn"
-      }
-     ]
-    },
-    {
-     "aspect": "present",
-     "text": "The oldest cow is heavy with calf and has left the herd. She hangs over the outer ditch. Crocodiles have gathered in the water under her.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "uesp",
-       "title": "Lore:Netch",
-       "locator": "Lore:Netch",
-       "url": "https://en.uesp.net/wiki/Lore:Netch"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/stormhold.md",
-       "locator": "story/lore/stormhold.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a herd south of the border"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: saltrice in the valley of Stormhold, from the fields of Thorn"
-      }
-     ]
+     "aspect": "under",
+     "text": "There is nothing under the farm. The farmhouse is one round room, gold by day where the sun comes through the hide. The curing house has vats of jelly and a rack of skins. The calf shed has a loft. The barn is bare stone with a lock.",
+     "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "A Dunmer farmer, his Argonian wife, his mother and Saveri, a grown man, who was hatched at Stormhold's Hist and raised by them as their son. The family owes days of labour, which is called an Owing. House Ulvarys, a Dunmer family of Thorn, has bought that debt. Its overseer, Fenas Ulvarys, lodges in the farmhouse with two hired men and has Saveri locked in the barn each night.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "uesp",
-       "title": "Lore:Netch",
-       "locator": "Lore:Netch",
-       "url": "https://en.uesp.net/wiki/Lore:Netch"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/stormhold.md",
-       "locator": "story/lore/stormhold.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a herd south of the border"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: saltrice in the valley of Stormhold, from the fields of Thorn"
-      }
-     ]
+     "text": "A Dunmer farmer, his Argonian wife, his mother and Saveri, a grown man whom they raised as their son. Visitors walk under the herd with their blades sheathed, since a bull will charge whoever strikes a cow.",
+     "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "The Vandrels sell hide and jelly to the leather-workers and healers of Stormhold. They give the farmers of Surkina netch hide for eels and beer. The overseer takes the rice.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "uesp",
-       "title": "Lore:Netch",
-       "locator": "Lore:Netch",
-       "url": "https://en.uesp.net/wiki/Lore:Netch"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/stormhold.md",
-       "locator": "story/lore/stormhold.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a herd south of the border"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: saltrice in the valley of Stormhold, from the fields of Thorn"
-      }
-     ]
+     "text": "The Vandrels sell hide and jelly in Stormhold. They give Surkina's farmers hide for eels and beer.",
+     "tier": "EXTRAPOLATED"
     },
     {
-     "aspect": "faith",
-     "text": "The family prays at an ancestor shelf. The tail-ring of an Argonian grandmother lies on it beside the Dunmer ashes.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "uesp",
-       "title": "Lore:Netch",
-       "locator": "Lore:Netch",
-       "url": "https://en.uesp.net/wiki/Lore:Netch"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/stormhold.md",
-       "locator": "story/lore/stormhold.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a herd south of the border"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: saltrice in the valley of Stormhold, from the fields of Thorn"
-      }
-     ]
+     "aspect": "present",
+     "text": "The oldest cow is heavy with calf and has left the herd. Crocodiles have gathered under her in the outer ditch. The farmer is bound by an Owing, a debt of labour. Its overseer will not let him go.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "history",
+     "text": "The Dunmer who ruled Stormhold laid the causeway but never finished it. The first Vandrel wanted still water and flat ground for his netch, near the city's leather-workers.",
+     "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "dangers",
-     "text": "The crocodiles in the ditch. The netch are peaceful, but a bull defends his herd against whoever strikes one of them.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "uesp",
-       "title": "Lore:Netch",
-       "locator": "Lore:Netch",
-       "url": "https://en.uesp.net/wiki/Lore:Netch"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/stormhold.md",
-       "locator": "story/lore/stormhold.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a herd south of the border"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: saltrice in the valley of Stormhold, from the fields of Thorn"
-      }
-     ]
-    },
-    {
-     "aspect": "hooks",
-     "text": "The overseer will not let the farmer leave the fields to help the cow. The farmer will pay in hide to have the ditch cleared of crocodiles.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "uesp",
-       "title": "Lore:Netch",
-       "locator": "Lore:Netch",
-       "url": "https://en.uesp.net/wiki/Lore:Netch"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/stormhold.md",
-       "locator": "story/lore/stormhold.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a herd south of the border"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: saltrice in the valley of Stormhold, from the fields of Thorn"
-      }
-     ]
+     "text": "Crocodiles lie in the outer ditch. The netch are peaceful until one of them is struck.",
+     "tier": "EXTRAPOLATED"
     }
    ],
-   "terrain_needs": [
+   "lore": [
     {
-     "id": "flat-pad",
-     "radius_m": 25,
-     "why": "the farmyard and barn on a mound"
+     "source": {
+      "kind": "uesp",
+      "title": "Lore:Netch",
+      "locator": "Lore:Netch",
+      "url": "https://en.uesp.net/wiki/Lore:Netch"
+     },
+     "rests": "the herds that Dunmer netchimen raise for leather and jelly, and the bull that defends his cows"
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/stormhold.md",
+      "locator": "story/lore/stormhold.md"
+     },
+     "section": "Site and History additions",
+     "rests": "the Dunmer of Stormhold, who ruled the country round it, and the stone causeways there"
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/loading-facts.md",
+      "locator": "story/lore/topics/loading-facts.md"
+     },
+     "section": "fact.thorn-saltrice",
+     "rests": "saltrice fields under Dunmer landlords, here near Stormhold"
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/labour-and-bondage.md",
+      "locator": "story/lore/topics/labour-and-bondage.md"
+     },
+     "section": "How long an Owing is",
+     "rests": "the Owing, which is a debt paid in days of labour and can be sold on"
+    },
+    {
+     "rests": "the herd is south of the border over Argonian rice, because one family of netchimen moved"
     }
    ],
    "gives": [
@@ -1489,7 +787,51 @@
      "count": 1
     }
    ],
-   "place_kind_id": "farm",
+   "quest_needs": [
+    {
+     "asked_by": [
+      "Chainbreakers 4, The Dunmer's Field"
+     ],
+     "needs": "Fenas Ulvarys, the overseer, who speaks first, and his two hired men, all three lodging in the farmhouse; the grown son Saveri in the fields by day and in the stone barn by night behind an Apprentice lock; the roll with the family's Owing on Fenas; crocodiles in the ditch"
+    }
+   ],
+   "made": {
+    "method": "kit",
+    "family": "netch farm",
+    "shape": "dome-group",
+    "crown": "three hide domes glowing amber",
+    "outline": "d-13,16,9,1.6;d2,9,6,1.6;d12,8,5,1.6;b22,8,8,1.6;g22,9,3,9.6;b2,50,1.8",
+    "materials": "Netch hide over bent hoops, stone, rope.",
+    "kits": [
+     {
+      "kit": "red-clay-mound",
+      "part": "the bank and the floors of the domes"
+     },
+     {
+      "kit": "imperial-roads",
+      "part": "the unfinished stone causeway and its bend"
+     },
+     {
+      "kit": "velothi-stone",
+      "part": "the square barn"
+     },
+     {
+      "kit": "furniture",
+      "part": "the rooms"
+     },
+     {
+      "kit": "outdoor-dressing",
+      "part": "the fields, the ditch and the curing racks"
+     }
+    ],
+    "interiors": "The farmhouse, the curing house, the calf shed with its loft and the stone barn.",
+    "pieces": [
+     "domes of netch hide sewn over hoops, in three sizes, lit through from inside",
+     "a hooked end for the causeway",
+     "vats of netch jelly",
+     "flooded saltrice"
+    ]
+   },
    "demographics": {
     "basis": "planned",
     "reasoning": "one household of Dunmer and Argonian by marriage",
@@ -1501,332 +843,135 @@
      "DarkElfRace": "the farmer and his mother, of a family that crossed the border with its herd"
     }
    },
-   "name_from": {
-    "from": "built",
-    "by": "the rice farmers of the valley, when the Vandrels settled on it",
-    "language": "english",
-    "words": [
-     {
-      "word": "Crooked",
-      "means": "bent",
-      "source": "plain English for its shape: it hooks back on itself"
-     },
-     {
-      "word": "Causeway",
-      "means": "a raised road over wet ground",
-      "source": "plain English; the stone causeways of Stormhold, story/lore/regions/shadowfen.md"
-     }
-    ],
-    "means": "the causeway with the bend in it",
-    "like": "Broken Tusk (Online:Broken Tusk), a place told by the shape of what stands there"
-   },
-   "discovery": {
-    "what": "netch farm over flooded rice",
-    "only": "A herd of netch hanging over rice fields, with amber domes of their stitched hides below."
-   }
+   "terrain_needs": [
+    {
+     "id": "flat-pad",
+     "radius_m": 25,
+     "why": "the farmyard and barn on a mound"
+    }
+   ]
   },
   {
    "id": "mine-5-m64",
    "name": "Tenmal Pits",
+   "what": "mine under a hill of blue crystal",
+   "place_kind_id": "mine",
    "status": "inhabited",
    "held_by": "a pit-boss and the crew who live on the slope",
-   "population": 6,
    "footprint_radius_m": 40,
    "siting": "hilltop",
    "danger_band_id": "D2",
    "importance": 2,
-   "summary": "Broken crystal covers the hill above Tenmal from top to bottom, blue in the rain and violet where it is thin. Miners have thrown it out for two centuries to reach the few stones worth selling. Some of what they strike is hollow. They bury those stones in wet clay and will not sleep near them.",
-   "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
+   "lore_page": null,
    "aliases": [],
+   "summary": "Broken crystal covers the hill above Tenmal, blue in the rain and violet where it is thin. Miners have thrown it out for two centuries to reach the few sound stones. Some that they strike are hollow. They bury those in wet clay and will not sleep near them.",
+   "name_from": {
+    "from": "built",
+    "by": "the people of Tenmal, when free miners took over the workings",
+    "language": "english",
+    "words": [
+     {
+      "word": "Tenmal",
+      "means": "the village below, whose name is on Project Tamriel's map",
+      "source": "the map",
+      "language": "english"
+     },
+     {
+      "word": "Pits",
+      "means": "dug holes",
+      "source": "plain English for what is done there"
+     }
+    ],
+    "means": "the pits that belong to Tenmal",
+    "like": "Tsonashap Mine (Online:Tsonashap Mine), a mine told by the name beside it"
+   },
+   "under": "sprawling",
    "notes": [
     {
-     "aspect": "overview",
-     "text": "Three huts stand on legs in the loose slope at three heights. The way in runs between them. After the second bend the mine has no timber, since the walls are standing crystal that throws back the light of a torch.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.stormhold-crystals"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.stormhold-tunnel-rats"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.hollow-crystals"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md",
-       "section": "Minerals"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: the seam followed out of the city into the hills"
-      }
-     ]
+     "aspect": "look",
+     "text": "The hill is a steep cone of blue splinters, scooped out at the top. Three huts stand on legs in the loose slope at three heights, with the way in between them. Old carts with the stamp of Stormhold's prison lie half buried. Grass stops at the foot of the heap. Every step on it rings.",
+     "tier": "EXTRAPOLATED"
     },
     {
-     "aspect": "history",
-     "text": "Priests of a nearly forgotten religion made the crystals and cut a hall among them. In 3E 427 Warden Varus of Stormhold's prison made his prisoners dig for them. They followed the seam out of the city as far as this hill. Free miners came after the prison closed.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.stormhold-crystals"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.stormhold-tunnel-rats"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.hollow-crystals"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md",
-       "section": "Minerals"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: the seam followed out of the city into the hills"
-      }
-     ]
-    },
-    {
-     "aspect": "present",
-     "text": "Hollow stones store corruption. Two crews once slept beside a heap of them. By morning they had killed one another. The miners buried the heap in the old gallery and walled it off. They will not work there. The pit-boss has bought the debts of three delvers, who owe him days of labour, and has put them behind the wall.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.stormhold-crystals"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.stormhold-tunnel-rats"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.hollow-crystals"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md",
-       "section": "Minerals"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: the seam followed out of the city into the hills"
-      }
-     ]
+     "aspect": "under",
+     "text": "Past the second bend there is no timber, since the walls are standing blades of crystal that throw back torchlight. A wall with a locked timber door closes the oldest gallery. Beyond it are the clay floor, the hall that the priests cut and a crystal throne.",
+     "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "The pit-boss, his foreman, two Argonian sisters and two Dunmer. Three delvers work behind the wall under an Owing, which is a debt of labour. One of them, Beeko-Raj, got as far as the wayhouse at Tenmal before she was fetched back.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.stormhold-crystals"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.stormhold-tunnel-rats"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.hollow-crystals"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md",
-       "section": "Minerals"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: the seam followed out of the city into the hills"
-      }
-     ]
+     "text": "The pit-boss, his foreman, two Argonian sisters and two Dunmer. Three delvers whose Owings he bought work behind the wall. The sisters press Hist sap into the clay over each hollow stone. Visitors walk round it.",
+     "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "The crew sell clear stones to the cutters of Stormhold, who send a boat. Reeka-Veesa's people send sedge, which the crew plait into baskets. The crew owe the hunters of Nuxhal for a winter's lamp oil and have promised them iron.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.stormhold-crystals"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.stormhold-tunnel-rats"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.hollow-crystals"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md",
-       "section": "Minerals"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: the seam followed out of the city into the hills"
-      }
-     ]
+     "text": "Stormhold's cutters send a boat for clear crystal. Reeka-Veesa's people send sedge for baskets. The crew owe Nuxhal's hunters iron.",
+     "tier": "EXTRAPOLATED"
     },
     {
-     "aspect": "faith",
-     "text": "The sisters belong to Stormhold's Hist. They press a little of its sap into the clay over each stone that they bury.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.stormhold-crystals"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.stormhold-tunnel-rats"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.hollow-crystals"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md",
-       "section": "Minerals"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: the seam followed out of the city into the hills"
-      }
-     ]
+     "aspect": "present",
+     "text": "Hollow stones store corruption. Two crews once slept beside a heap of them and had killed one another by morning. Free miners will not work where it is buried. The pit-boss put the three delvers there.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "history",
+     "text": "Priests of a nearly forgotten religion made the crystals. In 3E 427 prisoners dug for them under Stormhold and followed the seam to this hill. Free miners came after.",
+     "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "dangers",
-     "text": "Giant spiders nest in the walled-off gallery, with a brood-mother in the hall beyond. The miners warn strangers against carrying off a hollow stone.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.stormhold-crystals"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.stormhold-tunnel-rats"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.hollow-crystals"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md",
-       "section": "Minerals"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: the seam followed out of the city into the hills"
-      }
-     ]
-    },
-    {
-     "aspect": "hooks",
-     "text": "There is a timber door in the miners' wall with a lock on the outside. A bowl and a jug stand beside it.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.stormhold-crystals"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.stormhold-tunnel-rats"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.hollow-crystals"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md",
-       "section": "Minerals"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: the seam followed out of the city into the hills"
-      }
-     ]
+     "text": "Giant spiders nest behind the timber door, with their brood-mother in the priests' hall.",
+     "tier": "EXTRAPOLATED"
     }
    ],
-   "terrain_needs": [
+   "lore": [
     {
-     "id": "entrance-in-slope",
-     "radius_m": 40,
-     "facing_deg": 270,
-     "why": "the adit is cut into a hillside"
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/loading-facts.md",
+      "locator": "story/lore/topics/loading-facts.md"
+     },
+     "section": "fact.stormhold-crystals",
+     "rests": "the crystals, the priests who made them and that they are found throughout Shadowfen"
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/loading-facts.md",
+      "locator": "story/lore/topics/loading-facts.md"
+     },
+     "section": "fact.stormhold-tunnel-rats",
+     "rests": "the warden's prisoners, who dug for them in 3E 427 and went mad"
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/loading-facts.md",
+      "locator": "story/lore/topics/loading-facts.md"
+     },
+     "section": "fact.hollow-crystals",
+     "rests": "that a hollow crystal stores corruption"
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/fauna-hazards.md",
+      "locator": "story/lore/topics/fauna-hazards.md"
+     },
+     "section": "Minerals",
+     "rests": "that a filled crystal can carry healing"
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/labour-and-bondage.md",
+      "locator": "story/lore/topics/labour-and-bondage.md"
+     },
+     "section": "How long an Owing is",
+     "rests": "the Owing, which is a debt paid in days of labour and can be sold on"
+    },
+    {
+     "rests": "the crystals are dug from the hills, because the diggers followed the seam out of the city, and their waste covers the slope"
     }
    ],
    "gives": [
@@ -1871,30 +1016,47 @@
      "count": 1
     }
    ],
-   "place_kind_id": "mine",
-   "name_from": {
-    "from": "built",
-    "by": "the people of Tenmal, when free miners took over the workings",
-    "language": "english",
-    "words": [
+   "quest_needs": [
+    {
+     "asked_by": [
+      "Chainbreakers 3, Behind the Old Wall"
+     ],
+     "needs": "the pit-boss at the adit, who speaks first, and his foreman; the locked timber door in the miners' wall; its key and a letter from the overseer at the Crooked Causeway in the chest in the pit-boss's hut, which has an Apprentice lock; three delvers alive beyond the door among the spiders and the brood-mother"
+    }
+   ],
+   "made": {
+    "method": "kit",
+    "family": "crystal waste",
+    "shape": "heap",
+    "crown": "a scooped cone of broken blue crystal",
+    "outline": "c0,48,30;-v0,12,9,22;b-14,6,4,8.5;b17,7,4,4",
+    "materials": "Blue and violet crystal, slate, mine timber, clay.",
+    "kits": [
      {
-      "word": "Tenmal",
-      "means": "the village below, whose name is on Project Tamriel's map",
-      "source": "the map",
-      "language": "english"
+      "kit": "imperial-workings",
+      "part": "the timbered level, the carts and the miners' wall"
      },
      {
-      "word": "Pits",
-      "means": "dug holes",
-      "source": "plain English for what is done there"
+      "kit": "wild-deep",
+      "part": "the crystal halls and the brood's hall"
+     },
+     {
+      "kit": "argonian-stilt-reed",
+      "part": "the three huts on legs"
+     },
+     {
+      "kit": "furniture",
+      "part": "the huts"
      }
     ],
-    "means": "the pits that belong to Tenmal",
-    "like": "Tsonashap Mine (Online:Tsonashap Mine), a mine told by the name beside it"
-   },
-   "discovery": {
-    "what": "mine under a hill of blue crystal",
-    "only": "A steep cone of broken blue crystal with miners' huts standing out of it on stilts."
+    "interiors": "Three huts, the pit-boss's with a chest; the mine in three parts, the timbered level, the gallery with the clay floor and the crystal halls.",
+    "pieces": [
+     "a slope of loose crystal in tiles",
+     "standing crystal blades, walls and pillars",
+     "a crystal throne",
+     "clay mounds over buried stones",
+     "the Priest's Stone, a crystal necklace"
+    ]
    },
    "demographics": {
     "basis": "planned",
@@ -1906,245 +1068,31 @@
     "why": {
      "DarkElfRace": "two miners from Stormhold's Dunmer quarter"
     }
-   }
+   },
+   "terrain_needs": [
+    {
+     "id": "entrance-in-slope",
+     "radius_m": 40,
+     "facing_deg": 270,
+     "why": "the adit is cut into a hillside"
+    }
+   ]
   },
   {
    "id": "outpost-2-m68",
    "name": "Ranor Landing",
+   "what": "inn in a dead silt strider",
+   "place_kind_id": "outpost",
    "status": "inhabited",
    "held_by": "the ferry-woman Gulu-Tasa",
-   "population": 3,
    "footprint_radius_m": 25,
    "siting": "riverbank",
    "danger_band_id": "D2",
    "importance": 3,
-   "summary": "A Dunmer driver called Ranor brought eleven people out of the ash in 4E 5, farther south than a silt strider had ever gone. His strider stopped here in the river and would not take another step. She has been dead for almost two centuries and is still on her feet. There is an inn in her shell.",
-   "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
+   "lore_page": null,
    "aliases": [],
-   "notes": [
-    {
-     "aspect": "overview",
-     "text": "Six long jointed legs stand in the shallows with a hooded shell on top. A stair winds up the near foreleg to the hollow where passengers sat, which is now the common room.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "uesp",
-       "title": "Lore:Silt Strider",
-       "locator": "Lore:Silt Strider",
-       "url": "https://en.uesp.net/wiki/Lore:Silt_Strider"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/history-timeline.md",
-       "locator": "story/lore/topics/history-timeline.md",
-       "section": "4E 5"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: how far south one of them walked"
-      }
-     ]
-    },
-    {
-     "aspect": "history",
-     "text": "The passengers had no other roof, so they lived in the shell. Ranor served drink from the driver's seat until he died. He is buried in the river between the forelegs. Gulu-Tasa's family worked the ferry and married into his.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "uesp",
-       "title": "Lore:Silt Strider",
-       "locator": "Lore:Silt Strider",
-       "url": "https://en.uesp.net/wiki/Lore:Silt_Strider"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/history-timeline.md",
-       "locator": "story/lore/topics/history-timeline.md",
-       "section": "4E 5"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: how far south one of them walked"
-      }
-     ]
-    },
-    {
-     "aspect": "present",
-     "text": "One hind leg has split at the joint where the flood throws timber against it. Gulu-Tasa has lashed it with the barge's own chain. The floor of the common room slopes toward the river.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "uesp",
-       "title": "Lore:Silt Strider",
-       "locator": "Lore:Silt Strider",
-       "url": "https://en.uesp.net/wiki/Lore:Silt_Strider"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/history-timeline.md",
-       "locator": "story/lore/topics/history-timeline.md",
-       "section": "4E 5"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: how far south one of them walked"
-      }
-     ]
-    },
-    {
-     "aspect": "people",
-     "text": "Gulu-Tasa, who runs the ferry and the inn, her mother and a Dunmer man who is the driver's great-grandson. Two men have taken the back room, where there is a locked chest. They ask every traveller about runaways.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "uesp",
-       "title": "Lore:Silt Strider",
-       "locator": "Lore:Silt Strider",
-       "url": "https://en.uesp.net/wiki/Lore:Silt_Strider"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/history-timeline.md",
-       "locator": "story/lore/topics/history-timeline.md",
-       "section": "4E 5"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: how far south one of them walked"
-      }
-     ]
-    },
-    {
-     "aspect": "economy",
-     "text": "Gulu-Tasa sells beds and meals to travellers and carries goods over the river. Reeka-Veesa's people bring matting, rope, feathers and hides. They take back lamp oil and salt.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "uesp",
-       "title": "Lore:Silt Strider",
-       "locator": "Lore:Silt Strider",
-       "url": "https://en.uesp.net/wiki/Lore:Silt_Strider"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/history-timeline.md",
-       "locator": "story/lore/topics/history-timeline.md",
-       "section": "4E 5"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: how far south one of them walked"
-      }
-     ]
-    },
-    {
-     "aspect": "faith",
-     "text": "A lamp is lit each night in the socket of the strider's eye, for the passengers who did not get out of the ash.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "uesp",
-       "title": "Lore:Silt Strider",
-       "locator": "Lore:Silt Strider",
-       "url": "https://en.uesp.net/wiki/Lore:Silt_Strider"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/history-timeline.md",
-       "locator": "story/lore/topics/history-timeline.md",
-       "section": "4E 5"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: how far south one of them walked"
-      }
-     ]
-    },
-    {
-     "aspect": "dangers",
-     "text": "A Naga camp to the west. The lashed leg bears the shell, but the family sleeps at the front.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "uesp",
-       "title": "Lore:Silt Strider",
-       "locator": "Lore:Silt Strider",
-       "url": "https://en.uesp.net/wiki/Lore:Silt_Strider"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/history-timeline.md",
-       "locator": "story/lore/topics/history-timeline.md",
-       "section": "4E 5"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: how far south one of them walked"
-      }
-     ]
-    },
-    {
-     "aspect": "hooks",
-     "text": "Gulu-Tasa wants a sound length of strider shell to splint the leg. She knows of none on this side of the border.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "uesp",
-       "title": "Lore:Silt Strider",
-       "locator": "Lore:Silt Strider",
-       "url": "https://en.uesp.net/wiki/Lore:Silt_Strider"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/history-timeline.md",
-       "locator": "story/lore/topics/history-timeline.md",
-       "section": "4E 5"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: how far south one of them walked"
-      }
-     ]
-    }
-   ],
-   "terrain_needs": [
-    {
-     "id": "shore-access",
-     "radius_m": 80,
-     "why": "the bank at the strider's near foreleg and the ferry's mooring"
-    }
-   ],
-   "gives": [
-    {
-     "kind": "unique-item",
-     "detail": "Ranor's Prod, the curved spike with which he drove the strider, a dagger that strikes with a small shock; it still stands in the dead nerve in front of the driver's seat, where he left it",
-     "count": 1,
-     "sharp": true
-    },
-    {
-     "kind": "trader-innkeeper",
-     "detail": "Gulu-Tasa sells smoked meat, saltrice, ash-yam stew and drink from the driver's seat",
-     "count": 1
-    },
-    {
-     "kind": "inn-room",
-     "detail": "a bed in the hollow of the tail, with a round window over the river",
-     "count": 1
-    }
-   ],
-   "place_kind_id": "outpost",
-   "demographics": {
-    "basis": "planned",
-    "reasoning": "an Argonian ferry family with one Dunmer by descent from the driver",
-    "counts": {
-     "ArgonianRace": 2,
-     "DarkElfRace": 1
-    },
-    "why": {
-     "DarkElfRace": "the driver's great-grandson, who was born in the shell"
-    }
-   },
+   "summary": "A Dunmer driver called Ranor brought eleven people out of the ash in 4E 5, farther south than a silt strider had ever gone. His strider stopped here in the river and would not take another step. She has been dead for almost two centuries and is still standing.",
    "name_from": {
     "from": "built",
     "by": "the ferry family, for the driver who founded the inn",
@@ -2165,264 +1113,271 @@
     "means": "the boat landing at Ranor's inn",
     "like": "Captain Bones' Ship (Online:Captain Bones' Ship), a place told by its owner"
    },
-   "discovery": {
-    "what": "inn in a dead silt strider",
-    "only": "A silt strider that died standing in the river, with lit windows cut in her shell."
-   }
+   "under": "none",
+   "notes": [
+    {
+     "aspect": "look",
+     "text": "Six jointed legs, taller than the trees, stand in the shallows with a hooded shell on top. Round windows have been cut in the shell. They are lit at night. A stair winds up the near foreleg from the bank. A flat barge is moored below. Reeds have grown up round each foot.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "under",
+     "text": "There is nothing under the river bed but the driver's grave. The common room is the hollow where passengers sat, with the bar at the driver's seat. Behind it are a back room and a bed in the hollow of the tail. Every floor slopes toward the river.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "people",
+     "text": "Gulu-Tasa, who runs the ferry and the inn, her mother and Ranor's Dunmer great-grandson. A lamp burns each night in the strider's eye for those who did not get out of the ash. Guests are asked not to move it.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "economy",
+     "text": "Gulu-Tasa sells beds and meals. Reeka-Veesa's people bring matting, rope, reed, feathers and hides for lamp oil and salt.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "present",
+     "text": "One hind leg has split at the joint where the flood throws timber against it. Gulu-Tasa has lashed it with the barge's own chain. She wants strider shell for a splint. Two lodgers ask every traveller about runaways.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "history",
+     "text": "The passengers had no other roof, so they lived in the shell. Ranor served drink from his seat until he died. Gulu-Tasa's family worked the ferry and married into his.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "dangers",
+     "text": "Naga camp to the west and prey on the road. Crocodiles lie in the sedge beside it.",
+     "tier": "EXTRAPOLATED"
+    }
+   ],
+   "lore": [
+    {
+     "source": {
+      "kind": "uesp",
+      "title": "Lore:Silt Strider",
+      "locator": "Lore:Silt Strider",
+      "url": "https://en.uesp.net/wiki/Lore:Silt_Strider"
+     },
+     "rests": "the beast, more than twenty feet tall, the hollow for passengers cut in its shell and the driver's prod"
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/history-timeline.md",
+      "locator": "story/lore/topics/history-timeline.md"
+     },
+     "section": "4E 5",
+     "rests": "the Red Year, which drove Dunmer out of Vvardenfell"
+    },
+    {
+     "source": {
+      "kind": "uesp",
+      "title": "Lore:Dunmer Names",
+      "locator": "Lore:Dunmer Names",
+      "url": "https://en.uesp.net/wiki/Lore:Dunmer_Names"
+     },
+     "rests": "the driver's name"
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/labour-and-bondage.md",
+      "locator": "story/lore/topics/labour-and-bondage.md"
+     },
+     "section": "How long an Owing is",
+     "rests": "the Owing, which is a debt paid in days of labour and can be sold on"
+    },
+    {
+     "rests": "a dead strider's shell is lived in, because she died standing with refugees aboard"
+    }
+   ],
+   "gives": [
+    {
+     "kind": "unique-item",
+     "detail": "Ranor's Prod, the curved spike with which he drove the strider, a dagger that strikes with a small shock and still stands in the dead nerve in front of the driver's seat",
+     "count": 1,
+     "sharp": true
+    },
+    {
+     "kind": "trader-innkeeper",
+     "detail": "Gulu-Tasa sells smoked meat, saltrice, ash-yam stew and drink from the driver's seat",
+     "count": 1
+    },
+    {
+     "kind": "inn-room",
+     "detail": "a bed in the hollow of the tail, with a round window over the river",
+     "count": 1
+    }
+   ],
+   "quest_needs": [
+    {
+     "asked_by": [
+      "Chainbreakers 5, The Ferryman's Price"
+     ],
+     "needs": "Gulu-Tasa, who speaks first; the back room with two lodgers who hunt runaways; a chest there with an Apprentice lock, the roll that binds the ferry family and the men's orders; the flat barge below; afterwards a bed for the safe house and the family on the landing"
+    }
+   ],
+   "made": {
+    "method": "kit",
+    "family": "dead silt strider",
+    "shape": "beast",
+    "crown": "a hooded shell on six tall legs",
+    "outline": "L-8,1.6,17,0,2.5;L-3.5,1.6,17,0,1;L1,1.6,17,0,-.5;L5,1.6,17,0,-2;d-1,18,8,16;b8,5,5,16;b-1,16,2,15",
+    "materials": "Strider shell and chitin, rope, plank, lantern glass.",
+    "kits": [
+     {
+      "kit": "other-roads",
+      "part": "the stair round the foreleg and the landing"
+     },
+     {
+      "kit": "furniture",
+      "part": "the rooms in the shell"
+     },
+     {
+      "kit": "outdoor-dressing",
+      "part": "the bank and the mooring"
+     }
+    ],
+    "interiors": "One set of three rooms in the shell, the common room, the back room and the tail room, all ribbed and low-lit with sloping floors.",
+    "pieces": [
+     "a standing silt strider with a hollow shell, in legs, body, hood and tail",
+     "round windows for the shell",
+     "the driver's seat as a bar, with the dead nerves in front of it",
+     "a split leg lashed with chain",
+     "Ranor's Prod, a curved spike"
+    ]
+   },
+   "demographics": {
+    "basis": "planned",
+    "reasoning": "an Argonian ferry family with one Dunmer by descent from the driver",
+    "counts": {
+     "ArgonianRace": 2,
+     "DarkElfRace": 1
+    },
+    "why": {
+     "DarkElfRace": "the driver's great-grandson, who was born in the shell"
+    }
+   },
+   "terrain_needs": [
+    {
+     "id": "shore-access",
+     "radius_m": 80,
+     "why": "the bank at the strider's near foreleg and the ferry's mooring"
+    }
+   ]
   },
   {
    "id": "outpost-m1-m61",
    "name": "Turtle Gate",
+   "what": "pyramid standing whole in a cavern",
+   "place_kind_id": "outpost",
    "status": "inhabited",
    "held_by": "the eldest warden",
-   "population": 4,
    "footprint_radius_m": 35,
    "siting": "inland",
    "danger_band_id": "D3",
    "importance": 3,
-   "summary": "Cold air comes up between two stone posts in the middle of a flat field. A stone turtle sits across the top of them, worn smooth. A stair goes down from there into a cavern, where a whole pyramid stands in the dark. The gate is on its summit.",
-   "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
+   "lore_page": null,
    "aliases": [],
+   "summary": "Cold air comes up between two stone posts in the middle of a flat field. A worn stone turtle lies across the top of them. From there a stair goes down into a cavern, where a whole pyramid stands in the dark. The gate is on its summit.",
+   "name_from": {
+    "from": "built",
+    "by": "the wardens who live beside it",
+    "language": "english",
+    "words": [
+     {
+      "word": "Turtle",
+      "means": "the stone turtle on the lintel",
+      "source": "plain English for what is carved there"
+     },
+     {
+      "word": "Gate",
+      "means": "a way in between two posts",
+      "source": "plain English for what stands there"
+     }
+    ],
+    "means": "the gate with the turtle on it",
+    "like": "Teeth of Sithis (Online:Teeth of Sithis), a ruin told by what is carved there"
+   },
+   "under": "large",
    "notes": [
     {
-     "aspect": "overview",
-     "text": "The gate is a little taller than a man on a guar. A stall with a striped awning and two mud huts are beside it. Below the field is a cavern of packed silt with roots for a roof. The pyramid goes down through it terrace under terrace.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/murkmire.md",
-       "locator": "story/lore/regions/murkmire.md",
-       "section": "Notable places: Ixtaxh Xanmeer"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md",
-       "section": "Building"
-      },
-      {
-       "kind": "uesp",
-       "title": "Lore:Turtle",
-       "locator": "Lore:Turtle",
-       "url": "https://en.uesp.net/wiki/Lore:Turtle"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a stream that has washed the silt out again from round a buried pyramid"
-      }
-     ]
+     "aspect": "look",
+     "text": "The gate is a little taller than a man on a guar. It stands alone in thin brown grass, with a striped awning, two mud huts and a smoking fire beside it. Water has worn the carving soft. From a distance it is one squat block on the plain with a round back on top.",
+     "tier": "EXTRAPOLATED"
     },
     {
-     "aspect": "history",
-     "text": "Argonians built it before the Duskfall. Floods buried it to the lintel. Long afterwards a stream broke in at the bottom and carried the silt off again. The bands of a thousand floods can be seen in the cavern wall.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/murkmire.md",
-       "locator": "story/lore/regions/murkmire.md",
-       "section": "Notable places: Ixtaxh Xanmeer"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md",
-       "section": "Building"
-      },
-      {
-       "kind": "uesp",
-       "title": "Lore:Turtle",
-       "locator": "Lore:Turtle",
-       "url": "https://en.uesp.net/wiki/Lore:Turtle"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a stream that has washed the silt out again from round a buried pyramid"
-      }
-     ]
-    },
-    {
-     "aspect": "present",
-     "text": "The wardens have cleared the first four terraces. One of them went on down nine days ago. Her rope is still tied to the fourth terrace and goes over the edge.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/murkmire.md",
-       "locator": "story/lore/regions/murkmire.md",
-       "section": "Notable places: Ixtaxh Xanmeer"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md",
-       "section": "Building"
-      },
-      {
-       "kind": "uesp",
-       "title": "Lore:Turtle",
-       "locator": "Lore:Turtle",
-       "url": "https://en.uesp.net/wiki/Lore:Turtle"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a stream that has washed the silt out again from round a buried pyramid"
-      }
-     ]
+     "aspect": "under",
+     "text": "The cavern is of packed silt, with roots for a roof. The pyramid goes down through it terrace under terrace to its great gate, which has the same turtle over it as large as a house. Offering shelves line that gate. A stream runs past the foot.",
+     "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "Three wardens and a trader. A fourth warden has not come back from below.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/murkmire.md",
-       "locator": "story/lore/regions/murkmire.md",
-       "section": "Notable places: Ixtaxh Xanmeer"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md",
-       "section": "Building"
-      },
-      {
-       "kind": "uesp",
-       "title": "Lore:Turtle",
-       "locator": "Lore:Turtle",
-       "url": "https://en.uesp.net/wiki/Lore:Turtle"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a stream that has washed the silt out again from round a buried pyramid"
-      }
-     ]
+     "text": "Three wardens and a trader. The wardens look after the old stone as a warning. They add rope and reed to it but no blocks. A visitor may carry off what lies on the stone, but none of the stone.",
+     "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "The trader sells torches, rope and supper to people who go down. Now and then the wardens sell a jade bead in Stormhold.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/murkmire.md",
-       "locator": "story/lore/regions/murkmire.md",
-       "section": "Notable places: Ixtaxh Xanmeer"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md",
-       "section": "Building"
-      },
-      {
-       "kind": "uesp",
-       "title": "Lore:Turtle",
-       "locator": "Lore:Turtle",
-       "url": "https://en.uesp.net/wiki/Lore:Turtle"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a stream that has washed the silt out again from round a buried pyramid"
-      }
-     ]
+     "text": "The trader sells torches, rope and supper. Now and then the wardens sell a jade bead in Stormhold.",
+     "tier": "EXTRAPOLATED"
     },
     {
-     "aspect": "faith",
-     "text": "Each xanmeer had a chamber for its tribe's Hist. The wardens look after the old stone as a warning. They add rope and reed to it and move none of it.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/murkmire.md",
-       "locator": "story/lore/regions/murkmire.md",
-       "section": "Notable places: Ixtaxh Xanmeer"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md",
-       "section": "Building"
-      },
-      {
-       "kind": "uesp",
-       "title": "Lore:Turtle",
-       "locator": "Lore:Turtle",
-       "url": "https://en.uesp.net/wiki/Lore:Turtle"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a stream that has washed the silt out again from round a buried pyramid"
-      }
-     ]
+     "aspect": "present",
+     "text": "The wardens have cleared four terraces. One of them went on down nine days ago. Her rope is still tied to the fourth terrace and goes over the edge. She lies dead on the sixth, jade beads in her hand.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "history",
+     "text": "Argonians built the pyramid before the Duskfall and floods buried it. A stream broke in below and carried off the silt. Its bands can be seen in the cavern wall.",
+     "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "dangers",
-     "text": "It is safe down to the fourth terrace. Skeletons of the old priests walk below it. The body of the fourth warden lies on the sixth terrace, with jade beads in her hand.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/murkmire.md",
-       "locator": "story/lore/regions/murkmire.md",
-       "section": "Notable places: Ixtaxh Xanmeer"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md",
-       "section": "Building"
-      },
-      {
-       "kind": "uesp",
-       "title": "Lore:Turtle",
-       "locator": "Lore:Turtle",
-       "url": "https://en.uesp.net/wiki/Lore:Turtle"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a stream that has washed the silt out again from round a buried pyramid"
-      }
-     ]
-    },
-    {
-     "aspect": "hooks",
-     "text": "The grass is thin and brown in a square far larger than the pyramid. The wardens think that other buildings lie under it, still packed in silt.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/murkmire.md",
-       "locator": "story/lore/regions/murkmire.md",
-       "section": "Notable places: Ixtaxh Xanmeer"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md",
-       "section": "Building"
-      },
-      {
-       "kind": "uesp",
-       "title": "Lore:Turtle",
-       "locator": "Lore:Turtle",
-       "url": "https://en.uesp.net/wiki/Lore:Turtle"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a stream that has washed the silt out again from round a buried pyramid"
-      }
-     ]
+     "text": "Skeletons of the old priests walk below the fourth terrace. Above it the way is safe.",
+     "tier": "EXTRAPOLATED"
     }
    ],
-   "terrain_needs": [
+   "lore": [
     {
-     "id": "flat-pad",
-     "radius_m": 35,
-     "why": "the gate, the stall and the two huts"
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/regions/murkmire.md",
+      "locator": "story/lore/regions/murkmire.md"
+     },
+     "section": "Notable places: Ixtaxh Xanmeer",
+     "rests": "a xanmeer buried until its topmost chamber alone stood above the silt"
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/material-culture.md",
+      "locator": "story/lore/topics/material-culture.md"
+     },
+     "section": "Building",
+     "rests": "that Argonians look after the old xanmeers as warnings"
+    },
+    {
+     "source": {
+      "kind": "uesp",
+      "title": "Lore:Turtle",
+      "locator": "Lore:Turtle",
+      "url": "https://en.uesp.net/wiki/Lore:Turtle"
+     },
+     "rests": "the turtles that pre-Duskfall Argonians carved in amber, and what collectors pay for them"
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/loading-facts.md",
+      "locator": "story/lore/topics/loading-facts.md"
+     },
+     "section": "fact.bright-throat-turtle",
+     "rests": "the turtle as a tribe's totem"
+    },
+    {
+     "rests": "the pyramid stands clear of its silt again, because a stream found a way in underneath"
     }
    ],
    "gives": [
@@ -2445,29 +1400,38 @@
      "count": 1
     }
    ],
-   "place_kind_id": "outpost",
-   "name_from": {
-    "from": "built",
-    "by": "the wardens who live beside it",
-    "language": "english",
-    "words": [
+   "made": {
+    "method": "kit",
+    "family": "buried xanmeer",
+    "shape": "stub",
+    "crown": "a stone turtle with its face worn off",
+    "outline": "b0,12,1.5;b0,9,3;A0,6,8,1.8;b0,7.5,1.6,7.6;e1,3,3,9;b11,6,3",
+    "materials": "Carved stone, packed silt, roots, mud and reed for the huts.",
+    "kits": [
      {
-      "word": "Turtle",
-      "means": "the stone turtle on the lintel",
-      "source": "plain English for what is carved there"
+      "kit": "xanmeer-stone",
+      "part": "the gate, the terraces and the great gate"
      },
      {
-      "word": "Gate",
-      "means": "a way in between two posts",
-      "source": "plain English for what stands there"
+      "kit": "wild-deep",
+      "part": "the silt cavern and its roof of roots"
+     },
+     {
+      "kit": "red-clay-mound",
+      "part": "the two huts"
+     },
+     {
+      "kit": "outdoor-dressing",
+      "part": "the trader's stall, the ropes and the lamps"
      }
     ],
-    "means": "the gate with the turtle on it",
-    "like": "Teeth of Sithis (Online:Teeth of Sithis), a ruin told by what is carved there"
-   },
-   "discovery": {
-    "what": "pyramid standing whole in a cavern",
-    "only": "A stone gate, alone in flat grass, on the summit of a buried pyramid."
+    "interiors": "Two huts, and one great cavern with the outside of a whole pyramid in it, walked from the top step down to the gate.",
+    "pieces": [
+     "a small top gate with a worn turtle on the lintel",
+     "the same turtle as large as a house, over the great gate",
+     "cavern walls of banded silt with a root roof",
+     "offering shelves with amber turtles"
+    ]
    },
    "demographics": {
     "basis": "planned",
@@ -2475,198 +1439,118 @@
     "counts": {
      "ArgonianRace": 4
     }
-   }
+   },
+   "terrain_needs": [
+    {
+     "id": "flat-pad",
+     "radius_m": 35,
+     "why": "the gate, the stall and the two huts"
+    }
+   ]
   },
   {
    "id": "outpost-m3-m60",
    "name": "Tall Sedge",
+   "what": "camp cut into standing sedge",
+   "place_kind_id": "outpost",
    "culture_id": "jade",
    "status": "seasonal",
    "held_by": "the eldest cutter",
-   "population": 4,
    "footprint_radius_m": 40,
    "siting": "swamp",
    "danger_band_id": "D1",
    "importance": 2,
-   "summary": "The cutters sleep in the crop. The sedge here grows as tall as a house. They have left some of it uncut for walls, with lanes between and rooms open to the sky. Most of it will go to the mat-makers before the first flood. The camp's barge has gone missing.",
-   "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
+   "lore_page": null,
    "aliases": [],
+   "summary": "The cutters sleep in the crop. The sedge here grows as tall as a house. They have left some of it uncut for walls, with lanes and open rooms between. Most of it will go to the mat-makers before the first flood. The camp's barge has gone missing.",
+   "name_from": {
+    "from": "built",
+    "by": "the mat-makers of Stormhold, who buy the crop",
+    "language": "english",
+    "words": [
+     {
+      "word": "Tall",
+      "means": "high",
+      "source": "plain English for how it stands"
+     },
+     {
+      "word": "Sedge",
+      "means": "the marsh plant that is cut there",
+      "source": "plain English for the crop"
+     }
+    ],
+    "means": "the bed where the sedge grows tall",
+    "like": "Hatching Pools (Lore:Hatching Pools), a place told by what is there"
+   },
+   "under": "small",
    "notes": [
     {
-     "aspect": "overview",
-     "text": "One door faces the road. Behind it the lanes bend every few steps and lead to a cooking room, two bedrooms roofed with mats, a drying yard and several dead ends. The walls are too thick to see through.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md",
-       "section": "Building"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a camp cut out of the crop that it is there to harvest"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: the Veesa-Teeleel, sedge-wardens of the west, are a tribe of ours"
-      }
-     ]
+     "aspect": "look",
+     "text": "A flat-topped block of green stands out of the marsh, with square notches in its edge where this season's cutting has reached. One door faces the road. The walls are too thick to see through and hiss in the wind. Stubble covers the floor of every lane. The camp smells of wet straw and smoke.",
+     "tier": "EXTRAPOLATED"
     },
     {
-     "aspect": "history",
-     "text": "Cutters have come to this bed since before Stormhold had walls. Runaways from the Dres hid in it, because riders could not search it. They wore cloaks of cut sedge and stood still. The cutters still plait such cloaks against the rain.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md",
-       "section": "Building"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a camp cut out of the crop that it is there to harvest"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: the Veesa-Teeleel, sedge-wardens of the west, are a tribe of ours"
-      }
-     ]
-    },
-    {
-     "aspect": "present",
-     "text": "The cutters have searched all the channels for their barge. It is behind their own drying yard. An old field drain runs up there from the marsh. The sedge closed over it long ago, but smugglers knew of it. They poled the barge along it by night and left it there loaded.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md",
-       "section": "Building"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a camp cut out of the crop that it is there to harvest"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: the Veesa-Teeleel, sedge-wardens of the west, are a tribe of ours"
-      }
-     ]
+     "aspect": "under",
+     "text": "Behind the drying yard is a hollow in the peat, fed by an old field drain from the marsh. The sedge closed over both long ago. The missing barge floats there beside a dry ledge. A dead end of the lanes, stopped with dry bundles, opens into it.",
+     "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "Three cutters and an old watcher from Jal-Veesa.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md",
-       "section": "Building"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a camp cut out of the crop that it is there to harvest"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: the Veesa-Teeleel, sedge-wardens of the west, are a tribe of ours"
-      }
-     ]
+     "text": "Three cutters and an old watcher from Jal-Veesa. The last strip of the bed is always left for the animals that lived in the rest. A guest cuts nothing, since the stalks still standing are the walls.",
+     "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
      "text": "The cutters sell dried sedge to the mat-makers of Jal-Veesa and Stormhold.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md",
-       "section": "Building"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a camp cut out of the crop that it is there to harvest"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: the Veesa-Teeleel, sedge-wardens of the west, are a tribe of ours"
-      }
-     ]
+     "tier": "EXTRAPOLATED"
     },
     {
-     "aspect": "faith",
-     "text": "The last strip of the bed is never cut. It is left for the animals that have been living in the rest.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md",
-       "section": "Building"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a camp cut out of the crop that it is there to harvest"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: the Veesa-Teeleel, sedge-wardens of the west, are a tribe of ours"
-      }
-     ]
+     "aspect": "present",
+     "text": "The cutters, who do not know of the drain, have searched the channels for a week. Smugglers poled their barge up it by night and left it loaded. They have not come back for it yet.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "history",
+     "text": "Cutters have come here since before Stormhold had walls. Runaways from the Dres hid in the bed in cloaks of cut sedge, because riders could not search it.",
+     "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "dangers",
-     "text": "Mudcrabs on the mud bank and one young crocodile in the channels at the back. The smugglers have not been back since.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md",
-       "section": "Building"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a camp cut out of the crop that it is there to harvest"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: the Veesa-Teeleel, sedge-wardens of the west, are a tribe of ours"
-      }
-     ]
-    },
-    {
-     "aspect": "hooks",
-     "text": "At the end of one lane the sedge is dry where the rest is green. Cut bundles hide a gap there, wide enough to walk through.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md",
-       "section": "Building"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a camp cut out of the crop that it is there to harvest"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: the Veesa-Teeleel, sedge-wardens of the west, are a tribe of ours"
-      }
-     ]
+     "text": "Mudcrabs live on the mud bank and one young crocodile in the channels at the back.",
+     "tier": "EXTRAPOLATED"
     }
    ],
-   "terrain_needs": [
+   "lore": [
     {
-     "id": "flat-pad",
-     "radius_m": 40,
-     "why": "the sedge bed with its lanes and rooms"
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/material-culture.md",
+      "locator": "story/lore/topics/material-culture.md"
+     },
+     "section": "Building",
+     "rests": "that Argonians build to be replaced"
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "newworld/sources/research/cultures.json",
+      "locator": "newworld/sources/research/cultures.json"
+     },
+     "section": "jade, the Sedge-Wardens of Jal-Veesa",
+     "rests": "the Sedge-Wardens, a tribe of ours, and their memory of the Dunmer raids"
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/stormhold.md",
+      "locator": "story/lore/stormhold.md"
+     },
+     "section": "Site and History additions",
+     "rests": "the Dres slavers of the city, from whom the runaways hid"
+    },
+    {
+     "rests": "the camp's walls are the crop itself, because the bed is cut afresh every season"
     }
    ],
    "gives": [
@@ -2703,29 +1587,38 @@
      "count": 1
     }
    ],
-   "place_kind_id": "outpost",
-   "name_from": {
-    "from": "built",
-    "by": "the mat-makers of Stormhold, who buy the crop",
-    "language": "english",
-    "words": [
+   "made": {
+    "method": "kit",
+    "family": "cut sedge",
+    "shape": "block",
+    "crown": "a flat green top with square notches in it",
+    "outline": "b-17,14,5;b-6,6,2.4;b5,12,5;b14,5,2;b21,8,4.4;b-28,8,2",
+    "materials": "Standing sedge, reed mats, peat, tarred planks.",
+    "kits": [
      {
-      "word": "Tall",
-      "means": "high",
-      "source": "plain English for how it stands"
+      "kit": "woven-reed",
+      "part": "the sedge walls, the lanes and the mat roofs"
      },
      {
-      "word": "Sedge",
-      "means": "the marsh plant that is cut there",
-      "source": "plain English for the crop"
+      "kit": "wild-deep",
+      "part": "the peat hollow"
+     },
+     {
+      "kit": "wreck-timber",
+      "part": "the barge"
+     },
+     {
+      "kit": "outdoor-dressing",
+      "part": "the drying yard, the beds and the fire"
      }
     ],
-    "means": "the bed where the sedge grows tall",
-    "like": "Hatching Pools (Lore:Hatching Pools), a place told by what is there"
-   },
-   "discovery": {
-    "what": "camp cut into standing sedge",
-    "only": "A flat-topped block of green sedge as tall as a house, with rooms and lanes cut in it."
+    "interiors": "One, the peat hollow with the barge. The cooking room, the two bedrooms and the drying yard are open to the sky or roofed with mats.",
+    "pieces": [
+     "walls of standing sedge as tall as a house, with corners, doorways and cut ends",
+     "bundles leaned across a gap",
+     "a peat hollow with a drain",
+     "the Sedge Cloak, a worn cloak of plaited sedge"
+    ]
    },
    "demographics": {
     "basis": "planned",
@@ -2733,266 +1626,110 @@
     "counts": {
      "ArgonianRace": 4
     }
-   }
+   },
+   "terrain_needs": [
+    {
+     "id": "flat-pad",
+     "radius_m": 40,
+     "why": "the sedge bed with its lanes and rooms"
+    }
+   ]
   },
   {
    "id": "tenmal",
    "name": "Tenmal",
+   "what": "painted crowd inside a temple wall",
+   "place_kind_id": "village",
    "status": "inhabited",
    "held_by": "the wayhouse family and the pit-boss",
-   "population": 8,
    "footprint_radius_m": 60,
    "siting": "riverbank",
    "danger_band_id": "D3",
    "importance": 3,
-   "summary": "Seven mud houses stand in a row along the top of a black temple wall, where the floods cannot reach them. A door in the cellar of the last one opens into the wall itself. Inside is a long passage with people painted on both sides, as large as life, all walking the same way.",
-   "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
+   "lore_page": null,
    "aliases": [],
+   "summary": "Seven mud houses stand in a row along the top of a black temple wall, above the reach of the floods. A door in the last cellar opens into the wall. Inside is a long passage with people painted on both sides, as large as life, all walking one way.",
+   "name_from": {
+    "from": "map"
+   },
+   "under": "large",
    "notes": [
     {
-     "aspect": "overview",
-     "text": "The wall is as tall as four houses, square at the river end and lost in a green hill at the other. The painted people have bundles, lamps and pet guar. Each face is different.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.ten-maur-wolk-origin"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.tenmar-wall-renamed"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/shadowfen.md",
-       "locator": "story/lore/regions/shadowfen.md",
-       "section": "Notable places"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: the temple's builders painted their flight on the inside of its front"
-      }
-     ]
+     "aspect": "look",
+     "text": "The wall is as tall as four houses, square at the river end and lost in a green hill at the other. The houses on top have round shoulders and smoking roofs. A ramp climbs to them from the river landing. The black stone sweats in the heat. Inside, the plaster is bright red, blue and green.",
+     "tier": "EXTRAPOLATED"
     },
     {
-     "aspect": "history",
-     "text": "Dunmer who would not follow the Tribunal fled south after 1E 700 and built a temple here to Boethiah and Vaermina. They painted the walk that had brought them. The last figures have brushes in their belts. Slavers used the halls later. Workers from the pits built the houses on top, because they were tired of wet floors.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.ten-maur-wolk-origin"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.tenmar-wall-renamed"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/shadowfen.md",
-       "locator": "story/lore/regions/shadowfen.md",
-       "section": "Notable places"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: the temple's builders painted their flight on the inside of its front"
-      }
-     ]
-    },
-    {
-     "aspect": "present",
-     "text": "Faces are being cut out of the plaster and sold in Stormhold. The old man who paints the wayhouse door has started to paint them back, from memory.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.ten-maur-wolk-origin"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.tenmar-wall-renamed"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/shadowfen.md",
-       "locator": "story/lore/regions/shadowfen.md",
-       "section": "Notable places"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: the temple's builders painted their flight on the inside of its front"
-      }
-     ]
+     "aspect": "under",
+     "text": "The passage runs the length of the wall and on through five halls in the hill. The painted people have bundles, lamps and guar. Each face is different. They arrive at the rim of a well. Its floor, a short dive down, is painted as a meadow.",
+     "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "The wayhouse is run by a family of three. A man who stole a boat works there and has sixty days of labour left to pay it off. The pit-boss's wife sells jewellery. The others are the old painter and the husband and brother of Beeko-Raj, a delver at the pits.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.ten-maur-wolk-origin"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.tenmar-wall-renamed"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/shadowfen.md",
-       "locator": "story/lore/regions/shadowfen.md",
-       "section": "Notable places"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: the temple's builders painted their flight on the inside of its front"
-      }
-     ]
+     "text": "A family of three runs the wayhouse, where a boat thief works off his theft. A jeweller, an old painter and two pit workers live beside them. All lay nightbloom at the painted feet. Strangers must not tread on them.",
+     "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "The wayhouse family lets beds to miners. Crystal comes down from the pits. The hunters of Nuxhal bring hides and reed and take iron and salt home.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.ten-maur-wolk-origin"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.tenmar-wall-renamed"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/shadowfen.md",
-       "locator": "story/lore/regions/shadowfen.md",
-       "section": "Notable places"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: the temple's builders painted their flight on the inside of its front"
-      }
-     ]
+     "text": "Miners take beds at the wayhouse. Nuxhal's hunters bring hides and reed and take iron and salt home.",
+     "tier": "EXTRAPOLATED"
     },
     {
-     "aspect": "faith",
-     "text": "The village has no Hist near. Its people leave nightbloom at the feet of the painted crowd after the harvest.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.ten-maur-wolk-origin"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.tenmar-wall-renamed"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/shadowfen.md",
-       "locator": "story/lore/regions/shadowfen.md",
-       "section": "Notable places"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: the temple's builders painted their flight on the inside of its front"
-      }
-     ]
+     "aspect": "present",
+     "text": "Faces are being cut out of the plaster and sold in Stormhold. The old painter is painting them back from memory. He does not remember the last one well enough, a woman with a lamp. He wants it found.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "history",
+     "text": "Dunmer fled the Tribunal after 1E 700, built a temple here to Boethiah and Vaermina and painted their walk inside its front. Pit workers added the houses.",
+     "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "dangers",
-     "text": "The top of the wall is safe. Inside the hill are the temple's own dead, skeletons in black robes, who attack whoever comes past the first hall.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.ten-maur-wolk-origin"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.tenmar-wall-renamed"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/shadowfen.md",
-       "locator": "story/lore/regions/shadowfen.md",
-       "section": "Notable places"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: the temple's builders painted their flight on the inside of its front"
-      }
-     ]
-    },
-    {
-     "aspect": "hooks",
-     "text": "The old man wants the last face that was taken, a woman with a lamp. He does not remember it well enough to paint it.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.ten-maur-wolk-origin"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md",
-       "section": "fact.tenmar-wall-renamed"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/shadowfen.md",
-       "locator": "story/lore/regions/shadowfen.md",
-       "section": "Notable places"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: the temple's builders painted their flight on the inside of its front"
-      }
-     ]
+     "text": "The top of the wall is safe. Skeletons of the temple's priests fight whoever goes past the first hall.",
+     "tier": "EXTRAPOLATED"
     }
    ],
-   "terrain_needs": [
+   "lore": [
     {
-     "id": "flat-pad",
-     "radius_m": 60,
-     "why": "the foot of the wall along the bank"
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/loading-facts.md",
+      "locator": "story/lore/topics/loading-facts.md"
+     },
+     "section": "fact.ten-maur-wolk-origin",
+     "rests": "the temple, the dissidents who built it and the year of their flight"
     },
     {
-     "id": "shore-access",
-     "radius_m": 60,
-     "why": "the river landing"
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/loading-facts.md",
+      "locator": "story/lore/topics/loading-facts.md"
+     },
+     "section": "fact.tenmar-wall-renamed",
+     "rests": "the name Tenmar Wall, which the Empire's map-makers gave it"
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/regions/shadowfen.md",
+      "locator": "story/lore/regions/shadowfen.md"
+     },
+     "section": "Notable places",
+     "rests": "where the ruin stands, near the northern river, and its later use as a slave camp"
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/labour-and-bondage.md",
+      "locator": "story/lore/topics/labour-and-bondage.md"
+     },
+     "section": "How long an Owing is",
+     "rests": "the Owing, which is a debt paid in days of labour and can be sold on"
+    },
+    {
+     "rests": "the inner face of the temple's front is painted with the builders' flight, because it had brought them there"
     }
    ],
    "gives": [
@@ -3042,13 +1779,46 @@
      "count": 1
     }
    ],
-   "place_kind_id": "village",
-   "name_from": {
-    "from": "map"
-   },
-   "discovery": {
-    "what": "painted crowd inside a temple wall",
-    "only": "A hollow temple wall with a life-size crowd painted along the inside."
+   "quest_needs": [
+    {
+     "asked_by": [
+      "Chainbreakers 3, Behind the Old Wall"
+     ],
+     "needs": "the long wayhouse with a back room of four beds, a safe house afterwards; Beeko-Raj, a delver at Tenmal Pits, who comes down to the wayhouse for food"
+    }
+   ],
+   "made": {
+    "method": "kit",
+    "family": "wall village",
+    "shape": "line",
+    "crown": "a row of small roofs along a wall top",
+    "outline": "b-6,50,13;b-24,7,4,13;b-15,6,3,13;g-3,13,7,13;b10,6,3,13;M28,34,30;b-34,7,6",
+    "materials": "Black Dunmer stone, mud, bright painted plaster.",
+    "kits": [
+     {
+      "kit": "velothi-stone",
+      "part": "the wall, the passage and the halls"
+     },
+     {
+      "kit": "red-clay-mound",
+      "part": "the seven mud houses and the ramp"
+     },
+     {
+      "kit": "wild-deep",
+      "part": "the well"
+     },
+     {
+      "kit": "furniture",
+      "part": "the houses and the wayhouse"
+     }
+    ],
+    "interiors": "Six homes; the wayhouse with its back room of four beds; the painted passage, five halls and the well.",
+    "pieces": [
+     "black wall in runs, with a hollow passage",
+     "a painted crowd in panels for the passage and the halls, some with faces cut away",
+     "a painted meadow under water",
+     "the painted leader with two amethysts for eyes"
+    ]
    },
    "demographics": {
     "basis": "planned",
@@ -3060,7 +1830,19 @@
     "why": {
      "DarkElfRace": "the jeweller, from Stormhold's Dunmer quarter, and the old painter, who came to see the wall and stayed"
     }
-   }
+   },
+   "terrain_needs": [
+    {
+     "id": "flat-pad",
+     "radius_m": 60,
+     "why": "the foot of the wall along the bank"
+    },
+    {
+     "id": "shore-access",
+     "radius_m": 60,
+     "why": "the river landing"
+    }
+   ]
   }
  ]
 }

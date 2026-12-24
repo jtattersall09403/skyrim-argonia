@@ -1,1 +1,8 @@
-[]
+[
+ {
+  "file": "docs/design/underground.md",
+  "old": "| Tenmal Pits | crystal halls, the burying ground of the hollow stones, a throne with a shape in it |",
+  "new": "| Tenmal Pits | crystal halls, a clay floor over buried hollow stones behind the miners' wall, a throne of crystal |",
+  "why": "the wraith in the throne is gone, and the stones are buried in the old gallery behind the wall"
+ }
+]
