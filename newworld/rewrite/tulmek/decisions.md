@@ -67,8 +67,8 @@ that. The marks A, B and C are candidates; the first is the one chosen.
 
 - **Sentence.** The lore has haj mota, "large turtles with jagged shells that wait in concealment, spew poison and burrow underground"
   (`story/lore/topics/loading-facts.md:710`), whose shells make "Platters, mugs, dishes, shield bosses and whole shields"
-  (`topics/ecology-encounters-loot.md:127`); here, because the families built in open shallows with no stone and no building timber, the
-  shells make the village's wall. *One change: the use.* Each shell is of the held beast's own size. The wall is four hundred of them.
+  (`topics/ecology-encounters-loot.md:127`); here, because a village of turtle hunters has more shell than it can sell, and shell sheds
+  water, the shells make the village's wall. *One change: the use.* Each shell is of the held beast's own size. The wall is four hundred of them.
 - **Made by** haj mota hunters of the lake. They set each shell on its edge over the next like roof tiles and packed the joints with weed
   and lake mud, five high in a ring, and baled the yard until it was lower than the lake. Boats tied up outside and people went over the
   rim by steps. **Why here:** the orange-grass on this shoal draws haj mota (`loading-facts.md:711`: "Haj mota find the scent of
@@ -81,7 +81,7 @@ that. The marks A, B and C are candidates; the first is the one chosen.
 - **The way in** is the breach, waded to the waist by the shallows from Lujei. The burrow opens in the yard's bank as a cave mouth above
   the water, and everything beyond it is a room of its own: down, under the wall and up to a dry end.
 - **Now.** The pair have a nest of about three eggs (`loading-facts.md:713`). One stays with it while the other hunts, so Lujei's
-  salvagers have lost the yard, and one of them is still on the platform.
+  salvagers have lost the yard, and have moved their camp to the outside of the wall.
 - **Prize.** A whole shield cut from one shell (Fortify Block), in the shield-maker's sunk stall beside the nest.
 - **Name.** Broken Shell: English, given by Lujei's boatmen after the wall was breached, for what is seen there. Like Broken Tusk.
 - **Candidates.** A, the shell wall. B, a round clay yard built to the flood line and breached (the page's own proposal): sound, but it
@@ -118,7 +118,7 @@ that. The marks A, B and C are candidates; the first is the one chosen.
 - **Made by** three generations of one ferry family, a few metres each dry season, lined with logs and clay. An Argonian could swim the
   channel. The tunnel is for outsiders, and for rice, which must not get wet. **Why here:** the Lilmoth road meets the channel here.
   **Learnt from** the flood lines on both shafts, the newer clay at each year's joint, and the family.
-- **The form.** On each bank a reed house stands high on long stilts, as the delta builds, with one thick clay shaft rising through the
+- **The form.** On each bank a reed house stands high on long stilts, as the delta builds (`topics/material-culture.md:26`), with one thick clay shaft rising through the
   middle of its legs. The shaft holds the stair. The two houses face each other over the water, each with a lamp, and no walk joins them.
 - **Under.** The tunnel. Water has found the wet ends and giant leeches came in with it. The halfway room is dry, with benches, a hearth and
   a store.
@@ -144,7 +144,7 @@ that. The marks A, B and C are candidates; the first is the one chosen.
 - **Prize.** The Kedge: a real boat's anchor that was given a haft for a weapon (paralysis).
 - **Now.** The Blackguards of Blackrose Prison have a watch there, with tents on two decks, their captain in the larger, and a horn on
   a peg between him and his men. Two of them went down a hatch after copper and have not come
-  back. The captain has had that hatch roped shut, but there are eleven others.
+  back. The captain has had that hatch roped shut.
 - **Name.** The map's.
 - **Candidates.** A, the fleet in the lawn. B, the hulls turned over and lived in: Acra-Tiin is that. C, the fleet whole in a cave:
   Pelaxis has a ship under a hill. The chimes stay out, by the reviewer's ruling.
@@ -243,9 +243,9 @@ that. The marks A, B and C are candidates; the first is the one chosen.
 ### Bucalos (`bucalos`), mend
 
 - **Sentence.** The lore has the Nisswo of Glenbridge, who "read the ruin's collapse as the god's own sermon"
-  (`topics/sithis-nisswo-shadowscales.md:41-42`); here, because the cap fell on one side only, half of a xanmeer ("interiors deceptively large
-  and mazelike, full of traps and relics", `topics/material-culture.md:37-39`) is gone and every
+  (`topics/sithis-nisswo-shadowscales.md:41-42`); here, because the cap fell on one side only, half of a xanmeer is gone and every
   room, stair and trap of the other half is open to the road. *One change: how much of it is left.*
+- **The maze** is the lore's: "interiors deceptively large and mazelike, full of traps and relics" (`topics/material-culture.md:37-39`).
 - **Made by** the ancient Argonians, and cut open by its own weight. **Learnt from** the fallen half, which lies as a bank of blocks.
 - **Under.** Seven more floors, sealed, laid out as the upper ones are but with left and right changed over. The builders meant a thief
   who had learnt the way above to be lost below. At the bottom is a bath of black onyx.
@@ -279,8 +279,8 @@ that. The marks A, B and C are candidates; the first is the one chosen.
 - **Under.** The way down is the tower's own stair. The fort is whole: tower, yard, forge, stable, gatehouse. Its front gate opens on a piece of the Soulrest road that runs forty
   metres with its milestone and stops at rock. The garrison died there, cut off in the dark. Its dead are still on watch.
 - **Prize.** The centurion's helm (Fortify Archery). He has it on, at the shut end of the road, where he was digging.
-- **Now.** Outlaws have the tower's top, and have begun to go down the stair for the armoury, and one has not come
-  back.
+- **Now.** Outlaws have the tower's top, and have barred the stair door on the third floor, because the dead have begun
+  to come up to it at night.
 - **Gone.** The white horses, the shining grass, the riding-master's round, the whistle.
 - **Name.** Mudmoth: the Legion's post form in -moth, like Buckmoth and Swampmoth, with "mud" for its ground.
 
@@ -321,8 +321,9 @@ that. The marks A, B and C are candidates; the first is the one chosen.
   up as a single plait. *One change: its shape.*
 - **Made by** Argonian growers who came down from the interior, over three generations. **Why here:** bog willow roots from a cutting at the
   water's edge. **Learnt from** the ties grown into the bark, youngest at the top, and the beds that were bent and never joined.
-- **Why it was left.** A voriplasm came into the flooded root-room, green slime that leaves "small bones behind it"
-  (`topics/fauna-hazards.md:19`), of the held kind. The family lost two of its elders there and moved to Mir-Xal.
+- **Why it was left.** A voriplasm came into the flooded root-room, a moving pool of green slime, "leaving small bones behind it"
+  (`topics/fauna-hazards.md:18`), of the held kind. The water there is
+  waist deep at most. The family lost two of its elders there and moved to Mir-Xal.
 - **Who prunes it.** Mir-Xal's bee-keeper, whose six hives stand in the third room and live on the willow's flowers.
 - **The fox-folk are a trace.** An old hearth under the bank, and one faded orange kite caught in the tip.
 - **Prize.** A bow grown to its curve on the living wall and cut from it (Absorb Stamina).
@@ -380,7 +381,10 @@ that. The marks A, B and C are candidates; the first is the one chosen.
 The reader passed 16 of the 18 ideas and failed two: Broken Shell (no way in, and no reason to have left) and Delta Ferry (the mud houses of
 the north). Both are designed again above. From its reading of the set: Tei-Kur's act is now the way down through the pits, since the
 climb was Hanging Paddies'; Brushmound's prize is one-handed, since Khariton's is not; the troubles of Broken Shell, Khariton and Natai
-are no longer a thing being taken to pieces; Tailhollow's snake is gone, since a snake in a trunk is The Warm Seed's.
+are no longer a thing being taken to pieces, and Mudmoth's is its own; Tailhollow's snake is gone, since a snake in a trunk is The Warm Seed's.
+
+The second reading passed all 18. Its four small cures are made: Mudmoth's trouble, Broken Shell's reason for the shells, the depth of
+Tailhollow's root-room, and a citation.
 
 ## Quests that give way or are served
 
