@@ -94,8 +94,9 @@ command (`git rebase origin/main`, then `python -m tools.places refresh <place>`
 - Every place that is not a city or a town is a discovery of its own (**discoveries**): `python3 -m
   tools.newworld.discovery check --base origin/main` (seconds), run by `make land` on a change to a record. It
   fails a changed place whose summary is half like another's or opens "X is a ...", whose name ends in a type word that
-  six others of ours share, whose `discovery.what` or `discovery.only` is missing, a riddle or said elsewhere, or whose marked give is missing, scenery, a
-  bare "boss chest" or the same as a neighbour's. Its cure is the one thing found only there (place-research, "A minor
+  six others of ours share, whose `what` or `landmark` in its design is missing, a riddle or said elsewhere, whose mass, odd thing, underside, act or prize
+  (`trick`) is another place's, that speaks anywhere of tolls, tallies, records or dues, that promises a thing that moves, or whose marked give is missing, scenery, a
+  bare "boss chest" or the same as a neighbour's. `... discovery tricks` lists what every place has taken already. Its cure is the one thing found only there (place-research, "A minor
   place is a discovery"), never a synonym.
 - Every place has a design whose outline is no other place's: at most 0.80 alike in the province and 0.70 among its eight
   nearest, no mass in the air, every field written (**place designs**): `python3 -m tools.newworld.place_designs check`

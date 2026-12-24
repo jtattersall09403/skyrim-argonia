@@ -4,7 +4,7 @@ import copy
 from tools.newworld import discovery as D
 
 PLACE = {i: {"id": i, "name": n, "place_kind_id": "outpost", "map_label": "", "world_x": x * 70.0, "world_y": 0.0}
-         for i, n, x in (("a", "The Purse Beam", 0), ("b", "Honeytree", 100), ("c", "The Coil", 900))}
+         for i, n, x in (("a", "The Bent Oar", 0), ("b", "Honeytree", 100), ("c", "The Coil", 900))}
 
 
 def rec(name, what, summary, kind="unique-item", detail="a silver ring from the drowned chapel"):
@@ -12,7 +12,7 @@ def rec(name, what, summary, kind="unique-item", detail="a silver ring from the 
 
 
 GOOD = {
-    "a": rec("The Purse Beam", "toll bar weighted with toll stones", "Carters pay with a stone from their own village. The oldest stones have writing on them."),
+    "a": rec("The Bent Oar", "boat hung in a tree", "Children climb to the boat with a stone from their own village. The oldest stones have writing on them."),
     "b": rec("Honeytree", "house with bees in its crown", "A family smokes out the wasps each morning and sells the wax.", "trainer", "Journeyman Sneak, the mother"),
     "c": rec("The Coil", "camp inside a snake's skeleton", "Hunters sleep between the ribs. The skull is boarded up.", "trainer", "Novice Archery, the scout"),
 }
@@ -31,7 +31,7 @@ def test_three_places_of_their_own_pass():
 
 
 def test_a_summary_told_again_with_the_name_swapped_is_caught():
-    assert any("summary is" in f for f in faults("b", summary="Carters at Honeytree pay with a stone from their own village. The oldest stones have writing."))
+    assert any("summary is" in f for f in faults("b", summary="Children climb to Honeytree with a stone from their own village. The oldest stones have writing."))
 
 
 def test_the_formula_opening_is_caught():
@@ -78,4 +78,22 @@ def test_a_follower_is_refused():
 
 def test_a_riddle_for_what_is_only_there_is_caught():
     for said in ("The sky, twice.", "The only fort with curtains in the whole of the marsh.", ""):
-        assert any("discovery.only" in f for f in faults("a", discovery={"what": "toll bar", "only": said}))
+        assert any("odd thing" in f or "landmark" in f for f in faults("a", discovery={"what": "boat hung in a tree", "only": said}))
+
+
+def whole(name, **edit):
+    d = {k: f"{name} {k} thing" for k in D.SAID} | {"what": f"{name} what thing", "landmark": f"A heap of {name} that sings at night.", "under": {"scale": "none", "text": "Solid clay."},
+         "trick": {k: f"{name}{k} {name}{k}x" for k in ("mass", "odd", "under", "does", "takes")}} | edit
+    return {"what": d["what"], "only": d["landmark"], "design": d}
+
+
+def test_a_place_authored_whole_passes_and_its_faults_are_caught():
+    def got(**edit):
+        recs = copy.deepcopy(GOOD)
+        for i in recs:
+            recs[i]["discovery"] = whole({"a": "amber", "b": "basalt", "c": "coral"}[i], **(edit if i == "a" else {}))
+        return D.faults(recs, PLACE, NAMES, {"a"})
+    assert got() == []
+    assert any("office work" in f for f in got(custom="Carters pay a toll at the gate."))
+    assert any("moves" in f for f in got(now="The village drifts with the tide."))
+    assert any("trick" in f for f in got(trick={"mass": "basaltmass basaltmassx", "odd": "x", "under": "y", "does": "z", "takes": "w"}))

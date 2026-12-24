@@ -355,7 +355,7 @@ def build() -> db.World:
             w.insert("place_terrain_need", place_id=p["id"], terrain_need_id=need["id"], radius_m=need["radius_m"],
                      facing_deg=need.get("facing_deg"), why=need["why"])
 
-    w.insert_many("place_discovery", discovery.rows(places_r, list(w.rows("place"))))
+    w.insert_many("place_discovery", discovery.rows(places_r, list(w.rows("place")), designs))
 
     roads_and_borders(w)
     danger.assign(w)

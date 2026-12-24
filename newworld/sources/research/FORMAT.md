@@ -60,9 +60,7 @@ names. Rebuild after writing: `/home/ubuntu/.argonia/venv/bin/python -m tools.ne
                   "why": {"DarkElfRace": "<who they are and why they live here>", "KhajiitRace": "<...>"}},
  "gives": [{"kind": "trainer", "detail": "Expert Alteration trainer", "count": 1},
            {"kind": "combat-boss", "detail": "the smugglers' captain", "count": 1, "reward": "boss-chest"},
-           {"kind": "boss-chest", "detail": "the captain's chest in the stern cabin, with ...", "count": 1, "sharp": true}],
- "discovery": {"what": "<what the place is, in two to seven plain words of its own>",
-               "only": "<the thing, person or way of living found only there, in one plain phrase>"}}
+           {"kind": "boss-chest", "detail": "the captain's chest in the stern cabin, with ...", "count": 1, "sharp": true}]}
 ```
 
 Every place carries every field above (aliases and terrain needs may be empty lists), and one note for each of
@@ -108,10 +106,32 @@ differ. A place with no people gives none. The method: `story/design/world/92-de
 glyph's, with the reason in the overview's sources (Helstrom, the capital, is a metropolis; Ashgate Landing, a work
 camp of the Owing, is a camp).
 
-Discovery (`place_discovery`, `tools/newworld/discovery.py`): every place but a city, a town and the proving ground
-says `what` it is and marks one of its gives `sharp`, the one to go there for (place-research, "A minor place is a
-discovery"). It says `only`, what is found nowhere else. The build derives its role (early help, waypost, early
-warning or later goal) with the reason. The Atlas shows all four at the top of the place's page.
+Discovery (`place_discovery`, `tools/newworld/discovery.py`): every place but a city, a town and the proving ground is
+a marvel of its own. What it is stands in its row of `newworld/sources/styles/place_designs.jsonl`, and the record only
+marks one of its gives `sharp`, the one to go there for. Beside the fields of every design
+(docs/design/province-silhouettes.md), a minor place's row has:
+
+| Field | What it says |
+|---|---|
+| `what` | the headline under its name, in two to seven plain words |
+| `landmark` | the one odd thing found only there, in one sentence |
+| `overworld` | how large it is above the ground, and of what: the kind is a rough guide only |
+| `under` | `{"scale": "none, small, large or sprawling", "text": "what is under it"}`, whatever the size above |
+| `approach` | what a player sees, hears or smells on the way in |
+| `water`, `plants`, `ground` | how it stands with each |
+| `custom` | something its people do that a stranger gets wrong |
+| `now` | what is going on there |
+| `surprise` | what waits that the outside does not tell |
+| `sense` | its sound, light or smell |
+| `offers` | what a player carries away or learns |
+| `apart` | how it differs from its nearest neighbours, by name |
+| `trick` | `{"mass", "odd", "under", "does", "takes"}`, a few words each: no two places of the province share one |
+| `quest_needs` | `[{"quest", "needs"}]`: the people, things, rooms and ways that a quest uses there, which the place has to have |
+| `new_pieces` | what a kit has to make for it |
+
+No field speaks of tolls, tallies, records, clerks, weighing or dues, and none promises that a thing of the place moves.
+The build derives its role (early help, waypost, early warning or later goal) with the reason, and the Atlas shows it all.
+Ten places written in full are the models: docs/design/minor-places-models.md.
 
 ## Gives
 

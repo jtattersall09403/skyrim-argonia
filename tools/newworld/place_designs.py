@@ -40,6 +40,13 @@ OURS = ("kit", "source")                                       # the rows that c
 SHORT = ("place_id", "method", "family", "shape", "crown", "stance", "silhouette", "outline")
 WHOLE = (*SHORT, "tradition", "form", "landmark", "environment", "reason", "offers", "role", "builds", "materials",
          "kit", "grounding")
+# What a minor place authored whole says besides (docs/design/province-silhouettes.md, "What a place is authored to").
+# Its `landmark` is the one odd thing found only there, its `builds` what the place is made of, its `reason` why, and
+# its `offers` what a player carries away or learns.
+AUTHORED = ("what", "overworld", "approach", "water", "plants", "ground", "custom", "now", "surprise", "sense", "apart")
+UNDER = ("none", "small", "large", "sprawling")
+# The five things no other place of the province may share, each in a few words ("no sibling shares the trick").
+TRICK = ("mass", "odd", "under", "does", "takes")
 SHAPES = {
     "arch": "a mass with an opening through it", "bell": "a bell standing on its mouth", "block": "a square mass, flat on top",
     "bridge": "a mass carried over a gap", "bulb": "a round mass wider than its foot", "canopy": "a broad crown over thin legs",
@@ -56,6 +63,9 @@ SHAPES = {
     "saddle": "two high ends with a dip between", "sail": "a leaning sheet", "screen": "a thin high wall",
     "spike": "one thin point", "spiral": "a coil that rises", "stair": "steps in one direction", "tower": "one upright mass",
     "tower-group": "several upright masses", "trunk": "a thick stem",
+    "beast": "the body of a creature", "figure": "a carved person or a part of one", "vessel": "a jar or shell, wide over a narrow foot",
+    "wave": "a curl about to fall", "cluster": "like forms standing close at different heights", "face": "a flat front with eyes and a mouth",
+    "lattice": "a mass that the sky shows through", "stub": "what is left of something far larger",
 }
 ALIKE = 0.80          # no two places of the province may be more alike than this
 NEAR_ALIKE = 0.70     # nor two places that a player can see on one journey
@@ -63,7 +73,16 @@ NEAR = 8              # each place's nearest neighbours that count as seen on on
 
 
 def rows(path: Path = DESIGNS) -> list[dict]:
-    return [json.loads(ln) for ln in path.read_text(encoding="utf-8").splitlines() if ln.strip()] if path.exists() else []
+    out = [json.loads(ln) for ln in path.read_text(encoding="utf-8").splitlines() if ln.strip()] if path.exists() else []
+    for d in out:
+        if authored(d):                                        # its setting is said thing by thing
+            d.setdefault("environment", " ".join(d.get(k, "") for k in ("water", "plants", "ground")).strip())
+    return out
+
+
+def authored(d: dict) -> bool:
+    """A minor place authored whole: it says what is under it."""
+    return "under" in d
 
 
 def places(path: Path = PLACES) -> dict[str, dict]:
@@ -152,6 +171,12 @@ def check(designs: list[dict] | None = None, where: dict[str, dict] | None = Non
         if d["method"] not in METHODS:
             errs.append(f"{i}: method {d['method']!r}, want one of {', '.join(METHODS)}")
         errs += [f"{i}: {k} is empty" for k in (WHOLE if d["method"] in OURS else SHORT) if (k != "kit" or d["method"] == "kit") and not str(d.get(k) or "").strip()]
+        if authored(d):
+            errs += [f"{i}: {k} is empty" for k in AUTHORED if not str(d.get(k) or "").strip()]
+            u = d["under"]
+            if u.get("scale") not in UNDER or not u.get("text"):
+                errs.append(f"{i}: under wants a scale ({', '.join(UNDER)}) and a text")
+            errs += [f"{i}: trick wants {k}, in a few words" for k in TRICK if not (d.get("trick") or {}).get(k)]
         if d.get("shape") not in SHAPES:
             errs.append(f"{i}: shape {d.get('shape')!r} is not one of place_designs.SHAPES")
         if d["method"] == "source" and not d.get("source_note"):

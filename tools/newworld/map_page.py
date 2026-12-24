@@ -19,7 +19,7 @@ import numpy as np
 from PIL import Image
 
 from tools.argonia_world import db
-from tools.newworld import atlas_state, frame as f
+from tools.newworld import atlas_state, frame as f, outlines
 
 OUT = f.OUT / "map"
 TEMPLATE = f.REPO / "tools" / "newworld" / "map_page.html"
@@ -253,7 +253,7 @@ def data(w: db.World) -> dict:
             "kind": disc[p.id].what.capitalize() if p.id in disc else kinds[p.place_kind_id].label,
             "type": kinds[p.place_kind_id].label,
             "disc": ({"only": disc[p.id].only_here, "seq": disc[p.id].give_seq, "role": disc[p.id].role,
-                      "why": disc[p.id].role_why} if p.id in disc else None), "fam": kinds[p.place_kind_id].family, "kid": p.place_kind_id,
+                      "why": disc[p.id].role_why, **authored(disc[p.id])} if p.id in disc else None), "fam": kinds[p.place_kind_id].family, "kid": p.place_kind_id,
             "sym": symbols[p.symbol_id].label, "symid": p.symbol_id,
             "cul": p.culture_id, "reg": p.region_id, "cell": [p.cell_x, p.cell_y],
             "skyrim_cell": [int(p.world_x // f.SKYRIM_CELL_UNITS), int(p.world_y // f.SKYRIM_CELL_UNITS)],
@@ -524,6 +524,24 @@ def design_html(md: str) -> str:
             para.append(s)
     flush()
     return "".join(out)
+
+
+AUTHORED = (("Seen from afar", "silhouette"), ("Coming to it", "approach"), ("Made of", "made_of"), ("How it is built", "form"),
+            ("Above ground", "overworld"), ("Water", "water"), ("What grows", "plants"), ("The ground", "ground"),
+            ("Why it is so", "reason"), ("A custom", "custom"), ("Going on now", "now"), ("Under it", "under"),
+            ("What waits", "surprise"), ("What is heard, smelt or lit", "sense"), ("Carried away", "take"))
+
+
+def authored(r) -> dict:
+    """What the Atlas shows of a place that is authored whole: its design thing by thing, and its outline drawn."""
+    if not r.under_scale:
+        return {}
+    polys = [(cut, [(round(x, 1), round(-y, 1)) for x, y in p]) for cut, p in outlines.polygons(r.outline)]
+    xs, ys = zip(*(q for cut, p in polys if not cut for q in p))
+    return {"fam": r.family, "sil": r.silhouette, "under": r.under_scale, "takes": r.take,
+            "say": [[k, getattr(r, c)] for k, c in AUTHORED if getattr(r, c)],
+            "box": [round(min(xs) - 1, 1), round(min(ys) - 1, 1), round(max(xs) - min(xs) + 2, 1), round(max(ys) - min(ys) + 1, 1)],
+            "shape": [[int(cut), " ".join(f"{x:g},{y:g}" for x, y in p)] for cut, p in polys]}
 
 
 def place_designs() -> dict:

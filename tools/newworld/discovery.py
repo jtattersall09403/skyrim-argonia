@@ -1,11 +1,13 @@
 """Every minor place is a discovery of its own (place-research, "A minor place is a discovery"). A minor place is every
-place that is not a city, a town or the proving ground. Its record says what it is in a few plain words of its own
-(`discovery.what`) and what is found only there (`discovery.only`), and marks one of its gives as the reason to go
-there (`"sharp": true`). This module derives the place's role from where it stands and how hard it is, writes the rows of `place_discovery`, which
-the Atlas shows, and fails a place that repeats another.
+place that is not a city, a town or the proving ground. Its design (place_designs.jsonl) says what it is in a few plain
+words (`what`), the one odd thing found only there (`landmark`), how it is built, what is under it and how it is come
+to; its record marks one of its gives as the reason to go there (`"sharp": true`). This module derives the place's role
+from where it stands and how hard it is, writes the rows of `place_discovery`, which the Atlas shows, and fails a place
+that repeats another, that rests on office work or that promises what the game cannot do.
 
     python3 -m tools.newworld.discovery check                    # every minor place; exit 1 on a fault
     python3 -m tools.newworld.discovery check --base origin/main # only the places whose record changed since BASE
+    python3 -m tools.newworld.discovery tricks                   # each place's mass, odd thing, underside, act and prize
     python3 -m tools.newworld.discovery measure [--base REV]     # how alike the minor places are, today or at REV
 """
 from __future__ import annotations
@@ -22,10 +24,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 RECORDS = "newworld/sources/research/places"
 DB = "newworld/story/data/db"
+DESIGNS = "newworld/sources/styles/place_designs.jsonl"
 MAJOR = {"city", "town"}
 NOT_PLACES = {"proving-ground"}
 
 ALIKE = 0.5         # two summaries share half the content words of the shorter one, their names left out
+TRICK_ALIKE = 0.67  # two places' tricks, a few words each
 LOOT_ALIKE = 0.5    # the same of two loot gives' details
 SAME_TYPE = 6       # places at most whose names end in one type word (Post, Camp, Farm), the map's own names apart
 FILLER = {"cooking-pot", "harvest-common", "fishing", "free-bed", "combat-creature", "combat-foes", "combat-boss"}
@@ -40,6 +44,18 @@ TYPE = re.compile(r"^(?:(Wreck of the) .+|(Fort) .+|.+ (Post|Station|Camp|Farm|E
                   r"Quarry|Mine|Pits?|Weir|Tower|Cave|Landing|Mounds|Burrow|House))$")
 RIDDLE = re.compile(r"^(?:The (?:only|one|\w+est)\b|The (?:best|worst|most|least)\b)|^\W*(?:\S+\s*){1,3}\W*$")
 FORMULA = re.compile(r"^(?:The )?(?:[A-Z][\w'’-]*(?: of the| the)? ?){1,5}(?:is|was) (?:an? |the |one of )")
+# The owner, 2026-12-24: "ENOUGH of the bureaucracy and tolls and tallies and records."
+OFFICE = re.compile(r"\b(tolls?|toll-\w+|tall(?:y|ies)|ledgers?|clerks?|purses?|weigh(?:s|ing|ed|t|ts)?|tax(?:es)?|dues|paperwork|census|"
+                    r"excise|customs men|receipts?|permits?|inspect\w*|registers?|inventor(?:y|ies)|reeves?|records?)\b|"
+                    r"\bwatch(?:es|ing)? (?:over )?the road\b", re.I)
+# What a design may not promise: nothing drifts, turns, sinks or floods in play (province-silhouettes, section 4).
+MOVES = re.compile(r"\b(?:drifting|(?:rafts?|boats?|village|islands?|houses?|it|they) drifts?|(?:turns|spins|revolves|swings|rocks) (?:in|with|on|round)|with the (?:tide|season)s?|"
+                   r"tide (?:rises|falls|comes)|(?:is|are) (?:hauled|winched|towed))\b", re.I)
+SAID = ("what", "landmark", "silhouette", "approach", "form", "builds", "water", "plants", "ground", "reason", "custom",
+        "now", "surprise", "sense", "offers", "apart")
+SHOWN = {"what": "what", "only_here": "landmark", "family": "family", "overworld": "overworld", "silhouette": "silhouette", "outline": "outline",
+         "approach": "approach", "made_of": "builds", "form": "form", "water": "water", "plants": "plants", "ground": "ground",
+         "reason": "reason", "custom": "custom", "now": "now", "surprise": "surprise", "sense": "sense", "take": "offers"}
 STOP = set("a an the of in on at to and or is are it its that which with by from for as has have their they who where was were "
            "be there this into has had not but then than one two three four his her he she them".split())
 
@@ -72,14 +88,21 @@ def role(place_id: str, band: str, where: dict[str, tuple[float, float]], names:
     return ROLES[(hard, d <= NEAR_M)], why
 
 
-def rows(records: dict[str, dict], places: list) -> list[dict]:
+def own_of(rec: dict, design: dict | None) -> dict | None:
+    """What a place says it is: its design where it is authored whole."""
+    if design and "under" in design:
+        return {"what": design.get("what"), "only": design.get("landmark"), "design": design}
+    return rec.get("discovery")
+
+
+def rows(records: dict[str, dict], places: list, designs: dict[str, dict]) -> list[dict]:
     """The rows of `place_discovery`: `places` are the rows of `place` (id, name, place_kind_id, danger_band_id, world_x, world_y)."""
     where = {p.id: (p.world_x, p.world_y) for p in places}
     names = {p.id: p.name for p in places}
     out = []
     for p in places:
         rec = records.get(p.id) or {}
-        own = rec.get("discovery")
+        own = own_of(rec, designs.get(p.id))
         if not own:
             continue
         if p.place_kind_id in MAJOR:
@@ -88,8 +111,10 @@ def rows(records: dict[str, dict], places: list) -> list[dict]:
         if len(sharp) != 1:
             raise ValueError(f"{p.id}: {len(sharp)} gives are marked sharp, want one")
         r, why = role(p.id, p.danger_band_id, where, names)
-        out.append({"place_id": p.id, "what": own["what"], "only_here": own["only"], "give_seq": sharp[0],
-                    "role": r, "role_why": why})
+        d = own.get("design") or {}
+        out.append({"place_id": p.id, **{c: d.get(k) for c, k in SHOWN.items()}, "what": own["what"], "only_here": own["only"],
+                    "under_scale": (d.get("under") or {}).get("scale"), "under": (d.get("under") or {}).get("text"),
+                    "give_seq": sharp[0], "role": r, "role_why": why})
     return out
 
 
@@ -120,6 +145,8 @@ def load(base: str | None = None) -> tuple[dict[str, dict], dict[str, dict], lis
     recs = records(base)
     place = {p["id"]: p for p in _lines(f"{DB}/place.jsonl", base)}
     minor = {i: r for i, r in recs.items() if i in place and i not in NOT_PLACES and kind(r, place[i]) not in MAJOR}
+    design = {d["place_id"]: d for d in _lines(DESIGNS, base)}
+    minor = {i: r | {"discovery": own_of(r, design.get(i))} for i, r in minor.items()}
     names = [r.get("name") or place[i]["name"] for i, r in recs.items() if i in place]
     names += [r["name"] for r in _lines(f"{DB}/region.jsonl", base)] + [r["name"] for r in _lines(f"{DB}/culture.jsonl", base)]
     return minor, place, names
@@ -189,18 +216,18 @@ def faults(minor: dict[str, dict], place: dict[str, dict], names: list[str],
             continue
         who, own = f"{i} ({label[i]})", r.get("discovery") or {}
         if not own.get("what"):
-            out.append(f"{who}: no discovery.what: say in two to seven plain words what the place is, unlike any other")
+            out.append(f"{who}: no `what`: say in two to seven plain words what the place is, unlike any other")
         else:
             if len(own["what"].split()) > 7:
-                out.append(f"{who}: discovery.what {own['what']!r} is longer than seven words")
+                out.append(f"{who}: its what {own['what']!r} is longer than seven words")
             if own["what"].lower().replace(" ", "-") == kind(r, place[i]):
-                out.append(f"{who}: discovery.what is only the place's kind")
+                out.append(f"{who}: its what is only the place's kind")
             if len(whats[own["what"].lower()]) > 1:
-                out.append(f"{who}: discovery.what is also said of {', '.join(label[j] for j in whats[own['what'].lower()] if j != i)}")
+                out.append(f"{who}: its what is also said of {', '.join(label[j] for j in whats[own['what'].lower()] if j != i)}")
         if not own.get("only"):
-            out.append(f"{who}: no discovery.only: the thing, person or way of living found only there, in one plain phrase")
-        elif len(own["only"].split()) > 25 or RIDDLE.match(own["only"]):
-            out.append(f"{who}: discovery.only {own['only']!r} is a riddle or a claim, not the thing itself: write what a player sees there")
+            out.append(f"{who}: no `landmark`: the thing, person or way of living found only there, in one plain phrase")
+        elif len(own["only"].split()) > 30 or RIDDLE.match(own["only"]):
+            out.append(f"{who}: its odd thing {own['only']!r} is a riddle or a claim, not the thing itself: write what a player sees there")
         if any(x["kind"] == "follower" for x in r.get("gives") or []):
             out.append(f"{who}: it promises a follower: no companions anywhere (owner); give a trainer, goods or a service")
         g = sharp_of(r)
@@ -215,6 +242,26 @@ def faults(minor: dict[str, dict], place: dict[str, dict], names: list[str],
                 h = sharp_of(minor[j])
                 if h and same_give(g, h):
                     out.append(f"{who}: its sharp give is the same as {label[j]}'s next to it ({g['kind']}: {h['detail'][:60]!r})")
+        if d := own.get("design"):
+            text = {k: d.get(k) or "" for k in SAID} | {"under": d["under"]["text"], "summary": r["summary"]}
+            text |= {f"note {n['aspect']}": n["text"] for n in r.get("notes") or []}
+            text |= {f"give {n}": x["detail"] for n, x in enumerate(r.get("gives") or [])}
+            for k, t in text.items():
+                if m := OFFICE.search(t):
+                    out.append(f"{who}: {k} speaks of {m.group(0)!r}: no office work, tolls or tallies in a place's idea (owner)")
+                if m := MOVES.search(t):
+                    out.append(f"{who}: {k} says {m.group(0)!r}: nothing of a place moves in play")
+            for j, o in minor.items():
+                e = (o.get("discovery") or {}).get("design")
+                if not e or j == i:
+                    continue
+                for k in ("silhouette", "landmark"):
+                    if (v := alike(words(d[k], pat), words(e[k], pat))) >= ALIKE:
+                        out.append(f"{who}: its {k} is {v:.2f} like {label[j]}'s: give it a mass and a marvel of its own")
+                for k in ("mass", "odd", "under", "does", "takes"):
+                    a, b = (words((x.get("trick") or {}).get(k, ""), pat) for x in (d, e))
+                    if a and b and a != {"none"} and alike(a, b) >= TRICK_ALIKE:
+                        out.append(f"{who}: its trick's {k!r} ({d['trick'][k]}) is {label[j]}'s too ({e['trick'][k]}): no two places share one")
         score, j = max(((alike(said[i], said[k]), k) for k in minor if k != i), default=(0, ""))
         if score >= ALIKE:
             shared = ", ".join(sorted(said[i] & said[j]))
@@ -254,13 +301,14 @@ def measure(base: str | None = None) -> dict[str, int]:
 
 def changed(base: str, minor: dict[str, dict]) -> set[str]:
     old = records(base)
-    keys = ("name", "summary", "gives", "discovery")
-    return {i for i, r in minor.items() if any(r.get(k) != old.get(i, {}).get(k) for k in keys)}
+    was, now = ({d["place_id"]: d for d in _lines(DESIGNS, b)} for b in (base, None))
+    keys = ("name", "summary", "gives", "notes")
+    return {i for i, r in minor.items() if now.get(i) != was.get(i) or any(r.get(k) != old.get(i, {}).get(k) for k in keys)}
 
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("act", choices=("check", "measure"))
+    ap.add_argument("act", choices=("check", "measure", "tricks"))
     ap.add_argument("--base")
     a = ap.parse_args(argv)
     if a.act == "measure":
@@ -268,10 +316,16 @@ def main(argv=None) -> int:
             print(f"{v:4d}  {k}")
         return 0
     minor, place, names = load()
+    if a.act == "tricks":
+        for i, r in sorted(minor.items()):
+            if t := ((r.get("discovery") or {}).get("design") or {}).get("trick"):
+                print(f"{i} | {r['name']} | " + " | ".join(t[k] for k in ("mass", "odd", "under", "does", "takes")))
+        return 0
     only = changed(a.base, minor) if a.base else None
     bad = faults(minor, place, names, only)
     print("\n".join(bad))
-    print(f"discoveries: {len(minor) if only is None else len(only)} place(s) read, {len(bad)} fault(s)")
+    whole = sum("design" in (r.get("discovery") or {}) for r in minor.values())
+    print(f"discoveries: {len(minor) if only is None else len(only)} place(s) read, {len(bad)} fault(s); {whole} of {len(minor)} authored whole")
     return 1 if bad else 0
 
 

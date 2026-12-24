@@ -103,6 +103,9 @@ table.dz th { font: 500 .78rem var(--f-label); letter-spacing: .04em; color: var
 .tip { position: absolute; pointer-events: none; background: rgba(20,28,24,.9); color: #f0f3ee; padding: 4px 9px; border-radius: 6px; font: .9rem var(--f-body); white-space: nowrap; transform: translate(12px, -50%); }
 .back { font: 500 .82rem var(--f-label); letter-spacing: .05em; color: var(--link); background: none; border: 0; padding: 0; cursor: pointer; margin-bottom: 8px; }
 .list { display: grid; gap: 2px; }
+.sil { display: block; width: 100%; height: 120px; margin: 4px 0 10px; } .sil polygon { fill: var(--ink); } .sil polygon.cut { fill: var(--panel); }
+.list button.find { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 2px 12px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); }
+.find .sil { width: 76px; height: 50px; margin: 0; grid-row: span 3; } .find small { grid-column: 2; line-height: 1.35; font-size: .9rem; color: var(--ink); } .find small.dim { color: var(--muted); }
 .list button { text-align: left; background: none; border: 0; padding: 4px 0; color: var(--link); font: 1rem var(--f-body); cursor: pointer; }
 .kinds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
 .kindb, .seg button, .act { font: 500 .9rem var(--f-label); letter-spacing: .03em; padding: 9px 10px; min-height: 42px; border-radius: 8px; border: 1px solid var(--line); background: var(--chip); color: var(--ink); cursor: pointer; text-align: left; display: flex; align-items: center; gap: 8px; }
@@ -636,6 +639,13 @@ function showStill(x) {
 function showKey() {
   setBody(`<button class="back" data-home>← Overview</button><h2>The map key</h2><p>What each symbol on Project Tamriel's Black Marsh map means in our world, and why.</p>${D.symbols.map(s => `<div class="note"><h3>${esc(s.label)}</h3><p><i>${esc(s.glyph)}</i>${s.pt ? ` · Project Tamriel's key: ${esc(s.pt)}` : " · not in Project Tamriel's key"}</p><p>${esc(s.meaning)}</p><p style="color:var(--muted)">${esc(s.why)}</p><div class="meta">${tierTag(s.tier)} · ${D.places.filter(p => p.symid === s.id).length} on the map</div></div>`).join("")}`, "key");
 }
+// A place authored whole: its outline drawn, and its row in a list with what is seen, what is under it and what is carried away
+const silSvg = d => d && d.shape ? `<svg class="sil" viewBox="${d.box.join(" ")}" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${d.shape.map(([cut, pts]) => `<polygon${cut ? ' class="cut"' : ""} points="${pts}"/>`).join("")}</svg>` : "";
+function placeRow(p, extra) {
+  const d = p.disc;
+  if (!d || !d.shape) return `<button data-place="${p.id}">${esc(p.n)} <small style="color:var(--muted)">${esc(p.kind)}${extra ? " · " + esc(extra) : ""}</small></button>`;
+  return `<button class="find" data-place="${p.id}">${silSvg(d)}<span><b>${esc(p.n)}</b>: ${esc(p.kind)}</span><small>${esc(d.only)}</small><small class="dim">${esc(d.fam)}. Under it: ${esc(d.under)}. ${esc(p.gives[d.seq].k)}: ${esc(p.gives[d.seq].d)}${extra ? " · " + esc(extra) : ""}</small></button>`;
+}
 function showPlace(id) {
   const p = placeById[id]; sel = { type: "place", id }; draw();
   const cul = D.cultures[p.cul], reg = regionById[p.reg];
@@ -657,8 +667,10 @@ function showPlace(id) {
   setBody(`<button class="back" data-home>← Overview</button>
   <h2>${esc(p.n)}</h2>
   <div class="chips"><span class="chip">${esc(p.kind)}</span><span class="chip" title="${esc(D.dispositions[p.disp].about)}">${dispSwatch(p.disp)} ${esc(D.dispositions[p.disp].label)}</span>${bandChip(p.rew, "Reward " + p.rew)}${cul ?`<button class="chip" data-culture="${p.cul}">${esc(cul.n)}</button>` : ""}<button class="chip" data-region="${p.reg}">${esc(reg.n)}</button>${tierTag(p.tier)}</div>
+  ${silSvg(p.disc)}
   ${p.sum ? `<p class="lead">${esc(p.sum)}</p>` : `<p class="lead" style="color:var(--muted)">Not researched yet.</p>`}
   ${p.disc ? `<dl class="facts disc"><dt>Found only here</dt><dd>${esc(p.disc.only)}</dd><dt>Reason to go</dt><dd><b>${esc(best.k)}</b>: ${esc(best.d)}</dd><dt>Its role</dt><dd><b>${esc(p.disc.role[0].toUpperCase() + p.disc.role.slice(1))}</b> <span style="color:var(--muted)">(${esc(p.disc.why)})</span></dd></dl>` : ""}
+  ${p.disc && p.disc.say ? `<h3>The place</h3><dl class="facts disc">${p.disc.say.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>` : ""}
   ${placeMapHtml(p.id)}
   ${(D.designs || {})[p.id] ? `<details class="design"><summary>The design of the place</summary>${D.designs[p.id]}</details>` : ""}
   <dl class="facts">${facts.map(([k, v]) => `<dt>${k}</dt><dd>${typeof v === "number" ? v : (String(v).startsWith("<") ? v : esc(v))}</dd>`).join("")}</dl>
@@ -680,7 +692,7 @@ function showRegion(id, cell) {
   ${r.sum ? `<p class="lead">${esc(r.sum)}</p>` : `<p class="lead" style="color:var(--muted)">Not researched yet.</p>`}
   ${cell ? `<p class="sub" style="color:var(--muted)">You tapped cell <span class="mono">${cell[0]}, ${cell[1]}</span>: ${bandChip(cell[3], cell[3] + " · " + (D.bands[cell[3]] || {}).label)} ${esc(cell[5] || "")}</p>` : ""}
   <dl class="facts">${facts.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
-  <h3>Places (${ps.length})</h3><div class="list">${ps.map(p => `<button data-place="${p.id}">${esc(p.n)} <small style="color:var(--muted)">${esc(p.kind)}</small></button>`).join("")}</div>
+  <h3>Places (${ps.length})</h3><div class="list">${ps.map(p => placeRow(p)).join("")}</div>
   ${notesHtml(r.notes)}`, "region");
 }
 function showCulture(id) {
@@ -688,7 +700,7 @@ function showCulture(id) {
   setBody(`<button class="back" data-home>← Overview</button><h2>${esc(c.n)}</h2>
   <div class="chips"><span class="chip"><span class="sw" style="display:inline-block;vertical-align:-2px;background:${c.hex}"></span> Culture</span>${tierTag(c.tier)}</div>
   <p class="lead">${esc(c.people)}</p><p>${esc(c.about)}</p><h3>Why we read it so</h3><p>${esc(c.why)}</p>
-  <h3>Places (${ps.length})</h3><div class="list">${ps.map(p => `<button data-place="${p.id}">${esc(p.n)} <small style="color:var(--muted)">${esc(p.kind)} · ${esc(D.regionNames[p.reg])}</small></button>`).join("")}</div>`, "culture");
+  <h3>Places (${ps.length})</h3><div class="list">${ps.map(p => placeRow(p, D.regionNames[p.reg])).join("")}</div>`, "culture");
   sel = null; draw();
 }
 

@@ -360,7 +360,8 @@ CREATE TABLE "place_give" (
 );
 
 -- What makes a minor place (every place but a city, a town and the proving ground) a discovery of its own: what the
--- Atlas shows first (tools/newworld/discovery.py; place-research, "A minor place is a discovery").
+-- Atlas shows first (tools/newworld/discovery.py; place-research, "A minor place is a discovery"). The columns from
+-- `family` on are the place's design (newworld/sources/styles/place_designs.jsonl), null until it is authored whole.
 CREATE TABLE "place_discovery" (
   "place_id" TEXT NOT NULL PRIMARY KEY REFERENCES "place"("id"),
   "what" TEXT NOT NULL UNIQUE,           -- what it is in two to seven plain words, unlike any other place
@@ -369,6 +370,24 @@ CREATE TABLE "place_discovery" (
   "role" TEXT NOT NULL CHECK ("role" IN ('early help', 'waypost', 'early warning', 'later goal')),  -- derived from the
                                          -- ground's danger and the distance to the main quest's first places
   "role_why" TEXT NOT NULL,
+  "family" TEXT,                         -- the way of building it belongs to
+  "overworld" TEXT,                      -- how large it is above the ground, and of what
+  "under_scale" TEXT CHECK ("under_scale" IN ('none', 'small', 'large', 'sprawling')),
+  "under" TEXT,                          -- what is under it
+  "silhouette" TEXT,                     -- its outline against the sky, in words
+  "outline" TEXT,                        -- the same drawn, in the notation of tools/newworld/outlines.py
+  "approach" TEXT,                       -- what a player sees on the way in
+  "made_of" TEXT,
+  "form" TEXT,
+  "water" TEXT,
+  "plants" TEXT,
+  "ground" TEXT,
+  "reason" TEXT,                         -- why these people built it so
+  "custom" TEXT,
+  "now" TEXT,                            -- what is going on there
+  "surprise" TEXT,
+  "sense" TEXT,                          -- its sound, light or smell
+  "take" TEXT,                           -- what a player carries away or learns
   FOREIGN KEY ("place_id", "give_seq") REFERENCES "place_give"("place_id", "seq")
 );
 
