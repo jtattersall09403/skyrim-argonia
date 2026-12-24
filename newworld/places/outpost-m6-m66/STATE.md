@@ -1,4 +1,4 @@
-# Hist-Deek Fen (outpost-m6-m66, was Teel-Fen): state
+# Hist-Deek Fen (outpost-m6-m66, was Hist-Deek Fen): state
 
 **What it is.** Three wardens of Jal-Veesa beside a sick young Hist, with thirty-four life-size seed dolls that they
 grew round it as a guard, a house of root shaped like an egg, the root room where the hands are pared, and a hollow

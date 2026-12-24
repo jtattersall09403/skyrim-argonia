@@ -1,4 +1,4 @@
-"""Talk for a drafted place of the new world (talk-write): Teel-Fen's talkers and speaker briefs."""
+"""Talk for a drafted place of the new world (talk-write): Hist-Deek Fen's talkers and speaker briefs."""
 import json
 import re
 
@@ -18,7 +18,7 @@ def test_every_person_of_the_place_is_a_talker_with_a_brief():
     assert pl.people
     for p in pl.people:
         text = talk_place.brief(pl, p)
-        assert text.startswith(f"# Talk brief: {p['name']} of Teel-Fen")
+        assert text.startswith(f"# Talk brief: {p['name']} of Hist-Deek Fen")
         for head in ("## Who you are", "## The place", "## Facts you hold", "## Where you stand",
                      "## Routes you can tell", "## The story here", "## Topics you answer",
                      "## Already said near you"):
@@ -67,7 +67,7 @@ def test_a_building_named_with_its_own_article_is_never_the_the():
 
 
 def _kit_place(tmp_path, monkeypatch, work=None):
-    """Teel-Fen's records with a kit-built placement: one person works in a room whose door names it only by
+    """Hist-Deek Fen's records with a kit-built placement: one person works in a room whose door names it only by
     `door.to_space` (no `door_from`), as Gideon's do."""
     import shutil
     root = tmp_path / "tree"

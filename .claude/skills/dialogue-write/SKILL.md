@@ -223,7 +223,7 @@ beside the Morrowind one when a topic wants Skyrim's cut of a long answer or its
   instruction: say what the player sees where he stands (what stands at its mouth, whether it climbs, what it runs
   toward, left or right at the junction he walks through), and give the name after, if at all; "up", "head" or
   "top" only where the slope is plain and uphill or downhill is said, with the side he turns to. A sign, road or
-  street does nothing: the player takes the arm marked Teel-Fen and walks the lane (B01). A thing the player
+  street does nothing: the player takes the arm marked Hist-Deek Fen and walks the lane (B01). A thing the player
   cannot yet know (the rootworm) is a topic he can ask about, answered by the speaker. Never paces, steps or metres (B13). A compass word is a broad brushstroke: the whole of the directions only for
   something close ("the hide is west of the weir"); for a far place an opening ("it lies far to the north-west of
   here") followed by the proper way. Distance words are rare. A quest giver tells the brief's way leg by leg, and for

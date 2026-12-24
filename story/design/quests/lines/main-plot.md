@@ -123,7 +123,7 @@ parted. To her that is the price of a free marsh.
 | **Cuts-the-Old-Knot**, leader of the Unbound, unseen until the gate | the Eye lifted and every dreamer free | her poison is killing trees, and her cure will kill many more |
 | **Ennodius Vanin, the Collector**, an Imperial relic-hunter | the Eye, for himself, after twenty years of hunting it | he tells what he learns to whoever pays him, the Unbound among them. He is a rival in the hunt and has no part in the ending |
 | **Sesk**, a Naga of the Unbound who drew sap for them | out, with the price of a boat | she drained trees with her own hands |
-| **Heem-Jasa**, tree-minder of Teel-Fen | her young tree to live | she asks the player whether her tree will live. The truth may be the worst news she has had |
+| **Heem-Jasa**, tree-minder of Hist-Deek Fen | her young tree to live | she asks the player whether her tree will live. The truth may be the worst news she has had |
 
 ## 5. The acts
 
@@ -219,11 +219,11 @@ ahead cleanly, and Vosh-Leera greets them at the report; a player who goes to Vo
 and sent back for it; Weeltul talks of the tree only once the player stands at her pool with the moss. *Leads on:*
 once the player has said yes, Vosh-Leera has a second task for them there and then.
 
-**3. The First Dream** (Jal-Veesa; Teel-Fen, where a young Hist stands behind a guard of wooden figures). Vosh-Leera gives the
+**3. The First Dream** (Jal-Veesa; Hist-Deek Fen, where a young Hist stands behind a guard of wooden figures). Vosh-Leera gives the
 player a cup of sap (Skyrim's potion bottle under our name). Tree-minders drink it, she says, to ask the trees a
 question. When the player drinks it, the screen goes black and the vision is shown as words on the black screen: a small tree, wooden people round it with too many hands, and a great hollow thing with five legs and no head,
 lying by water. The player tells
-Vosh-Leera what they saw, in dialogue, line by line. She knows the place. It is Teel-Fen, south of the town, where a
+Vosh-Leera what they saw, in dialogue, line by line. She knows the place. It is Hist-Deek Fen, south of the town, where a
 young tree grew from the roots of Jal-Veesa's own. The journal marks it. Heem-Jasa, the minder there, kneels by her tree. Its scar closed a few nights ago. She shows the player the grey paste in it. The hollow thing from the vision lies over the rise to the west, with a marker. It is a wooden crocodile on its side, the first seed doll that
 Heem-Jasa grew to protect the tree, and the fifth leg is its tail. Three drainers wait inside it with jars of sap (Skyrim's clay jars
 under our name). Heem-Jasa has heard them called the Unbound, which she takes to mean people with no tree and no kin.
@@ -638,7 +638,7 @@ the player carries them to Never-Writes-Twice. Two of the Unbound wait for them 
   rank, Knot-Breaker: one who has broken the old knot that tied every tree to every other. Their trainers and traders as friends. If Cuts-the-Old-Knot lives, she thanks the player.
 - *It costs:* every member and every friend of the Toh-Reel-Ka attacks on sight. No Hist gives the player its
   blessing again. About three trees in ten are dead when the player next sees them: blackened, with their villages
-  empty. Teel-Fen's and Jal-Veesa's are among them. At Teel-Fen the wooden figures still stand round the dead tree.
+  empty. Hist-Deek Fen's and Jal-Veesa's are among them. At Hist-Deek Fen the wooden figures still stand round the dead tree.
 
 **Give her the Eye.** Open only if Cuts-the-Old-Knot is alive. She lifts the Eye and keeps it.
 
@@ -658,8 +658,8 @@ places, which a later piece of work names and marks (section 9).
 
 - **Danger bands**, so that a new character can play Act I. Each is an owner's overrule in
   `newworld/sources/danger/owner.json`: Ashgate Landing to strength D1 with its way in at D1 (mudcrabs and one young
-  crocodile), Highwater to D1, Teel-Fen to strength D2 (three Unbound in the hollow crocodile) and
-  Karsh-Naal Camp to strength D3 (its Naga are the Unbound's hired guards, with no chief). Sedge-Kal Camp's overrule
+  crocodile), Highwater to D1, Hist-Deek Fen to strength D2 (three Unbound in the hollow crocodile) and
+  Karsh-Naal Camp to strength D3 (its Naga are the Unbound's hired guards, with no chief). Tall Sedge's overrule
   is gone with its part in the plot.
 - **The barge** (checked and measured on 2026-11-17, not yet built). The ship is Black Marsh & Valenwood's Imperial
   ship. Its exterior hull is the static `0ShipImperial` (`architecture\Ships\ImperialShip01Base.nif`) of
@@ -715,8 +715,8 @@ to Teku-Sul is the one hard journey that the plot means. Distances are measured 
 |---|---|
 | 1 | starts at Ashgate Landing |
 | 2 | on foot up the road: about 380 m to Highwater, then about 520 m on to Jal-Veesa |
-| 3 | on foot about 610 m south by road from Jal-Veesa to Teel-Fen |
-| 4 | on foot about 520 m east from Teel-Fen to Karsh-Naal Camp, then about 920 m back to Jal-Veesa by another way |
+| 3 | on foot about 610 m south by road from Jal-Veesa to Hist-Deek Fen |
+| 4 | on foot about 520 m east from Hist-Deek Fen to Karsh-Naal Camp, then about 920 m back to Jal-Veesa by another way |
 | 5 | the rootworm from Jal-Veesa's Hist pool to Helstrom (25 gold) |
 | 6 | the rootworm from Helstrom to Gideon (25 gold); the South Watch is about 250 m from Gideon's quay on foot |
 | 7 | the rootworm from Helstrom to Tsonac (25 gold), then the raft from Tsonac down to Thorn's island quay (15 gold); over the bridge, out of the southern gate and about 840 m on foot by the road to Ysan's jetty, then a swim of about 130 m to the low island east of it, across the island and a dive off its far shore. On foot from Tsonac: the road east by Thornway Watch and Cutbank Camp to Fort Thornmoth and Thorn |
@@ -727,7 +727,7 @@ to Teku-Sul is the one hard journey that the plot means. Distances are measured 
 | 12 | boats to Archon, Inoja and Noota Nara; Fort Chalkmoth is about 170 m on foot from Noota Nara |
 | 13 | boats to Lilmoth and Bell Station; the long dive to Teku-Sul, about 890 m from the station (the database's approach is the shorter 770 m dive from Lilmoth's quay), is the plot's own hard journey; boats back to Helstrom for the rank |
 | 14 | boats to Blackrose; the prison is about 280 m on foot |
-| 15 | boats to Kharaxos; Kyrenos is about 950 m on foot by way of Oeneas (510 m over the water to Oeneas, then the track 440 m west); then back to Helstrom and out of its gate on foot into the heart of Murkwood to Orestheia, about 1.2 km south-east of Helstrom in a straight line, past Ixu-Maan to the river junction at Gaxu-Reet and along its broken causeway: the one long walk through lethal country that the plot means |
+| 15 | boats to Kharaxos; Kyrenos is about 950 m on foot by way of Oeneas (510 m over the water to Oeneas, then the track 440 m west); then back to Helstrom and out of its gate on foot into the heart of Murkwood to Orestheia, about 1.2 km south-east of Helstrom in a straight line, past Ixu-Maan to the river junction at Thtithil-Gah and along its broken causeway: the one long walk through lethal country that the plot means |
 | 16 | boats to Noota Nara; Vorannuhl is about 450 m on foot |
 | 17 to 19 | to Helstrom with the three stones, then boats to Bell Station and the long dive again |
 
@@ -749,12 +749,12 @@ place its rows, and the place is built to them.
 | Highwater | living Sithis' beard on the lotus stalks in the cave, cut short where the cutter has been; on the floating leaf behind the floating house, reached on foot by the leaves from the beach, his mat and seat facing the water, and behind the stalk his satchel with the cut moss in it; on the ninth leaf a dead, brown curtain of the same moss | 2. The Dry Tree | The player hears from Zee-nassa and Sinks-Slowly where the moss lives and who has cut it, then talks Wades-in-Late round, takes it from his satchel unseen or fights him for it. | Dralin says what it is for and whom to ask; the wardens tell the way; the game names the satchel; markers on Zee-nassa, Sinks-Slowly and the cutter, none on the moss |
 | Jal-Veesa | the town's Hist dry and dark, with dead roots round it and its pool cooling, which is also the rootworm's stop (the town's record has the tree, its pool and the rootworm stop) | 2. The Dry Tree; 4. The Sap Camp | The player sees a sick tree, hears what the town loses if it dies, and later rides the rootworm from its pool. | its look; Vosh-Leera sends them; Weeltul, the tree-minder and root-tender, tells them; a marker on Weeltul |
 | Jal-Veesa | a house for the root-herald (one of the source town's houses) | 2. The Dry Tree; 3. The First Dream; 4. The Sap Camp; Vosh-Leera's side quest | Vosh-Leera gives the player work, the cup of sap and the way to Helstrom. | its door shows her name; a marker |
-| Teel-Fen | the young Hist among its wooden figures, with a grey paste in its closed scar | 3. The First Dream | Heem-Jasa shows the player the sealed scar. | Heem-Jasa tells them; the paste is a named thing |
-| Teel-Fen | the hollow wooden crocodile on its side, with no head and a tail like a fifth leg, over the rise west of the tree, with three Unbound inside it, jars of sap and a note | 3. The First Dream | The player takes a jar and the note, past the Unbound or through them. | the vision's words describe it; a marker |
-| Teel-Fen | the healed Hist, and the last wooden figure by the pool, finished, with Heem-Jasa's face | the Use ending | The player sees that the tree is well and the work on its guard has begun again. | its look |
-| Teel-Fen | the same Hist dead and blackened and the egg house empty, with the wooden figures still standing | the Take and Give endings | The player sees what parting the trees cost. | its look |
+| Hist-Deek Fen | the young Hist among its wooden figures, with a grey paste in its closed scar | 3. The First Dream | Heem-Jasa shows the player the sealed scar. | Heem-Jasa tells them; the paste is a named thing |
+| Hist-Deek Fen | the hollow wooden crocodile on its side, with no head and a tail like a fifth leg, over the rise west of the tree, with three Unbound inside it, jars of sap and a note | 3. The First Dream | The player takes a jar and the note, past the Unbound or through them. | the vision's words describe it; a marker |
+| Hist-Deek Fen | the healed Hist, and the last wooden figure by the pool, finished, with Heem-Jasa's face | the Use ending | The player sees that the tree is well and the work on its guard has begun again. | its look |
+| Hist-Deek Fen | the same Hist dead and blackened and the egg house empty, with the wooden figures still standing | the Take and Give endings | The player sees what parting the trees cost. | its look |
 | Jal-Veesa | its Hist dead and blackened, its people gone | the Take and Give endings | The player sees what parting the trees cost. | its look |
-| Marzai, Korydon, Sarth-Hul Station, Uluo | its living Hist, pool and people on one switch, and the dead, blackened tree in the same spot when it is off | the Take and Give endings | The player sees what parting the trees cost. | its look |
+| Marzai, Korydon, Xal-Jum, Uluo | its living Hist, pool and people on one switch, and the dead, blackened tree in the same spot when it is off | the Take and Give endings | The player sees what parting the trees cost. | its look |
 | Karsh-Naal Camp | a whole cage at the camp's west edge with Sesk in it, its key on a guard who stands at the fire (Skyrim's long metal cage, in the draft) | 4. The Sap Camp | The player sees the cage on arrival, speaks to Sesk, then opens the cage by picking it, stealing the key or killing the guards, and Sesk talks. | its look on arrival and the journal; markers on Sesk, then the cage and the guard |
 | Karsh-Naal Camp | jars of sap stacked by the longhouse | 4. The Sap Camp | The player sees the jars stacked by the longhouse and can tell that this is where the sap goes. | their look |
 | Karsh-Naal Camp | the longhouse and its cellar (the source camp's longhouse and cellar), the cellar's door unlocked and the big bed and chests the player's; Hesseth and the others stay | the Give ending | The longhouse becomes the player's stronghold. | Cuts-the-Old-Knot gives it to them |
@@ -820,10 +820,10 @@ same posts, because Skyrim's bandits attack anyone whatever their faction says (
   there; nothing here needs it ([chainbreakers-newworld](chainbreakers-newworld.md), section 9).
 - *The places.* The studio's story panel is made from the table above each time it opens, so every place shows
   its part in the plot without anyone having to remember. Changed with this page: Ashgate Post became Ashgate
-  Landing, the Owing reed-cutters' camp with the barge; Teel-Fen took the young sick Hist, which Vel-Sapha Stand no longer has; Sedge-Kal Camp lost the barge; Jal-Veesa's blessing names the Argonian's
+  Landing, the Owing reed-cutters' camp with the barge; Hist-Deek Fen took the young sick Hist, which Tum-Deek no longer has; Tall Sedge lost the barge; Jal-Veesa's blessing names the Argonian's
   blessing; the Grey Tooth and the Stormwidow carry quest 11's hooks.
 - *Place records still to correct to it:* Fort Chalkmoth (the store of sap by the stair), Teku-Sul Spire (the
-  Root beyond the gate), Thul-Kesh Spire (no sealed door), Karsh-Naal Camp (the Unbound), Bell Station (an islet; its
+  Root beyond the gate), Crocodile Light (no sealed door), Karsh-Naal Camp (the Unbound), Bell Station (an islet; its
   diving bell is never worked) and the Kelp Lantern (a wreck, not a brass sphere).
 - *Rewards, changed from the page the owner signed off* (lead, 24 December 2026). The third rank, Reel-Ka, gives the
   order's cuirass and 300 gold and no helm, because the Stormhold Warrior Armor has no helm. The free beds in the

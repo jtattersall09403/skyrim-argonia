@@ -198,8 +198,10 @@
   "place": "seafalls",
   "seq": 9,
   "schools": {},
-  "spells": [],
-  "why": "the potion seller: Waterbreathing and Swift Swim scrolls"
+  "spells": [
+   "Waterbreathing"
+  ],
+  "why": "the potion seller: a tome and potions of Waterbreathing, Swift Swim scrolls"
  },
  {
   "place": "soulrest",

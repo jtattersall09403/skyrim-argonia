@@ -129,7 +129,7 @@ facts:
   claim: The Unbound have not reached Vicrium.
   from: t3
 - id: fact.mn10.vicrium-road
-  claim: 'Vicrium lies up the road from Seafalls: the way to Redclay Watch at the signpost, past the Weather Pans and Redclay
+  claim: 'Vicrium lies up the road from Seafalls: the way to Redclay Watch at the signpost, past Saltstack and Redclay
     Watch, to a hillside cut in bands of rust and yellow.'
   from: t2
 - id: fact.mn10.door
@@ -575,7 +575,7 @@ stages:
   journalText: The knights had a strongbox in Vicrium, a mine behind Seafalls in the east. Nesh-Deeka wants whatever is in
     it. I should ask Ah-Zish, the gallery-boss there, where it is. The way is by rootworm to Tsonac, by raft to Thorn and
     by boat to Seafalls, for 75 gold in all. From Seafalls I follow the road inland to the signpost, take the way to Redclay
-    Watch and go on past the Weather Pans and the watch, until I see a hillside cut in bands of rust and yellow.
+    Watch and go on past Saltstack and the watch, until I see a hillside cut in bands of rust and yellow.
   directions: 'From far off: a hillside cut open in bands of rust and yellow, with a timber headframe standing over it and
     a creek at its foot.'
   objectives:
@@ -650,7 +650,7 @@ stages:
         to: vicrium
         way: road
         heading: north-west
-        note: the way to Redclay Watch at the signpost, past the Weather Pans and Redclay Watch
+        note: the way to Redclay Watch at the signpost, past Saltstack and Redclay Watch
   learns:
   - fact.mn10.vicrium-road
 - id: 15
@@ -1110,7 +1110,7 @@ topics:
     had a strongbox in Vicrium, and she wants whatever is in it. Ah-Zish is the gallery-boss there, so ask him where it is.
     Go by the way the player already knows, the rootworm to Tsonac and the raft to Thorn, then take a boat from Thorn''s quay
     to Seafalls for thirty-five gold. From Seafalls follow the road inland to the signpost, take the way to Redclay Watch,
-    and go on past the salt pans they call the Weather Pans and past the watch itself. The hillside is cut open in bands of
+    and go on past the white salt house with the leaning stack, which they call Saltstack, and past the watch itself. The hillside is cut open in bands of
     rust and yellow and has a timber headframe over it. Checks: nothing. Does: sets stage 10.'
   uses:
   - fact.mn10.vicrium-road
@@ -1123,7 +1123,7 @@ topics:
   - 10
   essential: false
   intent: 'Nesh-Deeka. Tells: the rootworm to Aroxhu, then south over three small green marshes to the town of Alten Corimont.
-    From there east over a wider marsh to Gaweja, where the road begins. The road runs east, past Xibcan and the Weather Pans,
+    From there east over a wider marsh to Gaweja, where the road begins. The road runs east, past Xibcan and Saltstack,
     to Redclay Watch, and Vicrium is a short way south-east of the watch. Does: nothing.'
   new: true
 - id: topic.mn10-nesh-early

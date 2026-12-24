@@ -98,7 +98,7 @@ themselves. Act II is the hall under Pusbottom and the jobs that build to a firs
 the plan, the preparations, the choice of ally and the heist.
 
 Danger climbs with the line: Blackrose (D0), a farm and a salvagers' village (D2), the villages, ferries and ruins
-of the washes (D3), an old keep and the nest at the Gold-Ringed Bull (D4). The great heist itself is at Helstrom, a city of
+of the washes (D3), an old keep and the nest at Rormasu-Tzel (D4). The great heist itself is at Helstrom, a city of
 D0 by its band, and it is the hardest job of the line in its locks, its guards and its choices of way. Locks and
 pockets climb with the line: Novice in quests 1 and 2, Apprentice and Adept in quests 3 to 6, Expert in quests 7 to
 10, and Master at the strongroom. Where the player may fight or sneak, the journal says so. Every objective has a
@@ -129,7 +129,7 @@ new character with a lockpick can do it. *Leads on:* Corso pays 75 gold, makes t
 The Open Hands, which the journal marks, a short walk east along the channel.
 
 **2. The Rice Shed** (the Open Hands, a rice farm on the channel east of Blackrose). The family keeps the season's
-rice money in a strongbox in the rice shed (the family grows rice in the palms of forty giant stone hands, and the shed is inside the one hand that is closed). Marsh beasts come up the channel bank at night, so one of
+rice money in a strongbox in the rice shed (the family grows rice in the bowls of forty giant stone hands, and the shed is inside the one hand that is closed). Marsh beasts come up the channel bank at night, so one of
 the family is always awake on watch (the record's dangers). The journal says the player may sneak in or take the
 key, and the marker leads to the shed. The player waits for the watcher to walk to the landing and slips into the
 shed (Sneak), then picks the strongbox (a Novice lock). Or the player lifts the key from the eldest son, who sleeps
@@ -139,13 +139,13 @@ Natai, and the journal marks the salvagers' longhouse.
 **3. Light Fingers** (Natai, a salvagers' village at the southern edge of the washes). Corso teaches the player to
 enchant. He gives them an old Eelskin ring of Fortify Pickpocket and a petty soul gem. At the outpost's enchanter the
 player breaks the ring to learn its enchantment and puts it on a pair of gloves. At Natai, the salvager who strips
-the wreck off the beach carries a gold pearl in his pocket (the households live in the trunks of giant trees thrown up on the beach, and the wreck of the Sugar Cat lies off it). The journal says: "Find the
+the wreck off the beach carries a gold pearl in his pocket (the households live among the upright roots of giant trees thrown up on the beach, and the Wreck of the Salt Heron lies off it). The journal says: "Find the
 salvager in the longhouse." The pocket is Adept. The gloves bring a new thief's Pickpocket to it. The player can
 instead pick his sea-chest in the longhouse at night (an Apprentice lock), or dive to the wreck for the other pearls
 past the sea-drake that hunts off the shore (the record's sea-drakes). *Leads on:* Corso has heard a Lampbearer
 asking about the hulk. The journal marks Ka-Asei.
 
-**4. The Lampbearer's Man** (Blackrose; Ka-Asei, a village of boats left high in drowned trees a day from Blackrose). A man called Bolus Matius
+**4. The Lampbearer's Man** (Blackrose; Ka-Asei, a village of boats raised into drowned trees a day from Blackrose). A man called Bolus Matius
 lodges in Ka-Asei's longhouse and has been asking canoe-men about the hulk. Corso wants the sketch of it from his
 strongbox (an Apprentice lock). Bandits moor their boats under the houses at night (the design has the longhouse
 platform at half the height of the houses, with the boats moored below), so
@@ -156,12 +156,12 @@ to learn where the Eelskins' hall is. The player can refuse him. They can take t
 the hall's place for his gold is put out of the Eelskins, and the line ends there. A player who refused is made an
 Eel. A player who took the gold and lied keeps it, and Corso gives a further 100. *Leads on:* Corso tells them what
 the rank costs (section 4) and gives them the key to the hall under Pusbottom. The hall's way in is guarded by
-ripper eels, and they need eel-slime first; the nearest is with the smugglers of the Toppled Tower. The journal
+ripper eels, and they need eel-slime first; the nearest is with the smugglers of Toppled Tower. The journal
 marks it.
 
 ### Act II: the hall under Pusbottom
 
-**5. Eel-Slime** (The Toppled Tower, a fallen lighthouse and its brick shed east of Lilmoth; Lilmoth, the rebuilt stilt city).
+**5. Eel-Slime** (Toppled Tower, a fallen lighthouse and its brick shed east of Lilmoth; Lilmoth, the rebuilt stilt city).
 Smugglers guard their cache in the sea-cave under the shed, entered by a hatch in the shed floor, and they keep
 ripper eels in its deep pool to render slime (the design has a fallen lighthouse lying down the beach with its lamp in the water and a brick shed at its foot; the hatch in the shed floor, the sea-cave below it and its deep pool are added, with Skyrim's
 slaughterfish placed in the pool). The journal says the player may
@@ -174,7 +174,7 @@ stranger, let a member pass. Its watchers take the player to Swims-Without-Rippl
 to work. Her first job is at the delta ferry.
 
 **6. The Marked Sack** (Delta Ferry, the crossing east of Blackrose). A Lilmoth council merchant ships pearls across
-the delta, hidden in a marked rice sack (two matching houses stand on the two banks, with a plank landing; the lamp post and the rice sacks are added). The sack lies overnight on the raft moored at the
+the delta, hidden in a marked rice sack (a tall stilt house stands on each bank round a clay stair-shaft, with a plank landing below the south one; the lamp post and the rice sacks are added). The sack lies overnight on the raft moored at the
 landing, with the pearl box tied on top of the load, and the merchant's two guards stand on the plank landing between
 the shore and the raft. The journal says: "Take the pearl box from the merchant's raft." The marker leads to the
 landing. Swims teaches the player Telekinesis, and from the reeds on the far bank the player lifts the box off the
@@ -182,9 +182,9 @@ raft across the water. Crocodilians lie in the channel (the record's dangers), s
 player can also lift the raft's key from a guard (Pickpocket, an Adept pocket), or walk in and fight. *Leads on:*
 Swims has a bigger cellar for them.
 
-**7. The Locked Strongroom** (Fort Swiftmoth, an empty keep inland from Archon). Smugglers of Bramman's Brethren,
+**7. The Locked Strongroom** (Fort Swiftmoth, an old Legion keep inland from Archon). Smugglers of Bramman's Brethren,
 the pirates, cache their goods in the keep's locked strongroom off the lower hall, with a watch of four and their
-captain (the design has a keep whole and dry on its upper floor, with the
+captain (the design has a keep whose open top is roofed with sails, where travellers sleep, with the
 smugglers' stores in the lower hall; the strongroom behind a locked door is added). The Topal Bay Company's 11, The
 Scroll Store, raids the same strongroom for the scrolls in it. Each of the two quests switches on its own watch and
 its own store when it starts, so they can be played in either order. Aroxhu
@@ -221,7 +221,7 @@ stand at night; the back door to the river landing, barred inside and locked (an
 above the street, which a warden walks and which a climber reaches up the stilts (FreeClimb). *Leads on:* Swims says
 they will need two of four things before they go in, and the journal names all four.
 
-**10. Two of Four** (Lilmoth; the Gold-Ringed Bull, a Lilmothiit ruin on the northern island; Helstrom). The preparations.
+**10. Two of Four** (Lilmoth; Rormasu-Tzel, a Lilmothiit ruin on the northern island; Helstrom). The preparations.
 The player does any two of these, and then Swims calls the plan set. Each one removes a danger from the heist.
 
 - *The cook's debt.* Gathe-Ru, the council house's cook, owes a Lilmoth moneylender. His note of her debt lies in the
@@ -232,9 +232,9 @@ The player does any two of these, and then Swims calls the plan set. Each one re
 - *The treasurer's key.* The council's treasurer carries the strongroom's key on his belt when he walks Helstrom's
   market by day. The journal says: "Lift the treasurer's key in Helstrom's market." The player lifts it (Pickpocket,
   an Expert pocket). With it, the iron door opens without its Master lock.
-- *Silent feet.* The bull crocodile of the Gold-Ringed Bull wears a golden ring in its nest chamber (the design has
-  three den mounds dug into one by crocodiles, with passages ending in the nest chamber; the golden ring is an added
-  item). The ring carries Muffle. The player kills the
+- *Silent feet.* The bull crocodile of Rormasu-Tzel wears a golden ring in its nest chamber (the design has
+  a den dug under the backbone of a huge dead crocodile, which ends in the nest chamber; the ring sits loose on the
+  bull's forefoot). The ring carries Muffle. The player kills the
   beast, or lifts the ring while it sleeps, breaks the ring at the hall's enchanter and puts Muffle on their own
   boots. With them, the wardens never hear the player's feet.
 - *The raft out.* A raft-master at Helstrom's city landing (the record's raft-masters) takes 300 gold, or an Expert
@@ -323,14 +323,14 @@ enchantment made for this line (no Chameleon spell exists).
 ### What it asks of the world
 
 - **Ripper eels:** Skyrim's slaughterfish, under the name "ripper eel", in the cistern behind the Pusbottom hatch
-  and in the Toppled Tower's pool, set to ignore a player who carries the eel-slime effect. **Eel-slime:** a potion of ours
+  and in Toppled Tower's pool, set to ignore a player who carries the eel-slime effect. **Eel-slime:** a potion of ours
   (Skyrim's slaughterfish egg, under our name) that gives that effect for an hour.
 - **Named things from meshes we hold:** the toll purse, the Eelskin ring of Fortify Pickpocket, the gold pearl,
   Matius's sketch of the hulk, the marked rice sack and its pearl box, the cook's note of debt, the treasurer's key,
-  the golden ring of the Gold-Ringed Bull, the order's word on Ra'tal Den, J'zahri's case chest, the governor's seal ring
+  the golden ring of Rormasu-Tzel, the order's word on Ra'tal Den, J'zahri's case chest, the governor's seal ring
   (Skyrim's rings, notes, keys and chests, under our names).
 - **Creatures:** the sea-drake off Natai, the crocodilians of Delta Ferry and the mud-crocodiles of Fort Swiftmoth,
-  as each place's record names them; the bull crocodile of the Gold-Ringed Bull (the record's); mudcrabs at Ra'tal Den.
+  as each place's record names them; the bull crocodile of Rormasu-Tzel (the record's); mudcrabs at Ra'tal Den.
 - **The Eelskins' gear:** Skyrim's thieves' leathers, Linwe-style hooded armour and Nightingale-style armour, and
   Animated Armoury's claws, under our names ([reward-gear](../reward-gear.md)).
 - **The Still Water ring:** one custom enchantment, constant Chameleon 50%.
@@ -345,7 +345,7 @@ enchantment made for this line (no Chameleon spell exists).
 | the Open Hands | a strongbox with a Novice lock in the rice shed, its key on the eldest son in the farmhouse, and one watcher on the channel bank | 2. The Rice Shed | The player takes the rice money. | Corso tells them; a marker on the shed |
 | Natai | the salvager with a gold pearl in his pocket, his sea-chest in the longhouse (an Apprentice lock) | 3. Light Fingers | The player lifts the pearl. | a marker on the longhouse; the pearl is a named thing |
 | Ka-Asei | Bolus Matius's lodging in the longhouse with his strongbox (an Apprentice lock), and bandits' boats under the houses | 4. The Lampbearer's Man | The player takes the sketch and is tested. | Corso tells them; Matius speaks first; a marker on the longhouse |
-| The Toppled Tower | the sea-cave's deep pool under the shed's hatch, with ripper eels, the smugglers and their cache-master | 5. Eel-Slime | The player gets the slime. | a marker on the shed; the slime is a named thing |
+| Toppled Tower | the sea-cave's deep pool under the shed's hatch, with ripper eels, the smugglers and their cache-master | 5. Eel-Slime | The player gets the slime. | a marker on the shed; the slime is a named thing |
 | Lilmoth | the hatch on Pusbottom's walkways, the cistern behind it with ripper eels, and the Eelskins' hall in the sewer hideout with Swims-Without-Ripples, a fence, a bed, an enchanter and trainers (the place's record holds the cellars and the hatch; their smugglers become the Eelskins, hostile to strangers and not to members) | 5 to 12 | The guild's hall. | the hatch is named; Swims speaks first on arrival |
 | Delta Ferry | the raft at the landing with a marked rice sack and its pearl box, two guards on the plank landing, reeds on the far bank | 6. The Marked Sack | The player lifts the box. | Swims tells them; a marker on the landing |
 | Fort Swiftmoth | the locked strongroom off the lower hall, with the smugglers' cache, its key on their captain, and Aroxhu families in the upper floor (in the place's record) | 7. The Locked Strongroom | The player empties the cache. | a marker on the keep |
@@ -354,7 +354,7 @@ enchantment made for this line (no Chameleon spell exists).
 | Helstrom | the Xeech-Leel's council house (a building Helstrom does not have): a hall open by day, the treasurer's room upstairs, a front door, a back door to the river landing (an Expert lock), a gallery door reached up the stilts, a strongroom behind an iron door (a Master lock) with the gold, the seal ring and the silver, six wardens at night, and the cook (to be added to Helstrom: its source has only a one-room house and a ship, so the building is made from Dragonthorn Manor of King of the Murkmire's Lilmoth with its barracks for the wardens, and the strongroom is added as one locked iron door and a room of Imperial pieces) | 9. The Council's Strongroom; 10. Two of Four; 12. The Great Heist | The player looks it over and robs the strongroom. | its door shows "The Council House of the Xeech-Leel"; a marker; the journal records each way in |
 | Helstrom | the treasurer in the market by day; a raft-master at the city landing (the market square and the root landing are additions that the place's record lists) | 10. Two of Four | The player lifts the key and hires the raft. | a marker on the market and the landing |
 | Lilmoth | the moneylender's manor with his strongbox (an Expert lock) and the cook's note of debt; the moneylender at the stilt-hall tavern | 10. Two of Four | The player clears the cook's debt. | a marker on the manor |
-| The Gold-Ringed Bull | the bull crocodile with the golden ring, in its nest chamber (in the place's record) | 10. Two of Four | The player takes the ring. | a marker; the ring is a named thing |
+| Rormasu-Tzel | the bull crocodile with the golden ring, in its nest chamber (in the place's record) | 10. Two of Four | The player takes the ring. | a marker; the ring is a named thing |
 | Lilmoth | Black-Tongue Brews with Hulee-Tah, the keeper and his strongbox in the back room (an Expert lock) | 11. Two Offers | An offer, and in the Lampbearers' branch the order's word on Ra'tal Den. | a marker on its door |
 | Soulrest | Marcella Dovi in the Lamp-Hall | 11. Two Offers | The other offer. | a marker |
 | Ra'tal Den | the hearth chamber with Ukka-Teel and three novices; the mudcrabs; two Lampbearers at the mouth | 11. Two Offers | The player takes the Eldest with the Lampbearers. | markers |
@@ -382,7 +382,7 @@ quest 11 is a line that sets one of two stages.
 
 - *Place records:* the Eelskins' hall in Lilmoth's drowned cellars (the record's hostile smugglers there become the
   Eelskins, friendly to members) and the ripper eels in its cistern; the hulk at Blackrose; the ripper eels in
-  The Toppled Tower's pool; and at Helstrom, the council house of the Xeech-Leel with its strongroom, a building to be added to Helstrom at the
+  Toppled Tower's pool; and at Helstrom, the council house of the Xeech-Leel with its strongroom, a building to be added to Helstrom at the
   place's next change from Dragonthorn Manor of King of the Murkmire's Lilmoth.
 - *Lore:* the Eelskins and Swims-Without-Ripples's reason, and the Xeech-Leel keeping the An-Xileel's gold, are
   extrapolations, grounded above. They go into `story/lore/extrapolation/argonia-4e201-state.md` when the owner

@@ -5,28 +5,11 @@
 {"place_id":"gideon","alias":"Twyllbek","source_id":"uesp-lore-gideon"}
 {"place_id":"giovesse","alias":"Castle Giovesse","source_id":"dossier-story-lore-gideon-md"}
 {"place_id":"helstrom","alias":"The immortal capital of the Argonians","source_id":"uesp-lore-helstrom"}
-{"place_id":"lilmothiit-ruin-12-m110","alias":"Ashiit"}
-{"place_id":"lilmothiit-ruin-19-m110","alias":"Reknaa-iit"}
-{"place_id":"lilmothiit-ruin-20-m105","alias":"Rushiit"}
-{"place_id":"outpost-m11-m102","alias":"Banu-Veeth"}
-{"place_id":"outpost-m13-m96","alias":"Jal-Resh"}
-{"place_id":"outpost-m15-m73","alias":"Hutan-Aru"}
-{"place_id":"outpost-m16-m87","alias":"Xul-Banu"}
 {"place_id":"outpost-m20-m77","alias":"Nahk-Zeel"}
-{"place_id":"outpost-m21-m74","alias":"Hutan-Veel"}
-{"place_id":"outpost-m9-m99","alias":"Zul-Meeka"}
 {"place_id":"shipwreck-25-m111","alias":"Downed Bathysphere","source_id":"map-downed-bathysphere"}
 {"place_id":"stormhold","alias":"Silyanorn","source_id":"uesp-lore-stormhold"}
-{"place_id":"sunken-ruin-24-m109","alias":"Haxtil-Meht"}
-{"place_id":"sunken-ruin-28-m103","alias":"Naxiil-Ru"}
-{"place_id":"sunken-ruin-30-m101","alias":"Okhu-Thteel"}
 {"place_id":"tarak-shan","alias":"Storming of Tarak Shan","source_id":"uesp-lore-places-t"}
 {"place_id":"thorn","alias":"Jewel of the East","source_id":"uesp-lore-thorn"}
-{"place_id":"tribal-camp-m12-m74","alias":"Hiss-Bank"}
-{"place_id":"tribal-camp-m13-m77","alias":"Mud-Croak"}
 {"place_id":"tribal-camp-m16-m82","alias":"Ixha-Neeth"}
-{"place_id":"tribal-camp-m18-m91","alias":"Veshu-Taal"}
-{"place_id":"tribal-camp-m2-m71","alias":"Dry-Fang"}
-{"place_id":"tribal-camp-m7-m80","alias":"Salt-Tooth"}
 {"place_id":"yulca","alias":"Corimont","source_id":"dossier-story-lore-alten-corimont-md"}
 {"place_id":"yulca","alias":"Yulca","source_id":"map-newworld-sources-maps-pt3-map-black-marsh-png"}

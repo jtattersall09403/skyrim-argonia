@@ -241,13 +241,13 @@
      "item": "Here There Be Monsters.esp:053503",
      "count": 1,
      "worn": true,
-     "why": "carter for the farm; takes the saltrice, the eels and Teel-Fen's gar to Stormhold: a dagger of T1, flint (a fishing knife, kit fisher) (from far away (no maker or gate on the roads))"
+     "why": "carter for the farm; takes the saltrice, the eels and Hist-Deek Fen's gar to Stormhold: a dagger of T1, flint (a fishing knife, kit fisher) (from far away (no maker or gate on the roads))"
     },
     {
      "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6F",
      "count": 1,
      "worn": true,
-     "why": "carter for the farm; takes the saltrice, the eels and Teel-Fen's gar to Stormhold: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit fisher) (from far away (no maker or gate on the roads))"
+     "why": "carter for the farm; takes the saltrice, the eels and Hist-Deek Fen's gar to Stormhold: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit fisher) (from far away (no maker or gate on the roads))"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -256,7 +256,7 @@
      "why": "carried gold, 2-10 for W2 Poor"
     }
    ],
-   "why": "Meesu Urvyn: resident, carter for the farm; takes the saltrice, the eels and Teel-Fen's gar to Stormhold, W2; best tier T1"
+   "why": "Meesu Urvyn: resident, carter for the farm; takes the saltrice, the eels and Hist-Deek Fen's gar to Stormhold, W2; best tier T1"
   }
  ],
  "traders": [

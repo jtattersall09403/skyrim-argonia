@@ -1197,7 +1197,7 @@ topics:
   - 10
   essential: false
   intent: 'Never-Writes-Twice. Tells: the rootworm to Aroxhu, then east across country, over two green marshes to the outpost
-    of Tazhul and one more to Inoja. The road runs east from Inoja, and at both signposts the player takes the way to Arorha.
+    of Uxith-Tzel and one more to Inoja. The road runs east from Inoja, and at both signposts the player takes the way to Arorha.
     The isle itself is only reached by the boat from Arorha. Does: nothing.'
   new: true
 - id: topic.mn11-collector

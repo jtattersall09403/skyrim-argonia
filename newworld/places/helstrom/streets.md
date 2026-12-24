@@ -5,7 +5,7 @@ The plan of the city, one line each: what runs where and why. Drawn by hand on t
 
 ## What was there (diagnosed 2026-11-29)
 
-- World road 266 (Gaxu-Reet to Hutan-Ketu) ran through the west districts with no street meeting it, its painted bed
+- World road 266 (Thtithil-Gah to Wamasu-Uxith) ran through the west districts with no street meeting it, its painted bed
   under the tower of house 32, houses 28, 60, 16, 27 and 44's dirt dome and five cave rocks (running the ways check did not
   find it, because the walking mesh went round them). Roads 264, 265 and 271 ended at Helstrom's road node 7,000 units north-east of
   the nearest house, across a marsh channel, with nothing leading in.
@@ -17,8 +17,8 @@ The plan of the city, one line each: what runs where and why. Drawn by hand on t
 
 ## Ways in (each marked on the street's line by a carved totem and a banner of the Xeech-Leel either side, and a lamp post)
 
-- **Xanmeer Way**: road 266 from Gaxu-Reet and the north, where it reaches the city under the old Xanmeer.
-- **South Gate**: road 266 from Hutan-Ketu, where the main street turns east for the Hist Square.
+- **Xanmeer Way**: road 266 from Thtithil-Gah and the north, where it reaches the city under the old Xanmeer.
+- **South Gate**: road 266 from Wamasu-Uxith, where the main street turns east for the Hist Square.
 - **The road hub**: roads 264, 265 and 271 meet at Helstrom's node; the East Causeway starts there.
 - **The Landing** (boats) and **the root landing** (rootworm) at the Hist Square, as built.
 

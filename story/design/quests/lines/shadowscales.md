@@ -77,7 +77,7 @@ hatchlings train. Ukka-Teel tells the player he kills for the hatchlings' sake, 
 
 **The rumours.** People in Lilmoth, Archon, Uluo, Blackrose and Soulrest speak of the Shadowscales when asked about
 death, the Black-Tongues or the old school at Archon. "The last of the Shadowscales died in Skyrim, they say." "The
-old folk say a brass medallion still turns up on a drowned man now and then." "A drowned Argonian lies under the
+old folk say a brass medallion still turns up on a drowned man now and then." "A drowned man lies under the
 landing at Xi-Inou with brass at his neck, and the raft-master's family will not touch him." The first line starts
 the small quest *The Shadowscales*, with no marker. Each rumour the player hears goes into its journal. The third
 names the landing at Xi-Inou, and a marker then shows it; Archon's harbour boatmen sail nearest.
@@ -85,7 +85,7 @@ names the landing at Xi-Inou, and a marker then shows it; Archon's harbour boatm
 **Being let in.** Under the plank landing at Xi-Inou lie a drowned man's bones and his satchel (the record's landing
 and the cache under it). In the satchel are a brass medallion and a sealed writ. The writ is a contract in the
 order's old form. It names Golven Rethan, a Dunmer smuggler who puts in at Xi-Inou's quay by night, as the man who
-drowned a raft-boy who saw his cargo. "Needed change. The brass goes back to the old one by the closed school in
+killed a raft-boy who saw his cargo. "Needed change. The brass goes back to the old one by the closed school in
 Archon when the work is done." The player may do the work (quest 1) and carry the brass to Archon (quest 2). The dead
 man is a test. Hulee-Tah left a smuggler's bones there with his own satchel, and the order watches who finishes the
 work. This is how the order has always found its outsiders, and it is why the rumour of brass on drowned men exists.
@@ -165,11 +165,11 @@ officer sits beside it by day. The journal says: "Take the brass token from the 
 The marker leads to the post. The player waits for the officer to turn to the boats and slips in (Sneak), picks the
 strongbox (a Novice lock), or lifts its key from his belt (Pickpocket). Seen, they fail
 the trial and must pay the officer's fine before trying again. *Leads on:* Hulee-Tah pays 100 gold, makes the player
-a Hatchling and gives the first true contract: a toll sergeant who eats each night at the Horned Barn.
+a Hatchling and gives the first true contract: a toll sergeant who eats each night at Horned Barn.
 
-**3. The Supper at the Horned Barn** (The Horned Barn, a rice farm on the island road near Fort Reedmoth). The contract is
+**3. The Supper at Horned Barn** (Horned Barn, a rice farm on the island road near Fort Reedmoth). The contract is
 the toll sergeant of Fort Reedmoth. He drowned a Shadow-born child of a village family who buy the farm's bowls rather than let the order
-have her, and he eats each night at the farm (the record says the family sells rice and eggs to the fort's cook-house and a sergeant of the fort eats there every evening without paying) (the design has a barn carved by acid slugs from one fallen tree, its roof rising into two horns, with a farmhouse and a yard; the
+have her, and he eats each night at the farm (the record says the family sells rice and eggs to the fort's cook-house and a sergeant of the fort eats there every evening without paying) (the design has a barn carved by acid slugs from one fallen tree, with two of its roots left standing as horns, with a farmhouse and a yard; the
 paddy and the marsh edge are added). Hulee-Tah teaches the player a poison. He shows them the recipe, and the player
 learns the effects of deathbell and nightshade. The player gathers the deathbell at the marsh edge past the snakes
 and buys nightshade at Black-Tongue Brews in Lilmoth. They make the poison at the alchemy table in Beem-Xal's house.
@@ -178,12 +178,12 @@ farm's dog is the only watcher at the door; a player who freed Ulasi in the Chai
 Price, has a sleeping draught from her for it. The sergeant comes in from the road to eat, away from where the
 player stands, and dies at his meal. A player who would rather can kill him on the road to the fort (One-Handed,
 Archery), without the bonus. *Leads on:* Hulee-Tah sends the player after a man who sells hatchlings. He is at
-Tailfall Mound.
+Coiled Mound.
 
-**4. The Hatchling Seller** (Tailfall Mound, a Lilmothiit ruin near Fort Reedmoth, where smugglers hide). The
+**4. The Hatchling Seller** (Coiled Mound, a Lilmothiit ruin near Fort Reedmoth, where smugglers hide). The
 smugglers' headman buys Shadow-born hatchlings from desperate families and sells them on. Two hatchlings sit caged
-in the lower hall (the design has the smugglers' hall in the outer turn of the spiral, with the painted gallery and the clan rooms behind a
-blank post). The smugglers stand at the hall's mouth and on its stair. The journal says: "Kill the
+in the lower hall (the design has the smugglers' hall in the outer turn of the spiral, with a straight gallery behind
+a worn post). The smugglers stand at the hall's mouth and on its stair. The journal says: "Kill the
 headman in the lower hall." The player sneaks past the smugglers or fights them. The headman sits at his table under
 a cracked roof (the record's cracked roof on props; Skyrim's rockfall trap, placed above his table, with its pull-chain on
 the wall). The chain brings the roof down on him. The player can also shoot him (Archery) or knife him. The cage's
@@ -193,57 +193,57 @@ the rank of Brass. Taking it shuts the other doors (section 4).
 
 ### Act II: the order's enemies
 
-**5. The Spell-Fire** (Mazurath, a ruined Velothi holding on the headland south of Khiar). The smugglers' boss of
-Mazurath ships moon sugar into the bayou villages, and two children of Khiar have died of it. His crew keep their
-cache in the sea-cave, which a swimmer reaches from the water. Ancestor ghosts walk the halls (the design has four
-terraces of stone halls, the oldest at the top, and a sea-cave at the foot of the lowest terrace, reached by
-swimming). The boss keeps a Khiar fisherman captive on the upper tier (the record's hook).
-Hulee-Tah teaches Muffle before the player goes. The journal says: "Kill the boss on the upper tier of Mazurath. The
+**5. The Spell-Fire** (Maren Tomb, a ruined Velothi holding on the headland south of Khiar). The smugglers' boss of
+Maren Tomb ships moon sugar past Archon, and his crew shot two children of Khiar who swam into the sea-cave and saw the bales. The
+crew burn oil in the old fire-bowl on the headland to bring their boats in, and Khiar calls the light spell-fire. Their
+cache is in the sea-cave, which a swimmer reaches from the water. Ancestor ghosts walk the halls (the tomb is cut into
+the sea cliff in four tiers, the oldest at the top, with the sea-cave at its foot). The boss keeps a Khiar fisherman captive on the upper tier (the record's hook).
+Hulee-Tah teaches Muffle before the player goes. The journal says: "Kill the boss on the upper tier of Maren Tomb. The
 order would have the fisherman live." The bonus way is to free the fisherman (an Adept lock on his cell) before the
 boss dies. With Muffle the player passes the ghosts in the halls unheard. They can also fight the ghosts, or shoot the
-boss from the halls below the tier. *Leads on:* Hulee-Tah pays 400 gold. The next contract is a bandit leader at Fort
-The Black Ribs.
+boss from the halls below the tier. *Leads on:* Hulee-Tah pays 400 gold. The next contract is a bandit leader at
+Fort Blackdoor.
 
-**6. The Burnt Fort** (The Black Ribs, a burnt Imperial fort on the island road near Fort Reedmoth). The bandit leader
-of the Black Ribs robs the island road and sells young men of Sal-Axan into Owings to whoever pays him, though they owe
+**6. The Burnt Fort** (Fort Blackdoor, a burnt Imperial fort on the island road near Fort Reedmoth). The bandit leader
+of Fort Blackdoor robs the island road and sells young men of Sal-Axan into Owings to whoever pays him, though they owe
 nothing. The Reedmoth garrison has a price on his head and will not go into the ruin (the record's hooks). He watches
 the road from the burnt shell, where his bandits hang a lamp over oil burned for light (Skyrim's hanging oil
 lamp and oil pool, placed). A shot that brings the lamp down sets the oil alight under him. The journal says: "Kill
-the bandit leader in the burnt shell of the Black Ribs." The player gets close enough to shoot unseen past the lookout,
-fights the bandits in the shell, or knifes him at the strongroom's iron door (the design has a row of charred roof-ribs running from a tall stone strongroom hung with icicles, a lookout post of black timber at the road end and the strongroom's iron door). His chest holds a list of names, and he sold each of those men. *Leads on:* Hulee-Tah
+the bandit leader in the burnt shell of Fort Blackdoor." The player gets close enough to shoot unseen past the lookout,
+fights the bandits in the shell, or knifes him at the strongroom's iron door (the design has one tall scorched strongroom among the stumps of the burnt fort, its iron door barred from the inside, and a lookout post of black timber at the road end). His chest holds a list of names, and he sold each of those men. *Leads on:* Hulee-Tah
 pays 500 gold and sends the player into the washes, to Khariton.
 
-**7. The Watch Captain** (Khariton, a grove of trees grown from a stranded fleet in the washes). The Blackguards have a watch post of
-tents at Khariton (tall red-leaved trees rise out of a dozen ships' decks, and the tents stand on two of them),
+**7. The Watch Captain** (Khariton, a stranded fleet in the washes with a wood grown up through it). The Blackguards have a watch post of
+tents at Khariton (old cypresses rise out of the holds of a dozen hulls sunk in turf, and the tents stand on the two decks that are whole),
 and their watch captain killed a ku-vastei of Lilmoth last winter.
-Hulee-Tah teaches Night-Eye, since the grove is dark under its red leaves. The journal says: "Kill the
+Hulee-Tah teaches Night-Eye, since the wood is dark under its cypresses. The journal says: "Kill the
 watch captain at the Blackguards' post in Khariton." The bonus way is to take the post's horn from its peg first, so
 that no one can raise the watch, and then kill the captain. Blackguards walk the decks in pairs, with gaps a quiet
-player can use. The player can also fight them, or shoot the captain from a ship's rail. *Leads on:* Hulee-Tah pays
+player can use. The player can also fight them, or shoot the captain from between the ribs of the next hull. *Leads on:* Hulee-Tah pays
 700 gold. The next contract is on the Gideon road.
 
-**8. The Signal Tower** (Nine Reeds Waystation, a ruined Imperial tower on the road north of Gideon). The bandit
-leader of Nine Reeds takes Argonian carters off the road and holds them in the tower until their kin pay. Those whose
-kin cannot pay, he sells as Owings to the first buyer. Archers watch the road from the tower top, and his men camp in
-the granary (the design has a roofless square signal tower with a granary block at its foot, the granary's roof the
-bandits' yard; the hearth platform on the tower top is added). Hulee-Tah teaches Invisibility. At dusk the leader
+**8. The Signal Tower** (Canebrake Waystation, a ruined Imperial tower in a stand of bamboo on the road north of Gideon). The bandit
+leader of Canebrake takes Argonian carters off the road and holds them in the tower until their kin pay. Those whose
+kin cannot pay, he sells as Owings to the first buyer. Archers watch the road from the tower top, and his men camp on
+the granary (the design has a broken square tower that has sunk by a storey, so that its upper door stands at the level of
+the road, and a granary block at its foot, sunk to the eaves, whose flat roof is the bandits' yard). Hulee-Tah teaches Invisibility. At dusk the leader
 comes down to the tower door to see the road, under the old portcullis (Skyrim's portcullis and lever, placed at the
-door), whose lever is on the stair. The journal says: "Kill the bandit leader at the tower of Nine Reeds." The bonus
+door), whose lever is on the stair. The journal says: "Kill the bandit leader at the tower of Canebrake." The bonus
 way is to drop the portcullis on him. The player can slip past the granary and the stair with Invisibility and
-Muffle, fight up to him, or shoot him from the reeds. The carters' shackles open with an Expert lock or the leader's
+Muffle, fight up to him, or shoot him from the cane. The carters' shackles open with an Expert lock or the leader's
 key, and when the player frees them the screen fades and they are gone. *Leads on:* Hulee-Tah pays 1,000 gold. The
 Eldest comes to Beem-Xal's house, makes the player a Ku-Vastei and speaks to them for the first time. He has found
 who buys the hatchlings.
 
 ### Act III: the Brotherhood's agent and the Lampbearers
 
-**9. The Caged Hatchlings** (Sheh-Ara, a village sunk in an upturned turtle shell east of Lujei; Lilmoth). Ukka-Teel tells
+**9. The Caged Hatchlings** (Broken Shell, a drowned village inside a wall of turtle shells east of Lujei; Lilmoth). Ukka-Teel tells
 the player that the "rice buyer of Lilmoth" is Lucan Vetrix, who buys for the Brotherhood. He keeps hatchlings at
-Sheh-Ara before they are shipped. The journal says: "Free the hatchlings at Sheh-Ara." The marker leads to the drowned
-village; the boat of Lujei Ferry crosses from the Blackrose side, and Sheh-Ara is a short walk east of Lujei. Four of Vetrix's hired men guard a cage on
-the minder's platform, and crocodiles lie in the flooded yard below (the design has the ring of burnt posts and the
-minder's platform, with a crocodile under it). The player frees the hatchlings (the cage's Expert lock, or its key
-on the men's leader), and the screen fades as they go. Then the journal says: "Search Vetrix's room at the
+Broken Shell before they are shipped. The journal says: "Free the hatchlings at Broken Shell." The marker leads to the drowned
+village; the boat of Lujei Ferry crosses from the Blackrose side, and Broken Shell is a short walk east of Lujei. Four of Vetrix's hired men guard the
+shut hut on the minder's platform, and crocodiles lie in the flooded yard below (the place has the wall of shells, the
+minder's platform with its hut and the crocodiles). The player opens the hut (its door's Expert lock, or the key
+on the men's leader), and the screen fades as the hatchlings go. Then the journal says: "Search Vetrix's room at the
 stilt-hall tavern in Lilmoth." The room has an Expert lock (the place's record lists rooms to rent in it). In it lie
 the Listener's letter, which tells Vetrix to buy the Shadow-born and find where the
 order trains, and a note from Marcella Dovi, saying the Lampbearers have caught him at the hatchling trade, and she offers him
@@ -346,10 +346,10 @@ theirs. *Leads on:* the line ends. Contracts go on, small and repeating, from Hu
   amulet, under our name), the brass token, the poison and its two ingredients (Skyrim's deathbell and nightshade),
   the sergeant's bowl, the sale-notes, the post's horn (Skyrim's horn), the Listener's letter, Marcella's note and
   Vetrix's answer (Skyrim's notes), the jar of eel-slime (the Eelskins' potion).
-- **Traps from Skyrim's own:** a rolling-log trap (Xi-Inou), a rockfall trap with its pull-chain (Tailfall Mound), a
-  hanging oil lamp over spilt oil (The Black Ribs and the Lamp-Hall), a portcullis and lever (Nine Reeds Waystation).
+- **Traps from Skyrim's own:** a rolling-log trap (Xi-Inou), a rockfall trap with its pull-chain (Coiled Mound), a
+  hanging oil lamp over spilt oil (Fort Blackdoor and the Lamp-Hall), a portcullis and lever (Canebrake Waystation).
   Each is placed, with its rope, chain, lamp or lever as the named thing used.
-- **Creatures:** snakes at the Horned Barn's marsh edge, the ghosts of Mazurath, the crocodiles of Sheh-Ara, the
+- **Creatures:** snakes at Horned Barn's marsh edge, the ghosts of Maren Tomb, the crocodiles of Broken Shell, the
   slaughterfish of Xi-Inou's channel, as each place's record names them; the giant mudcrab of Ra'tal Den (Skyrim's).
 - **The order's gear:** Black Marsh & Valenwood's Argonian leathers, Shadowscale Set Reborn's armour, hood and mask,
   Skyrim's bow and gloves and Animated Armoury's whip, under our names ([reward-gear](../reward-gear.md)).
@@ -361,13 +361,13 @@ theirs. *Leads on:* the line ends. Contracts go on, small and repeating, from Hu
 | Xi-Inou | bones and a satchel under the plank landing, Golven Rethan and two crewmen on the quay by night, and a roped stack of logs above the landing | joining; 1. The Drowned Man's Writ | The player finds the test and does the work. | the third rumour; markers |
 | Archon | Beem-Xal's house beside the sealed school, with a back room, an alchemy table, beds and Hulee-Tah (Ukka-Teel too in Act III); the customs post on the quay with its officer and strongbox (a Novice lock) | 2 to 12 | The order's door to the world, and the first trial. | the door shows "Beem-Xal's House"; Archon's people call the school the closed school (the place's record); a marker |
 | Lilmoth | Black-Tongue Brews, whose keeper sells nightshade, poisons and eel-slime to the order | 3, 4, 11 | The order's branch. | its door shows its name; Hulee-Tah tells them |
-| The Horned Barn | the farmhouse with the sergeant's bowl on the table, a dog at the door and deathbell at the marsh edge | 3. The Supper at the Horned Barn | The player poisons the sergeant's meal. | Hulee-Tah tells them; a marker on the farm |
-| Tailfall Mound | the headman's table in the lower hall under a placed rockfall trap with its chain, a cage with two hatchlings (an Apprentice lock), smugglers at the hall's mouth and stair | 4. The Hatchling Seller | The contract and the freeing. | a marker on the lower hall |
-| Mazurath | the boss and the Khiar fisherman in his cell (an Adept lock) on the upper tier, the ghosts in the halls, the smugglers' sea-cave (in the place's record) | 5. The Spell-Fire | The contract. | a marker on the upper tier |
-| The Black Ribs | the bandit leader in the burnt shell under a hanging lamp, a pool of spilt oil at his feet, a lookout and the strongroom's iron door (the record holds the leader, the lookout and the strongroom) | 6. The Burnt Fort | The contract. | a marker on the shell |
+| Horned Barn | the farmhouse with the sergeant's bowl on the table, a dog at the door and deathbell at the marsh edge | 3. The Supper at Horned Barn | The player poisons the sergeant's meal. | Hulee-Tah tells them; a marker on the farm |
+| Coiled Mound | the headman's table in the lower hall under a placed rockfall trap with its chain, a cage with two hatchlings (an Apprentice lock), smugglers at the hall's mouth and stair | 4. The Hatchling Seller | The contract and the freeing. | a marker on the lower hall |
+| Maren Tomb | the boss and the Khiar fisherman in his cell (an Adept lock) on the upper tier, the ghosts in the halls, the smugglers' sea-cave (in the place's record) | 5. The Spell-Fire | The contract. | a marker on the upper tier |
+| Fort Blackdoor | the bandit leader in the burnt shell under a hanging lamp, a pool of spilt oil at his feet, a lookout and the strongroom's iron door (the record holds the leader, the lookout and the strongroom) | 6. The Burnt Fort | The contract. | a marker on the shell |
 | Khariton | the Blackguards' watch post of tents with its captain and a horn on a peg (the post is in the record) | 7. The Watch Captain | The contract. | a marker on the post |
-| Nine Reeds Waystation | the bandit leader at the tower door at dusk, a placed portcullis above it with its lever on the stair, archers on the tower top, carters in shackles in the tower (an Expert lock) | 8. The Signal Tower | The contract and the freeing. | a marker on the tower |
-| Sheh-Ara | a cage of hatchlings on the minder's platform (an Expert lock), four of Vetrix's men, crocodiles in the flooded yard (the minder's platform is an addition and the crocodiles are placed) | 9. The Caged Hatchlings | The player frees the hatchlings. | a marker on the village |
+| Canebrake Waystation | the bandit leader at the tower door at dusk, a placed portcullis above it with its lever on the stair, archers on the tower top, carters in shackles in the tower (an Expert lock) | 8. The Signal Tower | The contract and the freeing. | a marker on the tower |
+| Broken Shell | the shut hut on the minder's platform where the hatchlings are (an Expert lock), four of Vetrix's men, crocodiles in the flooded yard (the platform, its hut and the crocodiles are in the record) | 9. The Caged Hatchlings | The player frees the hatchlings. | a marker on the village |
 | Lilmoth | Lucan Vetrix's room at the stilt-hall tavern (an Expert lock), with the Listener's letter and Marcella's note | 9. The Caged Hatchlings | The player learns of the Lampbearers' bargain. | a marker on the tavern |
 | Lilmoth | the lodging house on the harbour with Vetrix and two hired men | 10. The Rice Buyer | The contract. | a marker on the lodging house |
 | Lilmoth | the hatch on Pusbottom's walkways, the cistern with ripper eels, the Eelskins' hall with Swims-Without-Ripples and her strongbox (a Master lock) | 11. Whose Offer; 12, with the Lampbearers | An offer; the contract. | a marker on the hatch |

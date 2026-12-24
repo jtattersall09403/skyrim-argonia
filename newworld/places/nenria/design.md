@@ -70,7 +70,7 @@ Nenria needs exist today in a source graded at 70 per cent kept. What was looked
 ## Its part in a playthrough
 
 Measured 2026-12-20 from the records: danger band D3; strength D4 (its boss), reach D2 (from a minor road), reward D4.
-276 m from Karsh-Naal Camp, 325 m from Teel-Fen, 648 m from Jal-Veesa, 1.0 km from Helstrom. Main quest 4's way
+276 m from Karsh-Naal Camp, 325 m from Hist-Deek Fen, 648 m from Jal-Veesa, 1.0 km from Helstrom. Main quest 4's way
 back from Karsh-Naal Camp to Jal-Veesa runs past it (`mn04.yaml`, the route's `past: place:nenria`).
 
 Role: **early warning** ([early-game-places](../../../docs/research/early-game-places.md), section 4): near the early

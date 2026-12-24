@@ -1288,7 +1288,7 @@
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_give:thorn/2",
-      "place_note:balormaak/present"
+      "place_give:balormaak/2"
      ]
     },
     {
@@ -1296,7 +1296,7 @@
      "text": "There is a chest of old Velothi bronze hanging in one of the cabins under Balormaak. Bring it to me and I will pay you better than any of the relic sellers.",
      "tier": "AGENT_INVENTED",
      "cites": [
-      "place_note:balormaak/present"
+      "place_give:balormaak/2"
      ]
     }
    ],
@@ -2039,7 +2039,7 @@
      "cites": [
       "place_note:ysan/economy",
       "place_note:ayiin/economy",
-      "place_note:mine-25-m68/present",
+      "place_note:mine-25-m68/look",
       "place_note:thorn/economy"
      ]
     },
@@ -2048,7 +2048,7 @@
      "text": "One of my carts was found smashed at the foot of the quarry track. The blocks were all there and the driver was not.",
      "tier": "AGENT_INVENTED",
      "cites": [
-      "place_note:mine-25-m68/present"
+      "place_note:mine-25-m68/look"
      ]
     }
    ],

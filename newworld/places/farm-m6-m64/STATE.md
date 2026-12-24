@@ -1,6 +1,6 @@
 # Urvyn Farm (farm-m6-m64): state
 
-- **What it is**: a family's saltrice and eel farm on a raised yard in flooded fields, on the Jal-Veesa to Teel-Fen road.
+- **What it is**: a family's saltrice and eel farm on a raised yard in flooded fields, on the Jal-Veesa to Hist-Deek Fen road.
   Early help before main quest 3's fight. Design and reasons: `design.md`.
 - **Source**: Katlas Farm (Skyrim.esm as Tropical Skyrim leaves it), carried whole at one transform; rooms KatlasFarm
   (the house) and SolitudeStables (the barn). Pinned in `place.json`.

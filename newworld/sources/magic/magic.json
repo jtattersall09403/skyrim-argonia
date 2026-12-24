@@ -114,7 +114,7 @@
    ],
    "shutdown_quest": "TVR_PopulateSpellBooks2_Quest",
    "taken": 10,
-   "without": "Teel-Fen's power falls back to Wall of Earth (EDM); Lilmoth's to Command Humanoid"
+   "without": "Hist-Deek Fen's power falls back to Wall of Earth (EDM); Lilmoth's to Command Humanoid"
   },
   {
    "id": "apothecary",
@@ -433,7 +433,7 @@
    "people": "Blackrose's Argonians",
    "minder": "the drowned Hist's minder",
    "kind": "found and carry",
-   "deed": "picking up Sheh-Ara's egg-stone on the minder's platform starts it; carry it past the crocodiles to the drowned tree's roots",
+   "deed": "picking up Broken Shell's egg-stone on the minder's platform starts it; carry it past the crocodiles to the drowned tree's roots",
    "blocks": "found at its site, use, learn_power",
    "power": "Drowned Sight",
    "effect": "see the living through water, mud and walls for 60 seconds",
@@ -485,12 +485,12 @@
    "people": "Noota Nara's dragon-killers",
    "minder": "the spear-smith",
    "kind": "forge",
-   "deed": "take fire salts from the Sarpa roost on the mesa edge, then forge the first dragonfire spear-tip at the village forge",
+   "deed": "take fire salts from the robbers' camp at Winged Rock on the mesa edge, then forge the first dragonfire spear-tip at the village forge",
    "blocks": "take, open_recipe, lines, learn_power",
    "power": "Burning Strikes",
    "effect": "for 60 seconds your weapon burns for 15 more fire damage",
    "made_from": "Odin's Shocking Strikes pattern, with fire",
-   "things": "Sarpa as built; fire salts placed by the deed; forge as planned"
+   "things": "the Naga of Winged Rock; fire salts placed by the deed; forge as planned"
   },
   {
    "place_id": "stormhold",
@@ -807,7 +807,7 @@
   {
    "place": "seafalls",
    "who": "the potion seller",
-   "sheet": "Waterbreathing and Swift Swim scrolls",
+   "sheet": "a tome and potions of Waterbreathing, Swift Swim scrolls",
    "status": "new"
   },
   {
@@ -906,7 +906,7 @@
   },
   {
    "line": "main-plot",
-   "what": "communion at Teel-Fen after MQ3 and at Jal-Veesa after its healing; the endings change every communion power"
+   "what": "communion at Hist-Deek Fen after MQ3 and at Jal-Veesa after its healing; the endings change every communion power"
   },
   {
    "line": "sisei-xul",

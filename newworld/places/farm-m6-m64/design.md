@@ -42,23 +42,23 @@ fine or take an easy swap ([0006](../../../docs/decisions/0006-black-marsh-immer
 
 ## What it is in our world
 
-A Dunmer-descended family's smallholding on a mound beside the road from Jal-Veesa south to Teel-Fen, the
+A Dunmer-descended family's smallholding on a mound beside the road from Jal-Veesa south to Hist-Deek Fen, the
 furthest of the Stormhold causeway farms. The Urvyns came out of Stormhold's Dunmer minority, the oldest and largest in
 the province (quoted: `story/lore/stormhold.md:16`; `story/lore/extrapolation/gap-register.md` G2.2). The farmer
-married an Argonian woman of the kin of Teel-Fen's wardens. They cart saltrice and their own eels, with Teel-Fen's gar and fungus remedies, east to Stormhold
+married an Argonian woman of the kin of Hist-Deek Fen's wardens. They cart saltrice and their own eels, with Hist-Deek Fen's gar and fungus remedies, east to Stormhold
 (the record's `economy` and `history` notes; tie `farm-m6-m64.saltrice-eels`).
 
 ## Its part in a playthrough
 
 Measured 2026-12-20 from the records' positions: danger band D3, strength D3, reach D2 (from a minor road), reward
-D3; 244 m from Teel-Fen, 294 m from Jal-Veesa, 621 m from Highwater, 633 m from Karsh-Naal Camp, 1.2 km from
-Helstrom. Road 342, from Jal-Veesa to Teel-Fen, runs 31 m from the farm. Main quest 3, The First Dream, sends the
+D3; 244 m from Hist-Deek Fen, 294 m from Jal-Veesa, 621 m from Highwater, 633 m from Karsh-Naal Camp, 1.2 km from
+Helstrom. Road 342, from Jal-Veesa to Hist-Deek Fen, runs 31 m from the farm. Main quest 3, The First Dream, sends the
 player down that road; quest 4 passes it again, and quest 15 near the end.
 
 Role: **early help** ([early-game-places](../../../docs/research/early-game-places.md), section 4). Its own ground is D2
 and its people are friendly; the band D3 is the country round it, not the farm. A player arrives in main quest 3 with
 one pick from Dralin, iron at best, 150 to 250 gold and no armour, on the way to a fight with three Unbound at the
-hide in the hollow wooden beast over the rise from Teel-Fen.
+hide in the hollow wooden beast over the rise from Hist-Deek Fen.
 
 What the player lacks at that point: health to spend, food, coin, and any idea of where the hide is. Every give below
 answers one of those, and each of the two interiors has its own.
@@ -69,7 +69,7 @@ answers one of those, and each of the two interiors has its own.
    spare. It holds two potions of minor healing, a dozen iron arrows and a little bread, all
    free to take. It is filled once and never again.
 3. **Where the hide is** (knowledge acted on): the hired hand works at the eel racks by day and sleeps in this loft. He
-   has seen strangers with jars leave the road at dusk just short of Teel-Fen and go over the rise to the great wooden beast. A player in main quest 3
+   has seen strangers with jars leave the road at dusk just short of Hist-Deek Fen and go over the rise to the great wooden beast. A player in main quest 3
    who asks him walks to the hide without searching for it.
 
 **The house** (open by day, shut at night):
@@ -87,7 +87,7 @@ answers one of those, and each of the two interiors has its own.
    Skyrim. They are the ingredients the kitchen's pot and an alchemist's table need.
 9. **Eels and small fish in the ditches** (give 3), to sell at the house.
 
-Not a second copy: Jal-Veesa has the market, the inn stall and the trainers; Teel-Fen has the fungus remedies; Urvyn's
+Not a second copy: Jal-Veesa has the market, the inn stall and the trainers; Hist-Deek Fen has the fungus remedies; Urvyn's
 gives are the free bed and the travellers' chest between them, the fish sale and the way to the hide.
 
 ## Its people and their days
@@ -97,7 +97,7 @@ needs:
 
 - **Galmis Urvyn**, the farmer (Dunmer, class colour): in the flooded fields by day, at the house at dusk; looks over
   the barn before he sleeps (the record's `dangers` note).
-- **Weelasha**, his wife (Argonian, kin of Teel-Fen's wardens; class service): at the cooking pot and the porch from
+- **Weelasha**, his wife (Argonian, kin of Hist-Deek Fen's wardens; class service): at the cooking pot and the porch from
   morning to evening, selling food and buying fish.
 - **Meesu Urvyn**, their grown son (Argonian, as his mother; class colour): loads and drives the cart.
 - **Talzeel-Dal**, the hired hand (Argonian; class gameplay, since he can say where the hide is): at the eel racks and
@@ -112,11 +112,11 @@ Xeech-Leel nor the Toh-Reel-Ka has anyone here; the reasons are in the place's r
 
 Existing ties only; no new person or tie is made here.
 - `farm-m6-m64.saltrice-eels`: the family's saltrice and eels to Stormhold's buyers.
-- `outpost-m6-m66.weir-catch-to-urvyn`: Paa-shei of Teel-Fen sends her spare gar and Heem-Jasa's fungus remedies here for the carters.
+- `outpost-m6-m66.weir-catch-to-urvyn`: Paa-shei of Hist-Deek Fen sends her spare gar and Heem-Jasa's fungus remedies here for the carters.
 - Main quests 3, 4 and 15 pass on road 342.
 
 Hooks, for minor local quests not written until the owner asks: the barn's lodger seen by the Gandranen creek at dusk;
-the drying Hist shoot that sap from Teel-Fen's tree might save; the son late back from Stormhold with the cart.
+the drying Hist shoot that sap from Hist-Deek Fen's tree might save; the son late back from Stormhold with the cart.
 
 ## Calls for the owner
 

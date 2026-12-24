@@ -129,6 +129,7 @@
 {"id":"cite-person-ysan-sgb0prqh1r828fkyckve2nvmz6","kind":"dossier","title":"person:ysan.SGB0PRQH1R828FKYCKVE2NVMZ6","locator":"person:ysan.SGB0PRQH1R828FKYCKVE2NVMZ6"}
 {"id":"cite-person-ysan-vpsd8behapexezt2de9z4s3004","kind":"dossier","title":"person:ysan.VPSD8BEHAPEXEZT2DE9Z4S3004","locator":"person:ysan.VPSD8BEHAPEXEZT2DE9Z4S3004"}
 {"id":"cite-person-ysan-w3he4pv1mjwmj51r2bazg1zkqg","kind":"dossier","title":"person:ysan.W3HE4PV1MJWMJ51R2BAZG1ZKQG","locator":"person:ysan.W3HE4PV1MJWMJ51R2BAZG1ZKQG"}
+{"id":"cite-place-give-balormaak-2","kind":"reasoning","title":"place_give:balormaak/2","locator":"place_give:balormaak/2"}
 {"id":"cite-place-give-farm-m6-m64-1","kind":"reasoning","title":"place_give:farm-m6-m64/1","locator":"place_give:farm-m6-m64/1"}
 {"id":"cite-place-give-farm-m6-m64-6","kind":"reasoning","title":"place_give:farm-m6-m64/6","locator":"place_give:farm-m6-m64/6"}
 {"id":"cite-place-give-fort-thornmoth-0","kind":"reasoning","title":"place_give:fort-thornmoth/0","locator":"place_give:fort-thornmoth/0"}
@@ -270,7 +271,6 @@
 {"id":"cite-place-note-ayiin-people","kind":"reasoning","title":"place_note:ayiin/people","locator":"place_note:ayiin/people"}
 {"id":"cite-place-note-badal-economy","kind":"reasoning","title":"place_note:badal/economy","locator":"place_note:badal/economy"}
 {"id":"cite-place-note-bala-karag-present","kind":"reasoning","title":"place_note:bala-karag/present","locator":"place_note:bala-karag/present"}
-{"id":"cite-place-note-balormaak-present","kind":"reasoning","title":"place_note:balormaak/present","locator":"place_note:balormaak/present"}
 {"id":"cite-place-note-farm-m6-m64-dangers","kind":"reasoning","title":"place_note:farm-m6-m64/dangers","locator":"place_note:farm-m6-m64/dangers"}
 {"id":"cite-place-note-farm-m6-m64-economy","kind":"reasoning","title":"place_note:farm-m6-m64/economy","locator":"place_note:farm-m6-m64/economy"}
 {"id":"cite-place-note-farm-m6-m64-people","kind":"reasoning","title":"place_note:farm-m6-m64/people","locator":"place_note:farm-m6-m64/people"}
@@ -314,7 +314,7 @@
 {"id":"cite-place-note-kaochalit-present","kind":"reasoning","title":"place_note:kaochalit/present","locator":"place_note:kaochalit/present"}
 {"id":"cite-place-note-kharraluhl-present","kind":"reasoning","title":"place_note:kharraluhl/present","locator":"place_note:kharraluhl/present"}
 {"id":"cite-place-note-mine-16-m69-economy","kind":"reasoning","title":"place_note:mine-16-m69/economy","locator":"place_note:mine-16-m69/economy"}
-{"id":"cite-place-note-mine-25-m68-present","kind":"reasoning","title":"place_note:mine-25-m68/present","locator":"place_note:mine-25-m68/present"}
+{"id":"cite-place-note-mine-25-m68-look","kind":"reasoning","title":"place_note:mine-25-m68/look","locator":"place_note:mine-25-m68/look"}
 {"id":"cite-place-note-mine-28-m65-economy","kind":"reasoning","title":"place_note:mine-28-m65/economy","locator":"place_note:mine-28-m65/economy"}
 {"id":"cite-place-note-nenria-present","kind":"reasoning","title":"place_note:nenria/present","locator":"place_note:nenria/present"}
 {"id":"cite-place-note-outpost-23-m64-present","kind":"reasoning","title":"place_note:outpost-23-m64/present","locator":"place_note:outpost-23-m64/present"}
@@ -404,49 +404,149 @@
 {"id":"dossier-10-the-spine","kind":"dossier","title":"story/lore/extrapolation/argonia-4e201-state.md","locator":"§10 the spine"}
 {"id":"dossier-archon-md","kind":"dossier","title":"story/lore/archon.md","locator":"archon.md"}
 {"id":"dossier-black-marsh-province-md","kind":"dossier","title":"story/lore/black-marsh-province.md","locator":"black-marsh-province.md"}
-{"id":"dossier-docs-design-province-silhouettes-md","kind":"dossier","title":"docs/design/province-silhouettes.md","locator":"docs/design/province-silhouettes.md"}
-{"id":"dossier-docs-design-underground-md","kind":"dossier","title":"docs/design/underground.md","locator":"docs/design/underground.md"}
-{"id":"dossier-docs-design-wonders-md","kind":"dossier","title":"docs/design/wonders.md","locator":"docs/design/wonders.md"}
+{"id":"dossier-docs-design-places-of-wonder-md","kind":"dossier","title":"docs/design/places-of-wonder.md","locator":"docs/design/places-of-wonder.md"}
+{"id":"dossier-docs-research-place-names-md","kind":"dossier","title":"docs/research/place-names.md","locator":"docs/research/place-names.md"}
+{"id":"dossier-docs-research-place-names-md-178","kind":"dossier","title":"docs/research/place-names.md","locator":"docs/research/place-names.md:178"}
+{"id":"dossier-docs-research-place-names-md-196","kind":"dossier","title":"docs/research/place-names.md","locator":"docs/research/place-names.md:196"}
 {"id":"dossier-lilmoth-md","kind":"dossier","title":"story/lore/lilmoth.md","locator":"lilmoth.md"}
-{"id":"dossier-newworld-sources-ecology-regions-aunike-ridge-json","kind":"dossier","title":"newworld/sources/ecology/regions/aunike-ridge.json","locator":"newworld/sources/ecology/regions/aunike-ridge.json"}
 {"id":"dossier-newworld-sources-research-cultures-json","kind":"dossier","title":"newworld/sources/research/cultures.json","locator":"newworld/sources/research/cultures.json"}
+{"id":"dossier-newworld-sources-research-places-southwest-json","kind":"dossier","title":"the record of Old Goldseam","locator":"newworld/sources/research/places/southwest.json"}
 {"id":"dossier-regions-murkmire-md","kind":"dossier","title":"story/lore/regions/murkmire.md","locator":"regions/murkmire.md"}
 {"id":"dossier-regions-waters-md","kind":"dossier","title":"story/lore/regions/waters.md","locator":"regions/waters.md"}
 {"id":"dossier-story-lore-alten-corimont-md","kind":"dossier","title":"Alten Corimont","locator":"story/lore/alten-corimont.md"}
 {"id":"dossier-story-lore-archon-md","kind":"dossier","title":"Archon","locator":"story/lore/archon.md"}
 {"id":"dossier-story-lore-blackrose-md","kind":"dossier","title":"Blackrose dossier","locator":"story/lore/blackrose.md"}
+{"id":"dossier-story-lore-duskfall-md-35","kind":"dossier","title":"story/lore/duskfall.md","locator":"story/lore/duskfall.md:35"}
 {"id":"dossier-story-lore-extrapolation-argonia-4e201-state-md","kind":"dossier","title":"Argonia in 4E 201 (state document)","locator":"story/lore/extrapolation/argonia-4e201-state.md"}
+{"id":"dossier-story-lore-extrapolation-argonia-4e201-state-md-835","kind":"dossier","title":"story/lore/extrapolation/argonia-4e201-state.md","locator":"story/lore/extrapolation/argonia-4e201-state.md:835"}
+{"id":"dossier-story-lore-extrapolation-argonia-4e201-state-md-942","kind":"dossier","title":"story/lore/extrapolation/argonia-4e201-state.md","locator":"story/lore/extrapolation/argonia-4e201-state.md:942"}
 {"id":"dossier-story-lore-extrapolation-settlement-register-md","kind":"dossier","title":"Settlement register","locator":"story/lore/extrapolation/settlement-register.md"}
 {"id":"dossier-story-lore-gideon-md","kind":"dossier","title":"story/lore/gideon.md","locator":"story/lore/gideon.md"}
+{"id":"dossier-story-lore-gideon-md-45","kind":"dossier","title":"story/lore/gideon.md","locator":"story/lore/gideon.md:45"}
 {"id":"dossier-story-lore-helstrom-md","kind":"dossier","title":"story/lore/helstrom.md","locator":"story/lore/helstrom.md"}
 {"id":"dossier-story-lore-lilmoth-md","kind":"dossier","title":"story/lore/lilmoth.md","locator":"story/lore/lilmoth.md"}
+{"id":"dossier-story-lore-lilmoth-md-110","kind":"dossier","title":"story/lore/lilmoth.md","locator":"story/lore/lilmoth.md:110"}
 {"id":"dossier-story-lore-regions-blackwood-and-gloommire-md","kind":"dossier","title":"blackwood-and-gloommire.md","locator":"story/lore/regions/blackwood-and-gloommire.md"}
 {"id":"dossier-story-lore-regions-middle-argonia-md","kind":"dossier","title":"Middle Argonia","locator":"story/lore/regions/middle-argonia.md"}
+{"id":"dossier-story-lore-regions-middle-argonia-md-31","kind":"dossier","title":"story/lore/regions/middle-argonia.md","locator":"story/lore/regions/middle-argonia.md:31"}
 {"id":"dossier-story-lore-regions-murkmire-md","kind":"dossier","title":"Murkmire region","locator":"story/lore/regions/murkmire.md"}
+{"id":"dossier-story-lore-regions-murkmire-md-20","kind":"dossier","title":"story/lore/regions/murkmire.md","locator":"story/lore/regions/murkmire.md:20"}
+{"id":"dossier-story-lore-regions-murkmire-md-21","kind":"dossier","title":"Murkmire","locator":"story/lore/regions/murkmire.md:21"}
+{"id":"dossier-story-lore-regions-murkmire-md-23","kind":"dossier","title":"story/lore/regions/murkmire.md","locator":"story/lore/regions/murkmire.md:23"}
+{"id":"dossier-story-lore-regions-murkmire-md-66","kind":"dossier","title":"Murkmire","locator":"story/lore/regions/murkmire.md:66"}
+{"id":"dossier-story-lore-regions-murkmire-md-68","kind":"dossier","title":"story/lore/regions/murkmire.md","locator":"story/lore/regions/murkmire.md:68"}
 {"id":"dossier-story-lore-regions-secondary-settlements-md","kind":"dossier","title":"secondary-settlements.md","locator":"story/lore/regions/secondary-settlements.md"}
 {"id":"dossier-story-lore-regions-shadowfen-md","kind":"dossier","title":"shadowfen.md","locator":"story/lore/regions/shadowfen.md"}
 {"id":"dossier-story-lore-regions-thornmarsh-and-east-md","kind":"dossier","title":"Thornmarsh and the east","locator":"story/lore/regions/thornmarsh-and-east.md"}
 {"id":"dossier-story-lore-regions-waters-md","kind":"dossier","title":"story/lore/regions/waters.md","locator":"story/lore/regions/waters.md"}
+{"id":"dossier-story-lore-regions-waters-md-26","kind":"dossier","title":"story/lore/regions/waters.md","locator":"story/lore/regions/waters.md:26"}
 {"id":"dossier-story-lore-soulrest-md","kind":"dossier","title":"story/lore/soulrest.md","locator":"story/lore/soulrest.md"}
 {"id":"dossier-story-lore-stormhold-md","kind":"dossier","title":"stormhold.md","locator":"story/lore/stormhold.md"}
 {"id":"dossier-story-lore-thorn-md","kind":"dossier","title":"Thorn dossier","locator":"story/lore/thorn.md"}
-{"id":"dossier-story-lore-topics-ecology-encounters-loot-md","kind":"dossier","title":"story/lore/topics/ecology-encounters-loot.md","locator":"story/lore/topics/ecology-encounters-loot.md"}
+{"id":"dossier-story-lore-topics-ecology-encounters-loot-md-125","kind":"dossier","title":"story/lore/topics/ecology-encounters-loot.md","locator":"story/lore/topics/ecology-encounters-loot.md:125"}
+{"id":"dossier-story-lore-topics-ecology-encounters-loot-md-127","kind":"dossier","title":"Ecology, encounters and loot","locator":"story/lore/topics/ecology-encounters-loot.md:127"}
+{"id":"dossier-story-lore-topics-ecology-encounters-loot-md-39","kind":"dossier","title":"story/lore/topics/ecology-encounters-loot.md","locator":"story/lore/topics/ecology-encounters-loot.md:39"}
 {"id":"dossier-story-lore-topics-fauna-hazards-md","kind":"dossier","title":"Fauna, flora and hazards","locator":"story/lore/topics/fauna-hazards.md"}
-{"id":"dossier-story-lore-topics-fire-arrows-incendiary-md","kind":"dossier","title":"story/lore/topics/fire-arrows-incendiary.md","locator":"story/lore/topics/fire-arrows-incendiary.md"}
+{"id":"dossier-story-lore-topics-fauna-hazards-md-118","kind":"dossier","title":"story/lore/topics/fauna-hazards.md","locator":"story/lore/topics/fauna-hazards.md:118"}
+{"id":"dossier-story-lore-topics-fauna-hazards-md-14","kind":"dossier","title":"story/lore/topics/fauna-hazards.md","locator":"story/lore/topics/fauna-hazards.md:14"}
+{"id":"dossier-story-lore-topics-fauna-hazards-md-16","kind":"dossier","title":"Fauna and hazards","locator":"story/lore/topics/fauna-hazards.md:16"}
+{"id":"dossier-story-lore-topics-fauna-hazards-md-18","kind":"dossier","title":"Fauna and hazards","locator":"story/lore/topics/fauna-hazards.md:18"}
+{"id":"dossier-story-lore-topics-fauna-hazards-md-19","kind":"dossier","title":"story/lore/topics/fauna-hazards.md","locator":"story/lore/topics/fauna-hazards.md:19"}
+{"id":"dossier-story-lore-topics-fauna-hazards-md-21","kind":"dossier","title":"Fauna and hazards","locator":"story/lore/topics/fauna-hazards.md:21"}
+{"id":"dossier-story-lore-topics-fauna-hazards-md-37","kind":"dossier","title":"story/lore/topics/fauna-hazards.md","locator":"story/lore/topics/fauna-hazards.md:37"}
+{"id":"dossier-story-lore-topics-fauna-hazards-md-45","kind":"dossier","title":"story/lore/topics/fauna-hazards.md","locator":"story/lore/topics/fauna-hazards.md:45"}
+{"id":"dossier-story-lore-topics-fauna-hazards-md-56","kind":"dossier","title":"Fauna and hazards","locator":"story/lore/topics/fauna-hazards.md:56"}
+{"id":"dossier-story-lore-topics-fauna-hazards-md-95","kind":"dossier","title":"story/lore/topics/fauna-hazards.md","locator":"story/lore/topics/fauna-hazards.md:95"}
 {"id":"dossier-story-lore-topics-foreign-powers-md","kind":"dossier","title":"Foreign powers","locator":"story/lore/topics/foreign-powers.md"}
-{"id":"dossier-story-lore-topics-guilds-and-orders-md","kind":"dossier","title":"story/lore/topics/guilds-and-orders.md","locator":"story/lore/topics/guilds-and-orders.md"}
 {"id":"dossier-story-lore-topics-hist-and-sap-md","kind":"dossier","title":"story/lore/topics/hist-and-sap.md","locator":"story/lore/topics/hist-and-sap.md"}
+{"id":"dossier-story-lore-topics-hist-and-sap-md-12","kind":"dossier","title":"story/lore/topics/hist-and-sap.md","locator":"story/lore/topics/hist-and-sap.md:12"}
+{"id":"dossier-story-lore-topics-hist-and-sap-md-15","kind":"dossier","title":"story/lore/topics/hist-and-sap.md","locator":"story/lore/topics/hist-and-sap.md:15"}
+{"id":"dossier-story-lore-topics-hist-and-sap-md-154","kind":"dossier","title":"story/lore/topics/hist-and-sap.md","locator":"story/lore/topics/hist-and-sap.md:154"}
+{"id":"dossier-story-lore-topics-hist-and-sap-md-23","kind":"dossier","title":"story/lore/topics/hist-and-sap.md","locator":"story/lore/topics/hist-and-sap.md:23"}
+{"id":"dossier-story-lore-topics-hist-and-sap-md-74","kind":"dossier","title":"story/lore/topics/hist-and-sap.md","locator":"story/lore/topics/hist-and-sap.md:74"}
+{"id":"dossier-story-lore-topics-hist-and-sap-md-79","kind":"dossier","title":"story/lore/topics/hist-and-sap.md","locator":"story/lore/topics/hist-and-sap.md:79"}
 {"id":"dossier-story-lore-topics-hist-placement-md","kind":"dossier","title":"Hist placement","locator":"story/lore/topics/hist-placement.md"}
 {"id":"dossier-story-lore-topics-history-timeline-md","kind":"dossier","title":"history-timeline.md","locator":"story/lore/topics/history-timeline.md"}
 {"id":"dossier-story-lore-topics-kothringi-md","kind":"dossier","title":"story/lore/topics/kothringi.md","locator":"story/lore/topics/kothringi.md"}
 {"id":"dossier-story-lore-topics-labour-and-bondage-md","kind":"dossier","title":"story/lore/topics/labour-and-bondage.md","locator":"story/lore/topics/labour-and-bondage.md"}
 {"id":"dossier-story-lore-topics-loading-facts-md","kind":"dossier","title":"story/lore/topics/loading-facts.md","locator":"story/lore/topics/loading-facts.md"}
+{"id":"dossier-story-lore-topics-loading-facts-md-108","kind":"dossier","title":"story/lore/topics/loading-facts.md","locator":"story/lore/topics/loading-facts.md:108"}
+{"id":"dossier-story-lore-topics-loading-facts-md-145","kind":"dossier","title":"story/lore/topics/loading-facts.md","locator":"story/lore/topics/loading-facts.md:145"}
+{"id":"dossier-story-lore-topics-loading-facts-md-160","kind":"dossier","title":"story/lore/topics/loading-facts.md","locator":"story/lore/topics/loading-facts.md:160"}
+{"id":"dossier-story-lore-topics-loading-facts-md-242","kind":"dossier","title":"story/lore/topics/loading-facts.md","locator":"story/lore/topics/loading-facts.md:242"}
+{"id":"dossier-story-lore-topics-loading-facts-md-243","kind":"dossier","title":"story/lore/topics/loading-facts.md","locator":"story/lore/topics/loading-facts.md:243"}
+{"id":"dossier-story-lore-topics-loading-facts-md-25","kind":"dossier","title":"story/lore/topics/loading-facts.md","locator":"story/lore/topics/loading-facts.md:25"}
+{"id":"dossier-story-lore-topics-loading-facts-md-300","kind":"dossier","title":"story/lore/topics/loading-facts.md","locator":"story/lore/topics/loading-facts.md:300"}
+{"id":"dossier-story-lore-topics-loading-facts-md-345","kind":"dossier","title":"Loading facts","locator":"story/lore/topics/loading-facts.md:345"}
+{"id":"dossier-story-lore-topics-loading-facts-md-37","kind":"dossier","title":"story/lore/topics/loading-facts.md","locator":"story/lore/topics/loading-facts.md:37"}
+{"id":"dossier-story-lore-topics-loading-facts-md-401","kind":"dossier","title":"Loading facts","locator":"story/lore/topics/loading-facts.md:401"}
+{"id":"dossier-story-lore-topics-loading-facts-md-402","kind":"dossier","title":"Loading facts","locator":"story/lore/topics/loading-facts.md:402"}
+{"id":"dossier-story-lore-topics-loading-facts-md-43","kind":"dossier","title":"story/lore/topics/loading-facts.md","locator":"story/lore/topics/loading-facts.md:43"}
+{"id":"dossier-story-lore-topics-loading-facts-md-479","kind":"dossier","title":"story/lore/topics/loading-facts.md","locator":"story/lore/topics/loading-facts.md:479"}
+{"id":"dossier-story-lore-topics-loading-facts-md-480","kind":"dossier","title":"story/lore/topics/loading-facts.md","locator":"story/lore/topics/loading-facts.md:480"}
+{"id":"dossier-story-lore-topics-loading-facts-md-492","kind":"dossier","title":"Loading facts","locator":"story/lore/topics/loading-facts.md:492"}
+{"id":"dossier-story-lore-topics-loading-facts-md-512","kind":"dossier","title":"story/lore/topics/loading-facts.md","locator":"story/lore/topics/loading-facts.md:512"}
+{"id":"dossier-story-lore-topics-loading-facts-md-55","kind":"dossier","title":"story/lore/topics/loading-facts.md","locator":"story/lore/topics/loading-facts.md:55"}
+{"id":"dossier-story-lore-topics-loading-facts-md-565","kind":"dossier","title":"story/lore/topics/loading-facts.md","locator":"story/lore/topics/loading-facts.md:565"}
+{"id":"dossier-story-lore-topics-loading-facts-md-566","kind":"dossier","title":"story/lore/topics/loading-facts.md","locator":"story/lore/topics/loading-facts.md:566"}
+{"id":"dossier-story-lore-topics-loading-facts-md-629","kind":"dossier","title":"story/lore/topics/loading-facts.md","locator":"story/lore/topics/loading-facts.md:629"}
+{"id":"dossier-story-lore-topics-loading-facts-md-663","kind":"dossier","title":"Loading facts","locator":"story/lore/topics/loading-facts.md:663"}
+{"id":"dossier-story-lore-topics-loading-facts-md-679","kind":"dossier","title":"story/lore/topics/loading-facts.md","locator":"story/lore/topics/loading-facts.md:679"}
+{"id":"dossier-story-lore-topics-loading-facts-md-710","kind":"dossier","title":"story/lore/topics/loading-facts.md","locator":"story/lore/topics/loading-facts.md:710"}
+{"id":"dossier-story-lore-topics-loading-facts-md-711","kind":"dossier","title":"Loading facts","locator":"story/lore/topics/loading-facts.md:711"}
+{"id":"dossier-story-lore-topics-loading-facts-md-713","kind":"dossier","title":"Loading facts","locator":"story/lore/topics/loading-facts.md:713"}
+{"id":"dossier-story-lore-topics-loading-facts-md-719","kind":"dossier","title":"story/lore/topics/loading-facts.md","locator":"story/lore/topics/loading-facts.md:719"}
+{"id":"dossier-story-lore-topics-loading-facts-md-766","kind":"dossier","title":"story/lore/topics/loading-facts.md","locator":"story/lore/topics/loading-facts.md:766"}
+{"id":"dossier-story-lore-topics-loading-facts-md-777","kind":"dossier","title":"story/lore/topics/loading-facts.md","locator":"story/lore/topics/loading-facts.md:777"}
+{"id":"dossier-story-lore-topics-loading-facts-md-787","kind":"dossier","title":"story/lore/topics/loading-facts.md","locator":"story/lore/topics/loading-facts.md:787"}
+{"id":"dossier-story-lore-topics-loading-facts-md-801","kind":"dossier","title":"story/lore/topics/loading-facts.md","locator":"story/lore/topics/loading-facts.md:801"}
+{"id":"dossier-story-lore-topics-loading-facts-md-804","kind":"dossier","title":"story/lore/topics/loading-facts.md","locator":"story/lore/topics/loading-facts.md:804"}
+{"id":"dossier-story-lore-topics-loading-facts-md-870","kind":"dossier","title":"Loading facts","locator":"story/lore/topics/loading-facts.md:870"}
 {"id":"dossier-story-lore-topics-lost-peoples-md","kind":"dossier","title":"lost-peoples.md","locator":"story/lore/topics/lost-peoples.md"}
+{"id":"dossier-story-lore-topics-lost-peoples-md-100","kind":"dossier","title":"Lost peoples","locator":"story/lore/topics/lost-peoples.md:100"}
+{"id":"dossier-story-lore-topics-lost-peoples-md-120","kind":"dossier","title":"story/lore/topics/lost-peoples.md","locator":"story/lore/topics/lost-peoples.md:120"}
+{"id":"dossier-story-lore-topics-lost-peoples-md-122","kind":"dossier","title":"story/lore/topics/lost-peoples.md","locator":"story/lore/topics/lost-peoples.md:122"}
+{"id":"dossier-story-lore-topics-lost-peoples-md-130","kind":"dossier","title":"story/lore/topics/lost-peoples.md","locator":"story/lore/topics/lost-peoples.md:130"}
+{"id":"dossier-story-lore-topics-lost-peoples-md-25","kind":"dossier","title":"story/lore/topics/lost-peoples.md","locator":"story/lore/topics/lost-peoples.md:25"}
+{"id":"dossier-story-lore-topics-lost-peoples-md-29","kind":"dossier","title":"Lost peoples","locator":"story/lore/topics/lost-peoples.md:29"}
+{"id":"dossier-story-lore-topics-lost-peoples-md-30","kind":"dossier","title":"Lost peoples","locator":"story/lore/topics/lost-peoples.md:30"}
+{"id":"dossier-story-lore-topics-lost-peoples-md-34","kind":"dossier","title":"story/lore/topics/lost-peoples.md","locator":"story/lore/topics/lost-peoples.md:34"}
+{"id":"dossier-story-lore-topics-lost-peoples-md-37","kind":"dossier","title":"story/lore/topics/lost-peoples.md","locator":"story/lore/topics/lost-peoples.md:37"}
+{"id":"dossier-story-lore-topics-lost-peoples-md-39","kind":"dossier","title":"story/lore/topics/lost-peoples.md","locator":"story/lore/topics/lost-peoples.md:39"}
+{"id":"dossier-story-lore-topics-lost-peoples-md-47","kind":"dossier","title":"story/lore/topics/lost-peoples.md","locator":"story/lore/topics/lost-peoples.md:47"}
+{"id":"dossier-story-lore-topics-lost-peoples-md-56","kind":"dossier","title":"story/lore/topics/lost-peoples.md","locator":"story/lore/topics/lost-peoples.md:56"}
+{"id":"dossier-story-lore-topics-lost-peoples-md-95","kind":"dossier","title":"story/lore/topics/lost-peoples.md","locator":"story/lore/topics/lost-peoples.md:95"}
+{"id":"dossier-story-lore-topics-magic-practice-md","kind":"dossier","title":"story/lore/topics/magic-practice.md","locator":"story/lore/topics/magic-practice.md"}
 {"id":"dossier-story-lore-topics-material-culture-md","kind":"dossier","title":"story/lore/topics/material-culture.md","locator":"story/lore/topics/material-culture.md"}
-{"id":"dossier-story-lore-topics-prisons-md","kind":"dossier","title":"story/lore/topics/prisons.md","locator":"story/lore/topics/prisons.md"}
+{"id":"dossier-story-lore-topics-material-culture-md-15","kind":"dossier","title":"story/lore/topics/material-culture.md","locator":"story/lore/topics/material-culture.md:15"}
+{"id":"dossier-story-lore-topics-material-culture-md-152","kind":"dossier","title":"Material culture","locator":"story/lore/topics/material-culture.md:152"}
+{"id":"dossier-story-lore-topics-material-culture-md-195","kind":"dossier","title":"Material culture","locator":"story/lore/topics/material-culture.md:195"}
+{"id":"dossier-story-lore-topics-material-culture-md-241","kind":"dossier","title":"story/lore/topics/material-culture.md","locator":"story/lore/topics/material-culture.md:241"}
+{"id":"dossier-story-lore-topics-material-culture-md-26","kind":"dossier","title":"story/lore/topics/material-culture.md","locator":"story/lore/topics/material-culture.md:26"}
+{"id":"dossier-story-lore-topics-material-culture-md-27","kind":"dossier","title":"Material culture","locator":"story/lore/topics/material-culture.md:27"}
+{"id":"dossier-story-lore-topics-material-culture-md-28","kind":"dossier","title":"story/lore/topics/material-culture.md","locator":"story/lore/topics/material-culture.md:28"}
+{"id":"dossier-story-lore-topics-material-culture-md-286","kind":"dossier","title":"Material culture","locator":"story/lore/topics/material-culture.md:286"}
+{"id":"dossier-story-lore-topics-material-culture-md-30","kind":"dossier","title":"story/lore/topics/material-culture.md","locator":"story/lore/topics/material-culture.md:30"}
+{"id":"dossier-story-lore-topics-material-culture-md-37","kind":"dossier","title":"Material culture","locator":"story/lore/topics/material-culture.md:37"}
+{"id":"dossier-story-lore-topics-material-culture-md-39","kind":"dossier","title":"story/lore/topics/material-culture.md","locator":"story/lore/topics/material-culture.md:39"}
+{"id":"dossier-story-lore-topics-material-culture-md-41","kind":"dossier","title":"story/lore/topics/material-culture.md","locator":"story/lore/topics/material-culture.md:41"}
+{"id":"dossier-story-lore-topics-material-culture-md-47","kind":"dossier","title":"story/lore/topics/material-culture.md","locator":"story/lore/topics/material-culture.md:47"}
+{"id":"dossier-story-lore-topics-material-culture-md-54","kind":"dossier","title":"Material culture","locator":"story/lore/topics/material-culture.md:54"}
+{"id":"dossier-story-lore-topics-material-culture-md-55","kind":"dossier","title":"story/lore/topics/material-culture.md","locator":"story/lore/topics/material-culture.md:55"}
+{"id":"dossier-story-lore-topics-material-culture-md-68","kind":"dossier","title":"story/lore/topics/material-culture.md","locator":"story/lore/topics/material-culture.md:68"}
+{"id":"dossier-story-lore-topics-material-culture-md-71","kind":"dossier","title":"story/lore/topics/material-culture.md","locator":"story/lore/topics/material-culture.md:71"}
+{"id":"dossier-story-lore-topics-material-culture-md-72","kind":"dossier","title":"story/lore/topics/material-culture.md","locator":"story/lore/topics/material-culture.md:72"}
+{"id":"dossier-story-lore-topics-material-culture-md-90","kind":"dossier","title":"story/lore/topics/material-culture.md","locator":"story/lore/topics/material-culture.md:90"}
+{"id":"dossier-story-lore-topics-material-culture-md-91","kind":"dossier","title":"story/lore/topics/material-culture.md","locator":"story/lore/topics/material-culture.md:91"}
+{"id":"dossier-story-lore-topics-prisons-md","kind":"dossier","title":"The prison province","locator":"story/lore/topics/prisons.md"}
 {"id":"dossier-story-lore-topics-sithis-nisswo-shadowscales-md","kind":"dossier","title":"story/lore/topics/sithis-nisswo-shadowscales.md","locator":"story/lore/topics/sithis-nisswo-shadowscales.md"}
+{"id":"dossier-story-lore-topics-sithis-nisswo-shadowscales-md-19","kind":"dossier","title":"Sithis, the Nisswo and the Shadowscales","locator":"story/lore/topics/sithis-nisswo-shadowscales.md:19"}
+{"id":"dossier-story-lore-topics-sithis-nisswo-shadowscales-md-41","kind":"dossier","title":"Sithis, the Nisswo and the Shadowscales","locator":"story/lore/topics/sithis-nisswo-shadowscales.md:41"}
+{"id":"dossier-story-lore-topics-sithis-nisswo-shadowscales-md-43","kind":"dossier","title":"Sithis, the Nisswo and the Shadowscales","locator":"story/lore/topics/sithis-nisswo-shadowscales.md:43"}
 {"id":"dossier-story-lore-topics-umbriel-md","kind":"dossier","title":"story/lore/topics/umbriel.md","locator":"story/lore/topics/umbriel.md"}
 {"id":"dossier-story-lore-tribes-md","kind":"dossier","title":"Tribes","locator":"story/lore/tribes.md"}
+{"id":"dossier-story-lore-tribes-md-111","kind":"dossier","title":"story/lore/tribes.md","locator":"story/lore/tribes.md:111"}
+{"id":"dossier-story-lore-tribes-md-92","kind":"dossier","title":"story/lore/tribes.md","locator":"story/lore/tribes.md:92"}
 {"id":"dossier-topics-ecology-encounters-loot-md","kind":"dossier","title":"story/lore/topics/ecology-encounters-loot.md","locator":"topics/ecology-encounters-loot.md"}
 {"id":"dossier-topics-lost-peoples-md","kind":"dossier","title":"story/lore/topics/lost-peoples.md","locator":"topics/lost-peoples.md"}
 {"id":"dossier-tribes-md","kind":"dossier","title":"story/lore/tribes.md","locator":"tribes.md"}
@@ -587,14 +687,21 @@
 {"id":"uesp-lore-blackrose","kind":"uesp","title":"Lore:Blackrose","locator":"Lore:Blackrose","url":"https://en.uesp.net/wiki/Lore:Blackrose"}
 {"id":"uesp-lore-blackrose-prison","kind":"uesp","title":"Lore:Blackrose Prison","locator":"Lore:Blackrose Prison","url":"https://en.uesp.net/wiki/Lore:Blackrose_Prison"}
 {"id":"uesp-lore-blackwood","kind":"uesp","title":"Lore:Blackwood","locator":"Lore:Blackwood","url":"https://en.uesp.net/wiki/Lore:Blackwood"}
+{"id":"uesp-lore-bog-willow","kind":"uesp","title":"Lore:Bog Willow","locator":"Lore:Bog Willow","url":"https://en.uesp.net/wiki/Lore:Bog_Willow"}
 {"id":"uesp-lore-bosmer","kind":"uesp","title":"Lore:Bosmer","locator":"Lore:Bosmer","url":"https://en.uesp.net/wiki/Lore:Bosmer"}
 {"id":"uesp-lore-cantemiric-velothi","kind":"uesp","title":"Lore:Cantemiric Velothi","locator":"Lore:Cantemiric Velothi","url":"https://en.uesp.net/wiki/Lore:Cantemiric_Velothi"}
+{"id":"uesp-lore-dreugh","kind":"uesp","title":"Lore:Dreugh","locator":"Lore:Dreugh","url":"https://en.uesp.net/wiki/Lore:Dreugh"}
+{"id":"uesp-lore-dunmer","kind":"uesp","title":"Lore:Dunmer","locator":"Lore:Dunmer","url":"https://en.uesp.net/wiki/Lore:Dunmer"}
+{"id":"uesp-lore-dunmer-names","kind":"uesp","title":"Lore:Dunmer Names","locator":"Lore:Dunmer Names","url":"https://en.uesp.net/wiki/Lore:Dunmer_Names"}
 {"id":"uesp-lore-elsweyr","kind":"uesp","title":"Lore:Elsweyr","locator":"Lore:Elsweyr","url":"https://en.uesp.net/wiki/Lore:Elsweyr"}
 {"id":"uesp-lore-flora-s","kind":"uesp","title":"Lore:Flora S","locator":"Lore:Flora S","url":"https://en.uesp.net/wiki/Lore:Flora_S"}
 {"id":"uesp-lore-fourth-era","kind":"uesp","title":"Lore:Fourth Era","locator":"Lore:Fourth Era","url":"https://en.uesp.net/wiki/Lore:Fourth_Era"}
+{"id":"uesp-lore-gandranen-ruins","kind":"uesp","title":"Lore:Gandranen Ruins","locator":"Lore:Gandranen Ruins","url":"https://en.uesp.net/wiki/Lore:Gandranen_Ruins"}
 {"id":"uesp-lore-gideon","kind":"uesp","title":"Lore:Gideon","locator":"Lore:Gideon","url":"https://en.uesp.net/wiki/Lore:Gideon"}
+{"id":"uesp-lore-hackwing","kind":"uesp","title":"Lore:Hackwing","locator":"Lore:Hackwing","url":"https://en.uesp.net/wiki/Lore:Hackwing"}
 {"id":"uesp-lore-helstrom","kind":"uesp","title":"Lore:Helstrom","locator":"Lore:Helstrom","url":"https://en.uesp.net/wiki/Lore:Helstrom"}
 {"id":"uesp-lore-hist","kind":"uesp","title":"Lore:Hist","locator":"Lore:Hist","url":"https://en.uesp.net/wiki/Lore:Hist"}
+{"id":"uesp-lore-jel","kind":"uesp","title":"Lore:Jel","locator":"Lore:Jel","url":"https://en.uesp.net/wiki/Lore:Jel"}
 {"id":"uesp-lore-khajiit","kind":"uesp","title":"Lore:Khajiit","locator":"Lore:Khajiit","url":"https://en.uesp.net/wiki/Lore:Khajiit"}
 {"id":"uesp-lore-knahaten-flu","kind":"uesp","title":"Lore:Knahaten Flu","locator":"Lore:Knahaten Flu","url":"https://en.uesp.net/wiki/Lore:Knahaten_Flu"}
 {"id":"uesp-lore-kothringi","kind":"uesp","title":"Lore:Kothringi","locator":"Lore:Kothringi","url":"https://en.uesp.net/wiki/Lore:Kothringi"}
@@ -603,10 +710,14 @@
 {"id":"uesp-lore-lilmothiit","kind":"uesp","title":"Lore:Lilmothiit","locator":"Lore:Lilmothiit","url":"https://en.uesp.net/wiki/Lore:Lilmothiit"}
 {"id":"uesp-lore-loriasel","kind":"uesp","title":"Lore:Loriasel","locator":"Lore:Loriasel","url":"https://en.uesp.net/wiki/Lore:Loriasel"}
 {"id":"uesp-lore-lukiul","kind":"uesp","title":"Lore:Lukiul","locator":"Lore:Lukiul","url":"https://en.uesp.net/wiki/Lore:Lukiul"}
+{"id":"uesp-lore-marsh-giant","kind":"uesp","title":"Lore:Marsh Giant","locator":"Lore:Marsh Giant","url":"https://en.uesp.net/wiki/Lore:Marsh_Giant"}
+{"id":"uesp-lore-medusa","kind":"uesp","title":"Lore:Medusa","locator":"Lore:Medusa","url":"https://en.uesp.net/wiki/Lore:Medusa"}
+{"id":"uesp-lore-mephala","kind":"uesp","title":"Lore:Mephala","locator":"Lore:Mephala","url":"https://en.uesp.net/wiki/Lore:Mephala"}
 {"id":"uesp-lore-mir-xal","kind":"uesp","title":"Lore:Mir-Xal: no page (API title lookup and namespace-130 search, 2026-11-08)","locator":"Lore:Mir-Xal"}
 {"id":"uesp-lore-murkwood","kind":"uesp","title":"Lore:Murkwood","locator":"Lore:Murkwood","url":"https://en.uesp.net/wiki/Lore:Murkwood"}
 {"id":"uesp-lore-naga","kind":"uesp","title":"Lore:Naga","locator":"Lore:Naga","url":"https://en.uesp.net/wiki/Lore:Naga"}
 {"id":"uesp-lore-netch","kind":"uesp","title":"Lore:Netch","locator":"Lore:Netch","url":"https://en.uesp.net/wiki/Lore:Netch"}
+{"id":"uesp-lore-noota-nara","kind":"uesp","title":"Lore:Noota Nara","locator":"Lore:Noota Nara","url":"https://en.uesp.net/wiki/Lore:Noota_Nara"}
 {"id":"uesp-lore-old-goldseam","kind":"uesp","title":"Lore:Old Goldseam: no page (API title lookup and namespace-130 search, 2026-11-08)","locator":"Lore:Old Goldseam"}
 {"id":"uesp-lore-padomaic-ocean","kind":"uesp","title":"Lore:Padomaic Ocean","locator":"Lore:Padomaic Ocean","url":"https://en.uesp.net/wiki/Lore:Padomaic_Ocean"}
 {"id":"uesp-lore-panther-river","kind":"uesp","title":"Lore:Panther River","locator":"Lore:Panther River","url":"https://en.uesp.net/wiki/Lore:Panther_River"}
@@ -615,16 +726,20 @@
 {"id":"uesp-lore-sithis","kind":"uesp","title":"Lore:Sithis","locator":"Lore:Sithis","url":"https://en.uesp.net/wiki/Lore:Sithis"}
 {"id":"uesp-lore-soulrest","kind":"uesp","title":"Lore:Soulrest","locator":"Lore:Soulrest","url":"https://en.uesp.net/wiki/Lore:Soulrest"}
 {"id":"uesp-lore-southern-sea","kind":"uesp","title":"Lore:Southern Sea","locator":"Lore:Southern Sea","url":"https://en.uesp.net/wiki/Lore:Southern_Sea"}
+{"id":"uesp-lore-stone-nest","kind":"uesp","title":"Lore:Stone-Nest","locator":"Lore:Stone-Nest","url":"https://en.uesp.net/wiki/Lore:Stone-Nest"}
 {"id":"uesp-lore-stormhold","kind":"uesp","title":"Lore:Stormhold","locator":"Lore:Stormhold","url":"https://en.uesp.net/wiki/Lore:Stormhold"}
 {"id":"uesp-lore-stormhold-crystal","kind":"uesp","title":"Lore:Stormhold Crystal","locator":"Lore:Stormhold Crystal","url":"https://en.uesp.net/wiki/Lore:Stormhold_Crystal"}
-{"id":"uesp-lore-tarak-shan","kind":"uesp","title":"Lore:Tarak Shan","locator":"Lore:Tarak Shan","url":"https://en.uesp.net/wiki/Lore:Tarak_Shan"}
+{"id":"uesp-lore-swamp-leviathan","kind":"uesp","title":"Lore:Swamp Leviathan","locator":"Lore:Swamp Leviathan","url":"https://en.uesp.net/wiki/Lore:Swamp_Leviathan"}
 {"id":"uesp-lore-tavia","kind":"uesp","title":"Lore:Tavia","locator":"Lore:Tavia","url":"https://en.uesp.net/wiki/Lore:Tavia"}
+{"id":"uesp-lore-telvanni","kind":"uesp","title":"Lore:Telvanni","locator":"Lore:Telvanni","url":"https://en.uesp.net/wiki/Lore:Telvanni"}
 {"id":"uesp-lore-thorn","kind":"uesp","title":"Lore:Thorn","locator":"Lore:Thorn","url":"https://en.uesp.net/wiki/Lore:Thorn"}
 {"id":"uesp-lore-toklea","kind":"uesp","title":"Lore:Toklea: no page (API title lookup and namespace-130 search, 2026-11-08)","locator":"Lore:Toklea"}
 {"id":"uesp-lore-topal-bay","kind":"uesp","title":"Lore:Topal Bay","locator":"Lore:Topal Bay","url":"https://en.uesp.net/wiki/Lore:Topal_Bay"}
+{"id":"uesp-lore-turtle","kind":"uesp","title":"Lore:Turtle","locator":"Lore:Turtle","url":"https://en.uesp.net/wiki/Lore:Turtle"}
 {"id":"uesp-lore-ultherus-swamp","kind":"uesp","title":"Lore:Ultherus Swamp","locator":"Lore:Ultherus Swamp","url":"https://en.uesp.net/wiki/Lore:Ultherus_Swamp"}
 {"id":"uesp-lore-valenwood","kind":"uesp","title":"Lore:Valenwood","locator":"Lore:Valenwood","url":"https://en.uesp.net/wiki/Lore:Valenwood"}
 {"id":"uesp-lore-vaults-of-gemin","kind":"uesp","title":"Lore:Vaults of Gemin","locator":"Lore:Vaults of Gemin","url":"https://en.uesp.net/wiki/Lore:Vaults_of_Gemin"}
+{"id":"uesp-lore-xit-xaht","kind":"uesp","title":"Lore:Xit-Xaht","locator":"Lore:Xit-Xaht","url":"https://en.uesp.net/wiki/Lore:Xit-Xaht"}
 {"id":"uesp-no-page","kind":"uesp","title":"Lore:Hatandros Bight (searched 2026-11-08: no page)","locator":"no page"}
 {"id":"uesp-uesp-search-and-page-lookup-2026-11-08-no-lore-page-for-aunike-ridge","kind":"uesp","title":"Lore:Aunike Ridge (no page)","locator":"UESP search and page lookup, 2026-11-08: no Lore page for Aunike Ridge","url":"https://en.uesp.net/w/index.php?search=Aunike+Ridge"}
 {"id":"uesp-uesp-search-and-page-lookup-2026-11-08-no-lore-page-for-julo","kind":"uesp","title":"Lore:Julo (no page)","locator":"UESP search and page lookup, 2026-11-08: no Lore page for Julo","url":"https://en.uesp.net/w/index.php?search=Julo"}

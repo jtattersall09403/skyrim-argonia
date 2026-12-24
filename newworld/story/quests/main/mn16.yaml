@@ -1072,13 +1072,13 @@ stages:
         to: velothi-ruin-23-m73
         way: country
         heading: east
-        note: round the south foot of the mesa with the white fort and then a huge white skull with smoke coming out of it up on the left, until the ground
+        note: round the south foot of the mesa with the white fort and then a huge white jawbone with smoke standing over it up on the left, until the ground
           climbs
   journal: text.journal.mn16.20
   journalText: Leaves-Two-Tracks, a hunter of Noota Nara, knows Vorannuhl. The deepest hall is shut by a bronze door that
     has never been picked. Hesh-Var has the key at his belt. He leads four Sarpa raiders who are camped in the yard and shoot
     at anyone they see. She told me that the longest of the fallen towers is hollow. I leave the village by its gate and go
-    east round the foot of the mesa, with the white fort and then a huge white skull with smoke coming out of it up on my left. Where the ground starts to
+    east round the foot of the mesa, with the white fort and then a huge white jawbone with smoke standing over it up on my left. Where the ground starts to
     climb I should see one tower standing and three lying down.
   information:
     going: 'The stone is behind a bronze door in Vorannuhl, and the key is on Hesh-Var, who leads the four Sarpa raiders in
@@ -1279,7 +1279,7 @@ topics:
   intent: 'Never-Writes-Twice, asked how to walk it. Tells: the rootworm to Tsonac for twenty-five gold, and then on foot:
     up from the quay to the market and out by the Thorn Gate, beside the Low Watch, along the road, south once over the river
     bridge, across a black swamp and up on to the chalk mesa. There is a ruined Dunmer town on the left after the swamp, Kaochalit.
-    It isn''t the one they want, and the people in it kill visitors. Go over the top between the smoking skull and the white walls
+    It isn''t the one they want, and the people in it kill visitors. Go over the top between the smoking jawbone and the white walls
     of Fort Chalkmoth. Noota Nara is on the lake at the bottom of the far side, inside a fence of burned spears. Does: nothing.'
   new: true
 - id: topic.mn16-hunter-meets
@@ -1328,7 +1328,7 @@ topics:
   stages:
   - 20
   essential: false
-  intent: 'Leaves-Two-Tracks, asked the way. Tells: go out by this gate and east round the foot of the mesa, with the white fort and then a huge white skull with smoke coming out of it up on the left. Where the ground starts to climb there is one tower standing and three lying
+  intent: 'Leaves-Two-Tracks, asked the way. Tells: go out by this gate and east round the foot of the mesa, with the white fort and then a huge white jawbone with smoke standing over it up on the left. Where the ground starts to climb there is one tower standing and three lying
     down. If they come to a red pit with houses in it, that is Joxhi, and they have gone too far. Does: nothing.'
   uses:
   - fact.mn16.road
@@ -1603,7 +1603,7 @@ review:
     - topics.topic.mn16-sarpa
     finding: The Sarpa of the mesa kill strangers on sight; these four have left them and rob.
     answer: 'sourced: story/lore/regions/middle-argonia.md (the Sarpa); place record velothi-ruin-23-m73 (people, present);
-      the west edge of the mesa is where Hanaxi Roost and Sahlpesh Cave stand'
+      the west edge of the mesa is where Winged Rock and Sawbeak Cliff stand'
   - id: L4
     severity: lore
     ids:

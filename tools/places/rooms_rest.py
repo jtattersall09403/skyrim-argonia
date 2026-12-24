@@ -52,7 +52,7 @@ def judge(sc, also: set | None = None, only: set | None = None) -> list[dict]:
     out += [{"id": b["id"], "rule": "blocks", "into": b.get("blocks"),
              "text": f"{b['id']} ({b.get('edid')}) in room {space} is in the way: "
                      f"{b.get('blocks')}: place it again " + fix.format(b["id"])}
-            for b in interiors.blocking(sc.pieces, interiors._arrivals(sc), mine, hearths=interiors._hearths(sc), walked=interiors.kit_walked(sc)) if b["id"] in mine]
+            for b in interiors.blocking(sc.pieces, interiors._arrivals(sc), mine, hearths=interiors._hearths(sc)) if b["id"] in mine]
     return out
 
 

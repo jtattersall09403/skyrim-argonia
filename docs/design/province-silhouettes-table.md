@@ -174,7 +174,7 @@ designs; never edited by hand. The measure and the pass marks are in [province-s
 | Tei-Kur | paper | frame | the folded crane's head on the common house | in one zigzag up a dry clay bank | Marzai, 0.76 |
 | Mud-Croak Mere | red clay | face | two round eyes on a mud dome as wide as a square | the shore of a black mere | Thorn, 0.62 |
 | Highwater | root and sap | crown-deck | a paper flower lit pink from inside | on the bed of a lake that has gone | Gul-Tej, 0.19 |
-| Teel-Fen | root and sap | colonnade | the young Hist's round head | at the head of a creek, with its crowd going away westward over open mud | Ashfall Cut, 0.39 |
+| Hist-Deek Fen | root and sap | colonnade | the young Hist's round head | at the head of a creek, with its crowd going away westward over open mud | Ashfall Cut, 0.39 |
 | Teth-Kasa | rope | nest | three tall poles lashed at the top, with a rope going down between them | on the water at a turn of the Kotherra channel | The Kite Hollow, 0.67 |
 | Coldbrine Mine | salt | frame | a headframe hung with salt like icicles | a white yard in green grassland | Tei-Kur, 0.53 |
 | The Weather Pans | salt | stair | the leaning stack of the salt house | salt flats behind the shore | Renhu, 0.66 |

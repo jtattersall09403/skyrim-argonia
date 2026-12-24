@@ -20,3 +20,4 @@
 {"places": ["hixinoag", "outpost-m23-m80"], "why": "The leviathan's channel lies between them; the station is come to by its own plank path from the road (its record)."}
 {"places": ["lujei", "lujei-ferry"], "why": "The lake lies between them, and the ferry along the row of oars is the way over (both records)."}
 {"place": "tribal-camp-m2-m68", "way": "path", "why": "The guards' own path comes in from the south; the nearest roads, 260 to 340 m off, lie across the lake, the river at its west foot or the ridge to the east (its approaches.json, measured), and the Unbound keep the store of stolen sap out of sight of the road."}
+{"places": ["outpost-1-m67", "outpost-2-m68"], "why": "The river lies between them: the plank walk under the nest crosses it (Thatched Reach's record), and Ranor Landing has its ferry."}

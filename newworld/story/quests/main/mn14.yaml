@@ -1811,7 +1811,7 @@ topics:
   - 10
   - 11
   essential: false
-  intent: 'Never-Writes-Twice. Tells: the rootworm to Korydon all the same, then south over the blackwater swamps, past Orji-Hael,
+  intent: 'Never-Writes-Twice. Tells: the rootworm to Korydon all the same, then south over the blackwater swamps, past Three Caps,
     whose people live in three giant mushrooms, until they come to Blackrose. The prison is east over the marsh from its quay.
     Does: nothing.'
   new: true

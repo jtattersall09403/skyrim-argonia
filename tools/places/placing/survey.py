@@ -25,7 +25,6 @@ STEP = 0.30          # a person steps up or down this much: what joins two surfa
 SHIN, HIP = 0.25, 0.9   # a spot is stood at when nothing of the fabric is in this band over it
 REACH = 2.5          # how far up head room is read
 WIDE = 0.3           # a floor has somewhere this far from its every edge (0.6 m across)
-POCKET = 6.0         # m2: floor this small and shut off from all the walked air (under a closed stair) is a hollow of the fabric
 FLAT = 0.03          # a run of wall is one face while it stays this near its line
 
 
@@ -245,10 +244,10 @@ class Survey:
             return outside_at[key]
         # a ledge is one the room's air reaches: never the hollow of a wall or the top of a slab shut in above
         room_air_at: dict = {}
+        roomy = stood & (head >= 1.2)
 
-        def in_room_air(lv, ij, over="roomy"):
-            """Whether the air just over these cells is the air over floor with headroom (`roomy`), or over floor people walk (`walked`)."""
-            key, roomy = (over, round(lv / 0.1)), (stood & (head >= 1.2)) if over == "roomy" else on_foot
+        def in_room_air(lv, ij):
+            key = round(lv / 0.1)
             if key not in room_air_at:
                 a, b = int(self.k(lv + 0.1)), int(self.k(lv + 0.3))
                 lab, _ = ndimage.label(~self.fab[:, :, a:b + 1].any(2))
@@ -283,9 +282,6 @@ class Survey:
             kind = "floor" if is_reached and wide else \
                 "floor apart" if wide and hd >= 1.2 and len(q) * CELL * CELL >= 2.0 and zz.max() - zz.min() <= 0.3 \
                 else "ledge"
-            if kind == "floor apart" and len(q) * CELL * CELL < POCKET and on_foot.any() and not in_room_air(lv, ij, "walked"):
-                shut += 1
-                continue
             if kind == "ledge" and len(q) * CELL * CELL < 0.04:
                 scrap += 1
                 continue

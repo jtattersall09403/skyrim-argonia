@@ -66,7 +66,7 @@ foundation: 'Built from the main plot (main-plot.md §5 quest 19 and §8). It st
   who never attack one another; the camp''s friendly greetings are owed by its place. The main quest ends here; the world
   stays open.'
 recordSources:
-  place: the place records of sunken-ruin-23-m112, helstrom, jal-veesa, outpost-m6-m66 (Teel-Fen), tribal-camp-m2-m68 (Karsh-Naal
+  place: the place records of sunken-ruin-23-m112, helstrom, jal-veesa, outpost-m6-m66 (Hist-Deek Fen), tribal-camp-m2-m68 (Karsh-Naal
     Camp) and fort-chalkmoth; the tree states of jal-veesa and outpost-m6-m66 (newworld/places/<place>/states.jsonl)
   lore:
   - story/design/quests/lines/main-plot.md §3, §5 quest 19, §7, §8
@@ -219,8 +219,8 @@ things:
 - id: thing.mn19.dead-hists
   kind: static
   name: Dead Hist
-  source: 'the dead twin of each tree that dies, switched on in its place: Jal-Veesa''s and Teel-Fen''s by their places''
-    own state parents, and those of Marzai, Korydon, Sarth-Hul Station and Uluo by one parent marker for the four'
+  source: 'the dead twin of each tree that dies, switched on in its place: Jal-Veesa''s and Hist-Deek Fen''s by their places''
+    own state parents, and those of Marzai, Korydon, Xal-Jum and Uluo by one parent marker for the four'
   where: six places of the nineteen where a Hist stands
 - id: door.mn.kings-gate
   kind: door
@@ -633,7 +633,7 @@ placements:
   anchor:
     place: marzai
     rule: surface
-    need: 'one parent marker for four places (Marzai, Korydon, Sarth-Hul Station and Uluo): on, each one''s living Hist, sap
+    need: 'one parent marker for four places (Marzai, Korydon, Xal-Jum and Uluo): on, each one''s living Hist, sap
       pool and people are there; off, they are gone, and the dead twin of the Hist, blackened, stands in the same spot by
       its opposite, with the pool cold'
 - ref: jal-veesa:ref:jal-veesa.STATE.HEALED
@@ -1061,7 +1061,7 @@ stages:
       - Wall of Trees, stronger
     messages:
     - The roots grow warm under your hand, and light runs out along them to every tree in the marsh. At Jal-Veesa the grey
-      bark softens, and sap runs in the pool again. At Teel-Fen the young tree puts out new leaves, and the last of the wooden
+      bark softens, and sap runs in the pool again. At Hist-Deek Fen the young tree puts out new leaves, and the last of the wooden
       figures kneeling round it has Heem-Jasa's face. In every village with a Hist, people come out of their houses to look
       up. The light goes through everyone with sap in their blood as well, and some of them have too much.
     - In the cellar of Fort Chalkmoth the dreamers sit up and begin to talk, all of them together. The woman who sits with
@@ -1268,7 +1268,7 @@ stages:
       - true
     messages:
     - All over the marsh the trees stand alone. Most of them stay green. About three in ten go grey, and then black. At Jal-Veesa
-      and at Teel-Fen the pools go cold, and the people pack what they can carry and leave.
+      and at Hist-Deek Fen the pools go cold, and the people pack what they can carry and leave.
     - At Fort Chalkmoth the dreamers stop talking in the middle of a word. The Unbound break the cellar door down and lead
       them out into the light, and the officers of the Toh-Reel-Ka shout at each other about whose fault it is.
   - removeAbility:
@@ -1563,19 +1563,19 @@ endings:
     and Nesh-Deeka; the powers that the Hists taught, stronger; every tree healed
   costs: Cuts-the-Old-Knot dead; the dreamers still in the cellar under the player's house; the Unbound waiting in the east
     halls, and Karsh-Naal Camp hostile for good; the Eye, her spells, her help and the longhouse given up
-  seen: Jal-Veesa's and Teel-Fen's trees green and their pools warm; the keep's door open to the player and the cellar's locked
+  seen: Jal-Veesa's and Hist-Deek Fen's trees green and their pools warm; the keep's door open to the player and the cellar's locked
 - id: e-use-no-rank
   when: the player used the Eye and Never-Writes-Twice is dead
   gives: the powers that the Hists taught, stronger; every tree healed; the three stones
   costs: no rank and no house
-  seen: Jal-Veesa's and Teel-Fen's trees green
+  seen: Jal-Veesa's and Hist-Deek Fen's trees green
 - id: e-take
   when: the player lifted the Eye, and Cuts-the-Old-Knot was alive to see it
   gives: the Eye (more health and magicka, half of any poison or disease, and the Eye's Gaze once a day); Knot-Breaker, one
     of Karsh-Naal Camp's own, where Hesseth sells sap and poison
   costs: Fort Chalkmoth's garrison attacks on sight, and Never-Writes-Twice and Nesh-Deeka when the player comes to them;
     no Hist blesses the player or lends them a power again; six Hists and their villages are dead
-  seen: the dead trees and empty villages of Jal-Veesa and Teel-Fen; two warriors in the east halls
+  seen: the dead trees and empty villages of Jal-Veesa and Hist-Deek Fen; two warriors in the east halls
 - id: e-take-alone
   when: the player lifted the Eye after Cuts-the-Old-Knot was dead, and spoke to her man
   gives: as e-take

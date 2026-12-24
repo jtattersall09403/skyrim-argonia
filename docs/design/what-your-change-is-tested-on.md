@@ -458,7 +458,7 @@ Each became a sentence above the same day.
 | 17:xx | quests: 4 of 5 quests read back, from a quest change that passed `make land` | A quest change | yes, `tooling/check_my_quests.sh` |
 | 2026-12-08 | Helstrom's plan: three people working in a private room not on its lock list | A person or work stop | yes, now in `make land` |
 | 2026-12-08 | Helstrom **owners** (28): owed rows a sign cure had made stale | A room, a source piece or a sign | yes, now in `make land` |
-| 2026-12-08 | Jal-Veesa and Teel-Fen **services** (1 each): a communion's reworded detail left behind in the people file | A person or work stop | yes, now in `make land` |
+| 2026-12-08 | Jal-Veesa and Hist-Deek Fen **services** (1 each): a communion's reworded detail left behind in the people file | A person or work stop | yes, now in `make land` |
 | 2026-12-09 | every place's check stale: a check-only table added to `scale.json`, a build input of every place | A change to tools/places or a shared source | yes, now in `make land` (`tooling/every_place_stamp.py`) |
 | 2026-12-09 | **still copies**: the mod pack's cut (tooling/pack_cut.py, run by the tidy) took the held models our still copies are made from, which no plugin names | A room, a source piece or a sign | no: a machine step, now kept by the cut (`held_sources`) and named by `still build` as `restage <row>` |
 | 2026-12-11 | **the world map** (143): every place given a marker type, so the map check failed on markers the fixed world file never held | The world map's markers | yes, `bash tooling/map_check.sh <main tree>`; such markers are now listed as owed, not failed |

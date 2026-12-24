@@ -390,7 +390,7 @@
   {
    "id": "stone-landing",
    "kind": "trade",
-   "what": "Cut stone comes down the river from the Xanuc diggings and is stacked for the carvers and for Thorn",
+   "what": "Cut stone comes down the river from Undercut Hill and is stacked for the carvers and for Thorn",
    "must": [
     "room at the water's edge for a stone raft",
     "the crane reaches it",

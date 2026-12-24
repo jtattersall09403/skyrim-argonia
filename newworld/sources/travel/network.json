@@ -360,7 +360,7 @@
    "mode": "boat",
    "operator": "raft-master",
    "rank": "spoke",
-   "why": "Boatmen pay landing fees at Salaxul's jetty as they work along the south shore (Salaxul record, economy)."
+   "why": "Boatmen put in at Salaxul's jetty for its salt and casks as they work along the south shore (Salaxul record, economy)."
   },
   {
    "place": "inoja",
@@ -412,7 +412,7 @@
    "mode": "boat",
    "operator": "raft-master",
    "rank": "spoke",
-   "why": "The raftman takes fares from travellers on the Lilmoth road (Delta Ferry record, economy).",
+   "why": "The ferry family take fares from travellers on the Lilmoth road (Delta Ferry record, economy).",
    "boat_class": "barge"
   },
   {
@@ -563,7 +563,7 @@
    "a": "blackrose",
    "b": "lujei-ferry",
    "mode": "boat",
-   "why": "The cable raft's short crossing to the island core."
+   "why": "The ferry boat's short crossing to the island core, along the row of oars."
   },
   {
    "a": "blackrose",
@@ -725,7 +725,7 @@
  "remote": [
   {
    "place": "outpost-7-m69",
-   "why": "Reeka-Veesa is a Sedge-Warden post on the far west of the mesa, a long walk from Stormhold by the Tenmal road. No water or road there could carry a boat or a cart, and its people seldom leave the post."
+   "why": "Sunken Grove is a Sedge-Warden post on the far west of the mesa, a long walk from Stormhold by the Tenmal road. No water or road there could carry a boat or a cart, and its people seldom leave the post."
   },
   {
    "place": "shipwreck-42-m78",

@@ -110,7 +110,7 @@ the one who taught the tombs to stand up and walk." (**X**, from the Dres coast,
 overseers that stayed, [owing-house](owing-house.md).)
 
 **Hostile to strangers, not to members.** The house's own places attack a stranger: the bound dead in the hall at
-Ovezza, the hired Naga at the Spine and Salt-Tooth Mound, the diggers at Kharraluhl and the herbalist's guards at
+Ovezza, the hired Naga at the Spine and White-Tooth Mound, the diggers at Kharraluhl and the herbalist's guards at
 Kaochalit's outer tomb. Each of them is set friendly to the house's faction, so a member walks among them unharmed.
 
 **The door shut.** Find House Cardruhn fails, with a journal entry, when the player finishes **The Walled Gallery**,
@@ -175,41 +175,41 @@ watch, the report still lies in the chest, and the player takes it. *Leads on:* 
 a Velothi watch-hold a walk south-east down the bight.
 
 **3. The Fire-Stone** (Kornakim, a ruined Velothi watch-hold on Hatandros Bight). Neeja teaches Soul Trap. A brazier
-at the top of Kornakim's tower holds a spell-lit fire that has never gone out, because a soul is bound in its
-fire-stone (a Skyrim black soul gem mesh under our name). Ervyn wants the stone (four round domes sunk in the dunes and a hooked black tower that pours white fire, with the inner hall and the ancestors' tablets beside the court; the brazier is added). Household ghosts walk the inner hall, and the
+at the top of Kornakim's tower once held a spell-lit fire, fed by a soul bound in its
+fire-stone (a Skyrim black soul gem mesh under our name). The soul is spent and the brazier is cold, but the stone is still in its socket and Ervyn wants it (four round domes sunk in the dunes and a hooked black tower; the inner rooms are entered through the broken crown of a dome and are half full of sand, and a railed beam leads out from the watch-room to the brazier). Household ghosts walk the inner rooms. The
 watch-captain's ghost stands on the tower stair (Velothi ghosts, section 9; the captain is the record's boss). The
 journal says the player may fight the ghosts or sneak past them. On the stair they kill the captain's ghost with Soul
-Trap on him, so that his soul goes into their gem, and take the fire-stone from the brazier. A hole in the courtyard
+Trap on him, so that his soul goes into their gem, and take the fire-stone from the brazier. A hatch in the courtyard
 floor leads down to a sea cave where a smugglers' crew left a cache (Coldcinder Cave in Dragonborn, a basalt sea
-cave with standing water and the skeletons of the dead, is the second interior, behind an added door in the hole);
+cave with standing water and the skeletons of the dead, is the second interior, behind an added door under the hatch);
 the journal says nothing of it, and a player who goes down finds
 300 gold and a sea-chest of goods guarded by mudcrabs. *Leads on:* Ervyn sells the stone to a buyer in Thorn for a
 great price, pays the player 200 gold and makes them a Gravewright. Then Neeja gives the player the house's real work:
-the Argonian dead of Tazhul.
+the Argonian dead of Uxith-Tzel.
 
-**4. The Pulled Stakes** (Tazhul, a Root-Folk egg station west of Inoja; Joxhi, a clay-diggers' village north of
-Inoja). Inoja's boat stop is a walk east of Tazhul. Tazhul's dead are staked along its trap-line path (the stakes are
+**4. The Pulled Stakes** (Uxith-Tzel, a Root-Folk egg station west of Inoja; Joxhi, a clay-diggers' village north of
+Inoja). Inoja's boat stop is a walk east of Uxith-Tzel. Uxith-Tzel's dead are staked along its trap-line path (the stakes are
 a stand-in, Curse of Cipactli's carved Xanmeer post under our name; the design has the lodges under the roots and
-the trap-line path running north from them), and the stakes belong to Tazhul, and its Root-Folk hunters attack
+the trap-line path running north from them), and the stakes belong to Uxith-Tzel, and its Root-Folk hunters attack
 anyone they see pulling one. Neeja teaches Conjure Ghost (Conjuration 35, Magic Expanded). The journal says "pull
 three stakes on the trap-line path" and that the player may fight the hunters or go quietly. The player sends a
 ghost through the reeds to draw the hunters off, or
 fights them. They pull three stakes, and the bog blights that rise from the graves (Curse of Cipactli's bog blight)
 they fight or leave. The house's diggers come for the bodies after. The stakes go to the house's store, the buried
-Ayleid hall at Joxhi that the village's diggers broke into and will not go back down (the design has houses dug into
-the ledges of an open clay pit). This quest shuts the Sisei-Xul's door to the player.
+Ayleid hall at Joxhi that the village's diggers broke into and will not go back down (the houses are cut into the wall of
+a flooded clay pit, and the hall's door is at the foot of the one pillar that the diggers left, reached over a neck of dry clay). This quest shuts the Sisei-Xul's door to the player.
 *Leads on:* in the buried hall, the house's man pays the player 200 gold and says Ervyn wants them for an ancestor's
 urn.
 
-**5. The Lord's Urn** (Bala Karag, a ruined Velothi road of stone arches that climbs out over the sea south of Thorn). Ervyn has a
+**5. The Lord's Urn** (Bala Karag, seven Velothi tomb-towers that stand in the sea south of Thorn, joined by arches). Ervyn has a
 buyer for the ash urn of the holding's last lord (Dragonborn's Dunmer urn, which Curse of Cipactli also carries, under
 our name). The lord's ghost and the ghosts of his halls strike with frost, as Skyrim's ghosts do, so Ervyn gives the
 player a ring of Resist Frost to break at the arcane enchanter of the Conclave of the One in Thorn, which teaches them
 the enchantment (Enchanting; Thorn's own source has only a ship interior, so the Conclave of the One is an interior
 added from Imperial and Dunmer pieces, as Thorn's record lists). The player enchants their own armour against frost.
-Bala Karag is a walk south of Thorn and across the stone causeway to the rock (seven arches of black stone walk out from the shore, each taller than the one before). The lord's ghost carries the key to the lowest hall,
-behind a barred door, where knee-deep water has trapped
-slaughterfish (the halls are stacked inside the piers, and sea water covers the floor of the barred lowest hall to the knee).
+Bala Karag is a walk south of Thorn and across the stone causeway to the rock (seven black towers go out to sea in a file, each a storey taller than the one before). The lord's ghost carries the key to the lowest hall,
+behind a barred door, where slaughterfish are trapped in a
+sunk pit (the halls are stacked inside the towers; sea water covers the floor of the barred lowest hall to the knee, and the pit in it is deep).
 (Runaways hide in the upper halls in the Chainbreakers' line, and the lord's chest is their reward too.) The player
 fights the ghosts in the upper halls or turns them, kills the lord's ghost for the key, and wades the lowest hall past
 the slaughterfish to the chest that holds the urn. *Leads on:* Ervyn sells the urn to his buyer and pays the player
@@ -287,13 +287,13 @@ for a quiet errand that Dalvela must not hear of.
 
 **10. The Steward's Ring** (Virtluush, a ruined Velothi great house inland of the bight). Ervyn wants the ring of the
 lord's house that the steward's ghost still wears. He says it is for a buyer. Virtluush is a walk north of Arorha's
-boat stop. Dalvela has bound that ghost as a guard for her own store, and an apprentice of hers tends it with her
-raised dead (three square courts lie one inside another, the tower is gone and a stair goes down into its shadow as far as a flooded cistern; the steward's ghost is the record's boss). A Sarpa lookout (King of
-the Murkmire's raider, as the ecology binds the Sarpa) shoots at anyone on the reed-path. The journal says the player
-may shoot the lookout or pass him by stealth. Inside, the cistern is a water-filled hall that the player swims across
+boat stop. Dalvela has bound that ghost as a guard for her own store, and an apprentice of hers tends it with the
+dead he has raised (three square courts lie one inside another under sheets of spider silk, and in the inmost a ramp goes down a pit of giant spiders to the halls and a flooded cistern; the steward's ghost is the record's boss). A hired archer (King of
+the Murkmire's raider) shoots at anyone on the reed-path. The journal says the player
+may shoot the archer or pass him by stealth. Inside, the cistern is a water-filled hall that the player swims across
 to reach the lower halls (the tomb has no flooded hall, so the cistern is a still water plane added in one of its
-halls). They fight Dalvela's apprentice and her dead with Sun Fire and Turn Undead, or command her dead from under
-her (Command Undead), and take the ring from the steward. In the ring's box is Ervyn's letter to the Vicecanon of
+halls). They fight Dalvela's apprentice and his dead with Sun Fire and Turn Undead, or command his dead from under
+him (Command Undead), and take the ring from the steward. In the ring's box is Ervyn's letter to the Vicecanon of
 Thorn. He offers to hand Morvayn and Dalvela over to the Vicecanon if she lets the trade go on.
 
 - *Keep the letter.* The player gives Ervyn the ring alone. In quest 12 the letter is Dalvela's proof.
@@ -305,7 +305,7 @@ order first.
 ### Act III: the house turns
 
 **11. The Night at Ixu-Maan** (Ixu-Maan, the wardens' post south of Helstrom, the last lamp before the heart of the marsh). Dalvela teaches Command Greater
-Undead (Conjuration 75, Magic Expanded). Ixu-Maan is a walk south of Helstrom. The house's Naga from Salt-Tooth Mound
+Undead (Conjuration 75, Magic Expanded). Ixu-Maan is a walk south of Helstrom. The house's Naga from White-Tooth Mound
 (Curse of Cipactli's Naga) and Dalvela's dead go into the order's grave-ground with the player, placed beside them.
 Okan-Zeel and two grave-singers stand at the clay nest-pit (the design has the clay nest-pit between the
 second and third rings of stakes). The player leads the
@@ -374,7 +374,7 @@ plays one line or the other.
 | Event | Here | In the Sisei-Xul's line |
 |---|---|---|
 | The salt dead of Coldbrine Mine's walled gallery | 1. The Demonstration: the player commands them for the house | 3. The Walled Gallery: the player stakes them. This shuts the house's door |
-| Tazhul's stakes and the store under Joxhi | 4. The Pulled Stakes: the player pulls them. This shuts the Sisei-Xul's door | 5. Drag-Marks to Joxhi: the player brings them back |
+| Uxith-Tzel's stakes and the store under Joxhi | 4. The Pulled Stakes: the player pulls them. This shuts the Sisei-Xul's door | 5. Drag-Marks to Joxhi: the player brings them back |
 | The welkynd stone under Tselan | 6. The Mason's Stone: the player takes it | 4. Under the Oldest Foundation: the player stops the house's man |
 | The *Silt Bride*'s log | 7. The Drowned Coffle: Morvayn burns it | 7. The Slaver's Log: the Vicecanon closes the stall with it |
 | The urn of Keel-Vaxa | 9. The Urn: the player steals it | 8. The Empty Niche: the player follows the thieves |
@@ -393,7 +393,7 @@ plays one line or the other.
   bindings leave the Velothi undead out for that reason), so each is Skyrim's ghost ability and shader set on a
   Dragonborn Dunmer record, as Skyrim makes its own ghosts; their attacks are frost, as Skyrim's ghosts' are.
 - **Creatures:** Curse of Cipactli's bog blight, crocodiles, serpents and Naga; Skyrim's mudcrabs and slaughterfish;
-  King of the Murkmire's Sarpa raiders (each bound in the ecology).
+  King of the Murkmire's raiders (each bound in the ecology).
 - **Grave-stakes:** a stand-in, Curse of Cipactli's carved Xanmeer totem post, under our name.
 - **The *Saltrice Queen*:** the ship interior of Thorn's main source, Thorn in Black Marsh North, at the quay.
 - **The house's mark:** a spider in a circle, on a silver token (a Skyrim amulet), a key bow (a Skyrim key) and
@@ -414,18 +414,18 @@ plays one line or the other.
 | Coldbrine Mine | Neeja in the brine-pool hollow by the crab's hole (one added door) into the far end of the walled gallery; the salt dead loose in the gallery; the old giant mudcrab; the dead digger's satchel with the spider token | 1. The Demonstration | The player commands or puts down the dead and takes the token. | Ervyn's directions; Neeja speaks first; a marker on the gallery |
 | Marshgate Watch | the sergeant at the bar on the ditch road, and his report in a chest with an easy lock in the post | 2. The Blind Gate | The player kills him, takes the report or pays him. | Neeja tells them; a marker on the watch |
 | Fort Thornmoth | the guard who lets the house's cart through (the record's hook) | 2. The Blind Gate | Neeja names him as the house's man. | Neeja tells them |
-| Kornakim | the spell-fire brazier on the tower with its fire-stone, the watch-captain's ghost on the stair, the courtyard hole to the sea cave and its cache (the record's brazier, ghost, hole and cache) | 3. The Fire-Stone | The player takes the stone. | Ervyn tells them; the stone is a named thing; a marker on the ruin |
-| Tazhul | staked graves on the trap-line path, owned by Tazhul; its hunters | 4. The Pulled Stakes | The player pulls the stakes past the hunters. | Neeja tells them; a marker on the path |
+| Kornakim | the cold brazier on the tower with its fire-stone, the watch-captain's ghost on the stair, the courtyard hatch to the sea cave and its cache (the record's brazier, ghost, hatch and cache) | 3. The Fire-Stone | The player takes the stone. | Ervyn tells them; the stone is a named thing; a marker on the ruin |
+| Uxith-Tzel | staked graves on the trap-line path, owned by Uxith-Tzel; its hunters | 4. The Pulled Stakes | The player pulls the stakes past the hunters. | Neeja tells them; a marker on the path |
 | Joxhi | the buried Ayleid hall (Root Whisper Village's Vakka Bok interior), with the house's man and its store of stakes | 4. The Pulled Stakes | The player delivers the stakes. | a marker on the hall |
 | Thorn | the arcane enchanter in the Conclave of the One (an added interior) | 5. The Lord's Urn | The player learns Resist Frost as an enchantment. | Ervyn tells them; a marker |
-| Bala Karag | the lord's ghost with the key, the barred lowest hall with knee-deep water and slaughterfish, and the chest with the lord's ash urn (the record's lord, key and lowest hall) | 5. The Lord's Urn | The player wades the lowest hall for the urn. | Ervyn tells them; the urn is a named thing; a marker on the rock |
+| Bala Karag | the lord's ghost with the key, the barred lowest hall with water to the knee, slaughterfish in its sunk pit, and the chest with the lord's ash urn (the record's lord, key and lowest hall) | 5. The Lord's Urn | The player wades the lowest hall for the urn. | Ervyn tells them; the urn is a named thing; a marker on the rock |
 | Tselan | the sealed Velothi chamber (an added interior of Redeyn Ancestral Tomb's tomb pieces) with its skeletons and a welkynd stone in its wall; Akeeta-Sul and two quarrymen at its door | 6. The Mason's Stone | The player takes the stone. | Dalvela's word; a marker on the chamber |
 | Wreck of the Silt Bride | the drowned captain with the key, the strongbox with an adept lock, the log, the shackled dead and the drowned crew (the record's strongbox and log in the ship's one interior, Icerunner's) | 7. The Drowned Coffle | The player takes the log. | Dalvela tells them; a marker on the wreck |
 | Ovezza | the barred cellar behind the market, its door carved with the spider and locked to the key; the house's hall with the bound dead in rows, the loose wraith and Morvayn in the inner room (the record's barred cellar and wraith) | 8. Below the Spider; 12 | The player is let into the inner house. | the key's sign matches the carving on the cellar door; a marker on the cellar |
 | Helstrom | the tree-minders' hall (an added interior of Hist-root pieces), its urn in a case with an expert lock, and two grave-singers | 9. The Urn | The player steals the urn. | Morvayn tells them; a marker on the hall |
 | The Spine | the house's hired Naga, its boat and boatman at the landing, and Neeja | 9. The Urn | The player gives the urn to Neeja or to the boat. | she speaks first; a marker on the landing |
-| Virtluush | the steward's ghost with the ring, Dalvela's apprentice and her dead, the Sarpa lookout on the reed-path and the water-filled cistern (the record's ghost, lookout and cistern) | 10. The Steward's Ring | The player takes the ring and finds Ervyn's letter. | Ervyn tells them; a marker on the ruin |
-| Ixu-Maan | the nest-pit, the grave-stakes, Okan-Zeel and two grave-singers at the pit, and the house's Naga from Salt-Tooth Mound placed with the player's side (the record's nest-pit and Naga) | 11. The Night at Ixu-Maan | The player leads the raid and kills the First Grave-Singer. | Morvayn's orders; a marker on the outpost |
+| Virtluush | the steward's ghost with the ring, Dalvela's apprentice and the dead he has raised, the hired archer on the reed-path and the water-filled cistern (the record's ghost, archer and cistern) | 10. The Steward's Ring | The player takes the ring and finds Ervyn's letter. | Ervyn tells them; a marker on the ruin |
+| Ixu-Maan | the nest-pit, the grave-stakes, Okan-Zeel and two grave-singers at the pit, and the house's Naga from White-Tooth Mound placed with the player's side (the record's nest-pit and Naga) | 11. The Night at Ixu-Maan | The player leads the raid and kills the First Grave-Singer. | Morvayn's orders; a marker on the outpost |
 | Kharraluhl | Dalvela at the household shrine, her diggers in the upper walls, the bound dead in the lower halls (the record's crew, halls and shrine) | 12. The House Divided | The player kills Dalvela, or spares her. | Dalvela tells them; a marker on the ruin |
 | Thorn | the *Saltrice Queen* at the quay with Ervyn by it and his crew of three (Thorn's ship interior) | 12. The House Divided | The player kills Ervyn, or spares him. | he speaks; a marker on the quay |
 | Kaochalit | the herbalist in the outer tomb, the flu-dead in the lower halls, the risen priestess and Morvayn in the hall under the well, and the spared heir there (the record's outer tomb, halls and boss) | 13. The Old Master | The player kills Morvayn and takes the house. | Morvayn's summons; a marker on the ruin |

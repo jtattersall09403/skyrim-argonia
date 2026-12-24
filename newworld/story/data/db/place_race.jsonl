@@ -1,56 +1,174 @@
 {"place_id":"abandoned-village-m10-m100","race_id":"KhajiitRace","count":7,"why":"Smugglers who bring moon sugar up from the coast by night and use the dry halls."}
+{"place_id":"acra-tiin","race_id":"ArgonianRace","count":7}
+{"place_id":"armanias","race_id":"ArgonianRace","count":8}
+{"place_id":"arorha","race_id":"ArgonianRace","count":11}
+{"place_id":"arorha","race_id":"DarkElfRace","count":1,"why":"An old trader who settled here to buy jars for Tear at the kiln mouth."}
+{"place_id":"ayiin","race_id":"ArgonianRace","count":7}
+{"place_id":"badal","race_id":"ArgonianRace","count":8}
+{"place_id":"chasepoint","race_id":"ArgonianRace","count":5}
+{"place_id":"chasepoint","race_id":"ImperialRace","count":3,"why":"The innkeeper, his grown son and the smith are of an old Soulrest family that came out along the timber road."}
+{"place_id":"estate-15-m110","race_id":"ArgonianRace","count":5}
+{"place_id":"estate-23-m106","race_id":"ArgonianRace","count":7}
+{"place_id":"farm-14-m112","race_id":"ArgonianRace","count":4}
+{"place_id":"farm-15-m111","race_id":"ArgonianRace","count":5}
+{"place_id":"farm-18-m110","race_id":"ArgonianRace","count":3}
+{"place_id":"farm-22-m104","race_id":"ArgonianRace","count":3}
+{"place_id":"farm-28-m87","race_id":"ArgonianRace","count":3}
+{"place_id":"farm-28-m89","race_id":"ArgonianRace","count":3}
 {"place_id":"farm-m1-m64","race_id":"ArgonianRace","count":2}
 {"place_id":"farm-m1-m64","race_id":"DarkElfRace","count":2,"why":"the farmer and his mother, of a family that crossed the border with its herd"}
 {"place_id":"farm-m6-m64","race_id":"ArgonianRace","count":3}
 {"place_id":"farm-m6-m64","race_id":"DarkElfRace","count":1,"why":"Galmis Urvyn, whose forebears came out of Stormhold's Dunmer minority and raised the mound beside the road."}
+{"place_id":"fort-gysilla","race_id":"ArgonianRace","count":20}
+{"place_id":"fort-reedmoth","race_id":"ArgonianRace","count":10}
 {"place_id":"fort-rustmoth","race_id":"ArgonianRace","count":9}
 {"place_id":"fort-rustmoth","race_id":"ImperialRace","count":3,"why":"a cook and her two grown children, whose family stayed on when the Legion left"}
+{"place_id":"fort-silvermoth","race_id":"ArgonianRace","count":8}
 {"place_id":"fort-thornmoth","race_id":"ArgonianRace","count":9}
 {"place_id":"fort-thornmoth","race_id":"DarkElfRace","count":1,"why":"the quartermaster, as the record says"}
 {"place_id":"fort-willowmoth","race_id":"ArgonianRace","count":7}
 {"place_id":"fort-willowmoth","race_id":"ImperialRace","count":3,"why":"sons of Legion families who stayed after the secession"}
+{"place_id":"gaweja","race_id":"ArgonianRace","count":9}
 {"place_id":"gideon","race_id":"ArgonianRace","count":46}
 {"place_id":"gideon","race_id":"BretonRace","count":1,"why":"A singer from Leyawiin who sings at the Temple of Dibella."}
-{"place_id":"gideon","race_id":"HighElfRace","count":1,"why":"The Topal Bay Company's mage, hired out of Leyawiin."}
-{"place_id":"gideon","race_id":"ImperialRace","count":19,"why":"Nibenese families two centuries settled, who hold the bench, the bank, the watch and the temple and keep shops on Blackwood Way."}
+{"place_id":"gideon","race_id":"HighElfRace","count":1,"why":"A mage whom the Topal Bay Company hired in Leyawiin."}
+{"place_id":"gideon","race_id":"ImperialRace","count":19,"why":"Nibenese families two centuries settled, who hold the bench, the bank, the watch and the temple and run shops on Blackwood Way."}
 {"place_id":"gideon","race_id":"KhajiitRace","count":3,"why":"A carter at the Coach Gate, a seller of Onkobra pottery and a novice fighter, come up from the coast for the trade and the arena."}
 {"place_id":"gideon","race_id":"RedguardRace","count":3,"why":"A tally clerk of the Castle Bank and the sworn guard of the Topal Bay Company, both hired for their trades."}
 {"place_id":"gideon","race_id":"WoodElfRace","count":1,"why":"A road courier who carries letters over the Blackwood Road."}
 {"place_id":"giovesse","race_id":"ArgonianRace","count":2}
 {"place_id":"giovesse","race_id":"ImperialRace","count":1,"why":"a ghost-hunter and digger from the Nibenay, drawn by Castle Giovesse's ghosts and Empress Tavia's cell, lodging with the keykeeper (place_note:giovesse/people, hooks)"}
+{"place_id":"guxal","race_id":"ArgonianRace","count":7}
 {"place_id":"helstrom","race_id":"ArgonianRace","count":105}
+{"place_id":"hirecan","race_id":"ArgonianRace","count":7}
+{"place_id":"hixinoag","race_id":"ArgonianRace","count":8}
+{"place_id":"homestead-29-m88","race_id":"ArgonianRace","count":2}
+{"place_id":"icalca","race_id":"ArgonianRace","count":7}
+{"place_id":"imperial-ruin-14-m109","race_id":"ArgonianRace","count":8}
+{"place_id":"imperial-ruin-18-m112","race_id":"ArgonianRace","count":5}
+{"place_id":"imperial-ruin-22-m105","race_id":"ArgonianRace","count":6}
 {"place_id":"imperial-ruin-m25-m85","race_id":"ArgonianRace","count":2}
 {"place_id":"imperial-ruin-m25-m85","race_id":"DarkElfRace","count":1,"why":"the Smuggler Boss, a Dunmer who brings moon sugar up the delta from the coast (main quest 6's cast)"}
 {"place_id":"imperial-ruin-m25-m85","race_id":"ImperialRace","count":1,"why":"Marus Venatus, of Gideon's Nibenese-descended families, who knows the town's buyers"}
+{"place_id":"inoio","race_id":"ArgonianRace","count":7}
 {"place_id":"jal-veesa","race_id":"ArgonianRace","count":13}
+{"place_id":"joxhi","race_id":"ArgonianRace","count":10}
+{"place_id":"karketa","race_id":"ArgonianRace","count":16}
+{"place_id":"khiar","race_id":"ArgonianRace","count":8}
+{"place_id":"lighthouse-9-m114","race_id":"ArgonianRace","count":4}
+{"place_id":"lilmothiit-ruin-23-m103","race_id":"ArgonianRace","count":7}
 {"place_id":"logging-camp-25-m63","race_id":"ArgonianRace","count":4}
 {"place_id":"logging-camp-25-m63","race_id":"DarkElfRace","count":2,"why":"Sawyers from Thorn's Dunmer minority, hired by the shift."}
 {"place_id":"logging-camp-m19-m101","race_id":"ArgonianRace","count":3}
-{"place_id":"logging-camp-m19-m101","race_id":"KhajiitRace","count":1,"why":"The foreman came up from the port of Soulrest with the first saw and stayed for the betting."}
+{"place_id":"logging-camp-m19-m101","race_id":"KhajiitRace","count":1,"why":"The foreman, who came up from the port of Soulrest with the first cart."}
+{"place_id":"logging-camp-m20-m107","race_id":"ArgonianRace","count":3}
+{"place_id":"luntoc","race_id":"ArgonianRace","count":5}
+{"place_id":"marzai","race_id":"ArgonianRace","count":16}
+{"place_id":"mine-16-m69","race_id":"ArgonianRace","count":4}
+{"place_id":"mine-20-m70","race_id":"ArgonianRace","count":4}
+{"place_id":"mine-25-m68","race_id":"ArgonianRace","count":4}
 {"place_id":"mine-28-m65","race_id":"ArgonianRace","count":8}
 {"place_id":"mine-28-m65","race_id":"DarkElfRace","count":1,"why":"the overseer is of House Ulvarys, planters who stayed on after the Dres were driven out"}
+{"place_id":"mine-5-m64","race_id":"ArgonianRace","count":4}
+{"place_id":"mine-5-m64","race_id":"DarkElfRace","count":2,"why":"two miners from Stormhold's Dunmer quarter"}
+{"place_id":"myroleon","race_id":"ArgonianRace","count":6}
+{"place_id":"nacydes","race_id":"ArgonianRace","count":5}
+{"place_id":"naxan","race_id":"ArgonianRace","count":8}
+{"place_id":"nemeon","race_id":"ArgonianRace","count":6}
+{"place_id":"noota-nara","race_id":"ArgonianRace","count":8}
+{"place_id":"nundi","race_id":"ArgonianRace","count":14}
+{"place_id":"oeneas","race_id":"ArgonianRace","count":6}
+{"place_id":"oju","race_id":"ArgonianRace","count":11}
 {"place_id":"olvani","race_id":"ArgonianRace","count":8}
-{"place_id":"olvani","race_id":"ImperialRace","count":1,"why":"The Company's boatman, who was posted from Gideon to the jetty."}
+{"place_id":"olvani","race_id":"ImperialRace","count":1,"why":"The Company posted him from Gideon to the jetty as its boatman."}
 {"place_id":"olvani","race_id":"KhajiitRace","count":1,"why":"A net-mender who came with a trading boat from the bay and stayed."}
+{"place_id":"outpost-1-m67","race_id":"ArgonianRace","count":4}
+{"place_id":"outpost-1-m75","race_id":"ArgonianRace","count":7}
+{"place_id":"outpost-1-m81","race_id":"ArgonianRace","count":7}
+{"place_id":"outpost-12-m63","race_id":"ArgonianRace","count":4}
+{"place_id":"outpost-14-m85","race_id":"ArgonianRace","count":5}
 {"place_id":"outpost-2-m68","race_id":"ArgonianRace","count":2}
 {"place_id":"outpost-2-m68","race_id":"DarkElfRace","count":1,"why":"the driver's great-grandson, who was born in the shell"}
-{"place_id":"outpost-23-m64","race_id":"ArgonianRace","count":3}
+{"place_id":"outpost-2-m96","race_id":"ArgonianRace","count":5}
+{"place_id":"outpost-22-m77","race_id":"ArgonianRace","count":5}
+{"place_id":"outpost-23-m64","race_id":"ArgonianRace","count":5}
 {"place_id":"outpost-23-m64","race_id":"DarkElfRace","count":1,"why":"The runner, a Dunmer of Thorn who carries word to the fort and sells dye."}
+{"place_id":"outpost-25-m71","race_id":"ArgonianRace","count":4}
+{"place_id":"outpost-28-m86","race_id":"ArgonianRace","count":5}
+{"place_id":"outpost-6-m65","race_id":"ArgonianRace","count":4}
+{"place_id":"outpost-7-m69","race_id":"ArgonianRace","count":10}
+{"place_id":"outpost-9-m85","race_id":"ArgonianRace","count":5}
+{"place_id":"outpost-m1-m61","race_id":"ArgonianRace","count":4}
 {"place_id":"outpost-m11-m102","race_id":"ArgonianRace","count":5}
-{"place_id":"outpost-m11-m102","race_id":"BretonRace","count":2,"why":"Two of the first shift were Breton shot-firers, and their line has stayed fair."}
-{"place_id":"outpost-m11-m102","race_id":"ImperialRace","count":8,"why":"Descendants of the shift that was shut in when the mine burned in 3E 427."}
 {"place_id":"outpost-m11-m63","race_id":"ArgonianRace","count":4}
 {"place_id":"outpost-m13-m65","race_id":"ArgonianRace","count":3}
-{"place_id":"outpost-m13-m65","race_id":"DarkElfRace","count":1,"why":"Dralin Uveran, the gang-master who runs the reed gang's days and keeps the strongbox key: a Dunmer of the Stormhold frontier, the region's oldest outsider people."}
+{"place_id":"outpost-m13-m65","race_id":"DarkElfRace","count":1,"why":"Dralin Uveran, the gang-master who runs the reed gang's days and carries the strongbox key, a Dunmer of the Stormhold frontier, the region's oldest outsider people."}
+{"place_id":"outpost-m13-m79","race_id":"ArgonianRace","count":6}
+{"place_id":"outpost-m13-m96","race_id":"ArgonianRace","count":4}
+{"place_id":"outpost-m14-m89","race_id":"ArgonianRace","count":4}
+{"place_id":"outpost-m15-m112","race_id":"ArgonianRace","count":4}
+{"place_id":"outpost-m15-m73","race_id":"ArgonianRace","count":5}
+{"place_id":"outpost-m16-m68","race_id":"ArgonianRace","count":4}
+{"place_id":"outpost-m16-m87","race_id":"ArgonianRace","count":4}
+{"place_id":"outpost-m17-m97","race_id":"ArgonianRace","count":4}
+{"place_id":"outpost-m18-m84","race_id":"ArgonianRace","count":4}
+{"place_id":"outpost-m19-m103","race_id":"ArgonianRace","count":5}
+{"place_id":"outpost-m20-m77","race_id":"ArgonianRace","count":4}
+{"place_id":"outpost-m20-m77","race_id":"ImperialRace","count":1,"why":"A relic-buyer from Cyrodiil, who stays here to buy unbroken Kothringi bowls."}
+{"place_id":"outpost-m21-m74","race_id":"ArgonianRace","count":5}
+{"place_id":"outpost-m22-m98","race_id":"ArgonianRace","count":4}
+{"place_id":"outpost-m23-m80","race_id":"ArgonianRace","count":5}
+{"place_id":"outpost-m25-m90","race_id":"ArgonianRace","count":4}
+{"place_id":"outpost-m3-m60","race_id":"ArgonianRace","count":4}
 {"place_id":"outpost-m6-m66","race_id":"ArgonianRace","count":3}
+{"place_id":"outpost-m9-m99","race_id":"ArgonianRace","count":4}
+{"place_id":"oxayo","race_id":"ArgonianRace","count":7}
+{"place_id":"peak-m11-m84","race_id":"ArgonianRace","count":1}
+{"place_id":"quarry-m14-m107","race_id":"ImperialRace","count":3,"why":"They come of Soulrest's old Imperial administration and began to quarry the old pit."}
+{"place_id":"quarry-m18-m109","race_id":"ArgonianRace","count":3}
+{"place_id":"renhu","race_id":"ArgonianRace","count":12}
+{"place_id":"sal-axan","race_id":"ArgonianRace","count":14}
+{"place_id":"seafalls","race_id":"ArgonianRace","count":14}
+{"place_id":"seafalls-lighthouse","race_id":"ArgonianRace","count":2}
+{"place_id":"shalaia","race_id":"ArgonianRace","count":7}
+{"place_id":"siluo","race_id":"ArgonianRace","count":6}
 {"place_id":"slough-point","race_id":"ArgonianRace","count":4}
 {"place_id":"slough-point","race_id":"ImperialRace","count":3,"why":"three descendants of the engineers who stayed"}
 {"place_id":"slough-point","race_id":"KhajiitRace","count":1,"why":"the shopkeeper, who came with a caravan and liked the heights"}
+{"place_id":"southwatch-keep","race_id":"ArgonianRace","count":9}
+{"place_id":"surkina","race_id":"ArgonianRace","count":7}
+{"place_id":"surkina","race_id":"DarkElfRace","count":1,"why":"a field hand whose family worked beside the Argonians for the same planter"}
+{"place_id":"tapauo","race_id":"ArgonianRace","count":7}
+{"place_id":"tenmal","race_id":"ArgonianRace","count":6}
+{"place_id":"tenmal","race_id":"DarkElfRace","count":2,"why":"the jeweller, from Stormhold's Dunmer quarter, and the old painter, who came to see the wall and stayed"}
 {"place_id":"thorn","race_id":"ArgonianRace","count":110}
 {"place_id":"thorn","race_id":"DarkElfRace","count":38,"why":"families descended from both sides of the old slave trade, the two trading houses, the Temple's priests and buyers for Tear"}
 {"place_id":"thorn","race_id":"ImperialRace","count":3,"why":"the clerk of papers and her father, whose family stayed when the last governor left, and the last priest of the Nine"}
+{"place_id":"tribal-camp-12-m71","race_id":"ArgonianRace","count":7}
+{"place_id":"tribal-camp-19-m79","race_id":"ArgonianRace","count":6}
+{"place_id":"tribal-camp-28-m76","race_id":"ArgonianRace","count":9}
+{"place_id":"tribal-camp-4-m91","race_id":"ArgonianRace","count":8}
+{"place_id":"tribal-camp-9-m83","race_id":"ArgonianRace","count":8}
+{"place_id":"tribal-camp-m12-m74","race_id":"ArgonianRace","count":7}
+{"place_id":"tribal-camp-m13-m77","race_id":"ArgonianRace","count":7}
+{"place_id":"tribal-camp-m16-m82","race_id":"ArgonianRace","count":6}
+{"place_id":"tribal-camp-m16-m82","race_id":"ImperialRace","count":1,"why":"The trader from Gideon who lost his mule, staying until he has his packs back."}
+{"place_id":"tribal-camp-m18-m91","race_id":"ArgonianRace","count":6}
 {"place_id":"tribal-camp-m2-m68","race_id":"ArgonianRace","count":4}
+{"place_id":"tribal-camp-m2-m71","race_id":"ArgonianRace","count":7}
+{"place_id":"tribal-camp-m22-m83","race_id":"ArgonianRace","count":6}
+{"place_id":"tribal-camp-m7-m80","race_id":"ArgonianRace","count":7}
+{"place_id":"tribal-camp-m9-m70","race_id":"ArgonianRace","count":7}
+{"place_id":"tselan","race_id":"ArgonianRace","count":7}
 {"place_id":"tsonac","race_id":"ArgonianRace","count":55}
 {"place_id":"tsonac","race_id":"DarkElfRace","count":2,"why":"buyers for Thorn trading houses who lodge at the Quay House while they buy stone and carved goods"}
+{"place_id":"tydeos","race_id":"ArgonianRace","count":6}
+{"place_id":"umpholo","race_id":"ArgonianRace","count":10}
+{"place_id":"xi-inou","race_id":"ArgonianRace","count":6}
+{"place_id":"xi-inou","race_id":"DarkElfRace","count":1,"why":"The trader in the shed came with the smugglers' boats out of Tear and stayed to sell to the boatmen."}
+{"place_id":"xibcan","race_id":"ArgonianRace","count":8}
+{"place_id":"yalugo","race_id":"ArgonianRace","count":9}
+{"place_id":"yina","race_id":"ArgonianRace","count":11}
 {"place_id":"ysan","race_id":"ArgonianRace","count":6}
 {"place_id":"ysan","race_id":"DarkElfRace","count":1,"why":"the buyer from Thorn, sent by the broker Jeer-Moza to buy stone and to find out what became of the lintels"}
+{"place_id":"yuva-goli","race_id":"ArgonianRace","count":5}

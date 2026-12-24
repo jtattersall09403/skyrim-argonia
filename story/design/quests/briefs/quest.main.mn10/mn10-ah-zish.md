@@ -114,7 +114,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there`: Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there
   - `the knight-captain's bronze disc with the mark of Vicrium`: the knight-captain's bronze disc with the mark of Vicrium
   - `the grey paste is a paralysis poison`: the grey paste is a paralysis poison
-  - `fact.mn10.vicrium-road`: Vicrium lies up the road from Seafalls: the way to Redclay Watch at the signpost, past the Weather Pans and Redclay Watch, to a hillside cut in bands of rust and yellow.
+  - `fact.mn10.vicrium-road`: Vicrium lies up the road from Seafalls: the way to Redclay Watch at the signpost, past Saltstack and Redclay Watch, to a hillside cut in bands of rust and yellow.
 
 ### I want the key to the lower galleries. (`topic.mn10-key`; stages [15]; not essential)
 - Intent: Ah-Zish, asked for the key. Tells: a hundred gold, or a good reason why he should risk burying a third. Does: nothing.
@@ -144,7 +144,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there`: Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there
   - `the knight-captain's bronze disc with the mark of Vicrium`: the knight-captain's bronze disc with the mark of Vicrium
   - `the grey paste is a paralysis poison`: the grey paste is a paralysis poison
-  - `fact.mn10.vicrium-road`: Vicrium lies up the road from Seafalls: the way to Redclay Watch at the signpost, past the Weather Pans and Redclay Watch, to a hillside cut in bands of rust and yellow.
+  - `fact.mn10.vicrium-road`: Vicrium lies up the road from Seafalls: the way to Redclay Watch at the signpost, past Saltstack and Redclay Watch, to a hillside cut in bands of rust and yellow.
 
 ### (Persuade) If smugglers are under your feet, better I clear them than your miners. (`topic.mn10-persuade`; stages [15]; not essential)
 - Intent: Ah-Zish, talked round. Tells: better the player than one of his; he gives the key. Checks: Speech 40. Does: gives thing.mn10.door-key.
@@ -175,7 +175,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there`: Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there
   - `the knight-captain's bronze disc with the mark of Vicrium`: the knight-captain's bronze disc with the mark of Vicrium
   - `the grey paste is a paralysis poison`: the grey paste is a paralysis poison
-  - `fact.mn10.vicrium-road`: Vicrium lies up the road from Seafalls: the way to Redclay Watch at the signpost, past the Weather Pans and Redclay Watch, to a hillside cut in bands of rust and yellow.
+  - `fact.mn10.vicrium-road`: Vicrium lies up the road from Seafalls: the way to Redclay Watch at the signpost, past Saltstack and Redclay Watch, to a hillside cut in bands of rust and yellow.
 
 ### Here is a hundred gold for the key. (100 gold) (`topic.mn10-pay`; stages [15]; not essential)
 - Intent: Ah-Zish. Tells: he takes the hundred gold for the widows and gives the key. Checks: 100 gold. Does: takes 100 gold, gives thing.mn10.door-key.
@@ -206,7 +206,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there`: Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there
   - `the knight-captain's bronze disc with the mark of Vicrium`: the knight-captain's bronze disc with the mark of Vicrium
   - `the grey paste is a paralysis poison`: the grey paste is a paralysis poison
-  - `fact.mn10.vicrium-road`: Vicrium lies up the road from Seafalls: the way to Redclay Watch at the signpost, past the Weather Pans and Redclay Watch, to a hillside cut in bands of rust and yellow.
+  - `fact.mn10.vicrium-road`: Vicrium lies up the road from Seafalls: the way to Redclay Watch at the signpost, past Saltstack and Redclay Watch, to a hillside cut in bands of rust and yellow.
 
 ### Who are you? (`topic.mn10-ah-zish-who`; stages [15]; not essential)
 - Intent: Ah-Zish, gallery-boss of Vicrium. Tells: he has worked these galleries since he could carry a basket. His miners are clay-diggers of the hills and families from Seafalls. Does: nothing.
@@ -236,7 +236,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there`: Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there
   - `the knight-captain's bronze disc with the mark of Vicrium`: the knight-captain's bronze disc with the mark of Vicrium
   - `the grey paste is a paralysis poison`: the grey paste is a paralysis poison
-  - `fact.mn10.vicrium-road`: Vicrium lies up the road from Seafalls: the way to Redclay Watch at the signpost, past the Weather Pans and Redclay Watch, to a hillside cut in bands of rust and yellow.
+  - `fact.mn10.vicrium-road`: Vicrium lies up the road from Seafalls: the way to Redclay Watch at the signpost, past Saltstack and Redclay Watch, to a hillside cut in bands of rust and yellow.
 
 ### (greeting) (`topic.mn10-boss-end`; stages [20, 30, 40, 41]; not essential)
 - Intent: Ah-Zish, to a player who has been here before. Tells: he is busy with the timbers. Does: nothing.
@@ -259,7 +259,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there`: Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there
   - `the knight-captain's bronze disc with the mark of Vicrium`: the knight-captain's bronze disc with the mark of Vicrium
   - `the grey paste is a paralysis poison`: the grey paste is a paralysis poison
-  - `fact.mn10.vicrium-road`: Vicrium lies up the road from Seafalls: the way to Redclay Watch at the signpost, past the Weather Pans and Redclay Watch, to a hillside cut in bands of rust and yellow.
+  - `fact.mn10.vicrium-road`: Vicrium lies up the road from Seafalls: the way to Redclay Watch at the signpost, past Saltstack and Redclay Watch, to a hillside cut in bands of rust and yellow.
   - `fact.mn10.door`: Ah-Zish carries the only key to the lower galleries, and no pick opens the door.
   - `fact.mn10.adit`: An old flooded adit on the creek bank below the headframe also leads into the lower galleries. Crocodiles nest in it, and smugglers came in by it.
 
@@ -284,7 +284,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there`: Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there
   - `the knight-captain's bronze disc with the mark of Vicrium`: the knight-captain's bronze disc with the mark of Vicrium
   - `the grey paste is a paralysis poison`: the grey paste is a paralysis poison
-  - `fact.mn10.vicrium-road`: Vicrium lies up the road from Seafalls: the way to Redclay Watch at the signpost, past the Weather Pans and Redclay Watch, to a hillside cut in bands of rust and yellow.
+  - `fact.mn10.vicrium-road`: Vicrium lies up the road from Seafalls: the way to Redclay Watch at the signpost, past Saltstack and Redclay Watch, to a hillside cut in bands of rust and yellow.
   - `fact.mn10.door`: Ah-Zish carries the only key to the lower galleries, and no pick opens the door.
   - `fact.mn10.adit`: An old flooded adit on the creek bank below the headframe also leads into the lower galleries. Crocodiles nest in it, and smugglers came in by it.
   - `fact.mn10.map`: The knights' strongbox had an old parchment map in it, showing seven towers standing in the sea and a crag shaped like a tooth on an island.

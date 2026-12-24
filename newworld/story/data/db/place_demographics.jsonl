@@ -1,26 +1,138 @@
-{"place_id":"abandoned-village-m10-m100","basis":"planned","reasoning":"A crew of moon-sugar smugglers up from the coast; the village's own people are dead or gone to Jarecai."}
+{"place_id":"abandoned-village-m10-m100","basis":"planned","reasoning":"A crew of moon-sugar smugglers up from the coast. The village's own people went to Jarecai or are dead."}
+{"place_id":"acra-tiin","basis":"planned","reasoning":"Seven families of Argonian boat people. The region's Khajiit and Bosmer sailors settle in Soulrest, across the bay."}
+{"place_id":"armanias","basis":"planned","reasoning":"Four potter families of the region's own people."}
+{"place_id":"arorha","basis":"planned","reasoning":"Clay-mound potters, with the one Dunmer who buys for Tear."}
+{"place_id":"ayiin","basis":"planned","reasoning":"All are Argonians of the people who built the place. It is small and far from any port."}
+{"place_id":"badal","basis":"planned","reasoning":"All are Argonians of the Clay-Mound People, whose families came from Aroxhu. Buyers from Archon only visit."}
+{"place_id":"chasepoint","basis":"planned","reasoning":"Argonian carters and salvagers, with an Imperial family who run the inn and the smithy, as the region has it."}
+{"place_id":"estate-15-m110","basis":"planned","reasoning":"One Argonian family, its steward and its watchman; the Bretons of the estate are long dead."}
+{"place_id":"estate-23-m106","basis":"planned","reasoning":"One Argonian family of the coast, its steward and two oarsmen."}
+{"place_id":"farm-14-m112","basis":"planned","reasoning":"One Argonian family of frog-keepers."}
+{"place_id":"farm-15-m111","basis":"planned","reasoning":"One Argonian farm family and its hired hand."}
+{"place_id":"farm-18-m110","basis":"planned","reasoning":"One Argonian farming family."}
+{"place_id":"farm-22-m104","basis":"planned","reasoning":"One Argonian family of slug-shapers."}
+{"place_id":"farm-28-m87","basis":"planned","reasoning":"All are Argonians of the people who built the place."}
+{"place_id":"farm-28-m89","basis":"planned","reasoning":"All are Argonians of the people who built the place."}
 {"place_id":"farm-m1-m64","basis":"planned","reasoning":"one household of Dunmer and Argonian by marriage"}
-{"place_id":"farm-m6-m64","basis":"as-built","reasoning":"One Dunmer-descended farmer married an Argonian, kin of Teel-Fen's wardens; their son is of his mother's people, as a child of two races is, and the hired hand is a local Argonian."}
+{"place_id":"farm-m6-m64","basis":"as-built","reasoning":"One Dunmer-descended farmer married an Argonian, kin of Hist-Deek Fen's wardens; their son is of his mother's people, as a child of two races is, and the hired hand is a local Argonian."}
+{"place_id":"fort-gysilla","basis":"planned","reasoning":"All are Argonians, of the people who made the place."}
+{"place_id":"fort-reedmoth","basis":"planned","reasoning":"The Archwardens recruit Argonians here. The officers come of old Archein families."}
 {"place_id":"fort-rustmoth","basis":"planned","reasoning":"An Archwarden garrison is Argonian; the kitchen has been in one Nibenese family since the Legion's time."}
+{"place_id":"fort-silvermoth","basis":"planned","reasoning":"A company of the Archwardens, all Argonians."}
 {"place_id":"fort-thornmoth","basis":"as-built","reasoning":"The record says that Argonian families of old Archein lines man the fort and that a Dunmer quartermaster runs the store."}
 {"place_id":"fort-willowmoth","basis":"planned","reasoning":"an Archwarden garrison in an old Legion fort"}
+{"place_id":"gaweja","basis":"planned","reasoning":"All are Argonians of the people who built the place."}
 {"place_id":"gideon","basis":"as-built","reasoning":"Gideon is the city Imperials built and Lukiul Argonians kept, so three in five of its people are Argonian where the region round it is about three in four, and a quarter are Nibenese. The Nibenese hold the posts that Cyrodiil set up here: the court, the records, the bank, the watch, the temple and the Company's chair. The road, the bank and the Company brought the few others."}
 {"place_id":"giovesse","basis":"as-built","reasoning":"The built hamlet has three sleepers. The keykeeper's shelter has the keeper's pallet and a guest's, the yam-growers' hut one sleeping platform and the guest hut a bedroll for visitors. Two are Lukiul Argonians and one is an Imperial from the Nibenay, who has come for the castle's ghosts. The record's Argonian-and-Nibenese mix is treated as a rough share."}
+{"place_id":"guxal","basis":"planned","reasoning":"One clan of the Root-Folk of Helstrom."}
 {"place_id":"helstrom","basis":"as-built","reasoning":"Helstrom as drafted is wholly Argonian. The reasoning for its region allows a licensed handful of outsiders in the city (about three of 105: a Dunmer, an Imperial and a Khajiit trader or envoy). None of them is cast. The owner has ruled that the places drafted before this plan are fine as they are."}
-{"place_id":"imperial-ruin-m25-m85","basis":"as-built","reasoning":"Nobody lives at Gideon South Watch. A band of four delta smugglers works it as a drop-point: two Argonians from the delta channels, an Imperial of Gideon's Nibenese families who knows the town's buyers, and the Dunmer who brings the moon sugar up from the coast and leads them."}
+{"place_id":"hirecan","basis":"planned","reasoning":"All are Argonians of the people who built the place. It is small and far from any port."}
+{"place_id":"hixinoag","basis":"planned","reasoning":"Five households of river-country families and old villagers, all Argonians."}
+{"place_id":"homestead-29-m88","basis":"planned","reasoning":"All are Argonians of the people who built the place."}
+{"place_id":"icalca","basis":"planned","reasoning":"Agaceph, an Argonian breed of Middle Argonia."}
+{"place_id":"imperial-ruin-14-m109","basis":"planned","reasoning":"Squatters and smugglers of the Lilmoth coast."}
+{"place_id":"imperial-ruin-18-m112","basis":"planned","reasoning":"A smugglers' crew of the Lilmoth coast."}
+{"place_id":"imperial-ruin-22-m105","basis":"planned","reasoning":"A band of islanders who rob their own road."}
+{"place_id":"imperial-ruin-m25-m85","basis":"as-built","reasoning":"Gideon South Watch has no residents. A band of four delta smugglers works it as a drop-point: two Argonians from the delta channels, an Imperial of Gideon's Nibenese families who knows the town's buyers, and the Dunmer who brings the moon sugar up from the coast and leads them."}
+{"place_id":"inoio","basis":"planned","reasoning":"All are Argonians of the Three Waters, whose families have worked the crossing for generations."}
 {"place_id":"jal-veesa","basis":"as-built","reasoning":"Jal-Veesa as drafted is wholly Argonian, all Veesa-Teeleel, courteous to Dunmer without trusting them; the Stormhold buyers who lodge on market days are visitors, not residents. The owner ruled the places drafted before this plan fine as they stand."}
+{"place_id":"joxhi","basis":"planned","reasoning":"All are Argonians of the people who built the place."}
+{"place_id":"karketa","basis":"planned","reasoning":"Fishers and weavers of the Lilmoth coast, who let no outsider settle."}
+{"place_id":"khiar","basis":"planned","reasoning":"All are Argonians of the people who built the place."}
+{"place_id":"lighthouse-9-m114","basis":"planned","reasoning":"One Argonian family tends the lamp, as the region has it: father, mother, daughter and son."}
+{"place_id":"lilmothiit-ruin-23-m103","basis":"planned","reasoning":"A smugglers' crew of the Lilmoth coast."}
 {"place_id":"logging-camp-25-m63","basis":"planned","reasoning":"Its crew comes from Thorn's riverside villages, which are part Dunmer."}
 {"place_id":"logging-camp-m19-m101","basis":"planned","reasoning":"A crew hired on the quays of Soulrest, which is mostly Argonian with a few Khajiit from the bay."}
+{"place_id":"logging-camp-m20-m107","basis":"planned","reasoning":"A small crew of the cape, all Argonian. The outsiders of the region live in Soulrest."}
+{"place_id":"luntoc","basis":"planned","reasoning":"All are Argonians, of the people who made the place."}
+{"place_id":"marzai","basis":"planned","reasoning":"All are Argonians, of the people who made the place."}
+{"place_id":"mine-16-m69","basis":"planned","reasoning":"The four quarrymen are Argonians. They sleep at Oxayo and are counted among its people."}
+{"place_id":"mine-20-m70","basis":"planned","reasoning":"All are Argonians of the people who built the place. It is small and far from any port."}
+{"place_id":"mine-25-m68","basis":"planned","reasoning":"All are Argonians of the people who built the place. It is small and far from any port."}
 {"place_id":"mine-28-m65","basis":"planned","reasoning":"everybody here is asked for by a quest or by the work: six diggers under Owings, two hired hands and the overseer"}
-{"place_id":"olvani","basis":"planned","reasoning":"A Lukiul fishing village on the coast road from Gideon, with a few who came by sea."}
+{"place_id":"mine-5-m64","basis":"planned","reasoning":"a mixed crew, as the old Dunmer families of Stormhold have always bought and dug the crystal"}
+{"place_id":"myroleon","basis":"planned","reasoning":"All are Chime-Keepers, Argonians whose people moved into the Kothringi houses."}
+{"place_id":"nacydes","basis":"planned","reasoning":"One Chime-Keeper family and their lodger, all Argonians, in a place that few outsiders reach."}
+{"place_id":"naxan","basis":"planned","reasoning":"Fishers and log-haulers of the coast, all Argonian, whose families have been at the landing since the Third Era."}
+{"place_id":"nemeon","basis":"planned","reasoning":"One Chime-Keeper family, all Argonians, who work under the water."}
+{"place_id":"noota-nara","basis":"planned","reasoning":"All are Argonians of the people who built the place. It is small and far from any port."}
+{"place_id":"nundi","basis":"planned","reasoning":"Eight Argonian households; their dead tie them to the place."}
+{"place_id":"oeneas","basis":"planned","reasoning":"Three Chime-Keeper families on an islet. The basin's tribes let no outsider settle."}
+{"place_id":"oju","basis":"planned","reasoning":"All are Argonians from Lilmoth's coast. Boatmen of other peoples sleep at the hostel and move on."}
+{"place_id":"olvani","basis":"planned","reasoning":"A Lukiul fishing village on the coast road from Gideon, with two who came by sea."}
+{"place_id":"outpost-1-m67","basis":"planned","reasoning":"Sedge-Wardens from Jal-Veesa, who are all of the tribe"}
+{"place_id":"outpost-1-m75","basis":"planned","reasoning":"A closed band of Argonian zealots."}
+{"place_id":"outpost-1-m81","basis":"planned","reasoning":"One band of Veeskhleel, who admit no other people."}
+{"place_id":"outpost-12-m63","basis":"planned","reasoning":"A hunting band of the Root-Folk of Helstrom."}
+{"place_id":"outpost-14-m85","basis":"planned","reasoning":"All are Argonians, of the people who made the place."}
 {"place_id":"outpost-2-m68","basis":"planned","reasoning":"an Argonian ferry family with one Dunmer by descent from the driver"}
+{"place_id":"outpost-2-m96","basis":"planned","reasoning":"The five who live here are Argonians. The dead Dunmer trader was a guest."}
+{"place_id":"outpost-22-m77","basis":"planned","reasoning":"All are Argonians of the people who built the place."}
 {"place_id":"outpost-23-m64","basis":"planned","reasoning":"A detachment of the fort's garrison with one runner from Thorn."}
-{"place_id":"outpost-m11-m102","basis":"planned","reasoning":"A Mine-Burner family of five above, and ten descendants of an Imperial mine's last shift below."}
+{"place_id":"outpost-25-m71","basis":"planned","reasoning":"All are Argonians of the people who built the place. It is small and far from any port."}
+{"place_id":"outpost-28-m86","basis":"planned","reasoning":"All are Argonians of the people who built the place."}
+{"place_id":"outpost-6-m65","basis":"planned","reasoning":"All are Argonians of the people who built the place. It is small and far from any port."}
+{"place_id":"outpost-7-m69","basis":"planned","reasoning":"All are Argonians of the people who built the place. It is small and far from any port."}
+{"place_id":"outpost-9-m85","basis":"planned","reasoning":"All are Argonians, of the people who made the place."}
+{"place_id":"outpost-m1-m61","basis":"planned","reasoning":"Argonians of the valley, who look after the ruin"}
+{"place_id":"outpost-m11-m102","basis":"planned","reasoning":"One family of the basin's own tribes at a watch post. The shift that worked below died or fled in 3E 427."}
 {"place_id":"outpost-m11-m63","basis":"as-built","reasoning":"The three wardens and the old woman in the cave below are Veesa-Teeleel Argonians, sent out from Jal-Veesa to work the flood hollow; nobody of another people has a reason to live here."}
 {"place_id":"outpost-m13-m65","basis":"as-built","reasoning":"Ashgate Landing is a work camp of the Owing: three Argonians serve their days under a Dunmer gang-master, as its record says. The owner ruled the places drafted before this plan fine as they stand."}
-{"place_id":"outpost-m6-m66","basis":"as-built","reasoning":"Teel-Fen's three wardens are Veesa-Teeleel Argonians, sent from Jal-Veesa to mind its young Hist. The owner ruled the places drafted before this plan fine as they stand."}
+{"place_id":"outpost-m13-m79","basis":"planned","reasoning":"A post of one tribe, all Argonians. Travellers cross and go on."}
+{"place_id":"outpost-m13-m96","basis":"planned","reasoning":"One family of the basin's own tribes."}
+{"place_id":"outpost-m14-m89","basis":"planned","reasoning":"One Naka-Desh family, a day's paddle from their own rivers."}
+{"place_id":"outpost-m15-m112","basis":"planned","reasoning":"A watch post of the Mine-Burners, a tribe of the interior. They admit no outsider to it."}
+{"place_id":"outpost-m15-m73","basis":"planned","reasoning":"A hunting camp of one tribe, all Argonians."}
+{"place_id":"outpost-m16-m68","basis":"planned","reasoning":"All are Argonians, of the people who made the place."}
+{"place_id":"outpost-m16-m87","basis":"planned","reasoning":"One family of the basin's own tribes."}
+{"place_id":"outpost-m17-m97","basis":"planned","reasoning":"A station of Helstrom's Root-Folk."}
+{"place_id":"outpost-m18-m84","basis":"planned","reasoning":"They are one family of the region's own people."}
+{"place_id":"outpost-m19-m103","basis":"planned","reasoning":"Two families of the basin's own tribes."}
+{"place_id":"outpost-m20-m77","basis":"planned","reasoning":"A family of the region's own Naka-Desh, with one lodger."}
+{"place_id":"outpost-m21-m74","basis":"planned","reasoning":"A border post of one tribe, all Argonians."}
+{"place_id":"outpost-m22-m98","basis":"planned","reasoning":"One Argonian family of the coast lives here. Travellers of other peoples pass on the river road and do not stay."}
+{"place_id":"outpost-m23-m80","basis":"planned","reasoning":"Root-Folk sent out by Helstrom's tree-minder."}
+{"place_id":"outpost-m25-m90","basis":"planned","reasoning":"One Naka-Desh family."}
+{"place_id":"outpost-m3-m60","basis":"planned","reasoning":"cutters of the Veesa-Teeleel"}
+{"place_id":"outpost-m6-m66","basis":"as-built","reasoning":"Hist-Deek Fen's three wardens are Veesa-Teeleel Argonians, sent from Jal-Veesa to mind its young Hist. The owner ruled the places drafted before this plan fine as they stand."}
+{"place_id":"outpost-m9-m99","basis":"planned","reasoning":"A station of Helstrom's Root-Folk."}
+{"place_id":"oxayo","basis":"planned","reasoning":"All are Argonians of the people who built the place. It is small and far from any port."}
+{"place_id":"peak-m11-m84","basis":"planned","reasoning":"One Chime-Keeper on watch."}
+{"place_id":"quarry-m14-m107","basis":"planned","reasoning":"One Imperial family. No Argonian will cut or load the stone of a xanmeer."}
+{"place_id":"quarry-m18-m109","basis":"planned","reasoning":"One Argonian family of stonecutters, the eleventh generation in the same cleft."}
+{"place_id":"renhu","basis":"planned","reasoning":"All are Argonians of the people who built the place."}
+{"place_id":"sal-axan","basis":"planned","reasoning":"Seven Argonian families; only people who breathe water can work here."}
+{"place_id":"seafalls","basis":"planned","reasoning":"All are Argonians of the people who built the place."}
+{"place_id":"seafalls-lighthouse","basis":"planned","reasoning":"All are Argonians of the people who built the place."}
+{"place_id":"shalaia","basis":"planned","reasoning":"All are Argonians of the Three Waters. The place is small and has no trade that brings strangers to stay."}
+{"place_id":"siluo","basis":"planned","reasoning":"All are Argonians of the Three Waters."}
 {"place_id":"slough-point","basis":"planned","reasoning":"Descendants of an Imperial building gang and the Lukiul who fed them, with one Khajiit trader."}
+{"place_id":"southwatch-keep","basis":"planned","reasoning":"The Archwardens recruit Argonians here. The captain comes of an old Archein family."}
+{"place_id":"surkina","basis":"planned","reasoning":"farm families of the Stormhold country, with one Dunmer field hand"}
+{"place_id":"tapauo","basis":"planned","reasoning":"All are Argonians of the Three Waters, kin to the families of Shalaia."}
+{"place_id":"tenmal","basis":"planned","reasoning":"pit families and river people, with the jeweller and the painter of Dunmer families"}
 {"place_id":"thorn","basis":"as-built","reasoning":"The record says that about three in four are Argonian with a large Dunmer minority and a few Imperial-descended traders. The kit gave the Dunmer the shrine court, the blue arcade, the trading houses and several shops, so they are cast there; the fields, the gangs and most of the homes are Argonian."}
+{"place_id":"tribal-camp-12-m71","basis":"planned","reasoning":"All are tribeless Naga, who are Argonians."}
+{"place_id":"tribal-camp-19-m79","basis":"planned","reasoning":"Naga are Argonians of the inner swamps. This band has no tribe."}
+{"place_id":"tribal-camp-28-m76","basis":"planned","reasoning":"Descendants of the Argonians who retook the ground from House Dres. They let no outsider settle."}
+{"place_id":"tribal-camp-4-m91","basis":"planned","reasoning":"All are Argonians of the people who built the place. It is small and far from any port."}
+{"place_id":"tribal-camp-9-m83","basis":"planned","reasoning":"All are Argonians, of the people who made the place."}
+{"place_id":"tribal-camp-m12-m74","basis":"planned","reasoning":"A band of tribeless Naga under one outcast."}
+{"place_id":"tribal-camp-m13-m77","basis":"planned","reasoning":"A Paatru band that lets no other people live beside it."}
+{"place_id":"tribal-camp-m16-m82","basis":"planned","reasoning":"One family of the region's own people, with one guest."}
+{"place_id":"tribal-camp-m18-m91","basis":"planned","reasoning":"One family of Paatru out of the inner swamp."}
 {"place_id":"tribal-camp-m2-m68","basis":"as-built","reasoning":"Karsh-Naal Camp is a tribe's own camp. All four of its people are Argonian. The owner ruled that the places drafted before this plan are fine as they are."}
+{"place_id":"tribal-camp-m2-m71","basis":"planned","reasoning":"A band of tribeless Naga. Its captive does not live there."}
+{"place_id":"tribal-camp-m22-m83","basis":"planned","reasoning":"They are one family of the region's own people."}
+{"place_id":"tribal-camp-m7-m80","basis":"planned","reasoning":"A band of tribeless Naga. The captives do not live there."}
+{"place_id":"tribal-camp-m9-m70","basis":"planned","reasoning":"All are Argonians, of the people who made the place."}
+{"place_id":"tselan","basis":"planned","reasoning":"Three households of Stone-Sleepers from Tsonac."}
 {"place_id":"tsonac","basis":"as-built","reasoning":"The Stone-Sleepers' own city, far from any road but Thorn's track: nearly everyone is Argonian. Two Dunmer buyers from Thorn lodge by the quay, as the record says."}
+{"place_id":"tydeos","basis":"planned","reasoning":"Two Chime-Keeper families on a ledge that outsiders pass and do not settle."}
+{"place_id":"umpholo","basis":"planned","reasoning":"Naka-Desh and lukiul river families, all Argonians, in a place that killed the last foreigners who settled there."}
+{"place_id":"xi-inou","basis":"planned","reasoning":"The raft-master's family and the inn's people are Argonians of the Three Waters. Trade between Archon and Morrowind has brought one Dunmer."}
+{"place_id":"xibcan","basis":"planned","reasoning":"Agaceph, an Argonian breed of Middle Argonia."}
+{"place_id":"yalugo","basis":"planned","reasoning":"All are Argonians, of the people who made the place."}
+{"place_id":"yina","basis":"planned","reasoning":"Agaceph, an Argonian breed of Middle Argonia."}
 {"place_id":"ysan","basis":"as-built","reasoning":"Ysan is Tsonac's own landing, so its people are Argonians of Tsonac and of the shore. The one outsider is the buyer who lodges here for the stone broker of Thorn, a city where about one in four is Dunmer."}
+{"place_id":"yuva-goli","basis":"planned","reasoning":"Root-Folk posted from Helstrom. No outsider lives on the point."}

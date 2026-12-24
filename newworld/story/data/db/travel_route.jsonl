@@ -13,7 +13,7 @@
 {"from_place_id":"bell-station","to_place_id":"lilmoth","travel_mode_id":"boat","distance_m":1287,"open_sea_m":0,"fare":20,"hours":2,"why":"Out to the salvage station on its island."}
 {"from_place_id":"blackrose","to_place_id":"kharaxos","travel_mode_id":"boat","distance_m":1165,"open_sea_m":0,"fare":20,"hours":1,"why":"West across the basin to the river market."}
 {"from_place_id":"blackrose","to_place_id":"korydon","travel_mode_id":"boat","distance_m":677,"open_sea_m":0,"fare":15,"hours":1,"why":"Up the channels to the town that builds Blackrose's boats."}
-{"from_place_id":"blackrose","to_place_id":"lujei-ferry","travel_mode_id":"boat","distance_m":626,"open_sea_m":0,"fare":15,"hours":1,"why":"The cable raft's short crossing to the island core."}
+{"from_place_id":"blackrose","to_place_id":"lujei-ferry","travel_mode_id":"boat","distance_m":626,"open_sea_m":0,"fare":15,"hours":1,"why":"The ferry boat's short crossing to the island core, along the row of oars."}
 {"from_place_id":"blackrose","to_place_id":"mir-xal","travel_mode_id":"boat","distance_m":1850,"open_sea_m":0,"fare":25,"hours":2,"why":"Down to Mir-Xal's quay, where Blackrose-bound goods are loaded."}
 {"from_place_id":"blackrose","to_place_id":"soulrest","travel_mode_id":"boat","distance_m":4652,"open_sea_m":398,"fare":45,"hours":3,"why":"Down Bramman's mangrove river to the sea port (argonia-4e201-state.md, Southern water)."}
 {"from_place_id":"blackrose","to_place_id":"truowa","travel_mode_id":"boat","distance_m":1426,"open_sea_m":0,"fare":20,"hours":2,"why":"South from the lake to the confluence city."}
@@ -57,7 +57,7 @@
 {"from_place_id":"lilmoth","to_place_id":"salaxul","travel_mode_id":"boat","distance_m":2623,"open_sea_m":0,"fare":30,"hours":2,"why":"West along the south shore to Salaxul's jetty."}
 {"from_place_id":"lilmoth","to_place_id":"soulrest","travel_mode_id":"boat","distance_m":5069,"open_sea_m":404,"fare":50,"hours":3,"why":"West along the south coast between the two seaports."}
 {"from_place_id":"lilmoth","to_place_id":"uluo","travel_mode_id":"boat","distance_m":1257,"open_sea_m":0,"fare":20,"hours":2,"why":"Across the delta to Lilmoth's harbour."}
-{"from_place_id":"lujei-ferry","to_place_id":"blackrose","travel_mode_id":"boat","distance_m":626,"open_sea_m":0,"fare":15,"hours":1,"why":"The cable raft's short crossing to the island core."}
+{"from_place_id":"lujei-ferry","to_place_id":"blackrose","travel_mode_id":"boat","distance_m":626,"open_sea_m":0,"fare":15,"hours":1,"why":"The ferry boat's short crossing to the island core, along the row of oars."}
 {"from_place_id":"mir-xal","to_place_id":"blackrose","travel_mode_id":"boat","distance_m":1850,"open_sea_m":0,"fare":25,"hours":2,"why":"Down to Mir-Xal's quay, where Blackrose-bound goods are loaded."}
 {"from_place_id":"noota-nara","to_place_id":"inoja","travel_mode_id":"boat","distance_m":857,"open_sea_m":0,"fare":15,"hours":1,"why":"Up the river to Noota Nara's landing."}
 {"from_place_id":"nundi","to_place_id":"lilmoth","travel_mode_id":"boat","distance_m":659,"open_sea_m":0,"fare":15,"hours":1,"why":"The short crossing of the strait."}

@@ -56,7 +56,7 @@
    "age_band_why": "head of the household with a grown son",
    "age_band": "grown",
    "personality": {
-    "situation": "the saltrice is ready to cut and his wife wants to go to Teel-Fen for sap",
+    "situation": "the saltrice is ready to cut and his wife wants to go to Hist-Deek Fen for sap",
     "attitude": "civil",
     "cares": "the water in his fields and whether the season's saltrice reaches Stormhold dry",
     "register": "plain",
@@ -96,7 +96,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "She is kin to the wardens who mind the young tree at Teel-Fen, and she brought the Hist shoot with her as a cutting when she married. She cooks for travellers because the road brings her news of the tree.",
+     "text": "She is kin to the wardens who mind the young tree at Hist-Deek Fen, and she brought the Hist shoot with her as a cutting when she married. She cooks for travellers because the road brings her news of the tree.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:farm-m6-m64/people",
@@ -123,7 +123,7 @@
    "personality": {
     "situation": "the Hist shoot she planted is drying at its tips and her husband says to wait",
     "attitude": "warm",
-    "cares": "the shoot, her kin at Teel-Fen, and whether a traveller has eaten",
+    "cares": "the shoot, her kin at Hist-Deek Fen, and whether a traveller has eaten",
     "register": "plain",
     "why": "a warden's daughter who feeds everyone who comes in from the road",
     "ties": [
@@ -153,7 +153,7 @@
     "role": "grown child"
    },
    "role": "resident",
-   "trade": "carter for the farm; takes the saltrice, the eels and Teel-Fen's gar to Stormhold",
+   "trade": "carter for the farm; takes the saltrice, the eels and Hist-Deek Fen's gar to Stormhold",
    "wealth": "W2",
    "level": null,
    "status": "alive",
@@ -227,7 +227,7 @@
     },
     {
      "aspect": "news",
-     "text": "Strangers carrying jars go south along the road at dusk. They leave it just before Teel-Fen and go over the rise to the great wooden beast.",
+     "text": "Strangers carrying jars go south along the road at dusk. They leave it just before Hist-Deek Fen and go over the rise to the great wooden beast.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:farm-m6-m64/dangers"

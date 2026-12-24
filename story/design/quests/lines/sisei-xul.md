@@ -112,7 +112,7 @@ stake every grave and to teach each other. They named themselves for the two end
 hatchling comes out, and xul is death." (**X**, from the Dres slave coast, lore §10.1, and the calendar cited above.)
 
 **The door shut.** Find the Sisei-Xul fails, with a journal entry, when the player finishes **The Pulled Stakes**,
-quest 4 of House Cardruhn's line, in which they pull the stakes of Tazhul's dead. The order then knows their face.
+quest 4 of House Cardruhn's line, in which they pull the stakes of Uxith-Tzel's dead. The order then knows their face.
 
 ## 5. The acts
 
@@ -200,21 +200,21 @@ chamber's wall (Skyrim's welkynd stone, set in an Ayleid welkynd holder from Bla
 chamber). He is the house's. The player fights the dead with Stoneflesh on them, turns them or slips past them, and
 kills the hired man or takes the stone while his back is turned (Sneak). *Leads on:* the stone goes back to
 Akeeta-Sul, who pays 150 gold. She admits, unasked, that she once sold Ervyn Cardruhn grave-goods for gold. She sends
-the player to Tazhul, an egg station a long walk south of Tsonac, where two eggs have failed and the egg-minder speaks
+the player to Uxith-Tzel, an egg station a long walk south of Tsonac, where two eggs have failed and the egg-minder speaks
 of a curse.
 
-**5. Drag-Marks to Joxhi** (Tazhul, a Root-Folk egg station in the marsh west of Inoja; Joxhi, a clay-diggers' village
-north of Inoja). The curse is the dead. Tazhul's stakes on the trap-line path have been pulled (the stakes are the
+**5. Drag-Marks to Joxhi** (Uxith-Tzel, a Root-Folk egg station in the marsh west of Inoja; Joxhi, a clay-diggers' village
+north of Inoja). The curse is the dead. Uxith-Tzel's stakes on the trap-line path have been pulled (the stakes are the
 Cipactli stand-ins, laid flat), and bog blights walk the path
 (Curse of Cipactli's bog blight). The egg-minder teaches the player Detect Dead, so that they can see the blights
 where they lie low in the reeds. The journal says "search the trap-line path". The player lays the blights with Turn
 Undead or weapons. On the path north lies one dropped stake, and the diggers of Joxhi, a short walk on, tell the
 player that strangers carry bundles into the buried hall the diggers broke into and will not go back down. Three of
 the house's men camp in the hall. Two watch the stair and one sleeps by the stakes. The journal says the player may
-fight them or go quietly, and "search the buried hall". The player takes the bundle of Tazhul's stakes (one named
+fight them or go quietly, and "search the buried hall". The player takes the bundle of Uxith-Tzel's stakes (one named
 thing) by force or by stealth. *Leads on:* the egg-minder takes the stakes back and pays 150 gold. A grave-singer's
 work follows, and Okan-Zeel asks for the stranger who did it. The journal marks the tree-minders' hall at Helstrom.
-A rootworm runs to Helstrom from Aroxhu, a walk west of Tazhul.
+A rootworm runs to Helstrom from Aroxhu, a walk west of Uxith-Tzel.
 
 **6. Grave-Iron** (Tsonac; Balormaak, a ruined Velothi town on the eastern mesa). Okan-Zeel sends the player back to
 Tsonac to learn grave-iron from Gam-Meesh. A spike of it, driven through a raised body, holds it down. The stage opens
@@ -222,7 +222,7 @@ the recipe at his forge (the open stone forge hall on Tsonac's lower terrace hol
 armour workbench the record gives): two iron ingots and a salt pile from Coldbrine (Smithing; the salt pile is
 Skyrim's ingredient, which Coldbrine's record gives). The spike is a dagger of ours under our name, with Skyrim's
 silver-weapon keyword, so the undead take extra harm from it as they do from Skyrim's silver swords. Skeletons walk
-the cellars of Balormaak, a walk east of Tsonac onto the mesa, and Ayiin's children have seen torches there at night.
+the cellars of Balormaak, a walk east of Tsonac onto the mesa, and Ayiin's quarrymen have seen torches there at night.
 The house has raised a Velothi captain in the tower crypt to guard a cache (the captain is the record's boss,
 Skyrim's skeleton under our name). The player forges three spikes and
 goes in. The journal says the player may fight through the skeletons in the cellars or sneak past them in the silt.
@@ -257,7 +257,7 @@ player meets it in this order.
 
 - *In the hall.* Okan-Zeel tells the player that the urn holds a Hist-poisoner whose soul must never go free. A
   raftsman saw the thieves pole west to the Spine, where a tribeless Naga band waits for the house's boat. The
-  journal says "recover the urn from the Naga camp at Hiss-Bank", and the marker covers the camp, a walk west along
+  journal says "recover the urn from the Naga camp at the Spine", and the marker covers the camp, a walk west along
   the river bank.
 - *At the camp.* The Naga (Curse of Cipactli's Naga) are hired and attack strangers. The journal says the
   player may fight them or go in quietly. The urn is in a chest with an expert lock in the den of the band's seer
@@ -278,10 +278,11 @@ player meets it in this order.
 *Leads on:* asked about Keel-Vaxa, Okan-Zeel says what he was and admits nothing else. The journal records that she
 lied about the poisoner. Whatever the player chose, she sends them to the order's enchanter in the hall.
 
-**9. The Humming Door** (Helstrom; Sethiral, a ruined Velothi holding at Yina). The order's enchanter gives the player
+**9. The Humming Door** (Helstrom; Ald Sethan, a ruined Velothi holding at Yina). The order's enchanter gives the player
 a blade enchanted with Turn Undead and asks them to break it at the arcane enchanter in the hall. That teaches them
-the enchantment (Enchanting). Sethiral's sealed door hums at night (the design has two towers on one foot with an outer door on
-the landward side; the upper halls are sound and the lower halls are shut). The house has bound the household's
+the enchantment (Enchanting). Ald Sethan's sealed door hums at night (it has two towers, one on the bank with an outer door on the
+landward side and one standing in the river; a vaulted hall runs under the river between them, the river makes its
+sealed door hum, and the store's keeper comes and goes by boat through the far tower). The house has bound the household's
 ghost behind it to guard its second stake store, and Yina's eldest will pay 300 gold to anyone who opens it quietly.
 Yina is a walk south of Arorha's boat stop. The player enchants their own weapon with Turn Undead and goes down past
 the ghosts in the upper halls (Velothi ghosts, section 9) and the river crocodiles at the landing (Curse of
@@ -306,7 +307,7 @@ journal marks the outpost, a walk south of Helstrom.
 
 **11. The Egg Pools** (Ixu-Maan, the wardens' post south of Helstrom, the last lamp before the heart of the marsh). The order teaches Poison Spray
 (Destruction, Magic Expanded), as old marsh fighters used it. The raid has begun when the player arrives. Naga hired
-from Salt-Tooth Mound swarm the clay nest-pit (the Naga are Curse of Cipactli's; the design has the clay nest-pit
+from White-Tooth Mound swarm the clay nest-pit (the Naga are Curse of Cipactli's; the design has the clay nest-pit
 between the second and third rings of stakes), and
 Dalvela Cardruhn's bound dead walk among the grave-stakes (the Cipactli stand-ins). Okan-Zeel stands at the nest-pit
 with two grave-singers, placed there and fighting. The player kills the Naga at the pit, lays the dead and kills the
@@ -390,7 +391,7 @@ player plays one line or the other.
 | Event | Here | In House Cardruhn's line |
 |---|---|---|
 | The salt dead of Coldbrine Mine's walled gallery | 3. The Walled Gallery: the player finds the dead raised and stakes them. This shuts the house's door | 1. The Demonstration: the player commands them for the house on the day they join |
-| Tazhul's stakes and the store under Joxhi | 5. Drag-Marks to Joxhi: the player brings the stakes back | 4. The Pulled Stakes: the player pulls them. This shuts the Sisei-Xul's door |
+| Uxith-Tzel's stakes and the store under Joxhi | 5. Drag-Marks to Joxhi: the player brings the stakes back | 4. The Pulled Stakes: the player pulls them. This shuts the Sisei-Xul's door |
 | The welkynd stone under Tselan | 4. Under the Oldest Foundation: the player stops the house's man | 6. The Mason's Stone: the player takes it for the house |
 | The *Silt Bride*'s log | 7. The Slaver's Log: the player takes it to the Vicecanon's factor | 7. The Drowned Coffle: the player takes it to Morvayn to burn |
 | The urn of Keel-Vaxa | 8. The Empty Niche: the player follows the thieves | 9. The Urn: the player steals it |
@@ -432,14 +433,14 @@ player plays one line or the other.
 | Coldbrine Mine | the dead digger's satchel, holding a soul gem and the spider token | 3. The Walled Gallery | The player learns whose work it is. | the token is a named thing |
 | Tselan | the sealed Velothi chamber under the oldest foundation (an added interior of Redeyn's pieces), with its skeletons, the house's hired man and a welkynd stone in its wall | 4. Under the Oldest Foundation | The player takes the stone back. | the elder tells them; a marker on the chamber |
 | Tsonac | Akeeta-Sul by the stone ring round the sleeping Hist, and Gam-Meesh at his forge | 4. Under the Oldest Foundation; 6. Grave-Iron | They teach Stoneflesh and grave-iron. | their trades, as the record has them; markers |
-| Tazhul | pulled stakes and bog blights on the trap-line path, and one dropped stake on the path north | 5. Drag-Marks to Joxhi | The player lays the blights and follows the path. | the egg-minder tells them; Detect Dead shows the blights; a marker on the path |
-| Joxhi | the buried Ayleid hall, with three of the house's men and the bundle of Tazhul's stakes | 5. Drag-Marks to Joxhi | The player takes the stakes by force or stealth. | the diggers tell them of the hall; a marker on the hall |
+| Uxith-Tzel | pulled stakes and bog blights on the trap-line path, and one dropped stake on the path north | 5. Drag-Marks to Joxhi | The player lays the blights and follows the path. | the egg-minder tells them; Detect Dead shows the blights; a marker on the path |
+| Joxhi | the buried Ayleid hall, with three of the house's men and the bundle of Uxith-Tzel's stakes | 5. Drag-Marks to Joxhi | The player takes the stakes by force or stealth. | the diggers tell them of the hall; a marker on the hall |
 | Helstrom | the tree-minders' hall (an added interior built from King of the Murkmire's Hist-root pieces) with its arcane enchanter, Okan-Zeel, the order's enchanter and an urn niche | 5 to 10, and the ending | The order's mother hall: ranks, teaching and the urn. | its door shows its name; markers |
-| Balormaak | the raised Velothi captain in the tower crypt, with the house's cache and its letter (the record's crypt and boss) | 6. Grave-Iron | The player kills the captain with grave-iron and finds the letter. | Ayiin's children speak of torches; a marker on the cellars |
+| Balormaak | the raised Velothi captain in the tower crypt, with the house's cache and its letter (the record's crypt and boss) | 6. Grave-Iron | The player kills the captain with grave-iron and finds the letter. | Ayiin's quarrymen speak of torches; a marker on the cellars |
 | Wreck of the Silt Bride | the drowned captain's strongbox at the stern-cabin end of the ship's one interior (Icerunner's), its key on him, holding the log | 7. The Slaver's Log | The player takes the log. | a marker on the wreck; the log is a named thing |
 | Thorn | the Vicecanon's factor in the Vicecanons' hall, and the Cardruhns' stall in the market square, which closes after quest 7 | 7. The Slaver's Log | The player hands over the log, and the stall shuts. | markers; the stall's trader and goods switched off |
 | The Spine | the hired Naga, a chest with an expert lock in the seer's den holding the urn, and Neeja apart at the landing | 8. The Empty Niche | The player takes the urn and hears Neeja. | a marker on the camp, then on Neeja; she speaks first |
-| Sethiral | the humming door with the bound ghost behind it, the house's stakes and the store-keeper with the spider key (the record's door and ghost) | 9. The Humming Door | The player opens the door and takes the key. | Yina's eldest tells them; a marker on the ruin |
+| Ald Sethan | the humming door with the bound ghost behind it, the house's stakes and the store-keeper with the spider key (the record's door and ghost) | 9. The Humming Door | The player opens the door and takes the key. | Yina's eldest tells them; a marker on the ruin |
 | Ovezza | the barred cellar behind the market, its door carved with the spider and locked to the key; the bound dead in rows and the wraith before the inner room (the record's barred cellar and wraith) | 10. The Barred Cellar | The player breaks into the house's hall and takes Morvayn's letter. | the key's sign matches the carving on the cellar door; a marker on the cellar |
 | Ixu-Maan | the nest-pit with the Salt-Tooth Naga, the bound dead among the grave-stakes, Okan-Zeel and two grave-singers at the pit, and a captain of the house with the orders (the record's nest-pit and Naga) | 11. The Egg Pools | The player breaks the raid. | Okan-Zeel's letter; a marker on the outpost |
 | Kharraluhl | the house's diggers in the upper walls, the bound dead in the lower halls and the bundle of stakes at the household shrine (the record's scavenger crew, lower halls and shrine) | 12. The Thrall Ship | The player takes the stakes. | the orders; a marker on the ruin |
@@ -462,7 +463,7 @@ named thing taken or a named person dead, and the spell is the way through that 
 
 - *Place records:* Coldbrine Mine (the risen salt dead and the crab's hole), Tselan (the welkynd stone and the
   house's man), Joxhi (the house's store in the buried hall), Helstrom (the tree-minders' hall and its urn niche),
-  Sethiral (the house's stake store behind the humming door), Ovezza (the house's hall in the barred cellar),
+  Ald Sethan (the house's stake store behind the humming door), Ovezza (the house's hall in the barred cellar),
   Ixu-Maan (the order's grave-ground), Kharraluhl (the house's diggers and bound dead) and Kaochalit (Morvayn's seat
   and the back way) take the rows above as promises.
 - *The cast roster* takes the people of section 3, with the house's family name Cardruhn.

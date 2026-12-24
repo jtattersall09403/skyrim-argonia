@@ -37,18 +37,18 @@ rings the lane lights, orange the lamps already there).
   boards a post, the main place highest, each turned along the shortest drawn route out of the fork.
 - **What the arms name** (the places a newcomer seeks): the Hist Square, the Xanmeer, the Market Cave, the Landing,
   the halls (the Council House, the Tree-Minders' Hall, the Levy's Post, the Market Smithy), the ways out (the South
-  Gate's road to Hutan-Ketu, the north road to Gaxu-Reet, the East Causeway), and on a lane's arm the lane's chief
+  Gate's road to Wamasu-Uxith, the north road to Thtithil-Gah, the East Causeway), and on a lane's arm the lane's chief
   door (the Weavers' Hall, the Smokehouse, the Feather Exchange, the Carvers' Hall). Each arm points the shortest way
   along the drawn streets.
 
 | Post | Where | Arms |
 |---|---|---|
-| F1 | Market Street leaves the West Road, inside the Xanmeer Way | the Xanmeer; Gaxu-Reet; the Market Cave; the Hist Square |
+| F1 | Market Street leaves the West Road, inside the Xanmeer Way | the Xanmeer; Thtithil-Gah; the Market Cave; the Hist Square |
 | F2 | Heights Lane leaves the West Road, where a new 16 m walk crosses to the Market Cave | the Xanmeer; the Market Cave; the Hist Square; the Weavers' Hall |
 | F3 | the East Causeway meets Market Street, by the Market Cave Square | the Xanmeer; the Market Cave; the Hist Square; the East Causeway |
 | F4 | Mud Lane leaves the West Road | the Smokehouse; the Xanmeer; the Hist Square; the South Gate |
 | F5 | Mound Lane leaves the West Road | the Feather Exchange; the Xanmeer; the Hist Square; the South Gate |
-| F6 | the West Road and the Hist Road part, inside the South Gate | the Hist Square; the Market Cave; the Feather Exchange; Hutan-Ketu |
+| F6 | the West Road and the Hist Road part, inside the South Gate | the Hist Square; the Market Cave; the Feather Exchange; Wamasu-Uxith |
 | F7 | Market Street's foot on the Hist Road | the Market Cave; the Xanmeer; the Hist Square; the South Gate |
 | F8 | Root Lane's foot on the Hist Road | the Carvers' Hall; the Hist Square; the Market Cave |
 | F13 | the Levy's Post's walk leaves the Hist Road | the Levy's Post; the Hist Square; the South Gate |
@@ -75,7 +75,7 @@ Nesh-Deeka. And need more signposts generally in the city, at regular intervals 
 - Each post between forks has four boards: the Xanmeer; the Hist Square (on the Landing Walk both the Hist Square and
   the Landing); and the nearest named place ahead and behind along the way (the Market Cave, the South Gate, the
   Weavers' Hall, the Smokehouse, the Feather Exchange, the Carvers' Hall, the Root Talk House, the Council House, the
-  Tree-Minders' Hall, Gaxu-Reet, the East Causeway), each turned along its shortest drawn route.
+  Tree-Minders' Hall, Thtithil-Gah, the East Causeway), each turned along its shortest drawn route.
 - Each pole stands on the verge, clear of every walk (its half width plus 45), every door (3 m) and anything over it
   or under its crossbar (rays down onto the real triangles); its crossbar points away from the way.
 

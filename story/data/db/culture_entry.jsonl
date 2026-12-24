@@ -928,7 +928,7 @@
 {"culture_sheet_id":"culture.region.hist-heartland","kind":"oath","ord":0,"text":"By the root that holds us.","source":"inferred"}
 {"culture_sheet_id":"culture.region.hist-heartland","kind":"oath","ord":1,"text":"As the tree hears it.","source":"inferred"}
 {"culture_sheet_id":"culture.region.hist-heartland","kind":"rumour","ord":0,"text":"An Unbound cell has been cutting at the edge of a grove.","source":"inferred"}
-{"culture_sheet_id":"culture.region.hist-heartland","kind":"rumour","ord":1,"text":"The Held Breath's seal leaks more each year. The Rootworm keepers will not reseal it unpaid.","source":"inferred"}
+{"culture_sheet_id":"culture.region.hist-heartland","kind":"rumour","ord":1,"text":"Stone Claws's seal leaks more each year. The Rootworm keepers will not reseal it unpaid.","source":"inferred"}
 {"culture_sheet_id":"culture.region.hist-heartland","kind":"taboo","ord":0,"text":"Cutting or burning near a grove; the grove is the city.","source":"world/sources/lore/helstrom.md"}
 {"culture_sheet_id":"culture.region.hist-heartland","kind":"taboo","ord":1,"text":"Leading outsiders to a Hist without the minder's leave.","source":"world/sources/lore/topics/hist-and-sap.md"}
 {"culture_sheet_id":"culture.region.hist-heartland","kind":"value","ord":0,"text":"The health of the tree before any person's comfort.","source":"world/sources/lore/topics/hist-and-sap.md"}

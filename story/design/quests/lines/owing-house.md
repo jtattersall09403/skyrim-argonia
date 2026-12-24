@@ -102,12 +102,12 @@ living and want nothing of the dead.
 
 | Place | What the family has there | Chainbreakers' quest |
 |---|---|---|
-| the Thirsty Jugs | a guar herder's Owing, sold on to the farm | Who Breaks Chains |
+| Smoking Byre | a guar herder's Owing, sold on to the farm | Who Breaks Chains |
 | Coldbrine Mine | six diggers locked in the bunk shed, and an overseer | 1. The Salt Shed |
 | Stormhold | catchers hunting a runaway in the Silyanorn tunnels, and the family's factor | 2. The Catchers Below |
 | Tenmal Pits | three delvers behind the old wall, bought by the pit-boss | 3. Behind the Old Wall |
-| The Crooked Causeway | Fenas Ulvarys, two catchers and the Vandrel family's Owing | 4. The Dunmer's Field |
-| Ranvos Landing | the ferry family's Owing and two catchers | 5. The Ferryman's Price |
+| Crooked Causeway | Fenas Ulvarys, two catchers and the Vandrel family's Owing | 4. The Dunmer's Field |
+| Ranor Landing | the ferry family's Owing and two catchers | 5. The Ferryman's Price |
 | Thornway Watch | wardens who set Owings on carters and sell them to the family | 6. The Toll Chain |
 | Bala Karag | catchers waiting for runaways at the causeway | 7. Out by Sea |
 | Redclay Watch | the family's fighters, sent against a runaway | 8. Hold the Watch |

@@ -72,7 +72,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice`: the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice
 
 ### How do I walk to Noota Nara from Tsonac? (`topic.mn16-on-foot`; stages [12, 15, 17, 20]; not essential)
-- Intent: Never-Writes-Twice, asked how to walk it. Tells: the rootworm to Tsonac for twenty-five gold, and then on foot: up from the quay to the market and out by the Thorn Gate, beside the Low Watch, along the road, south once over the river bridge, across a black swamp and up on to the chalk mesa. There is a ruined Dunmer town on the left after the swamp, Kaochalit. It isn't the one they want, and the people in it kill visitors. Go over the top between the smoking skull and the white walls of Fort Chalkmoth. Noota Nara is on the lake at the bottom of the far side, inside a fence of burned spears. Does: nothing.
+- Intent: Never-Writes-Twice, asked how to walk it. Tells: the rootworm to Tsonac for twenty-five gold, and then on foot: up from the quay to the market and out by the Thorn Gate, beside the Low Watch, along the road, south once over the river bridge, across a black swamp and up on to the chalk mesa. There is a ruined Dunmer town on the left after the swamp, Kaochalit. It isn't the one they want, and the people in it kill visitors. Go over the top between the smoking jawbone and the white walls of Fort Chalkmoth. Noota Nara is on the lake at the bottom of the far side, inside a fence of burned spears. Does: nothing.
 - May state:
 - What the player does at these stages (set it up: who, where, what danger, what they need):
   - One-Handed: fight (npc.mn16.sarpa-2)

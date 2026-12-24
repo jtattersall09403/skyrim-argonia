@@ -30,7 +30,7 @@ Checks (after the second row): draft check PASS; check 17/17; promises PASS; pro
   decision 2026-12-06); pg03 walked (film pg03-3d4e): MN01-MN05 fully proven. pg08's stage 10 now also teaches a battlemage's
   pick (Flames, Oakflesh, Conjure Familiar, a skill raised before each; hasspell per spell on the builder's copies):
   plugin d1c38015d718: pg08 walked (film pg08-d1c3; all four spells held, Flames/Oakflesh as copies) and proven.
-  F016 seen. Outposts: camp F019, Teel-Fen F003 cured; Ashgate Dralin first out of the hold (owner). Core exchange
+  F016 seen. Outposts: camp F019, Hist-Deek Fen F003 cured; Ashgate Dralin first out of the hold (owner). Core exchange
   first (f8eddbbdf). 7c1b: pg02, pg36 (lock seen), pg38 PASS. 5d10 (with a1c4's Argonia.esp): pg28 (wake, visitor;
   stage 10 by console: theft trigger F017 open) and pg08 (four spells, Never., attack) PASS; pg09 thief attacks, line
   not caught. a8ab: pg28 bedroll PlayerFaction-owned, pg09 thief by the lever, pg37 cage+door at 398, pg39/pg40

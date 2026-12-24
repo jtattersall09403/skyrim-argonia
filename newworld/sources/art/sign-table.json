@@ -228,7 +228,7 @@
       "trade": "inn",
       "places": [
         "Bell Station",
-        "Uzu-Tegh"
+        "Basket Willow"
       ],
       "verdict": "held",
       "piece": "held: Jokerine's inn board (static ArgoniaOwn.esp:00C3DD, found by \"inn sign\": a tankard, a loaf and wheat on a vanilla-style board on its own post), hung where the drafter judges it fits the place's culture; where it does not, the drafter hangs no board or another held one",
@@ -239,7 +239,7 @@
       "trade": "general",
       "places": [
         "Fort Reedmoth",
-        "Teth-Kasa",
+        "Ropewalk",
         "Southwatch Keep"
       ],
       "verdict": "held",

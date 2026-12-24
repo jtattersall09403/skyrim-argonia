@@ -1,361 +1,406 @@
-{"place_id":"abandoned-village-2-m104","seq":0,"kit_id":"argonian-stilt-reed","part":"Leviathan set"}
-{"place_id":"abandoned-village-2-m104","seq":1,"kit_id":"wild-deep"}
-{"place_id":"abandoned-village-9-m97","seq":0,"kit_id":"argonian-stilt-reed"}
-{"place_id":"abandoned-village-9-m97","seq":1,"kit_id":"root-and-sap"}
-{"place_id":"abandoned-village-9-m97","seq":2,"kit_id":"wild-deep"}
-{"place_id":"abandoned-village-m10-m100","seq":0,"kit_id":"argonian-stilt-reed","part":"Mine-Burner set"}
-{"place_id":"abandoned-village-m10-m100","seq":1,"kit_id":"root-and-sap"}
-{"place_id":"abandoned-village-m11-m107","seq":0,"kit_id":"root-and-sap"}
-{"place_id":"abandoned-village-m11-m107","seq":1,"kit_id":"argonian-stilt-reed","part":"rot range"}
+{"place_id":"abandoned-village-2-m104","seq":0,"kit_id":"argonian-stilt-reed","part":"the huts, the leaning platform and the steps over the rim"}
+{"place_id":"abandoned-village-2-m104","seq":1,"kit_id":"wild-deep","part":"the burrow and the den"}
+{"place_id":"abandoned-village-9-m97","seq":0,"kit_id":"argonian-stilt-reed","part":"the five huts, each set on its side"}
+{"place_id":"abandoned-village-9-m97","seq":1,"kit_id":"root-and-sap","part":"the slanting root that is the way up"}
+{"place_id":"abandoned-village-9-m97","seq":2,"kit_id":"wild-deep","part":"the hollow under the slab"}
+{"place_id":"abandoned-village-m10-m100","seq":0,"kit_id":"argonian-stilt-reed","part":"the halls and the walkways, with the Mine-Burner set"}
+{"place_id":"abandoned-village-m10-m100","seq":1,"kit_id":"root-and-sap","part":"the roots and the grave hollow"}
+{"place_id":"abandoned-village-m11-m107","seq":0,"kit_id":"root-and-sap","part":"the vine halls and the root with its path"}
+{"place_id":"abandoned-village-m11-m107","seq":1,"kit_id":"wild-deep","part":"the cave"}
+{"place_id":"abandoned-village-m11-m107","seq":2,"kit_id":"imperial-workings","part":"the end of the tunnel"}
 {"place_id":"abandoned-village-m4-m109","seq":0,"kit_id":"argonian-stilt-reed","part":"drowned range"}
-{"place_id":"acra-tiin","seq":0,"kit_id":"wreck-timber"}
-{"place_id":"agia-nero","seq":0,"kit_id":"imperial-frontier","part":"ruin set"}
+{"place_id":"acra-tiin","seq":0,"kit_id":"wreck-timber","part":"upturned hulls in three sizes and the jetty"}
+{"place_id":"agia-nero","seq":0,"kit_id":"imperial-frontier"}
 {"place_id":"agia-nero","seq":1,"kit_id":"imperial-workings"}
-{"place_id":"amalaja","seq":0,"kit_id":"woven-reed"}
-{"place_id":"amalaja","seq":1,"kit_id":"floating"}
+{"place_id":"amalaja","seq":0,"kit_id":"woven-reed","part":"the hoops, the double wall and the throats"}
+{"place_id":"amalaja","seq":1,"kit_id":"floating","part":"the boats in the mouth"}
 {"place_id":"aphon-belvedere","seq":0,"kit_id":"imperial-frontier"}
 {"place_id":"aphon-belvedere","seq":1,"kit_id":"wreck-timber"}
 {"place_id":"archon","seq":0,"kit_id":"imperial-frontier"}
 {"place_id":"archon","seq":1,"kit_id":"argonian-stilt-reed"}
 {"place_id":"armanias","seq":0,"kit_id":"red-clay-mound"}
-{"place_id":"arorha","seq":0,"kit_id":"red-clay-mound","part":"homes and kilns"}
-{"place_id":"arorha","seq":1,"kit_id":"wild-deep","part":"the pot heap"}
-{"place_id":"arorha","seq":2,"kit_id":"outdoor-dressing"}
+{"place_id":"arorha","seq":0,"kit_id":"red-clay-mound","part":"the hill, the homes and the kilns"}
+{"place_id":"arorha","seq":1,"kit_id":"wild-deep","part":"the slope of pots"}
+{"place_id":"arorha","seq":2,"kit_id":"outdoor-dressing","part":"the quay"}
 {"place_id":"aroxhu","seq":0,"kit_id":"red-clay-mound"}
-{"place_id":"ayiin","seq":0,"kit_id":"xanmeer-stone"}
-{"place_id":"ayiin","seq":1,"kit_id":"drowned-xanmeer"}
+{"place_id":"ayiin","seq":0,"kit_id":"xanmeer-stone","part":"pyramid"}
+{"place_id":"ayiin","seq":1,"kit_id":"drowned-xanmeer","part":"waterworks"}
 {"place_id":"ayleid-ruin-m15-m69","seq":0,"kit_id":"ayleid-white"}
+{"place_id":"ayleid-ruin-m15-m69","seq":1,"kit_id":"posed-bodies"}
 {"place_id":"ayleid-ruin-m18-m71","seq":0,"kit_id":"ayleid-white"}
 {"place_id":"ayleid-ruin-m8-m65","seq":0,"kit_id":"ayleid-white"}
-{"place_id":"ayleid-ruin-m8-m65","seq":1,"kit_id":"wild-deep"}
-{"place_id":"badal","seq":0,"kit_id":"red-clay-mound"}
-{"place_id":"badal","seq":1,"kit_id":"wild-deep"}
-{"place_id":"bala-karag","seq":0,"kit_id":"velothi-stone"}
-{"place_id":"bala-karag","seq":1,"kit_id":"drowned-xanmeer","part":"flooded hall floors"}
-{"place_id":"balormaak","seq":0,"kit_id":"velothi-stone"}
+{"place_id":"badal","seq":0,"kit_id":"red-clay-mound","part":"houses, towers, pool walls and stairs"}
+{"place_id":"badal","seq":1,"kit_id":"wild-deep","part":"three caverns and their galleries"}
+{"place_id":"bala-karag","seq":0,"kit_id":"velothi-stone","part":"the towers and arches"}
+{"place_id":"bala-karag","seq":1,"kit_id":"drowned-xanmeer","part":"the flooded hall"}
+{"place_id":"balormaak","seq":0,"kit_id":"velothi-stone","part":"towers, hall and crypt"}
 {"place_id":"bell-station","seq":0,"kit_id":"wreck-timber"}
 {"place_id":"blackrose","seq":0,"kit_id":"imperial-frontier"}
 {"place_id":"blackrose","seq":1,"kit_id":"lilmothiit-den","part":"Stone set"}
 {"place_id":"blackrose","seq":2,"kit_id":"argonian-stilt-reed"}
 {"place_id":"blackrose-prison","seq":0,"kit_id":"imperial-frontier","part":"fort set"}
 {"place_id":"blackrose-prison","seq":1,"kit_id":"imperial-workings"}
-{"place_id":"bucalos","seq":0,"kit_id":"xanmeer-stone","part":"Broken set"}
-{"place_id":"bucalos","seq":1,"kit_id":"kothringi-stone"}
-{"place_id":"cave-11-m71","seq":0,"kit_id":"wild-deep"}
-{"place_id":"cave-11-m71","seq":1,"kit_id":"argonian-stilt-reed","part":"Cliff set"}
+{"place_id":"bucalos","seq":0,"kit_id":"xanmeer-stone","part":"the cut pyramid, inside and out"}
+{"place_id":"bucalos","seq":1,"kit_id":"kothringi-stone","part":"the footings of the old town in front"}
+{"place_id":"cave-11-m71","seq":0,"kit_id":"wild-deep","part":"rock face and shaft"}
+{"place_id":"cave-11-m71","seq":1,"kit_id":"posed-bodies","part":"the two dead men"}
 {"place_id":"cave-m32-m92","seq":0,"kit_id":"wild-deep"}
-{"place_id":"chasepoint","seq":0,"kit_id":"wreck-timber","part":"whole ships"}
-{"place_id":"delta-ferry","seq":0,"kit_id":"argonian-stilt-reed"}
-{"place_id":"delta-ferry","seq":1,"kit_id":"floating"}
-{"place_id":"echo-deep","seq":0,"kit_id":"wild-deep","part":"Coral set"}
-{"place_id":"echo-deep","seq":1,"kit_id":"root-and-sap"}
-{"place_id":"estate-15-m110","seq":0,"kit_id":"red-clay-mound","part":"termite set"}
-{"place_id":"estate-15-m110","seq":1,"kit_id":"imperial-frontier","part":"ruin set"}
-{"place_id":"estate-15-m110","seq":2,"kit_id":"wild-deep","part":"fungus set"}
+{"place_id":"chasepoint","seq":0,"kit_id":"wreck-timber","part":"one whole ship cut into seven, with her hold"}
+{"place_id":"delta-ferry","seq":0,"kit_id":"argonian-stilt-reed","part":"the two houses, the landing and the shop"}
+{"place_id":"delta-ferry","seq":1,"kit_id":"red-clay-mound","part":"the shafts, the tunnel and the middle room"}
+{"place_id":"echo-deep","seq":0,"kit_id":"wild-deep","part":"coral set and the split cave"}
+{"place_id":"echo-deep","seq":1,"kit_id":"root-and-sap","part":"torn dead root"}
+{"place_id":"echo-deep","seq":2,"kit_id":"wreck-timber","part":"four broken hulls"}
+{"place_id":"estate-15-m110","seq":0,"kit_id":"red-clay-mound","part":"the clay half"}
+{"place_id":"estate-15-m110","seq":1,"kit_id":"imperial-frontier","part":"the timber frame, the carved door heads and the brick cellar"}
 {"place_id":"estate-16-m108","seq":0,"kit_id":"imperial-frontier"}
 {"place_id":"estate-16-m108","seq":1,"kit_id":"argonian-stilt-reed"}
-{"place_id":"estate-23-m106","seq":0,"kit_id":"imperial-frontier","part":"planter's house set"}
-{"place_id":"estate-23-m106","seq":1,"kit_id":"argonian-stilt-reed"}
-{"place_id":"farm-14-m112","seq":0,"kit_id":"woven-reed","part":"gourd set"}
-{"place_id":"farm-15-m111","seq":0,"kit_id":"red-clay-mound"}
-{"place_id":"farm-15-m111","seq":1,"kit_id":"argonian-stilt-reed"}
-{"place_id":"farm-18-m110","seq":0,"kit_id":"canopy","part":"paper nest set"}
-{"place_id":"farm-18-m110","seq":1,"kit_id":"wild-deep"}
-{"place_id":"farm-22-m104","seq":0,"kit_id":"root-and-sap","part":"slug-shaped set"}
-{"place_id":"farm-22-m104","seq":1,"kit_id":"argonian-stilt-reed"}
-{"place_id":"farm-28-m87","seq":0,"kit_id":"woven-reed"}
-{"place_id":"farm-28-m89","seq":0,"kit_id":"woven-reed"}
-{"place_id":"farm-6-m97","seq":0,"kit_id":"xanmeer-stone"}
-{"place_id":"farm-6-m97","seq":1,"kit_id":"drowned-xanmeer"}
-{"place_id":"farm-6-m97","seq":2,"kit_id":"argonian-stilt-reed"}
-{"place_id":"farm-m1-m64","seq":0,"kit_id":"red-clay-mound"}
-{"place_id":"farm-m1-m64","seq":1,"kit_id":"imperial-roads","part":"causeway"}
-{"place_id":"farm-m1-m64","seq":2,"kit_id":"outdoor-dressing"}
+{"place_id":"estate-23-m106","seq":0,"kit_id":"canopy","part":"the palms, the platforms and the bridges"}
+{"place_id":"estate-23-m106","seq":1,"kit_id":"imperial-frontier","part":"the planter's house, the old steps and the vault"}
+{"place_id":"farm-14-m112","seq":0,"kit_id":"root-and-sap","part":"the carved and polished wood"}
+{"place_id":"farm-14-m112","seq":1,"kit_id":"argonian-stilt-reed","part":"the house and the gangway"}
+{"place_id":"farm-15-m111","seq":0,"kit_id":"red-clay-mound","part":"the clay house"}
+{"place_id":"farm-15-m111","seq":1,"kit_id":"argonian-stilt-reed","part":"the stakes, bridge, gallery and barn"}
+{"place_id":"farm-18-m110","seq":0,"kit_id":"canopy","part":"the trunk, the steps and the platforms"}
+{"place_id":"farm-18-m110","seq":1,"kit_id":"wild-deep","part":"the root hollow"}
+{"place_id":"farm-22-m104","seq":0,"kit_id":"root-and-sap","part":"the trunk and the slug-cut wood"}
+{"place_id":"farm-22-m104","seq":1,"kit_id":"argonian-stilt-reed","part":"the farmhouse"}
+{"place_id":"farm-28-m87","seq":0,"kit_id":"dressing","part":"the shelf, the boiling floor and the beds"}
+{"place_id":"farm-28-m87","seq":1,"kit_id":"posed-bodies","part":"the dead man in the wall"}
+{"place_id":"farm-28-m89","seq":0,"kit_id":"woven-reed","part":"the bent poles and the turf skin"}
+{"place_id":"farm-28-m89","seq":1,"kit_id":"red-clay-mound","part":"the flue, the grates and the side ovens"}
+{"place_id":"farm-6-m97","seq":0,"kit_id":"xanmeer-stone","part":"the hands, the fist and the stair in the wrist"}
+{"place_id":"farm-6-m97","seq":1,"kit_id":"drowned-xanmeer","part":"the flooded hall and its bearers"}
+{"place_id":"farm-6-m97","seq":2,"kit_id":"argonian-stilt-reed","part":"the farmhouse, the steps and the landing"}
+{"place_id":"farm-m1-m64","seq":0,"kit_id":"red-clay-mound","part":"the bank and the floors of the domes"}
+{"place_id":"farm-m1-m64","seq":1,"kit_id":"imperial-roads","part":"the unfinished stone causeway and its bend"}
+{"place_id":"farm-m1-m64","seq":2,"kit_id":"velothi-stone","part":"the square barn"}
+{"place_id":"farm-m1-m64","seq":3,"kit_id":"furniture","part":"the rooms"}
+{"place_id":"farm-m1-m64","seq":4,"kit_id":"outdoor-dressing","part":"the fields, the ditch and the curing racks"}
 {"place_id":"fort-chalkmoth","seq":0,"kit_id":"imperial-frontier","part":"fort set"}
 {"place_id":"fort-chalkmoth","seq":1,"kit_id":"imperial-workings"}
-{"place_id":"fort-gysilla","seq":0,"kit_id":"imperial-frontier","part":"fort set"}
-{"place_id":"fort-gysilla","seq":1,"kit_id":"woven-reed"}
-{"place_id":"fort-reedmoth","seq":0,"kit_id":"imperial-frontier","part":"fort set"}
-{"place_id":"fort-reedmoth","seq":1,"kit_id":"wild-deep","part":"Fire-Vein set"}
-{"place_id":"fort-rustmoth","seq":0,"kit_id":"imperial-frontier","part":"fort set"}
-{"place_id":"fort-rustmoth","seq":1,"kit_id":"wild-deep"}
+{"place_id":"fort-gysilla","seq":0,"kit_id":"woven-reed"}
+{"place_id":"fort-gysilla","seq":1,"kit_id":"imperial-frontier"}
+{"place_id":"fort-reedmoth","seq":0,"kit_id":"imperial-frontier","part":"the drum, the walk and the smithy"}
+{"place_id":"fort-reedmoth","seq":1,"kit_id":"imperial-workings","part":"the shaft, the stair and the hot rooms"}
+{"place_id":"fort-reedmoth","seq":2,"kit_id":"wild-deep","part":"the burning cracks"}
+{"place_id":"fort-rustmoth","seq":0,"kit_id":"imperial-frontier"}
+{"place_id":"fort-rustmoth","seq":1,"kit_id":"imperial-workings"}
 {"place_id":"fort-shellmoth","seq":0,"kit_id":"imperial-frontier","part":"fort set"}
-{"place_id":"fort-silvermoth","seq":0,"kit_id":"imperial-frontier"}
-{"place_id":"fort-swiftmoth","seq":0,"kit_id":"imperial-frontier","part":"fort set"}
-{"place_id":"fort-swiftmoth","seq":1,"kit_id":"wild-deep"}
-{"place_id":"fort-swiftmoth","seq":2,"kit_id":"root-and-sap"}
+{"place_id":"fort-silvermoth","seq":0,"kit_id":"imperial-frontier","part":"the stumps, the yard and the stockade"}
+{"place_id":"fort-silvermoth","seq":1,"kit_id":"argonian-stilt-reed","part":"the towers"}
+{"place_id":"fort-silvermoth","seq":2,"kit_id":"canopy","part":"the hanging walks"}
+{"place_id":"fort-swiftmoth","seq":0,"kit_id":"imperial-frontier","part":"fort set and brick drain"}
+{"place_id":"fort-swiftmoth","seq":1,"kit_id":"wild-deep","part":"dug dens"}
 {"place_id":"fort-thornmoth","seq":0,"kit_id":"imperial-frontier","part":"fort set"}
 {"place_id":"fort-thornmoth","seq":1,"kit_id":"imperial-workings"}
-{"place_id":"fort-willowmoth","seq":0,"kit_id":"imperial-frontier","part":"fort set"}
-{"place_id":"fort-willowmoth","seq":1,"kit_id":"root-and-sap"}
-{"place_id":"fort-willowmoth","seq":2,"kit_id":"furniture"}
+{"place_id":"fort-willowmoth","seq":0,"kit_id":"imperial-frontier","part":"the stone fort, its two corner towers, barracks, cellar and cells"}
+{"place_id":"fort-willowmoth","seq":1,"kit_id":"root-and-sap","part":"the roots through the barracks and the cellar"}
+{"place_id":"fort-willowmoth","seq":2,"kit_id":"argonian-stilt-reed","part":"the timber jetty"}
+{"place_id":"fort-willowmoth","seq":3,"kit_id":"furniture","part":"the rooms"}
+{"place_id":"fort-willowmoth","seq":4,"kit_id":"outdoor-dressing","part":"the forge and the yard"}
 {"place_id":"gandranen","seq":0,"kit_id":"ayleid-white"}
 {"place_id":"gandranen","seq":1,"kit_id":"kothringi-deep"}
-{"place_id":"gaweja","seq":0,"kit_id":"red-clay-mound"}
-{"place_id":"gemin","seq":0,"kit_id":"ayleid-white"}
-{"place_id":"gemin","seq":1,"kit_id":"wild-deep"}
+{"place_id":"gaweja","seq":0,"kit_id":"red-clay-mound","part":"the curved wall, its fins, its stairs and the street vault"}
+{"place_id":"gemin","seq":0,"kit_id":"wild-deep"}
+{"place_id":"gemin","seq":1,"kit_id":"ayleid-white"}
 {"place_id":"gul-tej","seq":0,"kit_id":"argonian-stilt-reed"}
 {"place_id":"guxal","seq":0,"kit_id":"canopy"}
 {"place_id":"guxal","seq":1,"kit_id":"spore-tree"}
-{"place_id":"hirecan","seq":0,"kit_id":"argonian-stilt-reed"}
-{"place_id":"hirecan","seq":1,"kit_id":"red-clay-mound"}
-{"place_id":"hixinoag","seq":0,"kit_id":"floating"}
-{"place_id":"hixinoag","seq":1,"kit_id":"woven-reed"}
-{"place_id":"homestead-29-m88","seq":0,"kit_id":"wreck-timber"}
-{"place_id":"icalca","seq":0,"kit_id":"floating","part":"screen set"}
-{"place_id":"imperial-ruin-14-m109","seq":0,"kit_id":"imperial-frontier","part":"ruin set"}
-{"place_id":"imperial-ruin-14-m109","seq":1,"kit_id":"imperial-workings"}
-{"place_id":"imperial-ruin-14-m109","seq":2,"kit_id":"furniture"}
-{"place_id":"imperial-ruin-18-m112","seq":0,"kit_id":"imperial-frontier","part":"ruin set"}
-{"place_id":"imperial-ruin-18-m112","seq":1,"kit_id":"wild-deep"}
-{"place_id":"imperial-ruin-18-m112","seq":2,"kit_id":"wreck-timber","part":"whole ships"}
-{"place_id":"imperial-ruin-2-m109","seq":0,"kit_id":"imperial-frontier"}
-{"place_id":"imperial-ruin-2-m109","seq":1,"kit_id":"imperial-workings"}
-{"place_id":"imperial-ruin-2-m109","seq":2,"kit_id":"wild-deep"}
-{"place_id":"imperial-ruin-22-m105","seq":0,"kit_id":"imperial-frontier","part":"ruin set"}
-{"place_id":"imperial-ruin-22-m105","seq":1,"kit_id":"imperial-workings","part":"ice set"}
+{"place_id":"guxal","seq":2,"kit_id":"root-and-sap"}
+{"place_id":"hirecan","seq":0,"kit_id":"wild-deep","part":"sinkhole"}
+{"place_id":"hirecan","seq":1,"kit_id":"argonian-stilt-reed","part":"the two houses"}
+{"place_id":"hirecan","seq":2,"kit_id":"dressing","part":"rooms"}
+{"place_id":"hixinoag","seq":0,"kit_id":"floating","part":"the raft and the wheelhouse"}
+{"place_id":"hixinoag","seq":1,"kit_id":"imperial-frontier","part":"the boatman's front and the porch"}
+{"place_id":"hixinoag","seq":2,"kit_id":"woven-reed","part":"the backs and the hut on stilts"}
+{"place_id":"hixinoag","seq":3,"kit_id":"drowned-xanmeer","part":"the stone head and its chamber"}
+{"place_id":"homestead-29-m88","seq":0,"kit_id":"wreck-timber","part":"the cabin, the runners and the fallen house"}
+{"place_id":"homestead-29-m88","seq":1,"kit_id":"wild-deep","part":"the sea cave with its broken roof"}
+{"place_id":"icalca","seq":0,"kit_id":"floating","part":"the rafts and planks"}
+{"place_id":"icalca","seq":1,"kit_id":"woven-reed","part":"the towers and the sleeves"}
+{"place_id":"imperial-ruin-14-m109","seq":0,"kit_id":"imperial-frontier","part":"the brick corner"}
+{"place_id":"imperial-ruin-14-m109","seq":1,"kit_id":"furniture","part":"the stacked furniture"}
+{"place_id":"imperial-ruin-14-m109","seq":2,"kit_id":"imperial-workings","part":"the cellar"}
+{"place_id":"imperial-ruin-18-m112","seq":0,"kit_id":"imperial-frontier","part":"the tower and the shed"}
+{"place_id":"imperial-ruin-18-m112","seq":1,"kit_id":"wild-deep","part":"the sea-cave"}
+{"place_id":"imperial-ruin-18-m112","seq":2,"kit_id":"wreck-timber","part":"the seven ships"}
+{"place_id":"imperial-ruin-2-m109","seq":0,"kit_id":"imperial-frontier","part":"the tower, the yard and the gatehouse"}
+{"place_id":"imperial-ruin-2-m109","seq":1,"kit_id":"imperial-workings","part":"the lower floors and the stair"}
+{"place_id":"imperial-ruin-2-m109","seq":2,"kit_id":"wild-deep","part":"the cavern and its river"}
+{"place_id":"imperial-ruin-22-m105","seq":0,"kit_id":"imperial-frontier","part":"the strongroom and the broken walls"}
+{"place_id":"imperial-ruin-22-m105","seq":1,"kit_id":"imperial-workings","part":"the cellar and the drain"}
 {"place_id":"imperial-ruin-m17-m113","seq":0,"kit_id":"imperial-frontier","part":"ruin set"}
 {"place_id":"imperial-ruin-m17-m113","seq":1,"kit_id":"wreck-timber"}
-{"place_id":"imperial-ruin-m19-m74","seq":0,"kit_id":"imperial-frontier"}
-{"place_id":"imperial-ruin-m19-m74","seq":1,"kit_id":"imperial-workings"}
-{"place_id":"imperial-ruin-m19-m82","seq":0,"kit_id":"imperial-frontier","part":"ruin set"}
-{"place_id":"imperial-ruin-m19-m82","seq":1,"kit_id":"wild-deep"}
+{"place_id":"imperial-ruin-m19-m74","seq":0,"kit_id":"imperial-frontier","part":"the tower and its stair"}
+{"place_id":"imperial-ruin-m19-m74","seq":1,"kit_id":"imperial-workings","part":"the shaft, the street and its rooms"}
+{"place_id":"imperial-ruin-m19-m82","seq":0,"kit_id":"imperial-frontier"}
+{"place_id":"imperial-ruin-m19-m82","seq":1,"kit_id":"imperial-workings"}
 {"place_id":"imperial-ruin-m23-m103","seq":0,"kit_id":"imperial-frontier","part":"ruin set"}
 {"place_id":"imperial-ruin-m23-m103","seq":1,"kit_id":"imperial-workings"}
 {"place_id":"imperial-ruin-m34-m96","seq":0,"kit_id":"imperial-frontier","part":"ruin set"}
-{"place_id":"inoio","seq":0,"kit_id":"floating"}
-{"place_id":"inoio","seq":1,"kit_id":"wreck-timber"}
-{"place_id":"inoio","seq":2,"kit_id":"wild-deep"}
+{"place_id":"inoio","seq":0,"kit_id":"floating","part":"pole deck, landing and ferry raft"}
+{"place_id":"inoio","seq":1,"kit_id":"wild-deep","part":"the burrow"}
 {"place_id":"inoja","seq":0,"kit_id":"red-clay-mound"}
 {"place_id":"jarecai","seq":0,"kit_id":"argonian-stilt-reed","part":"Mine-Burner set"}
-{"place_id":"joxhi","seq":0,"kit_id":"red-clay-mound"}
-{"place_id":"joxhi","seq":1,"kit_id":"ayleid-white"}
+{"place_id":"joxhi","seq":0,"kit_id":"red-clay-mound","part":"the pit wall, the house fronts, the neck and the pillar"}
+{"place_id":"joxhi","seq":1,"kit_id":"ayleid-white","part":"the tower inside"}
 {"place_id":"julo","seq":0,"kit_id":"argonian-stilt-reed"}
 {"place_id":"julo","seq":1,"kit_id":"red-clay-mound"}
-{"place_id":"ka-asei","seq":0,"kit_id":"argonian-stilt-reed"}
-{"place_id":"ka-asei","seq":1,"kit_id":"wreck-timber"}
-{"place_id":"ka-asei","seq":2,"kit_id":"wild-deep"}
+{"place_id":"ka-asei","seq":0,"kit_id":"wreck-timber","part":"the boat-houses"}
+{"place_id":"ka-asei","seq":1,"kit_id":"canopy","part":"the trunks, the stairs and the longhouse deck"}
+{"place_id":"ka-asei","seq":2,"kit_id":"wild-deep","part":"the inside of the hollow trunk and the den"}
 {"place_id":"kaochalit","seq":0,"kit_id":"velothi-stone"}
-{"place_id":"karketa","seq":0,"kit_id":"argonian-stilt-reed","part":"loom set"}
+{"place_id":"karketa","seq":0,"kit_id":"argonian-stilt-reed","part":"the shed, the houses, the racks and the pans"}
+{"place_id":"karketa","seq":1,"kit_id":"woven-reed","part":"the shed's shutters and the drying lines"}
+{"place_id":"karketa","seq":2,"kit_id":"wild-deep","part":"the reef cave"}
 {"place_id":"kharaxos","seq":0,"kit_id":"argonian-stilt-reed","part":"Mine-Burner set"}
-{"place_id":"khariton","seq":0,"kit_id":"kothringi-stone"}
-{"place_id":"khariton","seq":1,"kit_id":"wreck-timber"}
-{"place_id":"khariton","seq":2,"kit_id":"kothringi-deep"}
+{"place_id":"khariton","seq":0,"kit_id":"wreck-timber","part":"the hulls, their ribs and decks"}
+{"place_id":"khariton","seq":1,"kit_id":"kothringi-stone","part":"the mine mouths in the bank"}
+{"place_id":"khariton","seq":2,"kit_id":"kothringi-deep","part":"the buried quay"}
 {"place_id":"kharraluhl","seq":0,"kit_id":"velothi-stone"}
 {"place_id":"kharraluhl","seq":1,"kit_id":"wild-deep"}
-{"place_id":"khiar","seq":0,"kit_id":"red-clay-mound"}
-{"place_id":"kornakim","seq":0,"kit_id":"velothi-stone"}
-{"place_id":"kornakim","seq":1,"kit_id":"wild-deep","part":"sea cave"}
+{"place_id":"khiar","seq":0,"kit_id":"red-clay-mound","part":"the ship, the kiln wall, the row of boats and the fire-tunnels"}
+{"place_id":"kornakim","seq":0,"kit_id":"velothi-stone","part":"the domes, the rooms and the tower"}
+{"place_id":"kornakim","seq":1,"kit_id":"wild-deep","part":"the sea cave"}
 {"place_id":"korydon","seq":0,"kit_id":"kothringi-stone"}
 {"place_id":"korydon","seq":1,"kit_id":"argonian-stilt-reed","part":"Chime-Keepers' set"}
 {"place_id":"kothringi-ruin-m12-m93","seq":0,"kit_id":"kothringi-stone"}
 {"place_id":"kothringi-ruin-m12-m93","seq":1,"kit_id":"kothringi-deep"}
-{"place_id":"kothringi-ruin-m14-m71","seq":0,"kit_id":"kothringi-stone"}
-{"place_id":"kothringi-ruin-m14-m71","seq":1,"kit_id":"kothringi-deep"}
+{"place_id":"kothringi-ruin-m14-m71","seq":0,"kit_id":"kothringi-stone","part":"the rings of houses, the standing stones and the altar"}
+{"place_id":"kothringi-ruin-m14-m71","seq":1,"kit_id":"kothringi-deep","part":"the shaft stair, the galleries and the round hall"}
 {"place_id":"kothringi-ruin-m17-m86","seq":0,"kit_id":"kothringi-stone"}
 {"place_id":"kothringi-ruin-m17-m86","seq":1,"kit_id":"kothringi-deep"}
-{"place_id":"kothringi-ruin-m17-m86","seq":2,"kit_id":"wreck-timber","part":"whole ships"}
+{"place_id":"kothringi-ruin-m17-m86","seq":2,"kit_id":"wreck-timber"}
 {"place_id":"kothringi-ruin-m19-m79","seq":0,"kit_id":"kothringi-stone"}
 {"place_id":"kothringi-ruin-m19-m79","seq":1,"kit_id":"kothringi-deep"}
 {"place_id":"kothringi-ruin-m21-m84","seq":0,"kit_id":"kothringi-stone"}
 {"place_id":"kothringi-ruin-m21-m84","seq":1,"kit_id":"kothringi-deep"}
-{"place_id":"kothringi-ruin-m23-m76","seq":0,"kit_id":"kothringi-stone"}
-{"place_id":"kothringi-ruin-m23-m76","seq":1,"kit_id":"kothringi-deep"}
-{"place_id":"kothringi-ruin-m23-m76","seq":2,"kit_id":"ayleid-white"}
-{"place_id":"kothringi-ruin-m24-m89","seq":0,"kit_id":"kothringi-stone"}
-{"place_id":"kothringi-ruin-m24-m89","seq":1,"kit_id":"root-and-sap"}
+{"place_id":"kothringi-ruin-m21-m84","seq":2,"kit_id":"wild-deep"}
+{"place_id":"kothringi-ruin-m23-m76","seq":0,"kit_id":"kothringi-stone","part":"the kiln doors"}
+{"place_id":"kothringi-ruin-m23-m76","seq":1,"kit_id":"kothringi-deep","part":"the kiln halls and the split"}
+{"place_id":"kothringi-ruin-m23-m76","seq":2,"kit_id":"ayleid-white","part":"the store hall"}
+{"place_id":"kothringi-ruin-m24-m89","seq":0,"kit_id":"root-and-sap","part":"the cage of roots"}
+{"place_id":"kothringi-ruin-m24-m89","seq":1,"kit_id":"kothringi-stone","part":"the ring, the floor and the altar"}
+{"place_id":"kothringi-ruin-m24-m89","seq":2,"kit_id":"kothringi-deep","part":"the cellar"}
 {"place_id":"kothringi-ruin-m25-m80","seq":0,"kit_id":"kothringi-stone"}
 {"place_id":"kothringi-ruin-m25-m80","seq":1,"kit_id":"kothringi-deep"}
-{"place_id":"lighthouse-9-m114","seq":0,"kit_id":"imperial-frontier","part":"fort set"}
-{"place_id":"lighthouse-9-m114","seq":1,"kit_id":"argonian-stilt-reed"}
-{"place_id":"lighthouse-9-m114","seq":2,"kit_id":"wild-deep","part":"sea caves"}
+{"place_id":"lighthouse-9-m114","seq":0,"kit_id":"imperial-frontier","part":"the fort set: the tower"}
+{"place_id":"lighthouse-9-m114","seq":1,"kit_id":"argonian-stilt-reed","part":"the bridge, the mud house and the landing"}
+{"place_id":"lighthouse-9-m114","seq":2,"kit_id":"wild-deep","part":"the sea cave in the skull"}
 {"place_id":"lilmoth","seq":0,"kit_id":"argonian-stilt-reed"}
 {"place_id":"lilmoth","seq":1,"kit_id":"imperial-frontier","part":"drowned set"}
-{"place_id":"lilmothiit-ruin-1-m107","seq":0,"kit_id":"lilmothiit-den"}
-{"place_id":"lilmothiit-ruin-10-m103","seq":0,"kit_id":"lilmothiit-den"}
-{"place_id":"lilmothiit-ruin-10-m103","seq":1,"kit_id":"root-and-sap"}
-{"place_id":"lilmothiit-ruin-12-m110","seq":0,"kit_id":"lilmothiit-den"}
-{"place_id":"lilmothiit-ruin-12-m110","seq":1,"kit_id":"woven-reed","part":"shell set"}
+{"place_id":"lilmothiit-ruin-1-m107","seq":0,"kit_id":"lilmothiit-den","part":"the hill, the painted passage, the hall and its rooms"}
+{"place_id":"lilmothiit-ruin-10-m103","seq":0,"kit_id":"lilmothiit-den","part":"the dug hall and its shelves"}
+{"place_id":"lilmothiit-ruin-10-m103","seq":1,"kit_id":"root-and-sap","part":"the roots in the hall's ceiling"}
+{"place_id":"lilmothiit-ruin-12-m110","seq":0,"kit_id":"lilmothiit-den","part":"the sunken domes and the joining cuts"}
+{"place_id":"lilmothiit-ruin-12-m110","seq":1,"kit_id":"wild-deep","part":"the pit that the sea broke open"}
 {"place_id":"lilmothiit-ruin-14-m113","seq":0,"kit_id":"lilmothiit-den"}
-{"place_id":"lilmothiit-ruin-19-m110","seq":0,"kit_id":"lilmothiit-den"}
-{"place_id":"lilmothiit-ruin-20-m105","seq":0,"kit_id":"lilmothiit-den"}
-{"place_id":"lilmothiit-ruin-20-m105","seq":1,"kit_id":"wild-deep"}
-{"place_id":"lilmothiit-ruin-23-m103","seq":0,"kit_id":"lilmothiit-den"}
-{"place_id":"lilmothiit-ruin-m6-m104","seq":0,"kit_id":"lilmothiit-den"}
-{"place_id":"lilmothiit-ruin-m6-m104","seq":1,"kit_id":"root-and-sap"}
+{"place_id":"lilmothiit-ruin-19-m110","seq":0,"kit_id":"lilmothiit-den","part":"the halls and passages"}
+{"place_id":"lilmothiit-ruin-19-m110","seq":1,"kit_id":"wild-deep","part":"the hollow and the mould"}
+{"place_id":"lilmothiit-ruin-20-m105","seq":0,"kit_id":"lilmothiit-den","part":"the passage and the rooms"}
+{"place_id":"lilmothiit-ruin-20-m105","seq":1,"kit_id":"wild-deep","part":"the silted nest chamber"}
+{"place_id":"lilmothiit-ruin-23-m103","seq":0,"kit_id":"lilmothiit-den","part":"the coil, the hall and the gallery"}
+{"place_id":"lilmothiit-ruin-m6-m104","seq":0,"kit_id":"root-and-sap","part":"the plait, its stair, its rooms and the root-room"}
+{"place_id":"lilmothiit-ruin-m6-m104","seq":1,"kit_id":"lilmothiit-den","part":"the old hearth under the bank"}
 {"place_id":"lilmothiit-ruin-m6-m97","seq":0,"kit_id":"lilmothiit-den"}
 {"place_id":"logging-camp-25-m63","seq":0,"kit_id":"spore-tree"}
-{"place_id":"logging-camp-25-m63","seq":1,"kit_id":"imperial-workings"}
-{"place_id":"logging-camp-m19-m101","seq":0,"kit_id":"root-and-sap"}
-{"place_id":"logging-camp-m19-m101","seq":1,"kit_id":"imperial-workings"}
-{"place_id":"logging-camp-m20-m107","seq":0,"kit_id":"argonian-stilt-reed","part":"Mine-Burner set"}
+{"place_id":"logging-camp-25-m63","seq":1,"kit_id":"argonian-stilt-reed"}
+{"place_id":"logging-camp-m19-m101","seq":0,"kit_id":"root-and-sap","part":"the tree and the roots indoors"}
+{"place_id":"logging-camp-m19-m101","seq":1,"kit_id":"imperial-workings","part":"the cellar and the tool store"}
+{"place_id":"logging-camp-m19-m101","seq":2,"kit_id":"outdoor-dressing","part":"the yard and the tents"}
+{"place_id":"logging-camp-m20-m107","seq":0,"kit_id":"argonian-stilt-reed","part":"the Mine-Burner set: the trunks, the house and the saw pit"}
 {"place_id":"loriasel","seq":0,"kit_id":"ayleid-white"}
 {"place_id":"loriasel","seq":1,"kit_id":"wild-deep"}
-{"place_id":"lujei","seq":0,"kit_id":"argonian-stilt-reed"}
-{"place_id":"lujei","seq":1,"kit_id":"wild-deep"}
-{"place_id":"lujei-ferry","seq":0,"kit_id":"argonian-stilt-reed"}
-{"place_id":"lujei-ferry","seq":1,"kit_id":"floating"}
-{"place_id":"luntoc","seq":0,"kit_id":"argonian-stilt-reed","part":"Storm Mast set"}
+{"place_id":"lujei","seq":0,"kit_id":"argonian-stilt-reed","part":"the poles, the plank walks and the cook-house"}
+{"place_id":"lujei","seq":1,"kit_id":"wild-deep","part":"the eel's hole and its hall"}
+{"place_id":"lujei-ferry","seq":0,"kit_id":"argonian-stilt-reed","part":"the landing-house and the landing"}
+{"place_id":"lujei-ferry","seq":1,"kit_id":"floating","part":"the ferry boat and the sunken raft"}
+{"place_id":"luntoc","seq":0,"kit_id":"woven-reed"}
+{"place_id":"luntoc","seq":1,"kit_id":"argonian-stilt-reed"}
+{"place_id":"luntoc","seq":2,"kit_id":"velothi-stone"}
 {"place_id":"marzai","seq":0,"kit_id":"red-clay-mound"}
-{"place_id":"mine-16-m69","seq":0,"kit_id":"imperial-workings"}
-{"place_id":"mine-16-m69","seq":1,"kit_id":"xanmeer-stone","part":"Quarry set"}
-{"place_id":"mine-20-m70","seq":0,"kit_id":"imperial-workings"}
-{"place_id":"mine-25-m68","seq":0,"kit_id":"imperial-workings"}
-{"place_id":"mine-25-m68","seq":1,"kit_id":"xanmeer-stone","part":"Quarry set"}
-{"place_id":"mine-25-m68","seq":2,"kit_id":"wild-deep","part":"crystal set"}
+{"place_id":"marzai","seq":1,"kit_id":"imperial-workings"}
+{"place_id":"mine-16-m69","seq":0,"kit_id":"imperial-workings","part":"open quarry"}
+{"place_id":"mine-16-m69","seq":1,"kit_id":"xanmeer-stone","part":"quarry set"}
+{"place_id":"mine-20-m70","seq":0,"kit_id":"imperial-workings","part":"galleries"}
+{"place_id":"mine-20-m70","seq":1,"kit_id":"posed-bodies","part":"the swallowed man"}
+{"place_id":"mine-25-m68","seq":0,"kit_id":"imperial-workings","part":"quarry"}
+{"place_id":"mine-25-m68","seq":1,"kit_id":"ayleid-white","part":"theatre"}
 {"place_id":"mine-28-m65","seq":0,"kit_id":"velothi-stone","part":"terrace walls"}
 {"place_id":"mine-28-m65","seq":1,"kit_id":"imperial-workings","part":"mine set"}
 {"place_id":"mine-28-m65","seq":2,"kit_id":"argonian-stilt-reed","part":"the bunk shed"}
 {"place_id":"mine-28-m65","seq":3,"kit_id":"outdoor-dressing"}
-{"place_id":"mine-5-m64","seq":0,"kit_id":"imperial-workings"}
-{"place_id":"mine-5-m64","seq":1,"kit_id":"wild-deep","part":"crystal set"}
+{"place_id":"mine-5-m64","seq":0,"kit_id":"imperial-workings","part":"the timbered level, the carts and the miners' wall"}
+{"place_id":"mine-5-m64","seq":1,"kit_id":"wild-deep","part":"the crystal halls and the brood's hall"}
+{"place_id":"mine-5-m64","seq":2,"kit_id":"argonian-stilt-reed","part":"the three huts on legs"}
+{"place_id":"mine-5-m64","seq":3,"kit_id":"furniture","part":"the huts"}
 {"place_id":"mine-m12-m107","seq":0,"kit_id":"imperial-workings"}
 {"place_id":"mine-m12-m107","seq":1,"kit_id":"wild-deep"}
-{"place_id":"mine-m17-m106","seq":0,"kit_id":"imperial-workings"}
-{"place_id":"mine-m17-m106","seq":1,"kit_id":"spore-tree"}
-{"place_id":"mine-m17-m112","seq":0,"kit_id":"imperial-workings"}
-{"place_id":"mine-m17-m112","seq":1,"kit_id":"wild-deep"}
-{"place_id":"mine-m17-m112","seq":2,"kit_id":"xanmeer-stone"}
-{"place_id":"mine-m22-m103","seq":0,"kit_id":"imperial-workings"}
-{"place_id":"mine-m22-m103","seq":1,"kit_id":"wild-deep","part":"Fire-Vein set"}
+{"place_id":"mine-m17-m106","seq":0,"kit_id":"spore-tree","part":"the caps, the stalks and the shelves"}
+{"place_id":"mine-m17-m106","seq":1,"kit_id":"imperial-workings","part":"the wet drifts"}
+{"place_id":"mine-m17-m112","seq":0,"kit_id":"imperial-workings","part":"the headframe and the levels"}
+{"place_id":"mine-m17-m112","seq":1,"kit_id":"wild-deep","part":"the valley and its lake"}
+{"place_id":"mine-m17-m112","seq":2,"kit_id":"xanmeer-stone","part":"the small stepped xanmeer"}
+{"place_id":"mine-m22-m103","seq":0,"kit_id":"imperial-workings","part":"the benches, the ramp and the pipe"}
+{"place_id":"mine-m22-m103","seq":1,"kit_id":"wild-deep","part":"the Fire-Vein set: the fires and the crystal galleries"}
 {"place_id":"mir-xal","seq":0,"kit_id":"argonian-stilt-reed"}
 {"place_id":"mir-xal","seq":1,"kit_id":"imperial-frontier"}
-{"place_id":"myroleon","seq":0,"kit_id":"kothringi-stone"}
+{"place_id":"myroleon","seq":0,"kit_id":"kothringi-stone","part":"houses and cellar"}
 {"place_id":"myroleon","seq":1,"kit_id":"argonian-stilt-reed","part":"Chime-Keepers' set"}
-{"place_id":"nacydes","seq":0,"kit_id":"kothringi-stone","part":"Chime-Keepers"}
-{"place_id":"nacydes","seq":1,"kit_id":"kothringi-deep"}
-{"place_id":"natai","seq":0,"kit_id":"wreck-timber"}
-{"place_id":"natai","seq":1,"kit_id":"argonian-stilt-reed"}
-{"place_id":"natai","seq":2,"kit_id":"wild-deep"}
-{"place_id":"naxan","seq":0,"kit_id":"argonian-stilt-reed"}
-{"place_id":"nemeon","seq":0,"kit_id":"floating"}
-{"place_id":"nemeon","seq":1,"kit_id":"kothringi-stone"}
-{"place_id":"noota-nara","seq":0,"kit_id":"red-clay-mound"}
-{"place_id":"noota-nara","seq":1,"kit_id":"argonian-stilt-reed"}
-{"place_id":"nundi","seq":0,"kit_id":"argonian-stilt-reed","part":"grave-stake set"}
-{"place_id":"oeneas","seq":0,"kit_id":"root-and-sap"}
-{"place_id":"oeneas","seq":1,"kit_id":"argonian-stilt-reed","part":"Chime-Keepers' set"}
-{"place_id":"oeneas","seq":2,"kit_id":"wild-deep","part":"crystal set"}
-{"place_id":"oju","seq":0,"kit_id":"canopy"}
-{"place_id":"oju","seq":1,"kit_id":"argonian-stilt-reed"}
-{"place_id":"olvani","seq":0,"kit_id":"wreck-timber"}
-{"place_id":"olvani","seq":1,"kit_id":"argonian-stilt-reed"}
+{"place_id":"myroleon","seq":2,"kit_id":"posed-bodies","part":"the dead man"}
+{"place_id":"nacydes","seq":0,"kit_id":"kothringi-stone","part":"house fronts and the forge"}
+{"place_id":"nacydes","seq":1,"kit_id":"kothringi-deep","part":"the galleries"}
+{"place_id":"nacydes","seq":2,"kit_id":"outdoor-dressing","part":"the forge and the masts"}
+{"place_id":"natai","seq":0,"kit_id":"canopy","part":"the decks, the bridges and the houses in the roots"}
+{"place_id":"natai","seq":1,"kit_id":"wreck-timber","part":"the trunks, the ribs and the longhouse"}
+{"place_id":"natai","seq":2,"kit_id":"wild-deep","part":"the sand cave"}
+{"place_id":"naxan","seq":0,"kit_id":"argonian-stilt-reed","part":"the long thatch, the houses under it and the log landing"}
+{"place_id":"nemeon","seq":0,"kit_id":"floating","part":"the boats, cabins, sails and planks"}
+{"place_id":"nemeon","seq":1,"kit_id":"kothringi-stone","part":"the drowned houses"}
+{"place_id":"noota-nara","seq":0,"kit_id":"red-clay-mound","part":"houses"}
+{"place_id":"nundi","seq":0,"kit_id":"argonian-stilt-reed","part":"the huts, the walks and the landing"}
+{"place_id":"oeneas","seq":0,"kit_id":"root-and-sap","part":"the willow"}
+{"place_id":"oeneas","seq":1,"kit_id":"kothringi-stone","part":"the footings and the chimes"}
+{"place_id":"oeneas","seq":2,"kit_id":"argonian-stilt-reed","part":"the houses and bridges, with the Chime-Keepers' set"}
+{"place_id":"oeneas","seq":3,"kit_id":"wild-deep","part":"the slag cave"}
+{"place_id":"oju","seq":0,"kit_id":"canopy","part":"trunks, crowns, decks and rope bridges"}
+{"place_id":"oju","seq":1,"kit_id":"argonian-stilt-reed","part":"reed houses and landings"}
+{"place_id":"olvani","seq":0,"kit_id":"wreck-timber","part":"the masts and the barge"}
+{"place_id":"olvani","seq":1,"kit_id":"argonian-stilt-reed","part":"the huts, the ale-house and the jetty"}
 {"place_id":"orestheia","seq":0,"kit_id":"kothringi-stone"}
 {"place_id":"orestheia","seq":1,"kit_id":"kothringi-deep"}
 {"place_id":"orestheia","seq":2,"kit_id":"ayleid-white"}
 {"place_id":"outlaw-camp-36-m80","seq":0,"kit_id":"wreck-timber"}
 {"place_id":"outlaw-camp-36-m80","seq":1,"kit_id":"wild-deep"}
 {"place_id":"outlaw-camp-38-m77","seq":0,"kit_id":"wreck-timber"}
-{"place_id":"outpost-1-m67","seq":0,"kit_id":"woven-reed"}
-{"place_id":"outpost-1-m67","seq":1,"kit_id":"wild-deep"}
-{"place_id":"outpost-1-m67","seq":2,"kit_id":"outdoor-dressing"}
-{"place_id":"outpost-1-m75","seq":0,"kit_id":"root-and-sap","part":"dead road set"}
-{"place_id":"outpost-1-m81","seq":0,"kit_id":"root-and-sap"}
-{"place_id":"outpost-1-m81","seq":1,"kit_id":"drowned-xanmeer"}
+{"place_id":"outpost-1-m67","seq":0,"kit_id":"woven-reed","part":"the hall, its posts and thatch"}
+{"place_id":"outpost-1-m67","seq":1,"kit_id":"wreck-timber","part":"the four barges"}
+{"place_id":"outpost-1-m67","seq":2,"kit_id":"argonian-stilt-reed","part":"the plank walk and the boat landing"}
+{"place_id":"outpost-1-m67","seq":3,"kit_id":"furniture","part":"the wardens' end"}
+{"place_id":"outpost-1-m67","seq":4,"kit_id":"outdoor-dressing","part":"the eel racks and the bank"}
+{"place_id":"outpost-1-m75","seq":0,"kit_id":"root-and-sap","part":"the dead road set, the hollows and the knot"}
+{"place_id":"outpost-1-m75","seq":1,"kit_id":"argonian-stilt-reed","part":"the hide shelters"}
+{"place_id":"outpost-1-m81","seq":0,"kit_id":"root-and-sap","part":"the cups, the stalk stair and the pale root"}
+{"place_id":"outpost-1-m81","seq":1,"kit_id":"drowned-xanmeer","part":"the tiers and the niches"}
 {"place_id":"outpost-12-m63","seq":0,"kit_id":"canopy"}
 {"place_id":"outpost-12-m63","seq":1,"kit_id":"root-and-sap"}
-{"place_id":"outpost-14-m85","seq":0,"kit_id":"root-and-sap"}
-{"place_id":"outpost-14-m85","seq":1,"kit_id":"canopy"}
-{"place_id":"outpost-2-m68","seq":0,"kit_id":"outdoor-dressing"}
-{"place_id":"outpost-2-m68","seq":1,"kit_id":"furniture"}
-{"place_id":"outpost-2-m68","seq":2,"kit_id":"other-roads","part":"stair"}
-{"place_id":"outpost-2-m96","seq":0,"kit_id":"spore-tree"}
-{"place_id":"outpost-22-m77","seq":0,"kit_id":"root-and-sap"}
-{"place_id":"outpost-23-m64","seq":0,"kit_id":"imperial-frontier","part":"fort set"}
-{"place_id":"outpost-23-m64","seq":1,"kit_id":"argonian-stilt-reed"}
-{"place_id":"outpost-25-m71","seq":0,"kit_id":"canopy"}
-{"place_id":"outpost-25-m71","seq":1,"kit_id":"woven-reed"}
-{"place_id":"outpost-28-m86","seq":0,"kit_id":"red-clay-mound"}
+{"place_id":"outpost-12-m63","seq":2,"kit_id":"wild-deep"}
+{"place_id":"outpost-14-m85","seq":0,"kit_id":"canopy"}
+{"place_id":"outpost-14-m85","seq":1,"kit_id":"spore-tree"}
+{"place_id":"outpost-2-m68","seq":0,"kit_id":"other-roads","part":"the stair round the foreleg and the landing"}
+{"place_id":"outpost-2-m68","seq":1,"kit_id":"furniture","part":"the rooms in the shell"}
+{"place_id":"outpost-2-m68","seq":2,"kit_id":"outdoor-dressing","part":"the bank and the mooring"}
+{"place_id":"outpost-2-m96","seq":0,"kit_id":"spore-tree","part":"stems, caps and halls"}
+{"place_id":"outpost-2-m96","seq":1,"kit_id":"posed-bodies","part":"the dead trader"}
+{"place_id":"outpost-22-m77","seq":0,"kit_id":"root-and-sap","part":"the arches, the lodges and the rootlet tunnel"}
+{"place_id":"outpost-23-m64","seq":0,"kit_id":"imperial-frontier"}
+{"place_id":"outpost-23-m64","seq":1,"kit_id":"imperial-workings"}
+{"place_id":"outpost-25-m71","seq":0,"kit_id":"canopy","part":"crowns and decks"}
+{"place_id":"outpost-25-m71","seq":1,"kit_id":"root-and-sap","part":"root stair and root floor"}
+{"place_id":"outpost-28-m86","seq":0,"kit_id":"red-clay-mound","part":"the mound, its ramp, mouths and drum room"}
+{"place_id":"outpost-28-m86","seq":1,"kit_id":"argonian-stilt-reed","part":"the tent, the hide fence and the bar"}
 {"place_id":"outpost-29-m66","seq":0,"kit_id":"root-and-sap","part":"arched roots"}
 {"place_id":"outpost-29-m66","seq":1,"kit_id":"argonian-stilt-reed","part":"the wardens' house"}
 {"place_id":"outpost-29-m66","seq":2,"kit_id":"canopy","part":"leaf masses"}
 {"place_id":"outpost-29-m66","seq":3,"kit_id":"furniture"}
 {"place_id":"outpost-29-m66","seq":4,"kit_id":"outdoor-dressing"}
-{"place_id":"outpost-6-m65","seq":0,"kit_id":"root-and-sap"}
-{"place_id":"outpost-6-m65","seq":1,"kit_id":"argonian-stilt-reed","part":"tribal set"}
-{"place_id":"outpost-6-m77","seq":0,"kit_id":"wild-deep"}
-{"place_id":"outpost-6-m77","seq":1,"kit_id":"root-and-sap"}
-{"place_id":"outpost-7-m69","seq":0,"kit_id":"woven-reed"}
-{"place_id":"outpost-7-m69","seq":1,"kit_id":"outdoor-dressing"}
-{"place_id":"outpost-9-m85","seq":0,"kit_id":"woven-reed"}
+{"place_id":"outpost-6-m65","seq":0,"kit_id":"root-and-sap","part":"trunk and root wall"}
+{"place_id":"outpost-6-m65","seq":1,"kit_id":"argonian-stilt-reed","part":"huts"}
+{"place_id":"outpost-6-m65","seq":2,"kit_id":"posed-bodies","part":"the elder's son"}
+{"place_id":"outpost-6-m77","seq":0,"kit_id":"wild-deep","part":"the cleft, the lime gallery and the grotto"}
+{"place_id":"outpost-6-m77","seq":1,"kit_id":"root-and-sap","part":"the roots round the cleft"}
+{"place_id":"outpost-6-m77","seq":2,"kit_id":"posed-bodies","part":"the dead hunters"}
+{"place_id":"outpost-7-m69","seq":0,"kit_id":"wild-deep","part":"sinkhole"}
+{"place_id":"outpost-7-m69","seq":1,"kit_id":"woven-reed","part":"houses"}
+{"place_id":"outpost-7-m69","seq":2,"kit_id":"xanmeer-stone","part":"ritual chamber"}
+{"place_id":"outpost-9-m85","seq":0,"kit_id":"canopy"}
 {"place_id":"outpost-9-m85","seq":1,"kit_id":"root-and-sap"}
-{"place_id":"outpost-m1-m61","seq":0,"kit_id":"xanmeer-stone"}
-{"place_id":"outpost-m1-m61","seq":1,"kit_id":"wild-deep","part":"earth roof"}
-{"place_id":"outpost-m1-m61","seq":2,"kit_id":"outdoor-dressing"}
-{"place_id":"outpost-m11-m102","seq":0,"kit_id":"argonian-stilt-reed","part":"Mine-Burner set"}
-{"place_id":"outpost-m11-m102","seq":1,"kit_id":"imperial-workings"}
-{"place_id":"outpost-m11-m102","seq":2,"kit_id":"wild-deep","part":"Fire-Vein set"}
+{"place_id":"outpost-m1-m61","seq":0,"kit_id":"xanmeer-stone","part":"the gate, the terraces and the great gate"}
+{"place_id":"outpost-m1-m61","seq":1,"kit_id":"wild-deep","part":"the silt cavern and its roof of roots"}
+{"place_id":"outpost-m1-m61","seq":2,"kit_id":"red-clay-mound","part":"the two huts"}
+{"place_id":"outpost-m1-m61","seq":3,"kit_id":"outdoor-dressing","part":"the trader's stall, the ropes and the lamps"}
+{"place_id":"outpost-m11-m102","seq":0,"kit_id":"red-clay-mound","part":"the hill and its necks"}
+{"place_id":"outpost-m11-m102","seq":1,"kit_id":"argonian-stilt-reed","part":"the hut and the landing, with the Mine-Burner set"}
+{"place_id":"outpost-m11-m102","seq":2,"kit_id":"imperial-workings","part":"the company's street"}
+{"place_id":"outpost-m11-m102","seq":3,"kit_id":"wild-deep","part":"the burning gallery, with the Fire-Vein set"}
 {"place_id":"outpost-m11-m63","seq":0,"kit_id":"root-and-sap"}
 {"place_id":"outpost-m11-m63","seq":1,"kit_id":"wild-deep"}
 {"place_id":"outpost-m11-m63","seq":2,"kit_id":"floating"}
-{"place_id":"outpost-m13-m79","seq":0,"kit_id":"argonian-stilt-reed","part":"Storm Mast set"}
-{"place_id":"outpost-m13-m79","seq":1,"kit_id":"wild-deep"}
-{"place_id":"outpost-m13-m96","seq":0,"kit_id":"argonian-stilt-reed","part":"Mine-Burner set, Leviathan set"}
-{"place_id":"outpost-m13-m96","seq":1,"kit_id":"wild-deep","part":"Fire-Vein set"}
-{"place_id":"outpost-m14-m89","seq":0,"kit_id":"woven-reed"}
-{"place_id":"outpost-m14-m89","seq":1,"kit_id":"argonian-stilt-reed","part":"Leviathan set"}
-{"place_id":"outpost-m15-m112","seq":0,"kit_id":"wreck-timber","part":"whole ships"}
-{"place_id":"outpost-m15-m112","seq":1,"kit_id":"argonian-stilt-reed","part":"Mine-Burner set"}
-{"place_id":"outpost-m15-m73","seq":0,"kit_id":"argonian-stilt-reed","part":"Storm Mast set"}
+{"place_id":"outpost-m13-m79","seq":0,"kit_id":"argonian-stilt-reed","part":"the Storm Mast set: posts, huts, collars and stairs"}
+{"place_id":"outpost-m13-m79","seq":1,"kit_id":"wild-deep","part":"the clay cellar"}
+{"place_id":"outpost-m13-m96","seq":0,"kit_id":"argonian-stilt-reed","part":"the lodge, with the Leviathan and Mine-Burner sets"}
+{"place_id":"outpost-m13-m96","seq":1,"kit_id":"wild-deep","part":"the wallow"}
+{"place_id":"outpost-m14-m89","seq":0,"kit_id":"woven-reed","part":"the fence and the house"}
+{"place_id":"outpost-m14-m89","seq":1,"kit_id":"argonian-stilt-reed","part":"the deck and the plank way"}
+{"place_id":"outpost-m15-m112","seq":0,"kit_id":"wreck-timber","part":"the whole sunken ship and her stern cabin"}
+{"place_id":"outpost-m15-m112","seq":1,"kit_id":"argonian-stilt-reed","part":"the Mine-Burner set: the casing, the stair and the round house"}
+{"place_id":"outpost-m15-m73","seq":0,"kit_id":"argonian-stilt-reed","part":"the huts and the Storm Mast set"}
 {"place_id":"outpost-m16-m68","seq":0,"kit_id":"root-and-sap"}
-{"place_id":"outpost-m16-m87","seq":0,"kit_id":"argonian-stilt-reed","part":"Mine-Burner set"}
-{"place_id":"outpost-m17-m97","seq":0,"kit_id":"canopy"}
-{"place_id":"outpost-m17-m97","seq":1,"kit_id":"root-and-sap"}
+{"place_id":"outpost-m16-m87","seq":0,"kit_id":"argonian-stilt-reed","part":"the poles and the house, with the Mine-Burner set"}
+{"place_id":"outpost-m16-m87","seq":1,"kit_id":"outdoor-dressing","part":"the lacquer yard"}
+{"place_id":"outpost-m17-m97","seq":0,"kit_id":"canopy","part":"the trunk outside and the stair within"}
+{"place_id":"outpost-m17-m97","seq":1,"kit_id":"root-and-sap","part":"the roots and the pool of sap"}
 {"place_id":"outpost-m18-m84","seq":0,"kit_id":"woven-reed"}
 {"place_id":"outpost-m18-m84","seq":1,"kit_id":"argonian-stilt-reed"}
 {"place_id":"outpost-m18-m84","seq":2,"kit_id":"wild-deep"}
-{"place_id":"outpost-m19-m103","seq":0,"kit_id":"argonian-stilt-reed","part":"Mine-Burner set"}
-{"place_id":"outpost-m19-m103","seq":1,"kit_id":"wild-deep","part":"Fire-Vein set"}
+{"place_id":"outpost-m19-m103","seq":0,"kit_id":"argonian-stilt-reed","part":"the homes, with the Mine-Burner set"}
+{"place_id":"outpost-m19-m103","seq":1,"kit_id":"wild-deep","part":"the glass trunks and the galleries, with the Fire-Vein set"}
 {"place_id":"outpost-m2-m79","seq":0,"kit_id":"argonian-stilt-reed","part":"Lamp-Line set"}
 {"place_id":"outpost-m20-m77","seq":0,"kit_id":"argonian-stilt-reed"}
 {"place_id":"outpost-m20-m77","seq":1,"kit_id":"wreck-timber"}
 {"place_id":"outpost-m20-m77","seq":2,"kit_id":"kothringi-deep"}
-{"place_id":"outpost-m21-m74","seq":0,"kit_id":"argonian-stilt-reed"}
-{"place_id":"outpost-m21-m74","seq":1,"kit_id":"root-and-sap","part":"living road"}
-{"place_id":"outpost-m22-m98","seq":0,"kit_id":"woven-reed"}
-{"place_id":"outpost-m22-m98","seq":1,"kit_id":"kothringi-stone"}
+{"place_id":"outpost-m21-m74","seq":0,"kit_id":"argonian-stilt-reed","part":"the two reed houses"}
+{"place_id":"outpost-m21-m74","seq":1,"kit_id":"root-and-sap","part":"the root room"}
+{"place_id":"outpost-m22-m98","seq":0,"kit_id":"woven-reed","part":"the cane hall and the arms of stakes"}
+{"place_id":"outpost-m22-m98","seq":1,"kit_id":"kothringi-stone","part":"the round house, roofless"}
 {"place_id":"outpost-m23-m80","seq":0,"kit_id":"woven-reed"}
 {"place_id":"outpost-m23-m80","seq":1,"kit_id":"root-and-sap"}
-{"place_id":"outpost-m23-m80","seq":2,"kit_id":"wild-deep"}
-{"place_id":"outpost-m25-m90","seq":0,"kit_id":"woven-reed"}
-{"place_id":"outpost-m25-m90","seq":1,"kit_id":"kothringi-deep"}
-{"place_id":"outpost-m3-m60","seq":0,"kit_id":"woven-reed"}
-{"place_id":"outpost-m3-m60","seq":1,"kit_id":"wild-deep","part":"peat"}
-{"place_id":"outpost-m3-m60","seq":2,"kit_id":"outdoor-dressing"}
-{"place_id":"outpost-m3-m83","seq":0,"kit_id":"root-and-sap","part":"root-knot"}
-{"place_id":"outpost-m3-m83","seq":1,"kit_id":"wild-deep"}
+{"place_id":"outpost-m25-m90","seq":0,"kit_id":"woven-reed","part":"the coiled house"}
+{"place_id":"outpost-m25-m90","seq":1,"kit_id":"argonian-stilt-reed","part":"the deck and the racks"}
+{"place_id":"outpost-m25-m90","seq":2,"kit_id":"kothringi-deep","part":"the shaft and the long hall"}
+{"place_id":"outpost-m3-m60","seq":0,"kit_id":"woven-reed","part":"the sedge walls, the lanes and the mat roofs"}
+{"place_id":"outpost-m3-m60","seq":1,"kit_id":"wild-deep","part":"the peat hollow"}
+{"place_id":"outpost-m3-m60","seq":2,"kit_id":"wreck-timber","part":"the barge"}
+{"place_id":"outpost-m3-m60","seq":3,"kit_id":"outdoor-dressing","part":"the drying yard, the beds and the fire"}
+{"place_id":"outpost-m3-m83","seq":0,"kit_id":"root-and-sap","part":"the log roof and the roots in the chamber"}
+{"place_id":"outpost-m3-m83","seq":1,"kit_id":"wild-deep","part":"the clay chamber"}
+{"place_id":"outpost-m3-m83","seq":2,"kit_id":"posed-bodies","part":"the guide and his travellers"}
 {"place_id":"outpost-m6-m66","seq":0,"kit_id":"root-and-sap"}
-{"place_id":"outpost-m7-m77","seq":0,"kit_id":"argonian-stilt-reed","part":"Storm Mast set"}
-{"place_id":"outpost-m7-m77","seq":1,"kit_id":"wild-deep","part":"wamasu nest set"}
-{"place_id":"outpost-m9-m99","seq":0,"kit_id":"root-and-sap"}
-{"place_id":"outpost-m9-m99","seq":1,"kit_id":"canopy"}
+{"place_id":"outpost-m7-m77","seq":0,"kit_id":"argonian-stilt-reed","part":"the totem, the stockade and the canoe shed"}
+{"place_id":"outpost-m7-m77","seq":1,"kit_id":"wild-deep","part":"the wamasu nest set: the three caverns"}
+{"place_id":"outpost-m9-m99","seq":0,"kit_id":"root-and-sap","part":"the arch and the store"}
+{"place_id":"outpost-m9-m99","seq":1,"kit_id":"canopy","part":"the baskets and the rope stairs"}
 {"place_id":"ovezza","seq":0,"kit_id":"velothi-stone"}
 {"place_id":"ovezza","seq":1,"kit_id":"wreck-timber"}
-{"place_id":"oxayo","seq":0,"kit_id":"xanmeer-stone","part":"Quarry set"}
+{"place_id":"oxayo","seq":0,"kit_id":"xanmeer-stone","part":"quarry set"}
 {"place_id":"peak-39-m79","seq":0,"kit_id":"wild-deep"}
-{"place_id":"peak-m11-m84","seq":0,"kit_id":"kothringi-stone","part":"Chime-Keepers"}
-{"place_id":"peak-m11-m84","seq":1,"kit_id":"kothringi-deep"}
-{"place_id":"peak-m4-m90","seq":0,"kit_id":"kothringi-stone"}
-{"place_id":"peak-m4-m90","seq":1,"kit_id":"kothringi-deep"}
-{"place_id":"peak-m4-m90","seq":2,"kit_id":"wild-deep"}
-{"place_id":"percar-scar","seq":0,"kit_id":"wild-deep","part":"Fire-Vein set"}
-{"place_id":"quarry-m14-m107","seq":0,"kit_id":"xanmeer-stone","part":"Quarry set"}
-{"place_id":"quarry-m14-m107","seq":1,"kit_id":"drowned-xanmeer"}
-{"place_id":"quarry-m18-m109","seq":0,"kit_id":"wild-deep"}
-{"place_id":"quarry-m18-m109","seq":1,"kit_id":"imperial-workings"}
+{"place_id":"peak-m11-m84","seq":0,"kit_id":"kothringi-stone","part":"the chimneys"}
+{"place_id":"peak-m11-m84","seq":1,"kit_id":"kothringi-deep","part":"the huts and passages"}
+{"place_id":"peak-m4-m90","seq":0,"kit_id":"kothringi-stone","part":"the mast, the posts and the steps"}
+{"place_id":"peak-m4-m90","seq":1,"kit_id":"kothringi-deep","part":"the cairn hall and the vault"}
+{"place_id":"peak-m4-m90","seq":2,"kit_id":"wild-deep","part":"the cavern"}
+{"place_id":"percar-scar","seq":0,"kit_id":"wild-deep","part":"the Fire-Vein set: the slab, the cracked plain and the burnt galleries"}
+{"place_id":"quarry-m14-m107","seq":0,"kit_id":"xanmeer-stone","part":"the quarry set: the terraces, the ramp and the figures"}
+{"place_id":"quarry-m14-m107","seq":1,"kit_id":"drowned-xanmeer","part":"the hall under the floor"}
+{"place_id":"quarry-m18-m109","seq":0,"kit_id":"wild-deep","part":"the red rock walls and the passage"}
+{"place_id":"quarry-m18-m109","seq":1,"kit_id":"imperial-workings","part":"the plank floors, the stair and the crane arm"}
 {"place_id":"rainbreaker-keep","seq":0,"kit_id":"imperial-frontier","part":"fort set"}
 {"place_id":"rainbreaker-keep","seq":1,"kit_id":"imperial-workings"}
-{"place_id":"renhu","seq":0,"kit_id":"red-clay-mound"}
-{"place_id":"renhu","seq":1,"kit_id":"wreck-timber"}
-{"place_id":"sal-axan","seq":0,"kit_id":"woven-reed","part":"shell set"}
-{"place_id":"salaxul","seq":0,"kit_id":"wreck-timber"}
-{"place_id":"salaxul","seq":1,"kit_id":"argonian-stilt-reed"}
-{"place_id":"seafalls","seq":0,"kit_id":"wreck-timber"}
-{"place_id":"seafalls","seq":1,"kit_id":"argonian-stilt-reed","part":"Cliff set"}
-{"place_id":"seafalls-lighthouse","seq":0,"kit_id":"imperial-frontier","part":"ruin set"}
-{"place_id":"shalaia","seq":0,"kit_id":"woven-reed","part":"Shell set"}
-{"place_id":"shalaia","seq":1,"kit_id":"lilmothiit-den"}
-{"place_id":"shalaia","seq":2,"kit_id":"velothi-stone"}
+{"place_id":"renhu","seq":0,"kit_id":"red-clay-mound","part":"the three mounds and the causeway"}
+{"place_id":"renhu","seq":1,"kit_id":"wild-deep","part":"the dreugh cave"}
+{"place_id":"sal-axan","seq":0,"kit_id":"woven-reed","part":"the frames of the domes"}
+{"place_id":"sal-axan","seq":1,"kit_id":"argonian-stilt-reed","part":"the planks, racks and stall"}
+{"place_id":"sal-axan","seq":2,"kit_id":"wild-deep","part":"the old store"}
+{"place_id":"salaxul","seq":0,"kit_id":"wreck-timber","part":"the casks and the buried store"}
+{"place_id":"salaxul","seq":1,"kit_id":"argonian-stilt-reed","part":"the jetty and the racks"}
+{"place_id":"seafalls","seq":0,"kit_id":"wreck-timber","part":"the sterns, bows and cabins"}
+{"place_id":"seafalls","seq":1,"kit_id":"woven-reed","part":"the shell houses and their screens"}
+{"place_id":"seafalls","seq":2,"kit_id":"wild-deep","part":"the cave behind the fall and the chart cave"}
+{"place_id":"seafalls-lighthouse","seq":0,"kit_id":"imperial-frontier","part":"the round tower and its stair"}
+{"place_id":"seafalls-lighthouse","seq":1,"kit_id":"dressing","part":"the kitchen and the sleeping room"}
+{"place_id":"shalaia","seq":0,"kit_id":"woven-reed","part":"shell set"}
+{"place_id":"shalaia","seq":1,"kit_id":"lilmothiit-den","part":"the lowest rooms, with lintels above a tall man's head"}
 {"place_id":"shipwreck-0-m111","seq":0,"kit_id":"wreck-timber","part":"whole ships"}
 {"place_id":"shipwreck-25-m111","seq":0,"kit_id":"wreck-timber","part":"whole ships"}
 {"place_id":"shipwreck-25-m95","seq":0,"kit_id":"wreck-timber","part":"whole ships"}
@@ -366,107 +411,112 @@
 {"place_id":"shipwreck-m25-m113","seq":0,"kit_id":"wreck-timber","part":"whole ships"}
 {"place_id":"shipwreck-m30-m91","seq":0,"kit_id":"wreck-timber","part":"whole ships"}
 {"place_id":"shipwreck-m36-m95","seq":0,"kit_id":"wreck-timber","part":"whole ships"}
-{"place_id":"siluo","seq":0,"kit_id":"woven-reed"}
-{"place_id":"siluo","seq":1,"kit_id":"lilmothiit-den"}
-{"place_id":"slough-point","seq":0,"kit_id":"imperial-frontier","part":"road set"}
+{"place_id":"siluo","seq":0,"kit_id":"woven-reed","part":"humps, legs and stakes, new and rotted"}
+{"place_id":"slough-point","seq":0,"kit_id":"imperial-frontier"}
 {"place_id":"slough-point","seq":1,"kit_id":"imperial-roads"}
-{"place_id":"slough-point","seq":2,"kit_id":"wreck-timber"}
 {"place_id":"soulrest","seq":0,"kit_id":"imperial-frontier"}
 {"place_id":"soulrest","seq":1,"kit_id":"argonian-stilt-reed"}
 {"place_id":"soulrest","seq":2,"kit_id":"xanmeer-stone"}
-{"place_id":"southwatch-keep","seq":0,"kit_id":"imperial-frontier","part":"fort set"}
-{"place_id":"southwatch-keep","seq":1,"kit_id":"wreck-timber"}
-{"place_id":"southwatch-keep","seq":2,"kit_id":"wild-deep"}
+{"place_id":"southwatch-keep","seq":0,"kit_id":"imperial-frontier","part":"the three blocks and the landing"}
+{"place_id":"southwatch-keep","seq":1,"kit_id":"wreck-timber","part":"the great bow and the wrecks"}
+{"place_id":"southwatch-keep","seq":2,"kit_id":"wild-deep","part":"the sea-cave"}
 {"place_id":"stormhold","seq":0,"kit_id":"imperial-frontier"}
 {"place_id":"stormhold","seq":1,"kit_id":"red-clay-mound"}
 {"place_id":"stormhold","seq":2,"kit_id":"ayleid-white"}
 {"place_id":"sunken-ruin-23-m112","seq":0,"kit_id":"drowned-xanmeer"}
 {"place_id":"sunken-ruin-23-m112","seq":1,"kit_id":"xanmeer-stone","part":"Silted set"}
-{"place_id":"sunken-ruin-24-m109","seq":0,"kit_id":"drowned-xanmeer"}
-{"place_id":"sunken-ruin-24-m109","seq":1,"kit_id":"xanmeer-stone"}
+{"place_id":"sunken-ruin-24-m109","seq":0,"kit_id":"drowned-xanmeer","part":"flooded hall and gallery"}
+{"place_id":"sunken-ruin-24-m109","seq":1,"kit_id":"xanmeer-stone","part":"claw posts, shaft rooms and stairs"}
 {"place_id":"sunken-ruin-27-m111","seq":0,"kit_id":"drowned-xanmeer"}
 {"place_id":"sunken-ruin-27-m111","seq":1,"kit_id":"xanmeer-stone","part":"Silted set"}
-{"place_id":"sunken-ruin-28-m103","seq":0,"kit_id":"drowned-xanmeer"}
-{"place_id":"sunken-ruin-28-m103","seq":1,"kit_id":"xanmeer-stone","part":"Silted set"}
-{"place_id":"sunken-ruin-30-m101","seq":0,"kit_id":"xanmeer-stone"}
-{"place_id":"sunken-ruin-30-m101","seq":1,"kit_id":"drowned-xanmeer"}
+{"place_id":"sunken-ruin-28-m103","seq":0,"kit_id":"drowned-xanmeer","part":"stair tower and flooded rooms"}
+{"place_id":"sunken-ruin-28-m103","seq":1,"kit_id":"xanmeer-stone","part":"the temple and the road"}
+{"place_id":"sunken-ruin-28-m103","seq":2,"kit_id":"root-and-sap","part":"roots and set sap"}
+{"place_id":"sunken-ruin-28-m103","seq":3,"kit_id":"posed-bodies","part":"the dead on the benches"}
+{"place_id":"sunken-ruin-30-m101","seq":0,"kit_id":"xanmeer-stone","part":"the pyramid, its shrine and its terraces"}
+{"place_id":"sunken-ruin-30-m101","seq":1,"kit_id":"drowned-xanmeer","part":"the steps under the water and the stair"}
 {"place_id":"sunken-ruin-30-m108","seq":0,"kit_id":"drowned-xanmeer"}
 {"place_id":"sunken-ruin-30-m108","seq":1,"kit_id":"xanmeer-stone","part":"Silted set"}
-{"place_id":"sunken-ruin-31-m110","seq":0,"kit_id":"drowned-xanmeer"}
-{"place_id":"sunken-ruin-31-m110","seq":1,"kit_id":"xanmeer-stone"}
-{"place_id":"surkina","seq":0,"kit_id":"red-clay-mound"}
-{"place_id":"surkina","seq":1,"kit_id":"woven-reed","part":"thatch"}
-{"place_id":"surkina","seq":2,"kit_id":"outdoor-dressing"}
-{"place_id":"tapauo","seq":0,"kit_id":"floating"}
-{"place_id":"tapauo","seq":1,"kit_id":"woven-reed"}
-{"place_id":"tapauo","seq":2,"kit_id":"wreck-timber"}
-{"place_id":"tarak-shan","seq":0,"kit_id":"xanmeer-stone"}
-{"place_id":"tarak-shan","seq":1,"kit_id":"imperial-workings"}
-{"place_id":"tei-kur","seq":0,"kit_id":"woven-reed"}
-{"place_id":"tei-kur","seq":1,"kit_id":"argonian-stilt-reed"}
-{"place_id":"tenmal","seq":0,"kit_id":"velothi-stone","part":"wall"}
-{"place_id":"tenmal","seq":1,"kit_id":"red-clay-mound","part":"houses"}
-{"place_id":"tenmal","seq":2,"kit_id":"wild-deep","part":"cavern"}
-{"place_id":"tenmal","seq":3,"kit_id":"furniture"}
+{"place_id":"sunken-ruin-31-m110","seq":0,"kit_id":"drowned-xanmeer","part":"column, stair and six rooms"}
+{"place_id":"sunken-ruin-31-m110","seq":1,"kit_id":"xanmeer-stone","part":"the head, the reliefs and the broken towers"}
+{"place_id":"surkina","seq":0,"kit_id":"woven-reed","part":"the tower, its stair and the five straw roofs"}
+{"place_id":"surkina","seq":1,"kit_id":"red-clay-mound","part":"the mounds and the clay floors"}
+{"place_id":"surkina","seq":2,"kit_id":"furniture","part":"the rooms"}
+{"place_id":"surkina","seq":3,"kit_id":"outdoor-dressing","part":"the fields, their stakes and the causeways"}
+{"place_id":"tapauo","seq":0,"kit_id":"woven-reed","part":"the figure and its rooms"}
+{"place_id":"tapauo","seq":1,"kit_id":"floating","part":"rice beds and rafts"}
+{"place_id":"tapauo","seq":2,"kit_id":"wreck-timber","part":"the barge"}
+{"place_id":"tarak-shan","seq":0,"kit_id":"xanmeer-stone","part":"the pyramid, its hall and the west xanmeer"}
+{"place_id":"tarak-shan","seq":1,"kit_id":"imperial-workings","part":"the Legion's mine and the tunnel to the pay wagon"}
+{"place_id":"tei-kur","seq":0,"kit_id":"woven-reed","part":"the folded wall, roof and doorways"}
+{"place_id":"tei-kur","seq":1,"kit_id":"red-clay-mound","part":"the rice pits"}
+{"place_id":"tei-kur","seq":2,"kit_id":"argonian-stilt-reed","part":"the landing and the loom"}
+{"place_id":"tenmal","seq":0,"kit_id":"velothi-stone","part":"the wall, the passage and the halls"}
+{"place_id":"tenmal","seq":1,"kit_id":"red-clay-mound","part":"the seven mud houses and the ramp"}
+{"place_id":"tenmal","seq":2,"kit_id":"wild-deep","part":"the well"}
+{"place_id":"tenmal","seq":3,"kit_id":"furniture","part":"the houses and the wayhouse"}
 {"place_id":"toklea","seq":0,"kit_id":"kothringi-stone"}
 {"place_id":"toklea","seq":1,"kit_id":"argonian-stilt-reed","part":"Chime-Keepers' set"}
-{"place_id":"tribal-camp-12-m71","seq":0,"kit_id":"argonian-stilt-reed","part":"tribal set"}
-{"place_id":"tribal-camp-12-m71","seq":1,"kit_id":"wild-deep"}
-{"place_id":"tribal-camp-19-m79","seq":0,"kit_id":"canopy","part":"Roost set"}
-{"place_id":"tribal-camp-28-m76","seq":0,"kit_id":"canopy","part":"stairs and nests"}
-{"place_id":"tribal-camp-28-m76","seq":1,"kit_id":"woven-reed"}
-{"place_id":"tribal-camp-28-m76","seq":2,"kit_id":"outdoor-dressing"}
-{"place_id":"tribal-camp-4-m91","seq":0,"kit_id":"argonian-stilt-reed","part":"Leviathan set"}
-{"place_id":"tribal-camp-4-m91","seq":1,"kit_id":"woven-reed"}
-{"place_id":"tribal-camp-9-m83","seq":0,"kit_id":"argonian-stilt-reed","part":"Leviathan set"}
-{"place_id":"tribal-camp-m12-m74","seq":0,"kit_id":"root-and-sap","part":"dead road set"}
-{"place_id":"tribal-camp-m12-m74","seq":1,"kit_id":"argonian-stilt-reed","part":"Leviathan set"}
-{"place_id":"tribal-camp-m13-m77","seq":0,"kit_id":"red-clay-mound"}
-{"place_id":"tribal-camp-m13-m77","seq":1,"kit_id":"drowned-xanmeer","part":"Silted set"}
-{"place_id":"tribal-camp-m16-m82","seq":0,"kit_id":"argonian-stilt-reed"}
+{"place_id":"tribal-camp-12-m71","seq":0,"kit_id":"wild-deep","part":"rock stack"}
+{"place_id":"tribal-camp-12-m71","seq":1,"kit_id":"argonian-stilt-reed","part":"tents and bridge"}
+{"place_id":"tribal-camp-12-m71","seq":2,"kit_id":"posed-bodies","part":"the three guards"}
+{"place_id":"tribal-camp-19-m79","seq":0,"kit_id":"canopy","part":"the nest, its trunks and the ramp"}
+{"place_id":"tribal-camp-19-m79","seq":1,"kit_id":"argonian-stilt-reed","part":"the hide tents and drying frames"}
+{"place_id":"tribal-camp-28-m76","seq":0,"kit_id":"argonian-stilt-reed","part":"the totems and the trench roof"}
+{"place_id":"tribal-camp-28-m76","seq":1,"kit_id":"outdoor-dressing","part":"the camp in the trench"}
+{"place_id":"tribal-camp-4-m91","seq":0,"kit_id":"argonian-stilt-reed","part":"tribal set"}
+{"place_id":"tribal-camp-4-m91","seq":1,"kit_id":"woven-reed","part":"huts"}
+{"place_id":"tribal-camp-9-m83","seq":0,"kit_id":"argonian-stilt-reed"}
+{"place_id":"tribal-camp-m12-m74","seq":0,"kit_id":"root-and-sap","part":"the arched root and its steps"}
+{"place_id":"tribal-camp-m12-m74","seq":1,"kit_id":"argonian-stilt-reed","part":"the platform, the den and the landing"}
+{"place_id":"tribal-camp-m13-m77","seq":0,"kit_id":"red-clay-mound","part":"the face, the domes and the galleries"}
+{"place_id":"tribal-camp-m16-m82","seq":0,"kit_id":"woven-reed"}
 {"place_id":"tribal-camp-m16-m82","seq":1,"kit_id":"wild-deep"}
-{"place_id":"tribal-camp-m18-m91","seq":0,"kit_id":"red-clay-mound"}
-{"place_id":"tribal-camp-m18-m91","seq":1,"kit_id":"wild-deep"}
-{"place_id":"tribal-camp-m2-m71","seq":0,"kit_id":"xanmeer-stone"}
-{"place_id":"tribal-camp-m2-m71","seq":1,"kit_id":"drowned-xanmeer"}
+{"place_id":"tribal-camp-m18-m91","seq":0,"kit_id":"red-clay-mound","part":"the domes and the wet rooms"}
+{"place_id":"tribal-camp-m18-m91","seq":1,"kit_id":"wild-deep","part":"the drowned rooms"}
+{"place_id":"tribal-camp-m2-m71","seq":0,"kit_id":"xanmeer-stone","part":"the gate and the overturned paving"}
+{"place_id":"tribal-camp-m2-m71","seq":1,"kit_id":"drowned-xanmeer","part":"the five storeys and the drowned peak"}
+{"place_id":"tribal-camp-m2-m71","seq":2,"kit_id":"argonian-stilt-reed","part":"the hide tents"}
 {"place_id":"tribal-camp-m22-m83","seq":0,"kit_id":"kothringi-stone"}
 {"place_id":"tribal-camp-m22-m83","seq":1,"kit_id":"kothringi-deep"}
 {"place_id":"tribal-camp-m22-m83","seq":2,"kit_id":"argonian-stilt-reed"}
-{"place_id":"tribal-camp-m7-m80","seq":0,"kit_id":"wild-deep","part":"crystal sets"}
-{"place_id":"tribal-camp-m7-m80","seq":1,"kit_id":"argonian-stilt-reed"}
+{"place_id":"tribal-camp-m7-m80","seq":0,"kit_id":"ayleid-white","part":"the pillar heads and the halls"}
+{"place_id":"tribal-camp-m7-m80","seq":1,"kit_id":"argonian-stilt-reed","part":"the hide shelters and the pen"}
 {"place_id":"tribal-camp-m9-m70","seq":0,"kit_id":"xanmeer-stone"}
 {"place_id":"tribal-camp-m9-m70","seq":1,"kit_id":"argonian-stilt-reed"}
 {"place_id":"truowa","seq":0,"kit_id":"imperial-frontier","part":"drowned set"}
 {"place_id":"truowa","seq":1,"kit_id":"argonian-stilt-reed"}
 {"place_id":"tselan","seq":0,"kit_id":"xanmeer-stone"}
 {"place_id":"tselan","seq":1,"kit_id":"velothi-stone"}
-{"place_id":"tydeos","seq":0,"kit_id":"kothringi-stone","part":"Chime-Keepers"}
-{"place_id":"tydeos","seq":1,"kit_id":"wild-deep"}
+{"place_id":"tydeos","seq":0,"kit_id":"kothringi-stone","part":"the round houses"}
+{"place_id":"tydeos","seq":1,"kit_id":"wild-deep","part":"the rift and the cave"}
+{"place_id":"tydeos","seq":2,"kit_id":"outdoor-dressing","part":"the forge and the racks"}
 {"place_id":"uluo","seq":0,"kit_id":"floating"}
 {"place_id":"uluo","seq":1,"kit_id":"woven-reed"}
-{"place_id":"umpholo","seq":0,"kit_id":"imperial-frontier"}
-{"place_id":"umpholo","seq":1,"kit_id":"argonian-stilt-reed"}
-{"place_id":"umpholo","seq":2,"kit_id":"imperial-workings"}
+{"place_id":"umpholo","seq":0,"kit_id":"imperial-frontier","part":"the chapel walls, the gable and the crypt"}
+{"place_id":"umpholo","seq":1,"kit_id":"argonian-stilt-reed","part":"the houses and plank walks"}
 {"place_id":"velothi-ruin-23-m73","seq":0,"kit_id":"velothi-stone"}
 {"place_id":"velothi-ruin-23-m73","seq":1,"kit_id":"wild-deep"}
-{"place_id":"velothi-ruin-23-m97","seq":0,"kit_id":"velothi-stone"}
-{"place_id":"velothi-ruin-23-m97","seq":1,"kit_id":"root-and-sap"}
-{"place_id":"velothi-ruin-24-m84","seq":0,"kit_id":"velothi-stone"}
-{"place_id":"velothi-ruin-28-m82","seq":0,"kit_id":"velothi-stone"}
-{"place_id":"velothi-ruin-28-m92","seq":0,"kit_id":"velothi-stone"}
+{"place_id":"velothi-ruin-23-m97","seq":0,"kit_id":"velothi-stone","part":"dome, vault and low tombs"}
+{"place_id":"velothi-ruin-23-m97","seq":1,"kit_id":"root-and-sap","part":"roots through the crack and the wall"}
+{"place_id":"velothi-ruin-24-m84","seq":0,"kit_id":"velothi-stone","part":"the tipped house, its sloped rooms and the vault"}
+{"place_id":"velothi-ruin-28-m82","seq":0,"kit_id":"velothi-stone","part":"both towers, the halls and the vault"}
+{"place_id":"velothi-ruin-28-m92","seq":0,"kit_id":"velothi-stone","part":"the tomb fronts, passages and the fire-bowl"}
+{"place_id":"velothi-ruin-28-m92","seq":1,"kit_id":"wild-deep","part":"the cliff face and the sea cave"}
 {"place_id":"vicrium","seq":0,"kit_id":"imperial-workings"}
 {"place_id":"vicrium","seq":1,"kit_id":"red-clay-mound"}
-{"place_id":"virtluush","seq":0,"kit_id":"velothi-stone"}
-{"place_id":"virtluush","seq":1,"kit_id":"drowned-xanmeer","part":"cistern"}
-{"place_id":"xi-inou","seq":0,"kit_id":"floating"}
-{"place_id":"xi-inou","seq":1,"kit_id":"argonian-stilt-reed"}
-{"place_id":"xibcan","seq":0,"kit_id":"floating","part":"screen set"}
+{"place_id":"virtluush","seq":0,"kit_id":"velothi-stone","part":"the courts, the pit and the halls"}
+{"place_id":"virtluush","seq":1,"kit_id":"drowned-xanmeer","part":"the cistern"}
+{"place_id":"xi-inou","seq":0,"kit_id":"floating","part":"raft, hull, landing and moored boats"}
+{"place_id":"xi-inou","seq":1,"kit_id":"argonian-stilt-reed","part":"the quay, the shed and the raft-master's house"}
+{"place_id":"xibcan","seq":0,"kit_id":"floating","part":"the moored deck, the rafts and the cone"}
 {"place_id":"yalugo","seq":0,"kit_id":"red-clay-mound"}
 {"place_id":"yalugo","seq":1,"kit_id":"argonian-stilt-reed"}
-{"place_id":"yina","seq":0,"kit_id":"floating","part":"screen set"}
+{"place_id":"yina","seq":0,"kit_id":"floating","part":"the rafts and their screened houses"}
+{"place_id":"yina","seq":1,"kit_id":"velothi-stone","part":"the house, its chimneys and the garden wall"}
 {"place_id":"ysan","seq":0,"kit_id":"xanmeer-stone","part":"Colossus set"}
 {"place_id":"ysan","seq":1,"kit_id":"drowned-xanmeer"}
 {"place_id":"yulca","seq":0,"kit_id":"argonian-stilt-reed"}
 {"place_id":"yulca","seq":1,"kit_id":"wreck-timber"}
-{"place_id":"yuva-goli","seq":0,"kit_id":"root-and-sap","part":"homes"}
-{"place_id":"yuva-goli","seq":1,"kit_id":"outdoor-dressing"}
+{"place_id":"yuva-goli","seq":0,"kit_id":"canopy","part":"the tree, the nests and the bridges"}
+{"place_id":"yuva-goli","seq":1,"kit_id":"outdoor-dressing","part":"the shore"}

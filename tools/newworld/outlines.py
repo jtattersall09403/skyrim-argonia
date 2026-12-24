@@ -243,15 +243,22 @@ def _compared(text: str | Image.Image, band: bool = False) -> np.ndarray:
 def pairs(outlines: dict[str, str]) -> list[tuple[float, str, str]]:
     """Every pair with its likeness, the closest first. Each pair is compared twice, as it is drawn and with its
     decks filled in, as a row of posts reads from far off, and the greater likeness stands."""
+    from scipy.sparse import csr_matrix     # a shape fills one pixel in fifty of its square: only the filled ones are multiplied
+
     ids = sorted(outlines)
     best = np.zeros((len(ids), len(ids)), np.float32)
     for band in (False, True):
-        grid = np.stack([_compared(outlines[i], band) for i in ids]).astype(np.float32)
-        flat = grid.reshape(len(ids), -1)
-        size = flat.sum(1)
-        for m in (grid, grid[:, :, ::-1]):
+        grid = np.stack([_compared(outlines[i], band) for i in ids])
+        n, rows, cols = np.nonzero(grid)
+        size = grid.reshape(len(ids), -1).sum(1).astype(np.float32)
+        wide = grid.shape[2] + 2 * SLIDE
+
+        def flat(c):
+            return csr_matrix((np.ones(len(n), np.float32), (n, rows * wide + c + SLIDE)), shape=(len(ids), grid.shape[1] * wide))
+        still = flat(cols)
+        for c in (cols, grid.shape[2] - 1 - cols):
             for dx in range(-SLIDE, SLIDE + 1, 2):
-                both = flat @ np.roll(m, dx, 2).reshape(len(ids), -1).T
+                both = (still @ flat(c + dx).T).toarray()
                 best = np.maximum(best, both / (size[:, None] + size[None] - both))
     best = np.maximum(best, best.T)
     out = [(float(best[i, j]), ids[i], ids[j]) for i in range(len(ids)) for j in range(i + 1, len(ids))]

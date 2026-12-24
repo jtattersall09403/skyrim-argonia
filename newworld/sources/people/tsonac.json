@@ -1194,7 +1194,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "She and her partner run the only caravan that takes Tsonac's stone out by road. The Sarpa of Hanaxi Roost killed three of her guards in the spring and hung the bodies from feathered poles.",
+     "text": "She and her partner run the only caravan that takes Tsonac's stone out by road. The Sarpa of Winged Rock killed three of her guards in the spring and hung the bodies from feathered poles.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:tribal-camp-12-m71/present",
@@ -1203,7 +1203,7 @@
     },
     {
      "aspect": "news",
-     "text": "Three of my guards are still hanging from the Sarpa's poles below Hanaxi Roost. I will pay whoever cuts them down and brings them back.",
+     "text": "Three of my guards are still hanging from the Sarpa's poles below Winged Rock. I will pay whoever cuts them down and brings them back.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:tribal-camp-12-m71/present"
@@ -1456,7 +1456,7 @@
    "age_band": "grown",
    "age_band_why": "a working adult",
    "personality": {
-    "situation": "she knows the safest way up to Hanaxi Roost and nobody has the nerve to go with her",
+    "situation": "she knows the safest way up to Winged Rock and nobody has the nerve to go with her",
     "attitude": "curt",
     "cares": "tracks and hides; the Sarpa; the caravan guards she left there",
     "register": "brisk",
@@ -1664,7 +1664,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "He came to Tsonac from Xanuc Diggings on a raft of cut stone and stayed because the houses here were dry. He still sends half his pay upriver.",
+     "text": "He came to Tsonac from Undercut Hill on a raft of cut stone and stayed because the houses here were dry. He still sends half his pay upriver.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:mine-16-m69/economy",
@@ -2384,7 +2384,7 @@
    "age_band": "grown",
    "age_band_why": "a working adult",
    "personality": {
-    "situation": "he wants to go up to Hanaxi Roost and his captain has forbidden it",
+    "situation": "he wants to go up to Winged Rock and his captain has forbidden it",
     "attitude": "civil",
     "cares": "the dead guards; the quay at night; his captain's patience",
     "register": "plain",

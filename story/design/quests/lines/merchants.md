@@ -126,7 +126,7 @@ The Company's ranks come with the line, each with a fixed reward:
 
 ### Act I: the bay trade
 
-**1. The Ruction Ring** (Gideon, the Company's seat; Teth-Kasa, a Naka-Desh rope-makers' house on the water road
+**1. The Ruction Ring** (Gideon, the Company's seat; Ropewalk, a Naka-Desh rope-makers' house on the water road
 west of Gideon). Company cargo has gone missing off Gideon's quay and turned up for sale under the city. Nuxal-Tei
 sends the player into the Ruction Ring, the fighting pit that Gideon's lowlifes dug under the city
 (`gideon.md:45`), to find out who brings the stolen cargo there to sell (checked: Gideon's main source, Riften from
@@ -135,9 +135,9 @@ halls, and the fixer is placed in the pit). Drusus Faleria,
 the Ring's fixer, talks only to a winner or a buyer. The player fights one bout in the pit, which ends when the other
 fighter yields (One-Handed, Two-Handed, Block). The pit fighter is a novice, placed at a low fixed level, so a new
 character of any build can win; a player who loses yields and may fight again. Or the player buys Drusus's word for
-150 gold, or for 75 with Speech 25. Drusus says the goods come up the mangrove channels to a drop at Teth-Kasa
+150 gold, or for 75 with Speech 25. Drusus says the goods come up the mangrove channels to a drop at Ropewalk
 Station. The journal names the station's mangrove roots and its marker leads there. Two hands of the Brethren's bay
-crew wait at the drop with a crate of the Company's wine (the design has a round house of coiled rope on the water under three tall crossed poles; the drifted crate wedged in the
+crew wait at the drop with a crate of the Company's wine (the design has a round house of coiled cable on the water with one hoist-beam over it; the drifted crate wedged in the
 mangrove roots near by is a placed container), and they fight. *Leads on:* Nuxal-Tei hears that the thieves were the Brethren, makes the player a Hireling
 and tells them who the pirates are. She has a salvage job off Olvani. The journal marks the Company's smith in
 Gideon.
@@ -157,7 +157,7 @@ Silvermoth's toll chain stops the Company's carts to Soulrest. The journal marks
 coast road.
 
 **3. The Captain's Chain** (Fort Silvermoth, an Archwarden toll fort on the coast road). Captain Hareel Tullan has
-closed the road to Company carts (the design has five cocoon towers on a ring of old brick, a yard with a
+closed the road to Company carts (the design has five tall reed towers on the brick stumps of a Legion fort, a yard with a
 stockade door, and a toll chain across the road). The Brethren have paid him, and one of their
 bosuns, Kesh-Ulee, sits in his stockade with the purse in his belt. The player meets the choice so:
 
@@ -180,7 +180,7 @@ bay).
 
 **4. Wreckers' Lights** (Acra-Tiin, a fishing village on the cape's south shore). Wreckers light false lamps on the
 shore by night and loot the ships that strike the rocks. Three wreckers tend the lamp on the dunes, and their cache
-lies in a hollow behind it (the design has houses made of upturned boat hulls on low stone walls; the wreckers'
+lies in a hollow behind it (the design has houses made of upturned boat hulls on the sand; the wreckers'
 cache in the dunes is a placed container, and the lamp is a placed lantern).
 The journal says the player may come at them over the open dune or along the tide line below it. Over the dune, the
 player charges in heavy armour with a two-handed weapon and fights all three at once. Along the tide line, the player
@@ -265,7 +265,7 @@ wreck and Seafalls (the boats to Archon, then to Seafalls; the wreck by the boat
 
 **10. The Septim Warship** (Seafalls, a pilots' village on the coast north of Archon; Wreck of the Resolute Crest, a
 Septim man-of-war sunk in deep water off Skeith Isle). Seafalls' pilot-elder knows where the *Resolute Crest* lies
-and sells potions of Waterbreathing (the design has houses and nest-platforms on the cliff ledges and the shoals).
+and sells potions of Waterbreathing (her house is a ship's stern in one of the two stacks beside the fall).
 Two of Skeith's divers have died in her. She tells the player the wreck lies off Skeith Isle's east shore. The
 player takes the boat from Arorha to the isle, walks across it and dives from the east shore. Air has stayed inside
 the hull (the design has a four-decked man-of-war upright on the
@@ -277,9 +277,9 @@ gold and lets the player keep the blade. She tells the player the Brethren store
 the lower hall of Fort Swiftmoth, and she will not send her people against crews who carry them. The journal marks
 the fort, inland from Archon.
 
-**11. The Scroll Store** (Fort Swiftmoth, an empty Imperial keep inland from Archon). Smugglers who work for the
-Brethren camp in the lower hall with a captain who carries the strongroom's key (the design has a keep whole and dry
-on its upper floor, with the smugglers' stores in the lower hall; a
+**11. The Scroll Store** (Fort Swiftmoth, an old Imperial keep inland from Archon, roofed with travellers' sails). Smugglers who work for the
+Brethren camp in the lower hall with a captain who carries the strongroom's key (the design has a keep
+whose open top is roofed with sails, where travellers sleep, with the smugglers' stores in the lower hall; a
 side room of the lower hall is the strongroom, given a locked door). The Eelskins' 7, The Locked Strongroom, robs
 the same strongroom of the Brethren's coin and goods. Each of the two quests switches on its own watch and its own
 store when it starts, so they can be played in either order. Mud-crocodiles, a Black Marsh & Valenwood creature, lie
@@ -293,8 +293,8 @@ east of Soulrest.
 **12. Armour for the Landing** (Blackdrift, a burned timber-and-gold mine in the Percar hills). The Company's smith
 teaches the player the recipe for the Company's heavy cuirass: four iron ingots and two strips of leather. Armed
 scavengers camp at the mine's portal under a headman. The player fights through the scavengers at the portal and
-mines the iron vein near it (the design has a collapsed headworks heaped over its own shaft; the burned galleries
-lie flooded below it). The player smelts the ore at Soulrest's harbour smelter and forges the cuirass at Wrackmoth
+mines the iron vein near it (the design has three great caps of fungus over a burnt headworks; the wet galleries
+below it are lit by the same growth, and the lowest is flooded). The player smelts the ore at Soulrest's harbour smelter and forges the cuirass at Wrackmoth
 (Smithing). Behind placed fallen stone, a sealed gallery has the overseers' gold from 3E 427 in it (checked: the gold chest and the
 fallen stone are named additions to the mine), which is the player's if they clear the stone and swim on. *Leads on:* the player is made Master-at-Arms.
 Opilia names the night. The Company's sellswords and Gallus's crew will land at Bramman's Watch when the player has
@@ -366,8 +366,8 @@ Company founds a post at the Watch's landing. It grows after the line in
 three stages, as Raven Rock grew after the Dragonborn's work on Solstheim. Each stage is a small job given in the
 view-house:
 
-1. *A pier and a trader*: the player brings twenty logs from the Giant's Chair's foreman (the design has a
-treadwheel saw with a bunkhouse and a half-ring log yard; the foreman is the camp's trader).
+1. *A pier and a trader*: the player brings twenty logs from the foreman of Giant's Timber (the design has a log yard
+   beside a great heap of fallen trunks; the foreman is the camp's trader).
 2. *A smith and a forge*: the player brings ten iron ingots.
 3. *Houses and settlers*: the player brings the four Company signets of quest 9, or four more.
 
@@ -400,7 +400,7 @@ player. Hollow Tide Camp is hostile unless Rajeel-Kosh was turned. The Brethren'
 | Gideon | a large hall on Blackwood Way named the Topal Bay Company House, with Nuxal-Tei, Opilia and a strong room (one of the source city's larger halls, a door named for the Company) | joining; 1; reports through the line | The player signs on and takes jobs. | its door shows the name; the marker on the house |
 | Gideon | the Ruction Ring, a pit under the city with Drusus Faleria and a novice pit fighter (a named addition, a pit set in one of the Ratway's halls, with the fixer placed in it) | 1. The Ruction Ring | The player wins a bout or buys Drusus's word. | Drusus speaks; the marker on the Ring |
 | Gideon | the town smith by the arena, who teaches the recipes | 2; 6; 9; 12 | The player learns each recipe. | the marker on the smithy |
-| Teth-Kasa | two Brethren hands at a cache in the mangrove roots, with a crate of Company wine (a placed crate in the mangrove roots) | 1. The Ruction Ring | The player fights them and takes the crate. | the marker on the roots; the crate is a named thing |
+| Ropewalk | two Brethren hands at a cache in the mangrove roots, with a crate of Company wine (a placed crate in the mangrove roots) | 1. The Ruction Ring | The player fights them and takes the crate. | the marker on the roots; the crate is a named thing |
 | The Grey Heron | a hull with air inside, iron ingots in the hold and two Brethren salvors | 2. Iron from the Heron | The player fights the salvors and raises the iron. | the game names the wreck; the marker on the wreck |
 | Fort Silvermoth | Captain Hareel at the toll chain, the stockade with Kesh-Ulee (the toll chain a named addition; the stockade a locked door in the yard) | 3. The Captain's Chain | The player gets the chain lifted. | Hareel speaks first; the marker on the chain |
 | Acra-Tiin | a wreckers' lamp on the dunes and the wreckers' cache (the cache a placed container; the lamp a placed lantern) | 4. Wreckers' Lights | The player kills the wreckers and takes the cache. | the marker on the dunes |

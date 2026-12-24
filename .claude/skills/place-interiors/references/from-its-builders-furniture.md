@@ -80,9 +80,6 @@ and the people's beds are given again (`place-npcs`).
   drawn with; and a thing the room can do without, where it stands on the way to one it cannot. The room's stairs and
   doors stand, and so do a jail's own bed, marker and evidence chests (place.json `draft.jail`): its builder writes no row
   for those;
-- which floor is the room's: every storey its stairs lead to, each furnished and dressed like the first, and never the
-  hollow under a boxed-in stair. What is left free is each door, the foot and head of each stair and a real way between
-  them walked round the furniture, never a straight line from the door to the stair;
 - how each thing lies: as Skyrim's own cells lay it (`resting.json`, measured from every placement we hold; `python -m
   tools.places.placing.resting` measures again when a mod is added). A hammer lies on its side, a jug stands;
 - how many of one thing a surface takes: two of a tool, two to four of anything else, so a stall is never a heap of

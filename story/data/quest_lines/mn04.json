@@ -122,7 +122,7 @@
     "prompt": "Have you news for me?",
     "lines": [
      "I have no news to give you. According to the note, the jars go to Karsh-Naal Camp. I will say nothing to anyone until I know who takes them there.",
-     "The camp lies in the marsh east of Teel-Fen. It is about as far from there as Jal-Veesa is.",
+     "The camp lies in the marsh east of Hist-Deek Fen. It is about as far from there as Jal-Veesa is.",
      "Go and see who they are, and then come back to me."
     ],
     "facts": []
@@ -321,8 +321,8 @@
     "variant": "main",
     "prompt": "What do you know of Karsh-Naal Camp?",
     "lines": [
-     "Karsh-Naal? It is past Teel-Fen. Go down the market lane, past the smokers' racks, to the south road.",
-     "The road forks just outside the town. Take the signpost's arm for Teel-Fen, and take it again at the second signpost.",
+     "Karsh-Naal? It is past Hist-Deek Fen. Go down the market lane, past the smokers' racks, to the south road.",
+     "The road forks just outside the town. Take the signpost's arm for Hist-Deek Fen, and take it again at the second signpost.",
      "There is no road from there. Leave the young tree on its south-east side and cross the open marsh, through one stream and then a wider one. The camp's longhouse stands on its knoll beyond, and a long bank of earth rises a little way north-east of it.",
      "The Naga in that camp answer to no tribe. They rob whoever passes them. For pay, they will fight in anyone's quarrel. I sell my smoked fish here, to the Stormhold buyers. I have never taken any of it out that way."
     ],
@@ -337,9 +337,9 @@
     "variant": "main",
     "prompt": "What do you know of Karsh-Naal Camp?",
     "lines": [
-     "Karsh-Naal Camp? You start the way you would for Teel-Fen. Walk the lane through the market, past the smokers' racks, until you come out on the road going south.",
-     "Twice the road divides, once outside town and once further on. Each time, one arm of the signpost reads Teel-Fen.",
-     "At Teel-Fen, walk away from the tree to the south-east, and after that you are wading. Two streams lie across your way to the south-east, the second broader. On a knoll beyond it, the Naga have a timber longhouse. If you see a high bank ahead and to your left, you are nearly there.",
+     "Karsh-Naal Camp? You start the way you would for Hist-Deek Fen. Walk the lane through the market, past the smokers' racks, until you come out on the road going south.",
+     "Twice the road divides, once outside town and once further on. Each time, one arm of the signpost reads Hist-Deek Fen.",
+     "At Hist-Deek Fen, walk away from the tree to the south-east, and after that you are wading. Two streams lie across your way to the south-east, the second broader. On a knoll beyond it, the Naga have a timber longhouse. If you see a high bank ahead and to your left, you are nearly there.",
      "Those Naga belong to no tribe. They strip travellers bare, and anyone with gold can hire their swords. Nobody who buys from me goes near them."
     ],
     "facts": []

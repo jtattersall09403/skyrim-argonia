@@ -367,7 +367,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "He copies the deeds the court files and, now and then, walks out to Dorianth to copy the carved lintel of its tomb door.",
+     "text": "He copies the deeds the court files and, now and then, walks out to Ring Cairn to copy the carved lintel that lies below its cut face.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:gideon/people",
@@ -377,7 +377,7 @@
    ],
    "relations": [],
    "personality": {
-    "situation": "He copies the deeds the court files and, now and then, walks out to Dorianth to copy the carved lintel of its tomb door",
+    "situation": "He copies the deeds the court files and, now and then, walks out to Ring Cairn to copy the carved lintel that lies below its cut face",
     "attitude": "civil",
     "cares": "the copyist and scholar of old inscriptions, the household's living and the city's quarrel over the Hist cutting",
     "register": "plain",
@@ -868,7 +868,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "A Nibenese-descended relic dealer who rents the old letter writer's rooms off the south plaza; he is selling a red stone he calls the Eye of Argonia. He goes out by flat boat with the Gideon diggers to the slip at Pelaxis and the shrine at Calyphe, and buys the leaf-carved stone they carry back.",
+     "text": "A Nibenese-descended relic dealer who rents the old letter writer's rooms off the south plaza; he is selling a red stone he calls the Eye of Argonia. He goes out by flat boat with the Gideon diggers to the slip at Boatbuilders' Slip and Leafstone Shrine, and buys the leaf-carved stone they carry back.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:gideon/people",
@@ -1342,7 +1342,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "A Saxhleel channel pilot who steers the coasters and lighters through the harbour channels at the turn of the tide, and takes passengers to Soulrest on the coaster moored at the second pier for thirty gold. He buys fish and rope from the Naka-Desh of Teth-Kasa for the coasters he pilots.",
+     "text": "A Saxhleel channel pilot who steers the coasters and lighters through the harbour channels at the turn of the tide, and takes passengers to Soulrest on the coaster moored at the second pier for thirty gold. He buys fish and rope from the Naka-Desh of Ropewalk for the coasters he pilots.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:gideon/people",
@@ -1575,7 +1575,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "A Bosmer courier who runs letters to Leyawiin and carries the Naka-Desh of Reek-Anu's message to whoever will take it on.",
+     "text": "A Bosmer courier who runs letters to Leyawiin and carries a message from the fishing family of Creel Ford to whoever will take it on.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:gideon/people",
@@ -1585,7 +1585,7 @@
    ],
    "relations": [],
    "personality": {
-    "situation": "A Bosmer courier who runs letters to Leyawiin and carries the Naka-Desh of Reek-Anu's message to whoever will take it on",
+    "situation": "A Bosmer courier who runs letters to Leyawiin and carries a message from the fishing family of Creel Ford to whoever will take it on",
     "attitude": "civil",
     "cares": "the road courier, the household's living and the city's quarrel over the Hist cutting",
     "register": "plain",
@@ -1724,7 +1724,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "She makes boots for the watch and the carters. She buys hides from the Paatru of Nul-Sakeesh Camp when their boats come in.",
+     "text": "She makes boots for the watch and the carters. She buys hides from the Paatru of Knocking Gate when their boats come in.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:gideon/people",
@@ -2407,7 +2407,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "He shapes paddles on his shaving horse and sells them to the Gideon boatmen. Now and then he paddles out to the old Kothringi slip at Pelaxis to study the hull design.",
+     "text": "He shapes paddles on his shaving horse and sells them to the Gideon boatmen. Now and then he paddles out to the old Kothringi slip at Boatbuilders' Slip to study the hull design.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:gideon/people",

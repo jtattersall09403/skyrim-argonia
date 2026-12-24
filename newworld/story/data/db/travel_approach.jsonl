@@ -127,7 +127,7 @@
 {"place_id":"outpost-29-m66","stop_place_id":"thorn","travel_mode_id":"boat","foot_m":449,"way":"road","remote":0,"why":"449 m by road from the boat stop at Thorn"}
 {"place_id":"outpost-6-m65","stop_place_id":"stormhold","travel_mode_id":"boat","foot_m":1050,"way":"marsh","remote":0,"why":"1050 m across the marsh on foot from the boat stop at Stormhold"}
 {"place_id":"outpost-6-m77","stop_place_id":"julo","travel_mode_id":"boat","foot_m":694,"way":"marsh","remote":0,"why":"694 m across the marsh on foot from the boat stop at Julo"}
-{"place_id":"outpost-7-m69","stop_place_id":"stormhold","travel_mode_id":"boat","foot_m":1373,"way":"marsh","remote":1,"why":"Reeka-Veesa is a Sedge-Warden post on the far west of the mesa, a long walk from Stormhold by the Tenmal road. No water or road there could carry a boat or a cart, and its people seldom leave the post."}
+{"place_id":"outpost-7-m69","stop_place_id":"stormhold","travel_mode_id":"boat","foot_m":1373,"way":"marsh","remote":1,"why":"Sunken Grove is a Sedge-Warden post on the far west of the mesa, a long walk from Stormhold by the Tenmal road. No water or road there could carry a boat or a cart, and its people seldom leave the post."}
 {"place_id":"outpost-9-m85","stop_place_id":"truowa","travel_mode_id":"boat","foot_m":578,"way":"water","remote":0,"why":"578 m over the water from the boat stop at Truowa"}
 {"place_id":"outpost-m1-m61","stop_place_id":"stormhold","travel_mode_id":"boat","foot_m":242,"way":"marsh","remote":0,"why":"242 m across the marsh on foot from the boat stop at Stormhold"}
 {"place_id":"outpost-m11-m102","stop_place_id":"mir-xal","travel_mode_id":"boat","foot_m":844,"way":"marsh","remote":0,"why":"844 m across the marsh on foot from the boat stop at Mir-Xal"}

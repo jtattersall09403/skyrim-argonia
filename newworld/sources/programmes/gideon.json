@@ -1919,7 +1919,7 @@
    "role": "road courier",
    "race": "Bosmer, a man",
    "wealth": "poor",
-   "about": "A Bosmer courier who runs letters to Leyawiin and carries the Naka-Desh of Reek-Anu's message to whoever will take it on.",
+   "about": "A Bosmer courier who runs letters to Leyawiin and carries a message from the fishing family of Creel Ford to whoever will take it on.",
    "sleeps": [
     "Home23"
    ],
@@ -2199,7 +2199,7 @@
    "role": "copyist and scholar of old inscriptions",
    "race": "Imperial, a man",
    "wealth": "comfortable",
-   "about": "He copies the deeds the court files and, now and then, walks out to Dorianth to copy the carved lintel of its tomb door.",
+   "about": "He copies the deeds the court files and, now and then, walks out to Ring Cairn to copy the carved lintel that lies below its cut face.",
    "sleeps": [
     "Home31"
    ],
@@ -2279,7 +2279,7 @@
    "role": "paddle maker",
    "race": "Argonian, a man",
    "wealth": "very poor",
-   "about": "He shapes paddles on his shaving horse and sells them to the Gideon boatmen. Now and then he paddles out to the old Kothringi slip at Pelaxis to study the hull design.",
+   "about": "He shapes paddles on his shaving horse and sells them to the Gideon boatmen. Now and then he paddles out to the old Kothringi slip at Boatbuilders' Slip to study the hull design.",
    "sleeps": [
     "Lodge8"
    ],
@@ -2419,7 +2419,7 @@
    "role": "relic dealer at the south arena yard's stall",
    "race": "Imperial, a man",
    "wealth": "comfortable",
-   "about": "A Nibenese-descended relic dealer who rents the old letter writer's rooms off the south plaza; he is selling a red stone he calls the Eye of Argonia. He goes out by flat boat with the Gideon diggers to the slip at Pelaxis and the shrine at Calyphe, and buys the leaf-carved stone they carry back.",
+   "about": "A Nibenese-descended relic dealer who rents the old letter writer's rooms off the south plaza; he is selling a red stone he calls the Eye of Argonia. He goes out by flat boat with the Gideon diggers to the slip at Boatbuilders' Slip and Leafstone Shrine, and buys the leaf-carved stone they carry back.",
    "sleeps": [
     "Home16"
    ],
@@ -2559,7 +2559,7 @@
    "role": "channel pilot and the Soulrest coaster's pilot",
    "race": "Argonian, a man",
    "wealth": "poor",
-   "about": "A Saxhleel channel pilot who steers the coasters and lighters through the harbour channels at the turn of the tide, and takes passengers to Soulrest on the coaster moored at the second pier for thirty gold. He buys fish and rope from the Naka-Desh of Teth-Kasa for the coasters he pilots.",
+   "about": "A Saxhleel channel pilot who steers the coasters and lighters through the harbour channels at the turn of the tide, and takes passengers to Soulrest on the coaster moored at the second pier for thirty gold. He buys fish and rope from the Naka-Desh of Ropewalk for the coasters he pilots.",
    "sleeps": [
     "Lodge4"
    ],
@@ -2699,7 +2699,7 @@
    "role": "cobbler of the east wall",
    "race": "Argonian, a woman",
    "wealth": "poor",
-   "about": "She makes boots for the watch and the carters. She buys hides from the Paatru of Nul-Sakeesh Camp when their boats come in.",
+   "about": "She makes boots for the watch and the carters. She buys hides from the Paatru of Knocking Gate when their boats come in.",
    "sleeps": [
     "Home37"
    ],
@@ -2875,7 +2875,7 @@
     },
     {
      "kind": "knowledge",
-     "what": "the old registers say where Dorianth stands"
+     "what": "the old registers say where Ring Cairn stands"
     }
    ],
    "beds": 0
@@ -3001,7 +3001,7 @@
    "gives": [
     {
      "kind": "way-on",
-     "what": "Ma'zahra's road map marks Nine Reeds Waystation, where bandits have a chest in the upper room"
+     "what": "Ma'zahra's road map marks Canebrake Waystation, where bandits have a chest in the upper room"
     }
    ],
    "beds": 1
@@ -3033,7 +3033,7 @@
     },
     {
      "kind": "knowledge",
-     "what": "his maps mark the slip at Pelaxis and the shrine at Calyphe, where the diggers find carved stone"
+     "what": "his maps mark the slip at Boatbuilders' Slip and Leafstone Shrine, where the diggers find carved stone"
     }
    ],
    "beds": 1
@@ -3136,7 +3136,7 @@
    "gives": [
     {
      "kind": "way-on",
-     "what": "a dead courier's last letter tells where his strongbox stands, at the House of Doors"
+     "what": "a dead courier's last letter tells where his strongbox stands, at Forty Doors"
     }
    ],
    "beds": 1
@@ -3247,7 +3247,7 @@
    "gives": [
     {
      "kind": "way-on",
-     "what": "his plan of Dorianth marks the ship's hold, where the chieftain's sea-chest is"
+     "what": "his plan of Ring Cairn marks a domed room in the middle of the hill, reached ring by ring"
     }
    ],
    "beds": 1
@@ -3613,7 +3613,7 @@
     },
     {
      "kind": "knowledge",
-     "what": "his drawings show the slip at Pelaxis"
+     "what": "his drawings show the slip at Boatbuilders' Slip"
     }
    ],
    "beds": 1

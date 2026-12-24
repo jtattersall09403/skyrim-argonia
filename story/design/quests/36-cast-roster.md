@@ -25,7 +25,7 @@ cook of the Owing gang at Ashgate Landing, and Dralin Uveran, its gang-master.
 | **Cuts-the-Old-Knot** | Leader of the Unbound, unseen until the gate | the Eye lifted and every dreamer free |
 | **Ennodius Vanin, the Collector** | An Imperial relic-hunter | the Eye, for himself, after twenty years of hunting it |
 | **Sesk** | A Naga of the Unbound who drew sap for them | out, with the price of a boat |
-| **Heem-Jasa** | Tree-minder of Teel-Fen | her young tree to live |
+| **Heem-Jasa** | Tree-minder of Hist-Deek Fen | her young tree to live |
 
 ## 56. The factions' people
 
@@ -49,7 +49,7 @@ cook of the Owing gang at Ashgate Landing, and Dralin Uveran, its gang-master.
 | **Corso Delling** | An Imperial, a deserter from the Blackguards, who runs the outpost at Blackrose | a quiet outpost and members he can trust |
 | **Sees-Nothing** | A young Argonian Eelskin, the one who wakes the player | to bring in members of his own and rise |
 | **Gathe-Ru** | The council house's cook at Helstrom, born in Pusbottom | to be free of a Lilmoth moneylender |
-| **Drips-From-Eaves** | An Eelskin thief, hiding at Meris-Keth (also in the Lampbearers) | to live |
+| **Drips-From-Eaves** | An Eelskin thief, hiding at Xul-Uxith (also in the Lampbearers) | to live |
 
 ### The Shadowscales
 

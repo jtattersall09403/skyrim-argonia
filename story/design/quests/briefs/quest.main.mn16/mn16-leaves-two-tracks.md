@@ -126,7 +126,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice`: the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice
 
 ### How do I get to Vorannuhl from here? (`topic.mn16-hunter-way`; stages [20]; not essential)
-- Intent: Leaves-Two-Tracks, asked the way. Tells: go out by this gate and east round the foot of the mesa, with the white fort and then a huge white skull with smoke coming out of it up on the left. Where the ground starts to climb there is one tower standing and three lying down. If they come to a red pit with houses in it, that is Joxhi, and they have gone too far. Does: nothing.
+- Intent: Leaves-Two-Tracks, asked the way. Tells: go out by this gate and east round the foot of the mesa, with the white fort and then a huge white jawbone with smoke standing over it up on the left. Where the ground starts to climb there is one tower standing and three lying down. If they come to a red pit with houses in it, that is Joxhi, and they have gone too far. Does: nothing.
 - May state:
   - `fact.mn16.road`: Vorannuhl is on the south slope of the mesa, east of Noota Nara, with one tower standing and three lying on the ground.
 - What the player does at these stages (set it up: who, where, what danger, what they need):
@@ -136,7 +136,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - Archery: kill-from-range (npc.mn16.hesh-var)
 - Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: three great towers lie on the slope of the mesa, all fallen the same way, and a fourth still stands beside them.
 - The way, as a walker meets it (the journal of stage 20 writes down what this line tells; tell it from these, by landmarks, in this speaker's own shape):
-  - The usual way: go across country south-east from Noota Nara: Fort Chalkmoth (fort) about 170 m off, on the north-east side of the way; not drafted yet: if named, promise it; then Skull Kiln (quarry) about 216 m off, on the north-east side of the way; not drafted yet: if named, promise it; then across a pond about 22 m wide; then the ground rises about 20 m; then the ground falls about 16 m; then Vorannuhl (velothi-ruin) about 97 m off, on the north-east side of the way; not drafted yet: if named, promise it; then the ground falls about 15 m; then across a green marsh about 40 m wide, to Joxhi (village, on the water) (686 m).
+  - The usual way: go across country south-east from Noota Nara: Fort Chalkmoth (fort) about 170 m off, on the north-east side of the way; not drafted yet: if named, promise it; then Jawbone Kiln (quarry) about 216 m off, on the north-east side of the way; not drafted yet: if named, promise it; then across a pond about 22 m wide; then the ground rises about 20 m; then the ground falls about 16 m; then Vorannuhl (velothi-ruin) about 97 m off, on the north-east side of the way; not drafted yet: if named, promise it; then the ground falls about 15 m; then across a green marsh about 40 m wide, to Joxhi (village, on the water) (686 m).
   - From Joxhi, what its people tell: go across country north-west from Joxhi, to Vorannuhl (velothi-ruin) (263 m).
 - Leaves-Two-Tracks's knowledge at stage 20:
   - `fact.mn16.key-on-raider`: knows

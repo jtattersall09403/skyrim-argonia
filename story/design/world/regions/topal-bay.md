@@ -50,7 +50,7 @@ It promises the player: Blacksmith trader: the garrison quartermaster: arrows, s
 
 Law: foreign law, with cells at Fort Shellmoth. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Its record sets no fight here; the calmest way in crosses settled ground; its loot is of the wild band. Bay pirates test the fort's landing at night, and slaughterfish crowd the rocks below its sea wall. <!-- place_note:fort-shellmoth/dangers --> <!-- place_law:fort-shellmoth; place_danger:fort-shellmoth -->
 
-The nearest stop is the boat stop at Soulrest, 210 m away by road. Roads run from it to Soulrest (track, 210 m north-east), Acra-Tiin (cart road, 840 m south-east), The Red Chimney (cart road, 1.6 km east), Chasepoint (cart road, 1.7 km east), The Giant's Chair (cart road, 1.7 km east) and Blackdrift (cart road, 1.9 km east). <!-- travel_approach:fort-shellmoth; road_node:place=fort-shellmoth -->
+The nearest stop is the boat stop at Soulrest, 210 m away by road. Roads run from it to Soulrest (track, 210 m north-east), Acra-Tiin (cart road, 840 m south-east), Red Chimney (cart road, 1.6 km east), Chasepoint (cart road, 1.7 km east), Giant's Timber (cart road, 1.7 km east) and Blackdrift (cart road, 1.9 km east). <!-- travel_approach:fort-shellmoth; road_node:place=fort-shellmoth -->
 
 
 ### The Grey Heron

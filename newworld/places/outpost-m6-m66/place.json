@@ -8,7 +8,7 @@
   "commit": "7bb7e35",
   "namespace": "teelfen",
   "sections": [
-   "Teel-Fen"
+   "Hist-Deek Fen"
   ],
   "why": "built custom for the place (owner, chat, 2026-12-24), in cities/teel-fen of the kit repository, and taken in by place-kit-intake"
  },
@@ -165,7 +165,7 @@
   {
    "id": "outpost-m6-m66.crime",
    "kind": "crime",
-   "name": "Teel-Fen",
+   "name": "Hist-Deek Fen",
    "jail": null,
    "law": "native",
    "law_why": "Argonian law, no cell: Heem-Jasa, minder of the tree",

@@ -1,6 +1,236 @@
+{"place_id":"abandoned-village-2-m104","seq":0,"word":"broken","means":"cracked open","source":"English"}
+{"place_id":"abandoned-village-2-m104","seq":1,"word":"shell","means":"the hard back of a haj mota","source":"English"}
+{"place_id":"abandoned-village-9-m97","seq":0,"word":"hanging","means":"fixed high up with nothing below","source":"English"}
+{"place_id":"abandoned-village-9-m97","seq":1,"word":"paddies","means":"banked fields for rice","source":"English"}
+{"place_id":"abandoned-village-m10-m100","seq":0,"word":"xul","means":"death","source":"docs/research/place-names.md, section 4"}
+{"place_id":"abandoned-village-m10-m100","seq":1,"word":"uxith","means":"nest","source":"docs/research/place-names.md, section 4"}
+{"place_id":"abandoned-village-m11-m107","seq":0,"word":"Flint vine","means":"a hardy creeper of caves and dark xanmeers","source":"story/lore/topics/material-culture.md"}
+{"place_id":"abandoned-village-m11-m107","seq":1,"word":"halls","means":"great houses","source":"plain English"}
+{"place_id":"ayleid-ruin-m15-m69","seq":0,"word":"aran","means":"king","source":"Lore:Ayleidoon"}
+{"place_id":"ayleid-ruin-m15-m69","seq":1,"word":"sel","means":"hall","source":"Lore:Ayleidoon"}
+{"place_id":"ayleid-ruin-m8-m65","seq":0,"word":"vanua","means":"deep","source":"Lore:Ayleidoon"}
+{"place_id":"ayleid-ruin-m8-m65","seq":1,"word":"nen","means":"water","source":"Lore:Ayleidoon"}
+{"place_id":"cave-11-m71","seq":0,"word":"sawbeak","means":"a hackwing, for its toothed beak","source":"plain English"}
+{"place_id":"cave-11-m71","seq":1,"word":"cliff","means":"the white face where they roost","source":"plain English"}
+{"place_id":"estate-15-m110","seq":0,"word":"daubed","means":"coated by hand with clay","source":"plain English"}
+{"place_id":"estate-15-m110","seq":1,"word":"hall","means":"a large house","source":"plain English"}
+{"place_id":"estate-23-m106","seq":0,"word":"palmwine","means":"wine tapped from a palm","source":"plain English"}
+{"place_id":"estate-23-m106","seq":1,"word":"house","means":"the mansion","source":"plain English"}
+{"place_id":"farm-14-m112","seq":0,"word":"singing","means":"giving out song","source":"plain English"}
+{"place_id":"farm-14-m112","seq":1,"word":"farm","means":"a farm","source":"plain English"}
+{"place_id":"farm-15-m111","seq":0,"word":"guar","means":"the herd","source":"plain English"}
+{"place_id":"farm-15-m111","seq":1,"word":"ring","means":"the stakes round the pond","source":"plain English"}
+{"place_id":"farm-18-m110","seq":0,"word":"wasp","means":"the insect that made it","source":"plain English"}
+{"place_id":"farm-18-m110","seq":1,"word":"comb","means":"a nest of six-sided cells","source":"plain English"}
+{"place_id":"farm-22-m104","seq":0,"word":"horned","means":"with two roots that stand up like horns","source":"plain English"}
+{"place_id":"farm-22-m104","seq":1,"word":"barn","means":"a farm's store","source":"plain English"}
+{"place_id":"farm-28-m87","seq":0,"word":"salt","means":"what the house is made of","source":"plain English"}
+{"place_id":"farm-28-m87","seq":1,"word":"stack","means":"the chimney that leans over it","source":"plain English"}
+{"place_id":"farm-28-m89","seq":0,"word":"smoking","means":"giving off smoke","source":"plain English"}
+{"place_id":"farm-28-m89","seq":1,"word":"byre","means":"a cattle-house","source":"plain English"}
+{"place_id":"farm-6-m97","seq":0,"word":"open","means":"spread flat, not closed","source":"English"}
+{"place_id":"farm-6-m97","seq":1,"word":"hands","means":"the stone hands","source":"English"}
+{"place_id":"farm-m1-m64","seq":0,"word":"Crooked","means":"bent","source":"plain English for its shape: it hooks back on itself"}
+{"place_id":"farm-m1-m64","seq":1,"word":"Causeway","means":"a raised road over wet ground","source":"plain English for what stands there"}
+{"place_id":"farm-m6-m64","seq":0,"word":"Urvyn","means":"a Dunmer family name","source":"Tribunal:Black Dart Urvyn","language":"person"}
+{"place_id":"farm-m6-m64","seq":1,"word":"Farm","means":"the farm","source":"plain English","language":"english"}
+{"place_id":"homestead-29-m88","seq":0,"word":"capstan","means":"the winch in front of the door","source":"plain English"}
+{"place_id":"homestead-29-m88","seq":1,"word":"house","means":"a dwelling","source":"plain English"}
+{"place_id":"imperial-ruin-14-m109","seq":0,"word":"fort","means":"a fort","source":"plain English"}
+{"place_id":"imperial-ruin-14-m109","seq":1,"word":"half","means":"part, the rest having been robbed","source":"plain English"}
+{"place_id":"imperial-ruin-14-m109","seq":2,"word":"wall","means":"the brick that still stands","source":"plain English"}
+{"place_id":"imperial-ruin-18-m112","seq":0,"word":"toppled","means":"fallen over","source":"plain English"}
+{"place_id":"imperial-ruin-18-m112","seq":1,"word":"tower","means":"the lighthouse","source":"plain English"}
+{"place_id":"imperial-ruin-2-m109","seq":0,"word":"mud","means":"the ground of the post","source":"English"}
+{"place_id":"imperial-ruin-2-m109","seq":1,"word":"moth","means":"the ending of the Legion's names for its posts","source":"Fort Swampmoth, Buckmoth and Moonmoth (Lore:Fort Swampmoth)"}
+{"place_id":"imperial-ruin-22-m105","seq":0,"word":"fort","means":"a fort","source":"plain English"}
+{"place_id":"imperial-ruin-22-m105","seq":1,"word":"black","means":"the colour of the scorched stone","source":"plain English"}
+{"place_id":"imperial-ruin-22-m105","seq":2,"word":"door","means":"the iron door that stands in it","source":"plain English"}
+{"place_id":"imperial-ruin-m19-m74","seq":0,"word":"forty","means":"the number of front doors","source":"plain English"}
+{"place_id":"imperial-ruin-m19-m74","seq":1,"word":"doors","means":"the front doors of the street","source":"plain English"}
+{"place_id":"imperial-ruin-m19-m82","seq":0,"word":"canebrake","means":"a thicket of tall cane, here bamboo","source":"plain English"}
+{"place_id":"imperial-ruin-m19-m82","seq":1,"word":"waystation","means":"a stopping place on a road","source":"plain English"}
+{"place_id":"kothringi-ruin-m14-m71","seq":0,"word":"moonstone","means":"the pale stone that the Kothringi carved","source":"plain English"}
+{"place_id":"kothringi-ruin-m14-m71","seq":1,"word":"hill","means":"the round hill with the town on it","source":"plain English"}
+{"place_id":"kothringi-ruin-m17-m86","seq":0,"word":"boatbuilders","means":"the dead people who worked there","source":"plain English"}
+{"place_id":"kothringi-ruin-m17-m86","seq":1,"word":"slip","means":"a ramp where boats are built and launched","source":"plain English"}
+{"place_id":"kothringi-ruin-m19-m79","seq":0,"word":"ring","means":"a round wall, of which there are many here, one inside another","source":"plain English"}
+{"place_id":"kothringi-ruin-m19-m79","seq":1,"word":"cairn","means":"a grave of piled stones","source":"plain English"}
+{"place_id":"kothringi-ruin-m21-m84","seq":0,"word":"quarry","means":"where stone is cut out of the ground","source":"plain English"}
+{"place_id":"kothringi-ruin-m21-m84","seq":1,"word":"faces","means":"what is carved on its walls","source":"plain English"}
+{"place_id":"kothringi-ruin-m23-m76","seq":0,"word":"shard","means":"a piece of a broken pot","source":"plain English"}
+{"place_id":"kothringi-ruin-m23-m76","seq":1,"word":"hills","means":"the four heaps","source":"plain English"}
+{"place_id":"kothringi-ruin-m24-m89","seq":0,"word":"leafstone","means":"stone carved with leaves","source":"plain English"}
+{"place_id":"kothringi-ruin-m24-m89","seq":1,"word":"shrine","means":"a place of prayer","source":"plain English"}
+{"place_id":"lighthouse-9-m114","seq":0,"word":"mist","means":"the sea mist that lies here most mornings","source":"plain English"}
+{"place_id":"lighthouse-9-m114","seq":1,"word":"fall","means":"its coming down","source":"plain English"}
+{"place_id":"lighthouse-9-m114","seq":2,"word":"light","means":"a lighthouse","source":"plain English"}
+{"place_id":"lilmothiit-ruin-1-m107","seq":0,"word":"kite","means":"a paper toy flown on a line","source":"Lore:Lilmothiit, the Fox-Kite"}
+{"place_id":"lilmothiit-ruin-1-m107","seq":1,"word":"hollow","means":"an open space under the ground","source":"English"}
+{"place_id":"lilmothiit-ruin-10-m103","seq":0,"word":"brush","means":"a thicket of bushes","source":"English"}
+{"place_id":"lilmothiit-ruin-10-m103","seq":1,"word":"mound","means":"a raised bank of earth","source":"English"}
+{"place_id":"lilmothiit-ruin-12-m110","seq":0,"word":"white","means":"the colour of the shell","source":"plain English"}
+{"place_id":"lilmothiit-ruin-12-m110","seq":1,"word":"pits","means":"the round holes in it","source":"plain English"}
+{"place_id":"lilmothiit-ruin-19-m110","seq":0,"word":"bamboo","means":"the giant cane in the hollow","source":"plain English"}
+{"place_id":"lilmothiit-ruin-19-m110","seq":1,"word":"den","means":"a fox-folk warren","source":"plain English"}
+{"place_id":"lilmothiit-ruin-20-m105","seq":0,"word":"rormasu","means":"crocodile","source":"Lore:Jel"}
+{"place_id":"lilmothiit-ruin-20-m105","seq":1,"word":"tzel","means":"place","source":"Lore:Jel"}
+{"place_id":"lilmothiit-ruin-23-m103","seq":0,"word":"coiled","means":"wound round and round","source":"plain English"}
+{"place_id":"lilmothiit-ruin-23-m103","seq":1,"word":"mound","means":"a small hill","source":"plain English"}
+{"place_id":"lilmothiit-ruin-m6-m104","seq":0,"word":"tail","means":"the hind part of a beast, which the tower is shaped like","source":"English"}
+{"place_id":"lilmothiit-ruin-m6-m104","seq":1,"word":"hollow","means":"empty inside","source":"English"}
+{"place_id":"logging-camp-25-m63","seq":0,"word":"cutbank","means":"the steep side of a river that the water has cut away","source":"plain English"}
+{"place_id":"logging-camp-25-m63","seq":1,"word":"camp","means":"where the sawyers live","source":"plain English"}
+{"place_id":"logging-camp-m19-m101","seq":0,"word":"old","means":"from the Empire's day","source":"plain English"}
+{"place_id":"logging-camp-m19-m101","seq":1,"word":"cookhouse","means":"where a camp's meals were made","source":"plain English"}
+{"place_id":"logging-camp-m20-m107","seq":0,"word":"giant","means":"the marsh giant, which knocks down dead trees","source":"story/lore/topics/fauna-hazards.md"}
+{"place_id":"logging-camp-m20-m107","seq":1,"word":"timber","means":"felled trees","source":"plain English"}
+{"place_id":"mine-16-m69","seq":0,"word":"undercut","means":"dug away from below","source":"plain English"}
+{"place_id":"mine-16-m69","seq":1,"word":"hill","means":"what is left of it","source":"plain English"}
+{"place_id":"mine-20-m70","seq":0,"word":"jawbone","means":"the beast's jaw on the shore","source":"plain English"}
+{"place_id":"mine-20-m70","seq":1,"word":"kiln","means":"the lime fire behind it","source":"plain English"}
+{"place_id":"mine-25-m68","seq":0,"word":"day","means":"daylight","source":"plain English"}
+{"place_id":"mine-25-m68","seq":1,"word":"stone","means":"the glowing stones that the Ayleids set in their halls","source":"plain English"}
+{"place_id":"mine-25-m68","seq":2,"word":"cut","means":"a quarry","source":"plain English"}
 {"place_id":"mine-28-m65","seq":0,"word":"Coldbrine","means":"cold brine","source":"plain English"}
 {"place_id":"mine-28-m65","seq":1,"word":"Mine","means":"the shafts","source":"plain English"}
+{"place_id":"mine-5-m64","seq":0,"word":"Tenmal","means":"the village below, whose name is on Project Tamriel's map","source":"the map","language":"english"}
+{"place_id":"mine-5-m64","seq":1,"word":"Pits","means":"dug holes","source":"plain English for what is done there"}
+{"place_id":"mine-m17-m106","seq":0,"word":"black","means":"burnt","source":"plain English"}
+{"place_id":"mine-m17-m106","seq":1,"word":"drift","means":"a level gallery in a mine","source":"plain English"}
+{"place_id":"mine-m17-m112","seq":0,"word":"ninth","means":"the number painted on its crossbeam","source":"plain English"}
+{"place_id":"mine-m17-m112","seq":1,"word":"shaft","means":"a pit sunk to reach ore","source":"plain English"}
+{"place_id":"mine-m22-m103","seq":0,"word":"ash","means":"what a fire leaves","source":"plain English"}
+{"place_id":"mine-m22-m103","seq":1,"word":"fall","means":"the coming down of it over the hills","source":"plain English"}
+{"place_id":"mine-m22-m103","seq":2,"word":"cut","means":"an open mine","source":"plain English"}
+{"place_id":"outpost-1-m67","seq":0,"word":"Thatched","means":"roofed with sedge","source":"plain English for what is seen there"}
+{"place_id":"outpost-1-m67","seq":1,"word":"Reach","means":"a straight stretch of river","source":"plain English for a river's parts"}
+{"place_id":"outpost-1-m75","seq":0,"word":"bled","means":"tapped for its sap until it died","source":"plain English"}
+{"place_id":"outpost-1-m75","seq":1,"word":"root","means":"the root of a Hist","source":"plain English"}
+{"place_id":"outpost-1-m81","seq":0,"word":"thtithil","means":"egg","source":"The Sharper Tongue: A Jel Primer"}
+{"place_id":"outpost-1-m81","seq":1,"word":"gah","means":"basket","source":"Lore:Jel"}
+{"place_id":"outpost-12-m63","seq":0,"word":"snakeskin","means":"the skins that hang down the trunk","source":"plain English"}
+{"place_id":"outpost-12-m63","seq":1,"word":"hollow","means":"the inside of the dead tree","source":"plain English"}
+{"place_id":"outpost-14-m85","seq":0,"word":"heartwood","means":"the hard dark wood at the middle of an old tree","source":"plain English"}
+{"place_id":"outpost-2-m68","seq":0,"word":"Ranor","means":"the driver, a Dunmer man of 4E 5","source":"Lore:Dunmer Names, male names","language":"person"}
+{"place_id":"outpost-2-m68","seq":1,"word":"Landing","means":"where a boat puts in","source":"plain English for what is done there"}
+{"place_id":"outpost-2-m96","seq":0,"word":"three","means":"how many there are","source":"plain English"}
+{"place_id":"outpost-2-m96","seq":1,"word":"caps","means":"the heads of the fungus","source":"plain English"}
+{"place_id":"outpost-22-m77","seq":0,"word":"uxith","means":"nest","source":"The Sharper Tongue: A Jel Primer"}
+{"place_id":"outpost-22-m77","seq":1,"word":"tzel","means":"place","source":"Norg-Tzel; Tribes of Murkmire"}
+{"place_id":"outpost-23-m64","seq":0,"word":"thorn","means":"the city of Thorn","source":"plain English"}
+{"place_id":"outpost-23-m64","seq":1,"word":"way","means":"the road that goes there","source":"plain English"}
+{"place_id":"outpost-23-m64","seq":2,"word":"watch","means":"a guard post","source":"plain English"}
+{"place_id":"outpost-25-m71","seq":0,"word":"cypress","means":"the three trees","source":"plain English"}
+{"place_id":"outpost-25-m71","seq":1,"word":"edge","means":"the lip of the mesa that they stand on","source":"plain English"}
+{"place_id":"outpost-28-m86","seq":0,"word":"red","means":"the colour of the mound","source":"plain English"}
+{"place_id":"outpost-28-m86","seq":1,"word":"clay","means":"what it is made of","source":"plain English"}
+{"place_id":"outpost-28-m86","seq":2,"word":"watch","means":"a guard post","source":"plain English"}
 {"place_id":"outpost-29-m66","seq":0,"word":"Marshgate","means":"the gate to the marsh","source":"plain English"}
 {"place_id":"outpost-29-m66","seq":1,"word":"Watch","means":"a guard post","source":"plain English"}
+{"place_id":"outpost-6-m65","seq":0,"word":"leaning","means":"half fallen","source":"plain English"}
+{"place_id":"outpost-6-m65","seq":1,"word":"tree","means":"the trunk that the village is on","source":"plain English"}
+{"place_id":"outpost-6-m77","seq":0,"word":"medusa","means":"the beast that lives under it","source":"plain English"}
+{"place_id":"outpost-6-m77","seq":1,"word":"fig","means":"the tree","source":"plain English"}
+{"place_id":"outpost-7-m69","seq":0,"word":"sunken","means":"below the level of the grass","source":"plain English"}
+{"place_id":"outpost-7-m69","seq":1,"word":"grove","means":"the wood in the hole","source":"plain English"}
+{"place_id":"outpost-9-m85","seq":0,"word":"basket","means":"the woven rooms, and the trap below","source":"plain English for what is seen there"}
+{"place_id":"outpost-9-m85","seq":1,"word":"willow","means":"the tree that the house is","source":"plain English for what is seen there"}
+{"place_id":"outpost-m1-m61","seq":0,"word":"Turtle","means":"the stone turtle on the lintel","source":"plain English for what is carved there"}
+{"place_id":"outpost-m1-m61","seq":1,"word":"Gate","means":"a way in between two posts","source":"plain English for what stands there"}
+{"place_id":"outpost-m11-m102","seq":0,"word":"black","means":"the colour of the smoked clay","source":"plain English"}
+{"place_id":"outpost-m11-m102","seq":1,"word":"mouths","means":"the two openings of a mine","source":"plain English"}
 {"place_id":"outpost-m11-m63","seq":0,"word":"High","means":"standing above the rest","source":"plain English"}
 {"place_id":"outpost-m11-m63","seq":1,"word":"water","means":"the seasonal flood of the hollow","source":"story/lore/topics/loading-facts.md, fact.seasonal-floods"}
+{"place_id":"outpost-m13-m79","seq":0,"word":"black","means":"the colour of the posts","source":"plain English"}
+{"place_id":"outpost-m13-m79","seq":1,"word":"bone","means":"what they are made of","source":"plain English"}
+{"place_id":"outpost-m13-m79","seq":2,"word":"ferry","means":"what is done there","source":"plain English"}
+{"place_id":"outpost-m13-m96","seq":0,"word":"tusk","means":"the tooth that stands there","source":"plain English"}
+{"place_id":"outpost-m13-m96","seq":1,"word":"bend","means":"a turn of a river","source":"plain English"}
+{"place_id":"outpost-m14-m89","seq":0,"word":"gar","means":"a large river fish","source":"plain English"}
+{"place_id":"outpost-m14-m89","seq":1,"word":"pens","means":"closed places where animals are held","source":"plain English"}
+{"place_id":"outpost-m15-m112","seq":0,"word":"Kaal","means":"war captain","source":"The Sharper Tongue: A Jel Primer"}
+{"place_id":"outpost-m15-m112","seq":1,"word":"Tzel","means":"place","source":"Tribes of Murkmire"}
+{"place_id":"outpost-m15-m73","seq":0,"word":"lightning","means":"what strikes it","source":"plain English"}
+{"place_id":"outpost-m15-m73","seq":1,"word":"mast","means":"the upright of tail bones","source":"plain English"}
+{"place_id":"outpost-m16-m68","seq":0,"word":"tum","means":"house","source":"Lore:Jel"}
+{"place_id":"outpost-m16-m68","seq":1,"word":"deek","means":"sapling","source":"Lore:Jel"}
+{"place_id":"outpost-m16-m87","seq":0,"word":"standing","means":"upright","source":"plain English"}
+{"place_id":"outpost-m16-m87","seq":1,"word":"skins","means":"what the bells are made of","source":"plain English"}
+{"place_id":"outpost-m17-m97","seq":0,"word":"xal","means":"sacred","source":"docs/research/place-names.md, section 4"}
+{"place_id":"outpost-m17-m97","seq":1,"word":"gah","means":"basket","source":"docs/research/place-names.md, section 4"}
+{"place_id":"outpost-m18-m84","seq":0,"word":"shellcutters","means":"people who cut shell, here dreugh shell","source":"plain English"}
+{"place_id":"outpost-m18-m84","seq":1,"word":"landing","means":"a place where boats tie up","source":"plain English"}
+{"place_id":"outpost-m19-m103","seq":0,"word":"glasswood","means":"a wood of glass","source":"plain English"}
+{"place_id":"outpost-m20-m77","seq":0,"word":"hide","means":"the skin of a beast, here a crocodile","source":"plain English"}
+{"place_id":"outpost-m20-m77","seq":1,"word":"masts","means":"the masts of the wrecked ships","source":"plain English"}
+{"place_id":"outpost-m21-m74","seq":0,"word":"spear","means":"what each figure carries","source":"plain English"}
+{"place_id":"outpost-m21-m74","seq":1,"word":"willows","means":"the trees of which they are made","source":"plain English"}
+{"place_id":"outpost-m22-m98","seq":0,"word":"creel","means":"a wicker basket for fish","source":"plain English"}
+{"place_id":"outpost-m22-m98","seq":1,"word":"ford","means":"a shallow river crossing","source":"plain English"}
+{"place_id":"outpost-m23-m80","seq":0,"word":"Xal","means":"sacred","source":"The Sharper Tongue: A Jel Primer"}
+{"place_id":"outpost-m23-m80","seq":1,"word":"Jum","means":"weave","source":"Loremasters Archive: Murkmire Q&A"}
+{"place_id":"outpost-m25-m90","seq":0,"word":"ropewalk","means":"a long straight place where rope is laid and twisted","source":"plain English"}
+{"place_id":"outpost-m3-m60","seq":0,"word":"Tall","means":"high","source":"plain English for how it stands"}
+{"place_id":"outpost-m3-m60","seq":1,"word":"Sedge","means":"the marsh plant that is cut there","source":"plain English for the crop"}
+{"place_id":"outpost-m3-m83","seq":0,"word":"leaning","means":"how they stand","source":"plain English"}
+{"place_id":"outpost-m3-m83","seq":1,"word":"stakes","means":"the grave-stakes of chiefs","source":"plain English"}
+{"place_id":"outpost-m6-m66","seq":0,"word":"Hist-Deek","means":"Hist sapling","source":"Lore:Hist"}
+{"place_id":"outpost-m6-m66","seq":1,"word":"Fen","means":"low wet ground","source":"plain English"}
+{"place_id":"outpost-m7-m77","seq":0,"word":"wamasu","means":"big-mouthed reptile of blood lightning","source":"Kynes Challenge: A Hunters Companion"}
+{"place_id":"outpost-m7-m77","seq":1,"word":"uxith","means":"nest, home, bed","source":"Crafting Motif 9: Argonian Style"}
+{"place_id":"outpost-m9-m99","seq":0,"word":"root","means":"what the arch is grown from","source":"plain English"}
+{"place_id":"outpost-m9-m99","seq":1,"word":"sling","means":"a bed hung by cords","source":"plain English"}
+{"place_id":"peak-m11-m84","seq":0,"word":"four","means":"the number of the hearths","source":"plain English"}
+{"place_id":"peak-m11-m84","seq":1,"word":"smokes","means":"the smoke of the watch's four hearths","source":"plain English"}
+{"place_id":"peak-m4-m90","seq":0,"word":"Aunike","means":"the ridge on which it stands","source":"Project Tamriel's map: Aunike Ridge"}
+{"place_id":"peak-m4-m90","seq":1,"word":"crown","means":"the top of a hill","source":"plain English"}
+{"place_id":"quarry-m14-m107","seq":0,"word":"leaning","means":"tilted","source":"plain English"}
+{"place_id":"quarry-m14-m107","seq":1,"word":"idols","means":"statues of gods","source":"plain English"}
+{"place_id":"quarry-m18-m109","seq":0,"word":"red","means":"the colour of the stone","source":"plain English"}
+{"place_id":"quarry-m18-m109","seq":1,"word":"chimney","means":"a climber's word for a crack between two close walls","source":"plain English"}
+{"place_id":"sunken-ruin-24-m109","seq":0,"word":"stone","means":"the old carved stone of the temple","source":"plain English"}
+{"place_id":"sunken-ruin-24-m109","seq":1,"word":"claws","means":"the four corner posts of the shrine on its top, carved as a reptile's foot","source":"plain English"}
+{"place_id":"sunken-ruin-28-m103","seq":0,"word":"drowned","means":"under the sea","source":"plain English"}
+{"place_id":"sunken-ruin-28-m103","seq":1,"word":"tree","means":"the dead Hist","source":"plain English"}
+{"place_id":"sunken-ruin-30-m101","seq":0,"word":"sun","means":"the light that the stone gathered","source":"plain English"}
+{"place_id":"sunken-ruin-30-m101","seq":1,"word":"stone","means":"the vakka stone that burns inside; vakka stones are sun stones in Jel","source":"plain English"}
+{"place_id":"sunken-ruin-30-m101","seq":2,"word":"spire","means":"a drowned xanmeer tower, as the towers beside it are called","source":"plain English"}
+{"place_id":"sunken-ruin-31-m110","seq":0,"word":"crocodile","means":"the shape of the stone head","source":"plain English"}
+{"place_id":"sunken-ruin-31-m110","seq":1,"word":"light","means":"the lamp between its jaws","source":"plain English"}
+{"place_id":"tribal-camp-12-m71","seq":0,"word":"winged","means":"with wings","source":"plain English"}
+{"place_id":"tribal-camp-12-m71","seq":1,"word":"rock","means":"the stack beside the mesa","source":"plain English"}
+{"place_id":"tribal-camp-19-m79","seq":0,"word":"hackwing","means":"a giant bird with a saw-like beak","source":"plain English"}
+{"place_id":"tribal-camp-19-m79","seq":1,"word":"nest","means":"where birds breed","source":"plain English"}
+{"place_id":"tribal-camp-28-m76","seq":0,"word":"field","means":"the open grass in which the totems stand","source":"plain English"}
+{"place_id":"tribal-camp-28-m76","seq":1,"word":"many","means":"a great number","source":"plain English"}
+{"place_id":"tribal-camp-28-m76","seq":2,"word":"swords","means":"what hangs on the totems","source":"plain English"}
+{"place_id":"tribal-camp-4-m91","seq":0,"word":"fly","means":"the fleshflies","source":"plain English"}
+{"place_id":"tribal-camp-4-m91","seq":1,"word":"racks","means":"the frames that the meat hangs from","source":"plain English"}
+{"place_id":"tribal-camp-9-m83","seq":0,"word":"ribcage","means":"the ribs of the leviathan","source":"plain English for what is seen there"}
+{"place_id":"tribal-camp-m12-m74","seq":0,"word":"spine","means":"a backbone","source":"plain English"}
+{"place_id":"tribal-camp-m13-m77","seq":0,"word":"clay","means":"what it is made of","source":"plain English"}
+{"place_id":"tribal-camp-m13-m77","seq":1,"word":"face","means":"the band's totem","source":"plain English"}
+{"place_id":"tribal-camp-m13-m77","seq":2,"word":"mere","means":"the black water before it","source":"plain English"}
+{"place_id":"tribal-camp-m16-m82","seq":0,"word":"long","means":"as long as the river bend","source":"plain English"}
+{"place_id":"tribal-camp-m16-m82","seq":1,"word":"blind","means":"a screen that a hunter hides behind","source":"plain English"}
+{"place_id":"tribal-camp-m18-m91","seq":0,"word":"red","means":"the colour of its clay","source":"plain English"}
+{"place_id":"tribal-camp-m18-m91","seq":1,"word":"wallow","means":"a hollow of mud to lie in","source":"plain English"}
+{"place_id":"tribal-camp-m2-m71","seq":0,"word":"tumbled","means":"fallen over","source":"plain English"}
+{"place_id":"tribal-camp-m2-m71","seq":1,"word":"xanmeer","means":"large pyramidal structure made of stone","source":"Lore:Jel","language":"jel"}
+{"place_id":"tribal-camp-m22-m83","seq":0,"word":"knocking","means":"the sound that comes from behind it","source":"plain English"}
+{"place_id":"tribal-camp-m22-m83","seq":1,"word":"gate","means":"the bricked-up gate of the town","source":"plain English"}
+{"place_id":"tribal-camp-m7-m80","seq":0,"word":"white","means":"the colour of the stones","source":"plain English"}
+{"place_id":"tribal-camp-m7-m80","seq":1,"word":"tooth","means":"what each stone looks like from the river","source":"plain English"}
+{"place_id":"tribal-camp-m7-m80","seq":2,"word":"mound","means":"the rise that they stand on","source":"plain English"}
+{"place_id":"tribal-camp-m9-m70","seq":0,"word":"broken","means":"snapped","source":"plain English for what is seen there"}
+{"place_id":"tribal-camp-m9-m70","seq":1,"word":"spear","means":"the weapon that is planted there","source":"plain English for what is seen there"}
+{"place_id":"tribal-camp-m9-m70","seq":2,"word":"camp","means":"where the band lives","source":"plain English for what is seen there"}
+{"place_id":"velothi-ruin-23-m97","seq":0,"word":"dralas","means":"the family's name, borne by a family of Vvardenfell too","source":"Morrowind:Ancestral Tombs","language":"person"}
+{"place_id":"velothi-ruin-23-m97","seq":1,"word":"tomb","means":"a burial place","source":"plain English","language":"english"}
+{"place_id":"velothi-ruin-24-m84","seq":0,"word":"Andalas","means":"a Dunmer family name; here the household that built the house","source":"Morrowind:Ancestral Tombs","language":"person"}
+{"place_id":"velothi-ruin-24-m84","seq":1,"word":"manor","means":"a great house","source":"plain English","language":"english"}
+{"place_id":"velothi-ruin-28-m82","seq":0,"word":"ald","means":"old","source":"Lore:Dark Elvish"}
+{"place_id":"velothi-ruin-28-m82","seq":1,"word":"Sethan","means":"a Dunmer family name; here the household that built the towers","source":"Morrowind:Ancestral Tombs","language":"person"}
+{"place_id":"velothi-ruin-28-m92","seq":0,"word":"Maren","means":"a Dunmer family name; here the household buried in the cliff","source":"Morrowind:Ancestral Tombs","language":"person"}
+{"place_id":"velothi-ruin-28-m92","seq":1,"word":"tomb","means":"a burial place","source":"plain English","language":"english"}

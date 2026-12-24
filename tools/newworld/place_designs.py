@@ -90,12 +90,14 @@ def kit_names(path: Path = KITS) -> dict[str, str]:
 
 
 def source_note(made: dict, kit_names: dict[str, str]) -> str | None:
-    """What a place is built from, in words: its record's own note, else its kits."""
-    if made.get("source_note") or not made.get("kits"):
-        return made.get("source_note")
+    """What a place is built from, in words: its kits, then its record's own note; the note alone where it says the kits or
+    the place has none."""
+    note = made.get("source_note")
+    if not made.get("kits") or re.search(r"built (custom )?from", note or ""):
+        return note
     named = [kit_names.get(k["kit"], k["kit"]) + (f" with its {k['part']}" if k.get("part") else "") for k in made["kits"]]
     said = named[0] if len(named) == 1 else ", ".join(named[:-1]) + " and " + named[-1]
-    return f"Built custom from the kit{'s' if len(named) > 1 else ''} {said}."
+    return f"Built custom from the kit{'s' if len(named) > 1 else ''} {said}." + (f" {note}" if note else "")
 
 
 def kit_places(designs: list[dict], kits: list[dict]) -> dict[str, list[str]]:

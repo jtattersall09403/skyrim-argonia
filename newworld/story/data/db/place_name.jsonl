@@ -1,3 +1,188 @@
+{"place_id":"abandoned-village-2-m104","origin":"built","given_by":"Lujei's boatmen, after raiders breached the wall","language":"english","means":"the shell wall with a gap in it","pattern":"Broken Tusk (Online:Broken Tusk)"}
+{"place_id":"abandoned-village-9-m97","origin":"built","given_by":"Tei-Kur's farmers, after the ground tipped","language":"english","means":"the rice banks that are now ledges on a wall","pattern":"Hatching Pools (Online:Hatching Pools)"}
+{"place_id":"abandoned-village-m10-m100","origin":"built","given_by":"the Mine-Burners of the basin, when the last families left, four generations ago","language":"jel","means":"nest of death: a village's egg-place is its xal-uxith, and here the eggs failed","pattern":"Xal-uxith, sacred nest (docs/research/place-names.md)"}
+{"place_id":"abandoned-village-m11-m107","origin":"built","given_by":"the pole-cutters of Salaxul, who began to cut vine here in this generation","language":"english","means":"the halls made of flint vine","pattern":"The Silent Halls (Blackwood), docs/research/place-names.md"}
+{"place_id":"acra-tiin","origin":"map"}
+{"place_id":"agia-nero","origin":"map"}
+{"place_id":"amalaja","origin":"map"}
+{"place_id":"armanias","origin":"map"}
+{"place_id":"arorha","origin":"map"}
+{"place_id":"ayiin","origin":"map"}
+{"place_id":"ayleid-ruin-m15-m69","origin":"built","given_by":"the Barsaebic lord who built it soon after 1E 198 and ruled the country round it as its king","language":"ayleid","means":"Hall of the King","pattern":"Loriasel, \"Darkness Hall\" (Lore:Ayleid Ruins)"}
+{"place_id":"ayleid-ruin-m8-m65","origin":"built","given_by":"the Barsaebic Ayleids who built the bath, soon after 1E 198","language":"ayleid","means":"Deep Water","pattern":"Relleis Lor, \"Dark River\" (Lore:Ayleid Ruins)"}
+{"place_id":"badal","origin":"map"}
+{"place_id":"bala-karag","origin":"map"}
+{"place_id":"balormaak","origin":"map"}
+{"place_id":"bucalos","origin":"map"}
+{"place_id":"cave-11-m71","origin":"built","given_by":"the quarrymen of Oxayo and Undercut Hill, in their own time","language":"english","means":"the cliff of the hackwings","pattern":"Broken Tusk (Online:Broken Tusk)"}
+{"place_id":"chasepoint","origin":"map"}
+{"place_id":"delta-ferry","origin":"map"}
+{"place_id":"echo-deep","origin":"map"}
+{"place_id":"estate-15-m110","origin":"built","given_by":"Lilmoth's rice buyers, for the house as they see it from the dyke","language":"english","means":"the great house coated in clay","pattern":"Broken Tusk (Online:Broken Tusk)"}
+{"place_id":"estate-23-m106","origin":"built","given_by":"the lightermen of the Lilmoth coast, for what they load there","language":"english","means":"the house where palm wine is made","pattern":"Hatching Pools (Online:Hatching Pools)"}
+{"place_id":"farm-14-m112","origin":"built","given_by":"travellers on the coast road, for what they hear","language":"english","means":"the farm that is heard singing","pattern":"Singing Grotto (docs/research/place-names.md, section 1.5)"}
+{"place_id":"farm-15-m111","origin":"built","given_by":"the farmers west of Lilmoth, for what stands there","language":"english","means":"the ring where guar are penned","pattern":"Hatching Pools (Online:Hatching Pools)"}
+{"place_id":"farm-18-m110","origin":"built","given_by":"the family's own name for it, since the farmer's mother moved in","language":"english","means":"the wasps' nest of cells","pattern":"Hatching Pools (Online:Hatching Pools)"}
+{"place_id":"farm-22-m104","origin":"built","given_by":"the villages that buy its bowls","language":"english","means":"the barn with horns","pattern":"Broken Tusk (Online:Broken Tusk)"}
+{"place_id":"farm-28-m87","origin":"built","given_by":"the people of Seafalls, for a landmark on the Vicrium road, in this family's time","language":"english","means":"the salt chimney","pattern":"Stonewastes (Lore:Stonewastes)"}
+{"place_id":"farm-28-m89","origin":"built","given_by":"the people of Seafalls, who see the smoke at dusk","language":"english","means":"the cattle-house that smokes","pattern":"Weeping Wamasu Falls (Online:Weeping Wamasu Falls)"}
+{"place_id":"farm-6-m97","origin":"built","given_by":"the rice carriers of the Tei-Kur road, who see them from the track","language":"english","means":"the hands that stand there with their palms up","pattern":"Teeth of Sithis (Online:Teeth of Sithis)"}
+{"place_id":"farm-m1-m64","origin":"built","given_by":"the rice farmers of the valley, when the Vandrels settled on it","language":"english","means":"the causeway with the bend in it","pattern":"Percolating Mire (Online:Percolating Mire), a place called after what can be seen of its ground"}
+{"place_id":"farm-m6-m64","origin":"built","given_by":"the Urvyn family, who built it","language":"dunmer","means":"the farm of the Urvyn family","pattern":"Black Dart Urvyn, a Dunmer of Mournhold (Tribunal:Black Dart Urvyn)"}
+{"place_id":"fort-gysilla","origin":"map"}
+{"place_id":"fort-reedmoth","origin":"map"}
+{"place_id":"fort-rustmoth","origin":"map"}
+{"place_id":"fort-silvermoth","origin":"map"}
+{"place_id":"fort-swiftmoth","origin":"map"}
+{"place_id":"fort-willowmoth","origin":"map"}
+{"place_id":"gandranen","origin":"map"}
+{"place_id":"gaweja","origin":"map"}
+{"place_id":"gemin","origin":"map"}
+{"place_id":"guxal","origin":"map"}
+{"place_id":"hirecan","origin":"map"}
+{"place_id":"hixinoag","origin":"lore","source":"The Argonian Account, Book Two (story/lore/regions/secondary-settlements.md)"}
+{"place_id":"homestead-29-m88","origin":"built","given_by":"the pilots of Seafalls, who see it from the water","language":"english","means":"the house with the capstan","pattern":"Broken Tusk (Online:Broken Tusk)"}
+{"place_id":"icalca","origin":"map"}
+{"place_id":"imperial-ruin-14-m109","origin":"built","given_by":"carters on the Lilmoth road, after the brick was robbed","language":"english","means":"the fort with half its wall","pattern":"Fort Black Boot (docs/research/place-names.md, section 2)"}
+{"place_id":"imperial-ruin-18-m112","origin":"built","given_by":"the fishers of Nundi, after it fell","language":"english","means":"the tower that fell over","pattern":"Broken Tusk (Online:Broken Tusk)"}
+{"place_id":"imperial-ruin-2-m109","origin":"built","given_by":"the Legion, for the ground on which the post was built","language":"imperial","means":"the Legion's post in the mud","pattern":"Fort Swampmoth (Lore:Fort Swampmoth)"}
+{"place_id":"imperial-ruin-22-m105","origin":"built","given_by":"islanders, after the fire","language":"english","means":"the black fort with the door","pattern":"Fort Black Boot (docs/research/place-names.md, section 2)"}
+{"place_id":"imperial-ruin-m19-m74","origin":"built","given_by":"the Hutan-Tzel scouts who found the street, about thirty years ago","language":"english","means":"what stands along the street","pattern":"Tomb of Many Spears (Murkmire; docs/research/place-names.md)"}
+{"place_id":"imperial-ruin-m19-m82","origin":"built","given_by":"the Empire's road-builders, under the Third Empire","language":"english","means":"the waystation in the cane","pattern":"Borderwatch (docs/research/place-names.md, section 2)"}
+{"place_id":"inoio","origin":"map"}
+{"place_id":"joxhi","origin":"map"}
+{"place_id":"ka-asei","origin":"map"}
+{"place_id":"karketa","origin":"map"}
+{"place_id":"khariton","origin":"map"}
+{"place_id":"khiar","origin":"map"}
+{"place_id":"kornakim","origin":"map"}
+{"place_id":"kothringi-ruin-m14-m71","origin":"built","given_by":"the Naka-Desh river people, who traded with the town before 2E 560","language":"english","means":"the hill where moonstone is dug","pattern":"Hatching Pools (Murkmire; docs/research/place-names.md)"}
+{"place_id":"kothringi-ruin-m17-m86","origin":"built","given_by":"the boatwrights and diggers of Gideon, for the part that they have found","language":"english","means":"the slip of the people who built boats","pattern":"Deep Swamp Forge (docs/research/place-names.md, 1.5)"}
+{"place_id":"kothringi-ruin-m19-m79","origin":"built","given_by":"the Naka-Desh of the river, friends of the Kothringi, who knew what lay in the hill","language":"english","means":"the cairn that is built in rings","pattern":"Tomb of Many Spears (docs/research/place-names.md, 1.5)"}
+{"place_id":"kothringi-ruin-m21-m84","origin":"built","given_by":"relic-diggers from the river","language":"english","means":"the quarry with the faces in it","pattern":"Glade of Chimes (docs/research/place-names.md, 1.5)"}
+{"place_id":"kothringi-ruin-m23-m76","origin":"built","given_by":"the woodcutters of Hixinoag, who pass the hills on their way to the woods","language":"english","means":"hills made of broken pots","pattern":"Hatching Pools (Murkmire; docs/research/place-names.md)"}
+{"place_id":"kothringi-ruin-m24-m89","origin":"built","given_by":"the diggers of Gideon, who sell its stone","language":"english","means":"the shrine with the leaf-carved floor","pattern":"Rockgrove (docs/research/place-names.md): two plain words joined"}
+{"place_id":"lighthouse-9-m114","origin":"built","given_by":"the pilots of the Sea of Mists","language":"english","means":"the lighthouse where the mist comes down","pattern":"Stormhold, docs/research/place-names.md"}
+{"place_id":"lilmothiit-ruin-1-m107","origin":"built","given_by":"the people of Natai, for what hangs inside","language":"english","means":"the hollow with the kites in it","pattern":"Echoing Hollow (Online:Echoing Hollow)"}
+{"place_id":"lilmothiit-ruin-10-m103","origin":"built","given_by":"Mir-Xal's fruit-pickers, who come for the berries","language":"english","means":"the thicket on the mound","pattern":"Branchgrove (Arena:Black Marsh)"}
+{"place_id":"lilmothiit-ruin-12-m110","origin":"built","given_by":"the people of Karketa, for the bank as they see it from the sea","language":"english","means":"the pits in the white bank","pattern":"Hatching Pools (Online:Hatching Pools)"}
+{"place_id":"lilmothiit-ruin-19-m110","origin":"built","given_by":"the farmers north of Lilmoth, for what stands on it","language":"english","means":"the den with the bamboo","pattern":"Swallowed Grove (Online:Swallowed Grove)"}
+{"place_id":"lilmothiit-ruin-20-m105","origin":"built","given_by":"the people of Nundi, for what lies in the hill","language":"jel","means":"the place of the crocodile","pattern":"Norg-Tzel, \"forbidden place\" (Lore:Norg-Tzel)"}
+{"place_id":"lilmothiit-ruin-23-m103","origin":"built","given_by":"the first soldiers of Fort Reedmoth, for the hill as they see it from the wall","language":"english","means":"the hill with a coil on it","pattern":"Broken Tusk (Online:Broken Tusk)"}
+{"place_id":"lilmothiit-ruin-m6-m104","origin":"built","given_by":"Mir-Xal's reed-cutters, who work the beds below it","language":"english","means":"the hollow thing that curls like a tail","pattern":"Rockgrove (Arena:Black Marsh)"}
+{"place_id":"logging-camp-25-m63","origin":"built","given_by":"its sawyers, from Thorn","language":"english","means":"the camp on the cut bank","pattern":"Toad-Tongue War Camp (docs/research/place-names.md, 1.5)"}
+{"place_id":"logging-camp-m19-m101","origin":"built","given_by":"the salvage crew from Soulrest who camp in its yard","language":"english","means":"the kitchen of the timber camp that was burned","pattern":"Broken Tusk (docs/research/place-names.md): what is to be seen there"}
+{"place_id":"logging-camp-m20-m107","origin":"built","given_by":"the woodcutters who live there","language":"english","means":"the timber that the giants have felled","pattern":"Egg-Tenders' Quarters (Murkmire), docs/research/place-names.md"}
+{"place_id":"loriasel","origin":"map"}
+{"place_id":"lujei","origin":"map"}
+{"place_id":"lujei-ferry","origin":"map"}
+{"place_id":"luntoc","origin":"map"}
+{"place_id":"marzai","origin":"map"}
+{"place_id":"mine-16-m69","origin":"built","given_by":"the quarry crews of Oxayo, for their own work","language":"english","means":"the hill that was dug away from below","pattern":"Hatching Pools (Lore:Hatching Pools)"}
+{"place_id":"mine-20-m70","origin":"built","given_by":"the people of Noota Nara, when the first fire was lit in it","language":"english","means":"the kiln in the jaw","pattern":"Broken Tusk (Online:Broken Tusk)"}
+{"place_id":"mine-25-m68","origin":"built","given_by":"the quarrymen of Ayiin, for the shining stones that come up in the rubble","language":"english","means":"the quarry where stones shine","pattern":"Deep Swamp Forge (Online:Deep Swamp Forge)"}
 {"place_id":"mine-28-m65","origin":"built","given_by":"the people of Thorn, after House Dres sank the shaft","language":"english","means":"for the brine, which is drawn cold out of the shaft and then dried in the sun or boiled in the pan-house","pattern":"Deep Swamp Forge (Online:Deep Swamp Forge), a place called after its ground and its work"}
+{"place_id":"mine-5-m64","origin":"built","given_by":"the people of Tenmal, when free miners took over the workings","language":"english","means":"the pits that belong to Tenmal","pattern":"Blackrose Prison (Lore:Blackrose Prison), a place called after the older city of that name"}
+{"place_id":"mine-m17-m106","origin":"built","given_by":"salvagers from Chasepoint, after the fire of 3E 427","language":"english","means":"the mine with the burnt galleries","pattern":"Blackrose, docs/research/place-names.md"}
+{"place_id":"mine-m17-m112","origin":"built","given_by":"the Empire's Soulrest concession, which numbered its shafts","language":"english","means":"the ninth shaft of the concession","pattern":"Hatching Pools (Murkmire), docs/research/place-names.md"}
+{"place_id":"mine-m22-m103","origin":"built","given_by":"the loggers of Naxan, after the fire of 3E 427","language":"english","means":"the open mine where the ash came down","pattern":"Deep Swamp Forge (Murkmire), docs/research/place-names.md"}
+{"place_id":"myroleon","origin":"map"}
+{"place_id":"nacydes","origin":"map"}
+{"place_id":"natai","origin":"map"}
+{"place_id":"naxan","origin":"map"}
+{"place_id":"nemeon","origin":"map"}
+{"place_id":"noota-nara","origin":"lore","source":"Lore:Noota Nara"}
+{"place_id":"nundi","origin":"map"}
+{"place_id":"oeneas","origin":"map"}
+{"place_id":"oju","origin":"map"}
+{"place_id":"olvani","origin":"map"}
+{"place_id":"outpost-1-m67","origin":"built","given_by":"the rivermen of Stormhold, in the Second Era","language":"english","means":"the stretch of river that has a thatched roof","pattern":"Weeping Wamasu Falls (Online:Weeping Wamasu Falls), a water called after what is seen on it"}
+{"place_id":"outpost-1-m75","origin":"built","given_by":"Helstrom's boatmen, after the root died","language":"english","means":"the root that was bled","pattern":"Broken Tusk (Shadowfen; docs/research/place-names.md)"}
+{"place_id":"outpost-1-m81","origin":"built","given_by":"the Root-Folk egg-tenders who trained the cups, sixty years ago","language":"jel","means":"egg basket","pattern":"Vakka-Bok, Bowl of the Sun (Murkmire; docs/research/place-names.md)"}
+{"place_id":"outpost-12-m63","origin":"built","given_by":"the Root-Folk hunters who sell skins there, in Tamrielic, for their buyers","language":"english","means":"the hollow tree with the snakeskins","pattern":"Echoing Hollow (Online:Echoing Hollow)"}
+{"place_id":"outpost-14-m85","origin":"built","given_by":"the boatmen who buy its black heartwood","language":"english","means":"the place where black heartwood is sold","pattern":"Broken Tusk (docs/research/place-names.md), a place called after what is to be seen there"}
+{"place_id":"outpost-2-m68","origin":"built","given_by":"the ferry family, for the driver who founded the inn","language":"english","means":"the boat landing at Ranor's inn","pattern":"Captain Bones' Ship (Online:Captain Bones' Ship), a place called after its owner"}
+{"place_id":"outpost-2-m96","origin":"built","given_by":"crews on the Blackrose water, who steer by it","language":"english","means":"the three caps","pattern":"Rockpoint (Arena:Black Marsh)"}
+{"place_id":"outpost-22-m77","origin":"built","given_by":"the Root-Folk who first left eggs here, three generations ago","language":"jel","means":"nest-place","pattern":"Norg-Tzel, 'forbidden place' (Lore:Norg-Tzel)"}
+{"place_id":"outpost-23-m64","origin":"built","given_by":"the garrison of Fort Thornmoth","language":"english","means":"the guard post on the road to Thorn","pattern":"Borderwatch (docs/research/place-names.md, section 2)"}
+{"place_id":"outpost-25-m71","origin":"built","given_by":"carters on the road under the mesa, in the present family's time","language":"english","means":"the cypresses at the edge","pattern":"Rockpoint (Arena:Black Marsh)"}
+{"place_id":"outpost-28-m86","origin":"built","given_by":"Renhu and Khiar, when they built the mound","language":"english","means":"the guard post of red clay","pattern":"Borderwatch (Lore:Borderwatch)"}
 {"place_id":"outpost-29-m66","origin":"built","given_by":"the people of Thorn, and the wardens after them","language":"english","means":"the watch at the gate to the marsh, which is the gap in the hedge","pattern":"Borderwatch (Lore:Borderwatch), in Blackwood"}
+{"place_id":"outpost-6-m65","origin":"built","given_by":"hunters on the Tenmal road, before the elder was hatched","language":"english","means":"the tree that leans","pattern":"Mud Tree Village (Lore:Stillrise Village)"}
+{"place_id":"outpost-6-m77","origin":"built","given_by":"the Root-Folk boatmen who pass the bend","language":"english","means":"the fig tree where medusas live","pattern":"Toad-Tongue War Camp (Murkmire; docs/research/place-names.md)"}
+{"place_id":"outpost-7-m69","origin":"built","given_by":"carters on the Tenmal road, after the first families moved down into it","language":"english","means":"the wood below the ground","pattern":"Swallowed Grove (Online:Swallowed Grove)"}
+{"place_id":"outpost-9-m85","origin":"built","given_by":"the boatmen of the lake, who steer by it","language":"english","means":"the willow grown into baskets","pattern":"Broken Tusk (Online:Broken Tusk)"}
+{"place_id":"outpost-m1-m61","origin":"built","given_by":"the wardens who live beside it","language":"english","means":"the gate with the turtle on it","pattern":"Teeth of Sithis (Online:Teeth of Sithis), a ruin called after what is carved there"}
+{"place_id":"outpost-m11-m102","origin":"built","given_by":"the Mine-Burner family who live on it","language":"english","means":"the smoked mouths of the old mine","pattern":"Hatching Pools (docs/research/place-names.md): what is to be seen there"}
 {"place_id":"outpost-m11-m63","origin":"built","given_by":"the travellers of the Jal-Veesa road, who have to go round the hollow when it is flooded","language":"english","means":"the place of the high water, where the river comes up every season","pattern":"Tidewater Cave, a cave named in English for its water (UESP Online:Tidewater Cave)"}
+{"place_id":"outpost-m13-m79","origin":"built","given_by":"the river traders who cross there","language":"english","means":"the ferry by the black bone posts","pattern":"Riverbridge (Arena:Black Marsh; docs/research/place-names.md)"}
+{"place_id":"outpost-m13-m96","origin":"built","given_by":"the boatmen of the basin","language":"english","means":"the tusk at the river's bend","pattern":"Broken Tusk (docs/research/place-names.md)"}
+{"place_id":"outpost-m14-m89","origin":"built","given_by":"the Naka-Desh family who fish there","language":"english","means":"where the trained gars are shut in","pattern":"Hatching Pools (docs/research/place-names.md): what is done there"}
+{"place_id":"outpost-m15-m112","origin":"built","given_by":"the Mine-Burners, when they first manned it after 3E 427","language":"jel","means":"the war-captain's place","pattern":"Hutan-Tzel, Lore:Rockguard"}
+{"place_id":"outpost-m15-m73","origin":"built","given_by":"the Hutan-Tzel who raised it","language":"english","means":"the mast that takes the lightning","pattern":"Broken Tusk (Shadowfen; docs/research/place-names.md)"}
+{"place_id":"outpost-m16-m68","origin":"built","given_by":"the gatherers who came from Helstrom to tend the young tree","language":"jel","means":"Sapling House","pattern":"Tum-Taleel, \"Root-House People\" (Lore:Tum-Taleel)"}
+{"place_id":"outpost-m16-m87","origin":"built","given_by":"boatmen who pass it on the river","language":"english","means":"the skins that stand on the bank","pattern":"Broken Tusk (docs/research/place-names.md): what is to be seen there"}
+{"place_id":"outpost-m17-m97","origin":"built","given_by":"the Root-Folk tenders who hung the first eggs there","language":"jel","means":"sacred basket","pattern":"Xal-uxith, sacred nest (docs/research/place-names.md)"}
+{"place_id":"outpost-m18-m84","origin":"built","given_by":"the boatmen of the river, for the family who work there","language":"english","means":"the landing of the people who cut shell","pattern":"Egg-Tenders' Quarters (docs/research/place-names.md, 1.5)"}
+{"place_id":"outpost-m19-m103","origin":"built","given_by":"the Mine-Burners who moved into it","language":"english","means":"the wood of glass","pattern":"Murkwood (docs/research/place-names.md): two plain words joined"}
+{"place_id":"outpost-m20-m77","origin":"built","given_by":"the boatmen of Gul-Tej, who steer by it","language":"english","means":"the masts with the hides on them","pattern":"Broken Tusk (Online:Broken Tusk)"}
+{"place_id":"outpost-m21-m74","origin":"built","given_by":"boatmen on the border river","language":"english","means":"the willows with spears","pattern":"Weeping Wamasu Falls (Murkmire; docs/research/place-names.md)"}
+{"place_id":"outpost-m22-m98","origin":"built","given_by":"travellers on the river road","language":"english","means":"the ford with the fish basket","pattern":"Glenbridge (Blackwood), docs/research/place-names.md"}
+{"place_id":"outpost-m23-m80","origin":"built","given_by":"its own Root-Folk, when they wove the first band","language":"jel","means":"the sacred weave","pattern":"Xal-uxith, sacred nest (Lore:Jel)"}
+{"place_id":"outpost-m25-m90","origin":"built","given_by":"the Naka-Desh who live over it","language":"english","means":"the hall below and what is sold above","pattern":"Hatching Pools (docs/research/place-names.md): what is done there"}
+{"place_id":"outpost-m3-m60","origin":"built","given_by":"the mat-makers of Stormhold, who buy the crop","language":"english","means":"the bed where the sedge grows tall","pattern":"Hatching Pools (Lore:Hatching Pools), a place called after what is there"}
+{"place_id":"outpost-m3-m83","origin":"built","given_by":"the Root-Folk boatmen who see it from the water","language":"english","means":"the stakes that lean","pattern":"Broken Tusk (Shadowfen; docs/research/place-names.md)"}
+{"place_id":"outpost-m6-m66","origin":"built","given_by":"the tree's wardens","language":"jel","means":"the fen of the Hist sapling; formerly Teel-Fen, whose first word is in no Jel source","pattern":"Hist-Deek, the month of the sapling (The Seasons of Argonia)"}
+{"place_id":"outpost-m7-m77","origin":"built","given_by":"the Hutan-Tzel who built the post","language":"jel","means":"the nest of the wamasu","pattern":"Xal-uxith, sacred nest (docs/research/place-names.md)"}
+{"place_id":"outpost-m9-m99","origin":"built","given_by":"the Root-Folk who rest there","language":"english","means":"the slings under the root","pattern":"Riverwalk (docs/research/place-names.md): two plain words joined"}
+{"place_id":"ovezza","origin":"map"}
+{"place_id":"oxayo","origin":"map"}
+{"place_id":"peak-m11-m84","origin":"built","given_by":"the Chime-Keepers of Nacydes, when they took up the watch on the hill","language":"english","means":"the hill of the four smoking chimneys","pattern":"Tomb of Many Spears (Online:Tomb of Many Spears)"}
+{"place_id":"peak-m4-m90","origin":"built","given_by":"the Chime-Keepers of the ridge's hamlets, when they settled there after 2E 560","language":"english","means":"the top of Aunike Ridge","pattern":"Rockpoint (Arena:Black Marsh)"}
+{"place_id":"percar-scar","origin":"map"}
+{"place_id":"quarry-m14-m107","origin":"built","given_by":"the carters of the Percar road","language":"english","means":"the statues that lean over the pit","pattern":"Broken Tusk (Shadowfen), docs/research/place-names.md"}
+{"place_id":"quarry-m18-m109","origin":"built","given_by":"the first crew, under the Third Empire","language":"english","means":"the red crack in the hill","pattern":"Broken Tusk (Shadowfen), docs/research/place-names.md"}
+{"place_id":"renhu","origin":"map"}
+{"place_id":"sal-axan","origin":"map"}
+{"place_id":"salaxul","origin":"map"}
+{"place_id":"seafalls","origin":"map"}
+{"place_id":"seafalls-lighthouse","origin":"map"}
+{"place_id":"shalaia","origin":"map"}
+{"place_id":"siluo","origin":"map"}
+{"place_id":"slough-point","origin":"map"}
+{"place_id":"southwatch-keep","origin":"map"}
+{"place_id":"sunken-ruin-24-m109","origin":"built","given_by":"the divers of Bell Station, who steer their boats by it","language":"english","means":"the claws of stone in the sea","pattern":"Broken Tusk (Online:Broken Tusk)"}
+{"place_id":"sunken-ruin-28-m103","origin":"built","given_by":"the divers of Bell Station","language":"english","means":"the tree under the sea","pattern":"Dreaming Tree (story/lore/regions/murkmire.md)"}
+{"place_id":"sunken-ruin-30-m101","origin":"built","given_by":"the divers of Bell Station, for the light in its windows","language":"english","means":"the tower with the sun stone","pattern":"Ixtaxh Xanmeer (Online:Ixtaxh Xanmeer)"}
+{"place_id":"sunken-ruin-31-m110","origin":"built","given_by":"the boatmen of the delta, for what they see there","language":"english","means":"the light in the crocodile's head","pattern":"Broken Tusk (docs/research/place-names.md), a place called after what is to be seen there"}
+{"place_id":"surkina","origin":"map"}
+{"place_id":"tapauo","origin":"map"}
+{"place_id":"tarak-shan","origin":"map"}
+{"place_id":"tei-kur","origin":"map"}
+{"place_id":"tenmal","origin":"map"}
+{"place_id":"tribal-camp-12-m71","origin":"built","given_by":"the caravan people of Tsonac, for what they see from the road","language":"english","means":"the rock with wings","pattern":"Weeping Wamasu Falls (Online:Weeping Wamasu Falls)"}
+{"place_id":"tribal-camp-19-m79","origin":"built","given_by":"travellers on the Aroxhu track","language":"english","means":"the nest of the hackwings","pattern":"Hatching Pools (Lore:Hatching Pools)"}
+{"place_id":"tribal-camp-28-m76","origin":"built","given_by":"travellers on the road between Arorha and Inoja, in the Fourth Era","language":"english","means":"the grassland where many swords hang","pattern":"Tomb of Many Spears (Online:Tomb of Many Spears)"}
+{"place_id":"tribal-camp-4-m91","origin":"built","given_by":"the people of Korydon, who smell it when the wind is north","language":"english","means":"the racks where the flies are","pattern":"Hatching Pools (Lore:Hatching Pools)"}
+{"place_id":"tribal-camp-9-m83","origin":"built","given_by":"the boatmen of the lake, for what stands there","language":"english","means":"the ribs, where people live","pattern":"The Shattered Xanmeer (Online:The Shattered Xanmeer)"}
+{"place_id":"tribal-camp-m12-m74","origin":"built","given_by":"the river boatmen, for the row of bones on an arched back","language":"english","means":"the row of bones along the root","pattern":"The Dread Cellar (Blackwood; docs/research/place-names.md)"}
+{"place_id":"tribal-camp-m13-m77","origin":"built","given_by":"the river people of the Panther River, when the face could first be seen from the water","language":"english","means":"the mere with the clay face on its shore","pattern":"Toad-Tongue War Camp (Murkmire; docs/research/place-names.md)"}
+{"place_id":"tribal-camp-m16-m82","origin":"built","given_by":"the hunters who wove it","language":"english","means":"the long hunters' screen","pattern":"Deep Graves (docs/research/place-names.md, section 2)"}
+{"place_id":"tribal-camp-m18-m91","origin":"built","given_by":"the Paatru family who dug it, for travellers","language":"english","means":"the red clay hollow where the hunters lie in mud","pattern":"Hatching Pools (docs/research/place-names.md): what is done there"}
+{"place_id":"tribal-camp-m2-m71","origin":"built","given_by":"the people of Helstrom","language":"english","means":"the pyramid that fell over","pattern":"The Shattered Xanmeer (Murkmire; docs/research/place-names.md)"}
+{"place_id":"tribal-camp-m22-m83","origin":"built","given_by":"the Paatru who camp before it","language":"english","means":"the gate where knocking is heard","pattern":"Singing Grotto (docs/research/place-names.md, 1.5)"}
+{"place_id":"tribal-camp-m7-m80","origin":"built","given_by":"Helstrom's boatmen, who see the stones from the river","language":"english","means":"the mound with the white stones on it","pattern":"Teeth of Sithis (Murkmire; docs/research/place-names.md)"}
+{"place_id":"tribal-camp-m9-m70","origin":"built","given_by":"carters on the Slough Point road, for the snapped spears at the gap in the ring","language":"english","means":"the camp at the broken spears","pattern":"Broken Tusk (Online:Broken Tusk)"}
+{"place_id":"tselan","origin":"map"}
+{"place_id":"tydeos","origin":"map"}
+{"place_id":"umpholo","origin":"map"}
+{"place_id":"velothi-ruin-23-m97","origin":"built","given_by":"the Dralas family, who built it before the Knahaten Flu","language":"dunmer","means":"the tomb of the Dralas family","pattern":"Dralas Ancestral Tomb (Morrowind:Ancestral Tombs)"}
+{"place_id":"velothi-ruin-24-m84","origin":"built","given_by":"Dunmer traders of Thorn, from the name over the front door","language":"dunmer","means":"the manor of the Andalas family","pattern":"Indarys Manor (Morrowind:Places)"}
+{"place_id":"velothi-ruin-28-m82","origin":"built","given_by":"Dunmer traders of Thorn, who knew it only as a ruin","language":"dunmer","means":"old Sethan","pattern":"Ald Redaynia (Morrowind:Places)"}
+{"place_id":"velothi-ruin-28-m92","origin":"built","given_by":"the family that cut it, before 2E 560; the name is over the top row","language":"dunmer","means":"the tomb of the Maren family","pattern":"Sethan Ancestral Tomb and its fellows (Morrowind:Ancestral Tombs)"}
+{"place_id":"virtluush","origin":"map"}
+{"place_id":"xi-inou","origin":"map"}
+{"place_id":"xibcan","origin":"map"}
+{"place_id":"yalugo","origin":"map"}
+{"place_id":"yina","origin":"map"}
+{"place_id":"yuva-goli","origin":"map"}

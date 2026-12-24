@@ -39,7 +39,7 @@
     },
     {
      "aspect": "history",
-     "text": "Cantemiric Velothi lived along this coast from Thorn to Archon until the Knahaten Flu of 2E 560 killed them. Dres slave-ships sailed from Thorn across it, and battles of the Arnesian War of 3E 396 took place on its northern margin.",
+     "text": "Cantemiric Velothi lived along this coast from Thorn to Archon until the Knahaten Flu of 2E 560 killed them. Dres slave-ships sailed from Thorn across it, and battles of the Arnesian War of 3E 396 took place on its margins.",
      "tier": "CANON_DERIVED",
      "sources": [
       {
@@ -80,7 +80,7 @@
     },
     {
      "aspect": "people",
-     "text": "A mix of the potters of Arorha, the Stone-Sleepers of Tsonac at Ysan, the Root-Folk of Yuva-Goli, Warden Marches families at the posts and a Sarpa camp inland.",
+     "text": "A mix of the potters of Arorha, the Stone-Sleepers of Tsonac at Ysan, the Root-Folk of Yuva-Goli, Warden Marches families at the posts and, inland, the descendants of those who took the ground back after the Arnesian War.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -124,7 +124,7 @@
     },
     {
      "aspect": "faith",
-     "text": "Mostly Hist-less: coast villages send eggs inland; Velothi ancestor tablets mark the ruins; the Sarpa read the wind.",
+     "text": "Mostly Hist-less: coast villages send eggs inland; Velothi ancestor tablets mark the ruins.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -153,7 +153,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Smuggler landings, mudcrabs, giant snakes and ghosts in the three ruins; the inland margin has Sarpa raiders.",
+     "text": "Smuggler landings, mudcrabs, giant snakes and ghosts in the three ruins, with giant spiders in one of them.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -626,7 +626,7 @@
     },
     {
      "aspect": "people",
-     "text": "Oxhu-Teeleel clay-mound people (the bulk), Agaceph raft-folk at Icalca, Xibcan and Yina, the mixed crews of the free port at Alten Corimont, Spray-Folk at Seafalls, Sarpa camps, a Root-Folk outpost.",
+     "text": "Oxhu-Teeleel clay-mound people (the bulk), Agaceph raft-folk at Icalca, Xibcan and Yina, the mixed crews of the free port at Alten Corimont, Spray-Folk at Seafalls, a band of tribeless Naga under a hackwing nest, a Root-Folk outpost.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -670,7 +670,7 @@
     },
     {
      "aspect": "faith",
-     "text": "The Aroxhu Hist at the centre; the Spray-Folk's sea-memory; the Agaceph's detachment; Velothi ancestor tablets in the ruins; Sarpa wind-omens.",
+     "text": "The Aroxhu Hist at the centre; the Spray-Folk's sea-memory; the Agaceph's detachment; Velothi ancestor tablets in the ruins.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -699,7 +699,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Crocodiles, giant snakes, Sarpa raiders, smuggler landings and ghosts in the Velothi ruins.",
+     "text": "Crocodiles, giant snakes, hackwings, tribeless Naga robbers, smuggler landings and ghosts in the Velothi ruins.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {

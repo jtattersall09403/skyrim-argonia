@@ -213,7 +213,7 @@ Kesh-Ulee is locked in the stockade of Fort Silvermoth, and Gideon has asked for
 stands on the coast road a short walk east of Gideon (the boat from Soulrest to Gideon, then the road).
 
 **4. The Stockade** (Fort Silvermoth, an Archwarden toll fort on the coast road). Captain Hareel Tullan has
-Kesh-Ulee in the stockade (the design has five cocoon towers on a ring of old brick, a yard with a
+Kesh-Ulee in the stockade (the design has five tall reed towers on the brick stumps of a Legion fort, a yard with a
 stockade door, and a toll chain across the road). Gideon has asked for him, and Hareel has not yet
 decided who pays better. This is the line's first choice, and the player meets it so:
 

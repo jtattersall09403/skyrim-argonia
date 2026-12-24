@@ -57,8 +57,8 @@ player can get lost but never stuck, and each way in leads to a different layer 
 
 | System | Region | Ways in, as the places' records have them | What holds it together |
 |---|---|---|---|
-| **The Undermarsh of the Seven Spires** | Benthic Yobesh | the Kings' Gate in Teku-Sul Spire, which the main quest opens; the narrow stair at the foot of Thul-Kesh Spire, which does not go round the Gate; the stair from the Held Breath into the dry caves of Echo Deep | a roofed stone way under the sea floor from spire to spire, and the Root's chamber at the bottom, "beside the trench of Echo Deep, behind a door the last king sealed" (`extrapolation/argonia-4e201-state.md`, OURS) |
-| **The Chixathe Underways** | Chixathe Mesa | the dry river bed behind the pool of Sahlpesh Cave; the north gallery of Xanuc Diggings; the fungus hall of Vorannuhl; the passage as wide as a street behind the machine-room of Ayiin | sinkholes, a river under the mesa and shelves of glow-caps, with a fire-vein of the Great Burn still alight |
+| **The Undermarsh of the Seven Spires** | Benthic Yobesh | the Kings' Gate in Teku-Sul Spire, which the main quest opens; the narrow stair at the foot of Crocodile Light, which does not go round the Gate; the stair behind the dreughs' gallery in Stone Claws, which goes down to the dry ledges of Echo Deep and ends at a slab | a roofed stone way under the sea floor from spire to spire, and the Root's chamber at the bottom, "beside the trench of Echo Deep, behind a door the last king sealed" (`extrapolation/argonia-4e201-state.md`, OURS) |
+| **The Chixathe Underways** | Chixathe Mesa | the dry river bed behind the pool of Sawbeak Cliff; the north gallery of Undercut Hill; the fungus hall of Vorannuhl; the passage as wide as a street beyond the hall of the gates at Ayiin | sinkholes, a river under the mesa and shelves of glow-caps, with a fire-vein of the Great Burn still alight |
 | **The Orestheia Deep** | Murkwood | the great door in the royal hall of Orestheia, which opens to the knights' tune | one gallery winding down round an open shaft, from the chimes to the older elven halls and the kings' vault of the main quest |
 
 ## 4. The other sprawling places
@@ -70,21 +70,21 @@ What is below each is in its row. In a few words, so that no two are built alike
 | Blackrose Prison | houses lying on their sides inside the walls, and drowned cells under them |
 | Loriasel | the lamias' warm river caverns on one side of a shaft, an Ayleid citadel on the other |
 | Gandranen | tunnels dug through layers of books, back in time, to a tomb that its dead builders never finished |
-| Gemin | five levels, each found by a different sense |
-| Pelaxis | a stone dock as large as a cathedral with a red ship afloat in it |
-| The Sleeping Fox | the inside of a hill shaped as a fox: belly, ribs and tail |
-| Tailfall Mound | a straight painted gallery that cuts under the coil of the hill |
+| Gemin | five levels with no light in them, found by sound |
+| Boatbuilders' Slip | a stone dock as large as a cathedral with a red ship afloat in it |
+| Bamboo Den | six round flooded halls, lit by the glowing mould on their walls |
+| Coiled Mound | a coil that narrows at each turn, and a straight gallery hidden behind its last post |
 | Ra'tal Den | a false den, and the true one behind it that the elves never found |
-| Tenmal Pits | crystal halls, the burying ground of the hollow stones, a throne with a shape in it |
+| Tenmal Pits | crystal halls, a clay floor over buried hollow stones behind the miners' wall, a throne of crystal |
 | Ninth Shaft | a sunlit valley under the ground with fern woods and a small xanmeer |
-| Gaxu-Reet | a lightless hatchery where the Ghost People live by ear |
-| Hutan-Ketu | three caverns of wamasu, eggs, young and the mother |
-| The Drowned Tree | a temple in the roots with its people cast in amber |
-| Mud-Croak Mere | red clay halls whose doors grow larger towards the elder |
-| The Naga's Throat | a palace built upside down |
-| Salt-Tooth Mound | salt caves over something that has an eye |
-| Nyrath-Ven | a whole ashen country under one black dome |
-| Sethiral | seven halls that hum, and what floats in them |
+| Thtithil-Gah | a lightless hatchery with a pale Hist root in its last hall |
+| Wamasu-Uxith | three caverns of wamasu: a pool of lit eggs, a low hall of standing stones and a dome over deep water |
+| Drowned Tree | a temple among a dead Hist's roots, with its old dead lying under set sap |
+| Clay-Face Mere | flooded clay diggings under a giant face, with an older totem in the last of them |
+| Tumbled Xanmeer | a pyramid that fell head first into a sinkhole, climbed down by its ceilings |
+| White-Tooth Mound | an Ayleid hall silted to its pillar heads, and the same hall open beyond |
+| Dralas Tomb | one long hall floored with ash from the north, with a street of tombs going down into mud |
+| Ald Sethan | one vaulted hall under a river, from a tower on the bank to a tower in the stream |
 | Vicrium | galleries that change colour as they go down, with knights standing in the blue |
 
 ## 5. What a delve is held to

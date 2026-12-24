@@ -1125,12 +1125,12 @@ def door_mid(p: dict, tris=None):
     return o + x * ((q.min() + q.max()) / 2 - o @ x)
 
 
-def ways(pieces: list[dict], arrivals=(), hearths=(), tris=None, walked: bool = False) -> list[tuple]:
+def ways(pieces: list[dict], arrivals=(), hearths=(), tris=None) -> list[tuple]:
     """Where a walker must go in a room: [(label, plan A, plan B, z)], each a segment (a point is a segment of no
     length): a stair's head and foot, a door's walk-through point (DOOR_STEP out of it into the room), a door's
     arrival point, a hearth's mouth, and the clear way from each doorway to each hearth's mouth and stair's foot of its
-    own floor. `walked`: a room the city's kit built has no straight way kept through it to a hearth or a stair: it is walked
-    round what stands in it, on the kit's own walker (placing/validate.walk), when it is furnished."""
+    own floor. A kit room's hearth has no straight way kept to it: the room is walked round what stands in it, on the
+    kit's own walker (placing/validate.walk), when it is furnished."""
     import numpy as np
 
     def T(p):
@@ -1169,7 +1169,7 @@ def ways(pieces: list[dict], arrivals=(), hearths=(), tris=None, walked: bool = 
     # the clear ways a walker takes through the room: from each doorway to each hearth's mouth and each stair's foot
     doors_ = [(lb, a, z) for lb, a, b, z in ways if lb.startswith("the doorway of")]
     goals = [(lb, a, z) for lb, a, b, z in ways if lb.startswith("the mouth of") or (lb.startswith("the foot of"))]
-    for dl, a, z in doors_ if not walked else ():
+    for dl, a, z in doors_:
         for gl, g, gz in goals:
             if gl.endswith(KIT_HEARTH) or abs(gz - z) > STOREY:
                 continue
@@ -1177,7 +1177,7 @@ def ways(pieces: list[dict], arrivals=(), hearths=(), tris=None, walked: bool = 
     return ways
 
 
-def blocking(pieces: list[dict], arrivals=(), mine: set | None = None, tris=None, hearths=(), walked: bool = False) -> list[dict]:
+def blocking(pieces: list[dict], arrivals=(), mine: set | None = None, tris=None, hearths=()) -> list[dict]:
     """Furniture that stands where a walker must go, and a bed standing free of every wall, from the pieces' real
     triangles (a box of bounds only decides what is worth reading). Furniture (furniture, containers and the
     furniture-like statics; clutter is walked over) within BLOCK_NEAR of a stair's head or foot (the two ends of its
@@ -1200,7 +1200,7 @@ def blocking(pieces: list[dict], arrivals=(), mine: set | None = None, tris=None
         return p.get("kind") == "furniture" and BED_WORDS.search(name(p)) and not BED_NOT.search(name(p))
 
     fs = [p for p in pieces if furniture_like(p)]
-    ways_ = ways(pieces, arrivals, hearths, T, walked)
+    ways_ = ways(pieces, arrivals, hearths, T)
     from tools.places.settle import cooks_on
     fires = [p for p in pieces if p.get("m") is not None and HEARTH_WORDS.search(name(p))]
     out = []
@@ -1279,16 +1279,6 @@ def _say(u: float) -> str:
 HEARTH_WORDS = re.compile(r"hearth|fireplace|firepit|campfire|cookfire", re.I)
 
 
-def kit_walked(sc) -> bool:
-    """Whether this is a room a city's kit built, whose ways are proved by walking it: by its place's own record, so that it
-    is told the same where the kit is not staged."""
-    import json
-
-    from tools.places.seat import PLACES
-    f = PLACES / str(getattr(sc, "place_id", None) or "") / "spaces" / str(sc.space) / "space.json"
-    return f.is_file() and bool((json.loads(f.read_text()).get("kit") or {}).get("room"))
-
-
 def _hearths(sc) -> list:
     """Each hearth's mouth in this room: a hearth piece's own origin, or a kit room's Hearth view's target (the kit
     builds its hearth into the shell: Gideon's homes)."""
@@ -1360,7 +1350,7 @@ def check_space(sc, mine: set | None = None) -> dict:
         hg = [x for x in hg if set(x["bases"]) & hand_bases]
         og = [x for x in og if x["id"] in mine]
     cx = crossings(sc.pieces, mine if mine is not None else {p["id"] for p in sc.pieces}) if room else []
-    bk2 = blocking(sc.pieces, _arrivals(sc), mine, walked=kit_walked(sc)) if room else []
+    bk2 = blocking(sc.pieces, _arrivals(sc), mine) if room else []
     north = any(re.search(r"northmarker", p.get("edid") or "", re.I) for p in sc.pieces)
     return {"space": sc.space, "pieces": len(sc.pieces), "over_refs": room and len(sc.pieces) > REFS_P90,
             "north_marker": north if room else None, "floaters": floats, "bleeders": bl, "lone": ln, "rows": rw,

@@ -90,9 +90,9 @@ def test_item_add_and_items(hub, monkeypatch, capsys):
 
 def test_item_add_splits_the_comment_by_default(hub, monkeypatch):
     hub.comments[108].append({"id": 3, "user": {"login": OWNER}, "created_at": "2026-11-30T15:06:55Z",
-                              "body": "# Places\n* The boat clipping\n* The hide at Teel-Fen"})
+                              "body": "# Places\n* The boat clipping\n* The hide at Hist-Deek Fen"})
     run(monkeypatch, "--item-add", "108", "--comment-id", "3")
-    assert [r["item"] for r in oi.load()] == ["The boat clipping", "The hide at Teel-Fen"]
+    assert [r["item"] for r in oi.load()] == ["The boat clipping", "The hide at Hist-Deek Fen"]
 
 
 def test_item_state_never_sets_done(hub, monkeypatch):

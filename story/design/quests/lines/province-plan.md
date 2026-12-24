@@ -72,14 +72,14 @@ Shadowscales' branch), Archon (the Shadowscales) and Blackrose (the Eelskins' ou
 | House Cardruhn | any conjuration cast before Ervyn in Thorn | the player finishes the Sisei-Xul's 3, The Walled Gallery |
 | Bramman's Brethren | the brawl at Olvani | the player joins the Topal Bay Company |
 | The Topal Bay Company | Nuxal-Tei signs the player on in Gideon | the player joins Bramman's Brethren |
-| The Chainbreakers | Jeen-Wei's roll at the Thirsty Jugs | the player sells that roll to House Ulvarys' factor |
+| The Chainbreakers | Jeen-Wei's roll at Smoking Byre | the player sells that roll to House Ulvarys' factor |
 
 The main quest's door never shuts, and no faction's door turns on a step of the main quest.
 
 ## 4. The order in which a player is likely to meet them
 
 The main quest's first act runs as one road through the settled north, from Ashgate Landing by Highwater to
-Jal-Veesa, Teel-Fen and Karsh-Naal Camp, and then by rootworm to Helstrom. From the first hour the player hears
+Jal-Veesa, Hist-Deek Fen and Karsh-Naal Camp, and then by rootworm to Helstrom. From the first hour the player hears
 Owing workers in the fields, and their stories lead to the Chainbreakers. In Helstrom the tree-minders' hall is the
 Sisei-Xul's, and the council house is the Xeech-Leel's.
 

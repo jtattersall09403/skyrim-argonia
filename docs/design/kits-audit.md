@@ -206,7 +206,7 @@ places.
 ### Kit 7. Root and Sap (the Root-Roads)
 
 For the Root-Road delves and the rootworm stations ([underground](underground.md), [wonders](wonders.md)).
-**Zones**: the living road (tubes of root, ribbed, pulsing); the dead road (grey, cracked, hollow, as at Tseli-Oon);
+**Zones**: the living road (tubes of root, ribbed, pulsing); the dead road (grey, cracked, hollow, as at Bled Root);
 the root-knot (a cavern where three roots braid, cast in glowing amber); the station (where a rootworm surfaces in a
 pool of bubbles). **Piece families**: root-tube straights, bends, forks, climbs and drops, each living and dead (40);
 root-knot chamber walls and floors (12); amber-cast walls with things caught in them (10); sap streams and pools that
@@ -214,7 +214,7 @@ glow (10); root-fingers that curl from light (6); sap-moss and amber growths (12
 bubbles (4); the tunnel-mouths where a road meets a cave, a xanmeer or a cellar (8). About **102 pieces**. **Set
 pieces**: the root-knot; a rootworm passing behind a thin root wall, seen as a shape; the dead road where the sap has
 gone grey. **Unlike any other kit**: a dungeon that is alive: it is the inside of the Hist. **Serves**: the Root-Road of
-Murkwood, Meris-Keth, Vesh-Aneel, the stations at Helstrom and Gideon.
+Murkwood, Xul-Uxith, Leaning Stakes, the stations at Helstrom and Gideon.
 
 ### Kit 8. Drowned Xanmeer
 
@@ -225,7 +225,7 @@ doorways and light shafts (12); air-pocket ceilings and rooms (10); egg-niches (
 causeways roofed under the sea floor (8); silt drifts and collapses (12); slime curtains and pale water reeds (10).
 About **78 pieces**. **Set pieces**: green light through a flooded doorway onto carved heads; a star-table in an air
 pocket; the causeway between spires. **Unlike any other kit**: a dungeon that is mostly swum. **Serves**: the
-Undermarsh of the Seven Spires, the spires' own insides, Gaxu-Reet's hatchery.
+Undermarsh of the Seven Spires, the spires' own insides, Thtithil-Gah's hatchery.
 
 ### Kit 9. Kothringi Deep
 
@@ -236,7 +236,7 @@ runs, bends and spirals (20); shaft pieces (6); chimes hung in passages (6); cai
 (12); collapses and flooded runs (10); silver lichen (6). About **76 pieces**. **Set pieces**: the gallery whose inner
 wall is an Ayleid hall; the cairn hall glittering in torchlight; the chime-gallery that opens to a tune. **Unlike any
 other kit**: two peoples' building in one wall, the younger wrapped round the older. **Serves**: the Orestheia Deep,
-Meliton, Aithros, Gandranen, Eurydike, Kyrenos, Dorianth, Calyphe.
+Moonstone Hill, Shard Hills, Gandranen, Eurydike, Kyrenos, Ring Cairn, Leafstone Shrine.
 
 ### Kit 10. Imperial Workings
 
@@ -247,7 +247,7 @@ and cisterns (14); cells and gates (10); ore chutes, winches and carts (10); bro
 seals, walls of new brick across old tunnels (4); fungus on props, rust bloom (8). About **78 pieces**. **Set
 pieces**: a sealed wall, broken open from the other side; a cistern with a stair down into it; the drowned cells of
 Blackrose Prison. **Unlike any other kit**: the Empire's work, losing to the marsh as you watch. **Serves**: 10 mines,
-the forts' and keeps' cellars, Blackrose Prison, the Naga's Throat, Gideon South Watch.
+the forts' and keeps' cellars, Blackrose Prison, Gideon South Watch.
 
 ### Kit 11. Wild Deep
 
@@ -259,19 +259,19 @@ chimneys and shelves (10); root curtains and hanging root cliffs (8); glow-cap s
 pools (14); coral and sea-cave rock (10); fire-vein channels with burning gas (8). About **108 pieces**. **Set pieces**:
 a sinkhole lake with a waterfall coming out of a cliff of roots; a fire-vein lighting a cavern blue; a wamasu nest
 flickering with lightning. **Unlike any other kit**: a cave set that is a jungle under the ground, not grey rock.
-**Serves**: the Chixathe Underways, Echo Deep, the Smiling Stones, Hutan-Ketu, Salt-Tooth Mound, Mud-Croak Mere, Kelp-Mouth
-Cave, Sahlpesh Cave and the lower layers of Kharraluhl and the Cape Percar mines.
+**Serves**: the Chixathe Underways, Echo Deep, Medusa Fig, Wamasu-Uxith, Leaning Stakes, Black-Bone Ferry, Kelp-Mouth
+Cave, Sawbeak Cliff and the lower layers of Kharraluhl and the Cape Percar mines.
 
 ### Kit 12. Spore Tree
 
-A building that is a living thing ([wonders](wonders.md), the spore-tree halls). **Zones**: the root floor (the
-tree's feet, with doorways between roots); the trunk halls (rooms in the hollow trunk at four heights); the shelf
-stairs (shelf-fungus growing out as steps, inside and out); the cap (the crown in the mist). **Piece families**: the
-trunk in three sections, outer and inner (12); root arches and doorways (8); shelf-fungus steps and platforms (14);
-grown doorways, open and closed (6); inner rooms in the grain (8); spore lights (6); the cap and its far-view model
-(4). About **58 pieces**, at a scale no other piece in the game has (each tree as tall as a mountain's shoulder).
-**Set pieces**: three trees on the skyline; a doorway that the tree grows shut. **Unlike any other kit**: buildings
-that are alive and let people in. **Serves**: Orji-Hael.
+Rooms sawn in a living fungus ([wonders](wonders.md), the great caps). **Zones**: the white halls (the fungus's
+foot, hung with gills); the stem rooms (square rooms sawn in the stem at four heights); the shelf
+stairs (shelf-fungus growing out as steps, inside and out); the cap (dark, and many times wider than its stem). **Piece families**: the
+stem in three heights, outer and inner (12); gill halls and their doorways (8); shelf-fungus steps and platforms (14);
+sawn doorways, open and grown shut (6); sawn rooms, clean and half closed (8); spore lights (6); the cap and its far-view model
+(4). About **58 pieces**, each fungus as tall as a watch-tower.
+**Set pieces**: three caps on the skyline; a doorway that has grown shut. **Unlike any other kit**: rooms
+whose walls are alive and grow back. **Serves**: Three Caps.
 
 ### Kits 13 to 18: what the places' own outlines need
 
@@ -280,12 +280,12 @@ Each is held to the bar of section 2 when its maker writes its brief; the counts
 - **13. Woven reed.** **Zones**: the great house, the bridge and weir, the field of reed stooks, the screens. A frame of
   bent poles with a skin of thatch in four curves (dome, hump, cone, tunnel), open screens and leaves, turf skins, and
   the **Shell set** (white shell heaped over a timber room) for Shalaia. About 70 pieces and one inside for each curve.
-  **Set pieces**: Luntoc's smokehouse of eel skins; Sakeepa's bridge; Fort Gysilla's thatched keep. **Unlike any other kit**: buildings as
+  **Set pieces**: Luntoc's funnel of smoking racks; Sakeepa's bridge; Fort Gysilla's thatched keep. **Unlike any other kit**: buildings as
   large as a hall and as light as a basket.
 - **14. Canopy and hung rooms.** **Zones**: the deck in a crown, the hung rooms, the trunk house, the perches. Trunks and
   boughs to stand things on, round and ring decks, ball and basket rooms with a door and a floor inside, rope bridges
   and ladders, and the **Roost set** (a giant nest of sticks, perch poles, hung tents) for the Sarpa. About 70 pieces.
-  **Set pieces**: Guxal, whose houses hang; the Hanaxi roost. **Unlike any other kit**: a village with nothing on the ground.
+  **Set pieces**: Guxal, whose houses hang; Winged Rock. **Unlike any other kit**: a village with nothing on the ground.
 - **15. Floating villages.** **Zones**: the raft street, the ring of rafts, the rice beds, the screens, the ferry. Raft
   bases in five sizes that lie still at the height of the water, reed and timber houses to stand on them, floating beds
   of rice, moorings, a ferry house, and the **screen set** (painted screens, hooped tents, book shelves) for the Agaceph.
@@ -340,11 +340,11 @@ So, by name and why:
   raised plank platforms with a few Imperial gables and old stone; the reed lodges, platforms and a few Imperial house
   pieces cover them. Hixinoag's house-rafts and Gul-Tej's plank market use the boats and rope walks.
 - **The Legion forts and keeps** (Forts Chalkmoth, Reedmoth, Rustmoth, Shellmoth, Silvermoth, Swiftmoth, Thornmoth,
-  Willowmoth and Gysilla, Southwatch Keep, Rainbreaker Keep, Marshgate Watch, Thornway Watch, the Weapon Mat,
+  Willowmoth and Gysilla, Southwatch Keep, Rainbreaker Keep, Marshgate Watch, Thornway Watch, Field of Many Swords,
   Bell Station, Mistfall Light, Coldbrine Mine, Echo Deep, Cutbank Camp): square stone forts with towers and curtain
   walls are what the wall, tower, gate, keep and jail pieces make.
-- **The Imperial ruins** (Calvian Waystation, the House of Doors, Agia Nero, the Toppled Tower, Nine Reeds
-  Waystation, Aphon Signal Tower, Mistwatch, Mudmoth, Wrackmoth, the Black Ribs and Fort Halfwall): the ruined castle,
+- **The Imperial ruins** (Calvian Waystation, Forty Doors, Agia Nero, Toppled Tower, Nine Reeds
+  Waystation, Aphon Signal Tower, Mistwatch, Mudmoth, Wrackmoth, Fort Blackdoor and Fort Halfwall): the ruined castle,
   wall remains and leaning tower pieces, weathered.
 - **Blackrose and Blackrose Prison**: a walled stone core on an island and a prison; the wall, gaol and quay pieces,
   with stilt villages round it.
@@ -355,8 +355,8 @@ So, by name and why:
   plaster houses and ruin pieces, with stilt houses above.
 - **Thorn's Imperial quarter**, "a walled keep town" in its style row: the walls and keep pieces beside the rest of
   its kit-built city.
-- **The stone parts of the coast's farms, estates, quarries and mines** (Dunhallow, Palmwine House,
-  Silt-Orrel Estate, the Red Chimney and the Empty Pyramid, Old Goldseam, Ninth Shaft).
+- **The stone parts of the coast's farms, estates, quarries and mines** (Daubed Hall, Palmwine House,
+  Silt-Orrel Estate, Red Chimney and Leaning Idols, Old Goldseam, Ninth Shaft).
 
 ## 5. How agents are steered to the kits
 
@@ -425,7 +425,7 @@ queued, 1 blocked); none is verified. The register never repeats those items.
 ## 7. Places made from a source place
 
 Nenria and Urvyn Farm if the lead so decides when each is reached (2026-12-23), and the places already drafted from one (Helstrom, Jal-Veesa,
-Karsh-Naal Camp, Ashgate Landing, Highwater, Teel-Fen). Every other place is built
+Karsh-Naal Camp, Ashgate Landing, Highwater, Hist-Deek Fen). Every other place is built
 custom from its kits, and the match of source places (`newworld/sources/source_match/`) has no row for it.
 
 ## 8. What the Gideon repo cannot yet do (read at 8906367)

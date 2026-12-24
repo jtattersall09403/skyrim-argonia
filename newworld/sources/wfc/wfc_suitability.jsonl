@@ -1,15 +1,15 @@
 {"id": "abandoned-village-2-m104", "score": 1, "variant": "not suited", "reason": "With only two halls and a platform, a generator has almost nothing to lay out, and a person can place them directly."}
 {"id": "abandoned-village-9-m97", "score": 0, "variant": "not suited", "reason": "A ring of posts and a single platform have almost nothing to lay out, so the generator gains nothing."}
 {"id": "abandoned-village-m10-m100", "score": 1, "variant": "not suited", "reason": "A few ruined halls round one tree are too few buildings for the generator to help."}
-{"id": "abandoned-village-m11-m107", "score": 1, "variant": "not suited", "reason": "Zeh-Orun is eight vine halls within a forty-metre radius, each piled with smaller houses, a one-off shape that the generator adds nothing to."}
+{"id": "abandoned-village-m11-m107", "score": 1, "variant": "not suited", "reason": "Flintvine Halls is eight halls of living vine grown into one ring, a one-off shape that the generator adds nothing to."}
 {"id": "abandoned-village-m4-m109", "score": 0, "variant": "not suited", "reason": "Zul-Etha is three sunken roof peaks, one tilted platform and a line of stumps in green washes, nothing left for the generator to lay out."}
-{"id": "acra-tiin", "score": 2, "variant": "custom kit", "reason": "Acra-Tiin is eight boats keel up on a beach on the south cape shore, five of them lived in, a thin repeatable line."}
+{"id": "acra-tiin", "score": 2, "variant": "custom kit", "reason": "Acra-Tiin is a row of boats keel up on a beach on the south cape shore, five of them lived in, a thin repeatable line."}
 {"id": "amalaja", "score": 2, "variant": "custom kit", "reason": "A few similar timber houses and boardwalks on a flat pad suit the kit, but the village is too small to gain much."}
 {"id": "archon", "score": 5, "variant": "plan and fill", "reason": "A large dense harbour city has a defined quay and unique halls placed by hand, with repeated warehouse and stilt quarters the generator could fill."}
 {"id": "armanias", "score": 2, "variant": "custom kit", "reason": "A few repeated clay huts beside a road suit the kit, but the village has only about eight people."}
 {"id": "arorha", "score": 2, "variant": "custom kit", "reason": "Arorha has eight people, a sixty-metre ring of mounds with plank walkways and one short quay, so a small kit fill suffices and little needs the generator."}
 {"id": "aroxhu", "score": 4, "variant": "plan and fill", "reason": "Aroxhu climbs terraced red mounds over a 160-metre footprint, but its central Hist, moot-ground, council hall and kilns need a hand plan before the kit fills the terraces."}
-{"id": "ayiin", "score": 1, "variant": "not suited", "reason": "Ayiin is seven quarry families in a few squared stone houses by a river ford and stone jetty below the mesa cliffs, too few for the generator."}
+{"id": "ayiin", "score": 1, "variant": "not suited", "reason": "Ayiin is four families in terrace rooms behind the falling water of one pyramid, which a person places by hand."}
 {"id": "badal", "score": 2, "variant": "custom kit", "reason": "Mound houses repeat in one style, so the kit could fill them, but only a few households live there."}
 {"id": "blackrose", "score": 5, "variant": "plan and fill", "reason": "A hand-planned island core and wall with generated stilt districts and boardwalks around it is the clearest fit for plan and fill."}
 {"id": "bucalos", "score": 1, "variant": "not suited", "reason": "A set of footings and a collapsed hall is a ruin with few pieces, so the generator gains little."}
@@ -29,7 +29,7 @@
 {"id": "gul-tej", "score": 3, "variant": "custom kit", "reason": "Gul-Tej spreads a plank market, reed stalls, a caravan yard and boat rows over a 110-metre river fork, a regular walkway fabric the kit grows well."}
 {"id": "guxal", "score": 1, "variant": "not suited", "reason": "Guxal is seven sap-gatherers in a few reed-roofed stilt houses joined by rope bridges, with dugouts on the bay mud, a hamlet of forty metres."}
 {"id": "helstrom", "score": 5, "variant": "plan and fill", "reason": "A large dense capital with stilt houses and unique landmarks like the Root Talk ground suits a hand plan with generated quarters; it stays carried from source."}
-{"id": "hirecan", "score": 1, "variant": "not suited", "reason": "Eight residents in a handful of stilt houses make too small a place for the generator to help."}
+{"id": "hirecan", "score": 1, "variant": "not suited", "reason": "Hirecan is seven people in rooms cut round the wall of a sinkhole, which a person places by hand."}
 {"id": "hixinoag", "score": 2, "variant": "custom kit", "reason": "About nine pieces of other places crowded on one raft of reed and mud suit the kit, but there are only a few of them."}
 {"id": "icalca", "score": 1, "variant": "not suited", "reason": "Icalca is seven raft-folk in lashed raft-houses behind reed screens, forty metres across, too few buildings for the generator to matter."}
 {"id": "inoio", "score": 0, "variant": "not suited", "reason": "Inoio is six hide-tent raft-houses on platforms either side of a bayou channel with a guide-rope, a ferry hamlet of seven people."}
@@ -49,63 +49,63 @@
 {"id": "luntoc", "score": 1, "variant": "not suited", "reason": "Five people on a small island make a handful of buildings and one causeway, which a person places directly."}
 {"id": "marzai", "score": 2, "variant": "custom kit", "reason": "Mound houses repeat in one style, so the kit could fill them, but only about ten people live there."}
 {"id": "mir-xal", "score": 3, "variant": "plan and fill", "reason": "A town with a defined pentagon plan and toll house needs a hand plan, with repeated houses the generator can fill."}
-{"id": "myroleon", "score": 1, "variant": "not suited", "reason": "Myroleon is a family of six healers in five round houses under one enormous flower, a handful of buildings among channels."}
+{"id": "myroleon", "score": 1, "variant": "not suited", "reason": "Myroleon is six healers in five round houses under one garden of hung gutters, a handful of buildings among channels."}
 {"id": "nacydes", "score": 1, "variant": "not suited", "reason": "Nacydes is five people in a few stone-footed huts with lizard pens and a chime-maker's forge on a ridge shoulder, a hamlet shaped by its terrain."}
 {"id": "natai", "score": 2, "variant": "custom kit", "reason": "Natai strings a single line of low stilt houses patched with salvage timber along the beach beside salt pans, a repeatable but thin coastal strip."}
 {"id": "naxan", "score": 2, "variant": "custom kit", "reason": "Eight similar houses on one street under one long roof suit the kit, though there are few buildings."}
 {"id": "nemeon", "score": 1, "variant": "not suited", "reason": "Six residents and a few stilt houses make a hamlet too small for the generator to help."}
-{"id": "noota-nara", "score": 2, "variant": "plan and fill", "reason": "A rebuilt wall ring needs a hand plan, but the dozen households inside are too few for the generator to do much."}
+{"id": "noota-nara", "score": 2, "variant": "plan and fill", "reason": "The two rows of houses along the glass need a hand plan, and there are too few of them for the generator to do much."}
 {"id": "nundi", "score": 2, "variant": "custom kit", "reason": "Nundi is a sixty-metre coastal rice village of huts on tall grave-stake posts along a drowned dyke, with a ferry, regular enough for the kit but modest in size."}
 {"id": "oeneas", "score": 1, "variant": "not suited", "reason": "Oeneas is seven people in four low houses under a great copper willow, too few buildings."}
 {"id": "oju", "score": 3, "variant": "custom kit", "reason": "Oju is a sixty-metre village built wholly over water, with huts on posts, gangways, bridges and a long hostel deck, the boardwalk fabric the kit grows well."}
 {"id": "olvani", "score": 2, "variant": "custom kit", "reason": "A ring of huts on posts under one tent of nets suits the kit, but the village is small and the tent of nets is a hand piece."}
 {"id": "outpost-1-m67", "score": 0, "variant": "not suited", "reason": "A few tents on platforms and a weir are a handful of pieces that a person places directly."}
 {"id": "outpost-1-m75", "score": 0, "variant": "not suited", "reason": "Five residents in a few huts on a bank are a handful of pieces, so the generator gains nothing."}
-{"id": "outpost-1-m81", "score": 0, "variant": "not suited", "reason": "Gaxu-Reet is five egg-tenders on a few platforms over a river junction with clay nest-pits and a heron totem-post, far too small."}
-{"id": "outpost-12-m63", "score": 0, "variant": "not suited", "reason": "The Warm Seed is a few Root-Folk hunters in hide tents on cypress platforms with pelt frames and a trunk lookout, on a rise at the jungle's edge."}
-{"id": "outpost-14-m85", "score": 0, "variant": "not suited", "reason": "Neexa-Lul is four Root-Folk on one cypress platform with a lamp tower, an eel line and fish racks on a lake islet between Marzai and Truowa."}
+{"id": "outpost-1-m81", "score": 0, "variant": "not suited", "reason": "Thtithil-Gah is five egg-tenders on a few platforms over a river junction with clay nest-pits and a heron totem-post, far too small."}
+{"id": "outpost-12-m63", "score": 0, "variant": "not suited", "reason": "Snakeskin Hollow is a few Root-Folk hunters in hide tents on cypress platforms with pelt frames and a trunk lookout, on a rise at the jungle's edge."}
+{"id": "outpost-14-m85", "score": 0, "variant": "not suited", "reason": "Heartwood is four Root-Folk on one cypress platform with a lamp tower, an eel line and fish racks on a lake islet between Marzai and Truowa."}
 {"id": "outpost-2-m68", "score": 0, "variant": "not suited", "reason": "A ferry landing with a roadhouse is a handful of buildings, so the generator gains nothing."}
 {"id": "outpost-2-m96", "score": 0, "variant": "not suited", "reason": "Five residents in three giant mushrooms, which a person places by hand, so the generator gains nothing."}
 {"id": "outpost-22-m77", "score": 0, "variant": "not suited", "reason": "A rack and a lodge are a handful of pieces on a mud-bank, so the generator gains nothing."}
 {"id": "outpost-23-m64", "score": 0, "variant": "not suited", "reason": "Thornway Watch is one cypress platform with a hide tent, a lantern pole, a well and a toll chain across a track, twenty-five metres wide."}
-{"id": "outpost-25-m71", "score": 0, "variant": "not suited", "reason": "Yuvexa is two Root-Folk families in a few tents with drying racks, a goat pen and a lookout trunk facing the Vorannuhl ruins."}
-{"id": "outpost-28-m86", "score": 0, "variant": "not suited", "reason": "Redclay Watch is five spear-bearers on one clay mound with a hide fence, a watch tent, a spear rack and a bar across the Renhu road."}
+{"id": "outpost-25-m71", "score": 0, "variant": "not suited", "reason": "Cypress Edge is one house of decks in three trees at the lip of the mesa."}
+{"id": "outpost-28-m86", "score": 0, "variant": "not suited", "reason": "Redclay Watch is one square mound with a drum in it, a hide fence, a tent and a bar across the Renhu road."}
 {"id": "outpost-29-m66", "score": 0, "variant": "not suited", "reason": "This is one small garrison post, a single structure that a person places by hand."}
-{"id": "outpost-6-m65", "score": 0, "variant": "not suited", "reason": "Two families in tents on platforms are a handful of pieces on uneven ground, so the generator gains nothing."}
+{"id": "outpost-6-m65", "score": 0, "variant": "not suited", "reason": "Leaning Tree is four huts on one leaning trunk, so the generator gains nothing."}
 {"id": "outpost-6-m77", "score": 0, "variant": "not suited", "reason": "Three tents on one platform are a handful of pieces, so the generator gains nothing."}
-{"id": "outpost-7-m69", "score": 0, "variant": "not suited", "reason": "Reeka-Veesa is a few tents on platforms, reed drying racks and a trunk lookout facing Sahlpesh Cave, a camp of a few families."}
-{"id": "outpost-9-m85", "score": 0, "variant": "not suited", "reason": "Uzu-Tegh is two reed huts, eel pots on poles and a lantern on a silt islet in the lake shallows, just four eel-trappers."}
-{"id": "outpost-m1-m61", "score": 0, "variant": "not suited", "reason": "The Smallest Gate is one low stone toll-house, a reeve's shed, a lamp post and a bar across the head of Stormhold's causeway."}
-{"id": "outpost-m11-m102", "score": 0, "variant": "not suited", "reason": "Four chimneys with three huts on trestles among them are a few hand pieces, not a layout the generator could help with."}
+{"id": "outpost-7-m69", "score": 0, "variant": "not suited", "reason": "Sunken Grove is woven houses on one ledge that winds down the wall of a sinkhole."}
+{"id": "outpost-9-m85", "score": 0, "variant": "not suited", "reason": "Basket Willow is two reed huts, eel pots on poles and a lantern on a silt islet in the lake shallows, just four eel-trappers."}
+{"id": "outpost-m1-m61", "score": 0, "variant": "not suited", "reason": "Turtle Gate is one low stone toll-house, a reeve's shed, a lamp post and a bar across the head of Stormhold's causeway."}
+{"id": "outpost-m11-m102", "score": 0, "variant": "not suited", "reason": "One clay hill with two necks and a hut on its shoulder are a few hand pieces, not a layout the generator could help with."}
 {"id": "outpost-m11-m63", "score": 0, "variant": "not suited", "reason": "A row of great leaves over a hollow, built from its own kit and placed directly."}
 {"id": "outpost-m13-m65", "score": 0, "variant": "not suited", "reason": "One stone hut and a barge are a handful of pieces, so the generator gains nothing; it stays carried."}
-{"id": "outpost-m13-m79", "score": 0, "variant": "not suited", "reason": "Tzel-Haar is six Hutan-Tzel behind a reed palisade with rune totems and a ferry, one small fenced bank rather than a town."}
-{"id": "outpost-m13-m96", "score": 0, "variant": "not suited", "reason": "The Basin Horn is one hall in the mouth of a great horn in a field of sleeping crocodiles, a single hand piece."}
-{"id": "outpost-m14-m89", "score": 0, "variant": "not suited", "reason": "The Fetching Pool is one hall behind a giant gar's skull, half in the Banujha, for four people."}
+{"id": "outpost-m13-m79", "score": 0, "variant": "not suited", "reason": "Black-Bone Ferry is six Hutan-Tzel behind a reed palisade with rune totems and a ferry, one small fenced bank rather than a town."}
+{"id": "outpost-m13-m96", "score": 0, "variant": "not suited", "reason": "Tusk Bend is one hide lodge round the foot of a leviathan's tusk, a single hand piece."}
+{"id": "outpost-m14-m89", "score": 0, "variant": "not suited", "reason": "Gar Pens is one house at the heart of a spiral fence in the river, for four people."}
 {"id": "outpost-m15-m112", "score": 0, "variant": "not suited", "reason": "One mast with a round house at its head is a single structure with nothing to generate."}
 {"id": "outpost-m15-m73", "score": 0, "variant": "not suited", "reason": "One palisade with a few tents is a single structure, so the generator gains nothing."}
 {"id": "outpost-m16-m68", "score": 0, "variant": "not suited", "reason": "A ring of tents round one young tree is a handful of pieces, so the generator gains nothing."}
-{"id": "outpost-m16-m87", "score": 0, "variant": "not suited", "reason": "The Standing Skins is one house and a row of tall skin poles on a river bank, a handful of hand pieces."}
-{"id": "outpost-m17-m97", "score": 0, "variant": "not suited", "reason": "Olaxa is one hollow cypress and a smoke-rack for four people."}
-{"id": "outpost-m18-m84", "score": 0, "variant": "not suited", "reason": "The Hatch is one thatched platform at a Nha Enasa channel bend with a long boat-landing, signal lamp and poled barges, for five Naka-Desh."}
-{"id": "outpost-m19-m103", "score": 0, "variant": "not suited", "reason": "A single post with a toll gate is one structure, so the generator gains nothing."}
+{"id": "outpost-m16-m87", "score": 0, "variant": "not suited", "reason": "Standing Skins is one house and three great bells of skin on a river bank, a handful of hand pieces."}
+{"id": "outpost-m17-m97", "score": 0, "variant": "not suited", "reason": "Xal-Gah is one hollow cypress and a smoke-rack for four people."}
+{"id": "outpost-m18-m84", "score": 0, "variant": "not suited", "reason": "Shellcutters' Landing is one thatched platform at a Nha Enasa channel bend with a long boat-landing, signal lamp and poled barges, for five Naka-Desh."}
+{"id": "outpost-m19-m103", "score": 0, "variant": "not suited", "reason": "A stand of hollow glass trunks is a set of hand pieces, so the generator gains nothing."}
 {"id": "outpost-m2-m79", "score": 0, "variant": "not suited", "reason": "Five residents in a few huts round one pit are a handful of pieces, so the generator gains nothing."}
 {"id": "outpost-m20-m77", "score": 0, "variant": "not suited", "reason": "A single raised platform with a lamp and landing is one structure, so the generator gains nothing."}
-{"id": "outpost-m21-m74", "score": 0, "variant": "not suited", "reason": "The False Front is a few Hutan-Tzel guards inside a dark palisade with one rune-carved totem and a landing on the Cyrodiil border."}
-{"id": "outpost-m22-m98", "score": 0, "variant": "not suited", "reason": "Reek-Anu is four Naka-Desh in one humped hall arching over a river, a single structure and not a town."}
-{"id": "outpost-m23-m80", "score": 0, "variant": "not suited", "reason": "Sarth-Hul Station is one platform hidden in tall reed-beds with an egg-hut and a young Hist sapling ringed with stones, for four Root-Folk."}
-{"id": "outpost-m25-m90", "score": 0, "variant": "not suited", "reason": "Four residents in one round house of coiled rope on the water, which a person places directly."}
+{"id": "outpost-m21-m74", "score": 0, "variant": "not suited", "reason": "Spear Willows is a few Hutan-Tzel guards inside a dark palisade with one rune-carved totem and a landing on the Cyrodiil border."}
+{"id": "outpost-m22-m98", "score": 0, "variant": "not suited", "reason": "Creel Ford is one family in one tall cane hall over a river, a single structure and not a town."}
+{"id": "outpost-m23-m80", "score": 0, "variant": "not suited", "reason": "Xal-Jum is one platform hidden in tall reed-beds with an egg-hut and a young Hist sapling ringed with stones, for four Root-Folk."}
+{"id": "outpost-m25-m90", "score": 0, "variant": "not suited", "reason": "Four residents in one round house of coiled cable on the water, which a person places directly."}
 {"id": "outpost-m3-m60", "score": 0, "variant": "not suited", "reason": "A cluster of lean-tos and landings is a handful of rough pieces that a person places directly."}
 {"id": "outpost-m3-m83", "score": 0, "variant": "not suited", "reason": "Two huts and a signal post on a lone hummock are a handful of pieces, so the generator gains nothing."}
-{"id": "outpost-m6-m66", "score": 0, "variant": "not suited", "reason": "Teel-Fen is a young Hist, one egg-shaped house of root and a crowd of grown wooden figures, built from a kit of its own."}
-{"id": "outpost-m7-m77", "score": 0, "variant": "not suited", "reason": "Hutan-Ketu is six Hutan-Tzel behind a reed palisade with rune totems and a long canoe shed on the Murkwood edge, one fenced bank."}
-{"id": "outpost-m9-m99", "score": 0, "variant": "not suited", "reason": "Rootsling is one arch of root with three hanging pods over a landing, beside the abandoned village of Meris-Keth."}
+{"id": "outpost-m6-m66", "score": 0, "variant": "not suited", "reason": "Hist-Deek Fen is a young Hist, one egg-shaped house of root and a crowd of grown wooden figures, built from a kit of its own."}
+{"id": "outpost-m7-m77", "score": 0, "variant": "not suited", "reason": "Wamasu-Uxith is six Hutan-Tzel behind a reed palisade with rune totems and a long canoe shed on the Murkwood edge, one fenced bank."}
+{"id": "outpost-m9-m99", "score": 0, "variant": "not suited", "reason": "Rootsling is one arch of trained willow root with three hanging baskets, near the abandoned village of Xul-Uxith."}
 {"id": "oxayo", "score": 1, "variant": "not suited", "reason": "About eight people and a few stone houses are a hamlet, too small for the generator to help."}
 {"id": "rainbreaker-keep", "score": 0, "variant": "not suited", "reason": "One keep on a rise is a single defined structure, so the generator gains nothing."}
 {"id": "renhu", "score": 2, "variant": "custom kit", "reason": "A few repeated mound houses along an inlet and road suit the kit, but the village is small."}
 {"id": "sal-axan", "score": 2, "variant": "custom kit", "reason": "Sal-Axan is a sixty-metre coastal village of seven houses made of giant clams beside a lagoon near Fort Reedmoth, regular enough for the kit but small."}
 {"id": "salaxul", "score": 2, "variant": "custom kit", "reason": "Salaxul is a sixty-metre south-coast landing of raised thatched huts, a wooden jetty, beach drying racks and a salt pan, a small repeated kit fill."}
-{"id": "seafalls", "score": 2, "variant": "plan and fill", "reason": "Seafalls stacks stilt houses and nest-platforms on cliff ledges joined by rope-bridges around a fixed waterfall and sea-pool, so a hand plan is needed for a sixty-metre village."}
+{"id": "seafalls", "score": 2, "variant": "plan and fill", "reason": "Seafalls is two stacks of ship halves and shells either side of a fixed waterfall, so a hand plan is needed for a sixty-metre village."}
 {"id": "shalaia", "score": 1, "variant": "not suited", "reason": "A small shellfish hamlet has few buildings, and the raft houses move with the channels, so there is little to generate."}
 {"id": "siluo", "score": 1, "variant": "not suited", "reason": "Six households on one hummock make a small hamlet with few buildings, too small for the generator."}
 {"id": "slough-point", "score": 1, "variant": "not suited", "reason": "A few houses round one customs house and bridge are defined by those landmarks, so the generator adds little."}
@@ -119,17 +119,17 @@
 {"id": "tenmal", "score": 2, "variant": "custom kit", "reason": "Tenmal strings stone-footed stilt houses, timber landing stages and a long wayhouse with a stone chimney along a sixty-metre bank, regular but small."}
 {"id": "thorn", "score": 5, "variant": "plan and fill", "reason": "Thorn is a 220-metre walled city on flat grassland with a palace, two conclaves, a west gate smithy and dockside quay, so a hand plan frames a large kit fill."}
 {"id": "toklea", "score": 3, "variant": "custom kit", "reason": "A craft town of many similar stilt houses on a stone footing suits the kit, with the fork and market placed by hand."}
-{"id": "tribal-camp-12-m71", "score": 0, "variant": "not suited", "reason": "A warband camp on a mesa shelf has a dozen people and few buildings on uneven ground."}
-{"id": "tribal-camp-19-m79", "score": 0, "variant": "not suited", "reason": "A camp of perches and tents on a mud-bank is a handful of pieces, so the generator gains nothing."}
-{"id": "tribal-camp-28-m76", "score": 0, "variant": "not suited", "reason": "The Weapon Mat is nine Sarpa in reed tents, feathered poles and high perches on a rise, a tribal camp with no streets."}
-{"id": "tribal-camp-4-m91", "score": 0, "variant": "not suited", "reason": "The Red Hum is eight hunters in six low huts with four tall racks inside a cloud of flies."}
+{"id": "tribal-camp-12-m71", "score": 0, "variant": "not suited", "reason": "Winged Rock is a robbers' camp of seven people in tents on a mesa shelf, beside one rock stack."}
+{"id": "tribal-camp-19-m79", "score": 0, "variant": "not suited", "reason": "A nest on three dead trunks over a few hide tents is a handful of pieces, so the generator gains nothing."}
+{"id": "tribal-camp-28-m76", "score": 0, "variant": "not suited", "reason": "Field of Many Swords is three totems over one roofed trench, a camp with no streets."}
+{"id": "tribal-camp-4-m91", "score": 0, "variant": "not suited", "reason": "Fly Racks is eight hunters in six low huts with four tall racks inside a cloud of flies."}
 {"id": "tribal-camp-9-m83", "score": 0, "variant": "not suited", "reason": "The Ribcage is eight fishers in reed shelters with fish racks, drag-nets and dugout canoes on a low bank of the lake's north shore."}
 {"id": "tribal-camp-m12-m74", "score": 0, "variant": "not suited", "reason": "A camp of lean-tos is a handful of shelters on uneven ground, so the generator gains nothing."}
 {"id": "tribal-camp-m13-m77", "score": 0, "variant": "not suited", "reason": "A camp of a dozen people in huts among huge roots is ground-led, with nothing for the generator to do."}
 {"id": "tribal-camp-m16-m82", "score": 0, "variant": "not suited", "reason": "A few lean-tos and a rack are a handful of pieces, so the generator gains nothing."}
-{"id": "tribal-camp-m18-m91", "score": 0, "variant": "not suited", "reason": "The Breath Houses is six Paatru in a heap of hard clear bubble houses on a mud bank."}
+{"id": "tribal-camp-m18-m91", "score": 0, "variant": "not suited", "reason": "Red Wallow is six Paatru in one string of clay domes on a mud bank."}
 {"id": "tribal-camp-m2-m68", "score": 0, "variant": "not suited", "reason": "Karsh-Naal Camp is a drafted Naga camp of hide tents, watch towers, a knoll longhouse and a cage, carried from its source and left as it stands."}
-{"id": "tribal-camp-m2-m71", "score": 0, "variant": "not suited", "reason": "The Naga's Throat is about nine Naga in hide-covered lean-tos on a thirty-metre dry mound with bones on lines and a fire pit, a raiders' camp."}
+{"id": "tribal-camp-m2-m71", "score": 0, "variant": "not suited", "reason": "Tumbled Xanmeer is about nine Naga in hide-covered lean-tos on a thirty-metre dry mound with bones on lines and a fire pit, a raiders' camp."}
 {"id": "tribal-camp-m22-m83", "score": 0, "variant": "not suited", "reason": "A camp built against one ruin is defined by that single structure, so the generator gains nothing."}
 {"id": "tribal-camp-m7-m80", "score": 0, "variant": "not suited", "reason": "A camp of hide tents on one mound is a handful of pieces, so the generator gains nothing."}
 {"id": "tribal-camp-m9-m70", "score": 0, "variant": "not suited", "reason": "A ring of tents round a fire pit is a handful of pieces, so the generator gains nothing."}
@@ -140,7 +140,7 @@
 {"id": "uluo", "score": 3, "variant": "custom kit", "reason": "A market town of repeated raft houses and stilt halls in lines along channels suits the kit, with the elder's hall placed by hand."}
 {"id": "umpholo", "score": 1, "variant": "not suited", "reason": "A hamlet built round one overgrown chapel is defined by that structure and has few houses, so the generator adds little."}
 {"id": "xi-inou", "score": 1, "variant": "not suited", "reason": "Xi-Inou is seven raftsmen in a few stilt houses and a lantern house along one plank landing on the Archon estuary."}
-{"id": "xibcan", "score": 0, "variant": "not suited", "reason": "Xibcan is seven Agaceph in raft-houses and tents on a marsh pond island with book-drying lines, a hamlet built to move."}
+{"id": "xibcan", "score": 0, "variant": "not suited", "reason": "Xibcan is one cone of upended rafts on a moored deck, so the generator gains nothing."}
 {"id": "yalugo", "score": 1, "variant": "not suited", "reason": "Yalugo is two farm families in a few stone-footed reed houses with paddies and a small plank quay, a six-person hamlet on the south shore."}
 {"id": "yina", "score": 1, "variant": "not suited", "reason": "A hamlet built against one ruin has few houses and is defined by that ruin, so the generator adds little."}
 {"id": "ysan", "score": 1, "variant": "not suited", "reason": "A busy landing of a few sheds, a jetty and a kiln is a handful of unique pieces, not a repeated fabric."}

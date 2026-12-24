@@ -35,7 +35,7 @@
     {
      "faction": "none",
      "role": "governs",
-     "what": "a clearing set aside for the quest proving ground; nobody lives or rules here",
+     "what": "a clearing set aside for the quest proving ground; it has no people and no ruler",
      "tier": "EXTRAPOLATED",
      "source": "docs/design/block-test.md"
     }
@@ -55,7 +55,7 @@
     "world_y": -4096.0,
     "symbol_id": "icon.kothringi-ruin",
     "place_kind_id": "kothringi-ruin",
-    "why": "ours, not on the map: the Kothringi capital of the main quest (owner #128, option B), on lethal ground in the heart of Murkwood; cell (-4,-1), 1,231 m in a straight line from Helstrom's centre, 347 m from Gaxu-Reet and 615 m from Ixu-Maan, measured from the database's world positions"
+    "why": "ours, not on the map: the Kothringi capital of the main quest (owner #128, option B), on lethal ground in the heart of Murkwood; cell (-4,-1), 1,231 m in a straight line from Helstrom's centre, 347 m from Thtithil-Gah and 615 m from Ixu-Maan, measured from the database's world positions"
    },
    "status": "ruined",
    "held_by": "The restless dead of the Kothringi knights; an Unbound rearguard in the royal hall",
@@ -86,7 +86,7 @@
     },
     {
      "aspect": "present",
-     "text": "Orestheia is a dead Kothringi city on a rise of firm ground among drowned marsh, about 1.2 km south-east of Helstrom in a straight line, past the warden post of Ixu-Maan and the old egg station of Gaxu-Reet. No road reaches it, and the nearest boat stop is at Julo, about 560 m away across the marsh. The one way in that a traveller can follow is a broken stone causeway, a path of fallen slabs and no road, which runs to it through the drowned ground from the river junction at Gaxu-Reet. Orestheia has stood empty of the living since the flu. The knights' dead walk its streets and lie on their biers below. A rearguard of the Unbound has camped in the royal hall, in front of the great door they cannot open. A knight's journal page lies in one of the round houses and tells of the last days of the flu. One of the Unbound's packs holds their note about the door. The kings' tablet stands beside the second seal-stone in the vault. A Kothringi knight's enchanted arms lie in the kings' hoard. The main quest's great ruin: streets of knights, chime locks and a kings' vault.",
+     "text": "Orestheia is a dead Kothringi city on a rise of firm ground among drowned marsh, about 1.2 km south-east of Helstrom in a straight line, past the warden post of Ixu-Maan and the old egg station of Thtithil-Gah. No road reaches it, and the nearest boat stop is at Julo, about 560 m away across the marsh. The one way in that a traveller can follow is a broken stone causeway, a path of fallen slabs and no road, which runs to it through the drowned ground from the river junction at Thtithil-Gah. Orestheia has stood empty of the living since the flu. The knights' dead walk its streets and lie on their biers below. A rearguard of the Unbound has camped in the royal hall, in front of the great door they cannot open. A knight's journal page lies in one of the round houses and tells of the last days of the flu. One of the Unbound's packs holds their note about the door. The kings' tablet stands beside the second seal-stone in the vault. A Kothringi knight's enchanted arms lie in the kings' hoard. The main quest's great ruin: streets of knights, chime locks and a kings' vault.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -219,7 +219,7 @@
     {
      "faction": "none",
      "role": "governs",
-     "what": "a dead city; nobody rules it",
+     "what": "a dead city with no ruler",
      "tier": "EXTRAPOLATED",
      "source": "story/lore/topics/kothringi.md"
     }

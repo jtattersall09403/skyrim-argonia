@@ -459,7 +459,7 @@ that. Proved by `skse/ArgoniaDoorNames/tests` (the rule) and one in-game reading
 Skyrim enters a room below by a hatch in the floor above and leaves it by a ceiling trapdoor with its ladder: two load
 doors paired both ways, no door in a wall. Measured from Skyrim.esm (bundles `src.skyrim.*`):
 
-| Place | Hatch above (base, pose) | Inside (base, pose) | Arrival below | Arrival above | Lock |
+| Place | Shellcutters' Landing above (base, pose) | Inside (base, pose) | Arrival below | Arrival above | Lock |
 |---|---|---|---|---|---|
 | Dushnikh Yal longhouse to its cellar | `ShipTrapdoor01` 02834E in the longhouse floor, rot (1.57, -0.24, 3.14) | `TrapdoorLadder01` 05AD3C, z 232, rot (0, 0, 0) | 18 off the ladder's foot, 2 over it | 5 off the hatch, 3 over it | key 06566A, level 0 |
 | Cracked Tusk Keep from outside | `ShipTrapdoor01` 02834E in the ground, rot (1.57, -1.38, 3.14) | `TrapdoorLadder01` 05AD3C, z 208, rot (0, 0, 2.36) | 34 off the ladder's foot, level with it | 44 off the hatch, 6 over it | none |

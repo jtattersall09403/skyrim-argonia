@@ -18,7 +18,7 @@ stage (`tools/newworld/signposts.py`).
 | Where an arm points | Down its road (median 15 degrees off) | Along its road's first 50 m |
 | Arm height | 2.9 m up (median), 0.36 m between arms | 1.9 to 2.5 m up: the top arm at 2.5 m, each next arm 0.36 m lower, or closer so the lowest stays at 1.9 m or above. Every arm is then within the game's activation reach from the road beside the post |
 | Height order | The higher arm names the farther town in 59% of pairs | The farther settlement always higher |
-| What the post says | A town's name painted on each board; nothing under the crosshair | The post and each arm are named activators. On the post, at eye height, the crosshair lists the nearest ways that fit in 36 characters: "Teel-Fen east, Jal-Veesa north". On an arm it shows "To Helstrom". The boards themselves are plain wood |
+| What the post says | A town's name painted on each board; nothing under the crosshair | The post and each arm are named activators. On the post, at eye height, the crosshair lists the nearest ways that fit in 36 characters: "Hist-Deek Fen east, Jal-Veesa north". On an arm it shows "To Helstrom". The boards themselves are plain wood |
 
 We have to differ on what the arm says. Skyrim's boards have its own towns' names painted on, and Journey to Baan
 Malur's have its towns'. Neither can name our places, and a sign in
@@ -46,7 +46,7 @@ the post and each arm are named activators with no script, built the same way as
 - Reading the post: the game names a thing under the crosshair only within activation reach (180 units, 2.6 m
   from the eye). A walker on the road meets the pole at eye height, so the post names the ways too. Its name lists
   them in the arms' order (the farthest first, as the arms hang), each with its compass direction, for example
-  "Teel-Fen east, Jal-Veesa north". A name is at most 36 characters, the length of the longest name Skyrim.esm
+  "Hist-Deek Fen east, Jal-Veesa north". A name is at most 36 characters, the length of the longest name Skyrim.esm
   gives a thing the player looks at (an activator, "Commentaries on the Mysterium Xarxes"; doors reach 24 and
   containers 28). When the ways do not all fit, the nearest are kept. Of the 101 junctions the network signs, 73 posts name two ways and 28 name one.
   The arms name every way.

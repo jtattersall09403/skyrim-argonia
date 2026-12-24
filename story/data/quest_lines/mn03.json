@@ -7,7 +7,7 @@
     "prompt": "Who are you?",
     "lines": [
      "Heem-Jasa. I am the minder of the young Hist. Every Hist is holy to my people, this young tree as much as the oldest. Because it is still young, it needs a minder.",
-     "This is Teel-Fen. The wooden figures round the tree are seed dolls. I grew them from seed to protect it. Jal-Veesa lies to the north, along the road.",
+     "This is Hist-Deek Fen. The wooden figures round the tree are seed dolls. I grew them from seed to protect it. Jal-Veesa lies to the north, along the road.",
      "The road forks twice on the way. Both times, a signpost has an arm for the town.",
      "I make remedies from the fungus on the tree's roots, never from its sap, and sell them to the wardens."
     ],
@@ -22,7 +22,7 @@
     "variant": "main",
     "prompt": null,
     "lines": [
-     "Be welcome at Teel-Fen, stranger. I am Heem-Jasa. I tend this young Hist.",
+     "Be welcome at Hist-Deek Fen, stranger. I am Heem-Jasa. I tend this young Hist.",
      "I do not know your face. Did Vosh-Leera, the root-herald of Jal-Veesa, send you to my tree? If she did, look at the trunk, low on its east side, above the sap pool.",
      "A few nights ago someone cut the tree there and drained its sap. Then they pressed a grey paste into the cut. The bark has since closed over the paste. None of my people did this.",
      "Three strangers are sleeping inside the old wooden crocodile with their jars of sap. That is the first seed doll that I grew for the tree. The wardens stay away from it now, because the wood is rotten and pieces of it come down.",
@@ -206,8 +206,8 @@
     "variant": "main",
     "prompt": "Something hollow lay by the water. It had five legs, no head and a light inside.",
     "lines": [
-     "That is a crocodile. The fifth leg is its tail. The place is Teel-Fen, where three of our wardens live, south of the town. From my door, take the lane through the market, past the smokers' racks. At its end you are on the south road.",
-     "Just outside the town the road forks. Take the signpost's arm for Teel-Fen there, and again at the next signpost. The first of the wooden figures stands beside the road. It will do you no harm.",
+     "That is a crocodile. The fifth leg is its tail. The place is Hist-Deek Fen, where three of our wardens live, south of the town. From my door, take the lane through the market, past the smokers' racks. At its end you are on the south road.",
+     "Just outside the town the road forks. Take the signpost's arm for Hist-Deek Fen there, and again at the next signpost. The first of the wooden figures stands beside the road. It will do you no harm.",
      "That young Hist grew from the roots of our own tree, eleven years ago. Its minder is Heem-Jasa. She grew the crocodile and all the figures to protect it. You will find her kneeling on the west side of the tree.",
      "No warden sleeps in the crocodile. Whoever lit that light may know why the trees are sick. Hear what Heem-Jasa knows before you go near it. When you do go there, go carefully."
     ],
@@ -222,10 +222,10 @@
   "infos": [
    {
     "variant": "main",
-    "prompt": "Tell me about Teel-Fen.",
+    "prompt": "Tell me about Hist-Deek Fen.",
     "lines": [
      "Three wardens live there, in a house of grown root that is shaped like an egg. They are wary of strangers.",
-     "Their Hist is a child of our own tree. It came up from its roots eleven years ago. To reach it, take the road south out of the town. It forks twice. At each fork, follow the signpost's arm marked Teel-Fen.",
+     "Their Hist is a child of our own tree. It came up from its roots eleven years ago. To reach it, take the road south out of the town. It forks twice. At each fork, follow the signpost's arm marked Hist-Deek Fen.",
      "Heem-Jasa grows seed dolls as large as people to guard it. The newest are beside the tree. The oldest are furthest west. The first of all was the crocodile, beyond them, over the low rise. It was too heavy for the ground, so it fell.",
      "You cannot see the tree from down there, so go with care."
     ],
@@ -240,7 +240,7 @@
     "variant": "main",
     "prompt": "Who are you?",
     "lines": [
-     "This is Teel-Fen. My name is Heem-Jasa. My people worship the Hist, the sacred trees. Looking after this young one is my work. I grew the wooden figures that stand round it, to protect it.",
+     "This is Hist-Deek Fen. My name is Heem-Jasa. My people worship the Hist, the sacred trees. Looking after this young one is my work. I grew the wooden figures that stand round it, to protect it.",
      "I make remedies from the fungus that grows on its roots. The wardens of Jal-Veesa buy them from me.",
      "My tree is not well. I will not speak of its troubles with someone I do not know."
     ],

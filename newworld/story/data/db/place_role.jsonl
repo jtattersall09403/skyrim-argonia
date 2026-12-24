@@ -12,7 +12,7 @@
 {"place_id":"ayiin","role":"later goal","role_why":"D3 ground, 3250 m from Karsh-Naal Camp, where the main quest goes early"}
 {"place_id":"ayleid-ruin-m15-m69","role":"early warning","role_why":"D3 ground, 550 m from Ashgate Landing, where the main quest goes early"}
 {"place_id":"ayleid-ruin-m18-m71","role":"later goal","role_why":"D3 ground, 920 m from Ashgate Landing, where the main quest goes early"}
-{"place_id":"ayleid-ruin-m8-m65","role":"early warning","role_why":"D3 ground, 280 m from Teel-Fen, where the main quest goes early"}
+{"place_id":"ayleid-ruin-m8-m65","role":"early warning","role_why":"D3 ground, 280 m from Hist-Deek Fen, where the main quest goes early"}
 {"place_id":"badal","role":"later goal","role_why":"D3 ground, 3210 m from Helstrom, where the main quest goes early"}
 {"place_id":"bala-karag","role":"later goal","role_why":"D3 ground, 3850 m from Karsh-Naal Camp, where the main quest goes early"}
 {"place_id":"balormaak","role":"later goal","role_why":"D3 ground, 3390 m from Karsh-Naal Camp, where the main quest goes early"}
@@ -35,7 +35,7 @@
 {"place_id":"farm-28-m89","role":"waypost","role_why":"D1 ground, 4190 m from Helstrom, where the main quest goes early"}
 {"place_id":"farm-6-m97","role":"waypost","role_why":"D1 ground, 2890 m from Helstrom, where the main quest goes early"}
 {"place_id":"farm-m1-m64","role":"early warning","role_why":"D3 ground, 470 m from Karsh-Naal Camp, where the main quest goes early"}
-{"place_id":"farm-m6-m64","role":"early warning","role_why":"D3 ground, 240 m from Teel-Fen, where the main quest goes early"}
+{"place_id":"farm-m6-m64","role":"early warning","role_why":"D3 ground, 240 m from Hist-Deek Fen, where the main quest goes early"}
 {"place_id":"fort-chalkmoth","role":"later goal","role_why":"D4 ground, 2350 m from Karsh-Naal Camp, where the main quest goes early"}
 {"place_id":"fort-gysilla","role":"later goal","role_why":"D3 ground, 2480 m from Helstrom, where the main quest goes early"}
 {"place_id":"fort-reedmoth","role":"waypost","role_why":"D2 ground, 4740 m from Helstrom, where the main quest goes early"}
@@ -45,7 +45,7 @@
 {"place_id":"fort-swiftmoth","role":"later goal","role_why":"D4 ground, 3670 m from Helstrom, where the main quest goes early"}
 {"place_id":"fort-thornmoth","role":"waypost","role_why":"D1 ground, 3570 m from Karsh-Naal Camp, where the main quest goes early"}
 {"place_id":"fort-willowmoth","role":"early warning","role_why":"D3 ground, 720 m from Karsh-Naal Camp, where the main quest goes early"}
-{"place_id":"gandranen","role":"early warning","role_why":"D4 ground, 420 m from Teel-Fen, where the main quest goes early"}
+{"place_id":"gandranen","role":"early warning","role_why":"D4 ground, 420 m from Hist-Deek Fen, where the main quest goes early"}
 {"place_id":"gaweja","role":"later goal","role_why":"D3 ground, 3140 m from Helstrom, where the main quest goes early"}
 {"place_id":"gemin","role":"early warning","role_why":"D4 ground, 470 m from Highwater, where the main quest goes early"}
 {"place_id":"giovesse","role":"early help","role_why":"D2 ground, 120 m from Gideon, where the main quest goes early"}
@@ -219,7 +219,7 @@
 {"place_id":"tribal-camp-m2-m71","role":"early warning","role_why":"D5 ground, 370 m from Karsh-Naal Camp, where the main quest goes early"}
 {"place_id":"tribal-camp-m22-m83","role":"early help","role_why":"D2 ground, 410 m from Gideon South Watch, where the main quest goes early"}
 {"place_id":"tribal-camp-m7-m80","role":"early warning","role_why":"D5 ground, 720 m from Helstrom, where the main quest goes early"}
-{"place_id":"tribal-camp-m9-m70","role":"early warning","role_why":"D3 ground, 590 m from Teel-Fen, where the main quest goes early"}
+{"place_id":"tribal-camp-m9-m70","role":"early warning","role_why":"D3 ground, 590 m from Hist-Deek Fen, where the main quest goes early"}
 {"place_id":"tselan","role":"later goal","role_why":"D3 ground, 1910 m from Karsh-Naal Camp, where the main quest goes early"}
 {"place_id":"tydeos","role":"later goal","role_why":"D4 ground, 1930 m from Helstrom, where the main quest goes early"}
 {"place_id":"umpholo","role":"waypost","role_why":"D2 ground, 930 m from Ashgate Landing, where the main quest goes early"}

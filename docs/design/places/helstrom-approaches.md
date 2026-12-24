@@ -33,7 +33,7 @@ the Hist in sight, to the Hist Square.
                      |                 \
      South Gate  [S]-'---- Hist Road -----> ( HIST SQUARE )--- council house (east, door onto the square's street)
    (road 266 from        (north, then east)    the Hist, 46 m      \
-    Hutan-Ketu, SW)                             root pool: rootworm   \ Landing Walk
+    Wamasu-Uxith, SW)                             root pool: rootworm   \ Landing Walk
                                                                         [L] the Landing: piers, the raft-masters
 ```
 
@@ -87,7 +87,7 @@ Six ways, each a row of `approaches.json` and each built and checked the same wa
 
 ### 1. The South Gate (the main way, and the arrival)
 
-World road 266 from Hutan-Ketu comes up from the south-west (road 267, then 266 north). The arrival
+World road 266 from Wamasu-Uxith comes up from the south-west (road 267, then 266 north). The arrival
 (`arrival.json`) stands here: **fast travel and the travel power land 25 m outside the South Gate, facing north-east
 at it**, as Skyrim's cities land a traveller at the stables in sight of the gate.
 
@@ -102,7 +102,7 @@ at it**, as Skyrim's cities land a traveller at the stables in sight of the gate
 
 ### 2. The Xanmeer Way (the old city)
 
-World road 266 from Gaxu-Reet comes from the north-east (roads 272, 273, then 266). The landmark is the Xanmeer
+World road 266 from Thtithil-Gah comes from the north-east (roads 272, 273, then 266). The landmark is the Xanmeer
 itself, the oldest thing in the city: this way is about age.
 
 | Station | Storyboard | Build |
@@ -121,7 +121,7 @@ everyone arrives; after this design it is a way in like the others, and the arri
 | Station | Storyboard | Build |
 |---|---|---|
 | 150 m (on road 264) | The Hist's crown across the channel, to the south-west, over the water: water is the wall, the tree is the city. Hidden today (stopped at -64246, 59028, 20 m up: a crown) | Clear the crown that stops the line, or move the station's view along the road |
-| 60 m | The hub: a signpost of the place's culture naming the roads; the causeway's head with two Sisei-Xul banners and braziers | A signpost from the palette naming Helstrom, Gaxu-Reet and Hutan-Ketu |
+| 60 m | The hub: a signpost of the place's culture naming the roads; the causeway's head with two Sisei-Xul banners and braziers | A signpost from the palette naming Helstrom, Thtithil-Gah and Wamasu-Uxith |
 | Threshold (-65640, 73988) | The gate head where the timber causeway lands on the city's bank: two Sisei-Xul banners on cypress poles, two carved totems and a lamp post either side of the road; the Causeway Watch's tower stands just inside, its door on the road | The causeway a timber deck of the landing's pier pieces over the ford (a rope bridge was planned here first; the ford is 1.7 m deep and 80 m wide, so the deck carries the road dry); the street 256 wide from the deck's end through the head |
 | First view inside | The causeway lands by the Market Cave Square, and its street goes on to the Hist Square (it stops 133 m short today) | Carry the street on to the heart: Market Street and the Hist Road, or a new lane, unbroken |
 

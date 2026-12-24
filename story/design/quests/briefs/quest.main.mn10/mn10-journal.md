@@ -7,7 +7,7 @@ directions in landmark prose with a word for how far, never a count; failure ent
 with a full stop and no "I" or "you", naming its target.
 
 ## Stage 10 (`text.journal.mn10.10`)
-- Draft: The knights had a strongbox in Vicrium, a mine behind Seafalls in the east. Nesh-Deeka wants whatever is in it. I should ask Ah-Zish, the gallery-boss there, where it is. The way is by rootworm to Tsonac, by raft to Thorn and by boat to Seafalls, for 75 gold in all. From Seafalls I follow the road inland to the signpost, take the way to Redclay Watch and go on past the Weather Pans and the watch, until I see a hillside cut in bands of rust and yellow.
+- Draft: The knights had a strongbox in Vicrium, a mine behind Seafalls in the east. Nesh-Deeka wants whatever is in it. I should ask Ah-Zish, the gallery-boss there, where it is. The way is by rootworm to Tsonac, by raft to Thorn and by boat to Seafalls, for 75 gold in all. From Seafalls I follow the road inland to the signpost, take the way to Redclay Watch and go on past Saltstack and the watch, until I see a hillside cut in bands of rust and yellow.
 - Directions: From far off: a hillside cut open in bands of rust and yellow, with a timber headframe standing over it and a creek at its foot.
 - The player knows: the Hist, the Toh-Reel-Ka, the Xeech-Leel, the Unbound, the Eye of Argonia, the Root, Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer, the rootworm and Cheeval-Xu, Jal-Veesa's sick Hist and its scar, the grey paste in the scars, the Kothringi keystone from the Pale Harvest, Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there, the knight-captain's bronze disc with the mark of Vicrium, the grey paste is a paralysis poison, fact.mn10.vicrium-road
 

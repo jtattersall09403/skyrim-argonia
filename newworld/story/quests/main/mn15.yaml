@@ -951,12 +951,12 @@ clues:
 shapeData:
   rumour: Sul-Xeeth, who said that the knights took the second stone home, and Never-Writes-Twice, who knows where their music
     is still played
-  route: the rootworm and a boat to Kharaxos and the road to Kyrenos; back to Helstrom, then the road to Gaxu-Reet and the
+  route: the rootworm and a boat to Kharaxos and the road to Kyrenos; back to Helstrom, then the road to Thtithil-Gah and the
     broken causeway to Orestheia
   gate: the knights' door, which opens to the hymn struck on four chimes
   prize: the second seal-stone, the kings' words about the Eye, and the kings' hoard
   prepHints:
-  - Never-Writes-Twice, on the dead in the streets and that there is nowhere to eat after Gaxu-Reet
+  - Never-Writes-Twice, on the dead in the streets and that there is nowhere to eat after Thtithil-Gah
   - Thalia, on what a wrong chime does
   - the Unbound note, on what they mean to do to whoever opens the door
   pointOfNoReturn: none; every door that has been opened stays open
@@ -1233,7 +1233,7 @@ stages:
   journalText: 'Thalia Anthemis taught me the knights'' hymn. The chimes in front of the great door in Orestheia are struck
     in this order: Kynareth, Dibella, Z''en, Mara. They don''t hang in that order, so I have to read them, and if I get it
     wrong it will wake the dead who lie near the door. What the knights guarded is in the kings'' vault, at the bottom of
-    the halls behind it. Orestheia is in the deep marsh south-east of Helstrom, past Ixu-Maan and Gaxu-Reet. From Kyrenos
+    the halls behind it. Orestheia is in the deep marsh south-east of Helstrom, past Ixu-Maan and Thtithil-Gah. From Kyrenos
     I go back by Oeneas, Kharaxos and Korydon to Helstrom first.'
   objectives:
   - id: door
@@ -1323,7 +1323,7 @@ stages:
         npcAlive: npc.mn.never-writes-twice
   journal: text.journal.mn15.32
   journalText: Never-Writes-Twice told me the way to Orestheia. I leave Helstrom by the East Causeway and take the road south-east,
-    past the outpost of Ixu-Maan, to Gaxu-Reet, three huge cups of woven root on stalks where two rivers meet. No road goes
+    past the outpost of Ixu-Maan, to Thtithil-Gah, three huge cups of woven root on stalks where two rivers meet. No road goes
     on from there. A broken stone causeway runs south through the drowned trees to a carved gate, and that is Orestheia. The
     knights' dead walk its streets. The door is in the royal hall at the top of the city, and I strike Kynareth, Dibella,
     Z'en and Mara.
@@ -1520,7 +1520,7 @@ stages:
   journal: text.journal.mn15.90
   journalText: I have the Seal-Stone of Orestheia, out of the kings' vault. Never-Writes-Twice wants all three stones brought
     to her in the Runners' Room of Helstrom's Xanmeer. Any stone that I still lack is marked on my map. Helstrom is back along
-    the causeway to Gaxu-Reet and north-west by the road.
+    the causeway to Thtithil-Gah and north-west by the road.
   sends:
     from: orestheia
     to: helstrom
@@ -1627,10 +1627,10 @@ topics:
   - 30
   essential: false
   intent: 'Never-Writes-Twice, once the player has the hymn. Tells: out of Helstrom by the East Causeway, then the road south-east,
-    past the warden post at Ixu-Maan, to Gaxu-Reet, three huge cups of woven root on stalks where two rivers meet. There''s
+    past the warden post at Ixu-Maan, to Thtithil-Gah, three huge cups of woven root on stalks where two rivers meet. There''s
     no road after that. A broken stone causeway runs south through the drowned trees and ends at a gate that is carved all
     over. The knights'' dead walk the streets behind it, and they attack whoever they see. The royal hall is at the top of
-    the city. They shouldn''t stop at Gaxu-Reet, because egg-thieves live inside the cups. Does: sets stage 32.'
+    the city. They shouldn''t stop at Thtithil-Gah, because egg-thieves live inside the cups. Does: sets stage 32.'
   uses:
   - fact.mn15.city-dead
   new: true

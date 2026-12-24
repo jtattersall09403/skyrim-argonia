@@ -301,7 +301,7 @@
    "region": "banujha-basin",
    "zone": "helstrom",
    "tier": "EXTRAPOLATED",
-   "reasoning": "The Mine-Burner tribes burned the Imperial mines in 3E 427 and let no outsider settle in the basin: no Imperial-descended family lives at Jarecai, and ex-Imperial administrators from Soulrest are unwelcome. The one outsider is the Khajiit foreman of the Swallowing Trees, come up from the port.",
+   "reasoning": "The Mine-Burner tribes burned the Imperial mines in 3E 427 and let no outsider settle in the basin: no Imperial-descended family lives at Jarecai, and ex-Imperial administrators from Soulrest are unwelcome. The one outsider is the Khajiit foreman of Old Cookhouse, come up from the port.",
    "shares": {
     "ArgonianRace": 0.986,
     "DarkElfRace": 0.0,
@@ -318,7 +318,7 @@
     "ArgonianRace": "Mine-Burner Argonians, Chime-Keepers, Root-Folk outposts and Paatru hunters.",
     "DarkElfRace": "The Mine-Burners turn outsiders away from the basin.",
     "ImperialRace": "The Mine-Burners turn outsiders away from the basin.",
-    "KhajiitRace": "The Khajiit foreman of the Swallowing Trees, who came up from Soulrest.",
+    "KhajiitRace": "The Khajiit foreman of Old Cookhouse, who came up from Soulrest.",
     "WoodElfRace": "The Mine-Burners turn outsiders away from the basin.",
     "HighElfRace": "The Mine-Burners turn outsiders away from the basin.",
     "BretonRace": "The Mine-Burners turn outsiders away from the basin.",
@@ -562,7 +562,7 @@
    "region": "cape-percar",
    "zone": "soulrest",
    "tier": "EXTRAPOLATED",
-   "reasoning": "Soulrest is the most mixed city in Argonia: about three in five are Argonian, Khajiit are a large share of its seafarers, the old administrators' families are Imperial-descended, and Bosmer and other sailors of the Southern Sea live by its port. Chasepoint's inn and yard are run by Imperial-descended families. The burned mines, quarries and coast villages are Argonian.",
+   "reasoning": "Soulrest is the most mixed city in Argonia: about three in five are Argonian, Khajiit are a large share of its seafarers, the old administrators' families are Imperial-descended, and Bosmer and other sailors of the Southern Sea live by its port. Chasepoint's inn and smithy are run by an Imperial-descended family. Another works the quarry at Leaning Idols. The coast villages, the timber camp and the other quarry are Argonian.",
    "shares": {
     "ArgonianRace": 0.695,
     "DarkElfRace": 0.008,
@@ -694,7 +694,7 @@
    "region": "hatandros-bight",
    "zone": "thorn",
    "tier": "EXTRAPOLATED",
-   "reasoning": "The potters of Arorha, the Stone-Sleepers of Ysan, the Root-Folk of Yuva-Goli and Sarpa: an old Dunmer trader at Arorha buys jars for Tear, and smugglers use the landings.",
+   "reasoning": "The potters of Arorha, the Stone-Sleepers of Ysan, the Root-Folk of Yuva-Goli and the Argonians of Field of Many Swords: an old Dunmer trader at Arorha buys jars for Tear, and smugglers use the landings.",
    "shares": {
     "ArgonianRace": 0.92,
     "DarkElfRace": 0.06,
@@ -708,7 +708,7 @@
     "OrcRace": 0.0
    },
    "why": {
-    "ArgonianRace": "The clay-mound people, Stone-Sleepers, Root-Folk and Sarpa.",
+    "ArgonianRace": "The clay-mound people, Stone-Sleepers, Root-Folk and the descendants of those who took the ground back after the Arnesian War.",
     "DarkElfRace": "An old Dunmer trader who buys jars at Arorha for Tear.",
     "ImperialRace": "Nothing on the bight brings them to live here.",
     "KhajiitRace": "A Khajiit smuggler at the landings.",
@@ -1555,7 +1555,7 @@
    "region": "valley-of-storms",
    "zone": "stormhold",
    "tier": "EXTRAPOLATED",
-   "reasoning": "Stormhold has the largest and oldest Dunmer minority in Argonia, about a fifth of the city, descended from a colonial population. Surkina, Tenmal, Tenmal Pits, the Crooked Causeway and Ranvos Landing are mixed Argonian and Dunmer families of the river road. Jal-Veesa and the camps are Veesa-Teeleel. The border with Morrowind brings a few Nords, and Stormhold's crystal trade a few buyers.",
+   "reasoning": "Stormhold has the largest and oldest Dunmer minority in Argonia, about a fifth of the city, descended from a colonial population. Surkina, Tenmal, Tenmal Pits, Crooked Causeway and Ranor Landing are mixed Argonian and Dunmer families of the river road. Jal-Veesa and the camps are Veesa-Teeleel. The border with Morrowind brings a few Nords, and Stormhold's crystal trade a few buyers.",
    "shares": {
     "ArgonianRace": 0.786,
     "DarkElfRace": 0.16,

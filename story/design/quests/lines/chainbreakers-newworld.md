@@ -161,13 +161,13 @@ sixty days left, a Jal-Veesa net-mender who broke a weir. Many are not: a Surkin
 two hundred and seventy when her hut was charged for her own meals of rice, a Coldbrine digger who was born owing his father's days, a
 Stormhold delver sold twice in one season. Each of the second kind ends with a rumour. "There are people who take
 rolls and burn them. They call themselves Chainbreakers. They hang two lamps where they live. A herder at the farm
-by the Thirsty Jugs says they freed his cousin."
+at Smoking Byre says they freed his cousin."
 
 The first such rumour starts a small quest, **Who Breaks Chains**. Its journal names the rumour and marks the farm
-by the Thirsty Jugs, a Spray-Folk grazing and rice farm west of Seafalls in the east (189 m on foot from the boat stop at Seafalls,
+at Smoking Byre, a Spray-Folk grazing and rice farm west of Seafalls in the east (189 m on foot from the boat stop at Seafalls,
 which boats from Thorn and Archon serve). Rumours heard later add the name of the person who told them.
 
-**The work roll.** At the Thirsty Jugs a washed-out Argonian herds the guar. He is Jeen-Wei, and he speaks first. He tells
+**The work roll.** At Smoking Byre a washed-out Argonian herds the guar. He is Jeen-Wei, and he speaks first. He tells
 the player his story. His Owing was bought by a Thorn family and sold on to this farm, and it has grown every season.
 His roll is in the farmhouse (the design has a turf-covered longhouse with the family at one end; the chest by the
 householder's bed is added from Skyrim). He says the
@@ -206,7 +206,7 @@ and two lanterns, put in a room of the place that the table names.
 | Stormhold | the Well-Room in the Silyanorn tunnels, the seat, with Mere-Halu |
 | Thorn | Llaros Seloth's house by the market |
 | Tenmal | the back room of the long wayhouse (the Guides' Quarters of Seekhat Yol, which has four beds and partition rooms) |
-| Ranvos Landing | a bed of the roadhouse, run by the ferry-woman's family (after quest 5, if the roll is burned) |
+| Ranor Landing | a bed of the roadhouse, run by the ferry-woman's family (after quest 5, if the roll is burned) |
 | Ysan | a mat and a chest under the reed roof of a loading shed on the landing (Ysan has no interior) |
 | Redclay Watch | a mat by the spear-watch's scale-hide tent, until quest 8 |
 | Inoja | a room at the inn raised on posts over the water (the Lodging House interior of Alten Meerhleel, a lodging hall built of platform posts and walkways) |
@@ -307,10 +307,10 @@ holding a gallery against them (the design has timbered galleries and cave halls
 one gallery off with a wall piece, and a locked timber door of Skyrim's mine pieces is added in that wall). The player kills the brood-mother or gets the delvers to the door past her. They fade and are gone. *Skills:*
 any combat skill, Block, Sneak, Lockpicking, Speech to intimidate. *Reward:* 150 gold and a cut Stormhold Crystal ring
 (Skyrim's amethyst ring, under our name). *Leads on:* in the pit-boss's chest is a letter from House Ulvarys' overseer
-at the Crooked Causeway, who has a Dunmer family of the valley under an Owing. Mere-Halu reads it and marks the farm, 273 m
+at Crooked Causeway, who has a Dunmer family of the valley under an Owing. Mere-Halu reads it and marks the farm, 273 m
 from Stormhold's quay.
 
-**4. The Dunmer's Field** (The Crooked Causeway, a netch farm south-west of Fort Willowmoth). The Vandrels, Dunmer and Argonian by marriage, are tenants of the city's farm-holders, and House Ulvarys bought their Owing as well. In the saltrice country
+**4. The Dunmer's Field** (Crooked Causeway, a netch farm south-west of Fort Willowmoth). The Vandrels, Dunmer and Argonian by marriage, are tenants of the city's farm-holders, and House Ulvarys bought their Owing as well. In the saltrice country
 Dunmer and Argonian labourers are bound under the same roll (`topics/labour-and-bondage.md:132`). House Ulvarys'
 overseer, Fenas Ulvarys, the matriarch's nephew, lodges at the farm with two catchers. He works the family's son,
 Saveri, in the fields by day and locks him in the barn by night (the record's stone barn; its door is set to an Apprentice lock). Fenas speaks first and is amused. He says a Dunmer house will not be told
@@ -319,10 +319,10 @@ and he yields when he is badly hurt and gives up the roll. By night a quiet play
 catchers drink in the farmhouse. Crocodiles lie in
 the irrigation ditch (Black Marsh & Valenwood's crocodile; the record's danger). Saveri fades and is gone, and the family farm their land free. *Skills:* any combat skill, Sneak, Lockpicking, Speech to intimidate. *Reward:* 200
 gold. *Leads on:* Saveri's mother says House Ulvarys pays a ferry-woman on the road to Helstrom, and runaways who reach her landing are never seen again. Mere-Halu says that now House Ulvarys knows the band's name and will answer it, and the
-band needs a chain of houses before they do. Her first link is that ferry. She marks Ranvos Landing, 854 m on foot
+band needs a chain of houses before they do. Her first link is that ferry. She marks Ranor Landing, 854 m on foot
 from Stormhold's quay.
 
-**5. The Ferryman's Price** (Ranvos Landing, a ferry stage on the road toward Helstrom). The ferry-woman, Gulu-Tasa, is to be the next link. Runaways who reach her have been vanishing. Two catchers lodge in her roadhouse and wait for
+**5. The Ferryman's Price** (Ranor Landing, a ferry stage on the road toward Helstrom). The ferry-woman, Gulu-Tasa, is to be the next link. Runaways who reach her have been vanishing. Two catchers lodge in her roadhouse and wait for
 the next (the roadhouse is the inn in the shell of a dead silt strider; the chest in the back room is added from Skyrim). Gulu-Tasa speaks first. A Speech check of 35 frightens her into the truth. House Ulvarys bought her own family's Owing, and she pays it in runaways. If it fails, she says nothing and the catchers come out to see who is asking, and
 fight. A quiet player searches the roadhouse room while the catchers sleep (the journal says "search the roadhouse")
 and finds, in the chest there (Apprentice lock), the roll that binds the ferry family and the catchers' orders. Either
@@ -356,11 +356,11 @@ Archery from the ridge, Sneak, Lockpicking, Speech to intimidate. *Reward:* 200 
 the track that four runaways wait at Bala Karag for a boat, and that catchers mean to be there first. Mere-Halu's
 word comes by the Thorn safe house. The journal marks the keeper at Ysan, 539 m on foot from Thorn's quay.
 
-**7. Out by Sea** (Ysan, a Stone-Sleeper landing; Bala Karag, a ruined Velothi road of arches over the sea). The
+**7. Out by Sea** (Ysan, a Stone-Sleeper landing; Bala Karag, seven Velothi tomb-towers standing in the sea). The
 Brethren carry hunted people out of the province by sea, and their crew bring a boat to Bala Karag's causeway after
 dark when a signal fire burns. At Ysan, a landing where the quarrymen turn away any trader who asks after labour, the
-safe house's keeper, Oleeta, tells the player the signal. Bala Karag lies 314 m over the water from Thorn (seven arches of black stone walk out from the shore, and the signal brazier is added at the far end of the causeway). In the piers the four runaways have hidden in the upper halls among the Velothi dead
-(the halls are tall narrow houses for the dead inside the piers, joined by one stair). The catchers came first and camp at the causeway's fire. There is no talking to them here. They are hostile
+safe house's keeper, Oleeta, tells the player the signal. Bala Karag lies 314 m over the water from Thorn (seven black towers joined by arches go out from the rock, and the signal brazier is added at the far end of the causeway). In the towers the four runaways have hidden in the upper halls among the Velothi dead
+(the halls are tall narrow houses for the dead inside the towers, each tower with its own stair and joined to the next by an arch). The catchers came first and camp at the causeway's fire. There is no talking to them here. They are hostile
 from the start. The player fights them on the causeway, shoots them from the rocks above it, or slips past their fire
 and into the ruin. Inside, the ghosts and skeletons of the upper halls (Skyrim's ghosts and skeletons, as the record
 gives) stand between the player and the runaways. The journal says "find the runaways in the upper halls". The player
@@ -518,14 +518,14 @@ same appearance.
 | Huzei | 1. The Salt Shed | the smith's yard by Thorn's west gate | iron and steel arms bought and sold at fair prices | in the Sisei-Xul's 6, Grave-Iron, a sack of Coldbrine salt for the spikes (Gam-Meesh also sells it) |
 | Mim-Teeus | 2. The Catchers Below | Stormhold's west quarter mounds | Sneak training to Expert at half price | in the main quest's 12, The Cellar Door, she has hidden in Fort Chalkmoth's yard as a runaway and tells the player that the trapdoor there comes up into the guardroom (the main quest's sneak way; nothing of the cellar) |
 | Beeko-Raj | 3. Behind the Old Wall | Tenmal's wayhouse | cut Stormhold Crystal at fair prices, and Block training to Adept at half price | in the main quest's 10, Down into Vicrium, that the crocodiles in the old lower adit's water feed at dusk and lie still by day |
-| Saveri Vandrel | 4. The Dunmer's Field | The Crooked Causeway | Archery training to Expert at half price | in the Topal Bay Company's 3, The Captain's Chain, the word that Hareel lowers his shield after each blow |
-| Gulu-Tasa's family | 5. The Ferryman's Price, if the roll is burned | Ranvos Landing | the ferry and the roadhouse at no charge | in the main quest's 5, The Handler, the word that the go-between's two hired men drink apart from him at night |
+| Saveri Vandrel | 4. The Dunmer's Field | Crooked Causeway | Archery training to Expert at half price | in the Topal Bay Company's 3, The Captain's Chain, the word that Hareel lowers his shield after each blow |
+| Gulu-Tasa's family | 5. The Ferryman's Price, if the roll is burned | Ranor Landing | the ferry and the roadhouse at no charge | in the main quest's 5, The Handler, the word that the go-between's two hired men drink apart from him at night |
 | Romi-Tei's son | 6. The Toll Chain | Tsonac's quay, at his father's cart | stone, rope and travel goods at fair prices | in Bramman's Brethren's 8, The Hollow Tide Run, the hour the wardens of Marshgate Watch change |
 | Tsleeksa | 7. Out by Sea | Guxal, the hamlet in the drop of gum | Light Armor training to Expert at half price | in the Sisei-Xul's 2, The Painless Cup, three imp stools from Guxal's banks |
 | Tumma-Ra | 8. Hold the Watch | Inoja's market ground | general goods at fair prices, and Two-Handed training to Adept at half price | in the main quest's 13, The Kings' Gate, three potions of waterbreathing |
 | Naxi-Ru | 9. The Island Keep | Truowa's lake shore | One-Handed training to Expert at half price | in the Eelskins' 8, The Toll Chest, the hour the guards on Fort Gysilla's curtain wall change |
 | Weeta-Lan | 10. The Lantern on the Lake | Marzai's landing | Heavy Armor training to Expert at half price | in the Lampbearers' 2, The Cloth on the Quay, that the quay smuggler keeps his goods in his shed at the quay's end |
-| Ulasi | 13. The Vicecanon's Price | Stormhold, in a room above the bridge tavern | Lockpicking training to Master at half price, and potions at fair prices | in the Shadowscales' 3, The Supper at the Horned Barn, a sleeping draught for the farm's dog |
+| Ulasi | 13. The Vicecanon's Price | Stormhold, in a room above the bridge tavern | Lockpicking training to Master at half price, and potions at fair prices | in the Shadowscales' 3, The Supper at Horned Barn, a sleeping draught for the farm's dog |
 | Julo's held workers | 14. The Great Roll | Julo's paddies, farming for themselves | a free bed and food | none |
 
 ## 10. The endings
@@ -582,7 +582,7 @@ player chooses, the journal says what each gives and costs.
 
 | Place | The thing | Quest | What happens there | How the player knows it |
 |---|---|---|---|---|
-| the Thirsty Jugs | Jeen-Wei herding guar; the farmhouse with a Novice lock and an added chest by the householder's bed holding his roll | Who Breaks Chains | The player takes the roll and gives it to him. | Jeen-Wei speaks first; a marker on the farmhouse |
+| Smoking Byre | Jeen-Wei herding guar; the farmhouse with a Novice lock and an added chest by the householder's bed holding his roll | Who Breaks Chains | The player takes the roll and gives it to him. | Jeen-Wei speaks first; a marker on the farmhouse |
 | Stormhold | the Well-Room, an Ayleid chamber in the Silyanorn tunnels (the record's addition), with a Master-locked door, a bed, a chest, two lamps and a brazier | 2. The Catchers Below; 15. The Hearing | The band's seat, where Mere-Halu gives the jobs. | its door shows its name; a marker |
 | Stormhold | the crystal galleries of the tunnels (Nchuand-Zel's interiors), with a side gallery round the main one | 2. The Catchers Below | The player turns the catchers away and Mim-Teeus slips out. | a marker on the galleries |
 | Stormhold | House Ulvarys' factor at a stall in the Ayleid compound | Who Breaks Chains | He offers to buy a roll. | he speaks of rolls |
@@ -591,8 +591,8 @@ player chooses, the journal says what each gives and costs.
 | Thorn | a saltrice store by the quay as House Ulvarys' counting-house, its door with an Expert lock, two watchmen, a letter chest in the factor's room | 11. The Counting-House | The player breaks in by night and takes the letters. | the door shows the family's name; a marker on the room |
 | Coldbrine Mine | a bunk shed with a Novice lock (added hut), the overseer's hut and key, the old giant mudcrab's burrow by the walled gallery in the older shaft, with Huzei's father's bones and the boss chest | 1. The Salt Shed | The player frees the diggers and brings out the bones. | the overseer speaks first; markers on the shed and the shaft |
 | Tenmal Pits | a locked timber door in the old wall (added to the record's wall piece), its key in the pit-boss's hut chest (Apprentice lock), three delvers beyond it among the spiders | 3. Behind the Old Wall | The player opens the wall and brings the delvers out. | the pit-boss speaks first; markers on the hut and the galleries |
-| The Crooked Causeway | Fenas Ulvarys and two catchers lodging at the farm, Saveri in the stone barn by night (Apprentice lock) | 4. The Dunmer's Field | The player drives Fenas off and frees Saveri. | Fenas speaks first; markers |
-| Ranvos Landing | two catchers in the roadhouse, and a chest in its room (Apprentice lock) with the ferry family's roll | 5. The Ferryman's Price | The player learns who sells the runaways and decides what to do. | Gulu-Tasa speaks first; a marker on the roadhouse |
+| Crooked Causeway | Fenas Ulvarys and two catchers lodging at the farm, Saveri in the stone barn by night (Apprentice lock) | 4. The Dunmer's Field | The player drives Fenas off and frees Saveri. | Fenas speaks first; markers |
+| Ranor Landing | two catchers in the roadhouse, and a chest in its room (Apprentice lock) with the ferry family's roll | 5. The Ferryman's Price | The player learns who sells the runaways and decides what to do. | Gulu-Tasa speaks first; a marker on the roadhouse |
 | Thornway Watch | a cage of iron bars with an Adept lock on the post's scaffold platform (added), the carter's son inside, Romi-Tei's cart at the chain | 6. The Toll Chain | The player frees the son. | Romi-Tei tells them; markers |
 | Ysan | a mat and a chest under a loading shed's roof, two lanterns, the keeper | 7. Out by Sea | The keeper gives the signal. | a marker; the keeper tells them |
 | Bala Karag | catchers at the causeway's fire, four runaways in the upper halls, the signal brazier at the causeway's island end (added) | 7. Out by Sea | The player clears a way and lights the signal. | markers on the upper halls and the brazier |
