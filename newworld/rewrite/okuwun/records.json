@@ -42,27 +42,27 @@
     },
     {
      "aspect": "under",
-     "text": "A hatch beside the fire opens on a stair to a low white cellar. What washes off the house sets again there in pillars and curtains. Brine lies on the floor to the waist. The dead man stands in the end wall, with salt grown over him to the chest.",
+     "text": "A hatch beside the fire opens on a stair to a low white cellar. What washes off the house sets again there in pillars and curtains. Brine lies waist-deep. The dead man lies on a ledge above it, with salt grown over his face and chest.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "A mother and her two grown sons, born at Seafalls, who walk back for its death-dances. Wet cloaks are left at the door, because water spoils the floor. The mother wants the dead man given his rites.",
+     "text": "A mother and her two grown sons, born at Seafalls, who walk back for its death-dances. Wet cloaks are left at the door, because water spoils the floor. The mother wants even a robber given his rites.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "They sell salt and sedge at Seafalls. People on the Vicrium road buy from a shelf in the house.",
+     "text": "They sell salt and sedge at Seafalls. People on the Vicrium road buy goods from the mother's shelf.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "present",
-     "text": "The dead man robbed travellers on the Vicrium road and hid in the cellar from a storm. The family wants him broken out of the salt before rain brings down the rest of the wall.",
+     "text": "The dead man robbed travellers on the Vicrium road and hid in the cellar from a storm. The family wants him brought up before rain brings down the rest of the wall.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "The family burnt their first house, of drift timber, under the boiling pans in one wet winter. The flat has no wood or building clay, so they rebuilt in salt.",
+     "text": "In one wet season the family burnt their drift-timber house as fuel under the boiling pans. The flat has no wood or building clay, so they rebuilt in salt.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -78,7 +78,7 @@
       "title": "story/lore/topics/loading-facts.md",
       "locator": "story/lore/topics/loading-facts.md:160"
      },
-     "rests": "the house is meant to be temporary and is mended without end"
+     "rests": "a house meant to be temporary"
     },
     {
      "source": {
@@ -95,7 +95,7 @@
    "gives": [
     {
      "kind": "unique-item",
-     "detail": "the Cured Boots, a robber's soft boots that muffle their wearer's steps, on the man in the cellar wall",
+     "detail": "the Cured Boots, a robber's soft boots that muffle their wearer's steps, on the dead man in the cellar",
      "count": 1,
      "sharp": true
     },
@@ -223,12 +223,12 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "A steep green back with a door in its end and three clay vents along the ridge. Turf comes down to the grass on both sides. Guar stand about the door by day. Inside are the stalls, with clay grates in the floor between them. Hides with bald rings are nailed up. The smoke smells of peat.",
+     "text": "A steep green roof with a door in its end and three clay vents along the ridge. The family lives at the door end. Guar stand about the door by day. Inside are the stalls, with clay grates in the floor between them. Hides with bald rings are nailed up. The smoke smells of peat.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "under",
-     "text": "A clay flue runs from a fire-pit in the bank outside to the grates under the stalls. It is high enough to walk in. Four side ovens open off it, where hides and fish are smoked. Rats have nested at the bend.",
+     "text": "A clay flue runs from a fire-pit in the bank outside to the grates under the stalls. It is high enough to walk in. Four side ovens open off it, where hides and fish are smoked.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -243,17 +243,17 @@
     },
     {
      "aspect": "present",
-     "text": "The flue is blocked, so half the barn has no smoke. Three guar have bald sores. The family wants the rats out. A fourth guar is gone from the meadow. Its tracks lead toward the Vicrium mine.",
+     "text": "Rats have nested in the flue and blocked it. Half the barn has no smoke, so three guar there have bald sores. A fourth guar is gone from the meadow. Its tracks lead toward the Vicrium mine.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "The family left Seafalls after the pilot-elder accused them of losing her boat. This meadow is the one pasture on the shore. Sloughskin killed most of their first herd.",
+     "text": "The family left Seafalls after the pilot-elder accused them of losing her boat. The shore has no other pasture. Sloughskin killed most of their first herd.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "dangers",
-     "text": "Fleshflies after dusk and the rats in the flue. A fight with the householder brings out the whole farm.",
+     "text": "Rats in the flue. The householder and his grown son fight a thief but soon yield.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -323,7 +323,7 @@
      "asked_by": [
       "Chainbreakers, Who Breaks Chains"
      ],
-     "needs": "Jeen-Wei with the guar in the meadow. One outer door to the family's end of the longhouse, with a Novice lock. His roll in the chest by the householder's bed. The householder and his grown son, who yield in a fight."
+     "needs": "Jeen-Wei with the guar in the meadow. One outer door to the family's end of the longhouse, with a Novice lock. His roll in the chest by the householder's bed. The householder and his grown son, who see poorly, sleep from dusk and yield in a fight."
     }
    ],
    "made": {
@@ -381,7 +381,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "The lake floods Gaweja every year and leaves its mud in the bottom rooms. The people build another storey on top with the mud. By now the whole village is one curved wall five storeys high. The first street still runs underneath it.",
+   "summary": "The lake floods Gaweja every year and leaves mud in the bottom rooms. When a floor silts up, the people roof it and build another on top. By now the village is one curved wall five storeys high. The first street still runs underneath it.",
    "name_from": {
     "from": "map"
    },
@@ -389,12 +389,12 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "The wall stands thick and red-brown along the shore, higher than the trees and stepped down at one end. Flood lines cross it in pale bands. The buttresses run up past the roof in a row of fins, left long for the next storey. Stairs go up the back to a door on each floor.",
+     "text": "The wall stands thick and red-brown along the shore, higher than the trees and stepped down at one end. Flood lines cross its foot in pale bands. The buttresses run up past the roof in a row of fins, left long for the next storey. Stairs go up the back to a door on each floor.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "under",
-     "text": "Steps go down behind a fallen patch of plaster. The street runs the length of the wall, with the floors above for its roof. Silt lies to the knee in the open doorways. Cold ovens and sleeping shelves stand inside. The seed store is at the far end.",
+     "text": "Steps go down behind a fallen patch of plaster. The street runs the length of the wall, with the floors above for its roof. Silt lies knee-deep in the doorways, with cold ovens inside. The seed store is at the far end, where the clay shuts out the lake.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -414,7 +414,7 @@
     },
     {
      "aspect": "history",
-     "text": "The first families built low houses on the shore. When those silted up they roofed them and began again on top. The clay also shut the lake out.",
+     "text": "The first families built low houses on the shore. When those silted up they roofed them and began again on top.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -438,7 +438,7 @@
       "title": "story/lore/topics/loading-facts.md",
       "locator": "story/lore/topics/loading-facts.md:160"
      },
-     "rests": "a people who build again and do not mend"
+     "rests": "a people who build to be replaced"
     },
     {
      "source": {
@@ -593,7 +593,7 @@
     },
     {
      "aspect": "under",
-     "text": "The roof of a sea cave has fallen in and left a hole as wide as the house. A slope of shingle leads down. The first house lies on its side below with its furniture on the wall. Beyond it are net racks and an arch to the sea.",
+     "text": "The roof of a sea cave has fallen in and left a hole as wide as the house. A slope of shingle leads down. The first house lies on its side below, its furniture heaped at the bottom. Beyond it are net racks and an arch to the sea.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -608,12 +608,12 @@
     },
     {
      "aspect": "present",
-     "text": "Mudcrabs have got at the winter nets, which are wanted at Seafalls before the fish come in. The net-maker's brother, a pilot there, wants her to give up the beach. Her niece wants what was left in the old house.",
+     "text": "Mudcrabs have got at the winter nets, wanted at Seafalls before the fish come in. The net-maker's brother, a pilot there, wants her to give up the beach. Her niece wants what was left in the old house.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "Her first house stood by the water, until the beach gave way under it one night. A full net can be stretched nowhere else on this shore.",
+     "text": "The net-maker's first house stood by the water, until the beach gave way under it one night. A full net can be stretched nowhere else on this shore.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -637,7 +637,7 @@
       "title": "story/lore/tribes.md",
       "locator": "story/lore/tribes.md:111"
      },
-     "rests": "the coast people who listen to the sea for their dead"
+     "rests": "coast people who believe that the tide carries memories"
     },
     {
      "rests": "The house is moved on runners, because no channel reaches the top of the beach."
@@ -646,7 +646,7 @@
    "gives": [
     {
      "kind": "unique-item",
-     "detail": "Net-Maker's Gloves, which make locks easier to pick, on the table of the house in the cave",
+     "detail": "Net-Maker's Gloves, which make locks easier to pick, among the heaped furniture of the house in the cave",
      "count": 1,
      "sharp": true
     },
@@ -744,7 +744,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "A root as thick as a house comes up out of black water, goes under and comes up again, four times over. It belongs to the Hist at Aroxhu, half a mile away. Eggs are tended against it where it goes back into the bank.",
+   "summary": "A root as thick as a house comes up out of black water, goes under and comes up again, four times over. It belongs to the Hist at Helstrom, far to the west. Eggs are tended against it where it goes back into the bank.",
    "name_from": {
     "from": "built",
     "by": "the Root-Folk who first left eggs here, three generations ago",
@@ -773,12 +773,12 @@
     },
     {
      "aspect": "under",
-     "text": "A tunnel follows the root into the bank, walled on both sides with rootlets. Drops of sap give it a low red light. It ends in a round room of moss, where the clutch lies.",
+     "text": "A tunnel follows the root into the bank, walled on both sides with rootlets. Drops of sap give it a low amber light. It ends in a round room of moss, where the clutch lies.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "An egg-minder, two hunters and two who gather and cook, all Root-Folk of Helstrom. They cut nothing from the root. Their dead are pinned under carved grave-stakes along the trap-line path north of the lodges. Whoever pulls one is shot.",
+     "text": "An egg-minder, two hunters and two who gather and cook, all Root-Folk hatched under Helstrom's Hist. They cut nothing from the root. Their dead are pinned under carved grave-stakes along the trap-line path north of the lodges. Stake-robbers are shot.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -788,12 +788,12 @@
     },
     {
      "aspect": "present",
-     "text": "Two eggs of the clutch have gone dull. The egg-minder believes that the place is cursed and asks a stranger to find out why. Giant snakes have come into the gallery after the rest.",
+     "text": "Two eggs of the clutch have gone dull. The egg-minder believes that the place is cursed and asks a stranger to find out why. Giant snakes have come into the gallery to eat the rest.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "Three generations ago a flood took the bank away and a hunter found the root bare. The tree-minder at Aroxhu gave leave before the first egg was brought.",
+     "text": "Three generations ago a flood took the bank away and a hunter found the root bare. Helstrom's tree-minders knew it for their own Hist's and sent eggs.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -836,7 +836,7 @@
      "rests": "bog blights that rise when a stake is pulled"
     },
     {
-     "rests": "The swamp has washed the soil from one root, so it runs in the open air."
+     "rests": "The swamp has washed the soil from one root far from its tree, so it runs in the open air."
     }
    ],
    "gives": [
@@ -992,22 +992,22 @@
     },
     {
      "aspect": "under",
-     "text": "The middle trunk has rotted hollow. A gap in the nest's floor opens into it. What the birds let fall has gone down there for years. A split at the foot leads out.",
+     "text": "The middle trunk has rotted hollow. A gap in the nest's floor opens into it, where lodged boat timbers make a rough stair down. What the birds let fall has gone down there for years. A split at the foot leads out.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "Naga without a tribe, robbers and hunters who attack on sight. The eldest leads them and wears hides that she has cured. They have no Hist here and stake their dead in haste.",
+     "text": "Naga, tall Argonians of the deep marsh, without a tribe. They rob travellers and attack on sight. The eldest leads them and wears hides that she has cured. They have no Hist here and stake their dead in haste.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "Traders in Alten Corimont buy the hides for armour.",
+     "text": "Traders in Alten Corimont buy hackwing hides for armour.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "present",
-     "text": "The Naga have robbed the nest of its eggs. There were eight of them before the birds killed two. The rest will not go without a full load of hides. Dead travellers' packs lie still tied on the road below.",
+     "text": "The Naga have robbed the nest of its eggs. The birds have killed two of the eight, but the other six will not go without a full load of hides. Dead travellers' packs lie on the road, still tied.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1148,7 +1148,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "Two black towers stand across the water from each other at Yina, one on the bank and one in the river itself. A vaulted hall runs from one to the other under the river bed. A humming door bars it half-way.",
+   "summary": "Two black towers stand across the water from each other at Yina, one on the bank and one in the river itself. A vaulted hall runs from one to the other under the river bed. A door half-way bars it and hums at night with the river.",
    "name_from": {
     "from": "built",
     "by": "Dunmer traders of Thorn, who knew it only as a ruin",
@@ -1178,7 +1178,7 @@
     },
     {
      "aspect": "under",
-     "text": "Halls go down below the bank tower to the long vault, which is broad and low, with ribs as thick as a man is tall. Tomb niches line its sides. Water shines on the stone, but none drips through. The hum of the river is loudest at the door.",
+     "text": "Halls go down below the bank tower to a broad low vault, with ribs as thick as a man is tall. Tomb niches line its sides. Water shines on the stone, but none drips through. The door is locked, but the river tower's stair reaches its far side.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1193,12 +1193,12 @@
     },
     {
      "aspect": "present",
-     "text": "House Cardruhn's necromancers store stolen grave-stakes behind the door, which is shut from the far side. They have bound the dead lord of the household there as a guard. The eldest of Yina will pay to have it opened quietly.",
+     "text": "House Cardruhn's necromancers store stolen grave-stakes behind the door, with the household's dead lord bound there as a guard. The eldest of Yina will pay to have the door opened quietly.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "The Sethans, Velothi settlers, shut the river to other boats with a chain. The Knahaten Flu killed them in 2E 560. Their servants laid them beside the hall.",
+     "text": "The Sethans, Dunmer settlers, shut the river to other boats with a chain. The Knahaten Flu killed them in 2E 560. Their servants laid them beside the hall.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1214,7 +1214,7 @@
       "title": "story/lore/topics/loading-facts.md",
       "locator": "story/lore/topics/loading-facts.md:777"
      },
-     "rests": "heavy curved vaults that Dunmer build to outlast disaster"
+     "rests": "the heavy curved vaults of Dunmer shrines, meant to outlast disaster"
     },
     {
      "source": {
@@ -1265,7 +1265,7 @@
     },
     {
      "kind": "spell-tome",
-     "detail": "an Adept tome of Illusion, Pacify, on the reading stand of the roof gallery",
+     "detail": "an Adept tome of Illusion, Frenzy, on the reading stand of the roof gallery",
      "count": 1
     }
    ],
@@ -1328,7 +1328,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "Four rows of doors are cut one above another in the sea cliff south of Khiar. A Velothi family buried its dead behind them. The stone bowl on the brow was cold from 2E 560 until this year. Now a fire burns in it on dark nights.",
+   "summary": "Four rows of doors are cut one above another in the sea cliff south of Khiar. A Velothi family, old Dunmer settlers, lies behind them. A stone bowl on the brow was cold from 2E 560 until this year. Now a fire burns there on dark nights.",
    "name_from": {
     "from": "built",
     "by": "the family that cut it, before 2E 560; the name is over the top row",
@@ -1359,17 +1359,17 @@
     },
     {
      "aspect": "under",
-     "text": "Behind each row a passage runs into the rock, with graves on both sides. Stairs inside join the four. At sea level is a cave with a landing of planks. A swimmer reaches it by a short dive under an arch.",
+     "text": "Behind each row a passage runs into the rock, with graves on both sides. Stairs inside join the four. At sea level is a cave with a ledge of planks. A swimmer reaches it by a short dive under an arch.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "A crew of smugglers and their boss have the cave and the top row. The dead of the Maren family have the rows between. The people of Khiar will not go up the headland after dark.",
+     "text": "Smugglers and their boss sleep in the cave and the top row. The dead of the Maren family walk the three rows below. The people of Khiar will not go up the headland after dark.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "Moon sugar goes through the cave in bales. The crew pay in old bronze from the graves.",
+     "text": "Swimmers bring sealed moon sugar in from boats off the arch. The crew pay Khiar in grave bronze.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1384,7 +1384,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Armed smugglers above and below, the walking dead between them and a long drop from the ledges.",
+     "text": "Armed smugglers above and below, the family's dead between them and a long drop from the ledges.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -1412,7 +1412,7 @@
       "title": "story/lore/topics/loading-facts.md",
       "locator": "story/lore/topics/loading-facts.md:512"
      },
-     "rests": "bog willow oil, which burns"
+     "rests": "bog willow oil, which combusts when it is mixed with snapper oil"
     },
     {
      "rests": "This family cut its tomb in a sea cliff, because the ground is wet."
@@ -1438,13 +1438,13 @@
     },
     {
      "kind": "combat-foes",
-     "detail": "Velothi dead in the two middle rows, and smugglers in the sea cave",
+     "detail": "Velothi dead in the three lower rows, and smugglers in the sea cave",
      "count": 7,
      "reward": "treasure"
     },
     {
      "kind": "treasure",
-     "detail": "the smugglers' strongbox and bales in the sea cave",
+     "detail": "the smugglers' strongbox and sealed bales in the sea cave",
      "count": 1
     },
     {
@@ -1458,7 +1458,7 @@
      "asked_by": [
       "Shadowscales 5, The Spell-Fire"
      ],
-     "needs": "The smugglers' boss on the top row. The Khiar fisherman in a cell there with an Adept lock. The dead in the halls between. The smugglers' cache in the sea cave, reached by swimming."
+     "needs": "The smugglers' boss on the top row. The Khiar fisherman in a cell there with an Adept lock. The dead in the halls between. The smugglers' cache in the sea cave, reached by swimming. A stair shaft with a clear shot up to the top row."
     }
    ],
    "made": {
@@ -1514,7 +1514,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "One ragged cone of painted blades stands on the black water, taller than the trees round it. Each blade is the raft of an Agaceph rider who has died. The people live inside. Last week three rafts went out by the south channel and two came back.",
+   "summary": "One ragged cone of painted blades stands on the black water, taller than the trees round it. Each blade is the raft of an Agaceph rider who has died. The people live inside. Last week three riders left by the south channel, but two came back.",
    "name_from": {
     "from": "map"
    },
@@ -1522,17 +1522,17 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "Red, yellow and violet show between the grey trunks before the rest is seen. The blades are lashed three high round a frame of poles on one moored deck. Inside is a tall round hall with sleeping ledges. A ramp winds up its wall to a painters' loft. Light falls in stripes. The air smells of wet paint.",
+     "text": "Red, yellow and violet show between the grey trunks before the rest is seen. The blades are lashed three high round a frame of poles on one moored deck. The rafts of the living lean by the door, each in colours of its own.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "under",
-     "text": "Eel baskets hang in the water under the deck.",
+     "text": "Inside is a tall round hall with sleeping ledges. A ramp winds up its wall to a painters' loft. Light falls in stripes. The air smells of wet paint. Eel baskets hang in the water under the deck.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "Eight Agaceph, needle-faced Argonians of the inner swamp, with an eldest, a spell-seller and two painters among them. Each grown rider paints a raft in colours of his own. A stranger may not step on one.",
+     "text": "Eight Agaceph, needle-faced Argonians of the inner swamp, with an eldest, a spell-seller and two painters among them. A rider paints his raft when he is grown. A stranger may not step on one.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1580,13 +1580,13 @@
    "gives": [
     {
      "kind": "unique-item",
-     "detail": "the Painter's Hood, which makes Illusion spells cost less, in the loft at the top of the cone, given for finding the dead rider's raft",
+     "detail": "the Painter's Hood, which makes Illusion spells cost less, given by the eldest for finding the dead rider's raft",
      "count": 1,
      "sharp": true
     },
     {
      "kind": "trader-spells",
-     "detail": "a villager who sells Novice Illusion tomes and scrolls",
+     "detail": "a villager who sells Novice Illusion tomes of Fury and Courage, with scrolls",
      "count": 1
     },
     {
@@ -1616,7 +1616,7 @@
     },
     {
      "kind": "treasure",
-     "detail": "the lost raft's load, sunk in the silted channel",
+     "detail": "the dead rider's raft and its load, sunk in the silted channel",
      "count": 1,
      "setting": "nearby"
     }
@@ -3217,7 +3217,7 @@
     },
     {
      "kind": "trader-spells",
-     "detail": "an Agaceph on the second raft, who sells Novice Illusion tomes and scrolls",
+     "detail": "an Agaceph on the second raft, who sells Novice Illusion tomes of Clairvoyance and Command Lesser Creature, with scrolls",
      "count": 1
     },
     {
