@@ -272,6 +272,9 @@ Giovesse, South Watch) read one grid, so one formula gives every place the same 
    `python -m tools.places seat <place>` for each place whose rows changed, so what stands on the moved ground keeps
    its seat rule, and `tooling/check_my_place.sh <place>` for each; a thing that dropped far was dressing ground
    that is gone, and is looked at and moved or deleted by the place's agent.
+   No walled yard lies in a hollow: the patch gives the kit's heights at its pieces' feet and falls to our ground between
+   them, so look down each open yard, and where ours lies under the kit's, `python -m tools.places.kit_land <places>
+   --level <two corners> --land <ProjectDraft>/LAND.npz --write` raises it before anything is furnished there.
    No land stands over the paving: `python -m tools.places.kit_land <place[,place]> --write`, all the places whose ground
    meets in one run, lowers the land under every yard, lane and square to lie just under it, and without `--write` it
    is the check (nought points).

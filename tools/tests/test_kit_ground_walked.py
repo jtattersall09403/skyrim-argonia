@@ -41,3 +41,16 @@ def test_land_goes_under_the_paving_and_no_deeper():
 
 def test_land_under_already_is_left():
     assert L.lowered(np.array([[64., 64, 100.]]), lambda x, y: 90.) == ({}, 0)
+
+
+def test_a_walled_yard_between_the_feet_is_raised_to_the_kits_ground():
+    """Giovesse's ward sank 1.6 m under its mat shelter, between the feet of its walls (2026-12-24)."""
+    import numpy as np
+
+    from tools.places import kit_land as L
+    X, Y = np.arange(4) * 128, np.arange(3)[::-1] * 128            # row nought north, as LAND.npz
+    Z, W = np.full((3, 4), 1248.0), np.ones((3, 4))
+    W[:, 3] = .5
+    ours = {(1, 1): 1136.0, (2, 1): 1251.0, (0, 0): 900.0}
+    got = L.levelled((384, 256, 100, 100), X, Y, Z, W, lambda x, y: ours.get((x, y), 1208.0))
+    assert got == {(1, 1): 112.0, (1, 2): 40.0, (2, 2): 40.0}       # never lowered, never past the kit's own ground, never outside the box

@@ -1,18 +1,23 @@
 """No land stands above a kit city's paving: the check, and the cure in the place's own land patch.
 
-    python -m tools.places.kit_land gideon,giovesse [--write]
+    python -m tools.places.kit_land gideon,giovesse [--level X0 Y0 X1 Y1 --land <ProjectDraft>/LAND.npz] [--write]
 
 Every upward face of the city's paving (its yards, lanes, squares and streets) is sampled each half metre and the land under
 it read both ways its square may be split. Land less than 4 units under the paving, or over it, shows through as a patch
 of earth or is walked on in the paving's stead. --write lowers the vertices round each such spot by the least that puts
 the land under and never deeper than the paving there, on the land's own 8-unit step, as rows `by: "agent"` of the place that already writes the cell (the
-first place named where none does); it never raises. Exits 1 while a spot is left."""
+first place named where none does); it never raises. Exits 1 while a spot is left.
+
+--level raises a walled yard's ground, between two corners in world units, to the kit's own: our patch gives the kit's
+heights only at its pieces' feet and falls to our ground between them, so a yard wider than its feet reach sinks into a
+hollow. The land under the yard's paving is lowered again in the same run."""
 from __future__ import annotations
 
 import argparse
 import json
 import re
 from collections import defaultdict
+from pathlib import Path
 
 import numpy as np
 
@@ -23,6 +28,7 @@ GROUND = re.compile(r"(Yard|Lane|Pav|Street|Plaza|Path|Road|Setts|Flags)(?!.*(Wa
 # a light kit names its paving pieces its own way (Tsonac's are its ground by square, and its `Yard` pieces are furniture)
 OF_KIT = {"tsonac": re.compile(r"^ARGTsoGround\d")}
 CLEAR, STEP, WHY = 4.0, 128, ("the land lowered to lie under the kit's paving (python -m tools.places.kit_land)")
+LEVEL = "a walled yard's ground raised to the kit's own between its pieces' feet (python -m tools.places.kit_land --level)"
 
 
 def is_paving(row: dict) -> bool:
@@ -113,6 +119,18 @@ def ground(total: dict):
     return lambda x, y: float(H[g.cy_top * 32 + 32 - y, x - g.cx0 * 32]) + total.get((x, y), 0.0)
 
 
+def levelled(box: tuple[float, float, float, float], X, Y, Z, W, height) -> dict:
+    """{vertex: units up} to the kit's ground (LAND.npz) inside the box, where the kit gives one whole and ours is lower."""
+    (a, b), (c, d) = ((min(p), max(p)) for p in ((box[0], box[2]), (box[1], box[3])))
+    out = {}
+    for j, i in zip(*np.nonzero(np.outer((Y >= c) & (Y <= d), (X >= a) & (X <= b)) & (W >= .999))):
+        v = int(X[i]) // STEP, int(Y[j]) // STEP
+        up = round((float(Z[j, i]) - height(*v)) / 8) * 8.
+        if up > 0:
+            out[v] = up
+    return out
+
+
 def record(places: list[str], change: dict, total: dict, held: dict, why: str) -> None:
     """`change` ({vertex: units}) added to land.jsonl, each cell in the file of the place that writes it already."""
     cells: dict = defaultdict(lambda: defaultdict(list))
@@ -137,9 +155,20 @@ def main(argv: list[str] | None = None) -> int:
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("places")
     ap.add_argument("--write", action="store_true")
+    ap.add_argument("--level", type=float, nargs=4, metavar=("X0", "Y0", "X1", "Y1"), help="two corners of a walled yard to raise to the kit's ground")
+    ap.add_argument("--land", type=Path, help="with --level: the kit's ProjectDraft/LAND.npz")
     a = ap.parse_args(argv)
     places = a.places.split(",")
     total, held = patched(places)
+    if a.level:
+        if not a.land:
+            ap.error("--level needs --land")
+        z = np.load(a.land)
+        up = levelled(a.level, z["x"], z["y"], z["z"], z["weight"], ground(total))
+        print(f"{len(up)} vertices to raise, by up to {max(up.values(), default=0):.0f} units")
+        if a.write and up:
+            record(places, up, total, held, LEVEL)
+            total, held = patched(places)
     P = paving(places)
     change, n = lowered(P, ground(total))
     print(f"{len(P)} points of paving; the land over it at {n}; {len(change)} vertices to lower, by up to {-min(change.values(), default=0):.0f} units")
