@@ -82,3 +82,4 @@
 {"t": "cmd", "place": "ysan", "verb": "promises", "sub": "", "kind": "checking", "start": 1798130666.79, "end": 1798130671.03, "secs": 4.2, "rc": 1, "queue": 0.0, "depth": 0, "job": "", "pass": "p1798115479", "args": "ysan --check", "counts": {}}
 {"t": "cmd", "place": "ysan", "verb": "promises", "sub": "", "kind": "checking", "start": 1798130960.61, "end": 1798130966.73, "secs": 6.1, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1798115479", "args": "ysan --check", "counts": {}}
 {"t": "cmd", "place": "ysan", "verb": "serves", "sub": "", "kind": "other", "start": 1798130970.53, "end": 1798130972.48, "secs": 2.0, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1798115479", "args": "ysan --owed", "counts": {}}
+{"t": "cmd", "place": "ysan", "verb": "draft", "sub": "", "kind": "editing", "start": 1798131423.58, "end": 1798132155.13, "secs": 731.6, "rc": 1, "queue": 0.0, "depth": 0, "job": "", "pass": "p1798115479", "args": "check ysan", "counts": {}}
