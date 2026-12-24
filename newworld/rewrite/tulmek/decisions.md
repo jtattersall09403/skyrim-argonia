@@ -44,7 +44,7 @@ No row has any magic in it but the dead who fight in the tombs of Khariton, Brus
 | Salaxul | ships on land; from afar | hooped casks as big as houses, lying and standing on a beach | goes down through the floor of a cask | smugglers' boots that muffle a step | one barrel-vaulted store under the sand |
 | Tei-Kur | a form found: one folded wall of matting; from afar | sharp pale pleats stepping up a bank to a point | goes down through a hillside, pit by pit, and comes out at the river | a straw cuirass that betters light armour | rice pits cut in the clay |
 | Amalaja | woven reed; from afar | one ribbed basket lying from the dune into the sea | swims in at the mouth of a trap, through three throats | a drake-tooth ring that gives health | the closed pool at the trap's end |
-| Bucalos | xanmeer; from afar | half a stepped pyramid with a sheer pitted face | reads a maze from outside and then runs it | an onyx amulet that brings magicka back faster | seven more floors that cannot be seen from outside |
+| Bucalos | xanmeer; from afar | half a stepped pyramid with a sheer pitted face | reads a maze from outside and then runs it | an onyx amulet that gives more magicka | seven more floors that cannot be seen from outside |
 | The Open Hands | a form found: statues silted to the wrists; from afar | a crowd of colossal stone hands with bowls | goes down a stair inside a stone wrist | a statue's ring, worn as a circlet, for alchemists | the flooded hall in which the statues stand |
 | Mudmoth | delve; inside | a broken ring of battlements in a mud hump | walks out of a fort's front gate, under the ground | a centurion's helm that steadies a bow | the whole fort, upright in a cavern |
 | Ka-Asei | canopy; from afar | six hulls high up on bare trunks | steps off a bow, high over deep water | a dreugh-shell helm for breathing water | a drowned forest and a dreugh's den |
@@ -176,7 +176,7 @@ that. The marks A, B and C are candidates; the first is the one chosen.
 - **Made by** the ferry families, one oar for each death, driven through into the lake bed beside the last. **Why here:** half the year
   the lake lies under fog, and one rock stands in the channel. The row goes round it, and the boats steer by the row. **Learnt from**
   the lives cut in each shaft, which can be read from a boat or by wading, and from the family.
-- **The form.** Seventeen oars twice the height of a man, blades up, with a lamp on each, in one line from the landing out to the rock.
+- **The form.** Seventeen oars three times the height of a man, blades up, with a lamp on each, in one line from the landing out to the rock.
 - **Under.** The bed of the lake at the foot of each oar, and at the foot of the first the raft that began the crossing, sunk there with
   him.
 - **Prize.** The first ferryman's gloves (Fortify Two-Handed), in the raft's box. The raft lies within sight of the landing, in water that a
@@ -249,7 +249,7 @@ that. The marks A, B and C are candidates; the first is the one chosen.
 - **Made by** the ancient Argonians, and cut open by its own weight. **Learnt from** the fallen half, which lies as a bank of blocks.
 - **Under.** Seven more floors, sealed, laid out as the upper ones are but with left and right changed over. The builders meant a thief
   who had learnt the way above to be lost below. At the bottom is a bath of black onyx.
-- **Prize.** A Nisswo's meditation stone of onyx on a cord (Regenerate Magicka).
+- **Prize.** A Nisswo's meditation stone of onyx on a cord (Fortify Magicka).
 - **Now.** Robbers have drawn the open face on a sail and tried three ways. The wrong lever wakes
   something out of sight.
 - **Gone.** The model of mud and spoons, the singing voice, the floor that drops, the mace with a new effect.
@@ -385,6 +385,26 @@ are no longer a thing being taken to pieces, and Mudmoth's is its own; Tailhollo
 
 The second reading passed all 18. Its four small cures are made: Mudmoth's trouble, Broken Shell's reason for the shells, the depth of
 Tailhollow's root-room, and a citation.
+
+## What changed when the records were written
+
+- **Bucalos**: the amulet's effect is Fortify Magicka. Skyrim puts Regenerate Magicka on robes, hoods and circlets, but not on amulets that we can
+  be sure of, so the sure one was taken.
+- **Lujei Ferry**: the oars are barge sweeps and stand three times the height of a man, with blades as wide as a door plank. At twice the height, with rowing
+  blades, they would not show from the distance at which a place is told by its outline (1.25 metres, province-silhouettes, section 2).
+- **Khariton**: the dead crews walk the quay already armed. A dead man who rises at a light would be a new block.
+- **Amalaja**: the first fish goes to the drake, and guests wait. It has the purpose that decisions give it: her scent warns other drakes off.
+- **Broken Shell**: the pole with orange-grass lies at the bend of the burrow. The bead string and the egg-stone of the ties stay in the drowned
+  willow and on the platform.
+- **Outlines**: twelve of the outlines drawn for the old designs still fit and stay. Broken Shell, Delta Ferry, Khariton, Lujei Ferry, Tei-Kur
+  (without the crane's head) and Natai (with decks in the roots) are drawn again. `outlines.pairs` finds none of the 18 above the two marks.
+- **Ties**: 35 of the region's 37 are written again, because every one cites a section of the old form (`faith`, `hooks`, `overview`) or a thing that has gone. None is dropped.
+  The scholar of Blackrose now wants a clay sword-print from Brushmound, since the spirit-stones are gone. The merchants' man at Salaxul pays to be shown
+  where the sugar goes.
+
+**Needed on main, not ours to write.** `newworld/sources/styles/place_designs.jsonl` and `place_checks.jsonl` still have the old designs of these 18
+places, whose fields the records' `made`, `what` and `quest_needs` now replace. The checks of the design table therefore read the old rows until the
+lane of the minor places removes them. The brief's `git restore` is refused by the repository's shell guard, so the checks were run in a throwaway clone.
 
 ## Quests that give way or are served
 
