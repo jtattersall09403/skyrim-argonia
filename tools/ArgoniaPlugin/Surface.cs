@@ -25,7 +25,9 @@ static class Surface
             {
                 var stems = pluginPaths.Where(p => Path.GetDirectoryName(Path.GetFullPath(p)) == dir).Select(Path.GetFileNameWithoutExtension).ToList();
                 var bsas = Directory.GetFiles(dir, "*.bsa").Where(b => stems.Any(s => Path.GetFileName(b).StartsWith(s!, StringComparison.OrdinalIgnoreCase))
-                        || Path.GetFileName(b).StartsWith("Skyrim - ", StringComparison.OrdinalIgnoreCase))
+                        || Path.GetFileName(b).StartsWith("Skyrim - ", StringComparison.OrdinalIgnoreCase)
+                        // named in Skyrim.ccc: the game loads its plugin and archive whatever the load order lists
+                        || Path.GetFileName(b).Equals("_ResourcePack.bsa", StringComparison.OrdinalIgnoreCase))
                     .OrderBy(b => b).Select(b => Archive.CreateReader(GameRelease.SkyrimSE, new FilePath(b))).ToList();
                 sources.Add((dir, bsas));
             }
