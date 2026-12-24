@@ -747,7 +747,7 @@
 {"place_id":"korydon","seq":16,"give_kind_id":"trader-spells","detail":"the chime-smiths' elder: Illusion to Adept: Muffle, Calm, Throw Noise, Darkness","count":1}
 {"place_id":"korydon","seq":17,"give_kind_id":"trainer","detail":"Illusion, Journeyman trainer, the chime-smiths' elder","count":1}
 {"place_id":"korydon","seq":18,"give_kind_id":"communion","detail":"the Hist's communion, Still the Beasts (beasts within 30 feet will not attack for 60 seconds), given once by the tender of the Hist-shrine for a deed. Taking the cracked Kothringi chime from the bead cairn wakes the Kothringi dead; the deed is to put them down, then hang the chime at the Hist-shrine","count":1}
-{"place_id":"kothringi-ruin-m12-m93","seq":0,"give_kind_id":"boss-chest","detail":"the players' chest in the string-makers' room, with their gold, and the tune that opens the great door at Orestheia cut inside its lid","count":1}
+{"place_id":"kothringi-ruin-m12-m93","seq":0,"give_kind_id":"boss-chest","detail":"the players' chest in the string-makers' room, with their gold","count":1}
 {"place_id":"kothringi-ruin-m12-m93","seq":1,"give_kind_id":"unique-item","detail":"the Bow-Harp of Kyrenos, a bow whose arrows put fear into a foe, on the wall over the string-maker's bench","count":1}
 {"place_id":"kothringi-ruin-m12-m93","seq":2,"give_kind_id":"combat-foes","detail":"Kothringi skeletons in glass beads, dead of the Flu, who walk the row of columns at night","count":4,"reward_kind_id":"treasure"}
 {"place_id":"kothringi-ruin-m12-m93","seq":3,"give_kind_id":"combat-foes","detail":"Thalia's four players, Kothringi skeletons with their instruments on their backs, among the strings of the crypt","count":4,"reward_kind_id":"boss-chest"}
