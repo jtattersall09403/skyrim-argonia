@@ -7,7 +7,7 @@
   "copy": {
    "copy:00000B:ArgonianLakeHouse.esl": "0x0018F2",
    "copy:00000C:ArgonianLakeHouse.esl": "0x0017F8",
-   "copy:00000D:ArgonianLakeHouse.esl": "0x0018EC",
+   "copy:00000D:ArgonianLakeHouse.esl": "0x001905",
    "copy:000013:ArgonianLakeHouse.esl": "0x0011EC",
    "copy:00001F:ArgonianLakeHouse.esl": "0x0012F1",
    "copy:00002C:XanmeerResources.esp": "0x0012E3",
@@ -2314,7 +2314,8 @@
    "copy:B7F07B:King of the Murkmire.esp": "0x00123B",
    "copy:B7F081:King of the Murkmire.esp": "0x001396",
    "copy:B8E6ED:King of the Murkmire.esp": "0x0010DF",
-   "copy:B9DCC0:King of the Murkmire.esp": "0x001240"
+   "copy:B9DCC0:King of the Murkmire.esp": "0x001240",
+   "copy:000040:ArgonianLakeHouse.esl": "0x001906"
   }
  }
 }
