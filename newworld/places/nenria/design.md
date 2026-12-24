@@ -1,7 +1,7 @@
 # Nenria: the design
 
 This page sets out what Nenria is to a player: how it is made and from which source, its part in a playthrough, what
-it holds and gives, and what ties it to the rest of the world. Nothing on it is built yet. The owner asked on 20
+it holds and gives, and what ties it to the rest of the world. It is built. The owner asked on 20
 December 2026 (#131, item 43) that it be built whole, its minor local quests apart, once the new way of placing things
 works well, and not before: "Nenria: using the source-place approach. Pick an Ayleid ruin for the source place that
 has an underground/dungeon part of it and include that." It is also the slice's first Ayleid ruin (owner, #125,
@@ -87,8 +87,8 @@ may turn back at any step with something.
 |---|---|---|---|
 | The mound's edge, on the way in from the road | a pulled ward-stake with a pack beside it, in plain sight of the path and out of the dead's sight | none | the reach band's find (D2, worth 80 or more): the looter's pick, one Welkynd stone to use, and a note that says what stands at the arch, that the blue stones are worth a mage's money, and that the water below is where his partner went under: what to bring before coming back |
 | The broken arch at the stair's foot | the only way up into the hall, seen from the open mound | four of the Ayleid dead: three skeletons and a ghost (level 24 to 28) | an Ayleid cask at the stair's foot: 120 to 300 gold and a fine piece (tier T3); the skeletons' own blades |
-| **First level: the hall** (dry, lit by Welkynd light) | the light seen down the hollow column; an open way to the chapel, where Welkynd stones stand in their holders | the ghost-knight, before the chapel's table (level 35, the boss) | two Welkynd stones from the holders; his gilded Ayleid cuirass and shield and his sword (tier T4), laid by his seat and guarded by him; the chapel is by the head of the stair down |
-| **Second level: the undercroft** (flooded to the thigh) | the Welkynd stone that lights by itself, seen from the stair's foot across the water; six stone coffins; the altar | two giant snakes in the water (level 30) | the boss chest at the altar, an Ayleid reliquary: 300 to 700 gold, a glass or better weapon, a jewel and a Greater Varla or soul stone, worth 700 or more; grave goods in two of the coffins |
+| **First level: the hall** (dry, lit by Welkynd light) | the light seen down the hollow column; an open way to the chapel, where Welkynd stones stand in their holders | the ghost-knight, before the chapel's table (level 35, the boss) | two Welkynd stones from the holders; his gilded Ayleid cuirass and gauntlets (tier T4), laid on the table and guarded by him; the chapel is by the head of the stair down |
+| **Second level: the undercroft** (flooded to the thigh) | the Welkynd stone that lights by itself, seen from the stair's foot across the water; five stone coffins; the altar | two giant snakes in the water (level 30) | the boss chest at the altar, an Ayleid reliquary with an Expert lock: 520 gold, a gilded Ayleid sword, a jewelled necklace, a Varla stone and a greater soul gem; grave goods in the coffins; the picks for the lock are in the drowned looter's pack |
 
 What a player learns there and can act on: the looter's note is the warning; the youth's own ward-stake, cut fresh and
 laid by the pack, shows someone from Jal-Veesa has been setting them back, which is where the tie to the youth picks

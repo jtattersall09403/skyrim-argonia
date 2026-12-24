@@ -45,6 +45,7 @@ TABLES = ("stock_container", "stock_container_item", "stock_container_key", "sto
           "unique_item", "household", "person", "lock_level")
 MASTER_ORDER = ("Skyrim.esm", "Update.esm", "Dawnguard.esm", "HearthFires.esm", "Dragonborn.esm", "Black Marsh.esm")
 OUR_PLUGIN = "ArgoniaNWPlaces.esp"
+NOTE_TEMPLATE = "Skyrim.esm:10F786"   # a vanilla loose sheet with no script (note02.nif): every note of ours copies it
 KEY_TEMPLATE = "Skyrim.esm:0E82C3"   # FFRiften08StrongboxKey: vanilla's plain key, the model every key of ours copies
 
 
@@ -246,6 +247,11 @@ def plan(P: dict, S: dict, people: dict, ids, problem, notes: list[str], st: "St
                                         "from": KEY_TEMPLATE, "name": kr.name, "opens": r["fk"], "row": kr})
                     r["lock"] = {"level": r["lock"], "key": kfk}
                 r["owner"] = owner(row.owner_person_id, row.owner_household_id, row.owner_faction, where)
+            if isinstance(r.get("note"), dict):   # a paper of ours in it, its words on the place's row: {name, text}
+                nfk = ids(f"book:note:{r['space']}:{sref}")
+                out.setdefault("notes", []).append({"fk": nfk, "edid": f"ANP_{pid}_Note{len(out.get('notes', [])) + 1:03d}",
+                                                    "from": NOTE_TEMPLATE, "name": r["note"]["name"], "text": r["note"]["text"]})
+                items.append({"item": nfk, "count": 1})
             fk = ids(f"cont:stock:{r['space']}:{sref}")
             # a kit's own chest is copied from the place's copy of it (own_bases.plan_own makes that record)
             src = ids(own_copy(base)) if is_own(base) else base

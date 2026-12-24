@@ -35,7 +35,111 @@
     "tier": "AGENT_INVENTED",
     "why": "the chapel's east opening, closed by the source's own end cap"
    }
-  ]
+  ],
+  "plan": {
+   "source": "Ranmora (Nyhus), carried whole at one turn (55 degrees) onto our own mound: its round roofless hall, spiral stair, broken arch and ring walls, and its Lower Sanctum, which holds a hall, a chapel and a crypt below them. By the owner's leave for Nenria (#131) and the lead's decision of 24 December 2026: no white Ayleid kit is built, and both levels the record gives Nenria are in this one interior. Its trees, dirt cliffs, bridge feet, treasury wing and mercenaries are left out.",
+   "look": [
+    {
+     "line": "a spiral of white columns on a green mound, each a little taller than the last",
+     "by": "eleven columns stacked from Ranmora's own round drums, 4.6 m to 20.6 m, winding in to the hall (nenria.COL01D1 to COL11)"
+    },
+    {
+     "line": "up to one with nothing on it; the tallest column is hollow",
+     "by": "the source's round roofless hall at the centre (cluster b01)"
+    },
+    {
+     "line": "the ramp that has fallen",
+     "by": "twelve drums lying between the columns (nenria.FALL01 to FALL12) and rubble at every foot"
+    },
+    {
+     "line": "white stone arches and fallen drums half covered with vine",
+     "by": "the source's broken arches with its own vines, and marsh climbers up the feet of the columns (nenria.IVY010 and on)"
+    },
+    {
+     "line": "its light goes down through a stair to the welkynd stone in the undercroft",
+     "by": "a lit Welkynd stone at the stair's head (nenria.TOPSTONE), the door into the hall, the stair down to the crypt and the lit stone beside the reliquary (nenria.IN_cryptstone)"
+    },
+    {
+     "line": "the ring of ward-stakes, some pulled up",
+     "by": "twenty stakes round the mound (nenria.STAKE00 to STAKE19), four pulled up, and a new one laid by the gap (nenria.NEWSTAKE)"
+    },
+    {
+     "line": "signs and banners",
+     "by": "none is added: nobody runs the ruin; the source's own Ayleid tree banners hang in the chapel"
+    }
+   ],
+   "gives": [
+    {
+     "kind": "combat-creature",
+     "by": "two giant snakes in the flooded crypt, level 30 (foes.jsonl)"
+    },
+    {
+     "kind": "combat-foes",
+     "by": "three Ayleid skeletons and a ghost at the arch, levels 24 to 28 (foes.jsonl)"
+    },
+    {
+     "kind": "combat-boss",
+     "by": "the ghost-knight at the chapel's table, level 35 (foes.jsonl)"
+    },
+    {
+     "kind": "boss-chest",
+     "by": "the reliquary in the crypt's south niche, above the water, Expert lock (nenria.IN_reliquary; the stock)"
+    }
+   ],
+   "structures": [
+    {
+     "cluster": "b01",
+     "what": "the round roofless hall, its stair and its broken arches",
+     "verdict": "kept",
+     "why": "it is the record's hollow column and the way in; its door leads to the Lower Sanctum"
+    },
+    {
+     "structure": "keep",
+     "what": "the round hall's tower pieces",
+     "verdict": "kept",
+     "why": "they are the walls of the hollow hall itself"
+    },
+    {
+     "structure": "terrace",
+     "what": "the round floor that the hall stands on",
+     "verdict": "kept",
+     "why": "the hall and its stair stand on it"
+    },
+    {
+     "structure": "walls",
+     "what": "the ring wall",
+     "verdict": "kept",
+     "why": "the carved wall beside the stair stands as its maker set it; two outer pieces on the source's road are left out"
+    }
+   ],
+   "indoors": {
+    "kind": "ruin",
+    "services": "none: nobody lives here",
+    "day": "nobody has a day here",
+    "buildings": "one enterable: the hollow hall's door leads to the hall, the chapel and the flooded crypt, each with a fight and its reward"
+   },
+   "hostiles": [
+    {
+     "id": "arch-dead",
+     "what": "three Ayleid skeletons and a ghost",
+     "where": "at the broken arch, the only way up",
+     "reasoning": "the record puts them at the arch. They stand about 3,600 units (51 m) from where a traveller lands and 640 m from Jal-Veesa, whose people do not come inside the stakes"
+    },
+    {
+     "id": "hall-knight",
+     "what": "the ghost-knight",
+     "where": "at the chapel's table, inside",
+     "reasoning": "he defends his own armour and the stones, and stands before the stair down"
+    },
+    {
+     "id": "crypt-snakes",
+     "what": "two giant snakes",
+     "where": "in the flooded crypt, inside",
+     "unseen": true,
+     "reasoning": "the record's drowned cellar; the looter's note warns of them"
+    }
+   ]
+  }
  },
  "fit": {
   "pivot": [
@@ -145,6 +249,8 @@
  "agent_saves_applied": [
   "agent-20261224T092339",
   "agent-20261224T092531",
-  "agent-20261224T092556"
+  "agent-20261224T092556",
+  "agent-20261224T115817",
+  "agent-20261224T123856"
  ]
 }

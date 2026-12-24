@@ -251,6 +251,16 @@ def test_a_keyed_lock_gets_one_key_of_ours_carried_by_its_holder():
     assert {"item": k["fk"], "count": 1} in people["npcs"][0]["inventory"]
 
 
+def test_a_note_on_a_container_ref_is_a_paper_of_ours_in_it():
+    P, S, people, st = place()
+    S["by_id"]["X.esm:000009"]["note"] = {"name": "To Whoever Digs Here Next", "text": "Do not come alone."}
+    problems = []
+    out = stockplan.plan(P, S, people, Ids(), problems.append, [], st=st, rec=Rec())
+    n = out["notes"][0]
+    assert not problems and n["name"] == "To Whoever Digs Here Next" and n["from"] == stockplan.NOTE_TEMPLATE
+    assert {"item": n["fk"], "count": 1} in out["containers"][0]["items"]
+
+
 def test_a_key_lies_at_its_spot_or_in_a_container():
     out, S, _people, problems = _keyed(x=1.0, y=2.0, z=3.0)
     assert not problems and S["by_id"]["t.key.X_esm_000009"]["base"] == out["keys"][0]["fk"]

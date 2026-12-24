@@ -1,0 +1,5617 @@
+{
+ "save_id": "agent-20261224T115817",
+ "place_id": "nenria",
+ "name": "Nenria dressed: seams, climbers, the looter's pack, the cask, and the undercroft's reliquary",
+ "at": "2026-12-24T11:58:17Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "NyhusAyleidRuin",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.IN_ribs",
+    "base": "Skyrim.esm:0C49ED",
+    "kind": "clutter",
+    "pos": [
+     318.98,
+     1430.25,
+     -20.08
+    ],
+    "rot": [
+     0,
+     0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the looter whose foot and arm the hall's maker left",
+    "tier": "AGENT_INVENTED",
+    "added": true
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "NyhusAyleidRuin",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.IN_skull",
+    "base": "Skyrim.esm:0C49EF",
+    "kind": "clutter",
+    "pos": [
+     318.98,
+     1414.05,
+     -20.08
+    ],
+    "rot": [
+     0,
+     0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the same looter",
+    "tier": "AGENT_INVENTED",
+    "added": true
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "NyhusAyleidRuin",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.IN_cuirass",
+    "base": "King of the Murkmire.esp:4CF86B",
+    "kind": "clutter",
+    "pos": [
+     1902.53,
+     -646.1,
+     63.83
+    ],
+    "rot": [
+     0,
+     0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the ghost-knight's own gilded cuirass, laid out on the chapel table before his last watch",
+    "tier": "AGENT_INVENTED",
+    "added": true
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "NyhusAyleidRuin",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.IN_gaunts",
+    "base": "King of the Murkmire.esp:4CF86C",
+    "kind": "clutter",
+    "pos": [
+     1829.28,
+     -639.3,
+     63.33
+    ],
+    "rot": [
+     0,
+     0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the ghost-knight's gauntlets beside his cuirass",
+    "tier": "AGENT_INVENTED",
+    "added": true
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "NyhusAyleidRuin",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.IN_jarhall1",
+    "base": "King of the Murkmire.esp:09E778",
+    "kind": "container",
+    "pos": [
+     -570.5,
+     1193.05,
+     -31.65
+    ],
+    "rot": [
+     0,
+     0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a jar of offerings the makers left in the hall",
+    "tier": "AGENT_INVENTED",
+    "added": true
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "NyhusAyleidRuin",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.IN_jarhall2",
+    "base": "King of the Murkmire.esp:09E778",
+    "kind": "container",
+    "pos": [
+     -517.4,
+     1026.85,
+     -20.08
+    ],
+    "rot": [
+     0,
+     0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a jar of offerings the makers left in the hall",
+    "tier": "AGENT_INVENTED",
+    "added": true
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "NyhusAyleidRuin",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.IN_jarchapel",
+    "base": "King of the Murkmire.esp:09E778",
+    "kind": "container",
+    "pos": [
+     1934.84,
+     -93.1,
+     -21.45
+    ],
+    "rot": [
+     0,
+     0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a jar of lamp oil and offerings in the chapel",
+    "tier": "AGENT_INVENTED",
+    "added": true
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "NyhusAyleidRuin",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.IN_drownedribs",
+    "base": "Skyrim.esm:0C49ED",
+    "kind": "clutter",
+    "pos": [
+     1182.96,
+     -2097.69,
+     -678.38
+    ],
+    "rot": [
+     0,
+     0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the second looter, who went under the water at the stair's foot",
+    "tier": "AGENT_INVENTED",
+    "added": true
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "NyhusAyleidRuin",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.IN_drownedskull",
+    "base": "Skyrim.esm:0C49EF",
+    "kind": "clutter",
+    "pos": [
+     1182.96,
+     -2115.25,
+     -678.38
+    ],
+    "rot": [
+     0,
+     0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the second looter",
+    "tier": "AGENT_INVENTED",
+    "added": true
+   },
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "NyhusAyleidRuin",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.IN_drownedpack",
+    "base": "Dragonborn.esm:039F87",
+    "kind": "container",
+    "pos": [
+     1182.96,
+     -2064.43,
+     -678.38
+    ],
+    "rot": [
+     0,
+     0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the second looter's knapsack, with his picks for the reliquary's lock",
+    "tier": "AGENT_INVENTED",
+    "added": true
+   },
+   "n": 10,
+   "stroke": 1,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "NyhusAyleidRuin",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.IN_satchel",
+    "base": "HearthFires.esm:004111",
+    "kind": "container",
+    "pos": [
+     366.98,
+     1426.25,
+     -20.08
+    ],
+    "rot": [
+     0,
+     0,
+     0.5
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the satchel of the looter whose bones lie here",
+    "tier": "AGENT_INVENTED",
+    "added": true
+   },
+   "n": 11,
+   "stroke": 1,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "NyhusAyleidRuin",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.IN_lantern",
+    "base": "Skyrim.esm:0318EC",
+    "kind": "clutter",
+    "pos": [
+     358.98,
+     1386.25,
+     -20.08
+    ],
+    "rot": [
+     0,
+     0,
+     1.1
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "his lantern, burnt out",
+    "tier": "AGENT_INVENTED",
+    "added": true
+   },
+   "n": 12,
+   "stroke": 1,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "NyhusAyleidRuin",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.IN_stonew",
+    "base": "ccBGSSSE037-Curios.esl:000800",
+    "kind": "clutter",
+    "pos": [
+     1691.23,
+     -507.45,
+     189.62
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a Welkynd stone in the chapel's holder where the maker set its own: the magicka stone a player takes and uses",
+    "tier": "AGENT_INVENTED",
+    "added": true
+   },
+   "n": 13,
+   "stroke": 1,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "NyhusAyleidRuin",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.IN_stonee",
+    "base": "ccBGSSSE037-Curios.esl:000800",
+    "kind": "clutter",
+    "pos": [
+     2110.54,
+     -504.75,
+     189.62
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a Welkynd stone in the chapel's holder where the maker set its own: the magicka stone a player takes and uses",
+    "tier": "AGENT_INVENTED",
+    "added": true
+   },
+   "n": 14,
+   "stroke": 1,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "NyhusAyleidRuin",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.IN_reliquary",
+    "base": "King of the Murkmire.esp:73521A",
+    "kind": "container",
+    "pos": [
+     1132.6536,
+     -3222.6746,
+     -536.5399
+    ],
+    "rot": [
+     0,
+     0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the record's boss chest at the undercroft altar: the reliquary in the upper niche that the crypt faces, above the water",
+    "tier": "AGENT_INVENTED",
+    "added": true,
+    "name": "Ayleid Reliquary"
+   },
+   "n": 15,
+   "stroke": 1,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK003DMPLACE",
+    "base": "King of the Murkmire.esp:089EB0",
+    "kind": "rock",
+    "pos": [
+     -56532.83,
+     143094.87,
+     829.87
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.56988
+    ],
+    "scale": 1.17,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the foot of a column nobody clears: fern and the stone that fell from it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 16,
+   "stroke": 2,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK005DMPLACE",
+    "base": "King of the Murkmire.esp:089EB1",
+    "kind": "rock",
+    "pos": [
+     -56656.91,
+     143119.07,
+     831.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.62216
+    ],
+    "scale": 1.16,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the foot of a column nobody clears: fern and the stone that fell from it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 17,
+   "stroke": 2,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK007DMPLACE",
+    "base": "King of the Murkmire.esp:768246",
+    "kind": "tree",
+    "pos": [
+     -55572.52,
+     140497.9,
+     896.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.20801
+    ],
+    "scale": 0.87,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the hall wall comes out of the mound in its own fallen stone and fern",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 18,
+   "stroke": 3,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK019DMPLACE",
+    "base": "King of the Murkmire.esp:089EB2",
+    "kind": "rock",
+    "pos": [
+     -55701.25,
+     140663.25,
+     896.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.33745
+    ],
+    "scale": 1.12,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the hall wall comes out of the mound in its own fallen stone and fern",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 19,
+   "stroke": 4,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK020DMPLACE",
+    "base": "King of the Murkmire.esp:089EB1",
+    "kind": "rock",
+    "pos": [
+     -55681.67,
+     141025.45,
+     903.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.97906
+    ],
+    "scale": 0.99,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the hall wall comes out of the mound in its own fallen stone and fern",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 20,
+   "stroke": 4,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK022DMPLACE",
+    "base": "King of the Murkmire.esp:768240",
+    "kind": "tree",
+    "pos": [
+     -55759.18,
+     140945.96,
+     899.05
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.21446
+    ],
+    "scale": 0.87,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the hall wall comes out of the mound in its own fallen stone and fern",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 21,
+   "stroke": 4,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK027DMPLACE",
+    "base": "King of the Murkmire.esp:089EB0",
+    "kind": "rock",
+    "pos": [
+     -55761.2,
+     140864.51,
+     898.93
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.05748
+    ],
+    "scale": 0.85,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the hall wall comes out of the mound in its own fallen stone and fern",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 22,
+   "stroke": 4,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK030DMPLACE",
+    "base": "King of the Murkmire.esp:768242",
+    "kind": "tree",
+    "pos": [
+     -55764.78,
+     140768.74,
+     896.75
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.85598
+    ],
+    "scale": 0.85,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the hall wall comes out of the mound in its own fallen stone and fern",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 23,
+   "stroke": 4,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK039DMPLACE",
+    "base": "King of the Murkmire.esp:089EB1",
+    "kind": "rock",
+    "pos": [
+     -54647.99,
+     141523.17,
+     858.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.96633
+    ],
+    "scale": 0.98,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the hall wall comes out of the mound in its own fallen stone and fern",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 24,
+   "stroke": 5,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK060DMPLACE",
+    "base": "King of the Murkmire.esp:089EB0",
+    "kind": "rock",
+    "pos": [
+     -54709.54,
+     141253.58,
+     879.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.13334
+    ],
+    "scale": 0.83,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the hall wall comes out of the mound in its own fallen stone and fern",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 25,
+   "stroke": 5,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK072DMPLACE",
+    "base": "King of the Murkmire.esp:768242",
+    "kind": "tree",
+    "pos": [
+     -55288.99,
+     141515.33,
+     883.29
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.85047
+    ],
+    "scale": 0.87,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the hall wall comes out of the mound in its own fallen stone and fern",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 26,
+   "stroke": 6,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK083DMPLACE",
+    "base": "King of the Murkmire.esp:089EB0",
+    "kind": "rock",
+    "pos": [
+     -55196.25,
+     141601.32,
+     877.92
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.24821
+    ],
+    "scale": 1.15,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the hall wall comes out of the mound in its own fallen stone and fern",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 27,
+   "stroke": 7,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK089DMPLACE",
+    "base": "King of the Murkmire.esp:089EB1",
+    "kind": "rock",
+    "pos": [
+     -55191.44,
+     141685.77,
+     872.64
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.18145
+    ],
+    "scale": 1.19,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the hall wall comes out of the mound in its own fallen stone and fern",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 28,
+   "stroke": 7,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK100DMPLACE",
+    "base": "King of the Murkmire.esp:768246",
+    "kind": "tree",
+    "pos": [
+     -55159.33,
+     141883.64,
+     860.27
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.29802
+    ],
+    "scale": 1.03,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the hall wall comes out of the mound in its own fallen stone and fern",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 29,
+   "stroke": 7,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK103DMPLACE",
+    "base": "King of the Murkmire.esp:089EB2",
+    "kind": "rock",
+    "pos": [
+     -55172.74,
+     141968.56,
+     854.97
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.26379
+    ],
+    "scale": 0.89,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the hall wall comes out of the mound in its own fallen stone and fern",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 30,
+   "stroke": 7,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK105DMPLACE",
+    "base": "King of the Murkmire.esp:089EB1",
+    "kind": "rock",
+    "pos": [
+     -55173.21,
+     142130.64,
+     844.83
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0979
+    ],
+    "scale": 0.85,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the hall wall comes out of the mound in its own fallen stone and fern",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 31,
+   "stroke": 7,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK108DMPLACE",
+    "base": "King of the Murkmire.esp:768244",
+    "kind": "tree",
+    "pos": [
+     -54639.31,
+     140794.55,
+     888.34
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.24256
+    ],
+    "scale": 0.92,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the hall wall comes out of the mound in its own fallen stone and fern",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 32,
+   "stroke": 8,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK110DMPLACE",
+    "base": "King of the Murkmire.esp:089EB0",
+    "kind": "rock",
+    "pos": [
+     -54642.84,
+     140895.68,
+     888.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.37175
+    ],
+    "scale": 1.07,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the hall wall comes out of the mound in its own fallen stone and fern",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 33,
+   "stroke": 8,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK124DMPLACE",
+    "base": "King of the Murkmire.esp:089EB1",
+    "kind": "rock",
+    "pos": [
+     -54658.94,
+     141049.62,
+     888.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.31134
+    ],
+    "scale": 0.85,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the hall wall comes out of the mound in its own fallen stone and fern",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 34,
+   "stroke": 8,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK148DMPLACE",
+    "base": "King of the Murkmire.esp:089EB2",
+    "kind": "rock",
+    "pos": [
+     -54810.87,
+     140497.9,
+     896.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.15554
+    ],
+    "scale": 1.16,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the hall wall comes out of the mound in its own fallen stone and fern",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 35,
+   "stroke": 9,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK150DMPLACE",
+    "base": "King of the Murkmire.esp:089EB2",
+    "kind": "rock",
+    "pos": [
+     -55224.55,
+     140357.83,
+     896.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.36381
+    ],
+    "scale": 0.87,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the hall wall comes out of the mound in its own fallen stone and fern",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 36,
+   "stroke": 10,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK162DMPLACE",
+    "base": "King of the Murkmire.esp:768240",
+    "kind": "tree",
+    "pos": [
+     -55052.19,
+     140380.16,
+     896.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.00368
+    ],
+    "scale": 0.86,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the hall wall comes out of the mound in its own fallen stone and fern",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 37,
+   "stroke": 10,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK164DMPLACE",
+    "base": "King of the Murkmire.esp:089EB0",
+    "kind": "rock",
+    "pos": [
+     -54975.89,
+     140403.45,
+     899.22
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.2207
+    ],
+    "scale": 1.13,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the hall wall comes out of the mound in its own fallen stone and fern",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 38,
+   "stroke": 10,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK167DMPLACE",
+    "base": "King of the Murkmire.esp:768242",
+    "kind": "tree",
+    "pos": [
+     -55599.67,
+     141327.28,
+     898.02
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.17071
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the hall wall comes out of the mound in its own fallen stone and fern",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 39,
+   "stroke": 11,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK170DMPLACE",
+    "base": "King of the Murkmire.esp:768240",
+    "kind": "tree",
+    "pos": [
+     -55373.64,
+     141457.68,
+     888.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.22072
+    ],
+    "scale": 0.92,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the hall wall comes out of the mound in its own fallen stone and fern",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 40,
+   "stroke": 11,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK172DMPLACE",
+    "base": "King of the Murkmire.esp:089EB1",
+    "kind": "rock",
+    "pos": [
+     -55460.27,
+     141404.79,
+     892.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.57701
+    ],
+    "scale": 1.09,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the hall wall comes out of the mound in its own fallen stone and fern",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 41,
+   "stroke": 11,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK194DMPLACE",
+    "base": "King of the Murkmire.esp:089EB0",
+    "kind": "rock",
+    "pos": [
+     -54941.81,
+     142546.18,
+     816.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.39377
+    ],
+    "scale": 0.83,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the broken arch's foot, among what fell from it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 42,
+   "stroke": 12,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK196DMPLACE",
+    "base": "King of the Murkmire.esp:089EB1",
+    "kind": "rock",
+    "pos": [
+     -55173.19,
+     142391.73,
+     828.84
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.31627
+    ],
+    "scale": 1.01,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the broken arch's foot, among what fell from it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 43,
+   "stroke": 13,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK231DMPLACE",
+    "base": "King of the Murkmire.esp:089EB1",
+    "kind": "rock",
+    "pos": [
+     -55170.68,
+     142552.34,
+     824.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.71854
+    ],
+    "scale": 0.83,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the broken arch's foot, among what fell from it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 44,
+   "stroke": 14,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK239DMPLACE",
+    "base": "King of the Murkmire.esp:089EB0",
+    "kind": "rock",
+    "pos": [
+     -54697.97,
+     141357.64,
+     871.77
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.87417
+    ],
+    "scale": 0.89,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the broken arch's foot, among what fell from it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 45,
+   "stroke": 15,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK242DMPLACE",
+    "base": "King of the Murkmire.esp:089EB1",
+    "kind": "rock",
+    "pos": [
+     -54554.15,
+     141631.12,
+     853.69
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.1085
+    ],
+    "scale": 0.85,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the broken arch's foot, among what fell from it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 46,
+   "stroke": 15,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK243DMPLACE",
+    "base": "King of the Murkmire.esp:768242",
+    "kind": "tree",
+    "pos": [
+     -55392.8,
+     143492.87,
+     781.75
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.66788
+    ],
+    "scale": 0.81,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the foot of a column nobody clears: fern, grass and the stone that fell from the ramp",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 47,
+   "stroke": 16,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK245DMPLACE",
+    "base": "King of the Murkmire.esp:768246",
+    "kind": "tree",
+    "pos": [
+     -55501.14,
+     143530.7,
+     786.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.39269
+    ],
+    "scale": 1.01,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the foot of a column nobody clears: fern, grass and the stone that fell from the ramp",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 48,
+   "stroke": 16,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK248DMPLACE",
+    "base": "King of the Murkmire.esp:089EB1",
+    "kind": "rock",
+    "pos": [
+     -55533.15,
+     143278.71,
+     797.08
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.58903
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the foot of a column nobody clears: fern, grass and the stone that fell from the ramp",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 49,
+   "stroke": 17,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK253DMPLACE",
+    "base": "King of the Murkmire.esp:0F0ABB",
+    "kind": "tree",
+    "pos": [
+     -55404.4,
+     143294.55,
+     796.09
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.50181
+    ],
+    "scale": 0.91,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the foot of a column nobody clears: fern, grass and the stone that fell from the ramp",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 50,
+   "stroke": 17,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK256DMPLACE",
+    "base": "King of the Murkmire.esp:0F0ABC",
+    "kind": "tree",
+    "pos": [
+     -55610.0,
+     143393.21,
+     793.55
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.41264
+    ],
+    "scale": 0.81,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the foot of a column nobody clears: fern, grass and the stone that fell from the ramp",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 51,
+   "stroke": 18,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK258DMPLACE",
+    "base": "King of the Murkmire.esp:768246",
+    "kind": "tree",
+    "pos": [
+     -56529.75,
+     142863.28,
+     835.85
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.84865
+    ],
+    "scale": 0.9,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the foot of a column nobody clears: fern, grass and the stone that fell from the ramp",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 52,
+   "stroke": 19,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK269DMPLACE",
+    "base": "King of the Murkmire.esp:089EB2",
+    "kind": "rock",
+    "pos": [
+     -56747.88,
+     142848.26,
+     832.02
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.89632
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the foot of a column nobody clears: fern, grass and the stone that fell from the ramp",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 53,
+   "stroke": 20,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK271DMPLACE",
+    "base": "King of the Murkmire.esp:089EB0",
+    "kind": "rock",
+    "pos": [
+     -57123.03,
+     142073.24,
+     846.23
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.38654
+    ],
+    "scale": 0.94,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the foot of a column nobody clears: fern, grass and the stone that fell from the ramp",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 54,
+   "stroke": 21,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK277DMPLACE",
+    "base": "King of the Murkmire.esp:768242",
+    "kind": "tree",
+    "pos": [
+     -57254.2,
+     142056.13,
+     839.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.55609
+    ],
+    "scale": 0.97,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the foot of a column nobody clears: fern, grass and the stone that fell from the ramp",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 55,
+   "stroke": 21,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK280DMPLACE",
+    "base": "King of the Murkmire.esp:089EB1",
+    "kind": "rock",
+    "pos": [
+     -57008.24,
+     141876.61,
+     860.99
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.79343
+    ],
+    "scale": 1.02,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the foot of a column nobody clears: fern, grass and the stone that fell from the ramp",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 56,
+   "stroke": 22,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK283DMPLACE",
+    "base": "King of the Murkmire.esp:089EB0",
+    "kind": "rock",
+    "pos": [
+     -57240.64,
+     141809.75,
+     838.46
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.02911
+    ],
+    "scale": 1.05,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the foot of a column nobody clears: fern, grass and the stone that fell from the ramp",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 57,
+   "stroke": 23,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK288DMPLACE",
+    "base": "King of the Murkmire.esp:089EB1",
+    "kind": "rock",
+    "pos": [
+     -57108.31,
+     141806.86,
+     852.39
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.13387
+    ],
+    "scale": 1.14,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the foot of a column nobody clears: fern, grass and the stone that fell from the ramp",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 58,
+   "stroke": 23,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK294DMPLACE",
+    "base": "King of the Murkmire.esp:089EB2",
+    "kind": "rock",
+    "pos": [
+     -57306.81,
+     141918.58,
+     834.56
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.81801
+    ],
+    "scale": 0.99,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the foot of a column nobody clears: fern, grass and the stone that fell from the ramp",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 59,
+   "stroke": 24,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK296DMPLACE",
+    "base": "King of the Murkmire.esp:089EB1",
+    "kind": "rock",
+    "pos": [
+     -57201.66,
+     141082.77,
+     811.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.32783
+    ],
+    "scale": 0.86,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the foot of a column nobody clears: fern, grass and the stone that fell from the ramp",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 60,
+   "stroke": 25,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK299DMPLACE",
+    "base": "King of the Murkmire.esp:768240",
+    "kind": "tree",
+    "pos": [
+     -57328.87,
+     141094.75,
+     803.37
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.72376
+    ],
+    "scale": 1.03,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the foot of a column nobody clears: fern, grass and the stone that fell from the ramp",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 61,
+   "stroke": 25,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK301DMPLACE",
+    "base": "King of the Murkmire.esp:089EB1",
+    "kind": "rock",
+    "pos": [
+     -57107.15,
+     140891.85,
+     811.35
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.12266
+    ],
+    "scale": 0.84,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the foot of a column nobody clears: fern, grass and the stone that fell from the ramp",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 62,
+   "stroke": 26,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK303DMPLACE",
+    "base": "King of the Murkmire.esp:0F0ABB",
+    "kind": "tree",
+    "pos": [
+     -57114.5,
+     141001.57,
+     817.29
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.22684
+    ],
+    "scale": 0.81,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the foot of a column nobody clears: fern, grass and the stone that fell from the ramp",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 63,
+   "stroke": 26,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK305DMPLACE",
+    "base": "King of the Murkmire.esp:089EB1",
+    "kind": "rock",
+    "pos": [
+     -57363.4,
+     140823.48,
+     781.57
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.38797
+    ],
+    "scale": 1.12,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the foot of a column nobody clears: fern, grass and the stone that fell from the ramp",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 64,
+   "stroke": 27,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK317DMPLACE",
+    "base": "King of the Murkmire.esp:089EB0",
+    "kind": "rock",
+    "pos": [
+     -56841.94,
+     140207.08,
+     788.64
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.27844
+    ],
+    "scale": 1.06,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the foot of a column nobody clears: fern, grass and the stone that fell from the ramp",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 65,
+   "stroke": 28,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK320DMPLACE",
+    "base": "King of the Murkmire.esp:089EB2",
+    "kind": "rock",
+    "pos": [
+     -56985.36,
+     140206.91,
+     770.69
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.87104
+    ],
+    "scale": 1.12,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the foot of a column nobody clears: fern, grass and the stone that fell from the ramp",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 66,
+   "stroke": 28,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK330DMPLACE",
+    "base": "King of the Murkmire.esp:768246",
+    "kind": "tree",
+    "pos": [
+     -56791.46,
+     140095.15,
+     780.96
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.00059
+    ],
+    "scale": 1.01,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the foot of a column nobody clears: fern, grass and the stone that fell from the ramp",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 67,
+   "stroke": 29,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK332DMPLACE",
+    "base": "ArgoniaOwn.esp:00B069",
+    "kind": "rock",
+    "pos": [
+     -57001.65,
+     139950.2,
+     736.57
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.31678
+    ],
+    "scale": 1.01,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the foot of a column nobody clears: fern, grass and the stone that fell from the ramp",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 68,
+   "stroke": 30,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK343DMPLACE",
+    "base": "King of the Murkmire.esp:089EB0",
+    "kind": "rock",
+    "pos": [
+     -56190.3,
+     139647.9,
+     776.19
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.31564
+    ],
+    "scale": 0.86,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the foot of a column nobody clears: fern, grass and the stone that fell from the ramp",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 69,
+   "stroke": 31,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK348DMPLACE",
+    "base": "King of the Murkmire.esp:089EB1",
+    "kind": "rock",
+    "pos": [
+     -56290.27,
+     139657.19,
+     771.01
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.69949
+    ],
+    "scale": 0.97,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the foot of a column nobody clears: fern, grass and the stone that fell from the ramp",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 70,
+   "stroke": 31,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK350DMPLACE",
+    "base": "King of the Murkmire.esp:768246",
+    "kind": "tree",
+    "pos": [
+     -56101.77,
+     139469.76,
+     759.36
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.57096
+    ],
+    "scale": 0.83,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the foot of a column nobody clears: fern, grass and the stone that fell from the ramp",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 71,
+   "stroke": 32,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK353DMPLACE",
+    "base": "King of the Murkmire.esp:089EB2",
+    "kind": "rock",
+    "pos": [
+     -56374.26,
+     139378.84,
+     722.96
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.88127
+    ],
+    "scale": 1.17,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the foot of a column nobody clears: fern, grass and the stone that fell from the ramp",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 72,
+   "stroke": 33,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK362DMPLACE",
+    "base": "King of the Murkmire.esp:089EB0",
+    "kind": "rock",
+    "pos": [
+     -56259.92,
+     139330.75,
+     724.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.8726
+    ],
+    "scale": 1.11,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the foot of a column nobody clears: fern, grass and the stone that fell from the ramp",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 73,
+   "stroke": 33,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK367DMPLACE",
+    "base": "King of the Murkmire.esp:768242",
+    "kind": "tree",
+    "pos": [
+     -55381.65,
+     139442.35,
+     798.29
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.83079
+    ],
+    "scale": 0.98,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the foot of a column nobody clears: fern, grass and the stone that fell from the ramp",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 74,
+   "stroke": 34,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK370DMPLACE",
+    "base": "King of the Murkmire.esp:0F0ABB",
+    "kind": "tree",
+    "pos": [
+     -55489.59,
+     139493.57,
+     800.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.7312
+    ],
+    "scale": 0.97,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the foot of a column nobody clears: fern, grass and the stone that fell from the ramp",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 75,
+   "stroke": 34,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK373DMPLACE",
+    "base": "King of the Murkmire.esp:089EB2",
+    "kind": "rock",
+    "pos": [
+     -55350.21,
+     139223.86,
+     767.59
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.54274
+    ],
+    "scale": 0.92,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the foot of a column nobody clears: fern, grass and the stone that fell from the ramp",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 76,
+   "stroke": 35,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK376DMPLACE",
+    "base": "King of the Murkmire.esp:0F0ABB",
+    "kind": "tree",
+    "pos": [
+     -55581.5,
+     139205.25,
+     755.14
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.53277
+    ],
+    "scale": 0.94,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the foot of a column nobody clears: fern, grass and the stone that fell from the ramp",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 77,
+   "stroke": 36,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK388DMPLACE",
+    "base": "King of the Murkmire.esp:768240",
+    "kind": "tree",
+    "pos": [
+     -54869.11,
+     139652.03,
+     840.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.28603
+    ],
+    "scale": 1.07,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the foot of a column nobody clears: fern, grass and the stone that fell from the ramp",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 78,
+   "stroke": 37,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK391DMPLACE",
+    "base": "King of the Murkmire.esp:03A8AC",
+    "kind": "rock",
+    "pos": [
+     -54636.89,
+     139456.36,
+     816.04
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.59277
+    ],
+    "scale": 1.03,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the foot of a column nobody clears: fern, grass and the stone that fell from the ramp",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 79,
+   "stroke": 38,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK405DMPLACE",
+    "base": "King of the Murkmire.esp:089EB0",
+    "kind": "rock",
+    "pos": [
+     -54208.81,
+     140086.8,
+     875.42
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.89329
+    ],
+    "scale": 0.86,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the foot of a column nobody clears: fern, grass and the stone that fell from the ramp",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 80,
+   "stroke": 39,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK408DMPLACE",
+    "base": "King of the Murkmire.esp:768244",
+    "kind": "tree",
+    "pos": [
+     -54318.71,
+     140140.65,
+     881.71
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.1975
+    ],
+    "scale": 0.94,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the foot of a column nobody clears: fern, grass and the stone that fell from the ramp",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 81,
+   "stroke": 39,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK413DMPLACE",
+    "base": "King of the Murkmire.esp:089EB0",
+    "kind": "rock",
+    "pos": [
+     -54194.49,
+     139877.36,
+     860.67
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.34328
+    ],
+    "scale": 1.03,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the foot of a column nobody clears: fern, grass and the stone that fell from the ramp",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 82,
+   "stroke": 40,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK416DMPLACE",
+    "base": "King of the Murkmire.esp:768244",
+    "kind": "tree",
+    "pos": [
+     -54140.31,
+     139987.19,
+     868.97
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.73825
+    ],
+    "scale": 0.99,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the foot of a column nobody clears: fern, grass and the stone that fell from the ramp",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 83,
+   "stroke": 40,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK418DMPLACE",
+    "base": "King of the Murkmire.esp:089EB0",
+    "kind": "rock",
+    "pos": [
+     -54403.67,
+     139863.41,
+     861.69
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.73369
+    ],
+    "scale": 1.05,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the foot of a column nobody clears: fern, grass and the stone that fell from the ramp",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 84,
+   "stroke": 41,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK420DMPLACE",
+    "base": "King of the Murkmire.esp:768246",
+    "kind": "tree",
+    "pos": [
+     -54098.31,
+     140670.37,
+     885.14
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.81485
+    ],
+    "scale": 1.13,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the foot of a column nobody clears: fern, grass and the stone that fell from the ramp",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 85,
+   "stroke": 42,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK422DMPLACE",
+    "base": "King of the Murkmire.esp:768244",
+    "kind": "tree",
+    "pos": [
+     -54220.86,
+     140641.23,
+     886.08
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.21714
+    ],
+    "scale": 0.88,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the foot of a column nobody clears: fern, grass and the stone that fell from the ramp",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 86,
+   "stroke": 42,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK425DMPLACE",
+    "base": "King of the Murkmire.esp:768242",
+    "kind": "tree",
+    "pos": [
+     -53984.16,
+     140466.34,
+     880.87
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.40084
+    ],
+    "scale": 1.12,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the foot of a column nobody clears: fern, grass and the stone that fell from the ramp",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 87,
+   "stroke": 43,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK428DMPLACE",
+    "base": "King of the Murkmire.esp:089EB1",
+    "kind": "rock",
+    "pos": [
+     -54122.54,
+     141164.77,
+     864.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.98111
+    ],
+    "scale": 1.1,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the foot of a column nobody clears: fern, grass and the stone that fell from the ramp",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 88,
+   "stroke": 44,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK442DMPLACE",
+    "base": "King of the Murkmire.esp:089EB0",
+    "kind": "rock",
+    "pos": [
+     -54118.5,
+     140939.72,
+     877.67
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.41653
+    ],
+    "scale": 1.06,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the foot of a column nobody clears: fern, grass and the stone that fell from the ramp",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 89,
+   "stroke": 45,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK457DMPLACE",
+    "base": "King of the Murkmire.esp:768240",
+    "kind": "tree",
+    "pos": [
+     -54340.58,
+     140910.05,
+     885.41
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.71689
+    ],
+    "scale": 1.03,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the foot of a column nobody clears: fern, grass and the stone that fell from the ramp",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 90,
+   "stroke": 46,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK459DMPLACE",
+    "base": "King of the Murkmire.esp:03A8AC",
+    "kind": "rock",
+    "pos": [
+     -54344.84,
+     141135.61,
+     872.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.89658
+    ],
+    "scale": 0.85,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the foot of a column nobody clears: fern, grass and the stone that fell from the ramp",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 91,
+   "stroke": 47,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK462DMPLACE",
+    "base": "King of the Murkmire.esp:089EB0",
+    "kind": "rock",
+    "pos": [
+     -55676.13,
+     143330.6,
+     801.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.05752
+    ],
+    "scale": 1.18,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a fallen drum sunk in the grass",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 92,
+   "stroke": 48,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK477DMPLACE",
+    "base": "King of the Murkmire.esp:768246",
+    "kind": "tree",
+    "pos": [
+     -55819.57,
+     143327.67,
+     802.02
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.00784
+    ],
+    "scale": 1.18,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a fallen drum sunk in the grass",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 93,
+   "stroke": 48,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK479DMPLACE",
+    "base": "King of the Murkmire.esp:089EB0",
+    "kind": "rock",
+    "pos": [
+     -55645.72,
+     143082.62,
+     816.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.31773
+    ],
+    "scale": 1.03,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a fallen drum sunk in the grass",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 94,
+   "stroke": 49,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK490DMPLACE",
+    "base": "King of the Murkmire.esp:089EB1",
+    "kind": "rock",
+    "pos": [
+     -55932.16,
+     143125.02,
+     816.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.63872
+    ],
+    "scale": 0.83,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a fallen drum sunk in the grass",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 95,
+   "stroke": 50,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK507DMPLACE",
+    "base": "King of the Murkmire.esp:768242",
+    "kind": "tree",
+    "pos": [
+     -56314.57,
+     143144.3,
+     829.14
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.14139
+    ],
+    "scale": 0.9,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a fallen drum sunk in the grass",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 96,
+   "stroke": 51,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK513DMPLACE",
+    "base": "King of the Murkmire.esp:768240",
+    "kind": "tree",
+    "pos": [
+     -56416.03,
+     143159.51,
+     826.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.1384
+    ],
+    "scale": 0.95,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a fallen drum sunk in the grass",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 97,
+   "stroke": 51,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK516DMPLACE",
+    "base": "King of the Murkmire.esp:0F0ABB",
+    "kind": "tree",
+    "pos": [
+     -56148.77,
+     142898.52,
+     829.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.62731
+    ],
+    "scale": 0.83,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a fallen drum sunk in the grass",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 98,
+   "stroke": 52,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK525DMPLACE",
+    "base": "King of the Murkmire.esp:0F0ABC",
+    "kind": "tree",
+    "pos": [
+     -56151.32,
+     142988.85,
+     831.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.48433
+    ],
+    "scale": 0.88,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a fallen drum sunk in the grass",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 99,
+   "stroke": 52,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK534DMPLACE",
+    "base": "King of the Murkmire.esp:768242",
+    "kind": "tree",
+    "pos": [
+     -56176.0,
+     143006.56,
+     830.09
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.86215
+    ],
+    "scale": 1.07,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a fallen drum sunk in the grass",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 100,
+   "stroke": 52,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK537DMPLACE",
+    "base": "King of the Murkmire.esp:768240",
+    "kind": "tree",
+    "pos": [
+     -56474.32,
+     142976.23,
+     833.63
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.29762
+    ],
+    "scale": 0.89,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a fallen drum sunk in the grass",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 101,
+   "stroke": 53,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK546DMPLACE",
+    "base": "King of the Murkmire.esp:0F0ABC",
+    "kind": "tree",
+    "pos": [
+     -56476.66,
+     142896.35,
+     838.77
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.6137
+    ],
+    "scale": 1.15,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a fallen drum sunk in the grass",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 102,
+   "stroke": 53,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK549DMPLACE",
+    "base": "King of the Murkmire.esp:768242",
+    "kind": "tree",
+    "pos": [
+     -57077.19,
+     141534.65,
+     847.27
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.53118
+    ],
+    "scale": 1.17,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a fallen drum sunk in the grass",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 103,
+   "stroke": 54,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK558DMPLACE",
+    "base": "King of the Murkmire.esp:0F0ABC",
+    "kind": "tree",
+    "pos": [
+     -57077.08,
+     141646.29,
+     848.68
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.91713
+    ],
+    "scale": 1.06,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a fallen drum sunk in the grass",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 104,
+   "stroke": 54,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK585DMPLACE",
+    "base": "King of the Murkmire.esp:768240",
+    "kind": "tree",
+    "pos": [
+     -57403.7,
+     141514.56,
+     813.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.00782
+    ],
+    "scale": 0.84,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a fallen drum sunk in the grass",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 105,
+   "stroke": 55,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK588DMPLACE",
+    "base": "King of the Murkmire.esp:0F0ABB",
+    "kind": "tree",
+    "pos": [
+     -57475.45,
+     141516.1,
+     804.33
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.91163
+    ],
+    "scale": 0.98,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a fallen drum sunk in the grass",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 106,
+   "stroke": 55,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK591DMPLACE",
+    "base": "King of the Murkmire.esp:768244",
+    "kind": "tree",
+    "pos": [
+     -57232.92,
+     141244.61,
+     817.67
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.4771
+    ],
+    "scale": 1.1,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a fallen drum sunk in the grass",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 107,
+   "stroke": 56,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK594DMPLACE",
+    "base": "King of the Murkmire.esp:768242",
+    "kind": "tree",
+    "pos": [
+     -57232.52,
+     141330.44,
+     823.09
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.28998
+    ],
+    "scale": 1.11,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a fallen drum sunk in the grass",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 108,
+   "stroke": 56,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK606DMPLACE",
+    "base": "King of the Murkmire.esp:768240",
+    "kind": "tree",
+    "pos": [
+     -57563.75,
+     141338.49,
+     782.19
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.20425
+    ],
+    "scale": 0.9,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a fallen drum sunk in the grass",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 109,
+   "stroke": 57,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK607DMPLACE",
+    "base": "King of the Murkmire.esp:768246",
+    "kind": "tree",
+    "pos": [
+     -57527.62,
+     141247.25,
+     785.05
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.61629
+    ],
+    "scale": 0.84,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a fallen drum sunk in the grass",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 110,
+   "stroke": 57,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK616DMPLACE",
+    "base": "King of the Murkmire.esp:768246",
+    "kind": "tree",
+    "pos": [
+     -57229.92,
+     140653.43,
+     781.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.2747
+    ],
+    "scale": 0.91,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a fallen drum sunk in the grass",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 111,
+   "stroke": 58,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK619DMPLACE",
+    "base": "King of the Murkmire.esp:0F0ABC",
+    "kind": "tree",
+    "pos": [
+     -56988.48,
+     140700.32,
+     814.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.85318
+    ],
+    "scale": 1.09,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a fallen drum sunk in the grass",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 112,
+   "stroke": 58,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK622DMPLACE",
+    "base": "King of the Murkmire.esp:768244",
+    "kind": "tree",
+    "pos": [
+     -57088.0,
+     140705.96,
+     802.12
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.8441
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a fallen drum sunk in the grass",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 113,
+   "stroke": 58,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK625DMPLACE",
+    "base": "King of the Murkmire.esp:089EB1",
+    "kind": "rock",
+    "pos": [
+     -56941.64,
+     140461.72,
+     800.01
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.85021
+    ],
+    "scale": 1.11,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a fallen drum sunk in the grass",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 114,
+   "stroke": 59,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK637DMPLACE",
+    "base": "King of the Murkmire.esp:089EB2",
+    "kind": "rock",
+    "pos": [
+     -57251.77,
+     140502.67,
+     768.95
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.11941
+    ],
+    "scale": 1.09,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a fallen drum sunk in the grass",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 115,
+   "stroke": 60,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK649DMPLACE",
+    "base": "King of the Murkmire.esp:0F0ABB",
+    "kind": "tree",
+    "pos": [
+     -56590.66,
+     140105.04,
+     800.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.18743
+    ],
+    "scale": 0.8,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a fallen drum sunk in the grass",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 116,
+   "stroke": 61,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK661DMPLACE",
+    "base": "King of the Murkmire.esp:0F0ABB",
+    "kind": "tree",
+    "pos": [
+     -56455.9,
+     139825.64,
+     781.22
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.60719
+    ],
+    "scale": 0.91,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a fallen drum sunk in the grass",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 117,
+   "stroke": 62,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK667DMPLACE",
+    "base": "King of the Murkmire.esp:0F0ABC",
+    "kind": "tree",
+    "pos": [
+     -56456.45,
+     139929.31,
+     794.11
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.66997
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a fallen drum sunk in the grass",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 118,
+   "stroke": 62,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK682DMPLACE",
+    "base": "King of the Murkmire.esp:0F0ABC",
+    "kind": "tree",
+    "pos": [
+     -56794.48,
+     139895.45,
+     755.62
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.30287
+    ],
+    "scale": 0.95,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a fallen drum sunk in the grass",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 119,
+   "stroke": 63,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK685DMPLACE",
+    "base": "King of the Murkmire.esp:089EB2",
+    "kind": "rock",
+    "pos": [
+     -56404.67,
+     139509.86,
+     739.51
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.48692
+    ],
+    "scale": 0.9,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a fallen drum sunk in the grass",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 120,
+   "stroke": 64,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK706DMPLACE",
+    "base": "King of the Murkmire.esp:089EB1",
+    "kind": "rock",
+    "pos": [
+     -56734.85,
+     139676.73,
+     729.66
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.3401
+    ],
+    "scale": 1.05,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a fallen drum sunk in the grass",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 121,
+   "stroke": 65,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK709DMPLACE",
+    "base": "King of the Murkmire.esp:089EB2",
+    "kind": "rock",
+    "pos": [
+     -56733.01,
+     139569.51,
+     716.38
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.53808
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a fallen drum sunk in the grass",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 122,
+   "stroke": 65,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK711DMPLACE",
+    "base": "King of the Murkmire.esp:768242",
+    "kind": "tree",
+    "pos": [
+     -55875.33,
+     139510.05,
+     785.93
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.27839
+    ],
+    "scale": 0.83,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a fallen drum sunk in the grass",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 123,
+   "stroke": 66,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK714DMPLACE",
+    "base": "King of the Murkmire.esp:0F0ABB",
+    "kind": "tree",
+    "pos": [
+     -55965.51,
+     139531.91,
+     782.54
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.17167
+    ],
+    "scale": 0.86,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a fallen drum sunk in the grass",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 124,
+   "stroke": 66,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK717DMPLACE",
+    "base": "King of the Murkmire.esp:0F0ABC",
+    "kind": "tree",
+    "pos": [
+     -55818.49,
+     139275.7,
+     752.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.35124
+    ],
+    "scale": 1.03,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a fallen drum sunk in the grass",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 125,
+   "stroke": 67,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK720DMPLACE",
+    "base": "King of the Murkmire.esp:768240",
+    "kind": "tree",
+    "pos": [
+     -55819.35,
+     139366.54,
+     764.11
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.86648
+    ],
+    "scale": 0.86,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a fallen drum sunk in the grass",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 126,
+   "stroke": 67,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK723DMPLACE",
+    "base": "King of the Murkmire.esp:0F0ABC",
+    "kind": "tree",
+    "pos": [
+     -56130.19,
+     139345.74,
+     739.19
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.13892
+    ],
+    "scale": 1.06,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a fallen drum sunk in the grass",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 127,
+   "stroke": 68,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK725DMPLACE",
+    "base": "King of the Murkmire.esp:089EB2",
+    "kind": "rock",
+    "pos": [
+     -55199.44,
+     139746.48,
+     844.31
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.79661
+    ],
+    "scale": 1.01,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a fallen drum sunk in the grass",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 128,
+   "stroke": 69,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK737DMPLACE",
+    "base": "King of the Murkmire.esp:0F0ABC",
+    "kind": "tree",
+    "pos": [
+     -55142.79,
+     139537.78,
+     819.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.79125
+    ],
+    "scale": 0.81,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a fallen drum sunk in the grass",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 129,
+   "stroke": 70,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK740DMPLACE",
+    "base": "King of the Murkmire.esp:768240",
+    "kind": "tree",
+    "pos": [
+     -55439.35,
+     139648.67,
+     824.08
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.38941
+    ],
+    "scale": 0.95,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a fallen drum sunk in the grass",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 130,
+   "stroke": 71,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK742DMPLACE",
+    "base": "King of the Murkmire.esp:089EB1",
+    "kind": "rock",
+    "pos": [
+     -55421.06,
+     139570.01,
+     814.44
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.16557
+    ],
+    "scale": 0.96,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a fallen drum sunk in the grass",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 131,
+   "stroke": 71,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK745DMPLACE",
+    "base": "King of the Murkmire.esp:768242",
+    "kind": "tree",
+    "pos": [
+     -55218.75,
+     139390.46,
+     796.64
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.81606
+    ],
+    "scale": 1.16,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a fallen drum sunk in the grass",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 132,
+   "stroke": 72,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK747DMPLACE",
+    "base": "King of the Murkmire.esp:0F0ABC",
+    "kind": "tree",
+    "pos": [
+     -54993.29,
+     139421.38,
+     808.43
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.84478
+    ],
+    "scale": 0.89,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a fallen drum sunk in the grass",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 133,
+   "stroke": 72,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK750DMPLACE",
+    "base": "King of the Murkmire.esp:768246",
+    "kind": "tree",
+    "pos": [
+     -55083.31,
+     139442.36,
+     806.74
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.39716
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a fallen drum sunk in the grass",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 134,
+   "stroke": 72,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK753DMPLACE",
+    "base": "King of the Murkmire.esp:768246",
+    "kind": "tree",
+    "pos": [
+     -54936.63,
+     139201.94,
+     776.24
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.7472
+    ],
+    "scale": 1.17,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a fallen drum sunk in the grass",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 135,
+   "stroke": 73,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK756DMPLACE",
+    "base": "King of the Murkmire.esp:768240",
+    "kind": "tree",
+    "pos": [
+     -55241.49,
+     139254.32,
+     777.59
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.07198
+    ],
+    "scale": 0.88,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a fallen drum sunk in the grass",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 136,
+   "stroke": 74,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK762DMPLACE",
+    "base": "King of the Murkmire.esp:768242",
+    "kind": "tree",
+    "pos": [
+     -54492.72,
+     139990.42,
+     875.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.51377
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a fallen drum sunk in the grass",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 137,
+   "stroke": 75,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK765DMPLACE",
+    "base": "King of the Murkmire.esp:089EB2",
+    "kind": "rock",
+    "pos": [
+     -54590.53,
+     139994.8,
+     877.67
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.89809
+    ],
+    "scale": 1.12,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a fallen drum sunk in the grass",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 138,
+   "stroke": 75,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK776DMPLACE",
+    "base": "King of the Murkmire.esp:768246",
+    "kind": "tree",
+    "pos": [
+     -54464.6,
+     139753.45,
+     853.18
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.71019
+    ],
+    "scale": 0.96,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a fallen drum sunk in the grass",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 139,
+   "stroke": 76,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK779DMPLACE",
+    "base": "King of the Murkmire.esp:0F0ABC",
+    "kind": "tree",
+    "pos": [
+     -54756.0,
+     139895.83,
+     870.98
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.20591
+    ],
+    "scale": 0.95,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a fallen drum sunk in the grass",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 140,
+   "stroke": 77,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK782DMPLACE",
+    "base": "King of the Murkmire.esp:768244",
+    "kind": "tree",
+    "pos": [
+     -54755.13,
+     139806.9,
+     859.86
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.88231
+    ],
+    "scale": 0.92,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a fallen drum sunk in the grass",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 141,
+   "stroke": 77,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK786DMPLACE",
+    "base": "King of the Murkmire.esp:768246",
+    "kind": "tree",
+    "pos": [
+     -54232.73,
+     140429.34,
+     888.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.20766
+    ],
+    "scale": 0.87,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a fallen drum sunk in the grass",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 142,
+   "stroke": 78,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK789DMPLACE",
+    "base": "King of the Murkmire.esp:0F0ABC",
+    "kind": "tree",
+    "pos": [
+     -54322.52,
+     140466.24,
+     888.02
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.00071
+    ],
+    "scale": 1.01,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a fallen drum sunk in the grass",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 143,
+   "stroke": 78,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK790DMPLACE",
+    "base": "King of the Murkmire.esp:768242",
+    "kind": "tree",
+    "pos": [
+     -54413.45,
+     140429.76,
+     895.98
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.8759
+    ],
+    "scale": 0.9,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a fallen drum sunk in the grass",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 144,
+   "stroke": 78,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK793DMPLACE",
+    "base": "King of the Murkmire.esp:768242",
+    "kind": "tree",
+    "pos": [
+     -54171.9,
+     140306.97,
+     888.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.71593
+    ],
+    "scale": 0.82,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a fallen drum sunk in the grass",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 145,
+   "stroke": 79,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.LOOK796DMPLACE",
+    "base": "King of the Murkmire.esp:768244",
+    "kind": "tree",
+    "pos": [
+     -54474.61,
+     140277.51,
+     888.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.1505
+    ],
+    "scale": 0.87,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a fallen drum sunk in the grass",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 146,
+   "stroke": 80,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.IVY010",
+    "base": "Skyrim.esm:0E9623",
+    "kind": "plant",
+    "pos": [
+     -55491.92,
+     143471.71,
+     917.54
+    ],
+    "rot": [
+     0,
+     0,
+     2.7365
+    ],
+    "scale": 0.36,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "marsh climber up the foot of a column of the spiral (record: half covered with vine)",
+    "tier": "AGENT_INVENTED",
+    "added": true
+   },
+   "n": 147,
+   "stroke": 81,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.IVY011",
+    "base": "Skyrim.esm:0E9623",
+    "kind": "plant",
+    "pos": [
+     -55497.3,
+     143352.7,
+     885.36
+    ],
+    "rot": [
+     0,
+     0,
+     0.5365
+    ],
+    "scale": 0.27,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "marsh climber up the foot of a column of the spiral (record: half covered with vine)",
+    "tier": "AGENT_INVENTED",
+    "added": true
+   },
+   "n": 148,
+   "stroke": 81,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.IVY020",
+    "base": "Skyrim.esm:0E9623",
+    "kind": "plant",
+    "pos": [
+     -56656.55,
+     143056.6,
+     937.22
+    ],
+    "rot": [
+     0,
+     0,
+     3.03056
+    ],
+    "scale": 0.3,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "marsh climber up the foot of a column of the spiral (record: half covered with vine)",
+    "tier": "AGENT_INVENTED",
+    "added": true
+   },
+   "n": 149,
+   "stroke": 81,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.IVY030",
+    "base": "Skyrim.esm:0E9623",
+    "kind": "plant",
+    "pos": [
+     -57229.86,
+     141953.04,
+     971.76
+    ],
+    "rot": [
+     0,
+     0,
+     1.75963
+    ],
+    "scale": 0.36,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "marsh climber up the foot of a column of the spiral (record: half covered with vine)",
+    "tier": "AGENT_INVENTED",
+    "added": true
+   },
+   "n": 150,
+   "stroke": 81,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.IVY031",
+    "base": "Skyrim.esm:0E9623",
+    "kind": "plant",
+    "pos": [
+     -57120.17,
+     141871.08,
+     945.09
+    ],
+    "rot": [
+     0,
+     0,
+     5.84281
+    ],
+    "scale": 0.27,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "marsh climber up the foot of a column of the spiral (record: half covered with vine)",
+    "tier": "AGENT_INVENTED",
+    "added": true
+   },
+   "n": 151,
+   "stroke": 81,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.IVY040",
+    "base": "Skyrim.esm:0E9623",
+    "kind": "plant",
+    "pos": [
+     -57337.46,
+     140983.03,
+     894.39
+    ],
+    "rot": [
+     0,
+     0,
+     2.08868
+    ],
+    "scale": 0.3,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "marsh climber up the foot of a column of the spiral (record: half covered with vine)",
+    "tier": "AGENT_INVENTED",
+    "added": true
+   },
+   "n": 152,
+   "stroke": 81,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.IVY050",
+    "base": "Skyrim.esm:0E9623",
+    "kind": "plant",
+    "pos": [
+     -56974.87,
+     140004.93,
+     871.01
+    ],
+    "rot": [
+     0,
+     0,
+     0.81626
+    ],
+    "scale": 0.36,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "marsh climber up the foot of a column of the spiral (record: half covered with vine)",
+    "tier": "AGENT_INVENTED",
+    "added": true
+   },
+   "n": 153,
+   "stroke": 81,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.IVY051",
+    "base": "Skyrim.esm:0E9623",
+    "kind": "plant",
+    "pos": [
+     -56835.76,
+     140048.05,
+     863.72
+    ],
+    "rot": [
+     0,
+     0,
+     4.89945
+    ],
+    "scale": 0.27,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "marsh climber up the foot of a column of the spiral (record: half covered with vine)",
+    "tier": "AGENT_INVENTED",
+    "added": true
+   },
+   "n": 154,
+   "stroke": 81,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.IVY060",
+    "base": "Skyrim.esm:0E9623",
+    "kind": "plant",
+    "pos": [
+     -56339.85,
+     139466.48,
+     839.57
+    ],
+    "rot": [
+     0,
+     0,
+     1.14716
+    ],
+    "scale": 0.3,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "marsh climber up the foot of a column of the spiral (record: half covered with vine)",
+    "tier": "AGENT_INVENTED",
+    "added": true
+   },
+   "n": 155,
+   "stroke": 81,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.IVY070",
+    "base": "Skyrim.esm:0E9623",
+    "kind": "plant",
+    "pos": [
+     -55464.13,
+     139243.46,
+     890.3
+    ],
+    "rot": [
+     0,
+     0,
+     6.1567
+    ],
+    "scale": 0.36,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "marsh climber up the foot of a column of the spiral (record: half covered with vine)",
+    "tier": "AGENT_INVENTED",
+    "added": true
+   },
+   "n": 156,
+   "stroke": 81,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.IVY071",
+    "base": "Skyrim.esm:0E9623",
+    "kind": "plant",
+    "pos": [
+     -55415.49,
+     139386.38,
+     885.29
+    ],
+    "rot": [
+     0,
+     0,
+     3.9567
+    ],
+    "scale": 0.27,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "marsh climber up the foot of a column of the spiral (record: half covered with vine)",
+    "tier": "AGENT_INVENTED",
+    "added": true
+   },
+   "n": 157,
+   "stroke": 81,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.IVY080",
+    "base": "Skyrim.esm:0E9623",
+    "kind": "plant",
+    "pos": [
+     -54795.16,
+     139447.31,
+     915.49
+    ],
+    "rot": [
+     0,
+     0,
+     0.20373
+    ],
+    "scale": 0.3,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "marsh climber up the foot of a column of the spiral (record: half covered with vine)",
+    "tier": "AGENT_INVENTED",
+    "added": true
+   },
+   "n": 158,
+   "stroke": 81,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.IVY090",
+    "base": "Skyrim.esm:0E9623",
+    "kind": "plant",
+    "pos": [
+     -54227.71,
+     139931.91,
+     994.1
+    ],
+    "rot": [
+     0,
+     0,
+     5.21488
+    ],
+    "scale": 0.36,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "marsh climber up the foot of a column of the spiral (record: half covered with vine)",
+    "tier": "AGENT_INVENTED",
+    "added": true
+   },
+   "n": 159,
+   "stroke": 81,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.IVY091",
+    "base": "Skyrim.esm:0E9623",
+    "kind": "plant",
+    "pos": [
+     -54316.66,
+     140058.28,
+     969.79
+    ],
+    "rot": [
+     0,
+     0,
+     3.01488
+    ],
+    "scale": 0.27,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "marsh climber up the foot of a column of the spiral (record: half covered with vine)",
+    "tier": "AGENT_INVENTED",
+    "added": true
+   },
+   "n": 160,
+   "stroke": 81,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.IVY100",
+    "base": "Skyrim.esm:0E9623",
+    "kind": "plant",
+    "pos": [
+     -54076.26,
+     140473.15,
+     989.72
+    ],
+    "rot": [
+     0,
+     0,
+     5.54362
+    ],
+    "scale": 0.3,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "marsh climber up the foot of a column of the spiral (record: half covered with vine)",
+    "tier": "AGENT_INVENTED",
+    "added": true
+   },
+   "n": 161,
+   "stroke": 81,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.IVY110",
+    "base": "Skyrim.esm:0E9623",
+    "kind": "plant",
+    "pos": [
+     -54149.61,
+     141076.34,
+     998.26
+    ],
+    "rot": [
+     0,
+     0,
+     4.27126
+    ],
+    "scale": 0.36,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "marsh climber up the foot of a column of the spiral (record: half covered with vine)",
+    "tier": "AGENT_INVENTED",
+    "added": true
+   },
+   "n": 162,
+   "stroke": 81,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.IVY111",
+    "base": "Skyrim.esm:0E9623",
+    "kind": "plant",
+    "pos": [
+     -54306.7,
+     141078.55,
+     966.06
+    ],
+    "rot": [
+     0,
+     0,
+     2.07126
+    ],
+    "scale": 0.27,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "marsh climber up the foot of a column of the spiral (record: half covered with vine)",
+    "tier": "AGENT_INVENTED",
+    "added": true
+   },
+   "n": 163,
+   "stroke": 81,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.PACK",
+    "base": "Dragonborn.esm:039F87",
+    "kind": "container",
+    "pos": [
+     -58016,
+     142440,
+     756.0
+    ],
+    "rot": [
+     0,
+     0,
+     0.6
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a looter's pack beside the ward-stake he pulled up, in sight of the way in",
+    "tier": "AGENT_INVENTED",
+    "added": true,
+    "note": {
+     "name": "To Whoever Digs Here Next",
+     "text": "I pulled four of the Argonians' stakes so that we could bring the cart up. That is all I have done wrong here, and I am sorry for it now.\n\nThe dead stand at the arch. There are three of them with old Ayleid blades, and a ghost behind them on the stair. I threw stones and they came after me as far as the stakes used to stand.\n\nBrannic went past them in the night. He said the blue stones in the chapel would sell to any mage, and that a mage who breaks one in his hand gets his magicka back at once. I have one that he threw up to me. He went down again for the reliquary with our lockpicks in his bag, and he shouted that the water only came to his thigh. Then something in the water took him. I heard it move, and it was as long as a boat.\n\nDo not come alone, and do not go down to the water until you have dealt with the dead above it. I am walking home."
+    }
+   },
+   "n": 164,
+   "stroke": 81,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.PICK",
+    "base": "Skyrim.esm:0E3C16",
+    "kind": "clutter",
+    "pos": [
+     -57961,
+     142470,
+     766.88
+    ],
+    "rot": [
+     0,
+     0,
+     2.2
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "his pick, left with the pack",
+    "tier": "AGENT_INVENTED",
+    "added": true
+   },
+   "n": 165,
+   "stroke": 81,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.NEWSTAKE",
+    "base": "ArgonianLakeHouse.esl:000013",
+    "kind": "clutter",
+    "pos": [
+     -58161,
+     142550,
+     743.82
+    ],
+    "rot": [
+     1.5708,
+     0,
+     0.9
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a new ward-stake, cut fresh and laid ready beside the pulled one: somebody from Jal-Veesa is setting them back",
+    "tier": "AGENT_INVENTED",
+    "added": true
+   },
+   "n": 166,
+   "stroke": 81,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.CASK",
+    "base": "King of the Murkmire.esp:735216",
+    "kind": "container",
+    "pos": [
+     -54700,
+     142330,
+     819.12
+    ],
+    "rot": [
+     0,
+     0,
+     3.7001
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "an Ayleid cask at the stair's foot, behind the dead who stand at the arch",
+    "tier": "AGENT_INVENTED",
+    "added": true
+   },
+   "n": 167,
+   "stroke": 81,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "call": "fault",
+   "id": "nenria.FALL10",
+   "why": "its edge stood 68 over the grass",
+   "before": {
+    "pos": [
+     -55088.88,
+     139278.8,
+     790.25
+    ],
+    "rot": [
+     1.59062,
+     0,
+     2.53607
+    ],
+    "scale": 0.742
+   },
+   "n": 168,
+   "after": {
+    "pos": [
+     -55088.88,
+     139278.8,
+     735.25
+    ],
+    "rot": [
+     1.59062,
+     0,
+     2.53607
+    ],
+    "scale": 0.742
+   },
+   "stroke": 81,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "NyhusAyleidRuin",
+   "id": "Nyhus.esp:08B758",
+   "call": "fault",
+   "before": {
+    "id": "Nyhus.esp:08B758",
+    "edid": null,
+    "base": "Nyhus.esp:08B719",
+    "kind": "clutter",
+    "pos": [
+     1691.2251,
+     -507.4454,
+     189.6168
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [
+     "dont_havok_settle"
+    ],
+    "src": "Nyhus.esp:08B758",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 169,
+   "stroke": 82,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "NyhusAyleidRuin",
+   "id": "Nyhus.esp:08B759",
+   "call": "fault",
+   "before": {
+    "id": "Nyhus.esp:08B759",
+    "edid": null,
+    "base": "Nyhus.esp:08B719",
+    "kind": "clutter",
+    "pos": [
+     2110.5388,
+     -504.74902,
+     189.6168
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [
+     "dont_havok_settle"
+    ],
+    "src": "Nyhus.esp:08B759",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 170,
+   "stroke": 82,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "NyhusAyleidRuin",
+   "id": "Nyhus.esp:08B74B",
+   "call": "fault",
+   "before": {
+    "id": "Nyhus.esp:08B74B",
+    "edid": null,
+    "base": "Nyhus.esp:08B748",
+    "kind": "container",
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Nyhus.esp:08B74B",
+    "seat": {
+     "mode": "free"
+    },
+    "pos": [
+     1132.6536,
+     -3222.6746,
+     -537.5399
+    ]
+   },
+   "n": 171,
+   "stroke": 82,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "nenria.CASK",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -54700,
+     142330,
+     819.12
+    ],
+    "rot": [
+     0,
+     0,
+     3.7001
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -54169.0,
+     142303.0,
+     805.02
+    ],
+    "rot": [
+     0,
+     0,
+     3.7001
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 172,
+   "stroke": 83,
+   "at": "2026-12-24T11:58:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "nenria.CASK",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -54169.0,
+     142303.0,
+     805.02
+    ],
+    "rot": [
+     0,
+     0,
+     3.7001
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -54491.0,
+     142258.0,
+     822.52
+    ],
+    "rot": [
+     0,
+     0,
+     5.2709
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 173,
+   "stroke": 84,
+   "at": "2026-12-24T11:58:17Z"
+  }
+ ]
+}

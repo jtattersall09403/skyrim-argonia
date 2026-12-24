@@ -1,0 +1,273 @@
+{
+ "save_id": "agent-20261224T123856",
+ "place_id": "nenria",
+ "name": "Welkynd stones lit at the stair's head and in the undercroft",
+ "at": "2026-12-24T12:38:56Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.TOPSTONE",
+    "base": "ccBGSSSE037-Curios.esl:000800",
+    "kind": "clutter",
+    "pos": [
+     -55205,
+     141200,
+     920
+    ],
+    "rot": [
+     0,
+     0,
+     0.7
+    ],
+    "scale": 1.6,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a Welkynd stone lit at the head of the stair, before the hollow column's door: the light a watcher at Jal-Veesa's weirs sees among the ruins at night",
+    "tier": "AGENT_INVENTED",
+    "added": true
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-24T12:38:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.TOPLIGHT",
+    "base": "Skyrim.esm:0FFF48",
+    "kind": "light",
+    "pos": [
+     -55205,
+     141200,
+     975
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "radius": 420,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the glow of the Welkynd stone at the stair's head",
+    "tier": "AGENT_INVENTED",
+    "added": true
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-24T12:38:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "NyhusAyleidRuin",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.IN_cryptstone",
+    "base": "ccBGSSSE037-Curios.esl:000800",
+    "kind": "clutter",
+    "pos": [
+     1212,
+     -3218,
+     -536
+    ],
+    "rot": [
+     0,
+     0,
+     0.4
+    ],
+    "scale": 1.6,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Welkynd stone that lights by itself in the undercroft (the record's hook), beside the reliquary",
+    "tier": "AGENT_INVENTED",
+    "added": true
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-24T12:38:56Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "NyhusAyleidRuin",
+   "call": "fault",
+   "ref": {
+    "id": "nenria.IN_cryptlight",
+    "base": "Skyrim.esm:0FFF48",
+    "kind": "light",
+    "pos": [
+     1205,
+     -3175,
+     -500
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "radius": 300,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the glow of the Welkynd stone beside the reliquary",
+    "tier": "AGENT_INVENTED",
+    "added": true
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-24T12:38:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "nenria.TOPSTONE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -55205,
+     141200,
+     920
+    ],
+    "rot": [
+     0,
+     0,
+     0.7
+    ],
+    "scale": 1.6,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -55180.0,
+     141160.0,
+     919.0
+    ],
+    "rot": [
+     0,
+     0,
+     0.7
+    ],
+    "scale": 1.6,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 5,
+   "stroke": 2,
+   "at": "2026-12-24T12:38:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "nenria.TOPLIGHT",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -55205,
+     141200,
+     975
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -55180.0,
+     141160.0,
+     974.0
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 6,
+   "stroke": 2,
+   "at": "2026-12-24T12:38:56Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "nenria.TOPLIGHT",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -55180.0,
+     141160.0,
+     974.0
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -55150.0,
+     141115.0,
+     974.0
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 7,
+   "stroke": 3,
+   "at": "2026-12-24T12:38:56Z"
+  }
+ ]
+}

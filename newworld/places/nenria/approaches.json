@@ -1,0 +1,44 @@
+{
+ "idea": "White columns climb a green mound in a spiral, and the hall they climb to has no roof: a traveller on the road sees them before anything else, then the stakes round the mound, then the gap where one has been pulled up.",
+ "heart": [
+  -55200,
+  140900
+ ],
+ "landmarks": [
+  {
+   "id": "hall",
+   "name": "the hollow hall at the top of the spiral",
+   "refs": [
+    "nenria.M3GP6X53XWA3VSFX544P3AQR6Q"
+   ]
+  }
+ ],
+ "ways": [
+  {
+   "id": "road",
+   "name": "the road past Teel-Fen Weir",
+   "kind": "road",
+   "road": "320",
+   "threshold": [
+    -58169,
+    142975
+   ],
+   "route": [
+    [
+     -59570,
+     145734
+    ],
+    [
+     -59056,
+     144591
+    ],
+    [
+     -58581,
+     143424
+    ]
+   ],
+   "why": "the minor road comes in through the gap in the stakes, past the looter's pack, and ends before the broken arch at the stair's foot",
+   "landmark": "hall"
+  }
+ ]
+}

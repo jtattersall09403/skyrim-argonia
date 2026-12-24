@@ -31,6 +31,18 @@ static class Stock
                 ctx.Localize(o);
                 ctx.Mod.Keys.Add(o);
             }
+        // a note of ours lying in a container: a copy of a plain vanilla sheet under our name, with our words
+        if (stock.TryGetProperty("notes", out var papers) && papers.ValueKind == JsonValueKind.Array)
+            foreach (var k in papers.EnumerateArray().Where(k => k.ValueKind == JsonValueKind.Object))
+            {
+                var o = (Book)People.Cache.Resolve<IBookGetter>(ctx.Link(k.GetProperty("from").GetString()!)).Duplicate(C.Fk(k.GetProperty("fk").GetString()!));
+                o.EditorID = k.GetProperty("edid").GetString();
+                o.Name = new Mutagen.Bethesda.Strings.TranslatedString(Mutagen.Bethesda.Strings.Language.English, k.GetProperty("name").GetString()!);
+                o.BookText = new Mutagen.Bethesda.Strings.TranslatedString(Mutagen.Bethesda.Strings.Language.English, k.GetProperty("text").GetString()!);
+                o.Description = null; o.Value = 0;
+                ctx.Localize(o);
+                ctx.Mod.Books.Add(o);
+            }
         foreach (var c in stock.GetProperty("containers").EnumerateArray())
         {
             var from = ctx.Link(c.GetProperty("from").GetString()!);

@@ -529,6 +529,8 @@ gold alone (a new thing keeps none of its base's contents); a `name` on any othe
    vanilla's plain key under the row's name, "Strongbox Key"), set as that lock's key and placed with its one holder:
    in the person's inventory, in the named container, or as a placed ref at the position. A key on a container with
    no lock, or a holder the place does not have, is a problem.
+   A container ref with a `note` ({name, text}, on its row in the place's `refs.jsonl`) also holds one paper of ours
+   (`ANP_<place>_NoteNNN`, a copy of vanilla's plain sheet under the note's name, with its text).
 2. A `stock_loose` row: a kept ref keeps its place with the row's owner and count; a new one is a placed ref of the item
    at `pos`, or on the named container's top (its record bounds). A significant loose ref of the place with no row is
    not built.

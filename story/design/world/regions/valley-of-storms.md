@@ -161,7 +161,7 @@ It is to be built from Ree-An-Wo in King of the Murkmire.esp (a hamlet: 31 build
 
 ### Nenria
 
-A Barsaebic Ayleid ruin, about 140 m across, sited on swamp, whose culture the data does not say. In 4E 201 it is ruined, held by Wild; the Veesa-Teeleel watch it from a distance; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:nenria -->
+A Barsaebic Ayleid ruin, about 140 m across, sited on swamp, whose culture the data does not say. In 4E 201 it is ruined, held by Wild; the Veesa-Teeleel watch it from a distance; nobody lives there. It is drafted: its place files are in newworld/places/nenria. <!-- place:nenria -->
 
 Nenria is a small Barsaebic Ayleid hall in the marsh south of Jal-Veesa. The Barsaebics settled this country after 1E 198 and left halls round Silyanorn and Loriasel; this one stands among them, and its name is of Ayleid shape. <!-- place_note:nenria/overview --> Half-flooded and avoided. The Veesa-Teeleel call it sick ground and do not let their own people go near it. <!-- place_note:nenria/present --> The ruin has no residents; a hermit scavenger sometimes lives there. <!-- place_note:nenria/people --> Barsaebic Ayleids settled this country after 1E 198 and were beaten by the Hist, by legend. Of this hall, the wardens know only that their grandmothers ringed it with stakes. <!-- place_note:nenria/history -->
 

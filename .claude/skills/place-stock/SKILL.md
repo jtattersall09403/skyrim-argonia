@@ -173,6 +173,8 @@ a trader sells first what the place itself makes, and each household keeps the t
   it, why}, named for the container ("Strongbox Key") and held by that person (`person`), in another container
   (`in`) or at a spot (`pos`). The build makes the key, sets it as the lock's key and places it; a lock nobody keeps
   stays keyless, to be picked.
+- A written paper that lies in a container (a looter's note, a list) is the container ref's `note` {name, text} on its
+  row in the place's `refs.jsonl`, added with the ref; the build makes the paper and puts it in.
 - The owner is a person, a household or a faction, so that taking it is stealing. Only bodies, the wild and the
   ruined are nobody's.
 - On wild ground the tier follows the place's reward band: the way in is stocked one tier below it, and the

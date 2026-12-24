@@ -1,0 +1,383 @@
+{
+ "place_id": "nenria",
+ "about": "Nenria's stock (place-stock): a ruined Ayleid hall that nobody lives in. The best of it lies deepest: the reliquary at the undercroft altar (T4), the knight's armour and the Welkynd stones in the chapel, the cask at the stair's foot (T3), and small grave goods and looters' things along the way.",
+ "facts": {
+  "wealth": null,
+  "ceiling": "T4",
+  "open": "T3",
+  "danger": "D4",
+  "why": "ruined: no residents' wealth; the reward band D4 sets it (T4 at the hardest spot, T3 along the way)"
+ },
+ "goods": [],
+ "containers": [
+  {
+   "ref": "nenria.IN_reliquary",
+   "space": "NyhusAyleidRuin",
+   "kind": "boss-chest",
+   "lock": "Expert",
+   "security": "S4",
+   "tier": "T4",
+   "gold": 520,
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:4CF86F",
+     "count": 1,
+     "worn": false,
+     "why": "a gilded Ayleid sword laid with the dead king's own things"
+    },
+    {
+     "item": "Skyrim.esm:087835",
+     "count": 1,
+     "worn": false,
+     "why": "a gold necklace set with gems, grave goods of the hall's lord"
+    },
+    {
+     "item": "Skyrim.esm:02E4F4",
+     "count": 1,
+     "worn": false,
+     "why": "a greater soul gem: the Ayleids fed their stones with souls"
+    },
+    {
+     "item": "ccBGSSSE037-Curios.esl:000801",
+     "count": 1,
+     "worn": false,
+     "why": "a flawed Varla stone, the rarest thing an Ayleid hall gives up"
+    }
+   ],
+   "why": "the record's boss chest at the undercroft altar, past the dead, the ghost-knight and the two snakes: the place's ceiling, T4",
+   "cites": [
+    "place_note:nenria/present"
+   ]
+  },
+  {
+   "ref": "nenria.CASK",
+   "space": "exterior",
+   "kind": "chest",
+   "lock": null,
+   "security": "S0",
+   "tier": "T3",
+   "gold": 180,
+   "items": [
+    {
+     "item": "Skyrim.esm:0877D5",
+     "count": 1,
+     "worn": false,
+     "why": "a gold necklace, put by in the hall's own cask"
+    },
+    {
+     "item": "Skyrim.esm:02E4E6",
+     "count": 1,
+     "worn": false,
+     "why": "a common soul gem"
+    }
+   ],
+   "why": "the cask at the stair's foot, behind the three dead and the ghost at the arch: along the way, T3",
+   "cites": [
+    "place_note:nenria/present"
+   ]
+  },
+  {
+   "ref": "nenria.PACK",
+   "space": "exterior",
+   "kind": "satchel",
+   "lock": null,
+   "security": "S0",
+   "tier": "T2",
+   "gold": 35,
+   "items": [
+    {
+     "item": "ccBGSSSE037-Curios.esl:000800",
+     "count": 1,
+     "worn": false,
+     "why": "the one Welkynd stone his partner threw up to him: it shows a player what lies in the chapel"
+    },
+    {
+     "item": "Skyrim.esm:03EADE",
+     "count": 1,
+     "worn": false,
+     "why": "a healing potion he had no time to go back for"
+    }
+   ],
+   "why": "a looter's pack left beside the stake he pulled up, with his note",
+   "cites": [
+    "place_note:nenria/present"
+   ]
+  },
+  {
+   "ref": "nenria.IN_satchel",
+   "space": "NyhusAyleidRuin",
+   "kind": "satchel",
+   "lock": null,
+   "security": "S0",
+   "tier": "T2",
+   "gold": 45,
+   "items": [
+    {
+     "item": "Skyrim.esm:039BE4",
+     "count": 1,
+     "worn": false,
+     "why": "a strong healing potion he did not live to drink"
+    },
+    {
+     "item": "Skyrim.esm:03EAE3",
+     "count": 1,
+     "worn": false,
+     "why": "a healing potion"
+    }
+   ],
+   "why": "the satchel of a looter whose bones lie in the hall",
+   "cites": [
+    "place_note:nenria/present"
+   ]
+  },
+  {
+   "ref": "nenria.IN_drownedpack",
+   "space": "NyhusAyleidRuin",
+   "kind": "satchel",
+   "lock": null,
+   "security": "S0",
+   "tier": "T2",
+   "gold": 60,
+   "items": [
+    {
+     "item": "Skyrim.esm:00000A",
+     "count": 6,
+     "worn": false,
+     "why": "the lockpicks he brought for the reliquary (the looter's note)"
+    },
+    {
+     "item": "Skyrim.esm:03EAE3",
+     "count": 1,
+     "worn": false,
+     "why": "a healing potion"
+    }
+   ],
+   "why": "Brannic's pack beside his bones under the water: the picks for the Expert lock lie in it",
+   "cites": [
+    "place_note:nenria/present"
+   ]
+  },
+  {
+   "ref": "nenria.IN_jarhall1",
+   "space": "NyhusAyleidRuin",
+   "kind": "urn",
+   "lock": null,
+   "security": "S0",
+   "tier": "T1",
+   "gold": 8,
+   "items": [],
+   "why": "an offering jar of the hall: a few old coins in the dust at the bottom",
+   "cites": [
+    "place_note:nenria/present"
+   ]
+  },
+  {
+   "ref": "nenria.IN_jarhall2",
+   "space": "NyhusAyleidRuin",
+   "kind": "urn",
+   "lock": null,
+   "security": "S0",
+   "tier": "T1",
+   "gold": 12,
+   "items": [],
+   "why": "an offering jar of the hall: a few old coins in the dust at the bottom",
+   "cites": [
+    "place_note:nenria/present"
+   ]
+  },
+  {
+   "ref": "nenria.IN_jarchapel",
+   "space": "NyhusAyleidRuin",
+   "kind": "urn",
+   "lock": null,
+   "security": "S0",
+   "tier": "T1",
+   "gold": 15,
+   "items": [],
+   "why": "an offering jar of the hall: a few old coins in the dust at the bottom",
+   "cites": [
+    "place_note:nenria/present"
+   ]
+  },
+  {
+   "ref": "Nyhus.esp:08B74A",
+   "space": "NyhusAyleidRuin",
+   "kind": "corpse",
+   "lock": null,
+   "security": "S0",
+   "tier": "T2",
+   "gold": 40,
+   "items": [],
+   "why": "grave goods in a stone coffin of the undercroft",
+   "cites": [
+    "place_note:nenria/present"
+   ]
+  },
+  {
+   "ref": "Nyhus.esp:08B74C",
+   "space": "NyhusAyleidRuin",
+   "kind": "corpse",
+   "lock": null,
+   "security": "S0",
+   "tier": "T2",
+   "gold": 25,
+   "items": [],
+   "why": "grave goods in a stone coffin of the undercroft",
+   "cites": [
+    "place_note:nenria/present"
+   ]
+  },
+  {
+   "ref": "Nyhus.esp:08B74D",
+   "space": "NyhusAyleidRuin",
+   "kind": "corpse",
+   "lock": null,
+   "security": "S0",
+   "tier": "T2",
+   "gold": 35,
+   "items": [
+    {
+     "item": "Skyrim.esm:063B45",
+     "count": 1,
+     "worn": false,
+     "why": "a garnet from a grave ring whose setting has gone"
+    }
+   ],
+   "why": "grave goods in a stone coffin of the undercroft",
+   "cites": [
+    "place_note:nenria/present"
+   ]
+  },
+  {
+   "ref": "Nyhus.esp:08E7EC",
+   "space": "NyhusAyleidRuin",
+   "kind": "corpse",
+   "lock": null,
+   "security": "S0",
+   "tier": "T2",
+   "gold": 20,
+   "items": [],
+   "why": "grave goods in a stone coffin of the undercroft",
+   "cites": [
+    "place_note:nenria/present"
+   ]
+  },
+  {
+   "ref": "Nyhus.esp:08E7ED",
+   "space": "NyhusAyleidRuin",
+   "kind": "corpse",
+   "lock": null,
+   "security": "S0",
+   "tier": "T3",
+   "gold": 45,
+   "items": [
+    {
+     "item": "Skyrim.esm:0877B1",
+     "count": 1,
+     "worn": false,
+     "why": "a silver ring with a ruby, the dead's own"
+    }
+   ],
+   "why": "grave goods in a stone coffin of the undercroft",
+   "cites": [
+    "place_note:nenria/present"
+   ]
+  }
+ ],
+ "loose": [
+  {
+   "id": "nenria.IN_stonew",
+   "space": "NyhusAyleidRuin",
+   "item": "ccBGSSSE037-Curios.esl:000800",
+   "count": 1,
+   "why": "a Welkynd stone in the chapel's west holder: the record's stones, free to whoever passes the ghost-knight"
+  },
+  {
+   "id": "nenria.IN_stonee",
+   "space": "NyhusAyleidRuin",
+   "item": "ccBGSSSE037-Curios.esl:000800",
+   "count": 1,
+   "why": "a Welkynd stone in the chapel's east holder"
+  },
+  {
+   "id": "nenria.IN_cuirass",
+   "space": "NyhusAyleidRuin",
+   "item": "King of the Murkmire.esp:4CF86B",
+   "count": 1,
+   "why": "the ghost-knight's own cuirass on the chapel's table, his to defend"
+  },
+  {
+   "id": "nenria.IN_gaunts",
+   "space": "NyhusAyleidRuin",
+   "item": "King of the Murkmire.esp:4CF86C",
+   "count": 1,
+   "why": "the ghost-knight's gauntlets beside it"
+  },
+  {
+   "id": "nenria.IN_lantern",
+   "space": "NyhusAyleidRuin",
+   "item": "Skyrim.esm:0318EC",
+   "count": 1,
+   "why": "the dead looter's lantern"
+  },
+  {
+   "id": "nenria.PICK",
+   "space": "exterior",
+   "item": "Skyrim.esm:0E3C16",
+   "count": 1,
+   "why": "the looter's pick beside his pack"
+  },
+  {
+   "id": "Nyhus.esp:0DE083",
+   "space": "NyhusAyleidRuin",
+   "item": "Skyrim.esm:03EAE3",
+   "count": 1,
+   "why": "a healing potion that lies in the hall where the source has it"
+  },
+  {
+   "id": "nenria.TOPSTONE",
+   "space": "exterior",
+   "item": "ccBGSSSE037-Curios.esl:000800",
+   "count": 1,
+   "why": "the stone lit at the stair's head, in the open for whoever gets past the dead at the arch"
+  },
+  {
+   "id": "nenria.IN_cryptstone",
+   "space": "NyhusAyleidRuin",
+   "item": "ccBGSSSE037-Curios.esl:000800",
+   "count": 1,
+   "why": "the stone that lights by itself in the undercroft, beside the reliquary"
+  }
+ ],
+ "possessions": [],
+ "traders": [],
+ "deliveries": [
+  {
+   "give_seq": 0,
+   "by": "record",
+   "status": "delivered",
+   "why": "two giant snakes in the flooded undercroft at a fixed level (foes.jsonl: crypt-snake-stair, crypt-snake-altar)"
+  },
+  {
+   "give_seq": 1,
+   "by": "record",
+   "status": "delivered",
+   "why": "three Ayleid skeletons and a ghost at the arch at fixed levels (foes.jsonl: arch-dead-west, arch-dead-east, arch-dead-guard, arch-ghost)"
+  },
+  {
+   "give_seq": 2,
+   "by": "record",
+   "status": "delivered",
+   "why": "the ghost-knight at the chapel's table (foes.jsonl: hall-knight)"
+  },
+  {
+   "give_seq": 3,
+   "by": "container",
+   "ref": "nenria.IN_reliquary",
+   "status": "delivered",
+   "why": "the reliquary in the undercroft's south niche, above the water, behind an Expert lock"
+  }
+ ],
+ "taken_out": [],
+ "owner_kept": []
+}
