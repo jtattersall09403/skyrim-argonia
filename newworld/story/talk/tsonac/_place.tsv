@@ -5,14 +5,15 @@ talk.place	The market is down by the river, with the quay where the raft lies.
 talk.services	Haj-Tulei sells hot food and lets out a room at the Quay House, from eight in the morning and right through the night.
 talk.services	Gam-Meesh sells arms, armour and tools at the forge in the hearth court from eight until eight. He teaches smithing too.
 talk.services	At The Sap-Seller, Meekta-Xol sells potions and has an alchemy table. She closes at eight.
-talk.services	Tuxa-Leel sells carvings at the Carvers' Yard until eight. At the next bench Iskeel-Va sells polished amulets and cut stones. There are hides and a tanning rack at the Smokehouse.
+talk.services	Tuxa-Leel sells carvings at the Carvers' Yard until eight. There are hides and a tanning rack at the Smokehouse.
 talk.services	At the market there's fruit, cloth and lanterns until seven. Cook Row has hot food, and the Wheelwright sells bows.
 talk.services	In the Tree-Minders' Hall, Tsixa-Neel sells spell tomes until eight and Akeeta-Sul teaches the stone magic from noon until six.
 talk.services	The carved steps around the Hist will cure you of disease if you lay a hand on them.
 talk.services	By the quay, at any hour, Meesh-Ralai rafts people to Thorn and Uta-Xeel calls the rootworm, a giant worm that people ride to Helstrom.
-talk.services	Nindu-Sei sells tunics and reed hats at the west Elder's House until six.
-talk.services	Zeem-Kolai, the captain of the watch, teaches people to use a shield. Ajum-Wei of the hunters teaches the bow. They both charge for it.
-talk.services	If a thing is too odd for the shops, ask Rexu the porter. He buys and sells at the Quarry Bunks in the evening.
+talk.workshops	Clothes are woven and sold at the west Elder's House, reed hats among them. That's open until six.
+talk.workshops	At the Carvers' Yard there is a bench for polished amulets and cut stones, also until six.
+talk.workshops	The captain of the watch gives lessons with a shield. The leader of the hunters gives lessons with a bow. You pay for both.
+talk.workshops	If a thing is too odd for the shops, take it to the porters at the Quarry Bunks. One of them buys and sells there from seven at night until ten.
 talk.news	The stone caravan has stopped running. It was attacked on the road in the spring and three of its guards were killed. The bodies haven't been brought home.
 talk.news	Until it runs again, all the stone for Thorn has to go down the river by raft.
 talk.name:tsonac.ZHTH9MTZNNPP9V1372VHBE413T	Akeeta-Sul is the tree-minder. She listens to the sleeping Hist. She sits beside it in the morning and gives lessons in the Tree-Minders' Hall after noon.
