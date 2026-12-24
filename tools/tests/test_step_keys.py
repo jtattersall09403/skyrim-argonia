@@ -62,6 +62,44 @@ def test_a_tool_change_with_no_bump_is_named_unless_it_says_output_none():
     assert V.unbumped(["newworld/places/helstrom/place.json"], "") == []
 
 
+def test_build_code_for_one_kind_of_place_stales_that_kind_alone(tmp_path, monkeypatch):
+    """2026-12-24: a change of the walking mesh in a wreck's rooms bumped nothing (a bump of places-plan remakes every
+    place), `build` said "unchanged" and only --force remade the wreck. Code that reaches one kind of place has a
+    version of its own, in the keys of that kind's places alone."""
+    import json
+    from tools import output_versions as V
+    from tools.places import build as B
+    table = V.table()
+
+    def place(name, kind="", rooms=True, people=False):
+        d = tmp_path / name
+        for s in ("exterior", *(["hold"] if rooms else [])):
+            (d / "spaces" / s).mkdir(parents=True)
+        (d / "place.json").write_text(json.dumps({"kind": kind}))
+        (d / "people.jsonl").write_text('{"id": "a"}\n' if people else "")
+        return d
+    wreck, camp, town, kit = place("wreck"), place("camp", rooms=False), place("town", people=True), place("kit", "kit", people=True)
+    before = {d.name: B.kind_versions(d) for d in (wreck, camp, town, kit)}
+    assert before == {"wreck": [V.version("places-empty-rooms")], "camp": [], "town": [], "kit": [V.version("places-kit-mesh")]}
+    table["places-empty-rooms"]["version"] += 1
+    monkeypatch.setattr(V, "table", lambda: table)
+    assert [d.name for d in (wreck, camp, town, kit) if B.kind_versions(d) != before[d.name]] == ["wreck"]
+    src = (ROOT / "tools/places/build.py").read_text()
+    assert "kind_versions(pdir)" in src[src.index("def place_key("):src.index("def rooms_of_nobody(")]
+
+
+def test_an_unchanged_plan_says_when_the_build_code_was_edited_since(tmp_path, monkeypatch):
+    import json
+    from tools.places import build as B
+    assert B.code_moved(tmp_path) == ""                      # a plan from before the list says nothing
+    monkeypatch.setattr(B, "code_files", lambda: {"tools/places/build.py": "new", "tools/places/voices.py": "v"})
+    (tmp_path / "code.json").write_text(json.dumps({"tools/places/build.py": "new", "tools/places/voices.py": "v"}))
+    assert B.code_moved(tmp_path) == ""
+    (tmp_path / "code.json").write_text(json.dumps({"tools/places/build.py": "old", "tools/places/voices.py": "v"}))
+    said = B.code_moved(tmp_path)
+    assert "tools/places/build.py" in said and "voices" not in said and "output_versions.json" in said
+
+
 def test_a_green_check_stands_on_a_newer_plugin_and_a_red_one_does_not(tmp_path, monkeypatch):
     """2026-12-14: a Helstrom-only change rechecked six other places (about 50 s each): the one plugin's hash moved."""
     import json

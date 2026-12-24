@@ -350,10 +350,8 @@ def place_key(pdir: Path, world_key: str, legacy: bool = False, code: str | None
     paved = walkclear.paving(pdir)
     if paved:   # the ground a kit city's paving lies over, kept bare of grass: a re-cut tile moves it
         h.update(json.dumps(paved).encode())
-    from tools.places import navgroup
-    if navgroup.is_kit(pdir):   # how a kit place's streets and rooms are meshed: no other place's plan follows it
-        from tools import output_versions
-        h.update(output_versions.version("places-kit-mesh").encode())
+    for v in kind_versions(pdir):   # the build code that shapes only places of this one's kind
+        h.update(v.encode())
     return h.hexdigest()
 
 
@@ -363,6 +361,48 @@ def people_part(pdir: Path) -> str:
     if not identities.source(pdir.name, pdir.parent).exists():
         return ""
     return hashlib.sha256(identities.build_part(pdir.name, pdir.parent).encode()).hexdigest()
+
+
+KIND_PART = "code for places of its kind"   # of key_parts; a plan made before it was kept says nothing of it
+
+
+def rooms_of_nobody(pdir: Path) -> bool:
+    """A place with rooms where nobody lives (a wreck, a ruin): its rooms' stands are their doors alone (room_stands)."""
+    spaces = [d.name for d in (pdir / "spaces").glob("*") if d.is_dir()]
+    return any(s != "exterior" for s in spaces) and not jsonl(pdir / "people.jsonl")
+
+
+def kind_versions(pdir: Path) -> list[str]:
+    """The declared versions (tools/output_versions.json) of the build code that reaches only one kind of place, for the
+    kinds this place is: such a change bumps its own row and stales those places alone, never every place's plan
+    (places-plan). A new kind is a row there and its test here."""
+    from tools import output_versions
+    from tools.places import navgroup
+    kinds = {"places-kit-mesh": navgroup.is_kit,          # how a kit place's streets and rooms are meshed
+             "places-empty-rooms": rooms_of_nobody}       # which walking mesh a room nobody lives in keeps
+    return [output_versions.version(step) for step, holds in kinds.items() if holds(pdir)]
+
+
+def code_files() -> dict[str, str]:
+    """{file: sha256} of the build code (places-plan's `code`), kept beside a plan (code.json) for the one word `build`
+    says when it leaves a plan standing under other code (code_moved); never part of a key."""
+    from tools import output_versions
+    return {str(p.relative_to(ROOT)): sha256(p) for g in output_versions.table()["places-plan"]["code"]
+            for p in sorted(ROOT.glob(g)) if p.is_file()}
+
+
+def code_moved(shard: Path) -> str:
+    """What `build` says beside "unchanged" when the build code was edited since the plan was made with no version
+    bumped; empty when it was not, or the plan keeps no list."""
+    was = _read_json(shard / "code.json")
+    if not was:
+        return ""
+    now = code_files()
+    moved = sorted(f for f in was.keys() | now.keys() if was.get(f) != now.get(f))
+    return "" if not moved else (
+        f"; made before the last edit of {', '.join(moved[:4])}{' ...' if len(moved) > 4 else ''}: where that edit changes "
+        "a plan, bump its row in tools/output_versions.json (places-plan: every place; a kind's own row: "
+        "build.kind_versions), else the plan stands")
 
 
 def neighbour_ground_key(pdir: Path) -> str:
@@ -398,7 +438,8 @@ def key_parts(pdir: Path, world_key: str) -> dict:
     from tools.places.stock import plan as stockplan
     travel = travel_part(pdir.name)
     return {"world": world_key, "code": code_key(), "stock": stockplan.key(pdir.name), "people": people_part(pdir),
-            "travel": hashlib.sha256(travel.encode()).hexdigest()[:16], "ground beside it": neighbour_ground_key(pdir)}
+            "travel": hashlib.sha256(travel.encode()).hexdigest()[:16], "ground beside it": neighbour_ground_key(pdir),
+            KIND_PART: kind_versions(pdir)}
 
 
 def plan_why(pdir: Path, shard: Path, world_key: str) -> list[str]:
@@ -416,7 +457,8 @@ def plan_why(pdir: Path, shard: Path, world_key: str) -> list[str]:
         same = {"stock", "people"} if keycarry.old_parts(pdir, was["stock"]) else set()
         same |= {"travel"} if was.get("travel") == hashlib.sha256(keycarry.travel(pdir.name).encode()).hexdigest()[:16] else set()
         now = {k: v for k, v in now.items() if k not in same}
-    return why + [f"its {k} moved" for k in now if was.get(k) != now[k]]
+    return why + [f"its {k} moved" for k in now
+                  if was.get(k) != now[k] and (k in was or k != KIND_PART)]
 
 
 # set by a fast update (tooling/fast_places.sh): a place it does not name takes a plan of its files, world, stock and
@@ -3486,7 +3528,7 @@ def shared_shard(pid: str, pdir: Path, out: Path, no_navmesh: bool, code_free: b
                 continue
             dst = out / "shards" / pid
             dst.mkdir(parents=True, exist_ok=True)
-            for f in ("plan.json", "world.json", "problems.json", "files.json", IDS_FILE):
+            for f in ("plan.json", "world.json", "problems.json", "files.json", "code.json", IDS_FILE):
                 if not (src / f).exists():
                     continue
                 tmp = dst / f"{f}.tmp"
@@ -3797,7 +3839,7 @@ def main(argv: list[str]) -> int:
             if kp.read_text() != key:   # the same files under the old key: the plan takes the new key in place
                 kp.write_text(key)
             report["remade_this_run"][pid] = {"rebuilt": False}
-            log(f"build {pid}: unchanged")
+            log(f"build {pid}: unchanged{code_moved(shard)}")
             if not kept_problems(pid, shard, a.keep_going):
                 return 1
             continue
@@ -3831,6 +3873,7 @@ def main(argv: list[str]) -> int:
         atomic_json(shard / "plan_times.json", dict(STEP_TIMES))   # each step's end, seconds from the plan's start
         (shard / IDS_FILE).write_text(ids_digest(pdir))         # the form ids it was made with (ids_stand)
         atomic_json(shard / "keyparts.json", key_parts(pdir, world["key"]))   # what its key was made of (plan_why)
+        atomic_json(shard / "code.json", code_files())
         kp.write_text(place_key(pdir, world["key"]) + (":nonav" if a.no_navmesh else ""))
         report["remade_this_run"][pid] = {"rebuilt": True, "plan_s": round(time.time() - t1, 1), "notes": plan["notes"]}
         log(f"build {pid}: planned in {time.time() - t1:.1f} s; {len(plan['refs'])} refs, {len(plan['interiors'])} interiors, "

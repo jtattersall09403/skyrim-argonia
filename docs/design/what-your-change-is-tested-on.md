@@ -253,7 +253,10 @@ starts, core holds, speaks first, hostiles at switch-on, reach, start states), t
 ## A change to the tools that make places
 
 - A change to a tool's code that changes what its step writes or judges bumps that step's version, with the reason,
-  in `tools/output_versions.json` in the same commit; a change that changes no output says `Output: none - <why>` in
+  in `tools/output_versions.json` in the same commit. Build code that reaches one kind of place alone (kit places, places
+  nobody lives in) bumps that kind's own row, which stales those places and no other; a kind with no row yet gets one and
+  its test in `build.kind_versions`. `places-plan` is for a change that reaches every place. `python -m tools.places build`
+  that says "unchanged; made before the last edit of <file>" is asking for that bump, never for `--force`. A change that changes no output says `Output: none - <why>` in
   its commit. The shared test keys every step by content and that version, never by the tool's source, so an unbumped
   change is judged on the old output: `make land` warns of it and `make check-all` fails on it
   (`python -m tools.output_versions --since-deploy`); `tools/tests/test_step_keys.py` fails a step key that reads a

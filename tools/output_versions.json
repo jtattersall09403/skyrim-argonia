@@ -30,6 +30,11 @@
    "tools/places/shut_in.py"
   ]
  },
+ "places-empty-rooms": {
+  "version": 1,
+  "why": "2026-12-24: a room where nobody of the place lives keeps its maker's walking mesh though a seat or bed in it stands off the mesh (build.room_stands, I['nobody'])",
+  "code": []
+ },
  "places-write": {
   "version": 4,
   "why": "2026-12-23: a copied record keeps its id for life (newworld/places/copyids.json); before 4, 2026-12-15: a rootworm travel INFO carries a Journey message and the fade imods and shake as properties (Boat.cs); before 3 (#128 item 9): the dump carries each base's name (base_name) for the takeable check",
