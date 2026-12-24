@@ -63,8 +63,8 @@ Each citation was opened. Paths are under `story/lore/` unless another is given.
 - **What is under it:** the cavern and, at its far end, a small vault with a bronze gate.
 - **He takes:** the Headman's Axe, a war axe with a head of moonstone (`topics/lost-peoples.md:34` has Kothringi moonstone work; the game's elven
   make) that strikes with frost. It lies on the one bier in the vault.
-- **Trouble:** the old mender of Tydeos climbs here at dusk to light the summit's watchfire, as the ridge's hamlets have done since they were
-  settled. She went down after a noise in the cavern, met the snakes and shut herself behind the vault's gate.
+- **Trouble:** two bead-robbers have cut a stay, so the mast is ready to fall across the crack, and opened cairns among the snakes. The old
+  mender of Tydeos, who lights the summit's watchfire as a light for the dead below, went down after them and is shut in the vault.
 - **Outline:** a low bald hill with one leaning mast and a wide spread of straight stays.
 - **Name:** ours. The Chime-Keepers call the top of Aunike Ridge its crown.
 - **Other candidates:** (a) cairns in a ring on the open summit: Vesh-Aneel is a mound of the dead under the sky. (b) A bead-makers'
@@ -81,9 +81,9 @@ Each citation was opened. Paths are under `story/lore/` unless another is given.
 - **Who made it, why here:** Kothringi hunters of the ridge, for safety from giant snakes. A barbed head that is driven into a crack does
   not come out, and the broken shafts at the foot show where the rock would not take them. Chime-Keepers live in the houses now (another
   people's stone).
-- **The player:** climbs the stair over the drop, then goes through the cleft behind the houses.
-- **What is under it:** a long dark rift in the hill, once the hunters' store, behind a barred door at the back of the ledge. Giant centipedes
-  came up into it from below, and the families shut it.
+- **The player:** climbs the stair over the drop, then goes down through the fallen floor of the store.
+- **What is under it:** a long dark rift in the hill, once the hunters' store, at the back of the ledge. Its floor fell
+  this year into a cave where giant centipedes live, and the store's harpoons went down with it.
 - **He takes:** the Rift Bow, a Kothringi hunting bow strung with sinew, whose arrows put what they hit to flight (the base game's Fear).
 - **Trouble:** shafts are rusting through, one flight has lost a third of its planks, and the only harpoons left to mend it with are in the
   rift with the centipedes. The elder mender, who would have fetched them, has not come home from Aunike Crown.
@@ -204,7 +204,7 @@ Each citation was opened. Paths are under `story/lore/` unless another is given.
   storm water, whose line is on the tree's legs.
 - **The player:** crosses from nest to nest up the leaning tree, out over the water, to the topmost.
 - **What is under it:** nothing but the legs of the tree, with the canoes and fish-pens between them.
-- **He takes:** a home. The elder sells the topmost nest, with its bed and its chest, over the sea.
+- **He takes:** a home. The elder sells the fourth nest, with its bed and its chest, over the sea.
 - **Trouble:** outlaws from the next cove strip the bark off the tree's legs by night to tan their sails, and a leg that is barked all round
   dies. Two are dead. The tree has begun to lean further.
 - **Outline:** one leaning crown on spider legs with five globes hung clear of the water at five heights.
@@ -279,3 +279,6 @@ No place has a marvel. The dead of five of them only fight.
 - `newworld/places/helstrom/promises.jsonl` (p222, p238, p239) quotes three ties word for word: the chimes from Nacydes, and Yuva-Goli's jar and
   station. Their words change with `ties.json`, so Helstrom's rows are taken again after the merge. What Helstrom owes does not change.
 - The brief's `git restore` line is refused by the repository's shell guard. The checks were run in throwaway worktrees of this branch.
+- Not taken from the readers: a fight with the bark-cutters at Yuva-Goli. The skill place-research (step 9) allows no fight against people inside or
+  near a friendly settlement, so the outlaws stand in its `dangers` note. The Dres dead and the archer at Virtluush are in no friendly place's open ground.
+- Tin and copper veins are held by no mod in this repository's lists, so Nacydes gives no ore vein.

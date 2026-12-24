@@ -75,7 +75,7 @@
     },
     {
      "aspect": "present",
-     "text": "Last month the chime-founder's nephew broke a hole in the clay wall. He took it for the end of a gallery. The dead behind it are up. The tin that is left lies beyond them, and what the family can buy or barter is not enough for the chimes that Helstrom expects.",
+     "text": "Last month the chime-founder's nephew broke a hole in the clay wall. He took it for the end of a gallery. The dead behind it are up. The tin that is left lies beyond them. The family cannot barter enough for the chimes that Helstrom expects.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -245,7 +245,7 @@
     {
      "id": "rise",
      "radius_m": 40,
-     "why": "the cliff with the slanting slot stands 14 metres high"
+     "why": "the cliff with the slanting slot"
     }
    ],
    "gives": [
@@ -625,7 +625,7 @@
      "scale": "large",
      "text": "The cavern is as wide as the hill. Cairns taller than a man stand in it so close together that a walker has to turn sideways between some of them. Beads are set in all but the last of them and in the walls behind. They shine only where a torch is carried close. At the far end is a small vault with a bronze gate, where the headmen lie."
     },
-    "reason": "The soil of the ridge is too thin for a grave. Slabs that had fallen from the cavern's roof were there to build with. The hook is still there, the grooves are worn deep, and a sling of metal rope lies at the bottom.",
+    "reason": "The soil of the ridge is too thin for a grave. Slabs that had fallen from the cavern's roof were there to build with. The hook is still in the mast, the grooves are worn deep and a sling of metal rope lies at the bottom.",
     "water": "Rain in hollows of the rock.",
     "plants": "Thorn scrub below the summit, and none on it.",
     "now": "One stay lies cut on the rock with half its beads gone. The fire-basket is cold and the mender's blanket is beside it.",
@@ -722,7 +722,7 @@
     },
     {
      "aspect": "present",
-     "text": "In the storm at the end of the rains the third flight lost a dozen planks. The families now cross it on a single beam. The only harpoons still whole were in the hunters' old store, a rift at the back of the ledge, and its floor gave way. They lie at the bottom of the hole.",
+     "text": "In the storm at the end of the rains the third flight lost a dozen planks. The families now cross it on a single beam. The only harpoons still whole were in the hunters' old store, a rift at the back of the ledge. Its floor gave way this year. They lie at the bottom of the hole.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -785,7 +785,7 @@
     },
     {
      "aspect": "faith",
-     "text": "The hunters thank Kynareth for a shot that goes home, as the Kothringi did, and leave the first joint of the meat on the ledge for the hackwings.",
+     "text": "The hunters thank Kynareth for a shot that goes home, as the Kothringi did. They leave the first joint of the meat on the ledge for the hackwings.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -927,7 +927,7 @@
     "form": "Two harpoons carry each plank, with a rope of metal strands for a rail on the open side. Four flights go up to a broad ledge. The round houses stand there with their backs to the rock. The forge is at one end and the hide racks are at the other. Behind the houses a rift goes into the hill.",
     "under": {
      "scale": "large",
-     "text": "The rift was the hunters' store. Its floor of slabs has dropped into a cave beneath, with racks and harpoons lying where they fell. A slope of broken rock goes down. The cave is long and wet, and the far wall is pitted with the centipedes' holes."
+     "text": "The rift was the hunters' store. Its floor of slabs has dropped into a cave beneath, with racks and harpoons lying where they fell. A slope of broken rock goes down. The cave is long and wet. The far wall is pitted with the centipedes' holes."
     },
     "reason": "Snakes as long as a boat hunt the ground below. They do not climb a sheer face. Bent shafts lie in a heap at the bottom and rotted pegs stick in the lower cracks, left from the first tries.",
     "water": "A wet seam in the rock fills a trough on the ledge.",
@@ -1251,7 +1251,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "Six families of potters live round the inside of a red clay hill. Their pit has the sea in the bottom of it, and boats come in through the hill.",
+     "text": "Six families of potters live round the inside of a red clay hill. The sea stands in the bottom of their pit. Boats come in through the hill.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1710,7 +1710,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Ghosts and skeletons walk the halls. Hackwings nest on the roofs, and slaughterfish live in the flooded pit at the bottom. The catchers attack on sight.",
+     "text": "Ghosts and skeletons walk the halls. Hackwings nest on the roofs. Slaughterfish live in the flooded pit at the bottom. The catchers attack on sight.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1819,7 +1819,7 @@
     "what": "seven tombs standing in the sea",
     "landmark": "Seven black towers go out to sea in a file, each a storey taller than the one before and tied to it by an arch.",
     "met": "from afar",
-    "silhouette": "A rising row of seven separate square towers with light between them. The tallest, at the seaward end, has a ragged top.",
+    "silhouette": "A rising row of seven separate square towers with light between them. The tallest is at the seaward end and has a ragged top.",
     "outline": "b-33,6,7;b-23.5,6,11;b-14,6,15;b-4.5,6,19;b5,6,23;b14.5,6,27;b24,6,29;q22.5,2.5,3,29;b0,46,1.6",
     "approach": "The towers are seen from Thorn's shore on a clear day. A low causeway runs from the beach to the rock, with a fire burning at the near end of it. A shelf of rock stands over the landward side.",
     "form": "A signal brazier stands where the causeway meets the rock, beside the footings of the house. The first tower is entered from the rock and the rest from the roof of the one before, across an arch with no parapet. The seventh is open to the sky. Cut stones for it lie stacked on the sixth roof with the masons' marks still sharp.",
@@ -1878,7 +1878,7 @@
    "siting": "coast",
    "danger_band_id": "D3",
    "importance": 3,
-   "summary": "Four black domes stand in the sand at Kornakim under a bent tower. One dome is broken. Sand has poured through the break and made a slope down into a house. The table is laid there. The sand comes up to the window sills. A Velothi household lived in it and burned a light on the tower to warn ships off the shoals, until the Flu. The dead of the house walk on the beach at night and leave footprints there.",
+   "summary": "Four black domes stand in the sand at Kornakim under a bent tower. One dome is broken. Sand has poured through the break and made a slope down into a house. The table is laid there. The sand comes up to the window sills. A Velothi household lived in it until the Flu. Its people burned a fire on the tower for ships that came near the shoals. The dead of the house walk on the beach at night and leave footprints there.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -2253,7 +2253,7 @@
     },
     {
      "aspect": "present",
-     "text": "The last storm brought half the blades off the smallest totem. Scavengers carried a bundle of them away before morning.",
+     "text": "Half the blades came off the smallest totem in the last storm. Scavengers carried a bundle of them away before morning.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2827,7 +2827,7 @@
     }
    ],
    "lore": {
-    "has": "A Chimeri myth says that Mephala led Velothi into Black Marsh, and her spider cults keep giant spiders that they feed on the living.",
+    "has": "A Chimeri myth says that Mephala led Velothi into Black Marsh. Her spider cults keep giant spiders that they feed on the living.",
     "source": "story/lore/topics/loading-facts.md:704; UESP Lore:Mephala",
     "changed": "how the house stands now, because the Flu killed the people and left the spiders, which have spun it over from wall to wall"
    },
