@@ -189,7 +189,11 @@ A change to one part is carried through all of them: record, design row, gives, 
 ([consistency](../../../docs/design/consistency.md)).
 
 `python3 -m tools.newworld.discovery check --base origin/main` fails a changed place whose summary, name, type or
-marked give repeats another's; `python3 -m tools.newworld.discovery measure` counts how alike the minor places are.
+marked give repeats another's; `python3 -m tools.newworld.discovery tricks` lists each place's
+five tricks (mass, odd thing, what is under, what the player does, what is taken) and any two that are alike, and is read
+before the one thing is settled; `python3 -m tools.newworld.discovery measure` counts how alike the minor places are.
+[Ten places authored whole](../../../docs/design/minor-places-models.md) are the measure, and every promise is worded as
+[what the engine does](../../../docs/research/skyrim/minor-place-promises.md) allows.
 
 ## Finish
 

@@ -4,7 +4,8 @@ A minor place is every place of the province but a city or a town. This page say
 owner's words, sixteen rules and the ten questions a finished record answers. The steps that write the record are the skill
 [place-research](../../.claude/skills/place-research/SKILL.md) (A minor place is a discovery); outlines, what each people
 builds and what may be promised in water are [province-silhouettes](province-silhouettes.md); the wonders already in the world
-are [wonders](wonders.md). Where the rules come from, with every source, is
+are [wonders](wonders.md). The measure is [ten places authored whole](minor-places-models.md): read them before writing one. What the
+engine does and does not do, with the words to use, is [minor-place-promises](../research/skyrim/minor-place-promises.md). Where the rules come from, with every source, is
 [how Morrowind made its places alien](../research/world/morrowind-alien-places.md).
 
 ## The owner's words
@@ -48,7 +49,7 @@ dry.
 | 13 | **A named thing to carry away belongs to this place only**, sized to when the player will come. | Fixed artifacts in fixed places. | Vakka stones, chime keys, xeech'kis, bone that holds a charge. | A seed doll grown in a turtle's shape whose eyes turn toward the nearest Hist. |
 | 14 | **Change the sense, not only the shape.** Give it a sound, a light or a smell found nowhere near. | Ash storms; the Ghostfence's glow. | Frog song, chimes, red Hist blossom, lightning, burning marsh gas. | A hamlet where it is always dusk under jelly drift, humming. |
 | 15 | **One familiar anchor, then turn it.** A fire, a ferry, a nursery: the player knows the use and not the form. Early places lean on the anchor; far places drop it. | Howard's "familiar elements" early. | Danger bands and early main-quest places (his issue text). | An inn that is a sleeping leviathan's ribcage with hammocks between the ribs. |
-| 16 | **No sibling shares the trick.** Neighbours differ in mass, in the odd thing, in what is underneath and in the verb (swim, climb, crawl, listen, hunt). | Citadels of different plans; the tomb that repeats is the complaint. | Each people has one grammar; each place its own sentence in it. | One Stone-Sleeper place is climbed; the next is entered by swimming up into it. |
+| 16 | **No sibling shares the trick.** Neighbours differ in mass, in the odd thing, in what is underneath and in the verb (swim, climb, leap, listen, hunt). | Citadels of different plans; the tomb that repeats is the complaint. | Each people has one grammar; each place its own sentence in it. | One Stone-Sleeper place is climbed; the next is entered by swimming up into it. |
 
 If the odd thing is paperwork, an office or a fee, it is thrown out. And weird is not enough: the thing rewards the player
 who came for it.
