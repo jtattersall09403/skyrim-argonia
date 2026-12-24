@@ -1223,7 +1223,7 @@
 {"place_id":"outpost-m15-m73","seq":3,"give_kind_id":"cooking-pot","detail":"a cooking pot beside the smoke-house","count":1}
 {"place_id":"outpost-m15-m73","seq":4,"give_kind_id":"free-bed","detail":"a guest's bed in the larger hut","count":1}
 {"place_id":"outpost-m16-m68","seq":0,"give_kind_id":"unique-item","detail":"three bottles of deep sap, draughts that heal for a long while, from the last hollow under the lake","count":1}
-{"place_id":"outpost-m16-m68","seq":1,"give_kind_id":"combat-boss","detail":"the rootworm that lies across the tunnel under the lake","count":1,"reward_kind_id":"unique-item","setting":"interior"}
+{"place_id":"outpost-m16-m68","seq":1,"give_kind_id":"combat-boss","detail":"the rootworm that lies across the tunnel under the lake","count":1,"reward_kind_id":"gold-hoard","setting":"interior"}
 {"place_id":"outpost-m16-m68","seq":2,"give_kind_id":"gold-hoard","detail":"the packs of three travellers whom the rootworm had swallowed, with gold and gems, on the floor behind it","count":1}
 {"place_id":"outpost-m16-m68","seq":3,"give_kind_id":"alchemy-lab","detail":"a table of root and bone in the lowest room, beside a bowl of sap","count":1}
 {"place_id":"outpost-m16-m68","seq":4,"give_kind_id":"trader-apothecary","detail":"one of the two sisters, who sells amber salve, potions that cure disease and poison, lake herbs and glass bottles","count":1}
