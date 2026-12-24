@@ -88,6 +88,9 @@ def data(draft: Path, namespace: str, leave: tuple[str, ...] = ()) -> Path:
     if bad := [f.name for f in (draft / "Data" / "meshes").rglob("*.nif") if f.parent.name != "solids" and (s := ours.get(f.name))
                and s.stat().st_size == f.stat().st_size and s.read_bytes() == f.read_bytes()]:
         raise SystemExit(f"{len(bad)} models of the export are our collision-only copies, nothing taken in: {', '.join(sorted(bad)[:5])}")
+    if gone := unpainted(draft / "Data", *sorted(DERIVED.glob("argonia-*"))):
+        raise SystemExit(f"{len(gone)} sheets that the export's models name are neither in it nor in a folder of ours, nothing taken in: "
+                         f"{', '.join(gone[:8])}: paint them by the kit's own command first (its draft/handover.md)")
     for sub in ("meshes", "textures"):
         src = draft / "Data" / sub
         if src.is_dir():
@@ -96,6 +99,17 @@ def data(draft: Path, namespace: str, leave: tuple[str, ...] = ()) -> Path:
     measured(namespace, {f.stem for f in (draft / "Data" / "meshes").rglob("*.nif") if f.parent.name != "solids"})
     remade(DERIVED)
     return dest
+
+
+def unpainted(export: Path, *ours: Path) -> list[str]:
+    """Each sheet of our own (textures\\argonia) that a model of the export names and no folder holds: a kit paints its
+    sheets by a command of its own, and models taken in without them are drawn purple by the game."""
+    want = {m.decode().lower().replace("\\", "/") for f in (export / "meshes").rglob("*.nif")
+            for m in re.findall(rb"textures\\argonia\\[\w\\ .-]+?\.dds", f.read_bytes(), re.I)}
+    families = {w.split("/")[2] for w in want}
+    held = {f"textures/argonia/{fam.name}/{f.relative_to(fam)}".lower() for root in (export, *ours)
+            for fam in root.glob("[tT]extures/[aA]rgonia/*") if fam.name.lower() in families for f in fam.rglob("*.dds")}
+    return sorted(want - held)
 
 
 def unseen_by_a_stranger(export: Path, rooms: list[str] | None = None) -> list[str]:
