@@ -189,6 +189,8 @@ def test_a_cure_that_landed_before_its_lines_gets_its_row_by_the_tool(repo):
     assert R.cure_after("item:118.22", sha, "x (tools/tests/test_x.py)", ".claude/skills/s/SKILL.md (abc)", cwd=repo) == 0
     rows = R.load()
     assert rows[-1]["card"] == "item:118.22" and rows[-1]["kind"] == "cure" and rows[-1]["after_the_fact"]
+    # no skill step produced it: said with its why, as the commit's own line may say it
+    assert R.cure_after("item:118.23", sha, "x (tools/tests/test_x.py)", "none - no skill step produced it", cwd=repo) == 0
 
 
 def test_a_cure_row_is_amended_by_the_tool_with_its_why_and_what_stood_before(repo):

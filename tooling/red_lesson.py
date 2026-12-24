@@ -425,7 +425,7 @@ def cure_after(card: str, sha: str, guard: str, skill: str, cwd: Path | None = N
         raise SystemExit("red_lesson: the guard names the test that proves it, by its file (tools/tests/test_x.py), "
                          "and that file exists")
     sk = skill.split()[0].rstrip(":,")
-    if not (cwd / sk).exists():
+    if not re.match(r"none\s+[-\u2013\u2014]\s+\S", skill.strip(), re.I) and not (cwd / sk).exists():
         raise SystemExit(f"red_lesson: {sk} is no file: name the skill that holds the recipe")
     rows = load()
     full = git("rev-parse", "--short=9", sha).stdout.strip() or sha[:9]
