@@ -85,7 +85,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
   - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
-  - `Sul-Xeeth, the ghost of a priestess before the gate`: Sul-Xeeth, the ghost of a priestess before the gate
+  - `Sul-Xeeth, the ghost of a priest before the gate`: Sul-Xeeth, the ghost of a priest before the gate
   - `the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice`: the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice
 
 ### (greeting) (`topic.mn14-collector-sold`; stages [22]; not essential)
@@ -120,7 +120,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
   - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
-  - `Sul-Xeeth, the ghost of a priestess before the gate`: Sul-Xeeth, the ghost of a priestess before the gate
+  - `Sul-Xeeth, the ghost of a priest before the gate`: Sul-Xeeth, the ghost of a priest before the gate
   - `the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice`: the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice
   - `fact.mn14.hostile`: The Blackguards' heirs attack any stranger who comes into the prison without leave.
   - `fact.mn14.gate-ways`: Corvus Ulvius lets a stranger in as a guest for three hundred gold, or if the stranger beats him in a duel. A guest is not attacked, unless the guest steals or draws blood.
@@ -176,7 +176,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
   - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
-  - `Sul-Xeeth, the ghost of a priestess before the gate`: Sul-Xeeth, the ghost of a priestess before the gate
+  - `Sul-Xeeth, the ghost of a priest before the gate`: Sul-Xeeth, the ghost of a priest before the gate
   - `the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice`: the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice
 
 ### What do you know about the vault? (`topic.mn14-collector-lock`; stages [10, 11, 12, 13, 20, 30]; not essential)
@@ -228,7 +228,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
   - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
-  - `Sul-Xeeth, the ghost of a priestess before the gate`: Sul-Xeeth, the ghost of a priestess before the gate
+  - `Sul-Xeeth, the ghost of a priest before the gate`: Sul-Xeeth, the ghost of a priest before the gate
   - `the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice`: the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice
 
 ### What else have you found in Black Marsh? (`topic.mn14-collector-ring`; stages [10, 11, 12, 13, 20, 22, 30]; not essential)
@@ -279,7 +279,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
   - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
-  - `Sul-Xeeth, the ghost of a priestess before the gate`: Sul-Xeeth, the ghost of a priestess before the gate
+  - `Sul-Xeeth, the ghost of a priest before the gate`: Sul-Xeeth, the ghost of a priest before the gate
   - `the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice`: the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice
 
 ### What do you know about Orestheia? (`topic.mn14-collector-orestheia`; stages [10, 11, 12, 13, 20, 22, 30]; not essential)
@@ -330,7 +330,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
   - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
-  - `Sul-Xeeth, the ghost of a priestess before the gate`: Sul-Xeeth, the ghost of a priestess before the gate
+  - `Sul-Xeeth, the ghost of a priest before the gate`: Sul-Xeeth, the ghost of a priest before the gate
   - `the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice`: the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice
 
 ### (greeting) (`topic.mn14-collector-end`; stages [90]; not essential)
@@ -365,7 +365,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
   - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
-  - `Sul-Xeeth, the ghost of a priestess before the gate`: Sul-Xeeth, the ghost of a priestess before the gate
+  - `Sul-Xeeth, the ghost of a priest before the gate`: Sul-Xeeth, the ghost of a priest before the gate
   - `the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice`: the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice
   - `fact.mn14.hostile`: The Blackguards' heirs attack any stranger who comes into the prison without leave.
   - `fact.mn14.gate-ways`: Corvus Ulvius lets a stranger in as a guest for three hundred gold, or if the stranger beats him in a duel. A guest is not attacked, unless the guest steals or draws blood.
@@ -405,7 +405,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
   - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
-  - `Sul-Xeeth, the ghost of a priestess before the gate`: Sul-Xeeth, the ghost of a priestess before the gate
+  - `Sul-Xeeth, the ghost of a priest before the gate`: Sul-Xeeth, the ghost of a priest before the gate
   - `the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice`: the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice
   - `fact.mn14.hostile`: The Blackguards' heirs attack any stranger who comes into the prison without leave.
   - `fact.mn14.gate-ways`: Corvus Ulvius lets a stranger in as a guest for three hundred gold, or if the stranger beats him in a duel. A guest is not attacked, unless the guest steals or draws blood.
