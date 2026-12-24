@@ -33,88 +33,79 @@ Checked again before the finish; the last section says how each came out.
 
 | Place | Form | Met | Main mass | Act | Prize | Lore line (X) |
 |---|---|---|---|---|---|---|
-| Echo Deep | a torn trench (found) | at the rim | two lips of leaning white coral over a wall of sawn-off root | walks through a hollow Hist root to a pool in the rock | bog-blue jaspers | Hist roots run "out into distant lands" |
+| Echo Deep | a trench (found) | at the rim | two lips of leaning white coral over a black drop | goes along the ledges of a split in the rock, above an eel's water | bog-blue jaspers | jaspers from the gizzards of butcher eels |
 | Stone Claws | a shaft of trapdoors (found) | inside | four curved stone claws round a low cap | jumps down through open trap floors into deep water | a glass-edged club | the lever that drops the floor |
-| Rormasu Spire | a sea-light (found) | from afar | a pale screw of a tower with a crocodile's head | climbs into the jaws and puts out a wreckers' lamp | a wrecker's bow | the coast that the sea swallowed |
+| Rormasu Spire | a sea-light (found) | from afar | a pale screw of a tower with a crocodile's head | climbs over stone teeth and goes down the throat behind them | gloves for going unseen | the coast that the sea swallowed |
 | Fort Swiftmoth | a keep roofed with sails (found) | from afar | a square keep under two ragged peaks of hide | wades up a crocodiles' drain into the hall behind the watch | an archer's helm | tribes that shelter in another people's ruin |
 | Dralas Tomb | delve | inside | one split black dome on a mound | wades through ash between tombs, down to where it is mud | a ring for a mage | the Velothi of the eastern seaboard |
-| Drowned Tree | a tree in coral (found) | from a boat, above it | a spreading red crown under clear water | goes down inside a trunk under the sea | a drop of Hist amber | the Hist's land, sunk |
+| Drowned Tree | a tree in coral (found) | from a boat, above it | a spreading red crown under clear water | goes down past the boughs of a tree to its roots, from the sea's top to its floor | a circlet set with Hist amber | the Hist's land, sunk |
 | Sunstone Spire | a lit xanmeer (found) | from a boat, above it | an unbroken stepped pyramid with lit windows | goes down hot dry terraces to a floor of sand | a rod that turns the dead | a xanmeer built to collect the sun |
-| Badal | shaped earth | from afar | three clay towers, two of them hung with cloth | goes down a clay stair into a blue cavern | a coat dyed against fire | red Onkobra clay |
+| Badal | shaped earth | from afar | three clay towers, two of them hung with cloth | goes down a clay stair into a blue cavern | a coat dyed against fire | clay that colours what is made of it |
 | Inoio | bone and shell | from afar | a long arch of black hide with a skull at one end | crosses a river under a serpent's ribs | a fang dagger | the Ample Serpent |
-| Oju | canopy | from afar | seven high-kneed trees in file, six with houses | crosses from tree to tree, then goes down inside the last | a silk robe | mangroves like spiders |
+| Oju | canopy | from afar | seven high-kneed trees in file, six with houses | crosses from tree to tree on rope bridges, then climbs up inside the last | a silk robe | mangroves like spiders |
 | Shalaia | bone and shell | from afar | four striped white hills with sharp tops | goes down through older and older houses | a pearl | houses that sank in this mud |
-| Siluo | woven reed | from afar | six thatch humps on many legs | breaks into the rotted heap where a beast has denned | lessons with the long reed hook | building to be replaced |
+| Siluo | woven reed | from afar | a ring of six thatch humps set round with leaning stakes | goes in at the slumped mouth of an old house where a beast has denned | lessons with the long reed hook | building to be replaced |
 | Tapauo | woven reed | from afar | a straw figure with its arms out | climbs one leg to a barn and goes down the other to a wreck | a rice knife | totems that rear up "like a malformed golem" |
 | Xi-Inou | afloat | from afar, by night | one round lit lantern under a brass cap | sleeps inside a lantern and swims under its landing | boots of wamasu hide | wamasu hide and organs made into lanterns |
 
 Forms: the share of Nushara Bayou stands as the table gives it. Benthic Yobesh and Fort Swiftmoth have no planned form and take a form that
 the ground gave. No form is moved.
 
+Asked of the lane of the minor places: The Hide Masts (Nha-Enasa) had a hide patchwork across masts, and Fort Swiftmoth now has a sail
+and hide roof by the review's ruling, so that place should move off it. Echo Deep does not cite the sinking of the coast, which is Rormasu Spire's line.
+
 ## The places
 
 ### Echo Deep (`echo-deep`), new idea
 
-**The sentence.** The lore has the roots of the Hist running "deep into the heart of Nirn and out into distant lands"
-(`topics/hist-and-sap.md:17-18`); here, because the land broke along this line when it sank, those roots end in mid-water, torn across,
-and stand out of the trench's wall.
+**The sentence.** The lore has blue jaspers that "come from the gizzards of geels-ha butcher eels" (`topics/material-culture.md:67-69`); here, because one deep crack in the sea floor has always been the eels' den, the stones of a thousand years of them lie in it in a bank.
 
-- **Who made it.** The breaking of the land, in the war before the first peoples. A diver reads it from the wall: root goes in on one
-  side of the trench and comes out on the other at the same height.
-- **Form, met at the rim.** Flat grey silt, then two lips of white coral as tall as trees that lean together over the dark. Below the lip
-  the wall drops in shelves, and the torn ends of dead roots stand out of it, each as wide as a doorway or a cart, hard as stone, open
-  where the heart has rotted out. Four wrecks lie on the shelves.
-- **Under it.** Hollow roots, dry and walked upright, reached by the stair at the foot of Stone Claws. They join like streets, some open
-  on a drop, one on a cave with deep water in its floor. The last ends at a stone slab against the foundations of Teku-Sul. There the booming is loudest.
-- **What the player does.** He walks through the inside of a root to the cave, and fights the butcher eel there from a dry ledge or slips past it. A player
-  who breathes water also swims the wrecks from outside.
-- **What he takes (sharp).** The bog-blue jaspers of the eel's hoard, by the handful: the gizzard stones of old eels ("bog-blue jaspers come from the
-  gizzards of geels-ha butcher eels", `topics/material-culture.md:67-69`).
-- **Now.** A Bell Station diver went in by the root road for the jaspers and has not come back. His lamp stands on the ledge.
+- **Who made it.** The land tore open here when it sank, and the eels moved in. A diver reads the tear from the walls: a band of black root in one face goes on at the same height in the other.
+- **Form, met at the rim.** Flat grey silt, then two lips of white coral as tall as trees that lean together over the dark. The wall goes down in shelves with torn ends of dead Hist root in it, hard as stone. Four wrecks lie on the shelves.
+- **Under it.** The tear runs on inside the rock as a cave: a split as high as a tower and a few strides wide, with black water along its floor and dry ledges one over another up its sides. It is reached by the stair at the foot of Stone Claws. The ledges end at a stone slab against the foundations of Teku-Sul, where the booming is loudest.
+- **What the player does.** He goes along the ledges above the eel's water, dropping from one to the next, to the shelf where the stones lie. He may shoot the eel from the ledge or go by while it lies at the far end. A player who breathes water also swims the wrecks from outside.
+- **What he takes (sharp).** The jaspers, by the handful.
+- **Now.** One of Bell Station's divers followed the booming in by this way, past the dreugh while they lay in their pool. He has not come back. His lamp stands before the slab and his bones are on the shelf below it.
 - **Outline.** A long mouth in the sea bed, its lips set with tall white fangs.
-- **Magic.** None. The booming is a sound that comes up through the rock from the Root below Teku-Sul, as the main quest has it, and carries no words.
+- **Magic.** None. The booming comes up through the rock from the Root below Teku-Sul, as the main quest has it, and carries no words.
 - **Needs met.** MN19: the booming at the rim, no way past the gate. Bell Station's divers do not go over the rim. The diver who followed the echo.
-- **Delivered by.** Root and Sap kit (torn root ends, hollow root gallery), Wild Deep (coral set, cave), wreck timber; a held ripper eel at its own size; a looped sound marker.
+- **Delivered by.** Wild Deep kit (coral set, split cave with ledges), Root and Sap (torn root ends), wreck timber; a held ripper eel at its own size; a looped sound marker; held blue gems shown as rough jaspers.
 - **Name.** Project Tamriel's map.
-- **Weighed.** (a) *Torn root ends in a trench wall*, chosen: it can be read only here, and the way in is the thing itself. (b) A trench bridged by one unbroken
-  living root: handsome, but the lore has all this land's Hist dead and sunk. (c) A graveyard of hulls in a crack: the province has eleven wrecks, and a crack full of more is less than a root in section.
+- **Weighed.** (a) *The eels' split and its bank of blue stones*, chosen: the hoard, the danger and the ground are one thing. (b) Hollow root ends to walk through: three other places go inside a root or a trunk. (c) A graveyard of hulls in a crack: the province has eleven wrecks already.
 
 ### Stone Claws (`sunken-ruin-24-m109`, was The Held Breath), new idea
 
-**The sentence.** The lore has xanmeers with a lever that opens the door if it is pushed, and if it is pulled "the floor collapses and drops you deeper"
-(`topics/material-culture.md:39-42`); here, because the halls below have stood in the sea since the coast sank, the drop ends in deep water, and divers use it as their way down.
+**The sentence.** The lore has xanmeers with a lever that opens a door if it is pushed, and if it is pulled "the floor collapses and drops you deeper" (`topics/material-culture.md:38-42`); here, because the halls below have stood in the sea since the coast sank, the drop ends in deep water, and divers use it as their way down.
 
-- **Who made it.** The old priests, to rid themselves of thieves. The lever and its carved warning stand beside each trap. Bell Station's divers sprang the traps with a pole and wedged them open.
-- **Form.** Out of the sea stand four curved stone claws, twice a man's height, the corner-posts of a summit shrine carved as a reptile's foot, round a low stone cap with a timber hatch.
-  Under the hatch is the top chamber, dry, with the divers' ropes and lamps. In its floor is a square hole, and under that another chamber with another hole, four in line. The shaft of lamplight ends on black water.
-- **Under it.** Four trap chambers one below another, then a pillared hall in the sea's water with a stone gallery round it above the surface, where dreugh lie up. A stair behind the gallery goes on down to the hollow roots of Echo Deep.
-- **What the player does.** He jumps down the shaft, a storey at a time or all at once into the pool, which is four metres deep. The priests' own stair goes down beside it for one who will not jump and for the way back.
-- **What he takes (sharp).** A tusik, the old wooden club edged with volcanic glass, from the offering chamber behind the last lever. That trap is still set: push, and the door opens.
-- **Now.** The divers have cleared the upper half and stopped at the dreugh.
+- **Who made it.** The old priests, to guard the chamber below, as every xanmeer guarded its tribe's Hist in a chamber within (`:39`). A lever and a carved warning stand beside each fallen floor.
+- **Form.** Out of the sea stand four curved stone claws, twice a man's height, the corner-posts of a summit shrine carved as a reptile's foot, round a low stone cap with a timber hatch. Under the hatch is the top chamber, dry, with the divers' ropes and lamps. Its floor has fallen through, and the floor of the room under it, four rooms in line. The lamplight ends on black water.
+- **Under it.** At the bottom a pillared hall stands in the sea's water with a stone gallery round it above the surface, where dreugh lie up. A stair behind the gallery goes on down to the split in Echo Deep. It is an underwater xanmeer, as Lakemire is (`regions/murkmire.md:68`).
+- **What the player does.** He jumps down the shaft, a storey at a time or straight into the pool, which is four metres deep and has a stepped way out. The priests' own stair goes down beside it for one who will not jump and for the way back.
+- **What he takes (sharp).** A tusik, the old wooden club edged with volcanic glass, from the offering chamber on the gallery. Its door opens to the last lever.
+- **Now.** Bell Station's divers work the upper rooms by day. They have cleared down to the pool and stopped at the dreugh.
 - **Outline.** Four hooks of stone in the open sea with a low cap between them.
 - **Magic.** None.
-- **Needs met.** Bell Station has cleared half and sells to Lilmoth. The dry way to Echo Deep.
-- **Delivered by.** Drowned Xanmeer and Xanmeer Stone kits (claw posts, trap frame with its leaves hanging open, shaft); held dreugh; the held tusik; the door by a held lever. The set trap is a pit with an open edge behind the lever and not a floor that falls: the carving and the bones in it say what it did.
+- **Needs met.** Bell Station has cleared half, has divers at work by day and sells to Lilmoth. The dry way to Echo Deep.
+- **Delivered by.** Drowned Xanmeer and Xanmeer Stone kits (claw posts, rooms with fallen floors); held dreugh; the held tusik; a door opened by a held lever, which does that and nothing else. All four floors fell long ago.
 - **Name.** Given by Bell Station's divers in plain English for what they steer by. Like Broken Tusk (Online:Broken Tusk).
-- **Weighed.** (a) *The shaft of traps*, chosen: the player's own fall is the find. (b) A dry chamber of the dead Hist's stump with offerings: the Drowned Tree, 270 metres past Echo Deep, already has the Hist. (c) A hall of counterweight puzzles: a mechanism that has to move, and Ayiin has the bars.
+- **Weighed.** (a) *The shaft of fallen floors*, chosen: the player's own drop is the find. (b) A dry chamber with the stump of the tribe's dead Hist: the Drowned Tree already has the Hist. (c) A hall of counterweight puzzles: a mechanism that has to move, and Ayiin has the bars.
 
 ### Rormasu Spire (`sunken-ruin-31-m110`, was Thul-Kesh Spire), new idea
 
-**The sentence.** The lore has a coast that "once extended further south and was swallowed by the Southern Sea" (`regions/murkmire.md:21`); here, because the last town on it
-set its harbour light on its highest ground, the light is the one part of the town that still stands above the water.
+**The sentence.** The lore has a coast that "once extended further south and was swallowed by the Southern Sea" (`regions/murkmire.md:20-21`); here, because the last town on it set its harbour light on its highest ground, the light is the one part of the town that still stands above the water.
 
-- **Who made it.** The old country's furthest town, for its boats. The stair passes the lamp-keepers' own rooms, with oil jars the height of a man and a carved picture of the harbour below.
-- **Form, met from afar.** A yellow light low on the open sea at night. By day a pale column wound with a ledge like a screw thread, with a squared crocodile's head on it as tall as a house and the lamp between its jaws. Round it, just under the waves, are the tops of the town's other towers, and three hulls lie broken across them.
-- **Under it.** The stair goes down inside the column, dry, then through two short flooded turns, to six rooms: oil, stores, beds, and three with the old keepers in wall niches. In the sixth a narrow stair goes on to the Undermarsh and stands open. It does not go round the Kings' Gate.
-- **What the player does.** He climbs over the stone teeth into the jaws, fights the wreckers there and puts out their lamp.
-- **What he takes (sharp).** The wreckers' captain's bow, with which she shot swimmers from the ledge.
-- **Now.** A crew of wreckers lit the old lamp last winter. Ships take it for a harbour, steer in and break on the tower tops. Argonian captains are "famous as pirates, privateers and smugglers" (`topics/material-culture.md`, Boats).
+- **Who made it.** The old country's furthest town, for its boats. The stair passes the lamp-keepers' own rooms, with oil jars the height of a man and a carved picture of the harbour that lay below.
+- **Form, met from afar.** By day a pale column wound with a ledge like a screw thread, and on it a squared crocodile's head as tall as a house with a lamp between its jaws. On some nights the lamp is lit, low and yellow on the open sea. Under the clear water round it are the broken tops of the town's other towers.
+- **Under it.** A dry stair goes down the throat and on inside the column to six dry rooms: oil, stores, beds, and three with the old keepers in wall niches. In the sixth a narrow stair goes on to the Undermarsh and stands open. It does not go round the Kings' Gate.
+- **What the player does.** He climbs over the stone teeth, fights the crew on the tongue and goes down the throat behind the lamp.
+- **What he takes (sharp).** The smuggler captain's gloves of black crocodile skin, which help their wearer to go unseen.
+- **Now.** Smugglers fill the old lamp on the nights when their own boats come in, and store the cargo in the keepers' rooms. Argonian captains are "famous as pirates, privateers and smugglers" (`topics/material-culture.md:91-92`). They stay out of the sixth room, where the keepers' dead walk.
 - **Outline.** A pale screw of stone with a long-jawed head just clear of the sea.
-- **Magic.** None. The dead in the niches are bones; those in the last room fight, as the dead of a tomb do.
+- **Magic.** None. The dead of the sixth room fight, as the dead of a tomb do.
 - **Needs met.** The open way to the Undermarsh, with no sealed door.
-- **Delivered by.** Drowned Xanmeer and Xanmeer Stone kits, wreck timber; held people, skeletons and slaughterfish; an activator that switches the lamp off.
+- **Delivered by.** Drowned Xanmeer and Xanmeer Stone kits; held people, skeletons and slaughterfish.
 - **Name.** Jel. *Rormasu* is the crocodile, the "big-mouthed reptile that blinks above the water" (Kynes Challenge: A Hunters Companion), which is what the head does. With "Spire", as its neighbours have. Like Ixtaxh Xanmeer (Online:Ixtaxh Xanmeer). Given by the Argonian boatmen of the delta.
-- **Weighed.** (a) *A town's light turned to wrecking*, chosen: it draws the player exactly as it draws the ships. (b) The town's burial tower, all dead inside: Teku-Sul has the priests' dead. (c) A light still tended by one old keeper: nothing to do there but hear him.
+- **Weighed.** (a) *A town's light used by smugglers*, chosen: it is seen from far off, and what it is for can be read on the way down. (b) Wreckers with a false light: Mistfall Light has them. (c) The town's burial tower, all dead inside: Teku-Sul has the priests' dead.
 
 ### Fort Swiftmoth (`fort-swiftmoth`), new idea
 
@@ -124,9 +115,9 @@ set its harbour light on its highest ground, the light is the one part of the to
 - **Form, met from afar.** A square grey keep on a rise in a wet ditch. Over it two tall ragged peaks of brown sail and hide, one higher than the other, with their loose edges stirring.
 - **Inside.** The gate, a bare round stair, the great room under the sails with mats in rows and the light coming brown through hide. Down the stair is the lower hall, with the smugglers and the locked strongroom.
 - **Under it.** The Legion's drain, a brick tunnel two metres high from the ditch to a grating in the back of the lower hall. Mud-crocodiles have dug their dens off both sides of it.
-- **What the player does.** He wades up the drain past the crocodiles and comes out behind the watch, or walks in at the gate and fights down the stair.
+- **What the player does.** He wades up the drain past the crocodiles and comes out behind the watch through a grating that hangs open, or walks in at the gate and fights down the stair.
 - **What he takes (sharp).** The helm of the fort's last captain of archers, which steadies a bow. He wore it down the drain and lies there.
-- **Now.** The crocodiles have broken through into the lower hall once already, and the smugglers have dragged a cart across the grating.
+- **Now.** The crocodiles have broken the grating and got into the lower hall once already. The smugglers sleep at the far end of it now, by the strongroom.
 - **Outline.** A plain block with a torn double tent on its head.
 - **Magic.** None.
 - **Needs met.** Merchants 11 and Thieves 7: smugglers in the lower hall, a watch of four, their captain with the key, the strongroom off the hall behind an Expert lock, Aroxhu families above, mud-crocodiles in the ditch. The drain opens on the hall and never into the strongroom.
@@ -140,11 +131,11 @@ set its harbour light on its highest ground, the light is the one part of the to
 
 - **Who made it.** The Dralas family, extinct here since the Knahaten Flu. The hall's door lintel has a ship cut on it with a heap in its hold.
 - **Form, met inside.** Above, a green mound with one black stone dome on it, split from the top to the grass, mangrove roots going in at the crack and thin grey ash blown down the side. A low door on the east with a niche beside it.
-  Inside, the ground falls away: a dug hall under a black vault, forty metres long, floored with grey ash in drifts, with a street of low black tombs standing in it. One blade of green daylight comes down through the crack. A brass lamp hangs over each tomb.
+  Inside, the ground falls away: a dug hall under a black vault, forty metres long, floored with grey ash in drifts, with a street of low black tombs standing in it. One blade of green daylight comes down through the crack. Brass lamps hang from the vault, one for each of the dead, set out as the stars stood over the family's old home; the old family in Archon that tends the niche fills those by the door.
 - **Under it.** That hall, then the lower end, where the marsh has come in: the ash is grey mud, the last tombs lean in brown water, and a stair in the oldest leads to the founders' vault.
 - **What the player does.** He goes from the green heat outside on to dry ash, wades down the street of tombs, and at the bottom crosses the mud among the roots to the founders' door.
 - **What he takes (sharp).** The founder's ring, black stone, which adds to its wearer's magicka.
-- **Now.** The roots widened the crack this year, and more water comes in with each rain. Robbers from Archon are taking the beakers from the upper tombs before the rest goes under. The family's dead stand up and fight whoever opens a tomb.
+- **Now.** The roots widened the crack this year, and more water comes in with each rain. Robbers from Archon are taking the beakers from the upper tombs before the rest goes under. The family's dead are up and walk the lower end, among the drowned tombs.
 - **Outline.** One cracked black egg on a mound.
 - **Magic.** None beyond the fighting dead of a tomb.
 - **Needs met.** The tie with Archon: the niche with offerings, the grave-goods, the diggers' marks round the crack, the dead who walk inside.
@@ -154,18 +145,18 @@ set its harbour light on its highest ground, the light is the one part of the to
 
 ### Drowned Tree (`sunken-ruin-28-m103`, was The Drowned Tree), mended
 
-**The sentence.** The lore has a Hist country most of which "was destroyed and sunk into the Padomaic" (`topics/hist-and-sap.md:12-13`); here, because one tree of it died standing, it is still upright on the sea floor and red coral has grown over it.
+**The sentence.** The lore has a Hist country most of which "was destroyed" and "sunk into the Padomaic" (`topics/hist-and-sap.md:12-14`); here, because one tree of it died standing, it is still upright on the sea floor and red coral has grown over it.
 
-- **Who made it.** The sinking, then the coral. The old people built the small xanmeer at its foot to house the tree, and it outgrew the house.
-- **Form, met from a boat.** A red crown under clear water, as wide as a village green. At the middle the snapped trunk stands a man's height out of the sea, hollow, with a ring of coral shelf round it. Below, a paved road crosses white sand to a stepped stone temple gripped in the roots.
-- **Under it.** A stair of ledges goes down inside the dead trunk to the temple. The two outer rooms are flooded and dreugh nest there. The inner tier is dry: sap ran down its walls while the tree was dying and set, and the dead laid on the benches before that day lie under it in rows, seen through amber.
-- **What the player does.** He goes down through the inside of a trunk from the open sea to the roots. The dive through the dreughs' rooms is under ten metres.
-- **What he takes (sharp).** The tree's last fruit, a drop of solid Hist amber on a cord, which gives its wearer health. The lore calls it "exceptionally rare" (`topics/hist-and-sap.md:154`).
+- **Who made it.** The sinking, then the coral. The old people built the small xanmeer at its foot to house the tree, and it outgrew the house. They built a stair tower up beside the trunk to tend the crown.
+- **Form, met from a boat.** A red crown under clear water, as wide as a village green. Among its top boughs one square of old stone stands waist-deep in the sea, the head of the stair tower. Below, a paved road crosses white sand to a stepped stone temple gripped in the roots.
+- **Under it.** The tower's stair goes down beside the trunk to the temple. The two outer rooms are flooded and dreugh nest there. The inner tier is dry: sap ran down its walls while the tree was dying and set, and the dead laid on the benches before that day lie under it in rows, seen through amber.
+- **What the player does.** He goes down from the top of the sea to its floor past the boughs of one tree, by the stair or by swimming outside it. The dive through the dreughs' rooms is under ten metres, from ledge to ledge.
+- **What he takes (sharp).** A bronze circlet set with a drop of Hist amber, the tree's last, from the innermost bench. It strengthens healing magic. The lore calls such amber "exceptionally rare" (`topics/hist-and-sap.md:154`).
 - **Now.** A boat that anchored in the crown lost its chain. The cut end hangs from a branch, and the crew went down after it.
 - **Outline.** A spreading tree, red to the last twig, with a squared stone in its roots.
 - **Magic.** None. The tree is dead, and the amber shows nothing and says nothing.
 - **Needs met.** Bell Station's divers go only in numbers and tell of the cut chain.
-- **Delivered by.** The held Hist model with a coral set over it, Drowned Xanmeer kit, amber sheet; posed bodies; held dreugh.
+- **Delivered by.** The held Hist model whole, with a coral set over it; Drowned Xanmeer kit (stair tower, flooded rooms), an amber sheet; posed bodies; held dreugh; a held circlet.
 - **Name.** Given by the divers for what it is. Like the Dreaming Tree of Root-Whisper (`regions/murkmire.md`).
 
 ### Sunstone Spire (`sunken-ruin-30-m101`, was The Noonday Spire), mended
@@ -173,7 +164,7 @@ set its harbour light on its highest ground, the light is the one part of the to
 **The sentence.** The lore has a xanmeer that a Hist "willed its tribe to build ... to collect sunlight" (`topics/loading-facts.md:479`), and sun stones in which the ancients stored the sun's power (`:480`); here, because this one was never cracked, its stone still burns, and the inside is dry and hot at the bottom of the sea.
 
 - **Who made it.** A sun-gathering tribe before the Duskfall. Its reliefs show the stone hauled up on four chains.
-- **Form, met from a boat.** A whole stepped pyramid under clear water with every window lit. Its top step is waist-deep, with four posts and a basin.
+- **Form, met from a boat.** A whole stepped pyramid under clear water with every window lit, square panes of the ancients' cut glass. Its top step is waist-deep, with four posts and a basin.
 - **Under it.** Behind the altar a door and a dry stair, then one great hollow: terraces round it with dead thorn, a floor of sand, and the sun stone hung over it on four bronze chains.
 - **What the player does.** He walks down hot terraces past the wardens to the sand, with the sea on the other side of the wall.
 - **What he takes (sharp).** A warden's bronze rod with a chip of the stone in it. It sends the walking dead running.
@@ -186,10 +177,10 @@ set its harbour light on its highest ground, the light is the one part of the to
 
 ### Badal (`badal`), mended
 
-**The sentence.** The lore has the "red clay of the Onkobra delta", which "makes distinctive pottery" (`topics/material-culture.md:72`); here, because three springs come up through three beds of coloured earth, the clay people dye cloth as well as pots, straight from the ground.
+**The sentence.** The lore has river clay that colours what is made of it, the "red clay of the Onkobra delta" (`topics/material-culture.md:72`); here, on another river, because three springs come up through three beds of coloured earth, the clay people dye cloth as well as pots, straight from the ground.
 
 - **Who made it.** Mound-builders from Aroxhu, who came for the clay and walled the three springs apart with clay. The walls and the towers are still damp from the last mending.
-- **Form, met from afar.** Three tall clay towers over an inlet, two of them hung with long wet cloth, one red and one yellow. The third is bare. At their feet three pools side by side, red, yellow and blue, with a hand's breadth of clay between them and the brown lake beyond.
+- **Form, met from afar.** Three round clay mound houses in a row, where the elder and her neighbours live and the buyer from Archon lodges, and over them three tall clay towers above an inlet, two of them hung with long wet cloth, one red and one yellow. The third is bare. At their feet three pools side by side, red, yellow and blue, with a hand's breadth of clay between them and the brown lake beyond.
 - **Under it.** A winding clay stair under each tower to its spring's cavern: rust-red rock, yellow sulphur crust, blue earth. Low galleries, high enough to walk, join the three.
 - **What the player does.** He goes down the blue stair and clears the giant leeches out of a cavern of blue water.
 - **What he takes (sharp).** A long red coat, made up by the red house's dyer, that turns part of the harm of fire.
@@ -204,7 +195,7 @@ set its harbour light on its highest ground, the light is the one part of the to
 
 **The sentence.** The lore has Ample Serpents as long as "a dozen cattle laid end to end" (`topics/fauna-hazards.md:19`); here, because one died across a narrow channel, the ferry families have made its hide and ribs into a bridge.
 
-- **Who made it.** The ferry families. They slit the snake along the belly, stood its ribs up as hoops on a pole deck, smoked the hide over them and lashed it down. The seam and the lashings show from inside.
+- **Who made it.** The ferry families. They slit the snake along the belly, stood its ribs up as hoops on a pole deck, smoked the hide over them and lashed it down. Opened flat and stretched, it makes a tunnel four metres wide and two and a half high. The seam and the lashings show from inside.
 - **Form, met from afar.** A long low arch of black scale from bank to bank, about thirty metres with its ends, and at the east end the skull set up on a post with its jaws shut. The road goes in through a cut in the neck beside it.
 - **Under it.** Below the tail bank a burrow, round and smooth, with a shed skin lying along it and a living serpent at its own size at the end.
 - **What the player does.** He crosses a river under a serpent's ribs, on a deck that is also the hamlet's street, with a hearth and beds between the hoops.
@@ -221,7 +212,7 @@ set its harbour light on its highest ground, the light is the one part of the to
 **The sentence.** The lore has mangroves "like thousands of giant spiders with their legs interlocked" (`regions/murkmire.md:23-25`); here, because the storm water comes higher than any stilt and not so high as the trees' backs, a village is built on seven of them.
 
 - **Who made it.** Fishing families from the Lilmoth coast. The line of old storm wrack on the roots, higher than a man can reach, says why.
-- **Form, met from afar.** Seven mangroves in file across open water, high on jointed roots. Round reed houses sit across the backs of six like saddles, with rope bridges from one to the next. The seventh is bare and grey.
+- **Form, met from afar.** Seven mangroves in file across open water, high on jointed roots. Round reed houses sit across the backs of six like saddles, with rope bridges from one to the next. Stairs of split trunk wind up the legs from the landings. The seventh is bare and grey.
 - **Under it.** The seventh tree is dead and hollow. A split between its roots leads in at the waterline to three silk-hung rooms one over another inside the trunk, where giant spiders live.
 - **What the player does.** He crosses the village from back to back on the bridges, then goes in at the foot of the dead tree and climbs through the spiders' rooms.
 - **What he takes (sharp).** A robe of the spiders' silk, which a poison does not easily pass. A weaver at the hostel will make it up from silk that he brings out, or it is found on the bundle of the last man who tried.
@@ -237,7 +228,7 @@ set its harbour light on its highest ground, the light is the one part of the to
 **The sentence.** The lore has a coast where "Imperial houses built on the same soil sank" (`topics/material-culture.md:28-29`); here, because a heap of shell bears weight where mud does not, each people of this shore has lived in the shell heaps of the one before.
 
 - **Who made it.** Everybody who ate here: the Lilmothiit, who "held the whole southern coast" (`topics/lost-peoples.md:56`), the Velothi, and the raft families now. The stripes in the cut face show each in turn.
-- **Form, met from afar.** Four white hills on grey flats with sharp ridges, striped like a cut cake, with round doors in their sides.
+- **Form, met from afar.** Four white hills on grey flats with sharp ridges, striped like a cut cake, with round doors in their sides. The rooms inside are small, dry and lined with pearl-shell.
 - **Under it.** Behind the last house of the great hill the rooms go on down. First narrow square-headed doors and a black stone bench, Velothi. Below them round rooms with a hearth in the middle and a painted fox on the wall, Lilmothiit. Every lintel clears a tall man.
 - **What the player does.** He goes down door by door through older and older houses, fighting the crabs that have dug up into them.
 - **What he takes (sharp).** A great pearl, left with a fox-folk grave at the lowest hearth. Worn at the neck it slowly closes wounds.
@@ -250,26 +241,27 @@ set its harbour light on its highest ground, the light is the one part of the to
 
 ### Siluo (`siluo`), mended
 
-**The sentence.** The lore has Argonians who "build to be replaced, deliberately" (`topics/material-culture.md:15-16`); here, because reed lasts one year in this wet and beasts come out of the beds, each year's new house row is woven in the shape of the beast that troubled them last, as other tribes set up a totem to turn one (`topics/material-culture.md:30-33`).
+**The sentence.** The lore has Argonians who "build to be replaced, deliberately" (`topics/material-culture.md:15-16`), in houses woven of reed; here, because a reed house lasts one year in this wet and beasts come out of the beds at night, each spring's new house is woven as a closed ring with rows of sharpened stakes leaning out from it.
 
-- **Who made it.** The reed cutters of the Three Waters, every spring. The bare square in the beds shows where this year's was cut.
-- **Form, met from afar.** Six round thatch humps in a row on many reed legs, two long willow feelers at the front, a forked tail behind: a centipede as long as a street, gold and new. Behind it older ones lie in a row, a snake, a toad, a crocodile, each more fallen in than the last.
-- **Under it.** The oldest heap has sunk to a black mound. Under its thatch the old rooms are still there, propped on their poles, and a giant centipede has denned in them.
-- **What the player does.** He cuts his way into the rotted heap and fights the living beast among old rooms.
+- **Who made it.** The reed cutters of the Three Waters, every spring. The bare square in the beds shows where this year's was cut. Giant centipedes are what come, so they finish the ring as one, with a head and feelers.
+- **Form, met from afar.** Six round thatch humps joined in a ring round a yard, gold and new, on two rows of leaning reed legs with washing hung along them. At the gate the ring ends in a thatch head with two long willow feelers and lamps for eyes. Older rings lie behind, each greyer and lower than the last.
+- **Under it.** The oldest ring has sunk to a black mound. Its rooms are still there under the thatch, propped on their poles, and a giant centipede has denned in them.
+- **What the player does.** He goes in at the slumped mouth of the old house and through its rotted rooms, one after another round the ring, to the beast.
 - **What he takes (sharp).** Lessons with the long reed hook: the reed-master trains Two-Handed, to Journeyman.
-- **Now.** The shape has not turned them this year. One has moved in thirty paces from the new house.
-- **Outline.** A thatch centipede on its legs, with a line of slumped beasts behind.
-- **Magic.** None. That the shape turns beasts is what they believe.
+- **Now.** The stakes do not help when the beast is already inside the line. It has denned thirty paces from the new house, on the side with no gate.
+- **Outline.** A ring of thatch humps bristling with stakes, with a feelered head at the gate.
+- **Magic.** None.
 - **Needs met.** A reed-master who answers to Uluo's elder; thatch, mat-reed and eel traps for sale; families who go to Uluo to hatch and to bury.
 - **Delivered by.** Woven Reed kit in new and rotted states; a held giant centipede at its own size.
 - **Name.** Project Tamriel's map.
+- **Waived.** The review asks for a totem as the shape's cause. The totem line belongs to Tapauo alone, and the lore's totems at Hutan-Tzel draw beasts and do not turn them. A ring in place of a row tells it from Inoio, its neighbour.
 
 ### Tapauo (`tapauo`), mended
 
-**The sentence.** The lore has totems of wood, mud and plumage "rearing up like a malformed golem" (`topics/material-culture.md:30-31`); here, because ricebirds take the harvest and there is no dry ground for a barn, the village's totem is raised as tall as a tower and the rice is stored inside it.
+**The sentence.** The lore has totems of wood, mud and plumage "rearing up like a malformed golem" (`topics/material-culture.md:30-31`); here, because birds take the harvest and there is no dry ground for a barn, the village's totem is raised as tall as a tower and the saltrice is stored inside it.
 
 - **Who made it.** The rice families, who stuff it again after each harvest. The new straw is yellow and the old grey.
-- **Form, met from afar.** A straw figure with its arms straight out, in a wide thatch hat and a coat sewn of a hundred old garments, standing alone in a flat field of rice rafts.
+- **Form, met from afar.** A straw figure with its arms straight out, in a wide thatch hat and a coat sewn of a hundred old garments, standing alone in a flat field of saltrice rafts.
 - **Inside.** A stair winds up the right leg to the barn in the belly and a round room with hammocks in the chest, lit through the buttonholes. The arms are drying racks.
 - **Under it.** The left leg stands on a grain barge of House Dres that sank at her mooring. A hatch leads down to her stern, dry, and her bow, flooded.
 - **What the player does.** He climbs one leg to the barn, then goes down inside the other into the barge after the rats.
@@ -277,17 +269,17 @@ set its harbour light on its highest ground, the light is the one part of the to
 - **Now.** Swamp rats breed in the barge and come up the leg into the rice.
 - **Outline.** A man of straw with his arms out, in a wide hat.
 - **Magic.** None.
-- **Needs met.** Rafts loaded for Uluo, Archon and Lilmoth; a rice-warden; kin of Shalaia; drying racks.
+- **Needs met.** Rafts of saltrice loaded for Uluo, Archon and Lilmoth; a rice-warden; kin of Shalaia; drying racks.
 - **Delivered by.** Woven Reed, Floating and Wreck Timber kits; held rats and dagger.
 - **Name.** Project Tamriel's map.
 
 ### Xi-Inou (`xi-inou`), mended
 
-**The sentence.** The lore has wamasu "hide and luminescent organs ... prized across Tamriel for tarps and lanterns" (`topics/loading-facts.md:719`); here, because Archon's pilots need a mark where the channel forks and there is no firm ground for a tower, one such lantern is built on a raft and is large enough to live in.
+**The sentence.** The lore has wamasu "hide and luminescent organs ... prized across Tamriel for tarps and lanterns" (`topics/loading-facts.md:719`); here, because Archon's pilots need a mark where the channel forks and the banks there are mud that no tower would stand on, one such lantern is built on a raft and is large enough to live in.
 
 - **Who made it.** Archon's pilots and the raft-master's family. The hides are sewn edge to edge on hoops of cane, scraped until light passes.
-- **Form, met from afar, by night.** One round amber light on black water, as large as a barn, under a flat brass cap with a ring. Dark painted figures stand on its skin: a leviathan, a heron, a boat.
-- **Inside.** One round room. The lamp stands in the middle on a clay hearth with the kitchen round it, the bunks are behind a black screen on the dark side, and a gallery runs round under the cap.
+- **Form, met from afar, by night.** One round amber light on black water, as large as a barn, under a flat brass cap with a ring. Dark painted figures stand on its skin: a leviathan, a heron, a boat. Boatmen say that they walk about when the lamp is moved, and tell stories of each.
+- **Inside.** The inn, one round room. The lamp stands in the middle on a clay hearth with the kitchen round it, the bunks are behind a black screen on the dark side, and a gallery runs round under the cap.
 - **Under it.** The raft's hull, where spare hides and painted panels hang. Under the plank landing outside, a man's bones in the mud with a satchel.
 - **What the player does.** He sleeps inside a lit lantern. He swims under its landing and finds the dead man.
 - **What he takes (sharp).** Boots that the pilot's widow sews from offcuts of the lantern's hide and sells. They turn part of the harm of lightning.
