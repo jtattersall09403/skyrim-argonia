@@ -257,8 +257,11 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
   - 2026-12-24; docs/rulings-index.jsonl; owner, chat, 2026-12-23 and 2026-12-24
   - holds the agent to: building, furnishing and kits only (authoring of place records must be perfect): one no-brief reader sitting per piece of work; cure only the plainly broken, what stops a player, ruling breaks, what makes it not read as itself; the rest 'left at 90'; a mark is never a gate (lead's rule).
 
-## 2. Kit exteriors (84)
+## 2. Kit exteriors (86)
 
+- **P-frame-rate-of-helstrom-first-time** "For frame rate, whatever we get currently in Hellstrom and Jalvisa, that should be the target for our new built places. And once you've figured out the right reusable, shareable ways to get the right performance, get that shared across all kits, current and going forward, and in the right skills and whatever. So ideally, instead of creating everywhere and then having to spend ages cutting them, going forward we should be able to just create them as high performance first time. / It is absolutely critical we have good framerates everywhere so we need to be confident that our approaches will work across all places we're building. / (of taking those two places' cost as the budget) weeeeelll no not quite, I think frame rate is capped at 60fps in Skyrim? Those places might actually be light enough that in theory it could go beyond 60 and is capped, if you see what I mean? They might actually be lighter than they could be. So our new places probably could be heavier and still get to 60fps or whatever our target is"
+  - 2026-12-24; docs/rulings-index.jsonl; owner, chat, 2026-12-24; docs/owner-rulings.md
+  - holds the agent to: the frame rate of Helstrom and Jal-Veesa is the target; stay inside the measured budget as you model, with the shared cost check; never build first and cut later.
 - **P-every-part-of-a-kit-seen** "Thornmoth from jetty still on the gallery from 2:44pm looks very basic, has it been fixed since? / Fort Thornmoth - yeah and like all the materials stuff looked really basic too, I don't know how this slipped through? Aren't the thorn agents owning and iterating it?"
   - 2026-12-24; docs/rulings-index.jsonl; owner, chat, 2026-12-24; docs/owner-rulings.md
   - holds the agent to: one clean picture of every district, outwork, outlying building and room, read by a reader with no brief; what looks basic is cured before the hand-over.
@@ -404,6 +407,9 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
 - **C-trade-signs-by-fal-with-held-reference** "generate them with fal but use the held spiral design as the reference style image / 2026-12-01: These are rubbish"
   - 2026-12-01; docs/rulings-index.jsonl:168; docs/owner-rulings.md:1619
   - holds the agent to: trade signs made by Fal edited from held reference, hand finished.
+- **G-banners-made-by-opus-or-fal** "If we need new banners btw generally I am happy for opus 5.6 to make them custom as required rather than always having to go through fal."
+  - 2026-12-24; docs/rulings-index.jsonl; owner, chat, 2026-12-24; docs/owner-rulings.md
+  - holds the agent to: a new banner's mark may be drawn by the Opus agent itself or generated with Fal; the rest of banner-make stands.
 - **C-approved-banners-change-on-his-word** "I approve that final set of faction banners!"
   - 2026-12-01; docs/rulings-index.jsonl:171; docs/owner-rulings.md:1677
   - holds the agent to: the nine faction banners are final.
@@ -513,8 +519,11 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
   - 2026-12-01; issue comments:927; owner, #94
   - holds the agent to: a sign's board fits the building it hangs on; one we hold first.
 
-## 3. Kit interiors and rooms (40)
+## 3. Kit interiors and rooms (41)
 
+- **P-frame-rate-of-helstrom-first-time** "For frame rate, whatever we get currently in Hellstrom and Jalvisa, that should be the target for our new built places. And once you've figured out the right reusable, shareable ways to get the right performance, get that shared across all kits, current and going forward, and in the right skills and whatever. So ideally, instead of creating everywhere and then having to spend ages cutting them, going forward we should be able to just create them as high performance first time. / It is absolutely critical we have good framerates everywhere so we need to be confident that our approaches will work across all places we're building. / (of taking those two places' cost as the budget) weeeeelll no not quite, I think frame rate is capped at 60fps in Skyrim? Those places might actually be light enough that in theory it could go beyond 60 and is capped, if you see what I mean? They might actually be lighter than they could be. So our new places probably could be heavier and still get to 60fps or whatever our target is"
+  - 2026-12-24; docs/rulings-index.jsonl; owner, chat, 2026-12-24; docs/owner-rulings.md
+  - holds the agent to: the frame rate of Helstrom and Jal-Veesa is the target; stay inside the measured budget as you model, with the shared cost check; never build first and cut later.
 - **P-every-part-of-a-kit-seen** "Thornmoth from jetty still on the gallery from 2:44pm looks very basic, has it been fixed since? / Fort Thornmoth - yeah and like all the materials stuff looked really basic too, I don't know how this slipped through? Aren't the thorn agents owning and iterating it?"
   - 2026-12-24; docs/rulings-index.jsonl; owner, chat, 2026-12-24; docs/owner-rulings.md
   - holds the agent to: one clean picture of every district, outwork, outlying building and room, read by a reader with no brief; what looks basic is cured before the hand-over.
@@ -637,7 +646,7 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
   - 2026-12-01; docs/owner-items.jsonl:98
   - holds the agent to: a lodge or inn fits the number of people sent to it.
 
-## 4. Furnishing and dressing (48)
+## 4. Furnishing and dressing (49)
 
 - **I-furnished-by-whose-room-it-is** "Is something furnishing the House Cardruhn secret room/area to *look* and feel like a necromancers faction? (And the generalisable case of this sort of thing, like interiors furnished to look like they were furnished dby the people/factions they belong to?)"
   - 2026-12-24; docs/rulings-index.jsonl; owner, chat, 2026-12-24; docs/owner-rulings.md (the rule is the lead's reading)
@@ -719,6 +728,9 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
 - **C-trade-signs-by-fal-with-held-reference** "generate them with fal but use the held spiral design as the reference style image / 2026-12-01: These are rubbish"
   - 2026-12-01; docs/rulings-index.jsonl:168; docs/owner-rulings.md:1619
   - holds the agent to: trade signs made by Fal edited from held reference, hand finished.
+- **G-banners-made-by-opus-or-fal** "If we need new banners btw generally I am happy for opus 5.6 to make them custom as required rather than always having to go through fal."
+  - 2026-12-24; docs/rulings-index.jsonl; owner, chat, 2026-12-24; docs/owner-rulings.md
+  - holds the agent to: a new banner's mark may be drawn by the Opus agent itself or generated with Fal; the rest of banner-make stands.
 - **C-approved-banners-change-on-his-word** "I approve that final set of faction banners!"
   - 2026-12-01; docs/rulings-index.jsonl:171; docs/owner-rulings.md:1677
   - holds the agent to: the nine faction banners are final.
@@ -1492,8 +1504,11 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
   - owner, chat, 2026-12-24; docs/rulings-index.jsonl; newworld/places/rulings.jsonl too-many-weirs
   - holds the agent to: no dull repeats, weirs above all; both places overhauled, need not be weirs, main quest still served; moderate story and quest changes at them allowed.
 
-## 7. Taking a kit city into the world (90)
+## 7. Taking a kit city into the world (92)
 
+- **P-frame-rate-of-helstrom-first-time** "For frame rate, whatever we get currently in Hellstrom and Jalvisa, that should be the target for our new built places. And once you've figured out the right reusable, shareable ways to get the right performance, get that shared across all kits, current and going forward, and in the right skills and whatever. So ideally, instead of creating everywhere and then having to spend ages cutting them, going forward we should be able to just create them as high performance first time. / It is absolutely critical we have good framerates everywhere so we need to be confident that our approaches will work across all places we're building. / (of taking those two places' cost as the budget) weeeeelll no not quite, I think frame rate is capped at 60fps in Skyrim? Those places might actually be light enough that in theory it could go beyond 60 and is capped, if you see what I mean? They might actually be lighter than they could be. So our new places probably could be heavier and still get to 60fps or whatever our target is"
+  - 2026-12-24; docs/rulings-index.jsonl; owner, chat, 2026-12-24; docs/owner-rulings.md
+  - holds the agent to: the frame rate of Helstrom and Jal-Veesa is the target; stay inside the measured budget as you model, with the shared cost check; never build first and cut later.
 - **P-every-part-of-a-kit-seen** "Thornmoth from jetty still on the gallery from 2:44pm looks very basic, has it been fixed since? / Fort Thornmoth - yeah and like all the materials stuff looked really basic too, I don't know how this slipped through? Aren't the thorn agents owning and iterating it?"
   - 2026-12-24; docs/rulings-index.jsonl; owner, chat, 2026-12-24; docs/owner-rulings.md
   - holds the agent to: one clean picture of every district, outwork, outlying building and room, read by a reader with no brief; what looks basic is cured before the hand-over.
@@ -1566,6 +1581,9 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
 - **C-trade-signs-by-fal-with-held-reference** "generate them with fal but use the held spiral design as the reference style image / 2026-12-01: These are rubbish"
   - 2026-12-01; docs/rulings-index.jsonl:168; docs/owner-rulings.md:1619
   - holds the agent to: trade signs made by Fal edited from held reference, hand finished.
+- **G-banners-made-by-opus-or-fal** "If we need new banners btw generally I am happy for opus 5.6 to make them custom as required rather than always having to go through fal."
+  - 2026-12-24; docs/rulings-index.jsonl; owner, chat, 2026-12-24; docs/owner-rulings.md
+  - holds the agent to: a new banner's mark may be drawn by the Opus agent itself or generated with Fal; the rest of banner-make stands.
 - **C-approved-banners-change-on-his-word** "I approve that final set of faction banners!"
   - 2026-12-01; docs/rulings-index.jsonl:171; docs/owner-rulings.md:1677
   - holds the agent to: the nine faction banners are final.

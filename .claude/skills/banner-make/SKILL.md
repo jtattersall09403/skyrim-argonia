@@ -1,13 +1,13 @@
 ---
 name: banner-make
-description: Make a new faction banner for Argonia - decide from the records that an owner needs one and take its mark from the lore, generate the mark's stencil with Fal, dye it into a held Incaendo banner cloth with the emblem tool, build its texture and its named static, add its palette row with what it was made for and the name the crosshair shows, look at it beside the game's own banner and the other faction banners, and hand it to the places that hang it. Use when a faction, order, company or state the records give a hall, a seat or a place has no banner of its own; never to restyle one of the approved banners without the owner's word.
+description: Make a new faction banner for Argonia - decide from the records that an owner needs one and take its mark from the lore, make the mark's stencil (drawn by an Opus 5.6 agent, or generated with Fal), dye it into a held Incaendo banner cloth with the emblem tool, build its texture and its named static, add its palette row with what it was made for and the name the crosshair shows, look at it beside the game's own banner and the other faction banners, and hand it to the places that hang it. Use when a faction, order, company or state the records give a hall, a seat or a place has no banner of its own; never to restyle one of the approved banners without the owner's word.
 ---
 
 # Making a faction banner
 
 A faction banner is a held Incaendo banner cloth with the faction's mark dyed (or, for a secret faction, scratched)
-into it, the way Skyrim dyes a hold's banner. The mark is a stencil we generate with Fal; the dyeing, the texture and
-the record are made by our tools from the player's own copy of the cloth. The banners made this way so far are the
+into it, the way Skyrim dyes a hold's banner. The mark is a stencil, drawn by the agent itself or generated with Fal;
+the dyeing, the texture and the record are made by our tools from the player's own copy of the cloth. The banners made this way so far are the
 rows of `newworld/sources/art/faction-banners.json`; each new one is a row there and follows every step below.
 
 ## 1. Is a banner warranted
@@ -35,8 +35,27 @@ of each row, and measure the candidate cloths (their median colour over the clot
 The cloths are Incaendo's banners 41 to 47 (red, brown, purple, blue, teal, ochre, green); a colour none of them
 has is reached by `recolour` (below) from another held Incaendo cloth's colour.
 
-## 3. The stencil, by Fal
+## 3. The stencil
 
+One picture of the mark, flat black on white, 1024 square or larger, tall marks reading top to bottom as they hang.
+An Opus 5.6 agent may draw it itself, or have Fal draw it; the agent chooses what suits the mark. Geometric, woven,
+knotted and scratched marks are usually drawn; an animal or a face is usually generated. Either way it is looked at
+and picked by the same eye, and steps 4 to 7 are the same.
+
+**Drawn by the agent.**
+- Look first at the set's stencils in the bucket and at the held cloths' own marks: how thick their strokes are, how
+  much of the cloth they fill, how few parts they have.
+- Draw it in code as filled shapes (shapely or PIL at 4096, brought down to 1024), as a maker would cut it: the large
+  shape first, judged as a black blot at 40 pixels high; then the few cuts that say what it is. No outline drawing, no
+  stroke of even width end to end, no perfect circle or mirror half: a hand cut this stencil, so edges wander by a
+  hundredth of the mark's height and its two sides differ a little.
+- Make three that differ in composition, not in detail, and set them side by side with the set. Draw the best again
+  until it stands beside the others as one of the set; a mark that still reads as clip art is given to Fal.
+- A cloth of our own (its field, border and hem) is made the same way where no held cloth suits the owner: the sheet
+  is painted by the shared painters (`kits/core/sheets` in the kit repository), at the held cloth's size and on its
+  mesh, and judged beside the held cloth it replaces (step 6).
+
+**Generated with Fal.**
 - Model `fal-ai/nano-banana-2`, text to image, `aspect_ratio` "1:1", `output_format` "png", 4 candidates at a time
   ($0.08 an image at list price; report the cost).
 - The prompt, in this shape: "A single heraldic emblem for <who, in a clause from the lore>: <the concrete picture>;
@@ -46,15 +65,15 @@ has is reached by `recolour` (below) from another held Incaendo cloth's colour.
   graphic on a plain pure white background: a crude secret mark of <picture>, drawn as a few rough uneven black
   scratch strokes, as if cut quickly with a knife point, with gaps where the blade skipped. Only black lines on flat
   white."
-- A mark is never drawn by a stroke script or described to the owner in words alone: it is a generated picture,
-  looked at.
 - The job is written into `tools/newart/pending_fal.json` (endpoint, `submission_key` so a resend never pays twice,
   input, cost, `save_to` under `out/newart/faction-emblems/<id>/candidates/`, `then`) and sent by a session with the
   fal tools, or with `FAL_KEY` set by the music recipe's queue call (`tools/newworld/fal_pending.py`, `run`). The
   entry is deleted once its outputs are saved and the row made.
+
+**Then, for both.**
 - Pick one by eye against the brief and beside the other stencils (the bucket below). Fix a small fault by hand on
   the pixels (erase a stray part, turn the mark to hang down the cloth with `rotate(90, expand=True)`), never by
-  another round of prompting for a detail. A failed set is prompted again from the brief, at most twice; then the
+  another round of prompting for a detail. A failed set is made again from the brief, at most twice; then the
   brief is rethought.
 - Store the stencil as `<id>.png` in the stencil bucket named by the file's `stencils`
   (`aws s3 cp <file> s3://argonia-private-050977237313/nw/art/emblem-stencils/<id>.png`); a later version is
@@ -131,4 +150,4 @@ Add one row to `newworld/sources/art/faction-banners.json`, after the last, with
 Hand the key to the places whose records give the owner ground; each place's agent hangs or swaps it there by
 `place-interiors` (`signhang`, `look <place> swap <piece> <key>`), and `python -m tools.places owners <place>` shows it
 tied. A banner that replaces a carried one goes in by `swap`, like for like, at the carried banner's own position,
-turn and scale. Record the cost (images times $0.08) in the hand-back.
+turn and scale. Record in the hand-back how the mark was made and any Fal cost (images times $0.08).

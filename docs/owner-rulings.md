@@ -2423,3 +2423,13 @@ Owner, #131, 2026-12-19. Each is also a row in `docs/rulings-index.jsonl`.
 
 - "I'm also suspicious of the names being invented for some of the minor places too, what is that grounded in? Anything? Sort it"
 - A place keeps its name on Project Tamriel's map or in the lore. A name of ours is built from the attested words of whoever gave it, with the derivation in the record's name_from; who named it and when decides the language; plain English is for a thing seen, an owner or what is done there; nothing is made up for its sound, and names already given that fail are changed. docs/design/places-of-wonder.md, Names; evidence docs/research/place-names.md; check python -m tools.newworld.place_names.
+
+## 2026-12-24: new banners may be made by Opus itself (chat, of the Gideon rooms)
+
+- "If we need new banners btw generally I am happy for opus 5.6 to make them custom as required rather than always having to go through fal."
+- A new banner may be made by an Opus 5.6 agent itself, its mark and where needed its cloth, or with Fal: the agent chooses. The rest of the recipe stands: who warrants one, the mark from the lore, the look beside the set, and the approved banners unchanged but on his word (skill banner-make, section 3).
+
+## 2026-12-24: the frame rate of a place we build (chat)
+
+- "For frame rate, whatever we get currently in Hellstrom and Jalvisa, that should be the target for our new built places. And once you've figured out the right reusable, shareable ways to get the right performance, get that shared across all kits, current and going forward, and in the right skills and whatever. So ideally, instead of creating everywhere and then having to spend ages cutting them, going forward we should be able to just create them as high performance first time. / It is absolutely critical we have good framerates everywhere so we need to be confident that our approaches will work across all places we're building. / (of taking those two places' cost as the budget) weeeeelll no not quite, I think frame rate is capped at 60fps in Skyrim? Those places might actually be light enough that in theory it could go beyond 60 and is capped, if you see what I mean? They might actually be lighter than they could be. So our new places probably could be heavier and still get to 60fps or whatever our target is"
+- A place we build runs at the frame rate Helstrom and Jal-Veesa have now. That rate is the target; what those two cost to draw is not the budget, since a capped rate can hide room to spare: the budget is what still meets the target, by measurement. Its methods live in the shared kit code, the kit briefs and the skills, so that a place is made fast the first time and not cut afterwards.

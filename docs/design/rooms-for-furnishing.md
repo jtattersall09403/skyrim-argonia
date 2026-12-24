@@ -36,6 +36,32 @@ allowed. A run shorter than 0.6 takes only a tool or a sack.
 - Give every way that people walk a clear width of 1.2, stairs and their foot included.
 - Leave each floor level to 0.02 under anything that stands on it.
 
+## How full a room is
+
+Measured on Skyrim's own rooms, by kind, from the cells of Skyrim.esm. Each figure is the middle room of its kind; the
+barest tenth is in brackets. Aim at the middle. A room under the barest tenth on floor or walls goes back to its builder.
+
+| Kind of room | Furniture and containers to 10 m2 of floor | Floor covered | Walls used | Hung things to 10 m of wall | Small things to 10 m2 | Tops with something on them |
+| --- | --- | --- | --- | --- | --- | --- |
+| general store | 2.27 | 20% (16%) | 62% (46%) | 1.14 | 5.41 | 37% |
+| apothecary | 2.58 | 23% (18%) | 60% (45%) | 1.31 | 7.86 | 45% |
+| books and learning | 1.18 | 12% (3%) | 43% (16%) | 1.77 | 3.15 | 20% |
+| smith | 2.36 | 21% (18%) | 64% (44%) | 1.05 | 4.69 | 39% |
+| inn | 2.26 | 25% (14%) | 61% (38%) | 1.22 | 4.07 | 33% |
+| home | 2.81 | 28% (19%) | 73% (55%) | 2.42 | 6.35 | 38% |
+| rich house | 2.04 | 21% (12%) | 54% (44%) | 0.7 | 4.54 | 35% |
+| temple | 1.36 | 16% (9%) | 55% (35%) | 1.22 | 2.14 | 26% |
+| guard room | 2.76 | 23% (17%) | 65% (53%) | 0.81 | 3.2 | 29% |
+| hall | 2.08 | 19% (9%) | 57% (29%) | 0.68 | 2.98 | 29% |
+| store or works | 2.27 | 24% (17%) | 59% (33%) | 1.15 | 2.62 | 27% |
+| bunkhouse | 1.99 | 24% (21%) | 66% (49%) | 0.57 | 3.69 | 35% |
+
+- **The builder answers for floor covered and walls used.** That is main furniture, and it is what our rooms lack: 53 of
+  Gideon's 61 stood under the middle on floor covered. Code adds the small stores, the hangings and the goods afterwards.
+- Reach it with another working part of the same life (a second bench with its work, a store in the corner, a seat by
+  the light), never by repeating one thing and never by blocking a way.
+- The reader of the finished room is given the row of its kind.
+
 ## What belongs to the building, what to the furnishing
 
 Build into the shell: walls, floors, stairs and rails, windows, doors, hearths, ovens and their hoods, chimney
