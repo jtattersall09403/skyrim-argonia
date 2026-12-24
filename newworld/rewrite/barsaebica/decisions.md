@@ -43,8 +43,8 @@ Forms are those of the region's share. "Met" says where the wonder is met.
 - **Now**: the Veesa-Teeleel set a ward-stake for each of the dead below. Soldiers from Rustmoth pull stakes up when they come for
   white stone, and a warden sets them back at night. She wants bones brought out, since an Argonian who dies away from the Hist can go back once
   the bones are brought to the dirt (`story/lore/extrapolation/settlement-register.md`, section 6, White Rose Prison). Iron collars lie loose at
-  the plinths. Many of her stakes are blank. She pays for each collar that a player brings up, since the owner's mark on it tells her whose life to
-  carve.
+  the plinths. Many of her stakes are blank. She pays for each collar that a player brings up, since the captives scratched their own marks inside the
+  iron, and she can carve what she reads there.
 - **Name**: Ayleid, the lord's own: *aran* king, *sel* hall. "Hall of the King". Like Loriasel, "Darkness Hall".
 - **Candidates**: (a) this one. (b) A Fenlord's household, raised and still laying the table: the lore line is the tomb at
   Gandranen's, and a set table of skeletons is near a joke. (c) A garden court grown wild under a light shaft: pretty, with nothing in it
@@ -94,24 +94,25 @@ Forms are those of the region's share. "Met" says where the wonder is met.
 
 ### Luntoc (`luntoc`), D2, new idea
 
-- **Form**: one found, a poison-maker's smoking racks. Met from afar: seven round tiers of racks up one mast, each smaller than the one below and each
-  under its own eave of reed, with smoke coming out all round every eave.
+- **Form**: one found, a poison-maker's smoking racks. Met from afar: a great funnel of racks standing on its narrow end, twice as wide at the rim as it is
+  high, matted with reed on the outside, with smoke going up out of the open top.
 - **Rule 2**: The lore has trodh, tiny fish "eaten *alive*", since "cooked they are deadly poison"; here, because hunters will pay for the poison,
   a family cooks them on purpose. `story/lore/topics/material-culture.md:134`. The change: the use.
 - **Who and why here**: a family of the lake, who are Argonian and so come to no harm by handling it. The shallows round the islet are thick with trodh.
-  Hundreds of the tiny fish go to a bottle, so the racks are as high as a mast, and one fire at the foot smokes all seven. The player sees the
+  Hundreds of the tiny fish go to a bottle, so there are twelve rows of racks round one fire. They
+  lean outward because the oil drips as the fish cook, and each row has to hang clear of the row under it. The player sees the
   fish in rows, the oil press, and the herons that stole from the racks lying dead below them.
 - **What the player does**: goes down by the ash-hole of the hearth and fights crabs between heaps of fish bones.
 - **What the player takes**: a stoppered horn of old trodh oil, a poison for a blade, stronger than what the family sells.
 - **Under it**: small. The old stone cistern of a Dunmer farm that is gone. Three generations of pressed fish have been tipped into it, and white
   heaps of small bones stand as high as a person.
-- **Outline**: a tall stack of round eaves, wide at the foot and narrow at the top, with one low hut beside it.
+- **Outline**: a wide open funnel on a narrow foot, with one low hut beside it.
 - **Now**: giant mudcrabs have bred in the bones, where it is warm. They have undermined the hearth, so the fire is out and the season's catch is raw.
 - **Owed by ties**: Gysilla buys fish here. The family smokes perch for eating, on open racks at the far end of the islet.
 - **Name**: on the map.
 - **Candidates**: (a) this one. (b) The skin of a butcher eel, as the page has it: Lujei has it, and the gizzard stone. (c) Cast snake skins: The Warm
   Seed's. (d) Swamp-jelly bladders lit from inside: Xi-Inou is the lantern. (e) Crocodile hides: Hide Masts. The page's skin tent has no skin left
-  that is free, so the tall cone stays and is racks and reed. (a) is a trade that only this people can follow.
+  that is free, so the cone stands on its point and is racks and reed. (a) is a trade that only this people can follow.
 - The fuel is wet reed and willow chips, never gas or burning peat, as the ruling says.
 
 ### Marzai (`marzai`), D4, new idea
@@ -334,7 +335,7 @@ Forms are those of the region's share. "Met" says where the wonder is met.
 | Aransel | arch on a mound | fights among standing dead | dagger | lost-peoples:102 |
 | Vanua Nen | basin with tilted columns | swims from hall to hall | ring | loading-facts:804 |
 | Tum-Deek | knot of bare roots | goes down inside a root | sap draughts | hist-and-sap:17 |
-| Luntoc | seven round eaves up a mast | fights crabs between heaps of bones | blade poison | material-culture:134 |
+| Luntoc | wide funnel of racks | fights crabs between heaps of bones | blade poison | material-culture:134 |
 | Marzai | humps up a hill | climbs through a kiln | gauntlets | material-culture:71 |
 | Kaj-Uxith | bare broken trunk | climbs a ramp inside a tree | bow | kothringi:59 |
 | Leaning Willow | stacked baskets, green crown | wades into a living trap | shield | material-culture:314 |
