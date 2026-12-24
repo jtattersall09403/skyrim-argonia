@@ -228,7 +228,7 @@
    "other": "korydon",
    "kind": "trades",
    "people": [],
-   "tie": "The Tumnatu send pelts, herbs and fish to Korydon and are paid at arm's length, because Korydon believes that they stole a chime.",
+   "tie": "The Tumnatu send pelts, herbs and fish to Korydon and are paid at arm's length, because Korydon's elders believe that they stole a chime.",
    "home_owed": "Herbs and pelts for sale, and talk of Korydon.",
    "other_owed": "Buyers at Korydon who pay at arm's length and want the chime back.",
    "open": null,
@@ -348,13 +348,13 @@
   },
   {
    "id": "outpost-6-m65.hides-to-tenmal",
-   "who": "the hunters of Leaning Tree",
+   "who": "the people of Leaning Tree",
    "home": "outpost-6-m65",
    "other": "tenmal",
    "kind": "trades",
    "people": [],
-   "tie": "The hunters of Leaning Tree send hides and reeds to Tenmal, and lamp oil and iron come back.",
-   "home_owed": "Give the post hunters who carry goods out.",
+   "tie": "The people of Leaning Tree send hides and reeds to Tenmal, and lamp oil and iron come back.",
+   "home_owed": "The widow, who sends hides and reeds out.",
    "other_owed": "Give Tenmal buyers of hides and reeds, and sellers of lamp oil and iron.",
    "open": null,
    "said": [
@@ -428,7 +428,7 @@
    ],
    "tie": "A Tsonac stone caravan lost three guards below the shelf, and their bodies hang on the feather poles.",
    "home_owed": "Give Tsonac caravan owners and the dead guards' families, who ask for the bodies.",
-   "other_owed": "Place three bodies on the feather poles.",
+   "other_owed": "Place three bodies on the feather poles, with a badge on each that can be taken to Tsonac.",
    "open": null,
    "said": [
     "place_note:tribal-camp-12-m71/present",
@@ -492,14 +492,28 @@
    "other": "mine-20-m70",
    "kind": "guards",
    "people": [],
-   "tie": "The toll-takers charge the crew a toll on every cart that leaves Jawbone Kiln. The fort was sited to guard the pit.",
+   "tie": "The toll-takers charge the crew a toll on every cart that leaves Jawbone Kiln. The fort was sited to guard the kiln.",
    "home_owed": "A toll-taker at the fort, and a wall with a view of the white dust.",
-   "other_owed": "A toll post where carts leave the pit, and the crew who pay.",
+   "other_owed": "A toll post where carts leave the kiln, and the crew who pay.",
    "open": null,
    "said": [
     "place_note:fort-chalkmoth/present",
-    "place_note:fort-chalkmoth/economy",
-    "place_note:mine-20-m70/economy"
+    "place_note:fort-chalkmoth/economy"
+   ]
+  },
+  {
+   "id": "outpost-2-m96.trader-brother-at-blackrose",
+   "who": "the boatmen of Three Caps",
+   "home": "outpost-2-m96",
+   "other": "blackrose",
+   "kind": "wanted",
+   "people": [],
+   "tie": "A Dunmer trader of Blackrose died of swamp fever at Three Caps, and the boatmen have promised his amulet to his brother at Blackrose.",
+   "home_owed": "The dead trader and his amulet in the closed bedroom.",
+   "other_owed": "The brother, who takes the amulet.",
+   "open": null,
+   "said": [
+    "place_note:outpost-2-m96/present"
    ]
   }
  ],

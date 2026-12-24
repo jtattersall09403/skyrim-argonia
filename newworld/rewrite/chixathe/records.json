@@ -15,7 +15,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "Hackwings roost by the hundred in one white cliff on the west side of the mesa. An old river left the rock full of holes. Most of them have nests in them. A shaft rises through the middle from a pool to open sky, with stolen things in every nest.",
+   "summary": "One white cliff on the west side of the mesa has hundreds of holes in it. An old river left them. Every hackwing of the mesa roosts there. A shaft rises through the rock from a pool to open sky, past nests with stolen things in them.",
    "name_from": {
     "from": "built",
     "by": "the quarrymen of Oxayo and Undercut Hill, in their own time",
@@ -39,7 +39,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "A square white head of rock is pierced with round holes like a flute. Stick nests stand out of them, with cloth and bones hanging below. Droppings whiten the last of the path. The birds are heard before they are seen, a loud harsh rasping. The way in is a cleft at the foot.",
+     "text": "A square white head of rock is pierced with round holes like a flute. Stick nests stand out of them, with cloth and bones hanging below. Droppings whiten the last of the path. A loud harsh rasping is heard before a bird is seen. The way in is a cleft at the foot.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -59,12 +59,12 @@
     },
     {
      "aspect": "present",
-     "text": "A feathered serpent has climbed after the eggs and lies on the top ledge, so the flock is out on the sills. An egg basket from Oxayo is in a high nest. A Sunken Grove man lies dead below it.",
+     "text": "A feathered serpent is after the hackwings' eggs and lies on the top ledge, so the flock is out on the sills. Oxayo's egg basket is in a high nest. A man of Sunken Grove lies dead on the second ledge.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "The river cut its holes before the mesa rose. Its pebbles still lie in the shaft. The birds nest here because the holes face the evening sun, high up.",
+     "text": "The river ran through the rock before the mesa rose. Its pebbles still lie in the shaft. The birds nest here because the holes face the evening sun, high up.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -101,7 +101,7 @@
      "rests": "Feather-serpents are said to live in the depths of Black Marsh."
     },
     {
-     "rests": "The flock of a whole mesa roosts in one face, because an old river left it full of holes."
+     "rests": "Every hackwing of the mesa roosts in one face, because an old river left it full of holes."
     }
    ],
    "gives": [
@@ -119,7 +119,7 @@
     },
     {
      "kind": "unique-item",
-     "detail": "the Sawbeak, a greatsword that a hunter made from a hackwing's beak, which gives its owner health from each cut, by his bones on the top ledge",
+     "detail": "the Sawbeak, a greatsword that a hunter made from a hackwing's beak, which gives its owner health from each cut, on the top ledge beside the bones of its maker",
      "count": 1,
      "sharp": true
     },
@@ -174,7 +174,7 @@
    "what": "stolen library down a drowned stair",
    "place_kind_id": "hamlet",
    "status": "inhabited",
-   "held_by": "seven Agaceph, who listen to the teacher",
+   "held_by": "seven Agaceph: a teacher, her two pupils, a bookseller and three raft hands",
    "footprint_radius_m": 40,
    "siting": "riverbank",
    "danger_band_id": "D4",
@@ -190,7 +190,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "A fence of thin rafts stands on end round the rim, ruby, lemon, green and violet. Two tall gabled houses of white-limed reed stand at the head of a broad stair. Four dry terraces of cut house fronts go down from there. Two older ones show through the green water below, with fish in their doorways.",
+     "text": "Thin rafts painted ruby, lemon, green and violet stand on end as a fence round the rim. Two tall gabled houses of white-limed reed stand at the head of a broad stair. Four dry terraces of cut house fronts go down from there. Two older ones show through the green water below, with fish in their doorways.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -200,7 +200,7 @@
     },
     {
      "aspect": "people",
-     "text": "A teacher of Illusion, her two grown pupils, a bookseller and three brothers who work the rafts. Their eggs go to the Agaceph's Hist. A family that leaves a crumbling room sleeps there once more and takes the door away.",
+     "text": "A teacher of Illusion, her two grown pupils, a bookseller and three brothers who work the rafts. Their eggs go to the Agaceph's Hist. When a room crumbles they cut another and hang the old door on it.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -215,7 +215,7 @@
     },
     {
      "aspect": "history",
-     "text": "The Maran missionaries died of swamp rot within a month. The Agaceph rafted their library here. They cut rooms for it beyond water, where the Temple's people could not follow.",
+     "text": "The Maran missionaries died of swamp rot within a month. The Agaceph rafted their library here and cut rooms for it behind water, out of reach of air-breathers.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -392,12 +392,12 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "A lip of pale rubble stands among the trees with a timber crane over it. The pool is not seen from below. A dry ledge runs round it, with a hut and rows of waiting blocks. Two more ledges go down through clear water. A cart that a Thorn broker lost lies smashed beside the track.",
+     "text": "A lip of pale rubble stands among the trees with a timber crane over it. The pool is hidden from the track below. A dry ledge runs round it, with a hut and rows of cut blocks. Two more ledges go down through clear water. A cart that a Thorn broker lost lies smashed beside the track.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "under",
-     "text": "Inside the hole the floor climbs out of the water to a white stone door. An Ayleid theatre stands beyond it under one vault, lit by blue welkynd stones. Twelve curved rows go down to a stage. Its old servants walk up and down them still.",
+     "text": "The hole is below the lowest ledge. Inside it the floor climbs out of the water to a white stone door. An Ayleid theatre stands beyond under one vault, lit by blue welkynd stones. Twelve curved rows go down to a stage. Dead servants still walk them.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -407,12 +407,12 @@
     },
     {
      "aspect": "economy",
-     "text": "Pale blocks go down to Thorn with Ayiin's. A Thorn mason buys chips of the stone that shines.",
+     "text": "Pale blocks go down to Thorn with Ayiin's stone. A mason of Thorn buys chips of the shining stone.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "present",
-     "text": "The daughter dived for a lost block last week and found where the shining chips come from. She came back with a whole stone and an old arrow in her arm. The crew will not go in again.",
+     "text": "The daughter dived for a lost block last week and found where the shining chips come from. She came back with a whole shining stone and an old arrow in her arm. The crew will not go in again.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -583,7 +583,7 @@
     },
     {
      "aspect": "under",
-     "text": "A hatch in the thickest trunk opens on a stair grown inside a root. It comes out under the lip on a woven floor as wide as a barn. A robber's bales, his carriage lamp and a chest addressed to a house in Thorn stand where the roots are thickest.",
+     "text": "A hatch in the thickest trunk opens on a stair grown inside a root. It comes out under the lip on a woven floor as wide as a barn. The dead brother's bales, a carriage lamp and a chest addressed to a house in Thorn stand where the roots are thickest.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -598,7 +598,7 @@
     },
     {
      "aspect": "present",
-     "text": "The old woman's brother robbed the Thorn road until he died in the winter. Three partners have climbed a rope to the root floor for their shares. The family has shut the hatch. The robbers are chopping at it.",
+     "text": "The old woman's brother robbed travellers on the Thorn road until he died in the winter. Three of his partners have climbed a rope to the root floor for their shares. The family has shut the hatch, and they are chopping it.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -608,7 +608,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Three robbers are on the root floor. The drop is sheer on that side.",
+     "text": "Three robbers are on the root floor. Its outer edge hangs over a sheer drop.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -697,13 +697,14 @@
       "part": "root stair and root floor"
      }
     ],
-    "interiors": "A kitchen, a hide store, two sleeping nests and the open root floor.",
+    "interiors": "A kitchen, a hide store, two sleeping nests and the root floor, a room of its own behind the hatch with the cliff and the drop built into it.",
     "pieces": [
      "wind-flattened cypress crown",
      "trunk with a grown stair",
      "grown deck in three lengths",
      "woven root floor over a drop"
-    ]
+    ],
+    "source_note": "The root floor is seen from under the cliff as a mass of roots that nothing outside leads to."
    },
    "demographics": {
     "basis": "planned",
@@ -735,7 +736,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "Treetops stand no higher than a man on the bare western shoulder of the mesa. They belong to a wood that grows in a hole. The Sedge-Wardens of Sunken Grove have hung their houses round its wall, on one ledge that winds down from the crowns to the roots.",
+   "summary": "Treetops stand no higher than a hut on the bare western shoulder of the mesa. They belong to a wood that grows in a hole. The Sedge-Wardens of Sunken Grove have hung their houses round its wall, on one ledge that winds down from the crowns to the roots.",
    "name_from": {
     "from": "built",
     "by": "carters on the Tenmal road, after the first families moved down into it",
@@ -764,7 +765,7 @@
     },
     {
      "aspect": "under",
-     "text": "Behind the pool is a door under square-cut reptile heads. It leads into a round stone room. Its floor is a carved plan of the mesa with a basin at each spring. Hands have worn the basins smooth.",
+     "text": "A pool lies among the roots. Behind it is a door under square-cut reptile heads. It leads into a round stone room where Argonians performed rites before the Duskfall. Its floor is a carved plan of the mesa, with a basin at each spring.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -774,22 +775,22 @@
     },
     {
      "aspect": "economy",
-     "text": "Reed and matting go to Ranvos Landing. Sedge, wax and salt go to the Tenmal Pits.",
+     "text": "Reed and matting go to Ranvos Landing for salt and lamp oil. Sedge and wax go to the Tenmal Pits.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "present",
-     "text": "The door was found open in the spring. A voriplasm lives in the stone room now, with small clean bones round it. Villagers fetch water from the river. The weaver's son went up Sawbeak Cliff for feathers and is missing.",
+     "text": "The door was found open in the spring. A voriplasm lives in the stone room now and the pool cannot be used. All water is carried down the ledge from the river. The weaver's grown son is missing on Sawbeak Cliff.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "The families came from Jal-Veesa two years ago. Their camp on the grass blew away in one night. Argonians kept their rites in the stone room before the Duskfall.",
+     "text": "The limestone roof of a cave fell in long ago, and trees grew up to the light. The families came from Jal-Veesa two years ago. Their camp on the grass had blown away.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "dangers",
-     "text": "The voriplasm in the stone room. It is quicker than it looks.",
+     "text": "A voriplasm in the stone room slides out over the floor to feed.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -818,7 +819,7 @@
       "title": "story/lore/topics/material-culture.md",
       "locator": "story/lore/topics/material-culture.md"
      },
-     "section": "Building",
+     "section": "Building; Craft and materials",
      "rests": "Settlements of Murkmire are woven from reeds, and sturdy weaving is a guarded craft."
     },
     {
@@ -925,7 +926,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "A river comes out of the top of this pyramid and falls down all four sides. The first Argonians raised it over a spring, with bronze gates to send water across the mesa. The gates have failed one after another. Four families live in the terrace rooms behind the falls.",
+   "summary": "A river comes out of the top of Ayiin and falls down all four sides. The first Argonians raised the pyramid over a spring, with bronze gates to send water across the mesa. The gates have failed one after another. Four families live in the terrace rooms behind the falls.",
    "name_from": {
     "from": "map"
    },
@@ -933,17 +934,17 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "It is heard from the plain as a steady roar and seen as a white cloud that does not move. Water leaps down every step of the black stone, clear over the four stairs. Ferns and cress hang green at the corners. A house has falling water for its front wall and carved stone behind.",
+     "text": "It is heard from the plain as a steady roar and seen as a white cloud that does not move. Water leaps down every step of the black stone, and arches over the four stairs. Ferns and cress hang green at the corners. A house has falling water for its front wall and carved stone at the back.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "under",
-     "text": "A stair goes down beside the rising river to settling halls and nine chambers. Each has a stone bar to pull in the order cut on the lintels. The ninth opens the hall of the gates. A passage as wide as a street goes on under the mesa.",
+     "text": "A stair goes down beside the rising river to settling halls and nine chambers. Each has a stone bar to pull in the order cut on the lintels. The last bar opens the hall of the gates. A passage as wide as a street goes on under the mesa.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "An elder, two quarrying couples, a carver and a young man who knows the bars by feel, all Stone-Sleepers. The elder walks to Tsonac to tell her dreams. The Chainbreakers hide people in the empty fifth house.",
+     "text": "An elder, two quarrying couples, and a carver with a grown son who knows the bars by feel, all Stone-Sleepers. The elder tells her dreams at Tsonac. The Chainbreakers hide people in the empty fifth house.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -958,7 +959,7 @@
     },
     {
      "aspect": "history",
-     "text": "It was built before the Duskfall to water the mesa. Dry channels lead away from it for miles. The families can mend its stone but cannot cast new gates.",
+     "text": "It was built before the Duskfall to water the mesa. Dry channels lead away from its foot. The families can mend its stone but cannot cast new gates.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1002,7 +1003,7 @@
    "gives": [
     {
      "kind": "unique-item",
-     "detail": "the gate-keeper's bronze collar, which resists magic, in his tomb in the hall of the gates",
+     "detail": "the bronze collar of the last man to work the gates, which resists magic, in his tomb in the hall of the gates",
      "count": 1,
      "sharp": true
     },
@@ -1022,7 +1023,7 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "the gate-keepers' chest in the hall of the gates",
+     "detail": "the chest of the gate crew in the hall of the gates",
      "count": 1
     },
     {
@@ -1076,7 +1077,8 @@
      "terrace with a fall over it, in four widths",
      "house gallery behind a fall",
      "bronze gate in its slot, whole and broken",
-     "stone pull-bar with a cut lintel"
+     "stone pull-bar with a cut lintel",
+     "dry stone channel"
     ],
     "blocks": [
      {
@@ -1121,7 +1123,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "The front doors of Balormaak are four storeys above the street. The Velothi who built it came down from Morrowind on silt striders, riding in hollows cut in the shells. They built each house to the height of the rider. A stone lip under every door was the step across.",
+   "summary": "The front doors of Balormaak are four storeys above the street. The Velothi who built it came down from Morrowind on silt striders, riding in hollows cut in the shells. They built each house to the height of the rider, with a stone lip under the door to step on.",
    "name_from": {
     "from": "map"
    },
@@ -1134,12 +1136,12 @@
     },
     {
      "aspect": "under",
-     "text": "A stair inside the captain's tower goes down to one long silted hall under all the houses. Riding-hollows cut from striders' shells hang there on chains, with benches, curtains and drivers' hooks. The captain's crypt is at the far end.",
+     "text": "The tallest tower was the captain's, who led the settlers. A stair in it goes down to one long silted hall under all the houses. Riding-hollows cut from striders' shells hang there on chains, with benches, curtains and drivers' hooks. His crypt is at the far end.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "None. The people of Ayiin leave a shell at the gate for each hatchling, because their first families sheltered in these cellars.",
+     "text": "None. The people of Ayiin leave a shell at the foot of the street for each hatchling, because their own ancestors sheltered in the hall here.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1149,7 +1151,7 @@
     },
     {
      "aspect": "present",
-     "text": "House Cardruhn's men use the captain's tower at night. They have raised the captain in his crypt. A woman of Ayiin dropped her daughter's egg-charm at the gate last week. It fell through into the hall.",
+     "text": "Men hired by House Cardruhn, Dunmer necromancers, use the captain's tower at night. The house has raised the captain in his crypt. A woman of Ayiin dropped her daughter's egg-charm through a crack in the street last week.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1235,7 +1237,7 @@
     "family": "Velothi ruin",
     "shape": "tower-group",
     "crown": "stone lips under high open doors",
-    "outline": "b-38,8,30;k-31,9,2,22;b-24,8,27;k-17,9,2,20;Y0,20,25,6;b17,9,32;k25,9,2,24;b33,8,26;k40,8,2,17;b49,10,38;k41.5,8,2,30",
+    "outline": "b-38,8,15;k-31,9,2,11;b-24,8,14;k-17,9,2,10;Y0,20,12,6;b17,9,16;k25,9,2,12;b33,8,13;k40,8,2,9;b49,10,19;k41.5,8,2,14",
     "materials": "Black stone, grey plank, strider shell, bronze.",
     "kits": [
      {
@@ -1275,7 +1277,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "The good stone lay at the bottom of this hill, so the quarrymen of Oxayo took the bottom and left the top. A wood grows on a slab as thick as a house, standing on legs of uncut rock. The best stone in the hill is in the legs.",
+   "summary": "The good stone lay at the bottom of this hill, so the quarrymen of Oxayo took the bottom and left the top. A wood grows on a slab of rock as thick as a house, which stands on legs that were never cut. The best stone left is in the legs.",
    "name_from": {
     "from": "built",
     "by": "the quarry crews of Oxayo, for their own work",
@@ -1299,7 +1301,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "It is a wooded hill like the others until the road bends. Then there is daylight under it. The floor is cut in broad steps with an ox track down the middle. A smelter and a shelter stand against the fattest leg. Rain comes off the slab all round in a curtain. Echoes come back from overhead.",
+     "text": "It is a wooded hill like those round it until the road bends. Then there is daylight under it. The ground beneath is cut in broad steps with an ox track down the middle. A smelter and a shelter stand against the fattest leg. Water drips from the edge of the slab. Echoes come back from overhead.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1309,7 +1311,7 @@
     },
     {
      "aspect": "people",
-     "text": "A foreman, his two brothers and a cousin of nineteen, who all sleep at Oxayo. Each puts a chip on the cairn on the way in and asks that if the hill falls it will fall on an empty quarry.",
+     "text": "A foreman, his two brothers and a cousin of nineteen, who all sleep at Oxayo. Each puts a chip on a cairn on the way in and asks that if the hill falls it will fall on an empty quarry.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1319,7 +1321,7 @@
     },
     {
      "aspect": "present",
-     "text": "Giant spiders have come up from the caves into the old hall. The cousin went down for timber and hangs in the web, alive. Work has stopped. The foreman will show a willing stranger the ramp.",
+     "text": "One leg has cracked and must be propped. The cousin went down to the old hall for timber. Giant spiders had come up from the caves, and he hangs in their web, alive. The foreman will show a willing stranger the ramp.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1384,7 +1386,7 @@
     },
     {
      "kind": "treasure",
-     "detail": "the packs of travellers who came up from the caves and met the web",
+     "detail": "the packs of travellers who came up from the caves and were caught in the web",
      "count": 1
     },
     {
@@ -1418,7 +1420,7 @@
     "interiors": "The open quarry and the old hall under it.",
     "pieces": [
      "hill lid with its underside, in sections",
-     "leg of uncut rock in four thicknesses",
+     "leg of uncut rock in four thicknesses, one of them cracked",
      "thick round pillar of rock",
      "webbed man, still until freed"
     ],
@@ -1489,12 +1491,12 @@
     },
     {
      "aspect": "under",
-     "text": "The digging follows the beast. The first gallery goes down the neck under round white arches, widens into a flat hall at the shoulder blade and passes a bricked Legion store. It ends in the belly, a smooth round room.",
+     "text": "The digging follows the beast. The first gallery goes down the neck under round white arches, widens into a flat hall at the shoulder blade and passes a Legion store with a broken brick wall. It ends in the belly, a smooth round room.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "A kiln-master, his wife who minds the fire, their grown daughter who digs and her husband the carter. They go to Noota Nara's Hist. Each presses a limed hand on the wall beside a newly found bone.",
+     "text": "A kiln-master and his wife, who minds the fire. Their daughter digs, and the carter is her husband. They go to Noota Nara's Hist. Each presses a limed hand on the wall beside a newly found bone.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1504,12 +1506,12 @@
     },
     {
      "aspect": "present",
-     "text": "The diggers have broken into the belly. They found the skeleton of a swallowed man there, with the beast's last pearl. The four will not touch him. The kiln-master wants a stranger to carry him out for burial.",
+     "text": "The diggers have broken into the belly. They found the skeleton of a swallowed man there, with the beast's last pearl. The four will not touch him. The kiln-master wants a stranger to bring out his skull for burial.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "Noota Nara burned lime here before the Legion came. The Legion used the kiln when it built Fort Chalkmoth and walled up a store in the first gallery.",
+     "text": "The people of Noota Nara burned lime here before the Legion came. The Legion used the kiln for Fort Chalkmoth and walled up a store in the first gallery.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1550,14 +1552,14 @@
     },
     {
      "kind": "combat-creature",
-     "detail": "skeevers in the belly and the bricked store",
+     "detail": "skeevers in the belly and the Legion store",
      "count": 6,
      "reward": "treasure",
      "setting": "interior"
     },
     {
      "kind": "treasure",
-     "detail": "a Legion strongbox behind the brick wall",
+     "detail": "a Legion strongbox in the store, past the broken brick wall",
      "count": 1
     },
     {
@@ -1637,7 +1639,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "From the lake the glass is a black road shining straight uphill to a leaning spear with a whole tree for its shaft. Low domed clay houses face each other across it inside a fence of burned spears. Little bridges join them. The Hist stands halfway up. One side of it is charred but the other is green.",
+     "text": "From the lake a road of black glass shines straight uphill to a leaning spear with a whole tree for its shaft. Low domed clay houses face each other across it, inside a fence of burned spears. Little bridges join them. One burned post stands inside the gate. The Hist, charred on one side, is halfway up.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1647,7 +1649,7 @@
     },
     {
      "aspect": "people",
-     "text": "A raft-master, a tree-minder, three spear-smiths, two potters and the hunter Leaves-Two-Tracks. Fort Chalkmoth's garrison comes to their Hist for hatching and burial. The minder knows all of them. The smiths touch the spear on their way to work.",
+     "text": "A raft-master, a tree-minder, three spear-smiths, two potters and the hunter Leaves-Two-Tracks. Fort Chalkmoth's garrison comes to their Hist for hatching and burial. The minder knows every soldier. The smiths touch the spear on their way to work.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1657,12 +1659,12 @@
     },
     {
      "aspect": "present",
-     "text": "Robbers at Winged Rock have taken the last three loads of fire salts. The smiths have a blade half made and need salts to finish it. A hunter will pay for bronze arrowheads out of Vorannuhl.",
+     "text": "Robbers at Winged Rock have taken the last three loads of fire salts. The smiths have a blade half made and need salts to finish it. Leaves-Two-Tracks will pay for bronze arrowheads out of Vorannuhl.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "The dragon came before 2E 864. Its head went to Stros M'Kai. Its peg is bare. The smithy's fire was lit from the dragon's and never went out.",
+     "text": "The dragon came before 2E 864. The spear-smiths raised the great spear where it fell. Its head went to Stros M'Kai. The smithy's fire was lit from the dragon's and never went out.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1804,7 +1806,9 @@
      "leaning tree-shafted spear",
      "fence of burned spears",
      "glass hollow with the print of jaws",
-     "charred side for the held Hist model"
+     "charred side for the held Hist model",
+     "village gate",
+     "single burned post"
     ]
    },
    "demographics": {
@@ -1866,17 +1870,17 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "A long dark diagonal rises from the ground to high over the jungle, bristling with poles underneath and leafy at the top. The path goes in between the poles, new and rotten together. Cables as thick as a leg run to trees on the uphill bank. Four huts are cut level into the trunk. It creaks.",
+     "text": "A long dark diagonal rises from the ground to high over the jungle, bristling with poles underneath and leafy at the top. The path goes in between the poles, new and rotten together. Cables as thick as a leg run to trees on the uphill bank. A notched path climbs the trunk to four huts. It creaks.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "under",
-     "text": "The torn roots stand on edge as high as a gatehouse. Behind them the hollow goes back under the hill in two rooms of warm clay. The last root still in the earth is in the second, as thick as a house.",
+     "text": "The torn roots stand on edge, as high as a gatehouse. Behind them two rooms of warm clay run back under the hill. In the second is the last root that is still in the earth, as thick as a house.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "The elder, a widow who sells hides and two young men from Helstrom who are learning the cables. The elder asks Helstrom's Hist before she gives a hatchling its name. Each grown child sets a pole, because old ones rot.",
+     "text": "The elder, two young men from Helstrom who are learning the cables, and a widow who sells hides. The elder asks Helstrom's Hist before she names a hatchling. Each grown child sets a new pole, because the old poles rot.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1886,7 +1890,7 @@
     },
     {
      "aspect": "present",
-     "text": "Two megalania have dug their lair round the last root. The ground there has cracked. They killed the elder's youngest son when he went to shore it up. She wants him brought out, with his bow and his ring.",
+     "text": "Two megalania have dug their lair round the last root and cracked the ground. They killed the elder's youngest son when he went to shore it up. She wants his bow back, to lay on his grave.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1939,7 +1943,7 @@
     },
     {
      "kind": "treasure",
-     "detail": "the son's bow and the packs of two hunters in the lizards' bedding",
+     "detail": "the packs of two hunters in the lizards' bedding",
      "count": 1
     },
     {
@@ -1989,7 +1993,8 @@
      "leaning giant trunk with levelled hut places",
      "carved prop in eight heights, new and rotten",
      "vine cable, straight and at its knot",
-     "upturned root wall with a hollow"
+     "upturned root wall with a hollow",
+     "notched path up the trunk"
     ]
    },
    "demographics": {
@@ -2030,7 +2035,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "A squat round-shouldered drum of grey stone stands by the river, ringed with short points. One long stone horn leans out from its top. A dried hackwing hangs on a high point. The shop and the grindstone are at the foot, behind a quay. A ledge goes round outside among the highest teeth. The wind hisses there.",
+     "text": "A squat round-shouldered drum of grey stone stands on a rise above the river, ringed with long points. One stone horn leans out from its top. A dried hackwing hangs on a high point. The shop and the grindstone are at the foot, and a path goes down to the quay. A ledge runs outside among the highest teeth.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2045,17 +2050,17 @@
     },
     {
      "aspect": "economy",
-     "text": "The men quarry stone. The shop sells to travellers going up the mesa.",
+     "text": "The crew quarry stone at Undercut Hill. The shop sells to travellers going up the mesa.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "present",
-     "text": "A hackwing took a basket of eggs bound for Tsonac's Hist. The family will pay for its return from Sawbeak Cliff. The shopkeeper's child, hurt by another bird, is with kin at Tsonac. A Kaochalit herbalist keeps sending for her.",
+     "text": "A hackwing took a basket of eggs bound for Tsonac's Hist. The oldest mason will pay for its return from Sawbeak Cliff. The shopkeeper's daughter, hurt by another bird, is with kin at Tsonac. A Kaochalit herbalist keeps asking for the girl.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "Masons who never gave up stone raised it with rock from Undercut Hill. They filed the first points after a flock stripped their drying racks and hurt one of them.",
+     "text": "Masons who never gave up stone raised the tower with rock from Undercut Hill. They filed the first points after a flock stripped their drying racks and hurt one of them.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2185,7 +2190,7 @@
   {
    "id": "tribal-camp-12-m71",
    "name": "Winged Rock",
-   "what": "rock wearing a dead warband's wings",
+   "what": "rock hung with a dead warband's wings",
    "place_kind_id": "tribal-camp",
    "status": "occupied",
    "held_by": "tribeless Naga robbers",
@@ -2235,17 +2240,17 @@
     },
     {
      "aspect": "economy",
-     "text": "Robbery on the Tsonac road and of Noota Nara's carriers.",
+     "text": "They rob the Tsonac road and Noota Nara's carriers.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "present",
-     "text": "Tsonac blames the Sarpa for every raid and wants its three guards brought home. Noota Nara wants its fire salts. The newest wings, out at the tips, are fixed on with nails. They came from the murdered Sarpa.",
+     "text": "The caravan owners of Tsonac blame the Sarpa and want their three guards back. Each guard still wears a badge. Noota Nara's smiths want their salts. The robbers nailed the wings of the murdered Sarpa to the tips as a jeer.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "The Sarpa believed that their dead still flew with them while their wings faced the wind. The few who were away raiding still roam the west edge.",
+     "text": "The Sarpa believe that their dead fly with the living while the dead wings face the wind. The few who were away raiding still roam the west edge.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2400,17 +2405,17 @@
     },
     {
      "aspect": "present",
-     "text": "A Dunmer of Blackrose asked for sap to kill with and was refused. He cut some at night with bare hands. He lies dead in his boat, a chest beside him. The healers want to know who sent him.",
+     "text": "A Dunmer of Blackrose asked for sap to kill with and was refused. He cut the plant at night with bare hands. He lies dead in his boat, a chest beside him. The healers want to know who sent him.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "Kothringi healers built the houses and died in the Knahaten Flu of 2E 560. The Chime-Keepers beat the old copper pans into gutters. Floods have marked the walls man-high.",
+     "text": "Kothringi healers built the houses and died in the Knahaten Flu of 2E 560. The Chime-Keepers beat their copper pans into gutters. Floods have marked the walls man-high.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "dangers",
-     "text": "The drip from the gutters burns. Crocodiles work the channels.",
+     "text": "The sap that drips from the gutters burns. Crocodiles hunt the channels.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -2439,7 +2444,7 @@
       "title": "story/lore/topics/kothringi.md",
       "locator": "story/lore/topics/kothringi.md"
      },
-     "section": "How they built",
+     "section": "How they built; Telling a Kothringi ruin apart in our game",
      "rests": "The Kothringi lived in round stone huts, worked copper and died of the Flu."
     },
     {
@@ -2505,7 +2510,8 @@
      "planted copper gutter, straight and curved",
      "spout, hood and table",
      "thin gutter pole",
-     "roofed way"
+     "roofed way",
+     "dripping sap with a hurt in it"
     ]
    },
    "demographics": {
@@ -2567,7 +2573,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "Boats come round a bend into shade at noon. Small square windows show a long way up. Shelves of fungus climb round each stem as a stair. Saw marks are fresh on the door frames. One doorway on the lowest landing has grown shut, a pale bulge with a crack down it. The place smells of bread.",
+     "text": "Boats come round a bend into shade at noon. Small square windows show a long way up. Shelf fungus makes a stair round each stem. Saw marks are fresh on the door frames. One doorway on the lowest landing has grown shut, a pale bulge with a crack down it. The place smells of bread.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2587,7 +2593,7 @@
     },
     {
      "aspect": "present",
-     "text": "A Dunmer trader died of swamp fever in the lowest bedroom. The wall closed over the door. His brother wants him brought out. A herb-gatherer needs glowing caps taken to Korydon. Robbers are stripping a boat from Blackrose.",
+     "text": "A Dunmer trader died of swamp fever in the lowest bedroom. The wall closed over the door. The boatmen have promised his amulet to his brother at Blackrose. A herb-gatherer needs glowing caps taken to Korydon. Robbers are stripping a boat.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2630,7 +2636,7 @@
      "rests": "Giant fungi take a thousand years to grow and are lived in elsewhere. No wizard shaped these."
     },
     {
-     "rests": "Three have stood long enough to reach that size, because no giant has come to this island."
+     "rests": "Three have stood long enough to reach that size, because no giant has come to this island. They are still growing, so they close over what is cut."
     }
    ],
    "gives": [
@@ -2781,12 +2787,12 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "It looks like the smoke of a big fire until the wind blows. Then it stays where it is. Four tall frames of whole trunks lean in over six low cattail huts, hung with haunches and fish-heads. Clean bones lie in the shallows. Pots of smouldering marshweed mark one lane between two racks. There are no flies inside.",
+     "text": "It looks like the smoke of a big fire until the wind blows. Then it stays where it is. Four tall frames of whole trunks lean in over six low cattail huts, hung with haunches and fish-heads. Clean bones lie in the shallows. Pots of smouldering marshweed mark one lane between two racks. There are no flies inside the smoke.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "under",
-     "text": "A stone lid covers a pit shaped like a jar. The meat hangs in it, dark and close, until it is bad enough. The last bundles of dried marshweed are stacked round the wall.",
+     "text": "A wooden lid covers a pit shaped like a jar. The meat hangs in it, dark and close, until it is bad enough. The last bundles of dried marshweed are stacked round the wall.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2811,7 +2817,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "The flies draw blood off the smoke lane. Giant spiders are in the weed beds.",
+     "text": "Off the smoke lane the flies draw blood. Giant spiders are in the weed beds.",
      "tier": "EXTRAPOLATED"
     }
    ],
