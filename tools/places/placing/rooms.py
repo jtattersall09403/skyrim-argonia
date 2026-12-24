@@ -231,8 +231,10 @@ def main(argv: list) -> int:
         got = write(place, base, owed, why)
         for n in owed:
             keep(dict(last[n], written=True))
+        from ..stock import fill
         from . import loose
         loose.level(place)               # what was laid down and is worth taking has its stock row, or the build takes it away
+        fill.level(place, base)          # and each container has in it what its builder said
         print(f"written: {len(owed)} rooms, {got.get('ops', 0)} strokes, {got.get('save')}" + (f"; left for the owner {got['left_for_owner']}" if got.get("left_for_owner") else ""), flush=True)
     drawn = [n for n in clear if n in seen]
     if drawn:

@@ -1,0 +1,63 @@
+"""Every container a furnishing run places gets its contents from its builder's own words (tools/places/stock/fill.py)."""
+import json
+from pathlib import Path
+
+from tools.places.stock import fill
+
+ROOT = Path(__file__).resolve().parents[2]
+SCALE = json.loads((ROOT / "newworld/sources/stock/scale.json").read_text())
+ITEMS = {i["id"]: i for i in json.loads((ROOT / "newworld/sources/stock/items.json").read_text())["items"]}
+TABLE = json.loads((Path(fill.__file__).parent / "fill.json").read_text())
+BAND = {b["id"]: b for b in SCALE["person_wealth_bands"]}
+WHO = {"person": "gideon.X", "owner_household": "gideon.household.X"}
+
+
+def row(why, lock=0, contents="household", band="W3", **more):
+    c = {"ref": "LAY1PLACE", "piece": "small chest", "contents": contents, "lock": lock, "why": why, **more}
+    return fill.row("Room", "chest", c, WHO, BAND[band], "argonian", 5, SCALE, ITEMS, TABLE)
+
+
+def test_every_thing_the_table_can_give_is_a_held_item():
+    said = [i for _, of in TABLE["words"] for e in of if isinstance(e, list) for i in e[0]]
+    said += [i for of in TABLE["contents"].values() for e in of if isinstance(e, list) for i in e[0]]
+    said += [i for of in TABLE["clothes"].values() for i in of] + [e[0] for of in TABLE["treasure"].values() for e in of]
+    assert not sorted(set(said) - set(ITEMS))
+    for t, of in TABLE["treasure"].items():
+        assert all(ITEMS[i]["stock_tier_id"] <= t for i, _, _ in of), t
+
+
+def test_the_words_the_lock_and_the_purse_set_the_contents():
+    assert row("water, carried in each morning", contents="food")["items"] == []
+    pay = row("his pay; the key is round his neck", 2)
+    assert pay["gold"] >= 40 and pay["lock"] == "Apprentice" and pay["key"]["person"] == "gideon.X"
+    assert row("clothes, all of them pale")["items"][0]["item"] in TABLE["clothes"]["argonian"]
+    assert row("the thing behind the wall", 1, give=True)["items"]            # what a player is meant to open is worth it
+    assert row("the city's bank; she has the key", 5, band="W4")["tier"] == "T5"
+    assert row("evidence; the captain has the key", 5, "evidence", "W5")["tier"] == "T3"
+
+
+def test_a_container_is_never_over_its_owners_budget_or_tier():
+    for band in BAND:
+        for lock in range(6):
+            r = row("a ring, and the takings", lock, "valuables", band)
+            worth = sum(ITEMS[i["item"]]["value"] * i["count"] for i in r["items"])
+            tier = next(t for t in SCALE["tiers"] if t["id"] == r["tier"])
+            assert worth <= tier["value_max"] * SCALE["budget"]["owner_share"][band]
+            assert all(ITEMS[i["item"]]["stock_tier_id"] <= r["tier"] for i in r["items"])
+
+
+def test_a_hands_row_stands_and_a_gone_containers_row_goes(tmp_path):
+    for p in ("newworld/sources/stock/scale.json", "newworld/sources/stock/items.json"):
+        (tmp_path / p).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / p).write_text((ROOT / p).read_text())
+    src, db = tmp_path / "newworld/sources/stock/places/p.json", tmp_path / "newworld/story/data/db"
+    for f, t in {src: json.dumps({"containers": [{"space": "R", "ref": "A", "why": "a hand's"}, {"space": "R", "ref": "GONE", "cites": [fill.MARK]},
+                                                {"space": "Other", "ref": "B", "cites": [fill.MARK]}]}),
+                 db / "person.jsonl": "", db / "place_wealth.jsonl": json.dumps({"place_id": "p", "ceiling_tier_id": "T3"}),
+                 tmp_path / "newworld/places/p/people.jsonl": "",
+                 tmp_path / "run/R/taken.json": json.dumps({"room": "R", "containers": {
+                     "a": {"ref": "A", "piece": "chest"}, "n": {"ref": "N", "piece": "store barrel", "contents": "food", "why": "rice"}}})}.items():
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text(t)
+    n = fill.level("p", tmp_path / "run", root=tmp_path)
+    assert n["written"] == 1 and [c["ref"] for c in json.loads(src.read_text())["containers"]] == ["A", "B", "N"]

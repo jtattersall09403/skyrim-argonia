@@ -157,9 +157,13 @@ a trader sells first what the place itself makes, and each household keeps the t
   clothing make the outfit.
 
 **Containers' contents** follow from what the container is, where it stands and whose it is.
-- Contents are written once the rooms are furnished: every chest, barrel, sack and urn the furnishing placed has a
-  row, a kit's own (`ArgoniaOwn.esp`) included, in the ref's own words (`why`, "clothes and the forge's money"). The
-  build notes how many of a kit's own stand empty for want of a row; the count is none before the place is handed on.
+- Every chest, barrel, sack and urn the furnishing placed has a row, a kit's own (`ArgoniaOwn.esp`) included, in the
+  ref's own words (`why`, "clothes and the forge's money"). A written furnishing run writes them (`python -m
+  tools.places.stock.fill <place> --rooms <the run's folder>` does it by itself): the words say what is in it, its owner's
+  wealth and its lock say how much, and a key goes to the person its words give it to. Read the locked rows and write
+  by hand those a quest, a promise or a jail speaks of; a hand's row is never written over. A word the tool does not
+  know is added to `tools/places/stock/fill.json`. The build notes how many of a kit's own stand empty for want of a
+  row; the count is none before the place is handed on.
 - A container is keyed by its space and its ref: houses copied from one source share ref ids, so each row names its `space` and one row is written per space.
 - A household has one store, its best-kept container, at the head's band. Its other containers keep their set
   dressing only.

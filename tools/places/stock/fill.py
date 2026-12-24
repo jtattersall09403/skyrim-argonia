@@ -1,0 +1,157 @@
+"""What each container of a furnished room has in it, written into the place's stock source from the furnishing's own
+record of it (`<room>/taken.json`: the ref, whose it is, what its builder said is in it, its lock) and fill.json's
+words. A row that is already in the source is left as it is, so a hand's row stands; the tool's own row of a container
+that is gone goes with it, and `--again` writes the tool's own rows afresh. A written furnishing run does this itself
+(placing/rooms.py). A locked chest whose words say who has the key gets the key, held by that person.
+
+    python -m tools.places.stock.fill <place> --rooms <folder of <room>/taken.json> [--again]
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+HERE = Path(__file__).parent
+DB = ROOT / "newworld" / "story" / "data" / "db"
+LOCKS = [None, "Novice", "Apprentice", "Adept", "Expert", "Master"]
+SECURE = ["S1", "S2", "S2", "S3", "S4", "S5"]
+MARK = "fill:words"      # the cite every row of this tool carries
+
+
+def rows(path: Path) -> list[dict]:
+    return [json.loads(x) for x in path.read_text().splitlines() if x.strip()]
+
+
+def pick(of: list, seed: str):
+    return of[int(hashlib.sha1(seed.encode()).hexdigest(), 16) % len(of)]
+
+
+def owner_of(words: str, room: str, folk: list[dict], place: str) -> dict:
+    """Whose a container is: the person its words say, else the household that lives in the room, else its workers',
+    else the watch's or the town's."""
+    said = next((p for p in folk if p["name"] == words or p["name"].split()[-1] == words), None)
+    home = next((p for p in folk if p.get("home") == room), None)
+    if said is None and re.search(r"\bwatch\b|guard|gaoler", words or ""):
+        return {"owner_faction": f"{place}.guard"}
+    works = next((p for p in folk if (p.get("work") or {}).get("space") == room and p.get("cast") != "guard"), None)
+    p = said or home or works
+    return {"person": p["id"], "owner_household": p["household"]["id"]} if p and p.get("household") else {"owner_faction": f"{place}.town"}
+
+
+def things(why: str, contents: str, table: dict) -> tuple[list, bool]:
+    """(the table's entries for a container's words, whether nothing in it is to be taken)."""
+    got = [of for pat, of in table["words"] if re.search(pat, why or "", re.I)]
+    if got and not got[0]:
+        return [], True
+    return ([e for of in got[:2] for e in of] or table["contents"].get(contents) or [])[:3], False
+
+
+def row(room: str, cid: str, c: dict, who: dict, band: dict, race: str, ceiling: int, scale: dict, items: dict, table: dict) -> dict:
+    seed, why, lock = f"{room}/{cid}", c.get("why") or "", int(c.get("lock") or 0)
+    tiers = [t["id"] for t in scale["tiers"]]
+    top = ceiling if who.get("owner_faction") or band["top_tier"] == "ceiling" else min(ceiling, tiers.index(band["top_tier"]) + 1)
+    store = bool(re.search(table["store"], why, re.I)) and lock == 5
+    if store:                     # the city's money under one lock: the place's best, whoever has the key
+        top = ceiling
+    if c.get("contents") in ("stolen", "evidence") or re.search(table["seized"], why, re.I):
+        top = min(top, 3)         # what the watch took off people is never the place's best
+    rank = max(1, min(max(lock, 1), top))
+    tier = scale["tiers"][rank - 1]
+    give, money = bool(c.get("give")), bool(re.search(table["money"], why, re.I))
+    entries, none = things(why, c.get("contents") or "", table)
+    if give or store or lock >= 2 and not money and "treasure" not in entries:
+        entries = ["treasure", *[e for e in entries if e != "treasure"]]
+    share = scale["budget"]["owner_share"]["faction" if who.get("owner_faction") else band["id"]]
+    left, out = tier["value_max"] * share, []
+    for n, e in enumerate(entries):
+        if e == "wear":
+            of = [i for i in table["clothes"].get(race) or [] if tiers.index(items[i]["stock_tier_id"]) < rank and items[i]["value"] <= left] or table["clothes"][""]
+            e = [of, 1, "clean, and folded away"]
+        elif e == "treasure":
+            r = next((r for r in range(rank, 0, -1) if any(items[i]["value"] * k <= left for i, k, _ in table["treasure"][f"T{r}"])), None)
+            if r is None:
+                continue
+            e = pick([t for t in table["treasure"][f"T{r}"] if items[t[0]]["value"] * t[1] <= left], seed)
+            e = [[e[0]], e[1], e[2]]
+        item = pick(e[0], f"{seed}/{n}")
+        # clothes and food are nobody's budget but the poorest tier's: a thing over what is left stays out
+        base = items[item]
+        if tiers.index(base["stock_tier_id"]) + 1 > rank or any(o["item"] == item for o in out):
+            continue
+        count = min(e[1], int(left // base["value"]) if base["value"] else e[1])
+        if count < 1:
+            continue
+        left -= base["value"] * count
+        out.append({"item": item, "count": count, "why": e[2]})
+    low, high = tier["gold"] if lock else band["home"]
+    gold = 0
+    if not none and (money or give or c.get("contents") in ("valuables", "money")):
+        gold = round((low + (high - low) * (int(hashlib.sha1(seed.encode()).hexdigest()[:4], 16) / 65535) * 0.6) / 5) * 5
+    r = {"ref": c["ref"], "space": room, "kind": "barrel" if "barrel" in c["piece"] else "chest", "security": SECURE[lock], "tier": tier["id"],
+         "gold": gold, "items": out}
+    if lock:
+        r["lock"] = LOCKS[lock]
+    r |= {k: v for k, v in who.items() if k != "person"}
+    r["why"] = f"{why or c.get('contents') or c['piece']}: best tier {tier['id']}, {'behind ' + ('a ' if lock in (1, 5) else 'an ') + LOCKS[lock] + ' lock' if lock else 'owned and unlocked'} ({SECURE[lock]})"
+    r["cites"] = [MARK] + ([f"person:{who['person']}"] if who.get("person") else [])
+    if lock and who.get("person") and re.search(r"\bkeys?\b|\b(his|her)\b", why):
+        r["key"] = {"name": "Strongbox Key" if lock > 2 else "Chest Key", "person": who["person"], "why": "it is their own chest"}
+    return r
+
+
+def fill(place: str, taken: Path, again: bool = False, root: Path = ROOT) -> tuple[dict, dict]:
+    """(the place's stock source with a row for each container, what was done)."""
+    table, scale = json.loads((HERE / "fill.json").read_text()), json.loads((root / "newworld/sources/stock/scale.json").read_text())
+    items = {i["id"]: i for i in json.loads((root / "newworld/sources/stock/items.json").read_text())["items"]}
+    folk = rows(root / "newworld/places" / place / "people.jsonl")
+    who_is = {p["id"]: p for p in rows(root / "newworld/story/data/db/person.jsonl") if p["place_id"] == place}
+    ceiling = next(int(p["ceiling_tier_id"][1:]) for p in rows(root / "newworld/story/data/db/place_wealth.jsonl") if p["place_id"] == place)
+    bands = {b["id"]: b for b in scale["person_wealth_bands"]}
+    doc = json.loads((root / "newworld/sources/stock/places" / f"{place}.json").read_text())
+    ran = [json.loads(f.read_text()) for f in sorted(Path(taken).glob("*/taken.json"))]
+    stand = {t["room"]: {c["ref"] for c in (t.get("containers") or {}).values()} for t in ran}
+    kept = [c for c in doc.get("containers") or []
+            if MARK not in (c.get("cites") or []) or not again and c["ref"] in stand.get(c["space"], {c["ref"]})]
+    have, n = {(c["space"], c["ref"]) for c in kept}, {"written": 0, "kept": len(kept), "empty": 0}
+    for t in ran:
+        for cid, c in sorted((t.get("containers") or {}).items()):
+            if "piece" not in c or (t["room"], c["ref"]) in have:
+                continue
+            who = owner_of(c.get("owner") or "", t["room"], folk, place)
+            house = [who_is[p["id"]] for p in folk if p["id"] in who_is and (p.get("household") or {}).get("id") == who.get("owner_household")]
+            band = bands[max((p["person_wealth_band_id"] for p in house if p.get("person_wealth_band_id")), default="W3")]
+            race = str((who_is.get(who.get("person")) or {}).get("race_id") or "").lower().removesuffix("race")
+            r = row(t["room"], cid, c, who, band, race, ceiling, scale, items, table)
+            kept.append(r)
+            n["written"] += 1
+            n["empty"] += not r["items"] and not r["gold"]
+    doc["containers"] = kept
+    return doc, n
+
+
+def level(place: str, taken: Path, again: bool = False, root: Path = ROOT) -> dict:
+    """The place's stock source written with a row for each container of the rooms that ran."""
+    path = root / "newworld/sources/stock/places" / f"{place}.json"
+    if not path.exists():
+        return {"written": 0, "kept": 0, "empty": 0}
+    doc, n = fill(place, taken, again, root)
+    path.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n")
+    return n
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("place")
+    ap.add_argument("--rooms", required=True, type=Path)
+    ap.add_argument("--again", action="store_true")
+    a = ap.parse_args()
+    n = level(a.place, a.rooms, a.again)
+    print(f"{a.place}: {n['written']} container rows written, {n['empty']} of them with nothing to take, {n['kept']} left as they were")
+
+
+if __name__ == "__main__":
+    main()

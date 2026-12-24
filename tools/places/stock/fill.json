@@ -1,0 +1,55 @@
+{
+ "about": "What a container of a furnished room has in it, from its builder's own words (tools/places/stock/fill.py). `words`: the first matching patterns of a row's `why`, in this order, each with the things it stands for (an item, or several of a sort of which the row's own id picks one) and why it is there; an empty list is a thing with nothing in it to take (water). `contents`: the furnishing's word for the container, used when no pattern matches. `clothes` by the owner's race; `treasure` by tier, for a chest a player is meant to open.",
+ "money": "money|takings|\\bpay\\b|\\bcoins?\\b|\\bgold\\b|toll|stake|\\bbank\\b|cash|\\bshare\\b|what is owed|paid extra|bribes",
+ "store": "\\bbank\\b(?! business)|Company's gold",
+ "seized": "stolen goods|seized|evidence|prisoner",
+ "words": [
+  ["\\bwater\\b(?! and)|brine$|ballast|proof weights|sand and rags|a drawer each", []],
+  ["stolen goods|seized|evidence|prisoner", [[["Skyrim.esm:01397E", "Skyrim.esm:013790"], 1, "taken off somebody"], [["Skyrim.esm:00000A"], 4, "taken off a thief"], [["Skyrim.esm:03B97C"], 1, "waiting for its owner to be found"], [["Skyrim.esm:057A7A"], 1, "seized at the gate"]]],
+  ["kit\\b|uniform", ["wear", [["Skyrim.esm:01D4EC"], 2, "for the night walk"], [["Skyrim.esm:034CD6"], 1, "for a cut"]]],
+  ["smoked eel|eels? in brine", [[["Here There Be Monsters - Curse of Cipactli.esp:85C5AB"], 5, "smoked eelfin, put by"]]],
+  ["pickled fish|salt fish|smoked fish|morning's fish|just landed|just carried up", [[["Skyrim.esm:106E18", "Skyrim.esm:106E1A"], 3, "fish, salted down"], [["King of the Murkmire.esp:0FD88B"], 2, "smoked michinitl"]]],
+  ["rice wine|the table", [[["King of the Murkmire.esp:1C6F52", "Journey to Baan Malur.esp:23631B"], 3, "for the table"]]],
+  ["rice beer|\\bbeer\\b|the other ale|\\bale\\b|cider", [[["Skyrim.esm:034C5E"], 5, "drawn off for the week"]]],
+  ["brandy", [[["Skyrim.esm:0B91D7"], 1, "the good bottle"]]],
+  ["\\bwine\\b", [[["Skyrim.esm:03133B", "Skyrim.esm:03133C"], 2, "a bottle put by"]]],
+  ["\\brice\\b|saltrice|\\bmeal\\b|bran", [[["King of the Murkmire.esp:005C43"], 3, "saltrice bread from the last sack"], [["Skyrim.esm:04B0BA"], 3, "grain"]]],
+  ["yeast|dough|flour|bread", [[["Skyrim.esm:065C97"], 3, "today's bread"], [["Skyrim.esm:04B0BA"], 3, "grain"]]],
+  ["resin", [[["Skyrim.esm:063B5F"], 3, "resin, sealed"]]],
+  ["quench oil|lamp oil|tar oil|oil for the blades|axle grease|hoof oil|\\btar\\b|\\bpitch\\b|tallow|grease", [[["Skyrim.esm:01D4EC"], 2, "torches dipped in it"], [["Skyrim.esm:0B08C5", "Skyrim.esm:0A9191"], 1, "wax to go with it"]]],
+  ["charcoal|\\bash\\b", [[["Skyrim.esm:06F993"], 2, "wood for the next burning"]]],
+  ["\\bsalt\\b|vinegar|lime water|floats|moon sugar at the back", [[["Skyrim.esm:034D22"], 3, "garlic, kept dry"], [["Skyrim.esm:0669A5"], 2, "leeks"]]],
+  ["points down", [[["Skyrim.esm:01397D"], 12, "arrows, points down"]]],
+  ["\\bseed\\b|leaves|sage|lavender|herb", [[["Skyrim.esm:045C28"], 3, "lavender"], [["Skyrim.esm:077E1C", "Skyrim.esm:077E1E"], 3, "dried flowers"]]],
+  ["bandages|linen, soap", [[["Skyrim.esm:034CD6"], 3, "clean linen"], [["Skyrim.esm:03EADD"], 1, "for whoever lost"]]],
+  ["maps|papers|letters|deed|orders|tallies|receipts|ledger|contract|petition|permits|order books|speeches|list of names|book of rulings", [[["Skyrim.esm:0F5CAD", "Skyrim.esm:0F5CB9", "Skyrim.esm:0F5CBB", "Skyrim.esm:01AFD7"], 1, "among the papers"]]],
+  ["ring\\b|portraits|her mother's|piece he shows last|voice|not for sale|gave at the altar|silver goblets|governor's plate", ["treasure"]],
+  ["bedding|linen|sheets|towels|patches|\\bcloth\\b", [[["Skyrim.esm:034CD6"], 2, "folded linen"]]],
+  ["clothes|shirt|robe|gown|coat|smock|dress\\b|wigs|cloak|silk|velvet|marriage chest|travelling case|sea chest|member's chest|master's chest|everything folded|\\bboots\\b", ["wear"]],
+  ["twine|net\\b|cord", [[["Skyrim.esm:0800E4"], 4, "cord, coiled"]]]
+ ],
+ "contents": {
+  "food": [[["Skyrim.esm:064B40", "Skyrim.esm:0669A5", "Skyrim.esm:064B3F"], 3, "vegetables for the pot"], [["King of the Murkmire.esp:0FD88B", "Skyrim.esm:106E18"], 2, "dried fish"]],
+  "kitchen": [[["Skyrim.esm:065C97", "King of the Murkmire.esp:005C43"], 2, "bread"], [["Skyrim.esm:034D22"], 2, "garlic"]],
+  "clothes": ["wear"],
+  "stock": [[["Skyrim.esm:034CD6"], 2, "linen to wrap goods in"], [["Skyrim.esm:0800E4"], 4, "cord to tie them"]],
+  "papers": [[["Skyrim.esm:0F5CAD", "Skyrim.esm:0F5CB9"], 1, "among the papers"]],
+  "valuables": ["treasure"],
+  "money": ["treasure"],
+  "stolen": [[["Skyrim.esm:00000A"], 5, "taken off a thief"], [["Skyrim.esm:03B97C"], 1, "waiting for its owner to be found"]],
+  "evidence": [[["Skyrim.esm:01397E"], 1, "taken off somebody"], [["Skyrim.esm:00000A"], 3, "taken off a thief"]],
+  "household": []
+ },
+ "clothes": {
+  "argonian": ["King of the Murkmire.esp:08666B", "King of the Murkmire.esp:08666C", "King of the Murkmire.esp:08666D", "King of the Murkmire.esp:08666E", "King of the Murkmire.esp:08666F", "King of the Murkmire.esp:086670", "King of the Murkmire.esp:0AD638"],
+  "darkelf": ["Dragonborn.esm:01CDAA", "Dragonborn.esm:037065", "Dragonborn.esm:037066", "Dragonborn.esm:03706A", "Dragonborn.esm:03705A", "Journey to Baan Malur.esp:3037B3"],
+  "": ["Skyrim.esm:01BE1A", "Skyrim.esm:0209A6", "Skyrim.esm:0261C0", "Skyrim.esm:03452E", "Skyrim.esm:06C1D8", "Skyrim.esm:06C1DA", "Skyrim.esm:0209A5"]
+ },
+ "treasure": {
+  "T1": [["Skyrim.esm:03B97C", 1, "a silver ring"], ["Skyrim.esm:0F5CAF", 1, "a recipe worth having"], ["Skyrim.esm:03EADF", 1, "a strong draught, against need"], ["Skyrim.esm:05ACE3", 1, "a bar of silver"], ["Skyrim.esm:01AFC6", 1, "an alchemist's book"]],
+  "T2": [["Skyrim.esm:063B45", 1, "a garnet"], ["Skyrim.esm:063B46", 1, "an amethyst"], ["Skyrim.esm:09171B", 2, "silver necklaces"], ["Skyrim.esm:02E4F3", 1, "a filled soul gem"], ["Skyrim.esm:03EAE4", 1, "a mage's draught"], ["Skyrim.esm:0A449B", 1, "a scroll that hardens the skin"], ["King of the Murkmire.esp:090C07", 1, "a Saxhleel amulet"]],
+  "T3": [["Skyrim.esm:063B42", 1, "a ruby"], ["Skyrim.esm:0877B1", 1, "a silver ring set with a ruby"], ["Skyrim.esm:0877A7", 1, "a silver ring set with an amethyst"], ["Skyrim.esm:03EAF6", 1, "a draught that a fighter pays well for"], ["Skyrim.esm:068521", 2, "flawless garnets"], ["King of the Murkmire.esp:0C1E51", 1, "an amber ring"]],
+  "T4": [["Skyrim.esm:063B44", 1, "a sapphire"], ["Skyrim.esm:0877CB", 1, "a gold ring set with a sapphire"], ["Skyrim.esm:087834", 1, "a silver necklace with a stone in it"], ["Skyrim.esm:0877DC", 1, "a gold necklace set with rubies"]],
+  "T5": [["Skyrim.esm:0877C9", 1, "a gold ring set with a diamond"], ["Skyrim.esm:063B47", 1, "a diamond"], ["Skyrim.esm:087833", 1, "a silver necklace set with an emerald"], ["Skyrim.esm:063B43", 2, "two emeralds"]]
+ }
+}
