@@ -262,7 +262,23 @@ normal map. The kit's own far cut of the same models comes to 1.43 million, insi
 Its texture memory goes to 20 of its 86 textures at 4096 square, where Skyrim's towns stop at 2048. At 2048 throughout
 all 86 would take 344 MB, and the dressing has room.
 
-Owed: frame time, measured only in the running game, at Gideon's walk.
+Frame time, walked in the game at the same spots before and after the streets were joined and cut (23 December 2026, 1080p,
+milliseconds a frame; draws and triangles are the city's own in that view, from the files):
+
+| view | before: draws, triangles, ms | after: draws, triangles, ms |
+|---|---|---|
+| Coach Gate, looking in | 10,252, 46.5 M, 49.8 | 626, 4.3 M, 27.5 |
+| Castle court | 10,313, 46.0 M, 39.7 | 665, 4.2 M, 27 |
+| River side | 10,731, 46.3 M, 64.9 | 664, 4.2 M, 29.2 |
+| Outside, south | 12,644, 56 M, 71.4 | 680, 4.7 M, 36 |
+| Blackwood Way, day | 5,354, 25.8 M, 43.9 | 372, 2.6 M, 31.2 |
+| Pilgrim Lane, night | 5,593, 27.1 M, 41.5 | 394, 2.8 M, 29.1 |
+| Blackwood Way, night | 5,354, 25.8 M, 33.7 | 372, 2.6 M, 34.4 |
+
+With the city behind the eye the frame is 25 ms, so the city adds 2 to 11 ms after the cut. Joining has a price at
+night: a joined block is reached by 8.4 lamps on average where a single piece was reached by 1.9, and 48 in 100 block
+shapes by more than four, against 14. The cure is fewer lights, no two nearer than Solitude's 588 units, and every
+other lantern glowing without one (`tools/places/kit_lights.py`).
 
 ## 5. The recipe for a kit author
 

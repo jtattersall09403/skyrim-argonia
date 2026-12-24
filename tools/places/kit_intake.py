@@ -186,37 +186,80 @@ def place_rows(draft: Path, place_id: str, prefixes: list[str], exclude: list[st
     return sorted(rows, key=lambda q: q["id"])
 
 
-def changed(work: Path, place_id: str, namespace: str, origin: tuple[float, float]) -> tuple[int, int, int]:
+def told(v, became: dict[str, list[str]]):
+    """A record that points at a joined model, pointing at the pieces it came apart into."""
+    if isinstance(v, dict):
+        return {k: told(x, became) for k, x in v.items()}
+    if isinstance(v, list):
+        return [y for x in v for y in (became[x] if isinstance(x, str) and x in became else [told(x, became)])]
+    return became[v][0] if isinstance(v, str) and v in became else v
+
+
+def changed(work: Path, places: dict[str, tuple[str, ...]], namespace: str, origin: tuple[float, float],
+            leave: tuple[str, ...] = ()) -> dict:
     """A change to a taken-in city's own code (the kit's tools/changed.py) brought in alone: its models over ours, its
-    new pieces as rows, the rows it took away gone, every other row as it is. `origin` is the city's own 0, 0 in our
-    world. Returns (models, new rows, rows gone)."""
+    new pieces as rows, the rows it took away gone, every other row as it is. `places` gives each place its kit
+    sections' beginnings, the place with none taking the rest; `origin` is the city's own 0, 0 in our world; `leave`
+    names pieces not taken yet. A joined model whose member changed goes and its members (`of` it) stand apart; where
+    we have already moved or taken out the joined model, ours stands and it is told in `ours`."""
     from tools.places.draft.io import mint
     from tools.places.hands import write_rows
     rec = json.loads((work / "changed.json").read_text())
+    rec["new"] = [p for p in rec["new"] if not p["mesh"].removeprefix(f"ARG{namespace[:3].title()}").startswith(leave or ("\0",))]
     data(work, namespace)
     table = room_statics(work, namespace, placed=rec["new"]) if rec["new"] else load()
     keys = {v["kit"]: k for k, v in table.items() if v["namespace"] == namespace}
-    f = ROOT / "newworld" / "places" / place_id / "spaces" / "exterior" / "refs.jsonl"
-    rows = [json.loads(line) for line in f.read_text().splitlines() if line.strip()]
     at = lambda p: [round(p[0] + origin[0], 3), round(p[1] + origin[1], 3), round(p[2], 3)]   # noqa: E731
-    gone = set()
+    rest = next((p for p, s in places.items() if not s), None)
+    home = lambda sec: next((p for p, s in places.items() if s and sec.startswith(s)), rest)   # noqa: E731
+    files = {p: ROOT / "newworld" / "places" / p / "spaces" / "exterior" / "refs.jsonl" for p in places}
+    rows = {p: [json.loads(line) for line in f.read_text().splitlines() if line.strip()] for p, f in files.items()}
+    gone, ours = set(), []
     for key, x, y, z, *_ in rec["gone"]:
         q = at([x * UNITS, y * UNITS, z * UNITS])
-        hit = [r["id"] for r in rows if table.get(r["base"], {}).get("kit", "").startswith(f"ARGGid{key}")
-               and max(abs(a - b) for a, b in zip(r["pos"], q)) < .5]
-        gone |= set(hit)
-    new = []
+        hit = {r["id"] for rs in rows.values() for r in rs
+               if table.get(r["base"], {}).get("kit", "").startswith(f"ARG{namespace[:3].title()}{key}")
+               and max(abs(a - b) for a, b in zip(r["pos"], q)) < 2}
+        gone |= hit
+        if not hit:
+            ours.append((key, x, y, z))
+    if rec.get("whole"):         # what an earlier change of ours brought in and this one no longer has
+        still = {f"{namespace}/changed/{p['mesh']}/" + "/".join(str(round(v)) for v in p["position"]) for p in rec["new"]}
+        gone |= {r["id"] for rs in rows.values() for r in rs
+                 if (k := (r.get("kit") or {}).get("id", "")).startswith(f"{namespace}/changed/") and k not in still}
+    apart = {tuple(at([v * UNITS for v in g[1:4]])): [] for g in rec["gone"] if g[0] == "Fixed"}
+    joined = {tuple(round(v, 1) for v in g[1:]) for g in ours if g[0] == "Fixed"}
+    new = {p: [] for p in places}
     for p in rec["new"]:
+        if p.get("of") and tuple(round(v, 1) for v in p["of"]) in joined:
+            continue
+        place = home(p["section"])
+        if place is None:
+            raise SystemExit(f"{p['mesh']}: its section {p['section']} belongs to none of {', '.join(places)}")
         kit = f"{namespace}/changed/{p['mesh']}/" + "/".join(str(round(v)) for v in p["position"])
-        row = {"id": mint(place_id, "kit", kit), "edid": None, "base": keys[p["mesh"]],
+        row = {"id": mint(place, "kit", kit), "edid": None, "base": keys[p["mesh"]],
                "kind": "door" if p["type"] == "DOOR" else "static", "pos": at(p["position"]), "rot": [0, 0, p["yaw"]],
                "scale": p["scale"], "layer": "place", "flags": [], "seat": {"mode": "free"},
                "kit": {"id": kit, "section": p["section"]}}
         row["kit"]["pose"] = pose_key(row)
-        new.append(row)
-    ids = {r["id"] for r in new}
-    write_rows(f, [r for r in rows if r["id"] not in gone | ids] + new)
-    return len(rec["made"]), len(new), len(gone)
+        new[place].append(row)
+        if p.get("of"):
+            apart.setdefault(tuple(at([v * UNITS for v in p["of"]])), []).append(row["id"])
+    became = {r["id"]: ids for q, ids in apart.items() if ids for rs in rows.values() for r in rs
+              if r["id"] in gone and max(abs(a - b) for a, b in zip(r["pos"], q)) < 2}
+    for p, f in files.items():
+        ids = {r["id"] for r in new[p]}
+        if ids or any(r["id"] in gone for r in rows[p]):
+            stay = [r for r in rows[p] if r["id"] not in gone | ids]
+            for r in stay:       # a footing course says whose foot it stands under
+                for old in (i for i in became if i in (r.get("why") or "")):
+                    r["why"] = r["why"].replace(old, became[old][0])
+            write_rows(f, stay + new[p])
+        kept = ROOT / "newworld" / "places" / p / "promises.jsonl"
+        if kept.exists() and became:
+            kept.write_text("".join((json.dumps(told(json.loads(line), became), ensure_ascii=False)
+                                     if any(i in line for i in became) else line) + "\n" for line in kept.read_text().splitlines()))
+    return {"models": len(rec["made"]), "new": {p: len(v) for p, v in new.items()}, "gone": len(gone), "ours": ours}
 
 
 def room_statics(room: Path, namespace: str, path: Path = KIT_FILE, placed: list[dict] | None = None) -> dict:
@@ -542,7 +585,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--namespace", required=True)
     p = sub.add_parser("changed", help="what a change to a taken-in city's own code changed, alone")
     p.add_argument("work", type=Path, help="the folder the kit's tools/changed.py ran in")
-    p.add_argument("place")
+    p.add_argument("places", nargs="+", help="each place the city was taken into, as place or place=Section,Section (the beginnings of its kit sections)")
+    p.add_argument("--leave", default="", help="pieces not to take yet, comma apart")
     p.add_argument("--origin", type=float, nargs=2, required=True, help="the city's own 0, 0 in our world")
     p.add_argument("--namespace", default="gideon")
     p = sub.add_parser("spots", help="a kit room's reserved spots, read only")
@@ -551,7 +595,11 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("place")
     a = ap.parse_args(argv)
     if a.cmd == "changed":
-        print("{} models, {} new rows, {} gone".format(*changed(a.work, a.place, a.namespace, tuple(a.origin))))
+        places = {p: tuple(filter(None, s.split(","))) for p, _, s in (q.partition("=") for q in a.places)}
+        got = changed(a.work, places, a.namespace, tuple(a.origin), tuple(filter(None, a.leave.split(","))))
+        print(got["models"], "models,", got["new"], "new rows,", got["gone"], "gone")
+        for key, *at in got["ours"]:
+            print(f"  {key} at {at} is not in our rows as the kit set it: ours stands; look at it")
         print("\n".join(cost(a.work)))
         return 0
     if a.cmd == "ways":

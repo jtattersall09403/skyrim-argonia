@@ -235,3 +235,27 @@ def test_a_hand_over_at_the_masters_detail_is_said_at_once():
     assert dear([{"k": "a/Wall.nif", "tris": 900}]) == []
     got = dear([{"k": "a/Wall.nif", "tris": 900}, {"k": "a/Hip11x3.nif", "tris": 610083}])
     assert got[0].startswith("1 of 2 models") and "KIT_PROFILE=game" in got[0] and "Hip11x3 610,083" in got[1]
+
+
+def test_a_change_takes_a_joined_model_apart_and_leaves_what_we_moved(tmp_path, monkeypatch):
+    """A roof changed inside a joined model is seen only when the joined model goes; one we took out stays out."""
+    import json
+
+    from tools.places import kit_intake as K
+    place = tmp_path / "newworld" / "places" / "town" / "spaces" / "exterior"
+    place.mkdir(parents=True)
+    (place / "refs.jsonl").write_text(json.dumps({"id": "a", "base": "j", "pos": [170.0, 200.0, 0.0], "rot": [0, 0, 0], "scale": 1}) + "\n")
+    table = {"j": {"kit": "ARGGidFixed12", "namespace": "gideon"}, "p": {"kit": "ARGGidPan1", "namespace": "gideon"}}
+    monkeypatch.setattr(K, "ROOT", tmp_path)
+    monkeypatch.setattr(K, "data", lambda *a: None)
+    monkeypatch.setattr(K, "room_statics", lambda *a, **k: table)
+    piece = {"mesh": "ARGGidPan1", "type": "STAT", "yaw": 0, "scale": 1, "section": "Town"}
+    (tmp_path / "changed.json").write_text(json.dumps({
+        "made": ["ARGGidPan1"], "gone": [["Fixed", 1, 0, 0, 0, 1, 1, 1, "Town"], ["Fixed", 9, 9, 0, 0, 1, 1, 1, "Town"]],
+        "new": [{**piece, "position": [100, 0, 0], "of": [1, 0, 0]}, {**piece, "position": [630, 630, 0], "of": [9, 9, 0]}]}))
+    promises = tmp_path / "newworld" / "places" / "town" / "promises.jsonl"
+    promises.write_text('{"id": "p1", "refs": ["a"]}\n')
+    got = K.changed(tmp_path, {"town": ()}, "gideon", (100.0, 200.0))
+    rows = [json.loads(line) for line in (place / "refs.jsonl").read_text().splitlines()]
+    assert got["gone"] == 1 and len(got["ours"]) == 1 and [r["base"] for r in rows] == ["p"]
+    assert json.loads(promises.read_text())["refs"] == [rows[0]["id"]]

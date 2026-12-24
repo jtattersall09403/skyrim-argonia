@@ -84,7 +84,10 @@ touches and rerun only the steps of sections 2 to 7 that read them; a kit change
    prisms, so the walking mesh is then cut on the paving. It also lists each bank steeper than a stair that rises from
    where people walk: a town's ground meets a height with a wall or a stair, so a bank goes back to the kit agents, who
    change the city's own code and export that change alone (`tools/changed.py` in the kit repository), taken in by
-   `python -m tools.places.kit_intake changed <the folder it ran in> <place> --origin X Y` with every other row as it is.
+   `python -m tools.places.kit_intake changed <the folder it ran in> <place> [<place>=<Section>,...] --origin X Y` with
+   every other row as it is: all the places the city was taken into in one run, each with the beginnings of its kit
+   sections. A piece the transfer joined to its neighbours comes back apart, so its change is seen; the run prints each
+   piece we had already moved or taken out, which stays ours.
    Walls, stairs, bridges and quays come with collision from the kit; one without is a kit fault. Roofs, chimneys,
    creepers and drains need none.
 
