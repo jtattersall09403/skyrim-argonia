@@ -42,6 +42,7 @@ UNDER = TILES | {"shadow"}                              # the tiles and the blac
 GRAIN = {"amber", "basalt", "bronze", "cedar", "cord", "drift", "fired", "freestone", "glaze", "greyoak", "iron", "ivory",
          "madder", "oak", "patina", "plaster", "ochre", "rush", "shadow", "smoked", "straw", "wet", "worn"}
 FIBRE = {"rush", "straw"}                               # thatch: a fringe's bundles are thinned, never made into blocks
+GLANCE = 12.                                            # metres: how near a mended piece is taken to be seen from
 CLOTH = {"brocade", "madder"}                            # hung cloth, two sides a hair apart
 LAID = {"damp": "flags", "splash": "flags"}              # a wall with water runs, laid as ground, is paved instead
 TILE, ROUND = 120.0, 60.0                       # metres: a tile of rays and what stands round it
@@ -301,14 +302,32 @@ def cut(P, U, J, d, name: str, o: dict):
     few = (np.bincount(part, minlength=n)[part] <= 4) if leaf else np.zeros(len(J), bool)
     if (few & stays).any():
         got.append((P, U, J[few & stays]))
-    for s in np.unique(step[stays & ~few]):
+    before, todo = M.rim(P, J, part, n), stays & ~few
+
+    def torn(W, F, c, s):
+        """The parts this fit opened, left for a finer one: a face lost or turned is a hole seen from the street."""
+        nonlocal todo
+        have = np.bincount(part[todo & (step == s)], minlength=n) > 0
+        bad = have & (M.rim(W, F, c, n) > before * 1.2 + .1 * size) if len(F) else np.zeros(n, bool)
+        q = todo & (step == s) & bad[part]
+        step[q] -= 3                                    # 0.4 of the error
+        q &= step < -9                                  # finer than a millimetre and still torn: as it was made
+        if q.any():
+            got.append((P, U, J[q]))
+            todo &= ~q
+        return bad
+    while todo.any():
+        s = step[todo].max()
         err = float(o["low"] * 1.35 ** s)
-        q = stays & ~few & (step == s)
+        q = todo & (step == s)
         f = q & (thin[part] > 2.2 * err) & (not leaf) & ~((thin < .04)[part] & (name in FIBRE))
         if f.any():
             W, uv, F, c, bad = M.by_shape(P, U, J[f], part[f], err)
             bad = [] if name in GRAIN else bad
-            ok = ~np.isin(c, bad)
+            open_ = torn(W, F, c, s)
+            q &= ~open_[part]
+            f &= ~open_[part]
+            ok = ~np.isin(c, bad) & ~open_[c]
             ok[ok] = M.still_seen(W, F[ok], c[ok], P, J[f], part[f], np.isfinite(d[f]), err, n)
             F, uv = F[ok], uv[ok]
             got.append((W[F.ravel()], uv.reshape(-1, 2).astype("f4"), np.arange(len(F) * 3).reshape(-1, 3)))
@@ -323,8 +342,13 @@ def cut(P, U, J, d, name: str, o: dict):
             if len(F) and not leaf:
                 own = np.zeros(len(P), int)
                 own[J[q].ravel()] = np.repeat(part[q], 3)
+                if name not in CLOTH and name not in FIBRE:
+                    open_ = torn(P, F, own[F[:, 0]], s)
+                    q &= ~open_[part]
+                    F = F[~open_[own[F[:, 0]]]]
                 F = F[M.still_seen(P, F, own[F[:, 0]], P, J[q], part[q], np.isfinite(d[q]), err, n)]
             got.append((P, U, F))
+        todo &= step != s
     got = [x for x in got if len(x[2])]
     if not got:
         return P, U, J[:0]
@@ -341,8 +365,8 @@ def join(work) -> tuple[dict, Counter]:
         for i, t in enumerate(map(str, z["tex"])):
             J, name_ = z[f"J{i}"], Path(t).stem
             see, fit = d[q:(q := q + len(J))], o
-            if name_ in leaks:                 # the hole check saw through this one: nothing of it goes, half the error
-                see, fit = np.minimum(see, 59.), o | {k: o[k] / 2 for k in ("px", "low", "high", "small", "drop")}
+            if name_ in leaks:                 # the hole check saw through this one from a walker's eye: whole, as from GLANCE
+                see, fit = np.minimum(see, GLANCE), o | {k: o[k] / 2 for k in ("px", "low", "high", "small", "drop")}
             if z["flat"][i]:
                 see = np.full(len(J), 60., "f4")
             elif name_ in UNDER and z["flat"].any():       # single tiles only where a walker can tell; else the flat roof

@@ -314,13 +314,16 @@ Giovesse, South Watch) read one grid, so one formula gives every place the same 
 1. `python -m tools.places.kit_lights <place> --outside --write` gives every pane of lantern glass the glow Skyrim gives
    a lit window and sets Solitude's street light, brighter by night, at the glass of as many lanterns as can have one
    8.4 m or more from the next. The glass is the kit's texture for it (`--glass`, Gideon's `amber`). It fails on a
-   lantern left dark or two lights too near.
+   lantern left dark or two lights too near. The same run gives every house window its night: a glow picture made
+   from the kit's window texture (`--window`, Gideon's `quarry`) and, on each piece that has one, the region Solitude's
+   houses name, dark by day and full by night. Run it for every place of the kit before the streets are drawn (step 2):
+   a street's joined model takes its glass from these.
 2. Last, once every piece, floor and light above is right, the streets are drawn as one model for each 40 m of ground,
    each part cut to the nearest spot a walker can see it from. A picture from a stand shows only what that stand sees,
    so the cut is proved by glances first and looked at second:
    a. `python -m tools.kits.economy.blocks <place[,place]> --out <folder>` makes the cut and changes nothing.
    b. `python -m tools.kits.economy.holes <place[,place]> <folder>` sends some 1.5 million glances from walkers' eyes all
-      over the city into the pieces and into the blocks. It lists each piece that lets more than one in twenty through
+      over the city into the pieces and into the blocks. It lists each piece with a hole wider than one degree of the eye, or that lets more than one in twenty through,
       and writes them to `<folder>/leaks.json`.
    c. `blocks` again with `--mend <folder>/leaks.json` leaves those pieces whole; then b again, until it lists none. A
       kind of thing on the list everywhere (hung cloth, thatch, panes, hanging moss) is a fault of the cutting code,

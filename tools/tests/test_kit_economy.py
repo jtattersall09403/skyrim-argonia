@@ -136,3 +136,28 @@ def test_a_piece_the_hole_check_saw_through_is_left_whole(tmp_path):
         _, V, _, _, F = got["t/basalt.dds"]
         return M.face(V, F)[1].sum()
     assert abs(area(()) - 1) < .02 and abs(area(["basalt"]) - 2) < .02
+
+
+def test_a_fit_that_tears_a_box_open_is_told_and_a_face_that_lies_along_nothing_stays():
+    """Gideon's footways lost the faces under their edges, and one saw the dark through them (F018, F024)."""
+    P = np.array([[x, y, z] for z in (0, 1) for y in (0, 1) for x in (0, 1)], float)
+    J = np.array([[0, 2, 3], [0, 3, 1], [4, 5, 7], [4, 7, 6], [0, 1, 5], [0, 5, 4], [2, 6, 7], [2, 7, 3], [0, 4, 6], [0, 6, 2], [1, 3, 7], [1, 7, 5]])
+    one = np.zeros(len(J), int)
+    assert M.rim(P, J, one, 1)[0] == 0
+    assert np.isclose(M.rim(P, J[2:], one[2:], 1)[0], 4)
+    lit = np.ones(len(J), bool)
+    lit[:2] = False                                          # nothing sees the underside
+    W = np.concatenate([P, [[.5, .5, .5]]])
+    F = np.array([[0, 2, 3], [4, 5, 7], [0, 8, 7]])          # the underside, the top, a corner cut across
+    assert M.still_seen(W, F, np.zeros(3, int), P, J, one, lit, .004, 1).tolist() == [False, True, True]
+
+
+def test_a_small_hole_in_a_long_wall_is_found_and_a_glance_past_an_edge_is_none():
+    """F018's hole at the quay was thirty centimetres in a kerb of a hundred metres: one glance in thousands."""
+    from tools.kits.economy import holes
+    o, d = np.zeros((2, 3)), np.array([[1., 0, 0], [1., .5, 0]])
+
+    def cast(o, d):                    # a hole 20 cm across at 3 m, and a crack 1 cm wide
+        y = 3 * d[:, 1] / d[:, 0]
+        return None, (np.hypot(y, 3 * d[:, 2] / d[:, 0]) < .1) | (abs(y - 1.5) < .005)
+    assert holes.wide_open(cast, o, d, np.ones(2, bool), np.random.default_rng(0)).tolist() == [0]

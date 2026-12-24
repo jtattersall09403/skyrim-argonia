@@ -1,6 +1,6 @@
 """A kit's textures held to 2048 a side, as every wall, floor and roof texture of Skyrim's towns is (docs/design/
 skyrim-asset-methods.md): the largest copy inside each bigger file is taken off and the next, already made and packed, is
-the file. Nothing is encoded again, so a file costs its reading and writing.
+the file. Nothing is encoded again, so a file costs its reading and writing. `night` makes the picture a window glows by.
 
     python -m tools.kits.economy.textures <folder of dds> [--most 2048] [--write]"""
 from __future__ import annotations
@@ -34,6 +34,37 @@ def smaller(b: bytes, most: int = 2048) -> bytes | None:
     struct.pack_into("<I", h, 20, max(1, (wide + 3) // 4) * max(1, (high + 3) // 4) * size)
     struct.pack_into("<I", h, 28, copies)
     return bytes(h) + b[at:]
+
+
+def night(src: Path, out: Path, size: int = 512, colour=(1., .74, .40)) -> None:
+    """What a leaded window shows lit from inside: its panes in candle colour, each as bright as it is clear, its lead black.
+    512 a side, as Solitude's `SWindow01_g`; its lit panes there stand between 130 and 210 of 255."""
+    import io
+
+    import numpy as np
+    from PIL import Image, ImageFilter
+    im = Image.open(src).convert("RGB").resize((size, size), Image.LANCZOS)
+    soft = lambda r: np.asarray(im.filter(ImageFilter.GaussianBlur(r)), float).mean(2)
+    clear = soft(size / 170)                               # the grime of a pane, not its grain
+    clear = np.clip((clear - np.quantile(clear, .05)) / (np.ptp(np.quantile(clear, (.05, .95))) + 1e-6), 0, 1)
+    lead = np.clip((soft(.7) / soft(size / 64) - .72) / .16, 0, 1)
+    a = ((95 + 110 * clear) * lead)[..., None] * colour
+    a = a.clip(0, 255).astype("u1")
+    body, head, im, n = b"", b"", Image.fromarray(a), 0
+    while True:
+        b = io.BytesIO()
+        im.save(b, "DDS", pixel_format="DXT1")
+        head = head or b.getvalue()[:128]
+        body, n = body + b.getvalue()[128:], n + 1
+        if im.width == 1:
+            break
+        im = im.resize((im.width // 2,) * 2, Image.BOX)
+    h = bytearray(head)
+    struct.pack_into("<I", h, 8, 0x000A1007)                  # with its size and its smaller copies
+    struct.pack_into("<I", h, 20, (size // 4) ** 2 * 8)
+    struct.pack_into("<I", h, 28, n)
+    struct.pack_into("<I", h, 108, 0x401008)
+    out.write_bytes(bytes(h) + body)
 
 
 def main(argv: list[str] | None = None) -> int:

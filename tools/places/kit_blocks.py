@@ -86,6 +86,8 @@ def apply(refs: list[dict], place_dir: Path, ids, by_cell: dict, cell_of) -> tup
         out.append({"id": f"{pid}.block.{b['name']}", "edid": None, "base": base, "kind": "static", "pos": b["pos"],
                     "rot": [0, 0, 0], "scale": 1.0, "layer": "place", "fk": ids(f"ref:block:{key}"), "space": "exterior",
                     "cell": list(cell if cell in by_cell else rows[0]["cell"]), "persistent": False, "disabled": False,
-                    "visible_when_distant": False, "dont_havok_settle": False})
+                    "visible_when_distant": False, "dont_havok_settle": False,
+                    # its windows take their night from the reference that draws them, now the block's
+                    **next(({"emittance": r["emittance"]} for r in rows if r.get("emittance")), {})})
     refs += out
     return own, notes

@@ -16,7 +16,10 @@ Outside, every pane of lantern glass in a placed piece shines by itself, and Sol
 itself (radius 512; 29 of its 30 street lights take their strength by the hour from Skyrim's street light region, as these
 do) at as many lanterns as can have one with no two nearer than Solitude's nearest, 588 units: two lamps side by side burn
 the wall between them white, and a street's joined model is lit by every lamp that touches it. The check fails on a
-lantern whose glass is dark, or that has no light within that reach."""
+lantern whose glass is dark, or that has no light within that reach.
+
+A house's window glows by night and is dark by day: its glass glows as strongly as the region its reference names says for
+the hour, and Solitude's houses (SHouseForSale, SBluePalaceEntrance, SCastle) name the region of `INSIDE`."""
 from __future__ import annotations
 
 import argparse
@@ -86,6 +89,9 @@ def rows(rec: dict, place: str, space: str, there: list[dict], radius=lambda bas
 GLASS = "amber"            # the picture a kit's lantern glass wears; a kit with another says so with --glass
 STREET = {"base": "Skyrim.esm:0B735D", "emittance": "Skyrim.esm:08282B"}   # SLightCandleStreet01, by the street lights' region
 
+WINDOW = "quarry"          # the picture a kit's house windows wear (--window)
+INSIDE = "Skyrim.esm:05ED99"   # FXLightRegionInvertWindowSolitude: nothing by day, full by night
+
 
 NEAREST = 588.0            # units between two of Solitude's 28 street lights, the least; the middle is 1,808
 
@@ -116,6 +122,38 @@ def panes(model: Path, glass: str) -> list[np.ndarray]:
     C = np.unique(np.concatenate(got).mean(1).round(2), axis=0)
     k = fcluster(linkage(C, "single"), .7, "distance") if len(C) > 1 else np.ones(1, int)
     return [(C[k == i].min(0) + C[k == i].max(0)) / 2 for i in np.unique(k)]
+
+
+def wears(model: Path, glass: str) -> bool:
+    return f"\\{glass}.dds".encode() in model.read_bytes().lower()
+
+
+def windows(place: str, glass: str = WINDOW, write: bool = False) -> int:
+    """Each placed piece with house windows made to glow by night. Returns the pieces whose windows stay dark."""
+    from tools.kits.economy import blocks as K
+    from tools.kits.economy import nifs, textures
+    from tools.places.hands import write_rows
+    from tools.places.kit_intake import load
+    f = ROOT / "newworld" / "places" / place / "spaces" / "exterior" / "refs.jsonl"
+    rows, table, has = [json.loads(line) for line in f.read_text().splitlines() if line.strip()], load(), {}
+    ours = {r["id"]: K.model_file(r, table) for r in K.rows_of(place)}
+    for m in set(ours.values()):
+        has[m] = wears(m, glass)
+    lit = lambda m: f"\\{glass}_g.dds".encode() in m.read_bytes().lower()
+    dark = [m for m, h in has.items() if h and not lit(m)]
+    owed = [r for r in rows if has.get(ours.get(r["id"])) and r.get("emittance") != INSIDE]
+    if write:
+        for d in {next(p for p in m.parents if p.name == "meshes").parent / "textures" for m in dark}:
+            for t in d.rglob(f"{glass}.dds"):
+                textures.night(t, t.with_name(f"{glass}_g.dds"))
+        nifs.write_glow(dark, glass, window=True)
+        for r in owed:
+            r["emittance"] = INSIDE
+        write_rows(f, rows)
+        dark, owed = [m for m in dark if not lit(m)], []
+    print(f"{place}: {sum(bool(has.get(m)) for m in ours.values())} pieces with windows, in {sum(has.values())} models; "
+          f"{len(dark)} models whose windows stay dark at night, {len(owed)} pieces that take no hour")
+    return len(dark) + len(owed)
 
 
 def glows(model: Path, glass: str) -> bool:
@@ -168,9 +206,10 @@ def main(argv: list[str] | None = None) -> int:
     a.add_argument("--write", action="store_true")
     a.add_argument("--outside", action="store_true")
     a.add_argument("--glass", default=GLASS)
+    a.add_argument("--window", default=WINDOW)
     q = a.parse_args(argv)
     if q.outside:
-        return bool(outside(q.place, q.glass, q.write))
+        return bool(outside(q.place, q.glass, q.write) + windows(q.place, q.window, q.write))
     f = ROOT / "out" / "places" / "catalogue" / "lights.jsonl"
     size = {r["key"]: r["light"].get("radius") for r in map(json.loads, f.read_text().splitlines())} if f.exists() else {}
     dark, total = [], 0

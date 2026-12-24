@@ -98,6 +98,7 @@ def write_floors(models: list[tuple[Path, list]], material: int = 3741512247, jo
     _run("floor", out, jobs)
 
 
-def write_glow(models: list[Path], glass: str, jobs: int = 3) -> None:
-    """The lantern glass (a texture's name) of these models made to shine by itself, as Skyrim's lit windows do."""
-    _run("glow", [_text(p) + _text(glass) for p in models], jobs)
+def write_glow(models: list[Path], glass: str, jobs: int = 3, window: bool = False) -> None:
+    """The glass (a texture's name) of these models made to shine by itself: a lantern's always; a window's by its
+    `<glass>_g` picture and by the hour, as strong as the emittance its reference is given."""
+    _run("glow", [_text(p) + _text(glass) + struct.pack("<I", window) for p in models], jobs)

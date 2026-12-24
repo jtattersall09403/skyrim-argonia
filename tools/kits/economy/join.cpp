@@ -26,11 +26,17 @@ static unsigned solids(NifFile& f) {
 	return n;
 }
 
+static void flag(NifFile& f, unsigned bits) {
+	bool set = false; auto& h = f.GetHeader();
+	for (unsigned b = 0; b < h.GetNumBlocks(); b++) if (auto* x = h.GetBlock<BSXFlags>(b)) { x->integerData |= bits; set = true; }
+	if (!set) { auto x = make_unique<BSXFlags>(); x->name.get() = "BSX"; x->integerData = bits; f.AssignExtraData(f.GetRootNode(), move(x)); }
+}
+
 static void join() {
 	string path = text(), name = text(); bool far = num(); unsigned groups = num(), want = 0;
 	NifFile f; f.Create(NiVersion::getSSE());
 	auto root = make_unique<BSFadeNode>(); root->name.get() = name; f.GetHeader().ReplaceBlock(0, move(root));
-	map<string, unique_ptr<NifFile>> donors;
+	map<string, unique_ptr<NifFile>> donors; bool night = false;
 	for (unsigned g = 0; g < groups; g++) {
 		string from = text(); unsigned at = num(), nv = num(), nt = num();
 		if (!nv || nv > 65535 || !nt || nt > 65535) throw runtime_error("shape size in "+name);
@@ -41,8 +47,10 @@ static void join() {
 		s->SetTransformToParent(MatTransform()); s->Create(f.GetHeader().GetVersion(), &pos, &tri, &uv, &nor); f.CalcTangentsForShape(s);
 		auto* sh = dynamic_cast<BSLightingShaderProperty*>(f.GetShader(s)); if (!sh) throw runtime_error("shader from "+from);
 		sh->SetVertexColors(false); if (far) sh->shaderFlags1 = 0x80400300u;   // as Skyrim's own *_lod_*.nif
+		night |= bool(sh->shaderFlags1 & SLSF1_EXTERNAL_EMITTANCE);
 		want += nt;
 	}
+	if (night) flag(f, 512);               // glass lit by the reference's emittance, as on SHouseForSale
 	if (f.Save(filesystem::path(path))) throw runtime_error("save "+path);
 	NifFile c; if (c.Load(filesystem::path(path))) throw runtime_error("load "+path);
 	auto got = c.GetShapes(); if (got.size() != groups) throw runtime_error("shapes "+path);
@@ -82,31 +90,32 @@ static void floored() {
 	list->SetMaterial(mat);
 	auto body = make_unique<bhkRigidBody>(); body->shapeRef.index = h.AddBlock(move(list)); body->mass = 0; body->broadPhaseType = 1; body->motionSystem = 7; body->qualityType = 1; body->restitution = .05f; body->friction = .64f;
 	auto link = make_unique<bhkCollisionObject>(); link->bodyRef.index = h.AddBlock(move(body)); link->targetRef.index = 0; f.GetRootNode()->collisionRef.index = h.AddBlock(move(link));
-	bool set = false; for (unsigned b = 0; b < h.GetNumBlocks(); b++) if (auto* x = h.GetBlock<BSXFlags>(b)) { x->integerData |= 2; set = true; }
-	if (!set) { auto x = make_unique<BSXFlags>(); x->name.get() = "BSX"; x->integerData = 2; f.AssignExtraData(f.GetRootNode(), move(x)); }
+	flag(f, 2);
 	string next = path + ".new"; unsigned shapes = f.GetShapes().size(); if (f.Save(filesystem::path(next))) throw runtime_error("save "+path);
 	NifFile c; if (c.Load(filesystem::path(next)) || c.GetShapes().size() != shapes || solids(c) != n + 1) throw runtime_error("collision lost "+path);
 	filesystem::rename(next, path);
 }
 
-// A lantern's glass lit as Skyrim lights a window: the glow shader, its own picture the glow map, the candle lantern's colour.
+// Glass that shines by itself: the glow shader. A lantern's wears its own picture as the glow map and the candle lantern's
+// colour, always. A window's wears <glass>_g and takes its strength from the emittance its reference gives, as SHouseForSale's.
 static void glow() {
-	string path = text(), glass = text(); NifFile f; if (f.Load(filesystem::path(path))) throw runtime_error("load "+path);
+	string path = text(), glass = text(); bool window = num(); float times = 2.f; NifFile f; if (f.Load(filesystem::path(path))) throw runtime_error("load "+path);
 	auto ours = [&](NifFile& m, NiShape* s) { string t; m.GetTextureSlot(s, t, 0); for (auto& c : t) c = tolower(c); return t.find("\\"+glass+".dds") != string::npos; };
 	unsigned lit = 0;
 	for (auto* s : f.GetShapes()) {
 		if (!ours(f, s)) continue;
 		auto* sh = dynamic_cast<BSLightingShaderProperty*>(f.GetShader(s)); if (!sh) throw runtime_error("shader "+path);
-		sh->SetShaderType(2); sh->shaderFlags1 |= SLSF1_OWN_EMIT; sh->shaderFlags2 |= SLSF2_GLOW_MAP;
-		sh->SetEmissiveColor(Color4(1.f, .804f, .463f, 1.f)); sh->SetEmissiveMultiple(2.f);
-		string t; f.GetTextureSlot(s, t, 0); f.SetTextureSlot(s, t, 2); lit++;
+		sh->SetShaderType(2); sh->shaderFlags1 |= SLSF1_OWN_EMIT | (window ? SLSF1_EXTERNAL_EMITTANCE : 0u); sh->shaderFlags2 |= SLSF2_GLOW_MAP;
+		sh->SetEmissiveColor(window ? Color4(.898f, .898f, .898f, 1.f) : Color4(1.f, .804f, .463f, 1.f)); sh->SetEmissiveMultiple(times);
+		string t; f.GetTextureSlot(s, t, 0); if (window) t = t.substr(0, t.size() - 4) + "_g.dds"; f.SetTextureSlot(s, t, 2); lit++;
 	}
+	if (window) flag(f, 512);
 	if (!lit) throw runtime_error("no "+glass+" in "+path);
 	string next = path + ".new"; unsigned had = solids(f), shapes = f.GetShapes().size(); if (f.Save(filesystem::path(next))) throw runtime_error("save "+path);
 	NifFile c; if (c.Load(filesystem::path(next)) || c.GetShapes().size() != shapes || solids(c) != had) throw runtime_error("lost "+path);
 	for (auto* s : c.GetShapes()) if (ours(c, s)) {
 		auto* sh = dynamic_cast<BSLightingShaderProperty*>(c.GetShader(s)); string t; c.GetTextureSlot(s, t, 2);
-		if (!sh || sh->bslspShaderType != 2 || t.empty() || sh->GetEmissiveMultiple() != 2.f) throw runtime_error("glow not kept "+path);
+		if (!sh || sh->bslspShaderType != 2 || t.empty() || sh->GetEmissiveMultiple() != times || window != bool(sh->shaderFlags1 & SLSF1_EXTERNAL_EMITTANCE)) throw runtime_error("glow not kept "+path);
 	}
 	filesystem::rename(next, path);
 }

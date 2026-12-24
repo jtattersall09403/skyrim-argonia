@@ -181,7 +181,7 @@ def by_shape(P, U, J, part, error: float):
     """Cut by shape alone, texture seams ignored, then every new face given its texture back. Returns corners, a texture
     place a triangle corner, triangles, each triangle's part, and the parts whose texture does not lie flat (cut those with
     their seams instead)."""
-    W, g = np.unique(np.round(P, 4), axis=0, return_inverse=True)
+    W, g = np.unique(np.round(P, 3), axis=0, return_inverse=True)      # a crack of a millimetre is no edge
     g = g.ravel()[J]
     k = (g[:, 0] != g[:, 1]) & (g[:, 1] != g[:, 2]) & (g[:, 0] != g[:, 2])
     g, J, part = g[k], J[k], part[k]
@@ -211,17 +211,37 @@ def _still_seen(A, n, part, C, m, start, tol):
     return out
 
 
+def rim(P, J, part, n: int):
+    """Metres of open edge of each part: what a fit that tore it, or lost a face, adds to."""
+    W = welded(P, 3)[J]
+    e = np.stack([W, np.roll(W, -1, 1)], -1).reshape(-1, 2)
+    T = np.asarray(P, float)[J]
+    long = np.linalg.norm(np.roll(T, -1, 1) - T, axis=2).ravel()
+    m = int(W.max()) + 1
+    key = e.min(1) * m + e.max(1)
+    turn = np.where(e[:, 0] < e[:, 1], 1, -1)
+    _, first, k = np.unique(key, return_index=True, return_inverse=True)
+    return np.bincount(np.repeat(part, 3)[first], long[first] * (np.bincount(k.ravel(), turn) != 0), n)
+
+
 def still_seen(W, F, part_new, P, J, part, lit, error: float, n: int):
-    """Of new faces, those that lie along an old face of the same part that something sees: the back of a stone goes once
-    the stone is a plain block."""
+    """Of new faces, all but those that lie along an old face nothing sees and along none that something sees: the back
+    of a stone goes once the stone is a plain block. A face that lies along neither (a corner cut across) stays."""
     if not len(F) or not lit.any():
         return np.zeros(len(F), bool)
-    J, part = J[lit], part[lit]
-    o = np.argsort(part, kind="stable")
-    J, part = J[o], part[o]
     n_, area = face(W, F)
-    ok = _still_seen(W[F].astype(float).mean(1), n_, part_new.astype(np.int64), P[J].astype(float).mean(1), face(P, J)[0],
-                     np.searchsorted(part, np.arange(n + 1)), 2 * error + .01)
+
+    def along(q):
+        J_, part_ = J[q], part[q]
+        o = np.argsort(part_, kind="stable")
+        J_, part_ = J_[o], part_[o]
+        return _still_seen(W[F].astype(float).mean(1), n_, part_new.astype(np.int64), P[J_].astype(float).mean(1), face(P, J_)[0],
+                           np.searchsorted(part_, np.arange(n + 1)), 2 * error + .01)
+    ok = along(lit)
+    if not lit.all():
+        ok |= ~along(~lit)
+    else:
+        ok[:] = True
     # a narrow face between two that stay (the worn edge of a step) stays with them, or the edge would open
     e = np.sort(np.stack([(g := welded(W)[F]), np.roll(g, -1, 1)], -1), 2).reshape(-1, 2)
     e = np.unique(e, axis=0, return_inverse=True)[1].ravel().reshape(-1, 3)

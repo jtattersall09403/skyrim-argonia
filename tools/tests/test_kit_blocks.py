@@ -20,6 +20,7 @@ def _plan(tmp_path, monkeypatch, moved=False, files=("blocks/a.nif", "solids/Wal
     (d / B.FILE).write_text(json.dumps({"namespace": "x", "blocks": [{
         "name": "0_-1", "pos": [5, 5, 0], "model": "Argonia/X/blocks/a.nif", "bounds": WALL["bounds"],
         "members": {r["id"]: K.pose_key(r) for r in rows[:2]}}]}))
+    rows[1]["emittance"] = "night"            # a piece with a window: the block that draws it glows by the same hour
     if moved:
         rows[1]["pos"] = [50, 0, 0]
     return rows, *B.apply(rows, d, lambda n: "fk:" + n, {(0, 0): 1}, lambda x, y: (0, 0))
@@ -28,6 +29,7 @@ def _plan(tmp_path, monkeypatch, moved=False, files=("blocks/a.nif", "solids/Wal
 def test_a_block_draws_its_pieces_and_each_piece_stays_solid(tmp_path, monkeypatch):
     rows, own, notes = _plan(tmp_path, monkeypatch)
     assert not notes and len(rows) == 4
+    assert rows[3]["emittance"] == "night"
     assert [r["base"] for r in rows] == ["fk:stat:solid:W", "fk:stat:solid:W", "W", "fk:stat:block:p:0_-1"]
     assert sorted(o["model"] for o in own) == ["Argonia/X/blocks/a.nif", "Argonia/X/solids/Wall.nif"]
 

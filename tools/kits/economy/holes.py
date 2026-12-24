@@ -4,7 +4,8 @@
 
 Rays go from walkers' eyes all over the city into the pieces as they were made and into the street blocks. A ray that
 flies on through the cut city, or strikes a face from behind, has found a hole. Each is charged to the piece it should
-have struck; a piece that lets through more than one in twenty of the glances it met is listed, and fails the cut. The list is left in the folder as leaks.json:
+have struck. A piece is listed, and fails the cut, where a hole wider than a degree of the eye is open in it (wide_open), or
+more than one in twenty of the glances it met went through. The list is left in the folder as leaks.json:
 `blocks ... --mend <folder>/leaks.json` makes the cut again with those pieces whole, in under three minutes."""
 from __future__ import annotations
 
@@ -58,7 +59,7 @@ def look(places: list[str], folder: Path, plugin: Path | None, eyes: int, rays: 
             z = np.load(K.once(f)[1])
             memo[f] = [(Path(str(t)).stem, z[f"P{k}"][z[f"J{k}"]]) for k, t in enumerate(z["tex"]) if not z["flat"][k]]
         return memo[f]
-    met, lost, where = defaultdict(int), defaultdict(int), {}
+    met, lost, open_, where = defaultdict(int), defaultdict(int), defaultdict(int), {}
     for tile in np.unique((E[:, :2] // WIDE).astype(int), axis=0):
         mine = E[((E[:, :2] // WIDE).astype(int) == tile).all(1)]
         mid = (tile + .5) * WIDE
@@ -87,6 +88,10 @@ def look(places: list[str], folder: Path, plugin: Path | None, eyes: int, rays: 
         c = np.array([*mid, 0])
         hit, hole = through(np.concatenate(G) - c, np.concatenate(C) - c, o - c, d, np.concatenate(soft), np.concatenate(leaf))
         own = np.concatenate(own)
+        for r in wide_open(lambda oo, dd: through(np.concatenate(G) - c, np.concatenate(C) - c, oo, dd, np.concatenate(soft), np.concatenate(leaf)),
+                           o - c, d, hole, rng):
+            open_[names[own[hit[r]]]] += 1
+            where[names[own[hit[r]]]] = (o[r].round(1).tolist(), d[r].round(2).tolist())
         print(f"  {tile.tolist()}: {len(own):,} faces, {hole.sum():,} of {(hit >= 0).sum():,} through", flush=True)
         for j, n in zip(*np.unique(own[hit[hit >= 0]], return_counts=True)):
             met[names[j]] += int(n)
@@ -94,7 +99,19 @@ def look(places: list[str], folder: Path, plugin: Path | None, eyes: int, rays: 
             lost[names[j]] += int(n)
         for r in np.flatnonzero(hole):
             where.setdefault(names[own[hit[r]]], (o[r].round(1).tolist(), d[r].round(2).tolist()))
-    return met, lost, where, rows
+    return met, lost, open_, where, rows
+
+
+def wide_open(cast, o, d, hole, rng, cone=np.radians(1.), n=48) -> np.ndarray:
+    """Of the glances that went through, those with a hole about them: most of a cone of one degree, 9 cm across at 2.5 m,
+    goes through too. The rest passed a cut edge. A share of a piece's glances never tells: a long wall's hole is few of them."""
+    r = np.flatnonzero(hole)
+    if not len(r):
+        return r
+    D = np.repeat(d[r], n, 0) + rng.normal(size=(len(r) * n, 3)) * cone / 2
+    D /= np.linalg.norm(D, axis=1)[:, None]
+    _, h = cast(np.repeat(o[r], n, 0), D.astype(d.dtype))
+    return r[h.reshape(-1, n).mean(1) > .6]
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -105,8 +122,8 @@ def main(argv: list[str] | None = None) -> int:
     a.add_argument("--eyes", type=int, default=2500, help="a tile of 100 m")
     a.add_argument("--rays", type=int, default=200, help="an eye")
     q = a.parse_args(argv)
-    met, lost, where, rows = look(q.places.split(","), q.folder, q.navmesh, q.eyes, q.rays)
-    bad = sorted((k for k in lost if lost[k] >= LEAST and lost[k] > SHARE * met[k]), key=lambda k: -lost[k])
+    met, lost, open_, where, rows = look(q.places.split(","), q.folder, q.navmesh, q.eyes, q.rays)
+    bad = sorted((k for k in lost if open_[k] or lost[k] >= LEAST and lost[k] > SHARE * met[k]), key=lambda k: (-open_[k], -lost[k]))
     print(f"{sum(met.values()):,} glances, {sum(lost.values()):,} through the cut ({100 * sum(lost.values()) / max(sum(met.values()), 1):.2f} in 100)")
     f = q.folder / "leaks.json"                        # what `blocks --mend` leaves whole; it only ever grows
     leaks = defaultdict(set, {k: set(v) for k, v in (json.loads(f.read_text()) if f.exists() else {}).items()})

@@ -65,3 +65,35 @@ def test_a_lantern_beside_a_lit_one_owes_no_light_of_its_own(monkeypatch, tmp_pa
     bad = check.light_checks(tmp_path, {"place_id": "x"}, SimpleNamespace(exterior=SimpleNamespace(refs=[])), {},
                              [{"id": "l", "kind": "light", "pos": [0, 0, 0]}])
     assert len(bad) == 1 and "station b" in bad[0]
+
+
+def test_a_house_window_is_dark_by_day_and_glows_by_night(monkeypatch, tmp_path):
+    """No window of Gideon was lit at night (F007): its glass has a glow picture, and its piece names Solitude's region."""
+    import json
+
+    from PIL import Image, ImageDraw
+
+    from tools.kits.economy import blocks, nifs
+    from tools.places import kit_intake
+    tex, mesh = tmp_path / "ns/textures", tmp_path / "ns/meshes"
+    ext = tmp_path / "newworld/places/p/spaces/exterior"
+    for d in (tex, mesh, ext):
+        d.mkdir(parents=True)
+    im = Image.new("RGB", (512, 512), (110, 130, 125))
+    ImageDraw.Draw(im).rectangle((250, 0, 261, 511), fill=(40, 40, 40))
+    im.save(tex / "quarry.dds")
+    (mesh / "w.nif").write_bytes(b"textures\\ns\\quarry.dds")
+    (mesh / "s.nif").write_bytes(b"textures\\ns\\brick.dds")
+    rows = [{"id": "a", "base": "w"}, {"id": "b", "base": "s"}]
+    (ext / "refs.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+    monkeypatch.setattr(K, "ROOT", tmp_path)
+    monkeypatch.setattr(kit_intake, "load", dict)
+    monkeypatch.setattr(blocks, "rows_of", lambda p: rows)
+    monkeypatch.setattr(blocks, "model_file", lambda r, t: mesh / f"{r['base']}.nif")
+    monkeypatch.setattr(nifs, "write_glow", lambda m, g, window: [f.write_bytes(f.read_bytes() + b"\\quarry_g.dds") for f in m])
+    assert K.windows("p") == 2
+    assert K.windows("p", write=True) == 0 and K.windows("p") == 0
+    got = [json.loads(r) for r in (ext / "refs.jsonl").read_text().splitlines()]
+    assert [r.get("emittance") for r in got] == [K.INSIDE, None]
+    glow = Image.open(tex / "quarry_g.dds").convert("RGB")
+    assert max(glow.getpixel((256, 256))) < 20 < 90 < glow.getpixel((60, 256))[0]
