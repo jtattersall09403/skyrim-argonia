@@ -3369,6 +3369,10 @@ def _plan_place(pid: str, pdir: Path, out: Path, no_navmesh: bool, plan_only: bo
     own = plan_own(S["refs"], ids, pid)  # our own bases (the Hist sap pool): the place's copies, the refs swapped to them
     own += blocks
     if not plan_only:
+        from tools.places import joined
+        fixed, said = joined.apply(S["refs"], pid, ids, facts["by_cell"], cell_of)   # what stands fixed, a model a square
+        own += fixed
+        notes += said
         ids.save()  # a plan-only run never writes form ids: it may run beside a build
     plan = {
         "place_id": pid, "world": {"worldspace": facts["worldspace"], "top_cell": facts["top_cell"], "esm": WORLD,
