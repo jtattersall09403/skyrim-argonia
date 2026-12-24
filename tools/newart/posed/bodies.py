@@ -20,29 +20,26 @@ def _limb(side: str, up: str, down: str) -> tuple[str, str]:
     return tuple(f"NPC {side} {n} [{side}{code[n]}]" for n in (up, down))
 
 
-def sitting_arms_in_wall(rest: dict, sockets=((-13.0, 0.0, 31.5), (13.0, 0.0, 31.5))) -> dict:
+def sitting_against_wall(rest: dict) -> dict:
     """Sat on the floor with the back to a wall, one leg out and one knee up, the head fallen forward, the tail along the wall,
-    and each arm going straight into the wall at its socket, in it from the elbow."""
+    one arm across the belly and the other fallen open on the floor."""
     turns = {COM: ((1, 0, 0), 10), "NPC Spine2 [Spn2]": ((-1, 0, 0), 14), "NPC Neck [Neck]": ((-1, .25, 0), 34),
              "NPC Head [Head]": ((-1, .3, .1), 22)}
     aims = {_limb("L", "Thigh", "Calf"): (-.26, .96, 0), _limb("L", "Calf", "Foot"): (-.12, .98, -.09),
             _limb("R", "Thigh", "Calf"): (.34, .72, .6), _limb("R", "Calf", "Foot"): (.1, .42, -.9),
             _limb("R", "Foot", "Toe0"): (.25, .93, -.3), ("TailBone01", "TailBone02"): (.8, .25, -.5),
             ("TailBone02", "TailBone03"): (.9, .3, -.12), ("TailBone04", "TailBone05"): (.85, .5, 0),
-            ("TailBone06", "TailBone07"): (.6, .8, 0)}
-    sat = pose(rest, COM, (0, 14, 10.5), turns, aims)
-    for side, socket in zip("LR", sockets):
-        arm = _limb(side, "UpperArm", "Forearm")
-        way = [s - v for s, v in zip(socket, sat[arm[0]][:, 3])]
-        aims[arm] = aims[_limb(side, "Forearm", "Hand")] = way
+            ("TailBone06", "TailBone07"): (.6, .8, 0),
+            _limb("L", "UpperArm", "Forearm"): (-.42, .16, -.89), _limb("L", "Forearm", "Hand"): (-.35, .62, -.70),
+            _limb("R", "UpperArm", "Forearm"): (.30, .30, -.90), _limb("R", "Forearm", "Hand"): (-.80, .58, -.06)}
     return pose(rest, COM, (0, 14, 10.5), turns, aims)
 
 
 BODIES = {
     "DeadArgonianAgainstWall": {
-        "about": "a dead Argonian man in a poor brown tunic and worn boots, sat against a wall that has his arms to the elbow",
+        "about": "a dead Argonian man in a poor brown tunic and worn boots, sat against a wall with a hand over his belly",
         "name": "Dead Man", "copy": "Skyrim.esm:042745", "donor": "meshes\\clutter\\burntcorpses\\corpse01.nif", "solid": (0, 17, 0),
-        "skeleton": CHAR + "skeletonbeast.nif", "pose": sitting_arms_in_wall,
+        "skeleton": CHAR + "skeletonbeast.nif", "pose": sitting_against_wall,
         "worn": ["meshes\\clothes\\saxhleelclothes\\m\\tunicshort_1.nif", "meshes\\clothes\\beggarclothes\\bootsm_1.nif",
                  CHAR + "malehandsargonian_1.nif", CHAR + "maletailargonian.nif",
                  "meshes\\actors\\character\\facegendata\\facegeom\\skyrim.esm\\00103512.nif"],     # WEThiefArgonianM's face

@@ -28,7 +28,7 @@
     "role": "head"
    },
    "role": "apothecary",
-   "trade": "minder of the young Hist; sells swamp fungus and remedies; teaches alchemy",
+   "trade": "minder of the young Hist; rears the seed dolls; sells swamp fungus and remedies; teaches alchemy",
    "wealth": "W2",
    "level": null,
    "status": "alive",
@@ -37,7 +37,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "She has tended the young Hist since the first wooden hand came up through the mud and opened, and she praises aloud every figure that it makes, the bad ones too. She sells remedies made from the fungus on its roots but never its sap, and she has not slept well since its cut closed over the grey paste.",
+     "text": "A Bright-Throat grower who came north with the trading boats taught her as a girl to rear a seed and pare its roots. She has tended the young Hist for the eleven years of its life and grown every figure that guards it, with the other wardens to help. She sells remedies made from the fungus on its roots but never its sap, and she has not slept well since its cut closed over the grey paste.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:outpost-m6-m66/people"
@@ -48,9 +48,9 @@
    "age_band_why": "the row: 'young'",
    "age_band": "young",
    "personality": {
-    "situation": "the young Hist was cut a few nights ago, its cut has closed over a grey paste, and it has made nothing since",
+    "situation": "the young Hist was cut a few nights ago, its cut has closed over a grey paste, and she has left the last figure without a face to sit beside it",
     "attitude": "curt",
-    "cares": "the young tree living, the eggs in its pool, and never letting it hear one of its figures called ugly",
+    "cares": "the young tree living, the eggs in its pool, and the figures that she grew to protect it and that did not stop three men with a knife",
     "register": "plain",
     "why": "blunt and wary with strangers, frightened for her tree; plain and fair once someone has been straight with her (mn03)",
     "ties": [
@@ -80,7 +80,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "He walks from the tree to the end of the line and back all night, and says good evening to each of the thirty-four figures on the way. One night last week he came to the end of them and had said it thirty-five times.",
+     "text": "He walks from the tree to the end of the line of figures and back all night, because strangers have been about. On the night when the tree was cut he threw his spear at a man near the twentieth figure. He heard it strike, and he has found neither the man nor the spear.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:outpost-m6-m66/people"
@@ -91,11 +91,11 @@
    "age_band_why": "a parent of a grown child",
    "age_band": "grown",
    "personality": {
-    "situation": "he walks the line of figures by night and has begun to walk it faster",
+    "situation": "he walks the line of figures by night, looks for the spear that he threw on the night of the cut, and blames himself for the tree",
     "attitude": "civil",
-    "cares": "the figures, which have only him to talk to after dark, and which of them it was that he said good evening to twice",
+    "cares": "the tree that he was meant to be guarding, and whether the man that he hit is dead",
     "register": "plain",
-    "why": "a warden of the Sedge-Wardens on his night turn; a gentle man who has had a fright",
+    "why": "a warden of the Sedge-Wardens on his night turn; a gentle man who thinks that he has killed somebody",
     "ties": []
    }
   },
@@ -110,7 +110,7 @@
     "role": "kin"
    },
    "role": "resident",
-   "trade": "cook at the pot beside the house, who spears fish and tells the tree stories",
+   "trade": "cook at the pot beside the house, who spears fish and pares the rough work on the figures",
    "wealth": "W2",
    "level": null,
    "status": "alive",
@@ -118,7 +118,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "She cooks for the three of them and puts a bowl in front of the newest figure. She told the tree about horses in its first summer, though she had never seen one herself, and she feels responsible for what came of it.",
+     "text": "She cooks for the three of them, spears fish at the head of the creek and does the rough paring on each new figure before Heem-Jasa finishes it. She put her own scarf on the smallest.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:outpost-m6-m66/people"
@@ -150,11 +150,11 @@
    "age_band_why": "a grown child of the household",
    "age_band": "young",
    "personality": {
-    "situation": "she cooks for the house, carries Heem-Jasa's food to the tree, and has stopped telling the tree stories until it is well",
+    "situation": "she cooks for the house, carries Heem-Jasa's food to the tree, and has put away the paring knives until the work begins again",
     "attitude": "warm",
-    "cares": "the pot, the minder who will not eat unless food is brought, and what she will tell the tree next",
+    "cares": "the pot, the minder who will not eat unless food is brought, and getting the work going again",
     "register": "plain",
-    "why": "the cook and the minder's friend; the great wooden beast is her fault, and she says so",
+    "why": "the cook and the minder's friend; practical, and worried for both the tree and Heem-Jasa",
     "ties": [
      {
       "who": "Heem-Jasa",

@@ -6227,7 +6227,7 @@
    "siting": "riverbank",
    "danger_band_id": "D3",
    "importance": 3,
-   "summary": "The Argonians say that a Hist made the first people out of lizards. The young Hist at Teel-Fen has eleven years behind it and wants to try. It pushes them up out of the mud. The early ones have too many hands. The next have the right number in the wrong places. They stand in the order in which they were made, from the edge of the marsh to the foot of the tree, and each is a little better than the one behind it. The last is kneeling by the sap pool with its face still smooth. It has not been touched since the night when strangers cut the tree.",
+   "summary": "Eleven years ago a young Hist came up beside the creek here from a root of Jal-Veesa's own tree. Its wardens have grown a guard for it. They are seed dolls, reared from the seed as Bright-Throat growers rear them, but as large as people, and they stand in a line from the marsh to the foot of the tree. The oldest have too many hands, because the roots forked, and each is better made than the one before it. The last kneels by the sap pool with its face not yet cut. Work on it stopped on the night when strangers cut the tree.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -6243,7 +6243,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "The young Hist at Teel-Fen is teaching itself to make people, and all its bad attempts are standing round it. Small, a young Hist and one root-grown house shaped like an egg, with a long straggling crowd of wooden figures that ends at a hollow wooden beast as big as a barn.",
+     "text": "Three wardens live beside a young Hist, in a house of root shaped like an egg. A long straggling crowd of wooden figures stands on guard round the tree. It ends at a hollow wooden turtle as big as a barn, which lies on its side and has lost its head.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6257,12 +6257,12 @@
       },
       {
        "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md"
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a sapling Hist that practises the making of people in root"
+       "title": "Extrapolation: seed dolls reared as large as people and stood as a guard round a young Hist"
       },
       {
        "kind": "extrapolation",
@@ -6272,7 +6272,7 @@
     },
     {
      "aspect": "history",
-     "text": "The tree is eleven years old. It made the beast in its first summer and was ill for a season afterwards. It has made people since then, three or four in a year.",
+     "text": "The tree is eleven years old. Heem-Jasa learnt to rear seed dolls from a Bright-Throat grower when she was a girl, and in the tree's first summer she grew it a turtle to protect it, the largest that anybody here had seen. The ground was too soft for the weight. It fell on its side in its second year, and the head rotted off. Since then she and the other wardens have grown figures of people, three or four in a year.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6282,12 +6282,12 @@
       },
       {
        "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md"
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a sapling Hist that practises the making of people in root"
+       "title": "Extrapolation: seed dolls reared as large as people and stood as a guard round a young Hist"
       },
       {
        "kind": "extrapolation",
@@ -6297,7 +6297,7 @@
     },
     {
      "aspect": "present",
-     "text": "A few nights ago the tree was cut and its sap was drained. The cut has closed over a grey paste that none of the wardens put there, and nothing has come up out of the mud since. Heem-Jasa praises every one of them aloud. Paa-shei puts a bowl of broth in front of the newest. Children from Jal-Veesa are brought to find the one that has their own number of toes.",
+     "text": "A few nights ago the tree was cut and its sap was drained. The cut has closed over a grey paste that none of the wardens put there. The figure that they were working on kneels by the pool with no face, and nobody has been down to the root room since. Hulzeeth threw his spear at a man in the dark that night, and he has found neither the man nor the spear.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6307,12 +6307,12 @@
       },
       {
        "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md"
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a sapling Hist that practises the making of people in root"
+       "title": "Extrapolation: seed dolls reared as large as people and stood as a guard round a young Hist"
       },
       {
        "kind": "extrapolation",
@@ -6322,7 +6322,7 @@
     },
     {
      "aspect": "people",
-     "text": "Heem-Jasa tends the tree and kneels beside it from morning to dusk. Hulzeeth walks the line of figures all night with a lantern and says good evening to each. Paa-shei cooks, spears fish in the creek and tells the tree stories, and she feels responsible for the horse.",
+     "text": "Heem-Jasa tends the tree and kneels beside it from morning to dusk. Hulzeeth walks the line of figures all night with a lantern, because strangers have been about. Paa-shei cooks, spears fish in the creek and pares the rough work on the figures.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6332,12 +6332,12 @@
       },
       {
        "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md"
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a sapling Hist that practises the making of people in root"
+       "title": "Extrapolation: seed dolls reared as large as people and stood as a guard round a young Hist"
       },
       {
        "kind": "extrapolation",
@@ -6357,12 +6357,12 @@
       },
       {
        "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md"
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a sapling Hist that practises the making of people in root"
+       "title": "Extrapolation: seed dolls reared as large as people and stood as a guard round a young Hist"
       },
       {
        "kind": "extrapolation",
@@ -6372,7 +6372,7 @@
     },
     {
      "aspect": "faith",
-     "text": "The tree grew from a root of Jal-Veesa's own Hist, and a clutch of eggs is hatching in its pool. The old people of the town say that a Hist does not need to practise. They have come to look all the same.",
+     "text": "The tree grew from a root of Jal-Veesa's own Hist, and a clutch of eggs is hatching in its pool. A seed doll protects the people who honour it, so visitors from the town leave a ring, a coin or a spoon in one of the wooden hands.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6382,12 +6382,12 @@
       },
       {
        "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md"
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a sapling Hist that practises the making of people in root"
+       "title": "Extrapolation: seed dolls reared as large as people and stood as a guard round a young Hist"
       },
       {
        "kind": "extrapolation",
@@ -6397,7 +6397,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "The wardens are wary and do no harm. They never go near the great beast, because they think that the tree is ashamed of it and that it is rude to stare. Three armed strangers have been sleeping in it for a week.",
+     "text": "The wardens are wary and do no harm to anybody who leaves the tree alone. They do not go near the great turtle, because its wood is rotten and pieces come down. Three armed strangers have been sleeping in it for a week.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6407,12 +6407,12 @@
       },
       {
        "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md"
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a sapling Hist that practises the making of people in root"
+       "title": "Extrapolation: seed dolls reared as large as people and stood as a guard round a young Hist"
       },
       {
        "kind": "extrapolation",
@@ -6422,7 +6422,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "Hulzeeth says good evening to thirty-four figures, and one night last week he came to the end and had said it thirty-five times. A ward-stake has been pulled up at Mirasel, and Hulzeeth thinks that the tree felt it.",
+     "text": "Four strangers came to cut the tree and three are left in the turtle. The fourth is dead in the root room with Hulzeeth's spear beside him. A ward-stake has been pulled up at Mirasel, and Hulzeeth thinks that the same strangers did it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6432,12 +6432,12 @@
       },
       {
        "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md"
+       "title": "story/lore/topics/material-culture.md",
+       "locator": "story/lore/topics/material-culture.md"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a sapling Hist that practises the making of people in root"
+       "title": "Extrapolation: seed dolls reared as large as people and stood as a guard round a young Hist"
       },
       {
        "kind": "extrapolation",
@@ -6487,22 +6487,22 @@
     },
     {
      "kind": "combat-foes",
-     "detail": "three Unbound sap-takers in the hollow of the great wooden beast, over the rise to the west",
+     "detail": "three Unbound sap-takers in the hollow of the great wooden turtle, over the rise to the west",
      "count": 3,
      "setting": "nearby",
-     "spot": "the hollow of the great wooden beast, over the rise by the western water",
+     "spot": "the hollow of the great wooden turtle, over the rise by the western water",
      "bearing_deg": 265,
      "distance_m": 186,
      "reward": "treasure"
     },
     {
      "kind": "treasure",
-     "detail": "the sap-takers' knapsack and their jars of sap inside the beast",
+     "detail": "the sap-takers' knapsack and their jars of sap inside the turtle",
      "count": 1
     },
     {
      "kind": "treasure",
-     "detail": "rings, coin, lockpicks, a flute and a spoon in the closed hands of the room under the twentieth figure",
+     "detail": "rings, coin, lockpicks, a flute and a spoon, left as offerings in the closed hands of the root room under the twentieth figure",
      "count": 1
     }
    ],
