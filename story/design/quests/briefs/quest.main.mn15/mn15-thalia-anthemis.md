@@ -1,0 +1,569 @@
+# Dialogue brief: Thalia Anthemis (MN15 The Singing Door)
+
+Built by quest-write/brief.py from the quest record and the world records. Do not add facts; ask for them.
+
+## What the player can see
+- Kothringi, female; Outfit: unknown
+
+## What the player cannot see
+- Role: the ghost of the chime-master of Kyrenos (npc)
+- Factions: none
+- Wants: her players to stop
+- Fears: that she will have to listen to them for good
+- Invented, for 2.4 to write back to the registry: the whole persona
+
+## Who you are to talk to (dialogue-write, "Who a person is")
+- situation now: she has listened to four people play one tune badly for nearly a thousand years
+- attitude to a stranger: strict and rather funny about music, kind about people
+- knows and cares about: that a thing is played properly
+- register: brisk; replies sit at the short end of each kind's length (a greeting about 6 words, a topic 26 to 70, directions about 52), in full plain sentences
+- why: she taught all her life, and the living visitor is the first new pupil since the flu
+
+## Voice
+- Kothringi: no voice card for 'Kothringi' (dialogue-write/voices.md)
+- No stance row for this person: 2.4 composes one before lines are written.
+
+## Others in the quest (the player may be sent to them)
+- Never-Writes-Twice: the order's officer
+
+## Things lines may name (and only these)
+- `thing.mn.seal-stone-vault`: item; the plinth in the Kings' Vault; {'before': 'on the plinth', 'after': 'carried until MN18'}
+- `thing.mn15.kings-tablet`: item; beside the kings' tablet, by the stone's plinth; {}
+- `thing.mn15.hammer`: item; the far end of the crypt, past the dead players; {}
+- `thing.mn15.chime-kynareth`: activator; the frame before the great door; {}
+- `thing.mn15.chime-dibella`: activator; the frame before the great door; {}
+- `thing.mn15.chime-zen`: activator; the frame before the great door; {}
+- `thing.mn15.chime-mara`: activator; the frame before the great door; {}
+- `thing.mn15.door`: door; behind the chimes; {'before': 'shut; no key and no lock to pick', 'after': 'open once the hymn has been struck (stage 40)'}
+- `thing.mn15.unbound-note`: item; by the Unbound's fire in the royal hall; {}
+- `thing.mn15.hoard`: container; the Kings' Vault, past the plinth; {'all': "a Kothringi chief's scimitar, a Kothringi heavy shield and 1,500 gold"}
+
+## Topics
+### (speaks first) (`topic.mn15-thalia-opens`; stages [10, 12]; essential: no refusal band)
+- Intent: The Ghost of Thalia Anthemis, beside her empty frame, as the player comes in. She speaks first: they've stopped. They heard somebody breathing, and it isn't one of them. They'll begin again as soon as the visitor has gone; they've been at it for nearly a thousand years and it gets worse. She is Thalia Anthemis, and she was chime-master of this hall. What has a living person come down here for (its answer is topic.mn15-thalia-door). Does: nothing.
+- May state:
+- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: two long rows of tall stone columns stand against the sky with nothing on top of them, taller and taller towards one end.
+- Thalia Anthemis's knowledge at stage 10:
+  - `fact.mn15.door-sings`: knows
+  - `fact.mn15.tune`: knows
+  - `fact.mn15.players`: knows
+- The player already knows at stage 10 (anything else is explained when first named):
+  - `the Hist`: the Hist
+  - `the Toh-Reel-Ka`: the Toh-Reel-Ka
+  - `the Xeech-Leel`: the Xeech-Leel
+  - `the Unbound`: the Unbound
+  - `the Eye of Argonia`: the Eye of Argonia
+  - `the Root`: the Root
+  - `Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer`: Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
+  - `the rootworm and Cheeval-Xu`: the rootworm and Cheeval-Xu
+  - `Jal-Veesa's sick Hist and its scar`: Jal-Veesa's sick Hist and its scar
+  - `the grey paste in the scars`: the grey paste in the scars
+  - `the Kothringi keystone from the Pale Harvest`: the Kothringi keystone from the Pale Harvest
+  - `Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there`: Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there
+  - `the knight-captain's bronze disc with the mark of Vicrium`: the knight-captain's bronze disc with the mark of Vicrium
+  - `the grey paste is a paralysis poison`: the grey paste is a paralysis poison
+  - `Never-Writes-Twice, to whom the player reports`: Never-Writes-Twice, to whom the player reports
+  - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
+  - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
+  - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
+  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
+  - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
+  - `Sul-Xeeth, the ghost of a priestess before the gate`: Sul-Xeeth, the ghost of a priestess before the gate
+  - `the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice`: the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice
+
+### I need the music that opens the knights' door in Orestheia. (`topic.mn15-thalia-door`; stages [10, 12]; essential: no refusal band)
+- Intent: The Ghost of Thalia Anthemis, told about the door. Tells: she tuned that door. The knights of Orestheia had it made when the flu came, and it opens to their hymn, struck on four chimes by somebody she has taught. She'll teach the player once she's sure that her four players are quiet, because nobody learns anything with that going on. They died down here with her, and they attack anyone living. Lay all four of them to rest, or bring her the chime-hammer that they carried off to the far end, and she'll stop them herself. Does: sets stage 20.
+- May state:
+  - `fact.mn15.door-sings`: Orestheia's great door has no lock. It opens when the knights' hymn is struck on the four chimes before it, by someone whom Thalia Anthemis has taught. What the knights guarded is in the kings' vault, at the bottom of the halls behind it.
+  - `fact.mn15.players`: Thalia's four dead players walk the crypt between her frame and its far end, and attack the living. Her chime-hammer lies at the far end.
+- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: two long rows of tall stone columns stand against the sky with nothing on top of them, taller and taller towards one end.
+- Thalia Anthemis's knowledge at stage 10:
+  - `fact.mn15.door-sings`: knows
+  - `fact.mn15.tune`: knows
+  - `fact.mn15.players`: knows
+- The player already knows at stage 10 (anything else is explained when first named):
+  - `the Hist`: the Hist
+  - `the Toh-Reel-Ka`: the Toh-Reel-Ka
+  - `the Xeech-Leel`: the Xeech-Leel
+  - `the Unbound`: the Unbound
+  - `the Eye of Argonia`: the Eye of Argonia
+  - `the Root`: the Root
+  - `Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer`: Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
+  - `the rootworm and Cheeval-Xu`: the rootworm and Cheeval-Xu
+  - `Jal-Veesa's sick Hist and its scar`: Jal-Veesa's sick Hist and its scar
+  - `the grey paste in the scars`: the grey paste in the scars
+  - `the Kothringi keystone from the Pale Harvest`: the Kothringi keystone from the Pale Harvest
+  - `Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there`: Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there
+  - `the knight-captain's bronze disc with the mark of Vicrium`: the knight-captain's bronze disc with the mark of Vicrium
+  - `the grey paste is a paralysis poison`: the grey paste is a paralysis poison
+  - `Never-Writes-Twice, to whom the player reports`: Never-Writes-Twice, to whom the player reports
+  - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
+  - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
+  - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
+  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
+  - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
+  - `Sul-Xeeth, the ghost of a priestess before the gate`: Sul-Xeeth, the ghost of a priestess before the gate
+  - `the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice`: the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice
+
+### (greeting) (`topic.mn15-thalia-waits`; stages [20]; not essential)
+- Intent: The Ghost of Thalia Anthemis, while her players are still at it, or have just stopped. She asks what the player has done about it. Does: nothing.
+- May state:
+- What the player does at these stages (set it up: who, where, what danger, what they need):
+  - One-Handed: fight (npc.mn15.player-1)
+  - Restoration: turn-the-dead (npc.mn15.player-1)
+  - Sneak: sneak-past (npc.mn15.player-3)
+- Thalia Anthemis's knowledge at stage 20:
+  - `fact.mn15.door-sings`: knows
+  - `fact.mn15.tune`: knows
+  - `fact.mn15.players`: knows
+- The player already knows at stage 20 (anything else is explained when first named):
+  - `the Hist`: the Hist
+  - `the Toh-Reel-Ka`: the Toh-Reel-Ka
+  - `the Xeech-Leel`: the Xeech-Leel
+  - `the Unbound`: the Unbound
+  - `the Eye of Argonia`: the Eye of Argonia
+  - `the Root`: the Root
+  - `Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer`: Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
+  - `the rootworm and Cheeval-Xu`: the rootworm and Cheeval-Xu
+  - `Jal-Veesa's sick Hist and its scar`: Jal-Veesa's sick Hist and its scar
+  - `the grey paste in the scars`: the grey paste in the scars
+  - `the Kothringi keystone from the Pale Harvest`: the Kothringi keystone from the Pale Harvest
+  - `Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there`: Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there
+  - `the knight-captain's bronze disc with the mark of Vicrium`: the knight-captain's bronze disc with the mark of Vicrium
+  - `the grey paste is a paralysis poison`: the grey paste is a paralysis poison
+  - `Never-Writes-Twice, to whom the player reports`: Never-Writes-Twice, to whom the player reports
+  - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
+  - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
+  - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
+  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
+  - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
+  - `Sul-Xeeth, the ghost of a priestess before the gate`: Sul-Xeeth, the ghost of a priestess before the gate
+  - `the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice`: the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice
+
+### Your players are at rest, all four of them. (`topic.mn15-at-rest`; stages [20]; essential: no refusal band)
+- Intent: The Ghost of Thalia Anthemis, told that the four are at rest. Checks: all four players destroyed. Tells: then nobody will begin again when the player goes, and she thanks them. They were good once, all four. Now the hymn: Kynareth, Dibella, Z'en, Mara. She says it twice and has the player say it back. The chimes in front of the door don't hang in that order, so read the names. One mistake and the hymn has to begin again, and the first will wake the dead who were laid behind the door. For anyone she hasn't taught they are only chimes, and neither the door nor the dead will listen. They'll listen to the player now. What the knights were guarding is in the kings' vault, at the bottom of the halls behind the door. Does: sets stage 30.
+- May state:
+  - `fact.mn15.tune`: The hymn is struck Kynareth, Dibella, Z'en, Mara. The chimes before the door do not hang in that order, and the first mistake wakes the dead who lie behind it. For anyone Thalia has not taught they are only chimes.
+- What the player does at these stages (set it up: who, where, what danger, what they need):
+  - One-Handed: fight (npc.mn15.player-1)
+  - Restoration: turn-the-dead (npc.mn15.player-1)
+  - Sneak: sneak-past (npc.mn15.player-3)
+- Thalia Anthemis's knowledge at stage 20:
+  - `fact.mn15.door-sings`: knows
+  - `fact.mn15.tune`: knows
+  - `fact.mn15.players`: knows
+- The player already knows at stage 20 (anything else is explained when first named):
+  - `the Hist`: the Hist
+  - `the Toh-Reel-Ka`: the Toh-Reel-Ka
+  - `the Xeech-Leel`: the Xeech-Leel
+  - `the Unbound`: the Unbound
+  - `the Eye of Argonia`: the Eye of Argonia
+  - `the Root`: the Root
+  - `Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer`: Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
+  - `the rootworm and Cheeval-Xu`: the rootworm and Cheeval-Xu
+  - `Jal-Veesa's sick Hist and its scar`: Jal-Veesa's sick Hist and its scar
+  - `the grey paste in the scars`: the grey paste in the scars
+  - `the Kothringi keystone from the Pale Harvest`: the Kothringi keystone from the Pale Harvest
+  - `Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there`: Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there
+  - `the knight-captain's bronze disc with the mark of Vicrium`: the knight-captain's bronze disc with the mark of Vicrium
+  - `the grey paste is a paralysis poison`: the grey paste is a paralysis poison
+  - `Never-Writes-Twice, to whom the player reports`: Never-Writes-Twice, to whom the player reports
+  - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
+  - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
+  - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
+  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
+  - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
+  - `Sul-Xeeth, the ghost of a priestess before the gate`: Sul-Xeeth, the ghost of a priestess before the gate
+  - `the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice`: the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice
+
+### I've brought your chime-hammer. (`topic.mn15-hammer`; stages [20]; essential: no refusal band)
+- Intent: The Ghost of Thalia Anthemis, given her hammer. Checks: the player has Thalia's Chime-Hammer. Tells: that's the one. When the player is well away she'll call in any of them who are left and play them down properly, and that will be the end of it. Now the hymn: Kynareth, Dibella, Z'en, Mara. She says it twice and has the player say it back. The chimes in front of the door don't hang in that order, so read the names. One mistake and the hymn has to begin again, and the first will wake the dead who were laid behind the door. For anyone she hasn't taught they are only chimes, and neither the door nor the dead will listen. They'll listen to the player now. What the knights were guarding is in the kings' vault, at the bottom of the halls behind the door. Does: takes the hammer; sets stage 30.
+- May state:
+  - `fact.mn15.tune`: The hymn is struck Kynareth, Dibella, Z'en, Mara. The chimes before the door do not hang in that order, and the first mistake wakes the dead who lie behind it. For anyone Thalia has not taught they are only chimes.
+- Saying the line does: takeItem ['thing.mn15.hammer', 1]
+- What the player does at these stages (set it up: who, where, what danger, what they need):
+  - One-Handed: fight (npc.mn15.player-1)
+  - Restoration: turn-the-dead (npc.mn15.player-1)
+  - Sneak: sneak-past (npc.mn15.player-3)
+- Thalia Anthemis's knowledge at stage 20:
+  - `fact.mn15.door-sings`: knows
+  - `fact.mn15.tune`: knows
+  - `fact.mn15.players`: knows
+- The player already knows at stage 20 (anything else is explained when first named):
+  - `the Hist`: the Hist
+  - `the Toh-Reel-Ka`: the Toh-Reel-Ka
+  - `the Xeech-Leel`: the Xeech-Leel
+  - `the Unbound`: the Unbound
+  - `the Eye of Argonia`: the Eye of Argonia
+  - `the Root`: the Root
+  - `Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer`: Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
+  - `the rootworm and Cheeval-Xu`: the rootworm and Cheeval-Xu
+  - `Jal-Veesa's sick Hist and its scar`: Jal-Veesa's sick Hist and its scar
+  - `the grey paste in the scars`: the grey paste in the scars
+  - `the Kothringi keystone from the Pale Harvest`: the Kothringi keystone from the Pale Harvest
+  - `Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there`: Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there
+  - `the knight-captain's bronze disc with the mark of Vicrium`: the knight-captain's bronze disc with the mark of Vicrium
+  - `the grey paste is a paralysis poison`: the grey paste is a paralysis poison
+  - `Never-Writes-Twice, to whom the player reports`: Never-Writes-Twice, to whom the player reports
+  - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
+  - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
+  - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
+  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
+  - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
+  - `Sul-Xeeth, the ghost of a priestess before the gate`: Sul-Xeeth, the ghost of a priestess before the gate
+  - `the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice`: the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice
+
+### (greeting) (`topic.mn15-thalia-opened`; stages [40]; not essential)
+- Intent: The Ghost of Thalia Anthemis, to a pupil who has opened the door. She says that they got it right, then, or they wouldn't be here. Does: nothing.
+- May state:
+- What the player does at these stages (set it up: who, where, what danger, what they need):
+  - One-Handed: fight (npc.mn15.wraith)
+  - Sneak: sneak-past (npc.mn15.wraith)
+- Thalia Anthemis's knowledge at stage 40:
+  - `fact.mn15.door-sings`: knows
+  - `fact.mn15.tune`: knows
+  - `fact.mn15.players`: knows
+- The player already knows at stage 40 (anything else is explained when first named):
+  - `the Hist`: the Hist
+  - `the Toh-Reel-Ka`: the Toh-Reel-Ka
+  - `the Xeech-Leel`: the Xeech-Leel
+  - `the Unbound`: the Unbound
+  - `the Eye of Argonia`: the Eye of Argonia
+  - `the Root`: the Root
+  - `Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer`: Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
+  - `the rootworm and Cheeval-Xu`: the rootworm and Cheeval-Xu
+  - `Jal-Veesa's sick Hist and its scar`: Jal-Veesa's sick Hist and its scar
+  - `the grey paste in the scars`: the grey paste in the scars
+  - `the Kothringi keystone from the Pale Harvest`: the Kothringi keystone from the Pale Harvest
+  - `Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there`: Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there
+  - `the knight-captain's bronze disc with the mark of Vicrium`: the knight-captain's bronze disc with the mark of Vicrium
+  - `the grey paste is a paralysis poison`: the grey paste is a paralysis poison
+  - `Never-Writes-Twice, to whom the player reports`: Never-Writes-Twice, to whom the player reports
+  - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
+  - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
+  - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
+  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
+  - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
+  - `Sul-Xeeth, the ghost of a priestess before the gate`: Sul-Xeeth, the ghost of a priestess before the gate
+  - `the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice`: the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice
+  - `fact.mn15.door-sings`: Orestheia's great door has no lock. It opens when the knights' hymn is struck on the four chimes before it, by someone whom Thalia Anthemis has taught. What the knights guarded is in the kings' vault, at the bottom of the halls behind it.
+  - `fact.mn15.players`: Thalia's four dead players walk the crypt between her frame and its far end, and attack the living. Her chime-hammer lies at the far end.
+  - `fact.mn15.tune`: The hymn is struck Kynareth, Dibella, Z'en, Mara. The chimes before the door do not hang in that order, and the first mistake wakes the dead who lie behind it. For anyone Thalia has not taught they are only chimes.
+  - `fact.mn15.city-dead`: The knights' dead walk the streets of Orestheia and attack whoever they see.
+
+### (greeting) (`topic.mn15-thalia-after`; stages [30, 32, 35]; not essential)
+- Intent: The Ghost of Thalia Anthemis, to her pupil. She asks if they still have it right. Does: nothing.
+- May state:
+- What the player does at these stages (set it up: who, where, what danger, what they need):
+  - One-Handed: fight (npc.mn15.street-dead-1)
+  - Archery: kill-from-range (npc.mn15.unbound-rearguard-1)
+  - Sneak: sneak-past (npc.mn15.unbound-rearguard-3)
+  - One-Handed: fight (npc.mn15.street-dead-1)
+  - Archery: kill-from-range (npc.mn15.unbound-rearguard-1)
+  - Sneak: sneak-past (npc.mn15.unbound-rearguard-3)
+  - One-Handed: fight (npc.mn15.bier-dead-1)
+  - Restoration: turn-the-dead (npc.mn15.bier-dead-1)
+- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: a round hill of fallen domes climbs to one enormous broken dome at the top, with the red trees of the deep forest behind it.
+- Thalia Anthemis's knowledge at stage 30:
+  - `fact.mn15.door-sings`: knows
+  - `fact.mn15.tune`: knows
+  - `fact.mn15.players`: knows
+- The player already knows at stage 30 (anything else is explained when first named):
+  - `the Hist`: the Hist
+  - `the Toh-Reel-Ka`: the Toh-Reel-Ka
+  - `the Xeech-Leel`: the Xeech-Leel
+  - `the Unbound`: the Unbound
+  - `the Eye of Argonia`: the Eye of Argonia
+  - `the Root`: the Root
+  - `Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer`: Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
+  - `the rootworm and Cheeval-Xu`: the rootworm and Cheeval-Xu
+  - `Jal-Veesa's sick Hist and its scar`: Jal-Veesa's sick Hist and its scar
+  - `the grey paste in the scars`: the grey paste in the scars
+  - `the Kothringi keystone from the Pale Harvest`: the Kothringi keystone from the Pale Harvest
+  - `Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there`: Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there
+  - `the knight-captain's bronze disc with the mark of Vicrium`: the knight-captain's bronze disc with the mark of Vicrium
+  - `the grey paste is a paralysis poison`: the grey paste is a paralysis poison
+  - `Never-Writes-Twice, to whom the player reports`: Never-Writes-Twice, to whom the player reports
+  - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
+  - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
+  - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
+  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
+  - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
+  - `Sul-Xeeth, the ghost of a priestess before the gate`: Sul-Xeeth, the ghost of a priestess before the gate
+  - `the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice`: the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice
+  - `fact.mn15.door-sings`: Orestheia's great door has no lock. It opens when the knights' hymn is struck on the four chimes before it, by someone whom Thalia Anthemis has taught. What the knights guarded is in the kings' vault, at the bottom of the halls behind it.
+  - `fact.mn15.players`: Thalia's four dead players walk the crypt between her frame and its far end, and attack the living. Her chime-hammer lies at the far end.
+
+### Tell me the hymn again. (`topic.mn15-again`; stages [30, 32, 35]; not essential)
+- Intent: The Ghost of Thalia Anthemis, asked for the hymn once more. Tells: Kynareth, Dibella, Z'en, Mara. The knights used to forget it as well. Does: nothing.
+- May state:
+  - `fact.mn15.tune`: The hymn is struck Kynareth, Dibella, Z'en, Mara. The chimes before the door do not hang in that order, and the first mistake wakes the dead who lie behind it. For anyone Thalia has not taught they are only chimes.
+- What the player does at these stages (set it up: who, where, what danger, what they need):
+  - One-Handed: fight (npc.mn15.street-dead-1)
+  - Archery: kill-from-range (npc.mn15.unbound-rearguard-1)
+  - Sneak: sneak-past (npc.mn15.unbound-rearguard-3)
+  - One-Handed: fight (npc.mn15.street-dead-1)
+  - Archery: kill-from-range (npc.mn15.unbound-rearguard-1)
+  - Sneak: sneak-past (npc.mn15.unbound-rearguard-3)
+  - One-Handed: fight (npc.mn15.bier-dead-1)
+  - Restoration: turn-the-dead (npc.mn15.bier-dead-1)
+- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: a round hill of fallen domes climbs to one enormous broken dome at the top, with the red trees of the deep forest behind it.
+- Thalia Anthemis's knowledge at stage 30:
+  - `fact.mn15.door-sings`: knows
+  - `fact.mn15.tune`: knows
+  - `fact.mn15.players`: knows
+- The player already knows at stage 30 (anything else is explained when first named):
+  - `the Hist`: the Hist
+  - `the Toh-Reel-Ka`: the Toh-Reel-Ka
+  - `the Xeech-Leel`: the Xeech-Leel
+  - `the Unbound`: the Unbound
+  - `the Eye of Argonia`: the Eye of Argonia
+  - `the Root`: the Root
+  - `Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer`: Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
+  - `the rootworm and Cheeval-Xu`: the rootworm and Cheeval-Xu
+  - `Jal-Veesa's sick Hist and its scar`: Jal-Veesa's sick Hist and its scar
+  - `the grey paste in the scars`: the grey paste in the scars
+  - `the Kothringi keystone from the Pale Harvest`: the Kothringi keystone from the Pale Harvest
+  - `Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there`: Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there
+  - `the knight-captain's bronze disc with the mark of Vicrium`: the knight-captain's bronze disc with the mark of Vicrium
+  - `the grey paste is a paralysis poison`: the grey paste is a paralysis poison
+  - `Never-Writes-Twice, to whom the player reports`: Never-Writes-Twice, to whom the player reports
+  - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
+  - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
+  - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
+  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
+  - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
+  - `Sul-Xeeth, the ghost of a priestess before the gate`: Sul-Xeeth, the ghost of a priestess before the gate
+  - `the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice`: the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice
+  - `fact.mn15.door-sings`: Orestheia's great door has no lock. It opens when the knights' hymn is struck on the four chimes before it, by someone whom Thalia Anthemis has taught. What the knights guarded is in the kings' vault, at the bottom of the halls behind it.
+  - `fact.mn15.players`: Thalia's four dead players walk the crypt between her frame and its far end, and attack the living. Her chime-hammer lies at the far end.
+
+### What was this place? (`topic.mn15-thalia-who`; stages [30, 32, 35, 40]; not essential)
+- Intent: The Ghost of Thalia Anthemis. Tells: Kyrenos was a music-hall, with four hundred people on the floor on a feast night and the wind in the columns. She taught here for thirty years. When the flu came they went on playing until there was nobody left to listen, and then they came down here. Does: nothing.
+- May state:
+- What the player does at these stages (set it up: who, where, what danger, what they need):
+  - One-Handed: fight (npc.mn15.street-dead-1)
+  - Archery: kill-from-range (npc.mn15.unbound-rearguard-1)
+  - Sneak: sneak-past (npc.mn15.unbound-rearguard-3)
+  - One-Handed: fight (npc.mn15.street-dead-1)
+  - Archery: kill-from-range (npc.mn15.unbound-rearguard-1)
+  - Sneak: sneak-past (npc.mn15.unbound-rearguard-3)
+  - One-Handed: fight (npc.mn15.bier-dead-1)
+  - Restoration: turn-the-dead (npc.mn15.bier-dead-1)
+  - One-Handed: fight (npc.mn15.wraith)
+  - Sneak: sneak-past (npc.mn15.wraith)
+- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: a round hill of fallen domes climbs to one enormous broken dome at the top, with the red trees of the deep forest behind it.
+- Thalia Anthemis's knowledge at stage 30:
+  - `fact.mn15.door-sings`: knows
+  - `fact.mn15.tune`: knows
+  - `fact.mn15.players`: knows
+- The player already knows at stage 30 (anything else is explained when first named):
+  - `the Hist`: the Hist
+  - `the Toh-Reel-Ka`: the Toh-Reel-Ka
+  - `the Xeech-Leel`: the Xeech-Leel
+  - `the Unbound`: the Unbound
+  - `the Eye of Argonia`: the Eye of Argonia
+  - `the Root`: the Root
+  - `Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer`: Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
+  - `the rootworm and Cheeval-Xu`: the rootworm and Cheeval-Xu
+  - `Jal-Veesa's sick Hist and its scar`: Jal-Veesa's sick Hist and its scar
+  - `the grey paste in the scars`: the grey paste in the scars
+  - `the Kothringi keystone from the Pale Harvest`: the Kothringi keystone from the Pale Harvest
+  - `Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there`: Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there
+  - `the knight-captain's bronze disc with the mark of Vicrium`: the knight-captain's bronze disc with the mark of Vicrium
+  - `the grey paste is a paralysis poison`: the grey paste is a paralysis poison
+  - `Never-Writes-Twice, to whom the player reports`: Never-Writes-Twice, to whom the player reports
+  - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
+  - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
+  - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
+  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
+  - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
+  - `Sul-Xeeth, the ghost of a priestess before the gate`: Sul-Xeeth, the ghost of a priestess before the gate
+  - `the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice`: the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice
+  - `fact.mn15.door-sings`: Orestheia's great door has no lock. It opens when the knights' hymn is struck on the four chimes before it, by someone whom Thalia Anthemis has taught. What the knights guarded is in the kings' vault, at the bottom of the halls behind it.
+  - `fact.mn15.players`: Thalia's four dead players walk the crypt between her frame and its far end, and attack the living. Her chime-hammer lies at the far end.
+
+### Who were the knights? (`topic.mn15-knights`; stages [30, 32, 35, 40]; not essential)
+- Intent: The Ghost of Thalia Anthemis. Tells: the Kothringi knights of Orestheia, who served the old kings and guarded their road. They had silver skin and terrible voices. The four names in the hymn are their gods. When the flu came they wanted a door that nobody could break or pick, and one of them remembered that she was good with doors. Does: nothing.
+- May state:
+- What the player does at these stages (set it up: who, where, what danger, what they need):
+  - One-Handed: fight (npc.mn15.street-dead-1)
+  - Archery: kill-from-range (npc.mn15.unbound-rearguard-1)
+  - Sneak: sneak-past (npc.mn15.unbound-rearguard-3)
+  - One-Handed: fight (npc.mn15.street-dead-1)
+  - Archery: kill-from-range (npc.mn15.unbound-rearguard-1)
+  - Sneak: sneak-past (npc.mn15.unbound-rearguard-3)
+  - One-Handed: fight (npc.mn15.bier-dead-1)
+  - Restoration: turn-the-dead (npc.mn15.bier-dead-1)
+  - One-Handed: fight (npc.mn15.wraith)
+  - Sneak: sneak-past (npc.mn15.wraith)
+- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: a round hill of fallen domes climbs to one enormous broken dome at the top, with the red trees of the deep forest behind it.
+- Thalia Anthemis's knowledge at stage 30:
+  - `fact.mn15.door-sings`: knows
+  - `fact.mn15.tune`: knows
+  - `fact.mn15.players`: knows
+- The player already knows at stage 30 (anything else is explained when first named):
+  - `the Hist`: the Hist
+  - `the Toh-Reel-Ka`: the Toh-Reel-Ka
+  - `the Xeech-Leel`: the Xeech-Leel
+  - `the Unbound`: the Unbound
+  - `the Eye of Argonia`: the Eye of Argonia
+  - `the Root`: the Root
+  - `Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer`: Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
+  - `the rootworm and Cheeval-Xu`: the rootworm and Cheeval-Xu
+  - `Jal-Veesa's sick Hist and its scar`: Jal-Veesa's sick Hist and its scar
+  - `the grey paste in the scars`: the grey paste in the scars
+  - `the Kothringi keystone from the Pale Harvest`: the Kothringi keystone from the Pale Harvest
+  - `Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there`: Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there
+  - `the knight-captain's bronze disc with the mark of Vicrium`: the knight-captain's bronze disc with the mark of Vicrium
+  - `the grey paste is a paralysis poison`: the grey paste is a paralysis poison
+  - `Never-Writes-Twice, to whom the player reports`: Never-Writes-Twice, to whom the player reports
+  - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
+  - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
+  - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
+  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
+  - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
+  - `Sul-Xeeth, the ghost of a priestess before the gate`: Sul-Xeeth, the ghost of a priestess before the gate
+  - `the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice`: the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice
+  - `fact.mn15.door-sings`: Orestheia's great door has no lock. It opens when the knights' hymn is struck on the four chimes before it, by someone whom Thalia Anthemis has taught. What the knights guarded is in the kings' vault, at the bottom of the halls behind it.
+  - `fact.mn15.players`: Thalia's four dead players walk the crypt between her frame and its far end, and attack the living. Her chime-hammer lies at the far end.
+
+### Who were the four players? (`topic.mn15-thalia-players`; stages [30, 32, 35, 40]; not essential)
+- Intent: The Ghost of Thalia Anthemis. Tells: they were the best four she ever had. They died within a day of each other, and she went last. None of them would leave off practising. Does: nothing.
+- May state:
+  - `fact.mn15.players`: Thalia's four dead players walk the crypt between her frame and its far end, and attack the living. Her chime-hammer lies at the far end.
+- What the player does at these stages (set it up: who, where, what danger, what they need):
+  - One-Handed: fight (npc.mn15.street-dead-1)
+  - Archery: kill-from-range (npc.mn15.unbound-rearguard-1)
+  - Sneak: sneak-past (npc.mn15.unbound-rearguard-3)
+  - One-Handed: fight (npc.mn15.street-dead-1)
+  - Archery: kill-from-range (npc.mn15.unbound-rearguard-1)
+  - Sneak: sneak-past (npc.mn15.unbound-rearguard-3)
+  - One-Handed: fight (npc.mn15.bier-dead-1)
+  - Restoration: turn-the-dead (npc.mn15.bier-dead-1)
+  - One-Handed: fight (npc.mn15.wraith)
+  - Sneak: sneak-past (npc.mn15.wraith)
+- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: a round hill of fallen domes climbs to one enormous broken dome at the top, with the red trees of the deep forest behind it.
+- Thalia Anthemis's knowledge at stage 30:
+  - `fact.mn15.door-sings`: knows
+  - `fact.mn15.tune`: knows
+  - `fact.mn15.players`: knows
+- The player already knows at stage 30 (anything else is explained when first named):
+  - `the Hist`: the Hist
+  - `the Toh-Reel-Ka`: the Toh-Reel-Ka
+  - `the Xeech-Leel`: the Xeech-Leel
+  - `the Unbound`: the Unbound
+  - `the Eye of Argonia`: the Eye of Argonia
+  - `the Root`: the Root
+  - `Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer`: Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
+  - `the rootworm and Cheeval-Xu`: the rootworm and Cheeval-Xu
+  - `Jal-Veesa's sick Hist and its scar`: Jal-Veesa's sick Hist and its scar
+  - `the grey paste in the scars`: the grey paste in the scars
+  - `the Kothringi keystone from the Pale Harvest`: the Kothringi keystone from the Pale Harvest
+  - `Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there`: Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there
+  - `the knight-captain's bronze disc with the mark of Vicrium`: the knight-captain's bronze disc with the mark of Vicrium
+  - `the grey paste is a paralysis poison`: the grey paste is a paralysis poison
+  - `Never-Writes-Twice, to whom the player reports`: Never-Writes-Twice, to whom the player reports
+  - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
+  - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
+  - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
+  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
+  - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
+  - `Sul-Xeeth, the ghost of a priestess before the gate`: Sul-Xeeth, the ghost of a priestess before the gate
+  - `the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice`: the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice
+  - `fact.mn15.door-sings`: Orestheia's great door has no lock. It opens when the knights' hymn is struck on the four chimes before it, by someone whom Thalia Anthemis has taught. What the knights guarded is in the kings' vault, at the bottom of the halls behind it.
+  - `fact.mn15.players`: Thalia's four dead players walk the crypt between her frame and its far end, and attack the living. Her chime-hammer lies at the far end.
+
+### (greeting) (`topic.mn15-thalia-over`; stages [95]; not essential)
+- Intent: The Ghost of Thalia Anthemis, once the hunt is over. She says that she has no pupils to expect today. Does: nothing.
+- May state:
+- Thalia Anthemis's knowledge at stage 95:
+  - `fact.mn15.door-sings`: knows
+  - `fact.mn15.tune`: knows
+  - `fact.mn15.players`: knows
+- The player already knows at stage 95 (anything else is explained when first named):
+  - `the Hist`: the Hist
+  - `the Toh-Reel-Ka`: the Toh-Reel-Ka
+  - `the Xeech-Leel`: the Xeech-Leel
+  - `the Unbound`: the Unbound
+  - `the Eye of Argonia`: the Eye of Argonia
+  - `the Root`: the Root
+  - `Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer`: Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
+  - `the rootworm and Cheeval-Xu`: the rootworm and Cheeval-Xu
+  - `Jal-Veesa's sick Hist and its scar`: Jal-Veesa's sick Hist and its scar
+  - `the grey paste in the scars`: the grey paste in the scars
+  - `the Kothringi keystone from the Pale Harvest`: the Kothringi keystone from the Pale Harvest
+  - `Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there`: Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there
+  - `the knight-captain's bronze disc with the mark of Vicrium`: the knight-captain's bronze disc with the mark of Vicrium
+  - `the grey paste is a paralysis poison`: the grey paste is a paralysis poison
+  - `Never-Writes-Twice, to whom the player reports`: Never-Writes-Twice, to whom the player reports
+  - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
+  - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
+  - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
+  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
+  - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
+  - `Sul-Xeeth, the ghost of a priestess before the gate`: Sul-Xeeth, the ghost of a priestess before the gate
+  - `the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice`: the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice
+  - `fact.mn15.door-sings`: Orestheia's great door has no lock. It opens when the knights' hymn is struck on the four chimes before it, by someone whom Thalia Anthemis has taught. What the knights guarded is in the kings' vault, at the bottom of the halls behind it.
+  - `fact.mn15.players`: Thalia's four dead players walk the crypt between her frame and its far end, and attack the living. Her chime-hammer lies at the far end.
+  - `fact.mn15.tune`: The hymn is struck Kynareth, Dibella, Z'en, Mara. The chimes before the door do not hang in that order, and the first mistake wakes the dead who lie behind it. For anyone Thalia has not taught they are only chimes.
+  - `fact.mn15.city-dead`: The knights' dead walk the streets of Orestheia and attack whoever they see.
+
+### (greeting) (`topic.mn15-thalia-end`; stages [90]; not essential)
+- Intent: The Ghost of Thalia Anthemis, after it is all over. Tells: she says it's quiet down here now, and that she's in no hurry. Does: nothing.
+- May state:
+- Thalia Anthemis's knowledge at stage 90:
+  - `fact.mn15.door-sings`: knows
+  - `fact.mn15.tune`: knows
+  - `fact.mn15.players`: knows
+- The player already knows at stage 90 (anything else is explained when first named):
+  - `the Hist`: the Hist
+  - `the Toh-Reel-Ka`: the Toh-Reel-Ka
+  - `the Xeech-Leel`: the Xeech-Leel
+  - `the Unbound`: the Unbound
+  - `the Eye of Argonia`: the Eye of Argonia
+  - `the Root`: the Root
+  - `Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer`: Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
+  - `the rootworm and Cheeval-Xu`: the rootworm and Cheeval-Xu
+  - `Jal-Veesa's sick Hist and its scar`: Jal-Veesa's sick Hist and its scar
+  - `the grey paste in the scars`: the grey paste in the scars
+  - `the Kothringi keystone from the Pale Harvest`: the Kothringi keystone from the Pale Harvest
+  - `Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there`: Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there
+  - `the knight-captain's bronze disc with the mark of Vicrium`: the knight-captain's bronze disc with the mark of Vicrium
+  - `the grey paste is a paralysis poison`: the grey paste is a paralysis poison
+  - `Never-Writes-Twice, to whom the player reports`: Never-Writes-Twice, to whom the player reports
+  - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
+  - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
+  - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
+  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
+  - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
+  - `Sul-Xeeth, the ghost of a priestess before the gate`: Sul-Xeeth, the ghost of a priestess before the gate
+  - `the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice`: the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice
+  - `fact.mn15.door-sings`: Orestheia's great door has no lock. It opens when the knights' hymn is struck on the four chimes before it, by someone whom Thalia Anthemis has taught. What the knights guarded is in the kings' vault, at the bottom of the halls behind it.
+  - `fact.mn15.players`: Thalia's four dead players walk the crypt between her frame and its far end, and attack the living. Her chime-hammer lies at the far end.
+  - `fact.mn15.tune`: The hymn is struck Kynareth, Dibella, Z'en, Mara. The chimes before the door do not hang in that order, and the first mistake wakes the dead who lie behind it. For anyone Thalia has not taught they are only chimes.
+  - `fact.mn15.city-dead`: The knights' dead walk the streets of Orestheia and attack whoever they see.
+
+
+## Surroundings
+- Not yet built: no measured surroundings. Describe nothing physical beyond the place facts above; the truth pass checks the lines once the quest is built.
+
+## Already said near you
+
+These people stand in the same place during the same stretch of play, and the player hears them one after another. Each fact below is theirs to say: do not restate it. Say what only you would say, from your own work and stake; where the player needs the fact, point to its owner by name ("ask Wuleen-Sei about the months") in a few words. Do not reuse their wording.
+
+- Nobody else speaks near this person.
+

@@ -1,4 +1,8 @@
 # Grade
-Way: duel: the gate-captain beaten, the key lifted.
-1 pass; 
-PASS. Every answer says who the player works for, what comes next and at least one way.
+Way: duel.
+1 (stage 10) pass
+2 (stage 12) pass
+3 (stage 15) pass
+4 (stage 20) pass
+5 (stage 90) pass
+PASS. The player says who sent them, what comes next and at least one way to do it.

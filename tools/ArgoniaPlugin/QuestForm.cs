@@ -2531,19 +2531,23 @@ static class QuestForm
                 // pieces struck in an order open the way, as Dawnguard's Arkngthamz resonators (DLC01dunDBChimeMasterSCRIPT
                 // holds its chimes, DLC01dunDBChime, by linked refs and wakes its guardians on a wrong order): each piece's
                 // alias counts the order on in a number of ours on its activation (ARG_AliasEffects On 2), a wrong piece
-                // resets it and sets the `wrong` stage, the last right piece sets the stage
+                // shows the `message`, resets it and sets the `wrong` stage, the last right piece sets the stage; the first
+                // piece begins the order again whenever it is struck, and is never wrong
                 var parts = A(t, "refs").Select(x => RefOf(c, b, x.GetString()!, $"trigger {id}")).ToList();
                 if (parts.Count < 2 || parts.Select(x => x.Id).Distinct().Count() != parts.Count) throw c.No("trigger", $"{id}: a sequence is two or more different things");
                 if (parts.Any(x => x.Npc || x.Kind == "door")) throw c.No("trigger", $"{id}: a sequence is struck on things, not people or doors");
                 var sp = I(t, "prerequisite"); var ss = I(t, "sets");
                 int? wrong = t.TryGetProperty("wrong", out var wj) ? wj.GetInt32() : null;
+                var jar = So(t, "message");
                 var g = Number(c, $"sequence.{id}");
                 for (var k = 1; k <= parts.Count; k++)
                 {
                     List<Row> open = [new(Op.IfStageDone, b.Q.FormKey, sp), new(Op.IfStageAtMost, b.Q.FormKey, ss - 1)];
                     var rows = new List<Row>(open) { new(Op.IfNumberIs, g, k - 1), new(Op.AddNumber, g, 1) };
-                    if (wrong is { } w) rows.AddRange([.. open, new(Op.IfNumberNot, g, k), new(Op.SetStageIfRunning, b.Q.FormKey, w)]);
-                    rows.AddRange([.. open, new(Op.IfNumberNot, g, k), new(Op.SetNumber, g, 0)]);
+                    if (k == 1) rows = [.. open, new(Op.IfNumberNot, g, 1), new(Op.SetNumber, g, 1)];
+                    else if (jar != null) rows.AddRange([.. open, new(Op.IfNumberNot, g, k), new(Op.ShowMessage, Message(c, b, jar), 0)]);
+                    if (k > 1 && wrong is { } w) rows.AddRange([.. open, new(Op.IfNumberNot, g, k), new(Op.SetStageIfRunning, b.Q.FormKey, w)]);
+                    if (k > 1) rows.AddRange([.. open, new(Op.IfNumberNot, g, k), new(Op.SetNumber, g, 0)]);
                     if (k == parts.Count) rows.AddRange([new(Op.IfStageDone, b.Q.FormKey, sp), new(Op.IfNumberIs, g, k), new(Op.SetStageIfRunning, b.Q.FormKey, ss)]);
                     var se = new ScriptEntry { Name = AliasScript };
                     se.Properties.AddRange(Arrays(rows));

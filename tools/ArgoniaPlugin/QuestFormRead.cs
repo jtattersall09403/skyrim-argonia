@@ -669,7 +669,7 @@ static class QuestFormRead
                             continue;
                         }
                         var sr = Arrays(s.Properties, e);
-                        if (on == QuestForm.AliasOnActivate && sr.Any(x => x.Op == QuestForm.Op.IfNumberIs))
+                        if (on == QuestForm.AliasOnActivate && sr.Any(x => x.Op is QuestForm.Op.IfNumberIs or QuestForm.Op.IfNumberNot))
                         {
                             // a piece of a sequence (QuestForm.Triggers): its place in the seqOrder is the count it moves on from
                             var sl = trigLabels.FirstOrDefault(p => p[1] == "sequence" && p[2].Split(',').Contains(an)) ?? throw No($"a sequence piece {an} has no label");
@@ -677,9 +677,17 @@ static class QuestFormRead
                             int k = Array.IndexOf(seqOrder, an) + 1, spre = int.Parse(sl[^3]), ssets = int.Parse(sl[^2]), swrong = int.Parse(sl[3]);
                             var g = sr[2].What;
                             bool Open(int i) => sr[i].Op == QuestForm.Op.IfStageDone && (int)sr[i].Num == spre && sr[i + 1].Op == QuestForm.Op.IfStageAtMost && (int)sr[i + 1].Num == ssets - 1;
-                            var want = 4 + (swrong >= 0 ? 4 : 0) + 4 + (k == seqOrder.Length ? 3 : 0);
+                            var jar = sr.Where(x => x.Op == QuestForm.Op.ShowMessage).Select(x => c.Mod.Messages.FirstOrDefault(m => m.FormKey == x.What)?.Description?.String).FirstOrDefault();
+                            int at = jar != null ? 8 : 4;     // where the wrong stage's rows begin
+                            if (k == 1)
+                            {
+                                if (sr.Count != 4 || !Open(0) || sr[2].Op != QuestForm.Op.IfNumberNot || (int)sr[2].Num != 1 || sr[3].Op != QuestForm.Op.SetNumber || sr[3].What != g || (int)sr[3].Num != 1)
+                                    throw No($"{an}: a sequence's first piece whose rows do not begin the order");
+                                continue;       // the trigger is said by its second piece, which shows the message too
+                            }
+                            var want = at + (swrong >= 0 ? 4 : 0) + 4 + (k == seqOrder.Length ? 3 : 0);
                             if (sr.Count != want || !Open(0) || sr[2].Op != QuestForm.Op.IfNumberIs || (int)sr[2].Num != k - 1 || sr[3].Op != QuestForm.Op.AddNumber || sr[3].What != g
-                                || (swrong >= 0 && (!Open(4) || sr[6].Op != QuestForm.Op.IfNumberNot || (int)sr[6].Num != k || sr[7].Op != QuestForm.Op.SetStageIfRunning || (int)sr[7].Num != swrong))
+                                || (swrong >= 0 && (!Open(at) || sr[at + 2].Op != QuestForm.Op.IfNumberNot || (int)sr[at + 2].Num != k || sr[at + 3].Op != QuestForm.Op.SetStageIfRunning || (int)sr[at + 3].Num != swrong))
                                 || sr.Count(x => x.Op == QuestForm.Op.SetNumber && x.What == g && x.Num == 0) != 1
                                 || (k == seqOrder.Length && (sr[^1].Op != QuestForm.Op.SetStageIfRunning || (int)sr[^1].Num != ssets || sr[^2].Op != QuestForm.Op.IfNumberIs || (int)sr[^2].Num != k)))
                                 throw No($"{an}: a sequence piece whose rows do not count it on at {k} of {seqOrder.Length}, reset a wrong strike and open the way");
@@ -687,6 +695,7 @@ static class QuestFormRead
                             {
                                 var st = new JsonObject { ["id"] = sl[0], ["kind"] = "sequence", ["refs"] = new JsonArray([.. seqOrder.Select(o => (JsonNode)o)]), ["prerequisite"] = spre, ["sets"] = ssets };
                                 if (swrong >= 0) st["wrong"] = swrong;
+                                if (jar != null) st["message"] = jar;
                                 triggers.Add(st);
                             }
                             continue;

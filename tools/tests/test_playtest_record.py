@@ -406,7 +406,7 @@ def test_a_sequence_is_counted_as_the_game_counts_it():
     g = Game.__new__(Game)
     order = ["a", "b", "c"]
     for struck, done, wrong in ((["a", "b", "c"], True, False), (["a", "a", "b", "c"], True, False),
-                                (["a", "c"], False, True), (["a", "c", "a", "b", "c"], True, True)):
+                                (["a", "c"], False, True), (["a", "b", "a", "b", "c"], True, False), (["a", "c", "a", "b", "c"], True, True)):
         g.s = {"struck": struck}
         assert g.holds({"sequenceStruck": order}) is done and g.holds({"sequenceWrong": order}) is wrong, struck
 

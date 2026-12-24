@@ -543,7 +543,8 @@ class Game:
         if k == "placeEntered":
             return self.s["at"] == args[0]
         if k in ("sequenceStruck", "sequenceWrong"):
-            # the game's count (QuestForm's sequence): a right piece counts on, a wrong one resets it
+            # the game's count (QuestForm's sequence): a right piece counts on, the first begins
+            # the order again whenever it is struck, any other out of its place is wrong and resets it
             n, done, wrong = 0, False, False
             for r in self.s.get("struck") or []:
                 if r not in args:
@@ -551,6 +552,8 @@ class Game:
                 if n < len(args) and r == args[n]:
                     n += 1
                     done = done or n == len(args)
+                elif r == args[0]:
+                    n = 1
                 elif not (n > 0 and r == args[n - 1]):
                     n, wrong = 0, True
             return done if k == "sequenceStruck" else wrong

@@ -632,6 +632,8 @@ class Compiler:
                            "results": res})
             for i, succ in enumerate(s.get("successors") or []):
                 self.mover(succ["when"], n, succ["to"], f"{where} successor to {succ['to']}", until=succ.get("until"))
+                if succ.get("message") and "sequenceWrong" in succ["when"]:     # shown at every wrong strike
+                    self.sequences[tuple(succ["when"]["sequenceWrong"])]["message"] = succ["message"]
             for ff in s.get("failForward") or []:
                 self.mover(ff["when"], n, ff["to"], f"{where} fail-forward to {ff['to']}", fail=True,
                            until=ff.get("until"))
@@ -672,7 +674,7 @@ class Compiler:
                 continue
             triggers.append({"id": f"sequence.{things[0]}.{seq['prerequisite']}-{seq['sets']}", "kind": "sequence",
                              "refs": list(things), "prerequisite": seq["prerequisite"], "sets": seq["sets"]}
-                            | ({"wrong": seq["wrong"]} if "wrong" in seq else {}))
+                            | {k: seq[k] for k in ("wrong", "message") if k in seq})
         kind = q["group"] if q["group"] in ("main", "faction") else "minor"
         must_live = self.windows(stages, start, kind)
         self._unable_to_start(lines, must_live, start, stages)

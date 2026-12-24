@@ -112,26 +112,28 @@ truth:
   - five of the Unbound
   where: Orestheia
   what: The Collector sold the Unbound what he knew of Orestheia. Five of them camp in the royal hall. They have struck the
-    chimes in every order they could think of, and the door has not moved. They are waiting for someone who knows the hymn.
+    chimes in every order they could think of, and the door has not moved. They have asked their leader for somebody who knows
+    the hymn, and they kill anyone else who comes near.
 facts:
 - id: fact.mn15.door-sings
   claim: Orestheia's great door has no lock. It opens when the knights' hymn is struck on the four chimes before it, by someone
-    whom Thalia Anthemis has taught.
+    whom Thalia Anthemis has taught. What the knights guarded is in the kings' vault, at the bottom of the halls behind it.
   from: t2
 - id: fact.mn15.players
   claim: Thalia's four dead players walk the crypt between her frame and its far end, and attack the living. Her chime-hammer
     lies at the far end.
   from: t3
 - id: fact.mn15.tune
-  claim: The hymn is struck Kynareth, Dibella, Z'en, Mara. The chimes before the door do not hang in that order, and a mistake
-    wakes the dead who lie near it.
+  claim: The hymn is struck Kynareth, Dibella, Z'en, Mara. The chimes before the door do not hang in that order, and the first
+    mistake wakes the dead who lie behind it. For anyone Thalia has not taught they are only chimes.
   from: t2
 - id: fact.mn15.why-sealed
   claim: The kings shut off the Root because whoever uses the Eye where it sits strengthens every tree, and whoever lifts
     it from its place parts every tree from every other for good.
   from: t1
 - id: fact.mn15.unbound-here
-  claim: Five of the Unbound are camped before the door, waiting for someone who can open it, whom they mean to kill.
+  claim: Five of the Unbound are camped before the door, waiting for their leader to send someone who can open it. They kill
+    anyone else who comes near.
   from: t4
 - id: fact.mn15.city-dead
   claim: The knights' dead walk the streets of Orestheia and attack whoever they see.
@@ -147,7 +149,7 @@ cast:
     sex: female
     role: the ghost of the chime-master of Kyrenos
     personality:
-      situation: she has listened to four people play one tune badly for six hundred years
+      situation: she has listened to four people play one tune badly for nearly a thousand years
       attitude: strict and rather funny about music, kind about people
       cares: that a thing is played properly
       register: brisk
@@ -240,8 +242,8 @@ things:
     and four chimes in front of it. We have struck them in every order we could think of. The door has not moved.
 
 
-    The Imperial says that it only opens for someone who has been taught the music, so we are staying until one turns up.
-    We''ll let them open it before we kill them.
+    The Imperial says that it only opens for someone who has been taught the music. Find one and send them here with somebody
+    we know. Until then we are killing everyone who comes near this door, so that nobody else gets through it first.
 
 
     Tell the next ones to come up the causeway quickly and quietly. We lost Sei-Tah to the dead in the streets.'
@@ -260,7 +262,7 @@ placements:
   name: Never-Writes-Twice
   anchor:
     place: helstrom
-    room: The Xanmeer
+    room: Runners' Room
     rule: navmesh
     need: Never-Writes-Twice at the back desk of the Runners' Room in the Xanmeer, apart from Nesh-Deeka
   waits:
@@ -696,9 +698,9 @@ placements:
   name: Risen Knight
   anchor:
     place: orestheia
-    room: Side Hall of Orestheia
+    room: Chime Galleries
     rule: navmesh
-    need: on the first bier of the side hall, a separate room off the royal hall, out of sight of the chimes
+    need: on the first bier in the first of the galleries, just inside the great door, on the only way on
 - ref: npc.mn15.bier-dead-2
   kind: person
   enabled: false
@@ -713,9 +715,9 @@ placements:
   name: Risen Knight
   anchor:
     place: orestheia
-    room: Side Hall of Orestheia
+    room: Chime Galleries
     rule: navmesh
-    need: on the second bier of the side hall, a separate room off the royal hall, out of sight of the chimes
+    need: on the second bier in the first of the galleries, just inside the great door, on the only way on
 - ref: npc.mn15.deep-dead-1
   kind: person
   enabled: true
@@ -892,9 +894,6 @@ placements:
     need: against the vault's far wall, past the plinth
   name: The Kings' Hoard
 hooks:
-- thing: thing.mn15.kings-tablet
-  hook: read
-  setsFlag: flag.mn15.tablet-read
 - thing: thing.mn15.chime-kynareth
   hook: activate
   setsFlag: flag.mn15.kynareth
@@ -952,7 +951,7 @@ shapeData:
   - the Unbound note, on what they mean to do to whoever opens the door
   pointOfNoReturn: none; every door that has been opened stays open
   nonLethalFailure: a wrong chime starts the hymn again, and the first one wakes two of the dead
-  return: the way back up through the open door, or the vault's own door up to the lower town
+  return: the way back up through the open door
 stages:
 - id: 10
   place: kothringi-ruin-m12-m93
@@ -1046,10 +1045,10 @@ stages:
       not:
         npcAlive: npc.mn.never-writes-twice
   journal: text.journal.mn15.12
-  journalText: Never-Writes-Twice told me the way to Kyrenos. The rootworm goes to Korydon for 25 gold and a boat from there
-    to Kharaxos for another 25. I leave Kharaxos by the road north-west, take the signpost's arm for Oeneas and cross the
-    bridges to that hamlet. Then I follow the road west over one more bridge. Kyrenos is two rows of tall columns against
-    the sky, and steps behind the stage go down to the crypt.
+  journalText: Never-Writes-Twice told me the way to Kyrenos. The rootworm goes to Korydon for twenty-five gold, and a boat
+    goes from there to Kharaxos for as much again. I leave Kharaxos by the road north-west, take the signpost's arm for Oeneas
+    and cross the bridges to that hamlet. Then I follow the road west over one more bridge and past the signpost for The Turtle's
+    Mouth. Kyrenos is two rows of tall columns against the sky, and steps behind the stage go down to the crypt.
   objectives:
   - id: kyrenos
     text: text.objective.mn15.kyrenos
@@ -1098,13 +1097,9 @@ stages:
           npcAlive: npc.mn15.player-4
   - to: 30
     when:
-      all:
-      - topicHeardFrom:
-        - topic.mn15-hammer
-        - npc.mn15.thalia
-      - hasItem:
-        - thing.mn15.hammer
-        - 1
+      topicHeardFrom:
+      - topic.mn15-hammer
+      - npc.mn15.thalia
   failForward:
   - to: 95
     when:
@@ -1112,8 +1107,8 @@ stages:
         npcAlive: npc.mn.never-writes-twice
   journal: text.journal.mn15.20
   journalText: The ghost of Thalia Anthemis, who was chime-master of Kyrenos, taught the knights the hymn that opens their
-    door. She'll teach it to me if her four dead players stop playing. I can lay them to rest, or bring her the chime-hammer
-    that they took to the far end of the crypt, so that she can stop them herself. They attack the living.
+    door. She'll teach it to me once her four dead players are all at rest, or once she has the chime-hammer that they took
+    to the far end of the crypt. They attack anyone living who comes down here.
   objectives:
   - id: players
     text: text.objective.mn15.players
@@ -1212,6 +1207,7 @@ stages:
       - thing.mn15.chime-dibella
       - thing.mn15.chime-zen
       - thing.mn15.chime-mara
+    message: The chimes jar.
   - to: 32
     when:
       topicHeardFrom:
@@ -1225,8 +1221,9 @@ stages:
   journal: text.journal.mn15.30
   journalText: 'Thalia Anthemis taught me the knights'' hymn. The chimes in front of the great door in Orestheia are struck
     in this order: Kynareth, Dibella, Z''en, Mara. They don''t hang in that order, so I have to read them, and if I get it
-    wrong it will wake the dead who lie near the door. Orestheia is in the deep marsh south-east of Helstrom, past Ixu-Maan
-    and Gaxu-Reet. From Kyrenos I go back by Oeneas, Kharaxos and Korydon to Helstrom first.'
+    wrong it will wake the dead who lie behind the door. What the knights guarded is in the kings'' vault, at the bottom of
+    the halls behind it. Orestheia is in the deep marsh south-east of Helstrom, past Ixu-Maan and Gaxu-Reet. From Kyrenos
+    I go back by Oeneas, Kharaxos and Korydon to Helstrom first.'
   objectives:
   - id: door
     text: text.objective.mn15.door
@@ -1285,6 +1282,11 @@ stages:
 - id: 32
   place: orestheia
   told: 30
+  onEnter:
+  - disableRef: npc.mn15.player-1
+  - disableRef: npc.mn15.player-2
+  - disableRef: npc.mn15.player-3
+  - disableRef: npc.mn15.player-4
   learns:
   - fact.mn15.city-dead
   successors:
@@ -1302,6 +1304,7 @@ stages:
       - thing.mn15.chime-dibella
       - thing.mn15.chime-zen
       - thing.mn15.chime-mara
+    message: The chimes jar.
   failForward:
   - to: 95
     when:
@@ -1373,6 +1376,10 @@ stages:
   onEnter:
   - enableRef: npc.mn15.bier-dead-1
   - enableRef: npc.mn15.bier-dead-2
+  - disableRef: npc.mn15.player-1
+  - disableRef: npc.mn15.player-2
+  - disableRef: npc.mn15.player-3
+  - disableRef: npc.mn15.player-4
   successors:
   - to: 40
     when:
@@ -1387,7 +1394,7 @@ stages:
       not:
         npcAlive: npc.mn.never-writes-twice
   journal: text.journal.mn15.35
-  journalText: 'I struck a wrong chime, and the dead got up from their biers in the hall beside the door. I have to start
+  journalText: 'I struck a wrong chime, and Thalia said that would wake the dead who lie behind the door. I have to start
     again from the first: Kynareth, Dibella, Z''en, Mara.'
   objectives:
   - id: again
@@ -1403,8 +1410,8 @@ stages:
     going: 'The second of the three seal-stones that open the Kings'' Gate is in Orestheia, behind a door that opens to the
       knights'' music. The hunt''s aim: find the Eye of Argonia, the old kings'' jewel that can heal every tree, at the Root,
       where all the trees'' roots meet under the sea, before the Unbound do.'
-    next: Deal with the two dead who have got up, and strike the hymn again from Kynareth.
-    ways: Fight the two of them, or strike the chimes before they come.
+    next: Strike the hymn again from Kynareth, and be ready for the dead behind the door.
+    ways: The two dead behind the door can be fought, turned or slipped past.
     carriers:
     - know: start again
       by:
@@ -1450,8 +1457,8 @@ stages:
       not:
         npcAlive: npc.mn.never-writes-twice
   journal: text.journal.mn15.40
-  journalText: I struck the knights' hymn and the great door opened. The stone is in the kings' vault, somewhere below the
-    halls behind it.
+  journalText: I struck the knights' hymn and the great door opened. The kings' vault is at the bottom of the halls behind
+    it.
   objectives:
   - id: stone
     text: text.objective.mn15.stone
@@ -1500,8 +1507,8 @@ stages:
   endingId: e-stone
   journal: text.journal.mn15.90
   journalText: I have the Seal-Stone of Orestheia, out of the kings' vault. Never-Writes-Twice wants all three stones brought
-    to her in the Runners' Room of Helstrom's Xanmeer. I go back along the causeway to Gaxu-Reet and take the road north-west
-    to Helstrom.
+    to her in the Runners' Room of Helstrom's Xanmeer. Any stone that I still lack is marked on my map. Helstrom is back along
+    the causeway to Gaxu-Reet and north-west by the road.
   sends:
     from: orestheia
     to: helstrom
@@ -1586,9 +1593,9 @@ topics:
   essential: false
   intent: 'Never-Writes-Twice, asked for the way. Tells: the rootworm to Korydon, twenty-five gold, then the boat to Kharaxos
     for twenty-five more. Leave Kharaxos by the road north-west and take the signpost''s arm for Oeneas. It''s four bridges
-    to Oeneas, a hamlet built over the water. From there follow the road west, over one more bridge. Kyrenos is two rows of
-    tall columns against the sky, and there are steps down behind the stage. The dead walk among the columns after dark. Does:
-    sets stage 12.'
+    to Oeneas, a hamlet built over the water. From there follow the road west, over one more bridge and past the signpost
+    for The Turtle''s Mouth. Kyrenos is two rows of tall columns against the sky, and there are steps down behind the stage.
+    The dead walk among the columns after dark. Does: sets stage 12.'
   new: true
 - id: topic.mn15-way-orestheia
   label: How do I get to Orestheia?
@@ -1612,10 +1619,10 @@ topics:
   - 10
   - 12
   essential: true
-  intent: 'The Ghost of Thalia Anthemis, beside her empty frame, as the player comes in. She speaks first: somebody is breathing
-    in here, and it isn''t one of hers. Listen to that, she says; they''ve been playing it for six hundred years and it gets
-    worse. She is Thalia Anthemis, and she was chime-master of this hall. What has a living person come down here for (its
-    answer is topic.mn15-thalia-door). Does: nothing.'
+  intent: 'The Ghost of Thalia Anthemis, beside her empty frame, as the player comes in. She speaks first: they''ve stopped.
+    They heard somebody breathing, and it isn''t one of them. They''ll begin again as soon as the visitor has gone; they''ve
+    been at it for nearly a thousand years and it gets worse. She is Thalia Anthemis, and she was chime-master of this hall.
+    What has a living person come down here for (its answer is topic.mn15-thalia-door). Does: nothing.'
   kind: speaks-first
   replies:
   - topic.mn15-thalia-door
@@ -1629,10 +1636,10 @@ topics:
   - 12
   essential: true
   intent: 'The Ghost of Thalia Anthemis, told about the door. Tells: she tuned that door. The knights of Orestheia had it
-    made when the flu came, and it opens to their hymn, struck on four chimes by somebody she has taught. She would teach
-    the player, but not over that noise. Her four players died down here with her and won''t stop. They attack anyone living.
-    Lay all four of them to rest. Or bring her the chime-hammer: they carried it off to the far end, and with it in her hand
-    she can stop them herself. Does: sets stage 20.'
+    made when the flu came, and it opens to their hymn, struck on four chimes by somebody she has taught. She''ll teach the
+    player once she''s sure that her four players are quiet, because nobody learns anything with that going on. They died
+    down here with her, and they attack anyone living. Lay all four of them to rest, or bring her the chime-hammer that they
+    carried off to the far end, and she''ll stop them herself. Does: sets stage 20.'
   uses:
   - fact.mn15.door-sings
   - fact.mn15.players
@@ -1648,18 +1655,19 @@ topics:
     has done about it. Does: nothing.'
   new: true
 - id: topic.mn15-at-rest
-  label: Your players have stopped.
+  label: Your players are at rest, all four of them.
   person: npc.mn15.thalia
   core: true
   stages:
   - 20
   essential: true
-  intent: 'The Ghost of Thalia Anthemis, told that the four are at rest. Checks: all four players destroyed. Tells: she stops
-    and listens, and there is nothing to hear, and she thanks the player. They were good once. Now the hymn: Kynareth, Dibella,
+  intent: 'The Ghost of Thalia Anthemis, told that the four are at rest. Checks: all four players destroyed. Tells: then nobody
+    will begin again when the player goes, and she thanks them. They were good once, all four. Now the hymn: Kynareth, Dibella,
     Z''en, Mara. She says it twice and has the player say it back. The chimes in front of the door don''t hang in that order,
-    so read the names. One mistake and the hymn has to begin again, and the first will wake the dead who were laid in the
-    hall beside it. The door will answer to the player now, because she has taught them, and it wouldn''t have before. Does:
-    sets stage 30.'
+    so read the names. One mistake and the hymn has to begin again, and the first will wake the dead who were laid behind
+    the door. For anyone she hasn''t taught they are only chimes, and neither the door nor the dead will listen. They''ll
+    listen to the player now. What the knights were guarding is in the kings'' vault, at the bottom of the halls behind the
+    door. Does: sets stage 30.'
   uses:
   - fact.mn15.tune
   new: true
@@ -1671,18 +1679,32 @@ topics:
   - 20
   essential: true
   intent: 'The Ghost of Thalia Anthemis, given her hammer. Checks: the player has Thalia''s Chime-Hammer. Tells: that''s the
-    one; when the player has gone she''ll call the four of them in and play them down properly, and that will be the end of
-    it. Now the hymn: Kynareth, Dibella, Z''en, Mara. She says it twice and has the player say it back. The chimes in front
-    of the door don''t hang in that order, so read the names. One mistake and the hymn has to begin again, and the first will
-    wake the dead who were laid in the hall beside it. The door will answer to the player now, because she has taught them,
-    and it wouldn''t have before. Does: takes the hammer; sets stage 30.'
-  fallback: She holds out her hand, and there's no hammer to put in it. It's at the far end of the crypt, she says.
+    one. When the player is well away she''ll call in any of them who are left and play them down properly, and that will
+    be the end of it. Now the hymn: Kynareth, Dibella, Z''en, Mara. She says it twice and has the player say it back. The
+    chimes in front of the door don''t hang in that order, so read the names. One mistake and the hymn has to begin again,
+    and the first will wake the dead who were laid behind the door. For anyone she hasn''t taught they are only chimes, and
+    neither the door nor the dead will listen. They''ll listen to the player now. What the knights were guarding is in the
+    kings'' vault, at the bottom of the halls behind the door. Does: takes the hammer; sets stage 30.'
+  when:
+    hasItem:
+    - thing.mn15.hammer
+    - 1
   grants:
   - takeItem:
     - thing.mn15.hammer
     - 1
   uses:
   - fact.mn15.tune
+  new: true
+- id: topic.mn15-thalia-opened
+  label: (greeting)
+  person: npc.mn15.thalia
+  kind: greeting
+  stages:
+  - 40
+  essential: false
+  intent: 'The Ghost of Thalia Anthemis, to a pupil who has opened the door. She says that they got it right, then, or they
+    wouldn''t be here. Does: nothing.'
   new: true
 - id: topic.mn15-thalia-after
   label: (greeting)
@@ -1692,7 +1714,6 @@ topics:
   - 30
   - 32
   - 35
-  - 40
   essential: false
   intent: 'The Ghost of Thalia Anthemis, to her pupil. She asks if they still have it right. Does: nothing.'
   new: true
@@ -1749,19 +1770,119 @@ topics:
   uses:
   - fact.mn15.players
   new: true
+- id: topic.mn15-thalia-over
+  label: (greeting)
+  person: npc.mn15.thalia
+  kind: greeting
+  stages:
+  - 95
+  essential: false
+  intent: 'The Ghost of Thalia Anthemis, once the hunt is over. She says that she has no pupils to expect today. Does: nothing.'
+  new: true
 - id: topic.mn15-thalia-end
   label: (greeting)
   person: npc.mn15.thalia
   kind: greeting
   stages:
   - 90
-  - 95
   essential: false
   intent: 'The Ghost of Thalia Anthemis, after it is all over. Tells: she says it''s quiet down here now, and that she''s
     in no hurry. Does: nothing.'
   new: true
 review:
   findings:
+  - id: F1
+    severity: blocking
+    ids:
+    - quest.main.mn15
+    finding: Her lines and entry 20 were false once the four were destroyed.
+    answer: Worded to be true either way.
+  - id: F2
+    severity: blocking
+    ids:
+    - quest.main.mn15
+    finding: There was nothing to hear in the crypt.
+    answer: They stop when somebody living comes in; the listening is cut.
+  - id: F3
+    severity: blocking
+    ids:
+    - quest.main.mn15
+    finding: The hammer line promised to call in players who might be dead, or still walked.
+    answer: She calls in any who are left, once the player is well away; offered with the hammer in hand; the four are taken
+      out on entering 32, 35 and 40.
+  - id: F4
+    severity: blocking
+    ids:
+    - quest.main.mn15
+    finding: Her last greeting was false at 95.
+    answer: It is said at 90 alone; 95 has its own.
+  - id: F5
+    severity: blocking
+    ids:
+    - quest.main.mn15
+    finding: Entry 40 was the first to say where the stone is.
+    answer: Thalia tells of the kings' vault as she teaches.
+  - id: F6
+    severity: blocking
+    ids:
+    - quest.main.mn15
+    finding: Six hundred years was wrong.
+    answer: Nearly a thousand.
+  - id: F7
+    severity: blocking
+    ids:
+    - quest.main.mn15
+    finding: The Unbound struck every order and no dead woke.
+    answer: For anyone she has not taught they are only chimes, and she says so.
+  - id: F8
+    severity: blocking
+    ids:
+    - quest.main.mn15
+    finding: The dead woken by a mistake were in a cell the player never crosses.
+    answer: They lie in the first gallery, just inside the door.
+  - id: F9
+    severity: blocking
+    ids:
+    - quest.main.mn15
+    finding: Starting again from the first chime could count as a mistake.
+    answer: The first thing of a sequence begins the order again whenever it is struck (QuestForm.cs, the paper game, quest-form.md,
+      blocks.md).
+  - id: F10
+    severity: blocking
+    ids:
+    - quest.main.mn15
+    finding: A second door into the vault was claimed.
+    answer: Cut.
+  - id: F11
+    severity: blocking
+    ids:
+    - quest.main.mn15
+    finding: The place records cut the hymn into the frame and the chest.
+    answer: Cut from the three rows.
+  - id: F12
+    severity: high
+    ids:
+    - quest.main.mn15
+    finding: Later mistakes were silent.
+    answer: The chimes jar, in a message, at each one.
+  - id: F13
+    severity: high
+    ids:
+    - quest.main.mn15
+    finding: Entry 90 sent the player to Helstrom with stones still out.
+    answer: It says that the stones still lacking are on the map.
+  - id: F14
+    severity: high
+    ids:
+    - quest.main.mn15
+    finding: The Unbound wanted a singer and attacked everyone.
+    answer: Their note asks their leader for one and says they kill anyone else.
+  - id: F15
+    severity: high
+    ids:
+    - quest.main.mn15
+    finding: The last fork before Kyrenos was not told.
+    answer: Both say to go past the signpost for The Turtle's Mouth.
   - id: L1
     severity: lore
     ids:
@@ -1784,8 +1905,8 @@ review:
     severity: lore
     ids:
     - truth.t2
-    finding: The Knahaten Flu killed them in 2E 560, six hundred years ago and more.
-    answer: 'sourced: lost-peoples.md, Kothringi (2E 560); 2E 560 to 4E 201 is 336 + 433 + 201 years'
+    finding: The Knahaten Flu killed them in 2E 560, nearly a thousand years ago.
+    answer: 'sourced: lost-peoples.md, Kothringi (2E 560); 2E 560 to 4E 201 is 336 + 433 + 201 = 970 years'
 playerStart:
 - the Hist
 - the Toh-Reel-Ka

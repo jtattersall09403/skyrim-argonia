@@ -1,4 +1,8 @@
 # Grade
-Way: buy: toll, then the key for 1,000 gold.
-1 pass; 
-PASS. Every answer says who the player works for, what comes next and at least one way.
+Way: buy.
+1 (stage 10) pass
+2 (stage 12) pass
+3 (stage 20) pass
+4 (stage 22) pass
+5 (stage 90) pass
+PASS. The player says who sent them, what comes next and at least one way to do it.

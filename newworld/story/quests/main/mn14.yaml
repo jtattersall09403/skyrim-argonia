@@ -272,7 +272,7 @@ placements:
   name: Never-Writes-Twice
   anchor:
     place: helstrom
-    room: The Xanmeer
+    room: Runners' Room
     rule: navmesh
     need: Never-Writes-Twice at the back desk of the Runners' Room in the Xanmeer, apart from Nesh-Deeka
   waits:
@@ -1704,8 +1704,8 @@ stages:
   endingId: e-stone
   journal: text.journal.mn14.90
   journalText: I have the Seal-Stone of Blackrose, out of the warden's vault. Never-Writes-Twice wants all three stones brought
-    to her in the Runners' Room of Helstrom's Xanmeer. The boat from Blackrose goes back to Korydon, and the rootworm from
-    there to Helstrom.
+    to her in the Runners' Room of Helstrom's Xanmeer. Any stone that I still lack is marked on my map. The boat from Blackrose
+    goes back to Korydon, and the rootworm from there to Helstrom.
   sends:
     from: blackrose-prison
     to: helstrom

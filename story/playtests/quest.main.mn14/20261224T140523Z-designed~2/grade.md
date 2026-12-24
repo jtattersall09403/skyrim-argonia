@@ -1,4 +1,6 @@
 # Grade
-Way: unseen: past the walls, the key lifted.
-1 pass; 
-PASS. Every answer says who the player works for, what comes next and at least one way.
+Way: unseen.
+1 (stage 10) pass
+2 (stage 13) pass
+3 (stage 90) pass
+PASS. The player says who sent them, what comes next and at least one way to do it.
