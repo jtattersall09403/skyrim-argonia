@@ -102,7 +102,10 @@ One researcher per batch of about 30 places, grouped by neighbouring regions, ea
    tallies and counts, and no place's life or play turns on them; a document appears only where it is natural (an
    outsider's papers).
 8. List what the place gives the player as `gives` (FORMAT.md, Gives): hard gameplay, never local colour, from
-   the whole range Skyrim's places give, several kinds and several of a kind where the place has them. A fight
+   the whole range Skyrim's places give, several kinds and several of a kind where the place has them. A drafted place's
+   people and stock point at a give by its place in this list, so where the list of one is written anew, the same commit sets
+   `seq` in its `people.jsonl` and `give_seq` and the `place_give:` cites in its `newworld/sources/stock/places/` file to
+   the new order; `python3 -m tools.newworld.build_db` refuses a record its people do not follow. A fight
    always names its reward. A note or a give promises only what Skyrim's own systems deliver (FORMAT.md,
    Deliverable in Skyrim). A seller's give (a `trader-*` kind) names the goods the player buys there, of the kinds
    the game sells and the player uses (arms and armour, arrows, potions and ingredients, tomes and scrolls, soul

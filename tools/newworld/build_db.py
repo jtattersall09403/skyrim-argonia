@@ -357,6 +357,7 @@ def build(derive_wealth: bool = False) -> db.World:
     rows = place_rows(syms, places_r, key)
     place_cols = ("status", "held_by", "population", "footprint_radius_m", "siting", "danger_band_id", "importance",
                   "summary", "lore_page", "statement_tier_id")
+    astray: list[str] = []
     for p in rows:  # population is the record's researched estimate; a source's people never replace it (0040)
         s, r = p["s"], places_r.get(p["id"], {})
         cx, cy = p["cell"]
@@ -378,13 +379,19 @@ def build(derive_wealth: bool = False) -> db.World:
         st, stp = place_state(p["id"], r)
         w.insert_many("place_state", st)
         w.insert_many("place_state_person", stp)
-        w.insert_many("place_give", place_gives(p["id"], r, give_kinds))
+        gives = place_gives(p["id"], r, give_kinds)
+        folk = f.ROOT / "places" / p["id"] / "people.jsonl"
+        if folk.exists():
+            astray += services_astray(p["id"], gives, [json.loads(x) for x in folk.read_text().splitlines() if x.strip()])
+        w.insert_many("place_give", gives)
         for need in r.get("terrain_needs", []):
             w.insert("place_terrain_need", place_id=p["id"], terrain_need_id=need["id"], radius_m=need["radius_m"],
                      facing_deg=need.get("facing_deg"), why=need["why"])
 
     w.insert_many("place_discovery", discovery.rows(places_r, list(w.rows("place")), designs))
 
+    if astray:
+        raise SystemExit("a record's gives and its people disagree\n" + "\n".join(astray))
     roads_and_borders(w)
     danger.assign(w)
     terrain_and_water(w)
@@ -472,6 +479,17 @@ def place_gives(pid: str, r: dict, kinds: dict[str, dict]) -> list[dict]:
 
 
 INFLUENCE_ROLES = ("state", "governs", "guards", "hall", "presence")
+
+
+def services_astray(pid: str, gives: list[dict], people: list[dict]) -> list[str]:
+    """Each service in a place's people.jsonl whose `seq` points at no give of its own kind in the record: the place
+    cannot be planned (its trader has no chest), so a record whose gives are listed anew is refused until its people
+    follow it."""
+    kinds = {g["seq"]: g["give_kind_id"] for g in gives}
+    return [f"{pid}: {p['id']} serves give {s['seq']} as {s['kind']}, but the record's give {s['seq']} is "
+            f"{kinds.get(s['seq'], 'not there')}: set `seq` in newworld/places/{pid}/people.jsonl and `give_seq` in "
+            f"newworld/sources/stock/places/{pid}.json to the record's order (place-research, step 8)"
+            for p in people for s in p.get("services") or [] if "seq" in s and kinds.get(s["seq"]) != s["kind"]]
 
 
 def place_influences(pid: str, r: dict) -> list[dict]:
