@@ -2,3 +2,5 @@
 {"t": "phase", "at": 1798115480.31, "name": "kit intake", "note": "", "pass": "p1798115479"}
 {"t": "cmd", "place": "ysan", "verb": "ties", "sub": "", "kind": "other", "start": 1798115830.14, "end": 1798115830.38, "secs": 0.2, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1798115479", "args": "ysan", "counts": {}}
 {"t": "cmd", "place": "ysan", "verb": "site", "sub": "", "kind": "other", "start": 1798116570.95, "end": 1798116571.89, "secs": 0.9, "rc": 1, "queue": 0.0, "depth": 0, "job": "", "pass": "p1798115479", "args": "ysan", "counts": {}}
+{"t": "phase", "at": 1798116582.01, "name": "look", "note": "", "pass": "p1798115479"}
+{"t": "cmd", "place": "ysan", "verb": "draft", "sub": "", "kind": "editing", "start": 1798116798.06, "end": 1798117513.11, "secs": 715.1, "rc": 1, "queue": 0.0, "depth": 0, "job": "", "pass": "p1798115479", "args": "check ysan", "counts": {}}
