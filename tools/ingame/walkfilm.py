@@ -1555,6 +1555,12 @@ def cut_session(walk: str, target_mib: float = TARGET_MIB, render_fn=None, conca
     if not chs:
         raise SystemExit(f"walkfilm: {walk} has no chapter (no place entered, no quest begun, no still at a place): "
                          f"mark one with `walkfilm mark <place>` and cut again")
+    from tools.ingame import walkrecord
+    seen = {c["subject"] for c in chs}
+    for p, cards in unmarked(chs, span, walkrecord.read()).items():
+        how = (f"it was walked through: `walkfilm cut {walk} --only {p}` keeps its film" if p in seen
+               else "no still of this session is there")
+        print(f"walkfilm: WARNING: {p} has cards in this walk ({', '.join(cards[:4])}) and no chapter begun or marked; {how}")
     d = FILMS / walk
     (d / "chapters.json").write_text(json.dumps(chs, indent=1, default=str))
     sound = all(p["sound"] for p in parts)
@@ -1608,7 +1614,7 @@ def cut_session(walk: str, target_mib: float = TARGET_MIB, render_fn=None, conca
         prev = load_index(FILMS / "index.json").get(key) or {}
         # filmed on purpose (a walker's mark or start, or a card begun): always its latest film. Only a pass through
         # found from the stills alone never replaces a film (the 2026-12-09 cut's 60 s pass through outpost m13)
-        if prev and not filmed(chs, key, cards):
+        if prev and not filmed(chs, key, cards) and key not in (only or ()):
             print(f"walkfilm: {walk}'s cut of {key} is a pass through found from the stills ({length} s): dropped; "
                   f"its film of {prev.get('made')} stays")
             import shutil
@@ -1627,6 +1633,24 @@ def filmed(chs: list[dict], key: str, cards: list | None = None) -> bool:
     """A subject the walker filmed on purpose: a chapter of it opened by hand (`walkfilm mark`, a start, `walklist
     begin`), or a card of it begun. Its cut is its film, however short."""
     return bool(cards) or any(c["subject"] == key and c.get("hand", True) for c in chs)
+
+
+def unmarked(chs: list[dict], span: tuple[float, float], rec: dict | None) -> dict[str, list[str]]:
+    """The places with a card in this session's walk record that no chapter opened by hand holds: {place: its cards}.
+    Its film would be dropped as a pass through (Castle Giovesse, 2026-12-23: walked with no card begun, no mark)."""
+    import calendar
+    if not rec or not rec.get("started"):
+        return {}
+    at = lambda s: calendar.timegm(time.strptime(s[:19], "%Y-%m-%dT%H:%M:%S"))
+    if at(rec["started"]) > span[1] or (rec.get("ended") and at(rec["ended"]) < span[0]):   # another walk's record
+        return {}
+    hand = {c.get("place") or c["subject"] for c in chs if c.get("hand", True)}
+    out: dict[str, list[str]] = {}
+    for x in rec.get("steps") or []:
+        p = x.get("place")
+        if p and p not in hand and not x.get("quest") and x["card"] not in out.get(p, []):
+            out.setdefault(p, []).append(x["card"])
+    return out
 
 
 def discarded(walk: str, films: Path | None = None) -> str | None:
@@ -1806,6 +1830,18 @@ def drop_pieces(d: Path) -> bool:
 INSPECTED = "inspected.done"   # in a session's first part's folder: every film's contact sheets read by an inspector
 
 
+def log_chapters(walk: str, films: Path | None = None, stills: Path | None = None, spots=None) -> list[str]:
+    """What an uncut session filmed (each place and quest), from the logs of its parts and the stills taken in its time."""
+    films = films or FILMS
+    evs = [json.loads(x) for w in [walk] + sorted(p.name for p in films.glob(f"{walk}[b-z]") if p.is_dir())
+           if (films / w / "log.jsonl").exists() for x in (films / w / "log.jsonl").read_text().splitlines() if x.strip()]
+    ts = [e["t"] for e in evs if "t" in e]
+    if ts:
+        evs += auto_marks(evs, still_states(stills or STILLS, min(ts), max(ts)), spots if spots is not None else place_spots(),
+                          place_rooms() if spots is None else {})
+    return list(dict.fromkeys(c["subject"] for c in chapters(evs)))
+
+
 def inspected(walk: str, films: Path | None = None, discard: str | None = None) -> list[Path]:
     """A cut session whose films the inspectors have read: its raw recordings deleted (a re-cut needs them, and after
     the read none is owed). Refused while a place or quest it filmed has no film from it (`owed`), unless `discard`
@@ -1813,7 +1849,11 @@ def inspected(walk: str, films: Path | None = None, discard: str | None = None) 
     import shutil
     films = films or FILMS
     if not (films / walk / CUT_DONE).exists():
-        raise SystemExit(f"walkfilm: {walk} is not cut yet; its raw recording stays until it is")
+        if not (discard or "").strip():
+            raise SystemExit(f"walkfilm: {walk} is not cut yet; its raw recording stays until it is")
+        there = log_chapters(walk, films)   # none in a session that crashed at the menu: the cut can make nothing of it
+        if there:
+            raise SystemExit(f"walkfilm: {walk} is not cut yet and was at {', '.join(there)}: cut it first")
     missing = owed(walk, films)
     if missing and not (discard or "").strip():
         raise SystemExit(f"walkfilm: {walk} filmed {', '.join(missing)} but none has a film from it: cut it again "

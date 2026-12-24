@@ -136,7 +136,9 @@ caption's shot kept from its note to the next, everything uncaptioned dropped, c
 about 8 MiB each), with a chapter for each card begun in it. Every place and quest the session filmed on purpose (a
 `walklist begin`, a `walkfilm mark`, a start naming it) gets its film from this session, replacing its last one
 (`walkfilm index`): one film per place and per quest, always the most recent; only a place the stills alone found the
-walker passing through keeps its older film. A walk the lead asks for is a card on the list like any other (a card
+walker passing through keeps its older film. The cut's log warns of each place with a card in the walk and no chapter
+begun or marked, with the command that keeps its film (`walkfilm cut <session> --only <place>`): run it before
+`inspected`. A walk the lead asks for is a card on the list like any other (a card
 of a `seen` step alone needs no update first), so every check is begun with `walklist begin`. Each film is copied into the progress dashboard's film folder with the date it was
 filmed, and the lead woken with the films that changed to publish and each film's contact sheets (a frame every
 four seconds, nine to a sheet: `walkfilm sheets <film>`). The lead gives each place's sheets to an `inspector` with
@@ -144,8 +146,8 @@ no brief but the kind of place; its findings, with their film times, go to the o
 never new cards by themselves, and onto the later list where no card holds them and no player is stopped. A session left uncut (a crash, a stop cut off) is
 cut by the next `walkfilm start --session`. `walkfilm owed [<session>]` lists each place and quest the session filmed
 with no film from it (exit 1 while any; the tick's readings print it); `walkfilm inspected <session>`, run after the
-inspectors' read, deletes the raw recording only when nothing is owed, or with `--discard "<why>"`, written to the
-session's log, and a session with that reason in its log owes no film (`owed` prints the reason and exits 0): run
+inspectors' read, deletes the raw recording only when nothing is owed, or with `--discard "<why>"` (an uncut session
+too, when it was at no place and no quest, as one that crashed at the menu), written to the session's log, and a session with that reason in its log owes no film (`owed` prints the reason and exits 0): run
 `inspected` before the raw recording goes, so a film that can never be cut is never left owed. Nothing about the films is left for the walker to remember.
 
 ### A film the owner can follow
