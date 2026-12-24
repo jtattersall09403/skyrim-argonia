@@ -259,3 +259,15 @@ def test_a_change_takes_a_joined_model_apart_and_leaves_what_we_moved(tmp_path, 
     rows = [json.loads(line) for line in (place / "refs.jsonl").read_text().splitlines()]
     assert got["gone"] == 1 and len(got["ours"]) == 1 and [r["base"] for r in rows] == ["p"]
     assert json.loads(promises.read_text())["refs"] == [rows[0]["id"]]
+    # the next change is counted from the same first city: the joined model is long apart, one member stays with what we
+    # did to it since, one is new
+    rows[0]["emittance"] = "night"
+    (place / "refs.jsonl").write_text(json.dumps(rows[0]) + "\n")
+    (tmp_path / "changed.json").write_text(json.dumps({
+        "whole": True, "made": ["ARGGidPan1"], "gone": [["Fixed", 1, 0, 0, 0, 1, 1, 1, "Town"]],
+        "new": [{**piece, "position": [100, 0, 0], "of": [1, 0, 0]}, {**piece, "position": [40, 0, 0], "of": [1, 0, 0]},
+                {**piece, "position": [40, 0, 0], "yaw": 1.5, "of": [1, 0, 0]}]}))
+    got = K.changed(tmp_path, {"town": ()}, "gideon", (100.0, 200.0))
+    rows = [json.loads(line) for line in (place / "refs.jsonl").read_text().splitlines()]
+    assert not got["ours"] and sorted((r["pos"][0], r.get("emittance")) for r in rows) == [(140.0, None), (140.0, None), (200.0, "night")]
+    assert len({r["id"] for r in rows}) == 3            # two turned about one spot are two pieces

@@ -214,6 +214,15 @@ def changed(work: Path, places: dict[str, tuple[str, ...]], namespace: str, orig
     home = lambda sec: next((p for p, s in places.items() if s and sec.startswith(s)), rest)   # noqa: E731
     files = {p: ROOT / "newworld" / "places" / p / "spaces" / "exterior" / "refs.jsonl" for p in places}
     rows = {p: [json.loads(line) for line in f.read_text().splitlines() if line.strip()] for p, f in files.items()}
+    named = set()
+    for p in rec["new"]:         # a ring of one model turned about one spot is as many pieces, each with its own id
+        k = f"{namespace}/changed/{p['mesh']}/" + "/".join(str(round(v)) for v in p["position"])
+        p["id"] = next(i for i in (k, f"{k}/{math.degrees(p['yaw']) % 360:.0f}", *(f"{k}/{n}#" for n in range(len(rec["new"])))) if i not in named)
+        named.add(p["id"])
+        p["here"] = k
+    there = {(r.get("kit") or {}).get("id"): r for rs in rows.values() for r in rs}
+    spot = lambda v: tuple(round(x, 1) for x in v)   # noqa: E731
+    done = {spot(p["of"]) for p in rec["new"] if p.get("of") and (p["id"] in there or p["here"] in there)}     # taken apart by an earlier change
     gone, ours = set(), []
     for key, x, y, z, *_ in rec["gone"]:
         q = at([x * UNITS, y * UNITS, z * UNITS])
@@ -221,27 +230,30 @@ def changed(work: Path, places: dict[str, tuple[str, ...]], namespace: str, orig
                if table.get(r["base"], {}).get("kit", "").startswith(f"ARG{namespace[:3].title()}{key}")
                and max(abs(a - b) for a, b in zip(r["pos"], q)) < 2}
         gone |= hit
-        if not hit:
+        if not hit and not (key == "Fixed" and spot((x, y, z)) in done):
             ours.append((key, x, y, z))
     if rec.get("whole"):         # what an earlier change of ours brought in and this one no longer has
-        still = {f"{namespace}/changed/{p['mesh']}/" + "/".join(str(round(v)) for v in p["position"]) for p in rec["new"]}
+        still = {p["id"] for p in rec["new"]}
         gone |= {r["id"] for rs in rows.values() for r in rs
                  if (k := (r.get("kit") or {}).get("id", "")).startswith(f"{namespace}/changed/") and k not in still}
     apart = {tuple(at([v * UNITS for v in g[1:4]])): [] for g in rec["gone"] if g[0] == "Fixed"}
-    joined = {tuple(round(v, 1) for v in g[1:]) for g in ours if g[0] == "Fixed"}
+    joined = {spot(g[1:4]) for g in ours if g[0] == "Fixed"}
     new = {p: [] for p in places}
     for p in rec["new"]:
-        if p.get("of") and tuple(round(v, 1) for v in p["of"]) in joined:
+        if p.get("of") and spot(p["of"]) in joined:
             continue
         place = home(p["section"])
         if place is None:
             raise SystemExit(f"{p['mesh']}: its section {p['section']} belongs to none of {', '.join(places)}")
-        kit = f"{namespace}/changed/{p['mesh']}/" + "/".join(str(round(v)) for v in p["position"])
+        kit = p["id"]
         row = {"id": mint(place, "kit", kit), "edid": None, "base": keys[p["mesh"]],
                "kind": "door" if p["type"] == "DOOR" else "static", "pos": at(p["position"]), "rot": [0, 0, p["yaw"]],
                "scale": p["scale"], "layer": "place", "flags": [], "seat": {"mode": "free"},
                "kit": {"id": kit, "section": p["section"]}}
         row["kit"]["pose"] = pose_key(row)
+        old = there.get(kit)
+        if old and old["id"] == row["id"] and old["kit"].get("pose") == row["kit"]["pose"]:
+            row = old            # taken in before and set the same: ours, with what we have since done to it
         new[place].append(row)
         if p.get("of"):
             apart.setdefault(tuple(at([v * UNITS for v in p["of"]])), []).append(row["id"])
