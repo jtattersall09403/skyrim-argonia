@@ -620,3 +620,17 @@ def test_add_takes_on_a_room_added_by_hand_when_its_row_arrives(fx):
     assert all(m["id"] in got for m in marks)
     assert got[inner["id"]]["door"]["to_ref"] == door
     assert stages.run("add", "fx", fx / "places", fx / "bundles", log=lambda *_: None) == {}
+
+
+def test_a_narrow_run_says_that_it_put_place_json_back(tmp_path):
+    from tools.places.draft import stages
+    pdir = tmp_path / "fx"
+    (pdir / "spaces/exterior").mkdir(parents=True)
+    was, now = '{"id":"a","pos":[0,0,1]}\n', '{"id":"a","pos":[0,0,2]}\n'
+    before = {"place.json": "{}\n", "spaces/exterior/refs.jsonl": was}
+    (pdir / "place.json").write_text('{"owing":1}\n')
+    (pdir / "spaces/exterior/refs.jsonl").write_text(now)
+    said = []
+    stages.narrow(pdir, before, set(), {}, "draft jail fx", said.append)
+    assert (pdir / "place.json").read_text() == "{}\n"
+    assert any("place.json left as it stood" in x for x in said)

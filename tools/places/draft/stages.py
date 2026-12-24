@@ -1136,6 +1136,7 @@ def narrow(pdir: Path, before: dict[str, str], only: set[str], kept: dict, tag: 
     if would and before.get("place.json") is not None and after.get("place.json") != before["place.json"]:
         # the stage's record in place.json speaks of the rows it was not let change: it stays as it stood
         (pdir / "place.json").write_text(before["place.json"], encoding="utf-8")
+        log(f"{tag}: place.json left as it stood too: seat the place first (python -m tools.places seat {pdir.name}), then run this stage again")
     for rel, ks in would.items():
         log(f"{tag}: narrow (hands have worked on the place): {len(ks)} standing rows of {rel} left as they stand, "
             f"which the stage would change: {', '.join(map(str, ks[:6]))}{' ...' if len(ks) > 6 else ''}; "
