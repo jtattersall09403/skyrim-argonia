@@ -24,8 +24,6 @@ Checked at the start, and again before the end.
 16. What the faction quests need of a place stays true: the Lampbearers 6 and 8, the Topal Bay Company 4, 6, 12 and its ending, Bramman's Brethren 3. No main quest needs one of these places.
 17. Id, siting, danger band, spot, terrain needs and status stay.
 
-`docs/design/place-record.md` was not on `main` when this was written (24 December 2026, 19:00 UTC), so steps 1 and 2 come first, as the brief says.
-
 ## The ideas
 
 ### 1. `abandoned-village-m11-m107`: Flintvine Halls (was Zeh-Orun). New idea
@@ -265,10 +263,26 @@ Checked at the start, and again before the end.
 
 There is no magic in any of them. The dead fight at Ashfall Cut and Leaning Idols.
 
+## What writing the records changed in the ideas
+
+- **Creel Ford**: `status` goes from garrisoned to inhabited and `culture_id` from indigo (the Naka-Desh) to umber (the coast), because the place is now one fishing family and no Naka-Desh live there. The Illusion trainer goes with the riddle. The grandmother who spears fish teaches Sneak.
+- **Leaning Idols**: the quarry family is Imperial, so `words.json` corrects the sentence in the region's demographics that calls every quarry Argonian.
+- **Red Chimney**: three people live on the eleventh floor, the foreman, his daughter and the man whom she is to marry. The uncle is cut.
+- **Mistfall Light**: the people are a father, a mother, a daughter and the captive son.
+- **Kaal-Tzel**: the war-captain's chest stands in the stern cabin.
+- **Chasepoint**: the hold was dug lowest at its forward end because the bow is the deepest part of the hull.
+- **Percar Scar**: the fire is held fire effects in four tiers, on ledges of the slab (`made.source_note`).
+- No height is given in metres in the prose, because the writing rules refuse a counted distance. The heights are in each `made.outline`, which was drawn and compared with every other place's: no pair is above 0.80 and no near neighbours are above 0.70.
+- Two shapes are written in the words that the outline check knows: Creel Ford is a `vessel` and Leaning Idols a `figure`.
+- Every place's people are counted by race in `demographics`, which replaces `population`.
+
 ## State
 
-- Step 1 (ideas) and step 2 (the reader) are done: all fourteen pass, after four reads.
-- Step 4 is drafted: `ties.json`, `words.json`, `names.json`. The `said` lists of the ties still give the old records' note names and are levelled with the new records.
-- Step 3 (`records.json`) waits for `docs/design/place-record.md` on `main`. Then step 5: the checks, the reader on the records, `review.md`.
-- To say in the records: why Chasepoint's hold was dug down at its forward end (the bow is the deepest part of the hull); Percar Scar's fire in four tiers.
-- Needed of the lane: the caches near Ninth Shaft, Red Chimney and Kaal-Tzel (`newworld/sources/caches.jsonl`) carry the old names in their texts, and `docs/design/places-of-wonder.md` in its share table.
+- Every step of the brief is done but the last read, whose table goes in `review.md`.
+- The checks were run in a throwaway copy of the repository, because the guard on shell commands refuses `git restore`. They read 14 places with no fault.
+
+## Needed of the lane
+
+- The caches near Ninth Shaft, Red Chimney and Kaal-Tzel (`newworld/sources/caches.jsonl`) have the old names in their texts, as have `docs/design/landmark-rewards.md` and the share table of `docs/design/places-of-wonder.md`.
+- `newworld/sources/styles/place_designs.jsonl` and `place_checks.jsonl` still have the old designs of these fourteen. The new design is each record's `made`.
+- Not run here, because they want the game's files or the built ground: `record_check`, `consistency`, the database and the Atlas.
