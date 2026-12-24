@@ -37,6 +37,11 @@ QUESTS = ROOT / "newworld" / "story" / "quests"
 TALK = ROOT / "newworld" / "story" / "talk"
 
 PER_INTERIOR = 4.0      # Skyrim keeps 2 to 4 people per enterable interior (city 3.4, village 3.8, farm 3.0)
+# Guards for each other person, the fewest any Skyrim city of the size keeps at a new game's start, the garrison of the
+# side that does not hold it left out (docs/research/skyrim/people-in-places.md, Guards): Solitude's 30 for 72, Winterhold's
+# 3 for 12. No city keeps more than Markarth's 38.
+GUARD_SHARE = {"metropolis": (30, 72), "large-city": (30, 72), "small-city": (3, 12)}
+MOST_GUARDS = 38
 DAY = range(8, 20)      # the hours a person is counted where they are: Skyrim's people were measured by day
 
 
@@ -79,6 +84,14 @@ RULES = {r.id: r for r in (
     Rule("tribal-camp", "Orc stronghold", 8, 10, 12, None, 0.5, True,
          "a walled camp of one people that is calm to a stranger: an Orc stronghold, its people indoors"),
 )}
+
+
+
+def guards_wanted(rule_id: str | None, others: int) -> int:
+    """The fewest guards a city of this rule keeps for its other people; 0 for a place smaller than a city."""
+    n, of = GUARD_SHARE.get(rule_id or "", (0, 1))
+    return min(MOST_GUARDS, -(-n * others // of))
+
 
 KIND_RULE = {"estate": "farm", "farm": "farm", "homestead": "farm", "logging-camp": "mill", "quarry": "mill",
              "mine": "mine", "fort": "garrison", "keep": "garrison", "prison": "garrison", "hamlet": "hamlet",

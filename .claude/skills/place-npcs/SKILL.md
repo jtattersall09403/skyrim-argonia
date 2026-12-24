@@ -125,8 +125,9 @@ A place's people are as complete as King of the Murkmire's own places, by type o
 
 1. The built beds are given out in the cast's order, first class first, and a bed is added only for whoever is left
    (`place-design`, Built things first; each person's class is their `cast`); every person of the designed cast is
-   housed, each with a routine. A place short of beds is given
-   them (`place-adapt`, then `draft add` and `draft people`).
+   housed, each with a routine. A building with more people asleep at once than it has beds gives its latest class a
+   free built bed elsewhere, or loses a plain householder; a bed is placed (`place-adapt`, then `draft add` and
+   `draft people`) only when no built bed is free in the whole place, for a person a fact needs.
 2. One household per house: a family headed by the working person who lives there, then a partner, then kin;
    never strangers together. A couple shares a double bed owned by their household's faction. A spare bed nobody
    sleeps in (a guest's mat a quest later gives the player) is owned by the person who keeps it: their people row's

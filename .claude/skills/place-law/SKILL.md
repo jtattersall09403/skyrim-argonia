@@ -25,6 +25,19 @@ section sets where they work and sleep.
   (`place-stock`, the guards' issue) and say whom they answer to in the `_guard` pool (talk-write, rule 10). Where a
   hall has its own wardens (a council's house by night), they are of the place's guard faction and stand at the
   hall.
+- **How many guards.** A city has at least as many guards, its captain counted, as Skyrim's cities of its size have for
+  their other people (`guards_wanted` in `tools/places/populations.py`, measured in
+  docs/research/skyrim/people-in-places.md, Guards): 5 for every 12 others in a large city, 1 for every 4 in a small one,
+  38 at the most. The draft check `built_first` fails a city with fewer. A town or village has 2 to 4, a farm or mine 1 or 2,
+  and a place that no ruler guards none.
+- **Where they stand.** Fill the posts first, each by day and by night with 12 hours to a shift: every gate (one inside,
+  and one outside in a large city), the hall's door, the market, the jail, the quay. Then a third or more of the watch walks:
+  a patrol by day and one by night through every quarter, and one on the walls or towers where there are any. One or two
+  are off duty at the guard house. A post is a spot the kit built where it built one.
+- **Where they sleep.** In the guard house and barracks, a day guard and a night guard to one bed. Where that is short,
+  they take free built beds ahead of colour and householders; then the rest have a standing post and no bed, their day one
+  24-hour `work` or `patrol` row, as half of Skyrim's city guards have. No bed is added for them. The shortfall is told to
+  the place's builder as a fact.
 - **Members' doors and beds, small.** A body's own hall may give its members a perk, as Skyrim's guild halls do: a
   bed or a chest owned by the faction (its members may use them, anyone else is trespassing or stealing), an inner
   door locked with a key its members are given. Only the hall's inner rooms: the hall's front door, the city's

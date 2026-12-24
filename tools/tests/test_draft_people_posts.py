@@ -9,3 +9,9 @@ def test_a_hostile_with_no_bed_keeps_a_post_and_a_watchman_patrols():
     assert people.needs_bed({"role": "guard"}) and people.needs_patrol({"role": "guard"})
     assert not people.needs_bed({"role": "innkeeper"})
     assert people.needs_bed({"role": "resident", "aggression": "aggressive", "bed": {"space": "hut", "ref": "b"}})
+
+
+def test_a_guard_on_a_standing_post_needs_no_bed():
+    post, shift = [{"start": 0, "hours": 24, "kind": "work"}], [{"start": 6, "hours": 8, "kind": "sleep"}]
+    assert not people.needs_bed({"role": "guard", "routine": post})
+    assert people.needs_bed({"role": "guard", "routine": shift}) and people.needs_bed({"role": "resident", "routine": post})

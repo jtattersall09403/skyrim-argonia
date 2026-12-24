@@ -2,6 +2,7 @@
  "place_id": "outpost-m13-m65",
  "about": "Ashgate Landing's people as world facts (person, household, person_note tables; tools/newworld/stockdb.py). Placement (bed, work, routine) stays in newworld/places/outpost-m13-m65/people.jsonl under the same ids. The camp has no guard: a Dunmer gang-master and his Owing cutters keep it. Hara-Jeel, whom quest 1 places in the barge's hold, is the quest's to place: the draft has no row to cast her on.",
  "guard_body": "guard",
+ "cast_from": "9c7769837057",
  "households": [
   {
    "id": "outpost-m13-m65.household.tent-b",

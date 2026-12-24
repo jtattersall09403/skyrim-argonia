@@ -622,7 +622,7 @@ def _people_rows(place_id: str, places: Path, bundles: Path, pdir: Path, place: 
                  folk: list, gives: list, geo: dict) -> list[str]:
     """The rows that read the place's people, quests, stock or talk: they run every time, on what the place's rows
     kept of the place (`geo`)."""
-    from tools.places import edits
+    from tools.places import built_first, edits
     from tools.places.draft import names
     bad: list[str] = []
     files = edits.load_place(pdir)
@@ -637,8 +637,9 @@ def _people_rows(place_id: str, places: Path, bundles: Path, pdir: Path, place: 
             bad.append(f"promised {g['give_kind_id']} ({g.get('detail')}) has nobody giving it")
     bad += trainer_faults(folk)
     sleepers = [p for p in folk if people.needs_bed(p)]   # innkeepers keep the inn all night, a band its post (Skyrim)
-    if beds_total < len(sleepers):
-        bad.append(f"{len(sleepers)} sleepers for {beds_total} beds")
+    at_once = built_first.asleep(sleepers)      # a day guard and a night guard take one bed between them
+    if beds_total < at_once:
+        bad.append(f"{at_once} people asleep at once for {beds_total} beds")
     use: dict = {}
     for p in folk:
         hours = sum(s["hours"] for s in p["routine"])
@@ -655,10 +656,11 @@ def _people_rows(place_id: str, places: Path, bundles: Path, pdir: Path, place: 
         k = (p["bed"]["space"], p["bed"]["ref"])
         if k not in bed_refs:
             bad.append(f"{p['id']} sleeps in {k}, which is not a bed of the draft")
-        use[k] = use.get(k, 0) + 1
-    for k, n in use.items():
+        use.setdefault(k, []).append(p)
+    for k, who in use.items():
+        n = built_first.asleep(who)
         if n > bed_refs.get(k, 0):
-            bad.append(f"bed {k} slept in by {n}")
+            bad.append(f"bed {k} slept in by {n} at once: {', '.join(str(p.get('name') or p['id']) for p in who)}")
     # an inn that rents a room keeps a bed nobody owns; guards sleep in their camp or barracks, never the inn's rooms
     for p in folk:
         if not any((g.get("give_kind_id") or g.get("kind")) == "inn-room" for g in p.get("services") or []):
@@ -723,7 +725,7 @@ def _people_rows(place_id: str, places: Path, bundles: Path, pdir: Path, place: 
     bad += rulings.check_place(place_id, places)
     from tools.places import demographics     # its people cast to the record's demographics (place-people)
     bad += demographics.faults(place_id, places)
-    from tools.places import built_first     # the place's built beds given out in the cast's order (place-design)
+    # the place's built beds given out in the cast's order (place-design)
     bad += built_first.faults(place_id, places)
     if places == io.PLACES:                  # a person speaking of another place has its tie recorded (place-people)
         from tools.places import ties
@@ -1089,6 +1091,9 @@ def scoped(place_id: str, names: set[str], bundles: Path = io.BUNDLES, places: P
     if "serves" in names:
         from tools.places import serves
         out += serves.faults(place_id, places)
+    if "cast" in names:
+        from tools.places import built_first
+        out += built_first.faults(place_id, places)
     if "lights" in names:
         out += light_checks(pdir, place, src, bases, refs)
         from tools.places.draft import hang

@@ -14,6 +14,25 @@ disposition is `hostile`, and no faction turns them friendly) are never talked t
 and tables are in `docs/design/place-studio.md` (Stock: the people source). Where this step sits in the work on a
 place is in the skill `place-system`.
 
+## Before the first row
+
+A cast is made from the built place, by `place-design`, The cast and Built things first. Do not write a person until
+all three are there:
+
+1. every room of the place has its row in the programme's `rooms`, with its `use`, its `gives` and its built `beds`
+   (`python -m tools.places built_first beds <place> <the kit's cities/<city>>` writes the beds from the kit). While
+   the kit is still building, its programme of needs is no cast: the people wait for the rooms, and only the people a
+   quest casts are written;
+2. who runs the place, and its two `the_state` entries;
+3. the cast as a list in the order of `place-design`, each with their class, the fact that needs them (a quest, a
+   story line, a faction, a room's give, a post, a cited piece of culture) and the built bed and spot they take.
+
+The place is then filled, in that order: whoever a fact needs is designed first and given the built beds first, and
+plain householders are written last, into the built beds still free: all of them in a city, and in a smaller place up
+to Skyrim's count for its kind. Then count the guards again against everyone (`place-law`, How many guards). Never write
+the householders first and add the needed people after. The beds a room gives the player (a let room, a guest's mat)
+stay free. A brief that names a number, or gives no order, is answered with this section.
+
 ## Inputs
 
 - The drafted people, `newworld/places/<place_id>/people.jsonl`: each person's `id`, `role`, `shift` (guards),
@@ -43,19 +62,21 @@ place is in the skill `place-system`.
 
 ## How many people the place holds
 
-The place's people are its designed cast (`place-design`, The cast): one row per person of it, in the cast's order; the
-record's number is an early estimate the cast replaces. A city is filled to its built beds and working spots. Skyrim's people for a place of its kind (the rule
-table in `tools/places/populations.py`, measured in docs/research/skyrim/people-in-places.md section 2) is the most a place smaller than a city holds, with the quest people placed there at the start counted against it. Run `python -m tools.places populations <place_id>`: it prints the
+The place's people are its designed cast (Before the first row): one row per person of it. Skyrim's people for a
+place of its kind (the rule table in `tools/places/populations.py`, measured in
+docs/research/skyrim/people-in-places.md section 2) is the most a place smaller than a city holds, with the quest
+people placed there at the start counted against it. Run `python -m tools.places populations <place_id>`: it prints the
 place's count, its people per interior, how many are outdoors by day and the faults against its kind, and lists
 every person in the order they stay. The build's `population` check holds the same three rules: the count within the
 kind's ceiling, at most four people per interior, and no more outdoors by day than the kind allows (at most 3 at a
 small working place or a hostile camp, under half in a settlement). Most people are indoors: give the rest work and
 wander stops inside their own building.
 
-Who stays when a place smaller than a city has more drafted people than its kind allows: anyone a quest, a story line, another person's line or
-a place record names; the service givers a player needs (a trader, an innkeeper, a smith, a travel operator, one
+Who stays when a place smaller than a city has more drafted people than its kind allows: anyone a quest, a story line,
+another person's line or a place record names; the service givers a player needs (a trader, an innkeeper, a smith, a travel operator, one
 guard for the law); then one person per household. Who goes first: people of no household of their own, second
-guards, a second person of the same trade, then household members with the fewest mentions. A person who goes takes their row, bed, routine, talk file, stock rows and promise rows with them.
+guards, a second person of the same trade, then household members with the fewest mentions. A person
+who goes takes their row, bed, routine, talk file, stock rows and promise rows with them.
 
 In a camp whose people attack on sight, build it as Skyrim builds a bandit camp: every member is Very Aggressive with
 Skyrim's aggro radius (warn at 2048, warn and attack at 1024, attack at 512) so they challenge a stranger at range, the
@@ -282,11 +303,14 @@ speech or pet subjects. `python3 -m tools.argonia_world.personality check --plac
 
 ## 6. Complete each row
 
-The source holds `{place_id, about, guard_body, households, people}`; each person's row is
+The source holds `{place_id, about, guard_body, cast_from, households, people}` (`cast_from` is written by step 7);
+each person's row is
 `{id, name, sex, race, culture_id, household: {id, role}, role, trade, wealth, level: null, status: "alive",
 tier: "AGENT_INVENTED", notes: [...], relations: [...], factions: [...], personality: {...}}` (`factions` only on
 a member of a body with a hand in the place), and `cast` on the row of a person a quest record places
-here. `sex` and `race` are the cast's (above), and the built-on actor follows them. `culture_id` is
+here. On `people.jsonl` the same person's `cast` is their class (`place-design`, The cast), judged person by person
+and never filled in by a rule: who gives a service is `service` or earlier, who a quest casts is `quest`, and
+`householder` is said plainly of a plain householder. `sex` and `race` are the cast's (above), and the built-on actor follows them. `culture_id` is
 the place's culture unless the backstory makes the person an outsider. `level` stays null.
 
 A name, note or reason at the tier `OWNER_STATED` is the owner's own words, written in the studio. Never change or
@@ -358,16 +382,20 @@ here are what a place's people say to a passer-by.
    only by the row that casts it; and every person whose words speak of another place
    on a tie to it, or on a row of `not_ties.jsonl` (the travel network's own routes are such a row: the driver of a
    coach is no tie).
-3. Text review (the skill `text-review`) of the people source: each backstory and note is written to the writing
+3. `python -m tools.places built_first settle <place_id>` once the cast is whole: it checks each class, that nobody
+   sleeps in an added bed while a built one is free or a later class's, and that no building sleeps more than its beds,
+   then marks the source with the rooms the cast was made from. When a room's use or beds change, the draft check asks
+   for the cast to be gone through against them and settled again.
+4. Text review (the skill `text-review`) of the people source: each backstory and note is written to the writing
    rules (owner-bar "Writing" and style-core) and passes the linter with `--race argonian` before it is saved; then a
    cheap `reader` agent, never the writer, reads every sentence against those rules, and the writer rewrites each
    flagged note whole, facts unchanged. Run the check again afterwards.
-4. `python3 -m tools.places draft people <place_id>` writes each name onto the person's placement row, re-reads
+5. `python3 -m tools.places draft people <place_id>` writes each name onto the person's placement row, re-reads
    each person's services from the record's promises and gives each resident's promise to its keeper. Read its counts, then run `python3 -m tools.places draft check <place_id>`.
-5. `python -m tools.places.services_match <place_id>` shows 0 problems. It fails a service that differs from the
+6. `python -m tools.places.services_match <place_id>` shows 0 problems. It fails a service that differs from the
    record's promise and a travel operator with no line for a player short of the fare: `place-npcs` (A service-giver,
    step 5) writes that line now, and it is committed with the people.
-6. Commit the people source, the tables the load rewrote (`newworld/story/data/db/`) and `people.jsonl` by path (`tooling/lane_commit.sh`), with the place's
+7. Commit the people source, the tables the load rewrote (`newworld/story/data/db/`) and `people.jsonl` by path (`tooling/lane_commit.sh`), with the place's
    counts in the message. The place is ready for the skill `place-stock`.
 
 ## Change a person narrowly

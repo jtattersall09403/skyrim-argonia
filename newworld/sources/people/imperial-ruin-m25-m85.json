@@ -3,6 +3,7 @@
  "about": "Gideon South Watch's people as world facts (person, household, person_note tables; tools/newworld/stockdb.py). Placement stays in newworld/places/imperial-ruin-m25-m85/people.jsonl under the same ids. Nobody lives at the ruin: a band of delta smugglers works it as a drop-point and keeps its goods in the cellar below the hatch (place_note present). Main quest 6's boss is cast on the band's leader on the lantern floor and its cellar keeper on the guard at the watch post; the two on the landing and the pier, with crossbows, are the band's own. They are always hostile, so none of them has a talk sheet.",
  "guard_name": "Delta Smuggler",
  "guard_body": "band",
+ "cast_from": "d16a3e73b2b0",
  "households": [
   {
    "id": "imperial-ruin-m25-m85.household.WatchCellar",

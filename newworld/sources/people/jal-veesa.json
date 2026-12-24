@@ -2,6 +2,7 @@
  "place_id": "jal-veesa",
  "about": "Jal-Veesa's people as world facts (person, household, person_note tables; tools/newworld/stockdb.py). Placement (bed, work, routine) stays in newworld/places/jal-veesa/people.jsonl under the same ids.",
  "guard_body": "levy",
+ "cast_from": "07df58960228",
  "households": [
   {
    "id": "jal-veesa.household.CormarisBarracks",
@@ -592,7 +593,7 @@
     "attitude": "civil",
     "cares": "the town's Hist healed and the town left alone; the trees joined at the root",
     "register": "official",
-    "why": "a herald's formality when she speaks for the elders, plain when she speaks for herself; courteous to the stranger she freed and now must trust; never asks what the order does with what she tells it (main-plot \u00a74)",
+    "why": "a herald's formality when she speaks for the elders, plain when she speaks for herself; courteous to the stranger she freed and now must trust; never asks what the order does with what she tells it (main-plot §4)",
     "ties": [
      {
       "who": "Weeltul",

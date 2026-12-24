@@ -3,6 +3,7 @@
  "about": "Calvian Waystation's people as world facts. Placement is in newworld/places/imperial-ruin-m7-m61/people.jsonl under the same ids. Nobody lives at the ruin: a band of five scavengers is camped in it. They are always hostile, so none of them has a talk sheet. When quest 12 of the Chainbreakers' line runs, Ah-Kesh camps here with hired scavengers and is the boss.",
  "guard_name": "Scavenger",
  "guard_body": "band",
+ "cast_from": "bfa3f3f987ed",
  "households": [
   {
    "id": "imperial-ruin-m7-m61.household.band",

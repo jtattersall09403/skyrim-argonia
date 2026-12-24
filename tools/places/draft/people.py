@@ -47,8 +47,11 @@ NO_BED = {"innkeeper"}
 
 def needs_bed(p: dict) -> bool:
     """Whether a person of the place sleeps in a bed of its own: everyone but an innkeeper (who keeps the inn day and
-    night) and a hostile band's member with no bed given, who keeps their post as Skyrim's bandit sentries do
+    night), a guard whose day has no sleep in it (who stands or walks their post at all hours, as about half of Skyrim's
+    city guards do: docs/research/skyrim/people-in-places.md, Guards) and a hostile band's member with no bed given, who keeps their post as Skyrim's bandit sentries do
     (place-npcs, How complete people are: hostiles have none)."""
+    if p.get("role") == "guard" and p.get("routine") and not any(s["kind"] == "sleep" for s in p["routine"]):
+        return False
     return p.get("role") not in NO_BED and not (p.get("aggression") == "aggressive" and not p.get("bed"))
 
 

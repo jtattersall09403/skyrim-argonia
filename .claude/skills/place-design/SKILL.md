@@ -95,7 +95,8 @@ or minor places. The finished design is read against it row by row before any ro
    heart; the poor and the secret at the edges; the seat of power at the far end of the main street.
 4. **The cast.** Design who lives and works here, person by person, before any is placed. The record's number of
    people is an early estimate, never a figure to reach, and a plan written beside it is suspect: design from what is
-   built. In this order:
+   built, once every room has its use, its gives and its beds (What each door gives). The place is filled, always in
+   this order, each class whole before the next is begun:
    1. **Who runs it and the state here first.** Make the call of who runs the place and write its two `the_state`
       entries (the two sections below, Who runs it and The state here), case by case from the records. The cast is
       not final until `python -m tools.places runner <place>` and `python -m tools.places state --check <place>` pass
@@ -114,20 +115,20 @@ or minor places. The finished design is read against it row by row before any ro
       enter and give it a use of its own (a trader, a trainer, a bed, a chest, a taught skill, a hook), fitted inside
       the room as it stands, from the city's table of what each building gives. A kit-built place takes no sign for
       it: people's talk and the services topic tell the player.
-   4. **Guards and the other people play needs** (the watch by `place-law`; a ferryman, a gate keeper). The number of
-      guards is Skyrim's measured number for a place of that size (`python -m tools.places.skyrim_populations`; a
-      city's count halved, as each of its guards is there for both sides of the war), written with the measure.
+   4. **Guards and the other people play needs** (the watch by `place-law`; a ferryman, a gate keeper). Their
+      number is Skyrim's measured one for a city of that size, counted again when the people below are written
+      (`place-law`, How many guards).
    5. **Local and cultural colour**: people who give the place its own identity (a tribe's elder, a pilgrim, a
       street singer), each from the lore and culture of 4E 201, cited (`story/lore/`, the record's `people` note).
-   6. **Plain householders** last, in the gaps the list above leaves: a city is filled to its built beds and working
-      spots. Minor quests make them less plain later.
+   6. **Plain householders** last: a city is filled, so they take the built beds nobody above needed, the beds let to
+      the player apart. Minor quests make them less plain later.
    Each person carries their class as `cast` on their people row (`quest`, `faction`, `service`, `guard`,
    `gameplay`, `colour`, `householder`), and each is given a built bed, spot and room by Built things first (below).
    Every person has a reason to be here, a home and a day's work or keep. Show the
    result as a table per quarter: rooms, built bed places, built work spots, people living and working there, beds
    added and for whom. The record's race shares are an approximate target: cast near them, never recast a person to
-   hit one, and record why where the cast differs (`demographics.strays`). In a place smaller than a city, Skyrim's people for the kind (`python -m tools.places populations <place>`) is the
-   most it holds. The cast is written as the people rows
+   hit one, and record why where the cast differs (`demographics.strays`). In a place smaller than a city, Skyrim's people for the
+   kind (`python -m tools.places populations <place>`) is the most it holds. The cast is written as the people rows
    (`place-people`); then `python -m tools.places demographics recount <place>` sets the record's count and race
    split to it, and every sentence of the record, design and story lines that counts the people says the same
    ([consistency](../../../docs/design/consistency.md)).
@@ -209,8 +210,9 @@ capital's guards sleep in their guard house or barracks in beds owned by the gua
 stand) that the cast needs is made up by hand from that kit's or source's own pieces, in `place-kit-structures`'
 way, before any piece of another mod, and only once every finished thing of its kind is staffed (a spice stall is
 built on a pitch from the kit's own awnings, trestles and baskets). The draft check
-(`python -m tools.places built_first <place>`) fails a person in an added bed while a built bed is held by a later
-class.
+(`python -m tools.places built_first <place>`) fails a person with no class or one their row contradicts, a person in
+an added bed while a built one is free or held by a later class, a building with more people asleep at once than beds,
+and a cast not made from the rooms as they stand.
 
 ## Who runs it, and how a player can tell
 

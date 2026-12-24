@@ -35,7 +35,7 @@ def _state() -> Path:
 
 STATE = _state()
 MAINS = "mains-findings.jsonl"
-ALL = ("seat", "lights", "signs", "ways", "doors", "life", "glaze", "promises", "rooms", "serves", "blocks")
+ALL = ("seat", "lights", "signs", "ways", "doors", "life", "glaze", "promises", "rooms", "serves", "cast", "blocks")
 PROGRAMMES = "newworld/sources/programmes"
 PROGRAMME = "programme.json"   # the name a change to the place's programme goes by here
 # the place files no rule reads (logs, notes, owed lists the built checks read, form ids): they reach nothing
@@ -43,16 +43,16 @@ QUIET = re.compile(r"(^|/)(edits|agent-edits)/|timelog.*\.jsonl$|walk-faults\.js
                    r"\.sh$|talk-seen\.jsonl$|localmap\.json$")
 # which rules a changed file reaches (the first match); a file matched by none reaches every rule
 REACH = (
-    (re.compile(rf"^{PROGRAMME}$"), {"serves"}),
-    (re.compile(r"^spaces/[^/]+/space\.json$"), {"doors", "glaze", "serves"}),
+    (re.compile(rf"^{PROGRAMME}$"), {"serves", "cast"}),
+    (re.compile(r"^spaces/[^/]+/space\.json$"), {"doors", "glaze", "serves", "cast"}),
     (re.compile(r"^spaces/exterior/refs\.jsonl$"), {"seat", "lights", "signs", "ways", "doors", "blocks"}),
-    (re.compile(r"^spaces/[^/]+/refs\.jsonl$"), {"lights", "signs", "doors", "glaze", "rooms"}),
+    (re.compile(r"^spaces/[^/]+/refs\.jsonl$"), {"lights", "signs", "doors", "glaze", "rooms", "cast"}),
     (re.compile(r"^spaces/"), {"doors", "glaze"}),
     (re.compile(r"^kit_blocks\.json$"), {"blocks"}),
     (re.compile(r"^land\.jsonl$"), {"seat", "signs", "ways"}),
     (re.compile(r"^clear\.jsonl$|^paint\.jsonl$"), {"ways"}),
     (re.compile(r"^paths\.jsonl$|^approaches\.json$"), {"ways", "doors"}),
-    (re.compile(r"^people\.jsonl$|^states\.jsonl$|^runner\.json$"), {"life", "promises", "serves"}),
+    (re.compile(r"^people\.jsonl$|^states\.jsonl$|^runner\.json$"), {"life", "promises", "serves", "cast"}),
     (re.compile(r"^promises\.jsonl$|^quests\.jsonl$"), {"promises"}),
     (re.compile(r"^rulings\.jsonl$|^glaze_owed\.jsonl$"), {"glaze"}),
     (re.compile(r"^signs?_owed\.jsonl$|^scales_owed\.jsonl$|^edges_owed\.jsonl$"), {"signs"}),
@@ -212,7 +212,7 @@ def door_spaces(pid: str, mb: str, files: list[str], repo: Path = ROOT) -> set[s
 
 def export_base(pid: str, mb: str, dest: Path, repo: Path = ROOT) -> Path:
     """The place's files at the merge base, from git (the place folder and the shared rulings), under dest."""
-    for path in (f"newworld/places/{pid}", "newworld/places/rulings.jsonl", PROGRAMMES,
+    for path in (f"newworld/places/{pid}", "newworld/places/rulings.jsonl", PROGRAMMES, "newworld/sources/cast_owed.json",
                  f"newworld/sources/people/{pid}.json"):
         blob = subprocess.run(["git", "-C", str(repo), "archive", mb, "--", path], capture_output=True).stdout
         if blob:
@@ -241,7 +241,8 @@ def last_main_commit(pid: str, mb: str, repo: Path = ROOT) -> str:
 RULE_SRC = {"seat": ["tools/places/seat.py"], "lights": ["tools/places/draft/hang.py"],
             "signs": ["tools/places/signhang.py"], "ways": ["tools/places/ways.py"], "doors": ["tools/places/draft/doors.py"],
             "life": ["tools/places/life.py"], "glaze": ["tools/places/rulings.py"],
-            "promises": ["tools/places/promises.py"], "serves": ["tools/places/serves.py"], "rooms": ["tools/places/rooms_rest.py"]}
+            "promises": ["tools/places/promises.py"], "serves": ["tools/places/serves.py"],
+            "cast": ["tools/places/built_first.py"], "rooms": ["tools/places/rooms_rest.py"]}
 
 
 def owner_of(rule: str, pid: str, mb: str, repo: Path = ROOT) -> tuple[str, str]:

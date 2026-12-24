@@ -14,11 +14,12 @@ def main(argv=None) -> int:
     os.environ["ARGONIA_POP_WORK"] = os.path.abspath(os.path.expanduser(a.work))
     extract.run(os.environ["ARGONIA_POP_WORK"])
     # the chain's modules read the pickle when imported, so they are imported only now
-    from . import calc3, final, q2, report_data
+    from . import calc3, final, guards, q2, report_data
     final.main()
     report_data.main()
     q2.main()
     calc3.main()
+    guards.main()
     print("skyrim populations written to", os.environ["ARGONIA_POP_WORK"])
     return 0
 

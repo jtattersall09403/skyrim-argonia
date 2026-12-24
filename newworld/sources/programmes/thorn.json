@@ -1201,7 +1201,8 @@
      "what": "the yard's strongbox"
     }
    ],
-   "errand": "a cart of his was found smashed at the foot of the quarry track, and its driver was not"
+   "errand": "a cart of his was found smashed at the foot of the quarry track, and its driver was not",
+   "beds": 1
   },
   {
    "room": "Canal01Return1",
@@ -1216,7 +1217,8 @@
      "kind": "free-bed",
      "what": "a free bed: a bunk for whoever trains here"
     }
-   ]
+   ],
+   "beds": 2
   },
   {
    "room": "Canal02",
@@ -1233,7 +1235,8 @@
      "item": "Skyrim.esm:01B00E"
     }
    ],
-   "errand": "he is looking for the family of a runaway the Dravels never caught"
+   "errand": "he is looking for the family of a runaway the Dravels never caught",
+   "beds": 2
   },
   {
    "room": "Canal02Return1",
@@ -1250,7 +1253,8 @@
      "seq": 28
     }
    ],
-   "errand": "her brother went to Kharraluhl in her place and has not come up"
+   "errand": "her brother went to Kharraluhl in her place and has not come up",
+   "beds": 2
   },
   {
    "room": "Canal03",
@@ -1265,7 +1269,8 @@
      "what": "saltrice flour, flatbread and cakes",
      "seq": 29
     }
-   ]
+   ],
+   "beds": 1
   },
   {
    "room": "Canal03Return1",
@@ -1276,7 +1281,8 @@
      "what": "buys hides, meat and animal parts from hunters; sells salt, leather and smoked fish",
      "seq": 30
     }
-   ]
+   ],
+   "beds": 2
   },
   {
    "room": "Canal04",
@@ -1290,7 +1296,8 @@
      "kind": "treasure",
      "what": "a box of old field deeds, an Apprentice lock"
     }
-   ]
+   ],
+   "beds": 0
   },
   {
    "room": "Canal04_1",
@@ -1306,7 +1313,8 @@
      "what": "the family chest, an Expert lock"
     }
    ],
-   "errand": "the other side of the field case"
+   "errand": "the other side of the field case",
+   "beds": 4
   },
   {
    "room": "Canal04Return1",
@@ -1316,7 +1324,8 @@
      "kind": "treasure",
      "what": "the box of things found in pockets: coins, a ring, a key nobody has asked for"
     }
-   ]
+   ],
+   "beds": 1
   },
   {
    "room": "Canal04Return1_1",
@@ -1327,7 +1336,8 @@
      "what": "clothes, boots and hoods that nobody came back for, cheap",
      "seq": 31
     }
-   ]
+   ],
+   "beds": 3
   },
   {
    "room": "Canal04Return1_2",
@@ -1342,7 +1352,8 @@
      "what": "his own map of the way down at Kharraluhl"
     }
    ],
-   "errand": "the map helps with the search at Kharraluhl"
+   "errand": "the map helps with the search at Kharraluhl",
+   "beds": 2
   },
   {
    "room": "Canal04Return1_3",
@@ -1353,7 +1364,8 @@
      "what": "a purse he does not dare to spend, an Apprentice lock"
     }
    ],
-   "errand": "his list says which of House Cardruhn's crates weigh too little"
+   "errand": "his list says which of House Cardruhn's crates weigh too little",
+   "beds": 1
   },
   {
    "room": "Canal05",
@@ -1368,7 +1380,8 @@
      "kind": "treasure",
      "what": "finds she has not sold, an Apprentice lock"
     }
-   ]
+   ],
+   "beds": 1
   },
   {
    "room": "Canal05Return1",
@@ -1378,7 +1391,8 @@
      "kind": "treasure",
      "what": "sixteen years of lost property from the tavern, a Novice lock"
     }
-   ]
+   ],
+   "beds": 1
   },
   {
    "room": "Canal06",
@@ -1393,7 +1407,8 @@
      "what": "a skill book, Alteration: taken from the old guild hall",
      "item": "Skyrim.esm:01AFC9"
     }
-   ]
+   ],
+   "beds": 4
   },
   {
    "room": "Canal07",
@@ -1403,7 +1418,8 @@
      "kind": "treasure",
      "what": "the fort road's bribes, in a box with an Adept lock"
     }
-   ]
+   ],
+   "beds": 1
   },
   {
    "room": "Canal08",
@@ -1414,7 +1430,8 @@
      "what": "iron and steel bars, tools, arrows, lamps and linen",
      "seq": 22
     }
-   ]
+   ],
+   "beds": 1
   },
   {
    "room": "Canal08Return1",
@@ -1425,7 +1442,8 @@
      "what": "fine straw cloth, robes and dyed clothes",
      "seq": 32
     }
-   ]
+   ],
+   "beds": 3
   },
   {
    "room": "Canal09",
@@ -1440,7 +1458,8 @@
      "what": "two bribes he never spent, an Adept lock"
     }
    ],
-   "errand": "the filed weight"
+   "errand": "the filed weight",
+   "beds": 1
   },
   {
    "room": "Canal10",
@@ -1455,7 +1474,8 @@
      "kind": "harvest-common",
      "what": "to pick or buy: the drying room's bunches"
     }
-   ]
+   ],
+   "beds": 2
   },
   {
    "room": "Canal11",
@@ -1472,7 +1492,8 @@
      "item": "Skyrim.esm:01AFE8"
     }
    ],
-   "errand": "she is looking for the family of a runaway"
+   "errand": "she is looking for the family of a runaway",
+   "beds": 2
   },
   {
    "room": "Canal11_1",
@@ -1483,7 +1504,8 @@
      "what": "a rented room: two beds, a hearth and a chest of the player's own for as long as it is paid",
      "person": "Hloris Dravel"
     }
-   ]
+   ],
+   "beds": 2
   },
   {
    "room": "Canal12",
@@ -1494,7 +1516,8 @@
      "what": "the best private chest in the city, an Expert lock"
     }
    ],
-   "errand": "carved lintels he paid for at Ysan never came"
+   "errand": "carved lintels he paid for at Ysan never came",
+   "beds": 2
   },
   {
    "room": "Canal12_1",
@@ -1509,7 +1532,8 @@
      "kind": "treasure",
      "what": "her chest, an Expert lock"
     }
-   ]
+   ],
+   "beds": 2
   },
   {
    "room": "Canal13",
@@ -1521,7 +1545,8 @@
      "seq": 34
     }
    ],
-   "errand": "the wreck where a hand took her ankle still has its strongbox"
+   "errand": "the wreck where a hand took her ankle still has its strongbox",
+   "beds": 1
   },
   {
    "room": "Canal13_1",
@@ -1537,7 +1562,8 @@
      "item": "Skyrim.esm:01B01F"
     }
    ],
-   "errand": "the tally names the night the gate of Fort Thornmoth is left open"
+   "errand": "the tally names the night the gate of Fort Thornmoth is left open",
+   "beds": 1
   },
   {
    "room": "Canal14",
@@ -1557,7 +1583,8 @@
      "what": "to pick or buy: Stands-To-Noon buys saltrice the player has cut"
     }
    ],
-   "errand": "the gangs have a fever; the foreman wants the sale of Owings forbidden"
+   "errand": "the gangs have a fever; the foreman wants the sale of Owings forbidden",
+   "beds": 2
   },
   {
    "room": "Canal15",
@@ -1573,7 +1600,8 @@
      "what": "the fish money, a Novice lock"
     }
    ],
-   "errand": "there are lights at Ovezza at night"
+   "errand": "there are lights at Ovezza at night",
+   "beds": 3
   },
   {
    "room": "Canal16",
@@ -1588,7 +1616,8 @@
      "what": "a free bed: a mat for anybody who has worked a day"
     }
    ],
-   "errand": "carry the knife to Tsonac"
+   "errand": "carry the knife to Tsonac",
+   "beds": 3
   },
   {
    "room": "Canal16Stilt",
@@ -1603,7 +1632,8 @@
      "kind": "cooking-pot",
      "what": "a pot to cook at: the smoking fire"
     }
-   ]
+   ],
+   "beds": 2
   },
   {
    "room": "Canal17",
@@ -1618,7 +1648,8 @@
      "what": "a skill book, Block: propping a shutter",
      "item": "Skyrim.esm:01AFDD"
     }
-   ]
+   ],
+   "beds": 2
   },
   {
    "room": "Canal17Stilt",
@@ -1634,7 +1665,8 @@
      "what": "a free bed: she lets a tired stranger try a mat"
     }
    ],
-   "errand": "she will not sell to the locked shed at Coldbrine, and says why"
+   "errand": "she will not sell to the locked shed at Coldbrine, and says why",
+   "beds": 1
   },
   {
    "room": "Canal18",
@@ -1644,7 +1676,8 @@
      "kind": "way-on",
      "what": "Mudreen's spare key to the Ulvarys counting-house"
     }
-   ]
+   ],
+   "beds": 1
   },
   {
    "room": "Canal18Stilt",
@@ -1660,7 +1693,8 @@
      "what": "a Dres overseer's ring he has never explained, a Novice lock"
     }
    ],
-   "errand": "he heard both grandmothers tell how the field was shared out"
+   "errand": "he heard both grandmothers tell how the field was shared out",
+   "beds": 2
   },
   {
    "room": "Canal19",
@@ -1672,7 +1706,8 @@
      "seq": 37
     }
    ],
-   "errand": "she paid for a barge of pots at Inoja and it never came"
+   "errand": "she paid for a barge of pots at Inoja and it never came",
+   "beds": 2
   },
   {
    "room": "Canal19_1",
@@ -1682,7 +1717,8 @@
      "kind": "treasure",
      "what": "the red dye recipe and her purse, in a chest with an Adept lock"
     }
-   ]
+   ],
+   "beds": 1
   },
   {
    "room": "Canal20",
@@ -1698,7 +1734,8 @@
      "what": "leather, strips and hide armour",
      "seq": 30
     }
-   ]
+   ],
+   "beds": 1
   },
   {
    "room": "Canal21",
@@ -1714,7 +1751,8 @@
      "item": "Skyrim.esm:01B015"
     }
    ],
-   "errand": "she wants her family's ancestor mask from the shrine under Kharraluhl"
+   "errand": "she wants her family's ancestor mask from the shrine under Kharraluhl",
+   "beds": 1
   },
   {
    "room": "Canal22",
@@ -1725,7 +1763,8 @@
      "what": "a teacher, Speech, Expert: Quen-Sulei, between hearings",
      "seq": 17
     }
-   ]
+   ],
+   "beds": 1
   },
   {
    "room": "Canal22_1",
@@ -1736,7 +1775,8 @@
      "what": "the Threeth and Vaxeel papers, and what each family left with them, behind an Adept lock"
     }
    ],
-   "errand": "the field case can be read here before it is judged"
+   "errand": "the field case can be read here before it is judged",
+   "beds": 1
   },
   {
    "room": "Canal23",
@@ -1751,7 +1791,8 @@
      "what": "a spell book, Waterbreathing, traded by a ship's mage for a brass lamp"
     }
    ],
-   "errand": "he has touched the wreck's strongbox twice"
+   "errand": "he has touched the wreck's strongbox twice",
+   "beds": 3
   },
   {
    "room": "Canal23Stilt",
@@ -1766,7 +1807,8 @@
      "what": "a skill book, Pickpocket: under the bed",
      "item": "Skyrim.esm:01B022"
     }
-   ]
+   ],
+   "beds": 1
   },
   {
    "room": "Canal24",
@@ -1781,7 +1823,8 @@
      "what": "his fare box, an Apprentice lock"
     }
    ],
-   "errand": "he wants his father's boat found at Ovezza"
+   "errand": "he wants his father's boat found at Ovezza",
+   "beds": 3
   },
   {
    "room": "Canal24Return1",
@@ -1792,7 +1835,8 @@
      "what": "baskets, sacks and straw goods; buys reed and straw",
      "seq": 38
     }
-   ]
+   ],
+   "beds": 3
   },
   {
    "room": "Canal25",
@@ -1808,7 +1852,8 @@
      "what": "the good pieces upstairs, behind an Adept lock"
     }
    ],
-   "errand": "his crew went down at Kharraluhl and has not come up"
+   "errand": "his crew went down at Kharraluhl and has not come up",
+   "beds": 1
   },
   {
    "room": "Canal25Return1",
@@ -1822,7 +1867,8 @@
      "kind": "alchemy-lab",
      "what": "an alchemy bench to use, in the work room"
     }
-   ]
+   ],
+   "beds": 2
   },
   {
    "room": "Canal25Return2",
@@ -1838,7 +1884,8 @@
      "what": "torches and lanterns from the lamp store",
      "seq": 39
     }
-   ]
+   ],
+   "beds": 2
   },
   {
    "room": "Canal25Return2_1",
@@ -1854,7 +1901,8 @@
      "item": "Skyrim.esm:02F837"
     }
    ],
-   "errand": "the notes ask for a welkynd stone cut from the foundations at Tsonac"
+   "errand": "the notes ask for a welkynd stone cut from the foundations at Tsonac",
+   "beds": 2
   },
   {
    "room": "Canal26",
@@ -1865,7 +1913,8 @@
      "what": "cloth off the loom, hoods and wraps",
      "seq": 41
     }
-   ]
+   ],
+   "beds": 7
   },
   {
    "room": "Canal26_1",
@@ -1876,7 +1925,8 @@
      "what": "a skill book, Light Armor: patterns for a quilted coat",
      "item": "Skyrim.esm:01B000"
     }
-   ]
+   ],
+   "beds": 1
   },
   {
    "room": "Canal27",
@@ -1893,7 +1943,8 @@
      "seq": 42
     }
    ],
-   "errand": "the gangs have a fever and need what cures it"
+   "errand": "the gangs have a fever and need what cures it",
+   "beds": 2
   },
   {
    "room": "Canal27_1",
@@ -1907,7 +1958,8 @@
      "kind": "treasure",
      "what": "the medicine chest, a Novice lock"
     }
-   ]
+   ],
+   "beds": 2
   },
   {
    "room": "Canal28",
@@ -1923,7 +1975,8 @@
      "what": "a teacher, Smithing, Journeyman: Weema-Sul, on seams, rivets and leather",
      "seq": 45
     }
-   ]
+   ],
+   "beds": 5
   },
   {
    "room": "Cardruhn",
@@ -1939,7 +1992,8 @@
      "what": "the family chest, an Expert lock"
     }
    ],
-   "errand": "House Cardruhn's line"
+   "errand": "House Cardruhn's line",
+   "beds": 2
   },
   {
    "room": "Cardruhn_1",
@@ -1951,7 +2005,8 @@
      "seq": 1
     }
    ],
-   "errand": "the bills of the Saltrice Queen go over this desk"
+   "errand": "the bills of the Saltrice Queen go over this desk",
+   "beds": 0
   },
   {
    "room": "ConclaveOne",
@@ -1967,7 +2022,8 @@
      "what": "an enchanting table to use, on the open side of the counter",
      "seq": 12
     }
-   ]
+   ],
+   "beds": 1
   },
   {
    "room": "DockTavern",
@@ -1993,7 +2049,8 @@
      "what": "a teacher, Pickpocket, Journeyman: Never-Short, at the corner table by night",
      "seq": 18
     }
-   ]
+   ],
+   "beds": 2
   },
   {
    "room": "GuildGranary",
@@ -2008,7 +2065,8 @@
      "kind": "spell-tome",
      "what": "a spell book, Alteration, Apprentice: in the guild's last locked chest, behind the bins"
     }
-   ]
+   ],
+   "beds": 0
   },
   {
    "room": "HideStore",
@@ -2023,7 +2081,8 @@
      "kind": "treasure",
      "what": "moon sugar in a crate of hides"
     }
-   ]
+   ],
+   "beds": 1
   },
   {
    "room": "MerchantHall",
@@ -2039,7 +2098,8 @@
      "what": "the money room upstairs, behind an Adept lock"
     }
    ],
-   "errand": "Bralsa Hlerith's barge of pots never came; Jeer-Moza's cart of stone was found smashed"
+   "errand": "Bralsa Hlerith's barge of pots never came; Jeer-Moza's cart of stone was found smashed",
+   "beds": 0
   },
   {
    "room": "MothArms",
@@ -2056,7 +2116,8 @@
      "what": "a grindstone to use, upstairs",
      "seq": 1
     }
-   ]
+   ],
+   "beds": 1
   },
   {
    "room": "MothBarracks",
@@ -2068,7 +2129,8 @@
      "what": "a free bed: one guest's bed, for a traveller who has paid the toll",
      "seq": 4
     }
-   ]
+   ],
+   "beds": 9
   },
   {
    "room": "MothBond",
@@ -2085,7 +2147,8 @@
      "what": "a skill book, Lockpicking: taken from a prisoner",
      "item": "Skyrim.esm:01B01A"
     }
-   ]
+   ],
+   "beds": 2
   },
   {
    "room": "MothCaptain",
@@ -2102,7 +2165,8 @@
      "seq": 3
     }
    ],
-   "errand": "moon sugar goes through the gate, and the captain's papers show who signs for it"
+   "errand": "moon sugar goes through the gate, and the captain's papers show who signs for it",
+   "beds": 1
   },
   {
    "room": "Nine",
@@ -2112,7 +2176,8 @@
      "kind": "shrine-blessing",
      "what": "a blessing: five small shrines, each with its own blessing"
     }
-   ]
+   ],
+   "beds": 0
   },
   {
    "room": "Nine_1",
@@ -2122,7 +2187,8 @@
      "kind": "treasure",
      "what": "the chapel's collection box and an old amulet in the locked chest"
     }
-   ]
+   ],
+   "beds": 1
   },
   {
    "room": "NineReturn1",
@@ -2137,7 +2203,8 @@
      "kind": "cooking-pot",
      "what": "a pot to cook at: the lodgers' hearth"
     }
-   ]
+   ],
+   "beds": 1
   },
   {
    "room": "NineReturn1_1",
@@ -2152,7 +2219,8 @@
      "kind": "treasure",
      "what": "lodgers' chests, Novice and Apprentice locks"
     }
-   ]
+   ],
+   "beds": 4
   },
   {
    "room": "OldKeep",
@@ -2168,7 +2236,8 @@
      "what": "the chest of seized weapons"
     }
    ],
-   "errand": "a bounty is paid here; two hands have run from the fields and the captain will not chase them"
+   "errand": "a bounty is paid here; two hands have run from the fields and the captain will not chase them",
+   "beds": 1
   },
   {
    "room": "OldKeepReturn1",
@@ -2182,7 +2251,8 @@
      "kind": "armour-workbench",
      "what": "an armour bench to use, in the arms room"
     }
-   ]
+   ],
+   "beds": 16
   },
   {
    "room": "OldKeepReturn1_1",
@@ -2197,7 +2267,8 @@
      "kind": "treasure",
      "what": "the card table's stake and the corporals' chests"
     }
-   ]
+   ],
+   "beds": 6
   },
   {
    "room": "ResinShop",
@@ -2213,7 +2284,8 @@
      "what": "an alchemy bench to use, in the shop, on the visitor's side",
      "seq": 10
     }
-   ]
+   ],
+   "beds": 1
   },
   {
    "room": "ResinShopReturn1",
@@ -2228,7 +2300,8 @@
      "kind": "harvest-rare",
      "what": "to take: resin and dried roots on the racks, for whoever gets in"
     }
-   ]
+   ],
+   "beds": 0
   },
   {
    "room": "Riana",
@@ -2240,7 +2313,8 @@
      "item": "Skyrim.esm:01B236"
     }
    ],
-   "errand": "the survey of the old Dres fields is gone from the shelf"
+   "errand": "the survey of the old Dres fields is gone from the shelf",
+   "beds": 0
   },
   {
    "room": "Riana_1",
@@ -2250,7 +2324,8 @@
      "kind": "treasure",
      "what": "the keeper's locked chest: the books too valuable to lend, a spell tome among them"
     }
-   ]
+   ],
+   "beds": 1
   },
   {
    "room": "SaintRoris",
@@ -2261,7 +2336,8 @@
      "what": "a blessing: cures disease and gives Resist Disease for eight hours",
      "seq": 19
     }
-   ]
+   ],
+   "beds": 0
   },
   {
    "room": "SaintRorisReturn1",
@@ -2276,7 +2352,8 @@
      "what": "a skill book, Restoration: on the vestry shelf",
      "item": "Skyrim.esm:01B016"
     }
-   ]
+   ],
+   "beds": 8
   },
   {
    "room": "SaltriceQueen",
@@ -2291,7 +2368,8 @@
      "what": "the fight in the hold"
     }
    ],
-   "errand": "two story lines end here"
+   "errand": "two story lines end here",
+   "beds": 4
   },
   {
    "room": "StoneMarket",
@@ -2303,7 +2381,8 @@
      "seq": 50
     }
    ],
-   "errand": "one of the city weights has been filed, and he wants to know by whom"
+   "errand": "one of the city weights has been filed, and he wants to know by whom",
+   "beds": 0
   },
   {
    "room": "TearFactors",
@@ -2314,7 +2393,8 @@
      "what": "Tear wine and a good dinner",
      "seq": 47
     }
-   ]
+   ],
+   "beds": 1
   },
   {
    "room": "TearFactors_1",
@@ -2329,7 +2409,8 @@
      "kind": "treasure",
      "what": "two traders' chests, Adept locks"
     }
-   ]
+   ],
+   "beds": 2
   },
   {
    "room": "ThornPalace",
@@ -2344,7 +2425,8 @@
      "what": "the good silver in the dining room, for a thief"
     }
    ],
-   "errand": "Nevena Xal-Tuun pays for the captives log from the wreck down the coast"
+   "errand": "Nevena Xal-Tuun pays for the captives log from the wreck down the coast",
+   "beds": 5
   },
   {
    "room": "TollClerk",
@@ -2355,7 +2437,8 @@
      "what": "paper, ink, blank contracts and copied books",
      "seq": 51
     }
-   ]
+   ],
+   "beds": 2
   },
   {
    "room": "TollClerkReturn1",
@@ -2370,7 +2453,8 @@
      "kind": "treasure",
      "what": "forty years of tolls, and the interest Publius Voren took, in a locked chest"
     }
-   ]
+   ],
+   "beds": 0
   },
   {
    "room": "TwoLanterns",
@@ -2386,7 +2470,8 @@
      "seq": 52
     }
    ],
-   "errand": "the way into the Chainbreakers' work in Thorn"
+   "errand": "the way into the Chainbreakers' work in Thorn",
+   "beds": 7
   },
   {
    "room": "TwoLanternsReturn1",
@@ -2401,7 +2486,8 @@
      "what": "a skill book, Sneak: read to the people who wait here",
      "item": "Skyrim.esm:01B020"
     }
-   ]
+   ],
+   "beds": 6
   },
   {
    "room": "Ulvarys",
@@ -2412,7 +2498,8 @@
      "what": "the strongbox of 400 gold behind an Expert lock, two watchmen by night"
     }
    ],
-   "errand": "the roll of Owings is stolen from here by night"
+   "errand": "the roll of Owings is stolen from here by night",
+   "beds": 2
   },
   {
    "room": "Vicecanons",
@@ -2423,7 +2510,8 @@
      "what": "the locked chest of stolen goods: what the watch took from the player is here"
     }
    ],
-   "errand": "the captives log is handed in here"
+   "errand": "the captives log is handed in here",
+   "beds": 0
   },
   {
    "room": "Vicecanons_1",
@@ -2435,7 +2523,8 @@
      "item": "Skyrim.esm:01B00A"
     }
    ],
-   "errand": "the Threeth and Vaxeel field case is heard here"
+   "errand": "the Threeth and Vaxeel field case is heard here",
+   "beds": 0
   },
   {
    "room": "Votives",
@@ -2446,7 +2535,8 @@
      "what": "lamp oil, torches, candles, incense and offerings",
      "seq": 53
     }
-   ]
+   ],
+   "beds": 1
   },
   {
    "room": "WestForge",
@@ -2473,7 +2563,8 @@
      "seq": 6
     }
    ],
-   "errand": "he pays well for the Velothi bronze in the fallen tower at Balormaak"
+   "errand": "he pays well for the Velothi bronze in the fallen tower at Balormaak",
+   "beds": 2
   }
  ]
 }

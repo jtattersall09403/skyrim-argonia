@@ -21,7 +21,7 @@ place's own files hold those facts and every description of a room or a street i
 | `who`, `rule` | the peoples, how they live, who rules, the law | the place record's notes, `held_by`, `demographics`, `influences`; the lore; `place_law` |
 | `needs` | each building, room, spot or street the place must have, what must be true of it, `firm` or `soft`, where it is in the kit, whether it is met | the record's gives (`gives`: `<site>/<seq>`), the stories' "What each quest needs of its places" tables (`story`: the keys `needs open` prints), the quest records' placements, `ties.jsonl`, `place-law`, his rulings |
 | `people` | each person or group with a role: where they sleep, where they work, their day, how many beds | the quest records, the gives, the ties, the record's people note |
-| `rooms` | every room behind a door from outside: its `use`, and its `gives`, what the player gets, uses or learns there (`tools/places/serves.py` holds the shape); a fort built with the city has its rows here under its `site` | `place-design`, What each door gives |
+| `rooms` | every room behind a door from outside: its `use`, and its `gives`, what the player gets, uses or learns there (`tools/places/serves.py` holds the shape), and its `beds`, the places to sleep the kit built in it (`built_first beds`); a fort built with the city has its rows here under its `site` | `place-design`, What each door gives |
 | `day` | the hours a usual person keeps, so the spots for a meal, a drink, a prayer, a wash and a seat | `place-npcs` |
 | `forbidden` | what must not be there | the law, the lore, his rulings |
 | `soft` | the estimates the build overwrites | the record's population and footprint |

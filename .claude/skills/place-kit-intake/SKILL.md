@@ -437,7 +437,9 @@ a weaver's, a seat, a strongbox), its outdoor stations (moored boats, rafts and 
 pitches, carts and coach stops) and the signs and banners the kit hung on it; then every kit sign with its pose.
 Read it with the building names before the cast is designed (`place-design`, The cast, which also needs the
 place's call of who runs it and its `the_state` entries first): it is the place's list of services, each staffed,
-and its things are given out by `place-design`, Built things first (an empty pitch is made up from the kit's own
+which is made only when each room has its use and its beds in the programme (`python -m tools.places built_first beds
+<place> <the kit's cities/<city>>`, again whenever the kit's commit changes), and its things are given out by
+`place-design`, Built things first (an empty pitch is made up from the kit's own
 pieces there); a travel server stands at the boat or stop the kit built. The kit's signs are kept as it
 placed them (`place-signs`, A kit-built place's signs); where a light kit leaves a spot for a sign of ours
 (`reservations.json`, role `sign`), `refs` hangs the held piece it asks for, a trade disc on an arm with a second one

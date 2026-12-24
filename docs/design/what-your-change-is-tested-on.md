@@ -114,6 +114,11 @@ command (`git rebase origin/main`, then `python -m tools.places refresh <place>`
   record, and each race is cast within a whole person of its count, or the entry says why not (`strays`). The place's
   draft check, in `make land`, runs it; `python -m tools.places demographics <place>` shows it.
 
+- A place's cast is made from its built rooms, in the owner's order (**built_first**): each person has their class
+  (`cast`), nobody sleeps in an added bed while a built one is free or a later class's, no building sleeps more people
+  at once than it has beds, a city has the guards Skyrim's cities of its size have for their people, and the people source is marked with the rooms it was made from. `python -m tools.places
+  built_first <place>` (a second), run by the draft check and by the lane check on a change to the people, the rooms or
+  the programme; a room's changed use or beds asks for the cast to be gone through and `built_first settle <place>`.
 - Every building gives the player something (**serves**): each room behind an outside door has its row in the `rooms`
   of the place's programme (`newworld/sources/programmes/`), and a city's or town's shares hold: homes at most a quarter
   (a town two fifths), at least half the doors open by day, at most a fifth of the homes empty for the player.

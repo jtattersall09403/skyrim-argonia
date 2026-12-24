@@ -9,7 +9,7 @@ settlement is the topmost ancestor location keyed city, town, Orc stronghold or 
 inside a village fold into it) else the nearest keyed farm, mill, mine, camp, fort or inn. Exterior actors and objects in
 cells with no location are given the nearest load door's settlement within 10,000 units (city), 6,000 (town), 4,500
 (other): counts at a settlement's edge are therefore a little soft, and a hold's guards are counted for both allegiances
-(halve a city's guards). Guard counts do not enter "residents". Names cannot be read (no strings), so "named" means a
+(section 2, Guards, has the ones on duty). Guard counts do not enter "residents". Names cannot be read (no strings), so "named" means a
 Unique NPC with a name.
 Not measured: Morrowind (see its section: UESP returned 403 and no Morrowind data is on the machine); scenes and hellos
 (2,141 SCEN records are in `out/scen.jsonl`, not analysed); package conditions; the engine's own start-time behaviour.
@@ -103,6 +103,32 @@ a village and 42% on a farm. Skyrim keeps 2 to 4 people per enterable interior. 
 resident who attacks on sight; a camp of people who do is a bandit camp. The most people any small working place holds
 (a farm, a mill, an inn, a hunter's or fisher's camp) is 5, and the most of them outdoors is 3; Left Hand Mine's 8, over
 four interiors, is the most any place without a hall holds. Docks, lighthouses and caravans carry no people of their own.
+
+### Guards
+
+Measured 2026-12-24 from the same five files (`guards_at_start.json`, written by `python -m tools.places.skyrim_populations`):
+each placed guard whose enabling marker is on at a new game's start, so the garrison of the side that does not hold the
+place is left out. People of the city's guard faction who are no guards (the Companions, a visiting commander) are left out too.
+
+| Place | guards | other residents | guards for each | doors to interiors |
+|---|---|---|---|---|
+| Solitude | 30 | 72 | 0.42 | 49 |
+| Whiterun | 32 | 60 | 0.53 | 41 |
+| Windhelm | 27 | 54 | 0.50 | 28 |
+| Riften | 33 | 77 | 0.43 | 45 |
+| Markarth | 38 | 58 | 0.66 | 23 |
+| Raven Rock | 12 | 25 | 0.48 | 14 |
+| Falkreath | 11 | 18 | 0.61 | 12 |
+| Dawnstar | 10 | 27 | 0.37 | 16 |
+| Morthal | 9 | 16 | 0.56 | 10 |
+| Winterhold | 3 | 12 | 0.25 | 7 |
+| Riverwood, Rorikstead, Ivarstead, Shor's Stone, Dragon Bridge, Kynesgrove, Darkwater Crossing | 2 to 4 | 4 to 14 | 0.21 to 0.75 | 2 to 7 |
+| Karthwasten, Stonehills | 0, 1 | 7, 7 | | 6, 2 |
+
+By their packages, each of Riften's three gates has a guard outside at all hours, and one inside by day and another by
+night; its keep has four at the jarl's side and on patrol in each shift, its jail four. Morthal, a hold capital, has two at
+posts and two on patrol in each shift, and a jailer. Of the cities' 160 guards 70 have a sleep package of their own, by day or
+by night; 82 have none and stand or walk their post at all hours; 8 take their packages from a template and are not counted. Riverwood's three and Rorikstead's two all walk a patrol.
 
 ### The rule each of our kinds takes
 

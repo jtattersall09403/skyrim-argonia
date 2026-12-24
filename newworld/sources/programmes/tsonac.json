@@ -926,7 +926,8 @@
      "kind": "knowledge",
      "what": "the council says what it would pay to have the caravan road open again"
     }
-   ]
+   ],
+   "beds": 0
   },
   {
    "room": "TreeMindersHall",
@@ -946,7 +947,8 @@
      "kind": "treasure",
      "what": "the pupil's locked chest"
     }
-   ]
+   ],
+   "beds": 2
   },
   {
    "room": "ListeningRoom",
@@ -969,7 +971,8 @@
      "what": "a book on Alteration on the teaching shelf",
      "item": "Skyrim.esm:01AFCB"
     }
-   ]
+   ],
+   "beds": 0
   },
   {
    "room": "DreamLodgings",
@@ -979,7 +982,8 @@
      "kind": "free-bed",
      "what": "a mat for a stranger who has come to hear the Hist's dreams"
     }
-   ]
+   ],
+   "beds": 3
   },
   {
    "room": "ElderEast",
@@ -993,7 +997,8 @@
      "kind": "law",
      "what": "the locked chest of stolen goods the council has taken back"
     }
-   ]
+   ],
+   "beds": 2
   },
   {
    "room": "ElderWest",
@@ -1012,7 +1017,8 @@
      "what": "clothes, robes and door mats Nindu-Sei weaves, sold in the front rooms",
      "person": "Nindu-Sei"
     }
-   ]
+   ],
+   "beds": 2
   },
   {
    "room": "HighWatch",
@@ -1027,7 +1033,8 @@
      "what": "Captain Zeem-Kolai teaches Block to a visitor who pays",
      "person": "Zeem-Kolai"
     }
-   ]
+   ],
+   "beds": 2
   },
   {
    "room": "LowWatch",
@@ -1037,7 +1044,8 @@
      "kind": "treasure",
      "what": "a locked chest of goods taken off the rafts"
     }
-   ]
+   ],
+   "beds": 2
   },
   {
    "room": "MasonWest",
@@ -1055,7 +1063,8 @@
      "kind": "grindstone",
      "what": "the grindstone the chisels are sharpened on, free to use"
     }
-   ]
+   ],
+   "beds": 2
   },
   {
    "room": "MasonEast",
@@ -1069,7 +1078,8 @@
      "kind": "knowledge",
      "what": "Ruxan-Tel says where the north seam lies, which he found and lost"
     }
-   ]
+   ],
+   "beds": 2
   },
   {
    "room": "QuarryHouse",
@@ -1079,7 +1089,8 @@
      "kind": "treasure",
      "what": "the quarrymen's locked chest of shared pay"
     }
-   ]
+   ],
+   "beds": 4
   },
   {
    "room": "QuarryBunks",
@@ -1094,7 +1105,8 @@
      "what": "Rexu buys stolen goods in the evening, by his bunk",
      "person": "Rexu"
     }
-   ]
+   ],
+   "beds": 5
   },
   {
    "room": "HuntersHouse",
@@ -1114,7 +1126,8 @@
      "what": "Ajum-Wei, who leads the hunters, teaches Archery",
      "person": "Ajum-Wei"
     }
-   ]
+   ],
+   "beds": 3
   },
   {
    "room": "SmokeHouse",
@@ -1134,7 +1147,8 @@
      "kind": "treasure",
      "what": "a small locked chest"
     }
-   ]
+   ],
+   "beds": 0
   },
   {
    "room": "Wheelwright",
@@ -1145,7 +1159,8 @@
      "what": "bows, arrows and wooden shields from Bol-Teeth, who has made more wheels than anyone needs",
      "seq": 22
     }
-   ]
+   ],
+   "beds": 1
   },
   {
    "room": "CartStore",
@@ -1155,7 +1170,8 @@
      "kind": "treasure",
      "what": "a locked chest with the arms of the caravan's three dead guards"
     }
-   ]
+   ],
+   "beds": 0
   },
   {
    "room": "GamMeeshHouse",
@@ -1170,7 +1186,8 @@
      "kind": "treasure",
      "what": "his locked chest"
     }
-   ]
+   ],
+   "beds": 2
   },
   {
    "room": "QuayHouse",
@@ -1191,7 +1208,8 @@
      "what": "a pot to cook at",
      "seq": 15
     }
-   ]
+   ],
+   "beds": 4
   },
   {
    "room": "CaravanHouse",
@@ -1205,7 +1223,8 @@
      "kind": "knowledge",
      "what": "Drexal-Tei says where the road is cut and what became of the last cart"
     }
-   ]
+   ],
+   "beds": 4
   },
   {
    "room": "RaftStore",
@@ -1215,7 +1234,8 @@
      "kind": "treasure",
      "what": "the raft crew's locked chest of fares"
     }
-   ]
+   ],
+   "beds": 2
   },
   {
    "room": "CarversYard",
@@ -1235,7 +1255,8 @@
      "what": "amulets Iskeel-Va has polished, sold at the counter",
      "person": "Iskeel-Va"
     }
-   ]
+   ],
+   "beds": 0
   },
   {
    "room": "CarversHomes",
@@ -1245,7 +1266,8 @@
      "kind": "treasure",
      "what": "the carvers' locked chest, with their best amulets"
     }
-   ]
+   ],
+   "beds": 4
   },
   {
    "room": "MarketHomes",
@@ -1255,7 +1277,8 @@
      "kind": "treasure",
      "what": "Peexu-Rai's locked chest of takings from the cloth stall"
     }
-   ]
+   ],
+   "beds": 3
   },
   {
    "room": "FruitReturn",
@@ -1266,7 +1289,8 @@
      "what": "gourds, yams, sugar cane and leaves from Veelah-Mai",
      "seq": 19
     }
-   ]
+   ],
+   "beds": 0
   },
   {
    "room": "CookRow",
@@ -1285,7 +1309,8 @@
      "kind": "oven",
      "what": "an oven anyone may bake in"
     }
-   ]
+   ],
+   "beds": 0
   },
   {
    "room": "ApothecaryStores",
@@ -1300,7 +1325,8 @@
      "what": "a book on Alchemy among the finished potions",
      "item": "Skyrim.esm:01AFC6"
     }
-   ]
+   ],
+   "beds": 0
   },
   {
    "room": "SapSeller",
@@ -1320,7 +1346,8 @@
      "kind": "treasure",
      "what": "her locked chest"
     }
-   ]
+   ],
+   "beds": 2
   }
  ]
 }

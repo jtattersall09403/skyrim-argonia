@@ -9,7 +9,8 @@ the Skyrim kind each resembles (q2.json), and each person is classed by how they
 How to run (reads the game's Data folder, ARGONIA_GAME_ROOT or ~/games/skyrimse; about two minutes):
     python -m tools.places.skyrim_populations [--work DIR]
 Everything is written into DIR (default ~/.argonia/scratch/skyrim-populations/): db.pkl, places2.json, calc3.json,
-q2.json and skyrim_places.csv. Nothing is written into the repo.
+q2.json, guards_at_start.json (each place's guards on
+duty at a new game's start) and skyrim_places.csv. Nothing is written into the repo.
 
 The numbers and what they mean are in docs/research/skyrim/people-in-places.md section 2.
 """

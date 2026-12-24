@@ -2,6 +2,7 @@
  "place_id": "giovesse",
  "about": "The people of Castle Giovesse, the squatters' hamlet of three huts below the ruined ducal castle on Castle Road above Gideon: the cast as built (the keykeeper's shelter sleeps two, the yam-growers' hut one, the guest hut is kept for visitors).",
  "guard_body": null,
+ "cast_from": "a14da44228ce",
  "households": [
   {
    "id": "giovesse.household.Outshut2",
