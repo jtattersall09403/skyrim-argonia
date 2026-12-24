@@ -306,7 +306,7 @@
    "lore": {
     "has": "Some reclusive Argonians live in underground caves.",
     "source": "UESP Lore:Argonian, quoted in docs/research/places-of-wonder.md:417",
-    "changed": "what made the cave: miners dug a slanting seam of ore out of a cliff, and the homes are in the gap",
+    "changed": "what made the cave, because miners dug a slanting seam of ore out of a cliff and the homes are in the gap",
     "also": "tin and copper chimes hung by the hundred: story/lore/topics/lost-peoples.md:25-26"
    },
    "design": {
@@ -319,7 +319,7 @@
     "form": "The street is the floor of the seam. House fronts of old fieldstone, patched in wood and thatch, close off the wide places one above another. The forge is open to the air, with moulds of river clay drying along its wall. New chimes hang on the masts to be tried in the wind. The mine door is at the top of the street.",
     "under": {
      "scale": "large",
-     "text": "Galleries follow the seam down into the hill, held up by pillars of rock that the miners left. The last is closed with a wall of clay as thick as a man's arm is long. The palm prints of the people who smoothed it are on the outside, one beside another from floor to roof."
+     "text": "Galleries follow the seam down into the hill, between pillars of rock that the miners left. The last is closed with a wall of clay as thick as a man's arm is long. The palm prints of the people who smoothed it are on the outside, one beside another from floor to roof."
     },
     "reason": "The ore lay in one sheet. Taking it out left a roofed space with a view down the path. The green stain, the pick marks overhead and the pillars show how it was made.",
     "water": "A drip from the roof fills a stone trough beside the forge.",
@@ -603,7 +603,7 @@
    "lore": {
     "has": "The Kothringi buried their dead in cairns adorned with glass beads.",
     "source": "story/lore/topics/lost-peoples.md:37",
-    "changed": "where the cairns stand: the summit is bare rock and the fallen stone lay in the cavern beneath it"
+    "changed": "where the cairns stand, because the summit is bare rock and the fallen stone lay in the cavern beneath it"
    },
    "design": {
     "what": "cairn hall under a bare summit",
@@ -615,9 +615,9 @@
     "form": "The mast is stepped in a socket cut in the rock. Its head hangs over the crack with an iron hook. The ropes have worn grooves in the lip. The stays are twisted from strands of metal and run to a ring of stone posts. An iron fire-basket stands on the flat rock behind. Steps go down one side of the crack.",
     "under": {
      "scale": "large",
-     "text": "The cavern is as wide as the hill. Cairns taller than a man stand in it so close together that a walker has to turn sideways between some of them. Beads are set in every one and in the walls behind. A torch wakes them for a few paces round. At the far end is a small vault with a bronze gate, where the headmen lie."
+     "text": "The cavern is as wide as the hill. Cairns taller than a man stand in it so close together that a walker has to turn sideways between some of them. Beads are set in every one and in the walls behind. A torch lights them up close by. At the far end is a small vault with a bronze gate, where the headmen lie."
     },
-    "reason": "The soil of the ridge is too thin for a grave. Slabs that had fallen from the cavern's roof were there to build with. The hook, the grooves and a sling of rope at the bottom show how the dead came down.",
+    "reason": "The soil of the ridge is too thin for a grave. Slabs that had fallen from the cavern's roof were there to build with. The hook is still there, the grooves are worn deep, and a sling of metal rope lies at the bottom.",
     "water": "Rain in hollows of the rock.",
     "plants": "Thorn scrub below the summit, and none on it.",
     "now": "The fire-basket is cold and the mender's blanket lies beside it.",
@@ -1170,7 +1170,7 @@
    "lore": {
     "has": "The Kothringi lived in round stone huts with chimneys.",
     "source": "story/lore/topics/kothringi.md:16-17",
-    "changed": "where the huts are: the hilltop is swept by the wind, so they are sunk in it and only the chimneys stand out"
+    "changed": "where the huts are, because the hilltop is swept by the wind; they are sunk in it and only the chimneys stand out"
    },
    "design": {
     "what": "watch-huts sunk in a hilltop",
@@ -1184,7 +1184,7 @@
      "scale": "small",
      "text": "Four round stone huts in a row under the hill, roofed with corbelled slabs. Soot has coated each in its own colour: grey, white, brown and black. In the black one the snake lies across the hearth with its tail up the flue. A crevice behind it goes out among the boulders."
     },
-    "reason": "A chimney on this skyline can be seen from every hamlet of the ridge. Scratched beside each hearth is a drawing of what its smoke tells.",
+    "reason": "A chimney on this skyline can be seen from every hamlet of the ridge. Beside each hearth a drawing is scratched in the soot, of a calm man, a walking man or a running one.",
     "water": "A rain-butt by the door.",
     "plants": "Short turf, dark with soot on the side away from the wind.",
     "now": "The two tallest chimneys are cold.",
@@ -1474,7 +1474,7 @@
    "lore": {
     "has": "Ceramic is commonplace among Argonians.",
     "source": "story/lore/topics/material-culture.md:71-72",
-    "changed": "how deep the clay was dug: the coast has clay and no stone, and one pit went down until the sea broke in"
+    "changed": "how deep the clay was dug, because the coast has clay and no stone and one pit went down until the sea broke in"
    },
    "design": {
     "what": "harbour inside a clay hill",
@@ -1581,7 +1581,7 @@
     },
     {
      "aspect": "history",
-     "text": "Cantemiric Velothi, settlers from the north, held no land here but the rock. It had room for a house and none for graves. Each lord founded his tomb on the sea bed beside his father's and hung a door off his father's roof. The Flu of 2E 560 took the house while the seventh was being built.",
+     "text": "Cantemiric Velothi, settlers from the north, had no land here but the rock. It had room for a house and none for graves. Each lord founded his tomb on the sea bed beside his father's and hung a door off his father's roof. The Flu of 2E 560 took the house while the seventh was being built.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1793,7 +1793,7 @@
    "lore": {
     "has": "Velothi style is seen in ancestral tombs, ancient towers and Temple buildings.",
     "source": "UESP Lore:Dunmer",
-    "changed": "where the tombs stand: the rock had no room for graves, so they were raised in the sea",
+    "changed": "where the tombs stand, because the rock had no room for graves and they were raised in the sea",
     "also": "the settlers of this coast: story/lore/topics/lost-peoples.md:122-124"
    },
    "design": {
@@ -2091,7 +2091,7 @@
    "lore": {
     "has": "Villages of this coast went quiet when the Flu came and were never lived in again.",
     "source": "story/lore/topics/lost-peoples.md:134-137",
-    "changed": "how much of the house still shows: it stands on a beach, and the wind has buried it to the roofs"
+    "changed": "how much of the house still shows, because it stands on a beach and the wind has buried it to the roofs"
    },
    "design": {
     "what": "house drowned in a dune",
@@ -2422,7 +2422,7 @@
    "lore": {
     "has": "Argonian totems of wood, mud and plumage rear up \"like a malformed golem\".",
     "source": "story/lore/topics/material-culture.md:30-31",
-    "changed": "the material of the plumage: a battle left its swords in this ground",
+    "changed": "the material of the plumage, because a battle left its swords in this ground",
     "also": "the Arnesian War: story/lore/regions/thornmarsh-and-east.md:45-49"
    },
    "design": {
@@ -2462,7 +2462,7 @@
       "turf trench roof"
      ]
     },
-    "interiors": "The trench: a lived-in half and a shut half."
+    "interiors": "The trench, half of it lived in and half shut."
    }
   },
   {
@@ -2803,7 +2803,7 @@
    "lore": {
     "has": "Mephala the Spider led the Velothi of this coast into Black Marsh, and her cults bred giant spiders.",
     "source": "story/lore/topics/loading-facts.md:704; UESP Lore:Mephala",
-    "changed": "how the house stands now: the Flu killed the keepers and left the spiders, which have spun it over from wall to wall"
+    "changed": "how the house stands now, because the Flu killed the people and left the spiders, which have spun it over from wall to wall"
    },
    "design": {
     "what": "Velothi house roofed in silk",
@@ -2832,7 +2832,7 @@
     "quest_needs": [
      {
       "quest": "House Cardruhn 10",
-      "needs": "three nested courts; the steward's ghost with the ring of the lord's house; the ring's box with Ervyn's letter; Dalvela's apprentice and the dead he has raised; a hired archer on the reed path; the water-filled cistern that is swum to reach the lower halls"
+      "needs": "three nested courts; the steward's ghost with the ring of the lord's house; the ring's box with Ervyn's letter; Dalvela's apprentice with his raised dead; a hired archer on the reed path; the water-filled cistern that is swum to reach the lower halls"
      },
      {
       "quest": "Arorha's tablet",
@@ -3104,7 +3104,7 @@
    "lore": {
     "has": "Argonian uxith, or nests, hung along the cliffs at Mazzatun.",
     "source": "story/lore/topics/loading-facts.md:255; an uxith is \"nest, home, bed\", which are one thing to the Saxhleel: docs/research/place-names.md:353",
-    "changed": "what they hang from: the shore is flat sand with one great tree leaning over it"
+    "changed": "what they hang from, because the shore is flat sand with one great tree leaning over it"
    },
    "design": {
     "what": "nest-houses hung in one tree",
