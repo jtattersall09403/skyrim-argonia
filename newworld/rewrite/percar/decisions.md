@@ -46,13 +46,13 @@ Checked at the start, and again before the end.
 ### 2. `logging-camp-m20-m107`: Giant's Timber (was The Giant's Chair). New idea
 
 - **Form**: great timber, a form found here. Dead red gums have been pushed over all the way up a steep hillside, and the trunks have rolled down and jammed in the valley's narrow foot, heaped across one another as high as a tower. The woodcutters' house stands in a gap at the bottom. **Met from afar.**
-- **Sentence**: the lore has marsh giants that knock down dead trees; here, because the hillside is steep and the valley under it is narrow, every tree that they push over ends in the same place. The change is the number.
+- **Sentence**: the lore has marsh giants that knock down dead trees; here, because a hillside that the Burn's gas killed (`story/lore/soulrest.md:39`) is steep and the valley under it is narrow, every tree that they push over ends in the same place. The change is the number.
 - **Citation**: `story/lore/topics/fauna-hazards.md:17`: marsh giants "knock down dead trees, turn soil, suppress invasive fungi, encourage moss, hinder loggers".
 - **Maker, and why here**: the giants and the slope. The trunks at the bottom of the heap are brown rot and those at the top still have bark. The player finds root-pits all the way up the hill, claw marks in the bark just above a man's reach, and every trunk lying with its head downhill.
 - **Act**: walks up the trunks, from one to the next, to the top of the heap, and goes down between them to what they buried.
 - **Under**: a long saw pit cut in the clay by the old concession, roofed over by the heap, with a walk between the trunks that leads down to it. Giant spiders have webbed the gaps.
 - **Takes**: the Concession Axe, a great felling axe (a battleaxe), left on the saw-bench in the pit. It takes the stamina of whoever it cuts (a vanilla effect).
-- **Trouble now**: the three woodcutters saw their logs from the foot of the heap, because the Hist urge Argonians to avoid the giants and none of them will go up the hill after dark. The foot is nearly sawn through. The props under the trunks have cracked, and the house is beneath them.
+- **Trouble now**: the three woodcutters saw the sound trunks out of the lower side of the heap, because the Hist urge Argonians to avoid the giants and none of them will go up the hill after dark. That side is nearly sawn through. The props under the trunks have cracked, and the house is beneath them.
 - **Outline**: one steep jumble of crossed trunks 20 metres high, long butts sticking out at both sides, with a small lit house in the bottom of it.
 - **Name**: Giant's Timber, plain English, given by the woodcutters for whose felling it is. Like Broken Tusk (Shadowfen).
 - **What the quests need**: the foreman, a logger who dices, the haul track, the log yard, and the cart hidden among the red gums at the camp's edge.
@@ -61,16 +61,16 @@ Checked at the start, and again before the end.
 
 ### 3. `mine-m17-m106`: Blackdrift. New idea
 
-- **Form**: fungus (given). Three ink-black caps as wide as house roofs lean together over the burnt headworks of a mine, and pale shelves of fungus go down the shaft. **Met from afar**, and again inside.
-- **Sentence**: the lore has invasive fungus that the marsh giants keep down; here, because the concession felled every tree on this hill for its props and no giant has had a reason to walk it since, the fungus has gone unchecked. The change is its size, and that size is ours.
-- **Citation**: `story/lore/topics/loading-facts.md:350`: "Marsh giants of Blackwood fell dead trees, keep invasive fungus down". The mine and its burning: `story/lore/soulrest.md:41`.
+- **Form**: fungus (given). Three caps as wide as house roofs lean together over the burnt headworks of a mine. They are black above with the old coal dust and glow pale underneath, and shelves of the same growth go down the shaft. **Met from afar**, and again inside.
+- **Sentence**: the lore has lucan mold, which glows with a pale phosphorescence; here, because a whole hill's timber lies rotting in one wet mine, it has grown as large as what it had to feed on. The change is its size, and that size is ours.
+- **Citation**: `story/lore/topics/loading-facts.md:130` (`fact.lilmoth-plants`): "So does lucan mold, which glows with a pale phosphorescence." The mine and its burning: `story/lore/soulrest.md:41`.
 - **Maker, and why here**: growth. All the timber of the hill was in the mine when the tribes burned it, and the fungus feeds on that. The player finds each stalk rooted in a charred beam and none in the clay beside it.
 - **Act**: swims a flooded gallery, a short dive under black water with pale fungus along the roof beams for its only light.
 - **Under**: three levels of wet drifts, their props and roofs overgrown with pale shelves that give a low light, the flooded gallery, a fall of stone, and beyond it the overseers' strongroom, where marsh centipedes breed on the rot.
 - **Takes**: the Centipede Cuirass, light armour of layered black shell that a hunter left in the strongroom with his bones. It resists poison (a vanilla effect).
 - **Trouble now**: grown people of the cape's tribes come here to take a centipede for a maturation rite (`story/lore/topics/loading-facts.md:687`). Since the spring, scavengers camped in the mouth of the mine have robbed them.
 - **Outline**: three ragged black caps, the tallest 21 metres, leaning over a heap of burnt beams.
-- **Name**: Blackdrift, plain English, given by salvagers after the fire. A drift is a level gallery in a mine, and these are black. Like Broken Tusk. The name stays.
+- **Name**: Blackdrift, plain English, given by salvagers after the fire. A drift is a level gallery in a mine, and these were burned black. Like Broken Tusk. The name stays.
 - **What the quests need**: scavengers under a headman at the portal, the iron vein near it, the fallen stone, the swim, the overseers' gold, charred beams and the half-burned plank with the marks of Sithis.
 - **Kit**: spore-tree (cap in three sizes, shelves), imperial-workings (wet drifts). The held giant centipede, at its own size.
 - **Candidates**: (a) the mine that fungus has taken; (b) a grove of caps grown over a spoil heap, with the mine shut; (c) a mine whose props are rows of living stalks. (a) has the outline and a way in under it. (b) loses what the quest needs, and in (c) the fungus would be doing carpentry.
@@ -104,7 +104,7 @@ Checked at the start, and again before the end.
 - **Trouble now**: outlaws have camped in the galleries and boil the yellow sulphur down for fire-oil. The Soulrest apothecary's gatherer cannot reach the sulphur beds.
 - **Outline**: a flat black line of plain with one great leaning tongue of fire on it, 18 metres high, with the black slab at its back.
 - **Name**: on the map.
-- **Kit**: wild-deep (Fire-Vein set): the lifted slab, cracked plates, burnt galleries. The fire is the held fire effects placed in a row and up the slab.
+- **Kit**: wild-deep (Fire-Vein set): the lifted slab, cracked plates, burnt galleries. The fire is the held fire effects placed in four tiers, on ledges cut in the slab's face; a sheet of that height is tried when the kit is made.
 - **Candidates**: (a) the lifted crust; (b) a tall chimney of baked clay with fire in it; (c) a burning crater. (a) is unlike anything near it. (b) would be a fifth chimney beside The Black Mouths and Red Chimney, and (c) is Ashfall Cut again.
 
 ### 6. `acra-tiin`: Acra-Tiin. Mend
@@ -113,7 +113,7 @@ Checked at the start, and again before the end.
 - **Sentence**: the lore has Argonians who crew and sail other races' ships; here, because a hull past mending makes a dry roof for people who own boats and no timber, they live under the ones they have worn out. The change is the use.
 - **Citation**: `story/lore/topics/material-culture.md:89`: "Argonians rarely *build* big ships — they crew and sail **other races' ships, commonly Dunmer or Imperial**."
 - **Maker, and why here**: eight boat families. The first hull was hauled up in the time of their great-grandparents. The player finds the ship's wheel, table and lamp hooks still fixed overhead, where the deck is now a ceiling.
-- **Act**: goes into the sea cave behind the last hull, and in at the broken stern of the first boat.
+- **Act**: wades past the crabs of a sea cave and climbs in through the broken stern of the first boat.
 - **Under**: a sea cave in the rock shelf, with the founders' own boat turned over on the sand at the back of it. Mudcrabs have the pools in front.
 - **Takes**: the Wamasu Pin, a ship's belaying pin cut from black wamasu bone, used as a mace, on the founders' bench inside the first boat. It shocks what it strikes, since the bones "hold a charge for years" (`story/lore/topics/fauna-hazards.md:14`).
 - **Trouble now**: wreckers light a false lamp on the dunes, and one of the village's boats is two days overdue.
@@ -193,7 +193,7 @@ Checked at the start, and again before the end.
 - **Citation**: `story/lore/topics/material-culture.md:37`: "**Xanmeers**: stepped pyramids". On giving up the old worship: `story/lore/topics/sithis-nisswo-shadowscales.md:19`, "live blood sacrifice", "statues of Sithis", against "Teaching people to let go".
 - **Maker, and why here**: Argonians of the years round Duskfall, in a hill of soft pale stone. They hauled the statues up a ramp, tipped them in, and stopped with five still to go. The player finds the ramp, the sledge ruts and the rope grooves in the stone necks.
 - **Act**: climbs down over a heap of fallen stone gods to cross a hall.
-- **Under**: a square hall below the pit's floor, heaped to the roof with statues thrown in from above. The last priests of the old worship lie among them in their stone crowns, where they went down to stay with their gods.
+- **Under**: a square hall below the pit's floor, heaped to the roof with statues thrown in from above. The last priests of the old worship lie among them, where they went down to stay with their gods.
 - **Takes**: the Idol's Face, the broken face of a statue, thin and broad, borne as a shield. It blocks more (a vanilla effect).
 - **Trouble now**: a quarry family lifted the last block of the floor for a Soulrest order and found the stair. Work has stopped. The dead priests are up and walking in the hall.
 - **Stone**: the family is Imperial, of Soulrest's old administration, so no Argonian cuts a xanmeer's stone here. The Argonian carters of Chasepoint will not load it, and the family drives its own cart.
@@ -205,7 +205,7 @@ Checked at the start, and again before the end.
 ### 12. `chasepoint`: Chasepoint. Pass
 
 - **Form**: ships on land (given). A merchantman sawn across into seven pieces stands in a wood, a cart's width between them, and each piece is a house. **Met from afar.**
-- **Sentence**: the lore has the ships that pirates take on this coast; here, because one was run ashore and stripped by people who had already lost two hulls to storms, she was sawn into pieces and dragged inland. The change is where she stands.
+- **Sentence**: the lore has the ships that pirates take on this coast; here, because pirates ran one ashore and left her to people who had already lost two hulls to storms, she was sawn into pieces and dragged inland. The change is where she stands.
 - **Citation**: `story/lore/regions/waters.md:23`: "The bay's coastline to the east with Black Marsh has long been notorious for rampant piracy." That Chasepoint lives by wreck salvage is our own register (`story/lore/extrapolation/settlement-register.md:131`).
 - **Maker**: salvagers of Soulrest. The player finds the saw marks across every deck, and sledge runners under the keel.
 - **Act**: goes down through the inn's cellar hatch and fights along the ship's hold.
@@ -223,7 +223,7 @@ Checked at the start, and again before the end.
 - **Stone**: reason 4. They cut into the rock and raise nothing. The house over the crack is timber.
 - **Maker**: the family. The player finds each floor furnished in the manner of its own time, older toward the top.
 - **Act**: climbs down through the rooms of ten dead households to the one that is lived in.
-- **Under**: a hole beneath the eleventh floor, and a passage that comes out behind the ferns of the valley under Ninth Shaft: a second way in.
+- **Under**: a hole beneath the eleventh floor, and a passage that comes out in the fern wood at the bottom of Ninth Shaft: a second way in.
 - **Takes**: Grandmother's Pick, a red-iron war-pick, heavier and harder than steel.
 - **Trouble now**: the seam has run out into the hole, where the daughter's floor should have been.
 - **Outline**: a timber house astride a deep red cleft between two green hills, with a crane arm over it.
@@ -250,10 +250,10 @@ Checked at the start, and again before the end.
 |---|---|---|---|---|---|
 | Flintvine Halls | ring of eight vine domes | winds down a great root | silent boots | cave and a hand-dug tunnel | material-culture:44 |
 | Giant's Timber | heap of whole trunks | walks up the trunks | battleaxe, stamina | a saw pit under the heap | fauna-hazards:17 |
-| Blackdrift | three black caps | swims a dark gallery | cuirass, poison | wet drifts with lit fungus | loading-facts:350 |
+| Blackdrift | three black caps | swims a dark gallery | cuirass, poison | wet drifts with lit fungus | loading-facts:130 |
 | Creel Ford | basket hall on legs | wades in a fish trap | dagger, magicka | a round Kothringi house | kothringi:16 |
 | Percar Scar | standing sheet of fire on a slab | walks behind a fire | Flame Cloak tome | burnt-out peat | fauna-hazards:58 |
-| Acra-Tiin | row of keels | goes in at a broken stern | shock mace | the first boat | material-culture:89 |
+| Acra-Tiin | row of keels | climbs into a wrecked stern | shock mace | the first boat | material-culture:89 |
 | Ninth Shaft | headframe in giant ferns | steps out over treetops | gloves for a hidden blow | a daylit valley | loading-facts:120 |
 | Ashfall Cut | ash ring and pipe | goes down seven fires | fire staff | crystal galleries | soulrest:39 |
 | Naxan | one long thatch | walks the tie-beams | neck-cord, carrying | none | material-culture:26 |
