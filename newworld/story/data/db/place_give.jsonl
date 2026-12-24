@@ -1360,6 +1360,36 @@
 {"place_id":"thorn","seq":21,"give_kind_id":"trader-innkeeper","detail":"the midday cook's pots in the grain yard: saltrice porridge, crab and flatbread for the gangs","count":1}
 {"place_id":"thorn","seq":22,"give_kind_id":"trader-general","detail":"a Dunmer dealer's market stall: iron and steel bars, tools, arrows, lamps and linen","count":1}
 {"place_id":"thorn","seq":23,"give_kind_id":"trader-general","detail":"a Dunmer dealer's shop of old Velothi things under the west gallery: bronze, amulets and masks","count":1}
+{"place_id":"thorn","seq":24,"give_kind_id":"trader-fletcher","detail":"a timber broker who sells bows, arrows and staves of the river camps' timber in the afternoon","count":1}
+{"place_id":"thorn","seq":25,"give_kind_id":"trainer","detail":"Journeyman Block trainer, a spear of the watch who trained at Fort Thornmoth","count":1}
+{"place_id":"thorn","seq":26,"give_kind_id":"trader-bookseller","detail":"a collector of family papers who buys and sells books, scrolls and old recipes in the afternoon","count":1}
+{"place_id":"thorn","seq":27,"give_kind_id":"trader-general","detail":"a digger of ruins who sells picks, torches, lockpicks and salves for going underground, in the afternoon","count":1}
+{"place_id":"thorn","seq":28,"give_kind_id":"trainer","detail":"Journeyman Lockpicking trainer, a digger of ruins resting an injured arm","count":1}
+{"place_id":"thorn","seq":29,"give_kind_id":"trader-innkeeper","detail":"the rice miller, who sells saltrice cakes, noodles, porridge and wheat at the mill","count":1}
+{"place_id":"thorn","seq":30,"give_kind_id":"trader-hunter","detail":"the hide and salt factor of the quay, who buys hides and animal parts and sells leather, hide armour and smoked fish","count":1}
+{"place_id":"thorn","seq":31,"give_kind_id":"trader-clothier","detail":"the laundress, who sells clothes, boots and hoods that nobody came back for","count":1}
+{"place_id":"thorn","seq":32,"give_kind_id":"trader-clothier","detail":"a dyer who sells straw-cloth robes, hoods and dyed clothes in the afternoon","count":1}
+{"place_id":"thorn","seq":33,"give_kind_id":"trader-apothecary","detail":"a herb gardener who sells fresh herbs, greens and garden plants in the afternoon, no potions","count":1}
+{"place_id":"thorn","seq":34,"give_kind_id":"trader-jeweller","detail":"a diver turned net mender who sells pearls, shells and mended jewellery from the wrecks in the afternoon","count":1}
+{"place_id":"thorn","seq":35,"give_kind_id":"trader-innkeeper","detail":"the eel smoker, who sells smoked eel, fresh eel and fish soup at her rack and at home","count":1}
+{"place_id":"thorn","seq":36,"give_kind_id":"trader-general","detail":"a mat weaver who sells rush hats, wraps and shoes, and buys reed and rush","count":1}
+{"place_id":"thorn","seq":37,"give_kind_id":"trader-general","detail":"a buyer of clay, pots and dye who sells dyes, ash salts and glazed ware in the afternoon and buys pottery","count":1}
+{"place_id":"thorn","seq":38,"give_kind_id":"trader-general","detail":"a basket maker who sells straw hats and what the river leaves in her straw, and buys reed and straw","count":1}
+{"place_id":"thorn","seq":39,"give_kind_id":"trader-general","detail":"a lamp-carrier of the watch who sells torches and lanterns from the watch's lamp store in the afternoon","count":1}
+{"place_id":"thorn","seq":40,"give_kind_id":"trainer","detail":"Journeyman Sneak trainer, a lamp-carrier of the watch who used to nurse at the shrine","count":1}
+{"place_id":"thorn","seq":41,"give_kind_id":"trader-clothier","detail":"a weaver of saltrice-straw cloth who sells robes, hoods and shoes at her loom","count":1}
+{"place_id":"thorn","seq":42,"give_kind_id":"trader-apothecary","detail":"the healer of the shrine, who sells healing potions at cost in the fever house","count":1}
+{"place_id":"thorn","seq":43,"give_kind_id":"trainer","detail":"Expert Restoration trainer, the healer of the shrine, once a battle healer","count":1}
+{"place_id":"thorn","seq":44,"give_kind_id":"trader-blacksmith","detail":"a boat builder who sells axes, iron, firewood and oak staves from his workshop","count":1}
+{"place_id":"thorn","seq":45,"give_kind_id":"trainer","detail":"Journeyman Smithing trainer, a caulker who works seams, rivets and leather","count":1}
+{"place_id":"thorn","seq":46,"give_kind_id":"trader-innkeeper","detail":"the grain factor, who buys and sells saltrice and other food at the city granary","count":1}
+{"place_id":"thorn","seq":47,"give_kind_id":"trader-innkeeper","detail":"a factor from Tear who buys goods by the load in the brokers' hall, and sells Tear drink and a good dinner at her lodging house","count":1}
+{"place_id":"thorn","seq":48,"give_kind_id":"trader-innkeeper","detail":"the priest of the Nine, who serves bread, soup and ale at the lodging table in the afternoon","count":1}
+{"place_id":"thorn","seq":49,"give_kind_id":"trainer","detail":"Expert One-handed trainer, the captain of Thorn's watch, at the Old Keep","count":1}
+{"place_id":"thorn","seq":50,"give_kind_id":"trader-jeweller","detail":"the public weigher, who buys and sells ore, ingots and gems at the city's weight","count":1}
+{"place_id":"thorn","seq":51,"give_kind_id":"trader-bookseller","detail":"the clerk of public papers, who sells copied books, recipes and scrolls","count":1}
+{"place_id":"thorn","seq":52,"give_kind_id":"trader-general","detail":"a rope-mender who sells torches, lanterns, honeycomb and leather cord by the market","count":1}
+{"place_id":"thorn","seq":53,"give_kind_id":"trader-general","detail":"a chandler who sells torches, lanterns, incense resins and offerings for every faith in the city","count":1}
 {"place_id":"toklea","seq":0,"give_kind_id":"trader-general","detail":"chime-maker and general trader on the stone footing: tin and copper ingots, chimes, iron tools and picks, and metal-woven rope","count":1}
 {"place_id":"toklea","seq":1,"give_kind_id":"trader-jeweller","detail":"tin, copper and glass chime-smith who buys and sells ingots and gems","count":1}
 {"place_id":"toklea","seq":2,"give_kind_id":"trader-innkeeper","detail":"river-fork inn with rooms: eel stew, rice and ale","count":1}

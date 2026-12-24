@@ -4250,6 +4250,1299 @@
    "cites": [
     "place_give:thorn/16"
    ]
+  },
+  {
+   "person": "thorn.SQQ49TVXRTCJ5FWPNGX7BF63DG",
+   "give_seq": 24,
+   "gold": 625,
+   "items": [
+    {
+     "item": "PrvtI_ArgonianWeapons.esp:000828",
+     "count": 2,
+     "why": "a hunting bow of river timber"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F7F",
+     "count": 3,
+     "why": "a bamboo bow"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F82",
+     "count": 2,
+     "why": "a longer bamboo bow"
+    },
+    {
+     "item": "Bamboo Bows.esp:002852",
+     "count": 1,
+     "why": "a bow of bamboo and hickory, his dearest"
+    },
+    {
+     "item": "PrvtI_ArgonianWeapons.esp:00082B",
+     "count": 40,
+     "why": "arrows with bone heads"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F7D",
+     "count": 40,
+     "why": "bamboo arrows"
+    },
+    {
+     "item": "Skyrim.esm:01397F",
+     "count": 30,
+     "why": "steel arrows from Tear"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F87",
+     "count": 2,
+     "why": "a bamboo staff"
+    },
+    {
+     "item": "PrvtI_ArgonianWeapons.esp:000809",
+     "count": 1,
+     "why": "a wooden quarterstaff"
+    }
+   ],
+   "why": "a timber broker who sells bows, arrows and staves of the river camps' timber in the afternoon (give 24): vanilla's apothecary gold 500 times P4's 1.25; one dealer's own trade",
+   "cites": [
+    "place_wealth:thorn",
+    "place_give:thorn/24"
+   ]
+  },
+  {
+   "person": "thorn.W8X536EFRXQQT2C34JBW5ZBNMT",
+   "give_seq": 26,
+   "gold": 625,
+   "items": [
+    {
+     "item": "Skyrim.esm:01AFD7",
+     "count": 2,
+     "why": "the first book of The Argonian Account"
+    },
+    {
+     "item": "Skyrim.esm:01ACE7",
+     "count": 2,
+     "why": "the second book of The Argonian Account"
+    },
+    {
+     "item": "Skyrim.esm:01AFFC",
+     "count": 2,
+     "why": "the third book of The Argonian Account"
+    },
+    {
+     "item": "Skyrim.esm:01AFEC",
+     "count": 1,
+     "why": "a book from the Dravels' shelves",
+     "use": "a skill book: teaches Destruction"
+    },
+    {
+     "item": "Skyrim.esm:01AFF7",
+     "count": 1,
+     "why": "a book from the Dravels' shelves",
+     "use": "a skill book: teaches Heavy Armour"
+    },
+    {
+     "item": "Skyrim.esm:02F839",
+     "count": 1,
+     "why": "a book from the Dravels' shelves",
+     "use": "a skill book: teaches Enchanting"
+    },
+    {
+     "item": "Skyrim.esm:09659B",
+     "count": 3,
+     "why": "a scroll for reading in the dark"
+    },
+    {
+     "item": "Skyrim.esm:09659C",
+     "count": 2,
+     "why": "a scroll of the mages who left"
+    },
+    {
+     "item": "Skyrim.esm:0965A3",
+     "count": 2,
+     "why": "a scroll of the mages who left"
+    },
+    {
+     "item": "Skyrim.esm:0965AB",
+     "count": 1,
+     "why": "a scroll of the mages who left"
+    },
+    {
+     "item": "Skyrim.esm:0F5CB8",
+     "count": 2,
+     "why": "a recipe out of a family's box",
+     "use": "a recipe: how to cure disease"
+    },
+    {
+     "item": "Skyrim.esm:0F5CAD",
+     "count": 2,
+     "why": "a recipe out of a family's box",
+     "use": "a recipe: how to brew a healing potion"
+    },
+    {
+     "item": "Skyrim.esm:0F5CC4",
+     "count": 1,
+     "why": "a recipe out of a family's box",
+     "use": "a recipe: how to resist lightning"
+    },
+    {
+     "item": "Skyrim.esm:0F5CB7",
+     "count": 1,
+     "why": "a recipe he wishes he had not read",
+     "use": "a recipe: how to brew a harmful poison"
+    }
+   ],
+   "why": "a collector of family papers who buys and sells books, scrolls and old recipes in the afternoon (give 26): vanilla's apothecary gold 500 times P4's 1.25; one dealer's own trade",
+   "cites": [
+    "place_wealth:thorn",
+    "place_give:thorn/26"
+   ]
+  },
+  {
+   "person": "thorn.PJF46QWHC3847RYT5XQCQ31G5P",
+   "give_seq": 27,
+   "gold": 125,
+   "items": [
+    {
+     "item": "Skyrim.esm:0E3C16",
+     "count": 3,
+     "why": "a pick from her crew's stores"
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 10,
+     "why": "torches, more than she thinks you need"
+    },
+    {
+     "item": "Skyrim.esm:0318EC",
+     "count": 3,
+     "why": "a lantern"
+    },
+    {
+     "item": "Skyrim.esm:00000A",
+     "count": 15,
+     "why": "lockpicks"
+    },
+    {
+     "item": "Skyrim.esm:03EADD",
+     "count": 4,
+     "why": "a small healing draught"
+    },
+    {
+     "item": "Skyrim.esm:03EADE",
+     "count": 2,
+     "why": "a healing draught"
+    },
+    {
+     "item": "Skyrim.esm:0AE723",
+     "count": 2,
+     "why": "a cure for what the damp gives you"
+    },
+    {
+     "item": "Skyrim.esm:09659B",
+     "count": 2,
+     "why": "a scroll of candlelight"
+    },
+    {
+     "item": "Skyrim.esm:034CD6",
+     "count": 4,
+     "why": "linen for splints"
+    }
+   ],
+   "why": "a digger of ruins who sells picks, torches, lockpicks and salves for going underground, in the afternoon (give 27): vanilla's food-seller gold 100 times P4's 1.25; a poor household's short list",
+   "cites": [
+    "place_wealth:thorn",
+    "place_give:thorn/27"
+   ]
+  },
+  {
+   "person": "thorn.J5XEMGFMA8NRQ2E9D5Y99FHQD6",
+   "give_seq": 29,
+   "gold": 125,
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:005C43",
+     "count": 10,
+     "why": "saltrice flatbread from his own flour"
+    },
+    {
+     "item": "King of the Murkmire.esp:005C40",
+     "count": 5,
+     "why": "saltrice noodles"
+    },
+    {
+     "item": "Journey to Baan Malur.esp:1E4816",
+     "count": 5,
+     "why": "saltrice porridge"
+    },
+    {
+     "item": "Skyrim.esm:04B0BA",
+     "count": 8,
+     "why": "wheat he grinds for the Dunmer"
+    },
+    {
+     "item": "Journey to Baan Malur.esp:1EEA4A",
+     "count": 5,
+     "why": "wickwheat, brought in from Morrowind"
+    },
+    {
+     "item": "Skyrim.esm:034CDD",
+     "count": 4,
+     "why": "bone meal, ground after hours"
+    }
+   ],
+   "why": "the rice miller, who sells saltrice cakes, noodles, porridge and wheat at the mill (give 29): vanilla's food-seller gold 100 times P4's 1.25; a poor household's short list",
+   "cites": [
+    "place_wealth:thorn",
+    "place_give:thorn/29"
+   ]
+  },
+  {
+   "person": "thorn.VYZPYP57KBJDQN6G6DTKR18X47",
+   "give_seq": 30,
+   "gold": 937,
+   "items": [
+    {
+     "item": "Skyrim.esm:0DB5D2",
+     "count": 12,
+     "why": "leather, tanned in the hide yard"
+    },
+    {
+     "item": "Skyrim.esm:0800E4",
+     "count": 15,
+     "why": "leather strips"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:440021",
+     "count": 1,
+     "why": "a crocodile pelt from the marsh villages"
+    },
+    {
+     "item": "Journey to Baan Malur.esp:019D0C",
+     "count": 3,
+     "why": "guar hide off a Tear ship"
+    },
+    {
+     "item": "Skyrim.esm:013911",
+     "count": 2,
+     "why": "a hide coat from her workroom"
+    },
+    {
+     "item": "Skyrim.esm:013910",
+     "count": 2,
+     "why": "hide boots from her workroom"
+    },
+    {
+     "item": "Skyrim.esm:013912",
+     "count": 2,
+     "why": "hide gloves from her workroom"
+    },
+    {
+     "item": "Skyrim.esm:013914",
+     "count": 2,
+     "why": "a hide shield from her workroom"
+    },
+    {
+     "item": "Dragonborn.esm:01CD7C",
+     "count": 4,
+     "why": "netch leather from Morrowind"
+    },
+    {
+     "item": "King of the Murkmire.esp:0FD88B",
+     "count": 4,
+     "why": "fried michinitl from the villages"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:85C5AB",
+     "count": 4,
+     "why": "smoked eelfin",
+     "use": "smoked fish: eaten for health"
+    },
+    {
+     "item": "Skyrim.esm:03AD70",
+     "count": 5,
+     "why": "slaughterfish scales"
+    }
+   ],
+   "why": "the hide and salt factor of the quay, who buys hides and animal parts and sells leather, hide armour and smoked fish (give 30): vanilla's merchant gold 750 times P4's 1.25; a rich dealer's purse",
+   "cites": [
+    "place_wealth:thorn",
+    "place_give:thorn/30"
+   ]
+  },
+  {
+   "person": "thorn.5KYJT89EMD7YNPZNVT4Y0CZ7TW",
+   "give_seq": 31,
+   "gold": 125,
+   "items": [
+    {
+     "item": "Skyrim.esm:01BE1A",
+     "count": 3,
+     "why": "clothes a ferryman never fetched"
+    },
+    {
+     "item": "Skyrim.esm:0209A6",
+     "count": 2,
+     "why": "clothes with a belt"
+    },
+    {
+     "item": "Dragonborn.esm:01CDAA",
+     "count": 2,
+     "why": "a Dunmer outfit, washed twice"
+    },
+    {
+     "item": "Journey to Baan Malur.esp:3037B3",
+     "count": 2,
+     "why": "Dunmer boots"
+    },
+    {
+     "item": "Dragonborn.esm:03706B",
+     "count": 1,
+     "why": "a blue Dunmer outfit"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6D",
+     "count": 3,
+     "why": "plain shoes"
+    },
+    {
+     "item": "Skyrim.esm:0BACF3",
+     "count": 2,
+     "why": "a robe"
+    },
+    {
+     "item": "King of the Murkmire.esp:0AD638",
+     "count": 3,
+     "why": "sandals"
+    }
+   ],
+   "why": "the laundress, who sells clothes, boots and hoods that nobody came back for (give 31): vanilla's food-seller gold 100 times P4's 1.25; a poor household's short list",
+   "cites": [
+    "place_wealth:thorn",
+    "place_give:thorn/31"
+   ]
+  },
+  {
+   "person": "thorn.FJPC1F1EY5W9GJFP1EQEAQVJD9",
+   "give_seq": 32,
+   "gold": 625,
+   "items": [
+    {
+     "item": "TelvanniRobes.esp:0036D3",
+     "count": 2,
+     "why": "a blue robe, his best colour"
+    },
+    {
+     "item": "TelvanniRobes.esp:0036D5",
+     "count": 1,
+     "why": "a green robe"
+    },
+    {
+     "item": "TelvanniRobes.esp:0036F2",
+     "count": 2,
+     "why": "a robe of undyed straw cloth"
+    },
+    {
+     "item": "TelvanniRobes.esp:0036DA",
+     "count": 1,
+     "why": "a green hood"
+    },
+    {
+     "item": "Dragonborn.esm:037065",
+     "count": 2,
+     "why": "a blue Dunmer outfit"
+    },
+    {
+     "item": "King of the Murkmire.esp:086671",
+     "count": 2,
+     "why": "a blue tunic with a sash"
+    },
+    {
+     "item": "King of the Murkmire.esp:08666D",
+     "count": 3,
+     "why": "a short blue tunic"
+    },
+    {
+     "item": "King of the Murkmire.esp:08666E",
+     "count": 2,
+     "why": "a short brown tunic"
+    },
+    {
+     "item": "Skyrim.esm:0F8713",
+     "count": 1,
+     "why": "fine clothes for a rich buyer"
+    }
+   ],
+   "why": "a dyer who sells straw-cloth robes, hoods and dyed clothes in the afternoon (give 32): vanilla's apothecary gold 500 times P4's 1.25; one dealer's own trade",
+   "cites": [
+    "place_wealth:thorn",
+    "place_give:thorn/32"
+   ]
+  },
+  {
+   "person": "thorn.TDCBBWKM5GKF8VPGJ55YZFVG0C",
+   "give_seq": 33,
+   "gold": 125,
+   "items": [
+    {
+     "item": "Skyrim.esm:045C28",
+     "count": 6,
+     "why": "lavender from his tubs"
+    },
+    {
+     "item": "Skyrim.esm:077E1C",
+     "count": 5,
+     "why": "blue flowers from his tubs"
+    },
+    {
+     "item": "Skyrim.esm:077E1E",
+     "count": 5,
+     "why": "purple flowers from his tubs"
+    },
+    {
+     "item": "Skyrim.esm:034D22",
+     "count": 8,
+     "why": "garlic"
+    },
+    {
+     "item": "Skyrim.esm:0669A5",
+     "count": 5,
+     "why": "leeks"
+    },
+    {
+     "item": "Skyrim.esm:064B40",
+     "count": 5,
+     "why": "carrots"
+    },
+    {
+     "item": "Dragonborn.esm:017008",
+     "count": 4,
+     "why": "trama root that came in with a load of soil"
+    },
+    {
+     "item": "Skyrim.esm:02F44C",
+     "count": 2,
+     "why": "nightshade, grown well apart from the salad"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:516174",
+     "count": 4,
+     "why": "grey moss off the wall"
+    }
+   ],
+   "why": "a herb gardener who sells fresh herbs, greens and garden plants in the afternoon, no potions (give 33): vanilla's food-seller gold 100 times P4's 1.25; a poor household's short list",
+   "cites": [
+    "place_wealth:thorn",
+    "place_give:thorn/33"
+   ]
+  },
+  {
+   "person": "thorn.X4Z3PWGCB5VEG3SF3HKMP9NH61",
+   "give_seq": 34,
+   "gold": 125,
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:0B7A9B",
+     "count": 2,
+     "why": "a shell from the bay floor"
+    },
+    {
+     "item": "Skyrim.esm:03B97C",
+     "count": 4,
+     "why": "a silver ring she straightened"
+    },
+    {
+     "item": "Skyrim.esm:01CF2B",
+     "count": 2,
+     "why": "a gold ring she straightened"
+    },
+    {
+     "item": "Skyrim.esm:09171B",
+     "count": 2,
+     "why": "a silver necklace with a new clasp"
+    },
+    {
+     "item": "Skyrim.esm:0877D5",
+     "count": 1,
+     "why": "a gold necklace from a wreck"
+    },
+    {
+     "item": "Skyrim.esm:063B45",
+     "count": 2,
+     "why": "a garnet that came up in the mud"
+    },
+    {
+     "item": "Skyrim.esm:063B46",
+     "count": 1,
+     "why": "an amethyst that came up in the mud"
+    },
+    {
+     "item": "King of the Murkmire.esp:090C07",
+     "count": 1,
+     "why": "an amulet of the Saxhleel"
+    }
+   ],
+   "why": "a diver turned net mender who sells pearls, shells and mended jewellery from the wrecks in the afternoon (give 34): vanilla's food-seller gold 100 times P4's 1.25; a poor household's short list",
+   "cites": [
+    "place_wealth:thorn",
+    "place_give:thorn/34"
+   ]
+  },
+  {
+   "person": "thorn.9F58CWZ7E2BXRM4419B842SNJ0",
+   "give_seq": 35,
+   "gold": 125,
+   "items": [
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:85C5AB",
+     "count": 8,
+     "why": "eelfin, smoked over wet wood",
+     "use": "smoked fish: eaten for health"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:85C5A9",
+     "count": 5,
+     "why": "eelfin, fresh this morning"
+    },
+    {
+     "item": "King of the Murkmire.esp:102BD5",
+     "count": 4,
+     "why": "a fish soup that she does not taste"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:440029",
+     "count": 4,
+     "why": "eel roe",
+     "use": "eel roe: cooked, or brewed"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:440027",
+     "count": 5,
+     "why": "eel scales, which alchemists buy"
+    }
+   ],
+   "why": "the eel smoker, who sells smoked eel, fresh eel and fish soup at her rack and at home (give 35): vanilla's food-seller gold 100 times P4's 1.25; a poor household's short list",
+   "cites": [
+    "place_wealth:thorn",
+    "place_give:thorn/35"
+   ]
+  },
+  {
+   "person": "thorn.5VENT3WW5XP1R0CKNPRF6P6MZX",
+   "give_seq": 36,
+   "gold": 125,
+   "items": [
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:4A12F1",
+     "count": 4,
+     "why": "a hat, woven tight against the rain"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6D",
+     "count": 4,
+     "why": "rush shoes"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6C",
+     "count": 4,
+     "why": "wraps for the arms, against cuts from the reed"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6F",
+     "count": 2,
+     "why": "rough clothes, woven like her mats"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:02A2E3",
+     "count": 5,
+     "why": "swamp pad that comes up with the reed"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:632A97",
+     "count": 3,
+     "why": "bamboo shoots"
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 4,
+     "why": "torches of bound rush"
+    }
+   ],
+   "why": "a mat weaver who sells rush hats, wraps and shoes, and buys reed and rush (give 36): vanilla's food-seller gold 100 times P4's 1.25; a poor household's short list",
+   "cites": [
+    "place_wealth:thorn",
+    "place_give:thorn/36"
+   ]
+  },
+  {
+   "person": "thorn.BF3MA62V2XQM3GV005N9QWD5BK",
+   "give_seq": 37,
+   "gold": 937,
+   "items": [
+    {
+     "item": "Journey to Baan Malur.esp:0A9185",
+     "count": 4,
+     "why": "ash salts, which the potters use for glaze"
+    },
+    {
+     "item": "Dragonborn.esm:01CD74",
+     "count": 3,
+     "why": "creep cluster, for a yellow dye"
+    },
+    {
+     "item": "Dragonborn.esm:017E97",
+     "count": 5,
+     "why": "scathecraw, for a dark dye"
+    },
+    {
+     "item": "Skyrim.esm:06BC00",
+     "count": 6,
+     "why": "mudcrab chitin, ground for white"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:516172",
+     "count": 5,
+     "why": "moss, for a green dye"
+    },
+    {
+     "item": "Skyrim.esm:0516C8",
+     "count": 4,
+     "why": "deathbell, for purple"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E1",
+     "count": 2,
+     "why": "obsidian, for cutting clay"
+    },
+    {
+     "item": "Skyrim.esm:0B9BCC",
+     "count": 3,
+     "why": "a glazed bowl"
+    },
+    {
+     "item": "Skyrim.esm:0B9BD2",
+     "count": 3,
+     "why": "a glazed pot"
+    }
+   ],
+   "why": "a buyer of clay, pots and dye who sells dyes, ash salts and glazed ware in the afternoon and buys pottery (give 37): vanilla's merchant gold 750 times P4's 1.25; a rich dealer's purse",
+   "cites": [
+    "place_wealth:thorn",
+    "place_give:thorn/37"
+   ]
+  },
+  {
+   "person": "thorn.C6FXR9WDE4KQ8ZVARTBN6NVADB",
+   "give_seq": 38,
+   "gold": 125,
+   "items": [
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:4A12F1",
+     "count": 5,
+     "why": "a hat of split bamboo"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F67",
+     "count": 2,
+     "why": "straw boots for wet fields"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:632A97",
+     "count": 4,
+     "why": "bamboo"
+    },
+    {
+     "item": "Skyrim.esm:07E8C8",
+     "count": 4,
+     "why": "marsh-bird eggs out of the reeds"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:04A97B",
+     "count": 4,
+     "why": "fronds cut with the straw"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:02A2E3",
+     "count": 4,
+     "why": "swamp pad cut with the straw"
+    },
+    {
+     "item": "Skyrim.esm:0E7ED0",
+     "count": 2,
+     "why": "feathers out of the reeds"
+    }
+   ],
+   "why": "a basket maker who sells straw hats and what the river leaves in her straw, and buys reed and straw (give 38): vanilla's food-seller gold 100 times P4's 1.25; a poor household's short list",
+   "cites": [
+    "place_wealth:thorn",
+    "place_give:thorn/38"
+   ]
+  },
+  {
+   "person": "thorn.3PATRPH4W4J4KMJNXXRQF6HJ0T",
+   "give_seq": 39,
+   "gold": 125,
+   "items": [
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 15,
+     "why": "torches from the lamp store"
+    },
+    {
+     "item": "Skyrim.esm:0318EC",
+     "count": 4,
+     "why": "a lantern from the lamp store"
+    },
+    {
+     "item": "Skyrim.esm:09659B",
+     "count": 2,
+     "why": "a scroll of candlelight, for when the oil runs out"
+    },
+    {
+     "item": "Skyrim.esm:03EADD",
+     "count": 3,
+     "why": "a healing draught, from her days as a nurse"
+    },
+    {
+     "item": "Skyrim.esm:00000A",
+     "count": 5,
+     "why": "picks taken from people who were too loud"
+    }
+   ],
+   "why": "a lamp-carrier of the watch who sells torches and lanterns from the watch's lamp store in the afternoon (give 39): vanilla's food-seller gold 100 times P4's 1.25; a poor household's short list",
+   "cites": [
+    "place_wealth:thorn",
+    "place_give:thorn/39"
+   ]
+  },
+  {
+   "person": "thorn.PYNT23XZCME2XY2CYMACMQCXBB",
+   "give_seq": 41,
+   "gold": 625,
+   "items": [
+    {
+     "item": "TelvanniRobes.esp:0036F2",
+     "count": 3,
+     "why": "a robe of straw cloth, undyed"
+    },
+    {
+     "item": "TelvanniRobes.esp:0036D2",
+     "count": 1,
+     "why": "a black robe"
+    },
+    {
+     "item": "TelvanniRobes.esp:0036D7",
+     "count": 2,
+     "why": "a black hood"
+    },
+    {
+     "item": "TelvanniRobes.esp:0036F3",
+     "count": 3,
+     "why": "shoes of straw cloth"
+    },
+    {
+     "item": "Dragonborn.esm:01CDAA",
+     "count": 2,
+     "why": "a Dunmer outfit"
+    },
+    {
+     "item": "Dragonborn.esm:03705A",
+     "count": 2,
+     "why": "Dunmer shoes"
+    },
+    {
+     "item": "Skyrim.esm:0CEE80",
+     "count": 1,
+     "why": "fine clothes that rustle"
+    }
+   ],
+   "why": "a weaver of saltrice-straw cloth who sells robes, hoods and shoes at her loom (give 41): vanilla's apothecary gold 500 times P4's 1.25; one dealer's own trade",
+   "cites": [
+    "place_wealth:thorn",
+    "place_give:thorn/41"
+   ]
+  },
+  {
+   "person": "thorn.Z9VW4BZRQWHSMMV1D6VD5REWSN",
+   "give_seq": 42,
+   "gold": 125,
+   "items": [
+    {
+     "item": "Skyrim.esm:03EADD",
+     "count": 8,
+     "why": "a small healing draught, at cost"
+    },
+    {
+     "item": "Skyrim.esm:03EADE",
+     "count": 5,
+     "why": "a healing draught, at cost"
+    },
+    {
+     "item": "Skyrim.esm:03EADF",
+     "count": 3,
+     "why": "a strong healing draught"
+    },
+    {
+     "item": "Skyrim.esm:0AE723",
+     "count": 6,
+     "why": "a cure for the fever in the fields"
+    },
+    {
+     "item": "Skyrim.esm:03EAE5",
+     "count": 4,
+     "why": "a draught for the gangs, who stand all day"
+    },
+    {
+     "item": "Skyrim.esm:03EAE0",
+     "count": 2,
+     "why": "a draught for magicka"
+    },
+    {
+     "item": "Skyrim.esm:07E8B7",
+     "count": 5,
+     "why": "swamp fungus for her salves"
+    },
+    {
+     "item": "Skyrim.esm:057F91",
+     "count": 5,
+     "why": "moss for dressings"
+    }
+   ],
+   "why": "the healer of the shrine, who sells healing potions at cost in the fever house (give 42): vanilla's food-seller gold 100 times P4's 1.25; a poor household's short list",
+   "cites": [
+    "place_wealth:thorn",
+    "place_give:thorn/42"
+   ]
+  },
+  {
+   "person": "thorn.TK8NG0JHHPA486Y6B81GQ0KTZW",
+   "give_seq": 44,
+   "gold": 125,
+   "items": [
+    {
+     "item": "Skyrim.esm:02F2F4",
+     "count": 3,
+     "why": "a wood axe, sharp enough for a keel"
+    },
+    {
+     "item": "Skyrim.esm:05ACE4",
+     "count": 6,
+     "why": "iron for nails"
+    },
+    {
+     "item": "Skyrim.esm:05ACE5",
+     "count": 3,
+     "why": "steel for a rudder"
+    },
+    {
+     "item": "Skyrim.esm:06F993",
+     "count": 8,
+     "why": "dry offcuts, sold for the fire"
+    },
+    {
+     "item": "Skyrim.esm:05AD93",
+     "count": 2,
+     "why": "corundum, for a fitting he has not decided on"
+    },
+    {
+     "item": "PrvtI_HeavyArmory.esp:1C5CAB",
+     "count": 2,
+     "why": "a staff cut from a bad plank"
+    },
+    {
+     "item": "Skyrim.esm:0800E4",
+     "count": 6,
+     "why": "leather strips for lashing"
+    }
+   ],
+   "why": "a boat builder who sells axes, iron, firewood and oak staves from his workshop (give 44): vanilla's food-seller gold 100 times P4's 1.25; a poor household's short list",
+   "cites": [
+    "place_wealth:thorn",
+    "place_give:thorn/44"
+   ]
+  },
+  {
+   "person": "thorn.WVJMFDC7CTJ89XF710628KAN2E",
+   "give_seq": 46,
+   "gold": 937,
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:005C43",
+     "count": 12,
+     "why": "saltrice flatbread, baked from sweepings"
+    },
+    {
+     "item": "King of the Murkmire.esp:005C40",
+     "count": 8,
+     "why": "saltrice noodles by the bundle"
+    },
+    {
+     "item": "Journey to Baan Malur.esp:1E4816",
+     "count": 8,
+     "why": "saltrice porridge"
+    },
+    {
+     "item": "Skyrim.esm:04B0BA",
+     "count": 12,
+     "why": "wheat off a Tear ship"
+    },
+    {
+     "item": "Journey to Baan Malur.esp:1EEA4A",
+     "count": 8,
+     "why": "wickwheat off a Tear ship"
+    },
+    {
+     "item": "Skyrim.esm:02E4E4",
+     "count": 2,
+     "why": "a soul gem the mages left in a drawer"
+    },
+    {
+     "item": "Skyrim.esm:02E4E2",
+     "count": 3,
+     "why": "a small soul gem the mages left in a drawer"
+    },
+    {
+     "item": "Skyrim.esm:09659A",
+     "count": 1,
+     "why": "a scroll the mages left behind a sack"
+    }
+   ],
+   "why": "the grain factor, who buys and sells saltrice and other food at the city granary (give 46): vanilla's merchant gold 750 times P4's 1.25; a rich dealer's purse",
+   "cites": [
+    "place_wealth:thorn",
+    "place_give:thorn/46"
+   ]
+  },
+  {
+   "person": "thorn.0R2RRMNEVAYS2AKVX5Z1JET325",
+   "give_seq": 47,
+   "gold": 937,
+   "items": [
+    {
+     "item": "Journey to Baan Malur.esp:236284",
+     "count": 5,
+     "why": "flin from Tear"
+    },
+    {
+     "item": "Journey to Baan Malur.esp:000A1A",
+     "count": 6,
+     "why": "greef from Tear"
+    },
+    {
+     "item": "Journey to Baan Malur.esp:23631B",
+     "count": 5,
+     "why": "shein from Tear"
+    },
+    {
+     "item": "Journey to Baan Malur.esp:03DB65",
+     "count": 6,
+     "why": "crab dumplings, for dinner"
+    },
+    {
+     "item": "Journey to Baan Malur.esp:19D459",
+     "count": 5,
+     "why": "baked ash yam, for dinner"
+    },
+    {
+     "item": "Dragonborn.esm:01CD72",
+     "count": 2,
+     "why": "netch jelly, for the Tear trade"
+    },
+    {
+     "item": "Dragonborn.esm:01CD71",
+     "count": 2,
+     "why": "hopper jelly, for the Tear trade"
+    },
+    {
+     "item": "Dragonborn.esm:01CD88",
+     "count": 1,
+     "why": "chitin gloves left by a lodger"
+    },
+    {
+     "item": "Skyrim.esm:0B91D7",
+     "count": 1,
+     "why": "Cyrodilic brandy, which she does not recommend"
+    }
+   ],
+   "why": "a factor from Tear who buys goods by the load in the brokers' hall, and sells Tear drink and a good dinner at her lodging house (give 47): vanilla's merchant gold 750 times P4's 1.25; a rich dealer's purse",
+   "cites": [
+    "place_wealth:thorn",
+    "place_give:thorn/47"
+   ]
+  },
+  {
+   "person": "thorn.FMBJMT2QD1DY7FRVW129J98S7P",
+   "give_seq": 48,
+   "gold": 125,
+   "items": [
+    {
+     "item": "Skyrim.esm:065C97",
+     "count": 6,
+     "why": "bread he bakes himself, not well"
+    },
+    {
+     "item": "Skyrim.esm:0F431E",
+     "count": 5,
+     "why": "vegetable soup"
+    },
+    {
+     "item": "Skyrim.esm:034C5E",
+     "count": 6,
+     "why": "small beer"
+    },
+    {
+     "item": "Skyrim.esm:064B3B",
+     "count": 3,
+     "why": "fish, on the days that somebody gives him one"
+    },
+    {
+     "item": "Skyrim.esm:034D22",
+     "count": 4,
+     "why": "garlic for the soup"
+    },
+    {
+     "item": "Skyrim.esm:03EADD",
+     "count": 3,
+     "why": "a healing draught blessed at the altar"
+    },
+    {
+     "item": "Skyrim.esm:0AE723",
+     "count": 1,
+     "why": "a cure for disease blessed at the altar"
+    }
+   ],
+   "why": "the priest of the Nine, who serves bread, soup and ale at the lodging table in the afternoon (give 48): vanilla's food-seller gold 100 times P4's 1.25; a poor household's short list",
+   "cites": [
+    "place_wealth:thorn",
+    "place_give:thorn/48"
+   ]
+  },
+  {
+   "person": "thorn.N2RQMR6HRRJRFEBS6YX5Y9SDJ9",
+   "give_seq": 50,
+   "gold": 937,
+   "items": [
+    {
+     "item": "Skyrim.esm:05ACE3",
+     "count": 3,
+     "why": "silver at the city's weight"
+    },
+    {
+     "item": "Skyrim.esm:05AD9E",
+     "count": 2,
+     "why": "gold at the city's weight"
+    },
+    {
+     "item": "Skyrim.esm:05AD93",
+     "count": 4,
+     "why": "corundum at the city's weight"
+    },
+    {
+     "item": "Skyrim.esm:05AD9F",
+     "count": 2,
+     "why": "moonstone at the city's weight"
+    },
+    {
+     "item": "Skyrim.esm:05ADA1",
+     "count": 1,
+     "why": "malachite at the city's weight"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:81A1F3",
+     "count": 8,
+     "why": "bog iron from the marsh"
+    },
+    {
+     "item": "Skyrim.esm:063B45",
+     "count": 2,
+     "why": "a garnet"
+    },
+    {
+     "item": "Skyrim.esm:063B46",
+     "count": 2,
+     "why": "an amethyst"
+    },
+    {
+     "item": "Skyrim.esm:063B42",
+     "count": 1,
+     "why": "a ruby"
+    },
+    {
+     "item": "Skyrim.esm:0E3C16",
+     "count": 2,
+     "why": "a pick"
+    }
+   ],
+   "why": "the public weigher, who buys and sells ore, ingots and gems at the city's weight (give 50): vanilla's merchant gold 750 times P4's 1.25; a rich dealer's purse",
+   "cites": [
+    "place_wealth:thorn",
+    "place_give:thorn/50"
+   ]
+  },
+  {
+   "person": "thorn.F9JER7PCVY0W06RQRCZZ7GGW4E",
+   "give_seq": 51,
+   "gold": 125,
+   "items": [
+    {
+     "item": "Skyrim.esm:01AFD7",
+     "count": 2,
+     "why": "the first book of The Argonian Account, in her hand"
+    },
+    {
+     "item": "Skyrim.esm:01ACE8",
+     "count": 1,
+     "why": "the fourth book of The Argonian Account"
+    },
+    {
+     "item": "Skyrim.esm:01B023",
+     "count": 1,
+     "why": "a book her grandfather brought from Cyrodiil",
+     "use": "a skill book: teaches Speech"
+    },
+    {
+     "item": "Skyrim.esm:0F5CAF",
+     "count": 2,
+     "why": "a recipe, copied and read aloud twice",
+     "use": "a recipe: how to brew a healing potion"
+    },
+    {
+     "item": "Skyrim.esm:0F5CBB",
+     "count": 2,
+     "why": "a recipe, copied and read aloud twice",
+     "use": "a recipe: how to brew a magicka potion"
+    },
+    {
+     "item": "Skyrim.esm:0F5CB9",
+     "count": 2,
+     "why": "a recipe, copied and read aloud twice",
+     "use": "a recipe: how to cure disease"
+    },
+    {
+     "item": "Skyrim.esm:0F5CC7",
+     "count": 1,
+     "why": "a recipe, copied and read aloud twice",
+     "use": "a recipe: how to carry more"
+    },
+    {
+     "item": "Skyrim.esm:0965AD",
+     "count": 2,
+     "why": "a scroll that calms, which she has thought of using on clients"
+    }
+   ],
+   "why": "the clerk of public papers, who sells copied books, recipes and scrolls (give 51): vanilla's food-seller gold 100 times P4's 1.25; a poor household's short list",
+   "cites": [
+    "place_wealth:thorn",
+    "place_give:thorn/51"
+   ]
+  },
+  {
+   "person": "thorn.YF4TY3XYTH87Z57XMHP7EV2VZQ",
+   "give_seq": 52,
+   "gold": 125,
+   "items": [
+    {
+     "item": "Skyrim.esm:0800E4",
+     "count": 12,
+     "why": "leather cord"
+    },
+    {
+     "item": "Skyrim.esm:0B08C5",
+     "count": 4,
+     "why": "honeycomb, for the wax"
+    },
+    {
+     "item": "Skyrim.esm:0A9191",
+     "count": 3,
+     "why": "hive husk, for the wax"
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 6,
+     "why": "torches, waxed"
+    },
+    {
+     "item": "Skyrim.esm:0318EC",
+     "count": 2,
+     "why": "a lantern like the two over his door"
+    },
+    {
+     "item": "Skyrim.esm:034CD6",
+     "count": 5,
+     "why": "linen for a splice"
+    },
+    {
+     "item": "Skyrim.esm:013912",
+     "count": 2,
+     "why": "gloves for handling rope"
+    }
+   ],
+   "why": "a rope-mender who sells torches, lanterns, honeycomb and leather cord by the market (give 52): vanilla's food-seller gold 100 times P4's 1.25; a poor household's short list",
+   "cites": [
+    "place_wealth:thorn",
+    "place_give:thorn/52"
+   ]
+  },
+  {
+   "person": "thorn.N5WFNQZG8VCCCN4AXSBHFS32NV",
+   "give_seq": 53,
+   "gold": 625,
+   "items": [
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 12,
+     "why": "torches"
+    },
+    {
+     "item": "Skyrim.esm:0318EC",
+     "count": 5,
+     "why": "a lamp"
+    },
+    {
+     "item": "Skyrim.esm:063B5F",
+     "count": 3,
+     "why": "tree resin, for incense"
+    },
+    {
+     "item": "Journey to Baan Malur.esp:0A9185",
+     "count": 3,
+     "why": "ash salts, for the Temple's bowls"
+    },
+    {
+     "item": "Skyrim.esm:045C28",
+     "count": 6,
+     "why": "lavender, for the Nine"
+    },
+    {
+     "item": "Dragonborn.esm:017008",
+     "count": 4,
+     "why": "trama root, for the saints"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:70CFBE",
+     "count": 2,
+     "why": "a glowing cap, for the Hist"
+    },
+    {
+     "item": "Skyrim.esm:0B08C5",
+     "count": 4,
+     "why": "honeycomb, for plain candles"
+    },
+    {
+     "item": "Skyrim.esm:09659B",
+     "count": 2,
+     "why": "a scroll of candlelight"
+    },
+    {
+     "item": "Dragonborn.esm:01CDAB",
+     "count": 1,
+     "why": "a Temple robe"
+    }
+   ],
+   "why": "a chandler who sells torches, lanterns, incense resins and offerings for every faith in the city (give 53): vanilla's apothecary gold 500 times P4's 1.25; one dealer's own trade",
+   "cites": [
+    "place_wealth:thorn",
+    "place_give:thorn/53"
+   ]
   }
  ],
  "deliveries": [],

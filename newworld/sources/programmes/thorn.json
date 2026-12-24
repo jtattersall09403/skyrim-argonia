@@ -1194,7 +1194,7 @@
     {
      "kind": "trader-fletcher",
      "what": "bows, arrows and staves from the river camps' timber",
-     "person": "Jeer-Moza"
+     "seq": 24
     },
     {
      "kind": "treasure",
@@ -1210,7 +1210,7 @@
     {
      "kind": "trainer",
      "what": "a teacher, Block, Journeyman: Dezhal, who trained at Fort Thornmoth",
-     "person": "Dezhal"
+     "seq": 25
     },
     {
      "kind": "free-bed",
@@ -1225,7 +1225,7 @@
     {
      "kind": "trader-bookseller",
      "what": "buys and sells books, scrolls and old papers",
-     "person": "Tedryn Dravel"
+     "seq": 26
     },
     {
      "kind": "skill-book",
@@ -1242,12 +1242,12 @@
     {
      "kind": "trader-general",
      "what": "picks, rope, torches, lockpicks and salves for going underground",
-     "person": "Mehz-Ra"
+     "seq": 27
     },
     {
      "kind": "trainer",
      "what": "a teacher, Lockpicking, Journeyman: Mehz-Ra, while her arm mends",
-     "person": "Mehz-Ra"
+     "seq": 28
     }
    ],
    "errand": "her brother went to Kharraluhl in her place and has not come up"
@@ -1263,7 +1263,7 @@
     {
      "kind": "trader-innkeeper",
      "what": "saltrice flour, flatbread and cakes",
-     "person": "Olm-Kazu"
+     "seq": 29
     }
    ]
   },
@@ -1274,7 +1274,7 @@
     {
      "kind": "trader-hunter",
      "what": "buys hides, meat and animal parts from hunters; sells salt, leather and smoked fish",
-     "person": "Skuleez"
+     "seq": 30
     }
    ]
   },
@@ -1325,7 +1325,7 @@
     {
      "kind": "trader-clothier",
      "what": "clothes, boots and hoods that nobody came back for, cheap",
-     "person": "Shalku"
+     "seq": 31
     }
    ]
   },
@@ -1423,7 +1423,7 @@
     {
      "kind": "trader-clothier",
      "what": "fine straw cloth, robes and dyed clothes",
-     "person": "Ixmal"
+     "seq": 32
     }
    ]
   },
@@ -1449,7 +1449,7 @@
     {
      "kind": "trader-apothecary",
      "what": "fresh herbs, seed and garden plants only: no potions",
-     "person": "Paalu"
+     "seq": 33
     },
     {
      "kind": "harvest-common",
@@ -1518,7 +1518,7 @@
     {
      "kind": "trader-jeweller",
      "what": "pearls, shell, brass and mended jewellery from the wrecks",
-     "person": "Nakuma"
+     "seq": 34
     }
    ],
    "errand": "the wreck where a hand took her ankle still has its strongbox"
@@ -1597,7 +1597,7 @@
     {
      "kind": "trader-innkeeper",
      "what": "smoked eel, fresh eel and broth",
-     "person": "Marassa"
+     "seq": 35
     },
     {
      "kind": "cooking-pot",
@@ -1627,7 +1627,7 @@
     {
      "kind": "trader-general",
      "what": "mats and bedrolls",
-     "person": "Slow-Rain"
+     "seq": 36
     },
     {
      "kind": "free-bed",
@@ -1669,7 +1669,7 @@
     {
      "kind": "trader-general",
      "what": "pots, glazed ware, dyes and clay; buys pottery at three times the river price",
-     "person": "Bralsa Hlerith"
+     "seq": 37
     }
    ],
    "errand": "she paid for a barge of pots at Inoja and it never came"
@@ -1694,9 +1694,9 @@
      "seq": 8
     },
     {
-     "kind": "trader-blacksmith",
+     "kind": "trader-hunter",
      "what": "leather, strips and hide armour",
-     "person": "Skuleez"
+     "seq": 30
     }
    ]
   },
@@ -1790,7 +1790,7 @@
     {
      "kind": "trader-general",
      "what": "baskets, sacks and straw goods; buys reed and straw",
-     "person": "Asheema"
+     "seq": 38
     }
    ]
   },
@@ -1831,12 +1831,12 @@
     {
      "kind": "trainer",
      "what": "a teacher, Sneak, Journeyman: Nuleesh, by day",
-     "person": "Nuleesh"
+     "seq": 40
     },
     {
      "kind": "trader-general",
      "what": "torches and lanterns from the lamp store",
-     "person": "Nuleesh"
+     "seq": 39
     }
    ]
   },
@@ -1863,7 +1863,7 @@
     {
      "kind": "trader-clothier",
      "what": "cloth off the loom, hoods and wraps",
-     "person": "Falura Nethan"
+     "seq": 41
     }
    ]
   },
@@ -1885,12 +1885,12 @@
     {
      "kind": "trainer",
      "what": "a teacher, Restoration, Expert: Mirise Oren, once a battle healer",
-     "person": "Mirise Oren"
+     "seq": 43
     },
     {
      "kind": "trader-apothecary",
      "what": "healing potions and bandages at cost",
-     "person": "Mirise Oren"
+     "seq": 42
     }
    ],
    "errand": "the gangs have a fever and need what cures it"
@@ -1916,12 +1916,12 @@
     {
      "kind": "trader-blacksmith",
      "what": "tools, nails, pitch and planks",
-     "person": "Dram Kezu"
+     "seq": 44
     },
     {
      "kind": "trainer",
      "what": "a teacher, Smithing, Journeyman: Weema-Sul, on seams, rivets and leather",
-     "person": "Weema-Sul"
+     "seq": 45
     }
    ]
   },
@@ -2002,7 +2002,7 @@
     {
      "kind": "trader-innkeeper",
      "what": "saltrice by the sack, bought and sold",
-     "person": "Ruxeel Peeza"
+     "seq": 46
     },
     {
      "kind": "spell-tome",
@@ -2030,9 +2030,9 @@
    "use": "hall",
    "gives": [
     {
-     "kind": "trader-general",
+     "kind": "trader-innkeeper",
      "what": "the brokers buy what the country sends in, whole loads at a time",
-     "person": "Selvura Hlaren"
+     "seq": 47
     },
     {
      "kind": "treasure",
@@ -2131,7 +2131,7 @@
     {
      "kind": "trader-innkeeper",
      "what": "the lodging table: bread, broth and small beer",
-     "person": "Quintus Marel"
+     "seq": 48
     },
     {
      "kind": "cooking-pot",
@@ -2161,7 +2161,7 @@
     {
      "kind": "trainer",
      "what": "a teacher, One-Handed, Expert: Captain Hresh-Vaan, once her watch trusts the player",
-     "person": "Captain Hresh-Vaan"
+     "seq": 49
     },
     {
      "kind": "treasure",
@@ -2300,7 +2300,7 @@
     {
      "kind": "trader-jeweller",
      "what": "Weighs-Twice buys ore, ingots and gems at the city's weight",
-     "person": "Weighs-Twice"
+     "seq": 50
     }
    ],
    "errand": "one of the city weights has been filed, and he wants to know by whom"
@@ -2312,7 +2312,7 @@
     {
      "kind": "trader-innkeeper",
      "what": "Tear wine and a good dinner",
-     "person": "Selvura Hlaren"
+     "seq": 47
     }
    ]
   },
@@ -2353,7 +2353,7 @@
     {
      "kind": "trader-bookseller",
      "what": "paper, ink, blank contracts and copied books",
-     "person": "Cassia Voren"
+     "seq": 51
     }
    ]
   },
@@ -2383,7 +2383,7 @@
     {
      "kind": "trader-general",
      "what": "rope, cord and wax",
-     "person": "Llaros Seloth"
+     "seq": 52
     }
    ],
    "errand": "the way into the Chainbreakers' work in Thorn"
@@ -2444,7 +2444,7 @@
     {
      "kind": "trader-general",
      "what": "lamp oil, torches, candles, incense and offerings",
-     "person": "Ildrene Moril"
+     "seq": 53
     }
    ]
   },
