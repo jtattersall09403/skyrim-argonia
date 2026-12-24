@@ -264,3 +264,11 @@ Checked at the start, and again before the end.
 | Mistfall Light | spined skull | goes in at the teeth | a home | the skull's hollow | fauna-hazards:15 |
 
 There is no magic in any of them. The dead fight at Ashfall Cut and Leaning Idols.
+
+## State
+
+- Step 1 (ideas) and step 2 (the reader) are done: all fourteen pass, after four reads.
+- Step 4 is drafted: `ties.json`, `words.json`, `names.json`. The `said` lists of the ties still give the old records' note names and are levelled with the new records.
+- Step 3 (`records.json`) waits for `docs/design/place-record.md` on `main`. Then step 5: the checks, the reader on the records, `review.md`.
+- To say in the records: why Chasepoint's hold was dug down at its forward end (the bow is the deepest part of the hull); Percar Scar's fire in four tiers.
+- Needed of the lane: the caches near Ninth Shaft, Red Chimney and Kaal-Tzel (`newworld/sources/caches.jsonl`) carry the old names in their texts, and `docs/design/places-of-wonder.md` in its share table.
