@@ -8,9 +8,10 @@
 | Ideas, three readings by one reader | 16 | 9, then 14, then 16 |
 | Records in the older form, by a second reader | 16 | 0: 11 with faults of fact, 5 of prose only |
 | Records in the form of place-record.md, three readings by a third reader | 16 | 2, then 13, then 16 |
+| Finished records, `main` merged again, three readings by a fourth reader in a second session | 16 | 0, then 12, then 16 |
 
-After the last verdict two half-sentences were changed on the reader's own remarks: "A fifth hunter went down" at Snakeskin Hollow, and
-"the river was too low to launch her" at Boatbuilders' Slip.
+The table is the fourth reader's last verdict. After it one sentence was changed in the reader's own words: the Captain's Ring at Ship
+Cairn. What the reading changed, and what was not taken from it, is at the end of [decisions.md](decisions.md).
 
 | Place | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | Verdict |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -39,10 +40,10 @@ Question 6: one place needs magic, Knocking Gate, whose spirits the README allow
 |---|---|
 | `region_rewrite check nha-enasa` | 16 of 16 written, 0 faults |
 | `place_record check --base origin/main` | 16 read, 0 faults |
-| `prose_lint --base origin/main` | 0 hard hits, 6 warnings read |
+| `prose_lint --base origin/main` | 0 hard hits, 6 warnings |
 | `place_names check --base origin/main` | 16 read, 0 faults |
 | `discovery check --base origin/main` | 0 faults, but it still reads the old design tables beside the new records |
-| `place_designs check` | every outline its own, run with these places' outlines put into a copy of the shared table |
+| `place_designs check` | every outline its own, run with these places' outlines put into a copy of the shared table. Six shape words are not in its list yet: drop, plume, prow, bowl, slope, gate |
 
 ## Left to others
 
