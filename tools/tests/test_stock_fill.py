@@ -77,3 +77,10 @@ def test_a_space_outdoors_fills_its_containers_in_the_exterior(tmp_path):
         f.write_text(t)
     fill.level("p", tmp_path / "run", root=tmp_path)
     assert [(c["space"], c["ref"]) for c in json.loads(src.read_text())["containers"]] == [("exterior", "N")]
+
+
+def test_a_place_with_no_run_at_hand_reads_the_containers_that_stand_in_it(monkeypatch):
+    seen = []
+    monkeypatch.setattr(fill, "placed", lambda *a: seen.append(a[0]) or [])
+    fill.fill("gideon", None, bases=lambda keys: {})
+    assert seen == ["gideon"]

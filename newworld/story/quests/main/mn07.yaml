@@ -269,7 +269,7 @@ things:
   kind: container
   name: Captain's Strongbox
   source: 'existing base: Skyrim''s strongbox'
-  where: the far end of the hold, behind the captain
+  where: against the after wall of the captain's cabin, behind the captain
   states:
     all: locked (Adept), key on the captain
 - id: thing.mn07.strongbox-key
@@ -409,7 +409,7 @@ placements:
     need: the place itself, known as Wreck of the Pale Harvest
 - ref: door.mn07.hull
   kind: door
-  formKey: shipwreck-33-m67:door:PaleHarvest
+  formKey: shipwreck-33-m67:door:Katariah01
   enabled: true
   placeName: The Pale Harvest
 - ref: npc.mn07.drowned-captain
@@ -422,8 +422,8 @@ placements:
     place: shipwreck-33-m67
     room: The Pale Harvest
     rule: navmesh
-    need: the captain at the far end of the hold from the door, a few steps from his strongbox and facing away from it, with stacked
-      cargo between them that a quiet player can stay behind
+    need: the captain in his cabin at the far end of the ship from the door, a step and a half from his strongbox with his back
+      to it, with crates along the bulkhead between him and the passage that a quiet player can stay behind
   name: Drowned Captain
   level: 14
   outfit: none
@@ -457,7 +457,7 @@ placements:
     place: shipwreck-33-m67
     room: The Pale Harvest
     rule: navmesh
-    need: a drowned sailor walking the port side of the hold among rotted saltrice sacks
+    need: a drowned sailor walking the port side of the flooded hold among the rows of white saltrice that the crew tend
   name: Drowned Sailor
   level: 9
   outfit: none
@@ -474,7 +474,8 @@ placements:
     place: shipwreck-33-m67
     room: The Pale Harvest
     rule: navmesh
-    need: the Drowned Mate walking the starboard side of the hold among rotted saltrice sacks
+    need: the Drowned Mate walking the starboard side of the flooded hold among the rows of white
+      saltrice that the crew tend
   name: Drowned Mate
   level: 9
   outfit: none
@@ -491,12 +492,64 @@ placements:
     place: shipwreck-33-m67
     room: The Pale Harvest
     rule: navmesh
-    need: a drowned sailor walking between the cargo and the captain's end of the hold
+    need: a drowned sailor walking the passage between the hold and the captain's cabin
   name: Drowned Sailor
   level: 9
   outfit: none
   weapons: '02056A:ArgoniaNewWorld.esm'
   hostile: true
+  enabled: true
+- ref: npc.mn07.slaughterfish-1
+  kind: person
+  base:
+    kind: template_person
+    id: '020A02:ArgoniaNewWorld.esm'
+  name: Slaughterfish
+  level: 5
+  hostile: true
+  anchor:
+    place: shipwreck-33-m67
+    rule: navmesh
+    need: in the open water off her bow (the place record's slaughterfish round the hull)
+  enabled: true
+- ref: npc.mn07.slaughterfish-2
+  kind: person
+  base:
+    kind: template_person
+    id: '020A02:ArgoniaNewWorld.esm'
+  name: Slaughterfish
+  level: 5
+  hostile: true
+  anchor:
+    place: shipwreck-33-m67
+    rule: navmesh
+    need: in the open water over the breach in her side (the place record's slaughterfish round the hull)
+  enabled: true
+- ref: npc.mn07.slaughterfish-3
+  kind: person
+  base:
+    kind: template_person
+    id: '020A02:ArgoniaNewWorld.esm'
+  name: Slaughterfish
+  level: 5
+  hostile: true
+  anchor:
+    place: shipwreck-33-m67
+    rule: navmesh
+    need: in the open water between the island and her deck door (the place record's slaughterfish round the hull)
+  enabled: true
+- ref: npc.mn07.slaughterfish-4
+  kind: person
+  base:
+    kind: template_person
+    id: '020A02:ArgoniaNewWorld.esm'
+  name: Slaughterfish
+  level: 5
+  hostile: true
+  anchor:
+    place: shipwreck-33-m67
+    rule: navmesh
+    need: in the open water round her mainmast, a little under the surface (the place record's slaughterfish round the hull)
   enabled: true
 - ref: thing.mn07.strongbox
   kind: thing

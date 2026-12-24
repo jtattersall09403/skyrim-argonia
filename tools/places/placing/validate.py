@@ -13,16 +13,35 @@ CACHE = Path.home() / ".argonia" / "cache" / "placing"
 MOST_RUNS = 9   # how many times the walk is made again to find what cuts a way
 
 
-def judge(place: str, room: str, session_ops, ops: list, ids: set) -> dict:
+TOUCH = 140.0   # units: a thing this near one that moved is judged again: past the room any person needs about a piece
+
+
+def judge(place: str, room: str, session_ops, ops: list, ids: set, kept: dict | None = None) -> dict:
     """The judge's findings on the layout's own things, with the room as the strokes would leave it:
-    {ref id: [{rule, into, text}]}."""
-    from tools.places import rooms_rest
+    {ref id: [{rule, into, text}]}. `kept`: what an earlier round of the same run left here; only what has moved, come or
+    gone since, and what stands within TOUCH of it, is judged again, and the rest keeps its findings."""
+    from tools.places import rooms_rest, shape
     from .scene import look_of
-    sc = look_of(place, room, session_ops)
+    kept = {} if kept is None else kept
+    sc = kept.get("scene")
+    if sc is None:
+        sc = kept["scene"] = look_of(place, room, session_ops)
     v = rooms_rest.after(sc, ops)
-    out: dict = {}
-    for f in rooms_rest.judge(v, also=set(ids), only=set(ids)):
+    now = {}
+    for p in v.pieces:
+        if p["id"] in ids and p.get("m") is not None:
+            S = shape.posed(p)
+            now[p["id"]] = (str(p.get("model")), np.asarray(p["m"], float).tobytes(), np.asarray(S.lo, float), np.asarray(S.hi, float))
+    was = kept.get("stood")
+    again = set(ids)
+    if was is not None:
+        moved = [i for i in {*was, *now} if i not in was or i not in now or was[i][:2] != now[i][:2]]
+        about = [q[i][2:] for i in moved for q in (was, now) if i in q]
+        again = {i for i in ids if i not in now or i in moved or any((now[i][2] <= hi + TOUCH).all() and (now[i][3] >= lo - TOUCH).all() for lo, hi in about)}
+    out = {i: fs for i, fs in (kept.get("said") or {}).items() if i in ids and i not in again}
+    for f in rooms_rest.judge(v, also=again, only=again) if again else []:
         out.setdefault(f["id"], []).append(dict(rule=f["rule"], into=f.get("into"), text=f["text"]))
+    kept.update(stood=now, said=dict(out))
     return out
 
 
@@ -81,6 +100,7 @@ def walk(space, ctx, things: dict, taken=(), narrow=()) -> dict:
         for k in furnished_over({k: v for k, v in marks.items() if k not in {u.id for u in ctx.users}}, his):
             gone = marks.pop(k)
             lines = {n: v for n, v in lines.items() if min(float(np.hypot(*np.subtract(v[e][:2], gone[:2]))) for e in (0, -1)) > 0.05}
+        _near_direct(nav)
         _key, driver = nav.recast(_recast_dir(nav))
 
         def run(ids):
@@ -93,7 +113,11 @@ def walk(space, ctx, things: dict, taken=(), narrow=()) -> dict:
         res = dict(status="every station reached" if not issues else "review", issues=issues, own=[], cut_by={},
                    stations=len(marks))
         if issues:
-            bare = set(run([])["issues"])
+            asked = repr((sorted(marks.items()), sorted(lines.items())))       # the empty room's own answer is the same every round
+            kept = getattr(space, "walked_bare", None)
+            if kept is None or kept[0] != asked:
+                kept = space.walked_bare = (asked, set(run([])["issues"]))
+            bare = kept[1]
             # a route that is walked but steps on a kerb on its way (floor/) is no way cut
             res["own"] = sorted(i for i in set(issues) - bare if not i.startswith("floor/"))
             res["rooms_own"] = sorted(bare & set(issues))
@@ -121,6 +145,50 @@ def walk(space, ctx, things: dict, taken=(), narrow=()) -> dict:
         return dict(status="not run", why=f"{type(e).__name__}: {e}"[:400])
     finally:
         os.chdir(here)
+
+
+REACHED = 1.0    # m: what of the room lies this near a walked line in plan is all the body's sweep along it can meet
+CELL = 0.25
+
+
+def near_lines(tri: np.ndarray, lines: dict) -> np.ndarray:
+    """The triangles whose plan reach comes within REACHED of any of the lines (a cell of the grid over)."""
+    pts = []
+    for line in lines.values():
+        q = np.asarray(line, float).reshape(-1, 3)[:, :2]
+        pts.append(q)
+        for a, b in zip(q, q[1:]):
+            pts.append(np.linspace(a, b, int(np.hypot(*(b - a)) / CELL) + 2))
+    if not pts or not len(tri):
+        return tri
+    P = np.concatenate(pts)
+    lo = P.min(0) - REACHED - CELL
+    n = np.ceil((P.max(0) + REACHED + CELL - lo) / CELL).astype(int) + 1
+    on = np.zeros(tuple(n), bool)
+    k = np.floor((P - lo) / CELL).astype(int)
+    on[k[:, 0], k[:, 1]] = True
+    from scipy import ndimage
+    r = int(np.ceil(REACHED / CELL)) + 1
+    total = np.zeros(tuple(n + 1), int)          # how many marked cells lie before each corner: a box's count is four of them
+    total[1:, 1:] = ndimage.maximum_filter(on, 2 * r + 1).cumsum(0).cumsum(1)
+    t = tri[:, :, :2]
+    a = np.floor((np.minimum(np.minimum(t[:, 0], t[:, 1]), t[:, 2]) - lo) / CELL).astype(int)
+    b = np.floor((np.maximum(np.maximum(t[:, 0], t[:, 1]), t[:, 2]) - lo) / CELL).astype(int) + 1
+    a, b = np.clip(a, 0, n), np.clip(b, 0, n)
+    return tri[(total[b[:, 0], b[:, 1]] - total[a[:, 0], b[:, 1]] - total[b[:, 0], a[:, 1]] + total[a[:, 0], a[:, 1]]) > 0]
+
+
+def _near_direct(nav) -> None:
+    """The kit's own sweep of a body along each line, given only what lies by the lines: it sorts every triangle it is given
+    by size and place, and is asked again for each thing that may be what cuts a way."""
+    if getattr(nav.direct, "near", False):
+        return
+    whole = nav.direct
+
+    def direct(tri, lines):
+        return whole(near_lines(np.asarray(tri), lines), lines)
+    direct.near = True
+    nav.direct = direct
 
 
 BRUSH = 0.06     # m: a walked route is drawn on cells of 0.057 m, so it is that near to what it goes round

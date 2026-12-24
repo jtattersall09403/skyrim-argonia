@@ -33,4 +33,34 @@ def test_a_counter_and_the_shelves_are_found_and_a_sill_is_not():
     got = boards(t, cast, [(0.0, stood)])
     tops, shelves = [b for b in got if b["counter"]], [b for b in got if not b["counter"]]
     assert len(tops) == 1 and tops[0]["wide"] == pytest.approx(2.0, abs=0.1) and tops[0]["at"][2] == pytest.approx(1.0, abs=0.02)
-    assert sorted(round(b["at"][2], 2) for b in shelves) == [0.63, 1.03, 1.43] and all(b["f"][1] < -0.9 for b in shelves)
+    assert sorted(round(b["at"][2], 2) for b in shelves) == [0.63, 1.03, 1.43, 1.83] and all(b["f"][1] < -0.9 for b in shelves)
+
+
+def test_a_tread_beside_the_line_somebody_climbs_is_no_shelf():
+    from tools.places.placing.shelving import by_a_stair
+    rise = [[[-3.0, 2.0, 0.0], [-2.4, 2.0, 0.1], [2.4, 2.0, 3.3], [3.0, 2.0, 3.4]]]
+    assert by_a_stair([-0.6, 2.1, 1.25], rise) and by_a_stair([0.0, 2.6, 1.7], rise)
+    assert not by_a_stair([-0.6, 3.2, 1.25], rise)        # a shelf on the wall behind it
+    assert not by_a_stair([2.0, 2.0, 0.8], rise)          # one built in under the flight
+
+
+def test_goods_on_a_counter_stand_clear_of_its_grille_and_of_each_other():
+    from types import SimpleNamespace as N
+
+    from tools.places.placing.shelving import settled
+    near = np.concatenate([_box(-1, -0.25, 0.9, 1, 0.25, 1.0), _box(-1, -0.02, 1.0, 0.2, 0.02, 1.6)])       # a grille along half of it
+    pts = np.stack(np.meshgrid(np.arange(-0.1, 0.11, 0.04), np.arange(-0.1, 0.11, 0.04), [0.0, 0.3]), -1).reshape(-1, 3)
+    pot = N(points=lambda: pts, lo=np.array([-0.1, -0.1, 0]), hi=np.array([0.1, 0.1, 0.3]))
+    want = [("pot", (0.0, 0.0, 1.0, 0.0), None), ("bun", (0.0, 0.0, 0.02, 0.0), 0), ("pot", (0.1, 0.0, 1.0, 0.0), None), ("pot", (-0.9, 0.0, 1.0, 0.0), None)]
+    got = settled(want, dict(pot=pot), np.array([0, 0, 1.0]), np.array([1.0, 0]), np.array([0, 1.0]), near, 2.0, 0.5)
+    pots = [p for b, p, _ in got if b == "pot"]
+    assert len(pots) == 3 and got[1][2] == 0
+    assert all(p[0] > 0.29 or abs(p[1]) > 0.11 for p in pots)
+    assert all(np.hypot(*np.subtract(a[:2], b[:2])) > 0.19 for n, a in enumerate(pots) for b in pots[:n])
+    assert settled([("pot", (0.0, 0.0, 1.0, 0.0), None)], dict(pot=pot), np.array([0, 0, 1.0]), np.array([1.0, 0]), np.array([0, 1.0]),
+                   np.concatenate([near, _box(-1, -0.25, 1.1, 1, 0.25, 1.2)]), 2.0, 0.5) == []        # no head room anywhere
+
+
+def test_sizes_of_one_thing_are_one_ware():
+    from tools.places.placing.shelving import ware
+    assert ware("SoulGemPetty") == ware("SoulGemLesserFilled") == "soulgem" != ware("WineBottle01A") and ware("x")

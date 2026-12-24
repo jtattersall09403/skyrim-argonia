@@ -199,6 +199,21 @@ Enforced by the checks: every leg on the ground and every door clear of it (`foo
 same name), nothing floating, nothing buried (`draft check`; `look probe --all`), the build's `seat`, `overlap` and
 `land` checks, `seat <place_id>` reporting 0 refs moved.
 
+## A wreck
+
+A source ship is carried whole and laid over as one body, on the bed as it is.
+
+1. Berth: measure the bed under many places, headings, heels and pitches against the hull's real triangles. Take the one where the keel
+   lies along the bed with no gap, every deck is under water and the masts lean out of it. Patch the bed only when none does.
+2. `draft wholesale` with only the ship's own pieces, then `python -m tools.places draft heel <place> --hull <ref>
+   --to=x,y,z --head <deg> --heel <deg> --pitch <deg>` (`--dry` first): hull, masts, doors and deck fittings turn together, so each
+   door sits in the hull as its maker set it.
+3. Look from the shore. A ship with her rig high and whole reads as moored or parked: heel her until the yards come near the
+   water, then breach the flank people see, with her own planks sprung outward and her cargo under the hole.
+4. A drowned door is swum to: its way out lands at the surface beside the hull, clear of masts, facing the nearest shore
+   (`place-doors`).
+5. Clear the plants that stand in the hull or break the surface round her.
+
 ## A place that moves
 
 When a drafted place's site moves (the story or the owner moved the place's record), the place moves whole:

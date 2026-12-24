@@ -1474,9 +1474,9 @@
 {"place_id":"shipwreck-32-m62","seq":1,"give_kind_id":"combat-creature","detail":"slaughterfish around the hull","count":3,"reward_kind_id":"boss-chest"}
 {"place_id":"shipwreck-32-m62","seq":2,"give_kind_id":"combat-boss","detail":"the drowned captain in the stern cabin","count":1,"reward_kind_id":"boss-chest"}
 {"place_id":"shipwreck-32-m62","seq":3,"give_kind_id":"boss-chest","detail":"captain's strongbox","count":1}
-{"place_id":"shipwreck-33-m67","seq":0,"give_kind_id":"combat-foes","detail":"skeletons of the drowned sailors, in the rags of Company coats, among the rows","count":1,"reward_kind_id":"boss-chest"}
+{"place_id":"shipwreck-33-m67","seq":0,"give_kind_id":"combat-foes","detail":"skeletons of the drowned sailors, among the rows and on the deck above them","count":1,"reward_kind_id":"boss-chest"}
 {"place_id":"shipwreck-33-m67","seq":1,"give_kind_id":"combat-creature","detail":"slaughterfish round the hull","count":1,"reward_kind_id":"boss-chest"}
-{"place_id":"shipwreck-33-m67","seq":2,"give_kind_id":"combat-boss","detail":"the Drowned Captain, a skeleton with his key round his neck, at the end of the hold","count":1,"reward_kind_id":"boss-chest"}
+{"place_id":"shipwreck-33-m67","seq":2,"give_kind_id":"combat-boss","detail":"the Drowned Captain, a skeleton with the key to his strongbox, in his cabin at the end of the ship","count":1,"reward_kind_id":"boss-chest"}
 {"place_id":"shipwreck-33-m67","seq":3,"give_kind_id":"boss-chest","detail":"the Captain's Strongbox, with Company coin and the best pieces of a Gideon dealer's stock","count":1}
 {"place_id":"shipwreck-33-m67","seq":4,"give_kind_id":"harvest-rare","detail":"white saltrice from the rows in the hold; eaten raw it gives breath under water and sight in the dark","count":1}
 {"place_id":"shipwreck-35-m71","seq":0,"give_kind_id":"combat-foes","detail":"drowned sloop crew","count":3,"reward_kind_id":"boss-chest"}
@@ -1835,6 +1835,11 @@
 {"place_id":"tsonac","seq":21,"give_kind_id":"trader-hunter","detail":"the hide-scraper at the Smokehouse, who sells hides, pelts and smoked meat and buys them too","count":1}
 {"place_id":"tsonac","seq":22,"give_kind_id":"trader-fletcher","detail":"the wheelwright, who sells bows, arrows and wooden shields while the caravan is stopped","count":1}
 {"place_id":"tsonac","seq":23,"give_kind_id":"trader-innkeeper","detail":"the cook of Cook Row, who sells hot food at the row's hearths and in the market at noon","count":1}
+{"place_id":"tsonac","seq":24,"give_kind_id":"trader-clothier","detail":"a weaver, an elder's partner, who sells the tunics, reed clothes and hats she weaves at the west Elder's House","count":1}
+{"place_id":"tsonac","seq":25,"give_kind_id":"trainer","detail":"Expert Block trainer, the captain of the elders' watch","count":1}
+{"place_id":"tsonac","seq":26,"give_kind_id":"fence","detail":"a stone porter who buys what others will not, by his bunk at the Quarry Bunks in the evening","count":1}
+{"place_id":"tsonac","seq":27,"give_kind_id":"trainer","detail":"Journeyman Archery trainer, the leader of the hunters","count":1}
+{"place_id":"tsonac","seq":28,"give_kind_id":"trader-jeweller","detail":"the polisher of amulets, who sells the carvers' finest pieces and polished stones at her bench in the Carvers' Yard","count":1}
 {"place_id":"tydeos","seq":0,"give_kind_id":"trainer","detail":"Journeyman Archery, taught on the ledge by an uncle who shoots with his eyes shut at a pebble dropped by the pupil","count":1}
 {"place_id":"tydeos","seq":1,"give_kind_id":"trader-hunter","detail":"two young hunters in the second hut, who buy hides and meat and sell arrows, bows and bone","count":1}
 {"place_id":"tydeos","seq":2,"give_kind_id":"tanning-rack","detail":"a tanning rack at the far end of the ledge","count":1}

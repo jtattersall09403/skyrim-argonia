@@ -74,24 +74,24 @@ and the list of kits from it (`newworld/places/kits.jsonl` has the kits; a new o
    rules, and each record against its own ties and the main quest's need. Cure until every place passes. Its last table goes in
    `review.md`.
 
-If [place-record](../design/place-record.md) is not on `main` yet, do steps 1 and 2, commit, and fetch `main` again before step 3.
-
 ## The checks
 
 ```
 python3 -m tools.newworld.region_rewrite check <region>     your places only, each written, every passage found
 python3 -m tools.newworld.region_rewrite apply <region>     puts the records, ties and passages into the shared files
 python3 -m tools.newworld.place_record check --base origin/main
-python3 -m tools.newworld.place_names check --base origin/main
 python3 -m tools.newworld.prose_lint --base origin/main
-python3 -m tools.newworld.discovery check --base origin/main
 git restore newworld/sources newworld/story newworld/places story docs    the shared files as they were
 ```
 
-Commit your folder before `apply`. `git status` afterwards shows nothing outside it. These run in a bare clone; `prose_lint` needs
-PyYAML, and `--base` needs `origin/main` fetched. `python3 -m tools.newworld.place_designs check` (no two outlines alike in the
-province) needs numpy and Pillow as well: `pip install pyyaml numpy pillow`. `make land`, the plugin's build, the database and the
-Atlas need the game's files or the build machine: the lane of the minor places runs them, and you never do.
+Commit your folder before `apply`. `git status` afterwards shows nothing outside it. These run in a bare clone. `prose_lint` needs
+PyYAML, and `--base` needs `origin/main` fetched.
+
+Two more, once the tables on `main` read the new form (`grep -c place_record tools/newworld/discovery.py` is not 0 there; until then
+they judge the old form, so check their rules by eye): `python3 -m tools.newworld.place_names check --base origin/main` and
+`python3 -m tools.newworld.discovery check --base origin/main`. `python3 -m tools.newworld.place_designs check` (no two outlines alike
+in the province) needs numpy and Pillow as well: `pip install pyyaml numpy pillow`. `make land`, the plugin's build, the database and
+the Atlas need the game's files or the build machine: the lane of the minor places runs them, and you never do.
 
 ## What you commit
 

@@ -115,13 +115,14 @@ def _upright(p: dict):
 def _others(p: dict, pieces: list[dict]):
     from tools.places import shape
     S = shape.posed(p)
+    mid, r = (S.lo + S.hi) / 2, float(np.linalg.norm(S.hi - S.lo)) / 2 + HEAD     # every box a person needs about it lies in this
     for q in pieces:
         if q["id"] == p["id"] or not q.get("model") or q.get("kind") in ("light", "marker", "actor", "sound"):
             continue
         Q = shape.posed(q)
         if shape.boxes_apart(S, Q, 2 * STAND):
             continue
-        yield q, Q
+        yield q, Q.near(mid - r, mid + r)
 
 
 def use_space(p: dict, pieces: list[dict]) -> tuple[float, str | None]:
@@ -201,9 +202,9 @@ def _swings_over(q: dict, Q, p: dict, spot, half) -> bool:
 _FLOOR: dict = {}
 
 
-def _floor_tris(q: dict) -> np.ndarray:
-    """The piece's drawn triangles that lie flat (their normal's z past FLAT, either winding), in the world; kept per
-    piece and pose, as the fit search asks of the same room many times. Its triangles, never its surface cloud: a
+def _floor_tris(q: dict) -> tuple:
+    """The piece's drawn triangles that lie flat (their normal's z past FLAT, either winding), in the world, and each
+    one's reach (lo, hi); kept per piece and pose, as the fit search asks of the same room many times. Its triangles, never its surface cloud: a
     room shell's cloud is sampled 60 to 90 units apart, too sparse to say what lies under a bed."""
     from tools.places import interiors
     key = (q["id"], str(q.get("model")), np.asarray(q["m"], float).tobytes())
@@ -215,6 +216,7 @@ def _floor_tris(q: dict) -> np.ndarray:
         else:
             n = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0])
             got = T[np.abs(n[:, 2]) > FLAT * np.maximum(np.linalg.norm(n, axis=1), 1e-9)]
+        got = (got, got.min(1), got.max(1)) if len(got) else (got, np.zeros((0, 3)), np.zeros((0, 3)))
         if len(_FLOOR) > 5000:
             _FLOOR.clear()
         _FLOOR[key] = got
@@ -239,12 +241,9 @@ def held(p: dict, pieces: list[dict]) -> float:
     M = np.asarray(p["m"], float)
     w = g @ M[:3, :3].T + M[:3, 3]
     z0 = S.low()
-    T = [_floor_tris(q) for q, _ in _others(p, pieces)]
-    T = np.concatenate([t for t in T if len(t)]) if any(len(t) for t in T) else np.zeros((0, 3, 3))
-    if len(T):
-        T = T[(T[:, :, 2].min(1) <= z0 + LEVEL) & (T[:, :, 2].max(1) >= z0 - LEVEL)
-              & (T[:, :, 0].max(1) >= S.lo[0] - REACH) & (T[:, :, 0].min(1) <= S.hi[0] + REACH)
-              & (T[:, :, 1].max(1) >= S.lo[1] - REACH) & (T[:, :, 1].min(1) <= S.hi[1] + REACH)]
+    a, b = np.array([*(S.lo[:2] - REACH), z0 - LEVEL]), np.array([*(S.hi[:2] + REACH), z0 + LEVEL])
+    T = [t[((tlo <= b) & (thi >= a)).all(1)] for t, tlo, thi in (_floor_tris(q) for q, _ in _others(p, pieces))]
+    T = np.concatenate([np.zeros((0, 3, 3)), *T])
     got = np.zeros(len(w), bool)
     offs = [(0.0, 0.0)] + [(REACH * math.cos(t), REACH * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 8, endpoint=False)]
     for n, (x, y, _) in enumerate(w):

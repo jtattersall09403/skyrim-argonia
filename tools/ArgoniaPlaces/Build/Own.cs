@@ -180,6 +180,7 @@ static class Own
                 var al = (Ingestible)Cache.Resolve<IIngestibleGetter>(src).Duplicate(fk);
                 al.EditorID = r.GetProperty("edid").GetString();
                 al.Name = r.GetProperty("name").GetString();
+                if (r.TryGetProperty("model", out var pm)) al.Model = new Model { File = MeshRel(pm.GetString()!) };
                 al.Effects.Clear();
                 foreach (var e in r.GetProperty("effects").EnumerateArray())
                 {
@@ -191,6 +192,19 @@ static class Own
                     });
                 }
                 ctx.Mod.Ingestibles.Add(al);
+                continue;
+            }
+            if (kind == "crop")   // a harvested plant of ours: a vanilla one's yield and sound, our name, model and crop
+            {
+                var fl = (Flora)Cache.Resolve<IFloraGetter>(C.Fk(r.GetProperty("copy").GetString()!)).Duplicate(fk);
+                var fb = r.GetProperty("bounds").EnumerateArray().SelectMany(c => c.EnumerateArray()).Select(v => (short)Math.Round(v.GetDouble())).ToArray();
+                fl.EditorID = r.GetProperty("edid").GetString();
+                fl.Name = r.GetProperty("name").GetString();
+                fl.Model = new Model { File = MeshRel(r.GetProperty("model").GetString()!) };
+                if (r.TryGetProperty("swaps", out var fw) && fw.GetArrayLength() > 0) fl.Model = Swap(fl.Model, fw);
+                fl.ObjectBounds = new ObjectBounds { First = new P3Int16(fb[0], fb[1], fb[2]), Second = new P3Int16(fb[3], fb[4], fb[5]) };
+                fl.Ingredient.SetTo(C.Fk(r.GetProperty("potion").GetString()!));
+                ctx.Mod.Florae.Add(fl);
                 continue;
             }
             if (kind == "harvest")   // a copy of a fake-harvestable activator (a spigot) whose harvest is our potion

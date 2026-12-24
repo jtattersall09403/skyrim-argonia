@@ -158,7 +158,7 @@ def fill(place: str, taken: Path | None, again: bool = False, root: Path = ROOT,
     ceiling = next(int(p["ceiling_tier_id"][1:]) for p in rows(root / "newworld/story/data/db/place_wealth.jsonl") if p["place_id"] == place)
     bands = {b["id"]: b for b in scale["person_wealth_bands"]}
     doc = json.loads((root / "newworld/sources/stock/places" / f"{place}.json").read_text())
-    ran = [json.loads(f.read_text()) for f in sorted(Path(taken).glob("*/taken.json"))]
+    ran = placed(place, doc, folk, table, bases, root) if taken is None else [json.loads(f.read_text()) for f in sorted(Path(taken).glob("*/taken.json"))]
     stand: dict = {}
     for t in ran:
         t.setdefault("room", "exterior")         # a space outdoors says its own name as `space`; its things stand in the exterior

@@ -2775,7 +2775,7 @@
    "call": "fault",
    "ref": {
     "id": "LAYDB9E33E7F3PLACE",
-    "base": "HearthFires.esm:005A1B",
+    "base": "Skyrim.esm:0C4BBE",
     "kind": "clutter",
     "pos": [
      81.62,

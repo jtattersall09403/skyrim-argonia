@@ -1,0 +1,12 @@
+# The wreck of the Pale Harvest: state
+
+- Skyrim's Katariah carried whole (owner, 2026-12-24), laid over 46 degrees; design.md says why and gives the measurements.
+- Nobody lives here: people.jsonl is empty and there are no factions. The dead crew, the captain and the four slaughterfish are quest 7's.
+- Relay the hull: `draft heel` turns the 20 source pieces as one; rows with layout "wreck-dress" (breaches, crates, boards, fallen
+  mast, nets, weed, gulls, shore cords) are posed from the hull and the bed and must be posed again after it.
+- Seaweed that broke the surface round her is in clear.jsonl; the rest of the bay's is a world fault.
+- Quest 7's spots: quests.jsonl, twelve rows. Quests 6, 8 and 11 only speak of her.
+- Interior: Katariah01, whole. The place record (rewritten 2026-12-24) is a dead crew growing her cargo: the lower hold is a field, rows whose
+  why starts "the field: ", five rows of sack banks with white saltrice (own_bases WHITE_RICE_PLANT, crop WHITE_RICE) in shin-deep water
+  (space.json water), Zenithar's shrine at the first row's head. Planks and weed: rows "wreckage: ". Crew-2 and the mate walk the rows.
+- Record sentences this ship made false were rewritten at their sources (eastcoast.json, place_designs.jsonl, place_checks.jsonl); then build_db.
