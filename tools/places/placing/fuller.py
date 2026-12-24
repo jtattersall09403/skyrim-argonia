@@ -37,7 +37,9 @@ def words(kind: str, culture: str, wealth: int, trade: str = "") -> tuple[list, 
     the work done there needs, by the trade of whoever lives or works there, before what any room of its kind has."""
     of, his = said()["stand"][kind], [t for t in said()["trades"] if trade and re.search(rf"\b({t['of']})", trade)][:2]
     stand = [w for t in his for w in t["stand"]]
-    return list(dict.fromkeys([*stand, *(of.get(culture) or of[""])])), said()["hang"].get(culture) or said()["hang"]["rich" if wealth >= 3 else ""], [w for t in his for w in t.get("over", ())]
+    hang = said()["hang"].get(culture) or said()["hang"]["rich" if wealth >= 3 else ""]
+    return (list(dict.fromkeys([*stand, *(of.get(culture) or of[""])])), list(dict.fromkeys([*(w for t in his for w in t.get("hang", ())), *hang])),
+            [w for t in his for w in t.get("over", ())])
 
 
 def to_hang(room, wall: float, aim: dict) -> int:

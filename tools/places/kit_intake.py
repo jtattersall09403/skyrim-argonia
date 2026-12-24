@@ -38,7 +38,7 @@ KIT_END = 0x0EFFFF
 # a kit made beside the towns', and each light-kit city, has its own, so two lanes never give one key
 OWN_BLOCK = {"townware": (0x0F0000, 0x0F0FFF), "tsonac": (0x0F1000, 0x0F1FFF), "thorn": (0x0F2000, 0x0F2FFF),
              "highwater": (0x0F3200, 0x0F33FF), "teelfen": (0x0F3400, 0x0F35FF), "bodies": (0x0F3600, 0x0F363F),
-             "thornmoth": (0x0F6000, 0x0F6FFF)}
+             "thornmoth": (0x0F6000, 0x0F6FFF), "dressing": (0x0F7000, 0x0F73FF)}
 # a small place that shares a city's namespace: the block of its own pieces, by the prefix of their names. Its lane and
 # the city's give keys at the same time, and one block for both gives one key to two pieces
 PIECE_BLOCK = {"ARGYsa": (0x0F3000, 0x0F31FF)}
@@ -54,6 +54,8 @@ def load(path: Path = KIT_FILE) -> dict:
 def statics(draft: Path, namespace: str, path: Path = KIT_FILE, bases_file: Path | None = None) -> dict:
     """Every kit base as a row of the kit table (kit_table): keys kept from the file, a new model given the next free key."""
     bases = json.loads((bases_file or draft / "bases.json").read_text())
+    pieces = draft / "pieces.json"
+    told_of = json.loads(pieces.read_text()).get("pieces", {}) if pieces.is_file() else {}
     have = load(path)
     by_kit = {(v["namespace"], v["kit"]): k for k, v in have.items()}
     used = [int(k.split(":")[1], 16) for k in have]
@@ -66,6 +68,8 @@ def statics(draft: Path, namespace: str, path: Path = KIT_FILE, bases_file: Path
                "bounds": [lo, hi], "sig": b["sig"], "kit": kit_key, "namespace": namespace}
         # a usable thing: the held record it copies, whose every field but its model it keeps
         row.update({f: b[f] for f in ("copy", "name") if b.get(f)})
+        if kit_key in told_of:        # what it is and which rooms want it, for the piece index
+            row["about"] = f"{told_of[kit_key]['word']}: {told_of[kit_key]['rooms']}"
         k = by_kit.get((namespace, kit_key))
         if k is None:
             block = first, last = next((b for pre, b in PIECE_BLOCK.items() if kit_key.startswith(pre)),

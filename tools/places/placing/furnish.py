@@ -868,9 +868,10 @@ def take(place: str, room: str, folder: Path, out: Path, sheet: bool = True, eye
     people = "saxhleel" if who["race"] == "Argonian" else "dunmer" if who["race"] == "DarkElf" else ""
     trade = f"{who['trade']} {record.get('title') or ''}".lower()
     like, theirs = fuller.of_kind(furnish.get("kind") or "home", who["wealth"], f"{record.get('title') or ''} {who['trade']}".lower())
-    fits = [w for q in fuller.words(like, people, who["wealth"], trade) for w in q if w in table]
+    fits = [w for q in fuller.words(like, people, who["wealth"], trade) for w in q if w in shapes.words()]
+    table = known(table, [dict(piece=w) for w in fits])
     rows, pieces, stale, key = standing_as([*rows, *([dict(id="give-chest", piece=chest)] if chest else []), *(dict(id=f"may {w}", piece=w) for w in fits)], table, back,
-                                           shapes.fine(house["palette"], furnish.get("kind") or ""))
+                                           shapes.fine(house["palette"], furnish.get("kind") or "", people, who["wealth"]))
     rows = [r for r in rows if r["id"] != "give-chest" and not r["id"].startswith("may ")]
     back = {i: w for i, w in back.items() if not i.startswith("may ")}
     part('pieces')

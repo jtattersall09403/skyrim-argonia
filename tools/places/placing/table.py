@@ -27,13 +27,17 @@ REACH = 1.95         # nobody sets a thing on a top above this
 
 
 def words() -> dict:
-    return json.loads((Path(__file__).parent / "words.json").read_text())["pieces"]
+    here = Path(__file__).parent
+    return {**json.loads((here / "words_dressing.json").read_text()), **json.loads((here / "words.json").read_text())["pieces"]}
 
 
-def fine(palette: str, kind: str = "") -> dict:
-    """{word: the base it stands as} in a room of this palette and kind (words.json `fine`): none in most rooms."""
+def fine(palette: str, kind: str = "", people: str = "", wealth: int = 2) -> dict:
+    """{word: the base it stands as} in a room of this palette and kind (words.json `fine`), and the make of each dressing piece
+    (words_dressing.json `makes`): the household's own people's, or the patched one where a house of no people of its own is poor."""
     f = json.loads((Path(__file__).parent / "words.json").read_text())["fine"]
-    return f["pieces"] if palette not in f["never"] and (palette in f["palettes"] or kind in f["kinds"]) else {}
+    of = people or ("poor" if wealth <= 1 else "")
+    out = {w: r["makes"].get(of, r["base"]) for w, r in words().items() if "makes" in r}
+    return {**out, **(f["pieces"] if palette not in f["never"] and (palette in f["palettes"] or kind in f["kinds"]) else {})}
 
 
 def reach(tris: np.ndarray, lo: float, hi: float) -> list:
@@ -188,14 +192,14 @@ def _row(word: str, said: dict, exact: bool = False) -> dict:
         return [round(float(q), 3) for q in mid + v * (reach + STAND)]
     out = dict(form=base, kind=said["kind"], suits=said["for"], size=[round(float(v), 3) for v in hi - lo],
                middle=[round(float(v), 3) for v in (lo[:2] + hi[:2]) / 2], front=front, layers=layers,
-               tops=_tops(b) if said["kind"] in ("table", "shelf", "container") or word == "wall shelf" else [])
+               tops=_tops(b) if said["kind"] in ("table", "shelf", "container") or word == "wall shelf" or said.get("holds") else [])
     if said["kind"] in ("bed", "seat"):      # got onto from any one of these sides
         out["enter"] = _entry_spots(m.get("model"), use_space, lo, hi) or [dict(side=front, stand=stand(front))]
         if used := _used(tris, lo, hi, said["kind"], use_space.markers(m.get("model")), use_space):
             out["lie" if said["kind"] == "bed" else "sit"] = {**used, **({"bedding": said["bedding"]} if "bedding" in said else {})}
     elif said["kind"] in ("table", "station", "container", "shelf", "hearth"):
         out["use"] = [dict(side=front, stand=stand(front))]
-    for k in ("culture", "wealth", "open"):
+    for k in ("culture", "wealth", "open", "foot"):
         if k in said:
             out[k] = said[k]
     if said.get("light"):

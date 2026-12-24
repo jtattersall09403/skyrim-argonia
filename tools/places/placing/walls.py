@@ -403,14 +403,14 @@ class Composer:
             if new:
                 near[0][1].hung.append(r["piece"])
 
-    def space(self, b, w: float, h: float):
-        """(the middle along the wall, the foot's height, what it is centred on is how wide) for a thing or group on a bay; None where it has no room."""
+    def space(self, b, w: float, h: float, foot: float | None = None):
+        """`foot`: the height its maker hangs it at, where he says one. (the middle along the wall, the foot's height, what it is centred on is how wide) for a thing or group on a bay; None where it has no room."""
         f = b.face
         there = [q for q in self.before(f) if q[2][1] > b.a and q[2][0] < b.b]
         low = [q for q in there if q[2][2] < 0.5 and 0.45 < q[2][3] < 1.5 and q[2][1] - q[2][0] >= 0.6 and q[1].piece["kind"] != "seat" and b.a < (q[2][0] + q[2][1]) / 2 < b.b]
-        tries = [((q[2][0] + q[2][1]) / 2, q[2][3] + OVER, q[2][1] - q[2][0]) for q in sorted(low, key=lambda q: q[2][0] - q[2][1])] + [((b.a + b.b) / 2, EYE - h / 2, b.width)]
-        for c, foot, on in tries:
-            z = max(foot, EYE - h / 2, 0.5)
+        tries = [((q[2][0] + q[2][1]) / 2, q[2][3] + OVER, q[2][1] - q[2][0]) for q in sorted(low, key=lambda q: q[2][0] - q[2][1]) if foot is None or q[2][3] + 0.1 < foot] + [((b.a + b.b) / 2, 0.0, b.width)]
+        for c, least, on in tries:
+            z = max(least, EYE - h / 2, 0.5) if foot is None else foot
             if c - w / 2 < b.a + 0.04 or c + w / 2 > b.b - 0.04:
                 continue
             if any(q[2][0] < c + w / 2 + 0.08 and q[2][1] > c - w / 2 - 0.08 and q[2][3] > z - 0.1 and q[2][2] < z + h + 0.1 for q in there):
@@ -425,7 +425,7 @@ class Composer:
         """The things of a group hung side by side on a bay, or None where they have no room or would be lost on it."""
         ps = [self.room.pieces[r["piece"]]["size"] for r in rows]
         w, h = sum(p[0] for p in ps) + gap * (len(ps) - 1), max(p[2] for p in ps)
-        at = self.space(b, w, h)
+        at = self.space(b, w, h, self.room.pieces[rows[0]["piece"]].get("foot") if len(rows) == 1 else None)
         if at is None or w / at[2] < min_part or (b.width > 3 and w < LONE * b.width and at[2] == b.width):
             return None
         u, out = at[0] - w / 2, []
@@ -457,11 +457,11 @@ class Composer:
                 lead = g[len(g) // 2]
                 if lead in SHOW and shown <= 0:
                     continue
-                if self.count.get(lead, 0) + g.count(lead) > (3 if g.count(lead) == 3 else SAME) or led.get(lead, 0) >= SAME:
+                if self.count.get(lead, 0) + g.count(lead) > (3 if g.count(lead) == 3 else SAME) or led.get(lead, 0) >= (1 if self.room.pieces[lead].get("foot") and "shelf" not in lead else SAME):
                     continue
                 size = [self.room.pieces[w]["size"] for w in g]
                 w = sum(s[0] for s in size) + GAP * (len(g) - 1)
-                at = self.space(b, w, max(s[2] for s in size))
+                at = self.space(b, w, max(s[2] for s in size), self.room.pieces[lead].get("foot") if len(g) == 1 else None)
                 if at is not None and WIDE[0] * 0.8 <= w / at[2] <= 1.0:
                     tried.append((abs(w / at[2] - BEST) + 0.25 * self.number(lead, b.face.id, round(b.a, 1)) + 0.12 * self.hang_words.index(lead) / len(self.hang_words), g))
             for _s, g in sorted(tried, key=lambda q: q[0]):

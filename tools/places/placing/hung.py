@@ -155,8 +155,10 @@ NEAR = 700.0        # units: another piece whose origin is farther off than its 
 def hanging() -> dict:
     """{base: word} of the words' pieces that are hung from over them."""
     from tools.places.ware import key_of
+
+    from .table import words
     here = Path(__file__).parent
-    said = {r["base"]: w for w, r in json.loads((here / "words.json").read_text())["pieces"].items() if r["kind"] == "over"}
+    said = {b: w for w, r in words().items() if r["kind"] == "over" for b in (r["base"], *r.get("makes", {}).values())}
     said.update({v["hung"]: v["word"] for v in json.loads((here / "goods.json").read_text())["frames"].values() if isinstance(v, dict)})
     return {(key_of(b[5:]) if b.startswith("ware:") else b): w for b, w in said.items()}
 
