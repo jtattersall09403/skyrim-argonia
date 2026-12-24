@@ -1851,12 +1851,14 @@ COVER_PLAN, COVER_Z = 96.0, 128.0  # a standing point is on a mesh within these 
 
 def room_stands(I: dict, S: dict, names: list | None = None) -> list[list[float]]:
     """Where one must stand in an interior: each arrival of a load door into it and each piece of furniture in it (a
-    bed, a seat, a work station: the stops of the people's routines). `names`, when given, gets each stand's ref id (a
+    bed, a seat, a work station: the stops of the people's routines; none where nobody of the place lives, so a wreck
+    keeps its maker's mesh though a mess bench stands off it). `names`, when given, gets each stand's ref id (a
     door's arrival: the door's) in the same order."""
     refs = S.get("refs") or []
     space_of = {r["fk"]: r["space"] for r in refs}
     doors = [x for x in refs if space_of.get((x.get("teleport") or {}).get("to")) == I["space"]]
-    furn = [r for r in refs if r["space"] == I["space"] and r.get("kind") == "furniture" and not r.get("disabled")]
+    furn = [] if I.get("nobody") else \
+        [r for r in refs if r["space"] == I["space"] and r.get("kind") == "furniture" and not r.get("disabled")]
     if names is not None:
         names += [r.get("id") or r["fk"] for r in doors + furn]
     out = [x["teleport"]["pos"] for x in doors] + [r["pos"] for r in furn]
@@ -3321,6 +3323,7 @@ def _plan_place(pid: str, pdir: Path, out: Path, no_navmesh: bool, plan_only: bo
         for I in S["interiors"]:
             room_walk = [r for r in P["walk"] if r.get("space") == I["space"]]
             I["zones"], wst = bool(room_walk), None
+            I["nobody"] = not P["people"]   # a wreck, a ruin: no routine ever stops at its seats and beds
             got = interior_navmesh(I, S, ids)
             if got and I.get("src_islands", 1) > 1:
                 wst = join_by_zones(I, got, room_walk)
