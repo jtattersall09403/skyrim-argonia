@@ -410,15 +410,8 @@ placements:
     need: the place itself, known as Wreck of the Pale Harvest
 - ref: door.mn07.hull
   kind: door
+  formKey: shipwreck-33-m67:door:PaleHarvest
   enabled: true
-  base:
-    kind: existing_base
-    id: the wreck's own hull door, bound by its reference once the wreck is drafted
-  anchor:
-    place: shipwreck-33-m67
-    rule: surface
-    need: a door in the sunken hull, named "The Pale Harvest", that a swimmer reaches on one breath from the surface and that
-      leads into a hold with air in it
   placeName: The Pale Harvest
 - ref: npc.mn07.drowned-captain
   kind: person
@@ -1522,7 +1515,7 @@ review:
     severity: blocking
     ids: [door.mn07.hull, placements]
     finding: The hull's door is not a door of the place yet, and the spots are not set.
-    answer: 'stands until Tsonac, Thorn, Ysan and the wreck are drafted; listed in the handover'
+    answer: 'fixed: the hull door is the wreck''s own; the spots are set in each place''s quests.jsonl'
   - id: R5
     severity: high
     ids: [stages.10]
