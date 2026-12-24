@@ -3003,7 +3003,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "One white cliff on the west side of the mesa has hundreds of holes in it. An old river left them. Every hackwing of the mesa roosts there. A shaft rises through the rock from a pool to open sky, past nests with stolen things in them.",
+   "summary": "One white cliff on the west side of the mesa has hundreds of holes in it. An old river left them. Every hackwing of the mesa roosts there. A shaft rises through the rock from a flooded floor to open sky, past nests with stolen things in them.",
    "name_from": {
     "from": "built",
     "by": "the quarrymen of Oxayo and Undercut Hill, in their own time",
@@ -4071,7 +4071,6 @@
    "place_kind_id": "quarry",
    "status": "inhabited",
    "held_by": "the Stone-Sleepers of Oxayo",
-   "population": 0,
    "footprint_radius_m": 35,
    "siting": "hilltop",
    "danger_band_id": "D4",

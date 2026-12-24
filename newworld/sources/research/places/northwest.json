@@ -3702,11 +3702,6 @@
      "kind": "treasure",
      "detail": "officers' silver in the old kitchen, two floors down",
      "count": 1
-    },
-    {
-     "kind": "free-bed",
-     "detail": "a made bed in the last garrison's barracks",
-     "count": 1
     }
    ],
    "made": {
@@ -4604,7 +4599,7 @@
      "kind": "combat-boss",
      "detail": "the rootworm that lies across the tunnel under the lake",
      "count": 1,
-     "reward": "gold-hoard",
+     "reward": "treasure",
      "setting": "interior"
     },
     {
@@ -5279,12 +5274,7 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "the band's winnings in a chest under the drum, with Imperial steel and rings",
-     "count": 1
-    },
-    {
-     "kind": "treasure",
-     "detail": "offerings of jade in the painted hall under the north steps",
+     "detail": "the band's winnings in a chest under the drum, with Imperial steel, rings and jade from the painted hall",
      "count": 1
     }
    ],

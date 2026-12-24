@@ -314,6 +314,7 @@ def check_internal(ctx, R: Report, only=None):
             R.add("internal", "an inhabited place with nobody", pid, "status inhabited, population 0", ev)
         if disp == "friendly" and p.get("place_kind_id") in LIVED_IN:
             bad = [g for g in G if g["give_kind_id"] in ("combat-boss", "combat-foes")
+                   and g.get("setting") != "nearby"                                            # out on the ground beyond it
                    and not (g.get("setting") == "interior" and pid in ctx.get("under", ()))]   # its dungeon below
             for g in bad:
                 R.add("internal", "a friendly place gives a fight inside it", pid,

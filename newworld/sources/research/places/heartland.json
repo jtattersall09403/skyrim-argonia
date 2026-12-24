@@ -935,7 +935,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "Red humps climb the slope, each higher than the last, with smoke along the ridge and a small Hist at the summit in a ring of tiles. Houses lean on both flanks for the warmth. A stair runs up beside them. Pots dry on every roof. The beach below is made of shards.",
+     "text": "Red humps climb the slope, each higher than the last, with smoke along the ridge and a small Hist and its sap pool at the summit. Houses lean on both flanks for the warmth. A stair runs up beside them. Pots dry on every roof. The beach below is made of shards.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1318,7 +1318,7 @@
      "kind": "combat-creature",
      "detail": "giant mudcrabs between the heaps of fish bones in the cistern",
      "count": 3,
-     "reward": "boss-chest",
+     "reward": "treasure",
      "setting": "interior"
     },
     {

@@ -132,7 +132,7 @@
 {"place_id":"outpost-m25-m90","origin":"built","given_by":"the Naka-Desh who live over it","language":"english","means":"the hall below and what is sold above","pattern":"Hatching Pools (docs/research/place-names.md): what is done there"}
 {"place_id":"outpost-m3-m60","origin":"built","given_by":"the mat-makers of Stormhold, who buy the crop","language":"english","means":"the bed where the sedge grows tall","pattern":"Hatching Pools (Lore:Hatching Pools), a place called after what is there"}
 {"place_id":"outpost-m3-m83","origin":"built","given_by":"the Root-Folk boatmen who see it from the water","language":"english","means":"the stakes that lean","pattern":"Broken Tusk (Shadowfen; docs/research/place-names.md)"}
-{"place_id":"outpost-m6-m66","origin":"built","given_by":"the tree's wardens","language":"jel","means":"the fen of the Hist sapling; formerly Teel-Fen, whose first word is in no Jel source","pattern":"Hist-Deek, the month of the sapling (The Seasons of Argonia)"}
+{"place_id":"outpost-m6-m66","origin":"built","given_by":"the tree's wardens","language":"jel","means":"the fen of the Hist sapling; formerly Hist-Deek Fen, whose first word is in no Jel source","pattern":"Hist-Deek, the month of the sapling (The Seasons of Argonia)"}
 {"place_id":"outpost-m7-m77","origin":"built","given_by":"the Hutan-Tzel who built the post","language":"jel","means":"the nest of the wamasu","pattern":"Xal-uxith, sacred nest (docs/research/place-names.md)"}
 {"place_id":"outpost-m9-m99","origin":"built","given_by":"the Root-Folk who rest there","language":"english","means":"the slings under the root","pattern":"Riverwalk (docs/research/place-names.md): two plain words joined"}
 {"place_id":"ovezza","origin":"map"}

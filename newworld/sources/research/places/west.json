@@ -3550,7 +3550,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "A fence of woven branches stands in the river at Gar Pens and winds inward three times, higher at every turn. The lane between its walls narrows to a pool under a tall house. A worn bridle hangs there for every gar that has hunted in it.",
+   "summary": "A fence of woven branches stands in the water at Gar Pens and winds inward three times, higher at every turn. The lane between its walls narrows to a pool under a tall house. A worn bridle hangs there for every gar that has hunted in it.",
    "name_from": {
     "from": "built",
     "by": "the Naka-Desh family who fish there",
@@ -5080,7 +5080,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "The tusk leans over a bend of the river with a round lodge about its foot. Crocodile hides are pegged out on frames all round. Planks lead in from the landing across bare warm mud, which is scored with wide belly-tracks. Smoke comes out beside the tusk. The place smells of tanning bark.",
+     "text": "The tusk leans over a bend of the water with a round lodge about its foot. Crocodile hides are pegged out on frames all round. Planks lead in from the landing across bare warm mud, which is scored with wide belly-tracks. Smoke comes out beside the tusk. The place smells of tanning bark.",
      "tier": "EXTRAPOLATED"
     },
     {

@@ -52,7 +52,8 @@ def test_our_copy_of_the_register_takes_its_rows_and_our_places(tmp_path):
 def test_what_a_place_is_built_from_is_its_note_or_else_its_kits():
     kits = [{"kit": "x"}, {"kit": "y", "part": "z set"}]
     assert pd.source_note({"kits": kits}, {"x": "Ex", "y": "Why"}) == "Built custom from the kits Ex and Why with its z set."
-    assert pd.source_note({"kits": kits, "source_note": "From a wreck."}, {}) == "From a wreck."
+    assert pd.source_note({"kits": kits, "source_note": "The bowl is dug out."}, {"x": "Ex", "y": "Why"}).endswith("with its z set. The bowl is dug out.")
+    assert pd.source_note({"source_note": "From a wreck."}, {}) == "From a wreck."
     assert pd.source_note({}, {}) is None
 
 
