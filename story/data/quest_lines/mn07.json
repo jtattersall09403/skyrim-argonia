@@ -192,7 +192,7 @@
      "My name is Faldren Othril. I know that ship better than I'd like. She carried saltrice for the East Empire Company, who were the Empire's merchants, before the people of the marsh threw the Empire out. Her mate was an Othril, a forefather of mine. My family has worked this quay ever since. The mate used to tell them that his captain slept with the key to the strongbox round his neck, so the captain will have drowned with it.",
      "She lies on the bottom off Ysan, a stone-cutters' landing on the coast south of here. The divers there told me about a door in her hull. There's air behind it. They heard feet walking about inside. I think her drowned crew are up. They'll go for anyone they see.",
      "The stone boats to Ysan take no passengers, but it's near enough to walk. Cross the bridge from this quay and go in at the gate. Walk on past the grain scales until you come to the market, which has a tall carved stone in it. Turn left there for the southern gate. Outside the southern gate, follow the road through the saltrice fields. You'll pass Coldbrine Mine and then the great glass bowl of shining fish on the roof of Marshgate Watch. Farther on there's a signpost. Take the arm marked Ysan and cross the long bridge. Then look for a giant. He's made of stone, he's sitting on the beach and he has no head. The divers there bring him up out of the sea in pieces and put him back together. His head is on the sand beside the stone jetty, looking out to sea.",
-     "From the jetty, swim to the low green island in the east and walk across it. The wreck lies off the far shore. One of her spars still sticks up out of the water there. Be careful when you swim out to her, because slaughterfish hunt round the wreck. If you meet the mate down there, please make it quick for him. I've never dared go down myself."
+     "From the jetty, swim to the low green island in the east and walk across it. The wreck lies off the far shore. Her three masts lean up out of the water there. Be careful when you swim out to her, because slaughterfish hunt round the wreck. If you meet the mate down there, please make it quick for him. I've never dared go down myself."
     ],
     "facts": [
      "fact.mn07.off-ysan",
@@ -351,8 +351,8 @@
     "variant": "main",
     "prompt": null,
     "lines": [
-     "You haven't come to us for stone, so I think you want the Pale Harvest. She lies off the far shore of that low green island, where one of her spars sticks up out of the water.",
-     "There's a door in her hull with air behind it, but watch for the slaughterfish when you dive. I opened that door once. I heard dead feet on the planks and I went no further."
+     "You haven't come to us for stone, so I think you want the Pale Harvest. She lies off the far shore of that low green island, where her three masts lean up out of the water.",
+     "The masts will lead you down to her deck. There's a door under the stern with air behind it, but watch for the slaughterfish when you dive. I opened that door once. I heard dead feet on the planks and I went no further."
     ],
     "facts": [
      "fact.mn07.off-ysan",

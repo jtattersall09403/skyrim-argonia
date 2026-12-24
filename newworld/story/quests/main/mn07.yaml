@@ -142,7 +142,7 @@ facts:
   from: t1
 - id: fact.mn07.off-ysan
   claim: The Pale Harvest lies on the bottom of Hatandros Bight, off the far shore of the low island across the water from
-    Ysan, a stone-cutters' landing on the coast south of Thorn. One of her spars stands out of the water.
+    Ysan, a stone-cutters' landing on the coast south of Thorn. Her three masts lean up out of the water.
   from: t1
 - id: fact.mn07.strongbox
   claim: A captain locks the best of his cargo in his own strongbox, so whatever the dealer shipped that was worth more than
@@ -795,7 +795,7 @@ stages:
 - id: 40
   place: shipwreck-33-m67
   journal: text.journal.mn07.40
-  journalText: "I have come to the stone jetty at Ysan. Across the water to the east is a low green island. The Pale Harvest lies on the bottom off its far shore, where one of her spars sticks up out of the sea. Slaughterfish hunt in the water round her. I have to find a way into her hull and open the captain's strongbox, which he will have locked."
+  journalText: "I have come to the stone jetty at Ysan. Across the water to the east is a low green island. The Pale Harvest lies on the bottom off its far shore, where her three masts lean up out of the sea. Slaughterfish hunt in the water round her. I have to find a way into her hull and open the captain's strongbox, which he will have locked."
   directions: 'From far off: one cross-yard stands out of the water with gulls on it. Under water the ship is a round-bellied hull,
     upright and tilted on grey silt, on the seaward side of the low island.'
   objectives:
@@ -845,7 +845,7 @@ stages:
       note: Adept; no one owns it, so opening it is no crime
   information:
     going: I am at Ysan, with a low island between me and the wreck whose captain's strongbox I must open for Nesh-Deeka.
-    next: Swim to the island, cross it, dive off its far shore where the spar stands up, past the slaughterfish, go in by the door in the hull and open the captain's strongbox in the hold.
+    next: Swim to the island, cross it, dive off its far shore where her masts lean up, past the slaughterfish, go in by the door under her stern deck and open the captain's strongbox in the hold.
     ways: Fight the drowned crew and take the key from their captain, or steal past them and pick the strongbox's lock.
     carriers:
     - know: where the wreck is and the slaughterfish round her
@@ -1259,7 +1259,7 @@ topics:
   kind: greeting
   stages: [40]
   essential: false
-  intent: 'Tsatva-Ru, on the jetty at Ysan. She leads: a stranger who comes here and is not after stone wants the Pale Harvest. She lies off the far shore of that low green island, where the spar sticks up out of the water. There is a door in her hull and air behind it, but watch for the slaughterfish. Tsatva-Ru opened that door once, heard dead feet on the planks and went no further (more on it is topic.mn07-dived). Does: nothing.'
+  intent: 'Tsatva-Ru, on the jetty at Ysan. She leads: a stranger who comes here and is not after stone wants the Pale Harvest. She lies off the far shore of that low green island, where her three masts lean up out of the water. There is a door under her stern deck and air behind it, but watch for the slaughterfish. Tsatva-Ru opened that door once, heard dead feet on the planks and went no further (more on it is topic.mn07-dived). Does: nothing.'
   new: true
 - id: topic.mn07-dived
   label: What did you find when you dived to the wreck?
