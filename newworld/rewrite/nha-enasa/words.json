@@ -26,8 +26,8 @@
  {
   "file": "newworld/sources/programmes/gideon.json",
   "old": "his plan of Dorianth marks the ship's hold, where the chieftain's sea-chest is",
-  "new": "his plan of Ship Cairn marks the stern of the lowest deck, where the captain's cairn is",
-  "why": "the chieftain and his sea-chest are gone, and the captain lies in a cairn in the stern"
+  "new": "his plan of Ship Cairn marks a hall under the hill, reached by a passage from the lowest deck",
+  "why": "the chieftain and his sea-chest are gone. The hall is where the leader of the robbers sleeps, who wears the captain's ring"
  },
  {
   "file": "newworld/sources/caches.jsonl",

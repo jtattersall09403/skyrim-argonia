@@ -63,7 +63,7 @@
     },
     {
      "aspect": "history",
-     "text": "The snake has rubbed the tree's rotten heart away over many years. The hunters built their floors above her reach, because no other beast comes into the tree.",
+     "text": "The snake has rubbed the tree's rotten heart away over many years. No other beast comes into a tree where she lives, so the hunters moved in and built their floors above her reach.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -141,7 +141,7 @@
      "count": 1,
      "reward": "treasure",
      "setting": "nearby",
-     "spot": "the jungle path below the gully",
+     "spot": "the jungle path outside the tree",
      "bearing_deg": 80,
      "distance_m": 120
     },
@@ -241,7 +241,7 @@
     },
     {
      "aspect": "people",
-     "text": "Eight bandits and the carters whom they have taken prisoner. Travellers from Gideon still leave a coin at the broken shrine of Zenithar by the road. Gideon's guard searches here when a caravan is lost.",
+     "text": "Eight bandits and the carters whom they have taken prisoner. Travellers from Gideon still leave a coin at the broken shrine of Zenithar by the road. Gideon's guard looks in when a caravan is lost.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -458,7 +458,7 @@
    "gives": [
     {
      "kind": "unique-item",
-     "detail": "the Captain's Ring, silver, which gives its wearer more stamina, out of the captain's cairn, on the leader of the robbers",
+     "detail": "the Captain's Ring, silver, which gives its wearer more stamina, which the leader of the robbers took from the captain's cairn and now wears",
      "count": 1,
      "sharp": true
     },
@@ -565,7 +565,7 @@
     },
     {
      "aspect": "people",
-     "text": "A shellcutter of the Naka-Desh, her husband, who runs a ferry, and their two grown sons. There is no stair to the workroom. A customer who wants to see it is expected to go in by the river, as the family does.",
+     "text": "A shellcutter of the Naka-Desh, her husband, who runs a ferry, and their two grown sons. There is no stair to the workroom. A customer who wants to see it is told to swim in at the front.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -788,7 +788,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Crocodiles lie on the gravel bar and swim before the hole. The cave is empty.",
+     "text": "Crocodiles lie on the gravel bar and swim before the hole. No beast is in the cave.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -848,7 +848,10 @@
      "detail": "crocodiles in the shallows before the hole",
      "count": 3,
      "reward": "unique-item",
-     "setting": "interior"
+     "setting": "nearby",
+     "spot": "the shallows at the foot of the bank, before the round hole",
+     "bearing_deg": 60,
+     "distance_m": 40
     },
     {
      "kind": "combat-creature",
@@ -1195,7 +1198,7 @@
    "gives": [
     {
      "kind": "unique-item",
-     "detail": "the Gum-Black Bow, on the dead hunter's back, where the wall of the top room has cracked open, whose arrows burn whatever they hit",
+     "detail": "the Gum-Black Bow, whose arrows burn whatever they hit, on the dead hunter's back where the wall of the top room has cracked open",
      "count": 1,
      "sharp": true
     },
@@ -1807,7 +1810,7 @@
     },
     {
      "kind": "treasure",
-     "detail": "the Thorn ferryman's boat under the eighth arch, with his father's harpoon and savings",
+     "detail": "the boat of the Thorn ferryman's father under the eighth arch, with his harpoon and savings",
      "count": 1
     },
     {
