@@ -199,8 +199,8 @@ person who is also in a quest's cast says nothing in their own talk that the que
    place's town faction (`fact:town`) OR, where somebody of `people.jsonl` is in it, its guard faction (`fact:guard`), and laid after
    every person's own entry of the topic, so a person's own answer
    is said first; a pool (`_<faction>.tsv`) is gated GetInFaction to its faction and laid between the two; greetings go in one Hello topic by `GetRelationshipRank` (below
-   1 stranger, 1 or more friend). A person with no placed ref, or a topic outside `topics.json`, stops the build, and
-   the written plugin is read back against the store to zero differences. `ARG_PlaceTalk` is Start Game Enabled, so the
+   1 stranger, 1 or more friend). The talk of a place never built (no `formids.json`) waits in the store and the build says so; in
+   a built place a person with no placed ref, or a topic outside `topics.json`, stops the build. The written plugin is read back against the store to zero differences. `ARG_PlaceTalk` is Start Game Enabled, so the
    build writes the plugin's SEQ file (`out/SEQ/ArgoniaScenes.seq`; without it a new game never loads the quest's
    dialogue, though the quest reads as running) and `ArgoniaPlugin talkreach` refuses talk the engine would not offer:
    a start-enabled quest with dialogue missing from the SEQ, a greeting outside a Misc-category Hello topic, a player

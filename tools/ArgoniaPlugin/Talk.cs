@@ -31,7 +31,7 @@ static class Talk
     public static PlaceIds PlaceFormIds(string placeDir)
     {
         var files = new List<string> { Path.Combine(placeDir, "formids.json") };
-        files.AddRange(Directory.GetFiles(placeDir, "formids.*.json")
+        if (Directory.Exists(placeDir)) files.AddRange(Directory.GetFiles(placeDir, "formids.*.json")
             .Select(f => (f, n: int.TryParse(Path.GetFileName(f)[8..^5], out var k) ? k : -1)).Where(t => t.n > 0)
             .OrderBy(t => t.n).Select(t => t.f));
         var ids = new Dictionary<string, uint>(StringComparer.Ordinal);
@@ -61,6 +61,10 @@ static class Talk
         }
         return made;
     }
+
+    /// The place has never been built, so it has no form ids and nobody in the places plugin: its talk, written ahead
+    /// of it, waits in the store. A place once built has its ids for life, and a person missing from them is an error.
+    static bool Unbuilt(string placesDir, string place) => !File.Exists(Path.Combine(placesDir, place, "formids.json"));
 
     /// A place's form ids, each key looked up written to ARGONIA_IDS_LOG (`<place>\t<key>`) when it is set: the scenes'
     /// and quests' keys hold the values of the keys their last build looked up, never every id of every place
@@ -137,6 +141,12 @@ static class Talk
             names[place] = PeopleNames(talkDir, place);
             var fids = PlaceFormIds(Path.Combine(placesDir, place));
             if (fids.TryGetValue(FormKeyOf("_guard"), out var gl)) guards[place] = new FormKey(ModKey.FromFileName(PlacesEsp), gl);
+            if (Unbuilt(placesDir, place))
+            {   // the town's key is looked up all the same, so the place's first ids make this step stale (ids_used.py)
+                fids.TryGetValue(FormKeyOf("_place"), out _);
+                Console.WriteLine($"talk: {place} waits: the place has never been built (no formids.json)");
+                continue;
+            }
             foreach (var f in Directory.GetFiles(dir, "*.tsv").OrderBy(f => f, StringComparer.Ordinal))
             {
                 var person = Path.GetFileNameWithoutExtension(f);
@@ -415,6 +425,14 @@ static class Talk
                 err = null;
                 try { Place(m3, bad, Path.Combine(fx, "places"), FormIds.Load(reg2)); } catch (InvalidOperationException e) { err = e.Message; }
                 Check(err == null, $"a gate and the opposite of what it implies are accepted: {err}");
+                // the talk of a place never built waits, and stops nobody else's
+                Directory.CreateDirectory(Path.Combine(bad, "fxahead"));
+                File.WriteAllText(Path.Combine(bad, "fxahead", "_place.tsv"), "talk.place\tWritten ahead.\n");
+                var m4 = new SkyrimMod(ModKey.FromFileName("Argonia.esp"), SkyrimRelease.SkyrimSE); Add(m4);
+                err = null;
+                try { Place(m4, bad, Path.Combine(fx, "places"), FormIds.Load(reg2)); } catch (InvalidOperationException e) { err = e.Message; }
+                Check(err == null && !m4.DialogTopics.SelectMany(t => t.Responses).SelectMany(x => x.Responses).Any(x => x.Text.String == "Written ahead."),
+                      $"the talk of a place never built waits: {err}");
             }
             finally { Directory.Delete(bad, true); }
             // a faction's id outlives the faction: with no guard among the people, the shared answer names no guard faction
@@ -539,6 +557,7 @@ static class Talk
         var want = new HashSet<string>();
         foreach (var dir in Directory.GetDirectories(talkDir))
         {
+            if (Unbuilt(placesDir, Path.GetFileName(dir))) continue;
             var fids = PlaceFormIds(Path.Combine(placesDir, Path.GetFileName(dir)));
             foreach (var f in Directory.GetFiles(dir, "*.tsv"))
             {
