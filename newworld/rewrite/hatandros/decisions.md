@@ -19,6 +19,8 @@
 13. A map's name stays. A name of ours is plain English for a thing seen, with its derivation. "The" is avoided.
 14. The writing rules of owner-bar and style-core bind every sentence, this page's too.
 
+All fourteen were checked again on 24 December 2026 against the finished records, and none is broken. The readers' last table is in `review.md`.
+
 ## The ideas
 
 Each citation was opened. Paths are under `story/lore/` unless another is given.
@@ -103,8 +105,8 @@ Each citation was opened. Paths are under `story/lore/` unless another is given.
   the next by one arch. The last has no roof, and its top courses stop unevenly against the sky.
 - **Who made it, why here:** the lords of the rock, an islet with room for one house. Each tomb was founded on the sea bed beside the last and
   tied back to it by an arch, and since the bed falls away it had to be a tower to stand clear. Its door is off the roof of the one before,
-  so each is a storey higher. The seventh was being built when the Flu came. Its cut stones are still stacked on the sixth roof, and the man
-  who was to lie in it lies on the scaffold floor.
+  so each is a storey higher. The seventh was being built when the Flu came. Its cut
+  stones are still stacked on the sixth roof, and the master mason's bones lie on the scaffold floor of the seventh.
 - **The player:** crosses from roof to roof over the sea, climbing at each, then goes down inside the last towers, hall below hall.
 - **What is under it:** narrow tomb halls stacked in each tower, joined by a stair, and under the sixth a barred hall with the sea on its floor.
 - **He takes:** the Tomb-Mason's Boots, which walk on water (the Waterwalking boots of the Dragonborn add-on). The masons worked with the sea on every side.
@@ -157,7 +159,7 @@ Each citation was opened. Paths are under `story/lore/` unless another is given.
 - **What is under it:** the trench. The slaves who rose dug it and lost it. Those who came back shored it with shields that they found in the
   grass, and their families live in the near half. The far half is shut with a hurdle, and the Dres dead who were tipped into it do not lie still.
 - **He takes:** a lesson. The band's war-teacher (a ka-deelith) trains One-Handed, to Expert, in the trench.
-- **Trouble:** the smallest pole came down in the last storm. Its swords lay in the grass, and scavengers have carried a bundle of them off.
+- **Trouble:** a storm shook the blades off one side of the smallest pole. They lay in the grass, and scavengers have carried a bundle of them off.
 - **Outline:** three hunched, heavy-shouldered figures of three heights, close together. No row of columns with arms, and no nest.
 - **Name:** ours, the travellers' English for what stands there. The pattern is Tomb of Many Spears.
 - **Other candidates:** (a) a stockade of swords planted in the ground: Ushaan Camp has planted spears. (b) A hall roofed with shields: a
