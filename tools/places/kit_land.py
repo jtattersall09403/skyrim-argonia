@@ -97,9 +97,16 @@ def patched(places: list[str]) -> tuple[dict, dict]:
     return total, cells
 
 
-def main(argv: list[str] | None = None) -> int:
+def ground(total: dict):
+    """The world's land with these changes on it: height (units) of the vertex x, y."""
     from tools.navmesh import world
     from tools.places.build import WORLD_DIR
+    L = world.Land.load(WORLD_DIR)
+    H, g = L.heights(), L.grid
+    return lambda x, y: float(H[g.cy_top * 32 + 32 - y, x - g.cx0 * 32]) + total.get((x, y), 0.0)
+
+
+def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="python -m tools.places.kit_land", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("places")
@@ -107,10 +114,8 @@ def main(argv: list[str] | None = None) -> int:
     a = ap.parse_args(argv)
     places = a.places.split(",")
     total, held = patched(places)
-    L = world.Land.load(WORLD_DIR)
-    H, g = L.heights(), L.grid
     P = paving(places)
-    change, n = lowered(P, lambda x, y: float(H[g.cy_top * 32 + 32 - y, x - g.cx0 * 32]) + total.get((x, y), 0.0))
+    change, n = lowered(P, ground(total))
     print(f"{len(P)} points of paving; the land over it at {n}; {len(change)} vertices to lower, by up to {-min(change.values(), default=0):.0f} units")
     if a.write and change:
         cells: dict = defaultdict(lambda: defaultdict(list))

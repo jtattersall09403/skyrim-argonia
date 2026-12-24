@@ -21,8 +21,8 @@ from tools.kits.economy import blocks as K
 WIDE, REACH, DEEP, SHARE, LEAST = 100., 60., .3, .05, 12
 
 
-def through(uncut, cut, o, d, soft, leaf=None) -> tuple[np.ndarray, np.ndarray]:
-    """(the uncut face each ray strikes or -1, whether the cut lets it through). `soft` faces of the uncut are leaves,
+def through(uncut, cut, o, d, soft, leaf=None) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """(the uncut face each ray strikes or -1, whether the cut lets it through, metres to the uncut face). `soft` faces of the uncut are leaves,
     `leaf` those of the cut: a leaf and a cloth show both sides."""
     from embreex.mesh_construction import TriangleMesh
     from embreex.rtcore_scene import EmbreeScene
@@ -43,7 +43,23 @@ def through(uncut, cut, o, d, soft, leaf=None) -> tuple[np.ndarray, np.ndarray]:
     back = np.zeros(len(ib), bool)
     h = ib >= 0
     back[h] = (side(cut, ib[h], d[h]) > 0) & (True if leaf is None else ~leaf[ib[h]])
-    return np.where(ok, ia, -1), ok & (gone | (back & (b["tfar"] < a["tfar"] + DEEP)))
+    return np.where(ok, ia, -1), ok & (gone | (back & (b["tfar"] < a["tfar"] + DEEP))), np.where(ia >= 0, a["tfar"], np.inf)
+
+
+def land(at, org, mid) -> np.ndarray:
+    """The ground about a tile as triangles, metres, a hand under where it lies: it hides the foot of a road wall."""
+    from tools.places import kit_land as L
+    lo, hi = ((np.array(q) + org[:2]) * K.UNITS / L.STEP for q in (mid - WIDE / 2 - REACH, mid + WIDE / 2 + REACH))
+    x, y = (np.arange(int(np.floor(a)), int(np.ceil(b)) + 1) for a, b in zip(lo, hi))
+    V = np.array([[(i * L.STEP, j * L.STEP, at(i, j)) for j in y] for i in x]) / K.UNITS - org - [0, 0, .1]
+    a, b, c, d = V[:-1, :-1], V[1:, :-1], V[1:, 1:], V[:-1, 1:]
+    return np.concatenate([np.stack(t, 2).reshape(-1, 3, 3) for t in ((a, b, c), (a, c, d))]).astype("f4")
+
+
+def indoors(far: np.ndarray, most: float = 15.) -> np.ndarray:
+    """Of eyes (rows) by the metres each glance flies, those shut in on every side: the walking mesh has patches inside
+    the solid shells of houses, where nobody comes."""
+    return far.max(1) < most
 
 
 def look(places: list[str], folder: Path, plugin: Path | None, eyes: int, rays: int):
@@ -59,6 +75,8 @@ def look(places: list[str], folder: Path, plugin: Path | None, eyes: int, rays: 
             z = np.load(K.once(f)[1])
             memo[f] = [(Path(str(t)).stem, z[f"P{k}"][z[f"J{k}"]]) for k, t in enumerate(z["tex"]) if not z["flat"][k]]
         return memo[f]
+    from tools.places import kit_land as L
+    at_ = L.ground(L.patched(places)[0])
     met, lost, open_, where = defaultdict(int), defaultdict(int), defaultdict(int), {}
     for tile in np.unique((E[:, :2] // WIDE).astype(int), axis=0):
         mine = E[((E[:, :2] // WIDE).astype(int) == tile).all(1)]
@@ -81,12 +99,19 @@ def look(places: list[str], folder: Path, plugin: Path | None, eyes: int, rays: 
                 z = np.load(folder / f"{n}.npz")
                 C += [(z[f"P{k}"][z[f"I{k}"]] + m).astype("f4") for k in range(len(z["tex"]))]
                 leaf += [np.full(len(z[f"I{k}"]), Path(str(t)).stem in K.LEAFY + tuple(K.CLOTH)) for k, t in enumerate(z["tex"])]
+        G.append(land(at_, org, mid))         # to both, and nothing is asked of it
+        C.append(G[-1])
+        soft.append(np.ones(len(G[-1]), bool))
+        own.append(np.full(len(G[-1]), len(names)))
+        leaf.append(np.ones(len(G[-1]), bool))
         e = mine[rng.integers(0, len(mine), eyes)]
         d = rng.normal(size=(eyes, rays, 3)) * [1, 1, .45] + [0, 0, .12]
         d = (d / np.linalg.norm(d, axis=2)[..., None]).reshape(-1, 3)
         o = np.repeat(e, rays, 0)
         c = np.array([*mid, 0])
-        hit, hole = through(np.concatenate(G) - c, np.concatenate(C) - c, o - c, d, np.concatenate(soft), np.concatenate(leaf))
+        hit, hole, far = through(np.concatenate(G) - c, np.concatenate(C) - c, o - c, d, np.concatenate(soft), np.concatenate(leaf))
+        inside = np.repeat(indoors(far.reshape(eyes, rays)), rays)
+        hit, hole = np.where(inside, -1, hit), hole & ~inside
         own = np.concatenate(own)
         for r in wide_open(lambda oo, dd: through(np.concatenate(G) - c, np.concatenate(C) - c, oo, dd, np.concatenate(soft), np.concatenate(leaf)),
                            o - c, d, hole, rng):
@@ -110,7 +135,7 @@ def wide_open(cast, o, d, hole, rng, cone=np.radians(1.), n=48) -> np.ndarray:
         return r
     D = np.repeat(d[r], n, 0) + rng.normal(size=(len(r) * n, 3)) * cone / 2
     D /= np.linalg.norm(D, axis=1)[:, None]
-    _, h = cast(np.repeat(o[r], n, 0), D.astype(d.dtype))
+    h = cast(np.repeat(o[r], n, 0), D.astype(d.dtype))[1]
     return r[h.reshape(-1, n).mean(1) > .6]
 
 

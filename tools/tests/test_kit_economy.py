@@ -152,6 +152,11 @@ def test_a_fit_that_tears_a_box_open_is_told_and_a_face_that_lies_along_nothing_
     assert M.still_seen(W, F, np.zeros(3, int), P, J, one, lit, .004, 1).tolist() == [False, True, True]
 
 
+def test_an_eye_shut_in_a_houses_shell_is_no_walker():
+    from tools.kits.economy import holes
+    assert holes.indoors(np.array([[3., 4., 9.], [3., 4., np.inf], [3., 40., 2.]])).tolist() == [True, False, False]
+
+
 def test_a_small_hole_in_a_long_wall_is_found_and_a_glance_past_an_edge_is_none():
     """F018's hole at the quay was thirty centimetres in a kerb of a hundred metres: one glance in thousands."""
     from tools.kits.economy import holes
