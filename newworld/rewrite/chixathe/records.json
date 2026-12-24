@@ -563,7 +563,7 @@
    "siting": "hilltop",
    "danger_band_id": "D2",
    "importance": 2,
-   "summary": "The quarrymen of Ayiin cut down to good white stone here, struck a spring and lost the pit to it. It is a round green pool now, with their steps going down into it. Some of the blocks at the bottom were dressed before they came. In the north wall is a hole that nobody in the crew had cut, and there is a blue light in it.",
+   "summary": "The quarrymen of Ayiin cut down to good white stone here, struck a spring and lost the pit to it. It is a round green pool now, with their steps going down into it. Some of the blocks at the bottom were dressed before they came. In the north wall is a hole that is not the crew's work. A blue light comes out of it.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -594,7 +594,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "One ledge is dry and has the crew's hut on it. Two more go down under water, to a floor five metres below.",
+     "text": "One ledge is dry and has the crew's hut on it. Two more go down under water, and the floor of the pit can be seen.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -674,7 +674,7 @@
     },
     {
      "aspect": "faith",
-     "text": "They dream with their heads against the rock, as Stone-Sleepers do, and since the pool filled the cutter has dreamed of a full house waiting for somebody to come on.",
+     "text": "They sleep with their heads against the rock, as Stone-Sleepers do. Since the pool filled, the cutter has dreamed of rows of people sitting still.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1108,7 +1108,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "The low lip of the hole is ten metres above the pool, and the wall on the uphill side is more than twice that. Smoke from the kitchens comes up through the leaves.",
+     "text": "The low lip of the hole is as high above the pool as a tall house, and the wall on the uphill side is more than twice that. Smoke from the kitchens comes up through the leaves.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1124,7 +1124,7 @@
     },
     {
      "aspect": "history",
-     "text": "The families came from Jal-Veesa two years ago. The wind took their first camp. The torn hoops of it are still on the grass.",
+     "text": "The families came from Jal-Veesa two years ago. Their first camp stood on the grass and blew away in a night. Its torn hoops are still there.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1140,7 +1140,7 @@
     },
     {
      "aspect": "present",
-     "text": "A voriplasm has crept out of the old stone room behind the pool and lies along the water's edge. Small clean bones show how far it comes. The village carries water from the river.",
+     "text": "A voriplasm has crept out of the old stone room behind the pool and lies along the water's edge, among small clean bones. The families carry water from the river.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2519,7 +2519,7 @@
     },
     {
      "aspect": "history",
-     "text": "The dragon came before 2E 864. Its head was carried off to Stros M'Kai, and the village still wants it back. There is an empty peg for it on the smithy wall.",
+     "text": "The dragon came before 2E 864. Its head was carried off to Stros M'Kai, and the smiths still want it back. There is an empty peg for it on the smithy wall.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3289,7 +3289,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "The family of the clutch will give what it has to get the basket home. The shopkeeper's child was hurt by a bird and is asleep below. A herbalist at Kaochalit, whom the shopkeeper has never met, has sent twice for the child to be carried to her.",
+     "text": "The family of the clutch will pay well to have the basket home. The shopkeeper's child was hurt by a bird and is asleep below. A herbalist at Kaochalit, whom the shopkeeper has never met, has sent twice for the child to be carried to her.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4511,7 +4511,7 @@
     },
     {
      "kind": "trader-hunter",
-     "detail": "the hunters sell bows, arrows and pelts, and buy raw meat",
+     "detail": "the hunters sell bows, arrows and pelts. They buy raw meat",
      "count": 1
     },
     {
