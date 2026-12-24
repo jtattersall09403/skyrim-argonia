@@ -15,7 +15,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "Hackwings roost by the hundred in one white cliff on the west side of the mesa. An old river left the rock full of holes. Most of them have nests in them. A shaft rises through the middle from a pool to open sky, with stolen things in the nests all the way.",
+   "summary": "Hackwings roost by the hundred in one white cliff on the west side of the mesa. An old river left the rock full of holes. Most of them have nests in them. A shaft rises through the middle from a pool to open sky, with stolen things in every nest.",
    "name_from": {
     "from": "built",
     "by": "the quarrymen of Oxayo and Undercut Hill, in their own time",
@@ -59,12 +59,12 @@
     },
     {
      "aspect": "present",
-     "text": "A feathered serpent has climbed after the eggs and lies on the top ledge, so the flock is out on the sills. An egg basket from Oxayo is in a high nest. A man of Sunken Grove lies dead on the second turn.",
+     "text": "A feathered serpent has climbed after the eggs and lies on the top ledge, so the flock is out on the sills. An egg basket from Oxayo is in a high nest. A Sunken Grove man lies dead below it.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "The river cut its holes before the mesa rose. Its pebbles still lie in the shaft. The birds nest here because the holes face the evening sun, high above the plain.",
+     "text": "The river cut its holes before the mesa rose. Its pebbles still lie in the shaft. The birds nest here because the holes face the evening sun, high up.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -588,7 +588,7 @@
     },
     {
      "aspect": "people",
-     "text": "An old woman, her grandson and two hunters. The grandson came back from Vorannuhl silent, with a bronze ring that is strange to all of them. Their eggs go to Helstrom's Hist. No bough is cut until a new graft has taken.",
+     "text": "An old woman, her grandson and two hunters. The grandson came back silent from Vorannuhl with a strange bronze ring. Their eggs go to Helstrom's Hist. No bough is cut until a new graft has taken.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -598,7 +598,7 @@
     },
     {
      "aspect": "present",
-     "text": "The old woman's brother robbed the Thorn road until he died in the winter. Three of his partners have climbed a rope to the root floor for their shares. The family has shut the hatch. The robbers are chopping at it.",
+     "text": "The old woman's brother robbed the Thorn road until he died in the winter. Three partners have climbed a rope to the root floor for their shares. The family has shut the hatch. The robbers are chopping at it.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1129,7 +1129,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "Ten narrow black towers stand in two rows along a silted street, with no opening in their lower walls. The doors hang open near the top. Wind sounds in all of them. Between the rows is a great stepped block, where riders got down. Hired men have laid planks from it to the first lip and on from door to door.",
+     "text": "Ten narrow black towers stand in two rows along a silted street, with no opening in their lower walls. The doors hang open near the top. Wind sounds in all of them. Between the rows is the great stepped block where riders got down. Hired men have laid planks from it to the first lip and on from door to door.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1304,7 +1304,7 @@
     },
     {
      "aspect": "under",
-     "text": "A ramp goes down to the first quarry, a hall as wide as the hill. The old crews left thick round pillars in it to bear the weight. Web hangs between them. Timber is stacked at the near end. A gallery at the far end runs into the caves under the mesa.",
+     "text": "A ramp goes down to the first quarry, a hall as wide as the hill. The old crews left thick round pillars under the roof. Web hangs between them. Timber is stacked at the near end. A gallery at the far end runs into the caves under the mesa.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1484,7 +1484,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "From the lake it is a white line with teeth in it. Four blunt neck bones stand out of the bank behind, with smoke over them. Lime dust whitens the road and the leaves beside it. The cart track runs up the middle of the jaw. On working days the crew sleeps in a shed in the lee of the teeth.",
+     "text": "From the lake it is a white line with teeth in it. Four blunt neck bones stand out of the bank behind, with smoke over them. Lime dust whitens the road and the leaves. The cart track runs up the middle of the jaw. On working days the crew sleeps in a shed in the lee of the teeth.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1662,7 +1662,7 @@
     },
     {
      "aspect": "history",
-     "text": "The dragon came before 2E 864. Its head went to Stros M'Kai. The smiths have left its peg bare. Their fire was lit from the dragon's and has never gone out.",
+     "text": "The dragon came before 2E 864. Its head went to Stros M'Kai. Its peg is bare. The smithy's fire was lit from the dragon's and never went out.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1876,7 +1876,7 @@
     },
     {
      "aspect": "people",
-     "text": "The elder, a widow who sells hides and two young men from Helstrom who are learning the cables. The elder asks Helstrom's Hist before she gives a hatchling its name. Each grown child sets a new pole, because old ones rot.",
+     "text": "The elder, a widow who sells hides and two young men from Helstrom who are learning the cables. The elder asks Helstrom's Hist before she gives a hatchling its name. Each grown child sets a pole, because old ones rot.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2050,7 +2050,7 @@
     },
     {
      "aspect": "present",
-     "text": "A hackwing took a basket of eggs bound for Tsonac's Hist. The family will pay to have it back from Sawbeak Cliff. The shopkeeper's child, hurt by another bird, is with kin at Tsonac. A Kaochalit herbalist keeps sending for her.",
+     "text": "A hackwing took a basket of eggs bound for Tsonac's Hist. The family will pay for its return from Sawbeak Cliff. The shopkeeper's child, hurt by another bird, is with kin at Tsonac. A Kaochalit herbalist keeps sending for her.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2240,12 +2240,12 @@
     },
     {
      "aspect": "present",
-     "text": "Tsonac blames the Sarpa for every raid and wants its three guards brought home. Noota Nara wants its fire salts. The newest wings, out at the tips, are fixed on with nails. They came from the Sarpa whom the Naga killed.",
+     "text": "Tsonac blames the Sarpa for every raid and wants its three guards brought home. Noota Nara wants its fire salts. The newest wings, out at the tips, are fixed on with nails. They came from the murdered Sarpa.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "The Sarpa believed that their dead still flew with them while their wings faced the wind. The few who were away raiding when the Naga came still roam the west edge.",
+     "text": "The Sarpa believed that their dead still flew with them while their wings faced the wind. The few who were away raiding still roam the west edge.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2372,7 +2372,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "A red garden as wide as a barn hangs over Myroleon. It is dragon's-tongue, lovely and lethal to the touch. The healers grow it in copper gutters slung from roof to roof, above the reach of the floods. Every gutter slopes to a spout in the middle and drips into one jar.",
+   "summary": "A red garden as wide as a barn hangs over Myroleon. It is dragon's-tongue, lovely and lethal to the touch. The healers grow it in copper gutters slung from roof to roof, above the reach of the floods. Every gutter slopes to one spout and drips into a jar.",
    "name_from": {
     "from": "map"
    },
@@ -2400,7 +2400,7 @@
     },
     {
      "aspect": "present",
-     "text": "A Dunmer of Blackrose asked for sap to kill with and was refused. He cut some at night with bare hands. He lies dead in his boat with a chest under the seat. The healers want to know who sent him.",
+     "text": "A Dunmer of Blackrose asked for sap to kill with and was refused. He cut some at night with bare hands. He lies dead in his boat, a chest beside him. The healers want to know who sent him.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2587,7 +2587,7 @@
     },
     {
      "aspect": "present",
-     "text": "A Dunmer trader died of swamp fever in the lowest bedroom. The wall had closed over the door before his kin answered. His brother wants him brought out. A herb-gatherer needs glowing caps taken to Korydon. Robbers are stripping a boat from Blackrose.",
+     "text": "A Dunmer trader died of swamp fever in the lowest bedroom. The wall closed over the door. His brother wants him brought out. A herb-gatherer needs glowing caps taken to Korydon. Robbers are stripping a boat from Blackrose.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2757,7 +2757,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "A red haze of fleshflies hums over this camp by day, each fly as small as a grain of sand. Marsh people hang out spoiled meat to hide their smell from bog blights. The Tumnatu have so much of it, on racks as tall as trees, that the flies never leave.",
+   "summary": "A red haze of fleshflies hums over this camp by day, each fly as small as a grain of sand. Marsh people hang out spoiled meat to hide their smell from bog blights. The Tumnatu have so much of it, on tree-high racks, that the flies never leave.",
    "name_from": {
     "from": "built",
     "by": "the people of Korydon, who smell it when the wind is north",
@@ -2801,7 +2801,7 @@
     },
     {
      "aspect": "present",
-     "text": "Giant spiders have moved into the marshweed beds behind the camp. The smoke lane is the only way through the flies. When the last bundle burns the people will be shut in. Korydon's elders say that the hunters stole a chime.",
+     "text": "Giant spiders have moved into the marshweed beds behind the camp. The smoke lane is the only way through the flies. When the last bundle burns the people will be shut in. Korydon's elders say they stole a chime.",
      "tier": "EXTRAPOLATED"
     },
     {
