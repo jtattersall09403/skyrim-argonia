@@ -2259,8 +2259,7 @@
     {
      "kind": "trader-general",
      "detail": "a Tsonac stone-trader's store at the landing: hide armour and hunting bows from Tsonac's hunters, iron tools and picks, Hist-sap and jungle ingredients carried down the river, with the landing's own cut stone and lime shipped out to Thorn; 750 gold",
-     "count": 1,
-     "sharp": true
+     "count": 1
     },
     {
      "kind": "cooking-pot",
