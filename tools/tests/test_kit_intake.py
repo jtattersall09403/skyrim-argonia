@@ -215,3 +215,11 @@ def test_a_light_kits_own_form_is_read_and_its_stand_in_makes_no_base(tmp_path):
     paint = K.paint_rows({"rows": [{"ground": "cart road", "polygon": [[0, 0], [1, 0], [1, 1]]}]},
                          {"cart road": "ltex:earth_track"}, {"thorn": (0, 0)})
     assert paint["thorn"][0]["texture"] == "ltex:earth_track" and "ground" not in paint["thorn"][0]
+
+
+def test_a_hand_over_at_the_masters_detail_is_said_at_once():
+    """Gideon was taken in without the kit's game setting, and nothing said so."""
+    from tools.places.kit_intake import dear
+    assert dear([{"k": "a/Wall.nif", "tris": 900}]) == []
+    got = dear([{"k": "a/Wall.nif", "tris": 900}, {"k": "a/Hip11x3.nif", "tris": 610083}])
+    assert got[0].startswith("1 of 2 models") and "KIT_PROFILE=game" in got[0] and "Hip11x3 610,083" in got[1]

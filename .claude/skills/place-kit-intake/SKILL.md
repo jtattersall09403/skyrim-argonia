@@ -35,6 +35,12 @@ to four minutes. `statics` and `refs` below read a light kit's one `refs.jsonl` 
 `occluders.json`) go in only wholly inside closed solids, biggest first, at most 45 in any 25 cells
 (`docs/design/skyrim-asset-methods.md`, 2.9).
 
+The first kit's pieces (`kits/core/fabric.py`: Gideon, Castle Giovesse, South Watch and all their rooms) have two
+settings. Every command that builds or exports them for the game runs with `KIT_PROFILE=game`; without it each piece
+comes at the master's own detail, four to seven times the triangles. `data` and `changed` below count the models over
+6,000 triangles, and a list of them is a hand-over made the wrong way: it goes back before anything is placed. The light
+kit (Tsonac, Thorn) has the one setting.
+
 The whole rebuild below is the first kit's (`kits/blackwood`: Gideon and its forts), for a place's first intake. After a change to a kit, remake only the models and rooms it
 touches and rerun only the steps of sections 2 to 7 that read them; a kit change never waits on a long run.
 

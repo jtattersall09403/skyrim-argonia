@@ -76,6 +76,27 @@ def data(draft: Path, namespace: str) -> Path:
     return dest
 
 
+PIECE = 6000               # triangles: the most any of Skyrim's own building pieces should be matched by, but a landmark's
+
+
+def dear(rows: list[dict]) -> list[str]:
+    """What a kit's models, measured by tools.kits.budgets, say of the setting they were exported with: Gideon's pieces
+    stood at 286 of 623 over the most, its bay 24,738 triangles for 3,332, for one word left out of the command."""
+    over = sorted((r for r in rows if r["tris"] > PIECE), key=lambda r: -r["tris"])
+    if not over:
+        return []
+    return [f"{len(over)} of {len(rows)} models have over {PIECE:,} triangles, {over[0]['tris']:,} the most: the first kit's "
+            "pieces are exported with KIT_PROFILE=game; ask its agents for each left over the most",
+            *(f"  {Path(r['k']).stem} {r['tris']:,}" for r in over[:12])]
+
+
+def cost(folder: Path) -> list[str]:
+    """`dear` of every near model under a hand-over's Data."""
+    from tools.kits import budgets
+    files = [str(f) for f in (folder / "Data" / "meshes").rglob("*.nif") if "_lod_" not in f.name.lower()]
+    return dear(budgets.pooled(budgets._file, sorted(files)))
+
+
 def kit_refs(draft: Path) -> list[dict]:
     out = []
     for f in sorted((draft / "refs").glob("cy*.jsonl")):
@@ -524,6 +545,7 @@ def main(argv: list[str] | None = None) -> int:
     a = ap.parse_args(argv)
     if a.cmd == "changed":
         print("{} models, {} new rows, {} gone".format(*changed(a.work, a.place, a.namespace, tuple(a.origin))))
+        print("\n".join(cost(a.work)))
         return 0
     if a.cmd == "ways":
         from tools.places.hands import write_rows
@@ -584,6 +606,7 @@ def main(argv: list[str] | None = None) -> int:
         print(len(statics(a.draft, a.namespace)), "kit statics")
     elif a.cmd == "data":
         print(data(a.draft, a.namespace))
+        print("\n".join(cost(a.draft)))
     elif a.cmd == "sections":
         for s, n in sorted(Counter(r["section"] for r in kit_refs(a.draft)).items()):
             print(n, s)
