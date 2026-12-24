@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
 """The no-assets guard (decision 0003): refuse game or mod files and decompiled code in the repo.
 
-    no_assets.py --staged   files in the git index (pre-commit hook)
-    no_assets.py --tree     every tracked file (the gate)
+    no_assets.py --staged       files in the git index (pre-commit hook)
+    no_assets.py --since BASE   what a branch adds to BASE: every file each of its commits wrote (one deleted by a later
+                                commit too, since history keeps it), and every changed or untracked file not ignored (the
+                                landing). The whole tree instead where BASE is not known here, or the guard or its
+                                allowlist is among what changed
+    no_assets.py --tree         every tracked file (the deploy check)
 Exit 0 clean, 1 with one line per refused file.
 """
 import json
@@ -17,6 +21,7 @@ MAGIC = [(b"Gamebryo File Format", "NIF"), (b"BSA\0", "BSA"), (b"DDS ", "DDS"),
          (b"\x57\xe0\xe0\x57", "HKX packfile"), (b"FSB5", "FSB5"), (b"TES4", "plugin record header"),
          (b"BND4", "FromSoftware BND4"), (b"DCX\0", "FromSoftware DCX")]
 DECOMPILED = re.compile(r"undefined8|__thiscall|FUN_[0-9a-f]{6,}|DAT_[0-9a-f]{6,}|Ghidra [Dd]ecompiler|IDA Pro")
+RULES = ("tooling/guards/no_assets.py", "tooling/guards/allowlist.txt")   # a change of these judges every file again
 MAX_BYTES = 1_000_000   # over this a file is ours only by its allowlist line, or, for our own row files, by its content
 # Our own row files, which grow with a place: a file name under newworld/places, and what each of its rows carries as
 # text. Such a file is judged by its rows at any size over MAX_BYTES (row_faults); a model or a texture written into
@@ -104,6 +109,61 @@ def git(*args, root=None):
     return subprocess.run(["git", *args], cwd=root, capture_output=True, check=True).stdout
 
 
+def _names(out):
+    return [n for n in out.decode("utf-8", "surrogateescape").split("\0") if n]
+
+
+def written(base, root=None):
+    """(path, blob) of every file each commit of base..HEAD wrote, against each of its parents."""
+    out = _names(git("log", "-m", "--format=", "--raw", "-z", "--no-abbrev", "--no-renames", "--diff-filter=d", f"{base}..HEAD", root=root))
+    # with -z: ":<modes> <old blob> <new blob> <status>", then the path; a submodule's row (160000) names no file
+    return sorted({(path, row.split()[3]) for row, path in zip(out[::2], out[1::2]) if row.split()[1] != "160000"})
+
+
+def scan_since(base, root=None):
+    """The refusals of what a branch adds to `base`, committed or not."""
+    top = Path(git("rev-parse", "--show-toplevel", root=root).decode().strip())
+    try:
+        git("rev-parse", "-q", "--verify", f"{base}^{{commit}}", root=top)
+    except subprocess.CalledProcessError:
+        return scan("tree", top)
+    rows = written(base, top)
+    loose = _names(git("diff", "--name-only", "-z", "--no-renames", "--diff-filter=d", "HEAD", root=top)) \
+        + _names(git("ls-files", "-z", "-o", "--exclude-standard", root=top))
+    whole = scan("tree", top) if any(p in RULES for p in [*(p for p, _ in rows), *loose]) else []
+    return sorted({*whole, *_judge_blobs(rows, top), *scan("staged", top), *_judge_files(loose, top)})
+
+
+def _judge_blobs(rows, root):
+    if not rows:
+        return []
+    allow, bad = allowed(), []
+    with subprocess.Popen(["git", "cat-file", "--batch"], cwd=root, stdin=subprocess.PIPE, stdout=subprocess.PIPE) as p:
+        for rel, blob in rows:
+            p.stdin.write(blob.encode() + b"\n")
+            p.stdin.flush()
+            head = p.stdout.readline().split()
+            if len(head) != 3:
+                bad.append(f"{rel}: its content ({blob}) could not be read, so it is not known to be ours")
+                continue
+            data = p.stdout.read(int(head[2]))
+            p.stdout.read(1)
+            bad += [f"{rel}: {w}" for w in check_file(rel, data, allow)]
+        p.stdin.close()
+    return bad
+
+
+def _judge_files(names, root):
+    allow, bad = allowed(), []
+    for rel in names:
+        try:
+            data = (Path(root) / rel).read_bytes()
+        except OSError:
+            continue
+        bad += [f"{rel}: {w}" for w in check_file(rel, data, allow)]
+    return bad
+
+
 def scan(mode, root=None):
     """List of 'path: reason' lines for the staged files or the tracked tree."""
     if mode == "staged":
@@ -121,10 +181,13 @@ def scan(mode, root=None):
 
 
 def main(argv):
-    if len(argv) != 2 or argv[1] not in ("--staged", "--tree"):
+    if len(argv) == 3 and argv[1] == "--since":
+        bad = scan_since(argv[2])
+    elif len(argv) == 2 and argv[1] in ("--staged", "--tree"):
+        bad = scan(argv[1][2:])
+    else:
         print(__doc__)
         return 2
-    bad = scan(argv[1][2:])
     for line in bad:
         print("no-assets REFUSED " + line)
     return 1 if bad else 0

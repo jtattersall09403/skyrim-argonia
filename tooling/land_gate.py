@@ -675,7 +675,7 @@ def preflight(base: str | None) -> list[str]:
               f"place: `git rebase {base}`, then `python -m tools.places refresh <place>` (it brings the place level "
               "with the world) and commit what it changed")
         red.append("rebase first (world run)")
-    steps = [("no-assets guard", ["python3", "tooling/guards/no_assets.py", "--tree"],
+    steps = [("no-assets guard", ["python3", "tooling/guards/no_assets.py", "--since", base or "HEAD"],
               "remove the game or mod file it names from the commit (git rm --cached <file>)", True),
              ("ledgers one row a key", [_py(), "tooling/ledgers.py", "check"],
               "python3 tooling/ledgers.py single <the file it names>, read what it kept, commit it by path", True)]
@@ -938,7 +938,7 @@ def blackout_gate(a, paths: list[str]) -> int:
     makers run for the changed sources and the records plugin is built and read back; every check else is logged to the
     skipped log with the command that runs it."""
     import blackout
-    ok = step("no-assets guard", ["python3", "tooling/guards/no_assets.py", "--tree"],
+    ok = step("no-assets guard", ["python3", "tooling/guards/no_assets.py", "--since", a.base or "HEAD"],
               "remove the game or mod file it names from the commit (git rm --cached <file>)")
     bad = parse_faults([p for p in paths if p.endswith((".json", ".jsonl", ".yaml", ".yml"))]) if ok else []
     if bad:

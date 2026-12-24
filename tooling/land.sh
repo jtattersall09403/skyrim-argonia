@@ -61,7 +61,7 @@ for try in 1 2 3 4 5; do
     git -C "$wt" rebase --abort >/dev/null 2>&1
     die "conflict with main in: ${files:-?} (nothing landed, rebase undone): in the lane, git rebase origin/main, resolve, make land, land again"
   fi
-  (cd "$wt" && python3 "$here/guards/no_assets.py" --tree >/dev/null) || die "a game or mod file is in the lane: python3 tooling/guards/no_assets.py --tree names it"
+  (cd "$wt" && python3 "$here/guards/no_assets.py" --since origin/main >/dev/null) || die "a game or mod file is in the lane: python3 tooling/guards/no_assets.py --since origin/main names it"
   # the lane's NEW form id keys off the ids main took while it worked (two lanes on one place each take the next free
   # id), then every place's form ids one id a form: before the lane check is asked whether it holds
   fplaces=$(git -C "$wt" diff --name-only origin/main...HEAD -- 'newworld/places/*/formids*.json' | cut -d/ -f3 | sort -u | tr '\n' ' ')

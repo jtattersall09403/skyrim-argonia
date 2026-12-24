@@ -19,7 +19,7 @@ folder).
 
 | Step | The fault it stops | Typical time |
 |---|---|---|
-| The no-assets guard | A game or mod file committed to our repository (decision 0003). This is the one fault that cannot be undone, because history keeps it. A file over 1 MB passes only by its line in `tooling/guards/allowlist.txt`, except a place's own row files (`refs.jsonl` and `ledger.jsonl` under `newworld/places`), which grow with the place and are judged row by row: each row parses, carries what a row of ours carries, and is too short, in bytes, in unbroken words and in numbers, to hold a model or a texture. A refusal says the file, the line and the reason. A new row file that outgrows 1 MB is added to `ROWS` in `tooling/guards/no_assets.py` with its limits measured, never to the allowlist. | 2 s |
+| The no-assets guard | A game or mod file committed to our repository (decision 0003). This is the one fault that cannot be undone, because history keeps it. It reads what the branch adds to main (`no_assets.py --since origin/main`): every file each of its commits wrote, one a later commit deleted too, and every staged, changed or untracked file not ignored. The whole tree is read by the deploy check, and here when the branch changes the guard or its allowlist, or the base is not known. A file over 1 MB passes only by its line in `tooling/guards/allowlist.txt`, except a place's own row files (`refs.jsonl` and `ledger.jsonl` under `newworld/places`), which grow with the place and are judged row by row: each row parses, carries what a row of ours carries, and is too short, in bytes, in unbroken words and in numbers, to hold a model or a texture. A refusal says the file, the line and the reason. A new row file that outgrows 1 MB is added to `ROWS` in `tooling/guards/no_assets.py` with its limits measured, never to the allowlist. | 0.2 s of processor |
 | Ruff on the changed Python files | A syntax error or an undefined name, which breaks every tool that imports the file. | under 1 s |
 | The tests beside the changed code | A broken tool. For a changed module `y.py` under `tools/` or `tooling/`, it runs the test files named after `y`, plus any changed test file. It runs at most 12 files, never the studio's browser suites, never a test marked `deploy`, and never the whole suite. | 5 to 40 s |
 | Our SKSE plugin's C++ tests, when `skse/` changed | A broken plugin. | 5 s |
@@ -99,7 +99,7 @@ The lane's own agent lands it, in seconds. There is no queue and no runner.
 2. It fetches and rebases onto `origin/main`. Ledgers and append-only logs merge by union (`.gitattributes`:
    `work-status.jsonl`, `projection-history.jsonl`, each place's `timelog.jsonl`, the rulings and owner items), so two
    lanes' appended rows never conflict; their readers order rows by their own time stamps, never by line order.
-   `walk-faults.jsonl` merges by fault id (`tooling/jsonl_id_merge.py`). It runs the no-assets guard, a last look in milliseconds, and pushes.
+   `walk-faults.jsonl` merges by fault id (`tooling/jsonl_id_merge.py`). It runs the no-assets guard on what the lane adds, and pushes.
    When another landing won the push, it fetches, rebases and pushes again. A true conflict is the only refusal, and
    it names the files.
 3. When the rebase brought in a change to something the lane check read, it runs the lane check again; otherwise

@@ -78,6 +78,81 @@ def test_staged_and_tree_modes_in_a_real_repo(tmp_path):
     assert any("TES4_plugin.txt" in b for b in g.scan("tree", tmp_path))
 
 
+@pytest.fixture
+def lane(tmp_path):
+    """git(...) in a repository whose branch `base` holds a clean file and one the guard would refuse; `lane` is checked out."""
+    def run(*a):
+        subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *a], cwd=tmp_path, check=True, capture_output=True)
+    run("init", "-q", "-b", "base")
+    (tmp_path / "ok.md").write_text("fine")
+    (tmp_path / "old.nif").write_bytes(b"x")
+    run("add", "-A")
+    run("commit", "-qm", "base")
+    run("checkout", "-qb", "lane")
+    return run
+
+
+def test_since_reads_only_what_the_branch_adds(lane, tmp_path):
+    (tmp_path / "new.md").write_text("ours")
+    lane("add", "-A")
+    lane("commit", "-qm", "x")
+    assert g.scan_since("base", tmp_path) == []        # old.nif is the base's: the deploy check's whole read names it
+    assert any("old.nif" in b for b in g.scan("tree", tmp_path))
+
+
+def test_since_refuses_a_file_a_later_commit_deleted(lane, tmp_path):
+    (tmp_path / "a.nif").write_bytes(b"x")
+    lane("add", "-A")
+    lane("commit", "-qm", "in")
+    lane("rm", "-q", "a.nif")
+    lane("commit", "-qm", "out")
+    assert g.scan("tree", tmp_path) == ["old.nif: banned extension .nif"]
+    assert g.scan_since("base", tmp_path) == ["a.nif: banned extension .nif"]
+
+
+def test_since_refuses_one_content_under_every_name_it_has(lane, tmp_path):
+    (tmp_path / "a.txt").write_bytes(b"same")
+    (tmp_path / "b.dds").write_bytes(b"same")
+    lane("add", "-A")
+    lane("commit", "-qm", "x")
+    assert g.scan_since("base", tmp_path) == ["b.dds: banned extension .dds"]
+
+
+def test_since_refuses_what_is_changed_staged_or_untracked(lane, tmp_path):
+    (tmp_path / "loose.esp").write_bytes(b"x")
+    (tmp_path / "staged.txt").write_bytes(b"DDS x")
+    lane("add", "staged.txt")
+    (tmp_path / "staged.txt").write_text("clean again in the folder, not in the index")
+    (tmp_path / "ok.md").write_bytes(b"TES4 x")
+    (tmp_path / "sub").mkdir()
+    for at in (tmp_path, tmp_path / "sub"):            # from a folder below too
+        assert [b.split(":")[0] for b in g.scan_since("base", at)] == ["loose.esp", "ok.md", "staged.txt"]
+
+
+def test_since_takes_a_merges_own_files(lane, tmp_path):
+    lane("checkout", "-qb", "other", "base")
+    (tmp_path / "o.bsa").write_bytes(b"x")
+    lane("add", "-A")
+    lane("commit", "-qm", "o")
+    lane("checkout", "-q", "lane")
+    lane("merge", "-q", "--no-ff", "-m", "m", "other")
+    assert g.scan_since("base", tmp_path) == ["o.bsa: banned extension .bsa"]
+
+
+def test_since_reads_the_whole_tree_when_it_cannot_be_narrow(lane, tmp_path):
+    assert g.scan_since("no-such-ref", tmp_path) == ["old.nif: banned extension .nif"]
+    (tmp_path / "tooling/guards").mkdir(parents=True)
+    (tmp_path / "tooling/guards/allowlist.txt").write_text("")   # a line taken out judges files the branch never touched
+    assert g.scan_since("base", tmp_path) == ["old.nif: banned extension .nif"]
+
+
+def test_the_landing_asks_since_and_the_deploy_check_the_tree():
+    t = Path(g.__file__).resolve().parents[1]
+    assert (t / "land_gate.py").read_text().count('no_assets.py", "--since"') == 2
+    assert 'no_assets.py" --since origin/main' in (t / "land.sh").read_text()
+    assert 'no_assets.py", "--tree"' in (t / "deploy_check.py").read_text()
+
+
 def test_markdown_may_name_signatures_in_inline_code_only():
     assert not refused("a.md", b"we refuse `undefined8` and `FUN_140abcdef`")
     assert refused("a.md", b"```\nundefined8 x;\n```")

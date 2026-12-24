@@ -2,7 +2,7 @@
 
 | File | What it does |
 |---|---|
-| `guards/no_assets.py` | Refuses game or mod files, retail magic bytes, files over 1 MB (a place's own row files are judged by their rows) and decompiler text (`--staged`, `--tree`; decision 0003) |
+| `guards/no_assets.py` | Refuses game or mod files, retail magic bytes, files over 1 MB (a place's own row files are judged by their rows) and decompiler text (`--staged` at a commit, `--since BASE` at a landing, `--tree` in the deploy check; decision 0003) |
 | `guards/allowlist.txt` | The only paths allowed over 1 MB |
 | `guards/install_hooks.sh` | Installs the guard as the git pre-commit hook (`make hooks`) |
 | `shell_guard.py` | Claude Code Bash hook: no sleep or polling, no destructive git, no pkill, no reading secrets |
