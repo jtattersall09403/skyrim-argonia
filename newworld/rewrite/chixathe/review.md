@@ -3,7 +3,8 @@
 A reader with fresh context read the finished records. The reader was given places-of-wonder.md, the research pages, the region's page and the
 records, and none of the author's reasons. All sixteen places pass and no two of them clash.
 
-In this reading fifteen passed at once. Fly Racks failed on two pronouns that did not say who was meant. Both were cured with the reader's own
+This is the end of several rounds. An earlier reader failed all sixteen records, and so did this one the first time, fifteen of them for
+length among other faults. After the cures fifteen passed. Fly Racks failed on two pronouns that did not say who was meant. Both were cured with the reader's own
 rewrites, and the reader read the place whole again and passed it.
 
 The columns are the eleven questions of `docs/research/places-of-wonder.md` in order, with the reader's own short answers.
@@ -38,7 +39,12 @@ Run on the records put into a scratch copy of `main` as it stood on 24 December 
 | word limits (`place_record.written`) | 16 read, none over |
 | `place_names check` | 16 read, 0 faults |
 | `prose_lint` | 456 fields, no hard hit, 8 warnings read and left |
-| `discovery check` | 16 read, 0 faults |
+| `discovery check` | 16 read, 0 faults, but the tool still takes a place's idea from the old designs table. See below |
 | `place_designs check` | 259 places, every outline its own, with these outlines put in by hand |
+
+`discovery` does not read the new form yet, so its rule functions were also run on the new records' own words, with `what` as the idea and
+`made.crown` as the landmark. No place shares its idea, its sharp give or its summary with another in the province. Nothing speaks of office
+work and nothing moves. Six hits were read and left. Two crowns, "one leaning spear" and "two half-raised wings", are short enough to trip a rule
+made for a whole phrase. Four pairs of crowns share a word or two, such as "leaning" or "wings", and name different things.
 
 Not run here, because they need the game's files or the build machine: `make land`, the plugin's build, the database and the Atlas.
