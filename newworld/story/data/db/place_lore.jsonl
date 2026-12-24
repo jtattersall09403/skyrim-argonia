@@ -1058,7 +1058,7 @@
 {"place_id":"vicrium","seq":1,"source_id":"uesp-no-page"}
 {"place_id":"vicrium","seq":2,"source_id":"map-newworld-sources-maps-pt3-map-black-marsh-png"}
 {"place_id":"vicrium","seq":3,"source_id":"reasoning-east-empire-company-wharves-and-stores-outlast-the-company-argonia-4e2"}
-{"place_id":"vicrium","seq":4,"source_id":"extrapolation-story-lore-extrapolation-argonia-4e201-state-md","rests":"East Empire Company departs at the secession (sections 10.1 and 10.4) + Aroxhu clay-diggers (cultures.json rust) + Skeith smugglers (§10.2)"}
+{"place_id":"vicrium","seq":4,"source_id":"extrapolation-story-lore-extrapolation-argonia-4e201-state-md","rests":"East Empire Company departs at the secession (sections 10.1 and 10.4) + Aroxhu clay-diggers (cultures.json rust) + Skeith smugglers (section 10.2)"}
 {"place_id":"virtluush","seq":0,"source_id":"uesp-lore-mephala","rests":"spider cults keep giant spiders and feed them on the living; her shrines were called Nests"}
 {"place_id":"virtluush","seq":1,"source_id":"dossier-story-lore-topics-loading-facts-md","locator":"fact.cantemiric-mephala","rests":"a Chimeri myth says that Mephala led Velothi into Black Marsh"}
 {"place_id":"virtluush","seq":2,"source_id":"dossier-story-lore-topics-lost-peoples-md","locator":"Cantemiric Velothi","rests":"the Velothi of this coast, killed by the Flu"}
