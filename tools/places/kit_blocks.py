@@ -31,6 +31,12 @@ def member(row: dict) -> bool:
         and not (row.get("door") or row.get("enable_parent") or row.get("name"))
 
 
+def drawing(row: dict) -> bool:
+    """A street block of `apply`'s: a picture with no collision. What stands there is its members, each with its own
+    collision, so no check of what a body meets reads the block (its box is 40 m of open street)."""
+    return ".block." in str(row.get("id") or "") and row.get("rot") == [0, 0, 0] and not row.get("kit")
+
+
 def on_disk(model: str) -> bool:
     """A model path as a base names it (`Argonia/Gideon/...` under a kit's derived folder)."""
     ns = model.removeprefix("meshes/").split("/")[1].lower()

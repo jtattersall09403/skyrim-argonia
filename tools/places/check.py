@@ -443,15 +443,18 @@ def gives_of(place_id: str) -> list[dict]:
 # ---- the context --------------------------------------------------------------------------------------------------
 
 def mine(ctx: dict) -> dict:
-    """This place's records in the read-back, by key."""
+    """This place's records in the read-back, by key: the things that stand there, never a kit's street blocks, which
+    only draw them (kit_blocks.drawing)."""
+    from tools.places import kit_blocks
     plan, dump = ctx["plan"], ctx["dump"]
-    keys = {r["fk"] for r in plan["refs"]}
+    rows = [r for r in plan["refs"] if not kit_blocks.drawing(r)]
+    keys = {r["fk"] for r in rows}
     ppl = plan.get("people") or {}
     keys |= {m["fk"] for m in ppl.get("markers", [])}
     refs = {r["fk"]: r for r in dump["refs"] if r["fk"] in keys}
     actors = {a["fk"]: a for a in dump["actors"] if a["fk"] in {x["fk"] for x in ppl.get("actors", [])}}
     npcs = {n["fk"]: n for n in dump["npcs"] if n["fk"] in {x["fk"] for x in ppl.get("npcs", [])}}
-    return {"refs": refs, "actors": actors, "npcs": npcs, "rows": {r["fk"]: r for r in plan["refs"]}}
+    return {"refs": refs, "actors": actors, "npcs": npcs, "rows": {r["fk"]: r for r in rows}}
 
 
 def ground(ctx: dict):

@@ -38,3 +38,13 @@ def test_a_moved_piece_or_a_missing_file_leaves_the_block_out(tmp_path, monkeypa
     (tmp_path / "2").mkdir()
     rows, own, notes = _plan(tmp_path / "2", monkeypatch, files=("blocks/a.nif",))
     assert len(rows) == 3 and not own and "solids/Wall.nif" in notes[0]
+
+
+def test_the_built_checks_read_what_stands_there_never_the_block_that_draws_it(tmp_path, monkeypatch):
+    """An arrival in the open street lay inside the box of its 40 m block, and 109 doors were called blocked."""
+    from tools.places import check as C
+    rows, *_ = _plan(tmp_path, monkeypatch)
+    for i, r in enumerate(rows):
+        r["fk"] = f"fk{i}"
+    m = C.mine({"plan": {"refs": rows}, "dump": {"refs": [dict(r) for r in rows], "actors": [], "npcs": []}})
+    assert [r["id"] for r in m["rows"].values()] == ["p.0", "p.1", "p.2"] and len(m["refs"]) == 3
