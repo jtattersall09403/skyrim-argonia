@@ -129,7 +129,7 @@ def covered(folder: Path) -> tuple[list[str], list[str]]:
         f = folder / f"{part}.rows.md"
         if not f.exists():
             bad.append(f"{part}: not read (no {f.name})")
-        elif f"read to: {last}" not in f.read_text(encoding="utf-8").splitlines()[-1:]:
+        elif [x.rstrip("+ ") for x in f.read_text(encoding="utf-8").splitlines()[-1:]] != [f"read to: {last}"]:
             bad.append(f"{part}: its rows file does not end with `read to: {last}`")
         said.append(f"- {ranges}")
     return bad, said
