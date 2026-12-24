@@ -306,3 +306,4 @@
 {"slug": "i131-interiors-serve-the-player", "title": "Every interior serves the player: Gideon, Tsonac and Thorn, by a check", "steps": ["landed", "deployed", "seen"], "evidence": "owner, chat, 2026-12-24; docs/owner-rulings.md", "at": "2026-12-24T09:23:16Z"}
 {"slug": "cast-in-order", "title": "People of every place written in the owner's order, guards by Skyrim's measured numbers", "steps": ["landed"], "evidence": "owner, chat, 2026-12-24", "at": "2026-12-24T11:21:51Z"}
 {"slug": "chat-1224-cast-order", "title": "Cities filled in the order of need, plain householders last", "steps": ["landed", "deployed", "seen"], "evidence": "owner, chat, 2026-12-24", "at": "2026-12-24T12:50:50Z"}
+{"slug": "chat-1224-guards", "title": "Guards per place set from Skyrim's measured numbers", "steps": ["landed", "deployed", "seen"], "evidence": "owner, chat, 2026-12-24", "at": "2026-12-24T12:52:04Z"}
