@@ -15,7 +15,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "Two lips of white coral lean together over a black split in the sea floor. A deep booming comes up out of it. Butcher eels have laired in the split for a thousand years. The blue jaspers from their gizzards lie in a bank on one shelf inside.",
+   "summary": "Two lips of white coral lean together over a black split in the sea floor. A deep booming comes up out of it. Butcher eels have laired in it since before the sea came. The blue jaspers from their gizzards lie in a bank on one shelf inside.",
    "name_from": {
     "from": "map"
    },
@@ -33,7 +33,7 @@
     },
     {
      "aspect": "people",
-     "text": "The trench has no people. Bell Station's crew send no diver past the rim. Some of the divers pray there, and none of them calls out over the drop.",
+     "text": "The trench has no people. Bell Station's crew send no diver past the rim. The divers pray there, and neither of them calls out over the drop.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -48,7 +48,7 @@
     },
     {
      "aspect": "history",
-     "text": "This was a river gorge before the old country sank. The eels stayed when the sea came in. One band of black root crosses between the walls, torn across.",
+     "text": "This was a river gorge before the old country sank. The eels stayed when the sea came in. Black root torn off at one wall goes on in the other.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -83,7 +83,7 @@
      "rests": "The Root lies beside the trench, behind a sealed door under Teku-Sul."
     },
     {
-     "rests": "The stones of a thousand years of eels lie together in one bank, because this split was a river gorge before the land sank and its eels never left."
+     "rests": "The stones of every generation of eels lie together in one bank, because this split was a river gorge before the land sank and its eels never left."
     }
    ],
    "gives": [
@@ -209,7 +209,7 @@
     },
     {
      "aspect": "people",
-     "text": "The two divers of Bell Station work here by day and go home before dark. They jump down the shaft to save themselves the stair. They touch no lever, because the temple's floors fell that way.",
+     "text": "The two divers of Bell Station work here by day and go home before dark. They jump down the shaft to save themselves the stair. They touch no lever, because a lever dropped each of the floors.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -332,7 +332,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "A crocodile's head of pale stone, as tall as a house, stands just above the open sea. A drowned town's people built it to bring their boats home. There is a lamp between its jaws. Smugglers light it on some nights.",
+   "summary": "A crocodile's head of pale stone, as tall as a house, stands just above the open sea. The people of a town now drowned built it to bring their boats home. There is a lamp between its jaws. Smugglers light it on some nights.",
    "name_from": {
     "from": "built",
     "by": "the Argonian boatmen of the delta, long after the town sank",
@@ -382,7 +382,7 @@
     },
     {
      "aspect": "history",
-     "text": "Sailors steered home by this lamp to the furthest town of the old country. It stood on the town's highest ground. The harbour is carved along the stair.",
+     "text": "Sailors steered home by this lamp to the furthest town of the old country. The lamp stood on the town's highest ground. The harbour is carved along the stair.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -398,7 +398,7 @@
       "title": "story/lore/regions/murkmire.md",
       "locator": "story/lore/regions/murkmire.md:20"
      },
-     "rests": "Legend has Murkmire reach further south once, over land that is now under the Southern Sea."
+     "rests": "In legend, Murkmire once reached further south, over land that is now under the Southern Sea."
     },
     {
      "source": {
@@ -510,7 +510,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "Two ragged peaks of sail and hide rise from a square stone keep near the Archon road. The Legion left it without a roof. Families on the road put one up. Each party mends a hole before leaving. Pirates have the hall below.",
+   "summary": "Two ragged peaks of sail and hide rise from a square stone keep near the Archon road. The Legion left it without a roof. Families on the road put one up. Each party mends a hole before leaving. Pirates sleep in the hall below.",
    "name_from": {
     "from": "map"
    },
@@ -518,7 +518,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "The keep stands on a rise with a ditch of green water round it. One peak is taller than the other. Loose hide stirs along their edges. The gate stands open on a bare round stair. At the top of it mats lie in rows round two masts, in brown light. Rain drips in at the seams.",
+     "text": "The keep stands on a rise with a ditch of green water round it. One peak is taller than the other. Loose hide stirs along their edges. The gate stands open on a bare round stair. At the top of it mats lie in rows round two masts, in brown light. The air smells of smoke and old hide.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -717,7 +717,7 @@
     },
     {
      "aspect": "people",
-     "text": "The Dralas family died out in the Knahaten Flu. An old Dunmer family of Archon, no kin of theirs, bring offerings and fill the lamps by the door. They step on no ash, because it is the dead themselves.",
+     "text": "The Dralas family died out in the Knahaten Flu. An old Dunmer family of Archon, no kin of theirs, bring offerings and fill the lamps by the door. They step on no ash, because it was laid for the dead.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1018,7 +1018,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "There are lights in the windows of a stepped pyramid at the bottom of the sea. The ancients built it to gather sunlight and stored the light in one great stone. The stone still burns. Behind the windows it is dry, bright and hot.",
+   "summary": "There are lights in the windows of a stepped pyramid at the bottom of the sea. The ancients built it to gather sunlight and stored the light in one great stone. The stone still burns. Behind the windows the pyramid is dry, bright and hot.",
    "name_from": {
     "from": "built",
     "by": "the divers of Bell Station, for the light in its windows",
@@ -1067,7 +1067,7 @@
     },
     {
      "aspect": "present",
-     "text": "Three thieves from Lilmoth broke the door behind the altar this season to get at the stone. Bell Station's divers found it open. Two of the thieves lie dead on the second terrace.",
+     "text": "Three thieves from Lilmoth got through the door behind the altar this season to reach the stone. One came out again and shut it behind him. The other two lie dead on the second terrace.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1228,7 +1228,7 @@
       "title": "story/lore/topics/material-culture.md",
       "locator": "story/lore/topics/material-culture.md:55"
      },
-     "rests": "Argonians have worn dyed yarns since before the Duskfall."
+     "rests": "Before the Duskfall, Argonian smiths adorned their work with dyed yarns."
     },
     {
      "source": {
@@ -1702,7 +1702,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Mudcrabs have the old rooms. The water past the flats has slaughterfish in it.",
+     "text": "Mudcrabs attack in the old rooms. The water past the flats has slaughterfish in it.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -2152,7 +2152,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "The lantern sits on a raft under a flat brass cap with a ring on it. A leviathan, a heron and a boat are painted dark on the lit skin. Inside, a gallery runs under the cap. A plank landing joins it to a quay, with a shed and a stilt house. Logs are stacked and roped on the bank.",
+     "text": "The lantern sits on a raft under a flat brass cap with a ring on it. A leviathan, a heron and a boat are painted dark on the lit skin. Inside, a gallery runs under the cap. A plank landing joins the raft to a quay, with a shed and stilt house. Logs are stacked and roped on the bank.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2162,12 +2162,12 @@
     },
     {
      "aspect": "people",
-     "text": "The raft-master lives on the quay with his wife and two grown sons. A pilot's widow has the inn, with a cook. A trader has the shed. Guests hang nothing on the walls, because Archon's pilots steer by them.",
+     "text": "The raft-master lives on the quay with his wife and two grown sons. A pilot's widow runs the inn, with a cook. A trader lives in the shed. Guests hang nothing on the walls, because Archon's pilots steer by them.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "Boatmen pay for beds and soup. Some cargo is smuggled ashore here, away from Archon's quay.",
+     "text": "Archon's pilots and boatmen pay for beds and soup. Some cargo is smuggled ashore here, away from Archon's quay.",
      "tier": "EXTRAPOLATED"
     },
     {
