@@ -12,7 +12,7 @@
    "other_owed": "Giant snakes in the wet halls, the largest of them in the last hall.",
    "open": "",
    "said": [
-    "place_note:farm-18-m110/hooks",
+    "place_note:farm-18-m110/present",
     "place_note:lilmothiit-ruin-19-m110/dangers"
    ]
   },
@@ -28,7 +28,7 @@
    "other_owed": "Lilmoth's tree, with its minder saying who comes.",
    "open": null,
    "said": [
-    "place_note:farm-14-m112/faith"
+    "place_note:farm-14-m112/people"
    ]
   },
   {
@@ -68,13 +68,12 @@
    "other": "fort-reedmoth",
    "kind": "wanted",
    "people": [],
-   "tie": "The Reedmoth garrison wants the bandit leader of Fort Blackdoor and has put a price on his head. The last patrol sent for him came back two soldiers short.",
+   "tie": "The captain of Fort Reedmoth has put a price on the head of the bandit leader at Fort Blackdoor. His last patrol turned back at the lookout post.",
    "home_owed": "The bandit leader.",
    "other_owed": "The price on his head and soldiers who talk of the patrol.",
    "open": null,
    "said": [
-    "place_note:fort-reedmoth/hooks",
-    "place_note:imperial-ruin-22-m105/people"
+    "place_note:imperial-ruin-22-m105/present"
    ]
   },
   {
@@ -89,8 +88,332 @@
    "other_owed": "Bandits who take rice, and the leader who sold the young men.",
    "open": null,
    "said": [
-    "place_note:imperial-ruin-22-m105/people",
+    "place_note:imperial-ruin-22-m105/economy",
     "place_note:sal-axan/present"
+   ]
+  },
+  {
+   "id": "estate-23-m106.hidden-kinsman",
+   "who": "The Palmwine House steward",
+   "home": "estate-23-m106",
+   "other": "fort-reedmoth",
+   "kind": "wanted",
+   "people": [],
+   "tie": "The steward hides a kinsman who ran from the officers and wants him gone before they ask.",
+   "home_owed": "A hidden kinsman.",
+   "other_owed": "The officers who want him.",
+   "open": null,
+   "said": [
+    "place_note:estate-23-m106/under"
+   ]
+  },
+  {
+   "id": "estate-23-m106.rice-lighter",
+   "who": "Palmwine House rice lighters",
+   "home": "estate-23-m106",
+   "other": "archon",
+   "kind": "carries",
+   "people": [],
+   "tie": "Rice goes by lighter to Archon, and a lighter has not reached Archon.",
+   "home_owed": "A lighter landing and the lost lighter.",
+   "other_owed": "Rice buyers and the missing delivery.",
+   "open": null,
+   "said": [
+    "place_note:estate-23-m106/economy",
+    "place_note:estate-23-m106/present"
+   ]
+  },
+  {
+   "id": "farm-15-m111.eggs-dead-to-tree",
+   "who": "Guar Ring family",
+   "home": "farm-15-m111",
+   "other": "lilmoth",
+   "kind": "travels",
+   "people": [],
+   "tie": "The family carries eggs to Lilmoth's tree and the dead to burial, an easy walk east.",
+   "home_owed": "Nothing beyond talk of the walk.",
+   "other_owed": "Lilmoth's tree with a minder who knows the family.",
+   "open": null,
+   "said": [
+    "place_note:farm-15-m111/people"
+   ]
+  },
+  {
+   "id": "farm-18-m110.eggs-dead-to-tree",
+   "who": "Honeytree family",
+   "home": "farm-18-m110",
+   "other": "lilmoth",
+   "kind": "travels",
+   "people": [],
+   "tie": "The family carries eggs and the dead to Lilmoth's tree.",
+   "home_owed": "Nothing beyond talk of the journey.",
+   "other_owed": "Lilmoth's tree with a minder who knows the family.",
+   "open": null,
+   "said": [
+    "place_note:farm-18-m110/people"
+   ]
+  },
+  {
+   "id": "farm-22-m104.burial-moot-ground",
+   "who": "The Horned Barn family",
+   "home": "farm-22-m104",
+   "other": "sal-axan",
+   "kind": "travels",
+   "people": [],
+   "tie": "The family buries its dead at Sal-Axan's moot ground when the road is clear.",
+   "home_owed": "Nothing beyond talk of the road.",
+   "other_owed": "A moot ground where burials happen.",
+   "open": null,
+   "said": [
+    "place_note:sal-axan/look"
+   ]
+  },
+  {
+   "id": "farm-22-m104.cook-house-rice",
+   "who": "The Horned Barn family",
+   "home": "farm-22-m104",
+   "other": "fort-reedmoth",
+   "kind": "trades",
+   "people": [],
+   "tie": "The family sends rice and eggs to the cook-house of Fort Reedmoth. A sergeant of the fort eats at the farm every evening without paying. The old shaper wants back the flint that was traded to the fort.",
+   "home_owed": "A rice seller, the unpaid suppers and talk of the flint.",
+   "other_owed": "The cook who buys, the sergeant and the flint.",
+   "open": null,
+   "said": [
+    "place_note:farm-22-m104/economy",
+    "place_note:farm-22-m104/present",
+    "place_note:fort-reedmoth/economy"
+   ]
+  },
+  {
+   "id": "farm-22-m104.hatchlings-to-tree",
+   "who": "The Horned Barn family",
+   "home": "farm-22-m104",
+   "other": "lilmoth",
+   "kind": "travels",
+   "people": [],
+   "tie": "The family sends hatchlings to Lilmoth's tree.",
+   "home_owed": "Nothing beyond talk.",
+   "other_owed": "Lilmoth's tree.",
+   "open": null,
+   "said": [
+    "place_note:farm-22-m104/people"
+   ]
+  },
+  {
+   "id": "fort-reedmoth.garrison-looks-away",
+   "who": "soldiers of Fort Reedmoth",
+   "home": "fort-reedmoth",
+   "other": "lilmothiit-ruin-23-m103",
+   "kind": "guards",
+   "people": [],
+   "tie": "Reedmoth soldiers pretend not to know of the smugglers at Tailfall Mound, and the garrison does not patrol it. The shore path from the fort is the only easy way to it.",
+   "home_owed": "Soldiers who talk as if they know nothing of the smugglers, and a post on the shore path.",
+   "other_owed": "Smugglers hiding in the lower hall, and the shore path that leads to it from the fort.",
+   "open": null,
+   "said": [
+    "place_note:lilmothiit-ruin-23-m103/people",
+    "place_note:lilmothiit-ruin-23-m103/look"
+   ]
+  },
+  {
+   "id": "fort-reedmoth.garrison-to-tree",
+   "who": "Fort Reedmoth garrison",
+   "home": "fort-reedmoth",
+   "other": "lilmoth",
+   "kind": "travels",
+   "people": [],
+   "tie": "The garrison goes to Lilmoth to hatch, to name its young and to bury its dead.",
+   "home_owed": "Nothing beyond talk.",
+   "other_owed": "Lilmoth's tree.",
+   "open": null,
+   "said": [
+    "place_note:fort-reedmoth/people"
+   ]
+  },
+  {
+   "id": "karketa.hatchlings",
+   "who": "Karketa families",
+   "home": "karketa",
+   "other": "lilmoth",
+   "kind": "sent-from",
+   "people": [],
+   "tie": "Karketa families carry their hatchlings to Lilmoth's third Hist.",
+   "home_owed": "The habit of carrying hatchlings.",
+   "other_owed": "The third Hist that receives them.",
+   "open": null,
+   "said": [
+    "place_note:karketa/people"
+   ]
+  },
+  {
+   "id": "lilmoth.salt-pan",
+   "who": "A Lilmoth family",
+   "home": "lilmoth",
+   "other": "karketa",
+   "kind": "owes",
+   "people": [],
+   "tie": "A Lilmoth family took a salt pan for an unpaid debt.",
+   "home_owed": "A family who have the pan.",
+   "other_owed": "The lost salt pan.",
+   "open": null,
+   "said": [
+    "place_note:karketa/present"
+   ]
+  },
+  {
+   "id": "nundi.hatching-and-trade-with-lilmoth",
+   "who": "the hatching families and households of Nundi",
+   "home": "nundi",
+   "other": "lilmoth",
+   "kind": "travels",
+   "people": [],
+   "tie": "Nundi hatching families take their eggs to Lilmoth or Uluo, and a few households trade with both towns.",
+   "home_owed": "Give Nundi families who are away on hatching trips, and people who talk of the trade.",
+   "other_owed": "Give Lilmoth a Hist tree and hatchery that receives Nundi families, and buyers and sellers who deal with Nundi.",
+   "open": null,
+   "said": [
+    "place_note:nundi/people",
+    "place_note:nundi/economy"
+   ]
+  },
+  {
+   "id": "nundi.uluo-hatching-boundary-trade",
+   "who": "the households of Nundi and the families of Uluo",
+   "home": "nundi",
+   "other": "uluo",
+   "kind": "hook",
+   "people": [],
+   "tie": "Nundi families take eggs to Uluo's pool, and a few households trade there. Uluo's families say that the last length of the Nundi dyke is theirs, and that the oldest smooth stake is their grandmother's.",
+   "home_owed": "The oldest smooth stake at the seaward end of the dyke, and talk of Uluo's claim.",
+   "other_owed": "Uluo families who claim the last length of the dyke, and the pool that takes Nundi's eggs.",
+   "open": "",
+   "said": [
+    "place_note:nundi/people",
+    "place_note:nundi/look"
+   ]
+  },
+  {
+   "id": "sal-axan.sal-axan-hatching",
+   "who": "Sal-Axan families",
+   "home": "sal-axan",
+   "other": "lilmoth",
+   "kind": "sent-from",
+   "people": [],
+   "tie": "The hatching families of Sal-Axan go to the Lilmoth tree, and the fort's families also go to Lilmoth to hatch their young.",
+   "home_owed": "Give Sal-Axan families who speak of going to Lilmoth to hatch.",
+   "other_owed": "Give Lilmoth the tree where hatching families go.",
+   "open": null,
+   "said": [
+    "place_note:sal-axan/people"
+   ]
+  },
+  {
+   "id": "southwatch-keep.southwatch-hatching",
+   "who": "Southwatch garrison",
+   "home": "southwatch-keep",
+   "other": "lilmoth",
+   "kind": "sent-from",
+   "people": [],
+   "tie": "The garrison of Southwatch Keep hatches its young and buries its dead at Lilmoth.",
+   "home_owed": "Give Southwatch Keep soldiers who speak of going to Lilmoth to hatch and bury.",
+   "other_owed": "Give Lilmoth the hatching and burial ground.",
+   "open": null,
+   "said": [
+    "place_note:southwatch-keep/people"
+   ]
+  },
+  {
+   "id": "southwatch-keep.keep-patrols",
+   "who": "Southwatch Keep patrols",
+   "home": "southwatch-keep",
+   "other": "farm-14-m112",
+   "kind": "guards",
+   "people": [],
+   "tie": "Patrols from Southwatch Keep stop at the door of the Singing Farm for soup and a tune.",
+   "home_owed": "A patrol visit at the door.",
+   "other_owed": "Patrols from the keep, who call at the farm door.",
+   "open": null,
+   "said": [
+    "place_note:southwatch-keep/economy"
+   ]
+  },
+  {
+   "id": "estate-15-m110.rice-lighters",
+   "who": "Dunhallow's family and tenants",
+   "home": "estate-15-m110",
+   "other": "lilmoth",
+   "kind": "trades",
+   "people": [],
+   "tie": "Dunhallow's family sells rice to buyers at Lilmoth's market and sends it by lighter.",
+   "home_owed": "A rice seller and a lighter landing.",
+   "other_owed": "A market buyer of rice.",
+   "open": null,
+   "said": [
+    "place_note:estate-15-m110/economy"
+   ]
+  },
+  {
+   "id": "estate-15-m110.tenant-kin",
+   "who": "Dunhallow's family and tenants",
+   "home": "estate-15-m110",
+   "other": "lilmoth",
+   "kind": "kin",
+   "people": [],
+   "tie": "Tenant kin come from Lilmoth to Dunhallow for the planting. A family from rebuilt Lilmoth came for the rice land after 4E 48 and settled it.",
+   "home_owed": "Tenant kin at planting.",
+   "other_owed": "Kin families at Lilmoth.",
+   "open": null,
+   "said": [
+    "place_note:estate-15-m110/economy",
+    "place_note:estate-15-m110/history"
+   ]
+  },
+  {
+   "id": "karketa.catch-to-market",
+   "who": "Karketa fishers",
+   "home": "karketa",
+   "other": "lilmoth",
+   "kind": "trades",
+   "people": [],
+   "tie": "Karketa fishers sell their catch to Lilmoth's council market.",
+   "home_owed": "Catch for sale.",
+   "other_owed": "A council market that buys.",
+   "open": null,
+   "said": [
+    "place_note:karketa/economy"
+   ]
+  },
+  {
+   "id": "karketa.karketa-provisions",
+   "who": "Karketa fishermen",
+   "home": "karketa",
+   "other": "southwatch-keep",
+   "kind": "trades",
+   "people": [],
+   "tie": "The garrison of Southwatch Keep buys its provisions from its neighbours, the fishermen of Karketa.",
+   "home_owed": "Give Karketa fishermen who sell provisions.",
+   "other_owed": "Give Southwatch Keep a garrison that buys, and talk of the buying.",
+   "open": null,
+   "said": [
+    "place_note:karketa/economy",
+    "place_note:southwatch-keep/economy"
+   ]
+  },
+  {
+   "id": "fort-reedmoth.fish-rice-quartermaster",
+   "who": "Fort Reedmoth quartermaster",
+   "home": "fort-reedmoth",
+   "other": "sal-axan",
+   "kind": "trades",
+   "people": [],
+   "tie": "The quartermaster buys fish and rice from Sal-Axan.",
+   "home_owed": "A buyer at the fort.",
+   "other_owed": "A seller of fish and rice.",
+   "open": null,
+   "said": [
+    "place_note:fort-reedmoth/economy",
+    "place_note:sal-axan/economy"
    ]
   }
  ],

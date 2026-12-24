@@ -46,5 +46,17 @@
   "old": "(the design has\n  three den mounds dug into one by crocodiles, with passages ending in the nest chamber; the golden ring is an added\n  item)",
   "new": "(the design has\n  a den dug under the backbone of a huge dead crocodile, which ends in the nest chamber; the ring sits loose on the\n  bull's forefoot)",
   "why": "the den is dug along the skeleton of a Helstrom crocodile"
+ },
+ {
+  "file": "docs/design/underground.md",
+  "old": "the inside of a hill shaped as a fox: belly, ribs and tail",
+  "new": "six round flooded halls, lit by the glowing mould on their walls",
+  "why": "the hill is no longer shaped as a fox; the den is sunken and lit by its mould"
+ },
+ {
+  "file": "docs/design/underground.md",
+  "old": "a straight painted gallery that cuts under the coil of the hill",
+  "new": "a coil that narrows at each turn, and a straight gallery hidden behind its last post",
+  "why": "there is no painted gallery"
  }
 ]

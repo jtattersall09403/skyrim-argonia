@@ -37,7 +37,7 @@ Met: A from afar, R at the rim, I inside.
 | Fort Blackdoor (The Black Ribs) | tower | A | argonia-4e201-state.md:809, the Empire driven out | one scorched windowless block with an iron door | swims the drain and lifts the bar from inside | a breastplate against fire | the flooded drain and cellar |
 | Karketa | open work | A | material-culture.md:71, guarded weaving | one whale-jaw arch with dyed cloth spread from it | dives to a cave trailing red thread | a woven coat | the dreugh's reef cave |
 | White Pits (Little Ashiit) | delve | R | loading-facts.md:625, Mother's Mix | low white bank pocked with round mouths | goes from pit to pit through falling light | the jar of Mother's Mix | bell-shaped store pits joined in a chain |
-| Bamboo Den (The Sleeping Fox) | delve | R, I | loading-facts.md:130, lucan mold glows | tall sheaf of giant bamboo out of a sunken hollow | wades a hall lit by its own walls | the way to three hidden dens | round halls furred with pale light |
+| Bamboo Den (The Sleeping Fox) | delve | R, I | loading-facts.md:130, lucan mold glows | tall sheaf of giant bamboo out of a sunken hollow | wades a hall lit by its own walls | a print of the wall that marks three hidden dens | round halls furred with pale light |
 | Rormasu-Tzel (The Gold-Ringed Bull) | delve | A, I | loading-facts.md:309, the Helstrom crocodile | green hill split along black back-plates | steals past a sleeping bull under a backbone | the gold ring | a den dug along a skeleton |
 | Coiled Mound (Tailfall Mound) | delve | A | loading-facts.md:401, the tribe that hid | turf coil on a knoll | feels out a hidden way and comes out behind the guards | a door-warden's buckler | the coil and its straight escape |
 | Sal-Axan | half in the water, entered from below | A | material-culture.md:61, 67, mother-of-pearl and jewellers | white scaled domes standing in a lagoon | swims under a wall and stands up in a room | a collar of river pearl | the sunk store below the beds |
@@ -399,3 +399,31 @@ passed both, so all 18 ideas have passed.
 - `tools/tests/test_discovery.py` mentions Honeytree and `newworld/sources/art/at-draft.json` matches Coiled Mound by id: the lane of the minor
   places moves names, and the carved doorposts stay.
 - `docs/design/place-record.md` was not on `main` on 2026-12-24 at 19:00 UTC. Steps 1 and 2 come first, as the brief orders.
+
+## The records (step 3)
+
+They are in the one form of `docs/design/place-record.md`, which is on `main` now. Where an entry above and its record differ in a detail,
+the record is right. No comment of a reviewer stood on the pull request when this step began.
+
+Ideas mended while their record was written:
+
+- **Bamboo Den**. The prize was "the way to three dens", and the form has no give for knowledge alone (`give_kinds.json` has it for rooms
+  only). A gatherer from Lilmoth pressed a sheet of Wasp Comb's paper on the glowing wall to print its lines, and a snake killed him.
+  The player takes the sheet, which marks the three dens on his map. The fox-folk still left nothing behind.
+- **Palmwine House**. A palm dies when its crown is cut, so the house does not sit on cut heads. The trunks go up through its floors and
+  their fronds shade the roof. The mass is the same.
+- **Fort Blackdoor** and **Fort Reedmoth**. Both had lost two soldiers. The two are lost in Reedmoth's hot rooms alone; the patrol to Blackdoor turned
+  back at the lookout, as *The Burnt Fort* says that the garrison will not go into the ruin.
+- **Sal-Axan**. The collar is made and sold by the eldest jeweller, so that a player need not rob a friendly house. The old store has loose pearls.
+- **Horned Barn**, **Singing Farm** and **Southwatch Keep**. The bow, the frog pipe and the crossbow are given for the act, for the same reason. Guar Ring's
+  mark is inked for whoever brings up a needle from the spring's mouth, which ties the prize to the dive.
+- **Toppled Tower**. The lens is a spare in its case, so that the lamp still shines when it is taken.
+- **White Pits**. Its old outline was too like Kitsa Burrow's. The bank rises to a broken face over the sea.
+- No child is among the people of any place. Wasp Comb's third person is the farmer's brother-in-law.
+
+What was found on the way:
+
+- `place_record check` puts no limit to a record whose old form had no `lore`, and none of these had. The limits were checked here by a count of
+  each section, and every one is met. The lane may want the check to say so for every rewritten record.
+- `said` of the ties that pointed to sections which the form no longer has now points to the section that says the thing.
+- The old rows of `place_designs.jsonl` and `place_checks.jsonl` for these places are overtaken by `made` and `quest_needs`.
