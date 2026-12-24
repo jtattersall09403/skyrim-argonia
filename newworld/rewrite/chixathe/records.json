@@ -1321,7 +1321,7 @@
     },
     {
      "aspect": "present",
-     "text": "One leg has cracked and needs a prop. The cousin went down to the old hall for timber. Giant spiders had come up from the caves, and he hangs in their web, alive. The foreman will show a stranger the ramp.",
+     "text": "One leg has cracked and needs a prop. The cousin went down to the old hall for timber. Giant spiders had come up from the caves, and he hangs in their web, alive. The foreman will show strangers the ramp.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1496,7 +1496,7 @@
     },
     {
      "aspect": "people",
-     "text": "A kiln-master and his wife, who minds the fire. Their daughter digs, and the carter is her husband. They go to Noota Nara's Hist. Each presses a limed hand on the wall beside a newly found bone.",
+     "text": "A kiln-master and his wife, who minds the fire. Their daughter digs. Her husband drives the cart. They go to Noota Nara's Hist. Each presses a limed hand on the wall beside a newly found bone.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1664,7 +1664,7 @@
     },
     {
      "aspect": "history",
-     "text": "The dragon came before 2E 864. The spear-smiths raised the great spear where it fell. Its head went to Stros M'Kai. The smithy's fire was lit from the dragon's.",
+     "text": "The dragon came before 2E 864. Its head went to Stros M'Kai. Smiths raised the great spear where its body fell. The smithy's fire was lit from the dragon's.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1880,7 +1880,7 @@
     },
     {
      "aspect": "people",
-     "text": "The elder, two young men from Helstrom who are learning the cables, and a widow who sells hides. The elder takes each hatchling's name from Helstrom's Hist. Each grown child sets a new pole, because the old poles rot.",
+     "text": "The elder lives here with a widow who sells hides. Two young men from Helstrom are learning the cables. The elder takes each hatchling's name from Helstrom's Hist. Each grown child sets a new pole, because the old poles rot.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1890,7 +1890,7 @@
     },
     {
      "aspect": "present",
-     "text": "Two megalania have dug their lair round the last root and cracked the ground. They killed the elder's youngest son when he went to shore it up. She wants his bow back, to lay on his grave.",
+     "text": "Two megalania have dug their lair round the last root and cracked the ground. They killed the elder's youngest son when he went to prop the root. She wants his bow back, to lay on his grave.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1943,7 +1943,7 @@
     },
     {
      "kind": "treasure",
-     "detail": "the packs of two hunters in the lizards' bedding",
+     "detail": "the son's bow and the packs of two hunters in the lizards' bedding",
      "count": 1
     },
     {
@@ -2035,7 +2035,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "A squat round-shouldered drum of grey stone stands on a rise above the river, ringed with long points. One stone horn leans out from its top. A dried hackwing hangs on a high point. The shop and the grindstone are at the foot, and a path goes down to the quay. A ledge runs outside among the highest teeth.",
+     "text": "A squat round-shouldered drum of grey stone stands on a rise above the river, ringed with long points. One stone horn leans out from its top. A dried hackwing hangs on a high point. The shop and the grindstone are at the foot. A path goes down to the quay. A ledge runs outside among the highest teeth.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2578,7 +2578,7 @@
     },
     {
      "aspect": "under",
-     "text": "Behind the grown-over doorway is a bedroom, and beyond it a stair to the white halls in the foot of the fungus. They were lodgings once. Gills hang from the roofs. Beds of glowing caps, planted for lamps, have spread over the floors.",
+     "text": "Behind the grown-over doorway is a bedroom. Beyond it a stair leads to the white halls in the foot of the fungus. They were lodgings once. Gills hang from the roofs. Beds of glowing caps, planted for lamps, have spread over the floors.",
      "tier": "EXTRAPOLATED"
     },
     {
