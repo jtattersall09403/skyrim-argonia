@@ -6,5 +6,7 @@
  "name": "Quay House",
  "kit": {
   "room": "QuayHouse"
- }
+ },
+ "music": "tavern",
+ "music_why": "the Quay House, the city's inn, which lets beds and sells food and drink (design, the water): it plays Tsonac's tavern music (ANW_MUSTavern_tsonac), as Skyrim's inns play their tavern type while their city's houses play the town's (docs/research/skyrim/hall-music.md)"
 }

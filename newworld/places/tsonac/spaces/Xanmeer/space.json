@@ -6,5 +6,7 @@
  "name": "The Xanmeer",
  "kit": {
   "room": "Xanmeer"
- }
+ },
+ "music": "hall",
+ "music_why": "the city's seat, where the council of elders sits in open session (design, the hilltop): it plays Tsonac's hall music (ANW_MUSHall_tsonac), as Skyrim's jarls' halls play their own hall type (MUSCastle) while their city's houses play the town's (docs/research/skyrim/hall-music.md)"
 }

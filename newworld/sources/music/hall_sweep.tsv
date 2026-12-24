@@ -240,7 +240,7 @@ tribal-camp-m7-m80	tribal-camp	no	-	rule 3
 tribal-camp-m9-m70	tribal-camp	no	-	rule 3
 truowa	city	yes	seat not named	place_note present: "a merchant council... runs the city"
 tselan	hamlet	no	-	rule 3
-tsonac	city	yes	seat not named	place.held_by: "ruled by a council of elders and a tree-minder"
+tsonac	city	yes	Xanmeer	place.held_by: "ruled by a council of elders and a tree-minder"
 tydeos	hamlet	no	-	rule 3
 uluo	town	yes	elder's long hall and its moot	place_note source: "the elder's long hall and its moot"
 umpholo	village	no	-	rule 3

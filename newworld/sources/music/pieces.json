@@ -1744,6 +1744,586 @@
       "kept": "t2 from 8.5 s",
       "cut_s": 8.0,
       "fade_from_s": 1.0
+    },
+    {
+      "id": "hall-tsonac-1",
+      "role": "hall music",
+      "region": "arnesian-jungle",
+      "place": "tsonac",
+      "town_piece": "city-tsonac",
+      "minutes": 1.58,
+      "axes": "Hall music for the old stepped stone temple on the hilltop of a quiet terraced city whose sacred tree is asleep, where three elders hear disputes above far older foundations, about 1 minute 35 seconds, 72 BPM, a slow rocking three beats to the bar like breathing. Dark and low throughout: nearly everything sits below middle C, no high flute, no bright plucked tones, no airy choir. Lead: a few very deep bass voices humming with closed mouths at the bottom of their range carry the four-note call as a grave lullaby over a low drone. Around them, hollow log drums, struck stone slabs and dry wooden clackers knock a steady interlocking pattern, a seed rattle on every off-beat. The drums carry the piece: short, dry, crisp strokes with no boom and no ring, four to every beat, the loudest thing by far, beginning at full strength on the very first beat and never thinning, dropping out or swelling until the last stroke. No introduction, no build, no break, no fade. Firmly in D minor: every phrase comes home to D with the minor third F above it, chords of D minor and G minor only, never F major. Mood: patient, hushed, immensely old; a held breath in stone.",
+      "production": "Production: close and dry in a bare stone hall, short decay, the drums crisp and near, the low voices and strings dark behind them, no reverb wash, no modern synths, no electric guitar, no drum kit, no lyrics, organic.",
+      "brief": "The Xanmeer of Tsonac, where the council of elders sits in open session over the old foundations (newworld/places/tsonac/design.md). Tsonac's own piece as Skyrim's halls stand to their towns' (newworld/sources/music/hall_relation.json): half the length, an octave darker, busier and twice as percussive, minor, 2.5 LU louder. A three-beat rock and struck stone, unlike Helstrom's procession: the Stone-Sleepers' city, its Hist asleep. Led by the low humming choir.",
+      "hierarchy": {
+        "game": "the shared palette and the four-note call (style)",
+        "region": "Regional colour of the rainforest kept only in a soft seed rattle",
+        "own": "Tsonac's piece moved to its Xanmeer: the sleep of the Hist carried by a low humming choir over struck stone"
+      },
+      "target_lufs": -19.3,
+      "kept": "t3c",
+      "measured": {
+        "seconds": 87.8,
+        "lufs": -12.9,
+        "true_peak": -0.0,
+        "pulse_bpm": 74,
+        "key": "C major",
+        "key_fit": 0.82,
+        "centroid_hz": 171,
+        "onsets_per_s": 1.97,
+        "loudness_by_tenth_db": [
+          -13.0,
+          -13.0,
+          -15.0,
+          -12.0,
+          -12.0,
+          -11.0,
+          -11.0,
+          -11.0,
+          -10.0,
+          -12.0
+        ],
+        "hall_fit": {
+          "off": {
+            "seconds": 0.93,
+            "lra_lu": 1.08,
+            "centroid_hz": 1.36,
+            "onsets_per_s": 0.89,
+            "percussive": 0.59,
+            "high_share": 1.57
+          },
+          "bass_share": 0.684,
+          "mode": "major",
+          "tonal_distance": 0.499,
+          "score": 1.552,
+          "fails": [
+            "percussive",
+            "high_share",
+            "mode",
+            "tonal_distance"
+          ]
+        }
+      }
+    },
+    {
+      "id": "hall-tsonac-2",
+      "role": "hall music",
+      "region": "arnesian-jungle",
+      "place": "tsonac",
+      "town_piece": "city-tsonac",
+      "minutes": 1.58,
+      "axes": "Hall music for the old stepped stone temple on the hilltop of a quiet terraced city whose sacred tree is asleep, where three elders hear disputes above far older foundations, about 1 minute 35 seconds, 72 BPM, D minor, a slow rocking three beats to the bar like breathing. Dark and low throughout: nearly everything sits below middle C, no high flute, no bright plucked tones, no airy choir. Lead: struck stone slabs, low, dull and tuned, walk down four notes and up again like masons at work and knock out the four-note call in the bass. Hollow log drums, chisel taps on stone and dry wooden clackers knock a busy interlocking pattern around them, a stroke on every half beat, short and dry, louder than the stones, at full strength from the very first beat to the last stroke. The deep drone holds D and A from the first beat to the last and never moves; the tune always comes to rest on D, with F above it, so the music is unmistakably D minor. One even level: no introduction, no build, no break, no fade. Mood: grave, patient, judging; masons' hands and deep foundations.",
+      "production": "Production: close and dry in a bare stone hall, short decay, the drums crisp and near, the low voices and strings dark behind them, no reverb wash, no modern synths, no electric guitar, no drum kit, no lyrics, organic.",
+      "brief": "The Xanmeer of Tsonac, where the council of elders sits in open session over the old foundations (newworld/places/tsonac/design.md). Tsonac's own piece as Skyrim's halls stand to their towns' (newworld/sources/music/hall_relation.json): half the length, an octave darker, busier and twice as percussive, minor, 2.5 LU louder. A three-beat rock and struck stone, unlike Helstrom's procession: the Stone-Sleepers' city, its Hist asleep. Led by low struck stone.",
+      "hierarchy": {
+        "game": "the shared palette and the four-note call (style)",
+        "region": "Regional colour of the rainforest kept only in a soft seed rattle",
+        "own": "Tsonac's piece moved to its Xanmeer: the masons' struck stone as the lead"
+      },
+      "target_lufs": -19.3,
+      "kept": "t4",
+      "measured": {
+        "seconds": 95.4,
+        "lufs": -13.1,
+        "true_peak": 0.3,
+        "pulse_bpm": 74,
+        "key": "F major",
+        "key_fit": 0.78,
+        "centroid_hz": 188,
+        "onsets_per_s": 1.94,
+        "loudness_by_tenth_db": [
+          -12.0,
+          -11.0,
+          -11.0,
+          -12.0,
+          -11.0,
+          -11.0,
+          -11.0,
+          -12.0,
+          -11.0,
+          -14.0
+        ],
+        "hall_fit": {
+          "off": {
+            "seconds": 1.01,
+            "lra_lu": 0.42,
+            "centroid_hz": 1.49,
+            "onsets_per_s": 0.88,
+            "percussive": 1.59,
+            "high_share": 1.08
+          },
+          "bass_share": 0.7,
+          "mode": "major",
+          "tonal_distance": 0.335,
+          "score": 1.945,
+          "fails": [
+            "lra_lu",
+            "percussive",
+            "mode"
+          ]
+        }
+      }
+    },
+    {
+      "id": "hall-thorn-1",
+      "role": "hall music",
+      "region": "arnesian-jungle",
+      "place": "thorn",
+      "town_piece": "city-thorn",
+      "minutes": 1.33,
+      "axes": "Hall music for the council house of a rich, corrupt trading port ruled by dark elf magistrates and field-owning families, where quarrels over rice fields, tolls and ships are bargained over low lamps, about 1 minute 20 seconds, 103 BPM, D minor with a dark flattened second now and then, a tense, restless, driving pulse. Dark and low throughout: nearly everything sits below middle C, no high flute, no bright plucked tones, no airy choir. [0:00-0:05] Deep skin drums strike in at once. [0:05-1:12] Massed deep skin drums and low hand drums in a dense, syncopated, interlocking pattern lead from the first bar to the last; a small group of low, harsh male voices mutters the four-note call wordlessly in unison like a verdict; low bowed strings grind a short repeating figure beneath, dry bone clackers snap on the off-beats; one even level, no swell, no quiet passage. [1:12-1:20] A last low unison stroke, and the drone dies away. Mood: proud, cold, calculating, dangerous. The tune and chords use mostly the notes of F major, centred on D.",
+      "brief": "The Vicecanons' office, the Hearing and Thorn Palace, where Thorn's disputes are settled and its watch is bought (newworld/places/thorn/design.md). Thorn's own piece as Skyrim's halls stand to their towns' (newworld/sources/music/hall_relation.json): half the length, an octave darker, two fifths more note onsets, twice as percussive, minor, 2.5 LU louder. Thorn's Dunmer built much of what stands, so skin drums and low strings lead and the swamp's choir stays behind. Led by the massed skin drums.",
+      "hierarchy": {
+        "game": "the shared palette and the four-note call (style)",
+        "region": "Regional colour of the rainforest kept only in a soft seed rattle replaced by dry clackers",
+        "own": "Thorn's piece moved to its council house: its market groove made cold and heavy on skin drums"
+      },
+      "target_lufs": -19.3,
+      "kept": "t1",
+      "measured": {
+        "seconds": 79.5,
+        "lufs": -14.0,
+        "true_peak": -0.5,
+        "pulse_bpm": 68,
+        "key": "D minor",
+        "key_fit": 0.83,
+        "centroid_hz": 123,
+        "onsets_per_s": 2.16,
+        "loudness_by_tenth_db": [
+          -11.0,
+          -11.0,
+          -11.0,
+          -11.0,
+          -11.0,
+          -12.0,
+          -12.0,
+          -11.0,
+          -11.0,
+          -16.0
+        ],
+        "hall_fit": {
+          "off": {
+            "seconds": 1.0,
+            "lra_lu": 0.98,
+            "centroid_hz": 1.23,
+            "onsets_per_s": 0.58,
+            "percussive": 0.38,
+            "high_share": 1.03
+          },
+          "bass_share": 0.811,
+          "mode": "minor",
+          "tonal_distance": 0.273,
+          "score": 1.769,
+          "fails": [
+            "onsets_per_s",
+            "percussive"
+          ]
+        }
+      }
+    },
+    {
+      "id": "hall-thorn-2",
+      "role": "hall music",
+      "region": "arnesian-jungle",
+      "place": "thorn",
+      "town_piece": "city-thorn",
+      "minutes": 1.33,
+      "axes": "Hall music for the council house of a rich, corrupt trading port ruled by dark elf magistrates and field-owning families, where quarrels over rice fields, tolls and ships are bargained over low lamps, about 1 minute 20 seconds, 103 BPM, D minor with a dark flattened second now and then, a tense, restless, driving pulse. Dark and low throughout: nearly everything sits below middle C, no high flute, no bright plucked tones, no airy choir. [0:00-0:05] Deep skin drums and a plucked double bass begin a short, dark, circling figure at once. [0:05-1:12] A plucked double bass, muffled and very deep, leads, playing the four-note call as a sly, winding, stealthy theme; a single low bowed double bass growls beneath it; massed deep skin drums and hand drums drive a dense steady pattern around it, louder than the bass, with a deep drone beneath; one even level, no swell, no quiet passage. [1:12-1:20] The figure stops short on a low unison note. Mood: courtly, secretive, menacing, rich. D minor throughout, no violins, no high strings. The massed low drums play without a break, busy and dry, two strokes to every beat, louder than everything else from the first bar to the last; all else is dark, muffled and deep; one even level.",
+      "brief": "The Vicecanons' office, the Hearing and Thorn Palace, where Thorn's disputes are settled and its watch is bought (newworld/places/thorn/design.md). Thorn's own piece as Skyrim's halls stand to their towns' (newworld/sources/music/hall_relation.json): half the length, an octave darker, two fifths more note onsets, twice as percussive, minor, 2.5 LU louder. Thorn's Dunmer built much of what stands, so skin drums and low strings lead and the swamp's choir stays behind. Led by a plucked bass over a low bowed one.",
+      "hierarchy": {
+        "game": "the shared palette and the four-note call (style)",
+        "region": "Regional colour of the rainforest kept only in a soft seed rattle left out",
+        "own": "Thorn's piece moved to its council house: the bargaining behind the bench on a plucked, stealthy bass"
+      },
+      "target_lufs": -19.3,
+      "kept": "t2c",
+      "measured": {
+        "seconds": 77.0,
+        "lufs": -12.8,
+        "true_peak": -0.4,
+        "pulse_bpm": 70,
+        "key": "D minor",
+        "key_fit": 0.89,
+        "centroid_hz": 188,
+        "onsets_per_s": 2.77,
+        "loudness_by_tenth_db": [
+          -13.0,
+          -13.0,
+          -13.0,
+          -13.0,
+          -12.0,
+          -13.0,
+          -11.0,
+          -10.0,
+          -10.0,
+          -11.0
+        ],
+        "hall_fit": {
+          "off": {
+            "seconds": 0.96,
+            "lra_lu": 2.28,
+            "centroid_hz": 1.87,
+            "onsets_per_s": 0.74,
+            "percussive": 0.25,
+            "high_share": 1.1
+          },
+          "bass_share": 0.451,
+          "mode": "minor",
+          "tonal_distance": 0.233,
+          "score": 3.274,
+          "fails": [
+            "lra_lu",
+            "centroid_hz",
+            "percussive",
+            "bass_share"
+          ]
+        }
+      }
+    },
+    {
+      "id": "tavern-tsonac-1",
+      "role": "tavern music",
+      "region": "arnesian-jungle",
+      "place": "tsonac",
+      "town_piece": "city-tsonac",
+      "minutes": 2.08,
+      "axes": "Inn music for a quayside lodging house in a quiet stone-building city in the jungle uplands, played by a few musicians in the room for masons, raftsmen and pilgrims eating supper by the hearth, about 2 minutes 5 seconds; one steady level throughout, no swells, no quiet passage; no flute of any kind. D minor, 72 BPM, a gentle rocking tune in 3. Lead: a low, warm wooden thumb piano plays the four-note call as a cradle-like round that a second thumb piano answers; a hand-beaten log drum and a gourd rattle keep every beat, as loud as the thumb pianos. Every instrument sits in the centre, recorded on one microphone, mono. Mood: homely, sleepy, content. All the players come in together on the first beat and play on without a break, a solo or a thinning until the last chord, at one even level; the drums are dry, close and the loudest thing in the room; the whole sound is dark, dull and woody, nothing bright or ringing.",
+      "production": "Production: close and dry, three players in the corner of a small stone room, nearly mono, little reverb; the tune starts straight in and ends on its last chord.",
+      "brief": "The Quay House, Tsonac's inn, where masons, raftsmen and Thorn's buyers eat and sleep (newworld/places/tsonac/design.md). As Skyrim's tavern tracks stand to their town's (newworld/sources/music/tavern_relation.json): two thirds of the length, steady, two thirds the brightness, 1.7 times as percussive, nearly mono, 2.6 LU quieter. Led by thumb pianos, which carry the city's own piece.",
+      "hierarchy": {
+        "game": "the shared palette and the four-note call (style)",
+        "region": "Regional colour of the rainforest kept only in the gourd rattle",
+        "own": "Tsonac's inn, led by thumb pianos"
+      },
+      "target_lufs": -24.3,
+      "kept": "t2",
+      "measured": {
+        "seconds": 122.0,
+        "lufs": -12.4,
+        "true_peak": 0.5,
+        "pulse_bpm": 74,
+        "key": "D minor",
+        "key_fit": 0.67,
+        "centroid_hz": 244,
+        "onsets_per_s": 1.93,
+        "loudness_by_tenth_db": [
+          -12.0,
+          -11.0,
+          -12.0,
+          -11.0,
+          -11.0,
+          -13.0,
+          -11.0,
+          -11.0,
+          -11.0,
+          -13.0
+        ],
+        "hall_fit": {
+          "off": {
+            "seconds": 0.99,
+            "lra_lu": 0.8,
+            "centroid_hz": 1.11,
+            "onsets_per_s": 1.19,
+            "percussive": 0.93,
+            "side_mid": 0.55
+          },
+          "bass_share": 0.378,
+          "mode": "minor",
+          "tonal_distance": 0.248,
+          "score": 1.182,
+          "fails": [
+            "side_mid"
+          ]
+        }
+      }
+    },
+    {
+      "id": "tavern-tsonac-2",
+      "role": "tavern music",
+      "region": "arnesian-jungle",
+      "place": "tsonac",
+      "town_piece": "city-tsonac",
+      "minutes": 2.08,
+      "axes": "Inn music for a quayside lodging house in a quiet stone-building city in the jungle uplands, played by a few musicians in the room for masons, raftsmen and pilgrims eating supper by the hearth, about 2 minutes 5 seconds; one steady level throughout, no swells, no quiet passage; no flute of any kind. A minor, 88 BPM, a masons' work song in 4 with a heavy first beat. Lead: four or five low wordless voices in unison sing the four-note call as a hauling song, a single voice calling and the rest answering; river stones clicked together and a hollow log struck by hand keep the time, as loud as the voices; a plucked sinew bow-harp fills between. Every sound sits in the centre, recorded on one microphone, mono. Mood: tired, friendly, strong; the day's stone is cut. All the players come in together on the first beat and play on without a break, a solo or a thinning until the last chord, at one even level; the drums are dry, close and the loudest thing in the room; the whole sound is dark, dull and woody, nothing bright or ringing.",
+      "production": "Production: close and dry, three players in the corner of a small stone room, nearly mono, little reverb; the tune starts straight in and ends on its last chord.",
+      "brief": "The Quay House, Tsonac's inn, where masons, raftsmen and Thorn's buyers eat and sleep (newworld/places/tsonac/design.md). As Skyrim's tavern tracks stand to their town's (newworld/sources/music/tavern_relation.json): two thirds of the length, steady, two thirds the brightness, 1.7 times as percussive, nearly mono, 2.6 LU quieter. Led by voices: the masons' and quarrymen's own song (the terraces of masons in the design). Songs carried by voices: story/lore/topics/material-culture.md.",
+      "hierarchy": {
+        "game": "the shared palette and the four-note call (style)",
+        "region": "Regional colour of the rainforest kept only in the gourd rattle",
+        "own": "Tsonac's inn, led by the masons' voices and clicked stones"
+      },
+      "target_lufs": -24.3,
+      "kept": "t2",
+      "measured": {
+        "seconds": 125.7,
+        "lufs": -13.0,
+        "true_peak": -0.1,
+        "pulse_bpm": 89,
+        "key": "A minor",
+        "key_fit": 0.88,
+        "centroid_hz": 253,
+        "onsets_per_s": 2.43,
+        "loudness_by_tenth_db": [
+          -12.0,
+          -12.0,
+          -12.0,
+          -11.0,
+          -11.0,
+          -12.0,
+          -12.0,
+          -12.0,
+          -10.0,
+          -13.0
+        ],
+        "hall_fit": {
+          "off": {
+            "seconds": 1.02,
+            "lra_lu": 1.23,
+            "centroid_hz": 1.15,
+            "onsets_per_s": 1.5,
+            "percussive": 0.53,
+            "side_mid": 0.77
+          },
+          "bass_share": 0.599,
+          "mode": "minor",
+          "tonal_distance": 0.363,
+          "score": 1.668,
+          "fails": [
+            "percussive"
+          ]
+        }
+      }
+    },
+    {
+      "id": "tavern-tsonac-3",
+      "role": "tavern music",
+      "region": "arnesian-jungle",
+      "place": "tsonac",
+      "town_piece": "city-tsonac",
+      "minutes": 2.08,
+      "axes": "Inn music for a quayside lodging house in a quiet stone-building city in the jungle uplands, played by a few musicians in the room for masons, raftsmen and pilgrims eating supper by the hearth, about 2 minutes 5 seconds; one steady level throughout, no swells, no quiet passage; no flute of any kind. G minor, 80 BPM, a slow walking tune in 4. Lead: a plucked sinew bow-harp with a low, woody tone plays the four-note call as a slow story-teller's air with short turns; dull stone chimes answer now and then, a muffled log drum and wooden clackers walk under it on every beat, louder than the harp. Every instrument sits in the centre, recorded on one microphone, mono. Mood: thoughtful, warm, a story of a dream told by the fire. All the players come in together on the first beat and play on without a break, a solo or a thinning until the last chord, at one even level; the drums are dry, close and the loudest thing in the room; the whole sound is dark, dull and woody, nothing bright or ringing.",
+      "production": "Production: close and dry, three players in the corner of a small stone room, nearly mono, little reverb; the tune starts straight in and ends on its last chord.",
+      "brief": "The Quay House, Tsonac's inn, where masons, raftsmen and Thorn's buyers eat and sleep (newworld/places/tsonac/design.md). As Skyrim's tavern tracks stand to their town's (newworld/sources/music/tavern_relation.json): two thirds of the length, steady, two thirds the brightness, 1.7 times as percussive, nearly mono, 2.6 LU quieter. Led by bow-harp with chimes, for the dream-tellers who walk here from the villages (story/lore/topics/lost-peoples.md, the Kothringi harps and chimes Argonians took up).",
+      "hierarchy": {
+        "game": "the shared palette and the four-note call (style)",
+        "region": "Regional colour of the rainforest kept only in the gourd rattle",
+        "own": "Tsonac's inn, led by bow-harp and chimes"
+      },
+      "target_lufs": -24.3,
+      "kept": "t2c",
+      "measured": {
+        "seconds": 122.0,
+        "lufs": -13.3,
+        "true_peak": 0.4,
+        "pulse_bpm": 81,
+        "key": "F major",
+        "key_fit": 0.87,
+        "centroid_hz": 194,
+        "onsets_per_s": 1.98,
+        "loudness_by_tenth_db": [
+          -14.0,
+          -12.0,
+          -12.0,
+          -11.0,
+          -12.0,
+          -11.0,
+          -12.0,
+          -12.0,
+          -11.0,
+          -12.0
+        ],
+        "hall_fit": {
+          "off": {
+            "seconds": 0.99,
+            "lra_lu": 1.45,
+            "centroid_hz": 0.88,
+            "onsets_per_s": 1.23,
+            "percussive": 0.98,
+            "side_mid": 0.62
+          },
+          "bass_share": 0.634,
+          "mode": "major",
+          "tonal_distance": 0.468,
+          "score": 1.215,
+          "fails": [
+            "side_mid",
+            "tonal_distance"
+          ]
+        }
+      }
+    },
+    {
+      "id": "tavern-thorn-1",
+      "role": "tavern music",
+      "region": "arnesian-jungle",
+      "place": "thorn",
+      "town_piece": "city-thorn",
+      "minutes": 1.75,
+      "axes": "Tavern music for a rough dockside drinking house in a rich smugglers' port, played by a few musicians in the room for sailors, rice traders, gamblers and purse-cutters late in the evening, about 1 minute 45 seconds; one steady level throughout, no swells, no quiet passage; no flute of any kind. D minor, 116 BPM, a fast, swaggering, off-beat dance in 4. Lead: a low plucked long-necked lute with gut strings plays the four-note call as a sly, tumbling dance tune full of quick repeated notes; two hand-beaten skin drums play a busy syncopated groove with slaps and rim taps, louder than the lute; dry bone clackers. Every instrument sits in the centre, recorded on one microphone, mono. Mood: cunning, rowdy, quick-fingered.",
+      "production": "Production: close and dry, three or four players in the corner of a small, low, crowded timber room, nearly mono, little reverb; the tune starts straight in and ends on its last chord.",
+      "brief": "The dock tavern of Thorn: drink, dice, a rented bed and a purse-cutter in the corner (newworld/sources/programmes/thorn.json, tavern). As Skyrim's tavern tracks stand to their town's (newworld/sources/music/tavern_relation.json): two thirds of the length, steady, two thirds the brightness, 1.7 times as percussive, nearly mono, 2.6 LU quieter. Led by a low lute over skin drums.",
+      "hierarchy": {
+        "game": "the shared palette and the four-note call (style)",
+        "region": "Regional colour of the rainforest left to the town outside",
+        "own": "Thorn's dock tavern, led by a low lute"
+      },
+      "target_lufs": -24.3,
+      "kept": "t1",
+      "measured": {
+        "seconds": 115.7,
+        "lufs": -13.7,
+        "true_peak": 0.2,
+        "pulse_bpm": 60,
+        "key": "C major",
+        "key_fit": 0.71,
+        "centroid_hz": 218,
+        "onsets_per_s": 2.89,
+        "loudness_by_tenth_db": [
+          -10.0,
+          -11.0,
+          -12.0,
+          -10.0,
+          -12.0,
+          -11.0,
+          -12.0,
+          -10.0,
+          -11.0,
+          -21.0
+        ],
+        "hall_fit": {
+          "off": {
+            "seconds": 1.11,
+            "lra_lu": 3.48,
+            "centroid_hz": 1.24,
+            "onsets_per_s": 1.06,
+            "percussive": 0.67,
+            "side_mid": 0.85
+          },
+          "bass_share": 0.798,
+          "mode": "major",
+          "tonal_distance": 0.235,
+          "score": 2.188,
+          "fails": [
+            "lra_lu"
+          ]
+        }
+      }
+    },
+    {
+      "id": "tavern-thorn-2",
+      "role": "tavern music",
+      "region": "arnesian-jungle",
+      "place": "thorn",
+      "town_piece": "city-thorn",
+      "minutes": 1.75,
+      "axes": "Tavern music for a rough dockside drinking house in a rich smugglers' port, played by a few musicians in the room for sailors, rice traders, gamblers and purse-cutters late in the evening, about 1 minute 45 seconds, no flute of any kind. G minor, 100 BPM, a limping dance in 7. Lead: a low, nasal, buzzing double-reed pipe, deep like a bass shawm, plays the four-note call as a crooked, bending tune over its own drone, with a skin drum, a small hand drum, tapped metal cups and wooden clackers in a dense uneven dance. The drums carry the piece: dry, short, crisp slaps and rim taps close to the ear, the loudest thing in the room, beginning at full strength on the very first beat and never thinning, dropping out or swelling until the last stroke. Everyone plays all the time at one unchanging level: no introduction, no solo, no break, no build, no fade. Every sound sits in the centre, one microphone, mono; low, dull and woody. Mood: sly, smoky, a little drunk, dangerous fun.",
+      "production": "Production: close and dry, three or four players in the corner of a small, low, crowded timber room, nearly mono, little reverb; the tune starts straight in and ends on its last chord.",
+      "brief": "The dock tavern of Thorn: drink, dice, a rented bed and a purse-cutter in the corner (newworld/sources/programmes/thorn.json, tavern). As Skyrim's tavern tracks stand to their town's (newworld/sources/music/tavern_relation.json): two thirds of the length, steady, two thirds the brightness, 1.7 times as percussive, nearly mono, 2.6 LU quieter. Led by a low buzzing reed in an uneven dance, the Dunmer quarter's own.",
+      "hierarchy": {
+        "game": "the shared palette and the four-note call (style)",
+        "region": "Regional colour of the rainforest left to the town outside",
+        "own": "Thorn's dock tavern, led by a low buzzing reed"
+      },
+      "target_lufs": -24.3,
+      "kept": "t3c",
+      "measured": {
+        "seconds": 83.6,
+        "lufs": -13.5,
+        "true_peak": -0.1,
+        "pulse_bpm": 53,
+        "key": "F major",
+        "key_fit": 0.74,
+        "centroid_hz": 161,
+        "onsets_per_s": 2.23,
+        "loudness_by_tenth_db": [
+          -11.0,
+          -10.0,
+          -11.0,
+          -11.0,
+          -11.0,
+          -11.0,
+          -11.0,
+          -11.0,
+          -10.0,
+          -11.0
+        ],
+        "hall_fit": {
+          "off": {
+            "seconds": 0.8,
+            "lra_lu": 1.93,
+            "centroid_hz": 0.92,
+            "onsets_per_s": 0.82,
+            "percussive": 0.65,
+            "side_mid": 1.27
+          },
+          "bass_share": 0.778,
+          "mode": "major",
+          "tonal_distance": 0.315,
+          "score": 1.832,
+          "fails": [
+            "lra_lu",
+            "percussive"
+          ]
+        }
+      }
+    },
+    {
+      "id": "tavern-thorn-3",
+      "role": "tavern music",
+      "region": "arnesian-jungle",
+      "place": "thorn",
+      "town_piece": "city-thorn",
+      "minutes": 1.75,
+      "axes": "Tavern music for a rough dockside drinking house in a rich smugglers' port, played by a few musicians in the room for sailors, rice traders, gamblers and purse-cutters late in the evening, about 1 minute 45 seconds, no flute of any kind. A minor, 108 BPM, a stamping rowing song in 6/8. Lead: dry table slaps, knocked cups, a struck barrel and a slapped hand drum, close and sharp, the loudest thing in the room, a stroke on every quaver; behind them a handful of rough, very low male voices hum the four-note call together as a boatmen's song, and a plucked gut-string bass thumps a short figure. All the players come in together on the first beat and play on without a break, a solo, a build or a thinning until the last chord, at one even level; the whole sound is dark, dull and woody, nothing bright or ringing. Mood: boisterous, salty, conspiratorial.",
+      "production": "Production: close and dry, three or four players in the corner of a small, low, crowded timber room, nearly mono, little reverb; the tune starts straight in and ends on its last chord.",
+      "brief": "The dock tavern of Thorn: drink, dice, a rented bed and a purse-cutter in the corner (newworld/sources/programmes/thorn.json, tavern). As Skyrim's tavern tracks stand to their town's (newworld/sources/music/tavern_relation.json): two thirds of the length, steady, two thirds the brightness, 1.7 times as percussive, nearly mono, 2.6 LU quieter. Led by table-beating with boatmen's voices behind it: the ferrymen and saltrice crews of the island quay.",
+      "hierarchy": {
+        "game": "the shared palette and the four-note call (style)",
+        "region": "Regional colour of the rainforest left to the town outside",
+        "own": "Thorn's dock tavern, led by the boatmen's table-beating and voices"
+      },
+      "target_lufs": -24.3,
+      "kept": "t5c",
+      "measured": {
+        "seconds": 93.5,
+        "lufs": -13.1,
+        "true_peak": 0.1,
+        "pulse_bpm": 108,
+        "key": "F major",
+        "key_fit": 0.87,
+        "centroid_hz": 179,
+        "onsets_per_s": 2.68,
+        "loudness_by_tenth_db": [
+          -12.0,
+          -12.0,
+          -13.0,
+          -11.0,
+          -11.0,
+          -11.0,
+          -10.0,
+          -13.0,
+          -10.0,
+          -11.0
+        ],
+        "hall_fit": {
+          "off": {
+            "seconds": 0.9,
+            "lra_lu": 2.43,
+            "centroid_hz": 1.02,
+            "onsets_per_s": 0.98,
+            "percussive": 0.39,
+            "side_mid": 0.92
+          },
+          "bass_share": 0.654,
+          "mode": "major",
+          "tonal_distance": 0.231,
+          "score": 2.058,
+          "fails": [
+            "lra_lu",
+            "percussive"
+          ]
+        }
+      }
     }
   ]
 }

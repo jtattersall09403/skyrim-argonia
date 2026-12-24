@@ -166,7 +166,10 @@ level plus the gap), briefed from `python3 -m tools.newworld.music.hall target <
 `hall-music`; a place owes it from its draft (newworld/sources/art/at-draft.json, row `hall-music`, carried into
 its promise list). Worked, Helstrom: its piece measures B flat major, 437 Hz, 1.84 onsets a second; the Xanmeer's
 two pieces are briefed in G minor at 64 BPM, nearly all below middle C, massed low log drums and bone clackers with
-the low choir carrying the call and a deep conch answering, steady, about 1 min 40 s, built at -19.3 LUFS.
+the low choir carrying the call and a deep conch answering, steady, about 1 min 40 s, built at -19.3 LUFS. Tsonac's
+Xanmeer (the elders over old foundations, the Hist asleep): a slow three-beat rock at 72 BPM, one piece led by very deep
+humming voices, one by struck stone slabs. Thorn's council house, hearing chamber and palace (a Dunmer-ruled port): a
+tense 103 BPM in D minor with a flattened second, one piece led by massed skin drums, one by low strings.
 
 ## Tavern music
 
@@ -184,6 +187,8 @@ bow-harp, log drums and chimes, the vossa-satl (frog pipes), songs carried by vo
 flute. Each piece names a different lead. A city's lodges have pieces of their own; a town's or village's share their
 region's. Worked, Helstrom (the Boatmen's Lodge, the Stew Pot, the Pilgrims' Rest): a bow-harp dance in 6/8, a
 frog-pipe sway over a thumb-piano figure, and a late-night song of humming voices, about 2 min 5 s each, at -24.3 LUFS.
+Tsonac (the Quay House): thumb pianos in 3, a masons' work song over clicked stones, a bow-harp air with chimes. Thorn
+(the dock tavern): a low lute's off-beat dance, a buzzing low reed in 7, a boatmen's stamping song in 6/8.
 A place owes it from its draft by the at-draft row `tavern-music` (newworld/sources/music/tavern_sweep.tsv: every
 place whose record lets a room for the night, or sells food and drink in a city or town).
 

@@ -67,7 +67,10 @@ place's `spaces/`.
    the file already saved, put its request id into `manifest.json` and copy it to `nw/music/round6/<piece>-<take>.mp3`).
    Then `python3 tools/newworld/fal_pending.py pick <piece>`: it fits every take against the town piece
    (`hall.py fit --kind`) and keeps the one with the fewest failing traits, then the nearest; its measures and fit go
-   into the piece's `measured`. Where no take passes every trait, say which traits fail and by how much.
+   into the piece's `measured`. A take that is right but for a quiet opening or a dying end (its loudness range fails)
+   is cut before a new one is paid for: `fal_pending.py cut <piece> <take> <start s> <end s>` keeps the part between
+   as the take `<take>c`, and `pick` weighs it with the rest. The `axes` and `production` in pieces.json are left as
+   the brief the kept take was made from. Where no take passes every trait, say which traits fail and by how much.
 5. **Wire.** Set `"music": "hall"` or `"tavern"` and its `music_why` in each room's `space.json`. The world's music
    stage then makes `ANW_MUSHall_<place>` or `ANW_MUSTavern_<place>` (copies of Skyrim's MUSCastle and MUSTavernB
    holding the place's made pieces; it runs when pieces.json changes), the place build sets the type on those rooms

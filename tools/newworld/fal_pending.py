@@ -7,6 +7,10 @@ still pending.
                                                             input); a session with the fal tools submits them as listed
     python3 tools/newworld/fal_pending.py take <piece> <take> <request id> <url>
                                                             fetch one result, keep it in the bucket (round6/), note it
+    python3 tools/newworld/fal_pending.py cut <piece> <take> <start s> <end s>
+                                                            a take without its quiet head or tail, as the take <take>c: it starts on
+                                                            the strongest beat within half a second of <start> and fades over its last
+                                                            1.5 s; costs nothing, and pick weighs it with the others
     python3 tools/newworld/fal_pending.py pick [<piece>]    measure every take of each pending piece, keep the best by its
                                                             brief (music: at least FLOOR from each of its region's exploring
                                                             pieces, then pulse nearest the brief's BPM; sound: loudness), put
@@ -15,6 +19,7 @@ With FAL_KEY in the environment, `run` submits the plan itself through fal's que
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
@@ -79,6 +84,40 @@ def take(piece, tk, rid, url):
         urllib.request.urlretrieve(url, f)
         if s3("cp", str(f), ROUND + f.name).returncode:
             sys.exit("upload failed")
+
+
+def strong_beat(x, sr, near, reach=0.5):
+    """The time of the strongest onset (the largest rise of level between 10 ms steps) within `reach` seconds of `near`."""
+    import numpy as np
+    hop = sr // 100
+    a = max(0, int((near - reach) * sr))
+    w = x[a:int((near + reach) * sr)]
+    w = np.sqrt((w[: len(w) // hop * hop].reshape(-1, hop) ** 2).mean(axis=1))
+    return a / sr + (int(np.argmax(np.diff(w))) + 1) * hop / sr
+
+
+def cut(piece, tk, start, end):
+    import numpy as np
+    man = load()[2]
+    rid = man["takes"][piece][tk]
+    with tempfile.TemporaryDirectory() as t:
+        src, dst = Path(t) / f"{piece}-{tk}.mp3", Path(t) / f"{piece}-{tk}c.mp3"
+        if s3("cp", ROUND + src.name, str(src)).returncode:
+            sys.exit(f"{src.name}: not in the bucket")
+        pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", str(src), "-ac", "1", "-ar", "22050", "-f", "f32le", "-"],
+                             capture_output=True, check=True).stdout
+        at = max(0.0, strong_beat(np.frombuffer(pcm, dtype=np.float32), 22050, start) - 0.03) if start > 0 else 0.0
+        d = round(end - at, 3)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{at:.3f}", "-t", str(d), "-i", str(src), "-af",
+                        f"afade=t=in:st=0:d=0.02,afade=t=out:st={d - 1.5:.3f}:d=1.5", "-b:a", "192k", str(dst)], check=True)
+        if s3("cp", str(dst), ROUND + dst.name).returncode:
+            sys.exit("upload failed")
+    cache = json.loads(CACHE.read_text()) if CACHE.exists() else {}
+    if cache.pop(ROUND + dst.name, None):   # an earlier cut of the same take: its measures are not this one's
+        CACHE.write_text(json.dumps(cache))
+    man["takes"][piece][f"{tk}c"] = f"{rid} cut {at:.2f}-{end:.2f} s"
+    MANIFEST.write_text(json.dumps(man, indent=2) + "\n")
+    print(f"{piece} {tk}c: {at:.2f}-{end:.2f} s")
 
 
 CACHE = Path.home() / ".argonia/cache/fal_pending_measures.json"   # a file's measures by its bucket key: a rerun measures nothing twice
@@ -153,6 +192,14 @@ def pick(only=None):
                 print(f"{p['id']}: kept {best} {p['measured'].get('pulse_bpm', '')} BPM, {p['measured']['lufs']} LUFS")
 
 
+def fit_key(piece, tk, source, town):
+    """What a fit depends on: the take (its request id, or its cut), the town piece's file, the fitting code and its numbers."""
+    h = hashlib.sha256(town.read_bytes())
+    for f in (REPO / "tools/newworld/music/hall.py", MUSIC / "hall_relation.json", MUSIC / "tavern_relation.json"):
+        h.update(f.read_bytes())
+    return f"fit {piece}-{tk} {source} {h.hexdigest()[:16]}"
+
+
 def hall_pick(p, ms, tks, t):
     """A hall or tavern piece's take: the one that stands to its town's piece as Skyrim's halls or taverns stand to
     theirs (music/hall.py fit --kind): a take with no failing trait first, then the smallest score."""
@@ -160,14 +207,20 @@ def hall_pick(p, ms, tks, t):
     if not town.exists() and s3("cp", key, str(town)).returncode:
         sys.exit(f"{p['id']}: its town piece {key} is not in the bucket")
     py = Path.home() / ".argonia/venv/bin/python"   # hall.py needs scipy
-    fits = {}
+    fits, sources = {}, load()[2]["takes"][p["id"]]
     for tk in tks:
+        cache, k = json.loads(CACHE.read_text()) if CACHE.exists() else {}, fit_key(p["id"], tk, sources[tk], town)
+        if k in cache:
+            fits[tk] = cache[k]
+            continue
         f = t / f"{p['id']}-{tk}.mp3"
         if not f.exists() and s3("cp", ROUND + f.name, str(f)).returncode:   # measured before: the cache skipped the fetch
             sys.exit(f"{p['id']} {tk}: not in the bucket")
         r = subprocess.run([str(py), "-m", "tools.newworld.music.hall", "fit", "--kind", p["role"].split()[0], str(f), str(town)], cwd=REPO,
                            capture_output=True, text=True)
         fits[tk] = json.loads(r.stdout)
+        cache = json.loads(CACHE.read_text()) if CACHE.exists() else {}
+        CACHE.write_text(json.dumps(cache | {k: fits[tk]}))
         print(f"{p['id']} {tk}: score {fits[tk]['score']}, fails {fits[tk]['fails'] or 'none'}")
     best = min(fits, key=lambda k: (len(fits[k]["fails"]), fits[k]["score"]))
     p["kept"] = best
@@ -198,6 +251,8 @@ if __name__ == "__main__":
         print(json.dumps([{"piece": p, "take": t, "endpoint_id": e, "submission_key": f"o108-{p}-{t}", "input": i} for p, t, e, i in owed()], indent=1))
     elif c[0] == "take" and len(c) == 5:
         take(*c[1:])
+    elif c[0] == "cut" and len(c) == 5:
+        cut(c[1], c[2], float(c[3]), float(c[4]))
     elif c[0] == "pick":
         pick(c[1] if len(c) > 1 else None)
     elif c[0] == "run":
