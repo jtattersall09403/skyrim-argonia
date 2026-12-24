@@ -173,7 +173,7 @@ def look_of(place: str, room: str, ops=None):
 def as_furnished(rec: dict) -> dict:
     """The record of a room its builder furnished: the stairs' ways and the reserves stand; the spots, ways and objects the shell
     was first drawn with (a desk to copy at, the way to it) give way to his things, whose own users the walk goes to."""
-    return {**{k: v for k, v in rec.items() if k != "objects"}, "checks": {},
+    return {**{k: v for k, v in rec.items() if k not in ("objects", "reserve")}, "checks": {},
             "routes": {k: v for k, v in (rec.get("routes") or {}).items() if k.startswith(("rise", "stair"))}}
 
 

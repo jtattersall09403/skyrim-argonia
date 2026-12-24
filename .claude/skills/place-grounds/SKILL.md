@@ -17,6 +17,12 @@ A space of a kit-built place that its builder handed over with its `furnish.json
 one run ([from its builder's furniture](../place-interiors/references/from-its-builders-furniture.md)); what stands in
 the city's own models is known to the run and never placed again. What follows is for every other space.
 
+In a kit-built place what is fixed costs nothing to add: the build joins every plain static of a 20 m square into one model
+(`tools/places/joined.py`). So fill a space first with held statics (crates, racks, baskets, benches, tied goods), and
+choose a static over a movable or taken twin where no player would pick it up. Each fire, fern, shrub and loose good is drawn by
+itself: set those where they are seen, and count the space with
+`python -m tools.kits.view_cost <place>` before it is handed over ([its whole cost](../place-kit-intake/SKILL.md)).
+
 A place's outdoors is dressed by the loop of `place-interiors` (whole place, each space's plan, held pieces, studies
 where they serve, design, place as one layout, inspect, loop, pictures to the lead), with the same rules for how a
 thing is set (its setting-things reference). What differs outside:
