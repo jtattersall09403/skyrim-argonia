@@ -1,0 +1,107 @@
+{
+ "save_id": "agent-20261224T085603",
+ "place_id": "imperial-ruin-m7-m61",
+ "name": "the last bare stretches of the walls' feet",
+ "at": "2026-12-24T08:56:03Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "imperial-ruin-m7-m61.LOOK352ZVPLACE",
+   "call": "fault",
+   "before": {
+    "id": "imperial-ruin-m7-m61.LOOK352ZVPLACE",
+    "base": "Skyrim.esm:03E223",
+    "kind": "rock",
+    "pos": [
+     -85190.04,
+     193782.24,
+     1990.66
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.34442
+    ],
+    "scale": 1.11,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "reeds and stone where the wall runs into the wet ground",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-24T08:56:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m7-m61.LOOK374ZVPLACE",
+    "base": "King of the Murkmire.esp:768246",
+    "kind": "tree",
+    "pos": [
+     -86820.36,
+     193638.39,
+     2000.36
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.33203
+    ],
+    "scale": 1.09,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the bare stretches of the wall's foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-24T08:56:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m7-m61.LOOK375ZVPLACE",
+    "base": "Skyrim.esm:03E224",
+    "kind": "rock",
+    "pos": [
+     -86594.89,
+     195230.91,
+     2035.86
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.38112
+    ],
+    "scale": 1.16,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the bare stretches of the wall's foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-24T08:56:03Z"
+  }
+ ]
+}

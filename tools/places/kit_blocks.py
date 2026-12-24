@@ -86,6 +86,28 @@ def why_not(block: dict, by_id: dict, table: dict) -> str | None:
     return "a model in it was made again after it" if now and now != block.get("drawn") else None
 
 
+def stripped(home: Path) -> list[str]:
+    """The kit models under a folder of models that are only their own collision: byte for byte the copy in `solids`."""
+    out = []
+    for s in home.rglob("solids/*.nif"):
+        whole = s.parent.parent / s.name
+        if whole.is_file() and whole.stat().st_size == s.stat().st_size and whole.read_bytes() == s.read_bytes():
+            out.append(str(whole.relative_to(home)))
+    return sorted(out)
+
+
+def unseen(rows: list[dict]) -> list[str]:
+    """The place's kit pieces whose own model is only its collision: the game would draw nothing where they stand."""
+    table, out = load(), []
+    used = {t.get("namespace") for r in rows if member(r) for t in [table.get(r["base"], {})]} - {None}
+    lost = {ns: set(stripped(DERIVED / f"argonia-{ns}" / "meshes")) for ns in used}
+    for r in rows:
+        t = table.get(r["base"]) if member(r) else None
+        if t and t["model"].removeprefix("meshes/") in lost.get(t.get("namespace"), ()):
+            out.append(f"{r['id']} would not be seen: {t['model']} is its collision-only copy; take the whole model from the kit's export again")
+    return out
+
+
 def stale(place_dir: Path, rows: list[dict]) -> list[str]:
     """The place's squares whose block is no longer what stands there, and the kit pieces no block draws."""
     f, mine = place_dir / FILE, {r["id"]: r for r in rows if member(r)}

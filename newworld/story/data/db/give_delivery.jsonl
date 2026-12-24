@@ -501,9 +501,9 @@
 {"place_id":"imperial-ruin-m34-m96","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the lookouts' chest in the tower base)"}
 {"place_id":"imperial-ruin-m34-m96","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: the lookouts' satchels on the stair)"}
 {"place_id":"imperial-ruin-m34-m96","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (skill-book: a Legion signaller's copy of a Marksman skill book, wedged under the lamp-room's one good chair)"}
-{"place_id":"imperial-ruin-m7-m61","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: scavenger bandits sleeping in the corners)"}
-{"place_id":"imperial-ruin-m7-m61","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the scavengers' leader)"}
-{"place_id":"imperial-ruin-m7-m61","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: in the plinth's hollow)"}
+{"place_id":"imperial-ruin-m7-m61","give_seq":0,"seq":0,"by":"person","person_id":"imperial-ruin-m7-m61.DHKWFE71BPPKKA8YSW5X355GBB","status":"delivered","why":"the four scavengers, asleep and awake in the corners of the ruin; this one watches the gate"}
+{"place_id":"imperial-ruin-m7-m61","give_seq":1,"seq":0,"by":"person","person_id":"imperial-ruin-m7-m61.GG9EHA87A2REJFB91C1MBWGGCN","status":"delivered","why":"Sevran Uvenas, their leader, in the tower corner"}
+{"place_id":"imperial-ruin-m7-m61","give_seq":2,"seq":0,"by":"container","ref_id":"imperial-ruin-m7-m61.8G1FYS2JHRKEDV01R1WDKPBS5C","status":"delivered","why":"the locked chest in the plinth's hollow, at the reward band's tier (T4)"}
 {"place_id":"inoio","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-general: the ferry families' store: spare poles and rope, lamp oil, fishing spears and the healing herbs of the bayou)"}
 {"place_id":"inoio","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-innkeeper: the elder's kitchen, which the ferry passes through, sells smoked fish and rice to travellers and tells them what lies ahead on the east road)"}
 {"place_id":"inoio","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (fishing: Fish from the channel banks)"}

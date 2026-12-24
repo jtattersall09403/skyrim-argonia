@@ -1,6 +1,6 @@
 # Who the new world already names
 
-The person table holds 341 people. They are the people of the drafted places, given light identities when their place was drafted; their status is 'alive' unless the table says otherwise. Every other place's people are counted (its population) but not named.
+The person table holds 346 people. They are the people of the drafted places, given light identities when their place was drafted; their status is 'alive' unless the table says otherwise. Every other place's people are counted (its population) but not named.
 
 ## Ashgate Landing (Barsaebica)
 
@@ -10,6 +10,16 @@ The person table holds 341 people. They are the people of the drafted places, gi
 | Okeeh | female Argonian, merchant | Hara-Jeel's (lodger) | the gang's cook; sells food at her stall in the hold: cooked fish and stew, dried fish and salted meat for the road, a few healing potions bought in Jal-Veesa, and her cooking herbs | Poor | She cooks for the reed gang at her table in the barge's hold and sleeps there. To whoever comes aboard she sells cooked fish and stew, dried fish and salted meat for the road, a few healing potions she buys in Jal-Veesa, and her cooking herbs. Each new gang meets her first, at that table, before the gang-master takes their names. The barge is back and its hold is locked again. There is a new one asleep down there, and I have the pot on for them. | <!-- person:outpost-m13-m65.RP1ZWTTMYJ5QZ7EKY4SZEHE05S -->
 | Dralin Uveran | male Dark Elf, resident | Dralin Uveran's (head) | gang-master of the reed gang; keeps the hut and its strongbox | Modest | He is a Dunmer who cuts no reed and lives in the old post's stone hut with the strongbox key on his belt. He runs the gang's days and takes each new gang's names onto his roll. | <!-- person:outpost-m13-m65.RHYFYDYG75YNBGW69R8X9PZFBA -->
 | Naa-wulm | male Argonian, resident | Naa-wulm's (head) | reed-cutter, the gang's longest-serving | Poor | He has worked more months than any other cutter at Ashgate, and newcomers ask him which bank to cut. He has been at Ashgate through two barges' coming and going. Dralin Uveran marked two bundles short on the roll last month, and the two who cut them owe seven more days for it. | <!-- person:outpost-m13-m65.ARJW0CC9PXEFNEMD9CBT9DM11Q -->
+
+## Calvian Waystation (Valley of Storms)
+
+| Name | Who | Household | Trade | Means | What the data says of them |
+|---|---|---|---|---|---|
+| Sevran Uvenas | male Dark Elf, leader | Sevran Uvenas's (head) | leads the scavengers and sells what they pull out of the ruins; carries the key to the chest in the plinth | Comfortable | He used to buy scrap in Stormhold and paid others to go and look for it. He now does the looking himself, with hired hands, because the profit is better. He opened the plinth one night while the others slept, and he has told them it was empty. | <!-- person:imperial-ruin-m7-m61.GG9EHA87A2REJFB91C1MBWGGCN -->
+| Scavenger | female Dark Elf, guard | Sevran Uvenas's (levy) | watches the gate with a crossbow from the last piece of the east wall | Poor | She came with Sevran Uvenas from Stormhold and is the only one of the four he trusts. She sleeps closest to the gate so that nobody can leave with a sack at night without passing her. | <!-- person:imperial-ruin-m7-m61.DHKWFE71BPPKKA8YSW5X355GBB -->
+| Scavenger | male Argonian, guard | Sevran Uvenas's (levy) | watches the way down to the draw on the north side, and knows the marsh paths | Poor | The band pays him because he can find a dry way through the marsh with a loaded sack. He sleeps sitting up beside the wall, a little at a time, and does not use a bed. | <!-- person:imperial-ruin-m7-m61.DRFQRDEK0WGDNWHZGF5CYPYAKS -->
+| Scavenger | male Breton, guard | Sevran Uvenas's (levy) | cooks for the band and sorts the scrap metal by the fire | Poor | He cooks because nobody else will, and he sorts the metal because it keeps him near the fire. He has worked out what the band should have earned this month and it is more than they were paid. | <!-- person:imperial-ruin-m7-m61.MZTG8W20YS6KS1JQY2XBV365W7 -->
+| Scavenger | male Khajiit, guard | Sevran Uvenas's (levy) | keeps the fire and the watch at night | Poor | He sees well in the dark, so he has the night watch. He heard stone being moved the night the plinth was opened and has kept quiet about it so far. | <!-- person:imperial-ruin-m7-m61.Q1PRN9HWECREDJ62WZA9BZV9RD -->
 
 ## Fort Thornmoth (Arnesian Jungle)
 

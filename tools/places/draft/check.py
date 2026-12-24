@@ -532,6 +532,7 @@ def _check(place_id: str, bundles: Path, places: Path, gives: list | None, mode:
     for room, rrefs in {**built_spaces, "exterior": refs}.items():
         bad += kit_plants.footing(rrefs, bases, "" if room == "exterior" else f" ({room})")
     from tools.places import kit_blocks
+    bad += kit_blocks.unseen(refs)
     bad += kit_blocks.stale(pdir, refs)          # its street blocks, drawn from the pieces and models as they are now
     # 15d. every stall someone's: a service-giver at it by day and goods on it (tools/places/draft/stalls.py)
     from tools.places.draft import stalls
@@ -1101,7 +1102,7 @@ def scoped(place_id: str, names: set[str], bundles: Path = io.BUNDLES, places: P
         out += ways.place_faults(place_id, places, bundles, only=rows)
     if "blocks" in names:          # a kit city's streets drawn as they stand (tools/places/kit_blocks.py)
         from tools.places import kit_blocks
-        out += kit_blocks.stale(pdir, refs)
+        out += kit_blocks.unseen(refs) + kit_blocks.stale(pdir, refs)
     if "promises" in names:
         from tools.places import promises as promise_list
         out += promise_list.faults(place_id, pdir)

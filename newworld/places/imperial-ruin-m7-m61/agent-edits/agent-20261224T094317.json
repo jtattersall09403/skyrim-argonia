@@ -1,0 +1,560 @@
+{
+ "save_id": "agent-20261224T094317",
+ "place_id": "imperial-ruin-m7-m61",
+ "name": "no base plates on the mud; fern at the walls' inner feet",
+ "at": "2026-12-24T09:43:17Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "imperial-ruin-m7-m61.LOOK012ZVPLACE",
+   "call": "fault",
+   "before": {
+    "id": "imperial-ruin-m7-m61.LOOK012ZVPLACE",
+    "base": "ArgoniaOwn.esp:00B06D",
+    "kind": "rock",
+    "pos": [
+     -87261.26,
+     193643.53,
+     2007.41
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.21215
+    ],
+    "scale": 0.82,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "fallen blocks and stone at the wall's inner foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-24T09:43:17Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "imperial-ruin-m7-m61.LOOK096ZVPLACE",
+   "call": "fault",
+   "before": {
+    "id": "imperial-ruin-m7-m61.LOOK096ZVPLACE",
+    "base": "King of the Murkmire.esp:03A8AA",
+    "kind": "rock",
+    "pos": [
+     -85642.72,
+     193660.6,
+     2016.85
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.58036
+    ],
+    "scale": 1.16,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "fallen blocks and stone at the wall's inner foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-24T09:43:17Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "imperial-ruin-m7-m61.LOOK328ZVPLACE",
+   "call": "fault",
+   "before": {
+    "id": "imperial-ruin-m7-m61.LOOK328ZVPLACE",
+    "base": "King of the Murkmire.esp:03A8AA",
+    "kind": "rock",
+    "pos": [
+     -86177.28,
+     195219.4,
+     2020.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.97631
+    ],
+    "scale": 0.85,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "reeds and stone where the wall runs into the wet ground",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-24T09:43:17Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "imperial-ruin-m7-m61.LOOK399ZVPLACE",
+   "call": "fault",
+   "before": {
+    "id": "imperial-ruin-m7-m61.LOOK399ZVPLACE",
+    "base": "King of the Murkmire.esp:03A8AC",
+    "kind": "rock",
+    "pos": [
+     -86082.49,
+     193661.62,
+     2024.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.83145
+    ],
+    "scale": 0.8,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "fallen blocks and stone at the wall's inner foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-24T09:43:17Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "imperial-ruin-m7-m61.LOOK487ZVPLACE",
+   "call": "fault",
+   "before": {
+    "id": "imperial-ruin-m7-m61.LOOK487ZVPLACE",
+    "base": "King of the Murkmire.esp:03A8AA",
+    "kind": "rock",
+    "pos": [
+     -87066.87,
+     194938.6,
+     1983.27
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.56839
+    ],
+    "scale": 0.84,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "fallen blocks and stone at the wall's inner foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-24T09:43:17Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "imperial-ruin-m7-m61.LOOK632ZVPLACE",
+   "call": "fault",
+   "before": {
+    "id": "imperial-ruin-m7-m61.LOOK632ZVPLACE",
+    "base": "ArgoniaOwn.esp:00B06D",
+    "kind": "rock",
+    "pos": [
+     -86358.8,
+     195224.31,
+     2028.56
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.18282
+    ],
+    "scale": 0.85,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "fallen blocks and stone at the wall's inner foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-24T09:43:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m7-m61.LOOK704ZVPLACE",
+    "base": "King of the Murkmire.esp:089EB1",
+    "kind": "rock",
+    "pos": [
+     -87287.31,
+     194022.88,
+     1934.08
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.60129
+    ],
+    "scale": 0.81,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "fern and grass where the wall meets the mud",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-24T09:43:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m7-m61.LOOK716ZVPLACE",
+    "base": "King of the Murkmire.esp:768240",
+    "kind": "tree",
+    "pos": [
+     -87270.24,
+     193686.2,
+     1993.12
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.59407
+    ],
+    "scale": 1.05,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "fern and grass where the wall meets the mud",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-12-24T09:43:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m7-m61.LOOK719ZVPLACE",
+    "base": "King of the Murkmire.esp:0F0ABC",
+    "kind": "tree",
+    "pos": [
+     -87269.46,
+     193771.16,
+     1962.53
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.31605
+    ],
+    "scale": 0.83,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "fern and grass where the wall meets the mud",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 8,
+   "at": "2026-12-24T09:43:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m7-m61.LOOK725ZVPLACE",
+    "base": "King of the Murkmire.esp:0F0ABB",
+    "kind": "tree",
+    "pos": [
+     -87269.54,
+     194537.28,
+     1934.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.87269
+    ],
+    "scale": 0.83,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "fern and grass where the wall meets the mud",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 9,
+   "at": "2026-12-24T09:43:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m7-m61.LOOK731ZVPLACE",
+    "base": "King of the Murkmire.esp:089EB1",
+    "kind": "rock",
+    "pos": [
+     -87281.52,
+     194609.5,
+     1938.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.30334
+    ],
+    "scale": 1.05,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "fern and grass where the wall meets the mud",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 9,
+   "at": "2026-12-24T09:43:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m7-m61.LOOK739ZVPLACE",
+    "base": "King of the Murkmire.esp:768244",
+    "kind": "tree",
+    "pos": [
+     -85659.38,
+     193640.65,
+     2021.84
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.3311
+    ],
+    "scale": 0.85,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "fern and grass where the wall meets the mud",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 10,
+   "at": "2026-12-24T09:43:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m7-m61.LOOK742ZVPLACE",
+    "base": "King of the Murkmire.esp:089EB1",
+    "kind": "rock",
+    "pos": [
+     -86074.68,
+     193661.62,
+     2024.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.65099
+    ],
+    "scale": 0.84,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "fern and grass where the wall meets the mud",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 13,
+   "stroke": 11,
+   "at": "2026-12-24T09:43:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m7-m61.LOOK744ZVPLACE",
+    "base": "King of the Murkmire.esp:768246",
+    "kind": "tree",
+    "pos": [
+     -87084.87,
+     194918.99,
+     1981.08
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.17234
+    ],
+    "scale": 1.04,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "fern and grass where the wall meets the mud",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 14,
+   "stroke": 12,
+   "at": "2026-12-24T09:43:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m7-m61.LOOK755ZVPLACE",
+    "base": "King of the Murkmire.esp:089EB1",
+    "kind": "rock",
+    "pos": [
+     -87122.24,
+     195232.51,
+     2006.32
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.61093
+    ],
+    "scale": 0.87,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "fern and grass where the wall meets the mud",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 15,
+   "stroke": 12,
+   "at": "2026-12-24T09:43:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m7-m61.LOOK764ZVPLACE",
+    "base": "King of the Murkmire.esp:0F0ABB",
+    "kind": "tree",
+    "pos": [
+     -87539.07,
+     194836.16,
+     1998.51
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.36944
+    ],
+    "scale": 0.92,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "fern and grass where the wall meets the mud",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 16,
+   "stroke": 13,
+   "at": "2026-12-24T09:43:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m7-m61.LOOK775ZVPLACE",
+    "base": "King of the Murkmire.esp:768240",
+    "kind": "tree",
+    "pos": [
+     -86168.4,
+     194258.38,
+     1927.18
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.08462
+    ],
+    "scale": 0.81,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "fern and grass where the wall meets the mud",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 17,
+   "stroke": 14,
+   "at": "2026-12-24T09:43:17Z"
+  }
+ ]
+}

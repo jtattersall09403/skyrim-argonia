@@ -72,6 +72,10 @@ def statics(draft: Path, namespace: str, path: Path = KIT_FILE, bases_file: Path
 def data(draft: Path, namespace: str) -> Path:
     """The kit's models and textures into our derived folder (decision 0014: made on the machine, never committed)."""
     dest = DERIVED / f"argonia-{namespace}"
+    ours = {f.name: f for f in (dest / "meshes").rglob("solids/*.nif")}
+    if bad := [f.name for f in (draft / "Data" / "meshes").rglob("*.nif") if f.parent.name != "solids" and (s := ours.get(f.name))
+               and s.stat().st_size == f.stat().st_size and s.read_bytes() == f.read_bytes()]:
+        raise SystemExit(f"{len(bad)} models of the export are our collision-only copies, nothing taken in: {', '.join(sorted(bad)[:5])}")
     for sub in ("meshes", "textures"):
         src = draft / "Data" / sub
         if src.is_dir():

@@ -264,9 +264,9 @@ The nearest stop is the boat stop at Stormhold, 850 m away across the marsh on f
 
 ### Calvian Waystation
 
-An Imperial ruin, about 80 m across, sited on inland, whose culture the data does not say. In 4E 201 it is ruined, held by Wild; scavengers shelter in it; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:imperial-ruin-m7-m61 -->
+An Imperial ruin, about 80 m across, sited on inland, whose culture the data does not say. In 4E 201 it is ruined, held by Wild; scavengers shelter in it; nobody lives there. It is drafted: its place files are in newworld/places/imperial-ruin-m7-m61. <!-- place:imperial-ruin-m7-m61 -->
 
-Calvian Waystation is a Third Empire staging post on the old way north toward Morrowind. The Empire ran its roads with posts like it until the Legion left at the secession; its builders gave it a Cyrodiilic name. <!-- place_note:imperial-ruin-m7-m61/overview --> Roofless, with a standing gate arch and wall; scavengers sleep in its corners. <!-- place_note:imperial-ruin-m7-m61/present --> The roofless waystation has no residents. Scavengers sleep in its corners as they pass along the northern road. <!-- place_note:imperial-ruin-m7-m61/people --> Built by the Third Empire as a staging post on the road toward Morrowind; empty since the Legion marched out at the secession. <!-- place_note:imperial-ruin-m7-m61/history -->
+Calvian Waystation is a Third Empire staging post on the old way north toward Morrowind. The Empire ran its roads with posts like it until the Legion left at the secession; its builders gave it a Cyrodiilic name. <!-- place_note:imperial-ruin-m7-m61/overview --> Roofless and half sunk in mud, with its gate arch and parts of its wall still standing. Scavengers sleep in its corners. <!-- place_note:imperial-ruin-m7-m61/present --> Nobody lives at the waystation. Five scavengers are camped in it: Sevran Uvenas, who leads them, and four who prise metal out of the walls for him. They sleep in its corners and move on when there is nothing left to take. <!-- place_note:imperial-ruin-m7-m61/people --> Built by the Third Empire as a staging post on the road toward Morrowind; empty since the Legion marched out at the secession. <!-- place_note:imperial-ruin-m7-m61/history -->
 
 A low stone wall and arch in a field of reeds; a plinth with a worn Imperial eagle. <!-- place_note:imperial-ruin-m7-m61/look --> Once a waystation for the Legion's couriers; now stripped of any metal. <!-- place_note:imperial-ruin-m7-m61/economy --> No shrine survives, since Imperial shrines had no Hist. All the waystation ever had was a plinth with a worn eagle. <!-- place_note:imperial-ruin-m7-m61/faith -->
 
@@ -278,7 +278,6 @@ Law: no law. It meets a visitor as hostile (held by people who attack on sight: 
 
 The nearest stop is the rootworm stop at Jal-Veesa, 270 m away across the marsh on foot. No road reaches it. <!-- travel_approach:imperial-ruin-m7-m61; road_node:place=imperial-ruin-m7-m61 -->
 
-It is to be built from Ruins in Black Marsh North.esp (a ruin imperial: 1 building, 0 interiors, 5 residents, 5 hostile, about 23 m across). The source reads: "Ruins: a ruin imperial built in imperial style with shrine pieces. 5 people live there, 5 hostile. By water." Similar sources: Nightcaller Temple (ruin imperial, 620 buildings, 1 interior), Old Laboratory (ruin imperial, 427 buildings, 1 interior) and Tamriel 18,35 (ruin imperial, 10 buildings, 0 interiors). <!-- place_source:imperial-ruin-m7-m61/0; source_place:blackmarshnorth.marker.ruins; place_source:imperial-ruin-m7-m61/1; place_source:imperial-ruin-m7-m61/2; place_source:imperial-ruin-m7-m61/3 -->
 
 ### Proving Ground
 

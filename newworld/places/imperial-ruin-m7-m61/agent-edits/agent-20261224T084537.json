@@ -1,0 +1,2029 @@
+{
+ "save_id": "agent-20261224T084537",
+ "place_id": "imperial-ruin-m7-m61",
+ "name": "the foot of the walls dressed and the yard's trodden mud",
+ "at": "2026-12-24T08:45:37Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m7-m61.LOOK002ZVPLACE",
+    "base": "King of the Murkmire.esp:768244",
+    "kind": "tree",
+    "pos": [
+     -86974.44,
+     193643.56,
+     1995.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.03681
+    ],
+    "scale": 0.87,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "fallen blocks and stone at the wall's inner foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-24T08:45:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m7-m61.LOOK004ZVPLACE",
+    "base": "King of the Murkmire.esp:768246",
+    "kind": "tree",
+    "pos": [
+     -87114.48,
+     193643.54,
+     2002.16
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.12246
+    ],
+    "scale": 0.85,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "fallen blocks and stone at the wall's inner foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-24T08:45:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m7-m61.LOOK012ZVPLACE",
+    "base": "ArgoniaOwn.esp:00B06D",
+    "kind": "rock",
+    "pos": [
+     -87261.26,
+     193643.53,
+     2007.41
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.21215
+    ],
+    "scale": 0.82,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "fallen blocks and stone at the wall's inner foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-24T08:45:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m7-m61.LOOK014ZVPLACE",
+    "base": "Skyrim.esm:03E221",
+    "kind": "rock",
+    "pos": [
+     -87348.17,
+     193444.36,
+     2039.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.98
+    ],
+    "scale": 1.01,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "fern, grass and stone at the wall's outer foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 2,
+   "at": "2026-12-24T08:45:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m7-m61.LOOK024ZVPLACE",
+    "base": "Skyrim.esm:03E224",
+    "kind": "rock",
+    "pos": [
+     -87022.49,
+     193452.36,
+     2057.35
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.63151
+    ],
+    "scale": 0.95,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "fern, grass and stone at the wall's outer foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 2,
+   "at": "2026-12-24T08:45:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m7-m61.LOOK026ZVPLACE",
+    "base": "Skyrim.esm:03E223",
+    "kind": "rock",
+    "pos": [
+     -86515.22,
+     193643.25,
+     2024.08
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.55606
+    ],
+    "scale": 0.86,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "fallen blocks and stone at the wall's inner foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 3,
+   "at": "2026-12-24T08:45:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m7-m61.LOOK038ZVPLACE",
+    "base": "King of the Murkmire.esp:0F0ABC",
+    "kind": "tree",
+    "pos": [
+     -86598.51,
+     193426.85,
+     2060.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.70622
+    ],
+    "scale": 1.17,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "fern, grass and stone at the wall's outer foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 4,
+   "at": "2026-12-24T08:45:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m7-m61.LOOK045ZVPLACE",
+    "base": "Skyrim.esm:03E221",
+    "kind": "rock",
+    "pos": [
+     -86468.2,
+     193451.92,
+     2055.76
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.50901
+    ],
+    "scale": 0.82,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "fern, grass and stone at the wall's outer foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 4,
+   "at": "2026-12-24T08:45:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m7-m61.LOOK048ZVPLACE",
+    "base": "Skyrim.esm:03E226",
+    "kind": "rock",
+    "pos": [
+     -86082.49,
+     193661.62,
+     2024.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.34377
+    ],
+    "scale": 1.04,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "fallen blocks and stone at the wall's inner foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 5,
+   "at": "2026-12-24T08:45:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m7-m61.LOOK051ZVPLACE",
+    "base": "King of the Murkmire.esp:768244",
+    "kind": "tree",
+    "pos": [
+     -86238.74,
+     193661.6,
+     2024.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.91521
+    ],
+    "scale": 0.99,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "fallen blocks and stone at the wall's inner foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 5,
+   "at": "2026-12-24T08:45:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m7-m61.LOOK054ZVPLACE",
+    "base": "King of the Murkmire.esp:768240",
+    "kind": "tree",
+    "pos": [
+     -86152.46,
+     193428.71,
+     2060.12
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.94157
+    ],
+    "scale": 0.87,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "fallen blocks and stone at the wall's inner foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 6,
+   "at": "2026-12-24T08:45:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m7-m61.LOOK065ZVPLACE",
+    "base": "King of the Murkmire.esp:768246",
+    "kind": "tree",
+    "pos": [
+     -85937.03,
+     193623.17,
+     2031.66
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.11332
+    ],
+    "scale": 0.91,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "fallen blocks and stone at the wall's inner foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 7,
+   "at": "2026-12-24T08:45:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m7-m61.LOOK069ZVPLACE",
+    "base": "Skyrim.esm:03E221",
+    "kind": "rock",
+    "pos": [
+     -86029.24,
+     193480.33,
+     2050.44
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.3155
+    ],
+    "scale": 0.81,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "fern, grass and stone at the wall's outer foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 13,
+   "stroke": 8,
+   "at": "2026-12-24T08:45:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m7-m61.LOOK088ZVPLACE",
+    "base": "Skyrim.esm:03E224",
+    "kind": "rock",
+    "pos": [
+     -85400.84,
+     193612.15,
+     2022.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.0015
+    ],
+    "scale": 0.99,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "fallen blocks and stone at the wall's inner foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 14,
+   "stroke": 9,
+   "at": "2026-12-24T08:45:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m7-m61.LOOK093ZVPLACE",
+    "base": "King of the Murkmire.esp:768246",
+    "kind": "tree",
+    "pos": [
+     -85495.29,
+     193633.93,
+     2021.58
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.02257
+    ],
+    "scale": 0.83,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "fallen blocks and stone at the wall's inner foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 15,
+   "stroke": 9,
+   "at": "2026-12-24T08:45:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m7-m61.LOOK096ZVPLACE",
+    "base": "King of the Murkmire.esp:03A8AA",
+    "kind": "rock",
+    "pos": [
+     -85642.72,
+     193660.6,
+     2016.85
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.58036
+    ],
+    "scale": 1.16,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "fallen blocks and stone at the wall's inner foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 16,
+   "stroke": 9,
+   "at": "2026-12-24T08:45:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m7-m61.LOOK098ZVPLACE",
+    "base": "Skyrim.esm:03E224",
+    "kind": "rock",
+    "pos": [
+     -85496.83,
+     193469.55,
+     2073.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.90177
+    ],
+    "scale": 0.89,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "fern, grass and stone at the wall's outer foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 17,
+   "stroke": 10,
+   "at": "2026-12-24T08:45:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m7-m61.LOOK113ZVPLACE",
+    "base": "King of the Murkmire.esp:768246",
+    "kind": "tree",
+    "pos": [
+     -85270.07,
+     193574.58,
+     2046.26
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.47024
+    ],
+    "scale": 1.09,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "fallen blocks and stone at the wall's inner foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 18,
+   "stroke": 11,
+   "at": "2026-12-24T08:45:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m7-m61.LOOK121ZVPLACE",
+    "base": "Skyrim.esm:03E223",
+    "kind": "rock",
+    "pos": [
+     -87287.5,
+     193875.44,
+     1941.29
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.62415
+    ],
+    "scale": 1.17,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "fallen blocks and stone at the wall's inner foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 19,
+   "stroke": 12,
+   "at": "2026-12-24T08:45:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m7-m61.LOOK125ZVPLACE",
+    "base": "Skyrim.esm:03E224",
+    "kind": "rock",
+    "pos": [
+     -87284.3,
+     193978.14,
+     1934.27
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.64921
+    ],
+    "scale": 0.96,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "fallen blocks and stone at the wall's inner foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 20,
+   "stroke": 12,
+   "at": "2026-12-24T08:45:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m7-m61.LOOK130ZVPLACE",
+    "base": "Skyrim.esm:03E223",
+    "kind": "rock",
+    "pos": [
+     -87485.71,
+     193726.28,
+     1998.11
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.10032
+    ],
+    "scale": 0.94,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "fern, grass and stone at the wall's outer foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 21,
+   "stroke": 13,
+   "at": "2026-12-24T08:45:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m7-m61.LOOK132ZVPLACE",
+    "base": "King of the Murkmire.esp:768246",
+    "kind": "tree",
+    "pos": [
+     -87506.68,
+     193585.96,
+     2010.54
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.09631
+    ],
+    "scale": 1.03,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "fern, grass and stone at the wall's outer foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 22,
+   "stroke": 13,
+   "at": "2026-12-24T08:45:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m7-m61.LOOK134ZVPLACE",
+    "base": "Skyrim.esm:03E221",
+    "kind": "rock",
+    "pos": [
+     -87486.67,
+     193948.84,
+     1949.23
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.45787
+    ],
+    "scale": 1.03,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "fern, grass and stone at the wall's outer foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 23,
+   "stroke": 13,
+   "at": "2026-12-24T08:45:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m7-m61.LOOK137ZVPLACE",
+    "base": "King of the Murkmire.esp:0F0ABC",
+    "kind": "tree",
+    "pos": [
+     -87504.68,
+     194168.57,
+     1935.18
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.08526
+    ],
+    "scale": 1.07,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "fern, grass and stone at the wall's outer foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 24,
+   "stroke": 14,
+   "at": "2026-12-24T08:45:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m7-m61.LOOK140ZVPLACE",
+    "base": "King of the Murkmire.esp:768246",
+    "kind": "tree",
+    "pos": [
+     -87524.7,
+     194033.26,
+     1943.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.43078
+    ],
+    "scale": 0.81,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "fern, grass and stone at the wall's outer foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 25,
+   "stroke": 14,
+   "at": "2026-12-24T08:45:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m7-m61.LOOK149ZVPLACE",
+    "base": "Skyrim.esm:03E224",
+    "kind": "rock",
+    "pos": [
+     -87504.62,
+     194400.78,
+     1934.13
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.14074
+    ],
+    "scale": 1.14,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "fern, grass and stone at the wall's outer foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 26,
+   "stroke": 14,
+   "at": "2026-12-24T08:45:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m7-m61.LOOK160ZVPLACE",
+    "base": "Skyrim.esm:03E221",
+    "kind": "rock",
+    "pos": [
+     -87309.71,
+     194520.48,
+     1934.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.44211
+    ],
+    "scale": 1.08,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "fallen blocks and stone at the wall's inner foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 27,
+   "stroke": 15,
+   "at": "2026-12-24T08:45:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m7-m61.LOOK162ZVPLACE",
+    "base": "Skyrim.esm:03E226",
+    "kind": "rock",
+    "pos": [
+     -87282.84,
+     194792.96,
+     1990.79
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.36373
+    ],
+    "scale": 0.98,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "fallen blocks and stone at the wall's inner foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 28,
+   "stroke": 15,
+   "at": "2026-12-24T08:45:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m7-m61.LOOK180ZVPLACE",
+    "base": "King of the Murkmire.esp:0F0ABC",
+    "kind": "tree",
+    "pos": [
+     -87499.23,
+     194605.67,
+     1935.88
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.64886
+    ],
+    "scale": 0.88,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "fern, grass and stone at the wall's outer foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 29,
+   "stroke": 16,
+   "at": "2026-12-24T08:45:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m7-m61.LOOK188ZVPLACE",
+    "base": "Skyrim.esm:03E221",
+    "kind": "rock",
+    "pos": [
+     -87454.99,
+     194799.3,
+     1995.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.28755
+    ],
+    "scale": 1.04,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "fern, grass and stone at the wall's outer foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 30,
+   "stroke": 16,
+   "at": "2026-12-24T08:45:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m7-m61.LOOK190ZVPLACE",
+    "base": "Skyrim.esm:03E223",
+    "kind": "rock",
+    "pos": [
+     -87422.23,
+     194940.57,
+     2005.93
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.1425
+    ],
+    "scale": 1.07,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "fallen blocks and stone at the wall's inner foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 31,
+   "stroke": 17,
+   "at": "2026-12-24T08:45:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m7-m61.LOOK191ZVPLACE",
+    "base": "Skyrim.esm:03E221",
+    "kind": "rock",
+    "pos": [
+     -87101.87,
+     194938.6,
+     1990.57
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.19416
+    ],
+    "scale": 0.83,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "fallen blocks and stone at the wall's inner foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 32,
+   "stroke": 18,
+   "at": "2026-12-24T08:45:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m7-m61.LOOK197ZVPLACE",
+    "base": "Skyrim.esm:03E224",
+    "kind": "rock",
+    "pos": [
+     -87100.62,
+     195233.26,
+     2006.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.90379
+    ],
+    "scale": 1.17,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "fallen blocks and stone at the wall's inner foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 33,
+   "stroke": 18,
+   "at": "2026-12-24T08:45:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m7-m61.LOOK199ZVPLACE",
+    "base": "Skyrim.esm:03E223",
+    "kind": "rock",
+    "pos": [
+     -87507.51,
+     195432.22,
+     2007.44
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.76401
+    ],
+    "scale": 0.99,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "fallen blocks and stone at the wall's inner foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 34,
+   "stroke": 18,
+   "at": "2026-12-24T08:45:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m7-m61.LOOK208ZVPLACE",
+    "base": "King of the Murkmire.esp:768246",
+    "kind": "tree",
+    "pos": [
+     -87681.23,
+     195108.11,
+     2005.88
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.11687
+    ],
+    "scale": 0.88,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "fern, grass and stone at the wall's outer foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 35,
+   "stroke": 19,
+   "at": "2026-12-24T08:45:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m7-m61.LOOK214ZVPLACE",
+    "base": "Skyrim.esm:03E226",
+    "kind": "rock",
+    "pos": [
+     -87681.13,
+     194989.76,
+     2003.62
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.01841
+    ],
+    "scale": 0.92,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "fern, grass and stone at the wall's outer foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 36,
+   "stroke": 19,
+   "at": "2026-12-24T08:45:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m7-m61.LOOK230ZVPLACE",
+    "base": "Skyrim.esm:03E224",
+    "kind": "rock",
+    "pos": [
+     -87342.64,
+     194917.42,
+     2005.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.1336
+    ],
+    "scale": 1.04,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "fern, grass and stone at the wall's outer foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 37,
+   "stroke": 19,
+   "at": "2026-12-24T08:45:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m7-m61.LOOK231ZVPLACE",
+    "base": "Skyrim.esm:03E223",
+    "kind": "rock",
+    "pos": [
+     -87254.32,
+     195014.81,
+     2006.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.05693
+    ],
+    "scale": 0.84,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "fern, grass and stone at the wall's outer foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 38,
+   "stroke": 19,
+   "at": "2026-12-24T08:45:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m7-m61.LOOK240ZVPLACE",
+    "base": "King of the Murkmire.esp:0F0ABB",
+    "kind": "tree",
+    "pos": [
+     -87326.34,
+     195362.5,
+     2006.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.40527
+    ],
+    "scale": 0.85,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "fern, grass and stone at the wall's outer foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 39,
+   "stroke": 19,
+   "at": "2026-12-24T08:45:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m7-m61.LOOK241ZVPLACE",
+    "base": "Skyrim.esm:03E221",
+    "kind": "rock",
+    "pos": [
+     -87662.21,
+     195418.91,
+     2016.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.47892
+    ],
+    "scale": 1.02,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "fern, grass and stone at the wall's outer foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 40,
+   "stroke": 19,
+   "at": "2026-12-24T08:45:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m7-m61.LOOK242ZVPLACE",
+    "base": "Skyrim.esm:03E221",
+    "kind": "rock",
+    "pos": [
+     -87610.97,
+     194861.97,
+     1995.08
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.59158
+    ],
+    "scale": 1.05,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "fallen blocks and stone at the wall's inner foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 41,
+   "stroke": 20,
+   "at": "2026-12-24T08:45:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m7-m61.LOOK252ZVPLACE",
+    "base": "ArgoniaOwn.esp:00C2DD",
+    "kind": "tree",
+    "pos": [
+     -86909.72,
+     195418.32,
+     2064.99
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.99792
+    ],
+    "scale": 0.96,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "reeds and stone where the wall runs into the wet ground",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 42,
+   "stroke": 21,
+   "at": "2026-12-24T08:45:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m7-m61.LOOK262ZVPLACE",
+    "base": "Skyrim.esm:03E223",
+    "kind": "rock",
+    "pos": [
+     -87107.52,
+     195438.66,
+     2032.37
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.44207
+    ],
+    "scale": 1.1,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "reeds and stone where the wall runs into the wet ground",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 43,
+   "stroke": 21,
+   "at": "2026-12-24T08:45:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m7-m61.LOOK270ZVPLACE",
+    "base": "Skyrim.esm:03E223",
+    "kind": "rock",
+    "pos": [
+     -86726.0,
+     195276.88,
+     2045.99
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.98424
+    ],
+    "scale": 0.99,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "reeds and stone where the wall runs into the wet ground",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 44,
+   "stroke": 22,
+   "at": "2026-12-24T08:45:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m7-m61.LOOK286ZVPLACE",
+    "base": "Skyrim.esm:03E224",
+    "kind": "rock",
+    "pos": [
+     -87005.12,
+     195254.18,
+     2017.82
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.78062
+    ],
+    "scale": 1.04,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "fallen blocks and stone at the wall's inner foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 45,
+   "stroke": 23,
+   "at": "2026-12-24T08:45:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m7-m61.LOOK290ZVPLACE",
+    "base": "Skyrim.esm:03E221",
+    "kind": "rock",
+    "pos": [
+     -86873.73,
+     195252.92,
+     2037.66
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.34656
+    ],
+    "scale": 1.2,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "fallen blocks and stone at the wall's inner foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 46,
+   "stroke": 23,
+   "at": "2026-12-24T08:45:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m7-m61.LOOK298ZVPLACE",
+    "base": "Skyrim.esm:03E223",
+    "kind": "rock",
+    "pos": [
+     -86624.09,
+     195375.28,
+     2056.86
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.97352
+    ],
+    "scale": 1.18,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "reeds and stone where the wall runs into the wet ground",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 47,
+   "stroke": 24,
+   "at": "2026-12-24T08:45:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m7-m61.LOOK328ZVPLACE",
+    "base": "King of the Murkmire.esp:03A8AA",
+    "kind": "rock",
+    "pos": [
+     -86177.28,
+     195219.4,
+     2020.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.97631
+    ],
+    "scale": 0.85,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "reeds and stone where the wall runs into the wet ground",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 48,
+   "stroke": 25,
+   "at": "2026-12-24T08:45:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m7-m61.LOOK333ZVPLACE",
+    "base": "Skyrim.esm:03E224",
+    "kind": "rock",
+    "pos": [
+     -86174.1,
+     195377.92,
+     2032.12
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.38523
+    ],
+    "scale": 1.17,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "reeds and stone where the wall runs into the wet ground",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 49,
+   "stroke": 25,
+   "at": "2026-12-24T08:45:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m7-m61.LOOK340ZVPLACE",
+    "base": "Skyrim.esm:03E221",
+    "kind": "rock",
+    "pos": [
+     -86366.4,
+     195258.47,
+     2034.96
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.57406
+    ],
+    "scale": 1.13,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "fallen blocks and stone at the wall's inner foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 50,
+   "stroke": 26,
+   "at": "2026-12-24T08:45:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m7-m61.LOOK341ZVPLACE",
+    "base": "Skyrim.esm:03E223",
+    "kind": "rock",
+    "pos": [
+     -85101.76,
+     194473.87,
+     1901.05
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.1843
+    ],
+    "scale": 1.03,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "reeds and stone where the wall runs into the wet ground",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 51,
+   "stroke": 27,
+   "at": "2026-12-24T08:45:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m7-m61.LOOK342ZVPLACE",
+    "base": "Skyrim.esm:03E224",
+    "kind": "rock",
+    "pos": [
+     -85086.86,
+     194082.49,
+     1973.07
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.46168
+    ],
+    "scale": 0.8,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "reeds and stone where the wall runs into the wet ground",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 52,
+   "stroke": 28,
+   "at": "2026-12-24T08:45:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m7-m61.LOOK346ZVPLACE",
+    "base": "Skyrim.esm:03E221",
+    "kind": "rock",
+    "pos": [
+     -85047.8,
+     193969.39,
+     1995.73
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.53339
+    ],
+    "scale": 0.85,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "reeds and stone where the wall runs into the wet ground",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 53,
+   "stroke": 28,
+   "at": "2026-12-24T08:45:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m7-m61.LOOK349ZVPLACE",
+    "base": "Skyrim.esm:03E226",
+    "kind": "rock",
+    "pos": [
+     -85105.59,
+     194257.64,
+     1937.59
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.27848
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "fallen blocks and stone at the wall's inner foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 54,
+   "stroke": 29,
+   "at": "2026-12-24T08:45:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m7-m61.LOOK352ZVPLACE",
+    "base": "Skyrim.esm:03E223",
+    "kind": "rock",
+    "pos": [
+     -85190.04,
+     193782.24,
+     1990.66
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.34442
+    ],
+    "scale": 1.11,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "reeds and stone where the wall runs into the wet ground",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 55,
+   "stroke": 30,
+   "at": "2026-12-24T08:45:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m7-m61.LOOK356ZVPLACE",
+    "base": "Skyrim.esm:03E221",
+    "kind": "rock",
+    "pos": [
+     -85078.1,
+     193642.29,
+     2054.29
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.46326
+    ],
+    "scale": 0.82,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "reeds and stone where the wall runs into the wet ground",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 56,
+   "stroke": 30,
+   "at": "2026-12-24T08:45:37Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "imperial-ruin-m7-m61.LOOK368ZVPLACE",
+    "base": "King of the Murkmire.esp:0F0ABC",
+    "kind": "tree",
+    "pos": [
+     -85876.6,
+     194245.38,
+     1925.83
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.62742
+    ],
+    "scale": 1.18,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "grass and stone at the plinth's foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 57,
+   "stroke": 31,
+   "at": "2026-12-24T08:45:37Z"
+  },
+  {
+   "op": "paint.add",
+   "call": "fault",
+   "why": "the camp's floor, trodden to mud round the fire and the beds",
+   "paint": {
+    "id": "paint.0101",
+    "brush": "soft",
+    "strength": 1.0,
+    "why": "the camp's floor, trodden to mud round the fire and the beds",
+    "by": "agent",
+    "points": [
+     [
+      -87212.0,
+      194160.0,
+      1
+     ],
+     [
+      -87037.0,
+      194286.0,
+      1
+     ],
+     [
+      -86897.0,
+      194405.0,
+      1
+     ],
+     [
+      -87142.0,
+      194510.0,
+      1
+     ],
+     [
+      -86792.0,
+      194230.0,
+      1
+     ]
+    ],
+    "size": 300,
+    "softness": 0.45,
+    "texture": "ArgoniaNewWorld.esm:000955"
+   },
+   "space": "exterior",
+   "n": 58,
+   "stroke": 32,
+   "at": "2026-12-24T08:45:37Z"
+  },
+  {
+   "op": "paint.add",
+   "call": "fault",
+   "why": "the tower's floor and the way to it from the camp",
+   "paint": {
+    "id": "paint.0102",
+    "brush": "soft",
+    "strength": 1.0,
+    "why": "the tower's floor and the way to it from the camp",
+    "by": "agent",
+    "points": [
+     [
+      -87352.0,
+      195210.0,
+      1
+     ],
+     [
+      -87422.0,
+      195084.0,
+      1
+     ],
+     [
+      -87212.0,
+      194895.0,
+      1
+     ],
+     [
+      -87037.0,
+      194615.0,
+      1
+     ]
+    ],
+    "size": 250,
+    "softness": 0.45,
+    "texture": "ArgoniaNewWorld.esm:000955"
+   },
+   "space": "exterior",
+   "n": 59,
+   "stroke": 32,
+   "at": "2026-12-24T08:45:37Z"
+  },
+  {
+   "op": "paint.add",
+   "call": "fault",
+   "why": "the mud before the plinth's hollow, where the slab was dragged off",
+   "paint": {
+    "id": "paint.0103",
+    "brush": "soft",
+    "strength": 1.0,
+    "why": "the mud before the plinth's hollow, where the slab was dragged off",
+    "by": "agent",
+    "points": [
+     [
+      -86029.0,
+      194552.0,
+      1
+     ],
+     [
+      -86029.0,
+      194664.0,
+      1
+     ],
+     [
+      -85812.0,
+      194608.0,
+      1
+     ]
+    ],
+    "size": 250,
+    "softness": 0.45,
+    "texture": "ArgoniaNewWorld.esm:000955"
+   },
+   "space": "exterior",
+   "n": 60,
+   "stroke": 32,
+   "at": "2026-12-24T08:45:37Z"
+  },
+  {
+   "op": "paint.add",
+   "call": "fault",
+   "why": "the lookout's spot, trodden to the arch",
+   "paint": {
+    "id": "paint.0104",
+    "brush": "soft",
+    "strength": 1.0,
+    "why": "the lookout's spot, trodden to the arch",
+    "by": "agent",
+    "points": [
+     [
+      -85385.0,
+      193880.0,
+      1
+     ],
+     [
+      -85273.0,
+      193964.0,
+      1
+     ],
+     [
+      -85567.0,
+      193782.0,
+      1
+     ]
+    ],
+    "size": 230,
+    "softness": 0.45,
+    "texture": "ArgoniaNewWorld.esm:000955"
+   },
+   "space": "exterior",
+   "n": 61,
+   "stroke": 32,
+   "at": "2026-12-24T08:45:37Z"
+  },
+  {
+   "op": "paint.add",
+   "call": "fault",
+   "why": "the trodden way from the road to the fire",
+   "paint": {
+    "id": "paint.0105",
+    "brush": "soft",
+    "strength": 1.0,
+    "why": "the trodden way from the road to the fire",
+    "by": "agent",
+    "points": [
+     [
+      -86652.0,
+      194272.0,
+      1
+     ],
+     [
+      -86337.0,
+      194188.0,
+      1
+     ],
+     [
+      -85882.0,
+      194118.0,
+      1
+     ]
+    ],
+    "size": 170,
+    "softness": 0.45,
+    "texture": "ArgoniaNewWorld.esm:000955"
+   },
+   "space": "exterior",
+   "n": 62,
+   "stroke": 32,
+   "at": "2026-12-24T08:45:37Z"
+  }
+ ]
+}

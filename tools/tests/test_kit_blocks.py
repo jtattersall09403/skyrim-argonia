@@ -119,3 +119,25 @@ def test_a_painted_part_of_a_cut_kit_keeps_its_paint(tmp_path, monkeypatch):
     plain, red = E.shapes(tmp_path / "a.nif")
     assert plain == "t/cedar.dds" and E.Path(red).stem == "cedar" and not E.paint(plain, 3)
     assert np.allclose(E.paint(red, 3)[0][0], [.72, .18, .18, 1], atol=.04)
+
+
+def test_a_piece_whose_model_is_only_its_collision_is_a_fault_and_is_not_taken_in(tmp_path, monkeypatch):
+    """65 of Gideon's models were overwritten by their `solids` copies: walls stood solid and nobody could see them."""
+    import pytest
+    home = tmp_path / "derived" / "argonia-x" / "meshes" / "Argonia" / "X"
+    (home / "solids").mkdir(parents=True)
+    (home / "solids" / "Wall.nif").write_bytes(b"solid")
+    (home / "Wall.nif").write_bytes(b"solid and its faces")
+    monkeypatch.setattr(B, "DERIVED", tmp_path / "derived")
+    monkeypatch.setattr(K, "DERIVED", tmp_path / "derived")
+    monkeypatch.setattr(B, "load", lambda: {"W": WALL | {"namespace": "x"}})
+    rows = [{"id": "p.1", "base": "W", "kind": "static", "kit": {"id": "1"}}]
+    assert B.unseen(rows) == []
+    export = tmp_path / "export" / "Data" / "meshes" / "Argonia" / "X"
+    export.mkdir(parents=True)
+    (export / "Wall.nif").write_bytes(b"solid")
+    with pytest.raises(SystemExit, match="Wall.nif"):
+        K.data(tmp_path / "export", "x")
+    assert B.unseen(rows) == []
+    (home / "Wall.nif").write_bytes(b"solid")
+    assert "p.1 would not be seen" in B.unseen(rows)[0]

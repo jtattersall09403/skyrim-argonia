@@ -1,0 +1,110 @@
+{
+ "place_id": "imperial-ruin-m7-m61",
+ "source_id": "kit.imperial-ruin-m7-m61",
+ "kind": "kit",
+ "kit": {
+  "repo": "jtattersall09403/codex-city-kit-builder",
+  "branch": "build/calvian",
+  "commit": "600ab57e",
+  "namespace": "gideon",
+  "sections": [
+   "Calvian"
+  ],
+  "why": "built custom from the Gideon kit's Imperial ruin pieces (owner, #131 item 44); composed in cities/calvian/ruin.py and taken in by place-kit-intake"
+ },
+ "similar": [],
+ "draft": {
+  "people_from": [
+   "candidate.bs-bruma",
+   "blackmarsh.cluster.murkmire.-23.20"
+  ],
+  "plan": {
+   "source": "Built custom for this place from the Imperial ruin pieces of the owner's Gideon city kit (codex-city-kit-builder, branch build/calvian, cities/calvian/ruin.py), by his choice (#131, 2026-12-20): broken wall lengths round a yard about 32 m by 26 m, the city's round arch as the gate, one stub of a tower at the north-west corner, and one new piece, the plinth with a hollow in it.",
+   "look": [
+    {
+     "line": "a low stone wall and arch",
+     "by": "eleven broken lengths of the kit wall round the yard, and the kit arch in the south side, with clear sky through it"
+    },
+    {
+     "line": "a field of reeds",
+     "by": "the world's own reeds in the wet ground north and east of the yard; the yard's floor is lowered into it"
+    },
+    {
+     "line": "a plinth with a worn Imperial eagle",
+     "by": "the new plinth in the yard, in line of sight through the arch, and the held stone eagle standing on it"
+    },
+    {
+     "line": "whose the place is, at every scale",
+     "by": "no banner or sign: the Legion stripped the post when it marched out, and scavengers hide whose a camp is; the eagle is the only mark left"
+    }
+   ],
+   "gives": [
+    {
+     "kind": "combat-foes",
+     "by": "four scavengers: the cook at the fire, the night watch, the guide above the draw and the lookout by the gate"
+    },
+    {
+     "kind": "combat-boss",
+     "by": "Sevran Uvenas in the tower stump at the north-west corner"
+    },
+    {
+     "kind": "boss-chest",
+     "by": "the locked chest in the plinth's hollow, which faces away from the gate"
+    }
+   ],
+   "structures": [
+    {
+     "structure": "gate arch",
+     "what": "the kit's round arch, 6.4 m wide",
+     "verdict": "kept",
+     "why": "the landmark seen from the rise; it never had a door"
+    },
+    {
+     "structure": "walls",
+     "what": "eleven broken lengths of the kit wall",
+     "verdict": "kept",
+     "why": "the yard; ruined walls with no door and no room behind them"
+    },
+    {
+     "structure": "tower stump",
+     "what": "the kit's KeepStub",
+     "verdict": "kept",
+     "why": "a broken shell open to the sky, never designed for a door; the leader's sleeping place is on the ground in it, so no room is owed"
+    },
+    {
+     "structure": "plinth",
+     "what": "the new plinth, ArgCalPlinth",
+     "verdict": "kept",
+     "why": "the record puts the chest in its hollow, and no held piece has one"
+    }
+   ],
+   "indoors": {
+    "kind": "imperial-ruin",
+    "services": "none",
+    "day": "nobody lives here; the five are in the yard at every hour",
+    "buildings": "none: the record says the post is roofless"
+   },
+   "hostiles": []
+  },
+  "accepted_checks": [
+   {
+    "check": "overlap",
+    "ids": [
+     "imperial-ruin-m7-m61.8G1FYS2JHRKEDV01R1WDKPBS5C",
+     "imperial-ruin-m7-m61.51JWXMK12H4W7W603NSQBYT551"
+    ],
+    "why": "The chest stands on the floor of the plinth's hollow, which the plinth was made for; the rule judges the plinth by its whole box. Seen standing clear in the still."
+   }
+  ]
+ },
+ "agent_saves_applied": [
+  "agent-20261224T075257",
+  "agent-20261224T075438",
+  "agent-20261224T075639",
+  "agent-20261224T081727",
+  "agent-20261224T084537",
+  "agent-20261224T085603",
+  "agent-20261224T092351",
+  "agent-20261224T094317"
+ ]
+}

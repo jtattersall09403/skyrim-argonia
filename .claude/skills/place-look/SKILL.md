@@ -207,7 +207,7 @@ the seams check's reach), the bases drawn from the palette in a seeded shuffled 
 are left clear, and each piece is laid on the ground and cleared from the triangles above the land (its roots in a
 kit piece's buried skirt cut nothing); one that cuts a neighbour above the land is tried as the next base, then
 refused with the neighbour and its distance. The answer lists what it laid, what was already
-dressed and what it refused. Palette groups: `grass`, `fern`, `stone`, `rubble`. One stretch a call, never a place,
+dressed and what it refused. Palette groups: `grass`, `fern`, `stone`, `rubble`. The rock piles in `stone` stand on a grassy plate: use that group where the ground is grass, and `rubble` with `fern` on mud, paving or sand. One stretch a call, never a place,
 and never `place` looped by a script.
 
 ### Laying a thing on a surface

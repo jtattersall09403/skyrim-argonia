@@ -125,6 +125,9 @@
 {"id":"cite-place-give-helstrom-8","kind":"reasoning","title":"place_give:helstrom/8","locator":"place_give:helstrom/8"}
 {"id":"cite-place-give-imperial-ruin-m25-m85-1","kind":"reasoning","title":"place_give:imperial-ruin-m25-m85/1","locator":"place_give:imperial-ruin-m25-m85/1"}
 {"id":"cite-place-give-imperial-ruin-m25-m85-3","kind":"reasoning","title":"place_give:imperial-ruin-m25-m85/3","locator":"place_give:imperial-ruin-m25-m85/3"}
+{"id":"cite-place-give-imperial-ruin-m7-m61-0","kind":"reasoning","title":"place_give:imperial-ruin-m7-m61/0","locator":"place_give:imperial-ruin-m7-m61/0"}
+{"id":"cite-place-give-imperial-ruin-m7-m61-1","kind":"reasoning","title":"place_give:imperial-ruin-m7-m61/1","locator":"place_give:imperial-ruin-m7-m61/1"}
+{"id":"cite-place-give-imperial-ruin-m7-m61-2","kind":"reasoning","title":"place_give:imperial-ruin-m7-m61/2","locator":"place_give:imperial-ruin-m7-m61/2"}
 {"id":"cite-place-give-jal-veesa-0","kind":"reasoning","title":"place_give:jal-veesa/0","locator":"place_give:jal-veesa/0"}
 {"id":"cite-place-give-jal-veesa-1","kind":"reasoning","title":"place_give:jal-veesa/1","locator":"place_give:jal-veesa/1"}
 {"id":"cite-place-give-jal-veesa-10","kind":"reasoning","title":"place_give:jal-veesa/10","locator":"place_give:jal-veesa/10"}
@@ -230,6 +233,10 @@
 {"id":"cite-place-note-imperial-ruin-m25-m85-dangers","kind":"reasoning","title":"place_note:imperial-ruin-m25-m85/dangers","locator":"place_note:imperial-ruin-m25-m85/dangers"}
 {"id":"cite-place-note-imperial-ruin-m25-m85-hooks","kind":"reasoning","title":"place_note:imperial-ruin-m25-m85/hooks","locator":"place_note:imperial-ruin-m25-m85/hooks"}
 {"id":"cite-place-note-imperial-ruin-m25-m85-present","kind":"reasoning","title":"place_note:imperial-ruin-m25-m85/present","locator":"place_note:imperial-ruin-m25-m85/present"}
+{"id":"cite-place-note-imperial-ruin-m7-m61-conflict","kind":"reasoning","title":"place_note:imperial-ruin-m7-m61/conflict","locator":"place_note:imperial-ruin-m7-m61/conflict"}
+{"id":"cite-place-note-imperial-ruin-m7-m61-economy","kind":"reasoning","title":"place_note:imperial-ruin-m7-m61/economy","locator":"place_note:imperial-ruin-m7-m61/economy"}
+{"id":"cite-place-note-imperial-ruin-m7-m61-hooks","kind":"reasoning","title":"place_note:imperial-ruin-m7-m61/hooks","locator":"place_note:imperial-ruin-m7-m61/hooks"}
+{"id":"cite-place-note-imperial-ruin-m7-m61-people","kind":"reasoning","title":"place_note:imperial-ruin-m7-m61/people","locator":"place_note:imperial-ruin-m7-m61/people"}
 {"id":"cite-place-note-inoja-hooks","kind":"reasoning","title":"place_note:inoja/hooks","locator":"place_note:inoja/hooks"}
 {"id":"cite-place-note-jal-veesa-conflict","kind":"reasoning","title":"place_note:jal-veesa/conflict","locator":"place_note:jal-veesa/conflict"}
 {"id":"cite-place-note-jal-veesa-dangers","kind":"reasoning","title":"place_note:jal-veesa/dangers","locator":"place_note:jal-veesa/dangers"}
@@ -381,6 +388,7 @@
 {"id":"extrapolation-docs-design-province-silhouettes-md","kind":"extrapolation","title":"How every place of the province is told apart","locator":"docs/design/province-silhouettes.md"}
 {"id":"extrapolation-docs-design-town-character-md","kind":"extrapolation","title":"the place's character, from its record and the living-towns study","locator":"docs/design/town-character.md"}
 {"id":"extrapolation-newworld-places-giovesse","kind":"extrapolation","title":"the place's character, from its record, the built huts (codex-city-kit-builder 94ea501, cities/gideon/reedrooms.json) and main quest 6","locator":"newworld/places/giovesse"}
+{"id":"extrapolation-newworld-places-imperial-ruin-m7-m61-design-md","kind":"extrapolation","title":"the place's character, from its record and what is built there","locator":"newworld/places/imperial-ruin-m7-m61/design.md"}
 {"id":"extrapolation-newworld-sources-research-cultures-json","kind":"extrapolation","title":"research/cultures.json: culture rust","locator":"newworld/sources/research/cultures.json"}
 {"id":"extrapolation-newworld-story-quests-main-mn13-yaml","kind":"extrapolation","title":"newworld/story/quests/main/mn13.yaml","locator":"newworld/story/quests/main/mn13.yaml"}
 {"id":"extrapolation-newworld-story-quests-main-mn16-yaml","kind":"extrapolation","title":"newworld/story/quests/main/mn16.yaml","locator":"newworld/story/quests/main/mn16.yaml"}

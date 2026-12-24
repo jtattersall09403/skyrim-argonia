@@ -3117,7 +3117,7 @@
     },
     {
      "aspect": "present",
-     "text": "Roofless, with a standing gate arch and wall; scavengers sleep in its corners.",
+     "text": "Roofless and half sunk in mud, with its gate arch and parts of its wall still standing. Scavengers sleep in its corners.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3134,7 +3134,7 @@
     },
     {
      "aspect": "people",
-     "text": "The roofless waystation has no residents. Scavengers sleep in its corners as they pass along the northern road.",
+     "text": "Nobody lives at the waystation. Five scavengers are camped in it: Sevran Uvenas, who leads them, and four who prise metal out of the walls for him. They sleep in its corners and move on when there is nothing left to take.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3242,6 +3242,42 @@
       {
        "kind": "reasoning",
        "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
+      }
+     ]
+    },
+    {
+     "aspect": "idea",
+     "text": "A Legion road post has sunk so far into the marsh that its walls stand no higher than a hut. The scavengers camped in it have taken nearly all its metal, and they have prised open the plinth under its stone eagle.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "extrapolation",
+       "title": "the place's character, from its record and what is built there",
+       "locator": "newworld/places/imperial-ruin-m7-m61/design.md"
+      }
+     ]
+    },
+    {
+     "aspect": "conflict",
+     "text": "Sevran Uvenas opened the plinth by himself, locked what he found there and has not told the other four what it was. They have carried metal for him for weeks, and they want their share.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "extrapolation",
+       "title": "the place's character, from its record and what is built there",
+       "locator": "newworld/places/imperial-ruin-m7-m61/design.md"
+      }
+     ]
+    },
+    {
+     "aspect": "arrival",
+     "text": "Coming over the rise from Jal-Veesa, the player looks down on the gate arch and sees the stone eagle through it. The lookout sits by the last piece of the east wall, close to the gate. Further in, one of the others is cooking at the fire.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "extrapolation",
+       "title": "the place's character, from its record and what is built there",
+       "locator": "newworld/places/imperial-ruin-m7-m61/design.md"
       }
      ]
     }

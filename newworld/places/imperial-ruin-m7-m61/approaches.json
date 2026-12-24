@@ -1,0 +1,47 @@
+{
+ "idea": "A Legion road post whose gate arch still stands: from the rise the arch frames the stone eagle in the yard, and the scavengers round it.",
+ "heart": [
+  -86029.0,
+  194398.0
+ ],
+ "landmarks": [
+  {
+   "id": "arch",
+   "name": "the gate arch",
+   "refs": [
+    "imperial-ruin-m7-m61.XX3MXEBDZ4Y22VQMD21ZH97ED8"
+   ]
+  },
+  {
+   "id": "eagle",
+   "name": "the eagle on its plinth",
+   "refs": [
+    "imperial-ruin-m7-m61.EAGLEXSTONE"
+   ]
+  }
+ ],
+ "ways": [
+  {
+   "id": "gate",
+   "name": "the old road through the gate arch",
+   "kind": "path",
+   "threshold": [
+    -85819.0,
+    193425.0
+   ],
+   "why": "the old Legion road comes over the rise from the Jal-Veesa side and through the arch",
+   "landmark": "arch"
+  },
+  {
+   "id": "draw",
+   "name": "the way up from the draw",
+   "kind": "path",
+   "threshold": [
+    -85287.0,
+    195630.0
+   ],
+   "why": "the north-east corner of the wall has fallen, and the old road leaves that way; it brings a sneaking player to the open side of the plinth, behind the lookout",
+   "landmark": "eagle"
+  }
+ ]
+}

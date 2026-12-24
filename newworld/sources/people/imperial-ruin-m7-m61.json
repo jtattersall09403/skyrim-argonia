@@ -1,0 +1,190 @@
+{
+ "place_id": "imperial-ruin-m7-m61",
+ "about": "Calvian Waystation's people as world facts. Placement is in newworld/places/imperial-ruin-m7-m61/people.jsonl under the same ids. Nobody lives at the ruin: a band of five scavengers is camped in it. They are always hostile, so none of them has a talk sheet. When quest 12 of the Chainbreakers' line runs, Ah-Kesh camps here with hired scavengers and is the boss.",
+ "guard_name": "Scavenger",
+ "guard_body": "band",
+ "households": [
+  {
+   "id": "imperial-ruin-m7-m61.household.band",
+   "home_space": "exterior",
+   "name": null
+  }
+ ],
+ "people": [
+  {
+   "id": "imperial-ruin-m7-m61.GG9EHA87A2REJFB91C1MBWGGCN",
+   "name": "Sevran Uvenas",
+   "sex": "male",
+   "race": "DarkElfRace",
+   "household": {
+    "id": "imperial-ruin-m7-m61.household.band",
+    "role": "head"
+   },
+   "role": "leader",
+   "trade": "leads the scavengers and sells what they pull out of the ruins; carries the key to the chest in the plinth",
+   "wealth": "W4",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He used to buy scrap in Stormhold and paid others to go and look for it. He now does the looking himself, with hired hands, because the profit is better. He opened the plinth one night while the others slept, and he has told them it was empty.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:imperial-ruin-m7-m61/people",
+      "place_note:imperial-ruin-m7-m61/conflict",
+      "place_give:imperial-ruin-m7-m61/1"
+     ]
+    }
+   ],
+   "relations": [],
+   "age_band": "grown",
+   "age_band_why": "one of a scavenging band"
+  },
+  {
+   "id": "imperial-ruin-m7-m61.MZTG8W20YS6KS1JQY2XBV365W7",
+   "name": "Scavenger",
+   "sex": "male",
+   "race": "BretonRace",
+   "household": {
+    "id": "imperial-ruin-m7-m61.household.band",
+    "role": "levy"
+   },
+   "role": "guard",
+   "trade": "cooks for the band and sorts the scrap metal by the fire",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He cooks because nobody else will, and he sorts the metal because it keeps him near the fire. He has worked out what the band should have earned this month and it is more than they were paid.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:imperial-ruin-m7-m61/people",
+      "place_note:imperial-ruin-m7-m61/conflict",
+      "place_give:imperial-ruin-m7-m61/0"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "imperial-ruin-m7-m61.GG9EHA87A2REJFB91C1MBWGGCN",
+     "kind": "works-for"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "one of a scavenging band"
+  },
+  {
+   "id": "imperial-ruin-m7-m61.Q1PRN9HWECREDJ62WZA9BZV9RD",
+   "name": "Scavenger",
+   "sex": "male",
+   "race": "KhajiitRace",
+   "household": {
+    "id": "imperial-ruin-m7-m61.household.band",
+    "role": "levy"
+   },
+   "role": "guard",
+   "trade": "keeps the fire and the watch at night",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "He sees well in the dark, so he has the night watch. He heard stone being moved the night the plinth was opened and has kept quiet about it so far.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:imperial-ruin-m7-m61/people",
+      "place_note:imperial-ruin-m7-m61/conflict",
+      "place_give:imperial-ruin-m7-m61/0"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "imperial-ruin-m7-m61.GG9EHA87A2REJFB91C1MBWGGCN",
+     "kind": "works-for"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "one of a scavenging band"
+  },
+  {
+   "id": "imperial-ruin-m7-m61.DRFQRDEK0WGDNWHZGF5CYPYAKS",
+   "name": "Scavenger",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "household": {
+    "id": "imperial-ruin-m7-m61.household.band",
+    "role": "levy"
+   },
+   "role": "guard",
+   "trade": "watches the way down to the draw on the north side, and knows the marsh paths",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "The band pays him because he can find a dry way through the marsh with a loaded sack. He sleeps sitting up beside the wall, a little at a time, and does not use a bed.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:imperial-ruin-m7-m61/people",
+      "place_note:imperial-ruin-m7-m61/conflict",
+      "place_give:imperial-ruin-m7-m61/0"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "imperial-ruin-m7-m61.GG9EHA87A2REJFB91C1MBWGGCN",
+     "kind": "works-for"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "one of a scavenging band"
+  },
+  {
+   "id": "imperial-ruin-m7-m61.DHKWFE71BPPKKA8YSW5X355GBB",
+   "name": "Scavenger",
+   "sex": "female",
+   "race": "DarkElfRace",
+   "household": {
+    "id": "imperial-ruin-m7-m61.household.band",
+    "role": "levy"
+   },
+   "role": "guard",
+   "trade": "watches the gate with a crossbow from the last piece of the east wall",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She came with Sevran Uvenas from Stormhold and is the only one of the four he trusts. She sleeps closest to the gate so that nobody can leave with a sack at night without passing her.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:imperial-ruin-m7-m61/people",
+      "place_note:imperial-ruin-m7-m61/conflict",
+      "place_give:imperial-ruin-m7-m61/0"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "imperial-ruin-m7-m61.GG9EHA87A2REJFB91C1MBWGGCN",
+     "kind": "works-for"
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "one of a scavenging band"
+  }
+ ]
+}

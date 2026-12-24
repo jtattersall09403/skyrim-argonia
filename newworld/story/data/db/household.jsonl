@@ -78,6 +78,7 @@
 {"id":"helstrom.household.XeechLeelWardensQuarters","place_id":"helstrom","home_space":"XeechLeelWardensQuarters"}
 {"id":"helstrom.household.levy-camp","place_id":"helstrom","home_space":"exterior"}
 {"id":"imperial-ruin-m25-m85.household.WatchCellar","place_id":"imperial-ruin-m25-m85","home_space":"WatchCellar"}
+{"id":"imperial-ruin-m7-m61.household.band","place_id":"imperial-ruin-m7-m61","home_space":"exterior"}
 {"id":"jal-veesa.household.CormarisBarracks","place_id":"jal-veesa","home_space":"AltenBunkhouse"}
 {"id":"jal-veesa.household.CormarisBlacksmithHouse","place_id":"jal-veesa","home_space":"SeekhatAccommodationHut"}
 {"id":"jal-veesa.household.CormarisCornerclub","place_id":"jal-veesa","home_space":"SeekhatTreeminderHut"}

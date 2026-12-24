@@ -145,6 +145,10 @@
 {"place_id":"imperial-ruin-m25-m85","space_id":"WatchCellar","ref_id":"imperial-ruin-m25-m85.LOOK007XCPLACE","source_id":"cite-newworld-story-quests-main-mn06-yaml"}
 {"place_id":"imperial-ruin-m25-m85","space_id":"exterior","ref_id":"imperial-ruin-m25-m85.LOOK018XCPLACE","source_id":"cite-place-give-imperial-ruin-m25-m85-1"}
 {"place_id":"imperial-ruin-m25-m85","space_id":"exterior","ref_id":"imperial-ruin-m25-m85.LOOK019XCPLACE","source_id":"cite-place-give-imperial-ruin-m25-m85-3"}
+{"place_id":"imperial-ruin-m7-m61","space_id":"exterior","ref_id":"LAY5AF7FECF6CPLACE","source_id":"cite-place-note-imperial-ruin-m7-m61-conflict"}
+{"place_id":"imperial-ruin-m7-m61","space_id":"exterior","ref_id":"LAY9713AD0874PLACE","source_id":"cite-place-note-imperial-ruin-m7-m61-economy"}
+{"place_id":"imperial-ruin-m7-m61","space_id":"exterior","ref_id":"imperial-ruin-m7-m61.8G1FYS2JHRKEDV01R1WDKPBS5C","source_id":"cite-place-give-imperial-ruin-m7-m61-2"}
+{"place_id":"imperial-ruin-m7-m61","space_id":"exterior","ref_id":"imperial-ruin-m7-m61.8G1FYS2JHRKEDV01R1WDKPBS5C","source_id":"cite-place-note-imperial-ruin-m7-m61-hooks"}
 {"place_id":"jal-veesa","space_id":"AltenBunkhouse","ref_id":"King of the Murkmire.esp:0F278B","source_id":"cite-place-wealth-jal-veesa"}
 {"place_id":"jal-veesa","space_id":"AltenBunkhouse","ref_id":"King of the Murkmire.esp:0F7B07","source_id":"cite-person-jal-veesa-1zd5fp21nh5g9gmn9pejnwe58e"}
 {"place_id":"jal-veesa","space_id":"AltenBunkhouse","ref_id":"King of the Murkmire.esp:0F7B07","source_id":"cite-place-wealth-jal-veesa"}

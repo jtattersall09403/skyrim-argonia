@@ -1,0 +1,337 @@
+{
+ "place_id": "imperial-ruin-m7-m61",
+ "about": "Calvian Waystation's stock (place-stock): a ruined road post held by five scavengers. The chest in the plinth is the boss chest and the courier's hoard at the reward band's tier; the rest is what the band carries and has pulled out of the walls.",
+ "facts": {
+  "wealth": null,
+  "ceiling": "T4",
+  "open": "T3",
+  "danger": "D4",
+  "why": "ruined: no residents' wealth; the reward band D4 sets it (T4 at the hardest spot, T3 along the way)"
+ },
+ "goods": [
+  {
+   "good": "salvage",
+   "relation": "trades",
+   "why": "the scavengers carry off the post's metal (place note: economy)",
+   "cites": [
+    "place_note:imperial-ruin-m7-m61/economy"
+   ]
+  }
+ ],
+ "containers": [
+  {
+   "ref": "imperial-ruin-m7-m61.8G1FYS2JHRKEDV01R1WDKPBS5C",
+   "space": "exterior",
+   "kind": "chest",
+   "lock": "Expert",
+   "security": "S4",
+   "tier": "T4",
+   "gold": 700,
+   "items": [
+    {
+     "item": "Skyrim.esm:068523",
+     "count": 1,
+     "worn": false,
+     "why": "a flawless sapphire: a Legion officer sent it home by courier and it never left the post"
+    },
+    {
+     "item": "Skyrim.esm:068522",
+     "count": 1,
+     "worn": false,
+     "why": "a flawless ruby from the same packet"
+    },
+    {
+     "item": "Skyrim.esm:02E4F4",
+     "count": 3,
+     "worn": false,
+     "why": "greater soul gems, sent for the Legion's battlemages; what a player at this level wants for an enchantment"
+    },
+    {
+     "item": "1AncientImperial.esp:00000A",
+     "count": 1,
+     "worn": false,
+     "why": "the courier's own sword, of the old Legion pattern"
+    }
+   ],
+   "key": {
+    "name": "Plinth Chest Key",
+    "person": "imperial-ruin-m7-m61.GG9EHA87A2REJFB91C1MBWGGCN",
+    "why": "the leader locked the chest again and carries the key"
+   },
+   "why": "the boss chest in the plinth's hollow (record give 2) and the courier's hoard (record hooks): Legion pay and a packet of stones, at the reward band's own tier (D4, T4), behind an Expert lock",
+   "cites": [
+    "place_give:imperial-ruin-m7-m61/2",
+    "place_note:imperial-ruin-m7-m61/hooks"
+   ]
+  },
+  {
+   "ref": "LAY5AF7FECF6CPLACE",
+   "space": "exterior",
+   "kind": "chest",
+   "lock": "Apprentice",
+   "security": "S2",
+   "tier": "T3",
+   "gold": 140,
+   "items": [
+    {
+     "item": "Skyrim.esm:0877AB",
+     "count": 1,
+     "worn": false,
+     "why": "a silver ring with a garnet, taken from a traveller"
+    },
+    {
+     "item": "Skyrim.esm:03EADE",
+     "count": 2,
+     "worn": false,
+     "why": "healing potions he has not told the others about"
+    }
+   ],
+   "why": "the leader's own box in the tower stump, locked against his own people",
+   "cites": [
+    "place_note:imperial-ruin-m7-m61/conflict"
+   ]
+  },
+  {
+   "ref": "LAY9713AD0874PLACE",
+   "space": "exterior",
+   "kind": "sack",
+   "lock": null,
+   "security": "S0",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:05ACE4",
+     "count": 3,
+     "worn": false,
+     "why": "iron melted down from the hinges and wall ties of the post"
+    }
+   ],
+   "why": "scrap metal the band has pulled out of the walls (record economy: stripped of any metal)",
+   "cites": [
+    "place_note:imperial-ruin-m7-m61/economy"
+   ]
+  }
+ ],
+ "loose": [],
+ "possessions": [
+  {
+   "person": "imperial-ruin-m7-m61.GG9EHA87A2REJFB91C1MBWGGCN",
+   "why": "Sevran Uvenas, the leader, a Dunmer dealer in scrap from Stormhold, W4",
+   "items": [
+    {
+     "item": "BonemoldWeapons.esp:01AD50",
+     "count": 1,
+     "worn": true,
+     "why": "a chitin sword: Morrowind make, which reaches the valley by river and road",
+     "exception": "a hostile band of scavengers, not the place's levy: their role is the combat role 'guard', and their gear is what a scavenger picks up and buys (record give 0)"
+    },
+    {
+     "item": "Dragonborn.esm:01CD87",
+     "count": 1,
+     "worn": true,
+     "why": "a chitin cuirass, the best armour in the band",
+     "exception": "a hostile band of scavengers, not the place's levy: their role is the combat role 'guard', and their gear is what a scavenger picks up and buys (record give 0)"
+    },
+    {
+     "item": "Dragonborn.esm:01CD86",
+     "count": 1,
+     "worn": true,
+     "why": "chitin boots of the same set",
+     "exception": "a hostile band of scavengers, not the place's levy: their role is the combat role 'guard', and their gear is what a scavenger picks up and buys (record give 0)"
+    },
+    {
+     "item": "Dragonborn.esm:01CD88",
+     "count": 1,
+     "worn": true,
+     "why": "chitin gauntlets of the same set",
+     "exception": "a hostile band of scavengers, not the place's levy: their role is the combat role 'guard', and their gear is what a scavenger picks up and buys (record give 0)"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 45,
+     "worn": false,
+     "why": "carried gold for W4 Comfortable"
+    }
+   ]
+  },
+  {
+   "person": "imperial-ruin-m7-m61.MZTG8W20YS6KS1JQY2XBV365W7",
+   "why": "the cook, a Breton, W2",
+   "items": [
+    {
+     "item": "PrvtI_HeavyArmory.esp:0089C3",
+     "count": 1,
+     "worn": true,
+     "why": "an iron club",
+     "exception": "a hostile band of scavengers, not the place's levy: their role is the combat role 'guard', and their gear is what a scavenger picks up and buys (record give 0)"
+    },
+    {
+     "item": "Cyrodiilic Thief.esp:000872",
+     "count": 1,
+     "worn": true,
+     "why": "a patched leather cuirass",
+     "exception": "a hostile band of scavengers, not the place's levy: their role is the combat role 'guard', and their gear is what a scavenger picks up and buys (record give 0)"
+    },
+    {
+     "item": "Skyrim.esm:013920",
+     "count": 1,
+     "worn": true,
+     "why": "leather boots",
+     "exception": "a hostile band of scavengers, not the place's levy: their role is the combat role 'guard', and their gear is what a scavenger picks up and buys (record give 0)"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 6,
+     "worn": false,
+     "why": "carried gold for W2 Poor"
+    }
+   ]
+  },
+  {
+   "person": "imperial-ruin-m7-m61.Q1PRN9HWECREDJ62WZA9BZV9RD",
+   "why": "the night watch, a Khajiit, W2",
+   "items": [
+    {
+     "item": "WarSickles of the East.esp:000A60",
+     "count": 1,
+     "worn": true,
+     "why": "a war sickle",
+     "exception": "a hostile band of scavengers, not the place's levy: their role is the combat role 'guard', and their gear is what a scavenger picks up and buys (record give 0)"
+    },
+    {
+     "item": "Mercenary Light Iron Armor.esp:000D66",
+     "count": 1,
+     "worn": true,
+     "why": "a light iron cuirass",
+     "exception": "a hostile band of scavengers, not the place's levy: their role is the combat role 'guard', and their gear is what a scavenger picks up and buys (record give 0)"
+    },
+    {
+     "item": "Mercenary Light Iron Armor.esp:000D68",
+     "count": 1,
+     "worn": true,
+     "why": "light iron boots",
+     "exception": "a hostile band of scavengers, not the place's levy: their role is the combat role 'guard', and their gear is what a scavenger picks up and buys (record give 0)"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 8,
+     "worn": false,
+     "why": "carried gold for W2 Poor"
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 1,
+     "worn": false,
+     "why": "a torch for the night watch"
+    }
+   ]
+  },
+  {
+   "person": "imperial-ruin-m7-m61.DRFQRDEK0WGDNWHZGF5CYPYAKS",
+   "why": "the marsh guide, an Argonian, W2",
+   "items": [
+    {
+     "item": "PrvtI_HeavyArmory.esp:00A4EB",
+     "count": 1,
+     "worn": true,
+     "why": "an iron spear, which reaches further than anything in the reeds",
+     "exception": "a hostile band of scavengers, not the place's levy: their role is the combat role 'guard', and their gear is what a scavenger picks up and buys (record give 0)"
+    },
+    {
+     "item": "King of the Murkmire.esp:27F427",
+     "count": 1,
+     "worn": true,
+     "why": "hide wraps of the marsh",
+     "exception": "a hostile band of scavengers, not the place's levy: their role is the combat role 'guard', and their gear is what a scavenger picks up and buys (record give 0)"
+    },
+    {
+     "item": "King of the Murkmire.esp:27F428",
+     "count": 1,
+     "worn": true,
+     "why": "hide bracers",
+     "exception": "a hostile band of scavengers, not the place's levy: their role is the combat role 'guard', and their gear is what a scavenger picks up and buys (record give 0)"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 5,
+     "worn": false,
+     "why": "carried gold for W2 Poor"
+    }
+   ]
+  },
+  {
+   "person": "imperial-ruin-m7-m61.DHKWFE71BPPKKA8YSW5X355GBB",
+   "why": "the lookout, a Dunmer woman, W2",
+   "items": [
+    {
+     "item": "Dawnguard.esm:000801",
+     "count": 1,
+     "worn": true,
+     "why": "a crossbow, traded to the valley from Imperial posts and Dunmer holdouts",
+     "exception": "a hostile band of scavengers, not the place's levy: their role is the combat role 'guard', and their gear is what a scavenger picks up and buys (record give 0)"
+    },
+    {
+     "item": "Dawnguard.esm:000BB3",
+     "count": 25,
+     "worn": false,
+     "why": "her bolts",
+     "exception": "a hostile band of scavengers, not the place's levy: their role is the combat role 'guard', and their gear is what a scavenger picks up and buys (record give 0)"
+    },
+    {
+     "item": "Skyrim.esm:01397E",
+     "count": 1,
+     "worn": true,
+     "why": "an iron dagger",
+     "exception": "a hostile band of scavengers, not the place's levy: their role is the combat role 'guard', and their gear is what a scavenger picks up and buys (record give 0)"
+    },
+    {
+     "item": "NetchLeather.esp:000D63",
+     "count": 1,
+     "worn": true,
+     "why": "a netch leather cuirass, local to the valley",
+     "exception": "a hostile band of scavengers, not the place's levy: their role is the combat role 'guard', and their gear is what a scavenger picks up and buys (record give 0)"
+    },
+    {
+     "item": "NetchLeather.esp:000D62",
+     "count": 1,
+     "worn": true,
+     "why": "netch leather boots",
+     "exception": "a hostile band of scavengers, not the place's levy: their role is the combat role 'guard', and their gear is what a scavenger picks up and buys (record give 0)"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 9,
+     "worn": false,
+     "why": "carried gold for W2 Poor"
+    }
+   ]
+  }
+ ],
+ "traders": [],
+ "deliveries": [
+  {
+   "give_seq": 0,
+   "by": "person",
+   "person": "imperial-ruin-m7-m61.DHKWFE71BPPKKA8YSW5X355GBB",
+   "status": "delivered",
+   "why": "the four scavengers, asleep and awake in the corners of the ruin; this one watches the gate"
+  },
+  {
+   "give_seq": 1,
+   "by": "person",
+   "person": "imperial-ruin-m7-m61.GG9EHA87A2REJFB91C1MBWGGCN",
+   "status": "delivered",
+   "why": "Sevran Uvenas, their leader, in the tower corner"
+  },
+  {
+   "give_seq": 2,
+   "by": "container",
+   "ref": "imperial-ruin-m7-m61.8G1FYS2JHRKEDV01R1WDKPBS5C",
+   "status": "delivered",
+   "why": "the locked chest in the plinth's hollow, at the reward band's tier (T4)"
+  }
+ ],
+ "taken_out": [],
+ "owner_kept": []
+}

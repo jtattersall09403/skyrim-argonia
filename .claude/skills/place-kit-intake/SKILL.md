@@ -31,6 +31,22 @@ programme's `rooms` (`place-design`, What each door gives) in the same sitting, 
 built. `python -m tools.places serves <place>` has no fault before the rooms are placed: a room with no use is
 settled while its shell is empty, never after it is furnished.
 
+## A small site from pieces already exported
+
+A ruin, a camp or a post made only of kit pieces the game has already is composed, not rebuilt. In a worktree of the
+kit repository on the place's own branch, `cities/<place>/ruin.py` lists each piece with its spot in metres from the
+site's middle and its turn, and writes `draft/refs.jsonl` in the staged pose (Calvian's is the pattern). Then:
+1. Read the ground under the site first and choose one street level; the kit's walls are tall, so a low wall is a tall
+   piece standing deep. Set the level by the gate: measure the clear height under its arch.
+2. Leave the site square to the world: the outdoor placing refuses a turned space.
+3. Make a piece only for what no held piece does; its maker script stands beside the composition, its base is one row of
+   `kit_statics.json`, and its docstring says what was tried.
+4. Take the pieces in with section 3's command, with `--sections` as the composition's own name.
+5. Lay a level pad of ground (`land.jsonl`) under each corner that will be furnished, before it is furnished.
+6. Furnish the corners by relation: `draft/outdoors/<space>/` needs its room, furnish and solids files, and the draft needs
+   `spots.json`, `land.npz` (the ground with the pads in it) and the pieces' models under `draft/Data`.
+7. Commit the place's files before the map, the seams check or the build's checks: each reads the place from the commit.
+
 ## 1. Rebuild the kit
 
 A city built on the light kit is remade by the commands in its own `cities/<city>/draft/handover.md`, and hands over
@@ -89,7 +105,9 @@ touches and rerun only the steps of sections 2 to 7 that read them; a kit change
    `~/.argonia/derived/argonia-<ns>/` (decision 0014: made on the machine, never committed). The models' paths must begin
    `argonia\<ns>\`: the asset resolver finds them there, and every update of the play machine sends the folders whose
    names the plugins' own paths hold (`python3 tooling/update_base.py kits <set of game files> <plugin>...` lists
-   them), so a new kit needs no list extended. A kit folder made again after a build is built with again before it is
+   them), so a new kit needs no list extended. Models put into an export by hand come from the kit's own export, never
+   from its `solids` folder, whose files are collision with nothing to see: the intake refuses those, and `draft check`
+   lists every piece of the place that would stand unseen. A kit folder made again after a build is built with again before it is
    sent: the copy stops when the two differ.
 2. `python -m tools.places.kit_intake statics <ProjectDraft> --namespace <ns>` writes one row a model to
    `newworld/sources/own/kit_statics.json`: key `ArgoniaOwn.esp:0E....`, model, bounds, signature. A key once given is

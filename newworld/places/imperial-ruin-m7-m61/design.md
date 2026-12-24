@@ -1,12 +1,10 @@
 # Calvian Waystation: the design
 
 This page sets out what Calvian Waystation is to a player: how it is made, its part in a playthrough, what it holds
-and gives, and the brief for its build from the city kits. Nothing on it is built yet. The owner asked on 20 December
-2026 (#131, item 44) that it be built whole, its minor local quests apart, once the new way of placing things works
-well, and not before: "Calvian way station: build custom using the imperial ruin kit from the Gideon city build kits."
-It is also the slice's first Imperial ruin (owner, #125, 2026-12-14): "use as test case for developing imperial ruins
-skills as part of the skills network". Room contents are planned by
-[room-programme](../../../docs/design/room-programme.md) when the building starts.
+and gives. It was built on 24 December 2026 as the owner asked on 20 December 2026 (#131, item 44): "Calvian way
+station: build custom using the imperial ruin kit from the Gideon city build kits." Its minor local quests are not
+written until he asks for them. It is also the slice's first Imperial ruin (owner, #125, 2026-12-14): "use as test case
+for developing imperial ruins skills as part of the skills network".
 
 ## What it is in our world
 
@@ -21,65 +19,69 @@ in its corners as they pass.
 
 Custom, from the owner's city kits, by his choice (place-source, section 0), taken in by `place-kit-intake`.
 
-**What the Imperial ruin kit offers** (`/home/ubuntu/codex-city-kit-builder`, read 2026-12-20; module docstrings and
-`register_parts`):
-- `kits/blackwood/breach.py`, "Imperial wall and tower remains": the ruined castle of Giovesse. Wall runs on a 6.4 m
-  scarp grid, each a surviving height trace: `RuinFall`, `RuinRake`, `RuinScarp`, `RuinTooth`, `RuinBreach`,
-  `RuinLoophole` (a wall with a window) and `RuinGate`; towers `KeepBelfry`, `KeepRiven`, `KeepBeacon`, `KeepStub`,
-  `KeepOratory`, each with its corner heights and its arches whole or broken to a springer; `KeepWard`, `RuinHaunch`
-  and `RuinScree` (fallen stone); partial arches grow from a surviving jamb.
-- `kits/blackwood/southwatch.py`, "A leaning Imperial signal tower and its dry approaches": Gideon South Watch
-  (`imperial-ruin-m25-m85`, taken in whole): the drum, its apron, stone bank flights (`DeltaGrade`, `DeltaSeat`),
-  pile jetties and the hatch seat of its cellar (`DeltaCellar`).
-- `kits/blackwood/southcellar.py`: South Watch's cellar, one underground load destination of five bays.
-- `kits/blackwood/outpost_parts.py`: a small rubble scatter and the watchtower's registration.
-- `kits/blackwood/hamlet.py`: gable houses at the foot of the Imperial ruin.
-- `cities/gideon/outposts.py` shows how South Watch is set on the map: the Watch article and `Ruin` and `RuinScree`
-  pieces placed round it.
+The composition is `cities/calvian/ruin.py` in the kit repository (branch `build/calvian`), the plinth `plinth.py` and
+the three furnished corners `yard.py` beside it.
 
-**The brief for the kit build.**
-1. A walled yard about 40 m across (the record's footprint), its low wall from `RuinFall`, `RuinRake` and `RuinTooth`
-   runs, broken in two places by `RuinBreach`; `RuinScree` and `RuinHaunch` where it fell.
-2. The standing gate arch, `RuinGate`, facing south toward Jal-Veesa over the rise, the arch whole: the landmark a
-   player sees on cresting the rise.
-3. One corner a `KeepStub` tower, roofless, where the scavengers' leader sleeps; the opposite corner a lean-to of the
-   scavengers' own (their bedrolls and fire in the wall's lee), dressed from held pieces by `place-interiors`.
-4. The plinth with the worn Imperial eagle in the yard's middle, with a hollow under it: the boss chest (record give
-   2) and the courier's hoard (hook).
-5. Half sunk: the kit's ground patch lowers the yard into mud on the side away from the road; reeds round it.
-6. No roof, no interior and no load door, as the record has it ("roofless"); a cellar is not asked for.
-7. Everything placed the kit's way (free space found from the real triangles first); nothing Nordic among what is
-   added.
+- **The yard** is 32 m by 26 m on the shelf west of the draw. Every piece stands on one buried street level, so the
+  ground lies well up the walls: a low broken wall is what shows.
+- **The gate arch** is the kit's round arch, 6.4 m wide, in the south wall. From the rise a player sees sky through it,
+  and the eagle beyond. It is the landmark, and the silhouette is one arch between two stretches of broken wall.
+- **The walls** are eleven broken lengths of the ruin family (`RuinTooth`, `RuinBreach`, `RuinGate`, `RuinFall`,
+  `RuinRake`, `RuinScarp`). The west side is whole enough to sleep behind; the north-east corner has fallen into the draw.
+- **The tower** is one `KeepStub` at the north-west corner, a broken shell open to the sky. Neither it nor the walls were
+  designed for a door, so no room is owed.
+- **The plinth** is a new piece. Tried first: the kit's `Plinth` and `DucalBase` and Skyrim's Imperial blocks, all solid,
+  and the record puts a chest in a hollow. Its hollow opens north, away from the gate, with its slab lying in the mud beside it.
+- **The eagle** is held: Black Marsh's stone bird statue (`Black Marsh North.esp:15190E`), its wings raised. No held set
+  has an Imperial eagle; tried were Skyrim's hawk pieces (Nordic) and Valenwood's griffin. The still shows a worn stone
+  eagle.
+- **The ground** is lowered in the yard by local patches, one level pad each for the camp, the tower floor, the plinth and
+  the lookout.
+- **The old road** comes over the rise from the Jal-Veesa side, through the arch, past the plinth and out at the fallen
+  corner. It is trodden mud.
+- **No banner or sign**: the Legion stripped the post and scavengers hide whose a camp is.
 
 ## Its part in a playthrough
 
 Measured 2026-12-20 from the records: danger band D4; strength D4 (its boss), reach D3 (from the rootworm stop at
-Jal-Veesa), reward D4; hostile. Its record point is 270 m north of Jal-Veesa's (moved there 2026-12-20, below), 270 m
+Jal-Veesa), reward D4; hostile. Its middle is 270 m north of Jal-Veesa's (moved there 2026-12-20, below), 270 m
 across the marsh on foot from the rootworm stop. No main quest sends the player there; quest 12 of the Chainbreakers'
 line, The Catch-Captain, does.
 
-Role: **early warning**. It stands just over the rise north of the first village in a deadly band: found in the
-first hours by a player who wanders north, fought later. Its scavengers are fixed at the band (D4, foes about level 35: four in the corners and their leader) and
-its reward is the band's in full (tier T4; the boss chest worth at least 700); nothing is softened because it is near
-the start (0035).
+Role: **early warning**. It stands just over the rise north of the first village in a deadly band: found in the first
+hours by a player who wanders north, fought later. Its five foes are fixed at the band and so is its reward; nothing is
+softened because it is near the start (0035).
 
-What it gives, and when:
-1. **Warned of**: Jal-Veesa's wardens or a trader on the road tell the player that the scavengers at the old Legion
-   post kill travellers, by name and direction (a line for `talk-write` at Jal-Veesa, from the existing record, no new
-   person).
-2. **Its danger plain before it hurts**: the scavengers' fire smoke over the rise, and a stripped body on the slope
-   before the arch.
-3. **The return**: the four scavengers and their leader, the boss chest in the plinth's hollow (gives 0 to 2), and the
-   courier's hoard: Legion pay and a courier's sealed dispatch, a hook for a later quest.
+**What the player gets, and what it costs.**
+
+| what | where | worth | how it is got |
+| --- | --- | --- | --- |
+| the Legion courier's chest: 700 gold, a flawless sapphire, a flawless ruby, three greater soul gems, the courier's sword | the hollow of the plinth | about 1,900 gold in all, the full reward of a D4 place (T4) | the leader's key, or an Expert lock |
+| the leader's chitin sword and armour | on him | T3, about 700 gold | by killing him |
+| the leader's own box: 140 gold, a silver ring, two healing potions | the tower corner | T3 | an Apprentice lock |
+| the iron they have pulled out of the walls | the sack by the fire | a few bars for a smith | taken |
+
+The soul gems are the piece a player of that level can use at once; the gold and the two stones pay for
+training. The chest is worth more than any one foe carries, and the whole is worth the fight with five.
+
+**Three ways to it.** Through the arch, in sight of the lookout's crossbow. Up the draw on the north-east side, where the
+wall has fallen and one man watches: the hollow opens on that side, so a thief can pick the lock without passing the
+fire. Or by day against by night: the night watch sleeps by day, and the cook, the lookout and the leader sleep by night.
+
+**What it warns of.** Jal-Veesa's talk of the scavengers and the sight of a crossbow by the arch tell a new player to
+turn back; the eagle seen through the arch tells them what to come back for.
 
 Not a second copy: Nenria, its neighbour to the south, is an Ayleid ruin of the dead; Calvian is a ruin held by the
 living, a fight against people.
 
 ## Its people
 
-The record: no residents; scavengers sleep in its corners (`people`, `present`), four of them and their leader (gives
-0 and 1). They are a band with no beds of the place's own and no patrol beyond the yard, as South Watch's smugglers are.
-Their names and gear come from `place-people` and `place-stock` at the build.
+Nobody lives here. Five scavengers are camped in it, all hostile, so nobody talks:
+- Sevran Uvenas, a Dunmer dealer in scrap from Stormhold, in the tower corner. He opened the plinth at night, locked the
+  chest again and told the others it was empty. He carries the key.
+- The cook, by the fire in the south-west corner, and the night watch, who sleeps while the cook works.
+- The lookout, with a crossbow, at the last piece of the east wall. Hers is the bed nearest the gate.
+- The guide, an Argonian, above the draw. He has no bed.
 
 ## Ties
 
@@ -106,4 +108,8 @@ line.
 
 ## Designed and not yet built
 
-Everything on this page.
+- The stripped body on the slope before the arch.
+- The courier's sealed dispatch in the chest (it is a readable, and belongs to the quest that uses it).
+- The warning at Jal-Veesa (a line for `talk-write`).
+- Ah-Kesh and his strongbox, when quest 12 is built: his fire is the cook's fire, his bed the tower's, his strongbox the
+  plinth's chest, and a sneaking player comes up the draw to the plinth's open side.

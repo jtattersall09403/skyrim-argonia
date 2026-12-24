@@ -26713,6 +26713,25 @@
   "kit": "ARGGidStreetTrough",
   "namespace": "gideon"
  },
+ "ArgoniaOwn.esp:0E057E": {
+  "edid": "ArgoniaKitGideon_ArgCalPlinth",
+  "model": "Argonia/Gideon/ArgCalPlinth.nif",
+  "bounds": [
+   [
+    -222,
+    -174,
+    -42
+   ],
+   [
+    105,
+    106,
+    137
+   ]
+  ],
+  "sig": "STAT",
+  "kit": "ArgCalPlinth",
+  "namespace": "gideon"
+ },
  "ArgoniaOwn.esp:0F0000": {
   "edid": "ArgoniaKitTownware_ApronRail",
   "model": "Argonia/Townware/ApronRail.nif",
