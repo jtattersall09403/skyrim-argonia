@@ -95,6 +95,15 @@ def repeated(table: dict, most: float = 0.2) -> dict:
     return {k: v for k, v in sorted(n.items(), key=lambda q: -q[1]) if v > max(3, most * len(rows))}
 
 
+def stamp(d: Path, key: str, answered: bool) -> None:
+    """A space's key, written only when its run gave an answer: a run that broke leaves an older run's answer beside it,
+    which must not pass for this one's."""
+    if answered:
+        (d / "key").write_text(key)
+    else:
+        (d / "key").unlink(missing_ok=True)
+
+
 def fill(place: str, only: list, out: Path, jobs: int, people: bool, again: bool = False) -> dict:
     from tools.places import layout
 
@@ -137,7 +146,7 @@ def fill(place: str, only: list, out: Path, jobs: int, people: bool, again: bool
                 full = json.loads(f.read_text()) if f.exists() and f.stat().st_mtime >= at else {}
                 done[k] = dict(verdict=full.get("verdict", "failed"), counts=full.get("counts"), seconds=round(time.time() - at),
                                cpu=(full.get("seconds") or {}).get("cpu"), walking=(full.get("walking") or {}).get("status"))
-                (out / slug(k) / "key").write_text(keys[k])
+                stamp(out / slug(k), keys[k], bool(full))
                 print(f"{k}: {done[k]}", flush=True)
     ops = [o for r in rows for f in [out / slug(r["space"]) / "ops.json"] if done[r["space"]]["verdict"] == "clear" for o in json.loads(f.read_text())]
     (out / "ops.json").write_text(json.dumps(ops, indent=1))

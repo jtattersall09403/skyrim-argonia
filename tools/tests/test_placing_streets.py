@@ -133,6 +133,17 @@ class Draft(unittest.TestCase):
         self.assertEqual([o["op"] for o in besides([gone, add], {"A"})], ["ref.remove", "ref.add"])
         self.assertEqual([o["n"] for o in besides([gone, add], {"A"})], [10 ** 6, 10 ** 6 + 1])
 
+    def test_a_run_that_broke_is_run_again(self):
+        import tempfile
+        from pathlib import Path
+
+        from tools.places.placing.streets import stamp
+        with tempfile.TemporaryDirectory() as d:
+            stamp(Path(d), "a", True)
+            self.assertEqual((Path(d) / "key").read_text(), "a")
+            stamp(Path(d), "b", False)
+            self.assertFalse((Path(d) / "key").exists())
+
     def test_a_set_that_stands_in_space_after_space_is_said(self):
         from tools.places.placing.streets import repeated
         rows = [{"sets": ["wall bench", {"set": "feed"}]}] * 5 + [{"sets": ["clay urns"]}] * 3 + [{"bare": True}]
