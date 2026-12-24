@@ -276,3 +276,6 @@ No place has a marvel. The dead of five of them only fight.
   24 December 2026, 19:25 UTC). The records follow FORMAT.md, the form that `region_rewrite` names, with `name_from`, `lore` (what is documented,
   its source, what is changed) and `design` (the fields that FORMAT.md lists for a design, with `kits` and `made.pieces`) inside each record. The
   Okuwun records are laid out the same way.
+- `newworld/places/helstrom/promises.jsonl` (p222, p238, p239) quotes three ties word for word: the chimes from Nacydes, and Yuva-Goli's jar and
+  station. Their words change with `ties.json`, so Helstrom's rows are taken again after the merge. What Helstrom owes does not change.
+- The brief's `git restore` line is refused by the repository's shell guard. The checks were run in throwaway worktrees of this branch.
