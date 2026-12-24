@@ -34,5 +34,11 @@
   "old": "drowned a raft-boy who saw his cargo",
   "new": "killed a raft-boy who saw his cargo",
   "why": "no Argonian drowns"
+ },
+ {
+  "file": "newworld/sources/research/regions/southeast.json",
+  "old": "Fort Swiftmoth, beside the road, has stood empty since the secession.",
+  "new": "The Legion left Fort Swiftmoth, beside the road, at the secession. Travelling families and smugglers sleep in it now.",
+  "why": "the keep is used, as its record and two quests say"
  }
 ]

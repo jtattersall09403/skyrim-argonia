@@ -28,7 +28,260 @@
    "other_owed": "The sealed gate from which the booming comes.",
    "open": null,
    "said": [
-    "place_note:echo-deep/hooks"
+    "place_note:echo-deep/present",
+    "place_note:echo-deep/under"
+   ]
+  },
+  {
+   "id": "badal.hist-and-clay-quarrel",
+   "who": "Badal elders and families",
+   "home": "badal",
+   "other": "aroxhu",
+   "kind": "kin",
+   "people": [],
+   "tie": "Badal buries and hatches at Aroxhu's Hist, and mound-builders from Aroxhu settled it. Badal's elders speak to the Aroxhu elders, and the two quarrel over clay banks.",
+   "home_owed": "An elder who speaks for Badal and talk of the quarrel.",
+   "other_owed": "Aroxhu's elders and the clay-bank quarrel.",
+   "open": null,
+   "said": [
+    "place_note:badal/people",
+    "place_note:badal/history",
+    "place_note:badal/present"
+   ]
+  },
+  {
+   "id": "bell-station.bell-station-basin",
+   "who": "Bell Station divers",
+   "home": "bell-station",
+   "other": "sunken-ruin-30-m101",
+   "kind": "works",
+   "people": [],
+   "tie": "The divers of Bell Station refill the summit basin.",
+   "home_owed": "Give Bell Station divers who refill the basin.",
+   "other_owed": "Place the summit basin to be refilled.",
+   "open": null,
+   "said": [
+    "place_note:sunken-ruin-30-m101/people"
+   ]
+  },
+  {
+   "id": "bell-station.spire-shrine",
+   "who": "the divers of Bell Station",
+   "home": "bell-station",
+   "other": "sunken-ruin-30-m101",
+   "kind": "works",
+   "people": [],
+   "tie": "The divers of Bell Station refill the basin of Hist-sap in the shrine on the ruin's summit, and they pray there before they go in.",
+   "home_owed": "Divers at Bell Station who talk of the shrine and of praying there before a dive.",
+   "other_owed": "The shrine on the summit with its basin of sap, and signs that the divers come there to pray.",
+   "open": null,
+   "said": [
+    "place_note:sunken-ruin-30-m101/people",
+    "place_note:sunken-ruin-30-m101/look"
+   ]
+  },
+  {
+   "id": "fort-gysilla.shalaia-gysilla-toll",
+   "who": "Fort Gysilla garrison",
+   "home": "fort-gysilla",
+   "other": "shalaia",
+   "kind": "guards",
+   "people": [],
+   "tie": "A patrol from Fort Gysilla visits Shalaia, and a trader of the village will not go past the fort without company.",
+   "home_owed": "A patrol that goes to Shalaia.",
+   "other_owed": "The patrol's visits, and a trader who speaks of the road past the fort.",
+   "open": null,
+   "said": [
+    "place_note:shalaia/present"
+   ]
+  },
+  {
+   "id": "inoio.hatching-and-ferry-master",
+   "who": "Inoio families and ferry-master",
+   "home": "inoio",
+   "other": "uluo",
+   "kind": "travels",
+   "people": [],
+   "tie": "Inoio hatching families walk to Uluo. The elder at Uluo chooses the ferry-master, and the ferry-master tells the elder what crossed.",
+   "home_owed": "Families absent when walking to hatch, and a ferry-master chosen by an elder.",
+   "other_owed": "The hatching ground and the elder who chooses and hears of the ferry.",
+   "open": "",
+   "said": [
+    "place_note:inoio/people",
+    "place_note:inoio/economy"
+   ]
+  },
+  {
+   "id": "oju.hatching-walk-to-lilmoth",
+   "who": "the hatching families and boatmen of Oju",
+   "home": "oju",
+   "other": "lilmoth",
+   "kind": "travels",
+   "people": [],
+   "tie": "Oju's hatching families walk the long way to the Lilmoth tree, and Lilmoth boatmen sleep at Oju's hostel.",
+   "home_owed": "Lilmoth boatmen in the hostel, and hatchling families who talk of the walk.",
+   "other_owed": "Lilmoth's Hist as the tree that Oju uses.",
+   "open": "",
+   "said": [
+    "place_note:oju/people",
+    "place_note:oju/economy"
+   ]
+  },
+  {
+   "id": "shalaia.shalaia-goods-to-truowa",
+   "who": "Shalaia raft-families",
+   "home": "shalaia",
+   "other": "truowa",
+   "kind": "trades",
+   "people": [],
+   "tie": "The raft-families of Shalaia sell shellfish, dried fish and salt to Truowa's lighters, and rice and tools come back by raft.",
+   "home_owed": "Place shellfish, dried fish and salt on the rafts.",
+   "other_owed": "Give Truowa lighters who buy and send back rice and tools.",
+   "open": null,
+   "said": [
+    "place_note:shalaia/economy"
+   ]
+  },
+  {
+   "id": "shalaia.shalaia-trader-safe-passage",
+   "who": "Trader needing safe passage",
+   "home": "shalaia",
+   "other": "fort-gysilla",
+   "kind": "hook",
+   "people": [],
+   "tie": "A trader needs safe passage on the road between Fort Gysilla and Truowa.",
+   "home_owed": "Give Shalaia a trader who gives the errand.",
+   "other_owed": "Place the fort and Truowa as the two ends of the road.",
+   "open": null,
+   "said": [
+    "place_note:shalaia/present"
+   ]
+  },
+  {
+   "id": "siluo.siluo-hatching-burial",
+   "who": "Siluo families",
+   "home": "siluo",
+   "other": "uluo",
+   "kind": "sent-from",
+   "people": [],
+   "tie": "The families of Siluo go to Uluo for hatching and burial.",
+   "home_owed": "Give Siluo families who speak of going to Uluo.",
+   "other_owed": "Give Uluo a hatching ground and a burial place.",
+   "open": null,
+   "said": [
+    "place_note:siluo/people"
+   ]
+  },
+  {
+   "id": "siluo.siluo-reed-trade",
+   "who": "Siluo reed-cutters",
+   "home": "siluo",
+   "other": "uluo",
+   "kind": "trades",
+   "people": [],
+   "tie": "The reed-cutters of Siluo sell thatch, mat-reed and eel traps at Uluo and buy salt, iron hooks and cloth.",
+   "home_owed": "Give Siluo reed-cutters with thatch, mat-reed and eel traps for sale.",
+   "other_owed": "Give Uluo buyers of reed goods, and sellers of salt, iron hooks and cloth.",
+   "open": null,
+   "said": [
+    "place_note:siluo/economy",
+    "place_give:siluo/3"
+   ]
+  },
+  {
+   "id": "tapauo.tapauo-rice-uluo",
+   "who": "Tapauo rice rafts",
+   "home": "tapauo",
+   "other": "uluo",
+   "kind": "carries",
+   "people": [],
+   "tie": "The rafts of Tapauo carry rice to Uluo.",
+   "home_owed": "Place rafts loaded with rice.",
+   "other_owed": "Give Uluo a person who receives the rice.",
+   "open": null,
+   "said": [
+    "place_note:tapauo/economy",
+    "place_note:tapauo/present"
+   ]
+  },
+  {
+   "id": "tapauo.tapauo-rice-rafts-archon-lilmoth",
+   "who": "Tapauo rice rafts",
+   "home": "tapauo",
+   "other": "archon",
+   "kind": "carries",
+   "people": [],
+   "tie": "The rafts of Tapauo carry surplus saltrice to Archon and Lilmoth.",
+   "home_owed": "Place rafts loaded with saltrice.",
+   "other_owed": "Give Archon and Lilmoth buyers of saltrice.",
+   "open": "The records give two buyers, so the drafter may split this into one tie for each town.",
+   "said": [
+    "place_note:tapauo/economy"
+   ]
+  },
+  {
+   "id": "xi-inou.xi-inou-missing-raft",
+   "who": "Xi-Inou raft",
+   "home": "xi-inou",
+   "other": "archon",
+   "kind": "hook",
+   "people": [],
+   "tie": "A raft of Xi-Inou that left for Archon did not arrive.",
+   "home_owed": "Give Xi-Inou talk of the missing raft.",
+   "other_owed": "Give Archon someone who awaits the raft.",
+   "open": null,
+   "said": [
+    "place_note:xi-inou/present"
+   ]
+  },
+  {
+   "id": "bell-station.bell-station-ruin-24-m109",
+   "who": "Bell Station divers",
+   "home": "bell-station",
+   "other": "sunken-ruin-24-m109",
+   "kind": "works",
+   "people": [],
+   "tie": "The divers of Bell Station cleared half the ruin and sell the salvage to Lilmoth.",
+   "home_owed": "Give Bell Station divers who cleared half the ruin.",
+   "other_owed": "Place the half-cleared ruin.",
+   "open": null,
+   "said": [
+    "place_note:sunken-ruin-24-m109/people",
+    "place_note:sunken-ruin-24-m109/economy",
+    "place_note:sunken-ruin-24-m109/present"
+   ]
+  },
+  {
+   "id": "bell-station.bell-station-cut-anchor",
+   "who": "Bell Station divers",
+   "home": "bell-station",
+   "other": "sunken-ruin-28-m103",
+   "kind": "works",
+   "people": [],
+   "tie": "The divers of Bell Station send divers to the ruin only in numbers, and they tell of a cut anchor chain.",
+   "home_owed": "Give Bell Station divers who tell of the cut chain.",
+   "other_owed": "Place a cut anchor chain at the ruin.",
+   "open": null,
+   "said": [
+    "place_note:sunken-ruin-28-m103/look",
+    "place_note:sunken-ruin-28-m103/people",
+    "place_note:sunken-ruin-28-m103/present"
+   ]
+  },
+  {
+   "id": "badal.pots-dye-archon",
+   "who": "Badal potters and dyers",
+   "home": "badal",
+   "other": "archon",
+   "kind": "trades",
+   "people": [],
+   "tie": "Badal carries pottery, dyes and saltrice down the river to Archon, and Archon dye-buyers visit Badal.",
+   "home_owed": "Pots and dye on sale and a visiting buyer from Archon.",
+   "other_owed": "Buyers of dye at Archon.",
+   "open": null,
+   "said": [
+    "place_note:badal/economy",
+    "place_note:badal/present"
    ]
   }
  ],
