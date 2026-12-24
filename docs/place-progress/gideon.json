@@ -1,7 +1,7 @@
 {
  "place": "gideon",
- "at": "2026-12-24T20:56:14Z",
- "by": "read from the ledgers of 24 December",
+ "at": "2026-12-24T23:52:55Z",
+ "by": "furnishing agent",
  "items": {
   "rooms": {
    "pct": 98,
@@ -56,6 +56,12 @@
    "why": "stated as done: 436 spots all on the built walking mesh",
    "from": "~/.argonia/state/people-dec24.md:16",
    "at": "2026-12-24T12:50:00Z"
+  },
+  "furnishing": {
+   "pct": 84,
+   "why": "The 59 rooms' floors and walls stand at 84 per cent of the middle of Skyrim's rooms of their kind; 11 are done and the runs of the rest are being written",
+   "from": "~/.argonia/state/furnish-density-gideon.md",
+   "at": "2026-12-24T23:52:55Z"
   }
  }
 }
