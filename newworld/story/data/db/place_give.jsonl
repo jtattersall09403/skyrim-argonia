@@ -930,12 +930,12 @@
 {"place_id":"mine-25-m68","seq":2,"give_kind_id":"combat-creature","detail":"giant white centipedes in the lower seats of the dark theatre","count":1,"reward_kind_id":"treasure","setting":"interior"}
 {"place_id":"mine-25-m68","seq":3,"give_kind_id":"treasure","detail":"the surveyor's bag of gold, silver compass and enchanted boots in the third row of the theatre","count":1}
 {"place_id":"mine-25-m68","seq":4,"give_kind_id":"free-bed","detail":"a cot in the windowless hut, for the day","count":1}
-{"place_id":"mine-28-m65","seq":0,"give_kind_id":"treasure","detail":"the overseer's gold in the hatch under the bed in his house","count":1}
-{"place_id":"mine-28-m65","seq":1,"give_kind_id":"harvest-common","detail":"salt piles at the working face","count":1}
-{"place_id":"mine-28-m65","seq":2,"give_kind_id":"ore-vein","detail":"iron veins in the older shaft","count":1}
-{"place_id":"mine-28-m65","seq":3,"give_kind_id":"combat-creature","detail":"mudcrabs in the spoil heap and by the brine pool","count":1,"reward_kind_id":"treasure","setting":"nearby","spot":"in the spoil heap by the brine pool","bearing_deg":300.0,"distance_m":120.0}
-{"place_id":"mine-28-m65","seq":4,"give_kind_id":"combat-boss","detail":"an old giant mudcrab in its burrow beside the walled gallery","count":1,"reward_kind_id":"boss-chest","setting":"interior"}
-{"place_id":"mine-28-m65","seq":5,"give_kind_id":"boss-chest","detail":"a sealed chest in the walled gallery at the end of the older shaft","count":1}
+{"place_id":"mine-28-m65","seq":0,"give_kind_id":"boss-chest","detail":"a sealed chest in the walled gallery at the end of the older shaft","count":1}
+{"place_id":"mine-28-m65","seq":1,"give_kind_id":"combat-boss","detail":"an old giant mudcrab in its burrow beside the walled gallery","count":1,"reward_kind_id":"boss-chest","setting":"interior"}
+{"place_id":"mine-28-m65","seq":2,"give_kind_id":"harvest-common","detail":"salt piles along the lowest pan and at the working face","count":1}
+{"place_id":"mine-28-m65","seq":3,"give_kind_id":"ore-vein","detail":"iron veins in the older shaft","count":1}
+{"place_id":"mine-28-m65","seq":4,"give_kind_id":"combat-creature","detail":"mudcrabs on the lake shore below the slope","count":1,"reward_kind_id":"treasure","setting":"nearby","spot":"on the lake shore west of the mine","bearing_deg":300.0,"distance_m":120.0}
+{"place_id":"mine-28-m65","seq":5,"give_kind_id":"treasure","detail":"the strongbox of a salt cart that went into the lake","count":1,"setting":"nearby"}
 {"place_id":"mine-5-m64","seq":0,"give_kind_id":"ore-vein","detail":"amethyst and garnet in the first level","count":1}
 {"place_id":"mine-5-m64","seq":1,"give_kind_id":"ore-vein","detail":"iron in the old drift","count":1}
 {"place_id":"mine-5-m64","seq":2,"give_kind_id":"smelter","detail":"in the yard above the adit","count":1}
@@ -1169,11 +1169,11 @@
 {"place_id":"outpost-28-m86","seq":4,"give_kind_id":"treasure","detail":"a scorched pack in the ditch where the wamasu lie, with a merchant's gold and amber","count":1,"setting":"nearby"}
 {"place_id":"outpost-28-m86","seq":5,"give_kind_id":"grindstone","detail":"a grindstone beside the spear rack","count":1}
 {"place_id":"outpost-28-m86","seq":6,"give_kind_id":"free-bed","detail":"a mat in the scale-hide tent, where a guest sleeps through the noise or does not sleep","count":1}
-{"place_id":"outpost-29-m66","seq":0,"give_kind_id":"free-bed","detail":"a bunk on the ground floor of the post","count":1}
-{"place_id":"outpost-29-m66","seq":1,"give_kind_id":"cooking-pot","detail":"a stew pot over the hearth on the ground floor","count":1}
-{"place_id":"outpost-29-m66","seq":2,"give_kind_id":"harvest-rare","detail":"glow-fish netted in the ditch, or given in a jar by the sergeant for three put in the bowl; eaten, they let the player see in the dark","count":1}
-{"place_id":"outpost-29-m66","seq":3,"give_kind_id":"combat-creature","detail":"crocodiles in the ditch and giant snakes in the reeds","count":1,"reward_kind_id":"treasure","setting":"nearby","spot":"in the reeds along the ditch","bearing_deg":130.0,"distance_m":120.0}
-{"place_id":"outpost-29-m66","seq":4,"give_kind_id":"treasure","detail":"a smuggler's dropped pack on the shore below the post","count":1}
+{"place_id":"outpost-29-m66","seq":0,"give_kind_id":"treasure","detail":"the bribed warden's pay, coin and potions in a box sunk in the channel under the hedge, at the foot of his rope","count":1}
+{"place_id":"outpost-29-m66","seq":1,"give_kind_id":"free-bed","detail":"a hammock in the wardens' house","count":1}
+{"place_id":"outpost-29-m66","seq":2,"give_kind_id":"cooking-pot","detail":"the wardens' stew pot, over a clay hearth in the same house","count":1}
+{"place_id":"outpost-29-m66","seq":3,"give_kind_id":"combat-creature","detail":"crocodiles in the ditch and giant snakes in the grass","count":1,"reward_kind_id":"treasure","setting":"nearby","spot":"in the long grass at the lake end of the hedge","bearing_deg":230.0,"distance_m":100.0}
+{"place_id":"outpost-29-m66","seq":4,"give_kind_id":"treasure","detail":"the pack of a smuggler whom the crocodiles caught","count":1,"setting":"nearby"}
 {"place_id":"outpost-6-m65","seq":0,"give_kind_id":"unique-item","detail":"the Brace, a ring that strengthens blocking, on the hand of the elder's dead son in the root hollow","count":1}
 {"place_id":"outpost-6-m65","seq":1,"give_kind_id":"trader-hunter","detail":"hides, reeds, lamp oil and smoked meat","count":1}
 {"place_id":"outpost-6-m65","seq":2,"give_kind_id":"harvest-common","detail":"reeds and oil palm in the gully","count":1}

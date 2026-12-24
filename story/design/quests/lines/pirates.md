@@ -317,8 +317,8 @@ Rajeel-Kosh gives the player the cargo and two scrolls of Water Walking. The pla
 the camp back to Arorha. The watch searches goods on the road. The journal names the three ways, and the player
 chooses as they come:
 
-- *By the road, paying.* The warden at the gate stops the player and speaks first (a round stone post with a
-  great glass bowl of shining fish on its roof, and a bar beside the road that stands open). A
+- *By the road, paying.* The warden at the gate stops the player and speaks first (the road goes through a gap in a
+  great hedge of mangroves, past a bar that stands open, and the wardens live in the branches above it). A
   bribe of 250 gold buys him blind. He is the warden whom his sergeant suspects in House Cardruhn's 2, The Blind Gate, and he is at the gate
   in either outcome of that quest for his sergeant. A player who freed Romi-Tei's son in the Chainbreakers' 6, The Toll Chain,
   has heard from him the hour the watch changes, and can slip past the warden at that hour unseen (Sneak).
