@@ -2,7 +2,7 @@
 
 ## The rules that bind this work
 
-Checked at the start and again before the last push.
+Checked at the start and again on 24 December before the last push: each still stands.
 
 1. The wonder is a form that a player sees and walks through, met from afar, at the rim or inside (places-of-wonder, rule 1). "Mainly
    (but not exclusively) I am interested in these places being *physically* places of wonder" (owner, 2026-12-24).
@@ -281,7 +281,7 @@ prize by a rule that no block delivers. Turtle Gate promised a missing warden an
 every fault of consistency and nearly every sentence that it marked. What was decided against its advice:
 
 - The names of the places in the quest pages are moved by the lane's own command from `names.json`, so they are not rows of `words.json`.
-- `words.json` is empty: Every passage of the quests and the lore stays true of the new records.
+- `words.json` is empty, because every passage of the quests and the lore stays true of the new records.
 
 ## What the lane of the minor places has to know
 
