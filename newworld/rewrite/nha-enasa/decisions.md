@@ -2,7 +2,7 @@
 
 ## The rules that bind this file
 
-Checked again before the region is finished.
+Checked again on the finished records, 2026-12-24: each is met.
 
 1. Only the 16 places of [the region's page](../../../docs/research/minor-places-review/nha-enasa.md). Only files in this folder.
    A place of [keep.md](../../../docs/research/minor-places-review/keep.md) is never changed, and my place does what a tie already
@@ -61,6 +61,8 @@ Guxal, Ovezza, Tselan and Armanias are on the map and stay. Cutbank Camp and Tho
 derivation. None of the ten new names begins with "The". The reason and the words of each are in its row below.
 
 ## The ideas
+
+These are the ideas as the first reader passed them, with later cures. Where a detail differs, the record is right.
 
 Each row: form, and where the wonder is met; the sentence of rule 2; who made it, why here and where that is seen; what the
 player does with his body; what he takes; what is under it; the outline; the trouble; the name.
