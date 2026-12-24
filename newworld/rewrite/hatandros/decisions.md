@@ -87,7 +87,7 @@ Each citation was opened. Paths are under `story/lore/` unless another is given.
 - **What is under it:** a long dark rift in the hill, once the hunters' store, at the back of the ledge. Its floor fell
   this year into a cave where giant centipedes live, and the store's harpoons went down with it.
 - **He takes:** the Rift Bow, a Kothringi hunting bow strung with sinew, whose arrows put what they hit to flight (the base game's Fear).
-- **Trouble:** shafts are rusting through, one flight has lost a third of its planks, and the only harpoons left to mend it with are in the
+- **Trouble:** shafts are rusting through, one flight has lost six steps with their harpoons, and the only harpoons left to mend it with are in the
   rift with the centipedes. The elder mender, who would have fetched them, has not come home from Aunike Crown.
 - **Outline:** a tall thin cliff with a zigzag down its face and small domes along a ledge near the top.
 - **Name:** the map's.
@@ -229,7 +229,7 @@ Each citation was opened. Paths are under `story/lore/` unless another is given.
 - **What is under it:** the four round huts in a row, each coated in its own soot, and a crevice behind the last.
 - **He takes:** the Stoker's Ring, blackened Kothringi silver that makes Destruction cost less (Fortify Destruction), out of the cold ash under
   the snake. The sentry before this one lies in the crevice with his pack.
-- **Trouble:** a giant snake has nested in the flue of the black hut, so the sentry has no way to call for help.
+- **Trouble:** a giant snake has nested on the hearth of the black hut, so the sentry has no way to call for help.
 - **Outline:** four thin upright chimneys, wide apart, rising in height along a low hill.
 - **Name:** ours, plain English for the four smokes of the watch.
 

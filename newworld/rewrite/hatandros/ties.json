@@ -22,7 +22,7 @@
    "other": "peak-m11-m84",
    "kind": "works",
    "people": [],
-   "tie": "One sentry from Nacydes lives at Four Smokes. White smoke over the hill tells Nacydes that all is well. Black smoke is the call for help, and the black hearth is cold because a snake has nested in its flue.",
+   "tie": "One sentry from Nacydes lives at Four Smokes. White smoke over the hill tells Nacydes that all is well. Black smoke is the call for help, and the black hearth is cold because a snake has nested on it.",
    "home_owed": "People at Nacydes who watch the hill for smoke and speak of the sentry.",
    "other_owed": "The sentry, his lit hearths and the cold one with the snake.",
    "open": null,
@@ -179,7 +179,7 @@
   },
   {
    "id": "arorha.arorha-elders-council",
-   "who": "Arorha elders and egg-carriers",
+   "who": "An elder of Arorha and the egg-carriers",
    "home": "arorha",
    "other": "aroxhu",
    "kind": "kin",
@@ -208,6 +208,21 @@
    "open": null,
    "said": [
     "place_note:tydeos/economy"
+   ]
+  },
+  {
+   "id": "arorha.arorha-salvagers",
+   "who": "Arorha divers",
+   "home": "arorha",
+   "other": "shipwreck-33-m67",
+   "kind": "works",
+   "people": [],
+   "tie": "Divers from Arorha emptied the deck cabins of the Pale Harvest last year. They sell diving jars to dry-landers who want to see the wreck.",
+   "home_owed": "Give Arorha divers who speak of the freighter.",
+   "other_owed": "Deck cabins on the Pale Harvest that are already empty.",
+   "open": null,
+   "said": [
+    "place_note:arorha/present"
    ]
   }
  ],

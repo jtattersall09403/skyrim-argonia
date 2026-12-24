@@ -14,7 +14,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "A green stain runs slantwise up the grey cliff at Nacydes. Lit doors stand along it. Miners took a sheet of ore out of the rock and lived in the gap that it left. Their mine ends at a clay wall with hand prints all over the near side.",
+   "summary": "A green stain runs slantwise up the grey cliff at Nacydes. Lit doors stand along it. Miners took a sheet of ore out of the rock, and Argonians live in the gap that it left. Their mine ends at a clay wall with hand prints all over the near side.",
    "name_from": {
     "from": "map"
    },
@@ -27,27 +27,27 @@
     },
     {
      "aspect": "under",
-     "text": "Galleries follow the seam down into the hill between pillars that the miners left. The last had been walled shut with clay, smoothed by many palms. There is a hole in it now. Behind it are the tin, the miners' chest and the people who were shut in.",
+     "text": "Galleries follow the seam down into the hill between pillars that the miners left. The last had been walled shut with clay. There is a hole in the wall now. Behind it are the tin, the miners' chest and the people who were shut in.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "The chime-founder, his sister, his nephew and the nephew's wife are Chime-Keepers, Argonians of the old Kothringi towns. They honour Z'en, the god of toil. A lost guide's daughter lodges here. Strangers steady the new chimes, which hang there to be heard.",
+     "text": "The chime-founder, his sister, his nephew and the nephew's wife are Chime-Keepers, Argonians of the old Kothringi towns. They honour Z'en, the god of toil. A lost guide's daughter lodges here. Strangers steady the new chimes, which are hung to sound.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "They cast chimes for Korydon and Helstrom. By night Paatru leave river tin and take a hung chime.",
+     "text": "They cast chimes for Helstrom. By night Paatru leave river tin and take the chime hung out for them.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "present",
-     "text": "The nephew broke through the clay last month. The dead are up. The tin is out of reach. The guide was last seen walking toward a fire at Vesh-Aneel. The chime-founder would pay to see the Naga of Salt-Tooth gone.",
+     "text": "The nephew broke through the clay last month. The dead behind it walk, and the tin is out of reach. The guide was last seen near a fire at Vesh-Aneel. The chime-founder would pay to see Salt-Tooth's Naga gone.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "Kothringi miners followed the ore in from the cliff. When the Flu came in 2E 560, the healthy walled up the sick. Chime-Keepers later moved into the empty street.",
+     "text": "Kothringi miners built stores and a forge in the gap. When the Flu came in 2E 560, the healthy walled up the sick. Chime-Keepers later moved in.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -213,7 +213,7 @@
     },
     {
      "aspect": "under",
-     "text": "A rift behind the houses was the hunters' store. Its floor of slabs has dropped into a long wet cave. Harpoons and racks lie where they fell, at the bottom of a slope of broken rock. Centipedes' holes pit the far wall.",
+     "text": "A rift behind the houses was the Kothringi's store. Its floor of slabs has dropped into a long wet cave. Harpoons and racks lie where they fell, at the bottom of a slope of broken rock. Centipedes' holes pit the far wall.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -228,7 +228,7 @@
     },
     {
      "aspect": "present",
-     "text": "A storm took a dozen planks from the third flight, now crossed on one beam. The menders want twelve harpoons brought up out of the cave. The elder mender climbed Aunike Crown two evenings ago and has not come home.",
+     "text": "A storm tore six steps and their harpoons from the third flight. A beam spans the gap. The menders want twelve harpoons from the cave. The elder mender climbed Aunike Crown two evenings ago and has not come home.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -268,7 +268,7 @@
    "gives": [
     {
      "kind": "unique-item",
-     "detail": "the Rift Bow, a Kothringi hunting bow of horn and sinew whose arrows put what they hit to flight, on a rack that went down with the hunters' store",
+     "detail": "the Rift Bow, a Kothringi hunting bow of horn and sinew whose arrows put what they hit to flight, on a rack that went down with the Kothringi's store",
      "count": 1,
      "sharp": true
     },
@@ -306,7 +306,7 @@
     },
     {
      "kind": "treasure",
-     "detail": "the hunters' strongbox beside the harpoon racks, with silver, horn and old arrowheads",
+     "detail": "the Kothringi's strongbox beside the harpoon racks, with silver, horn and old arrowheads",
      "count": 1
     }
    ],
@@ -351,7 +351,7 @@
     {
      "id": "flat-pad",
      "radius_m": 40,
-     "why": "the hamlet at the ridge foot"
+     "why": "the ground at the foot of the stair"
     },
     {
      "id": "rise",
@@ -409,7 +409,7 @@
     },
     {
      "aspect": "people",
-     "text": "None live here. An old mender of Tydeos climbs up at dusk to light the watchfire, which burns by the crack as a light for the dead. She goes home at dawn.",
+     "text": "None live here. An old mender of Tydeos climbs up each dusk to light a watchfire by the crack for the dead and goes home at dawn. For two nights it has not been lit.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -419,12 +419,12 @@
     },
     {
      "aspect": "present",
-     "text": "Two robbers went down with sacks and opened six cairns before the snakes woke. The mender went after them. She has shut herself in the vault and calls out. If more stays go, the mast will close the crack.",
+     "text": "Two robbers cut a stay for its beads and opened six cairns before the snakes woke. The mender went after them and has shut herself in the vault, calling out. If more stays go, the mast will close the crack.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "The ridge's Kothringi brought their dead here until 2E 560. The soil above was too thin for graves. Slabs fallen from the cavern's roof gave them stone.",
+     "text": "The ridge's Kothringi brought their dead here until 2E 560. The bare summit had no loose stone for cairns. Slabs fallen from the cavern's roof gave them plenty.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -545,11 +545,11 @@
      },
      {
       "word": "smokes",
-      "means": "the four kinds of smoke that the watch burned",
+      "means": "the smoke of the watch's four hearths",
       "source": "plain English"
      }
     ],
-    "means": "the hill of the four signal smokes",
+    "means": "the hill of the four smoking chimneys",
     "like": "Tomb of Many Spears (Online:Tomb of Many Spears)"
    },
    "under": "small",
@@ -576,7 +576,7 @@
     },
     {
      "aspect": "present",
-     "text": "A giant snake has nested in the black hearth's flue. The sentry burns wet reed each evening and has no way to call for help. He wants the snake killed. The sentry before him has not been found.",
+     "text": "A giant snake has nested on the black hearth, so the sentry has no way to call for help. He wants it killed. He burns wet reed each evening. The sentry before him has not been found.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -635,7 +635,7 @@
     },
     {
      "kind": "treasure",
-     "detail": "the last sentry's pack beside his body in the crevice, with his silver and the Frenzy poisons that he had brewed for the Naga of Salt-Tooth",
+     "detail": "the last sentry's pack beside his body in the crevice, with his silver and two scrolls of Frenzy that he had bought against the Naga of Salt-Tooth",
      "count": 1
     }
    ],
@@ -701,7 +701,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "Seven short kiln chimneys smoke along a flat, ragged rim where samphire grows. Inside, a steep lane winds down past house fronts of painted tile to a quay. The kilns stand behind it. The tree-minder's hut at its end has her name over the door. Voices and paddle-knocks go round and round the clay walls.",
+     "text": "Short kiln chimneys smoke along a flat, ragged rim where samphire grows. Inside, a steep lane winds down past house fronts of painted tile to a quay with the kilns behind it. The tree-minder's hut stands at the quay's end, with her name over the door. Voices and paddle-knocks go round and round the clay walls.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -711,17 +711,17 @@
     },
     {
      "aspect": "people",
-     "text": "Six families of potters, divers and fishers live here under a pot-painter elder. One villager sits on Aroxhu's council. Deegla-Tsei, the tree-minder, takes the village's eggs to Aroxhu's Hist. An old Dunmer trader buys jars for Tear.",
+     "text": "Six families of potters, divers and fishers live here under a pot-painter elder. One elder sits on Aroxhu's council. Deegla-Tsei, the tree-minder, takes the village's eggs to Aroxhu's Hist. An old Dunmer trader buys jars for Tear.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "Pots go to Thorn and Archon, bread and fish to Marshgate. Salt, kelp and eggs come from Coldbrine and Yuva-Goli.",
+     "text": "Pots go to Thorn and Archon, bread and fish to Marshgate. Coldbrine and Yuva-Goli send salt, kelp and gulls' eggs.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "present",
-     "text": "A kiln burst last week, burning three potters. The divers, who emptied a drowned freighter last year, sell diving jars to dry-landers. One potter has a sword stolen from Field of Many Swords. The clay has yielded a Velothi tablet.",
+     "text": "A kiln burst last week and burnt three potters. The divers emptied a drowned freighter up the coast last year. One potter has a sword stolen from Field of Many Swords. The clay has yielded a Velothi tablet.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -748,11 +748,11 @@
     {
      "source": {
       "kind": "dossier",
-      "title": "docs/design/province-silhouettes.md",
-      "locator": "docs/design/province-silhouettes.md"
+      "title": "story/lore/topics/material-culture.md",
+      "locator": "story/lore/topics/material-culture.md"
      },
-     "section": "3. What each people builds",
-     "rests": "the clay-mound people build in the ground itself"
+     "section": "Building",
+     "rests": "Argonians of the lowlands build huts of mud"
     },
     {
      "rests": "one clay pit was dug so deep that the sea broke in, and it is used as a harbour"
@@ -782,7 +782,7 @@
     },
     {
      "kind": "harvest-common",
-     "detail": "red clay and swamp fungal pods in the old cuttings",
+     "detail": "swamp fungal pods and butterflies along the shore road to the north, and red clay in the bank beside it",
      "count": 4
     },
     {
@@ -805,6 +805,11 @@
      "detail": "a dead peddler's pack under the bank of the shore road",
      "count": 1,
      "setting": "nearby"
+    },
+    {
+     "kind": "treasure",
+     "detail": "blue jars stacked in the drowned kiln, with a potter's silver in one of them",
+     "count": 1
     }
    ],
    "quest_needs": [
@@ -1490,7 +1495,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Giant spiders in the courts and the pit, an archer on the reed path, and raised dead and a ghost below.",
+     "text": "Giant spiders in the courts and pit, an archer on the reed path, and raised dead and a ghost below.",
      "tier": "EXTRAPOLATED"
     }
    ],
