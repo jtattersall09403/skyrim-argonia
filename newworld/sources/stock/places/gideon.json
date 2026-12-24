@@ -769,21 +769,6 @@
    ]
   },
   {
-   "ref": "LAY4B6A928DDEPLACE",
-   "space": "Home18",
-   "kind": "chest",
-   "security": "S1",
-   "tier": "T1",
-   "gold": 0,
-   "items": [],
-   "owner_household": "gideon.household.Home18",
-   "why": "for the guest's cup: best tier T1, owned and unlocked (S1)",
-   "cites": [
-    "fill:words",
-    "person:gideon.VCZM2NTTST2TNH3F2DQTTVKBM6"
-   ]
-  },
-  {
    "ref": "LAY626812AF60PLACE",
    "space": "Home18",
    "kind": "chest",
@@ -825,32 +810,6 @@
    ],
    "owner_household": "gideon.household.Home18",
    "why": "the scale stands on top where all can see it: best tier T1, owned and unlocked (S1)",
-   "cites": [
-    "fill:words",
-    "person:gideon.VCZM2NTTST2TNH3F2DQTTVKBM6"
-   ]
-  },
-  {
-   "ref": "LAYEC7FD25E51PLACE",
-   "space": "Home18",
-   "kind": "chest",
-   "security": "S1",
-   "tier": "T1",
-   "gold": 0,
-   "items": [
-    {
-     "item": "Skyrim.esm:065C97",
-     "count": 3,
-     "why": "today's bread"
-    },
-    {
-     "item": "Skyrim.esm:04B0BA",
-     "count": 3,
-     "why": "grain"
-    }
-   ],
-   "owner_household": "gideon.household.Home18",
-   "why": "bread and cheese; the cook comes by day: best tier T1, owned and unlocked (S1)",
    "cites": [
     "fill:words",
     "person:gideon.VCZM2NTTST2TNH3F2DQTTVKBM6"
@@ -2489,21 +2448,6 @@
    ]
   },
   {
-   "ref": "LAY3C02C66800PLACE",
-   "space": "HomeCastleGateTollHouse",
-   "kind": "chest",
-   "security": "S1",
-   "tier": "T1",
-   "gold": 0,
-   "items": [],
-   "owner_household": "gideon.household.HomeCastleGateTollHouse",
-   "why": "they eat in turns: best tier T1, owned and unlocked (S1)",
-   "cites": [
-    "fill:words",
-    "person:gideon.V19Q4ZV4WYQCNFNB2JCNW04HRY"
-   ]
-  },
-  {
    "ref": "LAYA3BEA84D7CPLACE",
    "space": "HomeCastleGateTollHouse",
    "kind": "chest",
@@ -2540,21 +2484,6 @@
    ],
    "owner_household": "gideon.household.HomeCastleGateTollHouse",
    "why": "his; seals, and one good shirt: best tier T1, owned and unlocked (S1)",
-   "cites": [
-    "fill:words",
-    "person:gideon.V19Q4ZV4WYQCNFNB2JCNW04HRY"
-   ]
-  },
-  {
-   "ref": "LAYABEE548E15PLACE",
-   "space": "HomeCastleGateTollHouse",
-   "kind": "chest",
-   "security": "S1",
-   "tier": "T1",
-   "gold": 0,
-   "items": [],
-   "owner_household": "gideon.household.HomeCastleGateTollHouse",
-   "why": "for wax, a knife, a pot of glue, a permit cut in half: best tier T1, owned and unlocked (S1)",
    "cites": [
     "fill:words",
     "person:gideon.V19Q4ZV4WYQCNFNB2JCNW04HRY"
@@ -2780,21 +2709,6 @@
    ]
   },
   {
-   "ref": "LAY0C47E399B7PLACE",
-   "space": "HomeUpperGateEelSeller",
-   "kind": "chest",
-   "security": "S1",
-   "tier": "T1",
-   "gold": 0,
-   "items": [],
-   "owner_household": "gideon.household.HomeUpperGateEelSeller",
-   "why": "a door on two crates: best tier T1, owned and unlocked (S1)",
-   "cites": [
-    "fill:words",
-    "person:gideon.X4BVTJG92MYC7NSKV32JWV7JS9"
-   ]
-  },
-  {
    "ref": "LAY87CED9F250PLACE",
    "space": "HomeUpperGateEelSeller",
    "kind": "chest",
@@ -2874,27 +2788,6 @@
    "cites": [
     "fill:words",
     "person:gideon.JVDBNYH7PMSBAM735PK943G7S9"
-   ]
-  },
-  {
-   "ref": "LAY0561E12109PLACE",
-   "space": "HomeWeaver",
-   "kind": "chest",
-   "security": "S1",
-   "tier": "T1",
-   "gold": 0,
-   "items": [
-    {
-     "item": "Skyrim.esm:034CD6",
-     "count": 2,
-     "why": "folded linen"
-    }
-   ],
-   "owner_household": "gideon.household.HomeWeaver",
-   "why": "a cloth on it, her own: best tier T1, owned and unlocked (S1)",
-   "cites": [
-    "fill:words",
-    "person:gideon.XVQJTA74MXJDA2E1ZMC942E67Q"
    ]
   },
   {
@@ -4465,7 +4358,7 @@
     }
    ],
    "lock": "Adept",
-   "owner_faction": "gideon.crime",
+   "owner_faction": "gideon.guard",
    "why": "the evidence chest upstairs in the cage: what the watch has taken back from thieves: best tier T3, behind an Adept lock (S3)",
    "cites": [
     "place_note:gideon/present",

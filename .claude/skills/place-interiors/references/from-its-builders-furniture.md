@@ -27,7 +27,14 @@ the player changed: use it for every run after a city's first, and take the room
 (`--rooms A,B --again`). `--at-once 2` places two rooms side by side. The measure is processor seconds a room, in each
 room's `taken.json` (`parts`): one far over the others is asked why before the next city. One city at a time.
 One room alone is `placing furnish <place> <room> --from <its folder>`; one space is `placing space <place> <space>
---from <its folder> --draft <ProjectDraft>`. After a run the people's beds are given again (`place-npcs`).
+--from <its folder> --draft <ProjectDraft>`. A written run changes which chests and tables stand, and so
+which of the place's stock rows are true. Three things follow it, in the same commit, for one room as for sixty:
+
+    python -m tools.places.stock.fill <place> --placed       a row for every chest that opens and has none
+    python -m tools.places.stock.rules <place>               to 0 breaks: a row on a table, a gone chest, a wrong owner
+    tooling/check_my_place.sh <place>                        the rows the run changed and the rules they reach
+
+and the people's beds are given again (`place-npcs`).
 
 **What the run settles, so nobody writes it:**
 

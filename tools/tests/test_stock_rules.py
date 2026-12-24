@@ -154,6 +154,15 @@ def test_the_containers_that_stand_in_a_place_get_their_rows(tmp_path):
     assert got[0]["containers"]["F"]["who"] == {} and got[0]["containers"]["F"]["open"] == 2
 
 
+def test_a_containers_row_is_of_what_opens_and_of_an_owner_somebody_is(tmp_path):
+    d, b = place(tmp_path)
+    refs = [{"id": "T", "base": "k:table", "why": "for the cup"}, {"id": "C", "base": "k:chest"}, {"id": "E", "base": "k:chest"}]
+    (tmp_path / "newworld/places/p/spaces/exterior/refs.jsonl").write_text("".join(json.dumps(r) + "\n" for r in refs))
+    d["containers"] = [{"space": "exterior", "ref": "T"}, {"space": "exterior", "ref": "C"}, {"space": "exterior", "ref": "E", "owner_faction": "p.crime"}]
+    P = rules.Place("p", tmp_path / "newworld/places", W(), d, {**b, "k:table": {"type": "STAT", "edid": "Table"}, "k:chest": {"type": "CONT", "edid": "Chest"}})
+    assert [(h.split()[1], "opens for nobody" in w) for h, _, w in rules.stands(P)] == [("E", False), ("T", True)]
+
+
 @pytest.mark.parametrize("words,none", [("brandy, the duty unpaid", False), ("its fellow", True), ("oak bark in water", True)])
 def test_a_street_barrels_words(words, none):
     table = json.loads((rules.ROOT / "tools/places/stock/fill.json").read_text())

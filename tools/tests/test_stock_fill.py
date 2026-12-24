@@ -106,3 +106,12 @@ def test_a_tents_chest_is_a_row_of_the_exterior_and_belongs_to_who_sleeps_there(
     got = json.loads(src.read_text())["containers"]
     assert [c["ref"] for c in got] == ["OTHER", "N"]
     assert got[1]["space"] == "exterior" and got[1]["owner_household"] == "p.h" and got[1]["key"]["person"] == "p.1"
+
+
+def test_a_table_the_builder_keeps_things_in_gets_no_row(tmp_path):
+    f = tmp_path / "newworld/places/p/spaces/R/refs.jsonl"
+    f.parent.mkdir(parents=True)
+    f.write_text("".join(json.dumps(r) + "\n" for r in ({"id": "T", "base": "k:table"}, {"id": "C", "base": "k:chest"})))
+    ran = [{"room": "R", "containers": {"t": {"ref": "T"}, "c": {"ref": "C"}, "out": {"why": "left out"}}}]
+    fill.only_what_opens("p", ran, lambda keys: {"k:table": {"type": "STAT"}, "k:chest": {"type": "CONT"}}, tmp_path)
+    assert set(ran[0]["containers"]) == {"c", "out"}

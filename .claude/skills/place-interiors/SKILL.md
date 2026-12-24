@@ -208,7 +208,9 @@ Each step's output is a file in the lane's scratch, so an interrupted loop resum
 9. **Pictures to the lead** at hand-over: a batch of stills, each beside the study of its view, by absolute path, as many as
    the lead can read in one look, with the place, room, view and what changed said beside each and never on it
    (`place-look`, Stills for the owner).
-10. **Commit** the session room by room (`look commit`), then the hand-over look for a room (`place-look`).
+10. **Commit** the session room by room (`look commit`); level the room's stock with what now stands in it, in the same
+   commit (`python -m tools.places.stock.fill <place> --placed`, then `python -m tools.places.stock.rules <place>` to 0
+   breaks), then the hand-over look for a room (`place-look`).
 
 **Cost.** A whole room is one layout check (about thirty things in half a minute) and one apply; stills after
 each apply, not after each thing. Studies are made once per view

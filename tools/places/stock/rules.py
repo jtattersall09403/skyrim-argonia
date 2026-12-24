@@ -442,11 +442,20 @@ def locks(P: Place) -> list[Found]:
 
 
 def stands(P: Place) -> list[Found]:
-    """A row's chest is a thing that stands in the place."""
+    """A row's chest is a thing that stands in the place and opens, and its owner a group somebody of the place is in."""
+    out = [(f"container {c['ref']} in {c['space']}", "", f"owned by {c['owner_faction']}, the faction a crime is reported to, which nobody "
+            f"is in: the watch's own is {P.pid}.guard") for c in P.doc.get("containers") or [] if str(c.get("owner_faction")).endswith(".crime")]
     if not P.refs:
-        return []
-    return [(f"container {c['ref']} in {c['space']}", "", "no such thing stands there: the row's chest is gone or moved")
-            for c in P.doc.get("containers") or [] if c["space"] not in P.copied and ":" not in c["ref"] and (c["space"], c["ref"]) not in P.refs]
+        return out
+    for c in P.doc.get("containers") or []:
+        at = P.refs.get((c["space"], c["ref"]))
+        if at is None:
+            if c["space"] not in P.copied and ":" not in c["ref"]:
+                out.append((f"container {c['ref']} in {c['space']}", "", "no such thing stands there: the row's chest is gone or moved"))
+        elif (b := P.bases.get(at.get("base")) or {}).get("type") not in (None, "CONT") and not c.get("base"):
+            out.append((f"container {c['ref']} in {c['space']}", "", f"{b.get('edid')} ({at.get('why')}) is a {b['type']} and opens for nobody: "
+                        f"its row goes, or its goods move to a chest of the room"))
+    return out
 
 
 def empty(P: Place) -> list[Found]:
