@@ -74,7 +74,7 @@
     },
     {
      "aspect": "present",
-     "text": "A root as thick as a barrel has pushed through the bricks, and the gap is now two metres high. The wardens have heard steps behind it. They cannot cut the root, because the cellar roof rests on it.",
+     "text": "A root as thick as a barrel has pushed through the bricks, and a warden can walk through the gap. The wardens have heard steps behind it. They cannot cut the root, because the cellar roof rests on it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -470,7 +470,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Eels like the dark under the roof. The wardens smoke them, with gar from the same traps, and send both up to Stormhold with spare sedge.",
+     "text": "Eels like the dark under the roof. The wardens smoke them beside the gar from the same traps. Both go up to Stormhold with the spare sedge.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -605,7 +605,7 @@
     {
      "id": "shore-access",
      "radius_m": 40,
-     "why": "the hall's two ends and the boat landing; under the hall the river bed is five metres down"
+     "why": "the hall's two ends and the boat landing; under the hall the river bed is a short dive down"
     }
    ],
    "gives": [
@@ -617,7 +617,7 @@
     },
     {
      "kind": "combat-creature",
-     "detail": "slaughterfish in the lowest barge, five metres down",
+     "detail": "slaughterfish in the lowest barge, on the river bed",
      "count": 3,
      "reward": "unique-item"
     },
@@ -1188,7 +1188,7 @@
     },
     {
      "aspect": "faith",
-     "text": "An ancestor shelf, with the tail-ring of an Argonian grandmother beside the Dunmer ashes.",
+     "text": "The family prays at an ancestor shelf. The tail-ring of an Argonian grandmother lies on it beside the Dunmer ashes.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1844,7 +1844,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Ferrying, beds and a kitchen. Reeka-Veesa's people bring matting, rope, feathers and hides, and take lamp oil and salt.",
+     "text": "Ferrying, beds and a kitchen. Reeka-Veesa's people bring matting, rope, feathers and hides. They take back lamp oil and salt.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2320,7 +2320,7 @@
    "siting": "swamp",
    "danger_band_id": "D1",
    "importance": 2,
-   "summary": "The cutters sleep in the crop. The sedge here stands five metres high, and they have left some of it uncut for walls, with lanes between and rooms open to the sky. It will all go to the mat-makers before the first flood. A barge went missing from the camp a week ago.",
+   "summary": "The cutters sleep in the crop. The sedge here grows as tall as a house. They have left some of it uncut for walls, with lanes between and rooms open to the sky. It will all go to the mat-makers before the first flood. A barge went missing from the camp a week ago.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -2369,7 +2369,7 @@
     },
     {
      "aspect": "present",
-     "text": "The cutters have looked for their barge in every channel they know. It is behind their own drying yard. A planter's field drain runs up there under the sedge, long grown over, and smugglers have poled the barge along it by night.",
+     "text": "The cutters have searched all the channels for their barge. It is behind their own drying yard. An old field drain runs up there from the marsh. The sedge closed over it long ago, but smugglers know of it and poled the barge along it by night.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2839,7 +2839,7 @@
      "detail": "skeletons of the temple's priests, in the halls inside the hill",
      "count": 6,
      "setting": "interior",
-     "reward": "gold-hoard"
+     "reward": "treasure"
     },
     {
      "kind": "combat-boss",
