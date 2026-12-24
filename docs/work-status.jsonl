@@ -1351,3 +1351,4 @@
 {"item": "ask:chat-1224-hanging-pot", "state": "start", "by": "furnishing a562d4622e3cf44c2", "evidence": "furnishing a562d4622e3cf44c2", "at": "2026-12-24T13:08:52Z"}
 {"item": "ask:chat-1224-guards", "state": "start", "by": "people ad6072d2f627321f0; Thorn's 38 with the intake", "evidence": "people ad6072d2f627321f0; Thorn's 38 with the intake", "at": "2026-12-24T13:09:57Z"}
 {"item": "ask:i131-52:landed", "state": "done", "evidence": "f7d8afa31: Gideon's cost work and its two market stalls, Tsonac 38273ca outside and 0a9625e8 rooms taken in; a pit too small for lo", "at": "2026-12-24T13:22:43Z"}
+{"item": "ask:chat-1224-undead:landed", "state": "done", "evidence": "7ebe5ee1d", "at": "2026-12-24T13:23:27Z"}
