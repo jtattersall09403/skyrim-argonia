@@ -249,3 +249,11 @@ def test_a_rooms_plan_is_drawn_from_its_points_a_part_at_a_time():
     c = next(iter(occ))
     mine = whole[(cell == c).all(1)][:, :2]
     assert (span[c][0] == mine.min(0)).all() and (span[c][1] == mine.max(0)).all()
+
+
+def test_mist_smoke_and_glow_are_no_wall_and_no_obstacle_but_a_fires_logs_are():
+    from tools.places import layout
+    for edid in ("FXMistLow01HalfVis", "FXAmbBeamSmoke02", "FXGlowFillRoundMid"):
+        assert layout.bodiless({"edid": edid, "model": f"effects/{edid}.nif"})
+    assert not layout.bodiless({"edid": "FXfireWithEmbersLogs01", "model": "effects/fxfirewithemberslogs01.nif"})
+    assert not layout.bodiless({"edid": "OrcTableRound01", "model": "furniture/orctableround01.nif"})

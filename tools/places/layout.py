@@ -242,7 +242,7 @@ def standing(place: str, room: str, own: set[str], kit: bool, ops=None, box=None
             if M0 is None or not (wide[0] <= M0[0, 3] <= wide[2] and wide[1] <= M0[1, 3] <= wide[3]):
                 continue
         if p["id"] in gone or p["id"] in own or p["id"].split(".")[-1] in own or not p.get("model") \
-                or interiors.soft(p):
+                or interiors.soft(p) or bodiless(p):
             continue
         if kit and (p.get("kit") or (refs.get(p["id"]) or {}).get("kit")):   # the kit's own, read from its bake
             continue
@@ -270,6 +270,13 @@ def standing(place: str, room: str, own: set[str], kit: bool, ops=None, box=None
     obj = np.concatenate([np.full(len(t), k, np.int32) for k, t in enumerate(out)]) if out else np.zeros(0, np.int32)
     return ((np.concatenate(out) if out else np.zeros((0, 3, 3))), arrivals, old, origin, ground,
             (label, names, n_shell, obj, said), unread)
+
+
+def bodiless(p: dict) -> bool:
+    """Mist, a beam of smoke, a glow: sheets of light a person and a chair stand in. A fire's own effect is not one:
+    its logs and coals lie on the floor and nothing is set in them."""
+    from tools.places.look import geom
+    return geom.effect(p) and not geom.FIRE_HOLDS_NOT.search(f"{p.get('edid') or ''} {p.get('model') or ''}")
 
 
 def architecture(p: dict, tris) -> bool:
