@@ -429,3 +429,11 @@ The records keep the ideas below. Where a rule or a check asked for something el
 
 No mass, act, prize or line is there twice. Two of the seventeen (Bled Root, Leaning Stakes) are marvels; the rest have none in what they are about.
 
+## The rules, checked again at the end
+
+All thirteen stand in the finished records. Three were broken on the way and cured: rule 9 (a bed at an abandoned place), rule 8 of
+places-of-wonder (Shard Hills told Moonstone Hill's story) and rule 12 (single sentences, listed by round in `review.md`). The ideas above are
+as they passed; where a record differs, "Settled while the records were written" says how.
+
+Waiting on `main`, and named for the lane of the minor places: `place_designs` has to read `made.outline` before its check sees the new outlines,
+and `record_check` reads the tables, so it judges these records only once the database is built from them.
