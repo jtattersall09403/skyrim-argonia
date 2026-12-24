@@ -44,7 +44,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - Sneak: sneak-past (npc.mn.vanin-hireling-1)
   - One-Handed: fight (npc.mn.unbound-scout-1)
   - Sneak: sneak-past (npc.mn.unbound-scout-1)
-- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: one tall grey crag, smooth-sided, leans over the whole isle like a bad tooth. The goat-path climbs its south face from a campfire. The cave is high in the north face, along a ledge from the goat-path.
+- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: a grey-green spire of rock stands over the whole isle, like one tooth. The goat-path climbs its south face from a campfire. The cave is high in the north face, along a ledge from the goat-path.
 - Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: a ship lies on the beach south of the landing with her hull half buried in grey sand. The door into her hold is in the side of the hull.
 - Tah-Leesh's knowledge at stage 10:
   - `fact.mn11.scouts-search`: knows
@@ -78,7 +78,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - Sneak: sneak-past (npc.mn.vanin-hireling-1)
   - One-Handed: fight (npc.mn.unbound-scout-1)
   - Sneak: sneak-past (npc.mn.unbound-scout-1)
-- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: one tall grey crag, smooth-sided, leans over the whole isle like a bad tooth. The goat-path climbs its south face from a campfire. The cave is high in the north face, along a ledge from the goat-path.
+- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: a grey-green spire of rock stands over the whole isle, like one tooth. The goat-path climbs its south face from a campfire. The cave is high in the north face, along a ledge from the goat-path.
 - Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: a ship lies on the beach south of the landing with her hull half buried in grey sand. The door into her hold is in the side of the hull.
 - Tah-Leesh's knowledge at stage 10:
   - `fact.mn11.scouts-search`: knows

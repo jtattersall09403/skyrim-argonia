@@ -26,7 +26,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
 ## Others in the quest (the player may be sent to them)
 - Meer-Tasi: steward of Bell Station; she weighs the finds and sells potions of waterbreathing
 - Sees-Below: head diver of Bell Station
-- Sul-Xeeth: the ghost of a priestess of the last king
+- Sul-Xeeth: the ghost of a priest of the last king
 
 ## Things lines may name (and only these)
 - `door.mn.kings-gate`: door; at the end of the gallery in the Halls of Teku-Sul Spire; {'all': 'shut; nothing opens it but the three seal-stones (MN18)'}
@@ -36,7 +36,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
 
 ## Topics
 ### How do I get to Bell Station? (`topic.mn13-way`; stages [0]; essential: no refusal band)
-- Intent: Never-Writes-Twice, at the back desk of the Runners' Room, once she has read the marker stone (MN11 at 90). Tells: one of the seven towers on the stone is cut deeper than the rest, and its top is cut off short. She wants to know which it is. Meer-Tasi, the steward of Bell Station, sends divers down to those spires every day, so she is the one to ask. Go by Tsonac and Thorn, then by boat to Archon and to Lilmoth, and take the station's own boat from Lilmoth's quay. It's a hundred and thirty gold in fares. Look for a bare rock with one enormous arch standing on it. Do not tell the steward what the order wants it for. Does: sets stage 10.
+- Intent: Never-Writes-Twice, at the back desk of the Runners' Room, once she has read the marker stone (MN11 at 90). Tells: one of the seven towers on the stone is cut deeper than the rest, and its top is cut off short. She wants to know which it is. Meer-Tasi, the steward of Bell Station, sends divers down to those spires every day, so she is the one to ask. Go by Tsonac and Thorn, then by boat to Archon and to Lilmoth, and take the station's own boat from Lilmoth's quay. It's a hundred and thirty gold in fares. Look for one great bell on a bare rock. Do not tell the steward what the order wants it for. Does: sets stage 10.
 - May state:
 - The way, as a walker meets it (the journal of stage 10 writes down what this line tells; tell it from these, by landmarks, in this speaker's own shape):
   - The usual way: take the rootworm from Helstrom to Gideon; then take the coach from Gideon to Soulrest; then take the boat from Soulrest to Lilmoth; then take the boat from Lilmoth to Bell Station.
@@ -72,7 +72,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
 ### How do I walk to Lilmoth? (`topic.mn13-on-foot`; stages [10]; not essential)
 - Intent: Never-Writes-Twice. Tells: the rootworm to Korydon, then south over the blackwater swamps, past the outpost of Orji-Hael, to Blackrose. From there the road south-east, by the signposts for Amalaja. From Amalaja south-east over a river and an estuary to Karketa, and the road east from Karketa ends at Lilmoth. The station is only reached by its boat. Does: nothing.
 - May state:
-- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: one enormous thick arch stands on a bare rock out at sea, with a few huts tucked under it and a lantern mast above the landing.
+- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: one enormous bronze bell hangs in a timber frame on a bare rock out at sea, with a few huts round its feet and a lantern mast on the landing.
 - The way, as a walker meets it (the journal of stage 10 writes down what this line tells; tell it from these, by landmarks, in this speaker's own shape):
   - The usual way: take the rootworm from Helstrom to Gideon; then take the coach from Gideon to Soulrest; then take the boat from Soulrest to Lilmoth; then take the boat from Lilmoth to Bell Station.
   - The way with most walking: take the rootworm from Helstrom to Korydon; then take the boat from Korydon to Blackrose; then follow the road south-east from Blackrose: Blackrose Prison (prison) about 277 m off, on the south-east side of the way; not drafted yet: if named, promise it; then a fork with a signpost (arms: Ka-Asei, Lujei, Blackrose); then a bridge over a stream about 18 m wide, running north-east; then Sheh-Ara (abandoned-village) about 159 m off, on the west side of the way; not drafted yet: if named, promise it; then a fork with a signpost (arms: Amalaja, Ka-Asei, Blackrose); then Ka-Asei (village) about 108 m off, on the south side of the way; not drafted yet: if named, promise it; then a bridge over a stream about 16 m wide, running south; then a fork with a signpost (arms: Blackrose, Amalaja); then Khariton (kothringi-ruin) about 295 m off, on the north-east side of the way; not drafted yet: if named, promise it; then Tarak Shan (abandoned-village) about 226 m off, on the east side of the way; not drafted yet: if named, promise it, to Amalaja (village) (1061 m); then go across country south-east from Amalaja: across a river about 64 m wide, running south; then across an estuary about 56 m wide, running south; then Tarak Shan (abandoned-village) about 125 m off, on the south-west side of the way; not drafted yet: if named, promise it; then across a shallow coast about 44 m wide; then Little Ashiit (lilmothiit-ruin) about 178 m off, on the north-east side of the way; not drafted yet: if named, promise it; then Southwatch Keep (fort) about 271 m off, on the south-west side of the way; not drafted yet: if named, promise it, to Karketa (village) (584 m); then follow the road east from Karketa: Little Ashiit (lilmothiit-ruin) about 128 m off, on the north side of the way; not drafted yet: if named, promise it; then Southwatch Keep (fort) about 139 m off, on the south side of the way; not drafted yet: if named, promise it; then a fork with a signpost (arms: Lilmoth, Karketa); then a fork with a signpost (arms: Karketa, Lilmoth); then a bridge over a stream about 19 m wide, running south-west; then The Singing Farm (farm) about 46 m off, on the north side of the way; not drafted yet: if named, promise it; then Eight Vents (lilmothiit-ruin) about 77 m off, on the south side of the way; not drafted yet: if named, promise it; then Guar Ring (farm) about 151 m off, on the north side of the way; not drafted yet: if named, promise it; then a fork with a signpost (arms: Karketa, Lilmoth); then Dunhallow (estate) about 277 m off, on the north side of the way; not drafted yet: if named, promise it; then The Toppled Tower (imperial-ruin) about 210 m off, on the north side of the way; not drafted yet: if named, promise it, to Lilmoth (city) (723 m); then take the boat from Lilmoth to Bell Station.
@@ -112,7 +112,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - One-Handed: fight (npc.mn.teku-attendant-1)
   - Sneak: sneak-past (npc.mn.teku-attendant-1)
   - Restoration: turn-the-dead (npc.mn.teku-attendant-1)
-- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: one enormous thick arch stands on a bare rock out at sea, with a few huts tucked under it and a lantern mast above the landing.
+- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: one enormous bronze bell hangs in a timber frame on a bare rock out at sea, with a few huts round its feet and a lantern mast on the landing.
 - Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: a stepped tower stands on the sea floor with its top snapped off and lying beside it, and a green light in the highest window that is left. The way in is beside the fallen top.
 - Never-Writes-Twice's knowledge at stage 10:
   - `fact.mn13.orders`: knows
@@ -167,7 +167,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
   - `fact.mn13.teku-sul`: The cut tower on the marker stone is Teku-Sul Spire, the one with its top broken off, south-west of Bell Station on the Lilmoth side. Its great gate has never been forced.
-  - `fact.mn13.dive`: The divers go down through the hole behind the cook's stove and follow a weighted rope to a ledge. Teku-Sul is the farthest spire, south-west past a trench and a wreck. Anyone who can't breathe water needs the necklace on the steward's counter, a potion or a spell. There is air inside the tower.
+  - `fact.mn13.dive`: The divers go down through the hole under the bell and follow a weighted rope to a ledge. Teku-Sul is the farthest spire, south-west past a trench and a wreck. Anyone who can't breathe water needs the necklace on the steward's counter, a potion or a spell. There is air inside the tower.
   - `fact.mn13.attendants`: The dead who served the tower's priests still walk its east halls and attack whoever they see.
 
 ### The gate to the Root needs three stones, and I know where they are. (`topic.mn13-report`; stages [30]; essential: no refusal band)
@@ -200,7 +200,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
   - `fact.mn13.teku-sul`: The cut tower on the marker stone is Teku-Sul Spire, the one with its top broken off, south-west of Bell Station on the Lilmoth side. Its great gate has never been forced.
-  - `fact.mn13.dive`: The divers go down through the hole behind the cook's stove and follow a weighted rope to a ledge. Teku-Sul is the farthest spire, south-west past a trench and a wreck. Anyone who can't breathe water needs the necklace on the steward's counter, a potion or a spell. There is air inside the tower.
+  - `fact.mn13.dive`: The divers go down through the hole under the bell and follow a weighted rope to a ledge. Teku-Sul is the farthest spire, south-west past a trench and a wreck. Anyone who can't breathe water needs the necklace on the steward's counter, a potion or a spell. There is air inside the tower.
   - `fact.mn13.attendants`: The dead who served the tower's priests still walk its east halls and attack whoever they see.
 
 ### (greeting) (`topic.mn13-nwt-after`; stages [90]; not essential)
@@ -231,7 +231,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
   - `fact.mn13.teku-sul`: The cut tower on the marker stone is Teku-Sul Spire, the one with its top broken off, south-west of Bell Station on the Lilmoth side. Its great gate has never been forced.
-  - `fact.mn13.dive`: The divers go down through the hole behind the cook's stove and follow a weighted rope to a ledge. Teku-Sul is the farthest spire, south-west past a trench and a wreck. Anyone who can't breathe water needs the necklace on the steward's counter, a potion or a spell. There is air inside the tower.
+  - `fact.mn13.dive`: The divers go down through the hole under the bell and follow a weighted rope to a ledge. Teku-Sul is the farthest spire, south-west past a trench and a wreck. Anyone who can't breathe water needs the necklace on the steward's counter, a potion or a spell. There is air inside the tower.
   - `fact.mn13.attendants`: The dead who served the tower's priests still walk its east halls and attack whoever they see.
   - `fact.mn13.seal-stones`: Three seal-stones, cut by the last king's priests, fit the three sockets of the great gate. The gate opens on the way to the Root only when all three are set.
   - `fact.mn13.where-stones`: One seal-stone is in the warden's vault at Blackrose Prison. One is in Orestheia, the Kothringi city in the heart of Murkwood, behind a door that opens only to the knights' music. One is in the deepest hall of Vorannuhl, a Velothi ruin.
@@ -264,7 +264,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
   - `fact.mn13.teku-sul`: The cut tower on the marker stone is Teku-Sul Spire, the one with its top broken off, south-west of Bell Station on the Lilmoth side. Its great gate has never been forced.
-  - `fact.mn13.dive`: The divers go down through the hole behind the cook's stove and follow a weighted rope to a ledge. Teku-Sul is the farthest spire, south-west past a trench and a wreck. Anyone who can't breathe water needs the necklace on the steward's counter, a potion or a spell. There is air inside the tower.
+  - `fact.mn13.dive`: The divers go down through the hole under the bell and follow a weighted rope to a ledge. Teku-Sul is the farthest spire, south-west past a trench and a wreck. Anyone who can't breathe water needs the necklace on the steward's counter, a potion or a spell. There is air inside the tower.
   - `fact.mn13.attendants`: The dead who served the tower's priests still walk its east halls and attack whoever they see.
   - `fact.mn13.seal-stones`: Three seal-stones, cut by the last king's priests, fit the three sockets of the great gate. The gate opens on the way to the Root only when all three are set.
   - `fact.mn13.where-stones`: One seal-stone is in the warden's vault at Blackrose Prison. One is in Orestheia, the Kothringi city in the heart of Murkwood, behind a door that opens only to the knights' music. One is in the deepest hall of Vorannuhl, a Velothi ruin.
@@ -277,7 +277,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - One-Handed: fight (npc.mn.teku-attendant-1)
   - Sneak: sneak-past (npc.mn.teku-attendant-1)
   - Restoration: turn-the-dead (npc.mn.teku-attendant-1)
-- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: one enormous thick arch stands on a bare rock out at sea, with a few huts tucked under it and a lantern mast above the landing.
+- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: one enormous bronze bell hangs in a timber frame on a bare rock out at sea, with a few huts round its feet and a lantern mast on the landing.
 - Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: a stepped tower stands on the sea floor with its top snapped off and lying beside it, and a green light in the highest window that is left. The way in is beside the fallen top.
 - Never-Writes-Twice's knowledge at stage 10:
   - `fact.mn13.orders`: knows
@@ -332,7 +332,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
   - `fact.mn13.teku-sul`: The cut tower on the marker stone is Teku-Sul Spire, the one with its top broken off, south-west of Bell Station on the Lilmoth side. Its great gate has never been forced.
-  - `fact.mn13.dive`: The divers go down through the hole behind the cook's stove and follow a weighted rope to a ledge. Teku-Sul is the farthest spire, south-west past a trench and a wreck. Anyone who can't breathe water needs the necklace on the steward's counter, a potion or a spell. There is air inside the tower.
+  - `fact.mn13.dive`: The divers go down through the hole under the bell and follow a weighted rope to a ledge. Teku-Sul is the farthest spire, south-west past a trench and a wreck. Anyone who can't breathe water needs the necklace on the steward's counter, a potion or a spell. There is air inside the tower.
   - `fact.mn13.attendants`: The dead who served the tower's priests still walk its east halls and attack whoever they see.
   - `fact.mn13.seal-stones`: Three seal-stones, cut by the last king's priests, fit the three sockets of the great gate. The gate opens on the way to the Root only when all three are set.
   - `fact.mn13.where-stones`: One seal-stone is in the warden's vault at Blackrose Prison. One is in Orestheia, the Kothringi city in the heart of Murkwood, behind a door that opens only to the knights' music. One is in the deepest hall of Vorannuhl, a Velothi ruin.

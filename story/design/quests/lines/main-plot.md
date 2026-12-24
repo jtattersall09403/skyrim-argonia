@@ -324,7 +324,7 @@ From far off the player sees:
 - Tsonac: a stepped stone temple with a stair down each side of its face, one spreading tree in front of it, and flat stone
   roofs coming down the hill to the quay.
 - Thorn: a pale wall round a hill, two tall towers at the top that carry gilded wings, and blue domes and a gold one beside them.
-- Ysan: a pale stone jetty below a smoking white lime kiln.
+- Ysan: a headless stone giant as tall as a tower, sitting on the beach by a stone jetty and a white lime kiln.
 - The wreck: one cross-yard standing out of the water with gulls on it, and under it a round-bellied hull tilted on grey silt.
 
 **8. The Drowned Street** (Toklea, a Chime-Keepers town in the Tulmek Washes; Zul-Etha, a drowned village). The
@@ -434,8 +434,8 @@ it, and she sells potions; a spell or the blessing of a Hist serves too. Being A
 drowned priests' attendants walk the east halls, and the player fights them, turns them with Restoration or slips
 past them; they attack whoever they see, and the tower's doors are not locked. Past them stands a
 great gate with three empty sockets (King of the Murkmire's crystal pedestals set in a gate of its Xanmeer pieces).
-The ghost of a priestess of the old kings, Sul-Xeeth, stands before it and speaks first, and the player can ask her
-what the Eye is. She says that a seal-stone belongs in each socket. She tells where each was taken when the last king
+The ghost of a priest of the old kings, Sul-Xeeth, stands before it and speaks first, and the player can ask him
+what the Eye is. He says that a seal-stone belongs in each socket. He tells where each was taken when the last king
 fell: the warden's vault in Blackrose Prison, where a thief who died in its cells had carried one; Orestheia, the
 Kothringi capital in the heart of Murkwood, where the kings' Kothringi knights carried the second stone home and sealed
 it behind a door that only their music opens; and the deepest hall of Vorannuhl. The tower's stair spirals down to
@@ -756,7 +756,7 @@ place its rows, and the place is built to them.
 | Fort Chalkmoth | the wall captain at the gate, who carries the keep's key; three Sarpa raiders on the western approach; the keep, whose door opens only to that key, with the quartermaster's store behind an Adept lock, its key on the quartermaster, jars of sap by the stair; the guardroom with a gaoler before a locked inner door whose key is not in the fort; an unlocked trapdoor in the yard behind the barracks into the guardroom, with no marker | 12. The Cellar Door | The player kills the raiders or sneaks in, opens the store by lock, key, words or gold, faces the gaoler and hears the moaning. | the gaoler speaks first; the captain answers when asked; markers |
 | Fort Chalkmoth | the keep with its trainer, smith, bed and benches (in the place's record) | the Use ending | The keep becomes the player's house. | Never-Writes-Twice gives it to them |
 | Bell Station | the station's steward, who sells potions of waterbreathing, a head diver who knows the towers, and the divers' chart on her counter | 13. The Kings' Gate | The steward says that the tower is Teku-Sul, and marks it. | she speaks of the towers; a marker |
-| Teku-Sul Spire | east halls with air in them, a great gate with three sockets, the ghost of a priestess before it, a great hall beyond the gate and a last chamber with a plinth | 13, 17, 18 and 19 | The ghost tells where the stones went. Later the player sets them, fights the guardian and reaches the Eye. | the gate and its sockets are named; the ghost speaks; markers |
+| Teku-Sul Spire | east halls with air in them, a great gate with three sockets, the ghost of a priest before it, a great hall beyond the gate and a last chamber with a plinth | 13, 17, 18 and 19 | The ghost tells where the stones went. Later the player sets them, fights the guardian and reaches the Eye. | the gate and its sockets are named; the ghost speaks; markers |
 | Blackrose Prison | a gate-captain outside the gate, a hostile garrison in the yard, the chief's hall, the warden's vault behind an Expert lock off the hall, and the Collector in the hall | 14. The Thief's Stone | The player gets in as a guest, unseen or by force, and takes the stone from the vault. | the gate-captain speaks first; markers on the vault and the chief |
 | Kyrenos | the ghost of the chime-master, Thalia Anthemis, beside her empty chime-frame in the crypt below the stage; her four dead players walking the crypt; her chime-hammer at the crypt's far end  | 15. The Singing Door | The player lays the players to rest or brings the hammer, and she sings the door's order. | she speaks first; the hammer is a named thing; markers |
 | Orestheia | a ruined Kothringi city in the heart of Murkwood: the knights' dead in its streets and barracks; an Unbound rearguard camped before a great locked door with no lock to pick; four chimes before the door, each carved with its god's sign and named Chime of Kynareth, of Dibella, of Z'en and of Mara, hung out of the tune's order; deep halls with the hunt's richest hoard; the second seal-stone and the kings' tablet in the lowest hall, guarded by the knights' captain's wraith | 15. The Singing Door | The player strikes the chimes in the sung order, the door opens, and they take the stone past the dead and the wraith. | the map marker's name; each chime's name on sight; the stone and the tablet are named things; markers |
@@ -799,6 +799,9 @@ Blackrose's garrison is placed hostile, and the gate's toll, persuasion or yield
 - *Place records still to correct to it:* Fort Chalkmoth (the store of sap by the stair), Teku-Sul Spire (the
   Root beyond the gate), Thul-Kesh Spire (no sealed door), Karsh-Naal Camp (the Unbound), Bell Station (an islet; its
   diving bell is never worked) and the Kelp Lantern (a wreck, not a brass sphere).
+- *Rewards, changed from the page the owner signed off* (lead, 24 December 2026). The third rank, Reel-Ka, gives the
+  order's cuirass and 300 gold and no helm, because the Stormhold Warrior Armor has no helm. The free beds in the
+  Archwarden forts come with the second rank, Toh-Wo, since the player's first errand inside a fort, quest 12, follows it.
 - *Names.* The rulers are the Xeech-Leel and the order is the Toh-Reel-Ka (owner, #74); the ranks and the other
   renamed terms follow `story/design/retired-names.json`. Alten Corimont (the place
   that was Yulca) is not a stop of the hunt. The map of quest 10 already leads to Skeith Isle, and a second sea-chart

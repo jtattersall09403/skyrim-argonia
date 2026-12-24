@@ -37,7 +37,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
 
 ## Topics
 ### How do I reach the Grey Tooth? (`topic.mn11-way`; stages [0]; essential: no refusal band)
-- Intent: Never-Writes-Twice, at the back desk of the Runners' Room, once she has recognised the crag (MN10 at 90). Tells: the player goes to the Grey Tooth on Skeith Isle. Ennodius Vanin, the Imperial relic-dealer they call the Collector, wants the Eye as well, and he has men digging in a small cave on the north face of the crag. She wants to know what they found. Fight them or go round them, as the player likes. Go by Tsonac and Thorn, take the boat to Archon, another to Arorha, and a third across to the south-west beach of the isle. The fares come to a hundred and thirty gold. Smugglers camp above the beach and shoot at strangers. The Grey Tooth is the tall crag inland to the east, leaning over like a bad tooth; the Collector's men have a fire at the foot of the goat-path on its south side, and a pirate lookout sits near the top. Part of the way up the goat-path a ledge runs round to the cave, which is high on the north side. Checks: nothing. Does: sets stage 10.
+- Intent: Never-Writes-Twice, at the back desk of the Runners' Room, once she has recognised the crag (MN10 at 90). Tells: the player goes to the Grey Tooth on Skeith Isle. Ennodius Vanin, the Imperial relic-dealer they call the Collector, wants the Eye as well, and he has men digging in a small cave on the north face of the crag. She wants to know what they found. Fight them or go round them, as the player likes. Go by Tsonac and Thorn, take the boat to Archon, another to Arorha, and a third across to the south-west beach of the isle. The fares come to a hundred and thirty gold. Smugglers camp above the beach and shoot at strangers. The Grey Tooth is the grey-green spire inland to the east; the Collector's men have a fire at the foot of the goat-path on its south side, and a pirate lookout sits near the top. Part of the way up the goat-path a ledge runs round to the cave, which is high on the north side. Checks: nothing. Does: sets stage 10.
 - May state:
   - `fact.mn11.collector-men`: The Collector's hired men camp at the foot of the Grey Tooth's goat-path and dig in the small cave on its north face.
   - `fact.mn11.skeith-road`: Boats run from Thorn to Archon, from Archon to Arorha, and from Arorha to the south-west beach of Skeith Isle. The Grey Tooth stands inland to the east of that beach, and smugglers camp above it.
@@ -83,7 +83,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
 - What the player does at these stages (set it up: who, where, what danger, what they need):
   - One-Handed: fight (npc.mn.vanin-hireling-1)
   - Sneak: sneak-past (npc.mn.vanin-hireling-1)
-- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: one tall grey crag, smooth-sided, leans over the whole isle like a bad tooth. The goat-path climbs its south face from a campfire. The cave is high in the north face, along a ledge from the goat-path.
+- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: a grey-green spire of rock stands over the whole isle, like one tooth. The goat-path climbs its south face from a campfire. The cave is high in the north face, along a ledge from the goat-path.
 - The way, as a walker meets it (the journal of stage 10 writes down what this line tells; tell it from these, by landmarks, in this speaker's own shape):
   - The usual way: take the rootworm from Helstrom to Tsonac; then take the boat from Tsonac to Thorn; then take the boat from Thorn to Archon; then take the boat from Archon to Arorha.
   - The way with most walking: take the rootworm from Helstrom to Aroxhu; then go across country east from Aroxhu: across a green marsh about 58 m wide; then The Bed Nest (tribal-camp) about 214 m off, on the south side of the way; not drafted yet: if named, promise it; then across a green marsh about 45 m wide, to Tazhul (outpost) (832 m); then go across country east from Tazhul: across a green marsh about 45 m wide; then Joxhi (village) about 299 m off, on the north side of the way; not drafted yet: if named, promise it, to Inoja (town) (417 m); then follow the road east from Inoja: The Weapon Mat (tribal-camp) about 210 m off, on the north-east side of the way; not drafted yet: if named, promise it; then a fork with a signpost (arms: Yina, Arorha, Inoja); then a fork with a signpost (arms: Yuva-Goli, Inoja, Arorha), to Arorha (village, on the water) (744 m).
@@ -127,7 +127,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - Sneak: sneak-past (npc.mn.vanin-hireling-1)
   - One-Handed: fight (npc.mn.unbound-scout-1)
   - Sneak: sneak-past (npc.mn.unbound-scout-1)
-- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: one tall grey crag, smooth-sided, leans over the whole isle like a bad tooth. The goat-path climbs its south face from a campfire. The cave is high in the north face, along a ledge from the goat-path.
+- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: a grey-green spire of rock stands over the whole isle, like one tooth. The goat-path climbs its south face from a campfire. The cave is high in the north face, along a ledge from the goat-path.
 - Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: a ship lies on the beach south of the landing with her hull half buried in grey sand. The door into her hold is in the side of the hull.
 - Never-Writes-Twice's knowledge at stage 10:
   - `fact.mn11.lilmoth-spires`: knows
@@ -162,7 +162,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - Sneak: sneak-past (npc.mn.vanin-hireling-1)
   - One-Handed: fight (npc.mn.unbound-scout-1)
   - Sneak: sneak-past (npc.mn.unbound-scout-1)
-- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: one tall grey crag, smooth-sided, leans over the whole isle like a bad tooth. The goat-path climbs its south face from a campfire. The cave is high in the north face, along a ledge from the goat-path.
+- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: a grey-green spire of rock stands over the whole isle, like one tooth. The goat-path climbs its south face from a campfire. The cave is high in the north face, along a ledge from the goat-path.
 - Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: a ship lies on the beach south of the landing with her hull half buried in grey sand. The door into her hold is in the side of the hull.
 - Never-Writes-Twice's knowledge at stage 10:
   - `fact.mn11.lilmoth-spires`: knows
@@ -380,7 +380,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - Sneak: sneak-past (npc.mn.vanin-hireling-1)
   - One-Handed: fight (npc.mn.unbound-scout-1)
   - Sneak: sneak-past (npc.mn.unbound-scout-1)
-- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: one tall grey crag, smooth-sided, leans over the whole isle like a bad tooth. The goat-path climbs its south face from a campfire. The cave is high in the north face, along a ledge from the goat-path.
+- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: a grey-green spire of rock stands over the whole isle, like one tooth. The goat-path climbs its south face from a campfire. The cave is high in the north face, along a ledge from the goat-path.
 - Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: a ship lies on the beach south of the landing with her hull half buried in grey sand. The door into her hold is in the side of the hull.
 - Never-Writes-Twice's knowledge at stage 10:
   - `fact.mn11.lilmoth-spires`: knows

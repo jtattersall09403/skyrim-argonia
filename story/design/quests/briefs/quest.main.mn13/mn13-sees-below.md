@@ -25,7 +25,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
 
 ## Others in the quest (the player may be sent to them)
 - Meer-Tasi: steward of Bell Station; she weighs the finds and sells potions of waterbreathing
-- Sul-Xeeth: the ghost of a priestess of the last king
+- Sul-Xeeth: the ghost of a priest of the last king
 - Never-Writes-Twice: the order's officer
 
 ## Things lines may name (and only these)
@@ -38,7 +38,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
 ### (greeting) (`topic.mn13-diver-early`; stages [0, 10]; not essential)
 - Intent: Sees-Below, by the racks. Tells: if the player wants something from the station, Meer-Tasi at the counter is the one to see. Does: nothing.
 - May state:
-- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: one enormous thick arch stands on a bare rock out at sea, with a few huts tucked under it and a lantern mast above the landing.
+- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: one enormous bronze bell hangs in a timber frame on a bare rock out at sea, with a few huts round its feet and a lantern mast on the landing.
 - Sees-Below's knowledge at stage 0:
   - `fact.mn13.teku-sul`: knows
   - `fact.mn13.dive`: knows
@@ -95,10 +95,10 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
 
 ### Which of the drowned towers has its top cut off? (`topic.mn13-diver-tower`; stages [0, 11]; essential: no refusal band)
-- Intent: Sees-Below, once the steward is dead. Tells: Teku-Sul, the one with its top broken off. Down through the hole behind the cook's stove and along the rope to the ledge. Swim south-west from the ledge. There is a long black trench to cross, with dreugh along its edge, so stay high above it. Past it is a stone giant with a ship in his fist. Teku-Sul is the next thing standing, the farthest spire of the seven, with its broken top lying beside it, and the way in is next to that. He has had his hand on the gate at the bottom, and it was warm. There is air inside. For the swim, anyone who can't breathe water can take the steward's necklace from her counter, where it lies beside the chart. The dead who served the priests walk the east halls and attack whoever they see. Does: gives the player the Diver's Necklace on the counter as their own, sets stage 20.
+- Intent: Sees-Below, once the steward is dead. Tells: Teku-Sul, the one with its top broken off. Down through the hole under the bell and along the rope to the ledge. Swim south-west from the ledge. There is a long black trench to cross, with dreugh along its edge, so stay high above it. Past it is a wreck with a crane. Teku-Sul is the next thing standing, the farthest spire of the seven, with its broken top lying beside it, and the way in is next to that. He has had his hand on the gate at the bottom, and it was warm. There is air inside. For the swim, anyone who can't breathe water can take the steward's necklace from her counter, where it lies beside the chart. The dead who served the priests walk the east halls and attack whoever they see. Does: gives the player the Diver's Necklace on the counter as their own, sets stage 20.
 - May state:
   - `fact.mn13.teku-sul`: The cut tower on the marker stone is Teku-Sul Spire, the one with its top broken off, south-west of Bell Station on the Lilmoth side. Its great gate has never been forced.
-  - `fact.mn13.dive`: The divers go down through the hole behind the cook's stove and follow a weighted rope to a ledge. Teku-Sul is the farthest spire, south-west past a trench and a wreck. Anyone who can't breathe water needs the necklace on the steward's counter, a potion or a spell. There is air inside the tower.
+  - `fact.mn13.dive`: The divers go down through the hole under the bell and follow a weighted rope to a ledge. Teku-Sul is the farthest spire, south-west past a trench and a wreck. Anyone who can't breathe water needs the necklace on the steward's counter, a potion or a spell. There is air inside the tower.
   - `fact.mn13.attendants`: The dead who served the tower's priests still walk its east halls and attack whoever they see.
 - Saying the line does: giveOwnership thing.mn13.divers-necklace
 - The way, as a walker meets it (the journal of stage 20 writes down what this line tells; tell it from these, by landmarks, in this speaker's own shape):
@@ -230,7 +230,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
   - `fact.mn13.teku-sul`: The cut tower on the marker stone is Teku-Sul Spire, the one with its top broken off, south-west of Bell Station on the Lilmoth side. Its great gate has never been forced.
-  - `fact.mn13.dive`: The divers go down through the hole behind the cook's stove and follow a weighted rope to a ledge. Teku-Sul is the farthest spire, south-west past a trench and a wreck. Anyone who can't breathe water needs the necklace on the steward's counter, a potion or a spell. There is air inside the tower.
+  - `fact.mn13.dive`: The divers go down through the hole under the bell and follow a weighted rope to a ledge. Teku-Sul is the farthest spire, south-west past a trench and a wreck. Anyone who can't breathe water needs the necklace on the steward's counter, a potion or a spell. There is air inside the tower.
   - `fact.mn13.attendants`: The dead who served the tower's priests still walk its east halls and attack whoever they see.
   - `fact.mn13.seal-stones`: Three seal-stones, cut by the last king's priests, fit the three sockets of the great gate. The gate opens on the way to the Root only when all three are set.
   - `fact.mn13.where-stones`: One seal-stone is in the warden's vault at Blackrose Prison. One is in Orestheia, the Kothringi city in the heart of Murkwood, behind a door that opens only to the knights' music. One is in the deepest hall of Vorannuhl, a Velothi ruin.
@@ -299,7 +299,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
   - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
   - `fact.mn13.teku-sul`: The cut tower on the marker stone is Teku-Sul Spire, the one with its top broken off, south-west of Bell Station on the Lilmoth side. Its great gate has never been forced.
-  - `fact.mn13.dive`: The divers go down through the hole behind the cook's stove and follow a weighted rope to a ledge. Teku-Sul is the farthest spire, south-west past a trench and a wreck. Anyone who can't breathe water needs the necklace on the steward's counter, a potion or a spell. There is air inside the tower.
+  - `fact.mn13.dive`: The divers go down through the hole under the bell and follow a weighted rope to a ledge. Teku-Sul is the farthest spire, south-west past a trench and a wreck. Anyone who can't breathe water needs the necklace on the steward's counter, a potion or a spell. There is air inside the tower.
   - `fact.mn13.attendants`: The dead who served the tower's priests still walk its east halls and attack whoever they see.
   - `fact.mn13.seal-stones`: Three seal-stones, cut by the last king's priests, fit the three sockets of the great gate. The gate opens on the way to the Root only when all three are set.
   - `fact.mn13.where-stones`: One seal-stone is in the warden's vault at Blackrose Prison. One is in Orestheia, the Kothringi city in the heart of Murkwood, behind a door that opens only to the knights' music. One is in the deepest hall of Vorannuhl, a Velothi ruin.

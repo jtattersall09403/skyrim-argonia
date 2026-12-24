@@ -12,7 +12,7 @@ words are the `anchor.need` of its row in the quest's record.
 | Eurydike | `kothringi-ruin-m25-m80` | 9 (8 sends the player there) | 13 |
 | Vicrium | `vicrium` | 10 | 15 |
 | Arorha, the boat to the isle | `arorha` | 11 | 1 |
-| The beach below Hollow Tide on Skeith Isle | `outlaw-camp-36-m80` | 11 | 1 |
+| The beach below Hollow Tide Camp on Skeith Isle | `outlaw-camp-36-m80` | 11 | 1 |
 | The Grey Tooth and its cave | `peak-39-m79` | 11 | 6 |
 | The Stormwidow | `shipwreck-36-m82` | 11 | 9 |
 | Noota-Nara | `noota-nara` | 12, 16 | 4 |
