@@ -476,3 +476,23 @@ def test_a_thing_in_the_open_of_a_kits_hall_stands_in_no_wall(monkeypatch):
     for free in (True, False):
         monkeypatch.setattr(doors, "body_free", lambda ref, at, free=free: free)
         assert any("a stands inside b" in x for x in check.overlap_lines([a, b], [])) is not free
+
+
+def test_an_export_is_deleted_only_once_ours_hold_every_file(tmp_path, monkeypatch):
+    """Two exports of one city stood at 2.8 GB on a full disk, days after they were taken in."""
+    import pytest
+
+    from tools.places import kit_intake as K
+    monkeypatch.setattr(K, "DERIVED", tmp_path / "derived")
+    ours, export = tmp_path / "derived/argonia-gideon/meshes", tmp_path / "export"
+    (export / "Data/meshes").mkdir(parents=True)
+    ours.mkdir(parents=True)
+    (export / "placements.json").write_text("[]")
+    for n in "ab":
+        (export / f"Data/meshes/{n}.nif").write_bytes(b"1234")
+    (ours / "a.nif").write_bytes(b"1")
+    with pytest.raises(SystemExit):
+        K.clear(export, "gideon")
+    assert (export / "Data/meshes/a.nif").exists()
+    (ours / "b.nif").write_bytes(b"1")
+    assert K.clear(export, "gideon") == 8 and not (export / "Data").exists() and (export / "placements.json").exists()

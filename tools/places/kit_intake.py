@@ -80,6 +80,18 @@ def data(draft: Path, namespace: str) -> Path:
     return dest
 
 
+def clear(folder: Path, namespace: str) -> int:
+    """A kit export's models and pictures deleted once ours hold every one of them (an export is 1 to 3 GB, made again in
+    minutes): its records (placements, rooms, ground) stay. Returns the bytes freed; a file we lack stops it."""
+    dest, files = DERIVED / f"argonia-{namespace}", [f for f in (folder / "Data").rglob("*") if f.is_file()]
+    lacks = [f for f in files if not (dest / f.relative_to(folder / "Data")).is_file()]
+    if lacks:
+        raise SystemExit(f"{len(lacks)} files of {folder / 'Data'} are not taken in ({lacks[0].name} the first): nothing is deleted")
+    size = sum(f.stat().st_size for f in files)
+    shutil.rmtree(folder / "Data", ignore_errors=True)
+    return size
+
+
 PIECE = 6000               # triangles: the most any of Skyrim's own building pieces should be matched by, but a landmark's
 
 
@@ -904,8 +916,12 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("work", type=Path, help="the folder the kit's tools/changed.py ran in")
     p.add_argument("places", nargs="+", help="each place the city was taken into, as place or place=Section,Section (the beginnings of its kit sections)")
     p.add_argument("--leave", default="", help="pieces not to take yet, comma apart")
+    p.add_argument("--keep", action="store_true", help="leave the change's models on the disk")
     p.add_argument("--origin", type=float, nargs=2, required=True, help="the city's own 0, 0 in our world")
     p.add_argument("--namespace", default="gideon")
+    p = sub.add_parser("clear", help="delete exports' models and pictures once ours hold them all (`changed` does it for its own)")
+    p.add_argument("folders", type=Path, nargs="+")
+    p.add_argument("--namespace", required=True)
     p = sub.add_parser("spots", help="a kit room's reserved spots, read only")
     p.add_argument("room", type=Path, help="a kit room's game folder (RoomDraft-*/<Shell>)")
     p = sub.add_parser("ways", help="write every kit door pair's ways through of a place already taken in")
@@ -935,6 +951,8 @@ def main(argv: list[str] | None = None) -> int:
         for key, *at in got["ours"]:
             print(f"  {key} at {at} is not in our rows as the kit set it: ours stands; look at it")
         print("\n".join(cost(a.work)))
+        if not a.keep and not a.leave:
+            print(f"{clear(a.work, a.namespace) / 2**20:,.0f} MB of the export deleted: ours hold every file")
         return 0
     if a.cmd == "ways":
         from tools.places.hands import write_rows
@@ -965,6 +983,10 @@ def main(argv: list[str] | None = None) -> int:
     if a.cmd == "rooms":
         for name, lacks in rooms_only(a.export, a.place, a.rooms, a.copy_of, a.namespace).items():
             print(name, "taken in" + (f"; the exterior's own models, not in this export: {', '.join(lacks)}" if lacks else ""))
+        return 0
+    if a.cmd == "clear":
+        for f in a.folders:
+            print(f"{f}: {clear(f, a.namespace) / 2**20:,.0f} MB freed")
         return 0
     if a.cmd == "spots":
         for sp in spots(a.room):

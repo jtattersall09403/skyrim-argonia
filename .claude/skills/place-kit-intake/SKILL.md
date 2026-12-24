@@ -99,8 +99,14 @@ touches and rerun only the steps of sections 2 to 7 that read them; a kit change
    every other row as it is: all the places the city was taken into in one run, each with the beginnings of its kit
    sections. A piece the transfer joined to its neighbours comes back apart, so its change is seen; the run prints each
    piece we had already moved or taken out, which stays ours.
+   The run deletes the change's models once ours hold them all (`--keep` leaves them, for a second run).
    Walls, stairs, bridges and quays come with collision from the kit; one without is a kit fault. Roofs, chimneys,
    creepers and drains need none.
+
+4. When the outside and every room are taken in, `python -m tools.places.kit_intake clear <ProjectDraft> <each room's
+   export folder> --namespace <ns>` deletes the export's models and pictures, 1 to 3 GB a stage, after checking that
+   ours hold every file. Its records stay, since the checks and the furnishing read them. The kit's own `Data` beside
+   `ProjectDraft` goes the same way.
 
 ## 3. Placements
 
