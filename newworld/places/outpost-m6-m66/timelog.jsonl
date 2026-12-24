@@ -582,3 +582,4 @@
 {"t": "phase", "at": 1798125191.78, "name": "kit intake", "note": "", "pass": "p1798120404"}
 {"t": "cmd", "place": "outpost-m6-m66", "verb": "promises", "sub": "", "kind": "checking", "start": 1798135392.21, "end": 1798135416.09, "secs": 23.9, "rc": 1, "queue": 0.0, "depth": 0, "job": "", "pass": "p1798120404", "args": "outpost-m6-m66 --check", "counts": {}}
 {"t": "cmd", "place": "outpost-m6-m66", "verb": "promises", "sub": "", "kind": "checking", "start": 1798135494.71, "end": 1798135506.97, "secs": 12.3, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1798120404", "args": "outpost-m6-m66 --check", "counts": {}}
+{"t": "cmd", "place": "outpost-m6-m66", "verb": "seat", "sub": "", "kind": "editing", "start": 1798135524.49, "end": 1798135525.0, "secs": 0.5, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1798120404", "args": "outpost-m6-m66", "counts": {}}

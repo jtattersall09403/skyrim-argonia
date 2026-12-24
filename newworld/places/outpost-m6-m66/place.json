@@ -160,5 +160,8 @@
  "agent_saves_applied": [
   "agent-20261224T163724",
   "agent-20261224T164938"
- ]
+ ],
+ "ground": {
+  "sha": "8f94e7ee5be11964cb7e5bf959900ab3b894a51697960082a89e6af66cc0d581"
+ }
 }
