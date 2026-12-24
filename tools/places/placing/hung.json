@@ -1,0 +1,11 @@
+{
+ "about": "A cooking pot is modelled hanging: its hook and bail in the air over the bowl. It is placed only on the frame it hangs from, over its own fire, as Skyrim's are: 120 of Skyrim.esm's 124 pots with a bail stand on one of these frames (CookingSpitFarmhouse01 51, CookingSpitSm01 47, CookingSpitRiften01 22). `at` is the middle of the frame's foot against the middle of the bowl's foot, in the pot's own frame, in metres; `count` how many of Skyrim's pots hang from it.",
+ "Skyrim.esm:1010B3": [
+  {"base": "Skyrim.esm:1018E3", "at": [0.0, 0.0, -0.606], "count": 47},
+  {"base": "Skyrim.esm:10D3DB", "at": [0.007, 0.114, -0.349], "count": 22},
+  {"base": "Skyrim.esm:10C73A", "at": [0.007, 0.114, -0.263], "count": 51}
+ ],
+ "King of the Murkmire.esp:1AD601": [
+  {"base": "King of the Murkmire.esp:1AD604", "at": [0.0, 0.007, -0.606]}
+ ]
+}

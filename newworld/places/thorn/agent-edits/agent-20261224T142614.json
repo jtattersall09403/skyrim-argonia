@@ -1,0 +1,96 @@
+{
+ "save_id": "agent-20261224T142614",
+ "place_id": "thorn",
+ "name": "the kit's bed set clear of the wall and the way",
+ "at": "2026-12-24T14:26:14Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "Canal10",
+   "id": "LAY54D3D1B191PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     196.76,
+     -211.85,
+     434.28
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.07789
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     204.76,
+     -211.85,
+     434.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.07789
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-24T14:26:14Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "Canal10",
+   "id": "LAY9C0A747557PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     30.6,
+     -110.01,
+     217.28
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.21949
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     34.3,
+     -111.54,
+     217.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.21949
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-24T14:26:14Z"
+  }
+ ]
+}

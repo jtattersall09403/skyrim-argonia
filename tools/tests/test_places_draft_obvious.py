@@ -112,3 +112,8 @@ def test_kept_groundings_give_the_whole_checks_findings_and_re_test_what_a_chang
             high.cells[c] = [800.0] * 33 * 33
     assert both([lamp, house, deck, post], high) == obvious.faults([lamp, house, deck, post], BASES, high)
     assert obvious.faults([lamp, house, deck, post], BASES, high) != []
+
+
+def test_a_plank_door_is_no_bridge():
+    from tools.places.look import geom
+    assert not geom.is_span({"kind": "door", "edid": "DoorPlank_120"}) and geom.is_span({"kind": "static", "edid": "PlankWalk"})

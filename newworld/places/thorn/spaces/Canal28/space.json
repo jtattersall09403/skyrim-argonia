@@ -1,0 +1,10 @@
+{
+ "copy_of": "Skyrim.esm/WhiterunAmrensHouse",
+ "cut": {
+  "empty": true
+ },
+ "name": "The Boat Builder",
+ "kit": {
+  "room": "Canal28"
+ }
+}

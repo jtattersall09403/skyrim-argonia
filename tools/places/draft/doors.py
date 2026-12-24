@@ -2198,10 +2198,12 @@ def spaces_of(place_id: str, places: Path | None = None) -> list[str]:
 
 
 def with_land(ground, pdir: Path):
-    """The ground as the build lays it: the place's land brush (land.jsonl) applied over its ground bundle, so a door
-    set on a mound the brush raised is read on that mound."""
+    """The ground as the build lays it: every place's land brush (land.jsonl) that reaches it, this place's and its
+    neighbours', applied over its ground bundle, so a door set on a mound the brush raised is read on that mound."""
+    from tools.places import neighbour_land
     from tools.places.draft import io
-    ground.apply_patches(io.read_jsonl(pdir / "land.jsonl") if (pdir / "land.jsonl").exists() else [])
+    ground.apply_patches((io.read_jsonl(pdir / "land.jsonl") if (pdir / "land.jsonl").exists() else [])
+                         + neighbour_land.rows_for(pdir.name, ground.cells, pdir.parent))
     return ground
 
 

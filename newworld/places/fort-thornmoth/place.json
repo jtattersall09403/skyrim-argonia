@@ -1,0 +1,198 @@
+{
+ "place_id": "fort-thornmoth",
+ "source_id": "kit.fort-thornmoth",
+ "kind": "kit",
+ "similar": [],
+ "kit": {
+  "repo": "jtattersall09403/codex-city-kit-builder",
+  "branch": "build/thorn-exterior",
+  "commit": "9f3da1ce",
+  "rooms": {
+   "branch": "build/thorn-interior",
+   "commit": "c79cb0e0",
+   "heads": {
+    "*": {
+     "copy_of": "Skyrim.esm/WhiterunAmrensHouse"
+    },
+    "MothArms": {
+     "copy_of": "Skyrim.esm/SolitudeCastleDour",
+     "name": "The Quartermaster's Armoury"
+    },
+    "MothBarracks": {
+     "copy_of": "Skyrim.esm/SolitudeCastleDour",
+     "name": "Fort Thornmoth Barracks"
+    },
+    "MothBond": {
+     "copy_of": "Skyrim.esm/AbandonedPrison01",
+     "name": "Fort Thornmoth Jail"
+    },
+    "MothCaptain": {
+     "copy_of": "Skyrim.esm/SolitudeCastleDour",
+     "name": "The Captain's Quarters"
+    }
+   }
+  },
+  "namespace": "thorn",
+  "sections": [
+   "Fort/"
+  ],
+  "why": "built whole by the owner's city kit (owner, #131), the city and its fort on one plan; taken in by place-kit-intake",
+  "built_beds": [
+   {
+    "form": "thorn:ARGThoInBunk2_w2",
+    "lie": {
+     "z": 0.46,
+     "head": "+x",
+     "pillow": [
+      0.74,
+      0.5
+     ]
+    },
+    "enter": [
+     {
+      "side": "+y"
+     }
+    ],
+    "why": "the kit's bunk of two tiers: its lower berth is slept in"
+   }
+  ]
+ },
+ "ground": {
+  "sha": "9e34a16fb8ecde715649e0f63c152f2b3ae0edd595dbf3d7f42306ee92614405"
+ },
+ "draft": {
+  "room_names": {
+   "MothArms": {
+    "name": "Fort Armoury",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "MothBarracks": {
+    "name": "Fort Barracks",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "MothBond": {
+    "name": "Fort Lock-Up",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "MothCaptain": {
+    "name": "The Captain's Quarters",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   }
+  },
+  "plan": {
+   "source": "Custom from the owner's city kit (codex-city-kit-builder, cities/thorn): the outside from build/thorn-exterior, the rooms from build/thorn-interior, taken in as built (place-kit-intake). No source place is carried, so nothing is pruned or relabelled. Ours are the ground under it, the Hist, the plants, the people, light, stock and talk.",
+   "look": [
+    {
+     "line": "a small square fort on its own hill with battlemented walls and tiled towers",
+     "by": "the kit's Fort Wall and Fort Towers"
+    },
+    {
+     "line": "four blocks round one paved court",
+     "by": "the kit's barracks, captain's quarters, arms store and bond house"
+    },
+    {
+     "line": "a steep way down to the watch boat's jetty",
+     "by": "the kit's Fort Jetty"
+    },
+    {
+     "line": "whose the fort is: the Archwardens' garrison",
+     "by": "the soldiers at both gates, the drill in the court and the talk"
+    }
+   ],
+   "gives": [
+    {
+     "kind": "trader-blacksmith",
+     "by": "Dulvas Raviel in the arms store"
+    },
+    {
+     "kind": "grindstone",
+     "by": "at the spot fort-services.grindstone"
+    },
+    {
+     "kind": "armour-workbench",
+     "by": "at the spot fort-services.workbench"
+    },
+    {
+     "kind": "trainer",
+     "by": "Captain Tullus Xoth-Mar teaches Block in the court"
+    },
+    {
+     "kind": "free-bed",
+     "by": "the guest bunk in the barracks"
+    },
+    {
+     "kind": "treasure",
+     "by": "the locked store in the bond house"
+    }
+   ],
+   "structures": [
+    {
+     "structure": "kit",
+     "what": "every piece the kit built here, with its 4 rooms",
+     "verdict": "kept",
+     "why": "a kit-built place is taken in as built (decision 0043): nothing pruned, moved or swapped"
+    }
+   ],
+   "indoors": {
+    "kind": "fort",
+    "services": "the programme's table (newworld/sources/programmes/thorn.json)",
+    "day": "the garrison drills, stands at both gates and keeps the jetty; the quartermaster sells in the arms store",
+    "buildings": "the four blocks, each with its garrison people"
+   },
+   "hostiles": []
+  },
+  "accepted_faults": [
+   {
+    "id": "fort-thornmoth.1X0HPJRKCD2WX7DZ2QYMTZDPJR",
+    "fault": "floats",
+    "why": "the house stands through the fort's own paved court (ARGThoFortYard, a sheet at 722) with its foot 44 under it, inside the closed curtain wall: the hollow under the court is never seen"
+   },
+   {
+    "id": "fort-thornmoth.2VEKT9QNPS0PDAFYN2HQX3F5SC",
+    "fault": "floats",
+    "why": "the house stands through the fort's own paved court (ARGThoFortYard, a sheet at 722) with its foot 44 under it, inside the closed curtain wall: the hollow under the court is never seen"
+   },
+   {
+    "id": "fort-thornmoth.DF8KRGF4SAXCAC3D8YE4E7T5XE",
+    "fault": "floats",
+    "why": "the house stands through the fort's own paved court (ARGThoFortYard, a sheet at 722) with its foot 44 under it, inside the closed curtain wall: the hollow under the court is never seen"
+   },
+   {
+    "id": "fort-thornmoth.PJ5N8VVWH3ZJ7S5N7CE8SKQ6Z9",
+    "fault": "floats",
+    "why": "the house stands through the fort's own paved court (ARGThoFortYard, a sheet at 722) with its foot 44 under it, inside the closed curtain wall: the hollow under the court is never seen"
+   },
+   {
+    "id": "fort-thornmoth.PTPQYYGCN055HK0ET33DV4MHAB",
+    "fault": "floats",
+    "why": "the house stands through the fort's own paved court (ARGThoFortYard, a sheet at 722) with its foot 44 under it, inside the closed curtain wall: the hollow under the court is never seen"
+   },
+   {
+    "id": "fort-thornmoth.ZAN1YYJPSG794JTQZ6CVPSZRKZ",
+    "fault": "floats",
+    "why": "the house stands through the fort's own paved court (ARGThoFortYard, a sheet at 722) with its foot 44 under it, inside the closed curtain wall: the hollow under the court is never seen"
+   }
+  ]
+ },
+ "factions": [
+  {
+   "id": "fort-thornmoth.crime",
+   "kind": "crime",
+   "name": "Fort Thornmoth",
+   "law": "foreign",
+   "law_why": "kept by an office inherited from the Empire ('Archwarden'): The Archwardens' garrison of ex-Archein families; its own cell (fort)",
+   "jail": null,
+   "owing": null
+  },
+  {
+   "id": "fort-thornmoth.guard",
+   "kind": "guard",
+   "crime": "fort-thornmoth.crime"
+  },
+  {
+   "id": "fort-thornmoth.town",
+   "kind": "town",
+   "crime": "fort-thornmoth.crime"
+  }
+ ]
+}

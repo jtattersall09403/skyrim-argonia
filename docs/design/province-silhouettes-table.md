@@ -119,7 +119,7 @@ designs; never edited by hand. The measure and the pass marks are in [province-s
 | Truowa | foreign city | gabled | a striped harbour crane-house | lake quay | Naxan, 0.79 |
 | Blackrose Prison | foreign fort | drum | the broken rim of the drum | on a mound of rubble above the marsh | Nul-Sakeesh Camp, 0.75 |
 | Fort Chalkmoth | foreign fort | hull | a broad white head on a narrow waist | a bare chalk hilltop | Guar Ring, 0.66 |
-| Fort Thornmoth | foreign fort | arch | a roofed bar-house over the road | shore road | Hollow Tide, 0.57 |
+| Fort Thornmoth | foreign fort | tower-group | four tiled corner towers over a battlemented wall | hill over the road | Arorha, 0.73 |
 | Orji-Hael | fungal | tower-group | three dark caps as wide as village greens | a swamp island south of Korydon with deep water at its landing | Blackdrift, 0.43 |
 | Blackdrift | fungus and charred timber | cluster | black mushroom caps, dripping | a green hillside with a black tongue down it | Two-Lamp Tower, 0.53 |
 | Myroleon | giant flower | canopy | red-gold tongues as long as boats, curling down from one stem | a firm hummock at the southern end of the swamp, on the first channels toward Blackrose | Tseli-Oon, 0.52 |
@@ -186,11 +186,11 @@ designs; never edited by hand. The measure and the pass marks are in [province-s
 | Joxhi | sculpted earth | spike | the cottage on its pillar | a clay pit in a river bend | Gideon South Watch, 0.48 |
 | Khiar | sculpted earth | hull | the clay ship's prow | a sandy cape | Fort Willowmoth, 0.60 |
 | Marzai | sculpted earth | wave | the small Hist above the top chamber | a hillside above the lake | Gandranen, 0.78 |
-| Redclay Watch | sculpted earth | block | the tent at the edge of the wide hide lip | a rise in clay country | Fort Rustmoth, 0.63 |
+| Redclay Watch | sculpted earth | block | the tent at the edge of the wide hide lip | a rise in clay country | Fort Thornmoth, 0.63 |
 | Renhu | sculpted earth | bridge | the great mound of the guesthouse | three islets in an inlet | Shalaia, 0.66 |
 | Urvyn Farm | sculpted earth | long-roof | the silo's round cap behind the barn | field mound | Tenmal, 0.74 |
 | Vicrium | sculpted earth | notch | the headframe on the higher side | a hillside above a creek | Dorianth, 0.70 |
-| Hollow Tide | sea cave | arch | a ship's boat slung between two rocks | a bluff over a shingle beach | Fort Thornmoth, 0.57 |
+| Hollow Tide | sea cave | arch | a ship's boat slung between two rocks | a bluff over a shingle beach | Meris-Keth, 0.52 |
 | Kelp-Mouth Cave | sea cave | wave | a brow of rock hanging far out over the beach | the foot of a pale sea cliff | Fort Swiftmoth, 0.66 |
 | The Warm Seed | seed and pod | cleft | the curved lip of a split pod | a bare ring on a forested rise | Percar Scar, 0.61 |
 | Guar Ring | semi-submerged | ring | the thatched top of the well | a stake ring round a deep spring | Fort Chalkmoth, 0.66 |

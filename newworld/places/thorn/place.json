@@ -1,0 +1,1237 @@
+{
+ "place_id": "thorn",
+ "source_id": "kit.thorn",
+ "kind": "kit",
+ "similar": [],
+ "kit": {
+  "repo": "jtattersall09403/codex-city-kit-builder",
+  "branch": "build/thorn-exterior",
+  "commit": "9f3da1ce",
+  "rooms": {
+   "branch": "build/thorn-interior",
+   "commit": "c79cb0e0",
+   "heads": {
+    "*": {
+     "copy_of": "Skyrim.esm/WhiterunAmrensHouse"
+    },
+    "SaintRoris": {
+     "copy_of": "Skyrim.esm/SolitudeTempleoftheDivines",
+     "name": "Shrine of Saint Roris"
+    },
+    "SaintRorisReturn1": {
+     "copy_of": "Skyrim.esm/SolitudeTempleoftheDivines",
+     "name": "The Priests' House"
+    },
+    "OldKeep": {
+     "copy_of": "Skyrim.esm/SolitudeCastleDour",
+     "name": "The Old Keep"
+    },
+    "OldKeepReturn1": {
+     "copy_of": "Skyrim.esm/SolitudeCastleDour",
+     "name": "Watch Barracks"
+    },
+    "OldKeepReturn1_1": {
+     "copy_of": "Skyrim.esm/SolitudeCastleDour",
+     "name": "Watch Arms Room"
+    },
+    "Nine": {
+     "copy_of": "Skyrim.esm/SolitudeTempleoftheDivines",
+     "name": "Chapel of the Nine"
+    },
+    "Nine_1": {
+     "copy_of": "Skyrim.esm/WhiterunAmrensHouse",
+     "name": "The Priest's Room"
+    },
+    "NineReturn1": {
+     "copy_of": "Skyrim.esm/WhiterunAmrensHouse",
+     "name": "Chapel Lodgings"
+    },
+    "NineReturn1_1": {
+     "copy_of": "Skyrim.esm/WhiterunAmrensHouse",
+     "name": "Upper Chapel Lodgings"
+    },
+    "Ulvarys": {
+     "copy_of": "Skyrim.esm/WhiterunBelethorsGeneralGoods",
+     "name": "Ulvarys Counting-House"
+    },
+    "MerchantHall": {
+     "copy_of": "Skyrim.esm/WindhelmPalaceoftheKings",
+     "name": "Brokers' Hall"
+    },
+    "TwoLanterns": {
+     "copy_of": "Skyrim.esm/WhiterunAmrensHouse",
+     "name": "Llaros Seloth's House"
+    },
+    "TwoLanternsReturn1": {
+     "copy_of": "Skyrim.esm/WhiterunAmrensHouse",
+     "name": "Ralyne Seloth's House"
+    },
+    "TollClerk": {
+     "copy_of": "Skyrim.esm/WhiterunAmrensHouse",
+     "name": "The Clerk's Office"
+    },
+    "TollClerkReturn1": {
+     "copy_of": "Skyrim.esm/WhiterunBelethorsGeneralGoods",
+     "name": "The Paper Store"
+    },
+    "ThornPalace": {
+     "copy_of": "Skyrim.esm/WindhelmPalaceoftheKings",
+     "name": "Thorn Palace"
+    },
+    "StoneMarket": {
+     "copy_of": "Skyrim.esm/WhiterunBelethorsGeneralGoods",
+     "name": "The Public Balance"
+    },
+    "HideStore": {
+     "copy_of": "Skyrim.esm/WhiterunBelethorsGeneralGoods",
+     "name": "The Hide Store"
+    },
+    "TearFactors": {
+     "copy_of": "Skyrim.esm/WhiterunAmrensHouse",
+     "name": "The Factors' Common Room"
+    },
+    "TearFactors_1": {
+     "copy_of": "Skyrim.esm/WhiterunAmrensHouse",
+     "name": "The Tear Factors' Lodging"
+    },
+    "DockTavern": {
+     "copy_of": "Skyrim.esm/WhiterunBanneredMare",
+     "name": "The Dock Tavern"
+    },
+    "GuildGranary": {
+     "copy_of": "Skyrim.esm/WhiterunBelethorsGeneralGoods",
+     "name": "The Granary"
+    },
+    "ResinShop": {
+     "copy_of": "Skyrim.esm/WhiterunArcadiasCauldron",
+     "name": "The Resin Shop"
+    },
+    "ResinShopReturn1": {
+     "copy_of": "Skyrim.esm/WhiterunBelethorsGeneralGoods",
+     "name": "The Resin Store"
+    },
+    "Vicecanons": {
+     "copy_of": "Skyrim.esm/SolitudeCastleDour",
+     "name": "The Vicecanons' Office"
+    },
+    "Vicecanons_1": {
+     "copy_of": "Skyrim.esm/SolitudeCastleDour",
+     "name": "The Hearing Chamber"
+    },
+    "Cardruhn": {
+     "copy_of": "Skyrim.esm/WhiterunAmrensHouse",
+     "name": "House Cardruhn"
+    },
+    "Cardruhn_1": {
+     "copy_of": "Skyrim.esm/WhiterunBelethorsGeneralGoods",
+     "name": "House Cardruhn's Shipping Desk"
+    },
+    "WestForge": {
+     "copy_of": "Skyrim.esm/WhiterunWarmaidens",
+     "name": "The West Forge"
+    },
+    "Votives": {
+     "copy_of": "Skyrim.esm/WhiterunBelethorsGeneralGoods",
+     "name": "Votives and Lamp Oil"
+    },
+    "ConclaveOne": {
+     "copy_of": "Skyrim.esm/MarkarthTempleofDibella",
+     "name": "Conclave of the One"
+    },
+    "Riana": {
+     "copy_of": "Skyrim.esm/WhiterunAmrensHouse",
+     "name": "Conclave of Riana"
+    },
+    "Riana_1": {
+     "copy_of": "Skyrim.esm/WhiterunAmrensHouse",
+     "name": "The Meeting Hall"
+    },
+    "SaltriceQueen": {
+     "copy_of": "Skyrim.esm/WhiterunAmrensHouse",
+     "name": "The Saltrice Queen"
+    },
+    "Canal01": {
+     "copy_of": "Skyrim.esm/WhiterunAmrensHouse",
+     "name": "House by the Wagon Yard"
+    },
+    "Canal01Return1": {
+     "copy_of": "Skyrim.esm/WhiterunAmrensHouse",
+     "name": "Barrack Walk Homes"
+    },
+    "Canal02": {
+     "copy_of": "Skyrim.esm/WhiterunAmrensHouse",
+     "name": "House on the Fort Road"
+    },
+    "Canal02Return1": {
+     "copy_of": "Skyrim.esm/WhiterunAmrensHouse",
+     "name": "West Post House"
+    },
+    "Canal03": {
+     "copy_of": "Skyrim.esm/WhiterunAmrensHouse",
+     "name": "Old Mill House"
+    },
+    "Canal03Return1": {
+     "copy_of": "Skyrim.esm/WhiterunAmrensHouse",
+     "name": "Salt Court House"
+    },
+    "Canal04": {
+     "copy_of": "Skyrim.esm/WhiterunAmrensHouse",
+     "name": "The Vaxeels' Neighbour"
+    },
+    "Canal04_1": {
+     "copy_of": "Skyrim.esm/WhiterunAmrensHouse",
+     "name": "The Vaxeels' House"
+    },
+    "Canal04Return1": {
+     "copy_of": "Skyrim.esm/WhiterunAmrensHouse",
+     "name": "First Screen Home"
+    },
+    "Canal04Return1_1": {
+     "copy_of": "Skyrim.esm/WhiterunAmrensHouse",
+     "name": "Second Screen Home"
+    },
+    "Canal04Return1_2": {
+     "copy_of": "Skyrim.esm/WhiterunAmrensHouse",
+     "name": "Third Screen Home"
+    },
+    "Canal04Return1_3": {
+     "copy_of": "Skyrim.esm/WhiterunAmrensHouse",
+     "name": "Fourth Screen Home"
+    },
+    "Canal05": {
+     "copy_of": "Skyrim.esm/WhiterunAmrensHouse",
+     "name": "Mehz-Ra's House"
+    },
+    "Canal05Return1": {
+     "copy_of": "Skyrim.esm/WhiterunAmrensHouse",
+     "name": "Tumbles-In's House"
+    },
+    "Canal06": {
+     "copy_of": "Skyrim.esm/WhiterunAmrensHouse",
+     "name": "Ruxeel Peeza's House"
+    },
+    "Canal07": {
+     "copy_of": "Skyrim.esm/WhiterunAmrensHouse",
+     "name": "Shalku's House"
+    },
+    "Canal08": {
+     "copy_of": "Skyrim.esm/WhiterunAmrensHouse",
+     "name": "Nerile Vedas's House"
+    },
+    "Canal08Return1": {
+     "copy_of": "Skyrim.esm/WhiterunAmrensHouse",
+     "name": "Dock Lane House"
+    },
+    "Canal09": {
+     "copy_of": "Skyrim.esm/WhiterunAmrensHouse",
+     "name": "Weighs-Twice's House"
+    },
+    "Canal10": {
+     "copy_of": "Skyrim.esm/WhiterunAmrensHouse",
+     "name": "Cistern House"
+    },
+    "Canal11": {
+     "copy_of": "Skyrim.esm/WhiterunAmrensHouse",
+     "name": "The Dravels' House"
+    },
+    "Canal11_1": {
+     "copy_of": "Skyrim.esm/WhiterunAmrensHouse",
+     "name": "The Upper Dravel House"
+    },
+    "Canal12": {
+     "copy_of": "Skyrim.esm/WhiterunAmrensHouse",
+     "name": "The Threeths' House"
+    },
+    "Canal12_1": {
+     "copy_of": "Skyrim.esm/WhiterunAmrensHouse",
+     "name": "Cuts-Her-Own-Row's House"
+    },
+    "Canal13": {
+     "copy_of": "Skyrim.esm/WhiterunAmrensHouse",
+     "name": "East Court House"
+    },
+    "Canal13_1": {
+     "copy_of": "Skyrim.esm/WhiterunAmrensHouse",
+     "name": "Narrow East Court House"
+    },
+    "Canal14": {
+     "copy_of": "Skyrim.esm/WhiterunAmrensHouse",
+     "name": "Stands-To-Noon's House"
+    },
+    "Canal15": {
+     "copy_of": "Skyrim.esm/WhiterunAmrensHouse",
+     "name": "Hixu-Tal's House"
+    },
+    "Canal16": {
+     "copy_of": "Skyrim.esm/WhiterunAmrensHouse",
+     "name": "The Saltrice Cutters' House"
+    },
+    "Canal16Stilt": {
+     "copy_of": "Skyrim.esm/WhiterunAmrensHouse",
+     "name": "The Eel Catchers' House"
+    },
+    "Canal17": {
+     "copy_of": "Skyrim.esm/WhiterunAmrensHouse",
+     "name": "Mere-Toh's House"
+    },
+    "Canal17Stilt": {
+     "copy_of": "Skyrim.esm/WhiterunAmrensHouse",
+     "name": "Slow-Rain's House"
+    },
+    "Canal18": {
+     "copy_of": "Skyrim.esm/WhiterunAmrensHouse",
+     "name": "Mudreen's House"
+    },
+    "Canal18Stilt": {
+     "copy_of": "Skyrim.esm/WhiterunAmrensHouse",
+     "name": "Old Tarreth's House"
+    },
+    "Canal19": {
+     "copy_of": "Skyrim.esm/WhiterunAmrensHouse",
+     "name": "Blue Arcade House"
+    },
+    "Canal19_1": {
+     "copy_of": "Skyrim.esm/WhiterunAmrensHouse",
+     "name": "Blue Arcade Back House"
+    },
+    "Canal20": {
+     "copy_of": "Skyrim.esm/WhiterunAmrensHouse",
+     "name": "Skuleez's House"
+    },
+    "Canal21": {
+     "copy_of": "Skyrim.esm/WhiterunAmrensHouse",
+     "name": "Llandris Omaryn's House"
+    },
+    "Canal22": {
+     "copy_of": "Skyrim.esm/WhiterunAmrensHouse",
+     "name": "Hearing Recess Home"
+    },
+    "Canal22_1": {
+     "copy_of": "Skyrim.esm/WhiterunAmrensHouse",
+     "name": "Small Hearing Recess Home"
+    },
+    "Canal23": {
+     "copy_of": "Skyrim.esm/WhiterunAmrensHouse",
+     "name": "The Divers' House"
+    },
+    "Canal23Stilt": {
+     "copy_of": "Skyrim.esm/WhiterunAmrensHouse",
+     "name": "Never-Short's House"
+    },
+    "Canal24": {
+     "copy_of": "Skyrim.esm/WhiterunAmrensHouse",
+     "name": "Faldren Othril's House"
+    },
+    "Canal24Return1": {
+     "copy_of": "Skyrim.esm/WhiterunAmrensHouse",
+     "name": "Asheema's House"
+    },
+    "Canal25": {
+     "copy_of": "Skyrim.esm/WhiterunBelethorsGeneralGoods",
+     "name": "Varis Dreloth's Shop"
+    },
+    "Canal25Return1": {
+     "copy_of": "Skyrim.esm/WhiterunAmrensHouse",
+     "name": "Upper Pass House"
+    },
+    "Canal25Return2": {
+     "copy_of": "Skyrim.esm/WhiterunAmrensHouse",
+     "name": "Upper Pass Room"
+    },
+    "Canal25Return2_1": {
+     "copy_of": "Skyrim.esm/WhiterunAmrensHouse",
+     "name": "Second Upper Pass Room"
+    },
+    "Canal26": {
+     "copy_of": "Skyrim.esm/WhiterunAmrensHouse",
+     "name": "Falura Nethan's House"
+    },
+    "Canal26_1": {
+     "copy_of": "Skyrim.esm/WhiterunAmrensHouse",
+     "name": "The Weavers' Shed"
+    },
+    "Canal27": {
+     "copy_of": "Skyrim.esm/WhiterunAmrensHouse",
+     "name": "West Steps Room"
+    },
+    "Canal27_1": {
+     "copy_of": "Skyrim.esm/WhiterunAmrensHouse",
+     "name": "Second West Steps Room"
+    },
+    "Canal28": {
+     "copy_of": "Skyrim.esm/WhiterunAmrensHouse",
+     "name": "Dram Kezu's House"
+    }
+   }
+  },
+  "namespace": "thorn",
+  "sections": [
+   "Thorn/"
+  ],
+  "why": "built whole by the owner's city kit (owner, #131), the city and its fort on one plan; taken in by place-kit-intake",
+  "plants_out": [
+   "thorn-001d37ae73b66d",
+   "thorn-04f13ae2c8cb6a",
+   "thorn-0addacbe7543c7",
+   "thorn-1540a6d3cdad2d",
+   "thorn-17833210ae79b8",
+   "thorn-1ebe67c9feaa82",
+   "thorn-200546967b20c4",
+   "thorn-20a3b37d06acb2",
+   "thorn-26c25acfa19f68",
+   "thorn-312a936a60b95e",
+   "thorn-43abb2bfcfecc6",
+   "thorn-50d32e129f4e75",
+   "thorn-525fbe5a32df79",
+   "thorn-561e954946b272",
+   "thorn-6128f060572538",
+   "thorn-761af05f896433",
+   "thorn-76896995a7bec4",
+   "thorn-7a4f1b982e2fb6",
+   "thorn-998ad6e6d600d5",
+   "thorn-a71c47b5b34ac2",
+   "thorn-a80240de0af497",
+   "thorn-bceb081266e63d",
+   "thorn-ca3c7537ae13cf",
+   "thorn-e9650dde3c23a8",
+   "thorn-f940469150a0b7"
+  ],
+  "built_beds": [
+   {
+    "form": "thorn:ARGThoInBunk2",
+    "lie": {
+     "z": 0.46,
+     "head": "+x",
+     "pillow": [
+      0.74,
+      0.5
+     ]
+    },
+    "enter": [
+     {
+      "side": "+y"
+     }
+    ],
+    "why": "the kit's bunk of two tiers: its lower berth is slept in"
+   },
+   {
+    "form": "thorn:ARGThoInBunk2_w1",
+    "lie": {
+     "z": 0.46,
+     "head": "+x",
+     "pillow": [
+      0.74,
+      0.5
+     ]
+    },
+    "enter": [
+     {
+      "side": "+y"
+     }
+    ],
+    "why": "the kit's bunk of two tiers: its lower berth is slept in"
+   }
+  ]
+ },
+ "ground": {
+  "sha": "0da11d142508fdfe2ec1e0ab6207745396050b3f6ba5d2069897ba9c8150a1a9"
+ },
+ "draft": {
+  "room_names": {
+   "Canal01": {
+    "name": "The Timber Yard Office",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "Canal01Return1": {
+    "name": "The Practice Hall",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "Canal02": {
+    "name": "Dravel, Books and Papers",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "Canal02Return1": {
+    "name": "The Diggers' Room",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "Canal03": {
+    "name": "The Mill Shop",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "Canal03Return1": {
+    "name": "The Salt House",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "Canal04": {
+    "name": "House Vaxeel, Store Rooms",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "Canal04Return1": {
+    "name": "The Wash-House",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "Canal04Return1_1": {
+    "name": "The Wash-House, Upper Floor",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "Canal04Return1_2": {
+    "name": "The Digger's Room",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "Canal04Return1_3": {
+    "name": "A Rented Room",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "Canal04_1": {
+    "name": "House Vaxeel",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "Canal05": {
+    "name": "Mehz-Ra's House",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "Canal05Return1": {
+    "name": "The Reed End House",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "Canal06": {
+    "name": "House Peeza",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "Canal07": {
+    "name": "The Watchman's House",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "Canal08": {
+    "name": "Iron and Cloth",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "Canal08Return1": {
+    "name": "The Blue Door",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "Canal09": {
+    "name": "The Weigher's House",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "Canal10": {
+    "name": "Herbs and Seed",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "Canal11": {
+    "name": "House Dravel",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "Canal11_1": {
+    "name": "House Dravel, Upper Floor",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "Canal12": {
+    "name": "House Threeth, Upper Floor",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "Canal12_1": {
+    "name": "House Threeth",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "Canal13": {
+    "name": "Beads and Buttons",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "Canal13_1": {
+    "name": "Over the Bead Shop",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "Canal14": {
+    "name": "The Gang House",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "Canal15": {
+    "name": "Hixu-Tal's House",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "Canal16": {
+    "name": "The Cutters' House",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "Canal16Stilt": {
+    "name": "Smoked Eels",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "Canal17": {
+    "name": "The Drying Lane House",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "Canal17Stilt": {
+    "name": "Slow-Rain's Mats",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "Canal18": {
+    "name": "The Dock Steps",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "Canal18Stilt": {
+    "name": "Old Tarreth's House",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "Canal19": {
+    "name": "Glaze and Clay",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "Canal19_1": {
+    "name": "The Pattern Room",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "Canal20": {
+    "name": "The Hide Yard House",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "Canal21": {
+    "name": "House Omaryn",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "Canal22": {
+    "name": "The Pleader's Room",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "Canal22_1": {
+    "name": "The Case Room",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "Canal23": {
+    "name": "The Divers' House",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "Canal23Stilt": {
+    "name": "Never-Short's House",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "Canal24": {
+    "name": "The Boatman's House",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "Canal24Return1": {
+    "name": "Red Straw Baskets",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "Canal25": {
+    "name": "Old Velothi Things",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "Canal25Return1": {
+    "name": "The Gallery House",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "Canal25Return2": {
+    "name": "The Lamp Room",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "Canal25Return2_1": {
+    "name": "The Shut Room",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "Canal26": {
+    "name": "The Weaver's House",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "Canal26_1": {
+    "name": "The Loom Room",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "Canal27": {
+    "name": "The Sick-House",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "Canal27_1": {
+    "name": "The Sick-House, Upper Room",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "Canal28": {
+    "name": "The Boat Builder",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "Cardruhn": {
+    "name": "House Cardruhn",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "Cardruhn_1": {
+    "name": "Cardruhn Shipping",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "ConclaveOne": {
+    "name": "Conclave of the One",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "DockTavern": {
+    "name": "The Dock Tavern",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "GuildGranary": {
+    "name": "The Old Mages Guild",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "HideStore": {
+    "name": "The Hide Store",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "MerchantHall": {
+    "name": "The Brokers' Hall",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "Nine": {
+    "name": "Chapel of the Nine",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "NineReturn1": {
+    "name": "Chapel Lodgings",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "NineReturn1_1": {
+    "name": "Chapel Lodgings, Upper Rooms",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "Nine_1": {
+    "name": "The Priest's Rooms",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "OldKeep": {
+    "name": "The Old Keep",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "OldKeepReturn1": {
+    "name": "The Watch Barracks",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "OldKeepReturn1_1": {
+    "name": "The Corporals' Floor",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "ResinShop": {
+    "name": "The Resin Seller",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "ResinShopReturn1": {
+    "name": "The Drying Loft",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "Riana": {
+    "name": "Conclave of Riana",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "Riana_1": {
+    "name": "The Meeting Room",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "SaintRoris": {
+    "name": "Shrine of Saint Roris",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "SaintRorisReturn1": {
+    "name": "The Priests' House",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "SaltriceQueen": {
+    "name": "The Saltrice Queen",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "StoneMarket": {
+    "name": "The Public Balance",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "TearFactors": {
+    "name": "The Tear House",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "TearFactors_1": {
+    "name": "The Tear House, Best Room",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "ThornPalace": {
+    "name": "Thorn Palace",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "TollClerk": {
+    "name": "The Clerk of Papers",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "TollClerkReturn1": {
+    "name": "The Copy Room",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "TwoLanterns": {
+    "name": "The Two Lanterns",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "TwoLanternsReturn1": {
+    "name": "The Back House",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "Ulvarys": {
+    "name": "Ulvarys Counting-House",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "Vicecanons": {
+    "name": "The Evidence Room",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "Vicecanons_1": {
+    "name": "The Hearing",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "Votives": {
+    "name": "Oil and Offerings",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   },
+   "WestForge": {
+    "name": "The West Forge",
+    "why": "its use for the player (newworld/sources/programmes, rooms; the kit session's USES.md, ac3e2348)"
+   }
+  },
+  "plan": {
+   "source": "Custom from the owner's city kit (codex-city-kit-builder, cities/thorn): the outside from build/thorn-exterior, the rooms from build/thorn-interior, taken in as built (place-kit-intake). No source place is carried, so nothing is pruned or relabelled. Ours are the ground under it, the Hist, the plants, the people, light, stock and talk.",
+   "look": [
+    {
+     "line": "a walled city that climbs from the working quay to a stepped palace",
+     "by": "the kit's curtain wall and gates, the streets and stairs, Thorn Palace"
+    },
+    {
+     "line": "an old keep on the left and the shrine court on the right",
+     "by": "the kit's Old Keep; Saint Roris, the Conclave of the One and the votive seller round the Shrine Court"
+    },
+    {
+     "line": "stilt homes over the inlet, an island quay reached by a bridge",
+     "by": "the kit's stilt houses, Bridge and Stone Quay with the Saltrice Queen alongside"
+    },
+    {
+     "line": "green saltrice paddies outside the southern gate",
+     "by": "the kit's 21 paddies with rice at three ages, their banks and the south road"
+    },
+    {
+     "line": "whose the city is: the Vicecanons'",
+     "by": "the watch at the gates and streets, the Vicecanons' rooms and the Hearing"
+    }
+   ],
+   "gives": [
+    {
+     "kind": "boat-stop",
+     "by": "Faldren Othril at the ferry bench, the spot ferry-landing.stand"
+    },
+    {
+     "kind": "trader-general",
+     "by": "Ervyn Cardruhn at his stall in the Market"
+    },
+    {
+     "kind": "trader-blacksmith",
+     "by": "Bends-the-Bar in the Smith's Yard"
+    },
+    {
+     "kind": "forge",
+     "by": "in the West Forge"
+    },
+    {
+     "kind": "anvil",
+     "by": "in the West Forge"
+    },
+    {
+     "kind": "grindstone",
+     "by": "in the West Forge"
+    },
+    {
+     "kind": "armour-workbench",
+     "by": "at the spot smith.workbench"
+    },
+    {
+     "kind": "smelter",
+     "by": "at the spot smith.smelter"
+    },
+    {
+     "kind": "tanning-rack",
+     "by": "in the Hide Yard"
+    },
+    {
+     "kind": "trader-apothecary",
+     "by": "Mathyn Oril in the resin shop"
+    },
+    {
+     "kind": "alchemy-lab",
+     "by": "in the resin shop"
+    },
+    {
+     "kind": "trader-spells",
+     "by": "Felisa Arethan in the Conclave of the One"
+    },
+    {
+     "kind": "arcane-enchanter",
+     "by": "in the Conclave of the One"
+    },
+    {
+     "kind": "trader-innkeeper",
+     "by": "Ashti-Meel in the dock tavern"
+    },
+    {
+     "kind": "inn-room",
+     "by": "in the dock tavern"
+    },
+    {
+     "kind": "cooking-pot",
+     "by": "in the dock tavern"
+    },
+    {
+     "kind": "fence",
+     "by": "Rovo Drinith at the spot quay-fence.stand"
+    },
+    {
+     "kind": "trainer",
+     "by": "Quen-Sulei teaches Speech in the Vicecanons' rooms"
+    },
+    {
+     "kind": "trainer",
+     "by": "Never-Short teaches Pickpocket in the ferry landing"
+    },
+    {
+     "kind": "shrine-blessing",
+     "by": "the shrine of Saint Roris"
+    },
+    {
+     "kind": "harvest-common",
+     "by": "the spots paddies.harvest1 to harvest6"
+    },
+    {
+     "kind": "trader-innkeeper",
+     "by": "Jaseen-Lu's pots in the Grain Yard"
+    },
+    {
+     "kind": "trader-general",
+     "by": "Nerile Vedas at a stall in the Market"
+    },
+    {
+     "kind": "trader-general",
+     "by": "Varis Dreloth in his house"
+    },
+    {
+     "kind": "trader-fletcher",
+     "by": "Jeer-Moza, a timber broker who sells bows, arrows and staves of the river camps' timber in the afternoon"
+    },
+    {
+     "kind": "trainer",
+     "by": "Dezhal, Journeyman Block trainer, a spear of the watch who trained at Fort Thornmoth"
+    },
+    {
+     "kind": "trader-bookseller",
+     "by": "Tedryn Dravel, a collector of family papers who buys and sells books, scrolls and old recipes in the afternoon"
+    },
+    {
+     "kind": "trader-general",
+     "by": "Mehz-Ra, a digger of ruins who sells picks, torches, lockpicks and salves for going underground, in the afternoon"
+    },
+    {
+     "kind": "trainer",
+     "by": "Mehz-Ra, Journeyman Lockpicking trainer, a digger of ruins resting an injured arm"
+    },
+    {
+     "kind": "trader-innkeeper",
+     "by": "Olm-Kazu, the rice miller, who sells saltrice cakes, noodles, porridge and wheat at the mill"
+    },
+    {
+     "kind": "trader-hunter",
+     "by": "Skuleez, the hide and salt factor of the quay, who buys hides and animal parts and sells leather, hide armour and smoked fish"
+    },
+    {
+     "kind": "trader-clothier",
+     "by": "Shalku, the laundress, who sells clothes, boots and hoods that nobody came back for"
+    },
+    {
+     "kind": "trader-clothier",
+     "by": "Ixmal, a dyer who sells straw-cloth robes, hoods and dyed clothes in the afternoon"
+    },
+    {
+     "kind": "trader-apothecary",
+     "by": "Paalu, a herb gardener who sells fresh herbs, greens and garden plants in the afternoon, no potions"
+    },
+    {
+     "kind": "trader-jeweller",
+     "by": "Nakuma, a diver turned net mender who sells pearls, shells and mended jewellery from the wrecks in the afternoon"
+    },
+    {
+     "kind": "trader-innkeeper",
+     "by": "Marassa, the eel smoker, who sells smoked eel, fresh eel and fish soup at her rack and at home"
+    },
+    {
+     "kind": "trader-general",
+     "by": "Slow-Rain, a mat weaver who sells rush hats, wraps and shoes, and buys reed and rush"
+    },
+    {
+     "kind": "trader-general",
+     "by": "Bralsa Hlerith, a buyer of clay, pots and dye who sells dyes, ash salts and glazed ware in the afternoon and buys pottery"
+    },
+    {
+     "kind": "trader-general",
+     "by": "Asheema, a basket maker who sells straw hats and what the river leaves in her straw, and buys reed and straw"
+    },
+    {
+     "kind": "trader-general",
+     "by": "Nuleesh, a lamp-carrier of the watch who sells torches and lanterns from the watch's lamp store in the afternoon"
+    },
+    {
+     "kind": "trainer",
+     "by": "Nuleesh, Journeyman Sneak trainer, a lamp-carrier of the watch who used to nurse at the shrine"
+    },
+    {
+     "kind": "trader-clothier",
+     "by": "Falura Nethan, a weaver of saltrice-straw cloth who sells robes, hoods and shoes at her loom"
+    },
+    {
+     "kind": "trader-apothecary",
+     "by": "Mirise Oren, the healer of the shrine, who sells healing potions at cost in the fever house"
+    },
+    {
+     "kind": "trainer",
+     "by": "Mirise Oren, Expert Restoration trainer, the healer of the shrine, once a battle healer"
+    },
+    {
+     "kind": "trader-blacksmith",
+     "by": "Dram Kezu, a boat builder who sells axes, iron, firewood and oak staves from his workshop"
+    },
+    {
+     "kind": "trainer",
+     "by": "Weema-Sul, Journeyman Smithing trainer, a caulker who works seams, rivets and leather"
+    },
+    {
+     "kind": "trader-innkeeper",
+     "by": "Ruxeel Peeza, the grain factor, who buys and sells saltrice and other food at the city granary"
+    },
+    {
+     "kind": "trader-innkeeper",
+     "by": "Selvura Hlaren, a factor from Tear who buys goods by the load in the brokers' hall, and sells Tear drink and a good dinner at her lodging house"
+    },
+    {
+     "kind": "trader-innkeeper",
+     "by": "Quintus Marel, the priest of the Nine, who serves bread, soup and ale at the lodging table in the afternoon"
+    },
+    {
+     "kind": "trainer",
+     "by": "Captain Hresh-Vaan, Expert One-handed trainer, the captain of Thorn's watch, at the Old Keep"
+    },
+    {
+     "kind": "trader-jeweller",
+     "by": "Weighs-Twice, the public weigher, who buys and sells ore, ingots and gems at the city's weight"
+    },
+    {
+     "kind": "trader-bookseller",
+     "by": "Cassia Voren, the clerk of public papers, who sells copied books, recipes and scrolls"
+    },
+    {
+     "kind": "trader-general",
+     "by": "Llaros Seloth, a rope-mender who sells torches, lanterns, honeycomb and leather cord by the market"
+    },
+    {
+     "kind": "trader-general",
+     "by": "Ildrene Moril, a chandler who sells torches, lanterns, incense resins and offerings for every faith in the city"
+    }
+   ],
+   "structures": [
+    {
+     "structure": "kit",
+     "what": "every piece the kit built here, with its 87 rooms",
+     "verdict": "kept",
+     "why": "a kit-built place is taken in as built (decision 0043): nothing pruned, moved or swapped"
+    }
+   ],
+   "indoors": {
+    "kind": "city",
+    "services": "the programme's table (newworld/sources/programmes/thorn.json)",
+    "day": "most of the city works out of doors at the quay, the market, the grain yards, the gates and the paddies; the rest in their own house's trade",
+    "buildings": "every room with its household or its workers"
+   },
+   "hostiles": []
+  },
+  "owing_chest": {
+   "space": "Vicecanons",
+   "pos": [
+    -340.5,
+    91.2,
+    0
+   ],
+   "rz": -1.85679
+  },
+  "owing": {
+   "work": [
+    207760,
+    159400,
+    232.6
+   ],
+   "back": [
+    207520,
+    159040,
+    230.0
+   ],
+   "bed": [
+    207820,
+    159520,
+    226.9
+   ],
+   "work_at": "the paddies' edge by the south road, where the field gangs work: cutting and carrying saltrice"
+  },
+  "accepted_faults": [
+   {
+    "id": "thorn.03YPHGFWZ1PZS6EGWNWW0A769C",
+    "fault": "floats",
+    "why": "a roof garden's plant in the kit's own soil bed (ARGThoDress), whose surface its triangles put 1 unit under the plant's origin, on the house's roof some 40 under that"
+   },
+   {
+    "id": "thorn.0HYYNSMYRX5QYD5G88QH0M91W0",
+    "fault": "floats",
+    "why": "a roof garden's plant in the kit's own soil bed (ARGThoDress), whose surface its triangles put 1 unit under the plant's origin, on the house's roof some 40 under that"
+   },
+   {
+    "id": "thorn.293DS2WZH06E4N2SYQPSXGBVDG",
+    "fault": "floats",
+    "why": "a roof garden's plant in the kit's own soil bed (ARGThoDress), whose surface its triangles put 1 unit under the plant's origin, on the house's roof some 40 under that"
+   },
+   {
+    "id": "thorn.3R9J8GA57TWKF6AG8PSS7S4B80",
+    "fault": "floats",
+    "why": "a roof garden's plant in the kit's own soil bed (ARGThoDress), whose surface its triangles put 1 unit under the plant's origin, on the house's roof some 40 under that"
+   },
+   {
+    "id": "thorn.4Q9RMJZF4B4GPG0BVJP49Q7NNG",
+    "fault": "floats",
+    "why": "a roof garden's plant in the kit's own soil bed (ARGThoDress), whose surface its triangles put 1 unit under the plant's origin, on the house's roof some 40 under that"
+   },
+   {
+    "id": "thorn.8M83VBWWPSABYRHKDANP0JSJ3T",
+    "fault": "floats",
+    "why": "a roof garden's plant in the kit's own soil bed (ARGThoDress), whose surface its triangles put 1 unit under the plant's origin, on the house's roof some 40 under that"
+   },
+   {
+    "id": "thorn.AYC1A2QTRRRC8XGPBHKACRNFM7",
+    "fault": "floats",
+    "why": "a roof garden's plant in the kit's own soil bed (ARGThoDress), whose surface its triangles put 1 unit under the plant's origin, on the house's roof some 40 under that"
+   },
+   {
+    "id": "thorn.C1MFCA5WJEQ6QWMJBTY5G5B56S",
+    "fault": "floats",
+    "why": "a roof garden's plant in the kit's own soil bed (ARGThoDress), whose surface its triangles put 1 unit under the plant's origin, on the house's roof some 40 under that"
+   },
+   {
+    "id": "thorn.G01HB8340CH68XZ15Y46HEFHVZ",
+    "fault": "floats",
+    "why": "a roof garden's plant in the kit's own soil bed (ARGThoDress), whose surface its triangles put 1 unit under the plant's origin, on the house's roof some 40 under that"
+   },
+   {
+    "id": "thorn.KJZHVPWZA9FH2BE5F4F16BWQY6",
+    "fault": "floats",
+    "why": "a roof garden's plant in the kit's own soil bed (ARGThoDress), whose surface its triangles put 1 unit under the plant's origin, on the house's roof some 40 under that"
+   },
+   {
+    "id": "thorn.R47QQ0XZGZR13KF9XEG0DET84D",
+    "fault": "floats",
+    "why": "a roof garden's plant in the kit's own soil bed (ARGThoDress), whose surface its triangles put 1 unit under the plant's origin, on the house's roof some 40 under that"
+   },
+   {
+    "id": "thorn.X549SB1WMTW04RE0JVEJN3YCSK",
+    "fault": "floats",
+    "why": "a roof garden's plant in the kit's own soil bed (ARGThoDress), whose surface its triangles put 1 unit under the plant's origin, on the house's roof some 40 under that"
+   },
+   {
+    "id": "thorn.YY3T4FS8HXFS1XB7CVJRW4ZND0",
+    "fault": "floats",
+    "why": "a roof garden's plant in the kit's own soil bed (ARGThoDress), whose surface its triangles put 1 unit under the plant's origin, on the house's roof some 40 under that"
+   },
+   {
+    "id": "thorn.4JX0CWR1GA4WS2957NZTFVX05V",
+    "fault": "unsupported end",
+    "why": "the kit's gate pier, a masonry tower base 5.5 m square whose foot goes 126 deep into the quay: no span, read as one by its long name"
+   }
+  ],
+  "accepted_checks": [
+   {
+    "check": "overlap",
+    "ids": [
+     "thorn.6E43M579PP11C616JTDY6AKVJ3",
+     "thorn.BASINRITUAL"
+    ],
+    "why": "the water sheet lies in the ritual pool the kit built"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "thorn.BASINRITUAL",
+     "thorn.WV2GR8HJ6WZQXBFKV2MESZDTMT"
+    ],
+    "why": "the ritual pool's water beside the kit's own dressing on its rim"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "thorn.BASINCISTERN",
+     "thorn.TK10G1P36MQ7MZDXM3KDZ5GSEK"
+    ],
+    "why": "the cistern's water inside the ring of the street's paving"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "thorn.BASINCISTERN",
+     "thorn.VY9SVG3DG8ATF4TJTCHMSK3CZ9"
+    ],
+    "why": "the water sheet lies in the cistern the kit built"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "thorn.HNMR62AR23D9J8X3M87NDM6PVJ",
+     "thorn.4ATHB5R258D6C278Z9KTENZDE5"
+    ],
+    "why": "the Owing's mat on dry ground inside the outline of the paddy piece, whose nearest triangle is over 150 units away"
+   }
+  ]
+ },
+ "sap": {
+  "added": []
+ },
+ "factions": [
+  {
+   "id": "thorn.crime",
+   "kind": "crime",
+   "name": "Thorn",
+   "law": "native",
+   "law_why": "Argonian law, no cell: Vicecanons and the saltrice field-owners",
+   "jail": null,
+   "owing": {
+    "work": "thorn.XM894C08TKS6PJ3E8MBQ0J6KJK",
+    "return": "thorn.4V2KZH963ESRFC0B3MASNVKHC8",
+    "bed": "thorn.HNMR62AR23D9J8X3M87NDM6PVJ",
+    "stolen": "thorn.N0K82JWWV4XPSPSP1Y25N45SC8",
+    "work_at": "the paddies' edge by the south road, where the field gangs work: cutting and carrying saltrice"
+   }
+  },
+  {
+   "id": "thorn.guard",
+   "kind": "guard",
+   "crime": "thorn.crime"
+  },
+  {
+   "id": "thorn.town",
+   "kind": "town",
+   "crime": "thorn.crime"
+  }
+ ],
+ "agent_saves_applied": [
+  "agent-20261224T124038",
+  "agent-20261224T140950",
+  "agent-20261224T141208",
+  "agent-20261224T141301",
+  "agent-20261224T141348",
+  "agent-20261224T141459",
+  "agent-20261224T142614",
+  "agent-20261224T142652",
+  "agent-20261224T142723",
+  "agent-20261224T142812",
+  "agent-20261224T142919",
+  "agent-20261224T143035",
+  "agent-20261224T143215",
+  "agent-20261224T143604",
+  "agent-20261224T143713"
+ ]
+}

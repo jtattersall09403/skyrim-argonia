@@ -4,7 +4,7 @@
                   against a wall by the owner's bed, or by his desk, or in view of the room
     skill-book    the row's `item`, one copy, on a desk, a table or a shelf by the bed: laid before anything else lies there
 
-What is in the chest and how strong its lock is are the stock source's (tools/places/stock/rooms.py). What a person gives or a
+What is in the chest and how strong its lock is are the stock source's (tools/places/stock/plan.py). What a person gives or a
 fitting the room has (a pot, a bench, a bed) is the builder's and the people's.
 """
 from __future__ import annotations
@@ -77,38 +77,75 @@ def _before(t):
     return MultiPoint([tuple(map(float, t.world(p))) for p in f.get(t.piece.get("front") or "-y", f["-y"])]).convex_hull
 
 
-def chest(room, rows: list, piece: str, give: dict) -> dict | None:
-    """The chest's row, with every place the walls of the room offer it, nearest its owner's bed first; None where no wall has room."""
+def wall_places(room, row: dict, near: list) -> list:
+    """Every place the walls of the room offer a piece with room to use it, the nearest to `near` (points) first: [(the relation, the
+    thing as it would stand)]."""
+    own = room.things.pop(row["id"], None)
     stood = [(i, _shape(t), t.pose[2], t.pose[2] + t.piece["size"][2]) for i, t in room.things.items()
              if t.on is None and t.piece["kind"] not in ("hung", "over") and t.piece["size"][2] > 0.05]
-    owner = [t for t in room.things.values() if t.piece["kind"] == "bed"] or \
-        [t for i, t in room.things.items() if t.piece["kind"] in ("table", "shelf")] or list(room.things.values())
     parts = [n for n in room.parts if n.startswith("zone:")]
     asks = [{"against": q["use"], "along": a} for q in room.record.get("walls") or [] for a in ALONG]
     asks += [{"against": s, "in": z, "along": a} for z in parts for s in SIDES for a in ALONG]
-    tried, good = {}, []
+    tried, good = set(), []
     for w in asks:
-        row = dict(id="give-chest", piece=piece, role="container", put=w, why=give["what"], must=True)
         try:
-            t = room.put(row)
+            t = room.put(dict(row, put=w))
         except Exception:  # noqa: BLE001 - the relation gives no place there: the next wall is asked
             continue
-        room.things.pop("give-chest", None)
+        room.things.pop(row["id"], None)
         at = tuple(np.round(t.pose[:3], 1))
         if at in tried:
             continue
-        tried[at] = True
+        tried.add(at)
         body, front, top = _shape(t), _before(t), t.pose[2] + t.piece["size"][2]
         if any(zlo < top and zhi > t.pose[2] + 0.02 and (s.distance(body) < CLEAR or s.intersection(front).area > 0.25 * front.area) for _, s, zlo, zhi in stood):
             continue
-        d = min(float(np.linalg.norm(np.array(t.middle()) - o.middle())) + 4 * abs(o.pose[2] - t.pose[2]) for o in owner)
-        good.append((d, row, t))
+        d = min(float(np.linalg.norm(np.array(t.middle()) - np.asarray(q[:2]))) + 4 * abs(q[2] - t.pose[2]) for q in near)
+        good.append((d, w, t))
+    if own is not None:
+        room.things[row["id"]] = own
+    good.sort(key=lambda q: q[0])
+    return [(w, t) for _, w, t in good]
+
+
+def _pose(t) -> list:
+    return [*t.pose[:3], float(np.degrees(t.pose[3]))]
+
+
+def chest(room, rows: list, piece: str, give: dict) -> dict | None:
+    """The chest's row, with every place the walls of the room offer it, nearest its owner's bed first; None where no wall has room."""
+    owner = [t for t in room.things.values() if t.piece["kind"] == "bed"] or \
+        [t for i, t in room.things.items() if t.piece["kind"] in ("table", "shelf")] or list(room.things.values())
+    row = dict(id="give-chest", piece=piece, role="container", why=give["what"], must=True)
+    good = wall_places(room, row, [[*o.middle(), o.pose[2]] for o in owner])
     if not good:
         return None
-    good.sort(key=lambda q: q[0])
-    _, row, t = good[0]
-    room.things["give-chest"] = t
-    return dict(row, places=[[*q.pose[:3], float(np.degrees(q.pose[3]))] for _, _, q in good[1:]])
+    room.things["give-chest"] = good[0][1]
+    return dict(row, put=good[0][0], places=[_pose(t) for _, t in good[1:]])
+
+
+MOVES = ("station", "store", "container", "table")      # a piece a room cannot do without, which another wall serves as well
+
+
+def elsewhere(room, rows: list, why: dict) -> list:
+    """The rows, each piece its builder says must be there and that stands free on the floor with every wall place that takes it
+    behind its own, the nearest first; one its own relation has no place for (`why`) stands at the first of them."""
+    out = []
+    for r in rows:
+        w = r.get("put") or {}
+        if not r.get("must") or r.get("role") not in MOVES or r.get("piece") not in room.pieces or {"on", "over", "at", "hung", "fills"} & set(w) or "fire" in str(r.get("why")):
+            out.append(r)
+            continue
+        t = room.things.get(r["id"])
+        part = room.parts.get(w.get("in") or w.get("middle"))
+        at = [*t.middle(), t.pose[2]] if t is not None else [*part["at"][:3]] if part else None
+        good = wall_places(room, r, [at]) if at is not None else []
+        if t is None and good:
+            room.things[r["id"]] = good[0][1]
+            why.pop(r["id"], None)
+            good = good[1:]
+        out.append(dict(r, places=[_pose(q) for _, q in good]) if good else r)
+    return out
 
 
 def book_on(room, rows: list, said: str = "") -> str | None:

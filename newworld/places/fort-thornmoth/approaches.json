@@ -1,0 +1,74 @@
+{
+ "idea": "A small Imperial fort on its own hill across the road into Thorn: whoever comes from Tsonac goes in at the west gate, over the court and out at the toll gate.",
+ "heart": [
+  197216,
+  168312
+ ],
+ "landmarks": [
+  {
+   "id": "fort",
+   "name": "the fort's towers over the road",
+   "refs": [
+    "fort-thornmoth.QC3K7SJYQFB8E3NV260ERAARZR",
+    "fort-thornmoth.TX8V1V8P466E80C277MXCXZQ3G"
+   ]
+  }
+ ],
+ "ways": [
+  {
+   "id": "west",
+   "name": "the road from Tsonac to the fort's west gate",
+   "kind": "road",
+   "threshold": [
+    194836,
+    168172
+   ],
+   "why": "the world's road 346 from Tsonac (arrival.json)",
+   "landmark": "fort",
+   "road": "346",
+   "route": [
+    [
+     194206,
+     166702
+    ],
+    [
+     194136,
+     167542
+    ],
+    [
+     194556,
+     168312
+    ]
+   ]
+  },
+  {
+   "id": "thorn",
+   "name": "the toll road up from Thorn to the toll gate",
+   "kind": "road",
+   "threshold": [
+    198686,
+    168172
+   ],
+   "why": "the way from Thorn",
+   "landmark": "fort",
+   "route": [
+    [
+     201836,
+     166562
+    ],
+    [
+     200926,
+     166982
+    ],
+    [
+     199876,
+     167402
+    ],
+    [
+     198686,
+     168172
+    ]
+   ]
+  }
+ ]
+}

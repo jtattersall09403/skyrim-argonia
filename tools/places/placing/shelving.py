@@ -1,0 +1,135 @@
+"""The shelves and counters built into a room: a wall of pigeonholes, a dresser's boards, the long top a shop sells over. The
+shell comes as one mesh with no name for any of it, so they are found from its drawn triangles. A shelf is a level patch with
+a back close behind it, a roof close over it, and before it the open room at a hand's height, where somebody can stand; a
+counter is one at a hand's height with nothing over it, broad enough to lay goods on, that nobody walks on."""
+from __future__ import annotations
+
+import numpy as np
+
+STEP = 0.03                 # m: the cells the shell's level faces are read in
+LOW, HIGH = 0.3, 1.9        # m over the floor: where a hand puts a ware and an eye sees it
+HEAD = 0.13, 0.75           # clear height over a shelf: less takes nothing, more is a sill or a counter
+TOP = 0.7, 1.25             # m over the floor: a counter's top
+BROAD = 0.33, 0.35          # m the narrow way, m2: less is a sill, a kerb or a stair's tread
+SMALL = 0.012               # m2: less is a moulding
+DEEP = 0.6                  # m: how far in the back of a shelf may be
+OPEN = 0.9                  # m of clear air before it
+REACH = 1.0                 # m from its front to where a person stands
+
+
+def boards(tris: np.ndarray, cast, floors: list) -> list:
+    """[{at, t, f, wide, deep, head}]: each built shelf, `f` to its front. `floors`: [(z, the points a person stands at)]."""
+    from scipy import ndimage
+
+    from .geom import in_parts, normals
+    if not floors:
+        return []
+    n = normals(tris)
+    up = np.asarray(tris)[n[:, 2] > 0.95]
+    zs = up[:, :, 2].mean(1)
+    up = up[np.any([(zs > z + LOW) & (zs < z + HIGH) for z, _p in floors], axis=0)]
+    if not len(up):
+        return []
+    pts = np.concatenate([p.reshape(-1, 3) for _, p in in_parts(up, step=STEP / 2)])
+    lo = pts.min(0) - STEP
+    ij = np.floor((pts - lo) / STEP).astype(int)
+    grid = np.zeros(tuple(ij.max(0) + 2), bool)
+    grid[tuple(ij.T)] = True
+    lab, _k = ndimage.label(grid, structure=np.ones((3, 3, 3)))
+    own = lab[tuple(ij.T)]
+    order = np.argsort(own, kind="stable")
+    out = []
+    for q in np.split(order, np.flatnonzero(np.diff(own[order])) + 1):
+        p = pts[q]
+        cells = np.unique(ij[q][:, :2], axis=0)
+        if len(cells) * STEP * STEP < SMALL or np.ptp(p[:, 2]) > 0.06:
+            continue
+        z = float(np.median(p[:, 2]))
+        xy = lo[:2] + (cells + 0.5) * STEP
+        above = cast(np.column_stack((xy, np.full(len(xy), z + 0.02))), [0.0, 0.0, 1.0], 3.0)
+        head = float(np.median(above)) + 0.02
+        if HEAD[1] < head:
+            if len(cells) * STEP * STEP >= BROAD[1] and (got := _counter(xy, z, cast, floors, len(cells))):
+                out.append(got)
+            continue
+        if head < HEAD[0]:
+            continue
+        v = np.linalg.svd(xy - xy.mean(0), full_matrices=False)[2][0] if len(xy) > 3 else np.array([1.0, 0.0])
+        best = None
+        for a in (np.arctan2(v[1], v[0]) + np.arange(4) * np.pi / 2 if np.ptp((xy - xy.mean(0)) @ v) > 0.4 else np.arange(4) * np.pi / 2):
+            f = np.array([np.cos(a), np.sin(a)])
+            u, w = (xy - xy.mean(0)) @ [f[1], -f[0]], (xy - xy.mean(0)) @ f
+            mid = xy.mean(0) + np.array([f[1], -f[0]]) * (u.min() + u.max()) / 2 + f * (w.min() + w.max()) / 2
+            eye = [*mid, z + min(head / 2, 0.15)]
+            back, front = cast([eye], [*-f, 0.0], 3.0)[0], cast([eye], [*f, 0.0], 3.0)[0]
+            if back > DEEP or front < OPEN:
+                continue
+            if best is None or front - back > best[0]:
+                best = (front - back, mid, f, float(np.ptp(u)) + STEP, float(np.ptp(w)) + STEP)
+        if best is None:
+            continue
+        _s, mid, f, wide, deep = best
+        step = mid + f * (deep / 2 + 0.35)
+        if not any(LOW < z - fz < HIGH and len(fp) and np.linalg.norm(fp - step, axis=1).min() < REACH for fz, fp in floors):
+            continue
+        if len(cells) * STEP * STEP < 0.5 * wide * deep:        # an edge that runs round something, no board
+            continue
+        out.append(dict(at=[*map(float, mid), z], t=[float(f[1]), float(-f[0])], f=[float(f[0]), float(f[1])], wide=wide, deep=deep, head=head, counter=False))
+    return out
+
+
+def _counter(xy: np.ndarray, z: float, cast, floors: list, n: int) -> dict | None:
+    if any(abs(z - fz) < 0.12 and len(fp) and np.linalg.norm(fp[:, None] - xy[::7], axis=2).min() < 0.1 for fz, fp in floors):
+        return None                                     # a landing or a dais: people walk there
+    c = xy.mean(0)
+    v = np.linalg.svd(xy - c, full_matrices=False)[2][0]
+    f = np.array([-v[1], v[0]])
+    u, w = (xy - c) @ v, (xy - c) @ f
+    wide, deep = float(np.ptp(u)) + STEP, float(np.ptp(w)) + STEP
+    if deep < BROAD[0] or n * STEP * STEP < 0.7 * wide * deep:
+        return None
+    mid = c + v * (u.min() + u.max()) / 2 + f * (w.min() + w.max()) / 2
+    sides = [d for d in (f, -f) if any(TOP[0] < z - fz < TOP[1] and len(fp) and np.linalg.norm(fp - (mid + d * (deep / 2 + 0.35)), axis=1).min() < 0.45 for fz, fp in floors)
+             and cast([[*(mid + d * deep / 2), z + 0.15]], [*d, 0.0], 3.0)[0] > 0.5]
+    if not sides:
+        return None
+    f = sides[0]
+    return dict(at=[*map(float, mid), z], t=[float(f[1]), float(-f[0])], f=[float(f[0]), float(f[1])], wide=wide, deep=deep, head=1.0, counter=True)
+
+
+def filled(tops: list, cast, kind: str, shapes: dict, roles: dict, much: dict, taken: list, tag: str) -> list:
+    """Things for every built shelf and counter (`tops`: boards) that the builder's own rows have put nothing on (`taken`: where
+    they stand): `roles` {"boards", "counter", "vessels"} the pieces each takes. [(base, [x, y, z, turn], the way it may slide,
+    which of the list it lies in)]."""
+    from . import lay
+    out = []
+    for k, b in enumerate(tops):
+        t, f, at = np.asarray(b["t"]), np.asarray(b["f"]), np.asarray(b["at"])
+        d = np.asarray([q[:2] for q in taken if abs(q[2] - at[2]) < 0.25] or np.zeros((0, 2))) - at[:2]
+        if len(d) and ((np.abs(d @ t) < b["wide"] / 2) & (np.abs(d @ f) < b["deep"] / 2)).any():
+            continue
+        g = lay.Ground.built(cast, b["at"], t, f, (b["wide"] / 2, b["wide"] / 2, b["deep"] / 2, b["deep"] / 2), b["head"])
+        seed, first = [tag, "built", k], len(out)
+        if b["counter"]:
+            g.whole()
+            items = [(q, shapes[q]) for q in roles["counter"]]
+            got = lay.show(g, items, [(q, shapes[q]) for q in roles["vessels"]], seed, much["metre"]) if kind == "for sale" else [
+                (*q, None) for q in lay.strew(g, items, seed, max(3, round(b["wide"] * b["deep"] * much["table"])), much["cover"], most=much["most"])]
+        else:
+            fits = [(q, shapes[q]) for q in roles["boards"] if (s := np.sort((shapes[q].hi - shapes[q].lo)[:2]))[0] < b["deep"] - 0.02 and s[1] < max(b["wide"], b["deep"]) - 0.02
+                    and (shapes[q].hi - shapes[q].lo)[2] < b["head"] - 0.03]
+            if b["wide"] < 0.45:        # a pigeonhole: one kind to a hole, and here and there an empty one
+                one = sorted(fits, key=lambda q: lay.number(*seed, q[0]))[:1]
+                got = [] if lay.number(*seed, "bare") > much["fill"] + 0.05 else [(*q, None) for q in lay.strew(g, one, seed, 1 + int(lay.number(*seed, "n") * 2.5), 0.8)]
+            else:
+                got = [(*q, None) for q in lay.row(g, fits, seed, fill=max(much["fill"], 0.6), untidy=0.5, most=much["most"])]
+        a = np.arctan2(t[1], t[0])
+        for base, (x, y, zz, yaw), into in got:
+            if into is None:
+                xy = at[:2] + t * x + f * y
+                out.append((base, [float(xy[0]), float(xy[1]), float(zz), float(np.degrees(a)) + yaw], [float(t[0]), float(t[1])], None))
+            else:                       # said from the bowl it lies in
+                ox, oy, oz, turn = got[into][1]
+                c, s, dx, dy = np.cos(np.radians(turn)), np.sin(np.radians(turn)), x - ox, y - oy
+                out.append((base, [float(dx * c + dy * s), float(dy * c - dx * s), float(zz - oz), yaw - turn], None, first + into))
+    return out

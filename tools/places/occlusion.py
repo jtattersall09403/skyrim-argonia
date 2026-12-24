@@ -96,9 +96,15 @@ def faults(rows: list[dict], tris: np.ndarray, height=None) -> list[str]:
         if at is not None:
             bad.append(f"{r['id']}: an occlusion plane reaches the open air at {at[0]:.1f} m along, {at[1]:.1f} m up from its "
                        "middle: only wholly inside closed solid mass")
-    cells = [(int(r["pos"][0] // CELL), int(r["pos"][1] // CELL)) for r in rows]
-    corners = {(x - a, y - b) for x, y in cells for a in range(5) for b in range(5)}
-    most = max(((sum(x <= cx < x + 5 and y <= cy < y + 5 for cx, cy in cells), (x, y)) for x, y in corners), default=(0, None))
-    if most[0] > MOST:
-        bad.append(f"{most[0]} occlusion planes in the 25 cells from {most[1]}: {MOST} at most, the largest kept")
+    if most := crowded(rows):
+        bad.append(f"{len(most)} occlusion planes in 25 cells: {MOST} at most, the largest kept")
     return bad
+
+
+def crowded(rows: list[dict]) -> list[dict]:
+    """The rows of the fullest 5 by 5 cells, in their own order, where those are more than MOST; else none."""
+    at = [(int(r["pos"][0] // CELL), int(r["pos"][1] // CELL)) for r in rows]
+    corners = {(x - a, y - b) for x, y in at for a in range(5) for b in range(5)}
+    full = max(([r for r, (x, y) in zip(rows, at) if cx <= x < cx + 5 and cy <= y < cy + 5] for cx, cy in sorted(corners)),
+               key=len, default=[])
+    return full if len(full) > MOST else []

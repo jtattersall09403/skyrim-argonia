@@ -117,6 +117,18 @@ def test_fix_moves_a_point_onto_the_arrivals_mesh_and_never_through_a_wall(tmp_p
     assert not moved and len(owed) == 1
 
 
+def test_two_people_on_one_spot_at_one_hour_are_stood_apart(tmp_path):
+    def one(i, start, pos=(500, 500, 100)):
+        return {"id": f"t.{i}", "name": i, "routine": [{"start": start, "hours": 6, "kind": "work", "at": {"space": "exterior", "pos": list(pos), "radius": 64}}]}
+    (tmp_path / "people.jsonl").write_text("".join(json.dumps(r) + "\n" for r in [one("A", 8), one("B", 10), one("C", 9), one("N", 20)]))
+    c, comp = ctx(tmp_path, [((500, 500, 100), None)], solids=np.zeros((0, 3, 3)))
+    moved, owed = PM.apart(c, comp)
+    at = {r["name"]: r["routine"][0]["at"]["pos"] for r in map(json.loads, (tmp_path / "people.jsonl").read_text().splitlines())}
+    assert len(moved) == 2 and not owed and at["A"] == at["N"] == [500, 500, 100]     # the night's one has the spot to himself
+    assert min(np.hypot(*np.subtract(at[a][:2], at[b][:2])) for a, b in ("AB", "AC", "BC")) >= PM.APART
+    assert PM.apart(c, comp) == ([], [])
+
+
 def test_a_kit_room_is_meshed_finer_than_the_world():
     assert params.recast(True)["cs"] < params.recast()["cs"] and params.recast(True)["agentHeight"] < params.recast()["agentHeight"]
     assert {k for k, v in params.recast(True).items() if v != params.recast()[k]} <= set(params.ROOM)

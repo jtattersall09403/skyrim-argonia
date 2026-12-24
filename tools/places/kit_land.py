@@ -26,7 +26,8 @@ from tools.places.kit_intake import ROOT, UNITS, load
 
 GROUND = re.compile(r"(Yard|Lane|Pav|Street|Plaza|Path|Road|Setts|Flags)(?!.*(Wall|Rail|Lamp|Sign))")
 # a light kit names its paving pieces its own way (Tsonac's are its ground by square, and its `Yard` pieces are furniture)
-OF_KIT = {"tsonac": re.compile(r"^ARGTsoGround\d")}
+OF_KIT = {"tsonac": re.compile(r"^ARGTsoGround\d"),
+          "thorn": re.compile(r"^ARGTho(PaveSetts|PaveFlags|LaneFlags|IslandPave|IslandLandings|GrainYard|FortYard|TollRoad|SouthRoad|StoneQuay|ClaimsStair)")}
 CLEAR, STEP, WHY = 4.0, 128, ("the land lowered to lie under the kit's paving (python -m tools.places.kit_land)")
 LEVEL = "a walled yard's ground raised to the kit's own between its pieces' feet (python -m tools.places.kit_land --level)"
 

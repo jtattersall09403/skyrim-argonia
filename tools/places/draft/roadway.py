@@ -94,6 +94,20 @@ def place_paint_at(rows: list[dict], S: np.ndarray) -> tuple[np.ndarray, dict[st
     return tot, W
 
 
+def paint_beside(place_id: str, places: Path, S: np.ndarray, reach: float = 600.0) -> list[dict]:
+    """The other places' paint rows that come near the samples: a way into a fort runs over its neighbour's paint too."""
+    lo, hi = S.min(0) - reach, S.max(0) + reach
+    out = []
+    for f in sorted(places.glob("*/paint.jsonl")):
+        if f.parent.name == place_id or "@" in f.parent.name or f.parent.name.startswith("world."):
+            continue
+        for r in _jsonl(f):
+            P = np.array([p[:2] for p in r.get("polygon") or r.get("points") or []], float)
+            if len(P) and (P.min(0) <= hi).all() and (P.max(0) >= lo).all():
+                out.append(r)
+    return out
+
+
 def line(pts) -> np.ndarray:
     """Samples every STEP units along a polyline."""
     out = [np.asarray(pts[0], float)]
@@ -186,8 +200,9 @@ def approach(place_id: str, places: Path = PLACES, plugin: Path = PLUGIN, db: Pa
         # the ground as the game has it: the world's paint, the place's paths over it, the place's paint over both
         g = np.where(by_path, np.where(grassless_path, 0.0, 1.0), np.nan_to_num(gw))
         why = np.where(by_path & ~grassless_path, "a path of a grassy style", "the world's own paint").astype(object)
-        if paint_rows:
-            cover, W = place_paint_at(paint_rows, S)   # never P: that is the world roads' points, read by every way
+        beside = paint_beside(place_id, places, S)
+        if paint_rows or beside:
+            cover, W = place_paint_at(paint_rows + beside, S)   # never P: that is the world roads' points, read by every way
             g = g * (1 - cover)
             heavy = np.zeros(len(S))
             for k, wt in W.items():

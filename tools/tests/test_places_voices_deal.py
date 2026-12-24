@@ -85,3 +85,10 @@ def test_a_town_of_thirteen_with_five_men_puts_one_man_on_the_native_voice():
     got = V.deal("x", rows)
     assert Counter(got[f"p.{i}"] for i in range(5))["MaleArgonian"] == 1
     assert V.faults("x", rows, got) == []
+
+
+def test_a_watch_of_many_women_does_not_all_speak_with_the_native_voice():
+    from tools.places import voices as V
+    rows = [{"id": f"p{i}", "sex": "female", "race": "ArgonianRace", "role": "guard", "trade": "spear of the watch"} for i in range(4)]
+    got = V.deal("fort", rows)
+    assert not V.faults("fort", rows, got) and "FemaleArgonian" in got.values()

@@ -5,7 +5,7 @@
    "name": "Thorn",
    "status": "inhabited",
    "held_by": "Vicecanons and the saltrice field-owners",
-   "population": 88,
+   "population": 151,
    "footprint_radius_m": 220,
    "siting": "coast",
    "danger_band_id": "D0",
@@ -526,7 +526,7 @@
     },
     {
      "kind": "trader-general",
-     "detail": "a mat weaver who sells rush hats, wraps and shoes, and buys reed and rush",
+     "detail": "a mat weaver who sells rush hats and shoes, and buys reed and rush",
      "count": 1
     },
     {
@@ -619,8 +619,8 @@
     "basis": "as-built",
     "reasoning": "The record says that about three in four are Argonian with a large Dunmer minority and a few Imperial-descended traders. The kit gave the Dunmer the shrine court, the blue arcade, the trading houses and several shops, so they are cast there; the fields, the gangs and most of the homes are Argonian.",
     "counts": {
-     "ArgonianRace": 62,
-     "DarkElfRace": 23,
+     "ArgonianRace": 110,
+     "DarkElfRace": 38,
      "ImperialRace": 3
     },
     "why": {
@@ -636,7 +636,23 @@
      "tier": "EXTRAPOLATED",
      "source": "the place record's present note (newworld/sources/research/places/northeast.json, thorn); story/lore/extrapolation/argonia-4e201-state.md (Thorn)"
     }
-   ]
+   ],
+   "the_state": {
+    "xeech-leel": {
+     "text": "None of the party's people live here. The Vicecanons run Thorn with the families who hold the saltrice fields, and they answer to nobody in Helstrom. The party is met on the road instead: the Archwardens at Fort Thornmoth take the toll on every cart that comes in from the west, a few minutes' walk from the Great Gate. The Vicecanons let the fort stand because it watches the bay for them, and the field-owners complain that they pay to bring their own saltrice home.",
+     "people": [],
+     "hooks": "A saltrice buyer wants a cart brought in by the south road, past no toll post, and will not say what is under the sacks.",
+     "tier": "EXTRAPOLATED",
+     "source": "story/lore/extrapolation/argonia-4e201-state.md §1 (the party and the Archwardens), Thorn (Vicecanons and field-owners); the place record (held by the Vicecanons and the field-owners); Fort Thornmoth's record (the toll gate on the road into Thorn)"
+    },
+    "toh-reel-ka": {
+     "text": "None of the order live here. Thorn's one Hist stands outside the walls by the toll road, half the city is Dunmer or of mixed family, and nobody in it speaks for the tree to the towns, so the order has no dreamer and no handler here. A player of the order meets only the city's own people.",
+     "people": [],
+     "hooks": "",
+     "tier": "EXTRAPOLATED",
+     "source": "story/lore/extrapolation/argonia-4e201-state.md §2.5 (the order: handlers in the cities, dreamers in the forts' cellars), Thorn; story/design/quests/lines/main-plot.md (MN07 passes through Thorn and has no one of the order here)"
+    }
+   }
   },
   {
    "id": "fort-thornmoth",
@@ -899,7 +915,7 @@
     },
     {
      "aspect": "arrival",
-     "text": "The road runs in under the arch between two square towers, where Gaius-Tee reads out the toll from a board that he will not turn round. Through the arch the captain is shouting the drill, and ducks walk about in the yard.",
+     "text": "The road climbs to a gate in the fort's wall and crosses the yard inside. At the gate on Thorn's side Gaius-Tee reads out the toll from a board that he will not turn round. The captain is shouting the drill, and ducks walk about between the soldiers.",
      "tier": "AGENT_INVENTED",
      "sources": [
       {
@@ -957,7 +973,45 @@
    "discovery": {
     "what": "toll fort built as an archway",
     "only": "A fort with the road running through it, and the store where the wardens lock what they confiscate."
-   }
+   },
+   "the_state": {
+    "xeech-leel": {
+     "text": "The fort is held for the party. Its garrison are Archwardens, from families who once collected for the Empire and now collect for Helstrom, and the toll they take at the two gates is the party's money. Captain Tullus Xoth-Mar keeps it square with Thorn: he takes the toll on carts and leaves the city's law to the city.",
+     "people": [
+      {
+       "name": "Captain Tullus Xoth-Mar",
+       "job": "captain of the garrison, who holds the fort for the party",
+       "trade": "captain of the garrison, who leads it; teacher of the shield",
+       "household": "fort-thornmoth.household.MothCaptain"
+      },
+      {
+       "name": "Ozrik-Jei",
+       "job": "collects the saltrice toll at the gate",
+       "trade": "soldier of the garrison, collector of the salt toll",
+       "household": "fort-thornmoth.household.MothBarracks"
+      }
+     ],
+     "hooks": "The saltrice toll and the saltrice that goes past do not add up, and the captain would like to know which of his soldiers can count.",
+     "tier": "EXTRAPOLATED",
+     "source": "story/lore/extrapolation/argonia-4e201-state.md §1 (the party, the Archwardens and their tolls), City institutions (the ex-Archein families); the place record"
+    },
+    "toh-reel-ka": {
+     "text": "None of the order live here, because a toll post of ten with a road through its yard gives it nobody worth placing and no Hist to watch. Its word goes by to Thorn's quay with the carriers.",
+     "people": [],
+     "hooks": "",
+     "tier": "EXTRAPOLATED",
+     "source": "story/lore/extrapolation/argonia-4e201-state.md §2.5 (the order: handlers in the cities, dreamers in the forts' cellars); the fort's people (10, all of the garrison)"
+    }
+   },
+   "influences": [
+    {
+     "faction": "The Archwardens",
+     "role": "governs",
+     "what": "the garrison of old land-managing families holds the fort, its cells and its toll in the Archwardens' name",
+     "tier": "EXTRAPOLATED",
+     "source": "the place record's held_by and history note (newworld/sources/research/places/northeast.json, fort-thornmoth)"
+    }
+   ]
   },
   {
    "id": "logging-camp-25-m63",

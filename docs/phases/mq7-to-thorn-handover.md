@@ -5,19 +5,9 @@ and the wreck, and home. No other main quest lies between it and the departure f
 paper runs and lines are done. This page lists what its game files wait on, place by place. A place's agent sets each spot as it takes its kit in
 and strikes its rows here; when the page is empty the quest is compiled, built and read back by the skill quest-build.
 
-Tsonac's spots are set (`newworld/places/tsonac/quests.jsonl`, `people.jsonl`; the way on foot from the quay to the Thorn Gate and the world's
-road measured by `places reach`). Kit names below are those of `jtattersall09403/codex-city-kit-builder`, branch `build/thorn-exterior` (8cef859b).
-
-## Thorn
-
-| What | Record id | Kit spot or space |
-|---|---|---|
-| Faldren Othril, the boatman: Thorn's own boat operator, one person | `npc.mn07.boatman` | |
-| his seat and stand by the ferry bench, there by day and night while the quest is at 10 to 50 | `marker.mn07.ferry-bench` | `ferry-landing.sit`, `ferry-landing.stand` |
-| where a passenger lands | none | `ferry-landing.arrive` |
-| the way he tells, open in every state of the city: bridge, water gate, the grain scales, the market with the tall carved stone, left to the southern gate | none | spaces Bridge, WaterGate, WeighYard, GrainBend, Market, Coldbrine |
-| the way in on foot from the west to the quay | none | `fort-road.*` |
-| about 160 m of road between Fort Thornmoth and the city's western gate, proved with `places reach` | none | |
+Thorn's and Fort Thornmoth's spots are set (`newworld/places/thorn/quests.jsonl`, `people.jsonl`: the boatman, the ferry bench, where a passenger lands; the way
+out by the bridge, the water gate, the market and the Coldbrine gate; the way in from the west through the fort). Tsonac's spots are set (`newworld/places/tsonac/quests.jsonl`, `people.jsonl`; the way on foot from the quay to the Thorn Gate and the world's
+road measured by `places reach`).
 
 ## Ysan
 

@@ -1,0 +1,236 @@
+"""A piece modelled hanging stands only on what it hangs from (hung.json): a cooking pot on its spit or its stand, the frame's
+feet on the hearth's own floor and the bowl over the flame, with a side open for its cook. Where the room has no such place
+for it the pot is not placed, and its builder is told; it is never stood on a floor.
+
+    python -m tools.places.placing hangs <place>      every piece made to hang in the place's files with nothing it hangs from
+
+The kit's put.py gives the pot's asked place; the fire it means, the frame and the side are worked out here on the drawn triangles.
+"""
+from __future__ import annotations
+
+import json
+from functools import lru_cache
+from pathlib import Path
+
+import numpy as np
+
+FIRES = ("hearth", "cook", "fire", "brazier")      # an open fire a pot can hang over: a forge or a shut stove has none
+LEVEL = 0.07        # m: a frame's feet stand on the hearth's stones no more uneven than this
+FLAME = (0.05, 0.75)     # m: the bowl's foot this far over the flame's own foot
+OFF = [(0.0, 0.0), (0.0, -0.1), (0.1, 0.0), (-0.1, 0.0), (0.1, -0.1), (-0.1, -0.1), (0.0, -0.2), (0.1, -0.2), (-0.1, -0.2)]
+#                     m: the bowl's middle off the flame's, sideways and toward its cook: Skyrim's lie within 0.28 of theirs
+COOK = 0.62         # m: where its cook stands, before the bowl
+TALL = 1.7          # m: over the cook's feet
+OVER = 0.606        # m: the bowl's foot over the floor its cook stands on, in the pot's own model
+GIVE = (-0.11, 0.04)     # m: Skyrim's pots off that height: 134 of them over the floor walked there, all but the outer 5 in 100 each way
+SUNK = 0.2          # m: how deep a frame's legs may be set in a hearth's stones; never off them
+SKIN = 0.03         # m: a leg meets the floor it stands on this far from its foot
+
+
+@lru_cache(maxsize=1)
+def frames() -> dict:
+    return {k: v for k, v in json.loads((Path(__file__).parent / "hung.json").read_text()).items() if k != "about"}
+
+
+@lru_cache(maxsize=None)
+def _edges(base: str) -> tuple:
+    """A piece's own edges (each once) and the points its feet stand on."""
+    from .furnish import _body
+    b = _body(base, lies=False)
+    e = np.round(np.concatenate([b.tris[:, [0, 1]], b.tris[:, [1, 2]], b.tris[:, [2, 0]]]), 4)
+    e = np.unique(np.where((e[:, :1] > e[:, 1:]).any(-1).any(-1)[:, None, None], e, e[:, ::-1]), axis=0)
+    p = b.tris.reshape(-1, 3)
+    return e, np.unique(np.round(p[p[:, 2] < b.lo[2] + 0.03][:, :2], 2), axis=0), float(b.lo[2])
+
+
+def _world(p: np.ndarray, at, yaw: float) -> np.ndarray:
+    c, s = np.cos(yaw), np.sin(yaw)
+    p = np.asarray(p, float)
+    return np.stack([p[..., 0] * c - p[..., 1] * s + at[0], p[..., 0] * s + p[..., 1] * c + at[1], p[..., 2] + at[2]], -1)
+
+
+def _crosses(cast, base: str, at, yaw: float, stone: float = -np.inf) -> bool:
+    w = _world(_edges(base)[0], at, yaw)
+    w = w[(w[:, :, 2] > stone + SKIN).all(1)]        # a leg's own meeting with the stones it stands on is no crossing
+    d = w[:, 1] - w[:, 0]
+    n = np.linalg.norm(d, axis=1)
+    w, d, n = w[n > 0.005], d[n > 0.005], n[n > 0.005]
+    return any(float(cast(a[None], v / k, k)[0]) < k - 1e-4 for a, v, k in zip(w[:, 0], d, n))
+
+
+def fire_of(fires: list, x: float, y: float) -> dict | None:
+    """The open fire a pot is meant for: the nearest of the room's to where its builder asked for it."""
+    return min((f for f in fires if f["kind"] in FIRES), key=lambda f: np.hypot(f["at"][0] - x, f["at"][1] - y), default=None)
+
+
+def stood(room, bases: dict) -> list:
+    """The fires that are furniture (fires.json): a clay burner its builder stood in the room."""
+    burns = json.loads((Path(__file__).parent / "fires.json").read_text())
+    out = []
+    for t in room.things.values():
+        if f := burns.get(bases.get(t.row.get("piece"))):
+            out.append(dict(kind="fire", at=_world([f["at"]], t.pose[:3], t.pose[3])[0].tolist()))
+    return out
+
+
+def stands(cast, base: str, pose: list) -> bool:
+    """Whether a frame made for this fire stands in it clear of the hearth's stones."""
+    from tools.places.ware import key_of
+    return not _crosses(cast, key_of(base[5:]) if base.startswith("ware:") else base, pose[:3], pose[3], float(pose[2]) + 0.12)
+
+
+def over(cast, base: str, fire: dict, yaw: float) -> dict | None:
+    """{"pose", "or", "frame"} of a pot over a fire: the first frame, in Skyrim's own forms, whose feet stand level on the real
+    floor about the flame, that crosses nothing, with the bowl over the flame and floor and head room for its cook; the asked
+    side first, then the others by how far round they are. yaw in radians. None where no frame stands there."""
+    fz = float(fire["at"][2])
+    for f in frames()[base]:
+        got = []
+        for a, off in ((yaw + k * np.pi / 6, o) for k in sorted(range(-5, 7), key=abs) for o in OFF):
+            if any(abs(np.degrees(a) - q[3]) < 1 for q in got):
+                continue
+            fx, fy, _z = _world([[*off, 0.0]], (*map(float, fire["at"][:2]), 0.0), a)[0]
+            _e, feet, lo = _edges(f["base"])
+            spot = _world([[*f["at"][:2], 0.0]], (fx, fy, 0.0), a)[0]
+            q = _world(np.column_stack([feet, np.zeros(len(feet))]), (spot[0], spot[1], fz + 0.45), a)
+            z = q[:, 2] - cast(q, [0.0, 0.0, -1.0], 2.0)
+            if z.max() - z.min() > LEVEL:
+                continue
+            cook = _world([[0.0, -COOK, 0.0]], (fx, fy, fz + 0.6), a)
+            down = float(cast(cook, [0.0, 0.0, -1.0], 3.0)[0])
+            floor = float(cook[0, 2]) - down
+            if down < 0.2 or float(cast(cook, [0.0, 0.0, 1.0], 3.0)[0]) + down < TALL:
+                continue
+            stone = float(z.min())
+            foot = float(np.clip(stone, *(floor + OVER + f["at"][2] + v for v in GIVE)))      # on the stones, as near as its cook's floor lets it
+            up = foot - f["at"][2]
+            if not -SUNK <= foot - stone <= 0.02 or not FLAME[0] <= up - fz <= FLAME[1]:
+                continue
+            if _crosses(cast, f["base"], (spot[0], spot[1], foot - lo), a, stone) or _crosses(cast, base, (fx, fy, up), a):
+                continue
+            got.append([float(fx), float(fy), up, float(np.degrees(a))])
+        if got:
+            return {"pose": got[0], "or": got[1:], "frame": f}
+    return None
+
+
+def faults(rows: list, fires: list) -> list:
+    """Every pot of these placed rows ({id, base, pos, rot}, in the game's units and frame) with no frame of its own in the
+    place it hangs by, or no flame under its bowl: [(id, why)]. fires: the flames' places, in the same units."""
+    out = []
+    for r in rows:
+        if r["base"] not in frames():
+            continue
+        m = _middle(r["base"])
+        a = -float((r.get("rot") or [0, 0, 0])[2])
+        bowl = _world([m], r["pos"], a)[0]
+        held = False
+        for f in frames()[r["base"]]:
+            for q in rows:
+                if q["base"] != f["base"]:
+                    continue
+                g = _world([_middle(q["base"])], q["pos"], -float((q.get("rot") or [0, 0, 0])[2]))[0]
+                want = _world([np.asarray(f["at"]) * 70], bowl, a)[0]
+                held = held or float(np.abs(g - want).max()) < 5
+        if not held:
+            out.append((r["id"], "it is made to hang and nothing it hangs from is over it"))
+        elif not any(np.hypot(*(np.asarray(p[:2]) - bowl[:2])) < 20 and p[2] < bowl[2] for p in fires):
+            out.append((r["id"], "no flame is under its bowl"))
+    return out
+
+
+@lru_cache(maxsize=None)
+def _middle(base: str) -> tuple:
+    """The middle of a model's foot in the model's own units."""
+    p = np.asarray(measured(base)["tris"], float).reshape(-1, 3)
+    lo, hi = p.min(0), p.max(0)
+    return float((lo[0] + hi[0]) / 2), float((lo[1] + hi[1]) / 2), float(lo[2])
+
+
+TIED = 0.12         # m: what a thing hangs from is this near its highest point, over it or about it
+FAN = np.array([[0, 0, 1.0]] + [[np.cos(a) * np.cos(e), np.sin(a) * np.cos(e), np.sin(e)] for e in np.radians([0, 15, 35, 55, 75]) for a in np.radians(range(0, 360, 20))])
+NEAR = 700.0        # units: another piece whose origin is farther off than its own reach and this cannot hold it
+
+
+def hanging() -> dict:
+    """{base: word} of the words' pieces that are hung from over them."""
+    from tools.places.ware import key_of
+    here = Path(__file__).parent
+    said = {r["base"]: w for w, r in json.loads((here / "words.json").read_text())["pieces"].items() if r["kind"] == "over"}
+    said.update({v["hung"]: v["word"] for v in json.loads((here / "goods.json").read_text())["frames"].values() if isinstance(v, dict)})
+    return {(key_of(b[5:]) if b.startswith("ware:") else b): w for b, w in said.items()}
+
+
+def untied(rows: list) -> list:
+    """Every thing of these placed rows made to hang with nothing over or about its highest point, by the real triangles."""
+    from scipy.spatial import cKDTree
+
+    from tools.places import layout
+
+    from .geom import Rays
+    over = hanging()
+    mine = [r for r in rows if r["base"] in over]
+    if not mine:
+        return []
+    out, at = [], np.array([r["pos"] for r in rows], float)
+
+    @lru_cache(maxsize=None)
+    def tris(i):
+        try:
+            return layout.world_tris(dict(rows[i], rot=rows[i].get("rot") or [0, 0, 0], scale=rows[i].get("scale") or 1.0), measured(rows[i]["base"]))
+        except (SystemExit, KeyError, ValueError):       # a light, a marker, a sound: no shape
+            return None
+
+    tree = cKDTree(at)
+    big = [i for i, r in enumerate(rows) if _reach(r["base"]) > NEAR / 2]
+    for r in mine:
+        k = next(i for i, q in enumerate(rows) if q is r)
+        T = tris(k)
+        if T is None:
+            continue
+        p = T.reshape(-1, 3)
+        tip = p[p[:, 2] > p[:, 2].max() - 0.02].mean(0)
+        held = False
+        for i in sorted({*tree.query_ball_point(at[k], NEAR), *big}, key=lambda i: float(np.linalg.norm(at[i] - at[k]))):
+            q = tris(i) if i != k and np.abs(at[i] - at[k]).max() < _reach(rows[i]["base"]) * (rows[i].get("scale") or 1.0) * 1.8 + 250 else None
+            if q is None:
+                continue
+            lo, hi = q.min(1), q.max(1)
+            q = q[((lo < tip + 0.5) & (hi > tip - 0.5)).all(1)]
+            if not len(q):
+                continue
+            if float(Rays(q).cast(np.repeat(tip[None] - [0, 0, 0.03], len(FAN), 0), FAN, TIED + 0.03)[0].min()) <= TIED + 0.03:
+                held = True
+                break
+        if not held:
+            out.append((r["id"], f"{over[r['base']]}: it is made to hang and nothing is over it within {TIED * 100:.0f} cm"))
+    return out
+
+
+@lru_cache(maxsize=None)
+def measured(base: str) -> dict:
+    from tools.places import layout
+    return layout.measure(base)
+
+
+@lru_cache(maxsize=None)
+def _reach(base: str) -> float:
+    """How far a base reaches from its origin, by its record's bounds: what is read at all, never what is judged."""
+    from tools.places.draft_bundle import catalogue
+    b = (catalogue().get(base) or {}).get("bounds")
+    return float(np.abs(b).max()) if b else 0.0
+
+
+def main(argv: list[str]) -> int:
+    """Every space of a place read; the hits said by room and row."""
+    from tools.places.draft import fires
+    from tools.places.draft_bundle import catalogue
+    root, bases, hits = Path(__file__).resolve().parents[3] / "newworld/places" / argv[0] / "spaces", catalogue(), 0
+    for f in sorted(root.glob("*/refs.jsonl")):
+        rows = [r for r in map(json.loads, f.read_text().splitlines()) if r.get("pos") and r.get("base") and not r.get("removed")]
+        flames = [r["pos"] for r in rows if fires.is_flame(r, bases)]
+        for i, why in [*faults(rows, flames), *untied(rows)]:
+            hits += 1
+            print(f"{f.parent.name} {i}: {why}", flush=True)
+    print(f"{argv[0]}: {hits} made to hang with nothing it hangs from")
+    return 1 if hits else 0

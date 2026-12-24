@@ -98,3 +98,11 @@ def test_a_narrow_trough_takes_a_held_plant_grown_a_little_less():
     for kind, tall in (("fern", .55), ("leafy", .78), ("flowering", .72)):
         k = kit_plants.choose({"id": "t", "kind": kind, "tall": tall, "wide": .8, "fixture": "pot"})
         assert k and k["across"] * k["size"] <= .96 and .6 * tall <= k["tall"] * k["size"] <= tall * 1.05
+
+
+def test_a_plant_in_a_doorway_is_turned_first_then_made_smaller():
+    from tools.places.kit_plants import eased
+    p = {"id": "p", "rot": [0, 0, 0.0], "scale": 1.0}
+    assert eased(p, lambda q: q["rot"][2] < 1)["scale"] == 1.0
+    assert eased(p, lambda q: q["scale"] > .8)["scale"] == .7
+    assert eased(p, lambda q: True) is None

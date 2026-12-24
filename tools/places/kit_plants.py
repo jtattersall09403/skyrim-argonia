@@ -2,6 +2,7 @@
 kit's pot, bed or ground. The kit models no plant that grows from earth; its climbers are its own (lite/climber.py there).
 
     python -m tools.places.kit_plants <place> [--draft <the kit's draft folder>] [--rooms A,B] [--write]
+    python -m tools.places.kit_plants <place> --doorways       # after refs: no leaf hangs in a street door
 
 `kit_intake refs`, `room` and `rooms` run it for what they take in; by hand it plants a place again. --draft plants
 the outside's (`plants.json`, world units); each room's come from its room.json (metres).
@@ -54,14 +55,14 @@ KINDS = {
 TREES = {"banana", "slim", "tree", "tallpalm"}
 
 
-LOWER = .8     # how much lower than asked a plant may stand to keep inside its `wide`: a way's room is worth more than its top
+LOWER = .69    # how much lower than asked a plant may stand to keep inside its `wide`: a way's room is worth more than its top
 
 
 def choose(plant: dict) -> dict | None:
     """The held plant for one row, with the `size` it is laid at: of its kind, able to be that tall within its scales and
     inside `wide`; where none is, the one that comes nearest that height inside `wide`, down to LOWER of it."""
     t, w = float(plant.get("tall") or 0), plant.get("wide")
-    able, near = [k for k in KINDS[plant["kind"]] if k.get("pot") or not plant.get("fixture")], []
+    able, near = [k for k in KINDS[plant["kind"]] if k.get("pot") or plant.get("bed") or not plant.get("fixture")], []
     for k in able:
         top = min(t / k["tall"], k["scale"][1] + .01, float(w) * 1.05 / k["across"] if w else 9e9)
         if top >= k["scale"][0] - .01 and top * k["tall"] >= LOWER * t:
@@ -170,7 +171,8 @@ def footing(live: list[dict], bases: dict, where: str = "") -> list[str]:
         elif not on:
             out.append(f"{who}: nothing within a hand under its foot; `at` in the kit's `plants` is the soil in {inn}")
         elif inn != "built in":
-            if on[1] != inn:
+            beside = {key for key, W in near if key == inn and (d := _ray_mesh(np.array([*foot[:2], foot[2] + 14.0]), down, W)) is not None and d <= 28.0}
+            if on[1] != inn and not beside:                       # a gutter or a slab's lip that runs on over its bed's soil is the kit's
                 out.append(f"{who}: its foot is on {on[1]}, not in its {inn}")
         else:
             ways = [(math.cos(a), math.sin(a)) for a in np.arange(8) * math.pi / 4]
@@ -187,11 +189,53 @@ def outside(draft: Path, place: str, prefixes: list[str] | None = None, exclude:
     f = draft / "plants.json"
     got = json.loads(f.read_text()) if f.exists() else []
     meta = ROOT / "newworld" / "places" / place / "place.json"
-    hists = set((json.loads(meta.read_text()).get("kit") or {}).get("hists") or []) if meta.exists() else set()
+    kit = (json.loads(meta.read_text()).get("kit") or {}) if meta.exists() else {}
+    hists = set(kit.get("hists") or [])
+    got = [x for x in got if x["id"] not in set(kit.get("plants_out") or [])]          # taken out here for good (`doorways`)
     if lost := hists - {x["id"] for x in got}:
         raise SystemExit(f"{place}: place.json's kit.hists lists plants the kit no longer has: {sorted(lost)}")
     return rows([x for x in got if not (prefixes and x.get("section")) or in_sections(x["section"], prefixes, exclude or [])],
                 place, "exterior", hists)
+
+
+def eased(p: dict, within) -> dict | None:
+    """The plant `p` turned, or else smaller by up to three tenths and turned, so that `within(row)` counts no more leaves
+    in the doorway than a stray one; None when none of these serves."""
+    for size in (1.0, .85, .7):
+        for k in range(12):
+            q = {**p, "rot": [0, 0, round((float(p["rot"][2]) + k * math.pi / 6) % (2 * math.pi), 5)], "scale": round(p["scale"] * size, 3)}
+            if not within(q):
+                return q
+    return None
+
+
+def doorways(place: str) -> tuple[int, list[str]]:
+    """Every kit plant whose leaves hang in a street door turned or made smaller where it stands until they do not (its
+    pot is the kit's and stays); one that cannot be is taken out, and stays out at the next taking-in (place.json `kit.plants_out`). (how many were eased, the ids taken out)"""
+    from tools.places.draft import doorplants, doors
+    from tools.places.hands import write_rows
+    refs, bases, _ = doors.place_inputs(place)
+    leaves, by_id = doors.load_doors(refs), {r["id"]: r for r in refs}
+    frames = [(np.array(d["pos"][:2], float), fr) for d in leaves if (fr := doorplants._frame(d, bases)) is not None]
+
+    def within(r):
+        near = [fr for at, fr in frames if np.hypot(*(at - r["pos"][:2])) < doorplants.REACH]
+        P = doorplants.cloud(r, bases) if near else None
+        return P is not None and any(doorplants.in_doorway(P, fr) >= doorplants.POINTS for fr in near)
+    new, out = {}, []
+    for i in {x["plant"] for x in doorplants.found(refs, [], set(), bases)}:
+        if (by_id[i].get("kit") or {}).get("plant"):
+            new[i] = eased(by_id[i], within)
+            out += [i] if new[i] is None else []
+    f = ROOT / "newworld" / "places" / place / "spaces" / "exterior" / "refs.jsonl"
+    there = [json.loads(line) for line in f.read_text().splitlines() if line.strip()]
+    write_rows(f, [new.get(r["id"], r) for r in there if new.get(r["id"], r) is not None])
+    if out:
+        pf = f.parents[2] / "place.json"
+        d = json.loads(pf.read_text())
+        d["kit"]["plants_out"] = sorted({*(d["kit"].get("plants_out") or []), *(by_id[i]["kit"]["plant"] for i in out)})
+        pf.write_text(json.dumps(d, indent=1, ensure_ascii=False) + "\n")
+    return len(new) - len(out), sorted(out)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -202,7 +246,12 @@ def main(argv: list[str] | None = None) -> int:
     a.add_argument("--draft", type=Path)
     a.add_argument("--rooms")
     a.add_argument("--write", action="store_true")
+    a.add_argument("--doorways", action="store_true", help="turn, shrink or take out each outside plant whose leaves hang in a door")
     q = a.parse_args(argv)
+    if q.doorways:
+        n, gone = doorways(q.place)
+        print(f"{q.place}: {n} plants turned or made smaller clear of the doors, {len(gone)} taken out: {' '.join(gone)}")
+        return 0
     total = 0
     for d in sorted((ROOT / "newworld" / "places" / q.place / "spaces").iterdir()):
         if d.name == "exterior":

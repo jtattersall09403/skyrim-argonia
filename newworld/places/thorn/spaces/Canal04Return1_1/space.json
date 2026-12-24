@@ -1,0 +1,10 @@
+{
+ "copy_of": "Skyrim.esm/WhiterunAmrensHouse",
+ "cut": {
+  "empty": true
+ },
+ "name": "The Wash-House, Upper Floor",
+ "kit": {
+  "room": "Canal04Return1.1"
+ }
+}

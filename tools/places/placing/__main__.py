@@ -50,7 +50,7 @@ def _opt(rest: list, name: str, many: bool = False):
 
 def main(argv: list[str]) -> int:
     if not argv or argv[0] not in ("place", "table", "furnish", "describe", "plan", "sizes", "fit", "check", "rooms", "batch", "space", "cell", "count",
-                                   "streets", "loose"):
+                                   "streets", "loose", "hangs"):
         print(__doc__)
         return 2
     if argv[0] == "rooms":           # its placing pass (`batch`) comes through admission once for all the rooms
@@ -59,6 +59,9 @@ def main(argv: list[str]) -> int:
     if argv[0] == "loose":
         from . import loose
         return loose.main(argv[1:])
+    if argv[0] == "hangs":
+        from . import hung
+        return hung.main(argv[1:])
     if argv[0] == "cell":
         from . import measure_room
         return measure_room.main(argv[1:])

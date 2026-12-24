@@ -1118,7 +1118,7 @@ def plan_paths(paths: list[dict], facts: dict, walked: set | None = None,
         road[sl] = sum((v for k, v in Q["w"].items() if k in path_keys), np.zeros(289)).reshape(17, 17)
         for k in keys:
             if k in Q["keep"]:
-                Wt[sl + (ki[k],)] = Q["w"][k].reshape(17, 17)
+                Wt[sl + (ki[k],)] = Q["w"].get(k, np.zeros(289)).reshape(17, 17)          # kept for a corner it shares, it may have none here
             else:
                 lack[sl + (ki[k],)] = True
                 cut[sl + (ki[k],)] |= k in Q["gone"]

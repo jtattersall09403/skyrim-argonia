@@ -69,6 +69,8 @@ def end_lines(p: dict) -> list[dict]:
 
 
 def is_span(p: dict) -> bool:
+    if p.get("kind") == "door":          # a plank door is hung in its frame, not laid across a gap
+        return False
     words = f"{p.get('edid') or ''} {p.get('model') or ''}".lower()
     return any(w in words for w in SPAN_WORDS)
 

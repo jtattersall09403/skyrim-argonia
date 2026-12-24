@@ -1,0 +1,131 @@
+{
+ "idea": "A walled city on flat rice land: the toll road comes from the fort's hill to the Great Gate and climbs by the market to the stepped palace; the south road comes up between the paddies to the Coldbrine gate; a boat sets you on the island quay, and the bridge brings you in at the water gate.",
+ "heart": [
+  208976,
+  163412
+ ],
+ "landmarks": [
+  {
+   "id": "great-gate",
+   "name": "the Great Gate over the toll road",
+   "refs": [
+    "thorn.33AT3GWRJT8P1HAZT7AXK5JM4H",
+    "thorn.77PAQXMM6XVW5X07FVH7ZAG8XZ",
+    "thorn.9XZMFAS18RTSC8YZ2BC8F16JA2"
+   ]
+  },
+  {
+   "id": "palace",
+   "name": "Thorn Palace at the head of the climb",
+   "refs": [
+    "thorn.8VRA3PRYZ18WQ9BK2NM22VG2WA",
+    "thorn.VF9H90YBCF8RHH186AERBRM8PP"
+   ]
+  },
+  {
+   "id": "quay",
+   "name": "the island quay with the Saltrice Queen alongside",
+   "refs": [
+    "thorn.5VHQ8HVZ1WBQ3Q9YWZ017KQ712",
+    "thorn.6H2HJSW6HB1G9887XZJPAEGZMY"
+   ]
+  }
+ ],
+ "ways": [
+  {
+   "id": "toll",
+   "name": "the toll road from Fort Thornmoth to the Great Gate",
+   "kind": "road",
+   "threshold": [
+    201650,
+    166570
+   ],
+   "why": "the way from Tsonac on foot (the world's roads 344, 345 and 346, then through the fort; MN07), where fast travel lands (arrival.json)",
+   "landmark": "great-gate",
+   "road": "346",
+   "route": [
+    [
+     194206,
+     166702
+    ],
+    [
+     194136,
+     167542
+    ],
+    [
+     194556,
+     168312
+    ],
+    [
+     196026,
+     168312
+    ],
+    [
+     198686,
+     168172
+    ],
+    [
+     199876,
+     167402
+    ],
+    [
+     200926,
+     166982
+    ],
+    [
+     201836,
+     166562
+    ]
+   ]
+  },
+  {
+   "id": "south",
+   "name": "the south road between the paddies to the Coldbrine gate",
+   "kind": "road",
+   "threshold": [
+    207996,
+    159702
+   ],
+   "why": "the way from Marshgate, Coldbrine Mine and Ysan (MN07's road back)",
+   "landmark": "palace",
+   "road": "335",
+   "route": [
+    [
+     205686,
+     152632
+    ],
+    [
+     206596,
+     155012
+    ],
+    [
+     207156,
+     156412
+    ],
+    [
+     206526,
+     157462
+    ],
+    [
+     207016,
+     158722
+    ],
+    [
+     207996,
+     159702
+    ]
+   ]
+  },
+  {
+   "id": "boat",
+   "name": "the public landing on the island quay",
+   "kind": "boat",
+   "threshold": [
+    217082,
+    164182
+   ],
+   "why": "where the raft from Tsonac and the boats of Archon and Seafalls set their passengers down, a few steps from the boatman's bench",
+   "landmark": "quay"
+  }
+ ]
+}

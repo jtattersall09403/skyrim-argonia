@@ -25,6 +25,7 @@ from tools.places.draft.geom import LEVELLED
 from tools.places.draft.fit import relief_allowed
 from tools.places.draft.paths import connected, dist_to_paths
 from tools.places.look import geom as lookgeom
+from tools.places import occlusion
 from tools.places.seat import Ground, foot_points, foot_relief, seat_all
 
 from tools.places.check import WADE   # the one depth rule: deeper water than a wade needs a walkway
@@ -161,8 +162,8 @@ def _check(place_id: str, bundles: Path, places: Path, gives: list | None, mode:
         gives = place_record(place_id)[1]
     land = io.read_jsonl(pdir / "land.jsonl")
     if P:
-        G = Ground.load(grd.path)
-        G.apply_patches(land)
+        from tools.places.draft.doors import with_land
+        G = with_land(Ground.load(grd.path), pdir)
     S = src.ground
     # a removed row (the editor's {id, src, removed}: the source piece kept out) stands for nothing a check reads
     refs = [r for r in io.read_jsonl(pdir / "spaces" / "exterior" / "refs.jsonl") if not r.get("removed")]
@@ -315,7 +316,10 @@ def _check(place_id: str, bundles: Path, places: Path, gives: list | None, mode:
 
     # 8. land patches: small, bounded, never across the waterline (the kit's delta apart)
     G0 = Ground.load(grd.path)
+    G0.apply_patches([p for p in land if p.get("by") == "kit"])      # a row of ours is laid on the ground the kit's own rows made
     points = 0
+    from tools.places import kit_ends, kit_land
+    paved = (kit_ends.WHY, kit_land.WHY) if place.get("kit") else ()          # the ground brought to the kit's own paving
     for p in land:
         cx, cy = p["cell"]
         bound = land_bound(p, place)
@@ -326,7 +330,7 @@ def _check(place_id: str, bundles: Path, places: Path, gives: list | None, mode:
             gx, gy = cx * 32 + col, cy * 32 + row
             h0 = G0.vertex(gx, gy)
             w = G0.water(gx * 128.0, gy * 128.0)
-            if p.get("by") != "kit" and h0 is not None and w is not None and (h0 < w) != (h0 + dz < w):
+            if p.get("by") != "kit" and p.get("why") not in paved and h0 is not None and w is not None and (h0 < w) != (h0 + dz < w):
                 # the kit's delta lays land and water by design (its quays, canals and moats)
                 bad.append(f"land patch at cell {p['cell']} ({row},{col}) moves the ground across the waterline")
     from tools.places.draft import landshare                # one value per vertex across places; the kit edge's feather
@@ -820,13 +824,14 @@ def land_bound(row: dict, place: dict) -> float:
     if row.get("by") == "ground":
         from tools.places.draft.ground import CAP
         return float((place.get("draft") or {}).get("ground_cap") or CAP)
-    from tools.places import kit_banks, kit_land
+    from tools.places import kit_banks, kit_ends, kit_land
     # the owner's city kit's terrain (kit_ground.py) and what lowers it to its paving and banks: the kit's own cap
-    if row.get("by") == "kit" or (place.get("kit") and row.get("why") in (kit_banks.WHY, kit_land.WHY)):
+    if row.get("by") == "kit" or (place.get("kit") and row.get("why") in (kit_banks.WHY, kit_ends.WHY, kit_land.WHY)):
         return float((place.get("kit") or {}).get("ground_cap") or KIT_CAP)
     return float((place.get("fit") or {}).get("patch_max", 105.0))
 
 
+PRINTED = 1000    # lines of faults printed
 KIT_CAP = 1400.0   # 20 m: the kit's cuts and fills reach 17.4 m (Giovesse's podium, 1,216 units)
 
 
@@ -845,7 +850,7 @@ def unresolved(pdir: Path, bases: dict, cat: dict | None = None) -> list[str]:
     for f in sorted((pdir / "spaces").glob("*/refs.jsonl")):
         for r in io.read_jsonl(f):
             b = r.get("base")
-            if b and not r.get("removed") and b not in bases and b not in cat and b not in lights:
+            if b and b != occlusion.PLANE and not r.get("removed") and b not in bases and b not in cat and b not in lights:
                 out.append(f"{f.parent.name}/{r['id']}: its base {b} names no record (no bundle, catalogue or base of "
                            f"ours holds it): give it a base that exists")
     return out
@@ -1059,8 +1064,8 @@ def scoped(place_id: str, names: set[str], bundles: Path = io.BUNDLES, places: P
         grd = io.load(f"ground.{place_id}", bundles)
         bases = io.place_bases(src, grd, place)
     if names & {"seat", "floating", "signs", "ways"}:
-        G = Ground.load(grd.path)
-        G.apply_patches(io.read_jsonl(pdir / "land.jsonl"))
+        from tools.places.draft.doors import with_land
+        G = with_land(Ground.load(grd.path), pdir)
     if "seat" in names:
         want = [dict(r, pos=list(r["pos"])) for r in refs]
         seat_all(want, G)
@@ -1144,10 +1149,10 @@ def main(argv: list[str]) -> int:
     bad, phase = phases(argv[0], no_build)
     if phase == "fast" and bad and not no_build:
         print("the build is not run until the fast phase is clean")
-    for b in bad[:200]:
+    for b in bad[:PRINTED]:
         print("FAIL", b)
-    if len(bad) > 200:
-        print(f"... and {len(bad) - 200} more")
+    if len(bad) > PRINTED:
+        print(f"... and {len(bad) - PRINTED} more")
     print("measures:", json.dumps(summary))
     print(f"draft check {argv[0]}{' (fast phase)' if phase == 'fast' else ''}: "
           f"{'PASS' if not bad else f'{len(bad)} problems'}")

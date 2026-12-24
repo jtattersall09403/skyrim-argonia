@@ -30,7 +30,7 @@ CLUTTER_WORDS = ("/clutter/", "/food/", "/weapons/", "/books/", "/ore/", "/bones
                  "campfire", "cookingstand")
 WALL_WORDS = HANG_WORDS + ("window", "spigot", "ivy")   # a spigot is driven into the trunk or root it taps; ivy clings to
 #                                                                the wall it climbs
-HULL_WORDS = ("/ships/", "ship", "boat", "barge", "hull")
+HULL_WORDS = ("/ships/", "ship", "boat", "barge", "hull", "skiff", "saltricequeen")
 PART_WORDS = ("door", "window", "floor")
 MOUND_WORDS = ("mound", "mudpile", "dirtpile", "/landscape/", "root")
 TREE_WORDS = ("tree", "hist", "trunk", "/trees/")

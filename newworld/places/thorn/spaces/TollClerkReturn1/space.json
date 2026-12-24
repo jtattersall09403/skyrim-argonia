@@ -1,0 +1,10 @@
+{
+ "copy_of": "Skyrim.esm/WhiterunBelethorsGeneralGoods",
+ "cut": {
+  "empty": true
+ },
+ "name": "The Copy Room",
+ "kit": {
+  "room": "TollClerkReturn1"
+ }
+}

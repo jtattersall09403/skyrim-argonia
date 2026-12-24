@@ -386,3 +386,19 @@ def test_no_hanging_or_rug_is_in_more_than_a_third_of_a_citys_rooms(tmp_path):
     assert all(q is None or q in words for w in words.values() for of in (w.get("else") or {}).values() for q in of)
     few = [furnish.shared_out(things[:1], "R0", tmp_path / "R0", "", 2)]
     assert len(few[0]) <= 1
+
+
+def test_what_may_be_left_out_gives_way_to_a_work_place():
+    from tools.places.placing import furnish
+    rows = [{"id": "coal-goods", "role": "goods"}, {"id": "bench", "role": "station", "must": True}]
+    said = {"anvil": "nobody has the 0.91 m to stand at it (-y: coal-goods)", "forge": "nobody has the 0.91 m to stand at it (-y: bench)"}
+    assert furnish.stood_in_the_way(said, rows) == {"coal-goods": "anvil"}
+
+
+def test_a_shelf_of_pots_stays_one_of_pots_and_no_bottle_is_sold_off_the_floor(monkeypatch):
+    from tools.places.placing import furnish
+    monkeypatch.setattr(furnish, "size", lambda b: (0.2, 0.2, 0.8 if b == "tall" else 0.1))
+    sold = ["tall", *"abcdefgh"]
+    assert set(furnish.wares({"id": "s", "put": {"on": "shelf"}}, sold, [])) == set(sold)
+    assert len(furnish.wares({"id": "s", "put": {"on": "shelf"}}, sold, ["pot", "jug"])) == furnish.OWN
+    assert furnish.wares({"id": "s", "put": {"against": "s"}}, sold, []) == ["tall"]

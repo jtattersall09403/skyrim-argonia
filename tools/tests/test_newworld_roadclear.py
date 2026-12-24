@@ -245,3 +245,11 @@ def test_edits_drop_the_plants_the_road_pieces_clear(tmp_path):
     E.apply(edits=edits, placed_dir=placed, refs_dir=refs, log=lambda *a: None)
     left = [json.loads(ln)["id"] for ln in (refs / "cy+000.jsonl").read_text().splitlines()]
     assert left == ["flora/0,0/bbbbbbbbbb"]
+
+
+def test_a_neighbours_paint_beside_the_way_is_read(tmp_path):
+    for p, x in (("us", 0), ("fort", 100), ("far", 90000)):
+        (tmp_path / p).mkdir()
+        (tmp_path / p / "paint.jsonl").write_text(json.dumps({"id": p, "points": [[x, 0], [x + 50, 0]], "size": 64}) + "\n")
+    got = roadway.paint_beside("us", tmp_path, np.array([[0.0, 0.0], [300.0, 0.0]]))
+    assert [r["id"] for r in got] == ["fort"]

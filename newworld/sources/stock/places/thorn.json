@@ -9,8 +9,123 @@
   "why": "score 102 = large-city 34 + importance 5 25 + population 88 18 + trade 16 (1 roads, boat stop, 5 traders) + economy +9 (+wealth +toll +export) -> P4 Prosperous; ceiling T4 (friendly: its people's own goods, its wealth's T4; reward band D0 T1)"
  },
  "goods": [],
- "containers": [],
- "loose": [],
+ "containers": [
+  {
+   "ref": "LAY4BD7C0ED15PLACE",
+   "space": "DockTavern",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B3F",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_household": "thorn.household.DockTavern",
+   "why": "the cask for tomorrow: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.H62TAXPWKM64RVDGBKR2AEX3M8"
+   ]
+  },
+  {
+   "ref": "LAY6C73FB8C95PLACE",
+   "space": "DockTavern",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B40",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_household": "thorn.household.DockTavern",
+   "why": "the cask that is open: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.H62TAXPWKM64RVDGBKR2AEX3M8"
+   ]
+  },
+  {
+   "ref": "LAYCBED820AD6PLACE",
+   "space": "DockTavern",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 30,
+   "items": [
+    {
+     "item": "Skyrim.esm:0F5CB9",
+     "count": 1,
+     "why": "among the papers"
+    },
+    {
+     "item": "Skyrim.esm:034CD6",
+     "count": 2,
+     "why": "folded linen"
+    }
+   ],
+   "owner_household": "thorn.household.DockTavern",
+   "why": "money, papers and the good cloth, where the household sleeps: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.H62TAXPWKM64RVDGBKR2AEX3M8"
+   ]
+  },
+  {
+   "ref": "LAYA858318CBDPLACE",
+   "space": "DockTavern",
+   "kind": "chest",
+   "security": "S3",
+   "tier": "T2",
+   "gold": 70,
+   "items": [
+    {
+     "item": "Skyrim.esm:09171B",
+     "count": 2,
+     "why": "silver necklaces"
+    }
+   ],
+   "lock": "Adept",
+   "owner_household": "thorn.household.DockTavern",
+   "why": "the takings; the innkeeper has the key: best tier T2, behind an Adept lock (S3)",
+   "cites": [
+    "fill:words",
+    "person:thorn.H62TAXPWKM64RVDGBKR2AEX3M8"
+   ],
+   "key": {
+    "name": "Strongbox Key",
+    "person": "thorn.H62TAXPWKM64RVDGBKR2AEX3M8",
+    "why": "it is their own chest"
+   }
+  }
+ ],
+ "loose": [
+  {
+   "id": "LAY9A260A0538PLACE",
+   "space": "DockTavern",
+   "item": "Skyrim.esm:03EADE",
+   "count": 1,
+   "owner_person": "thorn.H62TAXPWKM64RVDGBKR2AEX3M8",
+   "why": "laid out by the furnishing run: on the room's own shelves"
+  }
+ ],
  "possessions": [
   {
    "person": "thorn.00Q5H521934VCD0D1ZGN94EVSQ",
@@ -2885,6 +3000,2178 @@
     }
    ],
    "why": "Wise-In-Winter: resident, keeper of the reading room, W2; best tier T1"
+  },
+  {
+   "person": "thorn.1QMFKB6KKTER2GHY0ZDXKBT7B7",
+   "items": [
+    {
+     "item": "PrvtI_HeavyArmory.esp:000D6F",
+     "count": 1,
+     "worn": true,
+     "why": "guard of Thorn's watch, outside the West Gate by day: a sword of T2, bog-iron (the issue's blade (scale.json guard_issue), kit guard) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Black Marsh North.esp:037DF0",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Black Marsh North.esp:037DF3",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "King of the Murkmire.esp:27F428",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 1,
+     "worn": false,
+     "why": "the levy's torch: Every guard carries one plain torch, as Skyrim's guards do through their gear lists: the night watch lights its way after dark. The torch itself, never a levelled list (decision 0035)."
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 2,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Hazeed-Muz: guard, guard of Thorn's watch, outside the West Gate by day, W2; best tier T2"
+  },
+  {
+   "person": "thorn.SD9J7F49VQ75F16K3PQZZ5A94Z",
+   "items": [
+    {
+     "item": "PrvtI_HeavyArmory.esp:000D6F",
+     "count": 1,
+     "worn": true,
+     "why": "guard of Thorn's watch, outside the West Gate by night: a sword of T2, bog-iron (the issue's blade (scale.json guard_issue), kit guard) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Black Marsh North.esp:037DF0",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Black Marsh North.esp:037DF3",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "King of the Murkmire.esp:27F428",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 1,
+     "worn": false,
+     "why": "the levy's torch: Every guard carries one plain torch, as Skyrim's guards do through their gear lists: the night watch lights its way after dark. The torch itself, never a levelled list (decision 0035)."
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 7,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Selvil Oran: guard, guard of Thorn's watch, outside the West Gate by night, W2; best tier T2"
+  },
+  {
+   "person": "thorn.MPDTHT737WMQQCWKX70GZRAVVV",
+   "items": [
+    {
+     "item": "PrvtI_HeavyArmory.esp:000D6F",
+     "count": 1,
+     "worn": true,
+     "why": "guard of Thorn's watch, inside the West Gate by day: a sword of T2, bog-iron (the issue's blade (scale.json guard_issue), kit guard) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Black Marsh North.esp:037DF0",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Black Marsh North.esp:037DF3",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "King of the Murkmire.esp:27F428",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 1,
+     "worn": false,
+     "why": "the levy's torch: Every guard carries one plain torch, as Skyrim's guards do through their gear lists: the night watch lights its way after dark. The torch itself, never a levelled list (decision 0035)."
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 3,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Chuna-Vesh: guard, guard of Thorn's watch, inside the West Gate by day, W2; best tier T2"
+  },
+  {
+   "person": "thorn.P6C513V3YQHEASRRTB1NQYDTHP",
+   "items": [
+    {
+     "item": "PrvtI_HeavyArmory.esp:000D6F",
+     "count": 1,
+     "worn": true,
+     "why": "guard of Thorn's watch, inside the West Gate by night: a sword of T2, bog-iron (the issue's blade (scale.json guard_issue), kit guard) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Black Marsh North.esp:037DF0",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Black Marsh North.esp:037DF3",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "King of the Murkmire.esp:27F428",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 1,
+     "worn": false,
+     "why": "the levy's torch: Every guard carries one plain torch, as Skyrim's guards do through their gear lists: the night watch lights its way after dark. The torch itself, never a levelled list (decision 0035)."
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 8,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Raxul-Tei: guard, guard of Thorn's watch, inside the West Gate by night, W2; best tier T2"
+  },
+  {
+   "person": "thorn.2KJY1V4AEE1BHK2EBRH7KEXMFG",
+   "items": [
+    {
+     "item": "PrvtI_HeavyArmory.esp:000D6F",
+     "count": 1,
+     "worn": true,
+     "why": "guard of Thorn's watch, at the Water Gate by day: a sword of T2, bog-iron (the issue's blade (scale.json guard_issue), kit guard) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Black Marsh North.esp:037DF0",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Black Marsh North.esp:037DF3",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "King of the Murkmire.esp:27F428",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 1,
+     "worn": false,
+     "why": "the levy's torch: Every guard carries one plain torch, as Skyrim's guards do through their gear lists: the night watch lights its way after dark. The torch itself, never a levelled list (decision 0035)."
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 4,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Tashala: guard, guard of Thorn's watch, at the Water Gate by day, W2; best tier T2"
+  },
+  {
+   "person": "thorn.5XV0X3PHCBNHQ63V1Q7WB56RZ0",
+   "items": [
+    {
+     "item": "PrvtI_HeavyArmory.esp:000D6F",
+     "count": 1,
+     "worn": true,
+     "why": "guard of Thorn's watch, at the Water Gate by night: a sword of T2, bog-iron (the issue's blade (scale.json guard_issue), kit guard) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Black Marsh North.esp:037DF0",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Black Marsh North.esp:037DF3",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "King of the Murkmire.esp:27F428",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 1,
+     "worn": false,
+     "why": "the levy's torch: Every guard carries one plain torch, as Skyrim's guards do through their gear lists: the night watch lights its way after dark. The torch itself, never a levelled list (decision 0035)."
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 9,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Dralsi Vaan: guard, guard of Thorn's watch, at the Water Gate by night, W2; best tier T2"
+  },
+  {
+   "person": "thorn.33PWGGB78CWDQ3NB5HBK5JV0NS",
+   "items": [
+    {
+     "item": "PrvtI_HeavyArmory.esp:000D6F",
+     "count": 1,
+     "worn": true,
+     "why": "guard of Thorn's watch, at the Coldbrine Gate by day: a sword of T2, bog-iron (the issue's blade (scale.json guard_issue), kit guard) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Black Marsh North.esp:037DF0",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Black Marsh North.esp:037DF3",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "King of the Murkmire.esp:27F428",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 1,
+     "worn": false,
+     "why": "the levy's torch: Every guard carries one plain torch, as Skyrim's guards do through their gear lists: the night watch lights its way after dark. The torch itself, never a levelled list (decision 0035)."
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 5,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Mach-Zeel: guard, guard of Thorn's watch, at the Coldbrine Gate by day, W2; best tier T2"
+  },
+  {
+   "person": "thorn.VXEZDN6CJ12DHRBY04S9K3KQNT",
+   "items": [
+    {
+     "item": "PrvtI_HeavyArmory.esp:000D6F",
+     "count": 1,
+     "worn": true,
+     "why": "guard of Thorn's watch, at the Coldbrine Gate by night: a sword of T2, bog-iron (the issue's blade (scale.json guard_issue), kit guard) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Black Marsh North.esp:037DF0",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Black Marsh North.esp:037DF3",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "King of the Murkmire.esp:27F428",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 1,
+     "worn": false,
+     "why": "the levy's torch: Every guard carries one plain torch, as Skyrim's guards do through their gear lists: the night watch lights its way after dark. The torch itself, never a levelled list (decision 0035)."
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 10,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Eekush: guard, guard of Thorn's watch, at the Coldbrine Gate by night, W2; best tier T2"
+  },
+  {
+   "person": "thorn.ECQHZXJ77HGYQBW5VSZBGEZ67Q",
+   "items": [
+    {
+     "item": "PrvtI_HeavyArmory.esp:000D6F",
+     "count": 1,
+     "worn": true,
+     "why": "guard of Thorn's watch, at the palace door by day: a sword of T2, bog-iron (the issue's blade (scale.json guard_issue), kit guard) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Black Marsh North.esp:037DF0",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Black Marsh North.esp:037DF3",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "King of the Murkmire.esp:27F428",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 1,
+     "worn": false,
+     "why": "the levy's torch: Every guard carries one plain torch, as Skyrim's guards do through their gear lists: the night watch lights its way after dark. The torch itself, never a levelled list (decision 0035)."
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 6,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Vuldreth Hlor: guard, guard of Thorn's watch, at the palace door by day, W2; best tier T2"
+  },
+  {
+   "person": "thorn.S4BKYM5NNW545Z9D0SPSPX74P5",
+   "items": [
+    {
+     "item": "PrvtI_HeavyArmory.esp:000D6F",
+     "count": 1,
+     "worn": true,
+     "why": "guard of Thorn's watch, at the palace door by night: a sword of T2, bog-iron (the issue's blade (scale.json guard_issue), kit guard) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Black Marsh North.esp:037DF0",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Black Marsh North.esp:037DF3",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "King of the Murkmire.esp:27F428",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 1,
+     "worn": false,
+     "why": "the levy's torch: Every guard carries one plain torch, as Skyrim's guards do through their gear lists: the night watch lights its way after dark. The torch itself, never a levelled list (decision 0035)."
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 2,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Ikasha-Nei: guard, guard of Thorn's watch, at the palace door by night, W2; best tier T2"
+  },
+  {
+   "person": "thorn.MQ4X9T0JB33JWPRV90QC5RD8V9",
+   "items": [
+    {
+     "item": "PrvtI_HeavyArmory.esp:000D6F",
+     "count": 1,
+     "worn": true,
+     "why": "guard of Thorn's watch, in the Stone Market by day: a sword of T2, bog-iron (the issue's blade (scale.json guard_issue), kit guard) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Black Marsh North.esp:037DF0",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Black Marsh North.esp:037DF3",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "King of the Murkmire.esp:27F428",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 1,
+     "worn": false,
+     "why": "the levy's torch: Every guard carries one plain torch, as Skyrim's guards do through their gear lists: the night watch lights its way after dark. The torch itself, never a levelled list (decision 0035)."
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 7,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Ragged-Crest: guard, guard of Thorn's watch, in the Stone Market by day, W2; best tier T2"
+  },
+  {
+   "person": "thorn.RF9A6Z9W9FBA1XCBK7MSX19DTS",
+   "items": [
+    {
+     "item": "PrvtI_HeavyArmory.esp:000D6F",
+     "count": 1,
+     "worn": true,
+     "why": "guard of Thorn's watch, in the Stone Market by night: a sword of T2, bog-iron (the issue's blade (scale.json guard_issue), kit guard) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Black Marsh North.esp:037DF0",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Black Marsh North.esp:037DF3",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "King of the Murkmire.esp:27F428",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 1,
+     "worn": false,
+     "why": "the levy's torch: Every guard carries one plain torch, as Skyrim's guards do through their gear lists: the night watch lights its way after dark. The torch itself, never a levelled list (decision 0035)."
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 3,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Jeen-Taweel: guard, guard of Thorn's watch, in the Stone Market by night, W2; best tier T2"
+  },
+  {
+   "person": "thorn.AFE7ANJA5WS1SQ3FCEWEREF4K8",
+   "items": [
+    {
+     "item": "PrvtI_HeavyArmory.esp:000D6F",
+     "count": 1,
+     "worn": true,
+     "why": "guard of Thorn's watch, on the dock by day: a sword of T2, bog-iron (the issue's blade (scale.json guard_issue), kit guard) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Black Marsh North.esp:037DF0",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Black Marsh North.esp:037DF3",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "King of the Murkmire.esp:27F428",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 1,
+     "worn": false,
+     "why": "the levy's torch: Every guard carries one plain torch, as Skyrim's guards do through their gear lists: the night watch lights its way after dark. The torch itself, never a levelled list (decision 0035)."
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 8,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Drom-Keesa: guard, guard of Thorn's watch, on the dock by day, W2; best tier T2"
+  },
+  {
+   "person": "thorn.501XM365BVA01MEFMQK7149PNP",
+   "items": [
+    {
+     "item": "PrvtI_HeavyArmory.esp:000D6F",
+     "count": 1,
+     "worn": true,
+     "why": "guard of Thorn's watch, on the dock by night: a sword of T2, bog-iron (the issue's blade (scale.json guard_issue), kit guard) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Black Marsh North.esp:037DF0",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Black Marsh North.esp:037DF3",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "King of the Murkmire.esp:27F428",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 1,
+     "worn": false,
+     "why": "the levy's torch: Every guard carries one plain torch, as Skyrim's guards do through their gear lists: the night watch lights its way after dark. The torch itself, never a levelled list (decision 0035)."
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 4,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Boreth Sal: guard, guard of Thorn's watch, on the dock by night, W2; best tier T2"
+  },
+  {
+   "person": "thorn.5QPJK6DHYTY9DJDCWBFHDP7HR2",
+   "items": [
+    {
+     "item": "PrvtI_HeavyArmory.esp:000D6F",
+     "count": 1,
+     "worn": true,
+     "why": "guard of Thorn's watch, at the toll clerk's by day: a sword of T2, bog-iron (the issue's blade (scale.json guard_issue), kit guard) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Black Marsh North.esp:037DF0",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Black Marsh North.esp:037DF3",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "King of the Murkmire.esp:27F428",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 1,
+     "worn": false,
+     "why": "the levy's torch: Every guard carries one plain torch, as Skyrim's guards do through their gear lists: the night watch lights its way after dark. The torch itself, never a levelled list (decision 0035)."
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 9,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Weejum-Lar: guard, guard of Thorn's watch, at the toll clerk's by day, W2; best tier T2"
+  },
+  {
+   "person": "thorn.HKC85S78QYT8V9T275ABB2JDT2",
+   "items": [
+    {
+     "item": "PrvtI_HeavyArmory.esp:000D6F",
+     "count": 1,
+     "worn": true,
+     "why": "guard of Thorn's watch, at the toll clerk's by night: a sword of T2, bog-iron (the issue's blade (scale.json guard_issue), kit guard) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Black Marsh North.esp:037DF0",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Black Marsh North.esp:037DF3",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "King of the Murkmire.esp:27F428",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 1,
+     "worn": false,
+     "why": "the levy's torch: Every guard carries one plain torch, as Skyrim's guards do through their gear lists: the night watch lights its way after dark. The torch itself, never a levelled list (decision 0035)."
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 5,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Thalvi Morn: guard, guard of Thorn's watch, at the toll clerk's by night, W2; best tier T2"
+  },
+  {
+   "person": "thorn.5E2K80ZCVQ81NKKBNXAXFBTZRB",
+   "items": [
+    {
+     "item": "PrvtI_HeavyArmory.esp:000D6F",
+     "count": 1,
+     "worn": true,
+     "why": "guard of Thorn's watch, at the Old Keep's door by day: a sword of T2, bog-iron (the issue's blade (scale.json guard_issue), kit guard) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Black Marsh North.esp:037DF0",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Black Marsh North.esp:037DF3",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "King of the Murkmire.esp:27F428",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 1,
+     "worn": false,
+     "why": "the levy's torch: Every guard carries one plain torch, as Skyrim's guards do through their gear lists: the night watch lights its way after dark. The torch itself, never a levelled list (decision 0035)."
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 10,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Okaweel-Ku: guard, guard of Thorn's watch, at the Old Keep's door by day, W2; best tier T2"
+  },
+  {
+   "person": "thorn.74AN7E1KBM4J5JZM631H8F37Q3",
+   "items": [
+    {
+     "item": "PrvtI_HeavyArmory.esp:000D6F",
+     "count": 1,
+     "worn": true,
+     "why": "guard of Thorn's watch, at the Old Keep's door by night: a sword of T2, bog-iron (the issue's blade (scale.json guard_issue), kit guard) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Black Marsh North.esp:037DF0",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Black Marsh North.esp:037DF3",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "King of the Murkmire.esp:27F428",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 1,
+     "worn": false,
+     "why": "the levy's torch: Every guard carries one plain torch, as Skyrim's guards do through their gear lists: the night watch lights its way after dark. The torch itself, never a levelled list (decision 0035)."
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 6,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Sheen-Dalu: guard, guard of Thorn's watch, at the Old Keep's door by night, W2; best tier T2"
+  },
+  {
+   "person": "thorn.4EF81MDKWFBMP8B8M6H00W0K46",
+   "items": [
+    {
+     "item": "PrvtI_HeavyArmory.esp:000D6F",
+     "count": 1,
+     "worn": true,
+     "why": "guard of Thorn's watch, on the west round by night: a sword of T2, bog-iron (the issue's blade (scale.json guard_issue), kit guard) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Black Marsh North.esp:037DF0",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Black Marsh North.esp:037DF3",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "King of the Murkmire.esp:27F428",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 1,
+     "worn": false,
+     "why": "the levy's torch: Every guard carries one plain torch, as Skyrim's guards do through their gear lists: the night watch lights its way after dark. The torch itself, never a levelled list (decision 0035)."
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 2,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Tasuma: guard, guard of Thorn's watch, on the west round by night, W2; best tier T2"
+  },
+  {
+   "person": "thorn.3F7VS68NX68BXENJ5BWMKKM4C7",
+   "items": [
+    {
+     "item": "PrvtI_HeavyArmory.esp:000D6F",
+     "count": 1,
+     "worn": true,
+     "why": "guard of Thorn's watch, on the market round by night: a sword of T2, bog-iron (the issue's blade (scale.json guard_issue), kit guard) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Black Marsh North.esp:037DF0",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Black Marsh North.esp:037DF3",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "King of the Murkmire.esp:27F428",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 1,
+     "worn": false,
+     "why": "the levy's torch: Every guard carries one plain torch, as Skyrim's guards do through their gear lists: the night watch lights its way after dark. The torch itself, never a levelled list (decision 0035)."
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 7,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Neervo Dalas: guard, guard of Thorn's watch, on the market round by night, W2; best tier T2"
+  },
+  {
+   "person": "thorn.NKQF11ABRAV9V7686XCAFJR99V",
+   "items": [
+    {
+     "item": "PrvtI_HeavyArmory.esp:000D6F",
+     "count": 1,
+     "worn": true,
+     "why": "guard of Thorn's watch, on the harbour round by day: a sword of T2, bog-iron (the issue's blade (scale.json guard_issue), kit guard) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Black Marsh North.esp:037DF0",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Black Marsh North.esp:037DF3",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "King of the Murkmire.esp:27F428",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 1,
+     "worn": false,
+     "why": "the levy's torch: Every guard carries one plain torch, as Skyrim's guards do through their gear lists: the night watch lights its way after dark. The torch itself, never a levelled list (decision 0035)."
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 3,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Kud-Rasha: guard, guard of Thorn's watch, on the harbour round by day, W2; best tier T2"
+  },
+  {
+   "person": "thorn.ZXTCV41QF8ZS699GK0QNGHZSZE",
+   "items": [
+    {
+     "item": "PrvtI_HeavyArmory.esp:000D6F",
+     "count": 1,
+     "worn": true,
+     "why": "guard of Thorn's watch, on the harbour round by night: a sword of T2, bog-iron (the issue's blade (scale.json guard_issue), kit guard) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Black Marsh North.esp:037DF0",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Black Marsh North.esp:037DF3",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "King of the Murkmire.esp:27F428",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 1,
+     "worn": false,
+     "why": "the levy's torch: Every guard carries one plain torch, as Skyrim's guards do through their gear lists: the night watch lights its way after dark. The torch itself, never a levelled list (decision 0035)."
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 8,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Lizana-Tul: guard, guard of Thorn's watch, on the harbour round by night, W2; best tier T2"
+  },
+  {
+   "person": "thorn.VDAK689J4B70HMT0X4YPX605D4",
+   "items": [
+    {
+     "item": "PrvtI_HeavyArmory.esp:000D6F",
+     "count": 1,
+     "worn": true,
+     "why": "guard of Thorn's watch, on the wall by day: a sword of T2, bog-iron (the issue's blade (scale.json guard_issue), kit guard) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Black Marsh North.esp:037DF0",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Black Marsh North.esp:037DF3",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "King of the Murkmire.esp:27F428",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 1,
+     "worn": false,
+     "why": "the levy's torch: Every guard carries one plain torch, as Skyrim's guards do through their gear lists: the night watch lights its way after dark. The torch itself, never a levelled list (decision 0035)."
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 4,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Hides-His-Limp: guard, guard of Thorn's watch, on the wall by day, W2; best tier T2"
+  },
+  {
+   "person": "thorn.H18JB2K9JKY49DQ7Y8GGHRPK9R",
+   "items": [
+    {
+     "item": "PrvtI_HeavyArmory.esp:000D6F",
+     "count": 1,
+     "worn": true,
+     "why": "guard of Thorn's watch, on the wall by night: a sword of T2, bog-iron (the issue's blade (scale.json guard_issue), kit guard) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Black Marsh North.esp:037DF0",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Black Marsh North.esp:037DF3",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "King of the Murkmire.esp:27F428",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 1,
+     "worn": false,
+     "why": "the levy's torch: Every guard carries one plain torch, as Skyrim's guards do through their gear lists: the night watch lights its way after dark. The torch itself, never a levelled list (decision 0035)."
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 9,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Oosha-Beel: guard, guard of Thorn's watch, on the wall by night, W2; best tier T2"
+  },
+  {
+   "person": "thorn.TMXNN7ZX1XEDVJNKX0ZWZ1E4NX",
+   "items": [
+    {
+     "item": "PrvtI_HeavyArmory.esp:000D6F",
+     "count": 1,
+     "worn": true,
+     "why": "guard of Thorn's watch, on the west round by day: a sword of T2, bog-iron (the issue's blade (scale.json guard_issue), kit guard) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Black Marsh North.esp:037DF0",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Black Marsh North.esp:037DF3",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "King of the Murkmire.esp:27F428",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 1,
+     "worn": false,
+     "why": "the levy's torch: Every guard carries one plain torch, as Skyrim's guards do through their gear lists: the night watch lights its way after dark. The torch itself, never a levelled list (decision 0035)."
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 5,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Gam-Joosk: guard, guard of Thorn's watch, on the west round by day, W2; best tier T2"
+  },
+  {
+   "person": "thorn.XMW5Y7W4KR0CSTZSKCH4YGZP8D",
+   "items": [
+    {
+     "item": "PrvtI_HeavyArmory.esp:000D6F",
+     "count": 1,
+     "worn": true,
+     "why": "guard of Thorn's watch, on the market round by day: a sword of T2, bog-iron (the issue's blade (scale.json guard_issue), kit guard) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Black Marsh North.esp:037DF0",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Black Marsh North.esp:037DF3",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "King of the Murkmire.esp:27F428",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 1,
+     "worn": false,
+     "why": "the levy's torch: Every guard carries one plain torch, as Skyrim's guards do through their gear lists: the night watch lights its way after dark. The torch itself, never a levelled list (decision 0035)."
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 10,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Mirelu Thenim: guard, guard of Thorn's watch, on the market round by day, W2; best tier T2"
+  },
+  {
+   "person": "thorn.3V1RPD66Q91ZPYF9E562KD9AN1",
+   "items": [
+    {
+     "item": "PrvtI_HeavyArmory.esp:000D6F",
+     "count": 1,
+     "worn": true,
+     "why": "guard of Thorn's watch, at the Old Keep by day: a sword of T2, bog-iron (the issue's blade (scale.json guard_issue), kit guard) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Black Marsh North.esp:037DF0",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Black Marsh North.esp:037DF3",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "King of the Murkmire.esp:27F428",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 1,
+     "worn": false,
+     "why": "the levy's torch: Every guard carries one plain torch, as Skyrim's guards do through their gear lists: the night watch lights its way after dark. The torch itself, never a levelled list (decision 0035)."
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 6,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Xal-Netek: guard, guard of Thorn's watch, at the Old Keep by day, W2; best tier T2"
+  },
+  {
+   "person": "thorn.A1MRKJT33XFFVTSX3P5G5B38QM",
+   "items": [
+    {
+     "item": "PrvtI_HeavyArmory.esp:000D6F",
+     "count": 1,
+     "worn": true,
+     "why": "guard of Thorn's watch, at the Old Keep by night: a sword of T2, bog-iron (the issue's blade (scale.json guard_issue), kit guard) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Black Marsh North.esp:037DF0",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Black Marsh North.esp:037DF3",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "King of the Murkmire.esp:27F428",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 1,
+     "worn": false,
+     "why": "the levy's torch: Every guard carries one plain torch, as Skyrim's guards do through their gear lists: the night watch lights its way after dark. The torch itself, never a levelled list (decision 0035)."
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 2,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Usheeja: guard, guard of Thorn's watch, at the Old Keep by night, W2; best tier T2"
+  },
+  {
+   "person": "thorn.9Z8XBDVZCYSKBC1NT3K6HNWG1A",
+   "items": [
+    {
+     "item": "PrvtI_HeavyArmory.esp:000D6F",
+     "count": 1,
+     "worn": true,
+     "why": "guard of Thorn's watch, at the Old Keep by day: a sword of T2, bog-iron (the issue's blade (scale.json guard_issue), kit guard) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Black Marsh North.esp:037DF0",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Black Marsh North.esp:037DF3",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "King of the Murkmire.esp:27F428",
+     "count": 1,
+     "worn": true,
+     "why": "the levy's issue: Thorn's guards wear BM&V's Argonian scale guard armour (argonian-scale): The watch of a Black Marsh town or city wears the Argonian scale set (cuirass, boots, gauntlets), the scale material at T3 with Skyrim's scaled armour stats: a city, town, fort, keep or prison of the Argonian cultures whose ceiling reaches T3 issues it. The sidearm stays the plain issue's sword."
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 1,
+     "worn": false,
+     "why": "the levy's torch: Every guard carries one plain torch, as Skyrim's guards do through their gear lists: the night watch lights its way after dark. The torch itself, never a levelled list (decision 0035)."
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 7,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Tuleel-Shai: guard, guard of Thorn's watch, at the Old Keep by day, W2; best tier T2"
+  },
+  {
+   "person": "thorn.7J5ZJKQC2GXS6Q50FCRYA7NP75",
+   "items": [
+    {
+     "item": "Here There Be Monsters.esp:053503",
+     "count": 1,
+     "worn": true,
+     "why": "stave splitter in the bow yard: a dagger of T1, flint (a fishing knife, kit fisher) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6F",
+     "count": 1,
+     "worn": true,
+     "why": "stave splitter in the bow yard: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit fisher) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 2,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Zeeb-Olta: resident, stave splitter in the bow yard, W2; best tier T1"
+  },
+  {
+   "person": "thorn.ZHCSGJG6PPJVSB9VGVNJ44WS4A",
+   "items": [
+    {
+     "item": "Here There Be Monsters.esp:053503",
+     "count": 1,
+     "worn": true,
+     "why": "bookbinder: a dagger of T1, flint (a knife, kit resident) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:06C1DA",
+     "count": 1,
+     "worn": true,
+     "why": "bookbinder: Clothes (cloth; the plain dress of the poor) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:0209A5",
+     "count": 1,
+     "worn": true,
+     "why": "bookbinder: Boots (cloth; worn with plain clothes) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 5,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Velsa Dravo: resident, bookbinder, W2; best tier T1"
+  },
+  {
+   "person": "thorn.5DDG07DS8TYEBH8QP7M2NT7H0Q",
+   "items": [
+    {
+     "item": "Here There Be Monsters.esp:053503",
+     "count": 1,
+     "worn": true,
+     "why": "paper maker: a dagger of T1, flint (a knife, kit resident) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:06C1DA",
+     "count": 1,
+     "worn": true,
+     "why": "paper maker: Clothes (cloth; the plain dress of the poor) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:0209A5",
+     "count": 1,
+     "worn": true,
+     "why": "paper maker: Boots (cloth; worn with plain clothes) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 8,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Ervas Dravo: resident, paper maker, W2; best tier T1"
+  },
+  {
+   "person": "thorn.MD1FGZBZSBNHREP4SJSCVNT9CY",
+   "items": [
+    {
+     "item": "Here There Be Monsters.esp:053503",
+     "count": 1,
+     "worn": true,
+     "why": "rope and tackle hand: a dagger of T1, flint (a reed knife, kit weaver) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "King of the Murkmire.esp:086670",
+     "count": 1,
+     "worn": true,
+     "why": "rope and tackle hand: Grey Tunic (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit weaver) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 2,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Ketheem: resident, rope and tackle hand, W2; best tier T1"
+  },
+  {
+   "person": "thorn.QFKK7FWJPSXN9AK63FFRCFH9VX",
+   "items": [
+    {
+     "item": "Here There Be Monsters.esp:053503",
+     "count": 1,
+     "worn": true,
+     "why": "lamp trimmer and shop hand: a dagger of T1, flint (a reed knife, kit weaver) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "King of the Murkmire.esp:08666D",
+     "count": 1,
+     "worn": true,
+     "why": "lamp trimmer and shop hand: Blue Tunic (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit weaver) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 5,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Nuzeeta: resident, lamp trimmer and shop hand, W2; best tier T1"
+  },
+  {
+   "person": "thorn.KZ2V1RXRR5ENJJBDZGQTJGN9B1",
+   "items": [
+    {
+     "item": "Here There Be Monsters.esp:053503",
+     "count": 1,
+     "worn": true,
+     "why": "miller's boy at the bakehouse: a dagger of T1, flint (a fishing knife, kit fisher) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6F",
+     "count": 1,
+     "worn": true,
+     "why": "miller's boy at the bakehouse: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit fisher) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F67",
+     "count": 1,
+     "worn": true,
+     "why": "miller's boy at the bakehouse: Rough Fiber Boots (cloth; sets their dress apart from the others who wear the same garment) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 8,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Hajeem: resident, miller's boy at the bakehouse, W2; best tier T1"
+  },
+  {
+   "person": "thorn.EGNGMNQWG3SS4XMAANEM97JTPT",
+   "items": [
+    {
+     "item": "Here There Be Monsters.esp:053503",
+     "count": 1,
+     "worn": true,
+     "why": "hide salter: a dagger of T1, flint (a knife, kit resident) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "King of the Murkmire.esp:08666C",
+     "count": 1,
+     "worn": true,
+     "why": "hide salter: Orange Tunic (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit resident) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F67",
+     "count": 1,
+     "worn": true,
+     "why": "hide salter: Rough Fiber Boots (cloth; sets their dress apart from the others who wear the same garment) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 2,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Deekol-Ra: resident, hide salter, W2; best tier T1"
+  },
+  {
+   "person": "thorn.H1D58F9VYSW5FX36Q0CQFVK944",
+   "items": [
+    {
+     "item": "PrvtI_ArgonianWeapons.esp:00082D",
+     "count": 1,
+     "worn": true,
+     "why": "fish smoker: a dagger of T1, bone (a kitchen knife, kit host) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "King of the Murkmire.esp:086679",
+     "count": 1,
+     "worn": true,
+     "why": "fish smoker: Green Tunic with Sash (fine-cloth; a host's sashed tunic (items.md, section Clothing), kit host) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 5,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Uzarei: resident, fish smoker, W2; best tier T1"
+  },
+  {
+   "person": "thorn.MK61GWQBJ1EZ1SCXW6RV1D0B1J",
+   "items": [
+    {
+     "item": "PrvtI_ArgonianWeapons.esp:00082D",
+     "count": 1,
+     "worn": true,
+     "why": "washer at the laundry: a dagger of T1, bone (a kitchen knife, kit host) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "King of the Murkmire.esp:086677",
+     "count": 1,
+     "worn": true,
+     "why": "washer at the laundry: Green Tunic with Sash (fine-cloth; a host's sashed tunic (items.md, section Clothing), kit host) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 8,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Peeteen-Jaz: resident, washer at the laundry, W2; best tier T1"
+  },
+  {
+   "person": "thorn.4X2QW635RSNE5QQ95NMPCB22NV",
+   "items": [
+    {
+     "item": "Here There Be Monsters.esp:053503",
+     "count": 1,
+     "worn": true,
+     "why": "seamstress: a dagger of T1, flint (a reed knife, kit weaver) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6B",
+     "count": 1,
+     "worn": true,
+     "why": "seamstress: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit weaver) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 2,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Shameel: resident, seamstress, W2; best tier T1"
+  },
+  {
+   "person": "thorn.BPX0RQYVHTA5G3TVQ6EN2FRXYE",
+   "items": [
+    {
+     "item": "Here There Be Monsters.esp:053503",
+     "count": 1,
+     "worn": true,
+     "why": "presser and folder: a dagger of T1, flint (a knife, kit resident) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6B",
+     "count": 1,
+     "worn": true,
+     "why": "presser and folder: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit resident) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F67",
+     "count": 1,
+     "worn": true,
+     "why": "presser and folder: Rough Fiber Boots (cloth; sets their dress apart from the others who wear the same garment) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 5,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Oleed-Tan: resident, presser and folder, W2; best tier T1"
+  },
+  {
+   "person": "thorn.T0YX82PKFQ6TA3C96HYGBD81GD",
+   "items": [
+    {
+     "item": "Here There Be Monsters.esp:053503",
+     "count": 1,
+     "worn": true,
+     "why": "dye maker's runner: a dagger of T1, flint (a knife, kit resident) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "King of the Murkmire.esp:08666B",
+     "count": 1,
+     "worn": true,
+     "why": "dye maker's runner: Purple Tunic (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit resident) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F67",
+     "count": 1,
+     "worn": true,
+     "why": "dye maker's runner: Rough Fiber Boots (cloth; sets their dress apart from the others who wear the same garment) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 8,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Weela-Vei: resident, dye maker's runner, W2; best tier T1"
+  },
+  {
+   "person": "thorn.2WVM0QCS50FN2N21VAMFBW0KPG",
+   "items": [
+    {
+     "item": "Here There Be Monsters.esp:053503",
+     "count": 1,
+     "worn": true,
+     "why": "grain sweeper: a dagger of T1, flint (a fishing knife, kit fisher) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "King of the Murkmire.esp:08666B",
+     "count": 1,
+     "worn": true,
+     "why": "grain sweeper: Purple Tunic (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit fisher) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6D",
+     "count": 1,
+     "worn": true,
+     "why": "grain sweeper: Rough Fiber Shoes (cloth; sets their dress apart from the others who wear the same garment) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 2,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Hoteema: resident, grain sweeper, W2; best tier T1"
+  },
+  {
+   "person": "thorn.DSYN4BWD2Y3STGMTZP8JXFGAC2",
+   "items": [
+    {
+     "item": "Black Marsh weapons 2K.esp:000D6A",
+     "count": 1,
+     "worn": true,
+     "why": "granary hand: a waraxe of T1, flint (an axe for timber, kit builder) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6F",
+     "count": 1,
+     "worn": true,
+     "why": "granary hand: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit builder) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6E",
+     "count": 1,
+     "worn": true,
+     "why": "granary hand: Leather Hat (cloth; sets their dress apart from the others who wear the same garment) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 5,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Gulsa-Ma: resident, granary hand, W2; best tier T1"
+  },
+  {
+   "person": "thorn.4RDRMEYBZGS41A4YDRA8HTPVD8",
+   "items": [
+    {
+     "item": "Here There Be Monsters.esp:053503",
+     "count": 1,
+     "worn": true,
+     "why": "cloth cutter: a dagger of T1, flint (a knife, kit resident) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:06C1DA",
+     "count": 1,
+     "worn": true,
+     "why": "cloth cutter: Clothes (cloth; the plain dress of the poor) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:0209A5",
+     "count": 1,
+     "worn": true,
+     "why": "cloth cutter: Boots (cloth; worn with plain clothes) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 8,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Marelle Vethan: resident, cloth cutter, W2; best tier T1"
+  },
+  {
+   "person": "thorn.R4DNTPJMWM98Y9VNQVES9SYV1C",
+   "items": [
+    {
+     "item": "Here There Be Monsters.esp:053503",
+     "count": 1,
+     "worn": true,
+     "why": "tailor's presser: a dagger of T1, flint (a knife, kit resident) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:06C1DA",
+     "count": 1,
+     "worn": true,
+     "why": "tailor's presser: Clothes (cloth; the plain dress of the poor) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:0209A5",
+     "count": 1,
+     "worn": true,
+     "why": "tailor's presser: Boots (cloth; worn with plain clothes) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 2,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Telvor Vethan: resident, tailor's presser, W2; best tier T1"
+  },
+  {
+   "person": "thorn.JTVXG79V5413HHCQCWJRB1F93J",
+   "items": [
+    {
+     "item": "Here There Be Monsters.esp:053503",
+     "count": 1,
+     "worn": true,
+     "why": "embroiderer: a dagger of T1, flint (a knife, kit resident) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "King of the Murkmire.esp:08666B",
+     "count": 1,
+     "worn": true,
+     "why": "embroiderer: Purple Tunic (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit resident) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6E",
+     "count": 1,
+     "worn": true,
+     "why": "embroiderer: Leather Hat (cloth; sets their dress apart from the others who wear the same garment) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 5,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Ree-Nakeel: resident, embroiderer, W2; best tier T1"
+  },
+  {
+   "person": "thorn.3K8YF73E69BEVDK6BZ2DWZ4FMP",
+   "items": [
+    {
+     "item": "Here There Be Monsters.esp:053503",
+     "count": 1,
+     "worn": true,
+     "why": "gardener: a dagger of T1, flint (a knife, kit resident) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F69",
+     "count": 1,
+     "worn": true,
+     "why": "gardener: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit resident) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "King of the Murkmire.esp:0AD638",
+     "count": 1,
+     "worn": true,
+     "why": "gardener: Sandals (cloth; sets their dress apart from the others who wear the same garment) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 8,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Jeelus-Mei: resident, gardener, W2; best tier T1"
+  },
+  {
+   "person": "thorn.W0J5D712CDM91JWHECZBS8YMH7",
+   "items": [
+    {
+     "item": "Here There Be Monsters.esp:053503",
+     "count": 1,
+     "worn": true,
+     "why": "herb dryer: a dagger of T1, flint (a knife, kit resident) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6F",
+     "count": 1,
+     "worn": true,
+     "why": "herb dryer: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit resident) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6D",
+     "count": 1,
+     "worn": true,
+     "why": "herb dryer: Rough Fiber Shoes (cloth; sets their dress apart from the others who wear the same garment) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 2,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Taneesh: resident, herb dryer, W2; best tier T1"
+  },
+  {
+   "person": "thorn.20880G3JB6HGDHWCNE758JY3X4",
+   "items": [
+    {
+     "item": "Here There Be Monsters.esp:053503",
+     "count": 1,
+     "worn": true,
+     "why": "pearl driller: a dagger of T1, flint (a knife, kit resident) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:06C1DA",
+     "count": 1,
+     "worn": true,
+     "why": "pearl driller: Clothes (cloth; the plain dress of the poor) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:0209A5",
+     "count": 1,
+     "worn": true,
+     "why": "pearl driller: Boots (cloth; worn with plain clothes) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 5,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Ilvesa Marn: resident, pearl driller, W2; best tier T1"
+  },
+  {
+   "person": "thorn.FHJDJXR674ECHE4BA192RA2AXH",
+   "items": [
+    {
+     "item": "Here There Be Monsters.esp:053503",
+     "count": 1,
+     "worn": true,
+     "why": "net hauler: a dagger of T1, flint (a fishing knife, kit fisher) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6F",
+     "count": 1,
+     "worn": true,
+     "why": "net hauler: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit fisher) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6D",
+     "count": 1,
+     "worn": true,
+     "why": "net hauler: Rough Fiber Shoes (cloth; sets their dress apart from the others who wear the same garment) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6E",
+     "count": 1,
+     "worn": true,
+     "why": "net hauler: Leather Hat (cloth; sets their dress apart from the others who wear the same garment) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 8,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Mahkeel: resident, net hauler, W2; best tier T1"
+  },
+  {
+   "person": "thorn.N62KAVWXK4J6T89HCM9J1MNGR0",
+   "items": [
+    {
+     "item": "Here There Be Monsters.esp:053503",
+     "count": 1,
+     "worn": true,
+     "why": "potter: a dagger of T1, flint (a knife, kit resident) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6F",
+     "count": 1,
+     "worn": true,
+     "why": "potter: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit resident) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "King of the Murkmire.esp:0AD638",
+     "count": 1,
+     "worn": true,
+     "why": "potter: Sandals (cloth; sets their dress apart from the others who wear the same garment) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6E",
+     "count": 1,
+     "worn": true,
+     "why": "potter: Leather Hat (cloth; sets their dress apart from the others who wear the same garment) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 2,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Skeleeth: resident, potter, W2; best tier T1"
+  },
+  {
+   "person": "thorn.HBDP1KJ3NZ3VP719J36E82HRDN",
+   "items": [
+    {
+     "item": "Here There Be Monsters.esp:053503",
+     "count": 1,
+     "worn": true,
+     "why": "glazer: a dagger of T1, flint (a knife, kit resident) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F69",
+     "count": 1,
+     "worn": true,
+     "why": "glazer: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit resident) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6E",
+     "count": 1,
+     "worn": true,
+     "why": "glazer: Leather Hat (cloth; sets their dress apart from the others who wear the same garment) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 5,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Okeel-Shan: resident, glazer, W2; best tier T1"
+  },
+  {
+   "person": "thorn.N46KJHV2RKQE3NHY5KD89VE7GN",
+   "items": [
+    {
+     "item": "Black Marsh weapons 2K.esp:000D6A",
+     "count": 1,
+     "worn": true,
+     "why": "packer at the ware shop: a waraxe of T1, flint (an axe for timber, kit builder) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "King of the Murkmire.esp:08666B",
+     "count": 1,
+     "worn": true,
+     "why": "packer at the ware shop: Purple Tunic (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit builder) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 8,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Bruxa-Lo: resident, packer at the ware shop, W2; best tier T1"
+  },
+  {
+   "person": "thorn.QSZYJDFFDP4F2XPVCD9AB5BYAC",
+   "items": [
+    {
+     "item": "Here There Be Monsters.esp:053503",
+     "count": 1,
+     "worn": true,
+     "why": "singer and singing teacher: a dagger of T1, flint (a knife, kit resident) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:06C1DA",
+     "count": 1,
+     "worn": true,
+     "why": "singer and singing teacher: Clothes (cloth; the plain dress of the poor) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:0209A5",
+     "count": 1,
+     "worn": true,
+     "why": "singer and singing teacher: Boots (cloth; worn with plain clothes) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 2,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Alvura Senn: resident, singer and singing teacher, W2; best tier T1"
+  },
+  {
+   "person": "thorn.XC23E63MKX1ZR38WS3FB9NEDSQ",
+   "items": [
+    {
+     "item": "Here There Be Monsters.esp:053503",
+     "count": 1,
+     "worn": true,
+     "why": "caretaker of the speaking hall: a dagger of T1, flint (a fishing knife, kit fisher) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6F",
+     "count": 1,
+     "worn": true,
+     "why": "caretaker of the speaking hall: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit fisher) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 5,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Xeebin: resident, caretaker of the speaking hall, W2; best tier T1"
+  },
+  {
+   "person": "thorn.6S4N764V3484MBEDB1A0YTVHDN",
+   "items": [
+    {
+     "item": "Here There Be Monsters.esp:053503",
+     "count": 1,
+     "worn": true,
+     "why": "dock porter: a dagger of T1, flint (a knife, kit resident) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "King of the Murkmire.esp:08666B",
+     "count": 1,
+     "worn": true,
+     "why": "dock porter: Purple Tunic (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit resident) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 8,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Tsleemu: resident, dock porter, W2; best tier T1"
+  },
+  {
+   "person": "thorn.0YC9ZXRFM1F7BJ29DHC9DHWTH0",
+   "items": [
+    {
+     "item": "Here There Be Monsters.esp:053503",
+     "count": 1,
+     "worn": true,
+     "why": "reed cutter: a dagger of T1, flint (a knife, kit resident) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "King of the Murkmire.esp:08666C",
+     "count": 1,
+     "worn": true,
+     "why": "reed cutter: Orange Tunic (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit resident) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 2,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Neemuz: resident, reed cutter, W2; best tier T1"
+  },
+  {
+   "person": "thorn.C33837RWPVHW8WKCNB6P6T0GT5",
+   "items": [
+    {
+     "item": "Here There Be Monsters.esp:053503",
+     "count": 1,
+     "worn": true,
+     "why": "basket maker's hand: a dagger of T1, flint (a reed knife, kit weaver) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "King of the Murkmire.esp:086670",
+     "count": 1,
+     "worn": true,
+     "why": "basket maker's hand: Grey Tunic (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit weaver) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 5,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Chaleena: resident, basket maker's hand, W2; best tier T1"
+  },
+  {
+   "person": "thorn.CT1JTY5HWZJ43H65HXK7YB9DX7",
+   "items": [
+    {
+     "item": "Here There Be Monsters.esp:053503",
+     "count": 1,
+     "worn": true,
+     "why": "loom hand: a dagger of T1, flint (a reed knife, kit weaver) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "King of the Murkmire.esp:08666D",
+     "count": 1,
+     "worn": true,
+     "why": "loom hand: Blue Tunic (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit weaver) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 8,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Hezeen-Ka: resident, loom hand, W2; best tier T1"
+  },
+  {
+   "person": "thorn.NXJ2J0QEFFJFPGJDZTX08ZXXQT",
+   "items": [
+    {
+     "item": "Here There Be Monsters.esp:053503",
+     "count": 1,
+     "worn": true,
+     "why": "spinner of straw thread: a dagger of T1, flint (a knife, kit resident) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:06C1DA",
+     "count": 1,
+     "worn": true,
+     "why": "spinner of straw thread: Clothes (cloth; the plain dress of the poor) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:0209A5",
+     "count": 1,
+     "worn": true,
+     "why": "spinner of straw thread: Boots (cloth; worn with plain clothes) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 2,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Adrise Nethan: resident, spinner of straw thread, W2; best tier T1"
+  },
+  {
+   "person": "thorn.H2179AZ757V1FZY9ZWJ4ABNV9E",
+   "items": [
+    {
+     "item": "Here There Be Monsters.esp:053503",
+     "count": 1,
+     "worn": true,
+     "why": "shipwright's hand: a dagger of T1, flint (a knife, kit resident) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "King of the Murkmire.esp:08666C",
+     "count": 1,
+     "worn": true,
+     "why": "shipwright's hand: Orange Tunic (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit resident) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F67",
+     "count": 1,
+     "worn": true,
+     "why": "shipwright's hand: Rough Fiber Boots (cloth; sets their dress apart from the others who wear the same garment) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 5,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Votha-Jin: resident, shipwright's hand, W2; best tier T1"
+  },
+  {
+   "person": "thorn.0CR700QPV1CH3SBGCP12HJJG35",
+   "items": [
+    {
+     "item": "PrvtI_ArgonianWeapons.esp:00082D",
+     "count": 1,
+     "worn": true,
+     "why": "housekeeper of the palace: a dagger of T1, bone (a kitchen knife, kit host) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "King of the Murkmire.esp:086679",
+     "count": 1,
+     "worn": true,
+     "why": "housekeeper of the palace: Green Tunic with Sash (fine-cloth; a host's sashed tunic (items.md, section Clothing), kit host) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 8,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Suzeema: resident, housekeeper of the palace, W2; best tier T1"
+  },
+  {
+   "person": "thorn.WSBZR1B7Y0P2KR3G7ERSWYGE0B",
+   "items": [
+    {
+     "item": "Here There Be Monsters.esp:053503",
+     "count": 1,
+     "worn": true,
+     "why": "niece of the counting-house: a dagger of T1, flint (a knife, kit resident) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:06C1DA",
+     "count": 1,
+     "worn": true,
+     "why": "niece of the counting-house: Clothes (cloth; the plain dress of the poor) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:0209A5",
+     "count": 1,
+     "worn": true,
+     "why": "niece of the counting-house: Boots (cloth; worn with plain clothes) (made here (an import gate or maker, 0 km by road))"
+    },
+    {
+     "item": "Skyrim.esm:00000F",
+     "count": 2,
+     "worn": false,
+     "why": "carried gold, 2-10 for W2 Poor"
+    }
+   ],
+   "why": "Dayna Ulvarys: resident, niece of the counting-house, W2; best tier T1"
   }
  ],
  "traders": [
@@ -4842,11 +7129,6 @@
      "why": "rush shoes"
     },
     {
-     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6C",
-     "count": 4,
-     "why": "wraps for the arms, against cuts from the reed"
-    },
-    {
      "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6F",
      "count": 2,
      "why": "rough clothes, woven like her mats"
@@ -4867,7 +7149,7 @@
      "why": "torches of bound rush"
     }
    ],
-   "why": "a mat weaver who sells rush hats, wraps and shoes, and buys reed and rush (give 36): vanilla's food-seller gold 100 times P4's 1.25; a poor household's short list",
+   "why": "a mat weaver who sells rush hats and shoes, and buys reed and rush (give 36): vanilla's food-seller gold 100 times P4's 1.25; a poor household's short list",
    "cites": [
     "place_wealth:thorn",
     "place_give:thorn/36"

@@ -1,0 +1,10 @@
+{
+ "copy_of": "Skyrim.esm/WhiterunAmrensHouse",
+ "cut": {
+  "empty": true
+ },
+ "name": "Red Straw Baskets",
+ "kit": {
+  "room": "Canal24Return1"
+ }
+}

@@ -160,3 +160,14 @@ def test_owed_cook_findings_wait_for_the_places_own_agent(tmp_path, capsys):
     (tmp_path / fires.OWED).write_text(json.dumps({"key": "p.A", "why": "w"}) + "\n" + json.dumps({"key": "p.C", "why": "w"}) + "\n")
     assert fires.ratchet(found, tmp_path) == [found[1]]
     assert "strike: p.C" in capsys.readouterr().out
+
+
+def test_a_boatmans_house_is_not_aboard():
+    from tools.places.draft import fires
+    assert fires.aboard({"name": "The Barge Queen"}) and fires.aboard({"name": "Boat Cabin"})
+    assert not fires.aboard({"name": "The Boatman's House"}) and not fires.aboard({"name": "The Boat Builder"})
+
+
+def test_a_bunk_is_a_bed():
+    from tools.places.draft import interiors
+    assert interiors.is_bed({"edid": "ArgoniaKitThorn_ARGThoInBunk2"})

@@ -1,0 +1,10 @@
+{
+ "copy_of": "Skyrim.esm/WhiterunArcadiasCauldron",
+ "cut": {
+  "empty": true
+ },
+ "name": "The Resin Seller",
+ "kit": {
+  "room": "ResinShop"
+ }
+}

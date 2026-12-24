@@ -1,0 +1,10 @@
+{
+ "copy_of": "Skyrim.esm/SolitudeTempleoftheDivines",
+ "cut": {
+  "empty": true
+ },
+ "name": "Shrine of Saint Roris",
+ "kit": {
+  "room": "SaintRoris"
+ }
+}

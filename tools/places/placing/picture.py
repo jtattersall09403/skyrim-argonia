@@ -18,6 +18,7 @@ UNITS = 70.0
 TEX = 256            # the side textures are read at: a view is judged at arm's length, never a grain
 VIEW = (640, 448)
 EYE = 1.55
+MADE_OUT = 250        # rays of a view on a thing before a reader makes it out: 32 pixels square of the still
 PASSES = 5           # how many see-through faces a ray goes on past
 AMBIENT = 0.16
 DIM = 0.27           # the light a face can be read by, a little over what comes from everywhere
@@ -309,8 +310,8 @@ def in_view(pic: Picture, eye, to, boxes: dict) -> list:
     far = pic.look(o, d)[0]
     k = np.isfinite(far)
     at = o[k] + d[k] * far[k, None]
-    return sorted(i for i, (lo, hi) in boxes.items() if not i.endswith(".cord") and not i.startswith("room:")
-                  and ((at >= np.asarray(lo) - 0.03) & (at <= np.asarray(hi) + 0.03)).all(1).sum() >= 60)
+    return sorted(i for i, (lo, hi) in boxes.items() if not i.endswith((".cord", ".frame")) and not i.startswith("room:")
+                  and ((at >= np.asarray(lo) - 0.03) & (at <= np.asarray(hi) + 0.03)).all(1).sum() >= MADE_OUT)
 
 
 def shots(space, refs: dict, boxes: dict, n: int = 2, great: bool = False, pic: Picture | None = None, ways=()) -> list:
@@ -320,7 +321,7 @@ def shots(space, refs: dict, boxes: dict, n: int = 2, great: bool = False, pic: 
     from near one of them, where one shows it."""
     pic = pic or Picture(space, refs)
     boxes = {**boxes, **fittings(space.scene)}
-    names = [k for k, b in boxes.items() if not k.endswith(".cord")]
+    names = [k for k, b in boxes.items() if not k.endswith((".cord", ".frame"))]
     trade = np.array([k.startswith("room:") for k in names])
     if not names:
         return []
@@ -373,7 +374,7 @@ def shots(space, refs: dict, boxes: dict, n: int = 2, great: bool = False, pic: 
             ways.append(c)
         _img, who = pic.view(eye, to, [], fov=84.0)
         ids, px = np.unique(who[who >= 0], return_counts=True)
-        shown = sorted({pic.names[i] for i, q in zip(ids, px) if q >= 60 and pic.names[i] in names} | set(in_view(pic, eye, to, boxes)))
+        shown = sorted({pic.names[i] for i, q in zip(ids, px) if q >= MADE_OUT and pic.names[i] in names} | set(in_view(pic, eye, to, boxes)))
         o = np.asarray(space.scene.origin, float)
         out.append(dict(eye=(eye * UNITS + o).round(1).tolist(), to=(to * UNITS + o).round(1).tolist(), shown=shown))
         left = left * np.where(np.isin(names, shown) | trade & (worth > 0), 0.05, 1)

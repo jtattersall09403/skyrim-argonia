@@ -1,0 +1,10 @@
+{
+ "copy_of": "Skyrim.esm/WindhelmPalaceoftheKings",
+ "cut": {
+  "empty": true
+ },
+ "name": "The Brokers' Hall",
+ "kit": {
+  "room": "MerchantHall"
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "copy_of": "Skyrim.esm/SolitudeTempleoftheDivines",
+ "cut": {
+  "empty": true
+ },
+ "name": "The Priests' House",
+ "kit": {
+  "room": "SaintRorisReturn1"
+ }
+}

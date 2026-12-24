@@ -1,0 +1,12 @@
+{
+ "copy_of": "Skyrim.esm/WhiterunBanneredMare",
+ "cut": {
+  "empty": true
+ },
+ "name": "The Dock Tavern",
+ "kit": {
+  "room": "DockTavern"
+ },
+ "music": "tavern",
+ "music_why": "the dock tavern, which sells drink and food and lets a bed: it plays Thorn's tavern music (ANW_MUSTavern_thorn), as Skyrim's inns play their tavern type while their city's houses play the town's (docs/research/skyrim/hall-music.md)"
+}

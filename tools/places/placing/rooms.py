@@ -25,7 +25,7 @@ from . import gives
 HERE = Path(__file__).parent
 GALLERY = Path.home() / ".argonia/state/gallery/furnishing"
 READ = ("furnish.json", "room.json", "solids.json")
-CODE = ("furnish.py", "gives.py", "scene.py", "open_air.py", "proposal.py", "space.py", "validate.py", "lay.py", "table.py", "compose.py", "resting.py", "resting.json", "goods.json", "story.json", "palettes.json", "trades.json", "words.json")
+CODE = ("furnish.py", "gives.py", "hung.py", "hung.json", "shelving.py", "scene.py", "open_air.py", "proposal.py", "space.py", "validate.py", "lay.py", "table.py", "compose.py", "resting.py", "resting.json", "goods.json", "story.json", "palettes.json", "trades.json", "words.json")
 SIZE = (1280, 930)       # a still less the strip of text at its foot
 
 

@@ -310,6 +310,13 @@ def dish(G, ext: list[dict], bases: dict, taken: set) -> list[dict]:
              "why": "the bowl of a Hist's sap pool", "by": "sap"} for k, vs in sorted(cells.items()) if vs]
 
 
+def _beside(st, G) -> list[dict]:
+    """The neighbours' land rows that reach this ground (tools/places/neighbour_land.py)."""
+    from tools.places import neighbour_land
+    from tools.places.draft import io
+    return neighbour_land.rows_for(st.place_id, G.cells, io.PLACES)
+
+
 def apply(st, log=print) -> None:
     """The `sap` stage: the place's sap pools made again from its standing Hist trees, and their bowls; place.json's
     `sap` lists the pools (`added`) and the Hists that have none (`none`). A pool row the owner's studio save touched is
@@ -317,7 +324,7 @@ def apply(st, log=print) -> None:
     from tools.places.seat import Ground, seat_all
     other = [r for r in st.files["land"] if r.get("by") != "sap"]
     G = Ground.load(st.grd.path)
-    G.apply_patches(other)
+    G.apply_patches(other + _beside(st, G))
     none: list[dict] = []
     rows, bases = rows_for(st.place_id, st.ext, st.bases, G, none)
     # a Hist the drafter said has no pool (sap.none with its own reason, not the stage's) gets none
@@ -369,7 +376,7 @@ def main(argv=None) -> int:
     from tools.places.seat import Ground
     st = Standing(a.place_id)
     G = Ground.load(st.grd.path)
-    G.apply_patches([r for r in st.files["land"] if r.get("by") != "sap"])
+    G.apply_patches([r for r in st.files["land"] if r.get("by") != "sap"] + _beside(st, G))
     none: list[dict] = []
     rows, _ = rows_for(a.place_id, st.ext, st.bases, G, none)
     print(f"sap {a.place_id} (dry run): {len(rows)} pools")

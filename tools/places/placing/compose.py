@@ -219,6 +219,8 @@ class Room:
             return [g["boards"][-1]]
         if on == "boards":
             return g["boards"]
+        if on == "under":          # its boards below its top
+            return g["boards"][:-1]
         n = int(on)
         return [g["boards"][n]] if -len(g["boards"]) <= n < len(g["boards"]) else []
 

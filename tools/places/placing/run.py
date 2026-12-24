@@ -91,7 +91,7 @@ class Use:
 
     def __init__(self, sc, meas: dict, by_raw: dict, rid: dict, layout):
         self.sc, self.meas, self.by_raw, self.rid, self.layout = sc, meas, by_raw, rid, layout
-        self.back = {v: k.removesuffix(".cord").removesuffix(".fire") for k, v in rid.items()}
+        self.back = {v: k.removesuffix(".cord").removesuffix(".fire").removesuffix(".frame") for k, v in rid.items()}
         self._m: dict = {}
 
     def piece(self, tid: str, p) -> dict | None:
@@ -222,6 +222,8 @@ def place_layout(place: str, room: str, lay: dict, out: Path | None = None, proo
     cord_of = {t["id"] + ".cord": t["id"] for t in things if t.get("id") and (relations.kind_of(t) == "over" or (t.get("put_at") or {}).get("cord"))}
     fires = json.loads((Path(__file__).parent / "fires.json").read_text())     # where the fire burns in a piece held cold
     cord_of.update({t["id"] + ".fire": t["id"] for t in things if t.get("id") and t.get("base") in fires})
+    frame = {t["id"] + ".frame": t["put_at"]["frame"] for t in things if t.get("id") and (t.get("put_at") or {}).get("frame")}     # hung.py
+    cord_of.update({c: c.removesuffix(".frame") for c in frame})
     rid.update({c: layout.ref_id(tag, c) for c in cord_of})
     session = layout.session_ops(place)
     session = session + besides(beside, standing_ids(place, room, session) if beside else set())
@@ -257,6 +259,13 @@ def place_layout(place: str, room: str, lay: dict, out: Path | None = None, proo
                     by_raw[c] = dict(id=c, base=f["fire"], role="fire", why=f"the fire in {tid}")
                     refs[c] = {"base": f["fire"], "kind": "static", "rot": [0.0, 0.0, 0.0], "scale": f["scale"],     # a flame is
                                "pos": [round(float(v) * layout.UNITS + float(o), 2) for v, o in zip(at, sc.origin)]}  # drawn about its own origin
+                continue
+            if c in frame:
+                if tid in refs:
+                    f, p = frame[c], by[tid]["pose"]
+                    by_raw[c] = dict(id=c, base=f["base"], role="frame", why=f"what {tid} hangs from, over its fire")
+                    meas[c] = meas.get(c) or bodies_of([by_raw[c]], {})[1][c]
+                    refs[c] = layout.ref_of(by_raw[c], {"position": [*map(float, p.world([f["at"]])[0]), float(np.radians(p.yaw))]}, meas[c], sc.origin)
                 continue
             got = next((v for k, v in by.get(tid, {}).get("notes", ()) if k == "cord"), None) if tid in refs else None
             if got:
@@ -303,7 +312,7 @@ def place_layout(place: str, room: str, lay: dict, out: Path | None = None, proo
             for tid, (_near, words) in bad.items():
                 by[tid].update(result="OPTIONAL_OMITTED", pose=None, reasons=[no("PROOF", "its proof failed there: " + words)])
                 refs.pop(tid)
-                for c in (tid + ".cord", tid + ".fire"):
+                for c in (tid + ".cord", tid + ".fire", tid + ".frame"):
                     refs.pop(c, None)
                 res["ctx"].placed.pop(tid, None)
                 proofs.pop(rid[tid], None)

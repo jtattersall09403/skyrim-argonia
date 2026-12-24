@@ -47,6 +47,11 @@ def load(path: Path = KIT_FILE) -> dict:
     return json.loads(path.read_text()) if path.exists() else {}
 
 
+def dumped(have: dict) -> str:
+    """The file's text: one kit piece a line, so two lanes' new pieces merge as lines and the file stays under 1 MB."""
+    return "{\n" + ",\n".join(f"{json.dumps(k)}:{json.dumps(v, separators=(',', ':'))}" for k, v in sorted(have.items())) + "\n}\n"
+
+
 def statics(draft: Path, namespace: str, path: Path = KIT_FILE, bases_file: Path | None = None) -> dict:
     """Every kit base as a row of kit_statics.json: keys kept from the file, a new model given the next free key."""
     bases = json.loads((bases_file or draft / "bases.json").read_text())
@@ -72,7 +77,7 @@ def statics(draft: Path, namespace: str, path: Path = KIT_FILE, bases_file: Path
             k = f"{PLUGIN}:{n:06X}"
             nxt[block] = n + 1
         have[k] = row
-    path.write_text(json.dumps(dict(sorted(have.items())), indent=1) + "\n")
+    path.write_text(dumped(have))
     return have
 
 
@@ -275,9 +280,11 @@ def planes(draft: Path, place_id: str, height, tris=None) -> tuple[list[dict], l
     from tools.places import occlusion
     from tools.places.draft.io import mint
     rows = []
-    for x in json.loads((draft / "occlusion.json").read_text())["planes"]:
-        rows.append({"id": mint(place_id, "kit-plane", json.dumps([x["inside"], x["at"], x["along"]])), "edid": None, "base": occlusion.PLANE,
-                     "kind": "marker", "pos": x["at"], "rot": [0, 0, round(math.pi / 2, 5) if x["along"] == "y" else 0], "scale": 1.0,
+    turned = draft / "occluders.json"          # the light kit's second city hands each plane its own yaw (`turn`)
+    for x in (json.loads(turned.read_text()) if turned.exists() else json.loads((draft / "occlusion.json").read_text())["planes"]):
+        yaw = x["turn"] if "turn" in x else math.pi / 2 if x["along"] == "y" else 0
+        rows.append({"id": mint(place_id, "kit-plane", json.dumps([x["inside"], x["at"], x.get("along", x.get("turn"))])), "edid": None, "base": occlusion.PLANE,
+                     "kind": "marker", "pos": x["at"], "rot": [0, 0, round(yaw, 5)], "scale": 1.0,
                      "primitive": occlusion.shape(x["wide"] / 2, x["high"] / 2), "layer": "place", "flags": [], "seat": {"mode": "free"},
                      "why": f"{PLANES}: {x['inside']}"})
     if tris is None:
@@ -292,7 +299,11 @@ def planes(draft: Path, place_id: str, height, tris=None) -> tuple[list[dict], l
         tris = np.concatenate(got) if got else np.zeros((0, 3, 3))
     bad = occlusion.faults(rows, tris, height)
     lost = {b.split(":")[0] for b in bad}
-    return [r for r in rows if r["id"] not in lost], bad
+    left = [r for r in rows if r["id"] not in lost]
+    while over := occlusion.crowded(left):          # the kit lists its planes biggest first: the smallest there goes
+        bad.append(f"{over[-1]['id']}: {len(over)} occlusion planes in 25 cells, the smallest left out")
+        left.remove(over[-1])
+    return left, bad
 
 
 def taken_again(there: list[dict], new: list[dict]) -> tuple[list[dict], list[dict], int]:
@@ -321,8 +332,7 @@ def measured(namespace: str, models: set[str], path: Path = KIT_FILE) -> int:
     """The row of each model just taken in given the bounds of the model we hold now: a change to a model that stands where it stood
     names no row, and its old bounds went on being read."""
     from tools.navmesh.nif_bounds import bounds
-    raw = path.read_text() if path.is_file() else "{}"
-    table, n = json.loads(raw), 0
+    table, n = load(path), 0
     for v in table.values():
         if not isinstance(v, dict) or v.get("namespace") != namespace or v.get("kit") not in models:
             continue
@@ -333,7 +343,7 @@ def measured(namespace: str, models: set[str], path: Path = KIT_FILE) -> int:
             n += b != v["bounds"]
             v["bounds"] = b
     if n:
-        path.write_text(json.dumps(table, indent=1, ensure_ascii=raw.isascii()) + "\n" * raw.endswith("\n"))
+        path.write_text(dumped(table))
     return n
 
 
@@ -589,13 +599,23 @@ def rooms_only(export: Path, place_id: str, names: list[str], copy_of: str, name
     return lacks
 
 
+def inward(door: dict) -> float:
+    """The clockwise turn that looks from a room's street door into the room. One light kit writes its `arrival` turn
+    counter-clockwise and another clockwise; the one that looks from the opening to the arrival point is meant."""
+    x, y, _, a = (float(v) for v in door["arrival"])
+    dx, dy = x - float(door["position"][0]), y - float(door["position"][1])
+    if math.hypot(dx, dy) < .1:
+        return -a % (2 * math.pi)
+    return max((-a, a), key=lambda t: math.cos(t - math.atan2(dx, dy))) % (2 * math.pi)
+
+
 def hung(door: dict, leaf: list, two: bool = False) -> list[tuple[list[float], float]]:
     """How a light kit's street door hangs in its room (the pose of each leaf: place in game units, turn clockwise): the
     leaf its building wears outside, seen from within. `door` is the row of room.json's `doors`: its `position` is the
-    middle of the opening on the floor, its `arrival` turns to look into the room, counter-clockwise from +y. `leaf` is
+    middle of the opening on the floor, its `arrival` turns to look into the room (`inward`). `leaf` is
     the leaf's bounds; a leaf modelled from its hinge (its x from 0) stands at the jamb and runs across the opening, its
     -y to the street as outside; a leaf modelled about its middle stands in the middle."""
-    look = -float(door["arrival"][3]) % (2 * math.pi)
+    look = inward(door)
     across = (math.cos(look), -math.sin(look))
     x, y, z = (float(v) * UNITS for v in door["position"][:3])
     wide = float(leaf[1][0]) - float(leaf[0][0])
@@ -604,6 +624,16 @@ def hung(door: dict, leaf: list, two: bool = False) -> list[tuple[list[float], f
     half = wide if two else wide / 2
     return [([round(x + s * half * across[0], 3), round(y + s * half * across[1], 3), round(z, 3)], round((look + t) % (2 * math.pi), 5))
             for s, t in (((-1, 0.0), (1, math.pi)) if two else ((-1, 0.0),))]
+
+
+def street_leaves(listed: list[dict], by_kit: dict) -> dict[str, list]:
+    """{slot: the exterior's leaf or pair of leaves}, of this place alone: a draft of a city and its fort lists both's."""
+    out = {}
+    for d in listed:
+        pair = [i for i in (d["id"], d.get("partner")) if i]
+        if all(i in by_kit for i in pair):
+            out[d["slot"]] = [by_kit[i] for i in pair]
+    return out
 
 
 def rooms_paired(export: Path, draft: Path, place_id: str, names: list[str], heads: dict, namespace: str) -> dict[str, dict]:
@@ -621,9 +651,7 @@ def rooms_paired(export: Path, draft: Path, place_id: str, names: list[str], hea
     ext_f = pdir / "spaces" / "exterior" / "refs.jsonl"
     ext = [json.loads(line) for line in ext_f.read_text().splitlines() if line.strip()]
     by_kit = {(r.get("kit") or {}).get("id"): r for r in ext}
-    leaves = {}
-    for d in json.loads((draft / "interactions.json").read_text()):
-        leaves[d["slot"]] = [by_kit[i] for i in (d["id"], d.get("partner")) if i]
+    leaves = street_leaves(json.loads((draft / "interactions.json").read_text()), by_kit)
     recs = {n: [json.loads((export / "rooms" / n / f).read_text()) for f in ("room.json", "survey/placements.json")] for n in names}
     table = room_statics(export, namespace, placed=[p for _, ps in recs.values() for p in ps if (meshes / f"{p['mesh']}.nif").exists()])
     keys = {v["kit"]: k for k, v in table.items() if v["namespace"] == namespace}
@@ -648,10 +676,10 @@ def rooms_paired(export: Path, draft: Path, place_id: str, names: list[str], hea
                 row = {"id": rid, "edid": None, "base": o["base"], "kind": "door", "pos": pos, "rot": [0, 0, turn], "scale": 1,
                        "layer": "place", "flags": [], "seat": {"mode": "free"}, "kit": {"room": rec["shell"], "slot": d["slot"]},
                        "door": {"to_space": "exterior", "to_ref": o["id"]}}
-                x, y, z, a = d["arrival"]
+                x, y, z, _ = d["arrival"]
                 o["door"] = {**(o.get("door") or {}), "to_space": name, "to_ref": rid,
                              "to_pos": [round(x * UNITS, 2), round(y * UNITS, 2), round(z * UNITS, 2)],
-                             "to_rot": [0, 0, round(-float(a) % (2 * math.pi), 5)]}
+                             "to_rot": [0, 0, round(inward(d), 5)]}
                 b = table[o["base"]]["bounds"]
                 ways(o, row, b[1][0] if len(outside) == 2 else (b[0][0] + b[1][0]) / 2, back=i == 1)
                 rows.append(row)
@@ -726,6 +754,40 @@ def stand(mid, out: float, pts, floor, sees) -> tuple[list[float], float] | None
     return None
 
 
+def cut_at(tris, z: float, step: float = 8.0):
+    """[N, 3] points every `step` along the lines in which the triangles cut the level `z`: a wall of two great triangles
+    has no corner near a body that stands against it."""
+    import numpy as np
+    out = [np.zeros((0, 3))]
+    for t in tris[(tris[:, :, 2].min(1) < z) & (tris[:, :, 2].max(1) > z)]:
+        ends = [t[i] + (t[j] - t[i]) * (z - t[i][2]) / (t[j][2] - t[i][2]) for i, j in ((0, 1), (1, 2), (2, 0)) if (t[i][2] - z) * (t[j][2] - z) < 0]
+        if len(ends) == 2:
+            n = max(2, int(np.linalg.norm(ends[1] - ends[0]) // step) + 2)
+            out.append(ends[0] + (ends[1] - ends[0]) * np.linspace(0, 1, n)[:, None])
+    return np.concatenate(out)
+
+
+MOST_TURN = math.radians(55)     # an arrival's most turn from straight on (draft check allows 60)
+
+
+def room_spot(mid, look: float, at, tris) -> tuple[list[float], float] | None:
+    """Where one lands inside a room when the kit's own arrival `at` stands in a wall or a stair's side, or off the floor:
+    the free spot nearest a step in from the door (`mid`, looking in along `look`); None when `at` serves or none is free."""
+    import numpy as np
+
+    from tools.places.draft import doors as D
+    tris = tris[(np.abs(tris[:, :, :2].clip(np.array(at[:2]) - 400, np.array(at[:2]) + 400) - tris[:, :, :2]).max(2).min(1) == 0)
+                | (np.ptp(tris[:, :, :2], axis=1).max(1) > 200)]
+    pts = np.concatenate([tris.reshape(-1, 3), *(cut_at(tris, at[2] + h) for h in (35, 55, 75, 100, 120))])
+
+    def floor(x, y):
+        return D._floor_over(tris, np.array([x, y, mid[2] + 40.0]), mid[2] - 40.0)
+    tall = pts[(pts[:, 2] > at[2] + 30) & (pts[:, 2] < at[2] + 125)][:, :2]
+    if floor(at[0], at[1]) is not None and not (np.linalg.norm(tall - np.array(at[:2]), axis=1) < BODY).any():
+        return None
+    return stand(mid, look, pts, floor, lambda eye: True)
+
+
 def clear_ways(place: str) -> list[str]:
     """Each street door's way out set where a body stands free of what the kit built before the door (a counter, a post),
     and each arrival into a room turned to where the room opens. Every other arrival is left. Returns what no spot serves."""
@@ -782,9 +844,30 @@ def clear_ways(place: str) -> list[str]:
         from tools.places.draft import geom
         R = [t for p in sc.pieces if p.get("model") and p.get("kind") not in ("door", "clutter", "light", "actor")
              and geom.solid({"model": p["model"]}) for _, t in surfaces._shapes(p, sc.bases)]
-        seen = D.room_view(d["to_pos"], float(d["to_rot"][2]), np.concatenate(R), back) if R else None
-        if seen:
-            d["to_rot"] = [0, 0, round(math.radians(seen[2]), 5)]
+        if not R:
+            continue
+        R = np.concatenate(R)
+        own = D._pose_pts(back, bases[back["base"]])[0]
+        at = [*((own[:, :2].min(0) + own[:, :2].max(0)) / 2), back["pos"][2]]
+        out_ = math.atan2(d["to_pos"][0] - at[0], d["to_pos"][1] - at[1])
+        inn = room_spot(at, out_, d["to_pos"], R)
+        if inn:
+            d["to_pos"], d["to_rot"] = inn[0], [0, 0, inn[1]]
+            moved += 1
+            continue
+        eye = np.array([*d["to_pos"][:2], d["to_pos"][2] + 100.0])
+
+        def ahead(h, eye=eye, R=R):
+            return not surfaces._hits(eye, np.array([math.sin(h), math.cos(h), 0.0]), R, 125.0)
+        now = float(d["to_rot"][2])
+        seen = D.room_view(d["to_pos"], now, R, back)
+        if seen is None and ahead(now):
+            continue
+        off = (math.radians(seen[2]) - out_ + math.pi) % (2 * math.pi) - math.pi if seen else now - out_
+        most = max(-MOST_TURN, min(MOST_TURN, off))                          # never looking back along the door's wall
+        turns = [part * most for part in (1, .8, .6, .4, .2, 0)] + [math.radians(t) for t in (-20, 20, -40, 40, -55, 55)]
+        if (h := next((out_ + t for t in turns if ahead(out_ + t)), None)) is not None:          # as far toward the room as stays clear ahead
+            d["to_rot"] = [0, 0, round(h % (2 * math.pi), 5)]
             moved += 1
     for r in ext:                                                 # a post of ours (a totem) stands on the paving, clear of the kit's things
         if not ((r.get("kit") or {}).get("sign") and r["kind"] == "static"):
@@ -982,7 +1065,7 @@ def _main(argv: list[str]) -> int:
     p.add_argument("place")
     p = sub.add_parser("planes", help="a light kit's occlusion planes that hold in its walls as they stand here")
     p.add_argument("draft", type=Path); p.add_argument("place")
-    p = sub.add_parser("clear-ways", help="every way out set clear of what stands before its door, every way in turned to the open room")
+    p = sub.add_parser("clear-ways", help="every way out set clear of what stands before its door, every way in turned to the open room, every plant eased out of a doorway")
     p.add_argument("place")
     a = ap.parse_args(argv)
     if a.cmd == "planes":
@@ -995,8 +1078,11 @@ def _main(argv: list[str]) -> int:
         print("\n".join(bad)); print(f"{a.place}: {len(rows)} occlusion planes stand, {len(bad)} let the eye out and are left")
         return
     if a.cmd == "clear-ways":
+        from tools.places.kit_plants import doorways
         short = clear_ways(a.place)
         print("\n".join(short))
+        n, gone = doorways(a.place)      # the ways set, the kit's plants are eased out of them: one step, never a second to remember
+        print(f"{n} plants turned or made smaller clear of the doors, {len(gone)} taken out: {' '.join(gone)}")
         return bool(short)
     if a.cmd == "changed":
         places = {p: tuple(filter(None, s.split(","))) for p, _, s in (q.partition("=") for q in a.places)}

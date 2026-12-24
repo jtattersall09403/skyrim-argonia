@@ -197,6 +197,10 @@ def deal(place_id: str, rows: list[dict]) -> dict[str, str]:
                 continue
             opts = [v for v in allowed(r) if not (race == "ArgonianRace" and v == NATIVE[sex])
                     and not (race == "ArgonianRace" and marked(v) and used[v] >= cap)] or allowed(r)[:1]
+            if race == "ArgonianRace" and len(folk) >= 4:      # a watch of many: past the check's share, a guard has a plain voice
+                most = max(1, int(MAX_SHARE * len(folk)))
+                if all(used[v] >= most for v in opts) and r.get("age_band") != "child":
+                    opts = [v for v in PLAIN[sex] if used[v] < most] or opts
             hh = house.setdefault(_house(r), set())
             # the least-used type the household lacks; another race's own voice first on a tie
             rank = (lambda v: opts.index(v)) if race != "ArgonianRace" else (lambda v: _seed(place_id, r["id"], v))

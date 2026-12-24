@@ -1,0 +1,93 @@
+"""A pot is modelled hanging: it goes over its own fire on the frame it hangs from, or nowhere (hung.py)."""
+import json
+
+import numpy as np
+import pytest
+
+from tools.places.placing import hung
+
+POT, KPOT = "Skyrim.esm:1010B3", "King of the Murkmire.esp:1AD601"
+SPIT = "Skyrim.esm:1018E3"
+
+
+class Shape:
+    def __init__(self, lo, hi, legs):
+        self.lo, self.hi = np.array(lo, float), np.array(hi, float)
+        t = []
+        for x, y in legs:
+            a = [[x - .01, y, lo[2]], [x + .01, y, lo[2]], [x, y, hi[2]]]
+            t.append(a)
+        self.tris = np.array(t, float)
+
+
+@pytest.fixture(autouse=True)
+def shapes(monkeypatch):
+    from tools.places.placing import furnish
+    frame = Shape((-.6, -.4, 0), (.6, .4, 1.5), [(x, y) for x in (-.6, .6) for y in (-.4, .4)])
+    monkeypatch.setattr(furnish, "_body", lambda base, lies=True: Shape((-.2, -.2, 0), (.2, .2, .7), [(-.2, 0), (.2, 0)]) if base in (POT, KPOT) else frame)
+    hung._edges.cache_clear()
+    yield
+    hung._edges.cache_clear()
+
+
+def room(back=None, floor=lambda x, y: 0.0):
+    """The rays of a floor and, where asked, a wall across y = back."""
+    def cast(o, d, most=30.0):
+        o, d = np.asarray(o, float).reshape(-1, 3), np.asarray(d, float)
+        t = np.full(len(o), most)
+        if d[2] < -.99:
+            t = np.minimum(t, [q[2] - floor(q[0], q[1]) for q in o])
+        if back is not None and abs(d[1]) > 1e-6:
+            s = (back - o[:, 1]) / d[1]
+            t = np.where((s > 0) & (s < t), s, t)
+        return t
+    return cast
+
+
+FIRE = {"kind": "hearth", "at": [1.0, 2.0, 0.1]}
+
+
+def test_bowl_hangs_over_the_flame_and_the_frame_stands_on_the_floor():
+    got = hung.over(room(), POT, FIRE, 0.0)
+    assert got["frame"]["base"] == SPIT
+    assert got["pose"] == pytest.approx([1.0, 2.0, 0.606, 0.0])
+    assert got["pose"][2] + got["frame"]["at"][2] == pytest.approx(0.0)
+
+
+def test_a_raised_hearth_takes_the_frame_that_leaves_the_cook_on_the_floor():
+    hearth = lambda x, y: .15 if np.hypot(x - 1, y - 2) < .56 else 0.0  # noqa: E731
+    got = hung.over(room(floor=hearth), POT, dict(FIRE, at=[1.0, 2.0, .2]), 0.0)
+    assert .606 - .11 <= got["pose"][2] <= .606 + .04
+    foot = got["pose"][2] + got["frame"]["at"][2]
+    assert foot <= .15 + .02
+
+
+def test_its_cook_never_stands_in_the_wall():
+    cast = room(back=2.3)
+    got = hung.over(cast, POT, FIRE, np.pi)       # asked with its cook behind the hearth, in the wall
+    assert got is not None
+    assert not hung._crosses(cast, SPIT, (1.0, 2.0, 0.0), np.radians(got["pose"][3]), 0.0)
+
+
+def test_no_level_floor_for_its_feet_is_no_place():
+    assert hung.over(room(floor=lambda x, y: 0.4 * x), POT, FIRE, 0.0) is None
+
+
+def test_the_fire_meant_is_the_nearest_open_one():
+    fires = [dict(kind="candle", at=[0, 0, 1]), dict(kind="forge", at=[0, .1, 1]), dict(kind="cook", at=[5, 0, 0]), FIRE]
+    assert hung.fire_of(fires, 0, 0) is FIRE
+    assert hung.fire_of(fires[:2], 0, 0) is None
+
+
+def test_a_pot_on_the_floor_is_said(monkeypatch):
+    monkeypatch.setattr(hung, "_middle", lambda b: {POT: (5, 46, 42.4), SPIT: (0, 0, -14.0)}.get(b, (0, 0, 0)))
+    pot = dict(id="p", base=POT, pos=[0, 0, 0], rot=[0, 0, 0])
+    assert "made to hang" in hung.faults([pot], [])[0][1]
+    spit = dict(id="s", base=SPIT, pos=[5, 46, 14.0], rot=[0, 0, 0])
+    assert "no flame" in hung.faults([pot, spit], [])[0][1]
+    assert hung.faults([pot, spit], [[5, 46, 10]]) == []
+
+
+def test_every_pot_the_words_hold_has_its_frame():
+    words = json.loads((hung.Path(hung.__file__).parent / "words.json").read_text())["pieces"]
+    assert {r["base"] for w, r in words.items() if w.endswith("cooking pot")} == set(hung.frames())

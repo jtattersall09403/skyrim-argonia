@@ -50,7 +50,7 @@ BOWL_FIRE = 20.0      # a pot's flame within this of its bowl, in plan
 BOWL_UP = (5.0, 45.0) # and this far over the pot's origin (Skyrim's: 23 over it)
 SPIT_FIRE = 60.0      # a fire spit's fire within this of its origin (Skyrim's: 12 to 39)
 ABOARD_REACH = 150.0  # aboard, no flame or hearth of ours this near a pot
-SHIP = re.compile(r"ship|barge|boat|galley", re.I)   # a room whose name or source says it is aboard
+SHIP = re.compile(r"ship|barge|boat(?!man|wright|[ -]?build|[ -]?house)|galley", re.I)   # a room whose name or source says it is aboard
 # a cook fire's burner and flame at the maker's scales and height (King of the Murkmire's own, measured on the burners
 # of Helstrom's carried houses: burner 1.1 with FXfireWithEmbersLogs01 at 0.49, its origin 45 over the burner's, in six
 # houses; 1.2 with 0.58 at 49, 1.3 with 0.6 at 51): at scale 1 the flame's ember disc is 184 across and hangs past

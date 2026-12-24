@@ -1,0 +1,12 @@
+{
+ "copy_of": "Skyrim.esm/SolitudeCastleDour",
+ "cut": {
+  "empty": true
+ },
+ "name": "The Hearing",
+ "kit": {
+  "room": "Vicecanons.1"
+ },
+ "music": "hall",
+ "music_why": "the chamber where the Vicecanons who rule Thorn hold their open Hearing: it plays Thorn's hall music (ANW_MUSHall_thorn), as Skyrim's jarls' halls play their own hall type (MUSCastle) while their city's houses play the town's (docs/research/skyrim/hall-music.md)"
+}

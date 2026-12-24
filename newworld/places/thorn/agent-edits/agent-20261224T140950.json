@@ -1,0 +1,53 @@
+{
+ "save_id": "agent-20261224T140950",
+ "place_id": "thorn",
+ "name": "the kit's bed set clear of the wall and the way",
+ "at": "2026-12-24T14:09:50Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "Canal03Return1",
+   "id": "LAY0051A293C3PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -391.44,
+     -252.91,
+     234.08
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -389.88,
+     -245.06,
+     239.11
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-24T14:09:50Z"
+  }
+ ]
+}

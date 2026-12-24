@@ -1,0 +1,11 @@
+{
+ "call": "several",
+ "how_strongly": "light",
+ "why": "The Vicecanons and the families who own the saltrice fields run Thorn (held_by). They have no banner: the city shows them through its watch, their hall and its talk. House Cardruhn has its own rooms and a stall in the market square, and House Ulvarys its counting-house on the quay. The Archwardens hold only Fort Thornmoth, outside the walls, and the Sisei-Xul have no one here.",
+ "shows": [
+  {"way": "guards", "faction": "The Vicecanons of Thorn"},
+  {"way": "hall", "faction": "The Vicecanons of Thorn", "spaces": ["Vicecanons", "ThornPalace", "OldKeep"]},
+  {"way": "members", "faction": "The Vicecanons of Thorn", "count": 2},
+  {"way": "talk", "faction": "The Vicecanons of Thorn", "speakers": 6}
+ ]
+}

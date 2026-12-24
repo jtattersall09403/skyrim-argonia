@@ -1,0 +1,10 @@
+{
+ "copy_of": "Skyrim.esm/WhiterunBelethorsGeneralGoods",
+ "cut": {
+  "empty": true
+ },
+ "name": "Ulvarys Counting-House",
+ "kit": {
+  "room": "Ulvarys"
+ }
+}

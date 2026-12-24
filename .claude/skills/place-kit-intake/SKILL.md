@@ -64,7 +64,14 @@ cannot be written. Commit the place's files as soon as they exist and read them 
 `git ls-tree -r HEAD newworld/places/<place>`: an exclude line in the shared `.git/info/exclude` hides a new folder
 without a word.
 
-A city's occlusion planes (`occlusion.json`) go in once its pieces and ground stand:
+Where one kit draft holds two of our places (Thorn and Fort Thornmoth), or its rooms are on a branch of their own, stage
+it first: `python -m tools.places.kit_stage <draft> <Data> <Interiors> <out> --place <City> --part <Name> x0 y0 x1 y1
+--own <Name> <section words>` writes one `ProjectDraft` whose sections begin with the place's name, the Hist as a piece,
+and each room beside it; every step below reads that folder with `--sections <Name>/`. A kit that paints its interior
+sheets itself paints them before the rooms' export (its `palette.py`); a missing picture shows as a missing texture in
+`data`. When the kit moves to a new commit, export only the models its change names and run the stage again.
+
+A city's occlusion planes (`occlusion.json`, or a light kit's `occluders.json`) go in once its pieces and ground stand:
 `python -m tools.places.kit_intake planes <ProjectDraft> <place>` lays each one that is wholly inside closed solids here
 and prints those that are not. A kit hands over at most 45 in any 25 cells, the biggest first
 (`docs/design/skyrim-asset-methods.md`, 2.9).
@@ -177,8 +184,12 @@ the kit changes a row, plant a place again, alone:
 `python -m tools.places.kit_plants <place> [--draft <the kit's draft folder>] [--rooms A,B] --write`
 
 A plant stands only on bare earth, in a pot or a bed, or in a joint of the paving that the space's record marks as planted
-(`fixture` `joint`, with `why`). The draft check fails a row whose foot is on paving or a floor. Flowers or grass all over
+(`fixture` `joint`, with `why`). A plant in a tree ring, a planter or a bed names that piece as its `fixture` (with `bed` where the soil is open enough for a tree). The draft check fails a row whose foot is on paving or a floor. Flowers or grass all over
 a square are not plant rows: they are grass growing up through the paving (section 5, "Under paving").
+
+`clear-ways` ends by easing the plants out of the doorways: it turns, makes smaller or takes out each plant
+whose real leaves stand in a street door's way (`kit_plants <place> --doorways` is that step alone); what it takes out is listed in place.json `kit.plants_out`, so the next
+taking-in leaves it out. Add there, with a line to the kit agents, a plant the kit stood on bare paving.
 
 A kind or a size no held plant fits stops the intake, and the row goes back to the kit agents. A city whose export still
 holds plants of its own, or pots with nothing in them, goes back the same way
@@ -261,7 +272,9 @@ kit's, never placed, moved, swapped or fitted by us, and an opening it left with
 a room is paired, the second and the third with the first.
 
 `python -m tools.places.kit_intake clear-ways <place>` then gives each door its way: what stands in the first steps out
-of a leaf is moved aside, each arrival looks into the open room or street, and each signpost stands on the paving. Run
+of a leaf is moved aside, each arrival looks into the open room or street, an arrival the kit set in a wall or off the
+floor is set at the free spot nearest a step in from its door, and each signpost stands on the paving. It prints each
+door with no free spot: a leaf its own house walls over goes back to the kit agents by name. Run
 it after every `refs`. The plugin is refused while an inn has no bed to rent, so the inn is the first room furnished; until
 then `build --keep-going` gives the walking mesh the people's spots need.
 
@@ -270,11 +283,26 @@ metre of its floor a person can reach, and lists each model of a kit that shows 
 piece of furniture whoever placed it. The game does not draw a back, so a listed table has no top. Run it when the rooms
 are taken in and again when they are furnished; a listed model goes back to its kit as in 5a, step 1.
 
+A finding on a room's models waits for the kit's next commit and holds nothing else up: the rooms' records, doors and
+homes stay, the outdoors goes on, and only the models whose names changed are taken again. A basin's water (a cistern,
+a well, a pool) is a round water disc of ours only where a held one fits the basin; otherwise it is asked of the kit.
+
 A bed or a seat the kit modelled itself is taken in as furniture, never as a static: nobody can lie or sit on a static.
 Its row (`kits/core/furnish/made/<city>.json` in the kit) says `enter`, and `lie` or `sit`.
 `tools/places/ware/use.py` `use_of(row)` gives the held record it is copied from and the marker, whose heading looks to a
 sleeper's feet and the way a sitter faces; `tools/places/ware/build.py` `seated` writes the marker into the model. A row
 without `lie` or `sit`, or a model without a solid of its own, goes back to the kit agents.
+
+A bunk the kit built into a room's own model is a bed people sleep in: say each such model in place.json
+`kit.built_beds` (`form`, `lie` and `enter`, read from its triangles) and run `python -m tools.places.kit_beds <place>`
+after the rooms are taken in. It gives the model its place to lie down, makes its rows furniture and leaves every room's
+rows in the canonical text.
+
+A new outside is taken by `refs`, then `clear-ways`; a new set of rooms by `rooms`, then `kit_beds`, then `clear-ways`. Rows are only ever
+written by the tools or through `hands.write_rows`; after any change run the rules it reaches alone (`draft check <place> --only ...`), the whole check once
+before the place is built.
+
+The kit's rooms are exported from its checkout one or two at a time: one export of a whole city holds the machine.
 
 ## 5. The ground
 
@@ -308,7 +336,8 @@ Giovesse, South Watch) read one grid, so one formula gives every place the same 
    face's vertex would slope out past the face across the 128-unit step and stand in front of the wall as spikes (the
    Spice market podium, 784 over a 176 street). A slope gentler than that keeps LAND's height at every foot.
 5. `python -m tools.places.kit_ground` gives each cell to the one place whose kit rows already hold it, else to the
-   place whose pin is nearest its middle, and with `--write` writes into each place's `land.jsonl` only the kit rows
+   place whose pin is nearest its middle (to deal a cell again after a pin was set or moved, drop the kit rows of both
+   places first), each check reading the neighbour's rows beside the place's own, and with `--write` writes into each place's `land.jsonl` only the kit rows
    whose vertices change (rewritten where they stand, a new cell appended, a cell gone dropped): every other line
    stays byte for byte, and it prints the count per place. A vertex on the edge of two cells is written in both with
    its one value; no other place writes in a cell it does not hold. The province's base is never touched. Then
@@ -478,8 +507,9 @@ the built mesh, once the cast has its days and before the place is handed on:
    reaches, through its doors. It names each spot `off` the mesh, `cut off`, with `no way out` of its room, `in a solid`, or
    `beside a shut island`. Cure every one: `--fix` moves the points written in `people.jsonl`; a stop that is a room
    alone stands on its door's arrival, so its cure is the room's floor or door (`place-streets`, A room's walking
-   mesh). Where a quest places the
-   same person, its row in `quests.jsonl`, the quest's placement words and the promise row take the same spot.
+   mesh). `--fix` then stands apart every two people who keep to one spot at one hour, on the free floor beside it: people
+   are given the place's named spots freely, and this makes them each their own. Where a quest places the
+   same person, that person keeps the spot, and its row in `quests.jsonl`, the quest's placement words and the promise row take the same.
 3. A shut shell carries no walking mesh: the build drops the mesh inside one (`tools/places/shut_in.py`) and the
    `navmesh` check fails one that is left. A building that should be entered needs its door or its open side, never
    mesh left inside its walls.
@@ -523,4 +553,5 @@ the place is first built, as the innkeeper's `room_bed`: the build stops without
 ## Tested on
 
 `python3 -m pytest tools/tests/test_kit_intake.py tools/tests/test_kit_services.py tools/tests/test_kit_lights.py
-tools/tests/test_kit_ground_walked.py tools/tests/test_kit_economy.py tools/tests/test_places_people_mesh.py`; then the place's build and `draft check` (`place-check`).
+tools/tests/test_kit_ground_walked.py tools/tests/test_kit_economy.py tools/tests/test_places_people_mesh.py
+tools/tests/test_kit_stage.py tools/tests/test_places_kit_plants.py`; then the place's build and `draft check` (`place-check`).

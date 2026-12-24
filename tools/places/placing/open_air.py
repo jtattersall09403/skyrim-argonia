@@ -39,6 +39,8 @@ def moved(rows: list, by) -> list:
         at = r.get("put_at") or {}
         if at.get("pose"):
             at["pose"] = [*(np.asarray(at["pose"][:3], float) + by).tolist(), at["pose"][3]]
+        if at.get("frame"):
+            at["or"] = [[*(np.asarray(q[:3], float) + by).tolist(), q[3]] for q in at["or"]]
         if at.get("cord"):
             at["cord"] = [at["cord"][0], (np.asarray(at["cord"][1], float) + by).tolist()]
     return rows
@@ -200,6 +202,7 @@ def take(place: str, space: str, folder: Path, draft: Path, out: Path, look=None
     back.update({i: w for i, w in why.items() if i not in stands})
     key = {**{r["piece"]: None for r in rows if r["id"] in stands}, **key}      # what the city modelled stands there already, under its own ref
     new = [r for r in things(record, dict(furnish, things=rows), laid, key) if r["id"] not in stands]
+    back.update(laid.unhung)
     for r in new:
         r.pop("takes", None)
     roles = {**json.loads((HERE / "goods.json").read_text())["roles"], **compose.palette(asked["palette"])}
@@ -253,7 +256,7 @@ def take(place: str, space: str, folder: Path, draft: Path, out: Path, look=None
                counts=full["counts"], walking=full["walking"].get("own") or [], seconds=round(time.time() - t0, 1), solve=full["seconds"], peak_gb=full["peak_gb"],
                containers={r["id"]: {k: r.get(k) for k in ("owner", "contents", "lock")} for r in rows if r.get("role") == "container"},
                people=[dict(q, at=q["at"]) for q in record.get("people") or []], shots=drawn.get("shots") or [],
-               loose=sorted(r["id"] for r in full["things"] if r["result"] == "PLACED" and r["id"] not in was and not r["id"].endswith(".cord")))
+               loose=sorted(r["id"] for r in full["things"] if r["result"] == "PLACED" and r["id"] not in was and not r["id"].endswith((".cord", ".frame"))))
     if must:
         (out / "ops.json").unlink(missing_ok=True)
     (out / "taken.json").write_text(json.dumps(got, indent=1))

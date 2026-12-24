@@ -1,0 +1,30 @@
+{
+ "call": "one",
+ "how_strongly": "full",
+ "why": "The Archwardens' garrison holds the fort and its cells, takes the toll on the road into Thorn and answers to nobody in the city (held_by). The captain, the quartermaster, the gaoler and every soldier are its own.",
+ "shows": [
+  {
+   "way": "guards",
+   "faction": "The Archwardens"
+  },
+  {
+   "way": "members",
+   "faction": "The Archwardens",
+   "count": 8
+  },
+  {
+   "way": "hall",
+   "faction": "The Archwardens",
+   "spaces": [
+    "MothBarracks",
+    "MothCaptain",
+    "MothBond"
+   ]
+  },
+  {
+   "way": "talk",
+   "faction": "The Archwardens",
+   "speakers": 3
+  }
+ ]
+}

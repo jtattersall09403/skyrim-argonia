@@ -1,0 +1,10 @@
+{
+ "copy_of": "Skyrim.esm/AbandonedPrison01",
+ "cut": {
+  "empty": true
+ },
+ "name": "Fort Lock-Up",
+ "kit": {
+  "room": "MothBond"
+ }
+}

@@ -17,7 +17,8 @@ A spot is right when it stands on the island of the walking mesh the place's arr
 
 Prints the faults, one a line (`--all`: every spot), then the count for each place; exit 1 when there is one. `--fix`
 moves each spot written as a point in `people.jsonl` onto the nearest mesh the arrival reaches, a body clear of its edge
-where the mesh is wide enough, within MOVE and with no solid between: the ones it cannot, it says, to be set by hand.
+where the mesh is wide enough, within MOVE and with no solid between, then stands apart every two people who keep to one
+spot at one hour (`apart`): the ones it cannot, it says, to be set by hand.
 The build's `people` check runs the same rule on every kit-built place."""
 from __future__ import annotations
 
@@ -34,6 +35,7 @@ OFF = 41.2      # a body's width (2 x reach.ACTOR_RADIUS): farther off, the game
 ROOM = 16.0     # a solid nearer than this to a point leaves no room for the walking body (its capsule's radius is 20.6)
 MOVE = 128.0    # --fix moves a spot no farther than this
 INSET = 24.0    # and this far in from the mesh's edge
+APART = 72.0    # two people who keep to one spot at one hour are stood this far from each other
 
 
 def _tri_d(geo, p, at) -> np.ndarray:
@@ -196,16 +198,22 @@ def faults(ctx, comp: dict) -> list[str]:
             f"(python -m tools.places people_mesh {ctx.get('place_id', '<place>')})" for r in judged(ctx, comp) if r["fault"]]
 
 
-def landing(ctx, comp: dict, space: str, pos, walls: np.ndarray | None) -> list[float] | None:
+def landing(ctx, comp: dict, space: str, pos, walls: np.ndarray | None, taken=(),
+            move: float = MOVE) -> list[float] | None:
     """The nearest point of the arrival's island to a spot, INSET in from the mesh's edge where it is that wide, with
-    no solid between (`walls`: segments the solids make at a body's height), unless the spot is itself in a solid."""
+    no solid between (`walls`: segments the solids make at a body's height), unless the spot is itself in a solid;
+    APART or more from each point of `taken`."""
     from tools.places import check as C, reach as R
     home = arrival_island(ctx, comp)
     best = (math.inf, None)
-    off = np.arange(-MOVE, MOVE + 1, 8.0)
+    off = np.arange(-move, move + 1, 8.0)
     grid = np.stack(np.meshgrid(off, off), axis=-1).reshape(-1, 2)
-    grid = grid[np.hypot(*grid.T) <= MOVE] + np.asarray(pos[:2], float)
-    for n in C.nav_index(ctx).around(space, pos, MOVE):
+    grid = grid[np.hypot(*grid.T) <= move] + np.asarray(pos[:2], float)
+    for t in taken:
+        grid = grid[np.hypot(*(grid - np.asarray(t[:2], float)).T) >= APART]
+    if not len(grid):
+        return None
+    for n in C.nav_index(ctx).around(space, pos, move):
         g = n._geom()
         at = [int(i) for i in np.flatnonzero(np.abs(g[3] - pos[2]) <= C.STOP_LEVEL) if comp.get((n.fk, int(i))) == home]
         if not at:
@@ -268,6 +276,49 @@ def fix(ctx, comp: dict) -> tuple[list[str], list[str]]:
     return moved, owed
 
 
+def apart(ctx, comp: dict) -> tuple[list[str], list[str]]:
+    """No two people on one spot at one hour: (who was stood beside, what a hand must set). A person a quest places keeps
+    the quest's spot, then the first in the file; each later one who keeps to a spot within a body's width of theirs at the
+    same hour is stood on the nearest free floor of the arrival's island, APART from everyone there then, no wall between."""
+    from tools.places import hands, life, shut_in
+    f = Path(ctx["place_dir"]) / "people.jsonl"
+    rows = [json.loads(x) for x in f.read_text().splitlines() if x.strip()]
+    qf = f.with_name("quests.jsonl")
+    quest = [json.loads(x) for x in qf.read_text().splitlines() if x.strip()] if qf.exists() else []
+    fixed = [q["pos"] for q in quest if q.get("pos") and "npc." in str(q.get("ref"))]
+
+    def stays(p):
+        got: dict = {}
+        for s in p.get("routine") or []:
+            at = s.get("at") or {}
+            if s.get("kind") in life.STAY and at.get("pos") and (at.get("radius") or 0) < life.ROAM:
+                got.setdefault((at["space"], *(round(v) for v in at["pos"])), set()).update((s["start"] + h) % 24 for h in range(s["hours"]))
+        return got
+
+    def placed(p):
+        return any(math.dist(k[1:3], q[:2]) < 2 for k in stays(p) for q in fixed)
+    taken, moved, owed = [], [], []
+    for p in sorted(rows, key=lambda p: not placed(p)):
+        for (space, *pos), hours in stays(p).items():
+            there = [t for sp, t, h in taken if sp == space and h & hours and math.dist(t[:2], pos[:2]) < 4 * MOVE]
+            if any(math.dist(t[:2], pos[:2]) < life.BODY for t in there):
+                walls = shut_in.walls_near(shut_in.solids(ctx), pos, 4 * MOVE) if space == "exterior" else None
+                q = landing(ctx, comp, space, pos, walls, there) or landing(ctx, comp, space, pos, walls, there, 3 * MOVE)
+                line = f"{p.get('name')}: {pos} in {space}"
+                if q is None:
+                    owed.append(f"{line}: no free floor within {say(3 * MOVE)}")
+                    continue
+                for a in _points(p):
+                    if a.get("space") == space and [round(v) for v in a["pos"]] == pos:
+                        a["pos"] = q
+                moved.append(f"{line} -> {q}")
+                pos = q
+            taken.append((space, pos, hours))
+    if moved:
+        hands.write_rows(f, rows)
+    return moved, owed
+
+
 def _points(p: dict) -> list[dict]:
     """Every {space, pos} a person's row stands them at: work, home, each stop, each patrol point."""
     pts = p.get("patrol") or []
@@ -304,6 +355,9 @@ def main(argv: list[str]) -> int:
         if o.fix and wrong:
             moved, owed = fix(ctx, comp)
             print("\n".join([f"moved {x}" for x in moved] + [f"by hand: {x}" for x in owed]))
+        if o.fix:
+            moved, owed = apart(ctx, comp)
+            print("\n".join([f"stood beside {x}" for x in moved] + [f"by hand: {x}" for x in owed]))
     return 1 if bad else 0
 
 

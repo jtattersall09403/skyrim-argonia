@@ -1,0 +1,10 @@
+{
+ "copy_of": "Skyrim.esm/WhiterunAmrensHouse",
+ "cut": {
+  "empty": true
+ },
+ "name": "A Rented Room",
+ "kit": {
+  "room": "Canal04Return1.3"
+ }
+}

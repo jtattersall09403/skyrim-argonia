@@ -62,6 +62,7 @@ def graded(A: np.ndarray, pick: np.ndarray, near: np.ndarray, seed: int = 3) -> 
     eased = np.minimum(nd.gaussian_filter(B - A, 1.2), 0) * np.clip((near - APRON) / 256, 0, 1)      # no crease at its top
     C = np.where(wet | (near < APRON), A, A + eased)
     C = np.where(d <= 256, np.minimum(C, B), C)
+    C = np.where(wet, A, np.maximum(C, np.minimum(A, 16.0)))          # dry ground stays dry beside a channel that stands above the sea
     return np.round((C - A) / 8) * 8
 
 

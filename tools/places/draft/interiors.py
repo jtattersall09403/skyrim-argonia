@@ -26,7 +26,7 @@ from tools.places.draft.io import Bundle, mint
 
 DIRECTIONAL = {"door", "building", "static", "furniture", "activator"}
 
-BED = re.compile(r"bed(?!side)|bedroll|hammock|sleep", re.I)
+BED = re.compile(r"bed(?!side)|bedroll|bunk|hammock|sleep", re.I)
 DOUBLE = re.compile(r"double|dbl", re.I)
 
 
