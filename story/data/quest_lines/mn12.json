@@ -1,0 +1,384 @@
+{
+ "topic.mn12-captain-meets": {
+  "speaker": "npc.mn.chalkmoth-captain",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "Strangers can sleep in the barracks, if they serve the Toh-Reel-Ka. The keep is shut."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn12-captain-price": {
+  "speaker": "npc.mn.chalkmoth-captain",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "I serve the Toh-Reel-Ka. I want to see the keep.",
+    "lines": [
+     "Then you're welcome to a bed in my barracks. The keep is another matter.",
+     "Three Sarpa raiders are robbing the chalk carts on the western approach, just outside my walls. I need all my men up on the wall. Until the robbing stops, I won't open the keep to anyone I don't know.",
+     "Kill all three of them. When it's done, I'll hand you my key to the keep and a hundred gold. Don't waste your time on the lock. That door has never been picked.",
+     "The Toh-Reel-Ka has its own gaoler under the keep. He comes and goes by a trapdoor behind the barracks. He doesn't even ask me for a key. In my own fort!"
+    ],
+    "facts": [
+     "fact.mn12.price"
+    ]
+   }
+  ]
+ },
+ "topic.mn12-captain-waiting": {
+  "speaker": "npc.mn.chalkmoth-captain",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "What has happened out on the western approach?"
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn12-sarpa": {
+  "speaker": "npc.mn.chalkmoth-captain",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Who are the Sarpa?",
+    "lines": [
+     "They're Argonians from the western part of the mesa. They live by robbing people on the road.",
+     "When I last looked over the wall, these three were sitting beside a cart on the approach, west of here. They had already emptied it. One of them has a bow. Kill all three and I'll open the keep to you."
+    ],
+    "facts": [
+     "fact.mn12.price"
+    ]
+   }
+  ]
+ },
+ "topic.mn12-captain-paid": {
+  "speaker": "npc.mn.chalkmoth-captain",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "The three raiders on the western approach are dead.",
+    "lines": [
+     "I saw it from the wall. That was well done. Here is my key to the keep. Here is your hundred gold.",
+     "If you mean to poke about in there, listen first. The stair to the cellar goes down from the quartermaster's store. The cellar is the old prison. The order has its own gaoler at the bottom.",
+     "My leave stops at the door of that store. Anyone caught breaking in there is a thief. Theyne Indarys, the quartermaster, carries the key to it. He likes gold."
+    ],
+    "facts": [
+     "fact.mn12.stair-in-store"
+    ]
+   }
+  ]
+ },
+ "topic.mn12-captain-after": {
+  "speaker": "npc.mn.chalkmoth-captain",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "The carts are rolling again. That's your doing."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn12-captain-end": {
+  "speaker": "npc.mn.chalkmoth-captain",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "Have you come to train on the wall?"
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn-fort-chalkmoth": {
+  "speaker": "npc.mn.chalkmoth-captain",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "What is Fort Chalkmoth?",
+    "lines": [
+     "The Imperial Legion built it. Then the Legion marched away and left it. We Archwardens have manned it ever since. We take a toll from the chalk carts and we watch for the Sarpa.",
+     "There's a prison under the keep. That part belongs to the Toh-Reel-Ka. I don't go down there."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn12-captain-who": {
+  "speaker": "npc.mn.chalkmoth-captain",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Who are you?",
+    "lines": [
+     "I'm Sakeeus-Wan, the wall captain. My father was wall captain here before me.",
+     "I train the archers up on the wall. If you can pay my fee, I'll train you too."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn12-qm-meets": {
+  "speaker": "npc.mn.chalkmoth-quartermaster",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "What will it be? Iron, steel or arrows?"
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn12-qm-after": {
+  "speaker": "npc.mn.chalkmoth-quartermaster",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "Whatever it is that you've been doing in my store, I didn't see you do it."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn12-qm-end": {
+  "speaker": "npc.mn.chalkmoth-quartermaster",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "Back again, I see. Do you need arrows?"
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn12-quartermaster-who": {
+  "speaker": "npc.mn.chalkmoth-quartermaster",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Who are you?",
+    "lines": [
+     "Theyne Indarys. I'm the quartermaster of this fort. I'm also its smith, so the arrows and the steel are both my concern.",
+     "I don't suppose you were expecting a Dunmer. I came up here with a caravan and I fully intended to leave with it. Then I discovered that the pay at the fort was regular, so I stayed."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn12-qm-store": {
+  "speaker": "npc.mn.chalkmoth-quartermaster",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "I need to see what is in your store.",
+    "lines": [
+     "Do you? The captain may have given you leave to walk about the keep, but his leave doesn't cover my store.",
+     "There is a stair in there that goes down to the order's prison. What happens at the bottom of it is no business of mine.",
+     "Of course, I could be paid to look the other way. I'd want a hundred and fifty gold. For that you would have my key as well."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn12-qm-persuade": {
+  "speaker": "npc.mn.chalkmoth-quartermaster",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "The order's business is down that stair, and so is mine.",
+    "lines": [
+     "I can't very well argue with that. The jars in my store belong to the order. If the order wants to look at its own jars, that's up to the order.",
+     "Here's the key. When you find out what is down there, I'd rather not be told."
+    ],
+    "facts": []
+   },
+   {
+    "variant": "fail",
+    "prompt": "The order's business is down that stair, and so is mine.",
+    "lines": [
+     "Is it? People from the order don't usually have to ask me for the key.",
+     "You would have to argue it a good deal better than that before I believed you. Failing that, I'd still accept your gold."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn12-qm-pay": {
+  "speaker": "npc.mn.chalkmoth-quartermaster",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Here is a hundred and fifty gold for your key. (150 gold)",
+    "lines": [
+     "Let me count it. A hundred and thirty, a hundred and forty, a hundred and fifty. It's all here.",
+     "This is the key to the store. If the captain should ask me, I haven't seen anyone."
+    ],
+    "facts": []
+   },
+   {
+    "variant": "fail",
+    "prompt": "Here is a hundred and fifty gold for your key. (150 gold)",
+    "lines": [
+     "That is not a hundred and fifty. I count what I'm given, you know. Bring me the full sum and you can have the key."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn12-jars": {
+  "speaker": "npc.mn.chalkmoth-quartermaster",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Why are there jars of Hist sap in your store?",
+    "lines": [
+     "I store them for the order. Every season until this one, a load of them was brought up the mesa road. Each jar has a tag on it with the name of Jal-Veesa.",
+     "The order's people carry them down that stair full and bring them back empty. This fort doesn't have a Hist, so it isn't for ours. The people here go to the tree at Noota Nara.",
+     "I never asked what they do with the sap. I'd advise you not to ask either."
+    ],
+    "facts": [
+     "fact.mn12.jal-veesa-sap"
+    ]
+   }
+  ]
+ },
+ "topic.mn12-qm-intruder": {
+  "speaker": "npc.mn.chalkmoth-quartermaster",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "You don't belong to the garrison. Fortunately for you, I haven't seen you."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn12-gaoler-closed": {
+  "speaker": "npc.mn.tsleel-vaku",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "That's far enough. The cellar is closed. It is closed to you as well, whoever you serve.",
+     "I have no key, so there is no use in trying to take it from me. Never-Writes-Twice has the only key to this door.",
+     "Anyone can come down here and say that they belong to the order. The ones I believed could prove it with a spell. They could calm me, or they could put heart in me. If you did that, I might believe you."
+    ],
+    "facts": [
+     "fact.mn12.closed",
+     "fact.mn12.calm-me"
+    ]
+   }
+  ]
+ },
+ "topic.mn12-gaoler-persuade": {
+  "speaker": "npc.mn.tsleel-vaku",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "I've come a long way. Tell me who is down there.",
+    "lines": [
+     "I can see that you have. I will tell you this much.",
+     "They sleep and they dream. That is all they do down there.",
+     "Don't ask me for more. I have said too much already."
+    ],
+    "facts": [
+     "fact.mn12.they-dream"
+    ]
+   },
+   {
+    "variant": "fail",
+    "prompt": "I've come a long way. Tell me who is down there.",
+    "lines": [
+     "Many people have come a long way to stand where you are. You would need better words than those to make me talk about it. Go back up the stair."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn12-gaoler-test": {
+  "speaker": "npc.mn.tsleel-vaku",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Do you believe me now?",
+    "lines": [
+     "Yes. I felt the spell, so I believe you. I'll tell you what I would tell one of our own.",
+     "The ones behind this door are asleep and dreaming. They do nothing else in there.",
+     "The door stays shut all the same."
+    ],
+    "facts": [
+     "fact.mn12.they-dream"
+    ]
+   },
+   {
+    "variant": "fail",
+    "prompt": "Do you believe me now?",
+    "lines": [
+     "No. I feel no different. If you had cast a spell on me, I would feel calmer than this, or braver."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn12-gaoler-again": {
+  "speaker": "npc.mn.tsleel-vaku",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "The cellar is still closed. I can't change that for you."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn12-gaoler-end": {
+  "speaker": "npc.mn.tsleel-vaku",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "Please go back up. Let the ones behind this door rest."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn12-gaoler-who": {
+  "speaker": "npc.mn.tsleel-vaku",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Who are you?",
+    "lines": [
+     "My name is Tsleel-Vaku. I'm a gaoler of the Toh-Reel-Ka. This door is all I do.",
+     "I have stood in front of it for years. When I go to my bed, I lie awake and think about it."
+    ],
+    "facts": []
+   }
+  ]
+ }
+}

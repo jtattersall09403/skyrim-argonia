@@ -14,7 +14,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
 
 ## Who you are to talk to (dialogue-write, "Who a person is")
 - situation now: he stores what the order sends and has decided not to wonder about it
-- attitude to a stranger: guarded
+- attitude to a stranger: civil
 - knows and cares about: a tidy store; coin; staying out of the order's business
 - register: arch; replies sit at the middle to long end of each kind's length (a greeting about 6 words, a topic 26 to 70, directions about 52), in full plain sentences
 - why: he can be bought because he thinks that everyone else in the fort already has been
@@ -105,7 +105,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `fact.mn12.price`: The wall captain will open the keep to a Toh-Wo once the three Sarpa raiders on the western approach are dead; until then a Toh-Wo may only sleep in the barracks.
   - `fact.mn12.stair-in-store`: The stair down to the cellar starts in the quartermaster's store, behind an Adept lock; the quartermaster carries its key.
 
-### (greeting) (`topic.mn12-qm-end`; stages [90, 95]; not essential)
+### (greeting) (`topic.mn12-qm-end`; stages [90]; not essential)
 - Intent: Theyne Indarys, to someone who has been here before. Tells: he asks if they need arrows. Does: nothing.
 - May state:
 - Theyne Indarys's knowledge at stage 90:

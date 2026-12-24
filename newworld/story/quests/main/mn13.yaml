@@ -177,7 +177,7 @@ cast:
     role: steward of Bell Station; she weighs the finds and sells potions of waterbreathing
     personality:
       situation: she has run a station of four people on a bare rock for nine years
-      attitude: brisk with customers, fond of her divers
+      attitude: civil
       cares: who has come back up
       register: brisk
       why: she has had to write to two families and does not want to do it again
@@ -195,7 +195,7 @@ cast:
     role: head diver of Bell Station
     personality:
       situation: he is off the rope today with a bad ear
-      attitude: easy, a bit envious of anyone about to dive
+      attitude: warm
       cares: the gate at Teku-Sul
       register: plain
       why: he has touched it and it was warm
@@ -213,7 +213,7 @@ cast:
     role: the ghost of a priestess of the last king
     personality:
       situation: she has stood before the gate since she helped to shut it
-      attitude: patient; pleased to be asked something
+      attitude: civil
       cares: whether the world up there is still worth opening the gate for
       register: careful
       why: she has had a very long time to choose her words
@@ -235,7 +235,7 @@ cast:
     role: the order's officer
 things:
 - id: door.mn.kings-gate
-  kind: activator
+  kind: door
   name: Kings' Gate
   source: the place's own great gate (sunken-ruin-23-m112), stated alike in MN13, MN17 and MN18
   where: at the end of the gallery in the Halls of Teku-Sul Spire
@@ -414,7 +414,7 @@ placements:
     place: sunken-ruin-23-m112
     room: Teku-Sul Halls
     rule: navmesh
-    need: before the gate, facing the way the player comes
+    need: to one side of the Kings' Gate, clear of its sockets, facing the way the player comes
   waits:
     from: 0
     to: 90
@@ -690,8 +690,8 @@ stages:
   journalText: One of the seven towers on the marker stone is cut deeper than the rest, and its top is cut off short. Never-Writes-Twice
     wants to know which of the drowned spires off Lilmoth it is. Meer-Tasi, the steward of the divers at Bell Station, should
     be able to tell me. I go by the rootworm to Tsonac and the raft to Thorn, then by boat to Archon and on to Lilmoth. Another
-    boat runs from Lilmoth out to the station. The fares come to a hundred and thirty gold. My own errand to Fort Chalkmoth
-    can wait or come first.
+    boat runs from Lilmoth out to the station. The fares come to 130 gold. My own errand to Fort Chalkmoth can wait or come
+    first.
   onEnter:
   - grantMapMarker: marker.mn13.bell-station
   objectives:
@@ -758,6 +758,7 @@ stages:
     to: bell-station
     lines:
     - topic.mn13-way
+    - topic.mn13-on-foot
     routes:
     - - by: rootworm
         to: tsonac
@@ -873,11 +874,12 @@ stages:
 - id: 20
   place: sunken-ruin-23-m112
   journal: text.journal.mn13.20
-  journalText: The tower I want is Teku-Sul Spire, the one with its top broken off, and it is the farthest of the seven from
-    Bell Station. I go down through the hole in the rock under the bell and follow the weighted rope to a ledge, then swim
-    south-west. I stay high over a black trench, because of the dreugh along its edge, and go on past a wreck with a crane.
-    The way in is beside the fallen top. The necklace on the steward's counter lets its wearer breathe water. The dead in
-    the east halls don't lie still. I want the great gate at the bottom, which the divers have never been able to open.
+  journalText: I need to reach Teku-Sul Spire, the tower with its top broken off. It is the farthest of the seven from Bell
+    Station. The way there is down through the hole in the rock under the bell and along the weighted rope to a ledge, then
+    south-west. I should stay high over a long black trench, because of the dreugh along its edge, and go on past a wreck
+    with a crane. The way in is beside the fallen top. If I can't breathe water, I can wear the necklace from the steward's
+    counter. The dead in the east halls don't lie still. I have to find the great gate at the bottom, which the divers have
+    never been able to open.
   onEnter:
   - grantMapMarker: marker.mn13.teku-sul
   - setFlag:
@@ -988,12 +990,11 @@ stages:
 - id: 30
   place: helstrom
   journal: text.journal.mn13.30
-  journalText: The Kings' Gate at the bottom of Teku-Sul shuts off the way to the Root. It opens when three seal-stones are
-    set in its sockets, and only when all three are. Sul-Xeeth, the ghost of a priestess, stands in front of it, and she says
-    that one stone is in the warden's vault at Blackrose Prison. One is in Orestheia, the Kothringi city in the heart of Murkwood,
-    behind a door that opens to music. The last is in the deepest hall of Vorannuhl. I should tell Never-Writes-Twice in the
-    Runners' Room in Helstrom. From Lilmoth the boats go back by Archon and Thorn, the way I came, for the same hundred and
-    thirty gold.
+  journalText: The Kings' Gate at the bottom of Teku-Sul shuts off the way to the Root. It opens when all three seal-stones
+    are set in its sockets. Sul-Xeeth, the ghost of a priestess, stands beside it. She told me that one stone is in the warden's
+    vault at Blackrose Prison. One is in Orestheia, the Kothringi city in the heart of Murkwood, behind a door that opens
+    to the knights' music. The last is in the deepest hall of Vorannuhl, a Velothi ruin in the east. I should tell Never-Writes-Twice
+    in the Runners' Room in Helstrom. From Lilmoth I can go back by boat to Archon and Thorn for the same 130 gold.
   objectives:
   - id: report
     text: text.objective.mn13.report
@@ -1045,6 +1046,7 @@ stages:
     to: helstrom
     lines:
     - topic.mn13-way
+    - topic.mn13-on-foot
     routes:
     - - by: foot
         to: bell-station
@@ -1073,13 +1075,12 @@ stages:
 - id: 90
   place: helstrom
   journal: text.journal.mn13.90
-  journalText: Never-Writes-Twice made me a Reel-Ka, a Warrior, which is the third rank of the Toh-Reel-Ka. She gave me three
-    hundred gold and the armour that goes with it. She wants all three seal-stones, in any order, and she wants them before
-    the Unbound have them. No one is to go near the gate until she has all three in her hands. The door in Orestheia opens
-    to the knights' music, and that is still played in one place, the crypt under the stage of Kyrenos, a ruined music-hall.
-    Blackrose Prison is just east of Blackrose, over the marsh from the quay. Vorannuhl is on the south slope of the mesa,
-    east of Noota Nara. Orestheia is in the deep marsh south-east of Helstrom, past Ixu-Maan and Gaxu-Reet, and Kyrenos is
-    west of Kharaxos.
+  journalText: Never-Writes-Twice made me a Reel-Ka, a Warrior, which is the third rank of the Toh-Reel-Ka. She gave me 300
+    gold and the armour that goes with it. She wants all three seal-stones, in any order, before the Unbound have them. She
+    told me to stay away from the gate until all three are in her hands. The door in Orestheia opens to the knights' music.
+    That music is still played in the crypt under the stage of Kyrenos, a ruined music-hall. Blackrose Prison is just east
+    of Blackrose, over the marsh from the quay. Vorannuhl is on the south slope of the mesa, east of Noota Nara. Orestheia
+    is in the deep marsh south-east of Helstrom, past Ixu-Maan and Gaxu-Reet, and Kyrenos is west of Kharaxos.
   onEnter:
   - setFactionRank:
     - faction.toh-reel-ka
@@ -1123,8 +1124,8 @@ stages:
 - id: 95
   place: helstrom
   journal: text.journal.mn13.95
-  journalText: Never-Writes-Twice is dead. She was the only one in the Toh-Reel-Ka who could read the old kings' signs, and
-    without her I can't follow the trail of the Eye any further.
+  journalText: Never-Writes-Twice is dead. Nesh-Deeka left the reading of the knights' map to her, and without her I can't
+    follow the trail of the Eye any further.
   ending: failed
   endingId: e-officer-dead
   information:
@@ -1198,6 +1199,17 @@ topics:
     Go by Tsonac and Thorn, then by boat to Archon and to Lilmoth, and take the station''s own boat from Lilmoth''s quay.
     It''s a hundred and thirty gold in fares. Look for one great bell on a bare rock. Do not tell the steward what the order
     wants it for. Does: sets stage 10.'
+  new: true
+- id: topic.mn13-on-foot
+  label: How do I walk to Lilmoth?
+  person: npc.mn.never-writes-twice
+  stages:
+  - 10
+  essential: false
+  intent: 'Never-Writes-Twice. Tells: the rootworm to Korydon, then south over the blackwater swamps, past the outpost of
+    Orji-Hael, to Blackrose. From there the road south-east, by the signposts for Amalaja. From Amalaja south-east over a
+    river and an estuary to Karketa, and the road east from Karketa ends at Lilmoth. The station is only reached by its boat.
+    Does: nothing.'
   new: true
 - id: topic.mn13-nwt-waiting
   label: (greeting)
@@ -1543,6 +1555,10 @@ topics:
   intent: 'The Ghost of Sul-Xeeth, to a player who has been here before. Tells: she asks if they have brought the stones.
     Does: nothing.'
   new: true
+  when:
+    flag:
+    - flag.main.three-stones
+    - false
 - id: topic.mn13-report
   label: The gate to the Root needs three stones, and I know where they are.
   person: npc.mn.never-writes-twice

@@ -1,0 +1,533 @@
+{
+ "topic.mn13-steward-meets": {
+  "speaker": "npc.mn.meer-tasi",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "Are you buying or diving?"
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn13-which-tower": {
+  "speaker": "npc.mn.meer-tasi",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Which of the drowned towers has its top cut off?",
+    "lines": [
+     "That's Teku-Sul Spire. If you saw it carved like that, the carver made no mistake. Its top has broken off.",
+     "Go down through the hole in the rock under the bell and follow the weighted rope to the ledge. Swim south-west and cross a long black trench. Stay high above it, because dreugh live along the edge. Past it there's a wreck with a crane. The next thing standing is Teku-Sul, the farthest of the seven spires. Its broken top lies beside it. The way in is next to that. There's air in the halls, but it's our longest dive.",
+     "My divers have cleared the upper floors, but they've never got the great gate at the bottom open. The dead who served the priests walk the east halls. They attack whoever they see. I won't send a diver with you.",
+     "Take the necklace on my counter if you can't breathe water. It belonged to a diver who went down without it."
+    ],
+    "facts": [
+     "fact.mn13.teku-sul",
+     "fact.mn13.dive",
+     "fact.mn13.attendants"
+    ]
+   }
+  ]
+ },
+ "topic.mn13-steward-after": {
+  "speaker": "npc.mn.meer-tasi",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "Have you got what you need to breathe down there?"
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn13-steward-end": {
+  "speaker": "npc.mn.meer-tasi",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "There you are, up here and breathing. I'm glad to see it."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn13-steward-who": {
+  "speaker": "npc.mn.meer-tasi",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Who are you?",
+    "lines": [
+     "I'm Meer-Tasi, the steward here. The merchants of Lilmoth own the boat and the bell. I weigh the divers' finds and put the merchants' share aside. The crew sell the rest."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn13-bell": {
+  "speaker": "npc.mn.meer-tasi",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "What is the bell for?",
+    "lines": [
+     "It was made for diving. An Imperial salvage company cast it before the Knahaten Flu. It hasn't been in the water in my lifetime. The four of us sleep in it, because it's warmer than the huts."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn13-teku-sul": {
+  "speaker": "npc.mn.meer-tasi",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "What is Teku-Sul?",
+    "lines": [
+     "It stood on dry land once, with streets round it. Then this whole coast went under the sea.",
+     "My divers say a prayer before they go in. Some of them have seen a woman standing in front of the gate. She was a ghost. They swam straight home."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn13-steward-who-late": {
+  "speaker": "npc.mn.meer-tasi",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Who are you?",
+    "lines": [
+     "My name's Meer-Tasi. I'm in charge of Bell Station. When the divers come up, I weigh the things they've found. Part of it goes to the merchants of Lilmoth, because the boat and the bell are theirs. The other part is for the crew to sell."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn13-diver-early": {
+  "speaker": "npc.mn.bell-diver",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "If you want something from the station, Meer-Tasi at the counter is the one to see."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn13-diver-meets": {
+  "speaker": "npc.mn.bell-diver",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "Meer-Tasi is dead. She was our steward. I don't know who'll weigh the finds for us now. What is it you want?"
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn13-diver-tower": {
+  "speaker": "npc.mn.bell-diver",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Which of the drowned towers has its top cut off?",
+    "lines": [
+     "You're thinking of Teku-Sul Spire. The top of that one has broken off. It's the farthest of the seven.",
+     "Drop through the hole under the bell and go down along the weighted rope until you're on a ledge. Swim south-west from there, over a long black trench. Stay well up from it, because of the dreugh on its edge. After that, look for a wreck that has a crane on it. The next tower standing after the wreck is Teku-Sul. You'll find the way in beside the piece that fell off. There's air once you're inside.",
+     "There's a great gate at the bottom which we've never managed to open. I've had my hand on it. It was warm.",
+     "If you can't breathe water, take the steward's necklace for the swim. It's on her counter, beside the chart. Be careful in the east halls. The dead who served the priests are still in there. If they see you, they'll attack."
+    ],
+    "facts": [
+     "fact.mn13.teku-sul",
+     "fact.mn13.dive",
+     "fact.mn13.attendants"
+    ]
+   }
+  ]
+ },
+ "topic.mn13-diver-after": {
+  "speaker": "npc.mn.bell-diver",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "I'd go down there myself if I could. I'm staying off the rope, because I've got a bad ear."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn13-diver-dead": {
+  "speaker": "npc.mn.bell-diver",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "What are the dead in the east halls like?",
+    "lines": [
+     "They're only bones now, but they still have the priests' bronze on them. Two of them walk up and down, always the same way. I wait until they've gone by.",
+     "The third one never leaves the far door. I go round behind the pillars there.",
+     "I once had a priest with me who could turn the dead. He drove them out of the hall, but it only lasted a while."
+    ],
+    "facts": [
+     "fact.mn13.attendants"
+    ]
+   }
+  ]
+ },
+ "topic.mn13-diver-end": {
+  "speaker": "npc.mn.bell-diver",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "Did you get as far as that gate? I'd like to know if it was still warm."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn13-diver-who": {
+  "speaker": "npc.mn.bell-diver",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Who are you?",
+    "lines": [
+     "I'm Sees-Below, the head diver. I've been diving here since I was a boy. I did it for my father at first. These days I do it for the merchants. My ear is bad today, so I'm minding the rope."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn13-diver-who-late": {
+  "speaker": "npc.mn.bell-diver",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Who are you?",
+    "lines": [
+     "Sees-Below. I'm head diver at Bell Station. My father had me diving here when I was only a boy. Now I dive for the merchants. I'd be in the water today if I didn't have a bad ear. Somebody has to mind the rope, so I'm doing that."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn13-way": {
+  "speaker": "npc.mn.never-writes-twice",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "How do I get to Bell Station?",
+    "lines": [
+     "One tower on the marker stone is cut deeper than the other six, and has its top cut off short. I want to know which of the spires that is. Ask Meer-Tasi, the steward of Bell Station. She sends divers down to them every day.",
+     "Go by Tsonac and Thorn again, then by boat to Archon and on to Lilmoth. The station has a boat of its own at Lilmoth's quay. You will need a hundred and thirty gold for the fares. Look for one great bell on a bare rock.",
+     "Don't tell the steward what the order wants it for."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn13-nwt-waiting": {
+  "speaker": "npc.mn.never-writes-twice",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "Have you found out which tower it is?"
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn13-nwt-back": {
+  "speaker": "npc.mn.never-writes-twice",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "You have been in salt water, so you found the tower. What is down there?"
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn13-report": {
+  "speaker": "npc.mn.never-writes-twice",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "The gate to the Root needs three stones, and I know where they are.",
+    "lines": [
+     "Then you are a Reel-Ka from today, a Warrior. Here is the armour for it and three hundred gold. I want all three stones, in any order, before the Unbound have so much as one.",
+     "Blackrose Prison is just east of Blackrose, over the marsh from the quay. The people who live in it attack strangers. Their gate-captain stands outside, on the way from Blackrose. He may be open to a deal.",
+     "Vorannuhl is on the south slope of the mesa, east of Noota Nara. Orestheia is the worst of the three. It's in deep marsh south-east of Helstrom, past Ixu-Maan and Gaxu-Reet. Its door opens to the knights' music. The dead still play that in the crypt under the stage of Kyrenos, a ruined music-hall west of Kharaxos. Go there first.",
+     "Bring the stones to me. No one goes near the gate until I have all three in my hands."
+    ],
+    "facts": [
+     "fact.mn13.orders",
+     "fact.mn13.kyrenos"
+    ]
+   }
+  ]
+ },
+ "topic.mn13-nwt-after": {
+  "speaker": "npc.mn.never-writes-twice",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "How many of the stones do you have now? Bring all three to me together."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn-ranks": {
+  "speaker": "npc.mn.never-writes-twice",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "What does Reel-Ka mean?",
+    "lines": [
+     "Reel-Ka means 'Warrior'. The next rank is Ka-Deelith, which is 'War-Teacher'. After that there is only Toh-Nassa, the Leader of the Secret."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn-the-hunt": {
+  "speaker": "npc.mn.never-writes-twice",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Remind me what we are hunting, and why.",
+    "lines": [
+     "A jewel called the Eye of Argonia. It is made of Hist amber, which is sap that set solid. No tree makes it now. The old priest-kings did the cutting.",
+     "The roots of every Hist meet in one place under the sea. We call it the Root. The Eye is there, behind a gate that the last king sealed. If you use it where it sits, it can heal every sick tree.",
+     "A beast guards the Root. The Unbound drain sap for a draught strong enough to kill it, because they mean to be there first. We have to find the Root before they do. Then you can use the Eye.",
+     "So far we have the marker stone. The drowned tower that stands over the Root is carved on it."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn13-hunt-late": {
+  "speaker": "npc.mn.never-writes-twice",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Remind me what we are hunting, and why.",
+    "lines": [
+     "We want the Eye of Argonia. The priest-kings cut that jewel from Hist amber, solid sap that the trees no longer make.",
+     "The Eye lies at the Root, under the sea, where the roots of every Hist meet. The last king sealed the gate to it. Used where it sits, it can heal every sick tree. Lifted out of its place, it cuts every tree off from every other for good. You must not lift it.",
+     "The Unbound drain sap for a draught that's strong enough to kill the beast guarding the Root. They mean to be first. The order means to find the Root before they do, so that you can use the Eye there.",
+     "So far, we know that the way is behind the Kings' Gate in Teku-Sul. Three seal-stones open it. One is in Blackrose Prison, one in Orestheia and one in Vorannuhl. Take them in any order."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn13-on-foot": {
+  "speaker": "npc.mn.never-writes-twice",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "How do I walk to Lilmoth?",
+    "lines": [
+     "Ride the rootworm to Korydon. Go south over the blackwater swamps, past the outpost of Orji-Hael, and round the lake to Blackrose. The road from there runs south-east. Follow the signposts for Amalaja.",
+     "From Amalaja, go south-east over a river and an estuary to Karketa. The road east from Karketa ends at Lilmoth. You can't walk to the station itself. Take its boat from the quay."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn13-ghost-greets": {
+  "speaker": "npc.mn.priest-ghost",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "You are breathing. It's a long while since anyone came down here with breath in them. Do you know what you are looking at?"
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn-seal-stones": {
+  "speaker": "npc.mn.priest-ghost",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "What are the three sockets for?",
+    "lines": [
+     "This is the Kings' Gate. The way to the Root is behind it, where the roots of every Hist meet. The Eye is there too.",
+     "When the last king fell, the other priests and I shut it. We cut three seal-stones, one for each socket. The gate opens when all three are set. We sent them far apart, so that one person would never have them all.",
+     "I helped to cut them, so I can feel where they are. One is in the warden's vault at Blackrose Prison. A masked thief who wanted the Eye had it with him when he died in a cell there.",
+     "The Kothringi knights took one home to Orestheia, their city in the heart of Murkwood. They shut it behind a door that opens only to their music. The last is in the east, in the deepest hall of a Velothi ruin called Vorannuhl."
+    ],
+    "facts": [
+     "fact.mn13.seal-stones",
+     "fact.mn13.where-stones"
+    ]
+   }
+  ]
+ },
+ "topic.mn13-ghost-after": {
+  "speaker": "npc.mn.priest-ghost",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "I will be here if you want to ask me anything else."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn13-stone-places": {
+  "speaker": "npc.mn.priest-ghost",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Where are the three stones?",
+    "lines": [
+     "The first is at Blackrose Prison, in the warden's vault. The second is in Orestheia, the Kothringi city in the heart of Murkwood. It is behind a door there, which opens only to the knights' music. For the third, go east to the Velothi ruin of Vorannuhl. Its deepest hall is where you will find the stone."
+    ],
+    "facts": [
+     "fact.mn13.where-stones"
+    ]
+   }
+  ]
+ },
+ "topic.mn13-stone-places-late": {
+  "speaker": "npc.mn.priest-ghost",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Where are the three stones?",
+    "lines": [
+     "If you have not fetched them yet, I can tell you again. One is inside Blackrose Prison. The warden has a vault there. Look in that.",
+     "Another is in the heart of Murkwood, in the city of Orestheia. The Kothringi knights shut it away there. You will need their music to open the door.",
+     "The last is in Vorannuhl, a ruin that the Velothi left in the east. You will have to go down to its deepest hall."
+    ],
+    "facts": [
+     "fact.mn13.where-stones"
+    ]
+   }
+  ]
+ },
+ "topic.mn13-ghost-eye": {
+  "speaker": "npc.mn.priest-ghost",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "What is the Eye?",
+    "lines": [
+     "It is a jewel. The sap of the Hist used to harden into amber, but it doesn't any more. The kings had the Eye cut out of the last great piece.",
+     "It is set in the Root, where all the trees are joined. Whoever puts a hand on it there can give strength to every tree at once. The last of those kings thought that this was too much for one hand, even his own."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn13-ghost-eye-late": {
+  "speaker": "npc.mn.priest-ghost",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "What is the Eye?",
+    "lines": [
+     "The kings had it cut from amber. That is Hist sap which has gone hard. The trees have stopped making it. This jewel came from the last great piece there was.",
+     "All the trees are joined at the Root. The Eye is set there, so a person who touches it can make every one of them stronger together. Our last king did not trust anyone with so much. He didn't trust himself with it either."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn13-ghost-who": {
+  "speaker": "npc.mn.priest-ghost",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Who were you?",
+    "lines": [
+     "My name is Sul-Xeeth. I was a priestess. I served the last king in this tower when it had the sun on it.",
+     "When the gate was shut, one of us had to stay outside to see it closed. I was the youngest."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn13-ghost-who-late": {
+  "speaker": "npc.mn.priest-ghost",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Who were you?",
+    "lines": [
+     "I was Sul-Xeeth, a priestess. The king whom I served here was the last of them. This tower still stood in the sun then.",
+     "The gate had to be shut, but one priest was needed on this side to see that it closed. They were all older than I was, so I stayed."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn13-ghost-guard": {
+  "speaker": "npc.mn.priest-ghost",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "What is behind the gate?",
+    "lines": [
+     "A beast lives in the hall behind it. It was there before the kings were. None of us priests knew where it had come from. As we closed the gate, I could hear that it was moving."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn13-ghost-guard-late": {
+  "speaker": "npc.mn.priest-ghost",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "What is behind the gate?",
+    "lines": [
+     "The hall on the other side is the home of a beast. I can't tell you where it came from, because none of us priests ever knew. It was already living there when the first kings came. While we were shutting the gate, I could hear it moving about."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn13-ghost-end": {
+  "speaker": "npc.mn.priest-ghost",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "Have you brought the three stones?"
+    ],
+    "facts": []
+   }
+  ]
+ }
+}

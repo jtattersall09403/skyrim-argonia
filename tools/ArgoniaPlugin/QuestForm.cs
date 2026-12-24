@@ -1803,7 +1803,7 @@ static class QuestForm
         short? lv = r.Json.TryGetProperty("level", out var fl) ? (short)fl.GetInt32() : null;
         if (lv != null) Label(c, $"level={r.Id}");
         n.Configuration.Level = new NpcLevel { Level = lv ?? (t.Configuration.Level is INpcLevelGetter l ? l.Level : Math.Max((short)1, t.Configuration.CalcMinLevel)) };
-        n.Configuration.Flags = NpcConfiguration.Flag.AutoCalcStats | (t.Configuration.Flags & NpcConfiguration.Flag.Female);
+        n.Configuration.Flags = PersonFlags(t.Configuration.Flags, r.Hostile);
         // the person's own kit, as Skyrim dresses any NPC: an outfit the load order holds, worn in place of the
         // template's, and the weapons it carries then (the template's inventory, outfit with it, is no longer taken).
         // `outfit: none` is no outfit at all: bare bones, whose template carries Ancient Nord arms and draugr loot
@@ -2340,6 +2340,12 @@ static class QuestForm
             prev = n.FormKey;
         }
     }
+
+    /// <summary>A person's flags from his template: its sex, and for one who is no foe its ghost flag, which is what
+    /// keeps a vanilla ghost from being hurt; a ghost the player is meant to fight never has it.</summary>
+    internal static NpcConfiguration.Flag PersonFlags(NpcConfiguration.Flag template, bool hostile) =>
+        NpcConfiguration.Flag.AutoCalcStats | (template & NpcConfiguration.Flag.Female)
+        | (hostile ? 0 : template & NpcConfiguration.Flag.IsGhost);
 
     /// How far from his post a speaks-first person greets the player. A person of the place the form uses as he stands
     /// (another plugin's reference, at his own post with his day routine), by a door or not: anywhere in sight across his

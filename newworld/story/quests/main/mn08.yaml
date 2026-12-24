@@ -127,7 +127,7 @@ cast:
     home: toklea
     personality:
       situation: she has the only full memory of the Kothringi songs and one slow pupil to leave them to
-      attitude: dry
+      attitude: curt
       cares: the songs; her family; being paid fairly for what she knows
       register: plain
       why: she bargains because people have taken songs from Toklea for nothing before
@@ -153,7 +153,7 @@ cast:
     home: toklea
     personality:
       situation: he is good with metal and slow with songs, and he knows it
-      attitude: friendly
+      attitude: warm
       cares: his chimes; the elder
       register: brisk
       why: he talks to strangers gladly because the elder rarely lets him finish
@@ -455,9 +455,9 @@ stages:
   journal: text.journal.mn08.10
   journalText: Nesh-Deeka wants the keystone shown to Hums-the-Long-Note, the elder of the Chime-Keepers in Toklea. The elder
     will be in the old Kothringi greathouse there, with an apprentice called Reeh-Tus who is learning the songs from her.
-    I can ride Cheeval-Xu's rootworm to Korydon for twenty-five gold and take a boat from there to Blackrose for fifteen.
-    Toklea lies west of Blackrose, over three channels of black water. It stands on round stone footings at a river fork,
-    and there are chimes under every roof.
+    I can ride Cheeval-Xu's rootworm to Korydon for 25 gold and take a boat from there to Blackrose for 15. Toklea lies west
+    of Blackrose, over three channels of black water. It stands on round stone footings at a river fork, and there are chimes
+    under every roof.
   directions: 'From far off: Toklea is a town of round stone footings where a river forks, with tin and copper chimes hanging
     from every eave. The greathouse is the old Kothringi hall in the middle.'
   objectives:
@@ -545,8 +545,8 @@ stages:
   journal: text.journal.mn08.20
   journalText: Hums-the-Long-Note knows what the keystone opens, but she wants something for the answer. A chest on the bed
     of the drowned street in Zul-Etha has her family's carved grave-stake in it. I should take a boat from Blackrose to Mir-Xal
-    for twenty-five gold, then walk south-east over a stream and a green marsh until I see three roof peaks above the water.
-    Crocodiles lie on those roofs, and the oldest of them has the highest.
+    for 25 gold, then walk south-east over a stream and a green marsh until I see three roof peaks above the water. Crocodiles
+    lie on those roofs, and the oldest of them has the highest.
   directions: 'From far off: three roof peaks and one leaning platform stand out of green water, in line with the posts of
     a lane. The chest lies on the bed of the street below them.'
   objectives:
@@ -710,8 +710,7 @@ stages:
   journal: text.journal.mn08.40
   journalText: Hums-the-Long-Note has her grave-stake back, and she told me about the keystone. It opens the tomb of a knight-captain
     at Eurydike, a ruined Kothringi hall north-east of Gideon. His knights were the last to guard the old kings' road to the
-    Root. I should tell Nesh-Deeka in Helstrom. I can take the boat from Blackrose to
-    Korydon and ride the rootworm from there.
+    Root. I should tell Nesh-Deeka in Helstrom. I can take the boat from Blackrose to Korydon and ride the rootworm from there.
   onEnter:
   - takeItem:
     - thing.mn.grave-stake
@@ -847,7 +846,8 @@ stages:
 - id: 95
   place: helstrom
   journal: text.journal.mn08.95
-  journalText: Nesh-Deeka is dead. Of all the Toh-Reel-Ka, only she knew me. I cannot follow the trail of the Eye any further.
+  journalText: Nesh-Deeka is dead. She was the one who gave me my orders from the Toh-Reel-Ka. Without her I cannot follow
+    the trail of the Eye any further.
   ending: failed
   endingId: e-thread
   information:

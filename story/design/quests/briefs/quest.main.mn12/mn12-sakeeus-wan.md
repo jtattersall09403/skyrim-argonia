@@ -14,7 +14,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
 
 ## Who you are to talk to (dialogue-write, "Who a person is")
 - situation now: three raiders are making him look a fool on his own road
-- attitude to a stranger: blunt
+- attitude to a stranger: curt
 - knows and cares about: his walls; his archers; the chalk toll
 - register: brisk; replies sit at the short end of each kind's length (a greeting about 6 words, a topic 26 to 70, directions about 52), in full plain sentences
 - why: he offers a stranger the job because he cannot spare a man for it and is too proud to ask one
@@ -238,7 +238,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `fact.mn12.fort-road`: Fort Chalkmoth stands on the Chixathe Mesa, north-west of Noota Nara. Boats run from Archon to Inoja and from Inoja to Noota Nara.
   - `fact.mn12.price`: The wall captain will open the keep to a Toh-Wo once the three Sarpa raiders on the western approach are dead; until then a Toh-Wo may only sleep in the barracks.
 
-### (greeting) (`topic.mn12-captain-end`; stages [90, 95]; not essential)
+### (greeting) (`topic.mn12-captain-end`; stages [90]; not essential)
 - Intent: Sakeeus-Wan, to someone who has been here before. Tells: he asks if they have come to train on the wall. Does: nothing.
 - May state:
 - Sakeeus-Wan's knowledge at stage 90:

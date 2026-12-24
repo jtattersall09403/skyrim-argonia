@@ -1,0 +1,512 @@
+{
+ "topic.mn10-boss-meets": {
+  "speaker": "npc.mn.ah-zish",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "Stop there. The galleries behind this door are shut to everyone."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn10-door": {
+  "speaker": "npc.mn.ah-zish",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "I'm looking for the knights' old strongbox.",
+    "lines": [
+     "There was a strongbox at the deepest end of the lower galleries. It may be there still, but you can't go in and look.",
+     "The roof fell in down there and killed two of my men. I put this timber door across the way myself. No pick will open it. The only key is on my belt.",
+     "Lately I hear voices behind the door. I think smugglers are coming in by the old adit. That is a tunnel into the hill from the creek bank, below the headframe. I wish them joy of it. The tunnel is flooded and crocodiles nest there.",
+     "If you mean to go in regardless, I want a hundred gold for the key. The two men left widows. The gold is for them."
+    ],
+    "facts": [
+     "fact.mn10.door",
+     "fact.mn10.adit"
+    ]
+   }
+  ]
+ },
+ "topic.mn10-boss-waiting": {
+  "speaker": "npc.mn.ah-zish",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "Do you still want to go in there?"
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn10-key": {
+  "speaker": "npc.mn.ah-zish",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "I want the key to the lower galleries.",
+    "lines": [
+     "Then pay me the hundred gold. If you won't pay, give me a good reason to let you through. I have buried two already. Why should I risk burying a third?"
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn10-persuade": {
+  "speaker": "npc.mn.ah-zish",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "If smugglers are under your feet, better I clear them than your miners.",
+    "lines": [
+     "That is true. If there is to be fighting down there, I would sooner send you than one of mine. Here is the key."
+    ],
+    "facts": []
+   },
+   {
+    "variant": "fail",
+    "prompt": "If smugglers are under your feet, better I clear them than your miners.",
+    "lines": [
+     "No. I lost two men in there. You have not persuaded me that you won't be next. Find a stronger argument, or bring me a hundred gold."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn10-pay": {
+  "speaker": "npc.mn.ah-zish",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Here is a hundred gold for the key.",
+    "lines": [
+     "Good. I'll take this to the widows. Here is your key. Look up at the timbers before you walk under them."
+    ],
+    "facts": []
+   },
+   {
+    "variant": "fail",
+    "prompt": "Here is a hundred gold for the key.",
+    "lines": [
+     "You are short. Come back when you have the full price."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn10-ah-zish-who": {
+  "speaker": "npc.mn.ah-zish",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Who are you?",
+    "lines": [
+     "I am Ah-Zish, gallery-boss of Vicrium. The miners here take their orders from me. I have worked in these galleries since I could carry a basket.",
+     "Some of my miners are clay-diggers of the hills. The others come from families in Seafalls."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn10-boss-end": {
+  "speaker": "npc.mn.ah-zish",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "Be quick. I'm busy with the timbers."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn10-boss-late": {
+  "speaker": "npc.mn.ah-zish",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "Mind your head in here."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn10-miner-meets": {
+  "speaker": "npc.mn10.miner",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "Visitors always want Ah-Zish, our gallery-boss. He's inside. Go right through to the far end of the galleries and you'll find him beside the timber door."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn10-miner-alone": {
+  "speaker": "npc.mn10.miner",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "Ah-Zish is dead, if you came to see him. I don't know who gives us our orders now."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn10-miner-below": {
+  "speaker": "npc.mn10.miner",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "What is behind the timber door?",
+    "lines": [
+     "The lower galleries. Two of us died back there when the roof came down, so Ah-Zish had that door put in. You can't pick the lock. There's just the one key, which he always wore on his belt.",
+     "I've heard people talking behind it since then. They must be smugglers. There's an old adit, a sort of side tunnel, that starts on the creek bank below the headframe and comes out in the lower galleries. They'll have got in that way. I don't know how they managed it, because it's full of water and there are crocodiles nesting in it.",
+     "The knights' old strongbox is down there as well. You'd have to go to the deepest end to find it."
+    ],
+    "facts": [
+     "fact.mn10.door",
+     "fact.mn10.adit"
+    ]
+   }
+  ]
+ },
+ "topic.mn10-miner-end": {
+  "speaker": "npc.mn10.miner",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "Oh, it's you again. I've been hauling wet clay all day. I'd forgotten how much it weighs."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn10-miner-who": {
+  "speaker": "npc.mn10.miner",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Who are you?",
+    "lines": [
+     "I'm Tar-Weska. I work the headframe. The miners dig out ochre and alum down below, then I haul it all up to the top. I start at first light and go on until my arms give out. It's dull work, so I'm always glad of a chance to talk."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn10-miner-late": {
+  "speaker": "npc.mn10.miner",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "Have you come to do some of the hauling for me?"
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn10-way": {
+  "speaker": "npc.mn.nesh-deeka",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "How do I get to Vicrium?",
+    "lines": [
+     "The knights had a strongbox in that mine. I want whatever is in it. Ask Ah-Zish where it is. He is the gallery-boss there, so the miners work under him.",
+     "You know the first part of the way. Ride the rootworm to Tsonac and go down to Thorn on the raft. Then take a boat from Thorn's quay to Seafalls. That one costs thirty-five gold.",
+     "From Seafalls, follow the road inland until you come to a signpost. Take the way to Redclay Watch. You'll go past some salt pans that are known as the White Pans, then past the watch itself.",
+     "After the watch, look for a hillside cut open in bands of rust and yellow. There is a timber headframe standing over it. That is Vicrium."
+    ],
+    "facts": [
+     "fact.mn10.vicrium-road",
+     "fact.mn09.vicrium"
+    ]
+   }
+  ]
+ },
+ "topic.mn10-nesh-early": {
+  "speaker": "npc.mn.nesh-deeka",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "Is the knights' strongbox still down that mine, or have you found it?"
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn10-nesh-back": {
+  "speaker": "npc.mn.nesh-deeka",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "You've been down Vicrium, then. What was in the knights' strongbox?"
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn10-nesh-choose": {
+  "speaker": "npc.mn.nesh-deeka",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "Which will it be, the rapier or the quarterstaff?"
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn10-nesh-after": {
+  "speaker": "npc.mn.nesh-deeka",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "You should be talking to Never-Writes-Twice now. Her desk is over at the back."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn10-report": {
+  "speaker": "npc.mn.nesh-deeka",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "The knights' strongbox had this map in it.",
+    "lines": [
+     "I see seven towers standing in the sea. There's an island as well, with a crag on it like a tooth. Reading that is a job for my officer.",
+     "The Unbound haven't been to Vicrium. We are ahead of them for once.",
+     "You've earned a higher rank. You are a Toh-Wo now, a Secret-Speaker. It is the second rank of the Toh-Reel-Ka. Two hundred gold comes with it.",
+     "The order has a gift for you too. You can have a rapier or a quarterstaff."
+    ],
+    "facts": [
+     "fact.mn10.map",
+     "fact.mn10.not-yet"
+    ]
+   }
+  ]
+ },
+ "topic.mn10-rapier": {
+  "speaker": "npc.mn.nesh-deeka",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "I'll take the rapier.",
+    "lines": [
+     "Here it is. From now on you report to my officer, Never-Writes-Twice. She is at the back desk of this room. Go over and show her that map of yours."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn10-staff": {
+  "speaker": "npc.mn.nesh-deeka",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "I'll take the quarterstaff.",
+    "lines": [
+     "Then this quarterstaff is yours. You won't bring your reports to me any more. Take them to Never-Writes-Twice, my officer, at the back desk in this room. Start by showing her the map."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn-ranks": {
+  "speaker": "npc.mn.nesh-deeka",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "What does Toh-Wo mean?",
+    "lines": [
+     "It is two words of Jel. Toh is 'secret' and Wo is 'speaker'. We trust a Toh-Wo to speak for the order. The next rank above yours is Reel-Ka, which is 'Warrior'."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn-how-she-knows": {
+  "speaker": "npc.mn.nesh-deeka",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "How did you know that?",
+    "lines": [
+     "We listen.",
+     "You had a long way home with that map. I'd like to hear how the boats were."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn10-nesh-end": {
+  "speaker": "npc.mn.nesh-deeka",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "You have a new master now. Don't waste my time."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn-the-hunt": {
+  "speaker": "npc.mn.nesh-deeka",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Remind me what we are hunting, and why.",
+    "lines": [
+     "It's the Eye of Argonia, the jewel of the old priest-kings. They cut it from Hist amber. That is solid sap, which the trees have stopped making.",
+     "It is at the Root, the place under the sea where every Hist's roots meet. You can't reach it without passing the gate that the last king sealed. Every sick tree can be healed with the Eye, as long as it is used where it sits.",
+     "The Unbound want to be there before us. A beast guards the Root, so they are draining sap for a draught strong enough to kill it. The order's part is to find the Root first. Yours is to use the Eye once we have.",
+     "So far, we know that the disc from the knight-captain's tomb has Vicrium's mark on it. The knights left a strongbox in that mine."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn10-how-she-knew": {
+  "speaker": "npc.mn.nesh-deeka",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "How did you know that the Unbound never reached Vicrium?",
+    "lines": [
+     "The same way as always. We listen.",
+     "Now, what about your road? Tell me what you made of the walk up from Seafalls."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn10-on-foot": {
+  "speaker": "npc.mn.nesh-deeka",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "How do I walk to Vicrium?",
+    "lines": [
+     "Take the rootworm to Aroxhu instead. Go south from there, over three small green marshes, to the town of Alten Corimont. Then go east across a wider marsh to Gaweja.",
+     "A road begins at Gaweja. Follow it east, past Xibcan and the White Pans, to Redclay Watch. The mine is a short way south-east of the watch."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn10-nwt-early": {
+  "speaker": "npc.mn.never-writes-twice",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "If you want your orders, Nesh-Deeka will give them to you. She's over at the table."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn10-nwt-first": {
+  "speaker": "npc.mn.never-writes-twice",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "So you are the one who found the map. Let me see it."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn10-nwt-meet": {
+  "speaker": "npc.mn.never-writes-twice",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Nesh-Deeka says that I report to you now. Here is the map.",
+    "lines": [
+     "One look is enough. You can have it back. The crag like a tooth is called the Grey Tooth. Sailors use it as a seamark. It stands on Skeith Isle, off the east coast. You will be going there.",
+     "Before you go, there is something you should know about the leader of the Unbound. Cuts-the-Old-Knot was once one of the order. She drank too much sap and went mad. We had set people to watch over her. She killed them.",
+     "If you meet her, you shouldn't listen to a single word."
+    ],
+    "facts": [
+     "fact.mn10.map",
+     "fact.mn10.grey-tooth",
+     "fact.mn10.lie"
+    ]
+   }
+  ]
+ },
+ "topic.mn10-nwt-after": {
+  "speaker": "npc.mn.never-writes-twice",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "Are you ready to go to Skeith Isle?"
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn10-nwt-who": {
+  "speaker": "npc.mn.never-writes-twice",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Who are you?",
+    "lines": [
+     "I'm Never-Writes-Twice, an officer of the Toh-Reel-Ka. When I have something to say, I say it once and I don't write it down. That is where the name comes from.",
+     "For many years I served at Fort Chalkmoth. It is a fort of the Archwardens, the soldiers who man the marsh's old forts."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn-cuts-the-old-knot": {
+  "speaker": "npc.mn.never-writes-twice",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Tell me about Cuts-the-Old-Knot.",
+    "lines": [
+     "She used to belong to the order. She drank sap until she couldn't tell the tree's dreams from her own. Then she killed the people who were minding her and ran. The Unbound have followed her ever since."
+    ],
+    "facts": [
+     "fact.mn10.lie"
+    ]
+   }
+  ]
+ }
+}

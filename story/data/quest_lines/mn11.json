@@ -1,0 +1,245 @@
+{
+ "topic.mn11-way": {
+  "speaker": "npc.mn.never-writes-twice",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "How do I reach the Grey Tooth?",
+    "lines": [
+     "An Imperial relic-dealer called Ennodius Vanin wants the Eye as well. People call him the Collector. His men are digging in a small cave on the crag's north face. Fight them or go round them. I want to know what they found.",
+     "Go by Tsonac and Thorn. From Thorn, take a boat to Archon and another to Arorha. A third crosses to the south-west beach of Skeith Isle. The fares come to a hundred and thirty gold.",
+     "Smugglers camp above that beach and shoot at strangers. The Grey Tooth is the grey-green spire inland, to the east. On its south side you will see the fire of the Collector's men, at the foot of a goat-path.",
+     "Part of the way up the path, a ledge runs round to the cave, high on the north side. A pirate lookout sits near the top."
+    ],
+    "facts": [
+     "fact.mn11.collector-men",
+     "fact.mn11.skeith-road",
+     "fact.mn10.grey-tooth"
+    ]
+   }
+  ]
+ },
+ "topic.mn11-collector": {
+  "speaker": "npc.mn.never-writes-twice",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Who is Ennodius Vanin?",
+    "lines": [
+     "He's an Imperial who buys and sells old things. He has a warehouse full of them. He has wanted the Eye for longer than the Unbound have.",
+     "Whatever he learns, he will tell to anyone who pays him for it. When there is digging to be done, he hires other people to do it."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn11-nwt-waiting": {
+  "speaker": "npc.mn.never-writes-twice",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "What did the Collector's men find at the Grey Tooth?"
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn11-nwt-back": {
+  "speaker": "npc.mn.never-writes-twice",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "You're back from Skeith Isle. I can see that you have something for me."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn11-give-stone": {
+  "speaker": "npc.mn.never-writes-twice",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "I found this stone aboard the Stormwidow.",
+    "lines": [
+     "I know these seven towers. They are the drowned spires off Lilmoth. In the old kings' day they stood on dry land. One of them is cut deeper than the rest, with its top cut off short.",
+     "Go to Bell Station, the divers' station east of Lilmoth. The divers there will know which spire is marked. Here is a hundred gold for the stone.",
+     "I suppose the scouts talked about Fort Chalkmoth. That's up on the mesa above Noota Nara, two boats beyond Archon. The Unbound like to say that something moans in the cellar. It is the wind. Fort Chalkmoth is an Archwarden fort like any other."
+    ],
+    "facts": [
+     "fact.mn11.lilmoth-spires",
+     "fact.mn11.fort-like-any",
+     "fact.mn11.marker-stone"
+    ]
+   }
+  ]
+ },
+ "topic.mn-fort-chalkmoth": {
+  "speaker": "npc.mn.never-writes-twice",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "What is Fort Chalkmoth?",
+    "lines": [
+     "It's an old Legion fort with chalk-white walls. It stands on the Chixathe Mesa, just north-west of Noota Nara. The garrison there are Archwardens, the soldiers who man the marsh's old forts and roads for its rulers. They take a toll on the chalk carts.",
+     "You can take a boat from Archon to Inoja and another from Inoja to Noota Nara. If you would sooner walk, ride the rootworm to Tsonac and go south over the marsh.",
+     "I served there. There is nothing in the cellar but the cold."
+    ],
+    "facts": [
+     "fact.mn11.fort-like-any"
+    ]
+   }
+  ]
+ },
+ "topic.mn11-bell-station": {
+  "speaker": "npc.mn.never-writes-twice",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "What is Bell Station?",
+    "lines": [
+     "A few huts on a bare islet, east of Lilmoth. You can get a boat there from the city's quay.",
+     "The merchants of Lilmoth pay a crew of divers to live out there and bring up bronze and carved stone from the drowned spires. Those divers will know which spire is marked on the stone."
+    ],
+    "facts": [
+     "fact.mn11.lilmoth-spires"
+    ]
+   }
+  ]
+ },
+ "topic.mn11-nwt-greet": {
+  "speaker": "npc.mn.never-writes-twice",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "Get to Bell Station before the Unbound think of it."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn-the-hunt": {
+  "speaker": "npc.mn.never-writes-twice",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Remind me what we are hunting, and why.",
+    "lines": [
+     "The Eye of Argonia. It is a jewel. The old priest-kings cut it from Hist amber, the solid sap that the trees no longer make.",
+     "It lies under the sea at the Root, the place where the roots of every Hist meet. The last king sealed a gate in front of it. Used where it sits, the Eye can heal every sick tree.",
+     "The Unbound drain sap for a draught that's strong enough to kill the beast guarding the Root. They mean to reach it first. The order's aim is to find the Root before them and have you use the Eye there.",
+     "So far, the knights' map has led us to the Grey Tooth on Skeith Isle. A carved stone of the old kings once stood there. It shows the way to the Root."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn11-on-foot": {
+  "speaker": "npc.mn.never-writes-twice",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "How do I walk to Skeith Isle?",
+    "lines": [
+     "You can walk as far as Arorha. Ride the rootworm to Aroxhu and go east across country. There are two green marshes before the outpost at Tazhul, and one more before Inoja.",
+     "Take the road east out of Inoja. At both signposts, follow the arm for Arorha. You will still need the boat from there, because Skeith Isle is out at sea."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn11-scout-meets": {
+  "speaker": "npc.mn.tah-leesh",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "Please don't! I can't stand up and I haven't got a weapon."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn11-scout-who": {
+  "speaker": "npc.mn.tah-leesh",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Who are you?",
+    "lines": [
+     "I'm a scout of the Unbound. Four of us were sent here to find a stone. We were told that it was somewhere in the ballast of this wreck, so we camped in the hold and started searching the crates.",
+     "Then I went through a rotten deck and broke my leg. I couldn't stop crying out. I was making too much noise for the others, so they put me out here on the sand."
+    ],
+    "facts": [
+     "fact.mn11.scouts-search"
+    ]
+   }
+  ]
+ },
+ "topic.mn11-scout-words": {
+  "speaker": "npc.mn.tah-leesh",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Why did your people want this stone?",
+    "lines": [
+     "You have it? Then I can stop hoping that the others will find it in one of those crates. My name is Tah-Leesh. I'll tell you everything I know.",
+     "It isn't much. I was only told that we could learn from the stone where the Root is. I think you must serve the Toh-Reel-Ka, because the order is the only other one looking for it.",
+     "There's a thing that Cuts-the-Old-Knot says about people like you. She says that whoever serves the Toh-Reel-Ka should ask what moans in the cellar of Fort Chalkmoth.",
+     "She says it whenever we talk about the order. I never dared to ask her what it means. That's the truth, I promise you."
+    ],
+    "facts": [
+     "fact.mn11.cellar-words",
+     "fact.mn11.scouts-search"
+    ]
+   }
+  ]
+ },
+ "topic.mn11-scout-after": {
+  "speaker": "npc.mn.tah-leesh",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "You needn't worry about me. If I pay the smugglers, they might take me across to Arorha."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn11-scout-leader": {
+  "speaker": "npc.mn.tah-leesh",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "What is Cuts-the-Old-Knot like?",
+    "lines": [
+     "She was the first person who ever told me what the trees go through. I haven't heard it from anyone else, before or since.",
+     "She's hard on us, but at every meal she waits until all of us have eaten before she takes anything for herself. I know what people say about her. She isn't mad, whatever you may have heard."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn11-scout-end": {
+  "speaker": "npc.mn.tah-leesh",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "I'm still here. I'm waiting for a boat that will take me."
+    ],
+    "facts": []
+   }
+  ]
+ }
+}

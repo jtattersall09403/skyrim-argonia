@@ -1,0 +1,221 @@
+{
+ "topic.mn09-way": {
+  "speaker": "npc.mn.nesh-deeka",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "How do I find the tomb at Eurydike?",
+    "lines": [
+     "Open the tomb with your keystone and bring me whatever the knights buried with their captain. The Unbound will probably be there ahead of you. If they are, go through their packs too. I still want to know what that grey paste is that they put into a tree's scar.",
+     "Take the rootworm to Gideon for twenty-five gold. Leave the city on its east side, by the Coach Gate and over the East Bridge. Then strike out north-east across country. You'll pass the hamlet of Giovesse on your right. After that there are five small streams to cross.",
+     "Eurydike is a long grey hall that has lost its roof. You'll see it on your left. The barracks are behind the hall. The tomb is at the far end of them.",
+     "The dead knights still walk in those barracks. They attack anyone they see, so be ready for them."
+    ],
+    "facts": [
+     "fact.mn09.eurydike-road",
+     "fact.mn09.dead"
+    ]
+   }
+  ]
+ },
+ "topic.mn09-dead": {
+  "speaker": "npc.mn.nesh-deeka",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "How do I deal with the dead knights?",
+    "lines": [
+     "They died of the flu in their own beds, but they have never lain down since. Steel will put them down. A healer can do it as well, with the full spell for turning the dead. The lesser one is no use on them. You can buy the full one in Gideon.",
+     "They are slow to notice a person who moves quietly. Their captain was the best of them. We haven't had anyone in his tomb to see whether he lies still.",
+     "Steel and quiet feet will do for the Unbound too. The healer's spell won't, because they are alive."
+    ],
+    "facts": [
+     "fact.mn09.dead"
+    ]
+   }
+  ]
+ },
+ "topic.mn09-paste": {
+  "speaker": "npc.mn.nesh-deeka",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "What do you know about the grey paste?",
+    "lines": [
+     "The Unbound use it last of all. When they have finished with a tree, they press the paste into its scar and the scar closes over it.",
+     "None of our people has ever managed to get a clean bottle of it. I would like to know what is in it."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn09-nesh-waiting": {
+  "speaker": "npc.mn.nesh-deeka",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "What did the Unbound have in their packs? I want to hear about that paste."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn09-nesh-tomb": {
+  "speaker": "npc.mn.nesh-deeka",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "Have you been into the captain's tomb yet?"
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn09-nesh-back": {
+  "speaker": "npc.mn.nesh-deeka",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "You're back from Eurydike. What did the knights bury with their captain?"
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn09-nesh-after": {
+  "speaker": "npc.mn.nesh-deeka",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "Are you ready to go down a mine?"
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn09-report": {
+  "speaker": "npc.mn.nesh-deeka",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "The knight-captain was buried with this disc. And the grey paste is a poison.",
+    "lines": [
+     "A pick crossed with a tower. That is the mark of Vicrium, an old ochre and alum mine. It's in the east, in the clay country behind Seafalls. The knights must have had a strongbox there.",
+     "We knew that the Unbound had got into Eurydike. It's a good thing they never got further than the barracks.",
+     "So the grey paste is a poison that paralyses. I don't know why anyone would drain a tree and then numb the cut. It may be spite or madness. It doesn't matter beside the Eye.",
+     "You have earned a hundred gold for this. Take it."
+    ],
+    "facts": [
+     "fact.mn09.disc",
+     "fact.mn09.vicrium",
+     "fact.mn09.knew",
+     "fact.mn09.poison",
+     "fact.mn09.question"
+    ]
+   }
+  ]
+ },
+ "topic.mn09-why-seal": {
+  "speaker": "npc.mn.nesh-deeka",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Why would they drain a tree and then seal the cut?",
+    "lines": [
+     "I've told you that I don't know. Once they have drained a tree, it is dying, whatever they put in the cut. Think about the Eye instead."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn-the-seal": {
+  "speaker": "npc.mn.nesh-deeka",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "What is the seal?",
+    "lines": [
+     "It's what the Unbound call their grey paste. Thanks to your bottles, we know what it is now. It is a poison that paralyses, strong enough to shut a tree's scar."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn-how-she-knows": {
+  "speaker": "npc.mn.nesh-deeka",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "How did you know that?",
+    "lines": [
+     "We listen.",
+     "I'd sooner hear about your road. Tell me how you got on between Gideon and Eurydike."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn-the-hunt": {
+  "speaker": "npc.mn.nesh-deeka",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Remind me what we are hunting, and why.",
+    "lines": [
+     "We are looking for the Eye of Argonia. It's a jewel that was cut from Hist amber by the old priest-kings. Hist amber is sap that has set solid. No Hist makes it now.",
+     "You'll find the Eye at the Root, where the roots of all the Hist come together under the sea. The last king sealed a gate across the way in. If you use the Eye where it sits, you can heal every sick tree with it.",
+     "The Unbound drain the trees for a draught that is strong enough to kill the beast guarding the Root. They mean to get there first. We have to find the Root ahead of them, so that the one who uses the Eye is you.",
+     "So far you have brought the keystone up from the wreck. It belongs to the tomb at Eurydike. The last guards of the kings' road to the Root are buried there."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn09-vicrium": {
+  "speaker": "npc.mn.nesh-deeka",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "What is Vicrium?",
+    "lines": [
+     "It's a mine in the hills behind Seafalls, dug for ochre and alum. The dyers of Aroxhu buy from it. A few miners still work the upper galleries."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn09-nwt-greet": {
+  "speaker": "npc.mn.never-writes-twice",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "I haven't been told to deal with you. Report to Nesh-Deeka."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn09-nwt-greet-end": {
+  "speaker": "npc.mn.never-writes-twice",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "I am busy. Nesh-Deeka has your orders."
+    ],
+    "facts": []
+   }
+  ]
+ }
+}

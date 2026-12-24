@@ -14,7 +14,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
 
 ## Who you are to talk to (dialogue-write, "Who a person is")
 - situation now: he has lain here with a broken leg since the others left him, and he can hear them inside
-- attitude to a stranger: afraid
+- attitude to a stranger: civil
 - knows and cares about: getting off this beach; being told that he did well
 - register: careful; replies sit at the middle to long end of each kind's length (a greeting about 6 words, a topic 26 to 70, directions about 52), in full plain sentences
 - why: he answers quickly because he thinks that silence will get him killed

@@ -237,6 +237,16 @@ static class QuestFormTest
                 Console.WriteLine($"{(ok ? "PASS" : "FAIL")} greeting reach, {name}: {got} (want {want})");
             }
         }
+        {
+            // a ghost who talks cannot be hurt, as its vanilla template cannot; one set as a foe can be
+            const NpcConfiguration.Flag g = NpcConfiguration.Flag.IsGhost | NpcConfiguration.Flag.Female | NpcConfiguration.Flag.Respawn;
+            var calm = QuestForm.PersonFlags(g, false);
+            var foe = QuestForm.PersonFlags(g, true);
+            var ok = calm == (NpcConfiguration.Flag.AutoCalcStats | NpcConfiguration.Flag.Female | NpcConfiguration.Flag.IsGhost)
+                && foe == (NpcConfiguration.Flag.AutoCalcStats | NpcConfiguration.Flag.Female);
+            if (!ok) bad++;
+            Console.WriteLine($"{(ok ? "PASS" : "FAIL")} a ghost's flags: talks {calm}, foe {foe}");
+        }
         Console.WriteLine(bad == 0 ? "questform selftest: PASS" : $"questform selftest: FAIL ({bad} wrong)");
         // a thing settles onto the first real surface beneath it: seated by hand on a bridge's logs it stays there; in the air
         // over bare ground it drops to the land; just under the land it comes up onto it

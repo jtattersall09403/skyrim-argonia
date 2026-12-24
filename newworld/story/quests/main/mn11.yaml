@@ -221,7 +221,7 @@ cast:
     role: a young scout of the Unbound, tribeless
     personality:
       situation: he has lain here with a broken leg since the others left him, and he can hear them inside
-      attitude: afraid
+      attitude: civil
       cares: getting off this beach; being told that he did well
       register: careful
       why: he answers quickly because he thinks that silence will get him killed
@@ -687,10 +687,9 @@ stages:
   journalText: The crag on the knights' map is the Grey Tooth, on Skeith Isle. Ennodius Vanin, the Collector, has sent hired
     men to dig in a small cave on its north face, and Never-Writes-Twice wants to know what they found there. I go by the
     rootworm to Tsonac and the raft to Thorn, then by boat to Archon, to Arorha and across to the south-west beach of the
-    isle. That is a hundred and thirty gold in fares. The Grey Tooth is the grey-green spire inland, to the east. The Collector's
-    men have a fire at the foot of the goat-path on its south side. Part of the way up, a ledge runs round to the cave, high
-    on the north side. A pirate lookout sits near the top, and there are smugglers camped above the beach. None of them like
-    strangers.
+    isle. That is 130 gold in fares. The Grey Tooth is the grey-green spire inland, to the east. The Collector's men have
+    a fire at the foot of the goat-path on its south side. Part of the way up, a ledge runs round to the cave, high on the
+    north side. A pirate lookout sits near the top. Smugglers camp above the beach and shoot at strangers.
   onEnter:
   - enableRef: npc.mn.vanin-hireling-1
   - enableRef: npc.mn.vanin-hireling-2
@@ -776,6 +775,7 @@ stages:
     to: peak-39-m79
     lines:
     - topic.mn11-way
+    - topic.mn11-on-foot
     routes:
     - - by: rootworm
         to: tsonac
@@ -804,7 +804,7 @@ stages:
   journalText: The niche in the Grey Tooth Cave is empty. According to the Collector's own note, the captain of a ship called
     the Stormwidow carried the stone away twenty years ago, and his ship is lying on the south-west beach of this island.
     That is the beach where I came ashore. The Collector has sold the same news to someone else, and they may be digging in
-    her hold already.
+    her hold already. I should search the hold before they find the stone.
   onEnter:
   - grantMapMarker: marker.mn11.stormwidow
   objectives:
@@ -889,7 +889,7 @@ stages:
   journal: text.journal.mn11.30
   journalText: I have the kings' marker stone from the Stormwidow's ballast. Seven towers standing in water are carved on
     it, and one of them is cut deeper than the others. The Unbound were searching the hold for it. One of their scouts is
-    lying hurt on the sand below the bow, outside. He may know why they wanted it.
+    lying hurt on the sand below the bow, outside. I should ask him why they wanted it.
   objectives:
   - id: scout
     text: text.objective.mn11.scout
@@ -942,9 +942,9 @@ stages:
 - id: 35
   place: shipwreck-36-m82
   journal: text.journal.mn11.35
-  journalText: The wounded scout is dead, and I should look at what he had on him. After that the marker stone goes to Never-Writes-Twice
-    in the Runners' Room in Helstrom. The boat to Arorha is on the beach where I came ashore, and from Arorha I go back the
-    way I came, by Archon and Thorn.
+  journalText: The wounded scout is dead, and I should look at what he had on him. After that I need to take the marker stone
+    to Never-Writes-Twice in the Runners' Room in Helstrom. The boat to Arorha is on the beach where I came ashore, and from
+    Arorha I go back the way I came, by Archon and Thorn.
   objectives:
   - id: report35
     text: text.objective.mn11.report35
@@ -992,6 +992,7 @@ stages:
     to: helstrom
     lines:
     - topic.mn11-way
+    - topic.mn11-on-foot
     routes:
     - - by: boat
         to: arorha
@@ -1011,10 +1012,10 @@ stages:
 - id: 40
   place: helstrom
   journal: text.journal.mn11.40
-  journalText: The scout's name is Tah-Leesh. Cuts-the-Old-Knot, who leads the Unbound, says that whoever serves the Toh-Reel-Ka
-    should ask what moans in the cellar of Fort Chalkmoth. He doesn't know what she means by it. The marker stone goes to
-    Never-Writes-Twice in the Runners' Room in Helstrom. The boat to Arorha is on the beach where I came ashore, and from
-    there I go back the way I came, by Archon and Thorn.
+  journalText: 'The wounded scout is called Tah-Leesh. He told me something that Cuts-the-Old-Knot, who leads the Unbound,
+    likes to say: whoever serves the Toh-Reel-Ka should ask what moans in the cellar of Fort Chalkmoth. He doesn''t know what
+    she means by it. I should take the marker stone to Never-Writes-Twice in the Runners'' Room in Helstrom. The boat to Arorha
+    is on the beach where I came ashore, and from there I go back the way I came, by Archon and Thorn.'
   objectives:
   - id: report40
     text: text.objective.mn11.report40
@@ -1063,6 +1064,7 @@ stages:
     to: helstrom
     lines:
     - topic.mn11-way
+    - topic.mn11-on-foot
     routes:
     - - by: boat
         to: arorha
@@ -1084,9 +1086,9 @@ stages:
   journal: text.journal.mn11.90
   journalText: The seven towers on the stone are the drowned spires off Lilmoth. One of them is cut deeper than the rest,
     with its top cut off short. The divers of Bell Station, east of Lilmoth, will know which spire that is, and Never-Writes-Twice
-    wants me to find it. She paid me a hundred gold. Then she brought up Fort Chalkmoth herself, a fort on the mesa above
-    Noota Nara, two boats beyond Archon. The Unbound claim that something moans in the cellar there, and she says that it's
-    only the wind. I can go to Bell Station for the order, or look into that cellar for myself. Neither has to come first.
+    wants me to find it. She paid me 100 gold. Then she brought up Fort Chalkmoth herself, a fort on the mesa above Noota
+    Nara, two boats beyond Archon. The Unbound say that something moans in the cellar there, but she says that it is the wind.
+    I can go to Bell Station for the order, or look into that cellar for myself. Neither has to come first.
   onEnter:
   - takeItem:
     - thing.mn.marker-stone
@@ -1122,8 +1124,8 @@ stages:
 - id: 95
   place: helstrom
   journal: text.journal.mn11.95
-  journalText: Never-Writes-Twice is dead. She was the only one in the Toh-Reel-Ka who could read the old kings' signs, and
-    without her I can't follow the trail of the Eye any further.
+  journalText: Never-Writes-Twice is dead. Nesh-Deeka left the reading of the knights' map to her, and without her I can't
+    follow the trail of the Eye any further.
   ending: failed
   endingId: e-officer-dead
   information:
@@ -1187,6 +1189,16 @@ topics:
   - fact.mn11.collector-men
   - fact.mn11.skeith-road
   - fact.mn10.grey-tooth
+  new: true
+- id: topic.mn11-on-foot
+  label: How do I walk to Skeith Isle?
+  person: npc.mn.never-writes-twice
+  stages:
+  - 10
+  essential: false
+  intent: 'Never-Writes-Twice. Tells: the rootworm to Aroxhu, then east across country, over two green marshes to the outpost
+    of Tazhul and one more to Inoja. The road runs east from Inoja, and at both signposts the player takes the way to Arorha.
+    The isle itself is only reached by the boat from Arorha. Does: nothing.'
   new: true
 - id: topic.mn11-collector
   label: Who is Ennodius Vanin?

@@ -14,7 +14,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
 
 ## Who you are to talk to (dialogue-write, "Who a person is")
 - situation now: he is off the rope today with a bad ear
-- attitude to a stranger: easy, a bit envious of anyone about to dive
+- attitude to a stranger: warm
 - knows and cares about: the gate at Teku-Sul
 - register: plain; replies sit at the middle of each kind's length (a greeting about 6 words, a topic 26 to 70, directions about 52), in full plain sentences
 - why: he has touched it and it was warm
@@ -29,7 +29,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
 - Never-Writes-Twice: the order's officer
 
 ## Things lines may name (and only these)
-- `door.mn.kings-gate`: activator; at the end of the gallery in the Halls of Teku-Sul Spire; {'all': 'shut; nothing opens it but the three seal-stones (MN18)'}
+- `door.mn.kings-gate`: door; at the end of the gallery in the Halls of Teku-Sul Spire; {'all': 'shut; nothing opens it but the three seal-stones (MN18)'}
 - `thing.mn13.dive-chart`: item; on the steward's counter at Bell Station; {'all': 'lies there; anyone may read it'}
 - `thing.mn13.reelka-cuirass`: item; given at stage 90; {}
 - `thing.mn13.divers-necklace`: item; on the steward's counter beside the dive chart; {'all': "lies there; it is Meer-Tasi's until she gives it to the player"}

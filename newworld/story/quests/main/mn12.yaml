@@ -185,7 +185,7 @@ cast:
     home: fort-chalkmoth
     personality:
       situation: three raiders are making him look a fool on his own road
-      attitude: blunt
+      attitude: curt
       cares: his walls; his archers; the chalk toll
       register: brisk
       why: he offers a stranger the job because he cannot spare a man for it and is too proud to ask one
@@ -204,7 +204,7 @@ cast:
     home: fort-chalkmoth
     personality:
       situation: he stores what the order sends and has decided not to wonder about it
-      attitude: guarded
+      attitude: civil
       cares: a tidy store; coin; staying out of the order's business
       register: arch
       why: he can be bought because he thinks that everyone else in the fort already has been
@@ -222,7 +222,7 @@ cast:
     home: fort-chalkmoth
     personality:
       situation: he has stood at this door for years and sleeps badly
-      attitude: weary
+      attitude: civil
       cares: the door staying shut; the people behind it, though he would never say so
       register: plain
       why: what he lets slip is what he thinks about every night
@@ -529,20 +529,6 @@ placements:
   base:
     kind: existing_base
     id: the ladder up to the trapdoor, from inside, bound by its reference once Fort Chalkmoth is drafted
-- ref: npc.mn.never-writes-twice
-  kind: person
-  enabled: true
-  formKey: helstrom:actor:helstrom.JVCV7101QV5QE2000KQ5RJ8WRY
-  name: Never-Writes-Twice
-  anchor:
-    place: helstrom
-    room: Runners' Room
-    rule: navmesh
-    need: Never-Writes-Twice at the back desk of the Runners' Room in the Xanmeer, apart from Nesh-Deeka
-  waits:
-    from: 10
-    to: 90
-    at: helstrom:ref:helstrom.XANTALLYOFFICER
 - ref: marker.mn12.captain
   kind: marker
   enabled: true
@@ -654,8 +640,7 @@ stages:
   journal: text.journal.mn12.10
   journalText: I want to know what is in the cellar of Fort Chalkmoth. The Unbound say that something moans down there, and
     Never-Writes-Twice says that it's the wind. The fort belongs to the Archwardens. It stands on the mesa above Noota Nara,
-    two boats beyond Archon by way of Inoja. This is my own errand and not the order's, which wants me at Bell Station. Either
-    can come first.
+    two boats beyond Archon by way of Inoja. This is my own errand. The order wants me at Bell Station. Either can come first.
   onEnter:
   - grantMapMarker: marker.mn12.fort
   objectives:
@@ -688,10 +673,6 @@ stages:
       not:
         npcAlive: npc.mn.chalkmoth-captain
     until: 20
-  - to: 95
-    when:
-      not:
-        npcAlive: npc.mn.never-writes-twice
   directions: 'From far off: chalk-white walls stand on the shoulder of the mesa just above the village of Noota Nara.'
   learns:
   - fact.mn12.fort-road
@@ -777,9 +758,9 @@ stages:
   place: fort-chalkmoth
   journal: text.journal.mn12.15
   journalText: Sakeeus-Wan, the wall captain, won't open the keep to a stranger while raiders are robbing the chalk carts.
-    They are Sarpa, three of them, on the western approach outside the walls. If I kill them he will give me his key and a
-    hundred gold. No pick will open the keep's door. The order's gaoler has a way of his own into the cellar, by a trapdoor
-    behind the barracks.
+    They are Sarpa, three of them, on the western approach outside the walls. If I kill them, he will give me his key and
+    100 gold. He says that the lock on the keep's door has never been picked. The order's gaoler comes and goes by a trapdoor
+    of his own behind the barracks.
   objectives:
   - id: raiders
     text: text.objective.mn12.raiders
@@ -810,10 +791,6 @@ stages:
       not:
         npcAlive: npc.mn.chalkmoth-captain
     until: 20
-  - to: 95
-    when:
-      not:
-        npcAlive: npc.mn.never-writes-twice
   learns:
   - fact.mn12.price
   information:
@@ -840,8 +817,8 @@ stages:
 - id: 18
   place: fort-chalkmoth
   journal: text.journal.mn12.18
-  journalText: Sakeeus-Wan, the wall captain, is dead. He was carrying the key to the keep, and the cellar must be under it.
-    The garrison will attack me if they catch me inside.
+  journalText: Sakeeus-Wan, the wall captain, is dead. I should search his body for the key to the keep. The cellar must be
+    under the keep. The garrison will attack me if they catch me inside.
   objectives:
   - id: unseen
     text: text.objective.mn12.unseen
@@ -865,11 +842,6 @@ stages:
     until: 30
     when:
       hasItem: thing.mn12.keep-key
-  failForward:
-  - to: 95
-    when:
-      not:
-        npcAlive: npc.mn.never-writes-twice
   approaches:
   - id: key
     actions:
@@ -901,10 +873,10 @@ stages:
 - id: 20
   place: fort-chalkmoth
   journal: text.journal.mn12.20
-  journalText: The raiders are dead, and Sakeeus-Wan gave me the key to the keep and a hundred gold. The stair to the old
-    cellar goes down from the quartermaster's store. Theyne Indarys, the quartermaster, has the key to that, and the captain's
-    leave doesn't cover it. If I am caught breaking in, the garrison will treat me as a thief. The order has a gaoler of its
-    own at the foot of the stair.
+  journalText: The raiders are dead, and Sakeeus-Wan gave me the key to the keep and 100 gold. The stair to the old cellar
+    goes down from the quartermaster's store. Theyne Indarys, the quartermaster, has the key to the store, but the captain's
+    leave doesn't cover going in there. If I am caught breaking in, the garrison will treat me as a thief. The order has a
+    gaoler of its own at the foot of the stair.
   onEnter:
   - giveItem:
     - thing.mn12.keep-key
@@ -940,11 +912,6 @@ stages:
     target: door.mn12.inner
     completeWhen:
       flag: flag.mn12.door-tried
-  failForward:
-  - to: 95
-    when:
-      not:
-        npcAlive: npc.mn.never-writes-twice
   learns:
   - fact.mn12.stair-in-store
   approaches:
@@ -1011,7 +978,7 @@ stages:
   place: fort-chalkmoth
   journal: text.journal.mn12.25
   journalText: I have a way into the keep without the wall captain's leave, and the garrison will attack me if they see me.
-    The cellar should be below the keep. I want to see who guards it, what is stored near it and whether its door will open.
+    The cellar should be below the keep. I want to find the way down to it, see who guards it and try its door.
   objectives:
   - id: store25
     text: text.objective.mn12.store25
@@ -1042,11 +1009,6 @@ stages:
     target: door.mn12.inner
     completeWhen:
       flag: flag.mn12.door-tried
-  failForward:
-  - to: 95
-    when:
-      not:
-        npcAlive: npc.mn.never-writes-twice
   approaches:
   - id: trapdoor
     actions:
@@ -1123,11 +1085,6 @@ stages:
   - to: 90
     when:
       flag: flag.mn12.door-tried
-  failForward:
-  - to: 95
-    when:
-      not:
-        npcAlive: npc.mn.never-writes-twice
   learns:
   - fact.mn12.jal-veesa-sap
   information:
@@ -1151,9 +1108,9 @@ stages:
 - id: 90
   place: fort-chalkmoth
   journal: text.journal.mn12.90
-  journalText: The cellar door is locked and none of my keys fit it. I put my ear to it and heard moaning, from more than
-    one throat. The order has a gaoler on that door and jars of sap from Jal-Veesa at the top of the stair, and Never-Writes-Twice
-    told me that it was only the wind. I can't find out any more here. The hunt for the Eye is still waiting for me.
+  journalText: The cellar door is locked and none of my keys fit it. I put my ear to it and heard moaning. It came from more
+    than one person. The order has a gaoler on that door and jars of sap from Jal-Veesa at the top of the stair, but Never-Writes-Twice
+    told me that it was only the wind. I can't find out any more here. I still have to go on with the hunt for the Eye.
   ending: complete
   endingId: e-seen
   information:
@@ -1172,25 +1129,6 @@ stages:
   onEnter:
   - makePeace:
     - guard:fort-chalkmoth
-- id: 95
-  place: fort-chalkmoth
-  journal: text.journal.mn12.95
-  journalText: Never-Writes-Twice is dead. She was the only one in the Toh-Reel-Ka who could read the old kings' signs, and
-    without her I can't follow the trail of the Eye any further.
-  ending: failed
-  endingId: e-officer-dead
-  information:
-    going: Never-Writes-Twice, the order's officer, is dead, and the hunt for the Eye cannot go on.
-    next: Nothing more in the main quest; the world stays open.
-    ways: None.
-    carriers:
-    - know: the officer is dead and the hunt is over
-      by:
-      - journal
-      - message:95
-  onEnter:
-  - makePeace:
-    - guard:fort-chalkmoth
 endings:
 - id: e-seen
   when: the player has seen the store, met the gaoler and tried the door
@@ -1200,13 +1138,6 @@ endings:
     - true
   seen: nothing changes in the fort; the player keeps the jar, which MN17's Cuts-the-Old-Knot can call back to ("Why was there
     sap in a fort with no tree?")
-- id: e-officer-dead
-  when: Never-Writes-Twice died
-  world:
-  - setFlag:
-    - flag.main.thread-severed
-    - true
-  seen: the main quest's message
 terms:
 - term: Fort Chalkmoth
   meets: MN11
@@ -1311,7 +1242,6 @@ topics:
   kind: greeting
   stages:
   - 90
-  - 95
   essential: false
   intent: 'Sakeeus-Wan, to someone who has been here before. Tells: he asks if they have come to train on the wall. Does:
     nothing.'
@@ -1368,7 +1298,6 @@ topics:
   kind: greeting
   stages:
   - 90
-  - 95
   essential: false
   intent: 'Theyne Indarys, to someone who has been here before. Tells: he asks if they need arrows. Does: nothing.'
   new: true
@@ -1544,7 +1473,6 @@ topics:
   kind: greeting
   stages:
   - 90
-  - 95
   essential: false
   intent: 'Tsleel-Vaku, to a player who has tried the door. Tells: he asks them to go back up and let the ones behind it rest.
     Does: nothing.'
@@ -1618,7 +1546,8 @@ review:
     severity: high
     ids: []
     finding: '''No one else'' at 95.'
-    answer: Only she can read the kings' signs.
+    answer: 'The stage is taken out: her death does not end this errand, and it can still be open after MN17, when it no longer
+      ends the hunt.'
   - id: L1
     severity: low
     ids: []

@@ -14,7 +14,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
 
 ## Who you are to talk to (dialogue-write, "Who a person is")
 - situation now: he has stood at this door for years and sleeps badly
-- attitude to a stranger: weary
+- attitude to a stranger: civil
 - knows and cares about: the door staying shut; the people behind it, though he would never say so
 - register: plain; replies sit at the middle of each kind's length (a greeting about 6 words, a topic 26 to 70, directions about 52), in full plain sentences
 - why: what he lets slip is what he thinks about every night
@@ -198,7 +198,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
   - `fact.mn12.fort-road`: Fort Chalkmoth stands on the Chixathe Mesa, north-west of Noota Nara. Boats run from Archon to Inoja and from Inoja to Noota Nara.
   - `fact.mn12.price`: The wall captain will open the keep to a Toh-Wo once the three Sarpa raiders on the western approach are dead; until then a Toh-Wo may only sleep in the barracks.
 
-### (greeting) (`topic.mn12-gaoler-end`; stages [90, 95]; not essential)
+### (greeting) (`topic.mn12-gaoler-end`; stages [90]; not essential)
 - Intent: Tsleel-Vaku, to a player who has tried the door. Tells: he asks them to go back up and let the ones behind it rest. Does: nothing.
 - May state:
 - Tsleel-Vaku's knowledge at stage 90:

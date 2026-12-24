@@ -14,7 +14,7 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
 
 ## Who you are to talk to (dialogue-write, "Who a person is")
 - situation now: she hauls clay up all day and hears everything that is said at the shaft
-- attitude to a stranger: easy
+- attitude to a stranger: warm
 - knows and cares about: her mates below; her pay; gossip
 - register: plain; replies sit at the middle of each kind's length (a greeting about 6 words, a topic 26 to 70, directions about 52), in full plain sentences
 - why: she talks because the headframe is dull work

@@ -13,8 +13,8 @@ Built by quest-write/brief.py from the quest record and the world records. Do no
 - Invented, for 2.4 to write back to the registry: the whole persona
 
 ## Who you are to talk to (dialogue-write, "Who a person is")
-- situation now: he buried two of his men last year and still goes over the timbers every night
-- attitude to a stranger: gruff
+- situation now: he buried two of his men when the roof fell and still goes over the timbers every night
+- attitude to a stranger: curt
 - knows and cares about: his miners; sound timbers; not being hurried
 - register: brisk; replies sit at the short end of each kind's length (a greeting about 6 words, a topic 26 to 70, directions about 52), in full plain sentences
 - why: he refuses before he is asked because the last man he said yes to died
