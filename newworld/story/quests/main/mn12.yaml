@@ -94,9 +94,9 @@ truth:
   who:
   - npc.mn.chalkmoth-quartermaster
   where: the quartermaster's store
-  what: Jars of Hist sap came up the mesa road marked with Jal-Veesa's knot until Jal-Veesa's tree fell sick, and are stacked
-    by the stair down to the cellar. The quartermaster stores them and asks nothing; the fort has no Hist and its people go
-    to Noota Nara's tree.
+  what: Jars of Hist sap came up the mesa road tagged as Jal-Veesa's until Jal-Veesa's tree fell sick, and are stacked by
+    the stair down to the cellar. The quartermaster stores them and asks nothing; the fort has no Hist and its people go to
+    Noota Nara's tree.
 - id: t3
   when: this month
   who:
@@ -122,7 +122,7 @@ playerStart:
 - the Root
 - Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
 - the rootworm and Cheeval-Xu
-- Jal-Veesa's sick Hist, its scar and Weeltul's knotted jars
+- Jal-Veesa's sick Hist and its scar
 - the grey paste in the scars
 - the Kothringi keystone from the Pale Harvest
 - Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there
@@ -144,8 +144,8 @@ facts:
     its key.
   from: t2
 - id: fact.mn12.jal-veesa-sap
-  claim: Jars of Hist sap marked with Jal-Veesa's knot are stacked by the cellar stair, though the fort has no Hist and its
-    people go to Noota Nara's tree.
+  claim: Jars of Hist sap tagged as Jal-Veesa's are stacked by the cellar stair, though the fort has no Hist and its people
+    go to Noota Nara's tree.
   from: t2
 - id: fact.mn12.closed
   claim: The gaoler, of the Toh-Reel-Ka, turns away everyone from the inner door, Toh-Wo or not, and carries no key; Never-Writes-Twice
@@ -244,10 +244,10 @@ things:
   where: carried by the quartermaster
 - id: thing.mn12.sap-jar
   kind: item
-  name: Jar of Hist Sap (Jal-Veesa Knot)
+  name: Jar of Hist Sap from Jal-Veesa
   source: Skyrim's clay jar under our name, one of a stack; the others are statics
   where: on the stack of jars by the stair in the quartermaster's store
-  text: The jar is stoppered with wax and tied with the cord-knot that Jal-Veesa's tree-minder ties on her jars.
+  text: The jar is stoppered with wax and tied with a cord-knot. A tag of bark hangs from the knot, marked Jal-Veesa.
 - id: thing.mn12.strongbox
   kind: container
   name: Imperial Strongbox
@@ -286,7 +286,8 @@ placements:
   anchor:
     place: fort-chalkmoth
     rule: navmesh
-    need: Sakeeus-Wan, the wall captain, in the gate passage, in plain sight of whoever comes up the road from Noota Nara
+    need: Sakeeus-Wan, the wall captain, in the gate passage, in plain sight of whoever comes up the road from Noota Nara;
+      he is not of the watch, whom the quest turns on an intruder
   killChoice: true
   waits:
     from: 10
@@ -417,15 +418,15 @@ placements:
   enabled: true
 - ref: thing.mn12.jar-stack
   kind: thing
-  name: Stack of Sap Jars (Jal-Veesa Knot)
+  name: Stack of Sap Jars from Jal-Veesa
   owner: npc.mn.chalkmoth-quartermaster
   anchor:
     place: fort-chalkmoth
     room: Quartermaster's Store
     rule: surface
     need: a stack of sealed clay jars by the head of the stair down to the old prison
-  text: A stack of sealed clay jars of Hist sap, each tied with the cord-knot that Jal-Veesa's tree-minder ties on her jars.
-    This fort has no Hist of its own.
+  text: A stack of sealed clay jars of Hist sap, each tied with a cord-knot and a tag of bark marked Jal-Veesa. This fort
+    has no Hist of its own.
   enabled: true
   base:
     kind: existing_base
@@ -652,8 +653,9 @@ stages:
   place: fort-chalkmoth
   journal: text.journal.mn12.10
   journalText: I want to know what is in the cellar of Fort Chalkmoth. The Unbound say that something moans down there, and
-    Never-Writes-Twice says that it's the wind. The fort belongs to the Archwardens and stands on the mesa above Noota Nara.
-    This is my own errand and not the order's, which wants me at Bell Station. Either can come first.
+    Never-Writes-Twice says that it's the wind. The fort belongs to the Archwardens. It stands on the mesa above Noota Nara,
+    two boats beyond Archon by way of Inoja. This is my own errand and not the order's, which wants me at Bell Station. Either
+    can come first.
   onEnter:
   - grantMapMarker: marker.mn12.fort
   objectives:
@@ -680,10 +682,6 @@ stages:
     until: 20
     when:
       flag: flag.mn12.trapdoor
-  - to: 25
-    until: 20
-    when:
-      hasItem: thing.mn12.keep-key
   failForward:
   - to: 18
     when:
@@ -739,7 +737,6 @@ stages:
     - know: where the fort is
       by:
       - journal
-      - ask:topic.mn-fort-chalkmoth
       - marker:marker.mn12.fort
     - know: the captain decides
       by:
@@ -748,12 +745,13 @@ stages:
       - line:topic.mn12-captain-meets
     - know: a way in unseen
       by:
+      - line:topic.mn12-captain-price
       - name:door.mn12.trapdoor
   sends:
     from: helstrom
     to: fort-chalkmoth
     lines:
-    - topic.mn-fort-chalkmoth
+    - topic.mn11-give-stone
     routes:
     - - by: rootworm
         to: tsonac
@@ -780,7 +778,8 @@ stages:
   journal: text.journal.mn12.15
   journalText: Sakeeus-Wan, the wall captain, won't open the keep to a stranger while raiders are robbing the chalk carts.
     They are Sarpa, three of them, on the western approach outside the walls. If I kill them he will give me his key and a
-    hundred gold. No pick will open the keep's door.
+    hundred gold. No pick will open the keep's door. The order's gaoler has a way of his own into the cellar, by a trapdoor
+    behind the barracks.
   objectives:
   - id: raiders
     text: text.objective.mn12.raiders
@@ -805,10 +804,6 @@ stages:
     until: 20
     when:
       flag: flag.mn12.trapdoor
-  - to: 25
-    until: 20
-    when:
-      hasItem: thing.mn12.keep-key
   failForward:
   - to: 18
     when:
@@ -845,8 +840,8 @@ stages:
 - id: 18
   place: fort-chalkmoth
   journal: text.journal.mn12.18
-  journalText: Sakeeus-Wan, the wall captain, is dead, and there is no one else here who would let me into the keep. The keep's
-    key is on his body. The garrison will attack me if they catch me inside.
+  journalText: Sakeeus-Wan, the wall captain, is dead. He was carrying the key to the keep, and the cellar must be under it.
+    The garrison will attack me if they catch me inside.
   objectives:
   - id: unseen
     text: text.objective.mn12.unseen
@@ -1015,8 +1010,8 @@ stages:
 - id: 25
   place: fort-chalkmoth
   journal: text.journal.mn12.25
-  journalText: I am inside the fort without the wall captain's leave, and the garrison will attack me if they see me. The
-    cellar should be below the keep. I want to see who guards it, what is stored near it and whether its door will open.
+  journalText: I have a way into the keep without the wall captain's leave, and the garrison will attack me if they see me.
+    The cellar should be below the keep. I want to see who guards it, what is stored near it and whether its door will open.
   objectives:
   - id: store25
     text: text.objective.mn12.store25
@@ -1092,12 +1087,14 @@ stages:
     - know: the gaoler talks
       by:
       - line:topic.mn12-gaoler-closed
+  onEnter:
+  - makeEnemy:
+    - guard:fort-chalkmoth
 - id: 30
   place: fort-chalkmoth
   journal: text.journal.mn12.30
-  journalText: There are jars of Hist sap by the cellar stair, a whole stack of them, and this fort has no Hist. Each is tied
-    with the same knot that Weeltul ties on her jars in Jal-Veesa, where I saw my first sick tree. I should go down the stair
-    and try the cellar door.
+  journalText: There are jars of Hist sap by the cellar stair, a whole stack of them, and this fort has no Hist. Each is tagged
+    as coming from Jal-Veesa, where I saw my first sick tree. I should go down the stair and try the cellar door.
   objectives:
   - id: gaoler30
     text: text.objective.mn12.gaoler30
@@ -1155,9 +1152,8 @@ stages:
   place: fort-chalkmoth
   journal: text.journal.mn12.90
   journalText: The cellar door is locked and none of my keys fit it. I put my ear to it and heard moaning, from more than
-    one throat. That was not the wind. The order has a gaoler on that door and jars of sap from Jal-Veesa at the top of the
-    stair, and Never-Writes-Twice told me that there was nothing to see. I can't find out any more here. The hunt for the
-    Eye is still waiting for me.
+    one throat. The order has a gaoler on that door and jars of sap from Jal-Veesa at the top of the stair, and Never-Writes-Twice
+    told me that it was only the wind. I can't find out any more here. The hunt for the Eye is still waiting for me.
   ending: complete
   endingId: e-seen
   information:
@@ -1173,11 +1169,14 @@ stages:
     - know: back to the hunt
       by:
       - journal
+  onEnter:
+  - makePeace:
+    - guard:fort-chalkmoth
 - id: 95
   place: fort-chalkmoth
   journal: text.journal.mn12.95
-  journalText: Never-Writes-Twice is dead. She ran the hunt for the Eye, and there is no one else in the Toh-Reel-Ka to take
-    my reports or tell me where to look next.
+  journalText: Never-Writes-Twice is dead. She was the only one in the Toh-Reel-Ka who could read the old kings' signs, and
+    without her I can't follow the trail of the Eye any further.
   ending: failed
   endingId: e-officer-dead
   information:
@@ -1189,6 +1188,9 @@ stages:
       by:
       - journal
       - message:95
+  onEnter:
+  - makePeace:
+    - guard:fort-chalkmoth
 endings:
 - id: e-seen
   when: the player has seen the store, met the gaoler and tried the door
@@ -1214,10 +1216,6 @@ terms:
   meets: 10 line
   told: 'topic.mn12-captain-price: raiders who rob the chalk carts'
   ask: topic.mn12-sarpa
-- term: Jal-Veesa's knot
-  meets: 20 name
-  told: the name of the jars and their text; Weeltul's own knot, from MN02
-  ask: topic.mn12-jars
 - term: the gaoler
   meets: 20 line
   told: 'topic.mn12-captain-paid: the order''s own, at the foot of the stair'
@@ -1243,7 +1241,9 @@ topics:
   intent: 'Sakeeus-Wan. Tells: the Toh-Reel-Ka may sleep in his barracks and welcome. The keep is another matter. Three Sarpa
     raiders are robbing the chalk carts on the western approach, just outside the walls, and until that stops he opens the
     keep to no one he doesn''t know, because he needs every man he has on the wall. If the player kills all three, he will
-    hand over his key and a hundred gold. Nobody has ever picked that door. Checks: nothing. Does: sets stage 15.'
+    hand over his key and a hundred gold. Nobody has ever picked that door. Then he grumbles that the order''s gaoler comes
+    and goes by a trapdoor of his own behind the barracks, and never asks him for a key. Checks: nothing. Does: sets stage
+    15.'
   uses:
   - fact.mn12.price
   new: true
@@ -1349,7 +1349,6 @@ topics:
   - 10
   - 15
   - 20
-  - 25
   essential: false
   intent: 'Theyne Indarys, at his counter. Tells: he asks if the player wants iron, steel or arrows. Does: nothing.'
   new: true
@@ -1449,9 +1448,9 @@ topics:
   stages:
   - 30
   essential: false
-  intent: 'Theyne Indarys. Tells: they came up the mesa road every season until this one, tied with Jal-Veesa''s knot, and
-    they go down that stair full and come back empty. The fort has no Hist; its people go to the tree at Noota Nara. He never
-    asked, and he advises the player not to ask either. Does: nothing.'
+  intent: 'Theyne Indarys. Tells: they came up the mesa road every season until this one, tagged as Jal-Veesa''s. They go
+    down that stair full and come back empty. The fort has no Hist; its people go to the tree at Noota Nara. He never asked,
+    and he advises the player not to ask either. Does: nothing.'
   uses:
   - fact.mn12.jal-veesa-sap
   new: true
@@ -1560,36 +1559,16 @@ topics:
   essential: false
   intent: 'Tsleel-Vaku. Tells: he is a gaoler of the Toh-Reel-Ka, and this door is all he does. Does: nothing.'
   new: true
-- id: topic.mn-fort-chalkmoth
-  label: What is Fort Chalkmoth?
-  person: npc.mn.never-writes-twice
+- id: topic.mn12-qm-intruder
+  label: (greeting)
+  person: npc.mn.chalkmoth-quartermaster
+  kind: greeting
   stages:
-  - 10
-  essential: false
-  intent: 'Never-Writes-Twice, on the shared topic. Tells: an old Legion fort on the mesa, just north-west of Noota Nara,
-    with chalk-white walls. Boats go from Archon to Inoja and from Inoja to Noota Nara. The Archwardens, the soldiers who
-    man the marsh''s old forts and roads for its rulers, have a garrison there. She served there and there is nothing in the
-    cellar but the cold. The player would do better to go to Bell Station. Does: nothing.'
-  uses:
-  - fact.mn12.fort-road
-  new: true
-- id: topic.mn-the-hunt
-  label: Remind me what we are hunting, and why.
-  person: npc.mn.never-writes-twice
-  stages:
-  - 10
-  - 15
-  - 20
   - 25
-  - 30
   essential: false
-  intent: 'Never-Writes-Twice, her row on the shared topic. Tells: the hunt is for the Eye of Argonia, the jewel cut by the
-    old priest-kings from Hist amber (the trees no longer make solid sap); it lies at the Root, the place under the sea where
-    the roots of every Hist meet, behind a gate the last king sealed; used where it sits it can heal every sick tree. The
-    Unbound drain sap for a draught strong enough to kill the beast that guards the Root, so they mean to reach it first;
-    the order''s aim is to find the Root before them and have the player use the Eye there. So far: the marked spire off Lilmoth
-    is the next step, and the divers of Bell Station will know it. Does: nothing.'
-  new: false
+  intent: 'Theyne Indarys, to a player who is in the keep without leave. Tells: he says that they are not one of the garrison,
+    and that he has not seen them. Does: nothing.'
+  new: true
 review:
   findings:
   - id: L1
@@ -1604,3 +1583,44 @@ review:
     - truth.t2
     finding: No Hist at the fort; its people go to Noota Nara's tree.
     answer: 'sourced: place record fort-chalkmoth (faith)'
+  - id: B1
+    severity: blocking
+    ids: []
+    finding: Nothing made the garrison attack an intruder.
+    answer: Entering without leave turns the fort's watch hostile until the errand ends; a key in the pack alone turns no
+      one.
+  - id: B2
+    severity: blocking
+    ids: []
+    finding: The player had never seen Weeltul's knot.
+    answer: The jars carry a tag that says Jal-Veesa.
+  - id: B3
+    severity: blocking
+    ids: []
+    finding: Never-Writes-Twice had the same questions twice.
+    answer: Her two rows here are deleted; MN11's answer on the fort stays open.
+  - id: H1
+    severity: high
+    ids: []
+    finding: The way to Noota Nara was only in an optional answer.
+    answer: It is in MN11's handing over of the stone and in this quest's first entry.
+  - id: H2
+    severity: high
+    ids: []
+    finding: Nobody mentioned the other way in.
+    answer: The wall captain grumbles about the gaoler's trapdoor, and the journal has it.
+  - id: H3
+    severity: high
+    ids: []
+    finding: Stage 25 was false for a player who only had the key.
+    answer: Only the captain's death makes the key a way in, and the entry says 'a way into the keep'.
+  - id: H4
+    severity: high
+    ids: []
+    finding: '''No one else'' at 95.'
+    answer: Only she can read the kings' signs.
+  - id: L1
+    severity: low
+    ids: []
+    finding: Stage 90 and 18's words, the marker on the trapdoor, Theyne's greeting.
+    answer: Cured in the record.

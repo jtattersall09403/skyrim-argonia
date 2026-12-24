@@ -697,7 +697,10 @@ def _gifts(fm: Form):
                 elif not names.get(x["spell"]):
                     out.append(("spell", f"{where} {x['do']} {x['spell']}: the form's names give it no name the "
                                 "player sees"))
-            if x["do"] in ("make_enemy", "make_peace") and not _form_key(x["faction"]):
+            if x["do"] in ("make_enemy", "make_peace") and re.fullmatch(r"(town|guard):[a-z0-9@-]+", x["faction"]):
+                out.append(("not-placed", f"{where} {x['do']} {x['faction']}: not placed yet: the place has no people "
+                            "of that group until it is drafted"))
+            elif x["do"] in ("make_enemy", "make_peace") and not _form_key(x["faction"]):
                 out.append(("enemy", f"{where} {x['do']} {x['faction']}: a group turned against the player is a "
                             "faction of the load order, by its form key"))
     return out

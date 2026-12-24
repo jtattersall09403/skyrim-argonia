@@ -1,0 +1,434 @@
+{
+ "topic.mn08-way": {
+  "speaker": "npc.mn.nesh-deeka",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "How do I reach the Chime-Keepers of Toklea?",
+    "lines": [
+     "Toklea is the Chime-Keepers' town. It lies west of Blackrose. Their elder is called Hums-the-Long-Note. Show her the keystone and find out what it opens. The Unbound want whatever is behind it as much as we do.",
+     "You'll find her in the old Kothringi greathouse, in the middle of the town. Reeh-Tus will be with her, an apprentice who is learning the songs from her.",
+     "Ride Cheeval-Xu's rootworm to Korydon for twenty-five gold. From Korydon, take a boat to Blackrose. The boatman asks fifteen.",
+     "The rest of the way is on foot. Go west from Blackrose and cross three channels of black water. The second is the widest. Look for a town on round stone footings where the river forks, with chimes hanging from every roof."
+    ],
+    "facts": [
+     "fact.mn07.chime-keepers"
+    ]
+   }
+  ]
+ },
+ "topic.mn08-toklea": {
+  "speaker": "npc.mn.nesh-deeka",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "What is Toklea?",
+    "lines": [
+     "It is a small trading town at a fork in the river. The people there are orderly. You'll find it quiet, apart from the chimes.",
+     "The Kothringi built the stone footings under the houses. After the Knahaten Flu, Argonians settled there and left the town's name as it was."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn08-nesh-waiting": {
+  "speaker": "npc.mn.nesh-deeka",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "If the Chime-Keepers' elder has told you what the keystone opens, I want to hear it."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn08-nesh-back": {
+  "speaker": "npc.mn.nesh-deeka",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "What did the elder in Toklea say about our keystone?"
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn08-nesh-back-dead": {
+  "speaker": "npc.mn.nesh-deeka",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "I can see from your face that something went wrong in Toklea. What happened there?"
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn08-nesh-after": {
+  "speaker": "npc.mn.nesh-deeka",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "The Unbound are asking about Eurydike, so it won't stay quiet there for long."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn08-report": {
+  "speaker": "npc.mn.nesh-deeka",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "The keystone opens a knight-captain's tomb at Eurydike.",
+    "lines": [
+     "Good. The Kothringi knights of Gideon were the last to guard the kings' road to the Root. If the keystone opens their captain's tomb, that is where you must go next.",
+     "You will have to be quick. The Unbound have been asking Gideon's diggers about Eurydike.",
+     "Here is a hundred gold for the answer. I'll mark Eurydike on your map."
+    ],
+    "facts": [
+     "fact.mn08.tomb",
+     "fact.mn08.diggers"
+    ]
+   }
+  ]
+ },
+ "topic.mn08-report-dead": {
+  "speaker": "npc.mn.nesh-deeka",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "The elder of the Chime-Keepers is dead.",
+    "lines": [
+     "I am sorry to hear it. Her death is a loss to more people than the order.",
+     "I can fill in a part of the answer myself. The Unbound have been asking Gideon's diggers about Eurydike. That is a ruin where the Kothringi knights of Gideon are buried. Your keystone is Kothringi, so it must be for a door in there.",
+     "I have no gold for you this time. I sent you to bring back what the elder knew.",
+     "I'll mark Eurydike on your map. Be quick, or the Unbound will find that door before you do."
+    ],
+    "facts": [
+     "fact.mn08.diggers"
+    ]
+   }
+  ]
+ },
+ "topic.mn-how-she-knows": {
+  "speaker": "npc.mn.nesh-deeka",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "How did you know that?",
+    "lines": [
+     "We listen.",
+     "Now tell me about your own journey. I want to know how you found the road back from Toklea."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn-the-hunt": {
+  "speaker": "npc.mn.nesh-deeka",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Remind me what we are hunting, and why.",
+    "lines": [
+     "We want the Eye of Argonia. The old priest-kings cut that jewel from Hist amber, which is solid sap. The trees don't make it any more.",
+     "The Eye lies at the Root, the place under the sea where the roots of every Hist meet. The last king sealed the gate in front of it. Used where it sits, the Eye can heal every sick tree.",
+     "A beast guards the Root. The Unbound drain sap from the trees to brew a draught strong enough to kill it. They mean to be first at the Eye. We have to find the Root before they do, so that you can use the Eye there.",
+     "So far, the wreck of the Pale Harvest has given us a Kothringi keystone. Our next step is whatever that keystone opens."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn08-elder-meets": {
+  "speaker": "npc.mn.hums-the-long-note",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "There's a stone hanging on that chain of yours. I know the carving. Where did you get it?"
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn08-keystone": {
+  "speaker": "npc.mn.hums-the-long-note",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Do you know this keystone?",
+    "lines": [
+     "I know it. One of the old Kothringi songs is about that keystone and what it opens. I don't sing it for nothing. People have carried songs out of Toklea before now without giving us anything in return.",
+     "My family's carved grave-stake was on its way home to us by cart when the carts stopped running. The carters left it in a chest in their own village, Zul-Etha. Then the water came up over the street. The chest is still down there.",
+     "Go east to Blackrose and take a boat to Mir-Xal. The fare is twenty-five gold. From Mir-Xal, walk south-east over a stream and then a green marsh until you see three roof peaks standing out of the water. The street is below them.",
+     "Crocodiles lie on those roofs. An old bull has the highest. They come for whatever they see. But a fisherman from Natai, a village near there, once swam along the bottom in the shade of the houses. They never came down to him. Bring me the stake and I'll tell you about your keystone."
+    ],
+    "facts": [
+     "fact.mn08.price",
+     "fact.mn08.crocodiles",
+     "fact.mn08.zul-etha-road"
+    ]
+   }
+  ]
+ },
+ "topic.mn08-elder-stranger": {
+  "speaker": "npc.mn.hums-the-long-note",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "Have you come to hear the chimes?"
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn08-elder-waiting": {
+  "speaker": "npc.mn.hums-the-long-note",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "Well, have you been to Zul-Etha yet?"
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn08-elder-stake": {
+  "speaker": "npc.mn.hums-the-long-note",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "Come closer. Is that what I think it is?"
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn08-elder-after": {
+  "speaker": "npc.mn.hums-the-long-note",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "The stake is home. I'll sleep through the next flood."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn08-elder-after-end": {
+  "speaker": "npc.mn.hums-the-long-note",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "Are you here for another song?"
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn08-zul-etha": {
+  "speaker": "npc.mn.hums-the-long-note",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "What is Zul-Etha?",
+    "lines": [
+     "It was a carters' village. The carters hauled the gold trade out of Soulrest. When that trade ended, the carts stopped.",
+     "The people moved away. After they had gone, the water rose and covered their street. My grandmother's people did send for the stake, but they sent too late."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn08-crocodiles": {
+  "speaker": "npc.mn.hums-the-long-note",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "How do I get past the crocodiles?",
+    "lines": [
+     "I'm no hunter, but I've heard how others managed it. An archer can stand a long way off and shoot at them on the roofs. A mage of Blackrose once walked in among them and cast a calming spell. They all shut their eyes except the old bull.",
+     "The fisherman from Natai went into the water quietly, at the far end of the street. He stayed down on the bottom as he swam.",
+     "Be careful of the bull. He's much the oldest of them and he doesn't give up."
+    ],
+    "facts": [
+     "fact.mn08.crocodiles"
+    ]
+   }
+  ]
+ },
+ "topic.mn08-grave-stake": {
+  "speaker": "npc.mn.hums-the-long-note",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "What is a grave-stake?",
+    "lines": [
+     "When we Argonians bury our dead in the mud, we pin the body down with a stake so that a flood can't lift it. The dead one's whole story is carved on the stake. If it ever comes loose, the body gets up. That is a bog blight.",
+     "Ours was carved for the first of my family to settle in Toklea after the Knahaten Flu. The carts stopped before it reached us. All my life we have piled stones on that grave instead. I have lain awake through every flood."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn08-give-stake": {
+  "speaker": "npc.mn.hums-the-long-note",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Here is your family's grave-stake.",
+    "lines": [
+     "Thank you. The water has worn the carving nearly smooth, but my fingers can still read it.",
+     "Now I'll pay you what I owe. Your keystone opens the tomb of the knight-captain at Eurydike, a ruined Kothringi hall a short walk north-east of Gideon. His knights were the last to guard the old kings' road to the Root. In the song, he is buried with the thing that marked the way."
+    ],
+    "facts": [
+     "fact.mn08.tomb"
+    ]
+   }
+  ]
+ },
+ "topic.mn08-knights": {
+  "speaker": "npc.mn.hums-the-long-note",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Who were the knights of Gideon?",
+    "lines": [
+     "They were Kothringi who served in Gideon's garrison in the Second Era. Under that duty they had an older one. They guarded the priest-kings' road to the Root.",
+     "The flu killed them in their own hall, along with everyone else. People say that they still walk it."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn08-knights-end": {
+  "speaker": "npc.mn.hums-the-long-note",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Who were the knights of Gideon?",
+    "lines": [
+     "In the Second Era some of the soldiers in the garrison at Gideon were Kothringi knights. They also had another duty, which was much older. It was to guard the road that the priest-kings took to the Root.",
+     "When the Knahaten Flu killed the Kothringi, the knights died in their hall like all the others. I've heard it said that their dead still walk about in there."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn08-elder-who": {
+  "speaker": "npc.mn.hums-the-long-note",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Who are you?",
+    "lines": [
+     "I'm Hums-the-Long-Note, elder of the Chime-Keepers. The Kothringi wrote little down. They put what they knew into songs and into the notes of their chimes.",
+     "I learnt all the songs that are left. I have one pupil, who learns them slowly."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn08-apprentice-meets": {
+  "speaker": "npc.mn08.reeh-tus",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "If you've come about songs, Hums-the-Long-Note is the one to ask. If it's about chimes, I am."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn08-apprentice-alone": {
+  "speaker": "npc.mn08.reeh-tus",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "Hums-the-Long-Note is dead. Half her songs were never sung to me. If you've brought her family's stake, I'll see that it goes on the grave. What do you want here?"
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn08-apprentice-end": {
+  "speaker": "npc.mn08.reeh-tus",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "You're back! I can't stop work, I'm afraid. This chime won't come true to its note."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn08-apprentice-who": {
+  "speaker": "npc.mn08.reeh-tus",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Who are you?",
+    "lines": [
+     "Reeh-Tus. I'm a chime-maker. If you hear a chime anywhere in town, I either made it or mended it. They're all tin and copper. I was taken on to learn the old songs as well. That's a lot harder."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn08-apprentice-door": {
+  "speaker": "npc.mn08.reeh-tus",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Do you know this keystone?",
+    "lines": [
+     "I know there's a song about it, but I never learnt that one through. I only remember one line. The stone was carved for a door near Gideon, where the Kothringi knights lie."
+    ],
+    "facts": [
+     "fact.mn08.knights-near-gideon"
+    ]
+   }
+  ]
+ },
+ "topic.mn08-on-foot": {
+  "speaker": "npc.mn.nesh-deeka",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "How do I walk there from Korydon?",
+    "lines": [
+     "You will still need the rootworm as far as Korydon. From there go south, over two blackwater swamps. The first is much the wider. You'll come to an outpost called Orji-Hael.",
+     "Go on south-west from Orji-Hael, over two more swamps. You'll pass Bucalos away on your left. It is an empty village now. Toklea stands where the river forks."
+    ],
+    "facts": []
+   }
+  ]
+ }
+}

@@ -128,7 +128,7 @@ playerStart:
 - the Root
 - Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
 - the rootworm and Cheeval-Xu
-- Jal-Veesa's sick Hist, its scar and Weeltul's knotted jars
+- Jal-Veesa's sick Hist and its scar
 - the grey paste in the scars
 - the Kothringi keystone from the Pale Harvest
 - Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there
@@ -311,6 +311,7 @@ placements:
     from: 0
     to: 90
     at: marker.mn13.counter
+  killChoice: true
 - ref: npc.mn.bell-diver
   kind: person
   name: Sees-Below
@@ -326,6 +327,7 @@ placements:
     from: 0
     to: 90
     at: marker.mn13.racks
+  killChoice: true
 - ref: door.mn13.east-halls
   kind: door
   placeName: Teku-Sul East Halls
@@ -408,6 +410,10 @@ placements:
     room: Teku-Sul Halls
     rule: navmesh
     need: before the gate, facing the way the player comes
+  waits:
+    from: 0
+    to: 90
+    at: marker.mn13.ghost
 - ref: marker.mn13.lilmoth
   kind: marker
   enabled: true
@@ -534,6 +540,18 @@ placements:
     rule: surface
     need: the great carved gate at the end of the gallery, shut, with three empty sockets the size of a fist, named "Kings'
       Gate"
+- ref: marker.mn13.ghost
+  kind: marker
+  enabled: true
+  name: Before the Kings' Gate
+  base:
+    kind: existing_base
+    id: Skyrim.esm:000034
+  anchor:
+    place: sunken-ruin-23-m112
+    room: Teku-Sul Halls
+    rule: navmesh
+    need: before the gate, facing the way the player comes
 hooks:
 - thing: thing.mn13.dive-chart
   hook: read
@@ -613,12 +631,12 @@ stages:
   - id: steward
     text: text.objective.mn13.steward
     objectiveText: Ask Meer-Tasi, the steward of Bell Station, which of the seven towers is marked on the stone.
-    target: marker.mn13.lilmoth, npc.mn.meer-tasi
+    target: marker.mn13.lilmoth, npc.mn.meer-tasi, thing.mn13.dive-chart
     completeWhen:
       questStage:
       - quest.main.mn13
       - ≥
-      - 20
+      - 11
   successors:
   - to: 20
     when:
@@ -694,12 +712,12 @@ stages:
   - id: diver
     text: text.objective.mn13.diver
     objectiveText: Ask Sees-Below, Bell Station's head diver, which of the seven towers is marked on the stone.
-    target: npc.mn.bell-diver
+    target: npc.mn.bell-diver, thing.mn13.dive-chart
     completeWhen:
       questStage:
       - quest.main.mn13
       - ≥
-      - 20
+      - 15
   successors:
   - to: 20
     when:
@@ -965,7 +983,9 @@ stages:
   journalText: Never-Writes-Twice made me a Reel-Ka, a Warrior, which is the third rank of the Toh-Reel-Ka. She gave me three
     hundred gold and the armour that goes with it. She wants all three seal-stones, in any order, and she wants them before
     the Unbound have them. No one is to go near the gate until she has all three in her hands. The door in Orestheia opens
-    to the knights' music, and that is still played in one place, the ruined music-hall of Kyrenos.
+    to the knights' music, and that is still played in one place, the crypt under the stage of Kyrenos, a ruined music-hall.
+    The people living in Blackrose Prison attack strangers, but their gate-captain stands outside it, on the way from Blackrose,
+    and I may be able to deal with him.
   onEnter:
   - setFactionRank:
     - faction.toh-reel-ka
@@ -1012,8 +1032,8 @@ stages:
 - id: 95
   place: helstrom
   journal: text.journal.mn13.95
-  journalText: Never-Writes-Twice is dead. She ran the hunt for the Eye, and there is no one else in the Toh-Reel-Ka to take
-    my reports or tell me where to look next.
+  journalText: Never-Writes-Twice is dead. She was the only one in the Toh-Reel-Ka who could read the old kings' signs, and
+    without her I can't follow the trail of the Eye any further.
   ending: failed
   endingId: e-officer-dead
   information:
@@ -1260,6 +1280,8 @@ topics:
     breath in them has come down here, which has not happened for a long while; do they know what they are looking at (its
     answer is topic.mn-seal-stones). Does: nothing.'
   kind: speaks-first
+  replies:
+  - topic.mn-seal-stones
   new: true
 - id: topic.mn13-ghost-early
   label: (greeting)
@@ -1307,7 +1329,18 @@ topics:
   person: npc.mn.priest-ghost
   stages:
   - 30
+  essential: false
+  intent: 'The Ghost of Sul-Xeeth. Tells: the warden''s vault at Blackrose Prison; Orestheia in the heart of Murkwood, behind
+    the door that opens to the knights'' music; the deepest hall of Vorannuhl, in the east. Does: nothing.'
+  uses:
+  - fact.mn13.where-stones
+  new: true
+- id: topic.mn13-stone-places-late
+  label: Where are the three stones?
+  person: npc.mn.priest-ghost
+  stages:
   - 90
+  - 95
   essential: false
   intent: 'The Ghost of Sul-Xeeth. Tells: the warden''s vault at Blackrose Prison; Orestheia in the heart of Murkwood, behind
     the door that opens to the knights'' music; the deepest hall of Vorannuhl, in the east. Does: nothing.'
@@ -1319,7 +1352,18 @@ topics:
   person: npc.mn.priest-ghost
   stages:
   - 30
+  essential: false
+  intent: 'The Ghost of Sul-Xeeth. Tells: it is a jewel. Hist sap used to harden into amber, and it no longer does; the kings
+    had the Eye cut out of the last great piece. It is set in the Root, where all the trees are joined, so whoever puts a
+    hand on it there can give strength to every tree at once. The last king thought that this was too much for one hand, his
+    own included. Does: nothing.'
+  new: true
+- id: topic.mn13-ghost-eye-late
+  label: What is the Eye?
+  person: npc.mn.priest-ghost
+  stages:
   - 90
+  - 95
   essential: false
   intent: 'The Ghost of Sul-Xeeth. Tells: it is a jewel. Hist sap used to harden into amber, and it no longer does; the kings
     had the Eye cut out of the last great piece. It is set in the Root, where all the trees are joined, so whoever puts a
@@ -1331,7 +1375,16 @@ topics:
   person: npc.mn.priest-ghost
   stages:
   - 30
+  essential: false
+  intent: 'The Ghost of Sul-Xeeth. Tells: she served the last king in this tower when it had the sun on it. When they shut
+    the gate, one of them had to stay outside to see it closed, and she was the youngest. Does: nothing.'
+  new: true
+- id: topic.mn13-ghost-who-late
+  label: Who were you?
+  person: npc.mn.priest-ghost
+  stages:
   - 90
+  - 95
   essential: false
   intent: 'The Ghost of Sul-Xeeth. Tells: she served the last king in this tower when it had the sun on it. When they shut
     the gate, one of them had to stay outside to see it closed, and she was the youngest. Does: nothing.'
@@ -1341,7 +1394,16 @@ topics:
   person: npc.mn.priest-ghost
   stages:
   - 30
+  essential: false
+  intent: 'The Ghost of Sul-Xeeth. Tells: there is a beast behind the gate that the Root feeds, and the kings put it there.
+    She heard it when they shut the doors. Does: nothing.'
+  new: true
+- id: topic.mn13-ghost-guard-late
+  label: What is behind the gate?
+  person: npc.mn.priest-ghost
+  stages:
   - 90
+  - 95
   essential: false
   intent: 'The Ghost of Sul-Xeeth. Tells: there is a beast behind the gate that the Root feeds, and the kings put it there.
     She heard it when they shut the doors. Does: nothing.'
@@ -1366,11 +1428,12 @@ topics:
   essential: true
   intent: 'Never-Writes-Twice, told of the gate, the ghost and the three stones. Tells: then the player is a Reel-Ka from
     today, a Warrior, and here is the armour for it and three hundred gold. She wants all three stones, in any order, before
-    the Unbound have so much as one. Blackrose Prison is just east of Blackrose, over the marsh from the quay. Vorannuhl is
-    on the mesa south-east of Noota Nara. Orestheia is south-east of Helstrom, in deep marsh, past Ixu-Maan and Gaxu-Reet;
-    it is the worst of the three. Its door opens to the knights'' music, and the one place where the dead still play that
-    is Kyrenos, a ruined music-hall west of Kharaxos, so go there first. The stones come to her. No one goes near the gate
-    until she has all three in her hands. Does: sets stage 90.'
+    the Unbound have so much as one. Blackrose Prison is just east of Blackrose, over the marsh from the quay. The people
+    who live in it attack strangers, but their gate-captain stands outside, on the way from Blackrose, and may be open to
+    a deal. Vorannuhl is on the mesa south-east of Noota Nara. Orestheia is south-east of Helstrom, in deep marsh, past Ixu-Maan
+    and Gaxu-Reet; it is the worst of the three. Its door opens to the knights'' music, and the one place where the dead still
+    play that is Kyrenos, a ruined music-hall west of Kharaxos, in the crypt under its stage, so go there first. The stones
+    come to her. No one goes near the gate until she has all three in her hands. Does: sets stage 90.'
   uses:
   - fact.mn13.orders
   - fact.mn13.kyrenos
@@ -1402,7 +1465,6 @@ topics:
   - 11
   - 15
   - 20
-  - 90
   essential: false
   intent: 'Never-Writes-Twice, her row on the shared topic. Tells: the hunt is for the Eye of Argonia, the jewel cut by the
     old priest-kings from Hist amber (the trees no longer make solid sap); it lies at the Root, the place under the sea where
@@ -1411,6 +1473,24 @@ topics:
     the order''s aim is to find the Root before them and have the player use the Eye there. So far: the marker stone shows
     the drowned tower that stands over the Root. Does: nothing.'
   new: false
+- id: topic.mn13-hunt-late
+  label: Remind me what we are hunting, and why.
+  person: npc.mn.never-writes-twice
+  stages:
+  - 90
+  essential: false
+  intent: 'Never-Writes-Twice, the shared question once the seal-stones are known. Tells: the hunt is for the Eye of Argonia,
+    the jewel cut by the old priest-kings from Hist amber (the trees no longer make solid sap); it lies at the Root, the place
+    under the sea where the roots of every Hist meet, behind a gate the last king sealed; used where it sits it can heal every
+    sick tree. The Unbound drain sap for a draught strong enough to kill the beast that guards the Root, so they mean to reach
+    it first; the order''s aim is to find the Root before them and have the player use the Eye there. So far: the way to the
+    Root is behind the Kings'' Gate in Teku-Sul, and three seal-stones open it: one in Blackrose Prison, one in Orestheia
+    and one in Vorannuhl, to be taken in any order. Does: nothing.'
+  when:
+    flag:
+    - flag.main.three-stones
+    - false
+  new: true
 review:
   findings:
   - id: L1

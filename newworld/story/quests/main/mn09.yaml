@@ -85,7 +85,7 @@ truth:
   who: []
   where: Eurydike's barracks wing
   what: An Unbound party got into the barracks but could not open the tomb; their packs hold bottles of the grey paste that
-    seals the trees.
+    seals the trees. They have shut themselves in a side room, because the dead walk between them and the tomb.
 facts:
 - id: fact.mn09.poison
   claim: The grey paste that the Unbound put in a tree's scar is a paralysis poison.
@@ -148,7 +148,7 @@ things:
   kind: container
   name: Unbound Pack
   source: Skyrim's knapsack container
-  where: behind the Unbound's fire in the barracks wing
+  where: behind the Unbound's fire, in a side room of the barracks wing
   states:
     all: unlocked
 - id: thing.mn.paralysis-poison
@@ -266,7 +266,7 @@ placements:
   anchor:
     place: kothringi-ruin-m25-m80
     rule: navmesh
-    need: a dead knight walking between the Unbound's fire and the tomb door
+    need: a dead knight walking between the shut door of the Unbound's side room and the tomb door
   name: Restless Knight
   level: 12
   hostile: true
@@ -298,7 +298,8 @@ placements:
   anchor:
     place: kothringi-ruin-m25-m80
     rule: navmesh
-    need: an Unbound at the fire in the barracks wing, short of the tomb door, facing the fire
+    need: an Unbound at a fire in a side room of the barracks wing, off the way to the tomb, whose door they have shut against
+      the dead; facing the fire
   name: Unbound Digger
   level: 11
   hostile: true
@@ -314,7 +315,7 @@ placements:
   anchor:
     place: kothringi-ruin-m25-m80
     rule: navmesh
-    need: an Unbound at the fire beside the packs, back to the way in
+    need: an Unbound at the same fire beside the packs, back to the shut door
   name: Unbound Digger
   level: 11
   hostile: true
@@ -330,7 +331,7 @@ placements:
   anchor:
     place: kothringi-ruin-m25-m80
     rule: navmesh
-    need: an Unbound a few steps from the fire, looking toward the tomb door
+    need: an Unbound a few steps from the fire in the same side room
   name: Unbound Digger
   level: 11
   hostile: true
@@ -346,7 +347,7 @@ placements:
   anchor:
     place: kothringi-ruin-m25-m80
     rule: surface
-    need: the Unbound's packs on the ground behind their fire, on the side of the barracks wing away from the fire's light
+    need: the Unbound's packs on the ground behind their fire, on the side of their room away from its light
   enabled: true
   contents:
   - item: Skyrim.esm:00000F
@@ -384,7 +385,8 @@ placements:
     place: kothringi-ruin-m25-m80
     room: Knight-Captain's Tomb
     rule: surface
-    need: a chest at the foot of the knight-captain's coffin, in the tomb behind the stone door
+    need: a chest at the foot of the knight-captain's coffin, in the tomb behind the stone door, with room to go round behind
+      the captain, who walks
   enabled: true
   contents:
   - item: Skyrim.esm:00000F
@@ -513,7 +515,7 @@ stages:
   objectives:
   - id: packs
     text: text.objective.mn09.packs
-    objectiveText: Search the Unbound's packs in Eurydike's barracks wing.
+    objectiveText: Search the Unbound's packs at Eurydike.
     target: thing.mn09.packs, thing.mn.paralysis-poison
     completeWhen:
       questStage:
@@ -596,10 +598,10 @@ stages:
 - id: 20
   place: kothringi-ruin-m25-m80
   journal: text.journal.mn09.20
-  journalText: The bottles in the Unbound's packs hold the same grey paste that I saw in the young Hist's scar at Teel-Fen
-    Weir. It is a poison that paralyses. So the Unbound cut a tree, take its sap, and then numb the cut until it closes. I
-    don't understand why they would take the trouble, when they could leave the tree to bleed. The keystone should still open
-    the knight-captain's tomb, at the far end of the barracks.
+  journalText: The bottles in the Unbound's packs hold the same grey paste that I saw in the scar of Heem-Jasa's young Hist.
+    It is a poison that paralyses. So the Unbound cut a tree, take its sap, and then numb the cut until it closes. I don't
+    understand why they would take the trouble, when they could leave the tree to bleed. The keystone should still open the
+    knight-captain's tomb, at the far end of the barracks.
   onEnter:
   - setFlag:
     - flag.main.seal-question
@@ -801,8 +803,9 @@ topics:
   - 10
   essential: false
   intent: 'Nesh-Deeka, asked about the dead knights. Tells: they died of the flu in their own beds and they have never lain
-    down since. Steel will put them down. So will a healer who has learnt to turn the dead, and they are slow to notice someone
-    quiet. The same goes for the Unbound, apart from the healer. Does: nothing.'
+    down since. Steel will put them down. So will a healer with the full turning spell; the lesser one is no use on them.
+    Gideon sells it. They are slow to notice someone quiet. Their captain was the best of them, and nobody has been in to
+    see whether he lies still. The same goes for the Unbound, apart from the healer. Does: nothing.'
   uses:
   - fact.mn09.dead
   new: true
@@ -821,9 +824,8 @@ topics:
   kind: greeting
   stages:
   - 10
-  - 20
   essential: false
-  intent: 'Nesh-Deeka, while the tomb is still shut. Tells: she asks whether the player has been to Eurydike yet. Does: nothing.'
+  intent: 'Nesh-Deeka, while the packs are still unsearched. Tells: she asks what the Unbound had in their packs. Does: nothing.'
   new: true
 - id: topic.mn09-nesh-back
   label: (greeting)
@@ -845,7 +847,7 @@ topics:
   intent: 'Nesh-Deeka, once the disc has been read. Tells: she asks if the player is ready to go down a mine. Does: nothing.'
   new: true
 - id: topic.mn09-report
-  label: The knight-captain was buried with this bronze disc.
+  label: The knight-captain was buried with this disc. And the grey paste is a poison.
   person: npc.mn.nesh-deeka
   core: true
   stages:
@@ -902,7 +904,6 @@ topics:
   stages:
   - 10
   - 20
-  - 90
   essential: false
   intent: 'Nesh-Deeka, her row on the shared topic. Tells: the hunt is for the Eye of Argonia, the jewel cut by the old priest-kings
     from Hist amber (the trees no longer make solid sap); it lies at the Root, the place under the sea where the roots of
@@ -917,8 +918,8 @@ topics:
   stages:
   - 90
   essential: false
-  intent: 'Nesh-Deeka. Tells: miners dug ochre and alum there long before Seafalls was a town, and a few of them still do.
-    The clay knights sold their silver through it. Does: nothing.'
+  intent: 'Nesh-Deeka. Tells: an ochre and alum mine in the hills behind Seafalls. The dyers of Aroxhu buy from it, and a
+    few miners still work the upper galleries. Does: nothing.'
   new: true
 - id: topic.mn09-nwt-greet
   label: (greeting)
@@ -938,6 +939,16 @@ topics:
   - 90
   essential: false
   intent: 'Never-Writes-Twice, at the back desk. Tells: she is busy, and Nesh-Deeka has the player''s orders. Does: nothing.'
+  new: true
+- id: topic.mn09-nesh-tomb
+  label: (greeting)
+  person: npc.mn.nesh-deeka
+  kind: greeting
+  stages:
+  - 20
+  essential: false
+  intent: 'Nesh-Deeka, while the tomb is still to be searched. Tells: she asks if the player has been into the tomb. Does:
+    nothing.'
   new: true
 review:
   findings:
@@ -962,6 +973,51 @@ review:
     - facts.fact.mn09.poison
     finding: The Unbound's seal is a paralysis poison.
     answer: 'sourced: main-plot.md §3 (extrapolation)'
+  - id: B1
+    severity: blocking
+    ids: []
+    finding: The dead and the Unbound would fight each other in one hall.
+    answer: The Unbound have shut themselves in a side room off the way to the tomb (placement needs, truth t2).
+  - id: B2
+    severity: blocking
+    ids: []
+    finding: Vicrium's answer was unsourced.
+    answer: 'Told from the place record: ochre and alum, Aroxhu''s dyers, the upper galleries.'
+  - id: B3
+    severity: blocking
+    ids: []
+    finding: The reminder of the hunt stayed open for good.
+    answer: It ends at stage 20; MN10's row follows.
+  - id: B4
+    severity: blocking
+    ids: []
+    finding: The mine was younger than the disc with its mark.
+    answer: Vicrium's place notes give the Imperial miners of the Second Era (sent to the places' agent).
+  - id: H1
+    severity: high
+    ids: []
+    finding: The knight-captain walks in his tomb and nobody warned the player.
+    answer: Nesh-Deeka says that nobody knows if he lies still; the chest leaves room to go round him.
+  - id: H2
+    severity: high
+    ids: []
+    finding: The lesser turning spell does nothing to these dead.
+    answer: Nesh-Deeka says so and says that Gideon sells the full one.
+  - id: H3
+    severity: high
+    ids: []
+    finding: Nesh-Deeka answered something the player had not said.
+    answer: The player's line now tells her of the poison.
+  - id: H4
+    severity: high
+    ids: []
+    finding: The place record disagreed on who walks and digs there.
+    answer: Sent to the places' agent.
+  - id: L1
+    severity: low
+    ids: []
+    finding: Words for the packs, a waiting line and the young Hist.
+    answer: Cured in the record.
 rumours:
 - place: gideon
   person: gideon.PMABDQYAXZ7MBRHEXKQ7EZEY61
@@ -986,7 +1042,7 @@ playerStart:
 - the Root
 - Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
 - the rootworm and Cheeval-Xu
-- Jal-Veesa's sick Hist, its scar and Weeltul's knotted jars
+- Jal-Veesa's sick Hist and its scar
 - the grey paste in the scars
 - the Kothringi keystone from the Pale Harvest
 - Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there

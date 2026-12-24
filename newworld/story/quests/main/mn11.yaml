@@ -61,7 +61,7 @@ foundation: 'Built from the main plot (main-plot.md §5 quest 11). The quest sta
   Stormwidow''s sand-filled hold only; the cairn, its cache and the stern''s strongbox belong to Bramman''s Brethren and are
   never named as targets. The Collector''s three hired men and the Unbound at the wreck are switched on by stage 10''s start
   (the player is in Helstrom), so a player of the Brethren''s line who comes first meets neither. Reading the Collector''s
-  rubbing moves the player on to the wreck; taking the marker stone moves them to the wounded scout; her words, or her death,
+  rubbing moves the player on to the wreck; taking the marker stone moves them to the wounded scout; his words, or his death,
   move them to the report. Never-Writes-Twice herself brings up Fort Chalkmoth in the report, so the rumour of its cellar
   reaches the player whether or not the scout lived. The report completes the quest, which starts MN12 (the player''s own
   errand to the cellar) and MN13 (the hunt: Bell Station) together. The seal''s recipe is optional: imp stool and canis root
@@ -126,14 +126,14 @@ truth:
   where: the Wreck of the Stormwidow
   what: Unbound scouts camped in the sand-filled hold and search its ballast crates for the stone. They carry their leader's
     recipe for the seal and three bottles of it. Tah-Leesh, one of them, fell through a rotten deck onto the beach below the
-    bow, and the others left her there, unable to walk.
+    bow, and the others left him there, unable to walk.
 - id: t4
   when: before the quest
   who:
   - npc.mn.tah-leesh
   where: the Unbound camps
   what: Tah-Leesh has heard Cuts-the-Old-Knot say that whoever serves the Toh-Reel-Ka should ask what moans in the cellar
-    of Fort Chalkmoth. She does not know the answer. She scratched the words on a scrap of bark so that she would not forget
+    of Fort Chalkmoth. He does not know the answer. He scratched the words on a scrap of bark so that he would not forget
     them.
 - id: t5
   when: when the player reports
@@ -152,7 +152,7 @@ playerStart:
 - the Root
 - Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
 - the rootworm and Cheeval-Xu
-- Jal-Veesa's sick Hist, its scar and Weeltul's knotted jars
+- Jal-Veesa's sick Hist and its scar
 - the grey paste in the scars
 - the Kothringi keystone from the Pale Harvest
 - Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there
@@ -226,7 +226,7 @@ cast:
       register: careful
       why: he answers quickly because he thinks that silence will get him killed
   wants: to live, and to be carried off the beach
-  fears: the order's people, who she has been told keep people in a cellar
+  fears: the order's people, who he has been told keep people in a cellar
   knowledge:
     fact.mn11.scouts-search: knows
     fact.mn11.cellar-words: knows
@@ -367,7 +367,8 @@ placements:
   anchor:
     place: peak-39-m79
     rule: surface
-    need: the mouth of the small cave on the north face, named "Grey Tooth Cave"
+    need: the mouth of the small cave high in the north face, reached on foot by a ledge that leaves the goat-path part of
+      the way up, named "Grey Tooth Cave"
   enabled: true
   base:
     kind: existing_base
@@ -385,7 +386,7 @@ placements:
   anchor:
     place: peak-39-m79
     rule: navmesh
-    need: at a campfire at the foot of the goat-path on the south face
+    need: at a campfire at the foot of the goat-path on the south face, out of the pirate lookouts' sight
 - ref: npc.mn.vanin-hireling-2
   kind: person
   name: Collector's Hireling
@@ -399,7 +400,7 @@ placements:
   anchor:
     place: peak-39-m79
     rule: navmesh
-    need: at the same campfire, looking out over the way up from the beach
+    need: at the same campfire, looking out over the way up from the beach, out of the pirate lookouts' sight
 - ref: npc.mn.vanin-hireling-3
   kind: person
   name: Collector's Hireling
@@ -463,7 +464,7 @@ placements:
     place: shipwreck-36-m82
     room: Stormwidow's Hold
     rule: navmesh
-    need: at the scouts' fire in the hold
+    need: at the scouts' fire in the hold, away from the hold's mudcrabs, which are at the flooded end
   weapons: 020827:ArgoniaNewWorld.esm
 - ref: npc.mn.unbound-scout-2
   kind: person
@@ -479,7 +480,7 @@ placements:
     place: shipwreck-36-m82
     room: Stormwidow's Hold
     rule: navmesh
-    need: at the scouts' fire in the hold, facing the door
+    need: at the scouts' fire in the hold, facing the door, away from the hold's mudcrabs, which are at the flooded end
   weapons: 02056A:ArgoniaNewWorld.esm
 - ref: npc.mn.unbound-scout-3
   kind: person
@@ -539,7 +540,8 @@ placements:
   anchor:
     place: shipwreck-36-m82
     rule: navmesh
-    need: Tah-Leesh, lying on a bedroll on the sand below the bow, outside the hull
+    need: Tah-Leesh, lying on a bedroll on the sand below the bow, outside the hull, out of sight and reach of the scavengers,
+      who work on the seaward side
   waits:
     from: 10
     to: 40
@@ -686,8 +688,9 @@ stages:
     men to dig in a small cave on its north face, and Never-Writes-Twice wants to know what they found there. I go by the
     rootworm to Tsonac and the raft to Thorn, then by boat to Archon, to Arorha and across to the south-west beach of the
     isle. That is a hundred and thirty gold in fares. The Grey Tooth is the grey-green spire inland, to the east. The Collector's
-    men have a fire at the foot of the goat-path on its south side, and there are smugglers camped above the beach. None of
-    them like strangers.
+    men have a fire at the foot of the goat-path on its south side. Part of the way up, a ledge runs round to the cave, high
+    on the north side. A pirate lookout sits near the top, and there are smugglers camped above the beach. None of them like
+    strangers.
   onEnter:
   - enableRef: npc.mn.vanin-hireling-1
   - enableRef: npc.mn.vanin-hireling-2
@@ -715,13 +718,18 @@ stages:
   - to: 20
     when:
       flag: flag.mn11.rubbing-read
+  - to: 30
+    when:
+      hasItem:
+      - thing.mn.marker-stone
+      - 1
   failForward:
   - to: 95
     when:
       not:
         npcAlive: npc.mn.never-writes-twice
   directions: 'From far off: a grey-green spire of rock stands over the whole isle, like one tooth. The goat-path climbs its
-    south face from a campfire, and the cave is on the north face, round the foot of the crag.'
+    south face from a campfire. The cave is high in the north face, along a ledge from the goat-path.'
   learns:
   - fact.mn11.collector-men
   - fact.mn11.skeith-road
@@ -795,8 +803,8 @@ stages:
   journal: text.journal.mn11.20
   journalText: The niche in the Grey Tooth Cave is empty. According to the Collector's own note, the captain of a ship called
     the Stormwidow carried the stone away twenty years ago, and his ship is lying on the south-west beach of this island.
-    That is the beach where I came ashore, so she can't be far along it to the south. The Collector has sold the same news
-    to someone else, and they may be digging in her hold already.
+    That is the beach where I came ashore. The Collector has sold the same news to someone else, and they may be digging in
+    her hold already.
   onEnter:
   - grantMapMarker: marker.mn11.stormwidow
   objectives:
@@ -915,7 +923,7 @@ stages:
       The hunt''s aim: find the Eye of Argonia, the old kings'' jewel that can heal every tree, at the Root, where all the
       trees'' roots meet under the sea, before the Unbound do.'
     next: Speak to the wounded scout on the sand below the Stormwidow's bow.
-    ways: Talk to her; she is unarmed and does not fight.
+    ways: Talk to him; he is unarmed and does not fight.
     carriers:
     - know: I have the stone and what it shows
       by:
@@ -970,7 +978,7 @@ stages:
     next: Bring the stone to Never-Writes-Twice at the back of the Runners' Room in Helstrom's Xanmeer.
     ways: none
     carriers:
-    - know: search her
+    - know: search him
       by:
       - journal
       - name:thing.mn11.scout-scrap
@@ -1075,10 +1083,10 @@ stages:
   place: helstrom
   journal: text.journal.mn11.90
   journalText: The seven towers on the stone are the drowned spires off Lilmoth. The divers of Bell Station, east of Lilmoth,
-    will know which of them is marked, and Never-Writes-Twice wants me to find it. She paid me a hundred gold. Then she asked
-    if the scouts had said anything about Fort Chalkmoth. The Unbound claim that something moans in the cellar there, and
-    she says that it's only the wind. I can go to Bell Station for the order, or look into that cellar for myself. Neither
-    has to come first.
+    will know which of them is marked, and Never-Writes-Twice wants me to find it. She paid me a hundred gold. Then she brought
+    up Fort Chalkmoth herself, a fort on the mesa above Noota Nara, two boats beyond Archon. The Unbound claim that something
+    moans in the cellar there, and she says that it's only the wind. I can go to Bell Station for the order, or look into
+    that cellar for myself. Neither has to come first.
   onEnter:
   - takeItem:
     - thing.mn.marker-stone
@@ -1114,8 +1122,8 @@ stages:
 - id: 95
   place: helstrom
   journal: text.journal.mn11.95
-  journalText: Never-Writes-Twice is dead. She ran the hunt for the Eye, and there is no one else in the Toh-Reel-Ka to take
-    my reports or tell me where to look next.
+  journalText: Never-Writes-Twice is dead. She was the only one in the Toh-Reel-Ka who could read the old kings' signs, and
+    without her I can't follow the trail of the Eye any further.
   ending: failed
   endingId: e-officer-dead
   information:
@@ -1173,8 +1181,8 @@ topics:
     Fight them or go round them, as the player likes. Go by Tsonac and Thorn, take the boat to Archon, another to Arorha,
     and a third across to the south-west beach of the isle. The fares come to a hundred and thirty gold. Smugglers camp above
     the beach and shoot at strangers. The Grey Tooth is the grey-green spire inland to the east; the Collector''s men have
-    a fire at the foot of the goat-path on its south side, and the cave is round on the north. Checks: nothing. Does: sets
-    stage 10.'
+    a fire at the foot of the goat-path on its south side, and a pirate lookout sits near the top. Part of the way up the
+    goat-path a ledge runs round to the cave, which is high on the north side. Checks: nothing. Does: sets stage 10.'
   uses:
   - fact.mn11.collector-men
   - fact.mn11.skeith-road
@@ -1299,10 +1307,10 @@ topics:
   essential: true
   intent: 'Never-Writes-Twice, given the marker stone. Tells: she knows these towers. They are the drowned spires off Lilmoth,
     which stood on dry land in the old kings'' day. The player should go to Bell Station, the divers'' station east of Lilmoth,
-    because the divers there will know which spire is marked. She pays a hundred gold. Then she asks, as if it hardly matters,
-    whether the scouts talked about Fort Chalkmoth, up on the mesa above Noota Nara. The Unbound like to say that something
-    moans in the cellar. It''s the wind. Fort Chalkmoth is an Archwarden fort like any other. Checks: the player has the stone.
-    Does: sets stage 90, whose start takes the stone and gives the gold.'
+    because the divers there will know which spire is marked. She pays a hundred gold. Then, as if it hardly matters, she
+    says that she supposes the scouts talked about Fort Chalkmoth, up on the mesa above Noota Nara, two boats beyond Archon.
+    The Unbound like to say that something moans in the cellar. It''s the wind. Fort Chalkmoth is an Archwarden fort like
+    any other. Checks: the player has the stone. Does: sets stage 90, whose start takes the stone and gives the gold.'
   when:
     hasItem:
     - thing.mn.marker-stone
@@ -1319,9 +1327,10 @@ topics:
   - 90
   essential: false
   intent: 'Never-Writes-Twice, first speaker of this shared topic. Tells: an old Legion fort on the Chixathe Mesa, just north-west
-    of Noota Nara, with chalk-white walls. Boats go from Archon to Inoja and from Inoja to Noota Nara. The Archwardens, the
-    soldiers who man the marsh''s old forts and roads for its rulers, have a garrison there and take a toll on the chalk carts.
-    She served there. There is nothing in the cellar but the cold. Does: nothing.'
+    of Noota Nara, with chalk-white walls. Boats go from Archon to Inoja and from Inoja to Noota Nara. A walker can take the
+    rootworm to Tsonac and go south over the marsh instead. The Archwardens, the soldiers who man the marsh''s old forts and
+    roads for its rulers, have a garrison there and take a toll on the chalk carts. She served there. There is nothing in
+    the cellar but the cold. Does: nothing.'
   uses:
   - fact.mn11.fort-like-any
   new: true
@@ -1352,7 +1361,6 @@ topics:
   - 10
   - 20
   - 30
-  - 90
   essential: false
   intent: 'Never-Writes-Twice, her row on the shared topic. Tells: the hunt is for the Eye of Argonia, the jewel cut by the
     old priest-kings from Hist amber (the trees no longer make solid sap); it lies at the Root, the place under the sea where
@@ -1395,7 +1403,7 @@ review:
     ids:
     - things.thing.mn11.scout-scrap
     - stages.35
-    finding: 'Gap filled: the scrap of bark that carries the scout''s words if she is dead.'
+    finding: 'Gap filled: the scrap of bark that carries the scout''s words if he is dead.'
     answer: 'gap: the plot gives only her spoken words; the scrap keeps MN12''s opening true when she dies'
   - id: L8
     severity: lore
@@ -1403,3 +1411,38 @@ review:
     - things.thing.mn.seal-recipe
     finding: The seal is made of imp stool and canis root.
     answer: 'sourced: both have Skyrim''s Paralysis effect (Skyrim.esm:04DA23, 06ABCB); main-plot.md §3 (a paralysis poison)'
+  - id: B1
+    severity: blocking
+    ids: []
+    finding: There was no way up to the cave.
+    answer: A ledge from the goat-path, told in the talk, the journal and the need; the place record is sent.
+  - id: B2
+    severity: blocking
+    ids: []
+    finding: The same questions twice from one person.
+    answer: Her reminder ends at 30 here; the fort's answer is here alone.
+  - id: H1
+    severity: high
+    ids: []
+    finding: The stone taken first did not move the quest.
+    answer: Stage 10 moves to 30 when the player has it.
+  - id: H2
+    severity: high
+    ids: []
+    finding: The Collector's men sat at the pirates' fire.
+    answer: The fire is theirs, the lookouts are above it, and she warns of them.
+  - id: H3
+    severity: high
+    ids: []
+    finding: Scavengers or crabs could kill the scout first.
+    answer: Both stand apart from him and the camp (needs).
+  - id: H4
+    severity: high
+    ids: []
+    finding: '''No one else'' at 95.'
+    answer: Only she can read the kings' signs.
+  - id: L1
+    severity: low
+    ids: []
+    finding: Tah-Leesh is a man; the beach; her words on the fort.
+    answer: Cured in the record.

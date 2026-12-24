@@ -521,7 +521,8 @@ class Compiler:
             elif term == "expel":
                 out.append({"do": "leave_faction", "faction": a[0]})
             elif term in ("makeEnemy", "makePeace"):
-                out.append({"do": "make_enemy" if term == "makeEnemy" else "make_peace", "faction": a[0]})
+                out.append({"do": "make_enemy" if term == "makeEnemy" else "make_peace",
+                            "faction": place_group(a[0])})
             elif term == "showMessage":
                 out.append({"do": "show_message", "text": a[0]})
             elif term == "fadeToBlack":
@@ -1350,6 +1351,16 @@ def _place_faction(place: str, kind: str, places: Path = NW_PLACES) -> str | Non
     except (OSError, ValueError):
         return None
     return None if local is None else f"{local:06X}:{NW_PLACES_PLUGIN}"
+
+
+GROUP = re.compile(r"(town|guard):([a-z0-9@-]+)")
+
+
+def place_group(name: str, places: Path = NW_PLACES) -> str:
+    """The faction a record writes as `guard:<place>` (its watch) or `town:<place>` (all its people), by its form key
+    once the place is drafted; as written while it is not (the rules report it as not placed), and any other id as is."""
+    m = GROUP.fullmatch(str(name))
+    return (m and _place_faction(m.group(2), m.group(1), places)) or name
 
 
 # Bethesda's masters keep their names in string tables, which the read-back does not read: their items stay unnamed

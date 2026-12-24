@@ -44,7 +44,7 @@ startWhen:
   - '='
   - 90
 start: 0
-recordStatus: design
+recordStatus: reviewed
 foundation: 'Built from main-plot.md §5 quest 8. Kept: the elder in the Kothringi Greathouse, her price (her family''s grave-stake
   from a chest in Zul-Etha''s drowned street), the crocodiles and the old bull on the roof peaks, the three ways (kill them,
   calm them with Illusion, swim under them unseen), and the knight-captain''s tomb at Eurydike. Filled: the elder''s name
@@ -508,6 +508,7 @@ stages:
     lines:
     - topic.mn08-way
     - topic.mn08-toklea
+    - topic.mn08-on-foot
     routes:
     - - by: rootworm
         to: korydon
@@ -530,6 +531,13 @@ stages:
         to: toklea
         way: country
         heading: west
+    - - by: rootworm
+        to: korydon
+        fare: 25
+      - by: foot
+        to: toklea
+        way: country
+        heading: south
   learns:
   - fact.mn07.chime-keepers
 - id: 20
@@ -1243,6 +1251,16 @@ topics:
     is to find the Root before them and have the player use the Eye there. So far: the wreck of the Pale Harvest gave up a
     Kothringi keystone, and whatever it opens is the next step. Does: nothing.'
   new: false
+- id: topic.mn08-on-foot
+  label: How do I walk there from Korydon?
+  person: npc.mn.nesh-deeka
+  stages:
+  - 10
+  essential: false
+  intent: 'Nesh-Deeka. Tells: the rootworm still, as far as Korydon. Then south over two blackwater swamps, the first of them
+    the wider, to the outpost of Orji-Hael. From there south-west, over two more swamps, with the empty village of Bucalos
+    away on the left, to the fork in the river where Toklea stands. Does: nothing.'
+  new: true
 review:
   findings:
   - id: L1
@@ -1295,6 +1313,6 @@ playerStart:
 - the Root
 - Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
 - the rootworm and Cheeval-Xu
-- Jal-Veesa's sick Hist, its scar and Weeltul's knotted jars
+- Jal-Veesa's sick Hist and its scar
 - the grey paste in the scars
 - the Kothringi keystone from the Pale Harvest

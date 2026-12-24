@@ -148,3 +148,10 @@ def test_stations_write_leaves_every_existing_spot_row_byte_for_byte(tmp_path, m
     assert after.startswith(before)
     S._draft_spots()
     assert (place / "quests.jsonl").read_bytes() == after
+
+
+def test_a_place_s_watch_is_turned_by_the_place_s_name():
+    from tools.questform import compile as qc
+    assert qc.place_group("guard:gideon").endswith(":ArgoniaNWPlaces.esp")
+    assert qc.place_group("guard:nowhere-yet") == "guard:nowhere-yet"      # undrafted: reported as not placed
+    assert qc.place_group("039F26:Skyrim.esm") == "039F26:Skyrim.esm"
