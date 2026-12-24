@@ -937,6 +937,7 @@ def _as_its_maker_set_it(sc) -> set[str]:
     """The room's own rows that stand as the source cell has them: the same base, place, turn and size (a chest given
     only a name, a lock or a reason of ours)."""
     src, of = getattr(sc, "maker_src", None), (getattr(sc, "info", None) or {}).get("copy_of")
+    from pathlib import Path
     own = {r.get("src") or r["id"]: r for r in (sc.files["spaces"].get(sc.space) or {}).get("refs") or []
            if r.get("pos") and not r.get("removed") and not r.get("added")}
     if not (src and of and own):
