@@ -909,6 +909,28 @@ def test_the_worktree_step_goes_on_after_the_last_one_judged(repo, monkeypatch):
     assert seen[:2] == ["a", "b"] and seen[2:] == ["c", "a", "b"]
 
 
+def test_a_kit_checkout_goes_only_idle_on_origin_and_holding_nothing_else(repo, monkeypatch):
+    write(repo / ".git/info/exclude", "work/\n__pycache__/\n")
+    for n in ("done", "built", "edited", "ahead", "used"):
+        lane(repo, n)
+    at = repo / ".claude/worktrees"
+    write(at / "done/__pycache__/x.pyc", "x")
+    write(at / "built/work/out.nif", "a build's output, ignored")
+    write(at / "edited/code.py", "changed\n")
+    write(at / "ahead/new.py", "x\n")
+    g(at / "ahead", "add", "-A")
+    g(at / "ahead", "commit", "-qm", "not pushed")
+    monkeypatch.setattr(tidy, "busy", lambda wt, lock=None: "in use" if wt.name == "used" else None)
+    monkeypatch.setattr(tidy, "idle_hours", lambda wt, enough=0: 1)
+    tidy.kit_checkouts(repo, False, print)
+    assert (at / "done").exists()          # not idle long enough
+    monkeypatch.setattr(tidy, "idle_hours", lambda wt, enough=0: 5)
+    tidy.kit_checkouts(repo, True, print)
+    assert (at / "done").exists()          # a dry run
+    tidy.kit_checkouts(repo, False, print)
+    assert sorted(p.name for p in at.iterdir()) == ["ahead", "built", "edited", "used"]
+
+
 def test_converted_models_go_longest_unused_first_and_only_as_many_as_needed(tmp_path):
     now, d = time.time(), tmp_path / "out/places/assets/mesh/00"
     for n, h in (("old", 9), ("older", 12), ("new", 1)):

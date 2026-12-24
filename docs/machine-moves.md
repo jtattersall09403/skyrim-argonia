@@ -74,7 +74,7 @@ ends at its 90 s budget, and `--quiet` prints one line.
 A pass is a list of steps (`tidy_steps`), each finding and deleting its own rubbish inside its own share of the budget
 (half of what is left), so no scan stands in front of another step's deletions. The steps that free the most go first
 in every pass, largest first: navmesh rasters, game file sets and packs, mod archives, decoded kit pieces, the place
-tools' unread pieces, lane scratch, worktrees, converted models. A step cut at its share leaves deleted what it had
+tools' unread pieces, lane scratch, worktrees, kit checkouts, converted models. A step cut at its share leaves deleted what it had
 found; what a pass did not reach or cut goes before the other small steps in the next one
 (`~/.argonia/state/tidy-steps.json`), the worktrees go on after the last one judged, and verdicts on lane files are kept
 (`tidy-verdicts.json`). The pass's line says which steps it did not finish. A new kind of large rubbish is a new step
@@ -107,6 +107,10 @@ stood in the file on main at some point, or when it lies in a generated tree (`p
 the story database) that main regenerated after the lane last wrote in it. Place files are hand-edited and never
 count as generated. A worktree or branch with anything else is kept and named with its age, at every session
 start; idle for a day it is named as abandoned work, to land or to delete on the lead's decision.
+
+**Kit checkouts.** A lane's worktree of the city kit's repository (`~/codex-city-kit-builder`, 40 MB to 1.2 GB each)
+goes when it has been idle three hours with nothing working in it, its commit is on a branch of origin and it holds
+nothing but that commit's files; one with a build output, a ledger or an environment stays, for its lane to clear.
 
 **Disk.** The spool of every job that ended over two days ago (`~/.argonia/jobs`; a queued, running or cut-off job
 is never touched), tool scratch under `/tmp` untouched for two days, a session's scratch folder once the session

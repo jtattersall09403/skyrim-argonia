@@ -1202,6 +1202,34 @@ def transcripts_step(dry: bool, log) -> int:
     return n
 
 
+KIT_REPO = "codex-city-kit-builder"   # the owner's city kit, in the home folder: every kit lane works in a worktree of it
+
+
+def kit_checkouts(kit: Path, dry: bool, log) -> int:
+    """The kit's own lane worktrees, by a stricter rule than ours: gone once idle IDLE_H hours with no process or job in
+    it, its commit on a branch of origin, and nothing in it but that commit's files (an ignored build output, a ledger or
+    an environment keeps it). `git worktree add` makes it again. The branch stays."""
+    if not (kit / ".git").is_dir():
+        return 0
+    freed = 0
+    for w in worktrees(kit):
+        wt = w["path"]
+        if not wt.is_dir() or w["lock"] or busy(wt):
+            continue
+        rows = git(wt, "status", "--porcelain", "--ignored", "-uall", check=False)
+        if rows.returncode or any(not re.search(r"(^|/| )(__pycache__|\.pytest_cache|\.ruff_cache)/", r) for r in rows.stdout.splitlines()):
+            continue
+        head = git(wt, "rev-parse", "HEAD").stdout.strip()
+        if idle_hours(wt, IDLE_H) < IDLE_H or not git(kit, "branch", "-r", "--contains", head, check=False).stdout.strip():
+            continue
+        n = _size(wt)
+        if not dry and git(kit, "worktree", "remove", str(wt), check=False).returncode:   # never --force: git asks again
+            continue
+        freed += n
+        log(f"{'would remove' if dry else 'removed'} the kit checkout {wt} ({n / 2**20:.0f} MB; {head[:8]} is on origin)")
+    return freed
+
+
 def reap_looks(main: Path, dry: bool, log) -> None:
     """Look daemons of checkouts that are gone (tools/places/look/daemon.py reap)."""
     sys.path.insert(0, str(main))
@@ -1255,6 +1283,7 @@ def tidy_steps(main: Path, dry: bool, log, quiet: bool = True) -> list[tuple[str
         ("place tools' unread pieces", True, items(lambda: unread_place_caches(main, now, UNREAD_DAYS) if free_gb() < FLOOR_GB else ())),
         ("lane scratch", True, items(lambda: lane_scratch(home / ".argonia/scratch", now))),
         ("worktrees", True, lambda: tidy_worktrees(main, dry, quiet, log) and None),
+        ("kit checkouts", True, lambda: kit_checkouts(home / KIT_REPO, dry, log)),
         # last of the large ones: it takes only what the others left short of the floor
         ("converted models", True, items(lambda: converted_models(main, now, (FLOOR_GB - free_gb()) * 2**30))),
         ("transcripts", False, lambda: transcripts_step(dry, log)),
