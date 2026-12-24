@@ -270,6 +270,17 @@ STATICS[MANGROVE_WHITE] = {"edid": "ArgoniaMangroveWhite", "copy": "Black Marsh.
                            "reindex": [["BSX_1", 6, 1], ["BSX_2", 7, 2], ["TundraDriftWood01", 8, 3], ["BSX_3", 9, 4],
                                        ["BSX_4", 10, 5],
                                        ["TundraDriftWood01:0 - L1_TundraDriftWood01:0", 0, 6]]}
+# Nyhus's wide Ayleid rooms: one shape of these two wall pieces names the maker's dirty wall texture in a folder no
+# file of ours is in (textures/bscyrodiil), where every other shape names the same file in the folder he shipped it in
+# (textures/igsresources). Ours are copies with that one shape given the shipped file.
+AYLEID_DIRTY = f"{PLUGIN}:000C00"
+TEXTURE_SETS[AYLEID_DIRTY] = {"edid": "ArgoniaAyleidWallDirty",
+                              "diffuse": "textures/igsresources/dungeons/ayleidruins/arwalldirty01.dds",
+                              "normal": "textures/igsresources/dungeons/ayleidruins/arwalldirty01_n.dds"}
+STATICS[f"{PLUGIN}:000C01"] = {"edid": "ArgoniaAyleidWallExitNarrow", "copy": "Nyhus.esp:0798AE",
+                               "swaps": [["Object001:5", 4, AYLEID_DIRTY]]}
+STATICS[f"{PLUGIN}:000C02"] = {"edid": "ArgoniaAyleidWallCornerRight", "copy": "Nyhus.esp:073A5C",
+                               "swaps": [["Object001:6", 6, AYLEID_DIRTY]]}
 # The same for every other carried base whose swaps land on another shape in the shipped mesh: one copy each, its
 # `reindex` read from the shipped mesh by `python -m tools.places.own_bases moved --write` into reindex.json (the
 # draft check fails a place with a moved swap and names this command).

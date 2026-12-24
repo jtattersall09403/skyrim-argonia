@@ -144,6 +144,7 @@ static class Foes
         o.Items = new ExtendedList<ContainerEntry>(n.GetProperty("carries").EnumerateArray().Select(e => new ContainerEntry
             { Item = new ContainerItem { Item = new FormLink<IItemGetter>(ctx.Link(e[0].GetString()!)), Count = e[1].GetInt32() } }));
         if (n.TryGetProperty("bare", out var b) && b.ValueKind == JsonValueKind.True) o.DefaultOutfit.Clear();
+        if (S(n, "outfit") is { } of) o.DefaultOutfit.SetTo(ctx.Link(of));
         ctx.Localize(o);
         return o;
     }

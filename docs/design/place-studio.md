@@ -251,7 +251,7 @@ quests.jsonl           where the quests' things at the place stand, one per line
                        draft took from the placement's words, `why` says what it stands by; the one spot of a quest record's placement anchored
                        at this place (Quest things, below); written only when it has rows
 foes.jsonl             one foe of the place's own per line (a ruin's dead, a cellar's beasts): {id, name, base_from, level,
-                       carries, space, pos, facing, why, height?, spells?, bare?, face?} (tools/places/foes.py; built by
+                       carries, space, pos, facing, why, height?, spells?, bare?, outfit?, face?} (tools/places/foes.py; built by
                        Foes.cs into the plan's `foes`, checked by `foes`)
 people.jsonl           one person per line: {id, name, base_from, role, home, bed, work, services, faction_ranks,
                        routine:[{start, hours, kind, at, days?}], patrol?: {points:[[x,y] | stop...], loop}}.

@@ -6,8 +6,9 @@ A row: `id`; `name` (what the game shows); `base_from` (the held creature or gho
 fighting; from a master, the world file or a mod we hold); `level` (one fixed number, decision 0035); `carries`
 ([[item, count], ...]: its weapon and its pay, all it has, never a levelled list); `space`, `pos`, `facing` (degrees);
 `why`; and where wanted `height` (its size, 1 the source race's own), `spells` (those of the source's it keeps, else
-all), `bare` (true: not the source's clothes), `face` (true: a man's or mer's face, so its baked face is copied),
-`calm` (true: a frog or another harmless beast of the place, which keeps its source's nature and falls on nobody)."""
+all), `bare` (true: not the source's clothes), `outfit` (an outfit record worn in place of the source's: two of a place
+never wear one set), `face` (true: a man's or mer's face, so its baked face is copied), `calm` (true: a frog or another
+harmless beast of the place, which keeps its source's nature and falls on nobody)."""
 from __future__ import annotations
 
 import math
@@ -37,7 +38,7 @@ def plan(pid: str, rows: list[dict], rooms: set[str], ids, problem) -> dict:
         npc = ids(f"foe:{who}")
         out["npcs"].append({"fk": npc, "edid": f"ANP_{pid}_Foe_{who}".replace("-", "_"), "id": who, "name": r["name"],
                             "from": r["base_from"], "level": r["level"], "carries": r["carries"],
-                            **{k: r[k] for k in ("height", "spells", "bare", "face", "calm") if r.get(k) is not None}})
+                            **{k: r[k] for k in ("height", "spells", "bare", "outfit", "face", "calm") if r.get(k) is not None}})
         out["actors"].append({"fk": ids(f"foeactor:{who}"), "base": npc, "space": r["space"],
                               "pos": [float(v) for v in r["pos"]],
                               "rot": [0.0, 0.0, math.radians(float(r.get("facing", 0)))]})

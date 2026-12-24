@@ -202,6 +202,30 @@
      "nenria.0ZJ8W396DX62V3VJ1JGQTZSSWN"
     ],
     "why": "The cask stands on bare earth in the arch's open passage, against its inner side (look probe on the real triangles: no crossings; seen standing clear in the still at the cask). The overlap rule judges the arch by its whole box, which covers the opening."
+   },
+   {
+    "check": "doors",
+    "ids": [
+     "nenria.M3GP6X53XWA3VSFX544P3AQR6Q",
+     "nenria.2V8VK442G1ZE8YRJYJ8JTPGHDR"
+    ],
+    "why": "The maker's own door at the foot of his spiral stair, its arrival where he set it. A walk traced over the pieces' real collision from the hall's floor to this arrival and back stands free there with 128 units (1.83 m) of headroom, its largest single step 15 units (0.21 m) (24 December). The rule judges the ring and the spiral stair by their whole boxes, which take in the open well they run round."
+   },
+   {
+    "check": "doors",
+    "ids": [
+     "nenria.M3GP6X53XWA3VSFX544P3AQR6Q",
+     "nenria.JGGMP0V16TANT4DKB79XFPR7PK"
+    ],
+    "why": "The maker's own door at the foot of his spiral stair, its arrival where he set it. A walk traced over the pieces' real collision from the hall's floor to this arrival and back stands free there with 128 units (1.83 m) of headroom, its largest single step 15 units (0.21 m) (24 December). The rule judges the ring and the spiral stair by their whole boxes, which take in the open well they run round."
+   },
+   {
+    "check": "footing",
+    "ids": [
+     "nenria.JGGMP0V16TANT4DKB79XFPR7PK"
+    ],
+    "why": "The maker's spiral stair: its steps are carried between the middle column and the ring wall all the way down, as the section shows, and stand on neither the land nor a leg; the foot measured is the underside of a step part way down.",
+    "still": "/home/ubuntu/.argonia/state/accepted-stills/nenria/spiral-section.png"
    }
   ]
  },

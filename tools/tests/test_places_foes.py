@@ -42,3 +42,8 @@ def test_a_calm_beast_keeps_its_nature():
     there = [{"fk": a["fk"], "pos": [1, 2, 3]}]
     assert not bad and foes.problems(got, {"npcs": [base], "actors": there}) == []
     assert len(foes.problems(got, {"npcs": [dict(base, aggression="Aggressive")], "actors": there})) == 1
+
+
+def test_a_foes_own_outfit_reaches_its_base():
+    got, bad = made([dict(ROW, outfit="Skyrim.esm:000ABC"), dict(ROW, id="b")])
+    assert not bad and got["npcs"][0]["outfit"] == "Skyrim.esm:000ABC" and "outfit" not in got["npcs"][1]
