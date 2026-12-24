@@ -200,7 +200,7 @@ leaf behind the house with his back to the stalk, and his satchel stands behind 
 sake of the eggs (Speech), takes the moss from the satchel while he watches the water (Sneak), or fights him for it. He is
 outside the wardens' law, so neither the theft nor the fight is a crime with them, and nothing later needs him alive. The
 player may also find the cave, or him, with nobody's help. No marker leads to the moss: the markers lead to Zee-nassa, to
-Sinks-Slowly and, once she has told of him, to the cutter. The two young crocodiles in the pool under the ninth leaf are
+Sinks-Slowly and, once she has told of him, to the cutter. His satchel is marked only once he has given it to them. He carries a garnet, the half of his price that he has been paid. The two young crocodiles in the pool under the ninth leaf are
 the place's own beasts and no part of the quest. The journal then sends the player on to
 Vosh-Leera's house in Jal-Veesa. She greets them. She is the root-herald, who speaks for the town's elders and its
 tree to outsiders, and it was her order that struck their name. After a little talk she sends them to the tree-minder,

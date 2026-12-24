@@ -28,6 +28,8 @@ touches:
   access: write
 - id: flag.mn02.moss-given
   access: write
+- id: flag.mn02.zee-told
+  access: write
 - id: topic.mn-eggs
   access: write
 - id: topic.mn-sap
@@ -249,6 +251,8 @@ cast:
     sex: female
     role: leads Highwater's three wardens and stands the day watch on the first leaf
   name: Zee-nassa
+  wants: dry fires, and nobody hurt on her watch
+  fears: something being wrong below that her mother has not told her
   knowledge:
     fact.mn02.moss-cave: knows
 - id: npc.mn02.sinks-slowly
@@ -258,6 +262,8 @@ cast:
     sex: female
     role: fisher of the lake in the cave under Highwater, Zee-nassa's mother
   name: Sinks-Slowly
+  wants: the cutter gone from behind her house
+  fears: her daughter coming down with a spear
   knowledge:
     fact.mn02.moss-cave: knows
     fact.mn02.cutter: knows
@@ -271,7 +277,7 @@ cast:
     voice: easy
     mercenary: null
     personality:
-      situation: he has three days of cutting in his satchel, half the price in his purse, and a wet leaf to sleep on until he has rested enough to carry it to Stormhold
+      situation: he has three days of cutting in his satchel, the garnet that is half his price in his purse, and a wet leaf to sleep on until he has rested enough to carry it to Stormhold
       attitude: civil
       cares: the other half of his price; not being taken for a thief
       register: plain
@@ -291,9 +297,14 @@ things:
     before-18: Wades-in-Late's
     after-18: the player's, if they talked him round
   where: on the leaf behind Sinks-Slowly's house in the cave under Highwater, behind the stalk
+- id: thing.mn02.cutter-pay
+  kind: item
+  name: Garnet
+  source: Skyrim's garnet
+  where: on Wades-in-Late
 - id: thing.mn02.sithis-beard
   kind: item
-  name: Sithis' Beard
+  name: Warm Sithis' Beard
   source: "new: an ingredient of ours on Here There Be Monsters' hanging moss (main-plot §9)"
   states:
     before-20: in Wades-in-Late's Satchel
@@ -317,8 +328,16 @@ placements:
     kind: template_item
     id: '020399:ArgoniaNewWorld.esm'
     about: Here There Be Monsters' grey hanging moss ingredient, its copy in the new world
-  name: Grey Sithis' Beard
+  name: Warm Sithis' Beard
   container: thing.mn02.moss-satchel
+  enabled: true
+- ref: thing.mn02.cutter-pay
+  kind: thing
+  base:
+    kind: item
+    id: Skyrim.esm:063B45
+    about: Skyrim's garnet, the half of his price that the merchant has paid him
+  carriedBy: npc.mn02.moss-cutter
   enabled: true
 - ref: thing.mn02.moss-satchel
   kind: thing
@@ -334,18 +353,6 @@ placements:
     rule: surface
     need: "on the floating leaf at the stalk behind the floating house, on the far side of the stalk from where the cutter sits, 3 m or more from him, reached by the edge of the leaf without crossing in front of him"
   enabled: true
-- ref: marker.mn02.cutter-seat
-  kind: marker
-  name: Wades-in-Late's Place
-  base:
-    kind: existing_base
-    id: Skyrim.esm:000034
-  anchor:
-    place: outpost-m11-m63
-    room: Cavern
-    rule: navmesh
-    need: "Wades-in-Late's own spot by his mat, on the leaf behind the floating house, on the open-water side of the stalk"
-  enabled: true
 - ref: npc.mn02.moss-cutter
   kind: person
   base:
@@ -359,7 +366,7 @@ placements:
   waits:
     from: 10
     to: 18
-    at: marker.mn02.cutter-seat
+    at: outpost-m11-m63:ref:outpost-m11-m63.HWCUTTERSEAT
   anchor:
     place: outpost-m11-m63
     room: Cavern
@@ -368,12 +375,25 @@ placements:
   enabled: true
 - ref: npc.mn02.zee-nassa
   kind: person
-  formKey: outpost-m11-m63:actor:outpost-m11-m63.PF9DWPC1Z8Q6BZZQGDCJPX7A7W
+  base:
+    kind: template_person
+    id: 'new: Argonian female warden'
+  anchor:
+    place: outpost-m11-m63
+    rule: navmesh
+    need: on the first leaf by the flower, where she stands the day watch
   enabled: true
   name: Zee-nassa
 - ref: npc.mn02.sinks-slowly
   kind: person
-  formKey: outpost-m11-m63:actor:outpost-m11-m63.MJRXAYG82RBZK5KDN35979C2A5
+  base:
+    kind: template_person
+    id: 'new: old Argonian female fisher'
+  anchor:
+    place: outpost-m11-m63
+    room: Cavern
+    rule: navmesh
+    need: on the porch of the floating house, where she fishes most of the day
   enabled: true
   name: Sinks-Slowly
 - ref: npc.mn02.crocodile-1
@@ -505,7 +525,37 @@ conclusions:
   - k1
   - k2
   - k3
+- id: c2
+  statement: The living moss is in the cave under Highwater, and Wades-in-Late has cut it.
+  clues:
+  - k4
+  - k5
+  - k6
 clues:
+- id: k4
+  kind: concept
+  form: place
+  carrier: outpost-m11-m63
+  gives:
+  - fact.mn02.moss-cave
+  supports:
+  - c2
+- id: k5
+  kind: concept
+  form: line
+  carrier: npc.mn02.zee-nassa
+  gives:
+  - fact.mn02.moss-cave
+  supports:
+  - c2
+- id: k6
+  kind: concept
+  form: line
+  carrier: npc.mn02.sinks-slowly
+  gives:
+  - fact.mn02.cutter
+  supports:
+  - c2
 - id: k1
   kind: concept
   form: place
@@ -556,7 +606,7 @@ stages:
   place: outpost-m11-m63
   journal: text.journal.mn02.10
   sends: {"from": "outpost-m13-m65", "to": "outpost-m11-m63", "lines": ["mn01:topic.mn01-dralin-free"], "routes": [[{"by": "foot", "way": "road", "heading": "east", "past": ["way:outpost-m13-m65:road", "sign:signs0001"]}]]}
-  journalText: "Dralin Uveran told me that Vosh-Leera, the root-herald of Jal-Veesa, who had me freed, will have work for me if I bring her some Sithis' beard. It is a grey moss that grows at Highwater, and the town's tree-minder needs its warmth for a pool of eggs. I take the road north-east out of the landing and go on past the first signpost. I should look for a pink flower over the trees, and then for a row of giant leaves standing in the air on their stalks. Dralin says that the moss on the last leaf looked dead from the road, so I should ask the wardens, who live in the flower, where I can find some that is alive."
+  journalText: "Vosh-Leera, the root-herald of Jal-Veesa, will have work for me when I bring her Sithis' beard. I take the road north-east out of the landing and go on past the first signpost. I should look for a pink flower over the trees, and then for a row of giant leaves standing in the air on their stalks. That is Highwater. Dralin Uveran says that the moss on the last leaf looked dead from the road, so I should ask the wardens, who live in the flower, where I can find some that is alive."
   objectives:
   - id: moss
     text: text.objective.mn02.moss
@@ -577,6 +627,11 @@ stages:
     when:
       topicHeardFrom:
       - topic.mn02-moss-cutter
+      - npc.mn02.sinks-slowly
+  - to: 16
+    when:
+      topicHeardFrom:
+      - topic.mn02-moss-dead
       - npc.mn02.sinks-slowly
   - to: 18
     when:
@@ -609,6 +664,7 @@ stages:
     - know: "find living moss at Highwater, and whom to ask"
       by:
       - journal
+      - line:mn01:topic.mn01-dralin-free
       - objective
       - marker:npc.mn02.zee-nassa
       - name:npc.mn02.zee-nassa
@@ -643,7 +699,11 @@ stages:
   place: outpost-m11-m63
   journal: text.journal.mn02.15
   told: 10
-  journalText: "Zee-nassa, who leads the wardens of Highwater, says that the moss on the last leaf died when its stalk broke. Sithis' beard lives only on the stalks in the cave under the leaves, where the mud is warm. I go down the second leaf, which leans to the grass. In the foot of the north bank, under the leaf that touches it, there is a hole where the pool drains. The way down winds round and comes out on a stone beach beside a lake. From the beach I follow the floating leaves to a house on the water. Zee-nassa's mother, Sinks-Slowly, lives there. She can tell me which of the stalks have moss on them."
+  journalText: "Zee-nassa, who leads the wardens of Highwater, says that the moss on the last leaf died when its stalk broke. Sithis' beard lives only on the stalks in the cave under the leaves, where the mud is warm. I go down the second leaf, which leans to the grass, and follow the foot of the north bank east. Under the leaf that touches the bank there is a hole where the pool drains. The way down winds round and comes out on a stone beach beside a lake. From the beach I follow the floating leaves to a house on the water. Zee-nassa's mother, Sinks-Slowly, lives there. She can tell me which of the stalks have moss on them."
+  onEnter:
+  - setFlag:
+    - flag.mn02.zee-told
+    - true
   objectives:
   - id: cave
     text: text.objective.mn02.cave
@@ -659,6 +719,11 @@ stages:
     when:
       topicHeardFrom:
       - topic.mn02-moss-cutter
+      - npc.mn02.sinks-slowly
+  - to: 16
+    when:
+      topicHeardFrom:
+      - topic.mn02-moss-dead
       - npc.mn02.sinks-slowly
   - to: 18
     when:
@@ -724,7 +789,7 @@ stages:
 - id: 16
   place: outpost-m11-m63
   journal: text.journal.mn02.16
-  journalText: "Sinks-Slowly says that a moss-cutter, Wades-in-Late, came down to the cave three days ago. He has cut all the Sithis' beard that was long enough to use, and he says that it is sold. He has it in his satchel. He sleeps on the leaf behind her house, where the big stalk comes up, and the satchel stands behind the stalk from where he sits. He carries a blade. She will be glad to see him go."
+  journalText: "Sinks-Slowly says that a moss-cutter, Wades-in-Late, came down to the cave three days ago. He has cut all the Sithis' beard that was long enough to use, and he says that it is sold. He has it in his satchel. He sleeps on the leaf behind her house, where the big stalk comes up, and the satchel stands behind the stalk from where he sits. He carries a blade. I need to get the moss from him and bring it to Vosh-Leera."
   objectives:
   - id: cutter
     text: text.objective.mn02.cutter
@@ -814,7 +879,7 @@ stages:
   - id: take
     text: text.objective.mn02.take
     objectiveText: "Take the Sithis' beard out of Wades-in-Late's satchel."
-    target: npc.mn02.moss-cutter, thing.mn02.moss-satchel, thing.mn02.sithis-beard
+    target: thing.mn02.moss-satchel, thing.mn02.sithis-beard
     completeWhen:
       questStage:
       - quest.main.mn02
@@ -841,7 +906,7 @@ stages:
       by:
       - journal
       - objective
-      - marker:npc.mn02.moss-cutter
+      - marker:thing.mn02.moss-satchel
       - name:thing.mn02.moss-satchel
       - line:topic.mn02-cutter-persuade
 - id: 20
@@ -1189,7 +1254,7 @@ topics:
   core: true
   stages: [10]
   essential: false
-  intent: "Zee-nassa, on the first leaf. Tells: the moss on the last leaf died when its stalk broke, and dead moss gives no heat. It lives only on the stalks in the cave below, where the mud is warm. The way: down the second leaf, which leans to the grass; the hole in the foot of the north bank, under the leaf that touches it, where the pool drains; a passage that winds down to a stone beach; floating leaves from there to the house of her mother, Sinks-Slowly, who knows the stalks. Does: sets stage 15. Checks: nothing."
+  intent: "Zee-nassa, on the first leaf by day, at the mouth of the hole towards dusk. Tells: the moss on the last leaf died when its stalk broke, and dead moss gives no heat. The warm kind lives only on the stalks in the cave below, where the mud is warm. She asked her mother to send some up in the basket; none has come, and her mother has not said why. The way: the hole in the foot of the north bank, under the leaf that touches it (from the leaves, the second one is the way down to the grass, then east along the foot of the bank); a passage that winds down to a stone beach; floating leaves from there to the house of her mother, Sinks-Slowly, who knows the stalks. Does: sets stage 15. Checks: nothing."
   uses:
   - fact.mn02.moss-cave
   new: true
@@ -1197,7 +1262,7 @@ topics:
   label: (greeting)
   person: npc.mn02.zee-nassa
   kind: greeting
-  stages: [15, 16, 18]
+  stages: [15]
   essential: false
   intent: "Zee-nassa, to the player she has sent to the cave. Tells: the hole is under the leaf that touches the north bank; her mother is glad of company. Does: nothing. Checks: nothing."
   new: true
@@ -1205,9 +1270,13 @@ topics:
   label: (greeting)
   person: npc.mn02.zee-nassa
   kind: greeting
-  stages: [20, 25, 30, 40]
+  stages: [16, 18, 20, 25, 30, 40]
   essential: false
-  intent: "Zee-nassa, to the player she sent to the cave. Tells: she knows them again and asks nothing of the moss. Does: nothing. Checks: nothing."
+  when:
+    flag:
+    - flag.mn02.zee-told
+    - true
+  intent: "Zee-nassa, to the player she told of the cave. Tells: she knows them again and is glad that they are in one piece. Does: nothing. Checks: she told them the way."
   new: true
 - id: topic.mn02-zee-end
   label: (greeting)
@@ -1215,6 +1284,10 @@ topics:
   kind: greeting
   stages: [90, 95, 96]
   essential: false
+  when:
+    flag:
+    - flag.mn02.zee-told
+    - true
   intent: "Zee-nassa, long after. Tells: she knows the player again; they are welcome on the leaves. Does: nothing. Checks: nothing."
   new: true
 - id: topic.mn02-moss-cutter
@@ -1222,9 +1295,56 @@ topics:
   person: npc.mn02.sinks-slowly
   stages: [10, 15, 16]
   essential: false
+  when:
+    npcAlive: npc.mn02.moss-cutter
   intent: "Sinks-Slowly, on her porch in the cave. Tells: three days ago a moss-cutter, Wades-in-Late, came down and cut all of it that was long enough to use. It is in his satchel on the leaf behind her house. She told him that Jal-Veesa's tree needs it; he said that it was sold. He sits all day with his back to the stalk and watches the water, and the satchel stands behind the stalk. He carries a blade. She has not told her daughter, who would come down with a spear. She will be glad to see him go. Does: sets stage 16. Checks: nothing."
   uses:
   - fact.mn02.cutter
+  new: true
+- id: topic.mn02-moss-dead
+  label: "Where can I find some Sithis' beard?"
+  person: npc.mn02.sinks-slowly
+  stages: [10, 15]
+  essential: false
+  when:
+    not:
+      npcAlive: npc.mn02.moss-cutter
+  intent: "Sinks-Slowly, asked after the cutter is dead. Tells: Wades-in-Late cut all of it that was long enough to use, and he has no more need of it; his satchel is still behind the big stalk, on the leaf behind her house. Does: sets stage 16. Checks: the cutter is dead."
+  uses:
+  - fact.mn02.cutter
+  new: true
+- id: topic.mn02-sinks-alive
+  label: (greeting)
+  person: npc.mn02.sinks-slowly
+  kind: greeting
+  stages: [20, 25, 30, 40]
+  essential: false
+  when:
+    npcAlive: npc.mn02.moss-cutter
+  intent: "Sinks-Slowly, once the moss is gone and the cutter still sits there. Tells: she hears that his satchel is empty; he will not stay long now. Does: nothing. Checks: the cutter is alive."
+  new: true
+- id: topic.mn02-sinks-dead
+  label: (greeting)
+  person: npc.mn02.sinks-slowly
+  kind: greeting
+  stages: [16, 18, 20, 25, 30, 40]
+  essential: false
+  when:
+    not:
+      npcAlive: npc.mn02.moss-cutter
+  intent: "Sinks-Slowly, once the cutter is dead. Tells: she heard it from her porch, and she will see to his body. Does: nothing. Checks: the cutter is dead."
+  new: true
+- id: topic.mn02-sinks-end
+  label: (greeting)
+  person: npc.mn02.sinks-slowly
+  kind: greeting
+  stages: [90, 95, 96]
+  essential: false
+  when:
+    stageEverReached:
+    - quest.main.mn02
+    - 16
+  intent: "Sinks-Slowly, long after. Tells: the moss is growing back on the stalks. Does: nothing. Checks: nothing."
   new: true
 - id: topic.mn02-cutter-greets
   label: (greeting)
@@ -1232,13 +1352,12 @@ topics:
   kind: greeting
   stages: [10, 15, 16]
   essential: false
-  intent: "Wades-in-Late, seated on the leaf. Tells: he takes the player for one of the wardens' friends, and he wants strangers where he can see them. Does: nothing. Checks: nothing."
+  intent: "Wades-in-Late, seated on the leaf. Tells: he takes the player for somebody the wardens sent, and he wants them where he can see them. Does: nothing. Checks: nothing."
   new: true
 - id: topic.mn02-cutter-who
   label: Who are you?
   person: npc.mn02.moss-cutter
-  core: true
-  stages: [10, 15, 16, 18, 20, 25, 30, 40]
+  stages: [18, 20, 25, 30, 40]
   essential: false
   intent: "Wades-in-Late. Tells: he cuts moss in caves like this one and sells it in Stormhold. He goes where the wardens of the marsh have not been before him. Does: nothing. Checks: nothing."
   new: true
@@ -1313,7 +1432,7 @@ topics:
 - id: topic.mn02-vosh-early
   label: "Dralin Uveran said you would have work for me."
   person: npc.mn.vosh-leera
-  stages: [10, 15, 16, 18]
+  stages: [10, 15]
   essential: false
   intent: "Vosh-Leera, if the player comes before they have the moss. Tells: she greets them: she is Vosh-Leera, root-herald of Jal-Veesa, and she had their name struck from Dralin's roll. She will give work only to one who helps the town's tree-minder first, and the tree-minder needs Sithis' beard. Go back to Highwater, west down the road, and find some: what hangs on the last leaf is dead, and the wardens there know where it lives. Bring it here. Checks: nothing. Does: nothing."
   new: true
@@ -1381,9 +1500,16 @@ topics:
 - id: topic.mn02-weeltul-waiting
   label: Is there something you need?
   person: npc.mn.jal-veesa-minder
-  stages: [10, 15, 16, 18, 20]
+  stages: [10, 15]
   essential: false
   intent: "Weeltul, before Vosh-Leera has sent the player to her with the moss. Tells: she is waiting on living Sithis' beard from Highwater, back west down the road past the signpost, for her cooling pool; the wardens in the flower know where it is. Vosh-Leera asked for the moss and will see it before Weeltul does, so a player who comes with the moss (stage 20) is sent to her first. Checks: nothing. Does: nothing."
+  new: true
+- id: topic.mn02-weeltul-later
+  label: Is there something you need?
+  person: npc.mn.jal-veesa-minder
+  stages: [16, 18, 20]
+  essential: false
+  intent: "Weeltul, to a player who knows who has the moss, or who carries it. Tells: she is waiting for Sithis' beard, and it goes to Vosh-Leera first, because she asked for it. Checks: nothing. Does: nothing."
   new: true
 - id: topic.mn02-give-moss
   label: "I brought Sithis' beard from Highwater."
@@ -1655,13 +1781,19 @@ topics:
 review:
   reviewer: writer lore checks (quest-write §5); quest-reviewer round to follow
   findings:
+  - id: L6
+    severity: lore
+    ids:
+    - topics.topic.mn02-cutter-moss
+    finding: A moss-cutter who sells in Stormhold, a merchant there who buys for his house, and a man whom the wardens' law does not cover.
+    answer: 'sourced: settlement-register.md, Stormhold (trade town); gap: QA24'
   - id: L5
     severity: lore
     ids:
     - topics.topic.mn02-moss-where
     - topics.topic.mn02-cutter-persuade
     finding: Moss that lives by the warm mud of a lotus's stalks; eggs that need warmth.
-    answer: 'sourced: eggs and the Hist, hist-and-sap.md 78-80; gap: the warm mud and the moss are our extrapolation (a sacred lotus makes heat of its own)'
+    answer: 'sourced: eggs and the Hist, hist-and-sap.md 78-80; gap: QA23'
   - id: L1
     severity: lore
     ids:

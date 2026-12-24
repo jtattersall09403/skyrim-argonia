@@ -454,9 +454,10 @@
     "variant": "main",
     "prompt": "Where can I find some Sithis' beard?",
     "lines": [
-     "You can see some from here, on our last leaf, but it's no use to you. The stalk under that leaf broke, so the moss on it died. Once it's dead it gives no heat.",
-     "It only lives on the stalks down in the cave under us, because the mud there is warm. The way in is a hole where the pool drains. Go down the second leaf, the one that leans to the grass. Then look in the foot of the north bank, under the leaf that touches it.",
-     "The passage winds round like the inside of a snail's shell until it comes out on a stone beach. There are leaves floating on the lake there. Walk across them to the house on the water. That's my mother's. Her name is Sinks-Slowly. She can tell you which stalks have moss on them."
+     "There's some on our last leaf, but it's no use to you. The stalk under that leaf broke, so the moss on it died. Once it's dead it gives no heat.",
+     "The warm kind only lives on the stalks down in the cave, because the mud there is warm. I asked my mother to send some up in the basket. None has come. She hasn't told me why.",
+     "The way in is a hole in the foot of the north bank, under the leaf that touches it. If you're up on the leaves, the second one leans down to the grass. From there, follow the foot of the bank east.",
+     "The passage winds round like the inside of a snail's shell until it comes out on a stone beach. Walk across the floating leaves to the house on the water. My mother lives there. Her name is Sinks-Slowly. She can tell you which stalks have moss on them."
     ],
     "facts": [
      "fact.mn02.moss-cave"
@@ -484,7 +485,7 @@
     "variant": "main",
     "prompt": null,
     "lines": [
-     "You came back up in one piece. Mind the edge of the leaf. It's slippery in the mornings."
+     "You're still in one piece, then. Mind the edges of the leaves. They're slippery in the mornings."
     ],
     "facts": []
    }
@@ -512,7 +513,7 @@
     "lines": [
      "You've come three days late. A moss-cutter called Wades-in-Late got here before you. He cut every strand that was long enough to use. It's all in his satchel.",
      "He sleeps on the leaf behind my house, where the big stalk comes up. Most of the day he sits there with his back to the stalk, watching the water. The satchel stands on the other side of it.",
-     "I told him that the tree at Jal-Veesa needs that moss. He said that it was sold. I haven't told my daughter. She'd come down here with a spear, and he carries a blade.",
+     "I told him that the tree at Jal-Veesa needs that moss. He said that it was sold. I haven't told my daughter. She'd come down here with a spear. He carries a blade.",
      "I'll be glad to see him go. I don't much mind how."
     ],
     "facts": [
@@ -528,7 +529,7 @@
     "variant": "main",
     "prompt": null,
     "lines": [
-     "Come round to the front, where I can see you. I don't like people standing behind me."
+     "Did the wardens send you? Stay where I can see you."
     ],
     "facts": []
    }
@@ -555,7 +556,7 @@
     "prompt": "I need some Sithis' beard.",
     "lines": [
      "So does everybody, since that leaf broke. I've cut all of it that was worth cutting. What's still on the stalks is too short to be warm.",
-     "Mine is sold already. There's a merchant in Stormhold whose wife feels the cold, so he wants it sewn into her bedding. He has paid me half. I get the other half when I bring it to him."
+     "Mine is sold already. There's a merchant in Stormhold whose wife feels the cold, so he wants it sewn into her bedding. He gave me a garnet for half of it. I get the other half when I bring it to him."
     ],
     "facts": [
      "fact.mn02.cutter"
@@ -571,7 +572,7 @@
     "prompt": "Jal-Veesa's egg-pool is going cold. The eggs need it more than she does.",
     "lines": [
      "Eggs? The old woman in the house only told me about a tree. I was hatched in a pool like that one.",
-     "Take it, then. It's in my satchel, behind the stalk. I'll give the merchant his money back. His wife can buy a blanket."
+     "Take it, then. It's in my satchel, behind the stalk. I'll give the merchant his garnet back. His wife can buy a blanket."
     ],
     "facts": []
    },
@@ -633,6 +634,75 @@
     "prompt": null,
     "lines": [
      "There's nothing left to cut here. I'm going back to Stormhold as soon as I've slept."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn02-moss-dead": {
+  "speaker": "npc.mn02.sinks-slowly",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Where can I find some Sithis' beard?",
+    "lines": [
+     "Wades-in-Late cut every strand that was long enough to use. He won't be selling it now.",
+     "His satchel is still behind the big stalk, on the leaf at the back of my house. Take the moss up to Jal-Veesa before it dries out."
+    ],
+    "facts": [
+     "fact.mn02.cutter"
+    ]
+   }
+  ]
+ },
+ "topic.mn02-sinks-alive": {
+  "speaker": "npc.mn02.sinks-slowly",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "He's been turning his satchel out and swearing since you were here. There's nothing left to hold him, so I'll have my quiet back soon."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn02-sinks-dead": {
+  "speaker": "npc.mn02.sinks-slowly",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "I heard it from the porch. Sound carries over this water. I'll see to him myself. My daughter doesn't need to know."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn02-sinks-end": {
+  "speaker": "npc.mn02.sinks-slowly",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "Come and look at the stalks. The moss is as long as my finger again."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn02-weeltul-later": {
+  "speaker": "npc.mn.jal-veesa-minder",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Is there something you need?",
+    "lines": [
+     "Only Sithis' beard, for our egg-pool. It must go to Vosh-Leera first, because she is the one who asked for it.",
+     "She will send it on to me. I hope that she is quick about it."
     ],
     "facts": []
    }
