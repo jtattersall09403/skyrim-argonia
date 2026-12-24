@@ -309,6 +309,14 @@ def duty_shared_test(since: float) -> tuple[list[str], list[str], list[str]]:
     return owed or ["no run over its kind's expected time"], owed, []
 
 
+def duty_rulings() -> tuple[list[str], list[str], list[str]]:
+    """Each lane that changes a place with no ledger of the owner's rulings, or with rows not settled (rulings-ledger)."""
+    sys.path.insert(0, str(REPO / "tooling"))
+    import rulings_ledger
+    owed = rulings_ledger.lanes()
+    return owed or ["every ledger settled"], owed, []
+
+
 def readings(now: float | None = None, ledger: Path = LEDGER) -> dict:
     now = now or time.time()
     prev = last_row(ledger)
@@ -316,7 +324,8 @@ def readings(now: float | None = None, ledger: Path = LEDGER) -> dict:
     duties = {"jobs": duty_jobs, "lost": duty_lost, "skills": duty_skills, "churn": duty_churn, "gap": duty_gap,
               "ended": duty_ended, "cures": lambda: duty_cures(since), "reds": duty_reds, "lane_reds": duty_lane_reds,
               "mains_findings": duty_mains_findings, "inbox": duty_inbox, "walk": duty_walk,
-              "bypass": duty_bypass, "memory": duty_memory, "shared_test": lambda: duty_shared_test(since)}
+              "bypass": duty_bypass, "memory": duty_memory, "shared_test": lambda: duty_shared_test(since),
+              "rulings": duty_rulings}
     got = {}
     for name, fn in duties.items():
         try:

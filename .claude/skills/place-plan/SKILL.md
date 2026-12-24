@@ -10,6 +10,10 @@ the ground and the baseline (`place-site`).
 
 ## 1. Read the record as the brief
 
+The ledger of the owner's rulings comes first ([rulings-ledger](../rulings-ledger/SKILL.md)): for a plan, the list's sections on taking a kit city into the
+world or on minor places, whichever the place is, and on people. What a row asks of the place is a row of the promise
+list below.
+
 `python3 -m tools.newworld.place_card <place_id>`, read whole: what the place is, its kind,
 where it sits (water, banks, slope), who its people are, its promises (`gives`), dangers, and what the stories need
 of it (the quests' rooms, things and persons at the place). Its number of people and its footprint radius are early

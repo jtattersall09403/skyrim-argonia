@@ -80,6 +80,9 @@ Measured from Skyrim (183 buildings in 11 settlements) and six Morrowind towns; 
 
 ## The design, in order
 
+The designer's ledger ([rulings-ledger](../rulings-ledger/SKILL.md)) has the list's sections on people, on furnishing and on taking a kit city into the world
+or minor places. The finished design is read against it row by row before any room is built.
+
 1. **Read what is there.** From the baseline: every building with a door, whether a room stands behind it, its size,
    its material, where it stands on the streets (`look <place> planview`, `units <place>`, `look survey <place>
    --all`). From the record and the people source: every trade of the place's people, every household, every

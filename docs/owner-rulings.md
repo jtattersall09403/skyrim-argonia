@@ -2370,4 +2370,6 @@ Owner, #131, 2026-12-19. Each is also a row in `docs/rulings-index.jsonl`.
 - **Agents decide for themselves from the files.** "Don't be a bottleneck with those agents, e.g. one said it was waiting for you to tell it what rooms need to change use, but can't it just have access itself to all the information needed to make that decision and do it itself rather than waiting for you? Same for all agents for things like that". A brief carries the rule, the check and where every
   record is; the agent decides, records and carries on.
 - **The rulings are read again in full for the current work and passed on verbatim.** "have it read all of them again in full (all!) and return anything that is relevant to the current work ... Pass relevant ones verbatim on to relevant agents. Keep a list of them for yourself so you can keep holding all agents to account against them." The list is
-  `docs/rulings-for-current-work.md`.
+  `docs/rulings-for-current-work.md`. And, the same day: "Relevant skills for this type of work clearly need to have something about getting a sonnet subagent to scour the rulings as well, and something on keeping track of them so they survive auto compactions etc. for planners and for interior and exterior deliverers." A Sonnet agent, `rulings-scout`, reads
+  every source; each planner and deliverer copies its rows into the ledger in its own state file, reads it again after
+  every compaction and settles it before landing (the skill `rulings-ledger`).

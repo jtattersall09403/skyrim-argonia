@@ -70,7 +70,10 @@ placement read before Black Marsh & Valenwood's), or is swapped or left out. The
 
 ## The order of work, and which skill to open
 
-The owner's standing rulings about a place are rows of its `rulings.jsonl`, beside those for every place in
+Before the first step, at whichever step an agent comes in, its ledger of the owner's rulings is written ([rulings-ledger](../rulings-ledger/SKILL.md)); it is
+read again after every compaction and settled before every landing.
+
+The owner's standing rulings about a place, and about every place, are also rows of its `rulings.jsonl`, beside those for every place in
 `newworld/places/rulings.jsonl`. Read them with `python -m tools.places rulings <place> [words]` at the start of every
 pass, whatever the brief says, and again before every hand-back. The look verbs that add, duplicate or swap a piece
 answer with the rulings it breaks or touches (`rulings` in the answer): a line marked BREAKS is undone or changed at
@@ -230,14 +233,16 @@ with builds and checks run beside his editing:
    wishes; Save and finalise are his alone, and an agent never finalises, above all over his studio edits.
 11. Every person of the place has general lines at hand-over (step 13a, `talk-write`); quest lines come when each
    quest is built.
-12. The hand-back names each structure added or swapped in the pass and, for each, the rulings rows it was held to
-   (`rulings <place> <its words>`), with how it meets each.
+12. The ledger of rulings checks ok (`rulings-ledger`, The ledger), and the hand-back names each structure added or
+   swapped in the pass and, for each, the rulings rows it was held to (`rulings <place> <its words>`), with how it
+   meets each.
 
 ## Planner sessions: how the lead runs place work
 
+- **Start a stretch of place work with the scout** ([rulings-ledger](../rulings-ledger/SKILL.md), The list): the list is fresh before the first brief goes out.
 - **Brief a `place-drafter`** with: the place id and its record; the source chosen, or the ask to choose it by
   `place-plan`; the path of the place's STATE.md; what "done" is (the hand-over bar above: every check, the read
-  survey, the captures); the owner's rulings that bear on it. Never offer running short of room as a reason to stop.
+  survey, the captures); its sections of the rulings list, by their headings (`rulings-ledger`, The brief). Never offer running short of room as a reason to stop.
 - **Continue the drafter while it is warm, succeed it when cold.** Before more work on its place goes to it (the
   owner's notes, a walk's faults), `python3 tooling/agent_idle.py <id>`: exit 0, SendMessage to it; exit 3 (idle past
   the hour its stored context lasts), never wake it: start a new `place-drafter` briefed as above plus

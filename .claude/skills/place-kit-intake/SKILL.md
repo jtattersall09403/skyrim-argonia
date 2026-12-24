@@ -18,6 +18,9 @@ output, and never apply its transform twice: use only `work/<City>/ProjectDraft`
 
 ## Before the intake: the kit serves the place's programme
 
+The intake's ledger ([rulings-ledger](../rulings-ledger/SKILL.md)) has the list's section on taking a kit city into the world, and that on people once the cast
+is put on its floors.
+
 `python -m tools.places programme check <place> --kit <the kit's cities/<city>>` (one `--kit` a branch where the outside
 and the rooms are on two) lists each need of the place's programme no building, room or space serves, and each person
 whose bed is not there ([place-programme](../../../docs/design/place-programme.md)). A firm need left on the list goes back to the kit

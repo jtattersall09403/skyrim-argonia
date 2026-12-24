@@ -2,7 +2,7 @@
 
 Quoted text is the exact recorded text. Rows marked "recorded as:" are records not in his own first person (sorted by a word test, so check the source before quoting one to him). The index "words" field sometimes mixes his words with the recorder's. Where a later ruling replaced an earlier one, only the current rule is listed.
 
-## 1. Every agent (37)
+## 1. Every agent (38)
 
 - **S-terse-messages-override** "2026-12-09: "Now go back to the ultra terse message style for every single message apart from direct responses to a question I've asked. For you and all subagents." / Literally just put one or two tokens as a placeholder. I'm not reading these. Apply this rule to all subagents as well. It should override all other rules about message styles. / 2026-11-22: Unattended means terse: no status prose, a few-letter code per turn; keep tool output small."
   - 2026-12-09; docs/rulings-index.jsonl:316; owner, chat, 2026-12-07; docs/owner-rulings.md
@@ -115,6 +115,9 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
 - **A-change-cheapest-thing** "When things must change to fit, change the cheapest thing with the fewest knock-on effects"
   - 2026-11-19; docs/rulings-index.jsonl:47; docs/owner-rulings.md:268
   - holds the agent to: where two disagree the cheapest gives way.
+- **L-agents-decide-from-the-files** "Don't be a bottleneck with those agents, e.g. one said it was waiting for you to tell it what rooms need to change use, but can't it just have access itself to all the information needed to make that decision and do it itself rather than waiting for you? Same for all agents for things like that"
+  - 2026-12-24; docs/rulings-index.jsonl:488; owner, chat, 2026-12-24; docs/owner-rulings.md
+  - holds the agent to: decide from the files, write the decision and its reason down, carry on; never wait for the lead.
 
 ## 2. Kit exteriors (37)
 
@@ -709,7 +712,7 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
   - 2026-12-02; docs/rulings-index.jsonl:203; docs/owner-rulings.md:1736
   - holds the agent to: one rebuild.
 
-## 11. The lead (16)
+## 11. The lead (18)
 
 - **NEW-lead-owns-every-agent** "You need to be staying on top of and keeping track of all these agents!" and "it's not about telling *me*, it's about _you_ being responsible for orchestrating and delivering all of this work with all of these agents. I am leaving it all with you. Do everything on your power"
   - 2026-12-24; ~/.claude/projects/-home-ubuntu-skyrim-argonia/memory/lead-owns-the-cloud-sessions.md; handover.md:568,570; not yet in docs/rulings-index.jsonl
@@ -760,6 +763,12 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
 - **P-places-to-ninety-percent** "with all of these agents making places, double check they know they are aiming for the 90% level not perfection. When they're at 90%, they can stop there and you can focus on getting them in the game and getting everything else about them built too."
   - 2026-12-23; docs/rulings-index.jsonl:484; owner, chat, 2026-12-23
   - holds the agent to: 90 per cent in every place brief.
+- **L-rulings-reread-and-passed-on** "have it read all of them again in full (all!) and return anything that is relevant to the current work ... Pass relevant ones verbatim on to relevant agents. Keep a list of them for yourself so you can keep holding all agents to account against them. / Relevant skills for this type of work clearly need to have something about getting a sonnet subagent to scour the rulings as well, and something on keeping track of them so they survive auto compactions etc. for planners and for interior and exterior deliverers."
+  - 2026-12-24; docs/rulings-index.jsonl:489; owner, chat, 2026-12-24; docs/owner-rulings.md
+  - holds the agent to: the scout before each stretch of work; every brief says its sections; every agent's ledger settled before it lands.
+- **L-lead-owns-delivery-of-every-agent** "Thorn exterior agent seemed to have stopped early so I restarted it with a goal slash command. Gideon interiors says it's done. You need to be staying on top of and keeping track of all these agents! | it's about _you_ being responsible for orchestrating and delivering all of this work with all of these agents. I am leaving it all with you. Do everything on your power"
+  - 2026-12-24; docs/rulings-index.jsonl:487; owner, chat, 2026-12-24; docs/owner-rulings.md
+  - holds the agent to: every agent, cloud sessions among them, kept track of and moving; none stops unseen; none is his to restart.
 
 ## Likely being broken now
 
@@ -781,3 +790,7 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
 - [MEASURED] **lead**: no AWS month-to-date or allowance figure in the 23 and 24 Dec handover notes (grep of lines 456-572); whether one was given in chat was not checked.
 - [MEASURED] **main quest**: MN07 written, not built: 13 spots unset (people-dec24.md second set); MN06 line waits for the next quests build. Goal asks to the departure from Thorn.
 - [SUSPECTED] **Urvyn, Calvian, Nenria drafters**: every-interior and place-give rulings were written after their briefs (07:33Z, 08:25Z); confirm each brief carries them (Urvyn ledger: rooms 0, promises 0).
+
+## Read in full
+
+- The reading of 24 December 2026 did not write down its line ranges. The next one, by the `rulings-scout`, lists here the lines read of each source.

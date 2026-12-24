@@ -19,6 +19,8 @@ Every thing is put in position by the one recipe, `place-look`, Placing a thing,
 
 ## 1. The kit and its measures
 
+The builder's ledger ([rulings-ledger](../rulings-ledger/SKILL.md)) has the list's section on kit exteriors.
+
 The kits we own for Argonian stone are tabled in [reference.md](reference.md): each piece's size, its origin, its
 level tops, which sides are finished and which are open backs, collision, scale the maker used, and the maker's
 dressing palette. Measure any piece not in the table before using it:

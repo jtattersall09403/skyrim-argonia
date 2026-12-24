@@ -29,6 +29,8 @@ Every thing is put in position by the one recipe, `place-look`, Placing a thing,
 
 ## Choose the kit and the header cell
 
+The builder's ledger ([rulings-ledger](../rulings-ledger/SKILL.md)) has the list's sections on kit interiors and on furnishing.
+
 - The kit of the culture the record names, from the mods we hold; the Nordic one never for an Argonian space. A
   marsh ruin uses the Ayleid kit King of the Murkmire places (`AYLDInt...` statics: small halls `AYLDIntSmHall...`,
   large halls `AYLDIntLrgHall...`, the narrow-to-wide `...TransNarrow...`, `...DeadEnd...`, `...CatacombWall...`,

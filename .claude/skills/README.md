@@ -82,5 +82,6 @@ The skills, under their maps (`python3 tooling/skill_lessons.py routes` checks t
 
 ## The process
 
+- `rulings-ledger`: The owner's rulings a stretch of work is held to: the scout's list, the brief's sections, each agent's ledger.
 - `cost-review`: Periodic cost review of our Claude Code usage.
 - `grill-me`: Grill the owner relentlessly about a plan, decision or idea until we share one understanding, answering everything the repo already knows first and asking one question at.

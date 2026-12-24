@@ -13,6 +13,7 @@
    main already has printed apart as main's and never blocking; the whole place is built and checked after landing;
 6. every changed JSON, JSONL and YAML file parses;
 7. the prose linter's mechanical bans on the place, region and culture record fields the change wrote.
+A lane that changes a place and has no ledger of the owner's rulings is told so, never stopped (rulings_ledger.py).
 Nothing else: page state, cross-place consistency, the story stages and every built check are the deploy check's
 (`make check-all WHY=deploy`; docs/design/gate.md). Each step's red line says what to run.
 """
@@ -785,6 +786,11 @@ def main(argv=None) -> int:
         print(f"land gate preflight: {'RED: ' + ', '.join(red) if red else 'ok'}")
         return 1 if red else 0
     paths = a.paths or changed(a.base)
+    if a.base and not a.paths and (REPO / "tooling/rulings_ledger.py").exists():
+        sys.path.insert(0, str(REPO / "tooling"))   # said, never a red: the lane's ledger of the owner's rulings
+        import rulings_ledger
+        if w := rulings_ledger.lane_warning(paths, _git("rev-parse", "--abbrev-ref", "HEAD")):
+            print(f"land gate: {w}")
     if blackout_on():
         return blackout_gate(a, paths)
     red = preflight(a.base)   # every refusal that needs no build, all at once, before anything long

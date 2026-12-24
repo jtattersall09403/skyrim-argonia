@@ -11,6 +11,8 @@ Every thing is put in position as the owner's city kit places: said by its relat
 
 ## Dressing the outdoors
 
+The ledger ([rulings-ledger](../rulings-ledger/SKILL.md)) of whoever dresses has the list's sections on kit exteriors and on furnishing and dressing.
+
 A space of a kit-built place that its builder handed over with its `furnish.json` is placed, filled, proved and drawn in
 one run ([from its builder's furniture](../place-interiors/references/from-its-builders-furniture.md)); what stands in
 the city's own models is known to the run and never placed again. What follows is for every other space.

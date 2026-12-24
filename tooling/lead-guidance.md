@@ -6,7 +6,8 @@ without redoing what a lane is doing and without burning the owner's allowance.
 **Which lanes.** The complicated ones: design, proposals, new mechanisms, anything where a wrong early choice is
 costly. Simple lanes (a fix, a setting, a clean-up) get the tick and the landing read only.
 
-**In the brief.** Every complicated lane's brief says:
+**In the brief.** Every lane's brief says which sections of the rulings list it is held to (the skill
+[rulings-ledger](../.claude/skills/rulings-ledger/SKILL.md), The brief). Every complicated lane's brief also says:
 - When your research has become a design, and before you write the long text or build in bulk, commit a short
   design note (the shape chosen and why, what was rejected, one or two fully worked examples, and whatever calls
   are still open, each with your leaning) and send the lead one line with its path. Keep working meanwhile on what
@@ -27,7 +28,7 @@ evidence, and guides it. The design note and the tick are one practice, not two.
 **Later points.** The lead reads again when a lane sends a draft table or a change of shape, and reads the
 finished output critically before landing it; a shortfall goes straight back to the same agent. For a place lane
 that read starts from `python -m tools.places rulings <place>`: each structure the hand-back names is judged against
-the rows it touches, the still included, before any praise; a brief to a place lane quotes the rows its work touches.
+the rows it touches, the still included, before any praise, and the lane's own ledger is read beside it (rulings-ledger).
 
 **Looking at a picture.** A still a lane sends is read cold, before the lane's account of it and before the
 brief: the lead says to itself what is in the picture, thing by thing and surface by surface, by the cold look of

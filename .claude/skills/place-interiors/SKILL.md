@@ -57,6 +57,9 @@ reference and a row here, in the same commit; it is never furnished by the neare
 
 ## The loop
 
+The ledger ([rulings-ledger](../rulings-ledger/SKILL.md)) of whoever furnishes has the list's sections on kit interiors and on furnishing. The stills of the
+finished rooms are read against it too, before the landing.
+
 Light comes before furnishing: every fitting already in the room or the space is lit first, then new light only where
 the plan needs it (`place-light`, The fittings already there).
 

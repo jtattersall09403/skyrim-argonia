@@ -42,6 +42,14 @@ checked against the checks themselves (tools/tests/test_what_your_change_is_test
   (1 s) on every ledger change; a rename that keeps its id passes; a record taken out on purpose keeps its id dead by a
   row in `tools/savecarry/gone.jsonl`. Never renumber a landed key.
 
+- A lane that changes a place has its ledger of the owner's rulings, the section "Rulings I am held to" of
+  `~/.argonia/state/<lane>.md` (skill `rulings-ledger`). `make land` prints a warning when it is not there or has rows with
+  no status, and stops nothing; `python3 tooling/rulings_ledger.py check <ledger>` says the same first.
+
+- A change to `docs/rulings-for-current-work.md` has the form its readers and the ledgers take it by: `python3
+  tooling/rulings_ledger.py form` (every row his words, its source and what it holds the agent to; each heading's count),
+  read by `tooling/tests/test_rulings_ledger.py`.
+
 ## A place's people, work stops, walks or outdoor pieces
 
 The lane check judges the rows your branch changed: `tooling/check_my_place.sh <place>` (the same command `make land`

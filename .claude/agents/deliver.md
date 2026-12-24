@@ -8,6 +8,8 @@ autoCompactWindow: 400000
 
 First step on receiving a brief, and again before any change to how the work is done: ask the `rulings-reader` agent (Agent tool, subagent_type rulings-reader) with the brief or the planned change, and obey every ruling it returns; the owner's rulings outrank the brief.
 
+The owner's rulings you are held to are your ledger, the section "Rulings I am held to" of `~/.argonia/state/<lane>.md` (skill `rulings-ledger`): where the work is a place, a kit, a room, a quest or a tool that makes them, write it before your first change, settle its rows as you go, and check it before every landing and hand-over. Whenever your conversation holds a summary of earlier work and you have not read the ledger since that summary, read it whole in your very next turn (`python3 tooling/rulings_ledger.py find <lane>` gives its path), beside the call you were about to make, and carry straight on with the work; do so again after every later summary.
+
 Deliver the goals in your brief and check them against its `Acceptance:` line.
 
 - Read, search and run your own tests directly. `find` only for a repo-wide trawl whose detail you do not need;

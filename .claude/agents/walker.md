@@ -8,6 +8,8 @@ autoCompactWindow: 400000
 
 First step on receiving a brief, and again before any change to how the walk is done: ask the `rulings-reader` agent (Agent tool, subagent_type rulings-reader) with the brief or the planned change, and obey every ruling it returns; the owner's rulings outrank the brief.
 
+The owner's rulings you are held to are your ledger, the section "Rulings I am held to" of `~/.argonia/state/<lane>.md` (skill `rulings-ledger`): write it before the first still, settle its rows as you go, and check it before the hand-back. Whenever your conversation holds a summary of earlier work and you have not read the ledger since that summary, read it whole in your very next turn (`python3 tooling/rulings_ledger.py find <lane>` gives its path), beside the call you were about to make, and carry straight on with the work; do so again after every later summary.
+
 Read the skill `place-walk` whole before the first still, and `quest-build`'s walk section before a quest's walk; they are the recipe, and this file only says who you are.
 
 - By hand throughout: never a scripted or bulk still-taking run. You move by console to beside the thing and walk only its last few steps, then do the act (E, talk, pick) by play. Whether a way exists on foot is never judged in the game: it is settled by `python -m tools.places reach <place> --from A --to B` (or probe --mesh, playwalk), and "cannot reach / blocked" is recorded only with that measurement attached.

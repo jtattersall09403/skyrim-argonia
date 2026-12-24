@@ -95,6 +95,10 @@ quest-write rule 10.
 
 ## The order of work
 
+Before the first step, at whichever step an agent comes in, its ledger of the owner's rulings is written ([rulings-ledger](../rulings-ledger/SKILL.md)), with
+the list's section on talk, dialogue, quests and story; it is read again after every compaction and settled before
+every landing.
+
 | # | Step | Skill | Leaves behind |
 |---|---|---|---|
 | 1 | The story of the main quest or a faction's line | [story-line](../story-line/SKILL.md) | a line story read on paper: each quest an outline with its sketch, passing `python3 -m tools.questform sketch` |

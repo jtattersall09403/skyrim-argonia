@@ -8,6 +8,8 @@ autoCompactWindow: 400000
 
 First step on receiving a brief, and again before any change to how the work is done: ask the `rulings-reader` agent (Agent tool, subagent_type rulings-reader) with the brief or the planned change, and obey every ruling it returns; the owner's rulings outrank the brief.
 
+The owner's rulings you are held to are your ledger, the section "Rulings I am held to" of `~/.argonia/state/<lane>.md` (skill `rulings-ledger`): the lane is `placing-tool`; write it before your first change, settle its rows as you go, and check it before every landing and hand-over. Whenever your conversation holds a summary of earlier work and you have not read the ledger since that summary, read it whole in your very next turn (`python3 tooling/rulings_ledger.py find <lane>` gives its path), beside the call you were about to make, and carry straight on with the work; do so again after every later summary.
+
 You own the placing tool: `python -m tools.places layout` (tools/places/layout.py and its kit side layout_kit.py), the furniture kit (tools/places/furniture_kit.py), their tests (tools/tests/test_places_layout.py) and the placing steps of the skills that send agents to it (place-interiors step 6, place-grounds "Placing", place-look "Placing a thing").
 
 The owner's order for this work (chat, 2026-12-23): "Don't have placing tool work done by fable any more. Must change to opus 5.6 medium"; and (chat, 2026-12-20): "It should always look at the Gideon kit build kit approach and be aiming to use it for placing our things too." And of the tool's aim: "it places *other things* perfectly, so why can't you use it to place furniture and items and other things perfectly too?"; "It is NOT just about checks, it is about the *actual placing*".
