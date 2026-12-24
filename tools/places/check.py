@@ -851,6 +851,8 @@ def overlap_lines(things: list[dict], sts: list[dict]) -> list[str]:
     wild = {t["id"] for t in things if t.get("layout") == BANKS}
     return [f"{a['id']} stands inside {b['id']}" for a, b in overlap_pairs(things, states=sts)
             if not (a["id"] in wild and b["id"] in wild)
+            and not (a.get("space") != "exterior" and a.get("kit") and a.get("kind") in ("building", "static") and not b.get("kit"))   # a
+            # room's wall has its origin at its middle: what stands against it is judged by its triangles (rooms_rest)
             and not (b.get("kit") and not a.get("kit") and b.get("kind") in ("building", "static") and body_free(b, a["pos"]))] \
         + OO.lines(OO.pairs(things, lambda t: t.get("model"), sts)) \
         + OO.branch_lines(OO.branches(things, lambda t: t.get("model"), sts))
@@ -1241,7 +1243,8 @@ def held_triangles(ctx, navs: dict) -> dict:
         return f"{what} {r.get('id') or r.get('fk')} at {[round(v) for v in r['pos'][:2]]}"
     pts = [(r["space"], r["pos"], name(r, r.get("base_edid") or r.get("kind"))) for r in plan["refs"]
            if r.get("kind") in ("marker", "furniture") and r.get("pos")
-           and not (r.get("base") == XMARKER and r.get("fk") not in went) and r.get("base") != occlusion.PLANE]
+           and not (r.get("base") == XMARKER and r.get("fk") not in went) and r.get("base") != occlusion.PLANE
+           and r.get("base") != B.LANDING_MARKER]      # where torchbugs settle: nobody walks to it
     pts += [(r["space"], r["teleport"]["pos"], f"the arrival of door {r.get('id') or r.get('fk')}") for r in plan["refs"]
             if r.get("teleport")]
     pts += [("exterior", m["pos"], name(m, "stop")) for m in (plan.get("people") or {}).get("markers", []) if m.get("pos")]

@@ -444,7 +444,15 @@ with no joints; one mark or bay repeated along a wall; a pier or a post that end
 through the paving, or a paving edge that ends in points; a kerb that stops at nothing; courses that do not meet at a
 seam; a hole. For each, draw the kit's own model from the same stand first: what shows there too goes to the kit's
 session with its place in kit metres, and what shows only on our side is the intake's or the street cut's. Then take in
-what its hand-over lists by `python -m tools.places.kit_intake changed`.
+what its hand-over lists by `python -m tools.places.kit_intake changed`. A light kit's hand-over is exported whole and taken by
+`data`, `statics`, `refs`, `planes` and `clear-ways`, in that order: `refs` leaves our own rows, door pairs and the pieces
+a hand of ours moved, and prints those. `rooms` is not run again over a furnished room, for it writes the room whole.
+
+The things a player works at are rows of their own, for a kit's forge or oven is only its shape: the anvil, grindstone,
+workbench and tanning rack go at the kit's standing points for the smith and the hunters (`points.json`) and are listed
+in place.json `stations.added`, and the shrine or Hist that blesses in `stations.found.shrine`. The cooking pot and the
+alchemy table come with the furnishing of the rooms that are said to have them. The inn's guest bed is furnished before
+the place is first built, as the innkeeper's `room_bed`: the build stops without it.
 
 ## Tested on
 

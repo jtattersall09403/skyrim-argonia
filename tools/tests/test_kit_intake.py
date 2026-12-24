@@ -496,3 +496,22 @@ def test_an_export_is_deleted_only_once_ours_hold_every_file(tmp_path, monkeypat
     assert (export / "Data/meshes/a.nif").exists()
     (ours / "b.nif").write_bytes(b"1")
     assert K.clear(export, "gideon") == 8 and not (export / "Data").exists() and (export / "placements.json").exists()
+
+
+def test_a_kit_rooms_wall_behind_a_bed_is_no_overlap(monkeypatch):
+    from tools.places import check
+    wall = {"id": "w", "space": "R", "pos": [0, 0, 0], "kind": "static", "kit": {"room": "R"}}
+    bed = {"id": "b", "space": "R", "pos": [0, 0, 0], "kind": "furniture"}
+    monkeypatch.setattr(check, "overlap_pairs", lambda things, states=None: [(wall, bed)])
+    assert not [x for x in check.overlap_lines([wall, bed], []) if "stands inside" in x]
+    monkeypatch.setattr(check, "overlap_pairs", lambda things, states=None: [({**bed, "id": "c"}, bed)])
+    assert [x for x in check.overlap_lines([wall, bed], []) if "c stands inside b" in x]
+
+
+def test_a_torchbugs_landing_holds_no_ground(monkeypatch):
+    from tools.places import check
+    hit = type("I", (), {"at": lambda self, sp, p: ("n", 3)})()
+    monkeypatch.setattr(check, "nav_index", lambda ctx: hit)
+    ref = {"id": "x/landing/1", "space": "exterior", "pos": [0, 0, 0], "kind": "marker", "base": check.B.LANDING_MARKER}
+    got = lambda base: check.held_triangles({"plan": {"refs": [{**ref, "base": base}]}}, {"n": 1})   # noqa: E731
+    assert not got(check.B.LANDING_MARKER) and got("Skyrim.esm:000034") == {"n": {3: "marker x/landing/1 at [0, 0]"}}

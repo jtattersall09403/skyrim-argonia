@@ -317,7 +317,17 @@
     "buildings": "27 rooms, each with its household or its workers"
    },
    "hostiles": []
-  }
+  },
+  "accepted_checks": [
+   {
+    "check": "footing",
+    "ids": [
+     "tsonac.R1JVW8ZDDMZ76GQNFT647Z4CPY"
+    ],
+    "why": "two corners behind the planted bed and the terrace wall; seen from the terrace and from the bed, the wall meets the earth and no gap shows",
+    "still": "/home/ubuntu/.argonia/state/accepted-stills/tsonac/9925715f3f286a1f.png"
+   }
+  ]
  },
  "agent_saves_applied": [
   "agent-20261224T033700",
