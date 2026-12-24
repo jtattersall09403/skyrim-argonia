@@ -16,8 +16,7 @@
    "said": [
     "place_note:kothringi-ruin-m24-m89/people",
     "place_note:kothringi-ruin-m24-m89/economy",
-    "place_note:kothringi-ruin-m24-m89/present",
-    "place_note:kothringi-ruin-m24-m89/hooks"
+    "place_note:kothringi-ruin-m24-m89/present"
    ]
   },
   {
@@ -69,8 +68,8 @@
    "open": null,
    "said": [
     "place_note:olvani/economy",
-    "place_note:olvani/faith",
-    "place_note:olvani/hooks",
+    "place_note:olvani/people",
+    "place_note:olvani/present",
     "person:gideon.HHJ0MD8K2G64TQGZZAE7AQ62F3/backstory"
    ]
   },
@@ -86,8 +85,8 @@
    "other_owed": "Give Jarecai the Hist and a person who receives messages.",
    "open": null,
    "said": [
-    "place_note:outpost-m11-m102/faith",
-    "place_note:outpost-m11-m102/hooks"
+    "place_note:outpost-m11-m102/people",
+    "place_note:outpost-m11-m102/present"
    ]
   },
   {
@@ -117,8 +116,8 @@
    "other_owed": "Give Jarecai the Hist and a person who receives the message.",
    "open": null,
    "said": [
-    "place_note:outpost-m13-m96/faith",
-    "place_note:outpost-m13-m96/hooks"
+    "place_note:outpost-m13-m96/people",
+    "place_note:outpost-m13-m96/present"
    ]
   },
   {
@@ -133,8 +132,8 @@
    "other_owed": "Give Jarecai the elders and the Hist.",
    "open": null,
    "said": [
-    "place_note:outpost-m16-m87/faith",
-    "place_note:outpost-m16-m87/hooks"
+    "place_note:outpost-m16-m87/people",
+    "place_note:outpost-m16-m87/present"
    ]
   },
   {
@@ -150,7 +149,7 @@
    "open": null,
    "said": [
     "place_note:outpost-m16-m87/economy",
-    "place_note:outpost-m16-m87/hooks"
+    "place_note:outpost-m16-m87/present"
    ]
   },
   {
@@ -180,7 +179,7 @@
    "other_owed": "The Hist at Jarecai, which receives the dead.",
    "open": null,
    "said": [
-    "place_note:outpost-m19-m103/faith"
+    "place_note:outpost-m19-m103/people"
    ]
   },
   {
@@ -215,7 +214,7 @@
    "open": null,
    "said": [
     "place_note:outpost-m9-m99/dangers",
-    "place_note:outpost-m9-m99/hooks"
+    "place_note:outpost-m9-m99/present"
    ]
   },
   {
@@ -231,8 +230,8 @@
    "open": "",
    "said": [
     "place_note:outpost-m9-m99/history",
-    "place_note:outpost-m9-m99/faith",
-    "place_note:abandoned-village-m10-m100/faith"
+    "place_note:outpost-m9-m99/people",
+    "place_note:abandoned-village-m10-m100/people"
    ]
   },
   {
@@ -263,6 +262,123 @@
    "open": null,
    "said": [
     "place_note:outpost-m17-m97/history"
+   ]
+  },
+  {
+   "id": "fort-silvermoth.captain-lost-land",
+   "who": "The captain's family",
+   "home": "fort-silvermoth",
+   "other": "gideon",
+   "kind": "kin",
+   "people": [],
+   "tie": "Captain Tullan's family once farmed near the fort, on the road out of Gideon, and lost the land to an estate. The captain asks travellers about the old fields.",
+   "home_owed": "The captain's talk of the old fields.",
+   "other_owed": "Talk at Gideon of the estate that took the fields.",
+   "open": null,
+   "said": [
+    "place_note:fort-silvermoth/history",
+    "place_note:fort-silvermoth/present"
+   ]
+  },
+  {
+   "id": "fort-silvermoth.toll-gate",
+   "who": "Fort Silvermoth soldiers and Gideon's council",
+   "home": "fort-silvermoth",
+   "other": "gideon",
+   "kind": "trades",
+   "people": [],
+   "tie": "Soldiers are courteous to Gideon's merchants. Gideon's council deals with the Archwardens only at Fort Silvermoth's toll gate.",
+   "home_owed": "Gideon merchants at the bar and talk of the toll.",
+   "other_owed": "Gideon's council, which deals with the Archwardens only at this gate.",
+   "open": null,
+   "said": [
+    "place_note:fort-silvermoth/present",
+    "place_note:gideon/present"
+   ]
+  },
+  {
+   "id": "gideon.smuggler-in-stockade",
+   "who": "The people of Gideon who want the smuggler",
+   "home": "gideon",
+   "other": "fort-silvermoth",
+   "kind": "wanted",
+   "people": [
+    "gideon.GPJ4GR8R8ZBRPJKCQH153Q13S5"
+   ],
+   "tie": "Gideon wants a smuggler in the stockade handed over.",
+   "home_owed": "A person at Gideon who wants the smuggler handed over, and says why.",
+   "other_owed": "A prisoner in the stockade.",
+   "open": null,
+   "said": [
+    "place_note:fort-silvermoth/present",
+    "person:gideon.GPJ4GR8R8ZBRPJKCQH153Q13S5/backstory"
+   ]
+  },
+  {
+   "id": "hixinoag.herbs-salt",
+   "who": "Hixinoag villagers",
+   "home": "hixinoag",
+   "other": "gideon",
+   "kind": "trades",
+   "people": [
+    "gideon.RWM7460DRZB3KHGBQR7Q168N89",
+    "gideon.NFCES3HME4NFMQQ06M4FY0AQ7Y"
+   ],
+   "tie": "Hixinoag sells herbs to Gideon's dealers and bargains with Gideon for salt.",
+   "home_owed": "Herbs out and salt in.",
+   "other_owed": "Dealers who buy herbs and sell salt.",
+   "open": null,
+   "said": [
+    "place_note:hixinoag/economy",
+    "place_note:hixinoag/present",
+    "person:gideon.RWM7460DRZB3KHGBQR7Q168N89/backstory",
+    "person:gideon.NFCES3HME4NFMQQ06M4FY0AQ7Y/backstory"
+   ]
+  },
+  {
+   "id": "hixinoag.woodcutters-below-ruin",
+   "who": "woodcutters of Hixinoag",
+   "home": "hixinoag",
+   "other": "kothringi-ruin-m23-m76",
+   "kind": "works",
+   "people": [],
+   "tie": "Woodcutters from Hixinoag went north-east to Aithros, left their saws there after a fright and want them fetched.",
+   "home_owed": "Woodcutters of Hixinoag who ask for their saws.",
+   "other_owed": "The saws, left where the woodcutters took fright outside the heaps of broken bowls.",
+   "open": null,
+   "said": [
+    "place_note:hixinoag/present"
+   ]
+  },
+  {
+   "id": "oeneas.chime-traders",
+   "who": "Chime-Keeper traders",
+   "home": "oeneas",
+   "other": "kharaxos",
+   "kind": "trades",
+   "people": [],
+   "tie": "Some Chime-Keeper traders at Kharaxos come from Oeneas.",
+   "home_owed": "Give Oeneas talk of the traders who left for Kharaxos.",
+   "other_owed": "Place the Chime-Keeper traders in the Kharaxos market.",
+   "open": null,
+   "said": [
+    "place_note:kharaxos/people"
+   ]
+  },
+  {
+   "id": "olvani.olvani-divers",
+   "who": "Olvani's divers",
+   "home": "olvani",
+   "other": "shipwreck-m30-m91",
+   "kind": "works",
+   "people": [],
+   "tie": "Two divers of Olvani come out by punt and have worked the wreck.",
+   "home_owed": "Give Olvani the divers' home.",
+   "other_owed": "Place two divers and a punt at the wreck.",
+   "open": null,
+   "said": [
+    "place_note:shipwreck-m30-m91/people",
+    "place_note:shipwreck-m30-m91/present"
    ]
   }
  ],
