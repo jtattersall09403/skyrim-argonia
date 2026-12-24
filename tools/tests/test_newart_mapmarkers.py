@@ -33,7 +33,7 @@ def test_a_glyph_cut_into_pieces_fails_the_check(tmp_path):
 
 
 def test_edge_and_glow_numbers_are_the_chosen_ones():
-    assert (mm.EDGE, mm.GLOW) == (0.045, 0.010)
+    assert (mm.EDGE, mm.GLOW) == (0.031, 0.010)   # the edge measured on the design page's chosen card (c83db827f)
     assert json.loads(mm.SKY.read_text())["skyrim_max_rim_share"] == 0.605
 
 

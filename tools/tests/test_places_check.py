@@ -481,6 +481,8 @@ def broken(name):
     elif name == "takeable":   # the hut's base made a chest of ours with no name: no prompt to open it
         r = next(r for r in c["dump"]["refs"] if r["fk"] == k(1))
         r.update(base="ArgoniaNWPlaces.esp:000999", base_type="CONT", base_name="")
+    elif name == "foes":   # a foe of the plan with no base in the built plugin
+        p["foes"] = {"faction": {"fk": k(80)}, "npcs": [{"fk": k(81), "id": "ghost", "level": 5}], "actors": []}
     return c
 
 
@@ -1089,8 +1091,8 @@ def test_our_crime_faction_is_ours_whichever_way_its_key_is_written():
 
 
 # A place check added to the build lands with its owed list in every drafted place, never red on them: every check
-# beyond those that stood before the rule (C.CHECKS_BEFORE_OWED) declares its list (C.OWED_LISTS), and each drafted
-# place carries that file, empty where the check found nothing (docs/design/what-your-change-is-tested-on.md).
+# beyond those that stood before the rule (C.CHECKS_BEFORE_OWED) declares its list (C.OWED_LISTS); a place with no
+# such file owes nothing (docs/design/what-your-change-is-tested-on.md).
 
 
 def drafted():
@@ -1100,12 +1102,23 @@ def drafted():
 
 def test_every_new_place_check_declares_its_owed_list():
     new = [n for n in C.CHECKS if n not in C.CHECKS_BEFORE_OWED]
-    assert not [n for n in new if n not in C.OWED_LISTS], "a new place check lands with its owed list (OWED_LISTS)"
+    assert not [n for n in new if n not in C.OWED_LISTS and n not in C.NOTHING_OWED], \
+        "a new place check lands with its owed list (OWED_LISTS), or says why no drafted place can owe it (NOTHING_OWED)"
 
 
-def test_every_drafted_place_carries_each_owed_list():
-    missing = [f"{p}/{f}" for p in drafted() for f in C.OWED_LISTS.values() if not (C.B.PLACES / p / f).is_file()]
-    assert drafted() and not missing, f"owed lists missing: {missing}"
+def test_a_place_with_no_owed_list_owes_nothing(tmp_path, monkeypatch):
+    """Every reader takes a missing owed list as an empty one, so a new place, or one whose last row is cured, carries none."""
+    from tools.places import footing, owners, takeable
+    from tools.places.stock import rules
+    assert [m.owed_rows(tmp_path) for m in (footing, owners, takeable)] == [[], [], []]
+    assert rules._jsonl(tmp_path / rules.OWED) == []
+    assert set(C.OWED_LISTS) == {"footing", "owners", "takeable", "stock", "kitsigns"}   # a new list: its reader joins these
+
+
+def test_every_owed_row_names_what_it_owes():
+    bad = [f"{p}/{f}" for p in drafted() for f in C.OWED_LISTS.values() if (C.B.PLACES / p / f).is_file()
+           for ln in (C.B.PLACES / p / f).read_text().splitlines() if ln.strip() and not ({"id", "key"} & set(json.loads(ln)))]
+    assert drafted() and not bad, bad
 
 
 def test_a_critter_spawner_not_on_the_rain_copy_fails(tmp_path):

@@ -222,6 +222,8 @@ command (`git rebase origin/main`, then `python -m tools.places refresh <place>`
   any build; a finding the check met the day it landed is in the place's `owners_owed.jsonl` until it is cured.
 - Every way in (the arrival and each threshold of approaches.json) has a day critter spawner (insects or birds) within
   20.5 m, and every point of the place's walks day life within 78 m, the place's own rows or the world's (**wildlife**);
+  each foe of the place's `foes.jsonl` built at its row's fixed level, on no template, hostile, of the place's own faction and
+  where its row puts it (**foes**; `python3 -m tools.places check <place> --only foes`);
   calm animals are the countryside's between places and never asked of a place. Every critter spawner the place set
   stands as the world's copy that spawns in rain (the place's build takes it by itself once the world file holds it).
 
@@ -282,8 +284,9 @@ starts, core holds, speaks first, hostiles at switch-on, reach, start states), t
   variants stay out of the game and the gate: `pytest tools/tests/test_places_variant.py`. A new place check is written on
   this page in the same commit, under the change it judges: `pytest tools/tests/test_what_your_change_is_tested_on.py`.
 - A new or tightened place check lands with its owed list for the drafted places, never red on them: one row a
-  finding it makes in each drafted place that day, by piece and measure, in `<place>/<check>_owed.jsonl` (an empty
-  file where it finds nothing; `OWED_LISTS` in tools/places/check.py), measured on the game files as the shared test
+  finding it makes in each drafted place that day, by piece and measure, in `<place>/<check>_owed.jsonl` (no
+  file where it finds nothing; `OWED_LISTS` in tools/places/check.py, or `NOTHING_OWED` with the reason when it judges only
+  rows written for it), measured on the game files as the shared test
   measures them as well as on the place files, each reported and counted but not failing, also when a land stroke or
   a door cut beside it moves or shrinks it; a finding on a piece not listed fails, and so does a listed one grown
   worse by more than two land steps; a cured row is reported for deletion. `make land` holds a new check without its lists back (tools/tests/test_places_check.py).

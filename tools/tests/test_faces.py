@@ -1,5 +1,5 @@
 """tools/places/faces.py: each built person's face, the tint path rewrite, the made files and the findings."""
-import re
+import json
 import struct
 from pathlib import Path
 
@@ -104,16 +104,22 @@ def test_a_record_of_ours_with_no_source_face_is_baked_then_taken(tmp_path):
     assert F.bake_list(people, tmp_path) == {fk: "SIG2"}
 
 
-def test_records_jobs_facegen_dry_run_lists_keys():
-    """records_jobs.sh facegen --dry-run names each person to bake by form key and sends nothing."""
+def test_records_jobs_facegen_dry_run_lists_keys(tmp_path):
+    """records_jobs.sh facegen --dry-run prints each person to bake by form key, from the bake list, and sends nothing."""
+    import os
     import subprocess
     repo = Path(__file__).resolve().parents[2]
-    r = subprocess.run([str(repo / "infra/gpu-box/records_jobs.sh"), "facegen", "--dry-run"], capture_output=True, text=True, cwd=repo)
-    assert r.returncode == 0, r.stderr
-    lines = r.stdout.splitlines()
-    assert lines[0].startswith("facegen: ")
-    n = int(lines[0].split()[1])
-    assert len(lines) - 1 == (n if n else 0) and all(re.fullmatch(r"ArgoniaNWPlaces\.esp:[0-9A-F]{6}", k) for k in lines[1:])
+
+    def dry(bake):
+        (tmp_path / "argonia-faces").mkdir(exist_ok=True)
+        (tmp_path / "argonia-faces/bake.json").write_text(json.dumps(bake))
+        r = subprocess.run([str(repo / "infra/gpu-box/records_jobs.sh"), "facegen", "--dry-run"], capture_output=True, text=True,
+                           cwd=repo, env={**os.environ, "FACES_BUILT": "1", "ARGONIA_DERIVED": str(tmp_path)})
+        assert r.returncode == 0, r.stderr
+        return r.stdout.splitlines()
+    keys = ["ArgoniaNWPlaces.esp:000012", "ArgoniaNWPlaces.esp:00000A"]
+    assert dry({k: "SIG" for k in keys}) == ["facegen: 2 to bake", *sorted(keys)]
+    assert dry({}) == ["facegen: 0 to bake"]
 
 
 def test_the_people_findings_are_the_places_own_check(monkeypatch):

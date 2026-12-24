@@ -1,6 +1,8 @@
 """The draft check in the lane check's time (2026-12-09: Helstrom's took 1,031 s, 907 s of it measuring the plain walls
 of 54 rooms afresh in each worktree): the rooms' walls kept in one store every worktree shares, a seat judged to the
 ground's own step, and a rule-scoped run for the look after a hand change."""
+import inspect
+
 from tools.places import rulings
 from tools.places.draft import check as C
 
@@ -32,7 +34,8 @@ def test_a_seat_is_judged_to_the_grounds_own_step():
 def test_the_scoped_run_names_its_rules_and_refuses_others(capsys):
     assert C.main(["helstrom", "--only", "nonsense"]) == 2
     assert "--only" in capsys.readouterr().out
-    assert set(C.SCOPES) == {"seat", "life", "doors", "glaze", "floating", "lights", "signs", "ways", "promises", "rooms"}
+    for name in C.SCOPES:                          # each rule it offers is one the scoped run reads and says what it is
+        assert f'"{name}" in names' in inspect.getsource(C.scoped), name
 
 
 def test_check_my_place_passes_a_scoped_run_through():

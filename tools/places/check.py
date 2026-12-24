@@ -3042,6 +3042,8 @@ CHECKS = {"plugin": check_plugin, "seat": check_seat, "overlap": check_overlap, 
 # (docs/design/what-your-change-is-tested-on.md; tools/tests/test_places_owed_lists.py)
 OWED_LISTS = {"footing": "footing_owed.jsonl", "owners": "owners_owed.jsonl", "takeable": "takeable_owed.jsonl",
               "kitsigns": "kitsigns_owed.jsonl", "stock": "stock_owed.jsonl"}
+# a check that judges only rows made for it, in the commit that brought it or after: no drafted place can owe it anything
+NOTHING_OWED = {"foes": "a place's foes.jsonl rows are written against this check; a place with none has nothing for it to judge"}
 CHECKS_BEFORE_OWED = ("plugin", "seat", "overlap", "doors", "people", "population", "navmesh", "streets", "land", "clear",
                       "services", "nordic", "rulings", "rooms", "levelled", "jail", "primitives", "stock", "promises",
                       "parity", "faces", "wildlife")
