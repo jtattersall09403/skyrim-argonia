@@ -56,8 +56,8 @@ is plain English for what is seen, so it stays with a derivation. The other eigh
   floor of brine to the waist.
 - **The player** wades the melt cellar and breaks a cured raider out of the salt (a posed body, an activator). **He takes** the raider's
   sword, elven, which drains a foe's stamina.
-- **Now.** One wall of the cellar has slumped, and the raider's boots stick out of it. His crew left him there. Hackwings sun themselves on the crust
-  outside, as the lore has them do on rocks.
+- **Now.** One wall of the cellar has slumped, and the raider's boots stick out of it. His crew left him there. A crocodile has come up the creek into the
+  farthest pan.
 - **Not chosen.** (a) A salt grotto dug as a mine: Coldbrine Mine is that. (b) Seaweed ricks as tall as houses, burnt for salt: good
   smoke, but Smoking Byre has the smoke. The chosen one is the better find because the house itself is the salt.
 
@@ -107,7 +107,7 @@ is plain English for what is seen, so it stays with a derivation. The other eigh
 - **Outline.** One root that humps out of the swamp four times, the second hump the highest.
 - **Under.** The nest gallery, where the root goes back into the bank: a tunnel of rootlets lit by drops of sap, with the clutch in it.
 - **The player** walks up the back of the root from hump to hump, and goes down where it enters the ground to kill the snakes that take
-  eggs. **He takes** the egg-minder's thanks, gloves that make healing spells cost less.
+  eggs. **He takes** the egg-minder's thanks, a robe that makes healing spells cost less.
 - **Now.** Two eggs of the clutch have gone dull. (House Cardruhn 4 and Sisei-Xul 5 say why.)
 - **Carries.** The trap-line path running north, the staked dead along it, two hunters who fight for them.
 - **Not chosen.** (a) Lodges in a cut root, trained as walls: Vel-Sapha Stand and Calyphe are near it. (b) A hatchery in warm mud: no
@@ -188,8 +188,8 @@ is plain English for what is seen, so it stays with a derivation. The other eigh
   give up its plot, so their cottage is on the top.
 - **Outline.** A wide low rim, and one thick red pillar standing up out of it with a small thatched house on top.
 - **Under.** The pool has rings of old diggings down to ten metres, for a swimmer. Inside the pillar the tower goes down dry.
-- **The player** crosses a neck of clay over the pool and goes down inside a tower whose outside is under water, past its traps to its one guardian, a
-  bound storm atronach. **He takes** an elven war
+- **The player** crosses a neck of clay over the pool and goes down inside a tower whose outside is under water, past its traps to its one guardian, the
+  tower's dead warden. **He takes** an elven war
   axe that strikes with lightning.
 - **Now.** The neck broke open last year and showed a door. The diggers went in as far as the round hall, lost two men to its traps, and
   will not go back.
@@ -298,3 +298,16 @@ no door under water). Also changed: the crabs are at Capstan House alone of the 
 
 **For the lane of the minor places**, outside this folder's reach: Delta Ferry's row has a way under a river, which is Ald Sethan's act;
 The Weapon Mat's row has a nest on dead trunks, which the ruling gives to Hackwing Nest.
+Names: in running text the article goes with the old name ("past the Weather Pans" becomes "past Saltstack"), but "the farm by the Thirsty
+Jugs" becomes "the farm by the Smoking Byre". Main quest 10's spoken directions need no other change: the salt pans are still on that road.
+
+**Second verdict**: all pass but Saltstack, for hackwings that rest on the crust, which no block does. They are gone, and a crocodile in the
+farthest pan is there instead. Yina is built as a house open to the river, its floors stepping down in the outdoor water.
+
+## What gives way elsewhere (`words.json`, `ties.json`)
+
+- Shadowscales 5: two children of Khiar were shot by the smugglers, and did not die of moon sugar (Argonians shrug off drugs).
+- Sisei-Xul 9 and House Cardruhn 4: only the words in brackets that describe the ruin and the pit.
+- The Sarpa chief's errand to Aroxhu is dropped, since no Sarpa is met. No record of Aroxhu speaks of the errand.
+- The hackwings' cache by the nest, the region's notes and four rows on the layout tool follow the new places.
+- The missing guar's tracks still lead to Vicrium, and the prisoner's crew is still Hollow Tide's, because those places are kept.

@@ -1,0 +1,203 @@
+{
+ "rows": [
+  {
+   "id": "homestead-29-m88.net-maker-friends",
+   "who": "The old net-maker",
+   "home": "homestead-29-m88",
+   "other": "seafalls",
+   "kind": "kin",
+   "people": [],
+   "tie": "The net-maker of Capstan House came from Seafalls. Her brother still sails there as a pilot, and wants her to give up the beach before the surf takes another house.",
+   "home_owed": "An old net-maker from Seafalls who speaks of her brother.",
+   "other_owed": "A pilot who speaks of his sister on the shingle.",
+   "open": null,
+   "said": [
+    "place_note:homestead-29-m88/history",
+    "place_note:homestead-29-m88/people"
+   ]
+  },
+  {
+   "id": "homestead-29-m88.nets-rope",
+   "who": "The net-maker of Capstan House and her niece",
+   "home": "homestead-29-m88",
+   "other": "seafalls",
+   "kind": "trades",
+   "people": [],
+   "tie": "The net-maker and her niece sell nets and rope to Seafalls.",
+   "home_owed": "Nets and rope.",
+   "other_owed": "Buyers of nets.",
+   "open": null,
+   "said": [
+    "place_note:homestead-29-m88/economy",
+    "place_note:homestead-29-m88/present"
+   ]
+  },
+  {
+   "id": "farm-28-m89.pilot-elder-grudge",
+   "who": "The Smoking Byre family",
+   "home": "farm-28-m89",
+   "other": "seafalls",
+   "kind": "kin",
+   "people": [],
+   "tie": "The family left Seafalls after the pilot-elder accused them of losing her boat, and bears an old grudge against her. It sells hide, milk and rice at Seafalls.",
+   "home_owed": "Talk of the grudge and a seller of hide, milk and rice.",
+   "other_owed": "The pilot-elder.",
+   "open": null,
+   "said": [
+    "place_note:farm-28-m89/history",
+    "place_note:farm-28-m89/economy",
+    "place_note:farm-28-m89/hooks"
+   ]
+  },
+  {
+   "id": "farm-28-m89.guar-by-pilots",
+   "who": "The Smoking Byre family",
+   "home": "farm-28-m89",
+   "other": "archon",
+   "kind": "carries",
+   "people": [],
+   "tie": "A few of the herd go to Archon on the pilots' boats.",
+   "home_owed": "Guar to go on the boats.",
+   "other_owed": "A buyer of guar.",
+   "open": null,
+   "said": [
+    "place_note:farm-28-m89/economy"
+   ]
+  },
+  {
+   "id": "farm-28-m89.taken-guar",
+   "who": "The Smoking Byre family",
+   "home": "farm-28-m89",
+   "other": "vicrium",
+   "kind": "hook",
+   "people": [],
+   "tie": "A guar has been taken from the farm, and tracks lead toward the Vicrium mine.",
+   "home_owed": "The trail of tracks.",
+   "other_owed": "The mine, where the tracks lead.",
+   "open": null,
+   "said": [
+    "place_note:farm-28-m89/hooks"
+   ]
+  },
+  {
+   "id": "farm-28-m87.salt-and-dances",
+   "who": "The Saltstack family",
+   "home": "farm-28-m87",
+   "other": "seafalls",
+   "kind": "kin",
+   "people": [],
+   "tie": "A Seafalls family cleared the farm, and three Argonians of Seafalls live there. They sell salt and sedge to Seafalls and go there for death-dances.",
+   "home_owed": "A salt and sedge seller.",
+   "other_owed": "Buyers of salt and a death-dance for the family.",
+   "open": null,
+   "said": [
+    "place_note:farm-28-m87/economy",
+    "place_note:farm-28-m87/faith",
+    "place_note:farm-28-m87/history",
+    "place_note:farm-28-m87/people",
+    "place_note:farm-28-m87/present"
+   ]
+  },
+  {
+   "id": "icalca.raft-pole",
+   "who": "The Icalca eldest",
+   "home": "icalca",
+   "other": "gaweja",
+   "kind": "wanted",
+   "people": [],
+   "tie": "The eldest scholar of Icalca lost a carved raft-pole in a flood. A Gaweja fisher found it on the shore and poles his own boat with it, and will not part with it for nothing.",
+   "home_owed": "The eldest and the claim.",
+   "other_owed": "The fisher who uses the pole.",
+   "open": null,
+   "said": [
+    "place_note:icalca/hooks"
+   ]
+  },
+  {
+   "id": "khiar.mazurath-glow",
+   "who": "Khiar villagers",
+   "home": "khiar",
+   "other": "velothi-ruin-28-m92",
+   "kind": "knows",
+   "people": [],
+   "tie": "A light burns after dark over Maren Tomb on the next headland. Khiar's villagers believe that the dead have lit it, and will not go up. Strangers have paid Khiar's boat-wright in old bronze pieces from the tomb.",
+   "home_owed": "Talk of the light, the dead and the bronze pieces.",
+   "other_owed": "A light after dark in the fire-bowl, the dead in the halls and old bronze pieces in the graves.",
+   "open": null,
+   "said": [
+    "place_note:khiar/dangers",
+    "place_note:khiar/history",
+    "place_note:velothi-ruin-28-m92/people",
+    "place_note:velothi-ruin-28-m92/present"
+   ]
+  },
+  {
+   "id": "khiar.khiar-captive-fisherman",
+   "who": "Khiar fisherman",
+   "home": "khiar",
+   "other": "velothi-ruin-28-m92",
+   "kind": "hook",
+   "people": [],
+   "tie": "Smugglers have locked up a Khiar fisherman on the top tier of Maren Tomb.",
+   "home_owed": "A Khiar fisherman who is missing.",
+   "other_owed": "The captive fisherman on the upper tier, and the smugglers' cache in the sea-cave below.",
+   "open": null,
+   "said": [
+    "place_note:velothi-ruin-28-m92/hooks"
+   ]
+  },
+  {
+   "id": "seafalls-lighthouse.lighthouse-oil-from-archon",
+   "who": "Lighthouse tender",
+   "home": "seafalls-lighthouse",
+   "other": "archon",
+   "kind": "trades",
+   "people": [],
+   "tie": "A merchant in Archon still sends the tender of the Seafalls light his lamp oil. The light is cut from a wamasu and burns none, so the tender fries with the oil and lights the stair with it.",
+   "home_owed": "Place the oil in the tender's kitchen, and give the tender talk of the merchant who sends it.",
+   "other_owed": "Give Archon a merchant who sends lamp oil.",
+   "open": null,
+   "said": [
+    "place_note:seafalls-lighthouse/economy",
+    "place_note:seafalls-lighthouse/history"
+   ]
+  },
+  {
+   "id": "yina.yina-agaceph-sethiral",
+   "who": "Yina's Agaceph",
+   "home": "yina",
+   "other": "velothi-ruin-28-m82",
+   "kind": "works",
+   "people": [],
+   "tie": "The Agaceph of Yina read on the open roof gallery of Ald Sethan's bank tower and leave at dusk. They take ash-glass shards from there and trade them.",
+   "home_owed": "Give Yina Agaceph who are absent by day and back at dusk, with ash-glass for sale.",
+   "other_owed": "Sitting places and tablets on the roof gallery, and ash-glass shards.",
+   "open": null,
+   "said": [
+    "place_note:velothi-ruin-28-m82/economy",
+    "place_note:velothi-ruin-28-m82/people",
+    "place_note:velothi-ruin-28-m82/present"
+   ]
+  },
+  {
+   "id": "yina.yina-sealed-door",
+   "who": "Yina's eldest",
+   "home": "yina",
+   "other": "velothi-ruin-28-m82",
+   "kind": "hook",
+   "people": [],
+   "tie": "The eldest of Yina will pay whoever opens the humming door under Ald Sethan without waking the dead behind it.",
+   "home_owed": "Give Yina an eldest who gives the job and pays.",
+   "other_owed": "The humming door and the dead behind it.",
+   "open": null,
+   "said": [
+    "place_note:velothi-ruin-28-m82/hooks",
+    "place_note:yina/hooks",
+    "place_note:yina/people"
+   ]
+  }
+ ],
+ "drop": [
+  "aroxhu.sarpa-perch-pole"
+ ]
+}

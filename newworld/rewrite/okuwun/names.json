@@ -1,0 +1,42 @@
+[
+ {
+  "id": "farm-28-m87",
+  "old": "The Weather Pans",
+  "new": "Saltstack"
+ },
+ {
+  "id": "farm-28-m89",
+  "old": "The Thirsty Jugs",
+  "new": "Smoking Byre"
+ },
+ {
+  "id": "homestead-29-m88",
+  "old": "The House on the Line",
+  "new": "Capstan House"
+ },
+ {
+  "id": "outpost-22-m77",
+  "old": "Tazhul",
+  "new": "Uxith-Tzel"
+ },
+ {
+  "id": "tribal-camp-19-m79",
+  "old": "The Bed Nest",
+  "new": "Hackwing Nest"
+ },
+ {
+  "id": "velothi-ruin-28-m82",
+  "old": "Sethiral",
+  "new": "Ald Sethan"
+ },
+ {
+  "id": "velothi-ruin-28-m92",
+  "old": "Mazurath",
+  "new": "Maren Tomb"
+ },
+ {
+  "id": "velothi-ruin-24-m84",
+  "old": "Anvadas",
+  "new": "Andalas Manor"
+ }
+]

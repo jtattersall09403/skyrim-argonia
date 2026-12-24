@@ -1,0 +1,98 @@
+[
+ {
+  "file": "story/design/quests/lines/shadowscales.md",
+  "old": "ships moon sugar into the bayou villages, and two children of Khiar have died of it. His crew keep their\ncache in the sea-cave, which a swimmer reaches from the water. Ancestor ghosts walk the halls (the design has four\nterraces of stone halls, the oldest at the top, and a sea-cave at the foot of the lowest terrace, reached by\nswimming).",
+  "new": "ships moon sugar past Archon, and his crew shot two children of Khiar who swam into the sea-cave and saw the bales. The\ncrew burn oil in the old fire-bowl on the headland to bring their boats in, and Khiar calls the light spell-fire. Their\ncache is in the sea-cave, which a swimmer reaches from the water. Ancestor ghosts walk the halls (the tomb is cut into\nthe sea cliff in four tiers, the oldest at the top, with the sea-cave at its foot).",
+  "why": "Argonians shrug off drugs, so moon sugar kills no child of Khiar; the ruin is now a cliff tomb, and the light is lamp oil. The contract, its boss, captive and bonus way stand"
+ },
+ {
+  "file": "story/design/quests/lines/sisei-xul.md",
+  "old": "(the design has two towers on one foot with an outer door on\nthe landward side; the upper halls are sound and the lower halls are shut)",
+  "new": "(it has two towers, one on the bank with an outer door on the\nlandward side and one standing in the river; a vaulted hall runs under the river between them, the river makes its\nsealed door hum, and the store's keeper comes and goes by boat through the far tower)",
+  "why": "the ruin's new form gives the hum its cause and the keeper his way in; the quest's steps stand"
+ },
+ {
+  "file": "story/design/quests/lines/house-cardruhn.md",
+  "old": "(the design has houses dug into\nthe ledges of an open clay pit)",
+  "new": "(the houses are cut into the wall of\na flooded clay pit, and the hall's door is at the foot of the one pillar that the diggers left, reached over a neck of dry clay)",
+  "why": "the pit is flooded below its top ledge (reviewer's ruling), and the hall is entered from the dry side"
+ },
+ {
+  "file": "newworld/sources/research/regions/eastcoast.json",
+  "old": "Spray-Folk at Seafalls, Sarpa camps, a Root-Folk outpost.",
+  "new": "Spray-Folk at Seafalls, a band of tribeless Naga under a hackwing nest, a Root-Folk outpost.",
+  "why": "no Sarpa camp stands in the region now"
+ },
+ {
+  "file": "newworld/sources/research/regions/eastcoast.json",
+  "old": "Velothi ancestor tablets in the ruins; Sarpa wind-omens.",
+  "new": "Velothi ancestor tablets in the ruins.",
+  "why": "as above"
+ },
+ {
+  "file": "newworld/sources/research/regions/eastcoast.json",
+  "old": "Crocodiles, giant snakes, Sarpa raiders, smuggler landings and ghosts in the Velothi ruins.",
+  "new": "Crocodiles, giant snakes, hackwings, tribeless Naga robbers, smuggler landings and ghosts in the Velothi ruins.",
+  "why": "as above"
+ },
+ {
+  "file": "newworld/sources/caches.jsonl",
+  "old": "a winged Sarpa lines its nest with shiny things",
+  "new": "a hackwing's nest holds what its dead wore",
+  "why": "the camp is a hackwing nest now; the cache stays as placed"
+ },
+ {
+  "file": "newworld/sources/caches.jsonl",
+  "old": "Whatever shines goes into the Sarpa nest on the bank by the Bed Nest, so you will find an amber ring there.",
+  "new": "A hackwing carries its kill to the nest on the bank by Hackwing Nest, so you will find an amber ring there.",
+  "why": "as above"
+ },
+ {
+  "file": "newworld/sources/caches.jsonl",
+  "old": "The winged Sarpa of the Bed Nest carry anything that shines back to their nests. In a nest on the bank lie an amber ring and a garnet taken from people they shot.",
+  "new": "A pair of hackwings driven off Hackwing Nest built a nest of their own on the bank. An amber ring and a garnet lie in it, among the bones of the people they ate.",
+  "why": "as above"
+ },
+ {
+  "file": "newworld/sources/caches.jsonl",
+  "old": "on the bank by the Bed Nest, in a nest of sticks and bones",
+  "new": "on the bank by Hackwing Nest, in a nest of sticks and bones",
+  "why": "as above"
+ },
+ {
+  "file": "docs/design/landmark-rewards.md",
+  "old": "Whatever shines goes into the Sarpa nest on the bank by the Bed Nest, so you will find an amber ring there.",
+  "new": "A hackwing carries its kill to the nest on the bank by Hackwing Nest, so you will find an amber ring there.",
+  "why": "the cache's own words, copied"
+ },
+ {
+  "file": "docs/design/underground.md",
+  "old": "| Sethiral | seven halls that hum, and what floats in them |",
+  "new": "| Ald Sethan | one vaulted hall under a river, from a tower on the bank to a tower in the stream |",
+  "why": "the ruin's new form"
+ },
+ {
+  "file": "newworld/sources/wfc/wfc_suitability.jsonl",
+  "old": "Xibcan is seven Agaceph in raft-houses and tents on a marsh pond island with book-drying lines, a hamlet built to move.",
+  "new": "Xibcan is five stacks of upended rafts on moored decks, each its own shape, so the generator gains nothing.",
+  "why": "the hamlet's new form"
+ },
+ {
+  "file": "newworld/sources/wfc/wfc_suitability.jsonl",
+  "old": "Seafalls stacks stilt houses and nest-platforms on cliff ledges joined by rope-bridges around a fixed waterfall and sea-pool, so a hand plan is needed for a sixty-metre village.",
+  "new": "Seafalls is two stacks of ship halves and shells either side of a fixed waterfall, so a hand plan is needed for a sixty-metre village.",
+  "why": "the village's form"
+ },
+ {
+  "file": "newworld/sources/wfc/wfc_suitability.jsonl",
+  "old": "A camp of perches and tents on a mud-bank is a handful of pieces, so the generator gains nothing",
+  "new": "A nest on three dead trunks over a few hide tents is a handful of pieces, so the generator gains nothing",
+  "why": "the camp is a hackwing nest"
+ },
+ {
+  "file": "newworld/sources/wfc/wfc_suitability.jsonl",
+  "old": "Redclay Watch is five spear-bearers on one clay mound with a hide fence, a watch tent, a spear rack and a bar across the Renhu road.",
+  "new": "Redclay Watch is one square mound with a drum in it, a hide fence, a tent and a bar across the Renhu road.",
+  "why": "the mound is a drum"
+ }
+]
