@@ -106,3 +106,20 @@ def test_the_held_torch_copy_hides_only_its_heat_card():
     with pytest.raises(ValueError):
         still.hidden(held, ["NoSuchShape"])
     assert still.hides()["weapons/torch/torch.nif"] == ["HeatRefraction:0"]
+
+
+def test_a_basins_water_is_a_flat_round_sheet_and_its_water_box_stays_inside_the_basin():
+    import numpy as np
+    from tools.places.assets import nifglb
+    held = _held("water/water1024.nif")
+    a, b = (nifglb.dump(d)["shapes"][0] for d in (held, still.disc(held)))
+    P, Q = np.asarray(a["P"], float), np.asarray(b["P"], float)
+    rim = np.abs(P[:, :2]).max(1) > 511
+    assert len(held) == len(still.disc(held)) and np.array_equal(a["I"], b["I"]) and np.allclose(P[:, 2], Q[:, 2])
+    assert np.allclose(np.hypot(*Q[rim, :2].T), 512, atol=.1) and np.hypot(*Q[:, :2].T).max() < 512.1
+    t = Q[np.asarray(b["I"]).reshape(-1, 3)][:, :, :2]
+    u, v = t[:, 1] - t[:, 0], t[:, 2] - t[:, 0]
+    area = (u[:, 0] * v[:, 1] - u[:, 1] * v[:, 0]) / 2
+    assert (area > 0).all() and area.sum() > .98 * np.pi * 512 ** 2        # no square turned over, none lost
+    row = own_bases.ACTIVATORS[own_bases.BASIN]
+    assert row["model"] == still.PREFIX + still.discs()["water/water1024.nif"]

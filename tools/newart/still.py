@@ -45,6 +45,9 @@ the inventory and barter menus (weapons/iron/longsword.nif: 4712, 6283, 0; 1.2).
 shapes are all turned half round about their long axis (shadowscale/shadowsword.nif, the Argonian Sword) shows there
 as a small dark speck high right of centre (helstrom F136); tools/places/stock/ground.py `inv_defect` finds one.
 
+The round water: a held square water sheet listed under still_models.json "disc" is copied with its points drawn in to a
+circle, for a basin a kit built (own_bases.BASIN).
+
   python -m tools.newart.still build      make every still, swaying, hidden-card and marked copy that is missing or not current
   python -m tools.newart.still check      each copy present and held (a swaying copy by its hinge)
   python -m tools.newart.still measure    every base of ours whose placed model falls (empty when the list is whole)
@@ -431,6 +434,33 @@ def marked(data: bytes, marker: list[float]) -> bytes:
     return _join(head, types, idx, strings, groups, blocks, foot)
 
 
+def discs() -> dict[str, str]:
+    """{held square water sheet: our round one's name beside the still copies} (still_models.json "disc")."""
+    return _list().get("disc", {})
+
+
+def disc(data: bytes) -> bytes:
+    """A square water sheet with its points drawn in to a circle of the same width, each ring of squares a ring of the
+    circle, and its water box drawn in to the square the circle holds; every other byte the held model's."""
+    import math
+    head, types, idx, strings, groups, blocks, foot = _blocks(data)
+    for i, b in zip(idx, blocks):
+        t = types[i & 0x7FFF]
+        if t == "bhkBoxShape":              # half extents, after the material, the radius and eight unused bytes
+            x, y = struct.unpack_from("<2f", b, 16)
+            struct.pack_into("<2f", b, 16, x * math.sqrt(.5), y * math.sqrt(.5))
+        if t != "BSTriShape":
+            continue
+        tris, verts = struct.unpack_from("<HH", b, 108)
+        step = (struct.unpack_from("<I", b, 112)[0] - 6 * tris) // verts
+        for o in range(116, 116 + verts * step, step):
+            x, y = struct.unpack_from("<2f", b, o)
+            r, d = max(abs(x), abs(y)), math.hypot(x, y)
+            if d:
+                struct.pack_into("<2f", b, o, x * r / d, y * r / d)
+    return _join(head, types, idx, strings, groups, blocks, foot)
+
+
 def _wanted() -> list[tuple[str, bool]]:
     return [(m, False) for m in models()] + [(m, True) for m in rigs()]
 
@@ -451,6 +481,16 @@ def build(root: Path | None = None) -> dict:
         f.parent.mkdir(parents=True, exist_ok=True); tmp = f.with_suffix(".tmp")
         tmp.write_bytes(want); os.replace(tmp, f)
         res[name] = "made"
+    for m, to in discs().items():
+        held = r.read(norm(m, "meshes"))
+        if held is None:
+            res[m + " disc"] = "missing"; continue
+        want = disc(held); f = copy_path(to, root)
+        if f.exists() and f.read_bytes() == want:
+            res[m + " disc"] = "kept"; continue
+        f.parent.mkdir(parents=True, exist_ok=True); tmp = f.with_suffix(".tmp")
+        tmp.write_bytes(want); os.replace(tmp, f)
+        res[m + " disc"] = "made"
     for m, names in hides().items():
         name = m + " hide"
         held = r.read(norm(m, "meshes"))   # the archive's model, or this copy once made (hiding twice is the same)
@@ -485,7 +525,7 @@ def ensure() -> bool:
     if _ensured.get("done"):
         return False
     _ensured["done"] = True
-    if all(copy_path(m, sway=s).exists() for m, s in _wanted()) and all(hide_path(m).exists() for m in [*hides(), *marks()]):
+    if all(copy_path(m, sway=s).exists() for m, s in _wanted()) and all(hide_path(m).exists() for m in [*hides(), *marks()]) and all(copy_path(m).exists() for m in discs().values()):
         return False
     try:
         return "made" in build().values()
@@ -511,6 +551,7 @@ def check(root: Path | None = None) -> list[str]:
             out.append(f"{m}: its hidden-card copy is missing ({f})")
         elif hidden(f.read_bytes(), names) != f.read_bytes():
             out.append(f"{m}: its copy still shows {names}")
+    out += [f"{m}: its round copy is missing ({copy_path(to, root)})" for m, to in discs().items() if not copy_path(to, root).exists()]
     for m in marks():
         f = hide_path(m, root)
         if not f.exists():

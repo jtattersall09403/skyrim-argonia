@@ -222,13 +222,20 @@ static class Own
             {
                 var from = C.Fk(r.GetProperty("model_from").GetString()!);
                 var m = Cache.Resolve<IActivatorGetter>(from);
-                ctx.Mod.Activators.Add(new Mutagen.Bethesda.Skyrim.Activator(fk, C.Rel)
+                var wa = new Mutagen.Bethesda.Skyrim.Activator(fk, C.Rel)
                 {
                     EditorID = r.GetProperty("edid").GetString(),
                     Model = m.Model?.DeepCopy() ?? throw new InvalidDataException($"{C.Key(from)} has no model"),
                     ObjectBounds = m.ObjectBounds.DeepCopy(),
                     WaterType = new FormLinkNullable<IWaterGetter>(C.Fk(r.GetProperty("water").GetString()!)),
-                });
+                };
+                if (r.TryGetProperty("model", out var wm))   // a sheet of our own shape
+                {
+                    var b = r.GetProperty("bounds").EnumerateArray().SelectMany(c => c.EnumerateArray()).Select(v => (short)Math.Round(v.GetDouble())).ToArray();
+                    wa.Model = new Model { File = MeshRel(wm.GetString()!) };
+                    wa.ObjectBounds = new ObjectBounds { First = new P3Int16(b[0], b[1], b[2]), Second = new P3Int16(b[3], b[4], b[5]) };
+                }
+                ctx.Mod.Activators.Add(wa);
             }
         }
     }

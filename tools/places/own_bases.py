@@ -65,11 +65,28 @@ WATER[FOUL_WATER] = {
             "NoiseLayerOneWindSpeed": 0.004, "NoiseLayerTwoWindSpeed": 0.008, "NoiseLayerThreeWindSpeed": 0.012},
 }
 
+# Clear water in a round basin a kit built (a well, a cistern, a pool in a court): vanilla has no round sheet, its
+# puddle's rim is ragged by a third of its width. Ours is vanilla's square sheet (water/water1024.nif) with its points
+# drawn in to a circle of radius 512 (tools/newart/still.py `disc`); a basin's radius over 512 is the ref's scale. The
+# water is the creeks' and ponds' own, DefaultCreekWater, darkened over a basin's depth.
+BASIN, BASIN_WATER = f"{PLUGIN}:000A2E", f"{PLUGIN}:000A2F"
+WATER[BASIN_WATER] = {
+    "edid": "ArgoniaBasinClearWater",
+    "copy": "Update.esm:DefaultCreekWater",
+    "set": {"ShallowColor": [71, 78, 67], "DeepColor": [35, 35, 24], "ReflectionColor": [55, 65, 80], "Opacity": 40,
+            "FogAboveWaterDistanceNearPlane": 0.0, "FogAboveWaterDistanceFarPlane": 110.0, "FogAboveWaterAmount": 1.0,
+            "WaterReflectivity": 0.6, "WaterFresnel": 0.25, "WaterReflectionMagnitude": 0.35,
+            "NoiseLayerOneWindSpeed": 0.007, "NoiseLayerTwoWindSpeed": 0.0145, "NoiseLayerThreeWindSpeed": 0.0225,
+            "DamagePerSecond": 0, "LinearVelocity": [0, 0, 0]},
+}
+
 ACTIVATORS = {
     SAP_POOL: {"edid": "ArgoniaHistSapPool", "model_from": "Skyrim.esm:0FD0DC", "water": SAP_WATER,
                "model": "water/waterpuddle01.nif", "bounds": [[-154, -152, -2], [148, 199, 0]]},
     FOUL_POOL: {"edid": "ArgoniaHistSapPoolFoul", "model_from": "Skyrim.esm:0FD0DC", "water": FOUL_WATER,
                 "model": "water/waterpuddle01.nif", "bounds": [[-154, -152, -2], [148, 199, 0]]},
+    BASIN: {"edid": "ArgoniaBasinWater", "model_from": "Skyrim.esm:0FD0DC", "water": BASIN_WATER, "own_model": True,
+            "model": "argonia/still/water/waterdisc.nif", "bounds": [[-512, -512, -1], [512, 512, 0]]},
 }
 
 
@@ -721,7 +738,8 @@ def plan_own(refs: list[dict], ids, place_id: str) -> list[dict]:
                 out.append({"kind": "water", "fk": fk[wk], "edid": f"{WATER[wk]['edid']}_{tag}", "copy": WATER[wk]["copy"],
                             "set": WATER[wk]["set"]})
         fk[k] = ids(f"acti:own:{k}")
-        out.append({"kind": "activator", "fk": fk[k], "edid": f"{a['edid']}_{tag}", "model_from": a["model_from"], "water": fk[a["water"]]})
+        out.append({"kind": "activator", "fk": fk[k], "edid": f"{a['edid']}_{tag}", "model_from": a["model_from"], "water": fk[a["water"]]}
+                   | ({"model": a["model"], "bounds": a["bounds"]} if a.get("own_model") else {}))
     for k in [u for u in used if u in HARVESTS]:
         h = HARVESTS[k]
         pk, pt = h["potion"], POTIONS[h["potion"]]
