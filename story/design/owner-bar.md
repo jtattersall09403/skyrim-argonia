@@ -166,9 +166,13 @@ with its source in [owner-rulings-on-factions](../../docs/research/writing/owner
 - Every place is its own: "Every place (city, town, fort, ruin etc) must look and feel unique inside and out", and
   "everywhere should be designed such that it will be distinguishable from other places by silhouette alone" (#131,
   2026-12-23). A story describes a place by what is its own, never by huts that could stand anywhere.
-- The minor places are reauthored province-wide for this: "You have full freedom to change them completely including
+- The minor places are rewritten whole, record, data and Atlas entry: "You have full freedom to change them completely including
   their type, as long as you obey all my rulings and work towards achieving all my goals and update all the records
-  and data correctly" (#131, 2026-12-23). A place is a discovery, and promises only what our kits can build.
+  and data correctly" (#131, 2026-12-23).
+- What a minor place is like (chat, 2026-12-24): "This is unbelievably annoying. Go back to my original exact wording in my request from the comment. I wanted our set of minor places COMPLETELY OVERHAULED in line with what I said. Pass my exact wording onto the lane in addition to your brief for it. Sort this out. I want all their place records and data and atlas entries completely rewritten. We will be building all of these places with custom kits so we can be ambitious." and ""Deshaa Post, a small watch post" is now "The Purse Beam, toll bridge with a wagon on top". This example is SO BORING. ENOUGH of the bureaucracy and tolls and tallies and records. This is BLACK MARSH we are talking about. Give me EXCITEMENT and uniqueness and wonder and discovery. Ground everything in lore. Yes you can keep project Tamriel names but can also tweak them if necessary, and you do not need to stick to the types (e.g. hamlet, outpost); they should be a rough guide to the size/scale of the *overworld* of the place only (but somewhere with a small above ground presence can still have any size of underground presence as we desire, designed place by place)."
+- So a place's idea is wonder and discovery from Black Marsh's lore, never tolls, tallies or records. Project Tamriel's
+  names may be tweaked. A place's type guides only its above-ground scale; its underground is any size, designed place by
+  place. A place promises only what our custom kits can build.
 
 ## Shape of a quest and a line of quests
 
