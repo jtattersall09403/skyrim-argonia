@@ -54,7 +54,7 @@ def paving(places: list[str]) -> np.ndarray:
             # a hair in from each edge, so a kerb's own face never speaks for the step beside it
             t = t + (t.mean(1, keepdims=True) - t) * .02
             out.append(np.concatenate([K.spread(t.astype("f8"), .5)[0], t.reshape(-1, 3)]) * UNITS + r["pos"])
-    return np.concatenate(out)
+    return np.concatenate(out) if out else np.zeros((0, 3))      # a landing on a beach has no paving
 
 
 def weights(P: np.ndarray) -> list[tuple[np.ndarray, np.ndarray]]:

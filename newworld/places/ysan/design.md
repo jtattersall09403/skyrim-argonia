@@ -6,7 +6,7 @@ source place.
 
 ## The silhouette
 
-A headless giant sits on the south lobe with its knees up. Its head lies on its chin beside a straight stone jetty,
+A headless giant sits on the south lobe with its knees up, facing east over the water. Its head lies on its chin beside a straight stone jetty,
 fifty metres away across open sand. A headless body and a head apart from it are what tell Ysan from any other place.
 
 ## What each part is for
