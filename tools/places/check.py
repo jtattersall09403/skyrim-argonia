@@ -1868,7 +1868,8 @@ def barter_line_problems(dump: dict, npcs: list[dict]) -> list[str]:
             if want and SKILL_ALIAS.get(want[0], want[0]) != taught:
                 bad.append(f"{n.get('edid')}: trains {want[0]} by line but the class teaches {taught} (the menu trains "
                            f"the class's skill: ServiceTalk.Teaches writes it in the game's skill order)")
-    if any((facts.get(f) or {}).get("vendor") for n in npcs for f in n.get("faction_keys") or []):
+    gated = service_gates.person_edids()     # a trader whom a quest opens is not in our barter faction: no line of the plugin's is hers
+    if any((facts.get(f) or {}).get("vendor") for n in npcs if n.get("edid") not in gated for f in n.get("faction_keys") or []):
         topic = next((t for t in dump.get("topics") or [] if t.get("edid") == "ANP_ServiceTalkOfferServicesTopic"), None)
         infos = (topic or {}).get("infos") or []
         if not topic or len(infos) != 1:

@@ -1168,6 +1168,10 @@ def test_our_people_trade_on_our_own_sale_line_only():
     assert "JobMerchantFaction" in barter_line_problems(dump, [dict(ok, factions=ok["factions"] + ["JobMerchantFaction"])])[0]
     assert "not in" in barter_line_problems(dump, [dict(ok, factions=[])])[0]
     assert "missing" in barter_line_problems(dict(dump, topics=[]), [ok])[0]
+    # a trader whom a quest opens (Heem-Jasa) is not in our barter faction: a place whose one trader she is needs no line
+    from tools.places import service_gates
+    shut = dict(ok, edid=sorted(service_gates.person_edids())[0], factions=[])
+    assert barter_line_problems(dict(dump, topics=[]), [shut]) == []
 
 
 def test_our_trainers_train_on_our_own_line_only():
