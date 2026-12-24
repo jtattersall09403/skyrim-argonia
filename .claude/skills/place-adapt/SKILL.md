@@ -94,6 +94,9 @@ was seen.
   a sign for a pruned shop, a marker that served the source's own guards, patrols or quests and that no person,
   patrol, door or quest of ours uses). `look delete <thing>`; a whole structure goes with its doors, rooms and what
   hangs on it. After each prune, look at what stood with it for such orphans.
+- What the source's own quest takes away: a slab over a stair, a rockfall, a barrier across a door (its editor id or
+  base says so: `todisable`, `quest`, `blocker`). Our place does not have that quest, so it goes. Prove it by the way
+  in: `python -m tools.places reach <place> --from <arrival> --to <each door's landing>` says yes for every door.
 - **Swap**: done first, by the swap pass above; a boat stop's boats are the travel network's native ones
   (`io.stop_boats <place>`: reed-covered plank river boats, the 25 m barge for a ferry or freight stop).
 - **Move**: what belongs on our ground somewhere else in the place: boats, jetty and weirs to our creek; a shell that
