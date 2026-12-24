@@ -253,7 +253,7 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
 - **pages-overwritten-not-patched** "Overwrite the relevant sections of what is in the homepage/UI artifact, don't patch onto it."
   - 2026-12-15; issue comments:1226; owner, #128
   - holds the agent to: a page he reads has its sections rewritten, never new text patched on.
-- **P-places-to-ninety-percent** "with all of these agents making places, double check they know they are aiming for the 90% level not perfection. When they're at 90%, they can stop there and you can focus on getting them in the game and getting everything else about them built too. / (2026-12-24) Remember everything needs to meet the 90% level not absolute perfection. I'm a bit nervous that the blind reader approach as currently running will keep turning up little things to perfect forever. I'm not saying completely stop it, I'm saying get us to 90% so we can move on / 90 percent bar doesn't apply to the minor places *authoring*, just to *building* places. The authoring must be perfect."
+- **P-places-to-ninety-percent** "with all of these agents making places, double check they know they are aiming for the 90% level not perfection. When they're at 90%, they can stop there and you can focus on getting them in the game and getting everything else about them built too. / (2026-12-24) Remember everything needs to meet the 90% level not absolute perfection. I'm a bit nervous that the blind reader approach as currently running will keep turning up little things to perfect forever. I'm not saying completely stop it, I'm saying get us to 90% so we can move on / 90 percent bar doesn't apply to the minor places *authoring*, just to *building* places. The authoring must be perfect." / (2026-12-24) "Remember to guide agents away from chasing perfection, getting everything to 90% and implemented in the game."
   - 2026-12-24; docs/rulings-index.jsonl; owner, chat, 2026-12-23 and 2026-12-24
   - holds the agent to: building, furnishing and kits only (authoring of place records must be perfect): one no-brief reader sitting per piece of work; cure only the plainly broken, what stops a player, ruling breaks, what makes it not read as itself; the rest 'left at 90'; a mark is never a gate (lead's rule).
 
@@ -365,7 +365,7 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
 - **G-size-figures-rough** recorded as: "300m across was only ever a very rough estimate"
   - 2026-12-14; docs/rulings-index.jsonl:392; owner, #125 comment 7702509208, 2026-12-14
   - holds the agent to: record size figures are never targets.
-- **P-places-to-ninety-percent** "with all of these agents making places, double check they know they are aiming for the 90% level not perfection. When they're at 90%, they can stop there and you can focus on getting them in the game and getting everything else about them built too. / (2026-12-24) Remember everything needs to meet the 90% level not absolute perfection. I'm a bit nervous that the blind reader approach as currently running will keep turning up little things to perfect forever. I'm not saying completely stop it, I'm saying get us to 90% so we can move on / 90 percent bar doesn't apply to the minor places *authoring*, just to *building* places. The authoring must be perfect."
+- **P-places-to-ninety-percent** "with all of these agents making places, double check they know they are aiming for the 90% level not perfection. When they're at 90%, they can stop there and you can focus on getting them in the game and getting everything else about them built too. / (2026-12-24) Remember everything needs to meet the 90% level not absolute perfection. I'm a bit nervous that the blind reader approach as currently running will keep turning up little things to perfect forever. I'm not saying completely stop it, I'm saying get us to 90% so we can move on / 90 percent bar doesn't apply to the minor places *authoring*, just to *building* places. The authoring must be perfect." / (2026-12-24) "Remember to guide agents away from chasing perfection, getting everything to 90% and implemented in the game."
   - 2026-12-24; docs/rulings-index.jsonl; owner, chat, 2026-12-23 and 2026-12-24
   - holds the agent to: building, furnishing and kits only (authoring of place records must be perfect): one no-brief reader sitting per piece of work; cure only the plainly broken, what stops a player, ruling breaks, what makes it not read as itself; the rest 'left at 90'; a mark is never a gate (lead's rule).
 - **P-builders-dress-own-spaces-no-outdoor-agent** "do we _need_ an outdoor agent here too? I've told the exterior and interior lanes to own their dressing and furnishing"
@@ -2218,7 +2218,7 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
   - 2026-10-28; docs/owner-rulings.md:86
   - holds the agent to: play latency is logged by the tools; he records nothing.
 
-## 11. The lead (74)
+## 11. The lead (75)
 
 - **NEW-lead-owns-every-agent** "You need to be staying on top of and keeping track of all these agents!" and "it's not about telling *me*, it's about _you_ being responsible for orchestrating and delivering all of this work with all of these agents. I am leaving it all with you. Do everything on your power"
   - 2026-12-24; ~/.claude/projects/-home-ubuntu-skyrim-argonia/memory/lead-owns-the-cloud-sessions.md; handover.md:568,570; not yet in docs/rulings-index.jsonl
@@ -2260,21 +2260,21 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
 - **I-picture-batches-to-lead** "given agents are creating lots of pictures, instruct them to pass batches of them back to you so I can see them here"
   - 2026-12-20; docs/rulings-index.jsonl:460; owner, chat, 2026-12-20; docs/owner-rulings.md
   - holds the agent to: picture batches passed to the lead.
-- **D-unattended-decide-and-record** recorded as: "He left the work unattended: decisions are made for him and recorded; the session stops itself when everything is delivered or when only a blocking call of his remains."
+- **D-unattended-decide-and-record** recorded as: "He left the work unattended: decisions are made for him and recorded; the session stops itself when everything is delivered or when only a blocking call of his remains." / (2026-12-24) "I'm going to bed and leaving you unattended, don't let anything stall in my absence"
   - 2026-12-02; docs/rulings-index.jsonl:207; docs/owner-rulings.md:1734
   - holds the agent to: decide and record unattended.
 - **P-kit-fault-generalised** "Whenever you find and fix a kit fault: consider if there is a general case to fix across other kits or reusable codebases, and/or a general principle to add to/update in the relevant skills."
   - 2026-12-23; docs/rulings-index.jsonl:482; owner, chat, 2026-12-23
   - holds the agent to: briefs ask: this kit, other kits, skill.
-- **P-places-to-ninety-percent** "with all of these agents making places, double check they know they are aiming for the 90% level not perfection. When they're at 90%, they can stop there and you can focus on getting them in the game and getting everything else about them built too. / (2026-12-24) Remember everything needs to meet the 90% level not absolute perfection. I'm a bit nervous that the blind reader approach as currently running will keep turning up little things to perfect forever. I'm not saying completely stop it, I'm saying get us to 90% so we can move on / 90 percent bar doesn't apply to the minor places *authoring*, just to *building* places. The authoring must be perfect."
+- **P-places-to-ninety-percent** "with all of these agents making places, double check they know they are aiming for the 90% level not perfection. When they're at 90%, they can stop there and you can focus on getting them in the game and getting everything else about them built too. / (2026-12-24) Remember everything needs to meet the 90% level not absolute perfection. I'm a bit nervous that the blind reader approach as currently running will keep turning up little things to perfect forever. I'm not saying completely stop it, I'm saying get us to 90% so we can move on / 90 percent bar doesn't apply to the minor places *authoring*, just to *building* places. The authoring must be perfect." / (2026-12-24) "Remember to guide agents away from chasing perfection, getting everything to 90% and implemented in the game."
   - 2026-12-24; docs/rulings-index.jsonl; owner, chat, 2026-12-23 and 2026-12-24
   - holds the agent to: building, furnishing and kits only (authoring of place records must be perfect): no lane loops on reader marks; at each tick ask what was left at 90 and whether a second sitting is running (lead's rule).
 - **L-rulings-reread-and-passed-on** "have it read all of them again in full (all!) and return anything that is relevant to the current work ... Pass relevant ones verbatim on to relevant agents. Keep a list of them for yourself so you can keep holding all agents to account against them. / Relevant skills for this type of work clearly need to have something about getting a sonnet subagent to scour the rulings as well, and something on keeping track of them so they survive auto compactions etc. for planners and for interior and exterior deliverers."
   - 2026-12-24; docs/rulings-index.jsonl:489; owner, chat, 2026-12-24; docs/owner-rulings.md
   - holds the agent to: the scout before each stretch of work; every brief says its sections; every agent's ledger settled before it lands.
-- **L-lead-owns-delivery-of-every-agent** "Thorn exterior agent seemed to have stopped early so I restarted it with a goal slash command. Gideon interiors says it's done. You need to be staying on top of and keeping track of all these agents! | it's about _you_ being responsible for orchestrating and delivering all of this work with all of these agents. I am leaving it all with you. Do everything on your power"
+- **L-lead-owns-delivery-of-every-agent** "Thorn exterior agent seemed to have stopped early so I restarted it with a goal slash command. Gideon interiors says it's done. You need to be staying on top of and keeping track of all these agents! | it's about _you_ being responsible for orchestrating and delivering all of this work with all of these agents. I am leaving it all with you. Do everything on your power" | "Keep an eye on the approaches to "shared stuff" at various levels, reuse what's reusable, keep responsibility for the holistic overall project delivery, and get everything delivered as efficiently as possible."
   - 2026-12-24; docs/rulings-index.jsonl:487; owner, chat, 2026-12-24; docs/owner-rulings.md
-  - holds the agent to: every agent, cloud sessions among them, kept track of and moving; none stops unseen; none is his to restart.
+  - holds the agent to: every agent, cloud sessions among them, kept track of and moving; none stops unseen; none is his to restart; shared things reused at every level; the whole delivery answered for, as efficiently as it can be done.
 - **G-assets-beyond-mods-open-nothing-bought-until-approved** "I wouldn't mind paying a small amount if there's a good site for these ... An option to use tripo through fal to create some simple solid pieces as well if there were a smart design for that ... a kit with a relatively small number of pieces but that can be combined together to make many different composite things, and dressed cheaply with retextures/moss/plants"
   - 2026-12-14; docs/rulings-index.jsonl:403; owner, chat, 2026-12-14
   - holds the agent to: Asset packs or Tripo pieces allowed; nothing bought until approved.
@@ -2443,6 +2443,9 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
 - **G-weirs-built-by-cloud-agents** "Get cloud agents to do them"
   - owner, chat, 2026-12-24; docs/rulings-index.jsonl; docs/owner-rulings.md
   - holds the agent to: cloud kit sessions build Teel-Fen and Reed-Sill (the lead's reading).
+- **F-place-progress-chart** "On one of the artifacts, add a chart tracking each place's progress to 90%: one line for each place, all on one interactive chart, tracking numbers over time. Monitor it at every tick and if any place progress is flat then figure out why."
+  - 2026-12-24; docs/rulings-index.jsonl; owner, chat, 2026-12-24 22:10Z; docs/owner-rulings.md
+  - holds the agent to: one interactive chart, one line a place, read at every tick; the cause of each flat line found.
 
 ## 12. Stock and goods (36)
 

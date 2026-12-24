@@ -2473,3 +2473,11 @@ Owner, #131, 2026-12-19. Each is also a row in `docs/rulings-index.jsonl`.
 - "For that one place that's making Argonian statues, I think they should be modelled on the actual Argonian heads and bodies that player and NPCs use" / "no it's one of the two ex-weirs"
 - "It's building like a whole row of Argonian people statues or wooden models or something. I know the Argonian meshes can't go in the public repo. So can you just, I don't know, on the build machine measure what it makes against real Argonian meshes and send it feedback on adjustments to make? Just need them to end up approximately close to something plausible. Tbh it doesn't matter that much"
 - Teel-Fen's cloud session models its own figures; they are measured once on the build machine against the game's Argonian and the adjustments sent to it as plain numbers. Plausible is enough. No mesh or picture of the game's goes into a repository. This is about Teel-Fen alone.
+
+## 2026-12-24: every place's progress to 90 per cent on one chart; shared work reused; nothing stalls while he is away (chat)
+
+- "On one of the artifacts, add a chart tracking each place's progress to 90%: one line for each place, all on one interactive chart, tracking numbers over time. Monitor it at every tick and if any place progress is flat then figure out why. Remember to guide agents away from chasing perfection, getting everything to 90% and implemented in the game. Keep an eye on the approaches to "shared stuff" at various levels, reuse what's reusable, keep responsibility for the holistic overall project delivery, and get everything delivered as efficiently as possible. I'm going to bed and leaving you unattended, don't let anything stall in my absence"
+- One published page carries one interactive chart of every place's progress to 90 per cent, one line a place, over time. The lead reads it at every tick and finds out why any line is flat.
+- Agents are steered away from perfection: every place reaches 90 per cent and is put into the game. Minor places' authoring stays under his earlier word that it must be perfect.
+- What several places or lanes share is reused at every level. The lead answers for the delivery of the whole project, as efficiently as it can be done.
+- While he is away nothing stalls: the lead and the agents decide, record the decision and carry on.
