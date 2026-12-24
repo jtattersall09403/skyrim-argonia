@@ -129,6 +129,30 @@ def test_what_lies_by_a_walked_line_is_all_that_is_kept():
     assert len(got) < len(tri) / 10
 
 
+def test_a_line_is_swept_again_only_when_what_stands_by_it_changes():
+    from types import SimpleNamespace
+    asked = []
+
+    def whole(tri, lines):
+        asked.append(sorted(lines))
+        return {k: len(tri) for k in lines}
+    nav, swept = SimpleNamespace(direct=whole), {}
+    lines = {"west": [[0, 0, 0], [2, 0, 0]], "east": [[20, 0, 0], [22, 0, 0]]}
+    room = np.array([[[x, 0, 0], [x + 0.1, 0, 0], [x, 0.1, 0]] for x in (0, 1, 20, 21, 60)], float)
+
+    def run(**things):
+        asked.clear()
+        stands = {k: SimpleNamespace(at=np.array([x, 0, 0]), yaw=0.0, box=lambda x=x: (np.array([x - 0.3, -0.3, 0]), np.array([x + 0.3, 0.3, 1]))) for k, x in things.items()}
+        validate._near_direct(nav, room, stands, swept)
+        assert set(nav.direct(np.concatenate([room, *(room[:1] + [x, 0, 0] for x in things.values())]), lines)) == set(lines)
+        return list(asked)
+    assert run(chair=1.0) == [["east", "west"]]
+    assert run(chair=1.0) == []
+    assert run() == [["west"]]
+    assert run(chair=1.0, table=21.0) == [["east"]]
+    assert run(chair=1.1) == [["west"]]                   # moved beside it
+
+
 def test_a_room_done_is_let_go():
     from tools.places import use_space
     from tools.places.placing import rooms, scene

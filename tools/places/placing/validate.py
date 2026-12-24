@@ -101,10 +101,11 @@ def walk(space, ctx, things: dict, taken=(), narrow=()) -> dict:
             gone = marks.pop(k)
             lines = {n: v for n, v in lines.items() if min(float(np.hypot(*np.subtract(v[e][:2], gone[:2]))) for e in (0, -1)) > 0.05}
         room = np.concatenate(room)
-        _near_direct(nav, room)
+        swept = space.swept = getattr(space, "swept", None) or {}
         _key, driver = nav.recast(_recast_dir(nav))
 
         def run(ids):
+            _near_direct(nav, room, {i: ctx.placed[i] for i in ids}, swept)
             mesh = np.ascontiguousarray(np.concatenate([room] + [ctx.placed[i].tris().astype("f") for i in ids]), "f")
             got = nav.validate(mesh, driver, 4, marks, lines, sc.room)
             got["issues"] = [i for i in got["issues"] if not _brush(i, got["direct"]) and i.partition("/")[2] not in narrow]
@@ -193,17 +194,32 @@ def near_lines(tri: np.ndarray, lines: dict, held: tuple | None = None) -> np.nd
     return tri[keep]
 
 
-def _near_direct(nav, room: np.ndarray) -> None:
+def _near_direct(nav, room: np.ndarray, stands: dict, swept: dict) -> None:
     """The kit's own sweep of a body along each line, given only what lies by the lines: it sorts every triangle it is given
     by size and place, and is asked again for each thing that may be what cuts a way. The room's triangles, `room`, come
-    first each time, so their bounds are taken once."""
+    first each time, so their bounds are taken once; and as the room never changes in a run, a line's answer is the same until
+    a thing comes to it, leaves it or moves beside it (`swept` keeps one room's answers)."""
     whole = getattr(nav.direct, "whole", nav.direct)
-    known = bounds(room)
+    boxes = [(i, tuple(np.round(p.at, 4)), round(p.yaw, 3), *p.box()) for i, p in stands.items()]
+
+    def by(line) -> tuple:
+        q = np.asarray(line, float).reshape(-1, 3)
+        lo, hi = q.min(0) - [REACHED + 2 * CELL, REACHED + 2 * CELL, UNDER + SLAB], q.max(0) + [REACHED + 2 * CELL, REACHED + 2 * CELL, OVER + SLAB]
+        return (q.tobytes(), *sorted(b[:3] for b in boxes if (b[3] <= hi).all() and (b[4] >= lo).all()))
 
     def direct(tri, lines):
-        tri = np.asarray(tri)
-        more = bounds(tri[len(room):])
-        return whole(near_lines(tri, lines, tuple(np.concatenate(q) for q in zip(known, more))), lines)
+        keys = {k: by(v) for k, v in lines.items()}
+        ask = {k: v for k, v in lines.items() if keys[k] not in swept}
+        if ask:
+            tri = np.asarray(tri)
+            if "bounds" not in swept:
+                swept["bounds"] = bounds(room)
+            more = bounds(tri[len(room):])
+            got = whole(near_lines(tri, ask, tuple(np.concatenate(q) for q in zip(swept["bounds"], more))), ask)
+            if not got:                      # nothing at all lies by these lines: said as the kit says it, and not kept
+                return got
+            swept.update((keys[k], v) for k, v in got.items())
+        return {k: swept[keys[k]] for k in lines}
     direct.whole = whole
     nav.direct = direct
 
