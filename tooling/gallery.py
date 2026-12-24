@@ -14,6 +14,7 @@ import shutil
 import sys
 
 ROOT = os.path.expanduser("~/.argonia/state/gallery")
+PAGE_MOST = 400
 SEEN = ".published.json"
 SEARCH = ("A gallery of work-in-progress images from a game world build: studies, renders and stills of its places, rooms "
           "and building kits. The newest images come first, each with a title, the time it was made and a sentence on "
@@ -91,7 +92,7 @@ document.querySelectorAll('figure').forEach(function(x){{x.style.display=(!v||x.
 
 
 def build(out, root=ROOT, all_=False):
-    items = collect(root)
+    items = collect(root)[:PAGE_MOST]  # newest first; the page's host takes at most 512 files a version
     os.makedirs(out, exist_ok=True)
     seen_path = os.path.join(root, SEEN)
     seen = set(json.load(open(seen_path))) if os.path.isfile(seen_path) and not all_ else set()
@@ -104,6 +105,11 @@ def build(out, root=ROOT, all_=False):
         if rel not in seen:
             rows.append({"as": rel, "path": os.path.abspath(dst)})
             seen.add(rel)
+    shown = {f"img/{r['lane']}/{r['file']}" for r in items}
+    gone = sorted(seen - shown)  # on the page before, older than the newest PAGE_MOST now: the lead's `remove`
+    seen &= shown
+    with open(os.path.join(out, "remove.json"), "w") as fh:
+        json.dump(gone, fh)
     idx = os.path.join(out, "index.html")
     with open(idx, "w", encoding="utf-8") as fh:
         fh.write(page(items))
