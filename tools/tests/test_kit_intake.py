@@ -630,3 +630,8 @@ def test_an_opening_with_no_leaf_stands_from_the_door_list_and_its_room_in_the_o
     assert [(p["mesh"], p["type"], p["position"][0], p["yaw"]) for p in placed] == [("Wall", "STAT", 70, 0), ("Gap", "DOOR", 0, 3.1416)]
     (tmp_path / "Data/meshes/Argonia/TeelFen").mkdir(parents=True)
     assert K.models_folder(tmp_path, "teelfen").name == "TeelFen"
+
+
+def test_a_small_place_with_no_occlusion_planes_hands_over_a_bare_list(tmp_path):
+    (tmp_path / "occlusion.json").write_text("[]")
+    assert K.planes(tmp_path, "p", None) == ([], [])
