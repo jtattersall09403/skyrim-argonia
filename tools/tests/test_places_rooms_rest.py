@@ -60,3 +60,19 @@ def test_a_sunk_bowl_in_a_changed_room_is_found_and_a_seated_one_passes(place):
     assert [f.split()[0] for f in found] == ["bowl"] and "in room Hut" in found[0]
     assert rooms_rest.place_faults("p", place, {"Store"}) == []    # the changed room alone is judged
     assert rooms_rest.place_faults("p", place, set()) == []
+
+
+def test_a_swapped_piece_cuts_no_deeper_than_its_makers_own_is_the_makers(tmp_path, monkeypatch):
+    from tools.places import interiors
+    (tmp_path / "spaces/R").mkdir(parents=True)
+    (tmp_path / "spaces/R/refs.jsonl").write_text(
+        "".join(json.dumps({"id": i, "base": i, "pos": [0, 0, 0]}) + "\n" for i in ("crate", "floor", "sack")))
+    monkeypatch.setattr(interiors, "bleeders", lambda pieces: [{"depth": 10.0}] if {p["id"] for p in pieces} == {"crate", "floor"} else [])
+
+    class Sc:
+        maker_src, info, refs = tmp_path, {"copy_of": "s/R"}, {"new": {"id": "new", "src": "crate"}, "ours": {"id": "ours"}}
+        piece = staticmethod(lambda r: r)
+    cut = lambda a, b, d: {"id": a, "into": b, "depth": d}        # noqa: E731
+    got = rooms_rest._not_its_makers(Sc, [cut("new", "floor", 10.5), cut("new", "floor", 14.0), cut("new", "sack", 9.0),
+                                          cut("ours", "floor", 5.0)])
+    assert [(c["into"], c["depth"]) for c in got] == [("floor", 14.0), ("sack", 9.0), ("floor", 5.0)]

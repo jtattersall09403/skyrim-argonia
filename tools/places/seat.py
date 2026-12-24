@@ -153,6 +153,11 @@ class Ground:
         w, h = self.water(x, y), self.height(x, y)
         return w is not None and h is not None and h < w - margin
 
+    def swum_to(self, pos, deep: float = 128.0) -> bool:
+        """Whether a thing at `pos` stands deep enough under water that a player swims to it, and no path leads there."""
+        w = self.water(pos[0], pos[1])
+        return w is not None and pos[2] < w - deep
+
     def normal(self, x: float, y: float, d: float = STEP) -> tuple[float, float, float]:
         hx0, hx1 = self.height(x - d, y), self.height(x + d, y)
         hy0, hy1 = self.height(x, y - d), self.height(x, y + d)

@@ -16,6 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 CHECK_EVERY_S = 30
+MEASURE_EVERY_S = 600
 
 
 def root() -> Path:
@@ -68,6 +69,14 @@ def maybe_evict() -> None:
         if time.time() - _last < CHECK_EVERY_S:
             return
         _last = time.time()
+    said = root() / "measured"         # one look at the whole cache serves every process for a while: it is over 100,000 files
+    try:
+        if time.time() - said.stat().st_mtime < MEASURE_EVERY_S:
+            return
+    except OSError:
+        pass
+    said.parent.mkdir(parents=True, exist_ok=True)
+    said.touch()
     evict()
 
 

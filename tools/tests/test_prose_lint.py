@@ -4,11 +4,11 @@ from tools.newworld import prose_lint as P
 
 def test_fields_keys_every_prose_field():
     doc = {"records": [{"id": "jal-veesa", "summary": "A town.", "held_by": "Its elders",
-                        "notes": [{"aspect": "faith", "text": "A Hist stands here."}],
+                        "notes": [{"aspect": "people", "text": "A Hist stands here."}],
                         "gives": [{"kind": "trader", "detail": "Fish."}], "terrain_needs": [{"why": "Water."}]}]}
     keys = dict(P.fields("x.json", doc))
     assert keys == {"x.json|jal-veesa|summary": "A town.", "x.json|jal-veesa|held_by": "Its elders",
-                    "x.json|jal-veesa|note:faith": "A Hist stands here.", "x.json|jal-veesa|give:trader:0": "Fish.",
+                    "x.json|jal-veesa|note:people": "A Hist stands here.", "x.json|jal-veesa|give:trader:0": "Fish.",
                     "x.json|jal-veesa|terrain_need:0": "Water."}
 
 
@@ -23,11 +23,11 @@ def test_record_bans_are_mechanical_and_scoped():
     assert lint.record_hits("The pool is not fished. Boatmen at the jetty take passengers for a fare.")[0] == []
 
 
-def test_only_changed_fields_are_judged(tmp_path, monkeypatch, capsys):
-    monkeypatch.setattr(P, "all_fields", lambda root=P.ROOT: {"a|b|summary": "No one comes.", "a|c|summary": "Someone waits."})
-    monkeypatch.setattr(P, "base_fields", lambda base: {"a|b|summary": "No one comes."})
+def test_only_a_sentence_the_base_has_not_is_judged(monkeypatch, capsys):
+    monkeypatch.setattr(P, "all_fields", lambda root=P.ROOT: {"a|b|note:people": "No one comes.", "a|c|summary": "Someone waits."})
+    monkeypatch.setattr(P, "base_sentences", lambda base: {"no one comes"})       # moved from another field
     assert P.main(["--base", "x"]) == 1
     out = capsys.readouterr().out
-    assert "a|c|summary" in out and "a|b|summary" not in out
-    monkeypatch.setattr(P, "base_fields", lambda base: {"a|b|summary": "No one comes.", "a|c|summary": "Someone waits."})
+    assert "a|c|summary" in out and "a|b|note" not in out
+    monkeypatch.setattr(P, "base_sentences", lambda base: {"no one comes", "someone waits"})
     assert P.main(["--base", "x"]) == 0

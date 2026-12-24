@@ -1,0 +1,12 @@
+{
+ "space_id": "Katariah01",
+ "copy_of": "skyrim.katariahlocation/Katariah01",
+ "name": "The Pale Harvest",
+ "door_from": "shipwreck-33-m67.EKS3FSMA7WXZ6Z1BP13GGY9FRW",
+ "parent": "exterior",
+ "room": null,
+ "water": {
+  "height": 378.0,
+  "type": "Skyrim.esm:000018"
+ }
+}

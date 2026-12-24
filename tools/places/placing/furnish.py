@@ -44,7 +44,7 @@ def kit_put(folder: Path):
     return m
 
 
-def out_of_reach(folder: Path, record: dict, furnish: dict, solids: list, pieces: dict) -> dict:
+def out_of_reach(folder: Path, record: dict, furnish: dict, solids: list, pieces: dict, drawn=None) -> dict:
     """{id: words} of the beds, seats and work places nobody can come to and use, by the kit's own check run here again:
     a builder who hands over past his check is told the same thing by the intake."""
     import copy
@@ -54,7 +54,7 @@ def out_of_reach(folder: Path, record: dict, furnish: dict, solids: list, pieces
         spec = importlib.util.spec_from_file_location("kit_furnish_check", f)
         m = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(m)
-        faults = m.check(copy.deepcopy(record), copy.deepcopy(furnish), solids, dict(pieces=pieces, digest=furnish.get("table")))[0]
+        faults = m.check(copy.deepcopy(record), copy.deepcopy(furnish), solids, dict(pieces=pieces, digest=furnish.get("table")), **({} if drawn is None or "drawn" not in m.check.__code__.co_varnames else {"drawn": drawn}))[0]
     finally:
         sys.path.remove(str(f.parents[1]))
     return {i: w for i, w in faults if w.startswith("nobody ")}
@@ -65,13 +65,26 @@ class Drawn:
 
     def __init__(self, rays, solids):
         self.rays, self.solids, self.memo = rays, solids, {}      # what the kit's put.py has asked it already
+        self.reach = np.einsum("nij,nj->ni", np.abs(solids.R), solids.h) + 1e-6 if hasattr(solids, "R") and len(solids.R) else None
 
     def cast(self, o, d, most=30.0):
         t, _prim, _n = self.rays.cast(np.asarray(o, float).reshape(-1, 3), np.asarray(d, float), most)
         return np.where(np.isfinite(t), t, most)
 
     def inside(self, p, skin=0.0):
-        return self.solids.inside(p, skin)
+        """As the solids' own, asked only of those that reach the points: a room has some thousands."""
+        if self.reach is None:
+            return self.solids.inside(p, skin)
+        p = np.asarray(p, float).reshape(-1, 3)
+        out = np.zeros(len(p), bool)
+        if not len(p):
+            return out
+        s = self.solids
+        for n in np.flatnonzero(((s.c - self.reach <= p.max(0)) & (s.c + self.reach >= p.min(0))).all(1)):
+            k = np.flatnonzero(~out & (np.abs(p[:, 0] - s.c[n, 0]) <= self.reach[n, 0]) & (np.abs(p[:, 1] - s.c[n, 1]) <= self.reach[n, 1]))
+            if len(k):
+                out[k] = (np.abs((p[k] - s.c[n]) @ s.R[n]) <= s.h[n] - skin).all(1)
+        return out
 
 
 def real(words: list, table: dict) -> tuple[dict, list]:
@@ -170,6 +183,7 @@ def _along(row: dict, t) -> list | None:
     return [round(float(-v[1]), 4), round(float(v[0]), 4)]
 
 
+WILD = ("ruin", "cave", "mine", "lair", "wreck", "dungeon")       # nobody fits these out: their walls are left as they are
 GREAT = ("temple", "hall", "guard", "office", "inn", "shop", "works")      # a room about one thing, which its door looks at
 SHOPS = ("shop", "inn", "works")
 COUNTER = 1.25        # m: a top no higher than this is looked down on
@@ -184,6 +198,37 @@ def _rings(step: float, n: int, over: int = 0) -> list:
 
 
 EASE = _rings(0.03, 3) + _rings(0.06, 6, 1)       # to 0.36 m: a pier or a sill the plain box did not know stands a hand and more into a berth
+
+
+OUT = (0.02, 0.04, 0.07, 0.1)        # m: a piece whose back meets what stands proud of the drawn wall is drawn out from it so far
+
+
+def as_he_stood_them(put, record: dict, rows: list, world, pieces: dict) -> tuple:
+    """(the room, {id: why not}, the rows): each piece by its relation, and one the relation now brings elsewhere (more than
+    MOVED: the drawn walls are not quite the boxes its builder laid it against) where its builder's own check had it, drawn a
+    little off its wall if need be; the relation's place comes behind that. What is said to stand by it or on it goes with it."""
+    room, why = put.lay(record, rows, world, pieces)
+    his = {r["id"]: r["pose"] for r in rows if r.get("pose") and r["id"] in pieces_on_floor(rows, pieces)
+           and (r["id"] not in room.things or np.linalg.norm(np.subtract(room.things[r["id"]].pose[:3], r["pose"][:3])) > MOVED)}
+    if not his:
+        return room, why, rows
+    again, why = put.lay(record, rows, world, pieces, standing=his)
+    out = []
+    for r in rows:
+        a, b = room.things.get(r["id"]), again.things.get(r["id"])
+        near = []
+        if r["id"] in his:
+            f = b.way(b.piece["front"])
+            near = [[b.pose[0] + d * f[0], b.pose[1] + d * f[1], b.pose[2], float(np.degrees(b.pose[3]))] for d in OUT]
+        if a is not None and b is not None and np.linalg.norm(np.subtract(a.pose[:3], b.pose[:3])) > MOVED:
+            near.append([*a.pose[:3], float(np.degrees(a.pose[3]))])
+        out.append(dict(r, places=[*near, *r.get("places", ())]) if near else r)
+    return again, why, out
+
+
+def pieces_on_floor(rows: list, pieces: dict) -> set:
+    """The rows whose piece stands on the floor by a relation to the room or to another piece."""
+    return {r["id"] for r in rows if r.get("piece") in pieces and not {"on", "over", "hung"} & set(r.get("put") or {})}
 
 
 def _eased(row: dict, pose: list) -> list:
@@ -358,6 +403,13 @@ def spread(room, name: str, much: dict, seed: str, items: list, most=None, vesse
                 c, s, dx, dy = np.cos(np.radians(turn)), np.sin(np.radians(turn)), x - ox, y - oy
                 out.append((base, [float(dx * c + dy * s), float(dy * c - dx * s), float(zz - oz), yaw - turn], None, first + into))
     return out
+
+
+def known(table: dict, rows: list) -> dict:
+    """The city's table of pieces, with the pieces of ours its rows ask for that it was not given yet (words.json)."""
+    from . import table as shapes
+    ours = shapes.words()
+    return {**table, **{w: shapes.kept(w, ours[w]) for w in {r.get("piece") for r in rows} - set(table) if w in ours}}
 
 
 def _body(base: str, lies: bool = True):
@@ -558,7 +610,7 @@ def looked_down_on(base: str) -> bool:
 def _has_shape(base: str) -> bool:
     try:
         return size(base) is not None
-    except Exception:  # noqa: BLE001 - an item nobody has a model of is sold and not shown
+    except (Exception, SystemExit):  # noqa: BLE001 - an item nobody has a model of is sold and not shown
         return False
 
 
@@ -707,17 +759,23 @@ def goods(furnish: dict, room, roles: dict, table: dict | None = None) -> tuple[
             odd.append(f"{r['id']}: this palette has no piece for {r['goods']}")
     if tops := furnish.get("tops"):       # the shelves and counters of the shell itself, which no row of his names
         from . import shelving
-        selling = furnish.get("kind") in SHOPS or any(r.get("goods") == "for sale" for r in furnish["things"])
+        floors = [t.pose[2] for r in furnish["things"] if r.get("goods") == "for sale" and (t := room.things.get(r["id"]) or room.things.get((r.get("put") or {}).get("on"))) is not None]
+        shop = [b for b in tops if any(-0.2 < b["at"][2] - z < 2.2 for z in floors)] if floors else list(tops) if furnish.get("kind") in SHOPS else []       # his own rooms over the shop sell nothing
+        home = [b for b in tops if not any(b is q for q in shop)]
+    for tops, selling in ((shop, True), (home, False)) if tops else ():
+        if not tops:
+            continue
         kind = "for sale" if selling else {"office": "papers", "temple": "offerings"}.get(furnish.get("kind"), "household")
         ware = [b for b in furnish.get("sold") or []] if selling else []
-        of = {k: list(dict.fromkeys([*ware, *(b for q in (pick(kinds[kind], k) or [] if len(ware) < SOLD else []) for b in shapes[q])])) for k in ("boards", "counter")}
+        few = len({shelving.ware(_body(b).name) for b in ware}) < SOLD      # five sizes of soul gem and two ales are not seven wares
+        of = {k: list(dict.fromkeys([*ware, *(b for q in (pick(kinds[kind], k) or [] if few else []) for b in shapes[q])])) for k in ("boards", "counter")}
         of["vessels"] = shapes["show bowl"]
         taken = [t.pose[:3] for t in room.things.values()] + [t["put_at"]["pose"][:3] for t in built if t.get("put_at")]
-        much = table["amounts"]["full" if selling else "some"]
-        for n, (base, pose, along, into) in enumerate(shelving.filled(tops, room.world.cast, kind, {b: _body(b) for v in of.values() for b in v}, of, much, taken, room.record.get("title") or "")):
-            built.append(as_it_lies(dict(id=f"built-top.{n + 1}", base=base, role="goods", optional=True, why="on the room's own shelves",
+        much, name = table["amounts"]["full" if selling else "some"], "built-top" if selling else "built-home"
+        for n, (base, pose, along, into) in enumerate(shelving.filled(tops, room.world.cast, kind, {b: _body(b) for v in of.values() for b in v}, of, much, taken, (room.record.get("title") or "") + ("" if selling else " home"), furnish.get("fabric"))):
+            built.append(as_it_lies(dict(id=f"{name}.{n + 1}", base=base, role="goods", optional=True, why="on the room's own shelves",
                                          **(dict(put_at=dict(pose=pose, on=None, along=along, built=True)) if into is None else
-                                            dict(on=f"built-top.{into + 1}", laid=[round(v, 4) for v in pose])))))
+                                            dict(on=f"{name}.{into + 1}", laid=[round(v, 4) for v in pose])))))
     for i, t in room.things.items():
         if t.piece["kind"] == "bed":
             built += by_bed(room, i, roles, table["own"])
@@ -745,12 +803,12 @@ def varied(rows: list, room: str) -> None:
             r["base"] = b
 
 
-SHARE = 3       # a hanging or a rug of one word stands in no more than one room in three of a city
+SHARE = 6       # a hanging or a rug of one word stands in no more than one room in six of a city
 
 
 def shared_out(rows: list, room: str, folder: Path, culture: str, wealth: int) -> list:
     """The rows with no hanging or rug that would be the mark of our hand on the city: where a word with an `else` (words.json)
-    is asked for by more than a third of the city's rooms, a third have it and each other room has one of its others, by the
+    is asked for by more than its share of the city's rooms, those have it and each other room has one of its others, by the
     culture and the wealth of who lives there, or a bare wall."""
     from . import table as shapes
     known = shapes.words()
@@ -763,7 +821,7 @@ def shared_out(rows: list, room: str, folder: Path, culture: str, wealth: int) -
     for r in rows:
         w = r.get("piece")
         other = (known.get(w) or {}).get("else")
-        most = max(1, len(folders) // SHARE)
+        most = 0 if known.get(w, {}).get("people") not in (None, culture) else max(1, len(folders) // SHARE)      # one people's own hanging is on no other's wall
         if other and len(asked.get(w, ())) > most and room not in sorted(asked[w], key=lambda n: number(w, n))[:most]:
             of = other.get(culture) or other[""]
             of = [q for q in of if q is None or not known[q].get("wealth") or known[q]["wealth"][0] <= wealth <= known[q]["wealth"][1]]
@@ -775,12 +833,14 @@ def shared_out(rows: list, room: str, folder: Path, culture: str, wealth: int) -
     return out
 
 
-def take(place: str, room: str, folder: Path, out: Path, sheet: bool = True, eyes: bool = True) -> dict:
-    """The room placed, proved and drawn from its builder's furnish.json. What is said back is in `back`."""
+def take(place: str, room: str, folder: Path, out: Path, sheet: bool = True, eyes: bool = True, every: bool = False, had: tuple | None = None) -> dict:
+    """The room placed, proved and drawn from its builder's furnish.json. What is said back is in `back`. `every`: each piece it
+    cannot do without is given the other wall places too (gives.elsewhere), which is asked for only where one did not stand; `had` is what was read of the room the first time."""
     from tools.places import kit_intake, layout
     from tools.places.ware import key_of
 
-    from . import compose, gives, household, run, scene, shelving
+    from . import compose, density, fuller, gives, household, run, scene, shelving
+    from . import walls as walls_
     from . import table as shapes
     from .space import Space
     t0 = time.time()
@@ -798,33 +858,48 @@ def take(place: str, room: str, folder: Path, out: Path, sheet: bool = True, eye
         raise SystemExit(f"furnish: {place} {room} is not staged here: take the room in first")
     if lost := moved_room(record, json.loads((rd / "room.json").read_text())):
         raise SystemExit(f"furnish: {place} {room} here is not the room he furnished ({', '.join(lost[:4])} stand elsewhere): take the room in again")
-    table = put.table()["pieces"]
+    table = known(put.table()["pieces"], furnish["things"])
     back = said_wrong(furnish["things"], table)
     rows = [r for r in furnish["things"] if r["id"] not in back]
     house = household.describe(place, room, json.loads((rd / "room.json").read_text()))
     who = house["household"]
     rows = shared_out(rows, room, folder, "saxhleel" if who["race"] == "Argonian" else "", who["wealth"])
     chest = gives.wanted(place, room, folder, rows, table)          # the city's own chest, where the room gives one and its builder stood none
-    rows, pieces, stale, key = standing_as([*rows, *([dict(id="give-chest", piece=chest)] if chest else [])], table, back, shapes.fine(house["palette"], furnish.get("kind") or ""))
-    rows = [r for r in rows if r["id"] != "give-chest"]
+    people = "saxhleel" if who["race"] == "Argonian" else "dunmer" if who["race"] == "DarkElf" else ""
+    trade = f"{who['trade']} {record.get('title') or ''}".lower()
+    like, theirs = fuller.of_kind(furnish.get("kind") or "home", who["wealth"], f"{record.get('title') or ''} {who['trade']}".lower())
+    fits = [w for q in fuller.words(like, people, who["wealth"], trade) for w in q if w in table]
+    rows, pieces, stale, key = standing_as([*rows, *([dict(id="give-chest", piece=chest)] if chest else []), *(dict(id=f"may {w}", piece=w) for w in fits)], table, back,
+                                           shapes.fine(house["palette"], furnish.get("kind") or ""))
+    rows = [r for r in rows if r["id"] != "give-chest" and not r["id"].startswith("may ")]
+    back = {i: w for i, w in back.items() if not i.startswith("may ")}
     part('pieces')
     solids = [(r[:3], r[3:6], np.reshape(r[6:], (3, 3))) for r in json.loads((folder / "solids.json").read_text())]
-    sp = Space(scene.gather(place, room, layout.session_ops(place), without=set(house["replaces"]), his=True))
+    sp = had[0] if had else Space(scene.gather(place, room, layout.session_ops(place), without=set(house["replaces"]), his=True))
     part('the room read')
-    unused = out_of_reach(folder, record, furnish, solids, table)
+    walls = np.asarray(sp.scene.fabric, "f")          # the drawn walls, as his own check reads them: a box round a carved wall is thicker than the wall
+    unused = dict(had[1]) if had else out_of_reach(folder, record, furnish, solids, table, walls)
+    unused_first = dict(unused)
     if clear := stood_in_the_way(unused, rows):
         rows = [r for r in rows if r["id"] not in clear]
         back.update({i: f"left out: it stood where people use {at}" for i, at in clear.items()})
-        unused = out_of_reach(folder, record, dict(furnish, things=[r for r in furnish["things"] if r["id"] not in clear]), solids, table)
+        unused = {} if had else out_of_reach(folder, record, dict(furnish, things=[r for r in furnish["things"] if r["id"] not in clear]), solids, table, walls)
     world = Drawn(sp.fab_rays, put.Boxes(solids))
     part('who can reach what')
-    laid, why = put.lay(record, rows, world, pieces)
-    rows = gives.elsewhere(laid, rows, why)
+    laid, why, rows = as_he_stood_them(put, record, rows, world, pieces)
+    rows = gives.elsewhere(laid, rows, why, every)
     back.update(why)
     back.update(unused)
     part('posing')
     given, books, ungiven = gives.add(place, room, laid, rows, chest)
     rows += given
+    floor = sum(s.area for s in sp.survey.surfaces if s.kind == "floor" and s.area >= 3)
+    wall = sum(f.length for f in sp.survey.faces if not f.low and f.length >= 0.4)
+    aim = fuller.measured()[theirs]
+    if furnish.get("kind") not in WILD:
+        rows += walls_.compose(sp, laid, rows, like, people, who["wealth"], floor, wall, aim, room, trade)
+    rows += fuller.tops(laid, rows, like, {q.get("at") for q in furnish.get("left_free") or []})
+    part('the walls')
     stand = things(record, dict(furnish, things=rows), laid, key)
     back.update(laid.unhung)
     roles = {**compose.palette(house["palette"]), **(house.get("cast") or {})}
@@ -834,13 +909,22 @@ def take(place: str, room: str, folder: Path, out: Path, sheet: bool = True, eye
     sold = [b for b in gives.sold(place, room) if _has_shape(b)]
     varied(stand, room)
     walked = [(s.z, sp.survey.centre(s.ij[s.stood])) for s in sp.survey.surfaces if s.kind == "floor"]
-    tops = shelving.boards(np.asarray(sp.scene.fabric), world.cast, walked)
-    lay, built, odd = goods(dict(furnish, things=rows, sold=sold, tops=tops, bases={t["id"]: t["base"] for t in stand}), laid, roles)
+    tops = shelving.boards(np.asarray(sp.scene.fabric), world.cast, walked, list((record.get("routes") or {}).get(k) for k in record.get("routes") or {} if k.startswith(("rise", "stair"))))
+    if sp.scene.panes is not None and len(sp.scene.panes):
+        glass = np.asarray(sp.scene.fabric)[np.flatnonzero(sp.scene.panes)]
+        tops = [b for b in tops if not shelving.in_a_window(b, glass)]
+    lay, built, odd = goods(dict(furnish, things=rows, sold=sold, tops=tops, fabric=np.asarray(sp.scene.fabric), bases={t["id"]: t["base"] for t in stand}), laid, roles)
     odd += [*lost, *ungiven]
     part('filling')
     for at, book in books.items():
         roles["the book this room gives"] = book
         lay.setdefault(at, []).insert(0, gives.laid(laid.things[at], "the book this room gives"))
+    marks_, unshown = gives.signed(place, room, laid, rows, books)
+    odd += unshown
+    for at, kinds in marks_.items():
+        for n, of in enumerate(kinds):
+            roles[f"whose {at} {n + 1}"] = sorted(of, key=lambda b: number(room, b, "whose"))[:1]
+            lay.setdefault(at, []).insert(n, gives.shows(laid.things[at], f"whose {at} {n + 1}", n))
     for t in [*stand, *built]:
         t["base"] = key_of(t["base"][5:]) if t["base"].startswith("ware:") else t["base"]
     for t in [*stand, *built]:
@@ -861,7 +945,9 @@ def take(place: str, room: str, folder: Path, out: Path, sheet: bool = True, eye
             drawn.update(picture.draw(space, refs, boxes, f"{room}: furnished by its builder; {full['verdict']}, {full['counts']}", out / "sheet.jpg"))
     full = run.place_layout(place, room, asked, out, after=after, read=(sp, set(house["replaces"])))
     part("eyes")
-    by, was = {r["id"]: r for r in full["things"]}, {r["id"]: r for r in rows}
+    if not every and any(r["result"] != "PLACED" and gives.may_move(q) for q in rows for r in full["things"] if r["id"] == q["id"]):
+        return take(place, room, folder, out, sheet, eyes, every=True, had=(sp, unused_first))
+    by, was = {r["id"]: r for r in full["things"]}, {r["id"]: r for r in rows if not r.get("more")}
     odd += [f"give-book: {b} found no place on '{at}'" for at, b in books.items()
             if by.get(f"{at}~0.0.0", {}).get("result") != "PLACED"]
     moved = {}
@@ -881,7 +967,10 @@ def take(place: str, room: str, folder: Path, out: Path, sheet: bool = True, eye
     holds = {r["id"]: dict(ref=layout.ref_id(room, r["id"]), **{k: r.get(k) for k in ("piece", "owner", "contents", "lock", "why")}, give=r["id"] == "give-chest")
              for r in rows if r.get("role") == "container" and by.get(r["id"], {}).get("result") == "PLACED"}
     holds.update({f"{at}~0.0.0": dict(ref=layout.ref_id(room, f"{at}~0.0.0"), item=b, on=at, give=True) for at, b in books.items() if by.get(f"{at}~0.0.0", {}).get("result") == "PLACED"})
-    got = dict(place=place, room=room, verdict=full["verdict"] if not must else "to mend", back=back, owed=owed, moved=moved, stale=stale, goods_said=odd + full["stood_up"],
+    much = density.of_run(place, room, out)
+    under, thin = fuller.below(much, aim) if much else ([], [])
+    thin = [w for w in thin if "floor covered" in w or "walls used" in w] if furnish.get("kind") not in WILD else []
+    got = dict(place=place, room=room, verdict=full["verdict"] if not must else "to mend", under=under, thin=thin, like=theirs, much=much, added=sum(bool(r.get("more")) and by.get(r["id"], {}).get("result") == "PLACED" for r in rows), back=back, owed=owed, moved=moved, stale=stale, goods_said=odd + full["stood_up"],
                counts=full["counts"], walking=full["walking"].get("own") or [], containers=holds, fullness=full["fullness"]["floors"],
                seconds=round(time.time() - t0, 1), parts=parts, solve=full["seconds"], proof_rounds=full["proof_rounds"], peak_gb=full["peak_gb"], seen=drawn.get("seen"),
                shots=drawn.get("shots") or [], loose=sorted(r["id"] for r in full["things"] if r["result"] == "PLACED" and r["id"] not in was and not r["id"].endswith((".cord", ".frame"))))
