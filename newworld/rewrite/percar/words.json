@@ -94,5 +94,17 @@
   "old": "Chasepoint's inn and yard are run by Imperial-descended families. The burned mines, quarries and coast villages are Argonian.",
   "new": "Chasepoint's inn and smithy are run by an Imperial-descended family. Another works the quarry at Leaning Idols. The coast villages, the timber camp and the other quarry are Argonian.",
   "why": "the quarry family of Leaning Idols is Imperial, and the burned mines have no people"
+ },
+ {
+  "file": "story/design/quests/lines/merchants.md",
+  "old": "upturned boat hulls on low stone walls;",
+  "new": "upturned boat hulls on the sand;",
+  "why": "the hulls lie on the sand and no Argonian has laid stone there"
+ },
+ {
+  "file": "newworld/sources/wfc/wfc_suitability.jsonl",
+  "old": "Acra-Tiin is eight boats keel up on a beach on the south cape shore, five of them lived in, a thin repeatable line.",
+  "new": "Acra-Tiin is a row of boats keel up on a beach on the south cape shore, five of them lived in, a thin repeatable line.",
+  "why": "seven families"
  }
 ]

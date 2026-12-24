@@ -272,6 +272,16 @@ There is no magic in any of them. The dead fight at Ashfall Cut and Leaning Idol
 - **Kaal-Tzel**: the war-captain's chest stands in the stern cabin.
 - **Chasepoint**: the hold was dug lowest at its forward end because the bow is the deepest part of the hull.
 - **Percar Scar**: the fire is held fire effects in four tiers, on ledges of the slab (`made.source_note`).
+- **After the first read of the records**, the text above is overruled where it differs:
+  - Leaning Idols no longer has a family that breaks through its own floor, because Red Chimney has that story. The stair was always there. The family set wedges in one of the five figures, and the dead under the pit began to walk. The statues are of Sithis, as the citation has it. The sledges are gone, because timber does not last there from the Duskfall, but their ruts are cut in the ramp.
+  - Chasepoint's ship was sawn into seven to be dragged, so her hold was rebuilt under the street and is not the uncut one. The trench is deepest at the bow because the ground rises there.
+  - Acra-Tiin has seven families. What hangs overhead is what was bolted to a cabin floor, the table and the bunks, and no wheel or lamp hooks.
+  - Percar Scar's fire burns in the break and on ledges up the slab, and the way in is behind the lowest flames.
+  - Kaal-Tzel stands on the aftermost mast, which is the one over the stern cabin. The bow is the War-Captain's Bow.
+  - Flintvine Halls' boots are the Lead Digger's Boots.
+  - Blackdrift's caps are black by nature, since they grew after the fire. The centipedes breed on every level, so those who come for the rite can reach one.
+  - Creel Ford's message has already gone to Gideon with the courier there, as his own lines say.
+  - Kept against the reader: the Concession Axe still takes stamina, which is one of the game's own effects, but it is worded apart from the Kothringi Knife. The wreckers stay at Mistfall Light, because only wreckers want its lamp dark. Red Chimney's cutting of stone rests on reason 4 and on the ruling that the place stands.
 - No height is given in metres in the prose, because the writing rules refuse a counted distance. The heights are in each `made.outline`, which was drawn and compared with every other place's: no pair is above 0.80 and no near neighbours are above 0.70.
 - Two shapes are written in the words that the outline check knows: Creel Ford is a `vessel` and Leaning Idols a `figure`.
 - Every place's people are counted by race in `demographics`, which replaces `population`.

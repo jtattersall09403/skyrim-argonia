@@ -120,9 +120,9 @@
    "people": [
     "gideon.66VS3V4VSRQNTAB4CECYHFH5G7"
    ],
-   "tie": "The fishing family of Creel Ford has a message for Gideon that a traveller must carry on.",
-   "home_owed": "Give the hall a person who asks for the message to be carried.",
-   "other_owed": "Give Gideon a person who receives the message.",
+   "tie": "The fishing family of Creel Ford has sent a message to Gideon with Faendir, the road courier. It asks for a hunter to kill the crocodile in their trap.",
+   "home_owed": "Give the hall a person who says what the message asks.",
+   "other_owed": "The courier in Gideon, who passes the message to whoever will take it on.",
    "open": null,
    "said": [
     "place_note:outpost-m22-m98/present",
@@ -220,8 +220,7 @@
    "other_owed": "An inn and a forge, and families who name the Soulrest council as theirs.",
    "open": null,
    "said": [
-    "place_note:chasepoint/people",
-    "place_note:chasepoint/look"
+    "place_note:chasepoint/people"
    ]
   },
   {
@@ -253,6 +252,22 @@
    "open": null,
    "said": [
     "place_note:quarry-m14-m107/present"
+   ]
+  },
+  {
+   "id": "quarry-m18-m109.passage-to-ninth-shaft",
+   "who": "the family of Red Chimney",
+   "home": "quarry-m18-m109",
+   "other": "mine-m17-m112",
+   "kind": "knows",
+   "people": [],
+   "tie": "A passage under the lowest floor of Red Chimney comes out in the fern wood at the bottom of Ninth Shaft. The family has opened the hole and does not know where it goes.",
+   "home_owed": "A hole under the eleventh floor, with a passage behind it, and a foreman who asks for it to be explored.",
+   "other_owed": "The mouth of the passage in the wall of the valley.",
+   "open": null,
+   "said": [
+    "place_note:quarry-m18-m109/under",
+    "place_note:mine-m17-m112/under"
    ]
   }
  ],
