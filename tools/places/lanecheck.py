@@ -35,12 +35,16 @@ def _state() -> Path:
 
 STATE = _state()
 MAINS = "mains-findings.jsonl"
-ALL = ("seat", "lights", "signs", "ways", "doors", "life", "glaze", "promises", "rooms", "blocks")
+ALL = ("seat", "lights", "signs", "ways", "doors", "life", "glaze", "promises", "rooms", "serves", "blocks")
+PROGRAMMES = "newworld/sources/programmes"
+PROGRAMME = "programme.json"   # the name a change to the place's programme goes by here
 # the place files no rule reads (logs, notes, owed lists the built checks read, form ids): they reach nothing
 QUIET = re.compile(r"(^|/)(edits|agent-edits)/|timelog.*\.jsonl$|walk-faults\.jsonl$|formids(\.\d+)?\.json$|\.md$|"
                    r"\.sh$|talk-seen\.jsonl$|localmap\.json$")
 # which rules a changed file reaches (the first match); a file matched by none reaches every rule
 REACH = (
+    (re.compile(rf"^{PROGRAMME}$"), {"serves"}),
+    (re.compile(r"^spaces/[^/]+/space\.json$"), {"doors", "glaze", "serves"}),
     (re.compile(r"^spaces/exterior/refs\.jsonl$"), {"seat", "lights", "signs", "ways", "doors", "blocks"}),
     (re.compile(r"^spaces/[^/]+/refs\.jsonl$"), {"lights", "signs", "doors", "glaze", "rooms"}),
     (re.compile(r"^spaces/"), {"doors", "glaze"}),
@@ -48,7 +52,7 @@ REACH = (
     (re.compile(r"^land\.jsonl$"), {"seat", "signs", "ways"}),
     (re.compile(r"^clear\.jsonl$|^paint\.jsonl$"), {"ways"}),
     (re.compile(r"^paths\.jsonl$|^approaches\.json$"), {"ways", "doors"}),
-    (re.compile(r"^people\.jsonl$|^states\.jsonl$|^runner\.json$"), {"life", "promises"}),
+    (re.compile(r"^people\.jsonl$|^states\.jsonl$|^runner\.json$"), {"life", "promises", "serves"}),
     (re.compile(r"^promises\.jsonl$|^quests\.jsonl$"), {"promises"}),
     (re.compile(r"^rulings\.jsonl$|^glaze_owed\.jsonl$"), {"glaze"}),
     (re.compile(r"^signs?_owed\.jsonl$|^scales_owed\.jsonl$|^edges_owed\.jsonl$"), {"signs"}),
@@ -68,12 +72,23 @@ def merge_base(base: str, repo: Path = ROOT) -> str:
     return git("merge-base", "HEAD", base, repo=repo).strip()
 
 
+def speaks_of(pid: str, mb: str, repo: Path = ROOT) -> bool:
+    """Whether a programme this branch changed holds rows of the place (its own, or a city's it was built with)."""
+    for f in git("diff", "--name-only", mb, "--", PROGRAMMES, repo=repo).split():
+        p = repo / f
+        if p.stem == pid or p.exists() and any(r.get("site") == pid for r in json.loads(p.read_text()).get("rooms") or []):
+            return True
+    return False
+
+
 def changed_files(pid: str, mb: str, repo: Path = ROOT) -> list[str]:
     """The place's files this branch changed since `mb` (its commits and its working tree), relative to the place."""
     pre = f"newworld/places/{pid}/"
     out = set(git("diff", "--name-only", mb, "--", pre, repo=repo).split())
     out |= set(git("ls-files", "--others", "--exclude-standard", "--", pre, repo=repo).split())
     files = sorted(f[len(pre):] for f in out if not QUIET.search(f[len(pre):]))
+    if speaks_of(pid, mb, repo):
+        files.append(PROGRAMME)
     if "place.json" in files and place_keys(pid, mb, repo) <= QUIET_KEYS:
         files.remove("place.json")   # only its bookkeeping moved (the agent saves it has applied)
     return files
@@ -197,7 +212,8 @@ def door_spaces(pid: str, mb: str, files: list[str], repo: Path = ROOT) -> set[s
 
 def export_base(pid: str, mb: str, dest: Path, repo: Path = ROOT) -> Path:
     """The place's files at the merge base, from git (the place folder and the shared rulings), under dest."""
-    for path in (f"newworld/places/{pid}", "newworld/places/rulings.jsonl"):
+    for path in (f"newworld/places/{pid}", "newworld/places/rulings.jsonl", PROGRAMMES,
+                 f"newworld/sources/people/{pid}.json"):
         blob = subprocess.run(["git", "-C", str(repo), "archive", mb, "--", path], capture_output=True).stdout
         if blob:
             with tarfile.open(fileobj=BytesIO(blob)) as t:
@@ -225,7 +241,7 @@ def last_main_commit(pid: str, mb: str, repo: Path = ROOT) -> str:
 RULE_SRC = {"seat": ["tools/places/seat.py"], "lights": ["tools/places/draft/hang.py"],
             "signs": ["tools/places/signhang.py"], "ways": ["tools/places/ways.py"], "doors": ["tools/places/draft/doors.py"],
             "life": ["tools/places/life.py"], "glaze": ["tools/places/rulings.py"],
-            "promises": ["tools/places/promises.py"], "rooms": ["tools/places/rooms_rest.py"]}
+            "promises": ["tools/places/promises.py"], "serves": ["tools/places/serves.py"], "rooms": ["tools/places/rooms_rest.py"]}
 
 
 def owner_of(rule: str, pid: str, mb: str, repo: Path = ROOT) -> tuple[str, str]:

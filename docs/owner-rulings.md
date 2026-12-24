@@ -2356,3 +2356,18 @@ Owner, #131, 2026-12-19. Each is also a row in `docs/rulings-index.jsonl`.
 - **People, talk, services and the main quest are made beside the building** (chat, 2026-12-23): "Can any of that also happen in parallel too? Creating the cast of people, dialogue, services, the main quest up to departure from thorn, etc etc. decide on the sensible sequencing for me". The main quest reaches the departure from Thorn this session. The lead's order: cast and quests start the same hour; talk follows each city's cast; intake of each city when its builders say 90 per cent.
 - **Builders dress their own spaces; no outdoor agent between** (chat, 2026-12-23): "do we _need_ an outdoor agent here too? I've told the exterior and interior lanes to own their dressing and furnishing". One intake for rooms and spaces; the local outdoor agent finishes only Gideon, Castle Giovesse and South Watch.
 - **Made furniture gets the buildings' care; loose things are the game's own** (chat, 2026-12-23): "They must be doing generated studies for the rooms (up to one per room; don't do them perfectly object) and doing the zoomed in grid inspection thing etc. We need the same attention to detail with furnishings as with the interiors and exteriors themselves. And are they placing actual Skyrim and mod things for the loose items? Worried they're creating new things that won't be pick-up-able". Furnished rooms reach him only drawn with the real pieces.
+
+## 2026-12-24: every interior serves the player, and the lead's duty to every agent (chat)
+
+- **Every interior serves a purpose for the player.** "For all interiors agents: must obey my rulings about every interior serving a purpose for the player. Find those rulings. There may be more than one. A city full of people's homes that affect nothing about what the player can *do* in their playthrough is boring. Surely we did some good design and research work on this somewhere?" Each room behind an outside door has its use and what
+  it gives the player as a row in the place's programme before it is built, furnished or cast; the yardsticks of
+  2026-12-03 are counted by a check (`python -m tools.places serves <place>`). Homes too many become the shop, workshop,
+  store, office or lodging of someone already there; nobody is invented to fill a room.
+- **The lead delivers through every agent, and no agent stops unseen.** "You need to be staying on top of and keeping
+  track of all these agents!"; "it's about _you_ being responsible for orchestrating and delivering all of this work with
+  all of these agents. I am leaving it all with you. Do everything on your power". A stopped cloud session is woken with
+  what it owes, or its work is taken over; he is never asked to restart one.
+- **Agents decide for themselves from the files.** "Don't be a bottleneck with those agents, e.g. one said it was waiting for you to tell it what rooms need to change use, but can't it just have access itself to all the information needed to make that decision and do it itself rather than waiting for you? Same for all agents for things like that". A brief carries the rule, the check and where every
+  record is; the agent decides, records and carries on.
+- **The rulings are read again in full for the current work and passed on verbatim.** "have it read all of them again in full (all!) and return anything that is relevant to the current work ... Pass relevant ones verbatim on to relevant agents. Keep a list of them for yourself so you can keep holding all agents to account against them." The list is
+  `docs/rulings-for-current-work.md`.

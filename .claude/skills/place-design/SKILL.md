@@ -73,7 +73,7 @@ Measured from Skyrim (183 buildings in 11 settlements) and six Morrowind towns; 
   jail per 14, a temple, some craft workplaces, a public oddity or two, a hideout or two. Morrowind shares a hall
   among five to eight people who each sell or train something.
 - **Every building earns its door.** Four homes in five hold something for the player: a quest, a skill book, a
-  trainer, a merchant, a locked chest, a way on. Almost nothing holds nothing.
+  trainer, a merchant, a locked chest, a way on. Almost nothing holds nothing (What each door gives, below).
 - **Locks follow wealth and temper.** Homes Novice in a kind city to Expert in a hard one; shops Adept; inns, temples,
   halls and barracks none (`place-rooms`, the rule by wealth band).
 - **Almost no plan is used twice** in a city; small houses share a few shells and differ by household (`place-rooms`).
@@ -132,7 +132,7 @@ Measured from Skyrim (183 buildings in 11 settlements) and six Morrowind towns; 
    keeps is not placed, never laid as a prop (`draft check`: `stalls.faults`).
 6. **A room behind every door.** Every building has a door into a room of its own. A shell the streets do not need is
    removed; or it becomes what honestly needs no room (an open shed, a lean-to with its work in view); or it becomes
-   a home, a store or a workshop of a named household.
+   a store, a workshop or a guest house of a named household.
 7. **Households moved with care.** Before a household moves or splits, read the people's ties (`place-people`): no
    couple split, no head of a house or youngest child moved out alone, no tie invented to justify a move; and read
    every story and quest row that names where the person is found. A move that changes what a quest says follows
@@ -148,17 +148,41 @@ Measured from Skyrim (183 buildings in 11 settlements) and six Morrowind towns; 
    whose check reads this design); every lock follows the household's wealth and the place's temper. The
    design says whether the place names its streets on posts, from what it should feel like (an ordered city may; an
    organic one does not), and checks that every door a player is sent to shows its name on the local map.
-10. **The table.** One row per building, the design's deliverable:
-
-   | No. | Name on the door | What it is | Who works it | Open | Openings | What rewards going in |
-   |---|---|---|---|---|---|---|
+10. **The table.** One row per room, the design's deliverable, is the programme's `rooms` (What each door gives);
+   `python -m tools.places serves <place> --table` prints it with each room's name, its people and when it is open.
+   The design document says only what the rows cannot: the quarters, the spread, and each building's openings.
 
    Openings are the building's doors and windows, wall by wall, as the outside shows them; the room is built to
    agree. A dwelling with no window is judged: a kind that honestly has none (a mud dome, a root cave) is lit by
    fixtures; any other gets its windows.
 
-   Count it against the yardsticks: the share of homes, of doors open by day, of buildings holding nothing. A
-   difference from Skyrim is a choice the design names, with its reason.
+   Count it against the yardsticks. A difference from Skyrim is a choice the design names, with its reason.
+
+## What each door gives
+
+A building is there for what a player can do in it. Before a room is built, furnished or cast, every room behind a
+door from outside has its row in the `rooms` of the place's programme (`newworld/sources/programmes/<place>.json`,
+[place-programme](../../../docs/design/place-programme.md)); every other step reads that row and none keeps a second
+list. The row says two things: the room's `use`, and its `gives`.
+
+1. **A give** is a thing the player gets, a service the player uses or knowledge the player acts on, of a kind in
+   `newworld/sources/research/give_kinds.json`. A pleasant view, a trade to watch and a family at supper are none. It
+   is written in plain words from the player's side ("Hixal teaches Lockpicking up to Journeyman"), with the record's
+   give it is (`seq`), the person who gives it or the quest it belongs to.
+2. **Start from few homes.** Of the rooms, a fifth in a city or a third in a town are homes and nothing more. A home
+   too many takes another use, of a person or household the place already has and fitting the spots built in it: a
+   maker's shop, a workshop, a merchant's locked store, an office with its ledger, beds let to strangers, a watch post,
+   a reading room, a hideout. Nobody is invented to fill a room, and no two rooms in one street give the same thing.
+3. **A home that stays a home** gets the thing its household would have: the chest its wealth locks, a book of its trade
+   on the shelf where someone there has the skill, a teacher at home in the evening, a spare key, a thing somebody
+   there knows and tells. One home in five may give nothing.
+4. **Nothing new at a kit's door.** The kit's services come first, each in the spot made for it; a use added after
+   that is fitted inside the room as it is, with no sign (`place-signs`), so the people's talk tells a player of it.
+5. **Count it.** `python -m tools.places serves <place>` prints the shares, each fault and, with `--owed`, each give
+   designed and not yet in the place: a chest or a book for `place-stock`, a service for `place-npcs`. The draft check
+   fails a room with no row, a building that gives nothing and is no home, and in a city or town homes over a quarter
+   (a town's two fifths), doors open by day under half, or empty homes over a fifth. Doors that open by day come from
+   people who work where they live: a day moved indoors opens the house.
 
 ## Built things first
 

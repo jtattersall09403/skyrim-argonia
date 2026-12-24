@@ -197,7 +197,8 @@ LOGS = ("edits", "timelog.jsonl", "walk-faults.jsonl")
 def places_of(paths: list[str]) -> list[str]:
     if str(REPO) not in sys.path:
         sys.path.insert(0, str(REPO))
-    if not any(p.startswith("newworld/places/") for p in paths):
+    said = [p for p in paths if p.startswith("newworld/sources/programmes/") and p.endswith(".json")]
+    if not said and not any(p.startswith("newworld/places/") for p in paths):
         return []   # no place file: nothing to import (a tree without the place tools, as a test's own repo, lands too)
     try:
         from tools.places.check import OWED_LISTS   # a built check's owed list: that check reads it, no draft check does
@@ -217,6 +218,10 @@ def places_of(paths: list[str]) -> list[str]:
                 and place_reads(p) \
                 and (REPO / "newworld/places" / parts[2] / "place.json").exists():
             out.add(parts[2])
+    for p in said:   # a city's programme says what each room gives, the rooms of a fort built with it among them
+        doc = json.loads((REPO / p).read_text()) if (REPO / p).exists() else {}
+        out |= {s for s in {Path(p).stem, *(r.get("site") for r in doc.get("rooms") or [])}
+                if s and (REPO / "newworld/places" / s / "place.json").exists()}
     return sorted(out)
 
 

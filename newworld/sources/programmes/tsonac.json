@@ -292,7 +292,10 @@
    "state": "part",
    "todo": "Say in the data which stall sells what and which one serves food at midday.",
    "by": "both",
-   "source": "newworld/sources/ties/ties.jsonl (tselan.tselan-buys-from-tsonac)"
+   "source": "newworld/sources/ties/ties.jsonl (tselan.tselan-buys-from-tsonac)",
+   "gives": [
+    "tsonac/20"
+   ]
   },
   {
    "id": "raft-boarding",
@@ -315,6 +318,9 @@
    "source": "newworld/sources/research/places/northeast.json (tsonac gives: travel-boat); newworld/story/quests (mn07.raft)",
    "gives": [
     "tsonac/0"
+   ],
+   "story": [
+    "454c8ddfec"
    ]
   },
   {
@@ -359,7 +365,10 @@
    "state": "met",
    "todo": "",
    "by": "",
-   "source": "newworld/sources/research/places/northeast.json (tsonac present, look)"
+   "source": "newworld/sources/research/places/northeast.json (tsonac present, look)",
+   "story": [
+    "42cc23c959"
+   ]
   },
   {
    "id": "west-gate",
@@ -903,5 +912,362 @@
  ],
  "sites": [
   "tsonac"
+ ],
+ "rooms": [
+  {
+   "room": "Xanmeer",
+   "use": "hall",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "the city's locked treasury chest, the hardest lock in Tsonac"
+    },
+    {
+     "kind": "knowledge",
+     "what": "the council says what it would pay to have the caravan road open again"
+    }
+   ]
+  },
+  {
+   "room": "TreeMindersHall",
+   "use": "temple",
+   "gives": [
+    {
+     "kind": "trader-spells",
+     "what": "spell books of Alteration from Tsixa-Neel",
+     "seq": 10
+    },
+    {
+     "kind": "trainer",
+     "what": "Akeeta-Sul teaches Alteration up to Expert",
+     "seq": 11
+    },
+    {
+     "kind": "treasure",
+     "what": "the pupil's locked chest"
+    }
+   ]
+  },
+  {
+   "room": "ListeningRoom",
+   "use": "temple",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "a locked chest of gifts left for the Hist"
+    },
+    {
+     "kind": "knowledge",
+     "what": "the listeners tell what the Hist has dreamed: water running over stone in the dark, since the cut was made under the mound"
+    }
+   ]
+  },
+  {
+   "room": "DreamLodgings",
+   "use": "lodging",
+   "gives": [
+    {
+     "kind": "free-bed",
+     "what": "a mat for a stranger who has come to hear the Hist's dreams"
+    }
+   ]
+  },
+  {
+   "room": "ElderEast",
+   "use": "home",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "Oxu-Meela's locked chest"
+    },
+    {
+     "kind": "law",
+     "what": "the locked chest of stolen goods the council has taken back"
+    }
+   ]
+  },
+  {
+   "room": "ElderWest",
+   "use": "office",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "the locked chest of toll money Xaleeth-Kur pays the Archwardens"
+    },
+    {
+     "kind": "knowledge",
+     "what": "Nindu-Sei says what the wardens' toll is now and how a trader gets past it"
+    }
+   ]
+  },
+  {
+   "room": "HighWatch",
+   "use": "watch",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "the watch's locked arms chest"
+    }
+   ]
+  },
+  {
+   "room": "LowWatch",
+   "use": "watch",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "a locked chest of goods taken off the rafts"
+    }
+   ]
+  },
+  {
+   "room": "MasonWest",
+   "use": "workshop",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "Tzalak-Ru's locked chest"
+    },
+    {
+     "kind": "knowledge",
+     "what": "his drawings show where his cutters went in under the mound"
+    }
+   ]
+  },
+  {
+   "room": "MasonEast",
+   "use": "workshop",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "a locked chest from the sale of dressed stone"
+    },
+    {
+     "kind": "knowledge",
+     "what": "Ruxan-Tel says where the north seam lies, which he found and lost"
+    }
+   ]
+  },
+  {
+   "room": "QuarryHouse",
+   "use": "home",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "the quarrymen's locked chest of shared pay"
+    }
+   ]
+  },
+  {
+   "room": "QuarryBunks",
+   "use": "lodging",
+   "gives": [
+    {
+     "kind": "free-bed",
+     "what": "a bunk left empty since a cutter went home"
+    }
+   ]
+  },
+  {
+   "room": "HuntersHouse",
+   "use": "home",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "the hunters' locked chest of pelts and money"
+    },
+    {
+     "kind": "skill-book",
+     "what": "a book on archery among the bows"
+    }
+   ]
+  },
+  {
+   "room": "SmokeHouse",
+   "use": "workshop",
+   "gives": [
+    {
+     "kind": "tanning-rack",
+     "what": "a rack to work hides at, by the terrace",
+     "seq": 7
+    },
+    {
+     "kind": "trader-hunter",
+     "what": "hides, pelts and smoked meat from Tee-Zahkul, who buys them too",
+     "person": "Tee-Zahkul"
+    },
+    {
+     "kind": "treasure",
+     "what": "a small locked chest"
+    }
+   ]
+  },
+  {
+   "room": "Wheelwright",
+   "use": "workshop",
+   "gives": [
+    {
+     "kind": "trader-fletcher",
+     "what": "bows, arrows and wooden shields from Bol-Teeth, who has made more wheels than anyone needs",
+     "person": "Bol-Teeth"
+    }
+   ]
+  },
+  {
+   "room": "CartStore",
+   "use": "store",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "a locked chest of goods waiting for the caravan"
+    }
+   ]
+  },
+  {
+   "room": "GamMeeshHouse",
+   "use": "home",
+   "gives": [
+    {
+     "kind": "trainer",
+     "what": "Gam-Meesh teaches Smithing up to Journeyman, at home in the evening",
+     "seq": 12
+    },
+    {
+     "kind": "treasure",
+     "what": "his locked chest"
+    }
+   ]
+  },
+  {
+   "room": "QuayHouse",
+   "use": "inn",
+   "gives": [
+    {
+     "kind": "trader-innkeeper",
+     "what": "smoked fish, saltrice and jungle fruit from Haj-Tulei",
+     "seq": 13
+    },
+    {
+     "kind": "inn-room",
+     "what": "a bed for the night",
+     "seq": 14
+    },
+    {
+     "kind": "cooking-pot",
+     "what": "a pot to cook at",
+     "seq": 15
+    }
+   ]
+  },
+  {
+   "room": "CaravanHouse",
+   "use": "office",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "the caravan's locked strongbox, the best chest on the quay"
+    },
+    {
+     "kind": "knowledge",
+     "what": "Drexal-Tei says where the road is cut and what became of the last cart"
+    }
+   ]
+  },
+  {
+   "room": "RaftStore",
+   "use": "store",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "the raft crew's locked chest of fares"
+    }
+   ]
+  },
+  {
+   "room": "CarversYard",
+   "use": "shop",
+   "gives": [
+    {
+     "kind": "trader-general",
+     "what": "stone amulets, rings, hides and tools from Tuxa-Leel",
+     "seq": 1
+    },
+    {
+     "kind": "treasure",
+     "what": "a locked chest of finished rings"
+    }
+   ]
+  },
+  {
+   "room": "CarversHomes",
+   "use": "home",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "the carvers' locked chest, with their best amulets"
+    }
+   ]
+  },
+  {
+   "room": "MarketHomes",
+   "use": "home",
+   "gives": []
+  },
+  {
+   "room": "FruitReturn",
+   "use": "shop",
+   "gives": [
+    {
+     "kind": "trader-innkeeper",
+     "what": "gourds, yams, sugar cane and leaves from Veelah-Mai",
+     "seq": 19
+    }
+   ]
+  },
+  {
+   "room": "CookRow",
+   "use": "shop",
+   "gives": [
+    {
+     "kind": "trader-innkeeper",
+     "what": "hot food from Seetha-Lu at the row's hearths",
+     "person": "Seetha-Lu"
+    },
+    {
+     "kind": "cooking-pot",
+     "what": "a pot anyone may cook at"
+    }
+   ]
+  },
+  {
+   "room": "ApothecaryStores",
+   "use": "store",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "a locked chest of clear resin, the dearest in the store"
+    }
+   ]
+  },
+  {
+   "room": "SapSeller",
+   "use": "shop",
+   "gives": [
+    {
+     "kind": "trader-apothecary",
+     "what": "jungle herbs, sap and potions from Meekta-Xol",
+     "seq": 8
+    },
+    {
+     "kind": "alchemy-lab",
+     "what": "a bench to make potions at",
+     "seq": 9
+    },
+    {
+     "kind": "treasure",
+     "what": "her locked chest"
+    }
+   ]
+  }
  ]
 }

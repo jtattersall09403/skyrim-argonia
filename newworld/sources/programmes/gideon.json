@@ -344,6 +344,9 @@
    "open": "18-4 (bouts by night); the fixer's counter always",
    "people": [
     "drusus-faleria"
+   ],
+   "story": [
+    "61877de2ef"
    ]
   },
   {
@@ -370,6 +373,9 @@
    "open": "8-20",
    "people": [
     "gaxeel-ironhand"
+   ],
+   "story": [
+    "500b5f9713"
    ]
   },
   {
@@ -1330,6 +1336,10 @@
     "hamid-al-tarik",
     "nuxal-tei",
     "opilia-cassena"
+   ],
+   "story": [
+    "3145005b61",
+    "00ef84d022"
    ]
   },
   {
@@ -1638,6 +1648,88 @@
    "open": "private home, locked by its household's lock",
    "people": [
     "uxith-tal"
+   ]
+  },
+  {
+   "id": "travel-stops",
+   "kind": "travel",
+   "what": "The rootworm stop, the boatman at the quay and the carters at the Coach Gate",
+   "must": [
+    "a caller at each stop, found at any hour",
+    "a safe spot where a passenger arrives"
+   ],
+   "firm": "firm",
+   "where": [
+    "exterior"
+   ],
+   "state": "met",
+   "todo": "",
+   "by": "",
+   "source": "newworld/sources/research/places/west.json (gideon gives)",
+   "gives": [
+    "gideon/0",
+    "gideon/1",
+    "gideon/17"
+   ]
+  },
+  {
+   "id": "castle-gate-eels",
+   "kind": "trade",
+   "what": "The eel seller's stall in the Castle Gate court",
+   "must": [
+    "a standing spot for the seller and one for a customer"
+   ],
+   "firm": "firm",
+   "where": [
+    "exterior"
+   ],
+   "state": "met",
+   "todo": "",
+   "by": "",
+   "source": "newworld/sources/research/places/west.json (gideon gives)",
+   "gives": [
+    "gideon/19"
+   ]
+  },
+  {
+   "id": "relic-stall",
+   "kind": "quest",
+   "what": "The relic dealer's stall with the glass Eye",
+   "must": [
+    "a counter the Eye lies on",
+    "a standing spot for the dealer and one for the player"
+   ],
+   "firm": "firm",
+   "where": [
+    "exterior"
+   ],
+   "state": "met",
+   "todo": "",
+   "by": "",
+   "source": "newworld/story/quests/main/mn06.yaml",
+   "story": [
+    "a1ed048c73"
+   ]
+  },
+  {
+   "id": "gate-and-quay-people",
+   "kind": "quest",
+   "what": "The guard captain and guards at the gate, the Company's guards on Blackwood Way, and the quay stall and guard posts the Brethren take over",
+   "must": [
+    "a post for each guard with a walk round it",
+    "a stall on the quay a new seller can take"
+   ],
+   "firm": "firm",
+   "where": [
+    "exterior"
+   ],
+   "state": "met",
+   "todo": "",
+   "by": "",
+   "source": "story/design/quests/lines (what each quest needs of its places)",
+   "story": [
+    "e27a2f709b",
+    "0c902d41e5"
    ]
   }
  ],
@@ -2745,5 +2837,875 @@
  ],
  "sites": [
   "gideon"
+ ],
+ "rooms": [
+  {
+   "room": "Home21",
+   "use": "workshop",
+   "gives": [
+    {
+     "kind": "oven",
+     "what": "an oven to bake at"
+    },
+    {
+     "kind": "trader-innkeeper",
+     "what": "bread and skewers from Pullus Deeh, at his stand by the arena after noon",
+     "seq": 24
+    }
+   ]
+  },
+  {
+   "room": "Home28",
+   "use": "shop",
+   "gives": [
+    {
+     "kind": "trader-innkeeper",
+     "what": "swamp stew, Leyawiin bread and ale from Sabina Hissel",
+     "person": "Sabina Hissel"
+    },
+    {
+     "kind": "treasure",
+     "what": "a locked chest with her share of the takings"
+    }
+   ]
+  },
+  {
+   "room": "SmithyShop",
+   "use": "shop",
+   "gives": [
+    {
+     "kind": "trader-blacksmith",
+     "what": "weapons, armour and ingots from Gaxeel Ironhand",
+     "seq": 3
+    },
+    {
+     "kind": "forge",
+     "what": "a forge and anvil to work at",
+     "seq": 4
+    },
+    {
+     "kind": "grindstone",
+     "what": "a grindstone to sharpen a weapon on",
+     "seq": 5
+    },
+    {
+     "kind": "armour-workbench",
+     "what": "a bench to improve armour at",
+     "seq": 6
+    }
+   ]
+  },
+  {
+   "room": "Home41",
+   "use": "lodging",
+   "gives": [
+    {
+     "kind": "free-bed",
+     "what": "a spare bunk for anyone who fights in the Ring"
+    },
+    {
+     "kind": "treasure",
+     "what": "her locked chest of wraps and winnings"
+    }
+   ]
+  },
+  {
+   "room": "Home30",
+   "use": "home",
+   "gives": [
+    {
+     "kind": "skill-book",
+     "what": "a book on smithing on the shelf by his bed"
+    },
+    {
+     "kind": "treasure",
+     "what": "his locked chest of iron money"
+    }
+   ]
+  },
+  {
+   "room": "Home16",
+   "use": "store",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "the relic dealer's locked case and a locked chest of money"
+    },
+    {
+     "kind": "knowledge",
+     "what": "his maps mark the slip at Pelaxis and the shrine at Calyphe, where the diggers find carved stone"
+    }
+   ]
+  },
+  {
+   "room": "Home18",
+   "use": "office",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "a locked chest with the bribes he turned down, each one written down"
+    }
+   ]
+  },
+  {
+   "room": "Home29",
+   "use": "home",
+   "gives": [
+    {
+     "kind": "skill-book",
+     "what": "a book on light armour among her mending"
+    }
+   ]
+  },
+  {
+   "room": "Home40",
+   "use": "hideout",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "the fixer's two locked chests of linen and of what he is owed"
+    },
+    {
+     "kind": "knowledge",
+     "what": "his list of who sells to him says which houses are worth robbing"
+    }
+   ]
+  },
+  {
+   "room": "RuctionHall",
+   "use": "hall",
+   "gives": [
+    {
+     "kind": "fence",
+     "what": "Drusus Faleria buys stolen goods and sells what others will not",
+     "seq": 15
+    },
+    {
+     "kind": "treasure",
+     "what": "his locked goods behind the screened counter"
+    }
+   ]
+  },
+  {
+   "room": "Home26",
+   "use": "workshop",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "a locked chest of ground spice, worth its weight to a cook or a trader"
+    },
+    {
+     "kind": "trader-innkeeper",
+     "what": "vegetables, seed grain and game from Vibius Tsaxi, at his stall in the arena's east yard",
+     "seq": 25
+    }
+   ]
+  },
+  {
+   "room": "Home20",
+   "use": "home",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "a locked cupboard with the family's silver and the deed to the Hist garden"
+    }
+   ]
+  },
+  {
+   "room": "HearingHall",
+   "use": "hall",
+   "gives": [
+    {
+     "kind": "knowledge",
+     "what": "the judge tells anyone who asks that the court wants the smuggler who sits in Fort Silvermoth brought before it"
+    }
+   ]
+  },
+  {
+   "room": "CouncilSeat",
+   "use": "hall",
+   "gives": [
+    {
+     "kind": "trainer",
+     "what": "Cassius Nerva teaches Speech up to Expert",
+     "seq": 13
+    },
+    {
+     "kind": "quest",
+     "what": "the Speaker tells of the dead knights at Eurydike, the hall where the main story later leads",
+     "quest": "mn09"
+    },
+    {
+     "kind": "treasure",
+     "what": "the Speaker's locked strongbox in the minute room"
+    }
+   ]
+  },
+  {
+   "room": "Archive",
+   "use": "library",
+   "gives": [
+    {
+     "kind": "trader-bookseller",
+     "what": "Lucan Severinus sells copies of the city's books",
+     "person": "Lucan Severinus"
+    },
+    {
+     "kind": "skill-book",
+     "what": "one book on the stacks teaches a skill"
+    },
+    {
+     "kind": "knowledge",
+     "what": "the old registers say where Dorianth stands and what is cut over the door of its hall"
+    }
+   ]
+  },
+  {
+   "room": "Home14",
+   "use": "home",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "a locked chest of parcels nobody has called for"
+    },
+    {
+     "kind": "knowledge",
+     "what": "Ma'zahra says which stretches of the roads to Gul-Tej, Slough Point and Soulrest are dangerous"
+    }
+   ]
+  },
+  {
+   "room": "Home25",
+   "use": "office",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "the bank's locked strongbox"
+    },
+    {
+     "kind": "knowledge",
+     "what": "the open ledger shows who in Gideon owes most and where the coin is stored"
+    }
+   ]
+  },
+  {
+   "room": "Home37",
+   "use": "shop",
+   "gives": [
+    {
+     "kind": "trader-clothier",
+     "what": "boots, gloves and hide armour from Uta-Meeh",
+     "person": "Uta-Meeh"
+    },
+    {
+     "kind": "trainer",
+     "what": "Uta-Meeh teaches Light Armour up to Journeyman",
+     "person": "Uta-Meeh"
+    }
+   ]
+  },
+  {
+   "room": "Home23",
+   "use": "office",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "the courier's locked letter bag, with money sent by post"
+    },
+    {
+     "kind": "knowledge",
+     "what": "Faendir carries a message from the Naka-Desh of Reek-Anu to anyone who will take it on"
+    }
+   ]
+  },
+  {
+   "room": "Custody",
+   "use": "watch",
+   "gives": [
+    {
+     "kind": "law",
+     "what": "the city's cells, where a sentence is served, and the chest of stolen goods"
+    },
+    {
+     "kind": "treasure",
+     "what": "a locked chest of evidence"
+    }
+   ]
+  },
+  {
+   "room": "HomeCastleBankFactors",
+   "use": "office",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "a locked chest of customs seals and seized goods"
+    },
+    {
+     "kind": "knowledge",
+     "what": "the ledger gives the nights when boats put in at Gideon South Watch"
+    }
+   ]
+  },
+  {
+   "room": "Home33",
+   "use": "home",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "the judge's locked drawer of private letters and money"
+    }
+   ]
+  },
+  {
+   "room": "HomeCastleBankTallyHouse",
+   "use": "office",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "a locked chest of coin waiting to be counted"
+    }
+   ]
+  },
+  {
+   "room": "HomeCastleGateTollHouse",
+   "use": "office",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "the locked chest of toll money"
+    },
+    {
+     "kind": "knowledge",
+     "what": "the toll book says which carts leave with full loads, and when"
+    }
+   ]
+  },
+  {
+   "room": "Home32",
+   "use": "watch",
+   "gives": [
+    {
+     "kind": "trainer",
+     "what": "Captain Severus Arrius teaches One-handed up to Journeyman when he is off duty",
+     "person": "Captain Severus Arrius"
+    },
+    {
+     "kind": "treasure",
+     "what": "a locked chest of watch armour"
+    }
+   ]
+  },
+  {
+   "room": "Home34",
+   "use": "workshop",
+   "gives": [
+    {
+     "kind": "trader-apothecary",
+     "what": "swamp herbs by the basket from Neeta Kur",
+     "person": "Neeta Kur"
+    },
+    {
+     "kind": "knowledge",
+     "what": "she says where round Hixinoag the best herbs grow"
+    }
+   ]
+  },
+  {
+   "room": "Home22",
+   "use": "home",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "a locked chest with her takings from the pottery stall"
+    }
+   ]
+  },
+  {
+   "room": "Home31",
+   "use": "library",
+   "gives": [
+    {
+     "kind": "spell-tome",
+     "what": "a spell book left with him to copy"
+    },
+    {
+     "kind": "skill-book",
+     "what": "a book on enchanting on his writing desk"
+    }
+   ]
+  },
+  {
+   "room": "HomeDyer",
+   "use": "shop",
+   "gives": [
+    {
+     "kind": "trader-apothecary",
+     "what": "madder, berries and mineral dyes from Dyes-Her-Hands, all of use at an alchemy bench",
+     "person": "Dyes-Her-Hands"
+    }
+   ]
+  },
+  {
+   "room": "HomeUpperGateEelSeller",
+   "use": "home",
+   "gives": []
+  },
+  {
+   "room": "HomeUpperGateHerbDryer",
+   "use": "workshop",
+   "gives": [
+    {
+     "kind": "trader-apothecary",
+     "what": "dried herbs by the bundle from Tsalla-Mei, at the stall outside",
+     "seq": 20
+    },
+    {
+     "kind": "knowledge",
+     "what": "Hul-Xeeth says which two of the drying herbs make a potion together"
+    }
+   ]
+  },
+  {
+   "room": "Home17",
+   "use": "workshop",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "a locked chest of seed and rare herbs, its key on the nail above"
+    },
+    {
+     "kind": "trader-apothecary",
+     "what": "sorted herbs and fungus from Oleen-Ta, at her stall in the Spice market",
+     "seq": 23
+    }
+   ]
+  },
+  {
+   "room": "Home36",
+   "use": "home",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "the Speaker's locked cabinet of family jewels"
+    }
+   ]
+  },
+  {
+   "room": "HomeHerbalist",
+   "use": "shop",
+   "gives": [
+    {
+     "kind": "trader-apothecary",
+     "what": "herbs and potions from Meeh-Sei",
+     "seq": 7
+    },
+    {
+     "kind": "alchemy-lab",
+     "what": "a bench to make potions at",
+     "seq": 8
+    }
+   ]
+  },
+  {
+   "room": "Home35",
+   "use": "home",
+   "gives": [
+    {
+     "kind": "way-on",
+     "what": "a spare key to the Company's strongroom"
+    },
+    {
+     "kind": "treasure",
+     "what": "a locked chest with his pay"
+    }
+   ]
+  },
+  {
+   "room": "HomeWeaver",
+   "use": "shop",
+   "gives": [
+    {
+     "kind": "trader-clothier",
+     "what": "robes, hoods and plain clothes from Gemma Ruso",
+     "person": "Gemma Ruso"
+    },
+    {
+     "kind": "treasure",
+     "what": "a locked chest of her fine linen"
+    }
+   ]
+  },
+  {
+   "room": "RiverCabin",
+   "use": "ship",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "the captain's locked strongbox"
+    },
+    {
+     "kind": "knowledge",
+     "what": "the captain's charts mark wrecks in the bay"
+    }
+   ]
+  },
+  {
+   "room": "CoastHold",
+   "use": "ship",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "a locked crate of Soulrest cargo"
+    }
+   ]
+  },
+  {
+   "room": "SaltHold",
+   "use": "ship",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "a locked chest with the pay for the river stations"
+    }
+   ]
+  },
+  {
+   "room": "PlaitCabin",
+   "use": "ship",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "a visitor's locked dry locker"
+    }
+   ]
+  },
+  {
+   "room": "BathInn",
+   "use": "inn",
+   "gives": [
+    {
+     "kind": "trader-innkeeper",
+     "what": "food, wine and ale from Junia Seeleesh",
+     "seq": 9
+    },
+    {
+     "kind": "inn-room",
+     "what": "a bed for the night",
+     "seq": 10
+    },
+    {
+     "kind": "cooking-pot",
+     "what": "a pot to cook at",
+     "seq": 16
+    }
+   ]
+  },
+  {
+   "room": "Shopfloor",
+   "use": "shop",
+   "gives": [
+    {
+     "kind": "trader-general",
+     "what": "lockpicks, torches, tools and potions from Titus Faenius",
+     "seq": 2
+    },
+    {
+     "kind": "treasure",
+     "what": "his locked takings"
+    }
+   ]
+  },
+  {
+   "room": "Home15",
+   "use": "workshop",
+   "gives": [
+    {
+     "kind": "trader-general",
+     "what": "candles, torches and lamp oil from Dips-the-Wick",
+     "person": "Dips-the-Wick"
+    }
+   ]
+  },
+  {
+   "room": "Home38",
+   "use": "store",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "a locked box of pearls from the day's shellfish"
+    },
+    {
+     "kind": "trader-innkeeper",
+     "what": "eel, salt-fish and shellfish from Tavius Sharp-Tooth, at his stall in the fish court",
+     "seq": 22
+    }
+   ]
+  },
+  {
+   "room": "Home39",
+   "use": "workshop",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "a locked box where the cutters put the pearls and rings they find in the fish"
+    }
+   ]
+  },
+  {
+   "room": "Home24",
+   "use": "workshop",
+   "gives": [
+    {
+     "kind": "trader-innkeeper",
+     "what": "smoked eel and river fish from Smokes-the-Eel, at his stall in the fish court",
+     "seq": 21
+    }
+   ]
+  },
+  {
+   "room": "Retreat",
+   "use": "temple",
+   "gives": [
+    {
+     "kind": "skill-book",
+     "what": "a book on restoration on the priestess's shelf"
+    },
+    {
+     "kind": "treasure",
+     "what": "her small locked chest"
+    }
+   ]
+  },
+  {
+   "room": "Home19",
+   "use": "home",
+   "gives": [
+    {
+     "kind": "skill-book",
+     "what": "a book on speech and song beside her stool"
+    }
+   ]
+  },
+  {
+   "room": "Home27",
+   "use": "home",
+   "gives": [
+    {
+     "kind": "trainer",
+     "what": "Earanwe teaches Conjuration up to Expert, at home in the evening",
+     "person": "Earanwe"
+    },
+    {
+     "kind": "treasure",
+     "what": "her locked chest of soul gems"
+    }
+   ]
+  },
+  {
+   "room": "Dibellaseum",
+   "use": "temple",
+   "gives": [
+    {
+     "kind": "shrine-blessing",
+     "what": "a blessing at Dibella's altar, which also cures disease",
+     "seq": 12
+    },
+    {
+     "kind": "trader-spells",
+     "what": "spell books of Restoration and Illusion from Calvia Ennodius",
+     "seq": 11
+    },
+    {
+     "kind": "trainer",
+     "what": "Calvia Ennodius teaches Restoration up to Journeyman",
+     "seq": 14
+    }
+   ]
+  },
+  {
+   "room": "Vesting",
+   "use": "temple",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "the temple's locked offering chest"
+    }
+   ]
+  },
+  {
+   "room": "HomeCompany",
+   "use": "office",
+   "gives": [
+    {
+     "kind": "trader-spells",
+     "what": "spell books of Destruction and Conjuration from Earanwe",
+     "seq": 18
+    },
+    {
+     "kind": "treasure",
+     "what": "the Company's locked strongroom"
+    }
+   ]
+  },
+  {
+   "room": "Lodge1",
+   "use": "home",
+   "gives": [
+    {
+     "kind": "knowledge",
+     "what": "Jeela-Ruus tells a stranger who lives in which lodge and what each one makes or sells"
+    }
+   ]
+  },
+  {
+   "room": "Lodge2",
+   "use": "workshop",
+   "gives": [
+    {
+     "kind": "trainer",
+     "what": "Hixal, who cuts net needles from bone, teaches Lockpicking up to Journeyman",
+     "person": "Hixal"
+    },
+    {
+     "kind": "trader-general",
+     "what": "bone lockpicks and small tools from Hixal",
+     "person": "Hixal"
+    }
+   ]
+  },
+  {
+   "room": "Lodge3",
+   "use": "home",
+   "gives": []
+  },
+  {
+   "room": "Lodge4",
+   "use": "home",
+   "gives": [
+    {
+     "kind": "knowledge",
+     "what": "Seeks-Kesh's channel chart shows where the bay's wrecks lie"
+    },
+    {
+     "kind": "treasure",
+     "what": "a locked box of ferry money"
+    }
+   ]
+  },
+  {
+   "room": "Lodge5",
+   "use": "hall",
+   "gives": [
+    {
+     "kind": "cooking-pot",
+     "what": "the shared pot, which anyone may cook at"
+    },
+    {
+     "kind": "harvest-common",
+     "what": "roots, fish and herbs free to whoever eats there"
+    }
+   ]
+  },
+  {
+   "room": "Lodge6",
+   "use": "workshop",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "a locked chest of finished cord and the roper's money"
+    }
+   ]
+  },
+  {
+   "room": "Lodge7",
+   "use": "shop",
+   "gives": [
+    {
+     "kind": "trader-apothecary",
+     "what": "river herbs found nowhere else in the city from Ree-Sheeh",
+     "person": "Ree-Sheeh"
+    }
+   ]
+  },
+  {
+   "room": "Lodge8",
+   "use": "workshop",
+   "gives": [
+    {
+     "kind": "trader-fletcher",
+     "what": "bows and arrows from Moon-Shell, who shapes them on the paddle horse",
+     "person": "Moon-Shell"
+    }
+   ]
+  },
+  {
+   "room": "Lodge9",
+   "use": "office",
+   "gives": [
+    {
+     "kind": "knowledge",
+     "what": "the tide ledger says which boats lie loaded in the harbour tonight"
+    }
+   ]
+  },
+  {
+   "room": "Gaol",
+   "site": "giovesse",
+   "use": "ruin",
+   "gives": [
+    {
+     "kind": "boss-chest",
+     "what": "the gaoler's chest in Tavia's old cell",
+     "seq": 0
+    }
+   ]
+  },
+  {
+   "room": "Outshut1",
+   "site": "giovesse",
+   "use": "lodging",
+   "gives": [
+    {
+     "kind": "free-bed",
+     "what": "a squatter's bedroll nobody minds a stranger using",
+     "seq": 1
+    }
+   ]
+  },
+  {
+   "room": "Outshut2",
+   "site": "giovesse",
+   "use": "home",
+   "gives": [
+    {
+     "kind": "knowledge",
+     "what": "Neetra-Lai says how to open the hatch at Gideon South Watch"
+    }
+   ]
+  },
+  {
+   "room": "Outshut3",
+   "site": "giovesse",
+   "use": "home",
+   "gives": [
+    {
+     "kind": "harvest-common",
+     "what": "yams from her hut beds",
+     "seq": 2
+    }
+   ]
+  },
+  {
+   "room": "WatchCellar",
+   "site": "imperial-ruin-m25-m85",
+   "use": "hideout",
+   "gives": [
+    {
+     "kind": "boss-chest",
+     "what": "the smugglers' strongroom chest",
+     "seq": 2
+    }
+   ]
+  }
  ]
 }

@@ -63,7 +63,11 @@ the plan needs it (`place-light`, The fittings already there).
 Each step's output is a file in the lane's scratch, so an interrupted loop resumes at the step it reached.
 
 1. **The whole place.** `python -m tools.places programme room <place> <room>` prints everything the records say of a
-   room: who lives, works and visits there and when, its services and stock, its quest spots, law and promises
+   room: who lives, works and visits there and when, its services and stock, its quest spots, law and promises, and
+   what it gives the player (`for_the_player`, `place-design`'s row for it). What it gives is planned first, where a
+   player who walks in finds it: the counter with room in front of it, the teacher's floor, the bed apart from the
+   keeper's, the locked chest in its corner, the book on its shelf. A room with no row is not furnished: it goes back
+   to `place-design`
    ([what a description takes from the records](../../../docs/design/place-programme.md)). `python -m tools.places building <place> <room>` lists the cells and floors that make the
    one place this room belongs to; the source's or kit's records say how they join. Write the whole-place plan by
    [what goes in a room](../../../docs/design/room-programme.md), The whole place first, with the family

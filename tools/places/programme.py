@@ -71,6 +71,13 @@ def page(doc: dict) -> str:
             if n["todo"]:
                 out += ["", f"To do{', ' + BY[n['by']] if n['by'] else ''}: {n['todo']}"]
             out += [""]
+    if doc.get("rooms"):
+        out += ["## What each room gives the player", "",
+                "Every door earns its opening. The room is furnished for the use in this table, with the thing it gives in "
+                "its place: a shop's counter and goods, a locked chest, the book on its shelf, the spare bed.", "",
+                "| Room | What it is | What it gives the player |", "|---|---|---|"]
+        out += [f"| `{r['room']}` | {r['use']} | {'; '.join(g['what'] for g in r['gives']) or 'nothing'} |" for r in doc["rooms"]]
+        out += [""]
     out += ["## The people who need a bed and a place to work", "",
             "| Who | What they do | People | Sleeps in | Works at | Their day | Firm | State |",
             "|---|---|---|---|---|---|---|---|"]
@@ -116,6 +123,7 @@ def _at(person: dict, space: str) -> list[dict]:
 def room(place: str, space: str) -> dict:
     """Everything the records say of one space of a drafted place: what its description is written from."""
     base, sources = ROOT / "newworld/places" / place, ROOT / "newworld/sources"
+    from tools.places import serves
     if not (base / "spaces" / space).is_dir():
         raise SystemExit(f"programme: {place} has no space {space!r}")
     said = {p["id"]: p for p in _doc(sources / "people" / f"{place}.json").get("people", [])}
@@ -154,6 +162,7 @@ def room(place: str, space: str) -> dict:
         "promises": [{k: r.get(k) for k in ("id", "what", "verdict", "why")} for r in _rows(base / "promises.jsonl")
                      if r.get("person") in ids or refs & set(r.get("refs") or [])
                      or space in f"{r.get('what')} {r.get('why')}".split()],
+        "for_the_player": next((r for r in serves.rows(place) or [] if r["room"] == space), None),
         "needs": [n for n in programme["needs"] if space in n["where"]]}
 
 
@@ -207,6 +216,8 @@ def check_programme(doc: dict, kit: list[Path] = ()) -> list[str]:
     out, ids = [], [n["id"] for n in doc["needs"]]
     out += [f"need {i} is written twice" for i in sorted({i for i in ids if ids.count(i) > 1})]
     given = {g for n in doc["needs"] for g in n.get("gives") or []}
+    # a give a room's own row delivers has its place already (tools/places/serves.py)
+    given |= {f"{r.get('site') or doc['place']}/{g['seq']}" for r in doc.get("rooms") or [] for g in r["gives"] if "seq" in g}
     told = {k for n in doc["needs"] for k in n.get("story") or []}
     for site in doc["sites"]:
         have = {f"{site}/{g['seq']}": g for g in _db("place_give", site)}

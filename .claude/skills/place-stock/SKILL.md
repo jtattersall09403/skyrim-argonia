@@ -233,9 +233,9 @@ larder in one room.
 trade, faith or story, never a book that fits no one there (a history of the Empire in a reed-cutter's hut). A home
 holds one to three common books; a bookseller, a library, a scribe, a temple or a council hall holds many, still one
 copy of each unless the work is meant to be widely kept and the place is its home, and even then each copy is placed
-differently. Never a whole series outside a bookseller's or a library. A skill book only where its keeper has the
-skill (a trainer, or someone whose story gives it), most rooms none, the exceptional room one, and never the same one
-in a nearby place. `interiors <place> check` names two copies of one book in a room and more than three in a home.
+differently. Never a whole series outside a bookseller's or a library. A skill book only where the
+room's row in the programme gives one (its keeper has the skill: a trainer, a master of the trade, a scholar), most
+rooms none, and never the same one twice in a place or in a nearby one. `interiors <place> check` names two copies of one book in a room and more than three in a home.
 
 **Unique and quest things** stay where their story placed them: never a source's unique or another quest's thing in a
 room of ours. The split takes them out, section 2: an item whose maker attached a story script (a book that sets a
@@ -296,6 +296,11 @@ Give every row a `why` that names the facts it stands on. Add `cites` where a ho
 the lore.
 
 ## 6. Deliver every promise
+
+`python -m tools.places serves <place> --owed` lists what each room is designed to give and does not yet hold
+(`place-design`, What each door gives). The lines marked `stock` are yours: a locked container in that room, its lock
+and coin from its owner's wealth, with something in it worth the lock; a skill book lying in that room, of the skill
+the row says.
 
 `python3 -m tools.newworld.stockdb promises <place>` lists each `place_give` row and what delivers it. Loot,
 treasure and gold-hoard promises are yours: deliver each with a container or loose thing at the right tier, and a

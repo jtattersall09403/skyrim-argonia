@@ -198,6 +198,8 @@ def _check(place_id: str, bundles: Path, places: Path, gives: list | None, mode:
     bad += unresolved(pdir, bases)
     from tools.places import design_table            # the place's design table names buildings and doors that stand
     bad += [f"design table: {b}" for b in design_table.faults(place_id, pdir)]
+    from tools.places import serves                  # every building gives the player something; homes and shut doors few
+    bad += serves.faults(place_id, places)
     from tools.places.draft import promised
     unwanted = promised.drops(src.exterior.refs, bases, promised.record(place_id), (place.get("draft") or {}).get("add"))
     for r in refs:
@@ -1034,7 +1036,7 @@ def scoped(place_id: str, names: set[str], bundles: Path = io.BUNDLES, places: P
            spaces: set[str] | None = None, rows: set[str] | None = None) -> list[str]:
     """The rules named, alone, over the place as it stands, every red at once: seat (each exterior piece at the height
     its seat rule gives), life (people at their work, shops open, R28 to R34), doors (every door of every space),
-    glaze (the rooms' plain walls), floating (nothing floating, buried or a stand-in), lights (each light with its
+    glaze (the rooms' plain walls), serves (what each building gives the player), floating (nothing floating, buried or a stand-in), lights (each light with its
     fixture, a hanging lantern on its limb), signs (each sign and post fixed by its triangles, clear of a head),
     ways (every walk clear of solid pieces by their real shapes, tools/places/ways.py), promises (the promise list),
     blocks (a kit city's street blocks as its pieces stand and are modelled, tools/places/kit_blocks.py). `spaces`:
@@ -1083,6 +1085,9 @@ def scoped(place_id: str, names: set[str], bundles: Path = io.BUNDLES, places: P
     if "glaze" in names:
         from tools.places import rulings
         out += rulings.check_place(place_id, places)
+    if "serves" in names:
+        from tools.places import serves
+        out += serves.faults(place_id, places)
     if "lights" in names:
         out += light_checks(pdir, place, src, bases, refs)
         from tools.places.draft import hang

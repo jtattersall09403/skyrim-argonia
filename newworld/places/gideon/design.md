@@ -133,82 +133,13 @@ Argonian and a quarter Imperial, near the zone's shares (74 and 16 in a hundred)
 Imperial as the lore has them (`story/lore/gideon.md`). The kit's signs and banners stay as he authored them; the
 Company's cog cloth is its own banner, so ours is not added.
 
-## Counted against the yardsticks
+## What each door gives
 
-- 19 of the 61 rooms are only homes (31%). Skyrim's cities run nearer a fifth; Gideon's kit made most of its
-  tenements workshops with their household upstairs, so a further 26 homes hold a trade a player can watch.
-- Open by day without a lock: the temple and its vestry, the baths, the store, the herbalist, the forge, the Company
-  hall, the mansion, the courthouse, the records, the custody house, the eating house, the bakery, the laundry, the
-  wash room, the fish rooms and the water district's cookhouse, beside the trades' workshops in their working hours.
-- Every building holds something: a trade at work, a trainer, a merchant, a household chest, a way on.
-- Locks follow the household's wealth (place-rooms): Gideon is rich (P5), so its rich houses carry Adept and Expert
-  locks.
-
-## The table of buildings
-
-| No. | Quarter | Name on the door | Space | What it is | Who works it | Open | What rewards going in |
-|---|---|---|---|---|---|---|---|
-| 1 | Arena and south plaza | Arcade Bakery | Home21 | home of Pullus Deeh; arcade baker | - | private home, locked by its household's lock | the household's own things and chest |
-| 2 | Arena and south plaza | Arcade Eating House | Home28 | home of Sabina Hissel; keeper of the arcade eating house | Sabina Hissel (keeper of the arcade eating house, 10-21) | private home, locked by its household's lock | the household's own things and chest; their trade's work in view |
-| 3 | Arena and south plaza | Arena Forge | SmithyShop | the town smith by the arena: sales rail, forge, grindstone, armour bench | Gaxeel Ironhand (the town smith by the arena, the Company's smith, 8-20) | 8-20 | steel and Imperial weapons, light and heavy armour, ingots; forge, grindstone and armour bench |
-| 4 | Arena and south plaza | Fighters' Lodging | Home41 | home of Khajiit-Who-Strikes; the Ruction Ring's novice fighter | - | private home, locked by its household's lock | the household's own things and chest |
-| 5 | Arena and south plaza | Lamp Repairer's House | Home30 | home of Gaxeel Ironhand; the town smith by the arena, the Company's smith | - | private home, locked by its household's lock | the household's own things and chest |
-| 6 | Arena and south plaza | Letter Writer's House | Home16 | home of Ovinius Calo; relic dealer at the south arena yard's stall | - | private home, locked by its household's lock | the household's own things and chest |
-| 7 | Arena and south plaza | Nerva House | Home18 | home of Cassius Nerva; spice broker and merchant councillor | - | private home, locked by its household's lock | the household's own things and chest |
-| 8 | Arena and south plaza | Pilgrim Mender's | Home29 | home of Faustina Ree; mender of pilgrims' and fighters' gear | - | private home, locked by its household's lock | the household's own things and chest |
-| 9 | Arena and south plaza | Pilgrims' Wash Room | Home40 | home of Drusus Faleria; a fixer of the Ruction Ring | - | private home, locked by its household's lock | the household's own things and chest |
-| 10 | Arena and south plaza | Ruction Ring | RuctionHall | the fighting hall under the arena, with Drusus Faleria's screened counter | Drusus Faleria (a fixer of the Ruction Ring, always) | 18-4 (bouts by night); the fixer's counter always | bouts to watch, Drusus Faleria who buys stolen goods |
-| 11 | Arena and south plaza | Spice Mill | Home26 | home of Vibius Tsaxi; seed sorter of the garden ward | - | private home, locked by its household's lock | the household's own things and chest |
-| 12 | Arena and south plaza | Tsaxi House | Home20 | home of Heem-Tolu; keeper of the rootworm stop | - | private home, locked by its household's lock | the household's own things and chest |
-| 13 | Civic hill | Gideon Courthouse | HearingHall | the working civic court: public benches, the judge's dais, the clerks' gallery | Hortensia Vel (judge of the civic court, 8-18) | 8-18 | a case in session, the Hist-cutting deed case on the bench, the court's records |
-| 14 | Civic hill | Governor's Mansion | CouncilSeat | the civic council's seat: petition hall below, council chamber above; the Speaker, the steward and the judge lodge in the delegation wing | Aurelia Hul-Keeth (Speaker of the civic council, 8-18), Cassius Nerva (spice broker and merchant councillor, 8-18) | 8-18 public; locked by night | the Speaker's Expert Speech training (her merchant councillor at the spice broker's), petitions, the council's hooks; a locked strongbox in the minute room |
-| 15 | Civic hill | Hall of Records | Archive | the court's overflow archive of deeds and registers | Lucan Severinus (copyist and scholar of old inscriptions, 9-17) | 8-18 | the city registry: deeds, the Hist garden's deed, old names; skill books on the stacks |
-| 16 | Coach Gate and the east curtain | Carter's House | Home14 | home of Ma'zahra; carter at the Coach Gate | - | private home, locked by its household's lock | the household's own things and chest |
-| 17 | Coach Gate and the east curtain | Castle Bank | Home25 | home of Flavia Castellan; master of the Castle Bank counting house | Yusra at-Hadri (tally clerk of the Castle Bank, 8-18), Wets-the-Ink (tally clerk of the Castle Bank, 8-18), Flavia Castellan (master of the Castle Bank counting house, 8-18) | by day (its trade) | the household's own things and chest; their trade's work in view |
-| 18 | Coach Gate and the east curtain | Cobbler's House | Home37 | home of Uta-Meeh; cobbler of the east wall | Uta-Meeh (cobbler of the east wall, 8-18) | private home, locked by its household's lock | the household's own things and chest; their trade's work in view |
-| 19 | Coach Gate and the east curtain | Courier's House | Home23 | home of Faendir; road courier | - | private home, locked by its household's lock | the household's own things and chest |
-| 20 | Coach Gate and the east curtain | Custody House | Custody | the watch's jail: search lobby, guard desk, two cells, warders' bunks and the evidence store | a guard (a warder of the custody house, shift), a guard (a warder of the custody house, shift) | always (guards) | the jail, the stolen goods chest, a prisoner's belongings |
-| 21 | Coach Gate and the east curtain | Factor's House | HomeCastleBankFactors | home of Nuxal-Tei, Varro Hixeet; factor of the Topal Bay Company; harbour officer of the port customs | - | private home, locked by its household's lock | the household's own things and chest |
-| 22 | Coach Gate and the east curtain | Packer's House | Home33 | home of Hortensia Vel; judge of the civic court | - | private home, locked by its household's lock | the household's own things and chest |
-| 23 | Coach Gate and the east curtain | Tally House | HomeCastleBankTallyHouse | home of Yusra at-Hadri, Wets-the-Ink; tally clerk of the Castle Bank | - | private home, locked by its household's lock | the household's own things and chest |
-| 24 | Coach Gate and the east curtain | Toll House | HomeCastleGateTollHouse | home of Marcia Tullus, Teeka-Vel; toll clerk of the Castle Gate; toll clerk of the Coach Gate | - | private home, locked by its household's lock | the household's own things and chest |
-| 25 | Coach Gate and the east curtain | Watch Lodging | Home32 | home of Captain Severus Arrius; captain of the Gideon watch | - | private home, locked by its household's lock | the household's own things and chest |
-| 26 | North streets by the Castle Gate | Basket Weavers' House | Home34 | home of Neeta Kur; herb-basket weaver | - | private home, locked by its household's lock | the household's own things and chest |
-| 27 | North streets by the Castle Gate | Book Stitcher's Room | Home22 | home of Ri'shana; seller of Onkobra pottery | - | private home, locked by its household's lock | the household's own things and chest |
-| 28 | North streets by the Castle Gate | Copyist's House | Home31 | home of Lucan Severinus; copyist and scholar of old inscriptions | - | private home, locked by its household's lock | the household's own things and chest |
-| 29 | North streets by the Castle Gate | Dye House | HomeDyer | home of Dyes-Her-Hands; cloth dyer | Dyes-Her-Hands (cloth dyer, 8-18) | private home, locked by its household's lock | the household's own things and chest; their trade's work in view |
-| 30 | North streets by the Castle Gate | Eel Seller's House | HomeUpperGateEelSeller | home of Neetra-Ussa, Okeel-Wan; eel fisher; eel seller from Giovesse | - | private home, locked by its household's lock | the household's own things and chest; their trade's work in view |
-| 31 | North streets by the Castle Gate | Herb Dryer's House | HomeUpperGateHerbDryer | home of Tsalla-Mei, Hul-Xeeth; herb dryer | Hul-Xeeth (herb dryer, 7-17) | private home, locked by its household's lock | the household's own things and chest; their trade's work in view |
-| 32 | North streets by the Castle Gate | Herb Sorters' House | Home17 | home of Oleen-Ta; herb sorter | - | private home, locked by its household's lock | the household's own things and chest |
-| 33 | North streets by the Castle Gate | Ink Maker's House | Home36 | home of Aurelia Hul-Keeth; Speaker of the civic council | - | private home, locked by its household's lock | the household's own things and chest |
-| 34 | North streets by the Castle Gate | Marsh Physic | HomeHerbalist | a Lukiul herbalist's shop and home: counter, alchemy lab, drying loft | Meeh-Sei (herbalist of Marsh Physic, 8-20) | 8-20 | swamp herbs and potions, an alchemy lab |
-| 35 | North streets by the Castle Gate | Net Knotter's House | Home35 | home of Hamid al-Tarik; the Company's sworn guard | - | private home, locked by its household's lock | the household's own things and chest |
-| 36 | North streets by the Castle Gate | Weaver's House | HomeWeaver | home of Gemma Ruso; linen weaver | Gemma Ruso (linen weaver, 8-18) | private home, locked by its household's lock | the household's own things and chest; their trade's work in view |
-| 37 | Quay and moored boats | Coaster's Cabin | RiverCabin | the Soulrest coaster's stern cabin: chart bench and the captain's berth | - | private | the captain's charts and strongbox |
-| 38 | Quay and moored boats | Coaster's Hold | CoastHold | the cargo hold of the Soulrest coaster moored at the quay | - | private | Soulrest cargo, the coaster's stores |
-| 39 | Quay and moored boats | Salt Lighter's Hold | SaltHold | the hold of the salt lighter bound for the Naka-Desh river stations | - | private | salt and iron bound upriver |
-| 40 | Quay and moored boats | Tide-Born Shelter | PlaitCabin | the reed shelter of a Tide-Born twin canoe tied up in the harbour | - | private | a visitor's dry lockers |
-| 41 | Temple, baths and harbour | Blackwood Baths | BathInn | the bathhouse inn on Blackwood Way: counter, hearth, warm mud pools, a rented room upstairs | Junia Seeleesh (keeper of the Blackwood Baths, always) | always | food a foreign stomach can manage, wine and ale, a rented bed, the cooking pot at the hearth |
-| 42 | Temple, baths and harbour | Blackwood Way Provisions | Shopfloor | a Nibenese general store: tool counter, pottery bays, secure stock, the keepers' rooms above | Titus Faenius (keeper of Blackwood Way Provisions, 8-20) | 8-20 | Leyawiin's goods (lockpicks, torches, iron tools, Imperial potions) and Onkobra red-clay pottery |
-| 43 | Temple, baths and harbour | Chandler's House | Home15 | home of Dips-the-Wick; chandler to the temple | - | private home, locked by its household's lock | the household's own things and chest |
-| 44 | Temple, baths and harbour | Eel Dealer's House | Home38 | home of Tavius Sharp-Tooth; quay eel dealer | - | private home, locked by its household's lock | the household's own things and chest |
-| 45 | Temple, baths and harbour | Fish Cutting Room | Home39 | a workroom | Okeel-Wan (eel fisher: the quay 7-12, here 13-17) | open by day | the household's own things and chest |
-| 46 | Temple, baths and harbour | Fish Smokehouse | Home24 | home of Smokes-the-Eel; fish smoker | - | private home, locked by its household's lock | the household's own things and chest |
-| 47 | Temple, baths and harbour | Priestess's Cell | Retreat | the priestess's quiet cell in the south cloister | - | private | her own books and a prayer bench |
-| 48 | Temple, baths and harbour | Quayside Laundry | Home19 | home of Ysolde Marrec; the temple's bard and singer | - | private home, locked by its household's lock | the household's own things and chest |
-| 49 | Temple, baths and harbour | Rope Splicer's House | Home27 | home of Earanwe; the Company's mage | - | private home, locked by its household's lock | the household's own things and chest |
-| 50 | Temple, baths and harbour | Temple Vestry | Vesting | the north vesting room: vestments and temple linen | - | always | temple linen, a chest of offerings |
-| 51 | Temple, baths and harbour | Temple of Dibella | Dibellaseum | the temple in the former Martius manor: the altar of Dibella, the priestess's study, a choir stair | Calvia Ennodius (priestess of Dibella, 8-20), Ysolde Marrec (the temple's bard and singer, 10-18) | always | the altar's blessing, Restoration and Illusion tomes and training from the priestess, temple music |
-| 52 | Temple, baths and harbour | Topal Bay Company House | HomeCompany | the Company's harbour house: the factor's hall, the mage's counter, a locked strongroom | Opilia Cassena (Master of the Topal Bay Company, 8-20), Earanwe (the Company's mage, 8-20), Hamid al-Tarik (the Company's sworn guard, 8-20), Nuxal-Tei (factor of the Topal Bay Company, 8-18) | 8-20 (hall and counter) | Destruction and Conjuration tomes to Adept from the Company mage; the Company's work; a locked strongroom |
-| 53 | Water district | Hixal's Lodge | Lodge2 | home of Hixal; net-needle maker | Hixal (net-needle maker, 8-18) | private home, locked by its household's lock | the household's own things and chest; their trade's work in view |
-| 54 | Water district | Jeela-Ruus's Lodge | Lodge1 | home of Jeela-Ruus, Paxa; landing guide; the landing guide's child | Paxa (the landing guide's child, 8-18) | private home, locked by its household's lock | the household's own things and chest; their trade's work in view |
-| 55 | Water district | Moon-Shell's Lodge | Lodge8 | home of Moon-Shell; paddle maker | Moon-Shell (paddle maker, 8-18) | private home, locked by its household's lock | the household's own things and chest; their trade's work in view |
-| 56 | Water district | Ree-Sheeh's Lodge | Lodge7 | home of Ree-Sheeh; herb-boat keeper | Ree-Sheeh (herb-boat keeper, 8-18) | private home, locked by its household's lock | the household's own things and chest; their trade's work in view |
-| 57 | Water district | Seeks-Kesh's Lodge | Lodge4 | home of Seeks-Kesh; channel pilot and the Soulrest coaster's pilot | - | private home, locked by its household's lock | the household's own things and chest |
-| 58 | Water district | Tsux-Nei's Lodge | Lodge6 | home of Tsux-Nei; fibre dresser | Tsux-Nei (fibre dresser, 8-18) | private home, locked by its household's lock | the household's own things and chest; their trade's work in view |
-| 59 | Water district | Uxith-Tal's Lodge | Lodge9 | home of Uxith-Tal; tide watcher | Uxith-Tal (tide watcher, always-day) | private home, locked by its household's lock | the household's own things and chest; their trade's work in view |
-| 60 | Water district | Water District Cookhouse | Lodge5 | a workroom | - | private home | the household's own things and chest |
-| 61 | Water district | Weesha-Tel's Lodge | Lodge3 | home of Weesha-Tel; canoe-cloth mender | Weesha-Tel (canoe-cloth mender, 8-18) | private home, locked by its household's lock | the household's own things and chest; their trade's work in view |
+Each room's use and what it gives the player are the `rooms` of `newworld/sources/programmes/gideon.json`; `python -m
+tools.places serves gideon --table` prints them with each room's people and hours, and `serves gideon` counts them.
+Of the 61 rooms, 14 are homes and nothing more (23%). The other household rooms are also the shop, workshop, store or
+office of whoever lives there: Uta-Meeh sells boots, Moon-Shell bows, Hixal teaches Lockpicking, the bank's clerks count
+the city's coin at home. The kit's rooms, spots and signs are as built; a shop with no sign is told of in talk.
 
 ## Designed and not yet built
 

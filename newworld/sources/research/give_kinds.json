@@ -344,5 +344,32 @@
    "delivers": "A living Hist that speaks gives one lasting greater power, once, at its scar, for a deed done for its people (detail: the power and the deed; newworld/sources/magic/magic.json, communion).",
    "evidence": "Skyrim's word walls (60 placed) and the Greybeards' word-giving: a power learnt once at a place; ours by the learn_power block."
   }
+ ],
+ "room_kinds_rule": "Kinds only a room of a place gives (the rooms of its programme, tools/places/serves.py), beside the kinds above; never a place record's give.",
+ "room_kinds": [
+  {
+   "id": "quest",
+   "group": "knowledge",
+   "name": "A quest's part",
+   "delivers": "A quest that exists (its id) starts, moves on or ends here."
+  },
+  {
+   "id": "way-on",
+   "group": "travel",
+   "name": "A way on",
+   "delivers": "A second door, a hatch, a stair or a passage that takes the player somewhere the street does not."
+  },
+  {
+   "id": "law",
+   "group": "knowledge",
+   "name": "The law's business",
+   "delivers": "A sentence served, a fine paid, or the chests where a prisoner's own things and stolen goods lie."
+  },
+  {
+   "id": "knowledge",
+   "group": "knowledge",
+   "name": "Knowledge to act on",
+   "delivers": "A person's talk, a note or a ledger that tells the player a thing they can use: where a prize lies, who wants something, a way past a guard, a recipe."
+  }
  ]
 }

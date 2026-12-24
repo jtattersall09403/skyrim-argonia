@@ -11,7 +11,8 @@ place's own files hold those facts and every description of a room or a street i
 - **What the builders read**: `cities/<city>/PROGRAMME.md` and `programme.json` on the main branch of the kit
   repository, made by `python -m tools.places programme export <place> --to <the kit's cities/<city>>` and never
   edited there. The builders cannot open this repository, so the export leaves out our file references.
-- **What the builders write back**: `serves`, a list of need ids, on each building, room and outdoor space.
+- **What the builders write back**: `serves`, a list of need ids, on each building, room and outdoor space, and
+  `gives`, what each room gives the player.
 
 ## What is in it
 
@@ -20,6 +21,7 @@ place's own files hold those facts and every description of a room or a street i
 | `who`, `rule` | the peoples, how they live, who rules, the law | the place record's notes, `held_by`, `demographics`, `influences`; the lore; `place_law` |
 | `needs` | each building, room, spot or street the place must have, what must be true of it, `firm` or `soft`, where it is in the kit, whether it is met | the record's gives (`gives`: `<site>/<seq>`), the stories' "What each quest needs of its places" tables (`story`: the keys `needs open` prints), the quest records' placements, `ties.jsonl`, `place-law`, his rulings |
 | `people` | each person or group with a role: where they sleep, where they work, their day, how many beds | the quest records, the gives, the ties, the record's people note |
+| `rooms` | every room behind a door from outside: its `use`, and its `gives`, what the player gets, uses or learns there (`tools/places/serves.py` holds the shape); a fort built with the city has its rows here under its `site` | `place-design`, What each door gives |
 | `day` | the hours a usual person keeps, so the spots for a meal, a drink, a prayer, a wash and a seat | `place-npcs` |
 | `forbidden` | what must not be there | the law, the lore, his rulings |
 | `soft` | the estimates the build overwrites | the record's population and footprint |
@@ -48,7 +50,9 @@ It gives the people with a role; the rest of the cast is ordered by `place-peopl
    people rows (`place-people`), each promise row takes its need, and from then on the place's own files are the truth.
 
 The line for every kit brief: "Read `cities/<city>/PROGRAMME.md` on main before you plan a room or a street, write
-`serves` on each building, room and space, and say on your pull request what cannot fit."
+`serves` on each building, room and space, write `gives` on each room from its table of what the room gives the player,
+and say on your pull request what cannot fit. A room that gives the player nothing is a fault of the design unless it
+is one of the few plain homes."
 
 ## What a description of a room or a street takes from the records
 
@@ -60,6 +64,7 @@ must hold. `python -m tools.places programme room <place> <space>` prints all of
 | Who lives there: each person's people, trade, wealth, household, story | the palette, a sleeping place for each, whose things lie where, ancestor shelf or Hist charm | `newworld/sources/people/<place>.json`; `people.jsonl` (`home`, `household`) |
 | Who works there and at what hours | the station, its working side, a seat for the one who waits | `people.jsonl` (`work`, `routine`) |
 | Who only visits, and when: a meal, a drink, a prayer | seats and tables enough for the busiest hour | `routine` rows of every person whose stop is there |
+| What the room gives the player | the thing or service a player comes in for, planned first | the programme's `rooms` |
 | Services | a counter, a trainer's floor, a let bed apart from the keeper's, a pot, a lab, each usable by the player | `people.jsonl` (`services`) with `place_give` |
 | What is sold and kept | goods on show are the seller's own list; the containers and their locks | `newworld/sources/stock/places/<place>.json` (`traders`, `containers`, `loose`, `possessions`) |
 | Quest people and things | the spot stays free and is reached; the thing is not doubled by dressing; each state of the room | `quests.jsonl`, `states.jsonl` |

@@ -21,6 +21,18 @@ Ask each lane by SendMessage, in a few words (verdict, item, sha), and it keeps 
   it knows it meets them; where it is least sure. Ask for one piece of evidence (a capture, a plan drawing, a table, a
   paragraph, a test result) and look at it yourself.
 
+An agent that waits on you for a decision it could make from the files is told so at once: the rule, the check and the
+paths go to it, it decides, writes the decision down and carries on (owner, chat, 2026-12-24).
+The cloud kit sessions are lanes like any other, and theirs is the same conversation: run
+`~/.argonia/bin/cloud_sessions.sh` and read `~/.argonia/state/cloud-sessions-owed.md` (what each owes, and how to tell a
+stopped session from a working one). One whose turn has ended with work owed is sent its whole owed list in one message
+that tells it to finish and push every item without stopping to report; one that has not moved by the next tick is taken
+over by a local Opus 5.6 agent on its branch (fetch first, never force-push). Bring the file up to date. A stopped
+session is never reported to the owner as his to restart.
+Hold each lane, cloud sessions among them, to its sections of docs/rulings-for-current-work.md: pick the rows its newest
+work touches, look whether the work obeys them, and send it any row it breaks, his words verbatim. Work that has moved
+on to something the list does not cover has the rulings read again in full by the rulings-reader and the list rewritten.
+
 Reason about each answer as the most capable agent here: is the approach right for what the owner asked; will the
 result be good by his bar, and what would he object to; is there a surer or faster way, a cheaper check that catches
 the fault earlier, a decision made once, an order of work that avoids a rebuild, a tool that should exist? Guide the

@@ -48,7 +48,7 @@ The lane check judges the rows your branch changed: `tooling/check_my_place.sh <
 runs, `python -m tools.places.lanecheck`). It takes every row changed since your branch left main, runs the draft
 check's rules those rows reach (seat, lights, signs, ways, doors of the changed rooms, rooms (every thing of
 ours in a changed room on a real surface and cut into nothing, by its triangles; cured by the room's `settle`), life, glaze,
-promises, blocks (a kit city's street blocks as its pieces now stand and are modelled; cured by its last intake step,
+promises, serves, blocks (a kit city's street blocks as its pieces now stand and are modelled; cured by its last intake step,
 `python -m tools.kits.economy.blocks <the kit's places> --write`)) and prints each finding of your branch as `FAIL`; a finding main already has is printed apart as main's
 and never blocks. Run it after each hand change, not once at the end: a fault is cheapest the minute it is made.
 Helstrom with a change to its outdoor pieces: measured below. Nothing is built before landing; the place's game files
@@ -99,6 +99,14 @@ command (`git rebase origin/main`, then `python -m tools.places refresh <place>`
 - A place's people are cast by race to its record's `demographics`: a place whose people are cast has the entry in its
   record, and each race is cast within a whole person of its count, or the entry says why not (`strays`). The place's
   draft check, in `make land`, runs it; `python -m tools.places demographics <place>` shows it.
+
+- Every building gives the player something (**serves**): each room behind an outside door has its row in the `rooms`
+  of the place's programme (`newworld/sources/programmes/`), and a city's or town's shares hold: homes at most a quarter
+  (a town two fifths), at least half the doors open by day, at most a fifth of the homes empty for the player.
+  `python -m tools.places serves <place>` (a second), run by the draft check and by the lane check on a change to the
+  programme, the people or a room's `space.json`; `--owed` lists each chest, book or service designed and not yet
+  there, which is never a fault. A person moved or taken away can break it: a shop with nobody selling, a home nobody
+  lives in, a door shut by day.
 
 ## A walk, a street, an outdoor piece or the ground
 

@@ -27,6 +27,11 @@ raft, so the two stand in sight of each other.
 | Cart Pass | the hunters' house, the smokehouse, the wheelwright, the cart store |
 | The water | the Quay House, the Caravan House, the raft store, the carvers' yard and homes, the lower and upper market, the sap-seller, the Low Watch, the Thorn Gate |
 
+## What each door gives
+
+Each room's use and what it gives the player are the `rooms` of `newworld/sources/programmes/tsonac.json` (`python -m
+tools.places serves tsonac --table`). Of the 27 rooms, six are homes and nothing more (22%).
+
 ## Decisions
 
 - One person calls the rootworm at every hour and another, the tree-minder's pupil, sells spells at the hall door.

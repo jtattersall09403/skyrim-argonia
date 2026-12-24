@@ -23,6 +23,11 @@ and the rooms are on two) lists each need of the place's programme no building, 
 whose bed is not there ([place-programme](../../../docs/design/place-programme.md)). A firm need left on the list goes back to the kit
 agents before the intake; a soft one is settled by changing our records to what is built.
 
+The kit's own list of what each room gives the player (`gives` in each room's record) is read against the
+programme's `rooms` (`place-design`, What each door gives) in the same sitting, and the rows are made to say what is
+built. `python -m tools.places serves <place>` has no fault before the rooms are placed: a room with no use is
+settled while its shell is empty, never after it is furnished.
+
 ## 1. Rebuild the kit
 
 A city built on the light kit is remade by the commands in its own `cities/<city>/draft/handover.md`, and hands over

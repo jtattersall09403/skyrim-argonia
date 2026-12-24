@@ -230,7 +230,8 @@ the room; every room's arrival is taken this one way), `probe
 
 The tools name each room (`docs/design/place-studio.md`, Room names): the promise kept in it, else its household's
 head ("Ixtul-Bei's House"), else the source's name unless it is a builder's leftover. A room nothing names is your
-call in `draft.room_names` `{space: {name, why}}`, named for what a player finds inside. Run `draft names
+call in `draft.room_names` `{space: {name, why}}`, named for what a player finds inside: the use in the room's row of
+the programme (`place-design`, What each door gives), so a store is not named as a house. Run `draft names
 <place_id>` after any change to who lives or works where.
 
 The name a door out of a room shows is [place-doors](../place-doors/SKILL.md)'s (The pair, the arrival, the name,

@@ -81,6 +81,9 @@
    "source": "newworld/story/quests (npc.mn07.boatman, marker.mn07.ferry-bench, zone.mn07.thorn)",
    "gives": [
     "thorn/0"
+   ],
+   "story": [
+    "2eed61a401"
    ]
   },
   {
@@ -578,7 +581,10 @@
    "state": "part",
    "todo": "There is room for all of them. The dealer in old things has no shop: Canal25, a house with a small shop, or the Merchants' Hall would suit.",
    "by": "interior",
-   "source": "newworld/sources/ties/ties.jsonl (thorn.ash-urn-buyer, thorn.thorn-relic-seller-ring, ysan.ysan-thorn-stone-trade)"
+   "source": "newworld/sources/ties/ties.jsonl (thorn.ash-urn-buyer, thorn.thorn-relic-seller-ring, ysan.ysan-thorn-stone-trade)",
+   "gives": [
+    "thorn/22"
+   ]
   },
   {
    "id": "homes",
@@ -615,7 +621,10 @@
    "state": "met",
    "todo": "",
    "by": "",
-   "source": "newworld/story/quests (mn07)"
+   "source": "newworld/story/quests (mn07)",
+   "story": [
+    "98e7f4f72e"
+   ]
   },
   {
    "id": "fort-road",
@@ -1176,5 +1185,1060 @@
  "sites": [
   "thorn",
   "fort-thornmoth"
+ ],
+ "rooms": [
+  {
+   "room": "ThornPalace",
+   "use": "hall",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "the steward's locked strongbox"
+    },
+    {
+     "kind": "knowledge",
+     "what": "Nevena Xal-Tuun pays for the log of the ship wrecked down the coast, and more if it is still sealed"
+    }
+   ]
+  },
+  {
+   "room": "Vicecanons",
+   "use": "hall",
+   "gives": [
+    {
+     "kind": "trainer",
+     "what": "Quen-Sulei teaches Speech up to Expert",
+     "seq": 17
+    },
+    {
+     "kind": "law",
+     "what": "the locked chest of stolen goods"
+    }
+   ]
+  },
+  {
+   "room": "Vicecanons_1",
+   "use": "hall",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "a locked chest of evidence from the field cases"
+    }
+   ]
+  },
+  {
+   "room": "TollClerk",
+   "use": "office",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "the clerks' locked box of fees"
+    },
+    {
+     "kind": "knowledge",
+     "what": "Publius Voren says what each gate guard will take to look away"
+    }
+   ]
+  },
+  {
+   "room": "TollClerkReturn1",
+   "use": "library",
+   "gives": [
+    {
+     "kind": "skill-book",
+     "what": "one book among the copied papers teaches a skill"
+    },
+    {
+     "kind": "knowledge",
+     "what": "the old contracts say which houses the Dres families owned, and what was shipped out of them"
+    }
+   ]
+  },
+  {
+   "room": "OldKeep",
+   "use": "watch",
+   "gives": [
+    {
+     "kind": "law",
+     "what": "the watch's desk, where a fine is paid"
+    }
+   ]
+  },
+  {
+   "room": "OldKeepReturn1",
+   "use": "watch",
+   "gives": [
+    {
+     "kind": "free-bed",
+     "what": "a bunk whose guard is on duty"
+    }
+   ]
+  },
+  {
+   "room": "OldKeepReturn1_1",
+   "use": "watch",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "the watch's locked arms chest"
+    }
+   ]
+  },
+  {
+   "room": "Canal02Return1",
+   "use": "watch",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "the gate guards' locked chest, with the coins they were given to look away"
+    }
+   ]
+  },
+  {
+   "room": "Canal27_1",
+   "use": "watch",
+   "gives": [
+    {
+     "kind": "free-bed",
+     "what": "a bunk where the west gate's guards rest between turns"
+    }
+   ]
+  },
+  {
+   "room": "Cardruhn",
+   "use": "office",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "House Cardruhn's locked strongbox"
+    }
+   ]
+  },
+  {
+   "room": "Cardruhn_1",
+   "use": "office",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "a locked crate that is lighter than its label says"
+    },
+    {
+     "kind": "knowledge",
+     "what": "Meekus-Ra's labels show which crates go to Tear with nothing written on them"
+    }
+   ]
+  },
+  {
+   "room": "Ulvarys",
+   "use": "office",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "the counting-house's locked chest, one of the hardest locks in the city"
+    },
+    {
+     "kind": "knowledge",
+     "what": "the debt book says whose days have been bought, and for how much"
+    }
+   ]
+  },
+  {
+   "room": "StoneMarket",
+   "use": "office",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "the balance's locked box of fees"
+    },
+    {
+     "kind": "knowledge",
+     "what": "Jeer-Moza says on which road his cart of stone was smashed and its driver lost"
+    }
+   ]
+  },
+  {
+   "room": "MerchantHall",
+   "use": "shop",
+   "gives": [
+    {
+     "kind": "trader-general",
+     "what": "pots, dyes and clay bought and sold by Bralsa Hlerith",
+     "person": "Bralsa Hlerith"
+    }
+   ]
+  },
+  {
+   "room": "GuildGranary",
+   "use": "shop",
+   "gives": [
+    {
+     "kind": "trader-innkeeper",
+     "what": "saltrice by the sack and dried food from Ruxeel Peeza",
+     "person": "Ruxeel Peeza"
+    },
+    {
+     "kind": "spell-tome",
+     "what": "a spell book the Mages Guild left behind the painted wall"
+    }
+   ]
+  },
+  {
+   "room": "HideStore",
+   "use": "shop",
+   "gives": [
+    {
+     "kind": "trader-hunter",
+     "what": "hides, salt and smoked fish bought and sold by Skuleez",
+     "person": "Skuleez"
+    },
+    {
+     "kind": "fence",
+     "what": "Rovo Drinith buys stolen goods from anyone who has done a job for the ring",
+     "seq": 16
+    }
+   ]
+  },
+  {
+   "room": "ResinShop",
+   "use": "shop",
+   "gives": [
+    {
+     "kind": "trader-apothecary",
+     "what": "saltrice, resin, herbs and potions from Mathyn Oril",
+     "seq": 9
+    },
+    {
+     "kind": "alchemy-lab",
+     "what": "a bench to make potions at",
+     "seq": 10
+    }
+   ]
+  },
+  {
+   "room": "ResinShopReturn1",
+   "use": "store",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "a locked chest of the best resin"
+    }
+   ]
+  },
+  {
+   "room": "ConclaveOne",
+   "use": "shop",
+   "gives": [
+    {
+     "kind": "trader-spells",
+     "what": "spell books and soul gems from Felisa Arethan",
+     "seq": 11
+    },
+    {
+     "kind": "arcane-enchanter",
+     "what": "a table to enchant at",
+     "seq": 12
+    }
+   ]
+  },
+  {
+   "room": "Votives",
+   "use": "shop",
+   "gives": [
+    {
+     "kind": "trader-general",
+     "what": "torches, lamp oil, candles and incense from Ildrene Moril",
+     "person": "Ildrene Moril"
+    }
+   ]
+  },
+  {
+   "room": "WestForge",
+   "use": "shop",
+   "gives": [
+    {
+     "kind": "trader-blacksmith",
+     "what": "iron, steel and chitin arms from Bends-the-Bar",
+     "seq": 2
+    },
+    {
+     "kind": "treasure",
+     "what": "his locked chest of old Velothi bronze"
+    }
+   ]
+  },
+  {
+   "room": "Canal25",
+   "use": "shop",
+   "gives": [
+    {
+     "kind": "trader-general",
+     "what": "old Velothi bronze, amulets and masks from Varis Dreloth",
+     "seq": 23
+    }
+   ]
+  },
+  {
+   "room": "Canal26",
+   "use": "shop",
+   "gives": [
+    {
+     "kind": "trader-clothier",
+     "what": "fine straw cloth and clothes from Falura Nethan",
+     "person": "Falura Nethan"
+    }
+   ]
+  },
+  {
+   "room": "DockTavern",
+   "use": "inn",
+   "gives": [
+    {
+     "kind": "trader-innkeeper",
+     "what": "food and drink from Ashti-Meel",
+     "seq": 13
+    },
+    {
+     "kind": "inn-room",
+     "what": "a bed for the night",
+     "seq": 14
+    },
+    {
+     "kind": "cooking-pot",
+     "what": "a pot to cook at",
+     "seq": 15
+    },
+    {
+     "kind": "trainer",
+     "what": "Never-Short teaches Pickpocket up to Journeyman",
+     "seq": 18
+    }
+   ]
+  },
+  {
+   "room": "TearFactors",
+   "use": "shop",
+   "gives": [
+    {
+     "kind": "trader-innkeeper",
+     "what": "meals and Tear wine from Selvura Hlaren's table",
+     "person": "Selvura Hlaren"
+    }
+   ]
+  },
+  {
+   "room": "TearFactors_1",
+   "use": "lodging",
+   "gives": [
+    {
+     "kind": "inn-room",
+     "what": "a good room let whole by Selvura Hlaren",
+     "person": "Selvura Hlaren"
+    }
+   ]
+  },
+  {
+   "room": "NineReturn1",
+   "use": "lodging",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "the locked chest Bralsa Hlerith leaves in her rented room"
+    },
+    {
+     "kind": "knowledge",
+     "what": "her notes give the secret of the red dye"
+    }
+   ]
+  },
+  {
+   "room": "NineReturn1_1",
+   "use": "lodging",
+   "gives": [
+    {
+     "kind": "inn-room",
+     "what": "a cheap bed let by Quintus Marel to pay for candles",
+     "person": "Quintus Marel"
+    }
+   ]
+  },
+  {
+   "room": "Canal11_1",
+   "use": "lodging",
+   "gives": [
+    {
+     "kind": "inn-room",
+     "what": "a room let by Hloris Dravel",
+     "person": "Hloris Dravel"
+    }
+   ]
+  },
+  {
+   "room": "Canal01Return1",
+   "use": "lodging",
+   "gives": [
+    {
+     "kind": "free-bed",
+     "what": "a mat among the field gangs, who ask no stranger's business"
+    }
+   ]
+  },
+  {
+   "room": "Canal22",
+   "use": "lodging",
+   "gives": [
+    {
+     "kind": "free-bed",
+     "what": "a bed for people whose case is heard the next morning"
+    }
+   ]
+  },
+  {
+   "room": "Canal25Return2_1",
+   "use": "lodging",
+   "gives": [
+    {
+     "kind": "free-bed",
+     "what": "a bed the Threeths set aside for a hurt field hand"
+    }
+   ]
+  },
+  {
+   "room": "SaintRoris",
+   "use": "temple",
+   "gives": [
+    {
+     "kind": "shrine-blessing",
+     "what": "a blessing at the shrine, which also cures disease",
+     "seq": 19
+    }
+   ]
+  },
+  {
+   "room": "SaintRorisReturn1",
+   "use": "temple",
+   "gives": [
+    {
+     "kind": "free-bed",
+     "what": "a bed in Mirise Oren's sickroom"
+    },
+    {
+     "kind": "treasure",
+     "what": "the priests' locked offering chest"
+    }
+   ]
+  },
+  {
+   "room": "Nine",
+   "use": "temple",
+   "gives": [
+    {
+     "kind": "shrine-blessing",
+     "what": "a blessing at a shrine of the Nine"
+    }
+   ]
+  },
+  {
+   "room": "Nine_1",
+   "use": "temple",
+   "gives": [
+    {
+     "kind": "skill-book",
+     "what": "a book on restoration by the priest's bed"
+    }
+   ]
+  },
+  {
+   "room": "Riana",
+   "use": "library",
+   "gives": [
+    {
+     "kind": "trader-bookseller",
+     "what": "books from Wise-In-Winter",
+     "person": "Wise-In-Winter"
+    },
+    {
+     "kind": "skill-book",
+     "what": "one book on the reading room's shelves teaches a skill"
+    }
+   ]
+  },
+  {
+   "room": "Riana_1",
+   "use": "hall",
+   "gives": [
+    {
+     "kind": "knowledge",
+     "what": "Wise-In-Winter says who has hired the hall and what the two sides quarrel about"
+    }
+   ]
+  },
+  {
+   "room": "SaltriceQueen",
+   "use": "ship",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "the master's locked chest"
+    },
+    {
+     "kind": "knowledge",
+     "what": "the ship's charts mark the wreck down the coast"
+    }
+   ]
+  },
+  {
+   "room": "TwoLanterns",
+   "use": "hideout",
+   "gives": [
+    {
+     "kind": "free-bed",
+     "what": "a bed for someone who must not be found"
+    },
+    {
+     "kind": "treasure",
+     "what": "a locked chest put by for his guests"
+    }
+   ]
+  },
+  {
+   "room": "Canal13",
+   "use": "hideout",
+   "gives": [
+    {
+     "kind": "trainer",
+     "what": "Never-Short's practice room, where she teaches Pickpocket on a coat hung with bells",
+     "seq": 18
+    },
+    {
+     "kind": "treasure",
+     "what": "a locked chest to try a pick on"
+    }
+   ]
+  },
+  {
+   "room": "Canal13_1",
+   "use": "hideout",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "Rovo Drinith's locked chest of moon sugar and stolen goods"
+    }
+   ]
+  },
+  {
+   "room": "Canal04Return1_1",
+   "use": "hideout",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "a locked chest in a room somebody rents from Hloris Dravel and never visits"
+    }
+   ]
+  },
+  {
+   "room": "Canal01",
+   "use": "store",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "Nerile Vedas's locked chest of steel and tools"
+    }
+   ]
+  },
+  {
+   "room": "Canal02",
+   "use": "store",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "Varis Dreloth's locked chest of old bronze he has not yet priced"
+    }
+   ]
+  },
+  {
+   "room": "Canal03Return1",
+   "use": "store",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "Skuleez's locked chest of salt money"
+    }
+   ]
+  },
+  {
+   "room": "Canal08Return1",
+   "use": "store",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "a locked crate of cargo nobody has claimed"
+    }
+   ]
+  },
+  {
+   "room": "Canal19_1",
+   "use": "store",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "Felisa Arethan's locked chest of soul gems"
+    }
+   ]
+  },
+  {
+   "room": "Canal27",
+   "use": "store",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "Bends-the-Bar's locked chest of ingots"
+    }
+   ]
+  },
+  {
+   "room": "Canal04Return1_3",
+   "use": "store",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "Ildrene Moril's locked chest of temple incense and silver lamps"
+    }
+   ]
+  },
+  {
+   "room": "Canal04",
+   "use": "office",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "the Vaxeels' locked chest of field papers and money"
+    },
+    {
+     "kind": "knowledge",
+     "what": "the papers show what the Vaxeels own and what they only claim"
+    }
+   ]
+  },
+  {
+   "room": "Canal25Return2",
+   "use": "office",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "Galyn Threeth's locked rent box"
+    }
+   ]
+  },
+  {
+   "room": "Canal22_1",
+   "use": "office",
+   "gives": [
+    {
+     "kind": "knowledge",
+     "what": "Publius Voren reads a stranger the day's cases and says who is paying a reward"
+    }
+   ]
+  },
+  {
+   "room": "Canal04Return1_2",
+   "use": "library",
+   "gives": [
+    {
+     "kind": "skill-book",
+     "what": "one book among Tedryn Dravel's papers teaches a skill"
+    },
+    {
+     "kind": "knowledge",
+     "what": "his papers tell what became of the runaway the Dravels never caught"
+    }
+   ]
+  },
+  {
+   "room": "Canal03",
+   "use": "workshop",
+   "gives": [
+    {
+     "kind": "harvest-common",
+     "what": "sacks of saltrice at Olm-Kazu's mill"
+    },
+    {
+     "kind": "treasure",
+     "what": "the miller's locked box"
+    }
+   ]
+  },
+  {
+   "room": "Canal10",
+   "use": "workshop",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "Shalku's locked jar of the coins she finds in the watch's shirts"
+    }
+   ]
+  },
+  {
+   "room": "Canal19",
+   "use": "workshop",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "a locked chest of cloth Ixmal has dyed for the rich"
+    }
+   ]
+  },
+  {
+   "room": "Canal25Return1",
+   "use": "workshop",
+   "gives": [
+    {
+     "kind": "trader-apothecary",
+     "what": "herbs Paalu grows in tubs on the upper pass",
+     "person": "Paalu"
+    }
+   ]
+  },
+  {
+   "room": "Canal26_1",
+   "use": "workshop",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "a locked chest of finished straw cloth"
+    }
+   ]
+  },
+  {
+   "room": "Canal28",
+   "use": "workshop",
+   "gives": [
+    {
+     "kind": "knowledge",
+     "what": "Dram Kezu says where on the inlet a small boat can land unseen"
+    },
+    {
+     "kind": "treasure",
+     "what": "the boat builders' locked chest"
+    }
+   ]
+  },
+  {
+   "room": "Canal23",
+   "use": "workshop",
+   "gives": [
+    {
+     "kind": "knowledge",
+     "what": "the divers say how deep the wreck's strongbox lies and what is down there with it"
+    },
+    {
+     "kind": "treasure",
+     "what": "a locked box of brass and coins from the wreck"
+    }
+   ]
+  },
+  {
+   "room": "Canal24Return1",
+   "use": "workshop",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "Asheema's locked box of takings"
+    }
+   ]
+  },
+  {
+   "room": "Canal17Stilt",
+   "use": "workshop",
+   "gives": [
+    {
+     "kind": "free-bed",
+     "what": "a pile of new mats a guest may sleep on"
+    }
+   ]
+  },
+  {
+   "room": "Canal16Stilt",
+   "use": "workshop",
+   "gives": [
+    {
+     "kind": "trader-innkeeper",
+     "what": "smoked eel from Marassa",
+     "person": "Marassa"
+    }
+   ]
+  },
+  {
+   "room": "Canal04Return1",
+   "use": "shop",
+   "gives": [
+    {
+     "kind": "trader-innkeeper",
+     "what": "porridge, crab and flatbread from Jaseen-Lu, who cooks here when it rains",
+     "seq": 21
+    },
+    {
+     "kind": "cooking-pot",
+     "what": "a pot to cook at"
+    }
+   ]
+  },
+  {
+   "room": "Canal04_1",
+   "use": "home",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "the Vaxeels' locked chest"
+    }
+   ]
+  },
+  {
+   "room": "Canal05",
+   "use": "home",
+   "gives": [
+    {
+     "kind": "knowledge",
+     "what": "Mehz-Ra says how to get down into Kharraluhl, where her brother has not come up"
+    }
+   ]
+  },
+  {
+   "room": "Canal05Return1",
+   "use": "home",
+   "gives": []
+  },
+  {
+   "room": "Canal06",
+   "use": "home",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "the grain factor's locked chest"
+    }
+   ]
+  },
+  {
+   "room": "Canal07",
+   "use": "home",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "Vexu's locked box of gate money"
+    }
+   ]
+  },
+  {
+   "room": "Canal08",
+   "use": "home",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "Nerile Vedas's locked chest"
+    },
+    {
+     "kind": "skill-book",
+     "what": "a book on bargaining by her bed"
+    }
+   ]
+  },
+  {
+   "room": "Canal09",
+   "use": "home",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "a locked chest with the two bribes Weighs-Twice took to the watch and got back"
+    }
+   ]
+  },
+  {
+   "room": "Canal11",
+   "use": "home",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "the Dravels' locked chest of family silver"
+    }
+   ]
+  },
+  {
+   "room": "Canal12",
+   "use": "home",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "the Threeths' locked chest, among the richest in the city"
+    }
+   ]
+  },
+  {
+   "room": "Canal12_1",
+   "use": "home",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "the Vicecanon's locked chest"
+    }
+   ]
+  },
+  {
+   "room": "Canal14",
+   "use": "home",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "the locked box with the gang's pay"
+    }
+   ]
+  },
+  {
+   "room": "Canal15",
+   "use": "home",
+   "gives": [
+    {
+     "kind": "knowledge",
+     "what": "Hixu-Tal says why nobody else fishes past Ovezza and what he has seen there"
+    }
+   ]
+  },
+  {
+   "room": "Canal16",
+   "use": "home",
+   "gives": [
+    {
+     "kind": "knowledge",
+     "what": "Weeds-By-Hand has a dead man's knife that belongs to his daughter in Tsonac"
+    }
+   ]
+  },
+  {
+   "room": "Canal17",
+   "use": "home",
+   "gives": []
+  },
+  {
+   "room": "Canal18",
+   "use": "home",
+   "gives": [
+    {
+     "kind": "way-on",
+     "what": "Mudreen's spare key to the Ulvarys counting-house"
+    }
+   ]
+  },
+  {
+   "room": "Canal18Stilt",
+   "use": "home",
+   "gives": [
+    {
+     "kind": "knowledge",
+     "what": "Old Tarreth and Sheelith know which family the disputed field was given to"
+    }
+   ]
+  },
+  {
+   "room": "Canal20",
+   "use": "home",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "Skuleez's locked chest"
+    }
+   ]
+  },
+  {
+   "room": "Canal21",
+   "use": "home",
+   "gives": [
+    {
+     "kind": "knowledge",
+     "what": "Llandris Omaryn tells where her family's ancestor mask was hidden under Kharraluhl"
+    }
+   ]
+  },
+  {
+   "room": "Canal23Stilt",
+   "use": "home",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "Never-Short's locked chest of other people's purses"
+    }
+   ]
+  },
+  {
+   "room": "Canal24",
+   "use": "home",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "the boatman's locked box of fares"
+    },
+    {
+     "kind": "knowledge",
+     "what": "Faldren Othril tells what his family says of the Pale Harvest"
+    }
+   ]
+  },
+  {
+   "room": "TwoLanternsReturn1",
+   "use": "home",
+   "gives": [
+    {
+     "kind": "way-on",
+     "what": "a private turn behind the wall into Llaros Seloth's house"
+    }
+   ]
+  },
+  {
+   "room": "MothArms",
+   "site": "fort-thornmoth",
+   "use": "shop",
+   "gives": [
+    {
+     "kind": "trader-blacksmith",
+     "what": "the fort's arms and armour from Dulvas Raviel",
+     "seq": 0
+    }
+   ]
+  },
+  {
+   "room": "MothBarracks",
+   "site": "fort-thornmoth",
+   "use": "watch",
+   "gives": [
+    {
+     "kind": "free-bed",
+     "what": "the ninth bunk, left for a guest"
+    }
+   ]
+  },
+  {
+   "room": "MothBond",
+   "site": "fort-thornmoth",
+   "use": "watch",
+   "gives": [
+    {
+     "kind": "law",
+     "what": "the two cells and the store of confiscated goods"
+    }
+   ]
+  },
+  {
+   "room": "MothCaptain",
+   "site": "fort-thornmoth",
+   "use": "watch",
+   "gives": [
+    {
+     "kind": "trainer",
+     "what": "Captain Tullus Xoth-Mar teaches Block up to Journeyman",
+     "seq": 3
+    },
+    {
+     "kind": "treasure",
+     "what": "the captain's locked chest"
+    }
+   ]
+  }
  ]
 }
