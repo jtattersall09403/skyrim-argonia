@@ -2796,7 +2796,7 @@ def _parity_reverse(ctx, rows: dict, place: dict, every: dict) -> list[str]:
     cells = {(c["x"], c["y"]) for c in plan.get("cells") or []}
     rooms = {I.get("fk") for I in plan.get("interiors") or []} | {I.get("edid") for I in plan.get("interiors") or []}
     known = set(rows) | {m["fk"] for m in (plan.get("people") or {}).get("markers", [])} \
-        | {a["fk"] for a in (plan.get("people") or {}).get("actors", [])}
+        | {a["fk"] for k in ("people", "foes") for a in (plan.get(k) or {}).get("actors", [])}
     own = B.PLUGIN + ":"
     pdir = Path(ctx.get("place_dir") or B.PLACES / ctx.get("place_id", "-"))
     others = others_refs(pdir)   # a neighbour built beside it (a kit place group) owns its rows in shared cells
@@ -3006,12 +3006,19 @@ def footing_found(ctx) -> list[dict]:
         return footing.measure(pieces, _BuiltLand(z, steps), world)
 
 
+def check_foes(ctx) -> list[str]:
+    """A place's own foes as built (tools/places/foes.py): each at its row's fixed level, on no template, hostile, of the
+    place's foe faction, and standing where its row says."""
+    from tools.places import foes
+    return foes.problems(ctx["plan"].get("foes") or {}, ctx["dump"])
+
+
 def check_faces(ctx) -> list[str]:
     """Every person's face and dress (tools/places/faces.py): a face the player's files hold, no two people of the
     place with one face, one look or one set of clothes, no full-head headgear on more than half of them, the record
     its people row."""
     from tools.places import faces
-    npcs = (ctx["plan"].get("people") or {}).get("npcs") or []
+    npcs = faces.with_faces(ctx["plan"])
     if not npcs:
         return []
     dump = {n["fk"]: n for n in ctx["dump"].get("npcs") or []}
@@ -3024,7 +3031,7 @@ CHECKS = {"plugin": check_plugin, "seat": check_seat, "overlap": check_overlap, 
           "navmesh": check_navmesh, "streets": check_streets, "land": check_land, "clear": check_clear, "services": check_services,
           "nordic": check_nordic, "rulings": check_rulings, "rooms": check_rooms, "levelled": check_levelled, "jail": check_jail,
           "primitives": check_primitives, "stock": check_stock, "promises": check_promises, "parity": check_parity,
-          "faces": check_faces, "wildlife": check_wildlife, "footing": check_footing, "owners": check_owners,
+          "faces": check_faces, "foes": check_foes, "wildlife": check_wildlife, "footing": check_footing, "owners": check_owners,
           "takeable": check_takeable, "kitsigns": check_kitsigns}
 
 

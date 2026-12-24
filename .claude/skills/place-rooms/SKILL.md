@@ -28,7 +28,7 @@ means no door from the ground leads to it.
 Strip what the record does not want from a room: the door's `room.drop` `{source ref id: why}` (a container of
 levelled treasure, a king's guards, traps), `room.strip` `{base editor id: why}` (every piece of a base), Nordic
 pieces judged as outside (`place-site`). Part of a large cell is copied by a cut, `room.cut` `{"box": [x1, y1, x2,
-y2]}`; close every opening the cut leaves with the kit's own door or wall piece.
+y2]}` (`"less"`: boxes left out of it, for a wing standing in its corner; its walking mesh goes with it); close every opening the cut leaves with the kit's own door or wall piece.
 
 Every load door carried into a room leads somewhere: it is paired with a room of ours, or, where the room beyond it is
 not carried, it is its maker's own non-load twin of the same look (the shut leaf the maker ships beside the load one,
@@ -212,7 +212,9 @@ A room is a cell, and its cell carries settings the player feels at once:
   source cell's otherwise (a temple made from a dungeon, a dark cellar made from a house) says it the same way:
   `"music": "place"` or `"music": "dungeon"`.
 - **Water.** A flooded room or a grotto has the cell's water at the height of the water outside against its door;
-  a room with no water has none.
+  a room with no water has none. Its `space.json` says it: `"water": {"height": <units in the room's frame>, "type":
+  <water type>}`, one level for the whole room (a drowned cellar under a dry hall wets only what lies below it);
+  Skyrim's own type for wading depth is `Skyrim.esm:0CC7B4`, about 76 units (1.1 m) over the floor. The studio draws it.
 - **How much.** A room holds what it needs and no more: nine in ten of Skyrim's interiors hold under about 1,000
   references (median about 230). `interiors <place> check` says `over_refs` above that; a great room over it is
   thinned or split into two cells at a door.

@@ -250,6 +250,9 @@ quests.jsonl           where the quests' things at the place stand, one per line
                        ref, space, pos, rot: [0, 0, heading], drafted?, why?}; `drafted` marks a first spot the
                        draft took from the placement's words, `why` says what it stands by; the one spot of a quest record's placement anchored
                        at this place (Quest things, below); written only when it has rows
+foes.jsonl             one foe of the place's own per line (a ruin's dead, a cellar's beasts): {id, name, base_from, level,
+                       carries, space, pos, facing, why, height?, spells?, bare?, face?} (tools/places/foes.py; built by
+                       Foes.cs into the plan's `foes`, checked by `foes`)
 people.jsonl           one person per line: {id, name, base_from, role, home, bed, work, services, faction_ranks,
                        routine:[{start, hours, kind, at, days?}], patrol?: {points:[[x,y] | stop...], loop}}.
                        A stop (`at`, `bed`, `work`, a patrol point) is {space, ref | pos, radius}: `ref` our id or a
@@ -331,6 +334,9 @@ prison markers, the worker's bedroll and the stolen goods chest, and where the w
 jail`), `stations` (needed, found, missing, added: {station, id, base,
 space, by}), `ground`, `source`,
 `radius_m`, `counts`, `draft_key`.
+
+A room's water is its `space.json` `"water": {"height", "type"}`: one level, in the room's frame, written to the cell and
+drawn by the studio. Its `cut` is `{"box": [x1, y1, x2, y2], "less": [boxes left out]}`.
 
 An interior copy brings every ref of the source space except actors. Its `space.json` adds `door_from` (our door
 that leads in), `parent` and `room`: when the source packs several rooms into one cell, the source door of this

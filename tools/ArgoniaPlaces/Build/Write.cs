@@ -260,6 +260,8 @@ static class Write
                 // the room's lighting as its space sets it ("light"); a room whose space names none keeps the source's
                 if (I.TryGetProperty("light", out var lt) && lt.ValueKind is JsonValueKind.String or JsonValueKind.Object)
                     Light(cell, lt, ctx.Link);
+                // its water as its space sets it ("water"): a height and a water type; a room whose space says none keeps the source's
+                if (I.TryGetProperty("water", out var wt) && wt.ValueKind == JsonValueKind.Object) RoomWater(cell, wt, ctx.Link);
                 // its Lock List (XILL) as the plan sets it: a form list of the actor bases whose leaving or sleeping relocks
                 // the room's owned doors (Skyrim.esm's WhiterunBelethorsGoodsFormList, RiverwoodAlvorsHouseLockList);
                 // a copied room keeps no source list
@@ -413,6 +415,8 @@ static class Write
             if (plan.TryGetProperty("people", out var people) && people.ValueKind == JsonValueKind.Object
                 && people.TryGetProperty("crime_faction", out _))
                 People.Build(ctx, pid, people, refByKey, interiors);
+            if (plan.TryGetProperty("foes", out var foes) && foes.ValueKind == JsonValueKind.Object && foes.TryGetProperty("npcs", out _))
+                Foes.Build(ctx, foes, interiors);
             if (plan.TryGetProperty("boats", out var boats) && boats.ValueKind == JsonValueKind.Array)
                 Boat.Build(ctx, boats);
             if (plan.TryGetProperty("shrines", out var shrines) && shrines.ValueKind == JsonValueKind.Array)
@@ -769,6 +773,24 @@ static class Write
         if (sky) return;
         cell.Flags &= ~(Cell.Flag.ShowSky | Cell.Flag.UseSkyLighting);
         cell.SkyAndWeatherFromRegion.Clear();
+    }
+
+    /// A room's water as its space.json "water" sets it: {"height": units in the room's own frame, "type": a WATR form
+    /// key}: the one smooth level of a flooded cellar, everything of the room under it wet.
+    public static void RoomWater(Cell cell, JsonElement water, Func<string, FormKey> link)
+    {
+        cell.Flags |= Cell.Flag.HasWater;
+        cell.WaterHeight = water.GetProperty("height").GetSingle();
+        if (water.TryGetProperty("type", out var t) && t.ValueKind == JsonValueKind.String) cell.Water.SetTo(link(t.GetString()!));
+    }
+
+    /// `roomwatertest`: RoomWater on a dry cell made in memory.
+    public static int RoomWaterTest()
+    {
+        var c = new Cell(new FormKey(ModKey.FromFileName("Places.esp"), 0x801), C.Rel) { Flags = Cell.Flag.IsInteriorCell };
+        RoomWater(c, JsonDocument.Parse("{\"height\": -590, \"type\": \"Skyrim.esm:000018\"}").RootElement, C.Fk);
+        Console.WriteLine(JsonSerializer.Serialize(new { flags = c.Flags.ToString(), height = c.WaterHeight, type = C.Key(c.Water.FormKey) }));
+        return 0;
     }
 
     /// A room's lighting as its space.json "light" sets it, the way Skyrim's rooms take theirs: a lighting template

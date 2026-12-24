@@ -84,3 +84,11 @@ export function rippleNormals(n = 128) {
 export function isWater(o) {
   return !!o.isMesh && !!(o.userData.water || [o.material].flat().some((m) => m?.userData?.water));
 }
+
+// A room's own water (its space.json "water": {height, type}) as one level plane over the room's box [x0, y0, x1, y1],
+// a wall's depth past it each way: {x, y, z, w, h} in game units, or null for a dry room.
+export function roomWaterPlane(water, box, pad = 256) {
+  if (!Number.isFinite(water?.height) || !box) return null;
+  const [x0, y0, x1, y1] = box;
+  return { x: (x0 + x1) / 2, y: (y0 + y1) / 2, z: water.height, w: x1 - x0 + 2 * pad, h: y1 - y0 + 2 * pad };
+}

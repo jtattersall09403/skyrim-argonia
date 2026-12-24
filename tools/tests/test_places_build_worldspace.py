@@ -95,3 +95,12 @@ def test_a_rooms_light_in_its_space_reaches_the_built_cell():
     assert got["inherits"] == 0x7FF & ~0x2 & ~0x40          # all but directional colour and directional fade
     assert got["directional"] == [40, 36, 30] and abs(got["fade"] - 0.2) < 1e-6
 
+
+@pytest.mark.skipif(shutil.which("dotnet", path=str(PB.Path.home() / ".dotnet")) is None, reason="no dotnet here")
+def test_a_rooms_water_in_its_space_reaches_the_built_cell():
+    """Write.RoomWater: a room's space.json "water" floods the copied cell at one level, with the type it says."""
+    PB.build_tool()
+    r = subprocess.run(["dotnet", str(PB.TOOL), "roomwatertest"], env=PB.DOTNET_ENV, capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout + r.stderr
+    got = json.loads(r.stdout.strip().splitlines()[-1])
+    assert "HasWater" in got["flags"] and got["height"] == -590 and got["type"] == "Skyrim.esm:000018"

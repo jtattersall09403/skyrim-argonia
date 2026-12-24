@@ -16,6 +16,8 @@ def test_cut_keeps_only_the_box(tmp_path, monkeypatch):
     assert interiors.kept("s/Hall", None, cut) == {"in", "edge"}
     assert interiors.kept("s/Hall", None) is None
     assert build.in_cut(cut, [150, 50]) and not build.in_cut(cut, [250, 50]) and build.in_cut(None, [1e9, 0])
+    less = {"box": [200, 300, 0, 0], "less": [[150, -50, 250, 50]]}   # a wing in the box's corner left out
+    assert interiors.kept("s/Hall", None, less) == {"in"} and not build.in_cut(less, [200, 0]) and build.in_cut(less, [100, 100])
     beds = interiors.beds_in([{"id": "in", "kind": "furniture", "base": "b", "pos": [100, 100, 0]},
                               {"id": "out", "kind": "furniture", "base": "b", "pos": [900, 100, 0]}],
                              {"b": {"edid": "BedRoll"}}, None, "s/Hall", cut)

@@ -280,6 +280,13 @@ def place_findings(pid: str, npcs: list[dict], dump_npcs: dict[str, dict], resol
     return people, findings
 
 
+def with_faces(pl: dict) -> list[dict]:
+    """Everyone of a place's plan with a face to lay: its people, and those of its own foes a man's or mer's face shows
+    on (tools/places/foes.py)."""
+    from tools.places import foes
+    return [*(pl.get("people") or {}).get("npcs", []), *foes.faced(pl)]
+
+
 def gather(out: Path = OUT, only: list[str] | None = None, resolver=None):
     b = json.loads((out / "plugin" / "build.json").read_text())
     # every place the plugin holds (build.json held), not only those the last build rebuilt (places): a build of one
@@ -293,7 +300,7 @@ def gather(out: Path = OUT, only: list[str] | None = None, resolver=None):
     full_head = _full_head(dump)      # the worn pieces' records read once, never again for each place (4 s each)
     for pid in pids:
         pl = json.loads((out / "shards" / pid / "plan.json").read_text())
-        pp, ff = place_findings(pid, (pl.get("people") or {}).get("npcs", []), dump, resolver, full_head)
+        pp, ff = place_findings(pid, with_faces(pl), dump, resolver, full_head)
         people += pp
         findings += ff
     return people, findings, resolver
@@ -481,7 +488,7 @@ def inputs(out: Path = OUT) -> list[str]:
     lines = []
     for pid in sorted(PP.all_places(b)):
         pl = json.loads((out / "shards" / pid / "plan.json").read_text())
-        npcs = json.dumps((pl.get("people") or {}).get("npcs", []), sort_keys=True).encode()
+        npcs = json.dumps(with_faces(pl), sort_keys=True).encode()
         f = ROOT / "newworld" / "sources" / "people" / f"{pid}.json"
         rows = hashlib.sha256(f.read_bytes()).hexdigest()[:16] if f.exists() else "none"
         lines.append(f"{pid} people {hashlib.sha256(npcs).hexdigest()[:16]} rows {rows}")
@@ -491,7 +498,7 @@ def inputs(out: Path = OUT) -> list[str]:
 def whole_said(people: list[dict]) -> tuple[dict, int]:
     """(`whole`'s answer as the seal keeps it, its return code)."""
     b = json.loads((OUT / "plugin" / "build.json").read_text())
-    npcs = sum(len((json.loads((OUT / "shards" / pid / "plan.json").read_text()).get("people") or {}).get("npcs", []))
+    npcs = sum(len(with_faces(json.loads((OUT / "shards" / pid / "plan.json").read_text())))
                for pid in PP.all_places(b))
     w = dict(whole(people), plugin_people=npcs)
     # a few new people baked after the lay are its normal course; most of them unbaked is a lost folder

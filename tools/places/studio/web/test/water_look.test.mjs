@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { DEPTH_MAX, INLAND_UNIT, depthGrid, isPlacedWater, isWater, rippleNormals, waterLook } from '../js/water_look.js';
+import { DEPTH_MAX, INLAND_UNIT, depthGrid, isPlacedWater, isWater, rippleNormals, roomWaterPlane, waterLook } from '../js/water_look.js';
 
 const SAP = { edid: 'DefaultHistSapWater', shallow: [162, 82, 2], deep: [141, 60, 5], opacity: 100, reflect: [135, 77, 12], reflectivity: 0.79, fresnel: 0.07, fog_far: 140 };
 
@@ -74,4 +74,9 @@ test("the land's water and a placed water are told as water, a wall and a light 
   assert.ok(isWater({ isMesh: true, userData: { water: { height: 0 } }, material: {} }));
   assert.ok(isWater({ isMesh: true, userData: {}, material: [{ userData: {} }, { userData: { water: true } }] }));
   assert.ok(!isWater({ isMesh: true, userData: {}, material: { userData: {} } }) && !isWater({ isLight: true, userData: {} }));
+});
+
+test("a flooded room is one level plane past its walls; a dry room has none", () => {
+  assert.deepEqual(roomWaterPlane({ height: -600 }, [0, 0, 1000, 400], 100), { x: 500, y: 200, z: -600, w: 1200, h: 600 });
+  assert.equal(roomWaterPlane(undefined, [0, 0, 1, 1]), null); assert.equal(roomWaterPlane({ height: null }, [0, 0, 1, 1]), null);
 });

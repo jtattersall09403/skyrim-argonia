@@ -4,7 +4,38 @@
  "similar": [],
  "draft": {
   "vary_interiors": true,
-  "add": []
+  "add": [
+   {
+    "key": "cap.west",
+    "base": "Nyhus.esp:0826D4",
+    "kind": "building",
+    "space": "NyhusAyleidRuin",
+    "pos": [
+     -387,
+     807,
+     -36
+    ],
+    "rot_z": 4.71239,
+    "scale": 1.0,
+    "tier": "AGENT_INVENTED",
+    "why": "the hall's west opening, which led to the part of the sanctum we leave out, closed by the source's own end cap"
+   },
+   {
+    "key": "cap.east",
+    "base": "Nyhus.esp:0826D4",
+    "kind": "building",
+    "space": "NyhusAyleidRuin",
+    "pos": [
+     2144,
+     -213,
+     -37
+    ],
+    "rot_z": 1.5708,
+    "scale": 1.0,
+    "tier": "AGENT_INVENTED",
+    "why": "the chapel's east opening, closed by the source's own end cap"
+   }
+  ]
  },
  "fit": {
   "pivot": [

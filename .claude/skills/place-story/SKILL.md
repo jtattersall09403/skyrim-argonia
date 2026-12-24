@@ -98,6 +98,12 @@ tests sight for what must be unseen alone and prints, for each thing, which rule
 - A hostile group and what it guards move as one: the group's spot is chosen first by the rules above; inside it,
   sneak-past distances and cover follow `story/design/owner-bar.md` (a sneak way is truly possible: guards few and
   far enough from the thing, cover between).
+- **The foes a record promises of a place nobody lives in** (a ruin's dead, a cellar's beasts, a guardian) are rows of
+  the place's `foes.jsonl`, each one standing where the design says, at one fixed level, with what it carries written
+  out (the shape: `tools/places/foes.py`). Choose the body among the held creatures by what the record calls it
+  (`dotnet ArgoniaPlacesBuild foeread <plugin:id>...` prints a creature's level, gear, spells, faction and template);
+  beasts come from the world file's own bases, which `docs/design/ecology.md` has proved to move. A camp's folk, who
+  sleep and eat there, are people (`place-npcs`).
 
 Before placing any such spot, reason it out in words and write the reasoning into the plan's `hostiles` row
 (`place-plan`, draft.plan): who lives here, where they stand and work through the day, what they can see from there,

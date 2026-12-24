@@ -97,7 +97,7 @@ export const refRadius = (ref, L) => { const r = Number(ref?.radius); return r >
 // the game's: the game's light is judged in the game. Without --clear a noon still takes the place's own weather.
 // Sun and sky light together stay under full white on a level face (sun and sky's up colour summed under 255 per channel), so a pale
 // ground (a carried sand or mud patch) keeps its texture instead of clipping to one flat colour (2026-12-18, Helstrom).
-export const CLEAR_NOON = { ambient: { up: [90, 90, 95], down: [66, 62, 58], side: [78, 78, 82] }, sun: { colour: [160, 154, 142], dir: [0.15, -0.45, 1] },
+export const CLEAR_NOON = { ambient: { up: [112, 115, 120], down: [92, 88, 82], side: [106, 106, 110] }, sun: { colour: [143, 138, 126], dir: [0.55, 0.3, 0.8] },
   sky: [140, 170, 210], fog: { colour: [180, 190, 200], near: 0, far: 60000, power: 1, max: 0.6 } };
 export function noonOf(weatherNoon, clear = false) {
   return clear || !weatherNoon ? { ...CLEAR_NOON, plain: true } : weatherNoon;

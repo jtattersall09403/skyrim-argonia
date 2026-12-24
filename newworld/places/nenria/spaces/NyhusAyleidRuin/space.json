@@ -1,7 +1,7 @@
 {
  "space_id": "NyhusAyleidRuin",
  "copy_of": "nyhus.cluster.ranmora.55.-43/NyhusAyleidRuin",
- "name": "The Lower Sanctum",
+ "name": "Nenria, the Sunken Hall",
  "door_from": "nenria.M3GP6X53XWA3VSFX544P3AQR6Q",
  "parent": "exterior",
  "room": null,
@@ -11,6 +11,18 @@
    -3530,
    2420,
    1900
+  ],
+  "less": [
+   [
+    1300,
+    560,
+    2420,
+    1900
+   ]
   ]
+ },
+ "water": {
+  "height": -600,
+  "type": "Skyrim.esm:0CC7B4"
  }
 }

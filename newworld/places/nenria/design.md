@@ -60,9 +60,9 @@ Nenria needs exist today in a source graded at 70 per cent kept. What was looked
 - **Outside**, Ranmora's round roofless hall, its spiral stair, broken arch and ring walls are carried whole, turned
   to face the road's end. The round hall is the record's tallest, hollow column. Ranmora's northern trees, dirt cliffs
   and bridge feet are left out; the green mound is already our own ground, so none of the source's ground is brought.
-- **The spiral of columns** is nine held white columns from Skyrim's own Ayleid set (`ArgoniaOwn.esp` copies ArColumn01,
-  02 and 03), each taller than the one before, winding in to the hall. Tried first and enough: the same stone as
-  Ranmora's walls. King of the Murkmire's copies are green and do not match. No new piece is made.
+- **The spiral of columns** is eleven columns built up of Ranmora's own round white drums, the stone its hollow hall is made
+  of, rising from 4.6 m to 20.6 m as they wind in to the hall. Skyrim's square Ayleid columns were tried first and read
+  as slabs; King of the Murkmire's are green. Twelve drums of the fallen ramp lie between them. No new piece is made.
 - **Inside**, one of the two cells is carried: the Lower Sanctum holds a hall, a chapel and, 660 units (9.4 m) under
   them, a crypt with a stair down to it, which is both of the record's levels in one room. The Crown Sanctum is left
   out: nothing the record promises needs a third level, and a small hall stays small.
@@ -87,7 +87,7 @@ may turn back at any step with something.
 |---|---|---|---|
 | The mound's edge, on the way in from the road | a pulled ward-stake with a pack beside it, in plain sight of the path and out of the dead's sight | none | the reach band's find (D2, worth 80 or more): the looter's pick, one Welkynd stone to use, and a note that says what stands at the arch, that the blue stones are worth a mage's money, and that the water below is where his partner went under: what to bring before coming back |
 | The broken arch at the stair's foot | the only way up into the hall, seen from the open mound | four of the Ayleid dead: three skeletons and a ghost (level 24 to 28) | an Ayleid cask at the stair's foot: 120 to 300 gold and a fine piece (tier T3); the skeletons' own blades |
-| **First level: the hall** (dry, lit by Welkynd light) | the light seen down the hollow column; an open way to the chapel, where Welkynd stones stand in their holders | the ghost-knight, before the chapel's table (level 35, the boss) | two Welkynd stones from the holders; his gilded Ayleid cuirass and shield and his sword (tier T4), laid by his seat and guarded by him; the stair down, which he stands in front of |
+| **First level: the hall** (dry, lit by Welkynd light) | the light seen down the hollow column; an open way to the chapel, where Welkynd stones stand in their holders | the ghost-knight, before the chapel's table (level 35, the boss) | two Welkynd stones from the holders; his gilded Ayleid cuirass and shield and his sword (tier T4), laid by his seat and guarded by him; the chapel is by the head of the stair down |
 | **Second level: the undercroft** (flooded to the thigh) | the Welkynd stone that lights by itself, seen from the stair's foot across the water; six stone coffins; the altar | two giant snakes in the water (level 30) | the boss chest at the altar, an Ayleid reliquary: 300 to 700 gold, a glass or better weapon, a jewel and a Greater Varla or soul stone, worth 700 or more; grave goods in two of the coffins |
 
 What a player learns there and can act on: the looter's note is the warning; the youth's own ward-stake, cut fresh and

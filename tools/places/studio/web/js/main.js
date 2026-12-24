@@ -18,6 +18,8 @@ import { pathLtexes, roadSetName } from './path_paint.js';
 import { bounds as paintBounds } from './paint_rule.js';
 import { setupAtlas } from './atlas.js';
 import { fitPoint, unfitPoint } from './xform.js';
+import { roomWaterPlane } from './water_look.js';
+import { worldWaterPatch } from './water.js';
 import { Tools } from './tools.js';
 import { People } from './people.js';
 import { stateView, defaultState, stateLabel } from './states.js';
@@ -345,6 +347,14 @@ class Studio {
     const a = this.srcBundle.meta.anchor || [0, 0, 0], b = this.ground.meta.anchor || [0, 0, 0];
     return { dx: b[0] - a[0], dy: b[1] - a[1], dz: 0, rot: 0, scale: 1 };
   }
+  // A flooded room's one level of water, over the whole of the room's box.
+  roomWater(v, p) {
+    if (!p) return;   // its own material: a room opened by itself has no land, so no land's water
+    const mat = this._roomWater ||= Object.assign(new THREE.MeshLambertMaterial({ color: new THREE.Color(0.09, 0.16, 0.16), transparent: true,
+      opacity: 0.75, depthWrite: false }), { onBeforeCompile: worldWaterPatch });
+    const w = new THREE.Mesh(new THREE.PlaneGeometry(p.w, p.h), mat), o = v.origin;
+    w.position.set(p.x - o[0], p.y - o[1], p.z - o[2]); w.renderOrder = 2; w.userData.water = { height: p.z }; v.world.add(w);
+  }
   // ---------- spaces: outside or a room ----------
   showSpace(side, sid, first) {
     side.space = sid; const v = side.view;
@@ -360,6 +370,7 @@ class Studio {
     if (interior) {
       const bx = boxOf(refs); v.floorZ = bx[5]; bx[4] = bx[5];
       v.rig.pitch = 1.0; v.frame(bx);
+      if (side === this.ours) this.roomWater(v, roomWaterPlane(this.spaceInfo?.[sid]?.water, bx));
     } else if (first || side.returnRig) {
       if (side.returnRig) { Object.assign(v.rig, side.returnRig); v.rig.target = side.returnRig.target.clone(); side.returnRig = null; v.changed(); }
       else {

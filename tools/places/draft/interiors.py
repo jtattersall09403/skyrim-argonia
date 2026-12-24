@@ -74,11 +74,11 @@ def in_cut(cut: dict | None, pos) -> bool:
 
 
 @functools.lru_cache(maxsize=None)
-def _cut_ids(copy_of: str, box: tuple) -> frozenset:
+def _cut_ids(copy_of: str, box: tuple, less: tuple = ()) -> frozenset:
     from tools.places.draft import io
     source_id, cell = copy_of.split("/", 1)
     path = io.BUNDLES / f"src.{source_id}" / "spaces" / cell / "refs.jsonl"
-    return frozenset(r["id"] for r in io.read_jsonl(path) if "pos" in r and in_cut({"box": box}, r["pos"]))
+    return frozenset(r["id"] for r in io.read_jsonl(path) if "pos" in r and in_cut({"box": box, "less": less}, r["pos"]))
 
 
 def kept(copy_of: str | None, room: str | None, cut: dict | None = None) -> frozenset | None:
@@ -89,7 +89,7 @@ def kept(copy_of: str | None, room: str | None, cut: dict | None = None) -> froz
     if cut and cut.get("empty"):
         return frozenset()      # a room made new keeps nothing of its source cell but its header
     if cut:
-        inside = _cut_ids(copy_of, tuple(cut["box"]))
+        inside = _cut_ids(copy_of, tuple(cut["box"]), tuple(tuple(b) for b in cut.get("less") or []))
         keep = inside if keep is None else keep & inside
     return keep
 

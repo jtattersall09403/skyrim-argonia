@@ -317,7 +317,7 @@ def read_place(pdir: Path) -> dict:
                               "refs": jsonl(d / "refs.jsonl")}
     return {"place": json.loads((pdir / "place.json").read_text()), "spaces": spaces,
             "people": jsonl(pdir / "people.jsonl"), "clear": jsonl(pdir / "clear.jsonl"),
-            "land": jsonl(pdir / "land.jsonl"), "paths": jsonl(pdir / "paths.jsonl"), "walk": jsonl(pdir / "walk.jsonl"),
+            "foes": jsonl(pdir / "foes.jsonl"), "land": jsonl(pdir / "land.jsonl"), "paths": jsonl(pdir / "paths.jsonl"), "walk": jsonl(pdir / "walk.jsonl"),
             "paint": jsonl(pdir / "paint.jsonl")}
 
 
@@ -1239,14 +1239,16 @@ def plan_clear(rows: list[dict], facts: dict) -> list[dict]:
 
 def in_cut(cut: dict | None, pos) -> bool:
     """Whether a source position lies inside a copy's cut ({"box": [x1, y1, x2, y2]} in the source cell's units; no
-    cut: everywhere; {"empty": true}: nowhere): a room copied as only one part of its source cell, or a room made new
+    cut: everywhere; {"empty": true}: nowhere; "less": [[x1, y1, x2, y2], ...] boxes left out of the box, for a wing
+    that stands in its corner): a room copied as only one part of its source cell, or a room made new
     (the source cell's header, its lighting, sound and flags, and none of its refs)."""
     if not cut:
         return True
     if cut.get("empty"):
         return False
-    x1, y1, x2, y2 = cut["box"]
-    return min(x1, x2) <= pos[0] <= max(x1, x2) and min(y1, y2) <= pos[1] <= max(y1, y2)
+    def inside(b) -> bool:
+        return min(b[0], b[2]) <= pos[0] <= max(b[0], b[2]) and min(b[1], b[3]) <= pos[1] <= max(b[1], b[3])
+    return inside(cut["box"]) and not any(inside(b) for b in cut.get("less") or [])
 
 
 def is_disabled(r: dict) -> bool:
@@ -1480,7 +1482,7 @@ def plan_spaces(P: dict, ids: Ids, tmp: Path, named: set | None = None, start: d
         interiors.append({"space": sid, "fk": ids(f"space:{sid}"), "edid": f"ANP_{sid}",
                           "name": sp.get("name") or src.get("name") or sid, "copy": {"plugin": plugin, "cell": src.get("fk")} if plugin else None,
                           "copy_of": sp.get("copy_of"), "room": sp.get("room"), "music": sp.get("music"),
-                          "light": sp.get("light"), "sky": sp.get("sky") is True, "owner": sp.get("owner"), "room_mesh": room and room["mesh"],
+                          "light": sp.get("light"), "water": sp.get("water"), "sky": sp.get("sky") is True, "owner": sp.get("owner"), "room_mesh": room and room["mesh"],
                           "cut": sp.get("cut") if plugin else None,
                           "parent": sp.get("parent") or "exterior",
                           "src_navmesh": list(dict.fromkeys(n["fk"] for n in src.get("navmesh", []))),
@@ -3222,6 +3224,8 @@ def _plan_place(pid: str, pdir: Path, out: Path, no_navmesh: bool, plan_only: bo
     facts["patched"] = patched  # the land as built: people's stops outside are seated on it
     from tools.places import people as ppl
     people = ppl.plan(P, S, ids, facts, notes)
+    from tools.places import foes as own_foes
+    foes = own_foes.plan(pid, P.get("foes") or [], {I["space"] for I in S["interiors"]}, ids, problem)
     STEP_TIMES['people'] = round(time.time() - t0, 1)
     from tools.places.stock import plan as stockplan  # the place's stock (place-studio.md, Stock), before the navmesh reads the refs
     stock = stockplan.plan(P, S, people, ids, problem, notes)
@@ -3363,7 +3367,7 @@ def _plan_place(pid: str, pdir: Path, out: Path, no_navmesh: bool, plan_only: bo
         "navmesh": {"masters": NAV_MASTERS, "self": PLUGIN, "navi": key_of("Skyrim.esm", NAVI_FID), "navm": nav_rows,
                     **({"group": {"store": str(group_store)}} if group_store else {})},
         "_navinputs": NAV_INPUTS[0],
-        "people": people, "boats": boats, "travel_waiting": waiting, "shrines": shrines, "own": own, "stock": stock, "notes": notes,
+        "people": people, "foes": foes, "boats": boats, "travel_waiting": waiting, "shrines": shrines, "own": own, "stock": stock, "notes": notes,
         "stats": {"plan_s": round(time.time() - t0, 1), "nav": nav_info},
     }
     return plan
