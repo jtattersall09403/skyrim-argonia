@@ -310,3 +310,4 @@
 {"slug": "chat-1224-main-quest-whole", "title": "Deliver the whole main quest, not only to the departure from Thorn", "steps": ["landed", "deployed", "seen"], "evidence": "owner, chat, 2026-12-24", "at": "2026-12-24T12:53:02Z"}
 {"slug": "chat-1224-ysan-custom", "title": "Ysan custom built, its kit by cloud sessions", "steps": ["landed", "deployed", "seen"], "evidence": "owner, chat, 2026-12-24", "at": "2026-12-24T12:53:43Z"}
 {"slug": "chat-1224-pale-harvest-source", "title": "The Pale Harvest from the source shipwreck, mast slanted out of the water", "steps": ["landed", "deployed", "seen"], "evidence": "owner, chat, 2026-12-24", "at": "2026-12-24T12:54:43Z"}
+{"slug": "chat-1224-undead", "title": "Settle whether undead and draugr are too Nordic", "steps": ["landed", "deployed", "seen"], "evidence": "owner, chat, 2026-12-24", "at": "2026-12-24T12:55:55Z"}
