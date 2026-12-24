@@ -32,7 +32,7 @@ River and road trade with Morrowind and Alten Corimont, saltrice, crystals and r
 
 A frontier of causeway farms, Archwarden forts and a Vicecanon-run city, still the province's working border with Morrowind. <!-- region_note:valley-of-storms/present -->
 
-Law here, place by place: 10 under native law, 4 under no law and 1 under foreign law. <!-- place_law:region=valley-of-storms -->
+Law here, place by place: 9 under native law, 5 under no law and 1 under foreign law. <!-- place_law:region=valley-of-storms -->
 
 ## Its places
 
@@ -55,6 +55,24 @@ Law: native law. It meets a visitor as friendly (its people live there and welco
 It is a boat spoke, kept by harbour boatmans (a small-draft coaster or lighter with a sail), with passage to Helstrom (1.7 km, 25 gold, 2 hours). Roads run from it to Fort Willowmoth (track, 320 m east), Sedge-Kal Camp (track, 320 m north), The Smallest Gate (cart road, 430 m north-east), The Crooked Causeway (track, 480 m south-east) and Jal-Veesa (cart road, 630 m west). <!-- travel_stop:stormhold/boat; travel_route:helstrom/stormhold/boat; road_node:place=stormhold -->
 
 
+### Karsh-Naal Camp
+
+A tribal camp, about 90 m across, sited on swamp, whose culture the data does not say. In 4E 201 it is occupied, held by the Naga warband; 5 people live there. It is drafted: its place files are in newworld/places/tribal-camp-m2-m68. <!-- place:tribal-camp-m2-m68 -->
+
+The Naga guards have been drinking the sap that they were paid to guard, and leaves are growing out of them. Medium, two tented stilt towers, a fire pit and a longhouse on a knoll. <!-- place_note:tribal-camp-m2-m68/overview --> The sap in the jars is running low, and the Unbound's carrier, Keel-Raa, is due to fetch it. Hesseth has been filling the empty jars with creek water. The guards cut each other's leaves every evening, in turn, and do not talk about it. <!-- place_note:tribal-camp-m2-m68/present --> Jeeta-Sakka, Hesseth, Vuxalt and Mazh-Teel, tribeless Naga in the pay of the Unbound, and the fifth in the cellar. <!-- place_note:tribal-camp-m2-m68/people --> The longhouse belonged to a family of marsh traders who left no kin. The carved stair below it belonged to an old temple. <!-- place_note:tribal-camp-m2-m68/history -->
+
+Two tall stilt towers with hide tents on top and a long roof on a knoll between them. The cage stands at the west edge, facing the creek, a long way from the fire. A prisoner of the Unbound is in it when the main story brings the player here. The fire pit has hide tents and bone totems round it, with the loot chest beside the pot. Old Xanmeer steps climb the knoll to the longhouse and its trophy pole, and the urns are stacked against its wall. The Naga guards have been drinking the sap that they were paid to guard, and leaves are growing out of them. <!-- place_note:tribal-camp-m2-m68/look --> The Unbound pay the guards in gold. Travellers on the creek are robbed as well. <!-- place_note:tribal-camp-m2-m68/economy --> Vuxalt has made a shrine of bones to Sithis, the god of change. He asks him every night to stop, and it has not worked. <!-- place_note:tribal-camp-m2-m68/faith -->
+
+Built custom from the kits Argonian stilt and reed with its from the carried source, Root and Sap (the Root-Roads) and Outdoor and half-open dressing, to an outline of its own. <!-- place_note:tribal-camp-m2-m68/source -->
+
+It promises the player: Hostile occupants: four tribeless Naga, at the fire pit, by the longhouse and on the towers; Lesser treasure: the guards' pay and stolen goods in the longhouse cellar, and a chest beside the cook fire; Rare harvestable: Hist sap left in the Glazed Urns stacked beside the longhouse, for healing potions; Unique item: the Guard's Fruit, eaten once for a full healing, given by the rooted Naga in the cellar. <!-- place_give:tribal-camp-m2-m68/0; place_give:tribal-camp-m2-m68/1; place_give:tribal-camp-m2-m68/2; place_give:tribal-camp-m2-m68/3 -->
+
+Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is dangerous (band 3 of 5, foes about level 20); the calmest way in crosses dangerous ground; its loot is of the dangerous band. Four Naga warriors who attack on sight. The one in the cellar is harmless. <!-- place_note:tribal-camp-m2-m68/dangers --> <!-- place_law:tribal-camp-m2-m68; place_danger:tribal-camp-m2-m68 -->
+
+The nearest stop is the boat stop at Stormhold, 700 m away across the marsh on foot. No road reaches it. <!-- travel_approach:tribal-camp-m2-m68; road_node:place=tribal-camp-m2-m68 -->
+
+It is to be built from Ree-An-Wo in King of the Murkmire.esp (a hamlet: 31 buildings, 0 interiors, 16 residents, 5 hostile, about 54 m across). The source reads: "Ree-An-Wo: a hamlet built in argonian and ayleid style with mine, camp, ruin pieces. 16 people live there, 5 hostile. By water." Similar sources: near Loreisian (camp tribal, 8 buildings, 0 interiors), Kazmalgur (camp tribal, 30 buildings, 1 interior) and Dushnikh Yal (camp tribal, 257 buildings, 3 interiors). <!-- place_source:tribal-camp-m2-m68/0; source_place:kingofthemurkmire.marker.ree-an-wo; place_source:tribal-camp-m2-m68/1; place_source:tribal-camp-m2-m68/2; place_source:tribal-camp-m2-m68/3 -->
+
 ### Jal-Veesa
 
 A town, about 240 m across, sited on swamp, of The Sedge-Wardens of Jal-Veesa (Veesa-Teeleel). In 4E 201 it is inhabited, held by The Veesa-Teeleel elders; their own, not the Vicecanons; 13 people live there. It is drafted: its place files are in newworld/places/jal-veesa. <!-- place:jal-veesa -->
@@ -65,7 +83,7 @@ Pale reed-thatched stilt houses stand on a ring of mud banks round the Hist and 
 
 Built from: Its main source, Seekhat Yol (King of the Murkmire), gives the pale reed-thatched stilt houses on platforms round its Hist, the closest match to the look; its rooms are the households' homes, and its elder's hut is the elders' hut. Three of Alten Meerhleel's (King of the Murkmire) houses are added from the pool and stand at the town's south edge: the jetty market, the levy's bunkhouse and the dockmaster's house. Seekhat Yol's Nordic timber sheds and carved posts are replaced with Ree-An-Wo's hide tents and cypress posts. Unlike Natai, a salt-white line of huts on a beach, and Seafalls, platforms climbing a cliff over the surf, Jal-Veesa keeps the source's ring of houses round its Hist, inland on a stream. Its jetty, weirs and racks lie along the lane to the creek. Still to add: the dry mud flat's own ground paint, and the Hist's sick and dead looks, which the quest sets. <!-- place_note:jal-veesa/source -->
 
-It promises the player: Rootworm stop: the Hist's sap pool at the heart of the town, where the tree-minder calls the rootworm; General goods trader: the jetty market: dried fish and eels, the weirs' fishing knives, bone fish-spears and Saxhleel bows, bog-iron knives and hand-axes, a bonemold dagger by Stormhold's Dunmer trade, healing potions and soul gems, beside the town's own reed boats, mats and rope; Innkeeper or food seller: a fish-smoker's stall by the fish racks on the lane to the jetty; Free bed: a mat in the elders' hut; Skill trainer: Adept Archery trainer, a ruin-warden of the Veesa-Teeleel; Fish and clams: the weir channels: eels and gar; Cooking pot: at the fish racks; Tanning rack: on the deck by Kuxan-Deel's house, south of the Hist; Shrine blessing: the tree-minder's blessing of waterbreathing at the Hist's sap pool, or for an Argonian, who already breathes water, a blessing of resist poison; Spell vendor: the weir-warden: Water and Cure spells to Apprentice; Hist communion: the Hist's communion of Cleanse (for 60 seconds poison and disease have no effect, and the magic on the bearer is dispelled), given once by Weeltul for a deed. Once the tree is healed in the main quest, the deed is to take Sithis' beard from Reed-Sill Weir over the crocodile's shallows, from under its nose or by killing it. <!-- place_give:jal-veesa/0; place_give:jal-veesa/1; place_give:jal-veesa/2; place_give:jal-veesa/3; place_give:jal-veesa/4; place_give:jal-veesa/5; place_give:jal-veesa/6; place_give:jal-veesa/7; place_give:jal-veesa/8; place_give:jal-veesa/9; place_give:jal-veesa/10 -->
+It promises the player: Rootworm stop: the Hist's sap pool at the heart of the town, where the tree-minder calls the rootworm; General goods trader: the jetty market: dried fish and eels, the weirs' fishing knives, bone fish-spears and Saxhleel bows, bog-iron knives and hand-axes, a bonemold dagger by Stormhold's Dunmer trade, healing potions and soul gems, beside the town's own reed boats, mats and rope; Innkeeper or food seller: a fish-smoker's stall by the fish racks on the lane to the jetty; Free bed: a mat in the elders' hut; Skill trainer: Adept Archery trainer, a ruin-warden of the Veesa-Teeleel; Fish and clams: the weir channels: eels and gar; Cooking pot: at the fish racks; Tanning rack: on the deck by Kuxan-Deel's house, south of the Hist; Shrine blessing: the tree-minder's blessing of waterbreathing at the Hist's sap pool, or for an Argonian, who already breathes water, a blessing of resist poison; Spell vendor: the weir-warden: Water and Cure spells to Apprentice; Hist communion: the Hist's communion of Cleanse (for 60 seconds poison and disease have no effect, and the magic on the bearer is dispelled), given once by Weeltul for a deed. Once the tree is healed in the main quest, the deed is to take Sithis' beard from Highwater over the crocodile's shallows, from under its nose or by killing it. <!-- place_give:jal-veesa/0; place_give:jal-veesa/1; place_give:jal-veesa/2; place_give:jal-veesa/3; place_give:jal-veesa/4; place_give:jal-veesa/5; place_give:jal-veesa/6; place_give:jal-veesa/7; place_give:jal-veesa/8; place_give:jal-veesa/9; place_give:jal-veesa/10 -->
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Its record sets no fight here; the calmest way in crosses safe ground; its loot is of the safe band. The town is quiet. Its own wardens patrol. Off the road, crocodiles in the weir channels and looters and Naga brigands on the track toward the ruins. <!-- place_note:jal-veesa/dangers --> <!-- place_law:jal-veesa; place_danger:jal-veesa -->
 
@@ -75,53 +93,104 @@ It is to be built from Seekhat Yol in King of the Murkmire.esp (a village: 160 b
 
 ### Fort Willowmoth
 
-A fort, about 120 m across, sited on riverbank, of The Warden Marches. In 4E 201 it is garrisoned, held by The Archwardens' frontier screen (an Argonian garrison in the old Imperial fort); 10 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:fort-willowmoth -->
+A fort, about 120 m across, sited on riverbank, of The Warden Marches. In 4E 201 it is garrisoned, held by a captain of the Archwardens; 10 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:fort-willowmoth -->
 
-Fort Willowmoth is one of the Legion's '-moth' forts. Its name follows the same pattern as Swampmoth, Moonmoth and Frostmoth. It stands a short walk east of Stormhold. <!-- place_note:fort-willowmoth/overview --> A garrison of a few Archwarden soldiers takes the road and river tolls and watches the crossing to Morrowind. The ranks and drill are half Cyrodiilic; the old Archein family that has the keys brought them in and carries them on. <!-- place_note:fort-willowmoth/present --> Argonian soldiers under a captain of an ex-Archein family. The captain answers to the Archwardens for the tolls and the screen, and stays on good terms with Stormhold's Vicecanons. <!-- place_note:fort-willowmoth/people --> The Third Empire built it as a border fort beside Stormhold. The Legion marched out at the secession (4E 5-10). An ex-Archein family took the keys then and has commanded the fort in the Archwardens' name ever since. <!-- place_note:fort-willowmoth/history -->
+By day the whole garrison sleeps wherever it stood, on its feet, at the gate, over its soup, with pale moths folded on every face. Large, a square fort completely covered by the skirts of one willow. <!-- place_note:fort-willowmoth/overview --> Last night the captain in the cellar gave the order to open the gate. The living captain wants to know whom he is expecting. The wardens shave each other at dusk, because stubble tickles the moths. <!-- place_note:fort-willowmoth/present --> A captain, a quartermaster, a smith and seven wardens. Three are from Imperial families of Stormhold. <!-- place_note:fort-willowmoth/people --> A Legion fort of the Third Era. The An-Xileel attacked it by night in 4E 6, when the garrison was wide awake, and lost. They made peace, and the fort has been the Archwardens' since. <!-- place_note:fort-willowmoth/history -->
 
-Willowmoth is a squat grey fort with a tall tower, and a full-grown weeping willow stands on the tower and hangs down its sides like hair. A square wall round a small yard with the tower at the river corner. The gate is under the old Imperial relief, and the jetty and toll-bar are on the road outside. The tree's roots have come through the ceiling of the captain's room, and he has hung his cloak on one. <!-- place_note:fort-willowmoth/look --> Tolls on the road and the river, a levy on Dunmer and Argonian goods crossing to Morrowind and a small market of traders who camp outside the walls. <!-- place_note:fort-willowmoth/economy --> No Hist, as Imperial forts carry none. The garrison go home to a village tree to hatch and bury. <!-- place_note:fort-willowmoth/faith -->
+A round green dome that reaches the ground on every side, with a flagpole through the top and a square corner of stone on either side. From outside there are leaves to the ground, a flagpole and two corners of stone. The leaves part at the jetty and at the road. Behind them are four walls, a gate, a yard with the forge under the trunk and barracks round three sides. Roots as thick as barrels have come down through the captain's ceiling. She hangs her sword on one. By day the whole garrison sleeps wherever it stood, on its feet, at the gate, over its soup, with pale moths folded on every face. <!-- place_note:fort-willowmoth/look --> Stormhold sends steel, flour and lamp oil. The fort sends moth silk. <!-- place_note:fort-willowmoth/economy --> They burn a pinch of moth dust to Vaermina, the Daedric prince of dreams, and ask her to leave their captain where he is. <!-- place_note:fort-willowmoth/faith -->
 
-Built custom from the kit Imperial frontier (the Gideon kit) with its fort set, to an outline of its own. <!-- place_note:fort-willowmoth/source -->
+Built custom from the kits Imperial frontier (the Gideon kit) with its fort set, Root and Sap (the Root-Roads) and Room furnishing, to an outline of its own. <!-- place_note:fort-willowmoth/source -->
 
-It promises the player: Blacksmith trader: the garrison quartermaster: iron and steel arms, arrows; Forge: the fort yard's forge with its anvil; Grindstone: in the fort yard; Workbench: in the fort yard; Skill trainer: Adept Block, the fort's captain, in the room with the roots in the ceiling; Free bed: a bunk in the barracks for a traveller who pays the toll. <!-- place_give:fort-willowmoth/0; place_give:fort-willowmoth/1; place_give:fort-willowmoth/2; place_give:fort-willowmoth/3; place_give:fort-willowmoth/4; place_give:fort-willowmoth/5 -->
+It promises the player: Skill trainer: Adept Block, taught by the captain in the yard between dusk and dawn; Blacksmith trader: the quartermaster sells iron and steel arms, armour and arrows at the forge after dusk; Forge: a forge with its anvil under the willow's trunk, in the yard; Grindstone: a grindstone in the yard, next to the forge; Workbench: a workbench in the yard, on the other side of the forge; Free bed: a bunk in the barracks, since most of the garrison sleeps standing; Rare harvestable: moth dust from the cocoons in the cellar, for potions of sleep and calm. <!-- place_give:fort-willowmoth/0; place_give:fort-willowmoth/1; place_give:fort-willowmoth/2; place_give:fort-willowmoth/3; place_give:fort-willowmoth/4; place_give:fort-willowmoth/5; place_give:fort-willowmoth/6 -->
 
-Law: foreign law, with cells at Fort Willowmoth. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Its record sets no fight here; the calmest way in crosses wild ground; its loot is of the dangerous band. The garrison guards the post. Outside the gate there are wild animals by the road and the odd thief. <!-- place_note:fort-willowmoth/dangers --> <!-- place_law:fort-willowmoth; place_danger:fort-willowmoth -->
+Law: foreign law, with cells at Fort Willowmoth. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Its record sets no fight here; the calmest way in crosses wild ground; its loot is of the dangerous band. The garrison is friendly, but a thief who knocks something over by day wakes the whole yard. Crocodiles lie upstream. <!-- place_note:fort-willowmoth/dangers --> <!-- place_law:fort-willowmoth; place_danger:fort-willowmoth -->
 
 The nearest stop is the boat stop at Stormhold, 320 m away by road. Roads run from it to Stormhold (track, 320 m west), The Smallest Gate (track, 380 m north-west) and The Crooked Causeway (track, 430 m south-west). <!-- travel_approach:fort-willowmoth; road_node:place=fort-willowmoth -->
 
 
-### Surkina
-
-A village, about 120 m across, sited on inland, of The Shadowfen Border (Stormhold). In 4E 201 it is inhabited, held by a council of farm-holders by the Vicecanons' leave; 8 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:surkina -->
-
-Surkina is a village in the Stormhold manner, a few miles south-east of the city, living on the city's farm trade. <!-- place_note:surkina/overview --> A few households of Argonians and Dunmer on stone mounds, linked to Stormhold by a causeway whose lower stretch lies under shallow black water that travellers wade through. <!-- place_note:surkina/present --> Mixed Argonian and Dunmer farm families; a headman who is also the Vicecanon's reeve. <!-- place_note:surkina/people --> The causeway farmsteads grew up in the Dunmer colonial period, when Stormhold's people needed food from raised ground. Generations later, the farmsteads still stand on the same stone footings. <!-- place_note:surkina/history -->
-
-Surkina is six stone drums with pointed reed hats standing in the paddies like a game that has been left there, and white causeways drawn from each to each. Every farmstead is a round house on its own round mound, with mud-plaster walls on a stone foot. The causeways are the village's streets and its dykes. The headman's drum has a second door that opens onto no causeway, and it is older than the house. <!-- place_note:surkina/look --> Saltrice, marsh greens and eels carried to Stormhold's market; a ferry stage on the river branch below the village. <!-- place_note:surkina/economy --> A small Hist-shoot shrine at the causeway head; Dunmer ancestor stones in the farmyards. <!-- place_note:surkina/faith -->
-
-Built custom from the kits Red-clay mound and Argonian stilt and reed, to an outline of its own. <!-- place_note:surkina/source -->
-
-It promises the player: Common harvestables: saltrice paddies and marsh greens on the mounds (x3); Fish and clams: eels in the paddy ditches; Cooking pot: the headman's yard; Innkeeper or food seller: a farm wife selling saltrice cakes and smoked eel. <!-- place_give:surkina/0; place_give:surkina/1; place_give:surkina/2; place_give:surkina/3 -->
-
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Its record sets no fight here; the calmest way in crosses wild ground; its loot is of the dangerous band. Wildlife on the causeway; crocodiles lie in the drowned stretch and take the odd goat. <!-- place_note:surkina/dangers --> <!-- place_law:surkina; place_danger:surkina -->
-
-The nearest stop is the boat stop at Stormhold, 680 m away by road. Roads run from it to The Crooked Causeway (track, 200 m north-west) and Sedgeweir (track, 310 m south). <!-- travel_approach:surkina; road_node:place=surkina -->
-
-
 ### Tenmal
 
-A village, about 120 m across, sited on riverbank, of The Shadowfen Border (Stormhold). In 4E 201 it is inhabited, held by a council of farm-holders by the Vicecanons' leave; 8 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:tenmal -->
+A village, about 120 m across, sited on riverbank, of The Shadowfen Border (Stormhold). In 4E 201 it is inhabited, held by the wayhouse family and the pit-boss; 8 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:tenmal -->
 
-Tenmal is a village in the Stormhold manner on the road east of the city. Its name is close to Ten-Maur-Wolk (Tenmar Wall), the road hinge that neighbours Stormhold and the village grew up along the same road. <!-- place_note:tenmal/overview --> A river-side village with a landing and a wayhouse, and a crystal pit above it worked by a few households. <!-- place_note:tenmal/present --> Argonian and Dunmer families of the river road; a ferryman and a pit-boss. <!-- place_note:tenmal/people --> The name Tenmal is close to Ten-Maur-Wolk, a Boethiah-worshipping Dunmer settlement after 1E 700 that became a slave camp. The villagers do not speak of it. <!-- place_note:tenmal/history -->
+The wall under the village is hollow, and a painted crowd as large as life is walking along inside it into the hill. Large, a black wall as tall as four houses with a village along its top. <!-- place_note:tenmal/overview --> Beeko-Raj the delver has followed the painted crowd farther than any of the others, and came back with green paint on her hands. She is asking for company to go again. A child of the village chooses one painted person to be a friend, and introduces him to visitors. <!-- place_note:tenmal/present --> The wayhouse family, the pit-boss and his wife, Beeko-Raj and her husband, and an old man who paints the door. <!-- place_note:tenmal/people --> After 1E 700 Dunmer who had been driven out for serving Boethiah and Vaermina raised Ten-Maur-Wolk by the northern river. They had walked a long way, and they painted the walk. Vaermina had shown them in a dream the land where it would end. The village is much younger. Pit workers built it, because they were tired of wet floors. <!-- place_note:tenmal/history -->
 
-Tenmal is built on a piece of an old border wall that crosses the river. The river goes through two arches, and the houses sit along the top. The wall has a four-pace thickness. Stone-footed timber houses stand on it and hang over both sides on struts, with the wayhouse and its chimney over the river itself. The wall goes on into the hill past the last house, and there is a gate in it that has been blocked on the village's side. <!-- place_note:tenmal/look --> Wayhouse trade on the road east, river landing fees and Stormhold Crystals dug in the nearby pits. <!-- place_note:tenmal/economy --> A Hist-shoot shrine and Dunmer ancestor stones; the villagers avoid the old shrine ground on the hill. <!-- place_note:tenmal/faith -->
+A long, high black wall with little round-shouldered houses along the top, one end square over the river and the other lost in a green hill. A ramp climbs the river end. One lane runs along the top between two rows of doors, with the long wayhouse in the middle and the jeweller by the ramp. Steps go down inside the last house to the painted passage. The wall under the village is hollow, and a painted crowd as large as life is walking along inside it into the hill. <!-- place_note:tenmal/look --> Crystal from the pits, beds for miners, hides and reed from Nuxhal for lamp oil and iron. <!-- place_note:tenmal/economy --> The village has no Hist near. Its people have come to think of the painted crowd as neighbours, and leave them nightbloom at harvest. <!-- place_note:tenmal/faith -->
 
-Built custom from the kits Imperial frontier (the Gideon kit) and Argonian stilt and reed, to an outline of its own. <!-- place_note:tenmal/source -->
+Built custom from the kits Velothi stone with its wall, Red-clay mound with its houses, Wild Deep with its cavern and Room furnishing, to an outline of its own. <!-- place_note:tenmal/source -->
 
-It promises the player: Innkeeper or food seller: the long wayhouse: smoked meat, saltrice and ale; Rented room: a room in the wayhouse; Jeweller: the pit-boss's wife, selling raw Stormhold Crystal (amethyst and garnet) bought from the pits; Cooking pot: the wayhouse hearth. <!-- place_give:tenmal/0; place_give:tenmal/1; place_give:tenmal/2; place_give:tenmal/3 -->
+It promises the player: Innkeeper or food seller: the long wayhouse in the middle of the wall sells smoked meat, saltrice and ale; Rented room: a room in the wayhouse; Jeweller: the pit-boss's wife, in the house by the ramp, sells rings and necklaces, raw amethyst and garnet; Cooking pot: a cooking pot over the wayhouse hearth; Hostile occupants: ghosts of the Dunmer painters in the halls inside the hill, inside; Boss fight: the ghost of their priest, in the hall of the well, inside; Gold hoard: the priest's offerings beside the well, with gold, garnets and an enchanted dagger; Lesser treasure: two flawless amethysts, the eyes of the painted leader in the first hall. <!-- place_give:tenmal/0; place_give:tenmal/1; place_give:tenmal/2; place_give:tenmal/3; place_give:tenmal/4; place_give:tenmal/5; place_give:tenmal/6; place_give:tenmal/7 -->
 
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Its record sets no fight here; the calmest way in crosses settled ground; its loot is of the dangerous band. Wildlife threatens travellers on the river road east of Stormhold, and the crystal pits above the village are worse, with rockfall traps and the wildlife in the old workings. <!-- place_note:tenmal/dangers --> <!-- place_law:tenmal; place_danger:tenmal -->
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses settled ground; its loot is of the dangerous band. The top of the wall is safe. Inside the hill are the ghosts of the painters, who attack whoever touches the walls, and their priest. <!-- place_note:tenmal/dangers --> <!-- place_law:tenmal; place_danger:tenmal -->
 
 The nearest stop is the boat stop at Stormhold, 650 m away across the marsh on foot. Roads run from it to Tenmal Pits (track, 550 m south-east), The Smallest Gate (cart road, 610 m north-west), Nuxhal (track, 610 m south-east), Ranvos Landing (track, 940 m south) and Reeka-Veesa (track, 1.2 km south-east). <!-- travel_approach:tenmal; road_node:place=tenmal -->
+
+
+### The Crooked Causeway
+
+A farm, about 50 m across, sited on inland, of The Shadowfen Border (Stormhold). In 4E 201 it is inhabited, held by the Vandrel family; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:farm-m1-m64 -->
+
+The Vandrels farm netch, bladder-beasts bigger than their house that hang in the air over the rice on ropes. Medium, a causeway bent like a fish-hook with three bladder-roofed houses on it. <!-- place_note:farm-m1-m64/overview --> The oldest cow is about to calve. The Vandrels need a third pair of hands to hold the ropes, and the neighbours have all refused. Nothing made of iron goes past the first post on the causeway. Iron makes the bull throw sparks from his legs. <!-- place_note:farm-m1-m64/present --> A Dunmer farmer, his Argonian wife, his mother and their son Saveri. Two slave-catchers are lodging in the farmhouse against the family's will. <!-- place_note:farm-m1-m64/people --> The family has farmed here for four generations, and is Dunmer and Argonian by marriage. It has never been welcome in Stormhold or in Morrowind, and sells to both. <!-- place_note:farm-m1-m64/history -->
+
+Three fat round tents of stretched hide on a crooked bank, lit from inside, with a square stone barn at the bend. The causeway leaves the road, runs straight and then hooks back on itself. The farmhouse is on the shank, under a whole bull's hide. Two smaller domes are the curing house and the netch-calf shed. The stone barn stands at the barb with its own door and lock. The Vandrels farm netch, bladder-beasts bigger than their house that hang in the air over the rice on ropes. <!-- place_note:farm-m1-m64/look --> Hide and jelly to Stormhold's leather-workers and healers, rice to the village at Surkina. <!-- place_note:farm-m1-m64/economy --> An ancestor shelf with one Argonian tail-ring on it. <!-- place_note:farm-m1-m64/faith -->
+
+Built custom from the kits Red-clay mound, Imperial roads and bridges with its causeway and Outdoor and half-open dressing, to an outline of its own. <!-- place_note:farm-m1-m64/source -->
+
+It promises the player: Rare harvestable: netch jelly from the curing house, for potions that paralyse; Common harvestables: saltrice in the flooded fields; Cooking pot: a cooking pot over the farmhouse hearth; Tanning rack: a tanning rack in the curing house, where the family sells netch and guar hide; Free bed: a bed in the loft over the calf shed, for a guest who has helped. <!-- place_give:farm-m1-m64/0; place_give:farm-m1-m64/1; place_give:farm-m1-m64/2; place_give:farm-m1-m64/3; place_give:farm-m1-m64/4 -->
+
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Its record sets no fight here; the calmest way in crosses wild ground; its loot is of the dangerous band. Crocodiles in the ditch, the bull if iron is brought near him, and the two catchers. <!-- place_note:farm-m1-m64/dangers --> <!-- place_law:farm-m1-m64; place_danger:farm-m1-m64 -->
+
+The nearest stop is the boat stop at Stormhold, 270 m away across the marsh on foot. Roads run from it to Surkina (track, 200 m south-east), Fort Willowmoth (track, 430 m north-east), Stormhold (track, 480 m north-west) and The Smallest Gate (track, 540 m north). <!-- travel_approach:farm-m1-m64; road_node:place=farm-m1-m64 -->
+
+
+### The Smallest Gate
+
+An outpost, about 70 m across, sited on inland, of The Shadowfen Border (Stormhold). In 4E 201 it is inhabited, held by the eldest warden; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-m1-m61 -->
+
+The little gate in the grass is the top storey of a pyramid, and the rest of it is standing in the dark underneath. Tiny, one squat stone gate alone in a field, a little taller than a man on a guar. <!-- place_note:outpost-m1-m61/overview --> The diggers have cleared the first four terraces. From there a stone stair goes on down in the dark, and they have asked for a braver person to go first. The wardens pat the turtle's back for luck when they go down. It is worn hollow. <!-- place_note:outpost-m1-m61/present --> Three wardens and a trader, two of them married. <!-- place_note:outpost-m1-m61/people --> The pyramid is from before the Duskfall. The Dunmer robbed the others in this country for their stone. This one was forgotten before they could rob it. <!-- place_note:outpost-m1-m61/history -->
+
+A low arch on a broad doorstep with a stone turtle on top of it, alone in flat country. The gate faces north. A stall with a striped awning leans on one side of it and two mud huts stand behind. Between the posts the stair goes down, wide enough for a procession. The little gate in the grass is the top storey of a pyramid, and the rest of it is standing in the dark underneath. <!-- place_note:outpost-m1-m61/look --> Torches, rope and supper for the curious, and now and then a jade bead. <!-- place_note:outpost-m1-m61/economy --> A xanmeer had a chamber for its tribe's Hist. The wardens want to find out whether the chamber at the bottom is empty, without disturbing it. <!-- place_note:outpost-m1-m61/faith -->
+
+Built custom from the kits Xanmeer stone, Wild Deep with its earth roof and Outdoor and half-open dressing, to an outline of its own. <!-- place_note:outpost-m1-m61/source -->
+
+It promises the player: General goods trader: a trader under a striped awning beside the arch sells food, torches, arrows, healing herbs, potions and lockpicks; Hostile occupants: Xanmeer skeletons of the old priests, on the terraces below the fourth, inside; Lesser treasure: jade, gold and old weapons in the stone garden troughs on the lower terraces. <!-- place_give:outpost-m1-m61/0; place_give:outpost-m1-m61/1; place_give:outpost-m1-m61/2 -->
+
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses safe ground; its loot is of the dangerous band. It is safe down to the fourth terrace. The old priests' skeletons walk below it. <!-- place_note:outpost-m1-m61/dangers --> <!-- place_law:outpost-m1-m61; place_danger:outpost-m1-m61 -->
+
+The nearest stop is the boat stop at Stormhold, 240 m away across the marsh on foot. Roads run from it to Sedge-Kal Camp (track, 280 m north-west), Fort Willowmoth (track, 380 m south-east), Stormhold (cart road, 430 m south-west), The Crooked Causeway (track, 540 m south) and Tenmal (cart road, 610 m south-east). <!-- travel_approach:outpost-m1-m61; road_node:place=outpost-m1-m61 -->
+
+
+### Ranvos Landing
+
+An outpost, about 50 m across, sited on riverbank, of The Shadowfen Border (Stormhold). In 4E 201 it is inhabited, held by the ferry-woman Gulu-Tasa; 3 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-2-m68 -->
+
+A silt strider walked out of Morrowind in the Red Year, stopped here and died standing, and there is an inn in its shell. Small, one silt strider, dead on its feet, with an inn in the shell. <!-- place_note:outpost-2-m68/overview --> Two men have taken the back room and paid for a week. They ask every traveller about runaways. Whoever has the inn is called 'driver'. Gulu-Tasa answers to it, although all that she has ever steered is a barge. <!-- place_note:outpost-2-m68/present --> Gulu-Tasa, her mother and a Dunmer lad who is a great-grandson of the driver. <!-- place_note:outpost-2-m68/people --> Ranvos lived to be old and poured the drinks himself, facing forward. The ferry family married in. He is buried in the river between the forelegs. <!-- place_note:outpost-2-m68/history -->
+
+Six immensely long, jointed legs with a small hooded shell on top, like a table for giants. A stair winds round the near foreleg to a landing. The cavity where passengers sat is the common room. The driver's seat is the bar, with the old nerve cords gathered behind it like organ stops. Beds are in the hollow of the tail. The barge is moored between the hind legs. A silt strider walked out of Morrowind in the Red Year, stopped here and died standing, and there is an inn in its shell. <!-- place_note:outpost-2-m68/look --> Ferrying, beds and a kitchen. Reeka-Veesa sends reed, feathers and hides for lamp oil and salt. <!-- place_note:outpost-2-m68/economy --> On the last day of the year they pull the cord and sound the call, for the passengers who did not get out of the ash. <!-- place_note:outpost-2-m68/faith -->
+
+Built custom from the kits Outdoor and half-open dressing, Room furnishing and Tracks, boardwalks and root roads with its stair, to an outline of its own. <!-- place_note:outpost-2-m68/source -->
+
+It promises the player: Innkeeper or food seller: at the driver's seat: smoked meat, saltrice, ash-yam stew and drink; Rented room: a bed in the tail, under ribs, with a round window over the river; Lesser treasure: Ranvos's own chest, still strapped to the driver's step. <!-- place_give:outpost-2-m68/0; place_give:outpost-2-m68/1; place_give:outpost-2-m68/2 -->
+
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Its record sets no fight here; the calmest way in crosses wild ground; its loot is of the dangerous band. A Naga camp to the south, and the lodgers. <!-- place_note:outpost-2-m68/dangers --> <!-- place_law:outpost-2-m68; place_danger:outpost-2-m68 -->
+
+The nearest stop is the boat stop at Stormhold, 850 m away across the marsh on foot. Roads run from it to Tenmal Pits (track, 670 m north-east), Nuxhal (track, 730 m north-east), The Naga's Throat (track, 760 m south-west), Tenmal (track, 940 m north) and Reeka-Veesa (track, 1.1 km east). <!-- travel_approach:outpost-2-m68; road_node:place=outpost-2-m68 -->
+
+
+### Surkina
+
+A village, about 120 m across, sited on inland, of The Shadowfen Border (Stormhold). In 4E 201 it is inhabited, held by the headman; 8 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:surkina -->
+
+The rice at Surkina is planted in five colours, and from the top of the tallest roof it is a face. Large, six pointed thatched houses on mounds, in the middle of a field that is a picture. <!-- place_note:surkina/overview --> This year it is Neetra, who was taken in spring to work off a long Owing. Her mother drew it. The headman has been told by the Vicecanon's men to plough it in, because it can be seen from the hill road. The farmer who drew the picture is the last to climb the stair and see it. <!-- place_note:surkina/present --> The headman, the farm wife who has the inn, Neetra's mother, four field-hands and a boy who holds the strings. <!-- place_note:surkina/people --> There has been a picture every year since the planter left. The farmers count the years by them, the Heron, the Two Moons, the Pot and the Mistake. <!-- place_note:surkina/history -->
+
+Five steep straw cones on stone feet and a sixth twice as tall, with steps winding up it to a small railed top. Each house is a cone of thatch on a round stone foot, on its own mound, and causeways join them over the water. The headman's is the tall one. Its stair is wide and open to all. Beside it is the inn, where a window has been cut to look along the woman's cheek. The rice at Surkina is planted in five colours, and from the top of the tallest roof it is a face. <!-- place_note:surkina/look --> Rice, eels and beer to Stormhold, where cooks pay more for the red. <!-- place_note:surkina/economy --> They plant it for the Hist, and believe that its highest leaves can see the field. <!-- place_note:surkina/faith -->
+
+Built custom from the kits Red-clay mound, Woven reed with its thatch and Outdoor and half-open dressing, to an outline of its own. <!-- place_note:surkina/source -->
+
+It promises the player: Lesser treasure: Neetra's box under the red fleck in the picture's eye, with the planter's gold and garnets; Innkeeper or food seller: the farm wife's inn sells rice cakes, smoked eel and rice beer; Common harvestables: saltrice in the paddies and marsh greens on the mounds; Fish and clams: eels in the ditches between the paddies; Cooking pot: a cooking pot over the hearth in the headman's yard. <!-- place_give:surkina/0; place_give:surkina/1; place_give:surkina/2; place_give:surkina/3; place_give:surkina/4 -->
+
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Its record sets no fight here; the calmest way in crosses wild ground; its loot is of the dangerous band. Crocodiles in the outer ditch. The village itself is safe. <!-- place_note:surkina/dangers --> <!-- place_law:surkina; place_danger:surkina -->
+
+The nearest stop is the boat stop at Stormhold, 680 m away by road. Roads run from it to The Crooked Causeway (track, 200 m north-west) and Weaverbird (track, 310 m south). <!-- travel_approach:surkina; road_node:place=surkina -->
 
 
 ### Tenmal Pits
@@ -141,23 +210,39 @@ Law: native law. It meets a visitor as friendly (its people live there and welco
 The nearest stop is the boat stop at Stormhold, 930 m away across the marsh on foot. Roads run from it to Nuxhal (track, 250 m south-east), Tenmal (track, 550 m north-west), Ranvos Landing (track, 670 m south-west) and Reeka-Veesa (track, 970 m south). <!-- travel_approach:mine-5-m64; road_node:place=mine-5-m64 -->
 
 
-### Karsh-Naal Camp
+### Sedge-Kal Camp
 
-A tribal camp, about 90 m across, sited on swamp, whose culture the data does not say. In 4E 201 it is inhabited, held by Tribeless Naga hired as guards by the Unbound, a sap-takers' cult; 4 people live there. It is drafted: its place files are in newworld/places/tribal-camp-m2-m68. <!-- place:tribal-camp-m2-m68 -->
+An outpost, about 80 m across, sited on swamp, of The Sedge-Wardens of Jal-Veesa (Veesa-Teeleel). In 4E 201 it is seasonal, held by the eldest cutter; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-m3-m60 -->
 
-Karsh-Naal Camp is a camp of tribeless Naga in the marsh south of Stormhold, hired out to the Unbound as guards. The Naga are the tribeless Argonians of canon who sell their blades to whoever pays; the Unbound use the camp as the store for their crews' sap. <!-- place_note:tribal-camp-m2-m68/overview --> A few Naga guards man the camp, standing at the fire by the longhouse. A cage stands at the camp's edge for those who try to leave the Unbound's work. <!-- place_note:tribal-camp-m2-m68/present --> Tribeless Naga, tall and hard-eyed, who guard for pay and answer to the Unbound; they have no chief of their own. <!-- place_note:tribal-camp-m2-m68/people --> The Naga once lived off the road traffic from Stormhold to Helstrom. When the Unbound came with coin, they took to guarding the sap jars instead. <!-- place_note:tribal-camp-m2-m68/history -->
+The camp is a maze cut into living sedge as tall as a house, and a small girl is in charge of who gets out. Medium, one bed of living sedge three times as tall as a man, with rooms and lanes cut in it. <!-- place_note:outpost-m3-m60/overview --> The camp has lost its barge. The cutters have searched the channels for a week. The girl has asked them several times whether they give up. Hide-and-seek is played with every guest before supper. A guest who refuses goes hungry. <!-- place_note:outpost-m3-m60/present --> Two cutters, an old watcher from Jal-Veesa who dozes, and the girl, Teel-Ei. <!-- place_note:outpost-m3-m60/people --> Cutters have come to this bed every year since before Stormhold had walls. Runaways have been hidden in it more than once, because riders cannot search it. <!-- place_note:outpost-m3-m60/history -->
 
-Hide tents stand on stilt watch towers and round a cook fire, with bone totems beside them. A timber longhouse stands on a knoll above a fire pit, with jars of sap stacked by its wall, a pole of trophies below it and a cage at the camp's far edge. <!-- place_note:tribal-camp-m2-m68/look --> The Unbound pay the guards in coin; jars of Hist sap are stacked by the longhouse until the cult's crews carry them on. <!-- place_note:tribal-camp-m2-m68/economy --> The Naga worship Sithis at a shrine of bones; no Hist tree stands in the camp. <!-- place_note:tribal-camp-m2-m68/faith -->
+A long flat-topped block of green standing up out of the marsh, with square notches cut in its top edge. One door faces the road. Passages lead off with a turn at every few steps and lead to a cooking room, two bedrooms roofed with mats, a drying yard and several dead ends with something funny in them. The walls are too thick to see through, and voices come from the wrong side. The camp is a maze cut into living sedge as tall as a house, and a small girl is in charge of who gets out. <!-- place_note:outpost-m3-m60/look --> Dried sedge to the mat-makers of Jal-Veesa and Stormhold. <!-- place_note:outpost-m3-m60/economy --> The last strip is never cut. It is left for whatever animal has been living there. <!-- place_note:outpost-m3-m60/faith -->
 
-Built from: Its main source, Ree-An-Wo (King of the Murkmire), is an Argonian camp of hide tents and hide fences on cypress platforms and walkways by water, with no interior. Its dark hide tents, bedrolls, campfire and cook spot make up the Naga camp. Its cypress platforms are the watch towers. A Xanmeer ruin stands in the middle of the camp and the Naga loot chest stands by the cook fire. The longhouse and its cellar come from Dushnikh Yal (Skyrim). This is the Naga longhouse, where the pay and the stolen goods lie, on a knoll at the camp's east edge; old Xanmeer steps lead up to it. Only Ree-An-Wo's low cypress decks are used at Reed-Sill Weir, set beside its weir. Ayiin is rebuilt in squared stone. Karsh-Naal is made from the whole camp with its watch towers, with bone totems and trophies added. Added to the source are a fire pit before the longhouse, the stacked jars of sap by the longhouse wall, a pole of trophies, Skyrim's long metal cage at the camp's west edge and a covered boat on the creek bank. Still to add: nothing the record promises. <!-- place_note:tribal-camp-m2-m68/source -->
+Built custom from the kits Woven reed, Wild Deep with its peat and Outdoor and half-open dressing, to an outline of its own. <!-- place_note:outpost-m3-m60/source -->
 
-It promises the player: Hostile occupants: two hired Naga guards, one at the fire by day and one asleep in the longhouse; Hesseth, who counts the jars, and old Vuxalt of the bone shrine, who fight beside them with their knives; one more at the fire with the quest (x5); Lesser treasure: the guards' pay and stolen goods in the longhouse (x2). <!-- place_give:tribal-camp-m2-m68/0; place_give:tribal-camp-m2-m68/1 -->
+It promises the player: Unique item: the Grass Cloak, which fortifies sneaking, given by the girl to whoever finds her; Common harvestables: sedge and swamp fungus along the cut lanes; Free bed: a mat bed in the second bedroom; Cooking pot: a cooking pot over the fire in the cooking room; Dangerous wildlife: mudcrabs on the mud bank and one young crocodile in the channels; Lesser treasure: a locked smuggler's chest in the peat hollow, used as a doll's table. <!-- place_give:outpost-m3-m60/0; place_give:outpost-m3-m60/1; place_give:outpost-m3-m60/2; place_give:outpost-m3-m60/3; place_give:outpost-m3-m60/4; place_give:outpost-m3-m60/5 -->
 
-Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is dangerous (band 3 of 5, foes about level 20); the calmest way in crosses dangerous ground; its loot is of the dangerous band. The guards attack strangers on sight, but they are few and stay by the fire, away from the cage at the edge. <!-- place_note:tribal-camp-m2-m68/dangers --> <!-- place_law:tribal-camp-m2-m68; place_danger:tribal-camp-m2-m68 -->
+Law: no law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Mudcrabs on the mud bank and a young crocodile in the channels. <!-- place_note:outpost-m3-m60/dangers --> <!-- place_law:outpost-m3-m60; place_danger:outpost-m3-m60 -->
 
-The nearest stop is the boat stop at Stormhold, 700 m away across the marsh on foot. No road reaches it. <!-- travel_approach:tribal-camp-m2-m68; road_node:place=tribal-camp-m2-m68 -->
+The nearest stop is the boat stop at Stormhold, 320 m away by road. Roads run from it to The Smallest Gate (track, 280 m south-east), Stormhold (track, 320 m south) and Jal-Veesa (track, 760 m south-west). <!-- travel_approach:outpost-m3-m60; road_node:place=outpost-m3-m60 -->
 
-It is to be built from Ree-An-Wo in King of the Murkmire.esp (a hamlet: 31 buildings, 0 interiors, 16 residents, 5 hostile, about 54 m across). The source reads: "Ree-An-Wo: a hamlet built in argonian and ayleid style with mine, camp, ruin pieces. 16 people live there, 5 hostile. By water." Similar sources: near Loreisian (camp tribal, 8 buildings, 0 interiors), Kazmalgur (camp tribal, 30 buildings, 1 interior) and Dushnikh Yal (camp tribal, 257 buildings, 3 interiors). <!-- place_source:tribal-camp-m2-m68/0; source_place:kingofthemurkmire.marker.ree-an-wo; place_source:tribal-camp-m2-m68/1; place_source:tribal-camp-m2-m68/2; place_source:tribal-camp-m2-m68/3 -->
+
+### Weaverbird
+
+An outpost, about 80 m across, sited on riverbank, of The Sedge-Wardens of Jal-Veesa (Veesa-Teeleel). In 4E 201 it is inhabited, held by the oldest weir-warden; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-1-m67 -->
+
+The hall at Weaverbird was woven by ten thousand small birds, and four people live in it as their guests. Medium, one huge lumpy nest on posts, roofing the river from bank to bank. <!-- place_note:outpost-1-m67/overview --> There is gold wire in the newest part of the roof, a little more each day, and no warden or trader has lost any. The birds are fetching it from upriver. Voices are lowered at noon and at dusk, when the birds are settling. A ribbon or a thread left on the rail will be in the roof by morning. <!-- place_note:outpost-1-m67/present --> An old warden who knows every trap on the river, two who are learning and one sent from Jal-Veesa for a season. <!-- place_note:outpost-1-m67/people --> It began with one flock on a drying rack. The wardens' great-grandparents put up more posts, and the birds followed them across the river. <!-- place_note:outpost-1-m67/history -->
+
+A great shaggy loaf of thatch standing on thin posts in the river, lumpier and taller at one end. A plank walk runs from bank to bank under the nest, with a row of old stakes below it. Hammocks, racks and a fire on stone stand at the near end. Matting stairs go up into the old part, where the holes have run together into rooms, and the walls are knots all the way through. The hall at Weaverbird was woven by ten thousand small birds, and four people live in it as their guests. <!-- place_note:outpost-1-m67/look --> Smoked eel, gar and spare sedge to Stormhold and Surkina. <!-- place_note:outpost-1-m67/economy --> The wardens believe that the Hist teaches the birds, since they use the same stitch as the tribe's oldest mats. <!-- place_note:outpost-1-m67/faith -->
+
+Built custom from the kits Woven reed, Wild Deep and Outdoor and half-open dressing, to an outline of its own. <!-- place_note:outpost-1-m67/source -->
+
+It promises the player: Lesser treasure: rings, coins, gems and gold wire that the birds have knotted into the walls of the old rooms; Fish and clams: fishing from the plank walk over the weir, for eels and gar; Cooking pot: a cooking pot over the fire at the near end of the hall; Tanning rack: a tanning rack on the near bank; Free bed: a hammock in the wardens' corner of the hall; Dangerous wildlife: crocodiles in the pool downstream of the nest, 120 m south at in the pool downstream of the nest. <!-- place_give:outpost-1-m67/0; place_give:outpost-1-m67/1; place_give:outpost-1-m67/2; place_give:outpost-1-m67/3; place_give:outpost-1-m67/4; place_give:outpost-1-m67/5 -->
+
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Crocodiles below the nesting end, fat on fledglings. <!-- place_note:outpost-1-m67/dangers --> <!-- place_law:outpost-1-m67; place_danger:outpost-1-m67 -->
+
+The nearest stop is the boat stop at Stormhold, 990 m away by road. Roads run from it to Surkina (track, 310 m north). <!-- travel_approach:outpost-1-m67; road_node:place=outpost-1-m67 -->
+
 
 ### Nenria
 
@@ -176,91 +261,6 @@ Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever
 The nearest stop is the boat stop at Stormhold, 480 m away across the marsh on foot. Roads run from it to Urvyn Farm (track, 450 m north-west), Helstrom (track, 2.0 km south) and Hutan-Ketu (track, 2.8 km south). <!-- travel_approach:nenria; road_node:place=nenria -->
 
 It is to be built from Ranmora in Nyhus.esp (a ruin ayleid: 360 buildings, 2 interiors, 12 residents, 38 hostile, about 46 m across). The source reads: "Ranmora: a ruin ayleid built in ayleid and imperial style with ruin, ship, camp pieces. 12 people live there, 38 hostile. 2 interiors (The Lower Sanctum, The Crown Sanctum). By water." Similar sources: BlackMarshNorth -16,16 (ruin ayleid, 71 buildings, 0 interiors), BlackMarsh 5,0 (ruin ayleid, 108 buildings, 1 interior) and near Teeth of Sithis (ruin ayleid, 15 buildings, 0 interiors). <!-- place_source:nenria/0; source_place:nyhus.cluster.ranmora.55.-43; place_source:nenria/1; place_source:nenria/2; place_source:nenria/3 -->
-
-### Sedge-Kal Camp
-
-An outpost, about 80 m across, sited on swamp, of The Sedge-Wardens of Jal-Veesa (Veesa-Teeleel). In 4E 201 it is inhabited, held by Veesa-Teeleel reed-cutters on rotation; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-m3-m60 -->
-
-Sedge-Kal Camp is where Veesa-Teeleel crews cut the northern plain's reed for Stormhold's mat-makers. The people of Jal-Veesa earn their living from reed mats sold to the city. Beyond the town on the northern road lie the reed beds of this camp, the nearest wide stand. The camp's name is in the wardens' tongue. <!-- place_note:outpost-m3-m60/overview --> A cluster of lean-to huts and boat landings, where a crew of cutters lives among the bound reed stacks. A work barge lies moored at the landing, its hold shut by a door that locks from outside. <!-- place_note:outpost-m3-m60/present --> Veesa-Teeleel cutters and their families, with a watcher from Jal-Veesa. <!-- place_note:outpost-m3-m60/people --> The reed beds of the northern plain beyond Jal-Veesa have been cut for as long as there have been mats to sell. <!-- place_note:outpost-m3-m60/history -->
-
-Sedge-Kal is a range of golden hills on a mud bank, higher than the trees. People come out of the bottoms of them in the morning. Cut reed is stacked in long rounded ricks with tunnels through them, and the cutters' lean-tos are at the tunnel mouths. Flat boats are loaded from the rick's end. The gang-master's lean-to has the strongbox, and the tunnel behind his bed comes out at the boats. <!-- place_note:outpost-m3-m60/look --> Cut reed is bundled at the camp and carried by flat boat to Jal-Veesa and on to Stormhold's mat-makers. <!-- place_note:outpost-m3-m60/economy --> A Hist-shoot is set on a post at the centre of the camp, the cutters' shrine. <!-- place_note:outpost-m3-m60/faith -->
-
-Built custom from the kit Woven reed, to an outline of its own. <!-- place_note:outpost-m3-m60/source -->
-
-It promises the player: Common harvestables: sedge and swamp fungus on the cut beds (x2); Free bed: a lean-to; Cooking pot: the camp fire; Dangerous wildlife: mudcrabs on the mud bank and one young crocodile in the cut channels (x3); Lesser treasure: the gang-master's strongbox in his lean-to. <!-- place_give:outpost-m3-m60/0; place_give:outpost-m3-m60/1; place_give:outpost-m3-m60/2; place_give:outpost-m3-m60/3; place_give:outpost-m3-m60/4 -->
-
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. The camp is safe. Mudcrabs work the mud bank, and one young crocodile lies in the cut channels. <!-- place_note:outpost-m3-m60/dangers --> <!-- place_law:outpost-m3-m60; place_danger:outpost-m3-m60 -->
-
-The nearest stop is the boat stop at Stormhold, 320 m away by road. Roads run from it to The Smallest Gate (track, 280 m south-east), Stormhold (track, 320 m south) and Jal-Veesa (track, 760 m south-west). <!-- travel_approach:outpost-m3-m60; road_node:place=outpost-m3-m60 -->
-
-
-### Sedgeweir
-
-An outpost, about 80 m across, sited on riverbank, of The Sedge-Wardens of Jal-Veesa (Veesa-Teeleel). In 4E 201 it is inhabited, held by Veesa-Teeleel weir-wardens; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-1-m67 -->
-
-Sedgeweir is one of the Veesa-Teeleel fish-weirs that feed Stormhold. The reed-wardens of Jal-Veesa look after the creeks round the city and have set one of their weirs on the creek south-east of it. The name is simply the wardens' plain word for the place. <!-- place_note:outpost-1-m67/overview --> A woven dome-house over the weir across the creek, with a drying-rack yard and a boat landing on the bank. <!-- place_note:outpost-1-m67/present --> Veesa-Teeleel families on rotation from Jal-Veesa; a weir-warden who knows every trap. <!-- place_note:outpost-1-m67/people --> The weirs are older than Stormhold's modern city-state. The Sedge-Wardens have tended them since before the Dunmer came. <!-- place_note:outpost-1-m67/history -->
-
-Sedgeweir is one great basket turned upside down in the middle of the river, with the water running in at one side and out at the other. The weir and the house are one weaving. The fence of the weir climbs from each bank, meets over the channel and closes into a dome, and the wardens live on a floor inside it over the fish. The drying racks, the cooking pot, the tanning rack and the boat landing stand on the bank beside it. A trader's strongbox lies under the floor where the current dropped it, among the crocodiles. <!-- place_note:outpost-1-m67/look --> Eels, gar and reed bundles sold up river to Stormhold; weir fees from passing boats. <!-- place_note:outpost-1-m67/economy --> A small Hist-shoot shrine fed with the first eel of each catch. <!-- place_note:outpost-1-m67/faith -->
-
-Built custom from the kit Woven reed, to an outline of its own. <!-- place_note:outpost-1-m67/source -->
-
-It promises the player: Fish and clams: the weir: eels and gar; Cooking pot: by the drying racks; Tanning rack: on the bank; Dangerous wildlife: crocodiles in the weir pool (x3); Lesser treasure: the drowned trader's strongbox under the weir's floor, among the crocodiles, with Stormhold silver and a cure-poison ring. <!-- place_give:outpost-1-m67/0; place_give:outpost-1-m67/1; place_give:outpost-1-m67/2; place_give:outpost-1-m67/3; place_give:outpost-1-m67/4 -->
-
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Crocodiles lie around the weir and hackwings swarm over the drying racks, though the camp itself is safe for the wardens' families. <!-- place_note:outpost-1-m67/dangers --> <!-- place_law:outpost-1-m67; place_danger:outpost-1-m67 -->
-
-The nearest stop is the boat stop at Stormhold, 990 m away by road. Roads run from it to Surkina (track, 310 m north). <!-- travel_approach:outpost-1-m67; road_node:place=outpost-1-m67 -->
-
-
-### The Crooked Causeway
-
-A farm, about 50 m across, sited on inland, of The Shadowfen Border (Stormhold). In 4E 201 it is inhabited, held by The Vandrel family, tenants of Stormhold's farm-holders; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:farm-m1-m64 -->
-
-The Crooked Causeway is one of the Dunmer-descended smallholdings that ring Stormhold. Stormhold has the oldest Dunmer minority in the province, descended from the colonial slave-trade years and its families farm the raised causeway ground south of the city. The name is Dunmeri, like the family's. <!-- place_note:farm-m1-m64/overview --> One household and two hired hands work a few flooded fields and a stone barn on a mound. <!-- place_note:farm-m1-m64/present --> Dunmer-descended farmer, his Argonian wife and children; seasonal Argonian field labour. <!-- place_note:farm-m1-m64/people --> A smallholding on raised ground since the Dunmer colonial period; the family has worked it through the generations since. <!-- place_note:farm-m1-m64/history -->
-
-Vandrel is a square stone house and a longer stone barn locked together in an L, tall on a round mound inside three rings of water. The house is two storeys of mud-plaster over stone, and the barn turns its blind back to the north. The rings are paddy dykes, and one stone causeway crosses them and bends at each. The bends are so that nothing can be ridden straight at the door, and the family has not needed them since the grandfather's time and mends them every year. <!-- place_note:farm-m1-m64/look --> Saltrice and eels carried to Stormhold on the causeway; the family pays the causeway toll at the post like any carter. <!-- place_note:farm-m1-m64/economy --> Ancestor stones by the door and a Hist shoot in a clay pot, the family's one concession to both. <!-- place_note:farm-m1-m64/faith -->
-
-Built custom from the kits Imperial frontier (the Gideon kit) and Red-clay mound, to an outline of its own. <!-- place_note:farm-m1-m64/source -->
-
-It promises the player: Common harvestables: saltrice in the flooded fields (x2); Cooking pot: the farmhouse hearth; Tanning rack: by the barn, with guar hide to spare for a guest; Free bed: the barn loft, if the family likes the player. <!-- place_give:farm-m1-m64/0; place_give:farm-m1-m64/1; place_give:farm-m1-m64/2; place_give:farm-m1-m64/3 -->
-
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Its record sets no fight here; the calmest way in crosses wild ground; its loot is of the dangerous band. Crocodiles lie in the irrigation ditch. A thief sometimes comes up the valley road at night. Stormhold's patrols ride past the farm. <!-- place_note:farm-m1-m64/dangers --> <!-- place_law:farm-m1-m64; place_danger:farm-m1-m64 -->
-
-The nearest stop is the boat stop at Stormhold, 270 m away across the marsh on foot. Roads run from it to Surkina (track, 200 m south-east), Fort Willowmoth (track, 430 m north-east), Stormhold (track, 480 m north-west) and The Smallest Gate (track, 540 m north). <!-- travel_approach:farm-m1-m64; road_node:place=farm-m1-m64 -->
-
-
-### The Smallest Gate
-
-An outpost, about 70 m across, sited on inland, of The Shadowfen Border (Stormhold). In 4E 201 it is inhabited, held by a Vicecanon's reeve and two guards; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-m1-m61 -->
-
-The Smallest Gate stands where the northern road leaves Stormhold's mounds, north-west of Fort Willowmoth. Stormhold's toll collectors take tolls on its causeways and river, and they have set a bar across the head of the busiest causeway. The post takes its name from where it stands. <!-- place_note:outpost-m1-m61/overview --> A thick stone arch with a toll-house in one leg and a stall in the other, a timber bar across the road, and a lean-to for the guards with room for a cart. <!-- place_note:outpost-m1-m61/present --> A Vicecanon's reeve with two Argonian guards; the reeve knows every carter by face and who still owes the toll. <!-- place_note:outpost-m1-m61/people --> A post where the northern road leaves the mounds north-west of Fort Willowmoth, taking tolls on reed and fish cargoes since the colonial period. <!-- place_note:outpost-m1-m61/history -->
-
-The Smallest Gate is a small thick arch of old stone across the end of the causeway, with a lump on top that used to be an animal. The toll-house is inside the arch's right leg and the reeve's stall is in the left, both big enough for one person. The two guards sleep in a lean-to behind the arch, where a cart can stand. Children of Stormhold leave fish on the lump's feet, and the reeve says that it is an Ayleid lion or a Dunmer guar and charges to argue. <!-- place_note:outpost-m1-m61/look --> A toll on goods leaving the city, a lamp-oil trade and a few stalls. <!-- place_note:outpost-m1-m61/economy --> A grave-stake for the post's dead and a Dunmer ancestor-stone from the colonial period. <!-- place_note:outpost-m1-m61/faith -->
-
-Built custom from the kit Imperial frontier (the Gideon kit) with its fort set, to an outline of its own. <!-- place_note:outpost-m1-m61/source -->
-
-It promises the player: General goods trader: the reeve's stall: travel food, torches, iron arrows and the healing herbs carters ask for. <!-- place_give:outpost-m1-m61/0 -->
-
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Its record sets no fight here; the calmest way in crosses safe ground; its loot is of the dangerous band. Highway wildlife and the odd thief are the only threats at this small guarded toll-house at the head of the causeway. <!-- place_note:outpost-m1-m61/dangers --> <!-- place_law:outpost-m1-m61; place_danger:outpost-m1-m61 -->
-
-The nearest stop is the boat stop at Stormhold, 240 m away across the marsh on foot. Roads run from it to Sedge-Kal Camp (track, 280 m north-west), Fort Willowmoth (track, 380 m south-east), Stormhold (cart road, 430 m south-west), The Crooked Causeway (track, 540 m south) and Tenmal (cart road, 610 m south-east). <!-- travel_approach:outpost-m1-m61; road_node:place=outpost-m1-m61 -->
-
-
-### Ranvos Landing
-
-An outpost, about 50 m across, sited on riverbank, of The Shadowfen Border (Stormhold). In 4E 201 it is inhabited, held by a ferryman's family who run it by the Vicecanons' leave; 3 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-2-m68 -->
-
-Ranvos Landing is the ferry where the road from Stormhold toward Helstrom meets the river's eastern branch. A Dunmer-descended family of the Stormhold country runs it. Their Dunmeri house name comes down from the city's old minority. <!-- place_note:outpost-2-m68/overview --> One family has a flat barge moored under the water end of the roadhouse and runs it. They also sell directions south. <!-- place_note:outpost-2-m68/present --> A Dunmer-descended ferryman and his Argonian crew. Theirs is the one family at the landing, which they run with the Vicecanons' leave. <!-- place_note:outpost-2-m68/people --> A ferry point where the road toward Helstrom crosses the eastern branch of the river. Ferrymen have worked the crossing since the colonial period. <!-- place_note:outpost-2-m68/history -->
-
-Ranvos Landing is a low long wayhouse that starts on the bank and ends in the river, its last third standing on piles over a moored barge. The land end is stone and has the hearth, the middle is mud and reed and has the beds, and the water end is timber and opens onto the barge. A guest walks from one to the next as the night goes on. The barge's hatch lies under a trapdoor in the last room, and the wayhouse's best stock does not come by road. <!-- place_note:outpost-2-m68/look --> Landing fees, a night's bed, smoked meat for the road to Helstrom. <!-- place_note:outpost-2-m68/economy --> There is no formal worship. On a rise behind the house the family has set a row of grave-stakes for its dead. <!-- place_note:outpost-2-m68/faith -->
-
-Built custom from the kits Argonian stilt and reed and Red-clay mound, to an outline of its own. <!-- place_note:outpost-2-m68/source -->
-
-It promises the player: Innkeeper or food seller: the roadhouse: smoked meat and saltrice; Rented room: a room in the roadhouse, in the reed part, where the floor starts to move. <!-- place_give:outpost-2-m68/0; place_give:outpost-2-m68/1 -->
-
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Its record sets no fight here; the calmest way in crosses wild ground; its loot is of the dangerous band. The country around the post is wild, with predators in the sedge. A Naga camp lies a short way south. Its raiders watch the road. <!-- place_note:outpost-2-m68/dangers --> <!-- place_law:outpost-2-m68; place_danger:outpost-2-m68 -->
-
-The nearest stop is the boat stop at Stormhold, 850 m away across the marsh on foot. Roads run from it to Tenmal Pits (track, 670 m north-east), Nuxhal (track, 730 m north-east), The Paymaster's Door (track, 760 m south-west), Tenmal (track, 940 m north) and Reeka-Veesa (track, 1.1 km east). <!-- travel_approach:outpost-2-m68; road_node:place=outpost-2-m68 -->
-
 
 ### Calvian Waystation
 
@@ -301,7 +301,7 @@ Risky away from the roads: crocodiles, Naga bands and the haunted ruins. The nor
 
 Away from roads and towns its baseline is wild (band 2 of 5, foes about level 10). Its ground, cell by cell: 6% safe, 8% settled, 50% wild and 36% dangerous. <!-- region:valley-of-storms; cell:region=valley-of-storms -->
 
-Places that fight a visitor: Karsh-Naal Camp (hostile, dangerous: a camp whose own people attack: two hired Naga guards, one at the fire by day and one asleep in the longhouse; Hesseth, who counts the jars, and old Vuxalt of the bone shrine, who fight beside them with their knives; one more at the fire with the quest); Nenria (abandoned, deadly: ruined; what moved in: giant snakes in the drowned cellar; Ayleid skeletons and a ghost at the arch; a ghost-knight of the hall); Calvian Waystation (hostile, deadly: ruined, held by scavenger bandits sleeping in the corners); Proving Ground (abandoned, wild: abandoned and empty: Unclaimed). <!-- place_danger:tribal-camp-m2-m68; place_danger:nenria; place_danger:imperial-ruin-m7-m61; place_danger:proving-ground -->
+Places that fight a visitor: Karsh-Naal Camp (hostile, dangerous: occupied: the Naga warband); Nenria (abandoned, deadly: ruined; what moved in: giant snakes in the drowned cellar; Ayleid skeletons and a ghost at the arch; a ghost-knight of the hall); Calvian Waystation (hostile, deadly: ruined, held by scavenger bandits sleeping in the corners); Proving Ground (abandoned, wild: abandoned and empty: Unclaimed). <!-- place_danger:tribal-camp-m2-m68; place_danger:nenria; place_danger:imperial-ruin-m7-m61; place_danger:proving-ground -->
 
 ## Hooks the data already holds
 
@@ -320,11 +320,15 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 - The Dunmer used the site as the foothold of their slave trade and added stone roads, light posts and bridges. <!-- place_note:stormhold/history -->
 - Stormhold's people created the office of Vicecanon to try slavers. <!-- place_note:stormhold/history -->
 
+**Karsh-Naal Camp.**
+
+- The fifth guard can tell which tree each jar was stolen from. <!-- place_note:tribal-camp-m2-m68/hooks -->
+
 **Jal-Veesa.**
 
 - A looter has been caught with Ayleid goods, but the elders refuse to hand him to Stormhold. <!-- place_note:jal-veesa/hooks -->
 - A weir warden sees lights at Nenria at night. <!-- place_note:jal-veesa/hooks -->
-- The tree-minder wants Sithis' beard fetched from Reed-Sill Weir to warm the cooling pool. <!-- place_note:jal-veesa/hooks -->
+- The tree-minder wants Sithis' beard fetched from Highwater to warm the cooling pool. <!-- place_note:jal-veesa/hooks -->
 - The elders' hut is Vosh-Leera's, and she heads the elders' household. <!-- place_note:jal-veesa/hooks -->
 - The elders settle disputes themselves and refuse the Vicecanons' courts, but send men to the frontier screen for pay and trade every day with Stormhold. <!-- place_note:jal-veesa/present -->
 - A Hist pool and sedge beds on high ground in an area ringed by Barsaebic ruins was settled early by Argonians; the Dunmer slave-raids of the Dres period came through this border country and are remembered here. <!-- place_note:jal-veesa/history -->
@@ -333,58 +337,53 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 
 **Fort Willowmoth.**
 
-- The garrison has stopped a Dunmer trader's raft at the gate. <!-- place_note:fort-willowmoth/hooks -->
-- It carries a cargo of slaves' shackles, which the trader will not explain. <!-- place_note:fort-willowmoth/hooks -->
-- A tower watchman sees fires in the Morrowind hills, but the garrison does not believe him. <!-- place_note:fort-willowmoth/hooks -->
-
-**Surkina.**
-
-- On the far mound, a family's causeway stones were pulled out in the night, so they cannot take their saltrice to market. <!-- place_note:surkina/hooks -->
-- Argonian and Dunmer farm-holders are feuding over a water-right. <!-- place_note:surkina/hooks -->
+- A Dunmer trader's barge ties up at the jetty by day, when he need not explain the cage under the tarpaulin. <!-- place_note:fort-willowmoth/hooks -->
+- The An-Xileel attacked it by night in 4E 6, when the garrison was wide awake, and lost. <!-- place_note:fort-willowmoth/history -->
 
 **Tenmal.**
 
-- A pit-boss who has found a vein that hums; a traveller who came by river with a sack of Dres slave-irons and has not left his room since. <!-- place_note:tenmal/hooks -->
-- The name Tenmal is close to Ten-Maur-Wolk, a Boethiah-worshipping Dunmer settlement after 1E 700 that became a slave camp. <!-- place_note:tenmal/history -->
+- A child's painted friend has been scratched off the wall, and he wants to know who did it. <!-- place_note:tenmal/hooks -->
+
+**The Crooked Causeway.**
+
+- Saveri is locked in the stone barn at night. <!-- place_note:farm-m1-m64/hooks -->
+- His mother will say why if the lodgers are out. <!-- place_note:farm-m1-m64/hooks -->
+- Two slave-catchers are lodging in the farmhouse against the family's will. <!-- place_note:farm-m1-m64/people -->
+
+**The Smallest Gate.**
+
+- The brown square that shows in the grass every dry summer is far larger than the pyramid. <!-- place_note:outpost-m1-m61/hooks -->
+- There are more buildings. <!-- place_note:outpost-m1-m61/hooks -->
+
+**Ranvos Landing.**
+
+- Another strider's call was heard last winter from the south, beyond the Naga camp. <!-- place_note:outpost-2-m68/hooks -->
+
+**Surkina.**
+
+- Neetra's mother wants a message taken to her daughter, to tell her that the picture has come up well. <!-- place_note:surkina/hooks -->
 
 **Tenmal Pits.**
 
 - The pit-boss wants a stranger to go behind the wall, since the stones do not know a stranger's name yet. <!-- place_note:mine-5-m64/hooks -->
 - A hollow stone sold by mistake to Stormhold has begun to give its buyer advice. <!-- place_note:mine-5-m64/hooks -->
 
-**Karsh-Naal Camp.**
+**Sedge-Kal Camp.**
 
-- A Naga sap-drawer caged at the camp's edge for trying to leave; jars of Hist sap stacked by the longhouse, more than any camp would need. <!-- place_note:tribal-camp-m2-m68/hooks -->
+- The girl, Teel-Ei, will show a player who finds her a way through the swamp that the grown cutters do not know. <!-- place_note:outpost-m3-m60/hooks -->
+- The camp has lost its barge. <!-- place_note:outpost-m3-m60/present -->
+- A guest who refuses goes hungry. <!-- place_note:outpost-m3-m60/present -->
+
+**Weaverbird.**
+
+- A smith up the river is missing his gold wire, and has accused his apprentice. <!-- place_note:outpost-1-m67/hooks -->
+- There is gold wire in the newest part of the roof, a little more each day, and no warden or trader has lost any. <!-- place_note:outpost-1-m67/present -->
 
 **Nenria.**
 
 - A Welkynd stone that lights by itself in the undercroft; ward-stakes pulled up one by one, and a Jal-Veesa youth seen near the mound at dusk. <!-- place_note:nenria/hooks -->
 - The Veesa-Teeleel call it sick ground and do not let their own people go near it. <!-- place_note:nenria/present -->
 - Once an outlying hall of the Ayleid settlement; now a source of loot for scavengers. <!-- place_note:nenria/economy -->
-
-**Sedge-Kal Camp.**
-
-- The gang-master keeps a strongbox in his lean-to with the easiest of locks, and its key hangs on his belt. <!-- place_note:outpost-m3-m60/hooks -->
-- Two cutters quarrel over whose bundles were counted short. <!-- place_note:outpost-m3-m60/hooks -->
-
-**Sedgeweir.**
-
-- At night the weir stakes are being pulled up, which leaves the crocodiles a way in. <!-- place_note:outpost-1-m67/hooks -->
-- Dunmer traders on a boat ask to cross without paying. <!-- place_note:outpost-1-m67/hooks -->
-
-**The Crooked Causeway.**
-
-- A missing son who went to the Silyanorn tunnels for crystal; a stranger who asks to rent the barn for a week. <!-- place_note:farm-m1-m64/hooks -->
-- Stormhold has the oldest Dunmer minority in the province, descended from the colonial slave-trade years and its families farm the raised causeway ground south of the city. <!-- place_note:farm-m1-m64/overview -->
-
-**The Smallest Gate.**
-
-- A cart with a nailed-shut crate, which the reeve has taken money to wave through. <!-- place_note:outpost-m1-m61/hooks -->
-- A night guard has seen lights on the northern road. <!-- place_note:outpost-m1-m61/hooks -->
-
-**Ranvos Landing.**
-
-- The ferryman sells directions and warns against the camp to the south; a body washed up at the landing. <!-- place_note:outpost-2-m68/hooks -->
 
 **Calvian Waystation.**
 
