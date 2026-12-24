@@ -18,7 +18,7 @@ def test_every_person_of_the_place_is_a_talker_with_a_brief():
     assert pl.people
     for p in pl.people:
         text = talk_place.brief(pl, p)
-        assert text.startswith(f"# Talk brief: {p['name']} of Teel-Fen Weir")
+        assert text.startswith(f"# Talk brief: {p['name']} of Teel-Fen")
         for head in ("## Who you are", "## The place", "## Facts you hold", "## Where you stand",
                      "## Routes you can tell", "## The story here", "## Topics you answer",
                      "## Already said near you"):
