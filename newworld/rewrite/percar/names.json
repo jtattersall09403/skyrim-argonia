@@ -1,0 +1,32 @@
+[
+ {
+  "id": "abandoned-village-m11-m107",
+  "old": "Zeh-Orun",
+  "new": "Flintvine Halls"
+ },
+ {
+  "id": "logging-camp-m20-m107",
+  "old": "The Giant's Chair",
+  "new": "Giant's Timber"
+ },
+ {
+  "id": "outpost-m22-m98",
+  "old": "Reek-Anu",
+  "new": "Creel Ford"
+ },
+ {
+  "id": "outpost-m15-m112",
+  "old": "Xal-Tarek",
+  "new": "Kaal-Tzel"
+ },
+ {
+  "id": "quarry-m14-m107",
+  "old": "The Empty Pyramid",
+  "new": "Leaning Idols"
+ },
+ {
+  "id": "quarry-m18-m109",
+  "old": "The Red Chimney",
+  "new": "Red Chimney"
+ }
+]

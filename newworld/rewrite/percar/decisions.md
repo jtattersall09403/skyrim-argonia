@@ -46,7 +46,7 @@ Checked at the start, and again before the end.
 ### 2. `logging-camp-m20-m107`: Giant's Timber (was The Giant's Chair). New idea
 
 - **Form**: great timber, a form found here. Dead red gums have been pushed over all the way up a steep hillside, and the trunks have rolled down and jammed in the valley's narrow foot, heaped across one another as high as a tower. The woodcutters' house stands in a gap at the bottom. **Met from afar.**
-- **Sentence**: the lore has marsh giants that knock down dead trees; here, because a hillside that the Burn's gas killed (`story/lore/soulrest.md:39`) is steep and the valley under it is narrow, every tree that they push over ends in the same place. The change is the number.
+- **Sentence**: the lore has marsh giants that knock down dead trees; here, because the hillside is steep and thin-soiled, so that its red gums die standing, and the valley under it is narrow, every tree that they push over ends in the same place. The change is the number.
 - **Citation**: `story/lore/topics/fauna-hazards.md:17`: marsh giants "knock down dead trees, turn soil, suppress invasive fungi, encourage moss, hinder loggers".
 - **Maker, and why here**: the giants and the slope. The trunks at the bottom of the heap are brown rot and those at the top still have bark. The player finds root-pits all the way up the hill, claw marks in the bark just above a man's reach, and every trunk lying with its head downhill.
 - **Act**: walks up the trunks, from one to the next, to the top of the heap, and goes down between them to what they buried.
@@ -61,7 +61,7 @@ Checked at the start, and again before the end.
 
 ### 3. `mine-m17-m106`: Blackdrift. New idea
 
-- **Form**: fungus (given). Three caps as wide as house roofs lean together over the burnt headworks of a mine. They are black above with the old coal dust and glow pale underneath, and shelves of the same growth go down the shaft. **Met from afar**, and again inside.
+- **Form**: fungus (given). Three caps as wide as house roofs lean together over the burnt headworks of a mine. They are black above with the old soot and glow pale underneath, and shelves of the same growth go down the shaft. **Met from afar**, and again inside.
 - **Sentence**: the lore has lucan mold, which glows with a pale phosphorescence; here, because a whole hill's timber lies rotting in one wet mine, it has grown as large as what it had to feed on. The change is its size, and that size is ours.
 - **Citation**: `story/lore/topics/loading-facts.md:130` (`fact.lilmoth-plants`): "So does lucan mold, which glows with a pale phosphorescence." The mine and its burning: `story/lore/soulrest.md:41`.
 - **Maker, and why here**: growth. All the timber of the hill was in the mine when the tribes burned it, and the fungus feeds on that. The player finds each stalk rooted in a charred beam and none in the clay beside it.
@@ -113,7 +113,7 @@ Checked at the start, and again before the end.
 - **Sentence**: the lore has Argonians who crew and sail other races' ships; here, because a hull past mending makes a dry roof for people who own boats and no timber, they live under the ones they have worn out. The change is the use.
 - **Citation**: `story/lore/topics/material-culture.md:89`: "Argonians rarely *build* big ships — they crew and sail **other races' ships, commonly Dunmer or Imperial**."
 - **Maker, and why here**: eight boat families. The first hull was hauled up in the time of their great-grandparents. The player finds the ship's wheel, table and lamp hooks still fixed overhead, where the deck is now a ceiling.
-- **Act**: wades past the crabs of a sea cave and climbs in through the broken stern of the first boat.
+- **Act**: gets past the crabs of a sea cave and climbs in through the broken stern of the first boat.
 - **Under**: a sea cave in the rock shelf, with the founders' own boat turned over on the sand at the back of it. Mudcrabs have the pools in front.
 - **Takes**: the Wamasu Pin, a ship's belaying pin cut from black wamasu bone, used as a mace, on the founders' bench inside the first boat. It shocks what it strikes, since the bones "hold a charge for years" (`story/lore/topics/fauna-hazards.md:14`).
 - **Trouble now**: wreckers light a false lamp on the dunes, and one of the village's boats is two days overdue.
@@ -209,7 +209,7 @@ Checked at the start, and again before the end.
 - **Citation**: `story/lore/regions/waters.md:23`: "The bay's coastline to the east with Black Marsh has long been notorious for rampant piracy." That Chasepoint lives by wreck salvage is our own register (`story/lore/extrapolation/settlement-register.md:131`).
 - **Maker**: salvagers of Soulrest. The player finds the saw marks across every deck, and sledge runners under the keel.
 - **Act**: goes down through the inn's cellar hatch and fights along the ship's hold.
-- **Under**: the hold, whole, in one long trench under the street. Its forward end lies lower and has flooded from the salt creek behind the village, and dreugh have come up the creek into it.
+- **Under**: the hold, whole, in one long trench under the street. Its forward end lies lower and was dug down to a flooded crack in the limestone, and dreugh have come up the crack into it.
 - **Takes**: the Master's Cutlass, a ship captain's blade that turns a struck foe to flight (a vanilla effect).
 - **Trouble now**: the well has begun to taste of salt.
 - **Outline**: a tall ship in profile with daylight through six straight cuts.

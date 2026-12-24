@@ -1,0 +1,92 @@
+[
+ {
+  "file": "story/design/quests/lines/lamps.md",
+  "old": "and at the Giant's Chair a bunkhouse slung under a chair of whole trees with a half ring of stacked logs round it)",
+  "new": "and at Giant's Timber a house in the foot of a great heap of fallen trunks, with a log yard beside it)",
+  "why": "the chair is gone"
+ },
+ {
+  "file": "story/design/quests/lines/lamps.md",
+  "old": "a stepped pit of seven burning benches with burnt ramps down to a vent pipe;",
+  "new": "a round pit of seven burning benches with a burnt ramp down to the vent shaft;",
+  "why": "the pit is round and has one ramp"
+ },
+ {
+  "file": "story/design/quests/lines/merchants.md",
+  "old": "the player brings twenty logs from the Giant's Chair's foreman (the design has a\ntreadwheel saw with a bunkhouse and a half-ring log yard; the foreman is the camp's trader).",
+  "new": "the player brings twenty logs from the foreman of Giant's Timber (the design has a log yard\n   beside a great heap of fallen trunks; the foreman is the camp's trader).",
+  "why": "the camp has a new form"
+ },
+ {
+  "file": "story/design/quests/lines/merchants.md",
+  "old": "(the design has a collapsed headworks heaped over its own shaft; the burned galleries\nlie flooded below it)",
+  "new": "(the design has three great caps of fungus over a burnt headworks; the wet galleries\nbelow it are lit by the same growth, and the lowest is flooded)",
+  "why": "the mine has gone to fungus"
+ },
+ {
+  "file": "newworld/sources/research/cultures.json",
+  "old": "Indigo's five outposts lie in Nha-Enasa, Kotherra Mangroves, Banujha Basin and Cape Percar, the river country",
+  "new": "Indigo's four outposts lie in Nha-Enasa, Kotherra Mangroves and the Banujha Basin, the river country",
+  "why": "the Naka-Desh do not live on Cape Percar (tribes.md:95)"
+ },
+ {
+  "file": "newworld/sources/research/regions/southwest.json",
+  "old": "with Banujha watchers and a Naka-Desh river station at the edges.",
+  "new": "with Banujha watchers at the edges.",
+  "why": "the same"
+ },
+ {
+  "file": "newworld/sources/people/gideon.json",
+  "old": "carries the Naka-Desh of Reek-Anu's message to whoever will take it on.",
+  "new": "carries a message from the fishing family of Creel Ford to whoever will take it on.",
+  "why": "the people of the ford are a fishing family of the coast"
+ },
+ {
+  "file": "newworld/sources/people/gideon.json",
+  "old": "carries the Naka-Desh of Reek-Anu's message to whoever will take it on\",",
+  "new": "carries a message from the fishing family of Creel Ford to whoever will take it on\",",
+  "why": "the people of the ford are a fishing family of the coast"
+ },
+ {
+  "file": "newworld/sources/programmes/gideon.json",
+  "old": "carries the Naka-Desh of Reek-Anu's message to whoever will take it on.",
+  "new": "carries a message from the fishing family of Creel Ford to whoever will take it on.",
+  "why": "the people of the ford are a fishing family of the coast"
+ },
+ {
+  "file": "newworld/places/gideon/promises.jsonl",
+  "old": "someone to carry on the Naka-Desh of Reek-Anu's message",
+  "new": "someone to carry on the message of the fishing family of Creel Ford",
+  "why": "the same"
+ },
+ {
+  "file": "newworld/places/gideon/promises.jsonl",
+  "old": "Faendir, the road courier, carries the Naka-Desh of Reek-Anu's message",
+  "new": "Faendir, the road courier, carries the message of the fishing family of Creel Ford",
+  "why": "the same"
+ },
+ {
+  "file": "newworld/places/gideon/promises.jsonl",
+  "old": "A Bosmer courier who runs letters to Leyawiin and carries the Naka-Desh of Reek-Anu's message to whoever will take it on.",
+  "new": "A Bosmer courier who runs letters to Leyawiin and carries a message from the fishing family of Creel Ford to whoever will take it on.",
+  "why": "the same"
+ },
+ {
+  "file": "newworld/story/talk/gideon/gideon.66VS3V4VSRQNTAB4CECYHFH5G7.tsv",
+  "old": "from the Naka-Desh of Reek-Anu. They are river folk who live in a hall built over a river far to the south.",
+  "new": "from the people of Creel Ford. They are a fishing family who live in a hall built over a river far to the south.",
+  "why": "the people have changed; old lines are otherwise left as they are"
+ },
+ {
+  "file": "newworld/sources/wfc/wfc_suitability.jsonl",
+  "old": "Zeh-Orun is eight vine halls within a forty-metre radius, each piled with smaller houses, a one-off shape that the generator adds nothing to.",
+  "new": "Flintvine Halls is eight halls of living vine grown into one ring, a one-off shape that the generator adds nothing to.",
+  "why": "the small houses are gone"
+ },
+ {
+  "file": "newworld/sources/wfc/wfc_suitability.jsonl",
+  "old": "Reek-Anu is four Naka-Desh in one humped hall arching over a river, a single structure and not a town.",
+  "new": "Creel Ford is one family in one tall cane hall over a river, a single structure and not a town.",
+  "why": "new people, new hall"
+ }
+]

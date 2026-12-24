@@ -1,0 +1,180 @@
+{
+ "rows": [
+  {
+   "id": "abandoned-village-m11-m107.goldseam-scavengers",
+   "who": "Old Goldseam scavengers",
+   "home": "abandoned-village-m11-m107",
+   "other": "mine-m12-m107",
+   "kind": "works",
+   "people": [],
+   "tie": "The families of Old Goldseam's diggers once lived in the vine halls. Scavengers who pass between the mine and the village sleep in the two driest halls.",
+   "home_owed": "A scavenger camp in the two dry halls.",
+   "other_owed": "The burned mine where the crews came from, with talk of it.",
+   "open": null,
+   "said": [
+    "place_note:abandoned-village-m11-m107/economy",
+    "place_note:abandoned-village-m11-m107/people",
+    "place_note:abandoned-village-m11-m107/history"
+   ]
+  },
+  {
+   "id": "logging-camp-m20-m107.gum-to-soulrest-council",
+   "who": "the woodcutters of Giant's Timber",
+   "home": "logging-camp-m20-m107",
+   "other": "soulrest",
+   "kind": "trades",
+   "people": [],
+   "tie": "The woodcutters of Giant's Timber send red gum planks to Soulrest. Every plank is from a tree that was already dead.",
+   "home_owed": "Planks for sale and the track to town.",
+   "other_owed": "A buyer for the planks and the end of the track where they are delivered.",
+   "open": null,
+   "said": [
+    "place_note:logging-camp-m20-m107/economy"
+   ]
+  },
+  {
+   "id": "outpost-m15-m112.xal-tarek-patrols",
+   "who": "the watchers of Kaal-Tzel",
+   "home": "outpost-m15-m112",
+   "other": "imperial-ruin-m17-m113",
+   "kind": "guards",
+   "people": [],
+   "tie": "The watchers of Kaal-Tzel walk by Mistwatch on their rounds and do not touch the bowl.",
+   "home_owed": "A patrol from Kaal-Tzel that walks by Mistwatch.",
+   "other_owed": "A route past the tower where the patrol walks, and a bowl in the niche that it does not touch.",
+   "open": null,
+   "said": [
+    "place_note:imperial-ruin-m17-m113/faith",
+    "place_note:imperial-ruin-m17-m113/people"
+   ]
+  },
+  {
+   "id": "outpost-m15-m112.xal-tarek-patrols-the-portal",
+   "who": "the watchers of Kaal-Tzel",
+   "home": "outpost-m15-m112",
+   "other": "mine-m17-m112",
+   "kind": "guards",
+   "people": [],
+   "tie": "The watchers of Kaal-Tzel want the smugglers out of Ninth Shaft, because the smugglers sell the bones of the last wraxu and the feathers that were left there as offerings.",
+   "home_owed": "Watchers who ask for the smugglers to be driven out.",
+   "other_owed": "Smugglers in the upper levels, the black feathers that they sell, and a niche at the shaft head where the watchers stop.",
+   "open": null,
+   "said": [
+    "place_note:outpost-m15-m112/hooks",
+    "place_note:mine-m17-m112/economy"
+   ]
+  },
+  {
+   "id": "outpost-m22-m98.message-for-gideon-reek-anu",
+   "who": "the fishing family of Creel Ford",
+   "home": "outpost-m22-m98",
+   "other": "gideon",
+   "kind": "hook",
+   "people": [
+    "gideon.66VS3V4VSRQNTAB4CECYHFH5G7"
+   ],
+   "tie": "The fishing family of Creel Ford has a message for Gideon that a traveller must carry on.",
+   "home_owed": "Give the hall a person who asks for the message to be carried.",
+   "other_owed": "Give Gideon a person who receives the message.",
+   "open": null,
+   "said": [
+    "place_note:outpost-m22-m98/hooks",
+    "person:gideon.66VS3V4VSRQNTAB4CECYHFH5G7/backstory"
+   ]
+  },
+  {
+   "id": "quarry-m14-m107.stonecut-carters",
+   "who": "the quarry family of Leaning Idols",
+   "home": "quarry-m14-m107",
+   "other": "chasepoint",
+   "kind": "carries",
+   "people": [],
+   "tie": "The quarry family of Leaning Idols carts its own stone to Chasepoint and the port, because the carters of Chasepoint will not load stone from a xanmeer.",
+   "home_owed": "Give the quarry a cart, and a family who drive it themselves.",
+   "other_owed": "Give Chasepoint carters who say why they will not load the stone.",
+   "open": null,
+   "said": [
+    "place_note:quarry-m14-m107/economy"
+   ]
+  },
+  {
+   "id": "quarry-m14-m107.stonecut-crew-kin",
+   "who": "the quarry family of Leaning Idols",
+   "home": "quarry-m14-m107",
+   "other": "soulrest",
+   "kind": "kin",
+   "people": [],
+   "tie": "The quarry family of Leaning Idols is kin to one of Soulrest's old Imperial families.",
+   "home_owed": "Give the quarry family talk of their kin.",
+   "other_owed": "Give Soulrest an Imperial family who are the quarry family's kin.",
+   "open": "The records do not say which of Soulrest's Imperial families it is.",
+   "said": [
+    "place_note:quarry-m14-m107/present"
+   ]
+  },
+  {
+   "id": "quarry-m14-m107.stonecut-stone-to-soulrest",
+   "who": "the quarry family of Leaning Idols",
+   "home": "quarry-m14-m107",
+   "other": "soulrest",
+   "kind": "trades",
+   "people": [],
+   "tie": "The quarry family of Leaning Idols sends cut stone by sled and cart to Soulrest's harbour, where it makes up half of the harbour wall. The family is behind with a great order, because work has stopped.",
+   "home_owed": "Cut stone for sale and talk of the late order.",
+   "other_owed": "Builders at Soulrest who buy, and the harbour wall of the same stone.",
+   "open": null,
+   "said": [
+    "place_note:quarry-m14-m107/economy",
+    "place_note:quarry-m14-m107/history"
+   ]
+  },
+  {
+   "id": "quarry-m18-m109.redbank-red-stone",
+   "who": "the family of Red Chimney",
+   "home": "quarry-m18-m109",
+   "other": "soulrest",
+   "kind": "trades",
+   "people": [],
+   "tie": "The family of Red Chimney sends red stone down its sled track and by barge to Soulrest, where the first of them cut the facing of the palace. As of this month the seam has run out.",
+   "home_owed": "A barge landing and the last red stone for sale.",
+   "other_owed": "Red facing stone on the palace at Soulrest and on its landings.",
+   "open": null,
+   "said": [
+    "place_note:quarry-m18-m109/history",
+    "place_note:quarry-m18-m109/economy"
+   ]
+  },
+  {
+   "id": "salaxul.salaxul-salvagers-hunters",
+   "who": "Salaxul salvagers and hunters",
+   "home": "salaxul",
+   "other": "abandoned-village-m11-m107",
+   "kind": "works",
+   "people": [],
+   "tie": "People of Salaxul come to Flintvine Halls for vine poles and for luck before a hunt, and salvagers sell the poles in Salaxul.",
+   "home_owed": "Salvagers and hunters at Salaxul who talk of Flintvine Halls.",
+   "other_owed": "A hall with its thick vine poles cut, and a ring of bird bones laid at the head of the great root.",
+   "open": null,
+   "said": [
+    "place_note:abandoned-village-m11-m107/people",
+    "place_note:abandoned-village-m11-m107/economy"
+   ]
+  },
+  {
+   "id": "soulrest.soulrest-apothecary-sulphur",
+   "who": "Soulrest apothecary",
+   "home": "soulrest",
+   "other": "percar-scar",
+   "kind": "trades",
+   "people": [],
+   "tie": "The Soulrest apothecary sells sulphur from Percar Scar. The apothecary's gatherer cannot reach the beds while the outlaws are camped there.",
+   "home_owed": "Place a stall or shop with burn-scar sulphur, and give the apothecary talk of where it comes from.",
+   "other_owed": "Place sulphur for the player to find at the burn scar.",
+   "open": null,
+   "said": [
+    "place_give:soulrest/4"
+   ]
+  }
+ ],
+ "drop": []
+}
