@@ -916,7 +916,7 @@ def take(place: str, room: str, folder: Path, out: Path, sheet: bool = True, eye
     sold = [b for b in gives.sold(place, room) if _has_shape(b)]
     varied(stand, room)
     walked = [(s.z, sp.survey.centre(s.ij[s.stood])) for s in sp.survey.surfaces if s.kind == "floor"]
-    tops = shelving.boards(np.asarray(sp.scene.fabric), world.cast, walked, list((record.get("routes") or {}).get(k) for k in record.get("routes") or {} if k.startswith(("rise", "stair"))))
+    tops = shelving.boards(np.asarray(sp.scene.fabric), world.cast, walked, list(scene.stairs(record).values()))
     if sp.scene.panes is not None and len(sp.scene.panes):
         glass = np.asarray(sp.scene.fabric)[np.flatnonzero(sp.scene.panes)]
         tops = [b for b in tops if not shelving.in_a_window(b, glass)]

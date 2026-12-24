@@ -72,7 +72,9 @@ def _way_at(lab: np.ndarray, c, near: int = 9) -> int:
 class Space:
     def __init__(self, scene, survey: Survey | None = None):
         self.scene = scene
-        self.survey = survey or Survey(scene.fabric, scene.fabric_solid, scene.marks)
+        from .scene import stairs
+        self.stair_ends = {f"the {w} of {k}": [float(x) for x in v[n][:3]] for k, v in stairs(scene.programme).items() for w, n in (("foot", 0), ("head", -1))}
+        self.survey = survey or Survey(scene.fabric, scene.fabric_solid, {**scene.marks, **self.stair_ends})
         fab = scene.fabric if scene.fabric_solid is None else np.concatenate((scene.fabric, scene.fabric_solid))
         self.fab = np.asarray(fab, float)
         self.fab_lo, self.fab_hi = (self.fab.min(1), self.fab.max(1)) if len(self.fab) else (np.zeros((0, 3)),) * 2
@@ -86,11 +88,9 @@ class Space:
         self.reserves: list[dict] = []
         self.uses: list[dict] = list(scene.programme.get("uses") or [])
         self.alias: dict = {}   # a face by a name a layout gives it: {name: Face}
-        from scipy.spatial import cKDTree
         fl = [s for s in self.survey.surfaces if s.kind != "ledge"]
         self._floor_xyz = np.concatenate([np.column_stack((self.survey.centre(s.ij), s.zs)) for s in fl]) \
             if fl else np.zeros((0, 3))
-        self._floor_tree = cKDTree(self._floor_xyz[:, :2]) if len(self._floor_xyz) else None
         self._people()
         self.kept.extend(scene.kept)
 
@@ -364,15 +364,16 @@ class Space:
     def in_room(self, p: Posed) -> bool:
         """Whether the thing stands in the room's own air: from its middle, the air over a floor cell near it is
         seen with none of the room's fabric between (a spot inside a pier or behind a wall sees none)."""
-        if self._floor_tree is None:
+        if not len(self._floor_xyz):
             return True
         lo, hi = p.box()
         c = (lo + hi) / 2
-        _d, idx = self._floor_tree.query(c[:2], k=min(24, len(self._floor_xyz)))
-        cells = self._floor_xyz[np.atleast_1d(idx)]
-        cells = cells[np.abs(cells[:, 2] - lo[2]) <= max(2.5, hi[2] - lo[2])][:6]
+        cells = self._floor_xyz[np.abs(self._floor_xyz[:, 2] - lo[2]) <= max(2.5, hi[2] - lo[2])]      # its own storey's, however much of the next lies nearer in plan
         if not len(cells):
             return True
+        d2 = ((cells[:, :2] - c[:2]) ** 2).sum(1)
+        near = np.argpartition(d2, 5)[:6] if len(cells) > 6 else np.arange(len(cells))
+        cells = cells[near]
         to = np.column_stack((cells[:, :2], np.maximum(cells[:, 2] + 0.3, c[2])))
         d = to - c
         ln = np.linalg.norm(d, axis=1)
@@ -422,7 +423,7 @@ class Space:
         kit's walking check proves the finished room; this is asked of each thing as it is put down."""
         if self._ground is None:
             self._ground = []
-            spots = {**self.checks, **{"kit:" + q["role"]: q["position"][:3] for q in self.reserves if q["kind"] != "object"}}
+            spots = {**self.checks, **self.stair_ends, **{"kit:" + q["role"]: q["position"][:3] for q in self.reserves if q["kind"] != "object"}}
             for s in self.survey.surfaces:
                 if s.kind != "floor" or s.area < 3:
                     continue

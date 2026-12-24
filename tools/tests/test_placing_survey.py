@@ -66,3 +66,23 @@ def test_the_ground_outside_the_walls_is_no_part_of_the_room(tmp_path):
     res = _survey(tmp_path, shell)
     assert [s["kind"] for s in res["surfaces"] if s["area"] > 1] == ["floor"], res["surfaces"]
     assert res["counts"]["outside"] >= 1 and len(res["faces"]) == 4
+
+
+POCKET = """
+from tools.places.placing import scene
+from tools.places.placing.body import Body, Posed
+from tools.places.placing.space import Space
+sp = Space(scene.synthetic(A['shell'], {}, {'arrival': [0.0, -1.5, 0.0]}, dict(routes={'0.0 stair 1': [[-1.7, 1.9, 0.0], [2.0, 1.9, 2.8]], 'desk': [[0, 0, 0], [1, 1, 0]]})))
+crate = Body.box('crate', 0.6, 0.6, 0.5)
+out = dict(sp.survey.to_json(), under=sp.cuts(Posed(crate, (1.7, 1.9, 0.0))), beside=sp.cuts(Posed(crate, (0.0, 0.0, 0.0))), spots=[sorted(g['spots']) for g in sp._ground or [] ] if sp.shuts_off([]) is None else None)
+"""
+
+
+@needs_kit
+def test_the_hollow_under_a_boxed_in_stair_is_no_floor_and_the_storey_it_leads_to_is(tmp_path):
+    shell = np.concatenate([room(6.0, 5.0, h=5.4), box(-1.0, 1.3, 0.0, 3.0, 1.35, 2.7), box(-1.0, 1.3, 0.0, -0.95, 2.5, 2.7),     # its skirt
+                            box(-1.0, 1.3, 2.7, 3.0, 2.5, 2.8), box(-3.0, -2.5, 2.7, 3.0, -2.0, 2.8), box(1.0, -2.0, 2.7, 3.0, 1.3, 2.8)])     # the storey over it
+    res = kit_eval(tmp_path, POCKET, shell=shell)
+    assert [round(s["z"], 1) for s in res["surfaces"] if s["kind"] == "floor"] == [0.0, 2.8], res["surfaces"]
+    assert "no floor of the room is seen" in res["under"] and res["beside"] is None, (res["under"], res["beside"])
+    assert ["the head of 0.0 stair 1"] in res["spots"], res["spots"]
