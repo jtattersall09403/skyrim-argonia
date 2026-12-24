@@ -614,3 +614,19 @@ def test_a_hand_over_with_a_part_no_stranger_has_read_is_refused(tmp_path, capsy
                                                  {"room": "C", "read": "basic", "says": "x", "cured": "done"}, {"room": "D"}]))
     got = K.unseen_by_a_stranger(draft, ["A", "B", "C", "D", "E"])
     assert [g.split(":")[0] for g in got] == ["room B", "room D", "room E"]
+
+
+def test_an_opening_with_no_leaf_stands_from_the_door_list_and_its_room_in_the_outsides_words_is_read(tmp_path):
+    """Teel-Fen's room of hands: a dark gap between two roots is no piece of the building, and its room's record is
+    written as the outside's placements are."""
+    (tmp_path / "refs.jsonl").write_text(json.dumps({"id": "a", "key": "Mouth", "section": "T", "pos": [70, 0, 0], "turn": 0, "scale": 1}) + "\n")
+    gap = {"id": "t/gap", "slot": "Room", "key": "Gap", "pos": [70, 21, 0], "turn": 0.5, "leaf": False, "partner": "t/in"}
+    (tmp_path / "interactions.json").write_text(json.dumps([gap, {**gap, "id": "t/door", "key": "Door", "leaf": True}]))
+    assert [(r["id"], r["section"], r["rz"]) for r in K.kit_refs(tmp_path)] == [("a", "T", 0), ("t/gap", "T", 0.5)]
+    (tmp_path / "room.json").write_text(json.dumps({"refs": [{"id": "w", "key": "Wall", "pos": [1, 0, 0], "turn": 0, "scale": 1}],
+                                                    "doors": [{"id": "t/in", "slot": "Room", "key": "Gap", "position": [0, 0, 0], "turn": 3.1416}]}))
+    rec, placed = K.room_files(tmp_path)
+    assert rec["doors"][0]["slot"] == "t/in"
+    assert [(p["mesh"], p["type"], p["position"][0], p["yaw"]) for p in placed] == [("Wall", "STAT", 70, 0), ("Gap", "DOOR", 0, 3.1416)]
+    (tmp_path / "Data/meshes/Argonia/TeelFen").mkdir(parents=True)
+    assert K.models_folder(tmp_path, "teelfen").name == "TeelFen"
