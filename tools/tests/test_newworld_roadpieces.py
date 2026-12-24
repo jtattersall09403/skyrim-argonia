@@ -3,6 +3,7 @@ import json
 import math
 
 import numpy as np
+import pytest
 
 from tools.newworld import roadpieces as RP
 
@@ -50,7 +51,7 @@ def test_every_road_has_a_builder_and_every_builder_a_way_laid():
     roads = [json.loads(ln)["id"] for ln in (RP.DB / "road.jsonl").read_text().splitlines() if ln.strip()]
     assert set(roads) == set(B)
     for r in B.values():
-        assert r["class"] in ("main", "trail") and r["reason"] and r["cite"]
+        assert r["class"] in ("main", "trail", "place") and r["reason"] and r["cite"]
         assert r["builder"] in P["skins"] or r["builder"] in P.get("elsewhere", {})
     for name, skin in P["skins"].items():
         assert skin["wet"] in P["wet"], name
@@ -113,3 +114,31 @@ def test_a_skins_skirt_is_the_ground_its_stones_are_set_in():
     for name, s in skins.items():
         surface, skirt = (s[k][0].split("\\")[-1] for k in ("surface", "skirt"))
         assert SET_IN[surface] == skirt, name
+
+
+def test_a_road_the_small_worlds_edge_cuts_keeps_its_committed_level(monkeypatch):
+    """The bed under it is the province's, cut to that level: a level set anew from the block's land leaves the bodies
+    under the bed (road 365, 2.2 m)."""
+    from tools.newworld import roadpieces as R
+    line = np.column_stack([np.arange(0.0, 7000.0, 35.0), np.zeros(200)])
+
+    class Block:
+        def held(self, x, y):
+            return np.atleast_1d(x) < 3500.0
+
+        def built(self, x, y):
+            return np.zeros(len(np.atleast_1d(x)), bool)
+    asked, runs_ = [], []
+
+    def dry(F, P, skin, rid, s, a, c, out, faults, L):
+        runs_.append((a, c))
+        out += [{"x": float(s[i, 0]), "y": 0.0} for i in range(a, c + 5)]
+    monkeypatch.setattr(R, "finished", lambda G: G)
+    monkeypatch.setattr(R, "committed_level", lambda rid, s, b: asked.append(len(s)) or {"spans": [], "crossings": []})
+    monkeypatch.setattr(R, "level_line", lambda *a: pytest.fail("the committed level was not taken"))
+    monkeypatch.setattr(R, "lay_dry", dry)
+    monkeypatch.setattr(R, "join_kit", lambda *a: None)
+    P = {"skins": {"native": {"wet": "w"}}, "wet": {"w": {}}}
+    out = []
+    R.one(Block(), P, {"1": {"builder": "native", "class": "main"}}, "1", line[:100], {}, out, [], whole=line)
+    assert asked == [200] and runs_ == [(0, 100)] and out and max(q["x"] for q in out) < 3500.0

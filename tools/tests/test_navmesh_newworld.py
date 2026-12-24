@@ -165,3 +165,31 @@ def test_one_build_at_a_time_writes_an_output_folder(tmp_path):
                 fcntl.flock(lk, fcntl.LOCK_EX | fcntl.LOCK_NB)
     with open(tmp_path / ".o.lock", "w") as lk:
         fcntl.flock(lk, fcntl.LOCK_EX | fcntl.LOCK_NB)
+
+
+def test_the_worlds_navmesh_stands_on_the_patched_ground(tmp_path, monkeypatch):
+    """A road's bed is a ground patch: the mesh read without it lay up to 4 m under or over the road (route 365)."""
+    from tools.newworld.world import land as nwland, quantize
+    lw = land(tmp_path)
+    base = np.zeros((lw.grid.height, lw.grid.width), np.float32)
+    monkeypatch.setattr(world.Land, "heights", lambda self: base.copy())
+    assert (lw.finished() == base).all()                      # no patch laid
+    d = tmp_path / world.PATCHED
+    d.mkdir(parents=True)
+    bump = np.zeros((33, 33), np.int64)
+    bump[10, 20] = 5                                          # VHGT steps, rows from the cell's south edge
+    off, deltas = quantize.encode(bump)
+    rec = np.float32(off).tobytes() + deltas.tobytes()
+    cx, cy = CX0 + 2, CY_TOP - 3
+    row = bytearray(lw.grid.cells_x * nwland.CELL_BYTES)
+    o = (cx - lw.grid.cx0) * nwland.CELL_BYTES
+    row[o:o + len(rec)] = rec
+    (d / nwland.shard_name(cy)).write_bytes(bytes(row))
+    (d / "manifest.json").write_text(json.dumps({"base_key": "k", "cells": [[cx, cy]]}))
+    got = lw.finished()
+    _, south = lw.grid.cell_rows(cy)
+    west, _ = lw.grid.cell_cols(cx)
+    assert got[south - 10, west + 20] == 40 and (got != 0).sum() == 1
+    (d / "manifest.json").write_text(json.dumps({"base_key": "other", "cells": []}))
+    with pytest.raises(SystemExit):
+        lw.finished()

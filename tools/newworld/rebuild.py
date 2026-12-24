@@ -90,8 +90,12 @@ PLACE_SPOT = ("db:place[-summary,-held_by,-status,-population,-danger_band_id,-s
               "-read_sure,-siting,-name,-map_label]")
 # the read-back's groups that judge other machines' work: the LOD's, the deploy's and the built places' recipes run them
 DOWNSTREAM_GROUPS = "lod,deploy,places"
-# the mod rows the rebuild itself stages (height-fog): left out of what the other stages read of the laid stack
-OWN_ROWS = ("cs-height-fog",)
+# rows of Community Shaders' files alone, which no stage of the world reads: such a row moves nothing here, its line
+# in the load order included
+SHADER_ROWS = ("cs-skylighting-include",)
+# the mod rows left out of what the other stages read of the laid stack: the one the rebuild itself stages
+# (height-fog), and the shader rows
+OWN_ROWS = ("cs-height-fog", *SHADER_ROWS)
 
 
 @dataclass(frozen=True)
@@ -301,6 +305,7 @@ STAGES: tuple[Stage, ...] = (
           writes=("out:newworld/cell_region.json",), gb=0.5, minutes=0.3, base=True),
     Stage("db", "the world database from its sources (the tables the ground stages read)",
           cmds=((PY, "-m", "tools.newworld.build_db"),),
+          checks=((PY, "-m", "tools.newworld.roadnet", "check"),), check_reads=("src:newworld/sources/roads/ways.jsonl",),
           reads=DB_SOURCES, writes=("db:*",), gb=1.1, minutes=0.5, alone=True),
     Stage("terrain", "the heightmap, and its check: the map held, held ground as built, banks within Skyrim's measure",
           cmds=((PY, "-m", "tools.newworld.terrain", "--no-upload"),),
@@ -418,7 +423,7 @@ STAGES: tuple[Stage, ...] = (
           # the land read is the patched land less this layer as last laid (patch_dz): base, relief and hand patches
           reads=(LAND, "out:newworld/relief/manifest.json#content,enabled", f"src:{GROUND_PATCHES}",
                  "src:newworld/sources/roads/levels/*.json", "db:place", "src:newworld/places/*/place.json#fit.anchor,radius_m",
-                 "src:tools/newworld/roadkit.py", "src:tools/newworld/roadpieces.py", "src:tools/newworld/codekey.py",
+                 "src:newworld/sources/roads/ends.jsonl", "src:tools/newworld/roadkit.py", "src:tools/newworld/roadpieces.py", "src:tools/newworld/codekey.py",
                  "src:tools/newworld/place/__init__.py", "src:tools/newworld/place/place.py", "src:tools/newworld/place/texsets.py",
                  "src:tools/places/variant.py", "src:tools/places/assets/nifglb.py",
                  "src:tools/navmesh/pose.py", "src:tools/navmesh/meshes.py"),
@@ -500,7 +505,7 @@ STAGES: tuple[Stage, ...] = (
           check_reads=(LAID,),
           reads=(*ORIGIN, LAND, LANDCOVER, "out:newworld/landcover/legend.json", BUILD, "db:road", "db:road_class",
                  "db:road_node", "db:road_vertex", "db:place[id,name,place_kind_id,status,world_x,world_y,footprint_radius_m]",
-                 "src:newworld/places/*/place.json#fit.anchor,radius_m", "src:tools/newworld/signposts.py",
+                 "src:newworld/places/*/place.json#fit.anchor,radius_m", "src:tools/newworld/signposts.py", "src:tools/newworld/roadnet.py",
                  "src:newworld/sources/signpost_patches.jsonl", "src:tools/places/assets/__init__.py", "src:tools/places/assets/resolve.py",
                  "src:tools/newworld/place/place.py", "src:tools/places/variant.py"),
           writes=("out:newworld/plugin/refs/signs/manifest.json",),
@@ -527,7 +532,7 @@ STAGES: tuple[Stage, ...] = (
           redo=(PY, "-m", "tools.newworld.roadpieces", "count", "--out", PLUGIN), grain="roads",
           reads=(*ORIGIN, LAND, LANDCOVER, "out:newworld/landcover/legend.json", "db:road", "db:road_vertex", "db:road_node",
                  "src:newworld/places/*/place.json#fit.anchor,radius_m", "src:newworld/sources/roads/builders.jsonl",
-                 "src:newworld/sources/roads/pieces.json", "src:tools/newworld/roadpieces.py", "src:tools/newworld/roadkit.py",
+                 "src:newworld/sources/roads/pieces.json", "src:tools/newworld/roadpieces.py", "src:newworld/sources/roads/ends.jsonl", "src:tools/newworld/roadkit.py",
                  "src:tools/newworld/codekey.py",
                  "src:tools/newworld/place/__init__.py", "src:tools/newworld/place/place.py", "src:tools/newworld/place/texsets.py",
                  "src:tools/places/variant.py", "src:tools/navmesh/pose.py", "src:tools/navmesh/meshes.py",
@@ -547,7 +552,7 @@ STAGES: tuple[Stage, ...] = (
           reads=(*ORIGIN, LAND, LANDCOVER, "out:newworld/landcover/legend.json", "db:road", "db:road_vertex", "db:road_node",
                  "db:place", "src:newworld/places/*/place.json#fit.anchor,radius_m", "src:newworld/sources/roads/builders.jsonl",
                  "src:newworld/sources/roads/levels/*.json",
-                 "src:tools/newworld/roadkit.py", "src:tools/newworld/roadkit_kit.py", "src:tools/newworld/roadpieces.py", "src:tools/newworld/codekey.py",
+                 "src:newworld/sources/roads/ends.jsonl", "src:tools/newworld/roadkit.py", "src:tools/newworld/roadkit_kit.py", "src:tools/newworld/roadpieces.py", "src:tools/newworld/codekey.py",
                  "src:tools/newworld/place/__init__.py", "src:tools/newworld/place/place.py",
                  "src:tools/places/variant.py", "src:tools/places/assets/nifglb.py", "src:tools/newworld/place/texsets.py",
                  "src:tools/navmesh/pose.py", "src:tools/navmesh/meshes.py", "src:tools/navmesh/nif.py",
@@ -564,7 +569,7 @@ STAGES: tuple[Stage, ...] = (
                  "db:place", "src:newworld/places/*/place.json#fit.anchor,radius_m",
                  "out:newworld/plugin/refs/roadkit/manifest.json", "out:newworld/plugin/refs/flora/bases.json",
                  f"out:{ROAD_PATCHES[4:]}",
-                 "src:tools/newworld/roadkit.py", "src:tools/newworld/roadpieces.py", "src:tools/newworld/codekey.py",
+                 "src:newworld/sources/roads/ends.jsonl", "src:tools/newworld/roadkit.py", "src:tools/newworld/roadpieces.py", "src:tools/newworld/codekey.py",
                  "src:tools/newworld/place/__init__.py", "src:tools/newworld/place/place.py", "src:tools/newworld/place/texsets.py",
                  "src:tools/places/variant.py", "src:tools/places/assets/nifglb.py",
                  "src:tools/navmesh/pose.py", "src:tools/navmesh/meshes.py"),
@@ -646,7 +651,7 @@ STAGES: tuple[Stage, ...] = (
           checks=((PY, "-m", "tools.newworld.world.navobjects", "--plugin", PLUGIN),),
           proof=(PY, "-m", "tools.navmesh", "current", "--plugin", PLUGIN, "--out", f"{PLUGIN}/navmesh"),
           redo=(PY, "-m", "tools.navmesh", "count", "--plugin", PLUGIN, "--out", f"{PLUGIN}/navmesh"), grain="placed cell rows",
-          reads=(LAND, FLORA, "out:newworld/plugin/refs/flora/bases.json", "out:newworld/plugin/refs/mist/manifest.json",
+          reads=(LAND, PATCH_LAND, FLORA, "out:newworld/plugin/refs/flora/bases.json", "out:newworld/plugin/refs/mist/manifest.json",
                  "out:newworld/plugin/refs/roads/manifest.json", "out:newworld/plugin/refs/roadkit/manifest.json", "out:newworld/plugin/refs/roadverge/manifest.json", "out:newworld/margin_cells.json", "out:newworld/scope_cells.json", "db:road", "db:road_vertex", LAID_MODELS,
                  PLACE_SPOT, "src:tools/navmesh/ArgoniaNav/**/*.cs", "src:tools/navmesh/*.py",
                  "src:tools/newworld/world/units.py"),
@@ -1095,7 +1100,11 @@ class Tree:
                 doc = {"plugins": doc.get("plugins"),
                        "files": {k: v[1] for k, v in doc["files"].items() if k.lower().endswith(MODEL_EXT)}}
             self._laid[sha] = hashlib.sha256(json.dumps(doc, sort_keys=True).encode()).hexdigest()[:20]
-        return f"{self._laid[sha]}:{self._file_sha(ml) if ml.exists() else 'absent'}"
+        if not ml.exists():
+            return f"{self._laid[sha]}:absent"
+        text = ml.read_bytes()
+        order = re.sub(rb"(?m)^\+(?:%s)\r?\n" % "|".join(SHADER_ROWS).encode(), b"", text)
+        return f"{self._laid[sha]}:{self._file_sha(ml) if order == text else hashlib.sha256(order).hexdigest()[:20]}"
 
     def save_cache(self) -> None:
         if self._cache is not None and self.state.exists() and not_the_writer(self) is None:

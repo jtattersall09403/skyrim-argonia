@@ -1604,22 +1604,32 @@
    "ref": "LAYD991D06113PLACE",
    "space": "Home30",
    "kind": "chest",
-   "security": "S1",
-   "tier": "T1",
+   "security": "S2",
+   "tier": "T2",
    "gold": 0,
    "items": [
     {
      "item": "Skyrim.esm:06F993",
      "count": 2,
      "why": "wood for the next burning"
+    },
+    {
+     "item": "Skyrim.esm:01AFD0",
+     "count": 1,
+     "why": "a book on smithing that he reads by the fire"
     }
    ],
    "owner_household": "gideon.household.Home30",
-   "why": "charcoal: best tier T1, owned and unlocked (S1)",
+   "why": "charcoal, and under it the smith's own book: best tier T2, behind an Apprentice lock (S2)",
    "cites": [
-    "fill:words",
     "person:gideon.MF0PCH6NPS0GWH0EAP4QPPFRHP"
-   ]
+   ],
+   "lock": "Apprentice",
+   "key": {
+    "name": "Gaxeel Ironhand's Chest Key",
+    "person": "gideon.MF0PCH6NPS0GWH0EAP4QPPFRHP",
+    "why": "it is their own"
+   }
   },
   {
    "ref": "LAY008ACB3B87PLACE",
@@ -1806,9 +1816,9 @@
    "ref": "LAY7AB1471E41PLACE",
    "space": "Home33",
    "kind": "chest",
-   "security": "S1",
-   "tier": "T1",
-   "gold": 80,
+   "security": "S3",
+   "tier": "T3",
+   "gold": 60,
    "items": [
     {
      "item": "Skyrim.esm:0F5CAF",
@@ -1819,14 +1829,29 @@
      "item": "Skyrim.esm:0F5CAD",
      "count": 1,
      "why": "among the papers"
+    },
+    {
+     "item": "Skyrim.esm:068521",
+     "count": 1,
+     "why": "a flawless garnet that somebody hoped would help their case"
+    },
+    {
+     "item": "Skyrim.esm:0877AB",
+     "count": 1,
+     "why": "a silver ring set with a garnet, from her mother"
     }
    ],
    "owner_household": "gideon.household.Home33",
-   "why": "the judge's private letters, in a locked drawer: best tier T1, owned and unlocked (S1)",
+   "why": "the judge's private letters in a locked drawer, with a gift that she never sent back: best tier T3, behind an Adept lock (S3)",
    "cites": [
-    "fill:words",
     "person:gideon.0V6CSWM5X5HMQX0A542143TC3Y"
-   ]
+   ],
+   "lock": "Adept",
+   "key": {
+    "name": "Hortensia Vel's Drawer Key",
+    "person": "gideon.0V6CSWM5X5HMQX0A542143TC3Y",
+    "why": "it is their own"
+   }
   },
   {
    "ref": "LAY95F29191E1PLACE",
@@ -2876,22 +2901,32 @@
    "ref": "LAY24C84EAADDPLACE",
    "space": "HomeWeaver",
    "kind": "chest",
-   "security": "S1",
-   "tier": "T1",
-   "gold": 0,
+   "security": "S2",
+   "tier": "T2",
+   "gold": 35,
    "items": [
     {
      "item": "Skyrim.esm:034CD6",
      "count": 2,
      "why": "folded linen"
+    },
+    {
+     "item": "Skyrim.esm:0CEE80",
+     "count": 1,
+     "why": "the fine linen dress she wove for her own wedding"
     }
    ],
    "owner_household": "gideon.household.HomeWeaver",
-   "why": "her wedding linen: best tier T1, owned and unlocked (S1)",
+   "why": "her wedding linen, in a locked chest: best tier T2, behind a Novice lock (S2)",
    "cites": [
-    "fill:words",
     "person:gideon.XVQJTA74MXJDA2E1ZMC942E67Q"
-   ]
+   ],
+   "lock": "Novice",
+   "key": {
+    "name": "Gemma Ruso's Chest Key",
+    "person": "gideon.XVQJTA74MXJDA2E1ZMC942E67Q",
+    "why": "it is their own"
+   }
   },
   {
    "ref": "LAY8F6F08D044PLACE",
@@ -4399,6 +4434,48 @@
     "fill:words",
     "person:gideon.37JW3FXFASNX469PKCVWXRMFDV"
    ]
+  },
+  {
+   "ref": "gideon.34KT8VDJS8BPGN3JXJKPW6PYTE",
+   "space": "Custody",
+   "kind": "chest",
+   "security": "S3",
+   "tier": "T3",
+   "gold": 60,
+   "items": [
+    {
+     "item": "Skyrim.esm:057A7A",
+     "count": 1,
+     "why": "skooma taken off a boatman"
+    },
+    {
+     "item": "Skyrim.esm:00000A",
+     "count": 6,
+     "why": "a pickpocket's lockpicks"
+    },
+    {
+     "item": "Skyrim.esm:0877A7",
+     "count": 1,
+     "why": "a silver ring with an amethyst, whose owner has not been found"
+    },
+    {
+     "item": "Skyrim.esm:068521",
+     "count": 1,
+     "why": "a flawless garnet, cut out of a purse in the Spice market"
+    }
+   ],
+   "lock": "Adept",
+   "owner_faction": "gideon.crime",
+   "why": "the evidence chest upstairs in the cage: what the watch has taken back from thieves: best tier T3, behind an Adept lock (S3)",
+   "cites": [
+    "place_note:gideon/present",
+    "person:gideon.ANQ3CT8VNFMKEXGFXDW982KYYT"
+   ],
+   "key": {
+    "name": "Evidence Chest Key",
+    "person": "gideon.ANQ3CT8VNFMKEXGFXDW982KYYT",
+    "why": "he is the warder"
+   }
   }
  ],
  "loose": [

@@ -38,7 +38,7 @@ none (a map marker, the map box, a teleport marker, a far cell) leaves every pla
 |---|---|---|---|---|---|
 | A place's own ground (carried ground, pad, bank, sap hollow, its paint, its paths) | the place's `land.jsonl`, `paint.jsonl`, `paths.jsonl` by the skills `place-site` and `place-change`, then its build | nothing in the world rebuild: the place build lays it in the place layer over the place's cells | nothing | every stage | the place's own build and check; the deploy of the place layer |
 | Ground outside any place (a road's bed, a landing, a bank a walk fault names) | a row of `newworld/sources/ground_patches.jsonl` (the skill, section 3) | `ground-patch` | `esm`, `readback`, `upload` | every other stage | the terrain LOD of the patched cells; the deploy; a built place whose cells a patch reaches (`worldparts`) |
-| Roads | `newworld/sources/road_corrections.json`, then `python3 -m tools.newworld.roads` | `db` | `place`, `edits`, `navmesh` (road dressing and the road kept clear), `map`, `esm`, `upload` | the base | tree and object LOD; the deploy. A new road's ground is owed: the plan lists it, and its bed and paint are a place's path or a patch row |
+| Roads | the map's own drawing, read once: `newworld/sources/road_corrections.json` `minor`, `connect`, then `python3 -m tools.newworld.roads`. A road the map leaves out and a record tells of (a fort's road to its city, a mine's cart road): a `link` row there (`from`, `to` or `to_road` and `at`, `via` points on dry ground of least slope, `why`, `cite`), then `tools.newworld.build_db`, which keeps every standing road's id. Each link takes its row in `newworld/sources/roads/builders.jsonl`, whose class gives it its ground: `main`, the road stages' own pieces, bed and paint (its level line committed: `roadkit` or `roadpieces levels`); `place`, laid whole on the ground of the places it joins. A `trail` is only paint in the fixed base, so no link is one. Where a kit place lays its own road, a row of `newworld/sources/roads/ends.jsonl` stops the world's road at the point the place's begins, never two roads on one line. Then `python -m tools.newworld.roadnet check` (two seconds): every settlement and fort with people has a road, a travel stop or a marked way (`newworld/sources/roads/ways.jsonl`: boat, path or roadless, with its reason), and two neighbours within 300 m are joined or a row says why not. It runs in the lane check and on the `db` stage | `db` | `signposts`, `road-levels`, `ground-patch`, `road-pieces`, `road-kit`, `road-verge`, `edits`, `road-paint`, `navmesh`, `map`, `esm`, `upload` | the base | tree and object LOD; the deploy; the Atlas (its roads are the database's) |
 | A place added or moved, its size, whether it stands on water, its terrain needs | its research record (the skill `place-research`); a move is the record's `at` (world units in the present numbering, its map pixel and cell), which places it off the map's mark under the same id | `db` | `needs` (judged on the base), `landings`, `place`, `navmesh`, `map` for a position, name, kind or rank | the base | the deploy if `esm` ran. A need the base does not meet is met by the place's own ground |
 | A place's words, people, stock or wealth, a region's notes | its sources; of a built place's files, who gives which promise (`people.jsonl`) and the stations found (`place.json`) | `db` | the stages that read the database, each skipped at its turn: the columns and rows they read are the same | every other stage | nothing |
 | A built place built again with the same content (its ground stamp, a bed, a routine, the plan's own numbers) | `python3 -m tools.places build <place_id>` | nothing | nothing | every stage | nothing |
@@ -90,6 +90,7 @@ edit whose thing the rules no longer place. Answer each with a new edit or with 
 | Region neighbours | `python -m tools.newworld.identity adjacency` after the regions' borders move | nothing (the identity check reads it) | | every stage | none |
 | Mist | `tools/newworld/world/mist.py` | `mist`, `height-fog` | `navmesh`, `map`, `esm`, `upload` | everything before `mist`, `paint` | the deploy |
 | Community Shaders settings | `tools/newworld/atmosphere_cs.py` | `height-fog` | nothing | `esm` and every stage before it | the stack's deploy only: the world file is unchanged |
+| A shader mod (a Community Shaders feature, or a file its shaders include) | its row in `mods/dependencies.json`, by the recipe below; a row of shader files alone is also listed in `SHADER_ROWS` (`tools/newworld/rebuild.py`) | nothing for a row in `SHADER_ROWS` | the checks of `border` and `readback` | every other stage | the stack's deploy only |
 
 ## The map, and tools
 
@@ -121,3 +122,30 @@ stale and the rest following, and the run's summary shows every following stage 
 runs, the fix changed an output: read the diff before going on. A fix to `place/place.py`, or to a file it reads, is
 the exception: plan it as a rebuild of everything after `place`, and put what is not the rule itself in another
 file. A fix to a base stage's tool changes nothing built: the base stands until the owner asks for a new one.
+
+## A shader mod
+
+Community Shaders compiles each shader from the files in the game's `Data\Shaders`, on the machine that plays. A
+shader whose include is not there fails, and is tried again at every frame on the game's main thread, so one missing
+file costs a quarter of the frame rate with nothing to see. A feature's release archive holds its own files alone:
+what it includes from another feature comes in that feature's archive.
+
+1. **The row.** The feature's asset of the same Community Shaders release as the `community-shaders` row, its sha256,
+   licence and reading of the AI clause, and its credit in `mods/sourcing-register.json`. When Community Shaders moves
+   to another release, every row of its features moves with it.
+2. **The includes, before it lands.** Stage the row alone into a scratch folder and read it over the staged mods:
+
+       python3 infra/gpu-box/stack.py fetch --only <id>
+       python3 infra/gpu-box/stack.py stage --into <scratch> --only <id>
+       python3 infra/gpu-box/stack.py includes --with <scratch>
+
+   It ends at 0 missing. Each line it prints is a shader and the file it asks for whatever the settings. Find the
+   feature that ships that file and give it a row of its own whose `pick` is that file alone, never its
+   `Shaders/Features/*.ini`: that ini is what switches the feature on. `--all` prints too the includes that stand
+   under a condition: read them for a feature being switched on.
+3. **The log, at its first start.** The start check (`stack.py menu`, run by a full update and by every
+   `walk_ready.sh`) reads Community Shaders' own log of that start and fails with each shader that did not compile. A
+   shader is compiled when it is first drawn, so stand where the feature draws (for a fog, outdoors in a weather that
+   switches it on) and read `Documents\My Games\Skyrim Special Edition\SKSE\CommunityShaders.log` there: no line
+   "Shader compilation failed". The row is right when that log is clean and the frame rate at that spot is no lower
+   than before by more than the feature is worth.

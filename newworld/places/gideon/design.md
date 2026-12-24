@@ -146,4 +146,3 @@ the city's coin at home. The kit's rooms, spots and signs are as built; a shop w
 - The sellers' pitches in the fish court, the Castle Gate court, the Spice market and by the arena, with their goods.
 - The seams where the walls and paving meet the ground, the bare banks by the gates, and the streets' own things.
 - Seats, idle spots and the sounds of the city's working places.
-- The Hist cutting in the Hist garden, and the forced cellar door in the closed Ayleid quarter.

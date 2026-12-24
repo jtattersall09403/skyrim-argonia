@@ -28,6 +28,7 @@ VERTEX_SPACING_UNITS = nwu.VERTEX_SPACING_UNITS
 LAND_VERTS = nwu.LAND_VERTS
 QUADS_PER_CELL = nwu.QUADS_PER_CELL
 UNITS_PER_METRE = nwu.UNITS_PER_METRE
+PATCHED = Path("patch/land")  # under the plugin folder: the cells the ground patches change (world/patches.py)
 WORLD_LOCAL = 0x800  # NewWorld.cs IdWorld: the WRLD's FormID in ArgoniaNewWorld.esm
 SELF_FILE = "ArgoniaNewWorld.esm"
 
@@ -56,6 +57,28 @@ class Land:
         """(rows, cols) float32 game units, row 0 north: the limited VHGT steps x 8, exactly what the LAND holds."""
         lim = np.load(RR.path(self.dir.parent, "limited"), mmap_mode="r")
         return (np.asarray(lim, np.float32) * nwu.VHGT_STEP_UNITS).astype(np.float32)
+
+    def finished(self) -> np.ndarray:
+        """`heights` with the local ground patches laid (a road's bed, a hand patch): each patched cell's own LAND
+        (<plugin>/patch/land), which the world file holds in place of the base's. The world's navmesh stands on it; a
+        place build takes `heights` and lays its own land over it."""
+        from tools.navmesh.land_gap import land_heights
+        from tools.newworld.world import land as nwland
+        h, d = self.heights(), self.dir / PATCHED
+        if not (d / "manifest.json").exists():
+            return h
+        man = json.loads((d / "manifest.json").read_text())
+        if man["base_key"] != self.key:
+            raise SystemExit("navmesh: the ground patches were laid over another base: run the ground-patch stage")
+        g, rows = self.grid, {}
+        for cx, cy in man["cells"]:
+            if cy not in rows:
+                rows[cy] = (d / nwland.shard_name(cy)).read_bytes()
+            north, south = g.cell_rows(cy)
+            west, east = g.cell_cols(cx)
+            o = (cx - g.cx0) * nwland.CELL_BYTES
+            h[north:south + 1, west:east + 1] = land_heights(rows[cy][o:o + nwland.CELL_BYTES])[::-1]
+        return h
 
     @property
     def box(self) -> tuple[int, int, int, int]:

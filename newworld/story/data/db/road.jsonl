@@ -379,3 +379,8 @@
 {"id":"join-logging-camp-m20-m107","road_class_id":"major","from_node_id":"235","to_node_id":"n-logging-camp-m20-m107","length_m":121.3,"crosses_water_m":0.0}
 {"id":"join-noota-nara","road_class_id":"minor","from_node_id":"69","to_node_id":"n-noota-nara","length_m":98.4,"crosses_water_m":17.9}
 {"id":"join-seafalls","road_class_id":"minor","from_node_id":"147","to_node_id":"154","length_m":121.9,"crosses_water_m":18.8}
+{"id":"link-daystone-cut-ayiin","road_class_id":"minor","from_node_id":"293","to_node_id":"49","length_m":173.3,"crosses_water_m":0.0}
+{"id":"link-fort-shellmoth-soulrest","road_class_id":"minor","from_node_id":"242","to_node_id":"227","length_m":210.5,"crosses_water_m":0.0}
+{"id":"link-fort-thornmoth-thorn","road_class_id":"minor","from_node_id":"22","to_node_id":"on-346@link-fort-thornmoth-thorn","length_m":283.0,"crosses_water_m":15.9}
+{"id":"link-noota-nara-fort-chalkmoth","road_class_id":"minor","from_node_id":"n-noota-nara","to_node_id":"on-278@link-noota-nara-fort-chalkmoth","length_m":91.5,"crosses_water_m":0.0}
+{"id":"link-urvyn-farm","road_class_id":"minor","from_node_id":"20","to_node_id":"on-342@link-urvyn-farm","length_m":30.8,"crosses_water_m":0.0}

@@ -38,6 +38,8 @@ import numpy as np
 REPO = Path(__file__).resolve().parents[2]
 DB = REPO / "newworld/story/data/db"
 BUILDERS = REPO / "newworld/sources/roads/builders.jsonl"
+ENDS = REPO / "newworld/sources/roads/ends.jsonl"   # where a place's own road takes over a world road
+END_NEAR_M = 6.0     # the place's road begins on the world road's line
 PIECES = REPO / "newworld/sources/roads/pieces.json"
 PLACES = REPO / "newworld/places"
 OUT = REPO / "out/newworld/plugin"
@@ -169,8 +171,25 @@ def tables():
     return json.loads(PIECES.read_text(encoding="utf-8")), {r["road_id"]: r for r in jsonl(BUILDERS)}
 
 
+def taken_over(spine: np.ndarray, end: dict, road: dict, nodes: dict) -> np.ndarray:
+    """The road's spine outside the ground of the place that lays its own road (a row of ENDS): cut at the point where
+    the place's road begins, the part towards the place's pin dropped."""
+    d = np.hypot(*(spine - np.array(end["at"], float)).T)
+    i = int(d.argmin())
+    if d[i] > END_NEAR_M * UPM:
+        raise ValueError(f"ends.jsonl: road {end['road']} passes {d[i] / UPM:.0f} m from {end['at']}, where "
+                         f"{end['place']}'s own road begins")
+    if nodes[road["from_node_id"]].get("place_id") == end["place"]:
+        return spine[i:]
+    if nodes[road["to_node_id"]].get("place_id") == end["place"]:
+        return spine[:i + 1]
+    raise ValueError(f"ends.jsonl: road {end['road']} does not end at {end['place']}")
+
+
 def spines(db: Path = DB) -> tuple[dict, dict, dict]:
-    """road id -> (n, 2) spine every STEP from its from-node; the roads; the nodes."""
+    """road id -> (n, 2) spine every STEP from its from-node, cut where a place's own road takes over (ENDS); the
+    roads; the nodes."""
+    ends = {r["road"]: r for r in jsonl(ENDS)} if Path(db) == DB else {}
     nodes = {n["id"]: n for n in jsonl(db / "road_node.jsonl")}
     roads = {r["id"]: r for r in jsonl(db / "road.jsonl")}
     line: dict[str, list] = defaultdict(list)
@@ -185,6 +204,8 @@ def spines(db: Path = DB) -> tuple[dict, dict, dict]:
             continue
         t = np.append(np.arange(0, s[-1], STEP), s[-1])
         out[rid] = np.column_stack([np.interp(t, s, p[:, 0]), np.interp(t, s, p[:, 1])])
+        if rid in ends:
+            out[rid] = taken_over(out[rid], ends[rid], roads[rid], nodes)
     return out, roads, nodes
 
 
@@ -250,8 +271,9 @@ def runs(mask: np.ndarray) -> list[tuple[int, int, bool]]:
 
 
 def ref(base: str, model: str, p, rot, scale: float, cls: str, road: str, **kw) -> dict:
-    # a road's paving chunks are `floor`, walked on as Skyrim's navmesh lies on its roads: cut round, two overlapping
-    # chunks' tops left 5 m2 pieces of mesh cut off on the way (routes 331, 332, 335)
+    # a road's bodies and paving chunks are `floor`, walked on as Skyrim's navmesh lies on its roads: cut round, two
+    # overlapping chunks' tops left 5 m2 pieces of mesh cut off on the way (routes 331, 332, 335); on the bare land under
+    # an unmarked body, a chunk's top (up to 0.5 m over that land, past the 0.46 m climb) was a piece of its own (365)
     return dict(base=base, model=model, x=round(float(p[0]), 1), y=round(float(p[1]), 1), z=round(float(p[2]), 1),
                 rx=round(rot[0], 5), ry=round(rot[1], 5), rz=round(rot[2], 5), scale=round(scale, 3), cls=cls, road=road,
                 cell=[math.floor(p[0] / CELL), math.floor(p[1] / CELL)], **kw)
@@ -823,7 +845,7 @@ def body_run(G, P: dict, skin: dict, rid: str, spine: np.ndarray, i0: int, i1: i
                 owed.append([rid, round(float(origin[0])), round(float(origin[1])), round(off / UPM, 2), round(sunk / UPM, 2)])
             over = 0 if end is None else end - i       # the steps this body lies over the one before it
             low = LAP_SINK if over * STEP > LAP_MAX else 0.0
-            got.append(ref(skin["bodies"][b["key"]], b["model"], origin - [0.0, 0.0, low], rot, scale, "road_body", rid))
+            got.append(ref(skin["bodies"][b["key"]], b["model"], origin - [0.0, 0.0, low], rot, scale, "road_body", rid, floor=True))
             if j == i1 - 1 - pull:                     # the run's end body closes the run
                 return got, owed, over if low else 0
             n = len(got)
@@ -1262,8 +1284,9 @@ def junction_pass(G, P, builders, sp: dict, roads: dict, nodes: dict) -> tuple[l
 def lay(G, P, builders, db: Path = DB, store: Path | None = None, counts: dict | None = None):
     """The pieces of every road, junctions first. With `store`, a road whose key stands takes its pieces, faults and
     bare spots from the store and is not laid; `counts` gets {"laid", "kept"}."""
-    sp, roads, nodes = spines(db)
-    sp = {rid: s for rid, s in ((rid, held_run(G, s)) for rid, s in sp.items()) if len(s) >= 2}
+    line, roads, nodes = spines(db)
+    sp = {rid: s for rid, s in ((rid, held_run(G, s)) for rid, s in line.items()) if len(s) >= 2}
+    past = {rid: {"whole": line[rid]} for rid, s in sp.items() if len(s) != len(line[rid])}   # a block's edge cuts it
     BARE.clear()
     UNMET.clear()
     out, cut = junction_pass(finished(G), P, builders, sp, roads, nodes)
@@ -1272,7 +1295,7 @@ def lay(G, P, builders, db: Path = DB, store: Path | None = None, counts: dict |
     laid = kept = 0
     for rid in sorted(sp, key=lambda r: (len(r), r)):
         if store is None:
-            one(G, P, builders, rid, sp[rid], cut, out, faults)
+            one(G, P, builders, rid, sp[rid], cut, out, faults, **past.get(rid, {}))
             continue
         key = road_key(common, rid, sp[rid], builders.get(rid), (cut.get((rid, 0), 0), cut.get((rid, -1), 0)))
         f = store / f"{rid}.json"
@@ -1289,7 +1312,7 @@ def lay(G, P, builders, db: Path = DB, store: Path | None = None, counts: dict |
             kept += 1
             continue
         o, fl, b0, j0, u0 = [], [], len(BARE), len(JOINS), len(UNMET)
-        one(G, P, builders, rid, sp[rid], cut, o, fl)
+        one(G, P, builders, rid, sp[rid], cut, o, fl, **past.get(rid, {}))
         out += o
         faults += fl
         store.mkdir(parents=True, exist_ok=True)
@@ -1335,11 +1358,15 @@ def join_kit(G, P, skin, builders, rid: str, s: np.ndarray, out: list, faults: l
 JOINS: list = []   # (road, x, y): each road end that runs on over a kit road's end
 
 
-def one(G, P, builders, rid: str, s: np.ndarray, cut: dict, out: list, faults: list) -> None:
-    """One road's pieces (its body runs, chunks and wet crossings) appended to `out`, its faults to `faults`."""
+def one(G, P, builders, rid: str, s: np.ndarray, cut: dict, out: list, faults: list, whole=None) -> None:
+    """One road's pieces (its body runs, chunks and wet crossings) appended to `out`, its faults to `faults`. A road
+    the small world's edge cuts (`whole` is its line on the province) keeps its committed level, which its bed there
+    is cut to, and is laid only where the block has land."""
     b = builders.get(rid)
     if not b:
         faults.append(f"road {rid}: no row in builders.jsonl")
+        return
+    if b["class"] == "place":      # laid whole on the ground of the places it joins, by their own builds
         return
     elsewhere = b["builder"] in P.get("elsewhere", {})   # laid by its own stage (pieces.json "elsewhere") but for
     skin = P["skins"].get("native" if elsewhere else b["builder"])   # its wet ends, which that stage trims
@@ -1350,7 +1377,13 @@ def one(G, P, builders, rid: str, s: np.ndarray, cut: dict, out: list, faults: l
     F = finished(G)        # what the pieces are seated on: the land with the roads' bed laid
     # a main road is laid to its level line (committed, else set now from the land without the bed): its crossings
     # where the line set them, its bodies on the line
-    L = None if elsewhere or b["class"] != "main" else (committed_level(rid, s, b) or
+    L = committed_level(rid, whole, b) if whole is not None and not elsewhere and b["class"] == "main" else None
+    if L:
+        s, n0 = whole, len(out)
+        built = G.built(s[:, 0], s[:, 1])
+    else:
+        whole = None
+    L = None if elsewhere or b["class"] != "main" else (L or committed_level(rid, s, b) or
                                                           level_line(G, P, b, rid, s, cut))
     if L and any(c["kind"] == "kit" for c in L["crossings"]) or L and L.get("settled"):
         # a road the kit settled is laid on its settled line (its crossings straightened onto their chords), sampled
@@ -1358,6 +1391,8 @@ def one(G, P, builders, rid: str, s: np.ndarray, cut: dict, out: list, faults: l
         from tools.newworld import roadkit as rk
         s = rk.level_spine(L, step=STEP / UPM)[0]
         built = G.built(s[:, 0], s[:, 1])
+    if whole is not None:
+        built = built | ~G.held(s[:, 0], s[:, 1])
     made: dict = {}
     if L:
         t = np.r_[0, np.cumsum(np.hypot(*np.diff(s, axis=0).T))] / UPM
@@ -1386,6 +1421,8 @@ def one(G, P, builders, rid: str, s: np.ndarray, cut: dict, out: list, faults: l
                 lay_dry(F, P, skin, rid, s, a, c, out, faults, L)
     if not elsewhere and b["class"] == "main":
         join_kit(G, P, skin, builders, rid, s, out, faults)
+    if whole is not None:
+        out[n0:] = [q for q in out[n0:] if G.held(q["x"], q["y"])[0]]
 
 
 def alts(model: str, skin: dict) -> list[dict]:

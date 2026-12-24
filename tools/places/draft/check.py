@@ -1040,7 +1040,7 @@ def _read_only(fn):
         io._LOADED.clear()
 
 
-SCOPES = ("seat", "life", "doors", "glaze", "floating", "lights", "signs", "ways", "promises", "rooms", "blocks", "kits", "stock")   # `--only a,b`: seconds
+SCOPES = ("seat", "life", "doors", "glaze", "floating", "lights", "signs", "ways", "promises", "rooms", "blocks", "kits", "links", "stock")   # `--only a,b`: seconds
 
 
 NEAR = 2100.0   # units (30 m): the pieces and world trees that can hold up a changed piece, for `floating` over rows
@@ -1127,6 +1127,9 @@ def scoped(place_id: str, names: set[str], bundles: Path = io.BUNDLES, places: P
     if "blocks" in names:          # a kit city's streets drawn as they stand (tools/places/kit_blocks.py)
         from tools.places import kit_blocks
         out += kit_blocks.unseen(refs) + kit_blocks.stale(pdir, refs)
+    if "links" in names:
+        from tools.places import links
+        out += links.problems(place_id, places)
     if "kits" in names:
         from tools.newworld import place_designs
         out += place_designs.unregistered(place_id, places=places)

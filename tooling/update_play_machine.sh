@@ -86,6 +86,8 @@ world_key() { [ -f out/newworld/plugin/ArgoniaNewWorld.esm ] && sha256sum < out/
 mark=$state/copyable.json; [ -f "$mark" ] || mark=$state/ready.json
 # whole: the checked game files still hold what they checked, but the faces an update baked into them (SEAL_SKIP)
 whole() { [ -n "${build:-}" ] && SEAL_SKIP=derived/argonia-faces/ python3 "$repo/tooling/seal_whole.py" "$state/seals/$build"; }
+# a shader whose include no staged mod holds: said loudly, never a refusal (stack.py includes)
+includes_said() { local i; i=$(python3 "$gpu/stack.py" includes 2>&1) || say "WARNING: the staged mods lack a file a shader includes, so that shader fails at every frame and slows the game: $(sed -n '/^SHADER INCLUDE MISSING/,$p' <<<"$i" | tail -n +2 | tr '\n' ';' | cut -c1-600)"; }
 mods_moved() { [ "$(cat "$state/play-machine-mods.key" 2>/dev/null)" != "$(mods_key)" ]; }   # no record yet: sent once
 map_moved() { [ "$(cat "$state/play-machine-map.key" 2>/dev/null)" != "$(world_key)" ]; }
 # the world file and its map sent under the world's lock, so no rebuild writes it meanwhile, only while the set <key>
@@ -213,6 +215,7 @@ PY
     (cd "$rt" && python3 infra/gpu-box/stack.py fetch --owed && python3 infra/gpu-box/stack.py stage \
       && python3 infra/gpu-box/stack.py push) || fail "The mods could not be copied (above)."
     say "Mods: the mod list moved beyond argonia-skse: every changed mod copied."
+    includes_said
   fi
   rm -f "$state/update-lays"
   cp "$rt/mods/dependencies.json" "$state/play-machine-deps.json"   # only now: a run stopped before the push owes them still
@@ -379,6 +382,7 @@ if mods_moved || [ -n "$skse_why" ]; then
     mv "$state/play-machine-deps.next" "$state/play-machine-deps.json"
     sha256sum < "$state/play-machine-deps.json" | cut -c1-16 > "$state/play-machine-mods.key"
     say "Mods: the changed mods and the game profile were copied."
+    includes_said
     if [ $rebuilt = 1 ]; then
       # main records the pack the machine now holds, so the next update finds it current
       (cd "$repo" && python3 infra/gpu-box/stack.py record-built argonia-skse "$sha" \

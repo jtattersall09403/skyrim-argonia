@@ -438,6 +438,7 @@
 {"place_id":"gideon","give_seq":43,"seq":0,"by":"person","person_id":"gideon.7ARD3QZYXBM2NH4748F5ESV51V","status":"delivered","why":"Ree-Sheeh (resident) gives it (people.jsonl services)"}
 {"place_id":"gideon","give_seq":44,"seq":0,"by":"person","person_id":"gideon.BD6K01D3J37ETE5C6CPAFWWGKB","status":"delivered","why":"Moon-Shell (resident) gives it (people.jsonl services)"}
 {"place_id":"gideon","give_seq":45,"seq":0,"by":"person","person_id":"gideon.8MXES5GT1P5ZRZ4R67NSBQ39X0","status":"delivered","why":"Hul-Xeeth (resident) gives it (people.jsonl services)"}
+{"place_id":"gideon","give_seq":46,"seq":0,"by":"person","person_id":"gideon.00VGN61H54DBBTYDY7P9TAMMN3","status":"delivered","why":"Neeta Kur (resident) gives it (people.jsonl services)"}
 {"place_id":"giovesse","give_seq":0,"seq":0,"by":"container","ref_id":"giovesse.342J0SYVE1DH3HAF8EGCZWM242","status":"delivered","why":"the gaoler's chest stands in Tavia's old cell in the Gaol under the castle, under its own Adept lock, stocked at T2 with twice its gold"}
 {"place_id":"giovesse","give_seq":1,"seq":0,"by":"ref","ref_id":"giovesse.CA5006CTEERFRBB44ZQ46YYS5J","status":"delivered","why":"the free bedroll in the guest hut (Outshut1), owned by nobody: the kit's own 'freeBedroll'"}
 {"place_id":"giovesse","give_seq":2,"seq":0,"by":"ref","ref_id":"giovesse.LOOK010DHPLACE","status":"delivered","why":"ash yams to pick in both yam beds (LOOK010, LOOK011, LOOK012) and swamp fungus at the castle wall's foot (LOOK013, LOOK014)"}
@@ -1691,6 +1692,9 @@
 {"place_id":"thorn","give_seq":51,"seq":0,"by":"person","person_id":"thorn.F9JER7PCVY0W06RQRCZZ7GGW4E","status":"delivered","why":"Cassia Voren (resident) gives it (people.jsonl services)"}
 {"place_id":"thorn","give_seq":52,"seq":0,"by":"person","person_id":"thorn.YF4TY3XYTH87Z57XMHP7EV2VZQ","status":"delivered","why":"Llaros Seloth (resident) gives it (people.jsonl services)"}
 {"place_id":"thorn","give_seq":53,"seq":0,"by":"person","person_id":"thorn.N5WFNQZG8VCCCN4AXSBHFS32NV","status":"delivered","why":"Ildrene Moril (merchant) gives it (people.jsonl services)"}
+{"place_id":"thorn","give_seq":54,"seq":0,"by":"person","person_id":"thorn.VMDC12AH547B79N5QNP63S6BSR","status":"delivered","why":"Hloris Dravel (resident) gives it (people.jsonl services)"}
+{"place_id":"thorn","give_seq":55,"seq":0,"by":"person","person_id":"thorn.FMBJMT2QD1DY7FRVW129J98S7P","status":"delivered","why":"Quintus Marel (priest) gives it (people.jsonl services)"}
+{"place_id":"thorn","give_seq":56,"seq":0,"by":"person","person_id":"thorn.0R2RRMNEVAYS2AKVX5Z1JET325","status":"delivered","why":"Selvura Hlaren (merchant) gives it (people.jsonl services)"}
 {"place_id":"toklea","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-general: chime-maker and general trader on the stone footing: tin and copper ingots, chimes, iron tools and picks, and metal-woven rope)"}
 {"place_id":"toklea","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-jeweller: tin, copper and glass chime-smith who buys and sells ingots and gems)"}
 {"place_id":"toklea","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-innkeeper: river-fork inn with rooms: eel stew, rice and ale)"}

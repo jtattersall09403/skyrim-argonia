@@ -60,7 +60,7 @@ KEYED_CODE = ("inputs.py", "placed.py", "solid.py", "meshes.py", "nif.py", "bsa.
 
 
 def build_key(plugin: Path, refs: Path | None) -> str:
-    """What a whole-province build stands on, as one digest: the land's key, the cell table, the roads and the places
+    """What a whole-province build stands on, as one digest: the land's key and its patches', the cell table, the roads and the places
     it reads, every producer's refs shards and base lists, the mod order the meshes are found by, the Recast
     parameters and the code that shapes the records; with NW_STAGE_KEY set, that too. Stored in build.json by the
     build; `current` computes it again, and a build whose standing output carries today's key does nothing."""
@@ -68,7 +68,8 @@ def build_key(plugin: Path, refs: Path | None) -> str:
     h = hashlib.sha256()
     h.update(json.loads((plugin / "land" / "manifest.json").read_text())["key"].encode())
     h.update(json.dumps(params.recast(), sort_keys=True).encode())
-    files = [NAV_PROJ.parent / f for f in KEYED_CODE] + [world.CELL_TABLE, world.ROADS, world.PLACES]
+    files = [NAV_PROJ.parent / f for f in KEYED_CODE] + [world.CELL_TABLE, world.ROADS, world.PLACES,
+                                                             plugin / world.PATCHED / "manifest.json"]
     if refs is not None:
         files += placed.shard_files(refs) + sorted(refs.glob("*/bases.json"))
         files.append(meshes.STACK / "profiles" / "NewWorld" / "modlist.txt")
@@ -297,7 +298,7 @@ def count(plugin: Path, out: Path) -> dict:
     box = (land.box[0] + 1, land.box[1] + 1, land.box[2] - 1, land.box[3] - 1)
     g = land.grid
     got = placed.write_rows(plugin / "refs", game_data(), out / "in" / "objects", box,
-                            np.asarray(land.heights(), np.float32),
+                            np.asarray(land.finished(), np.float32),
                             (float(g.origin_x), float(g.origin_y), float(world.VERTEX_SPACING_UNITS)),
                             cache=out / "rows", dry=True)
     return {"redo": len(got["stale_rows"]), "of": got["rows"], "unit": "placed cell rows (each row's cells then "

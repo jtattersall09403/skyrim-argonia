@@ -540,6 +540,15 @@
   "notes": "Community Shaders Team; its Nexus page (180146) is not published, so the row takes the release asset built with the Community Shaders 1.9.1 the stack lays"
  },
  {
+  "name": "Skylighting (Community Shaders feature, v1.9.1 release asset): one shader include",
+  "source_url": "https://github.com/community-shaders/skyrim-community-shaders/releases/download/v1.9.1/Skylighting-2026-09-24T12-32Z.zip",
+  "version": "1-5-2 (mods/dependencies.json row cs-skylighting-include)",
+  "licence": "GPL-3.0",
+  "used_by": "the NewWorld profile on the game machine (laid by infra/gpu-box/stack.py; the player downloads it): Skylighting.hlsli alone, which the Exponential Height Fog's light shader includes; the Skylighting feature itself is not switched on",
+  "linked_or_forked_by": "none: depended on as the player’s own download",
+  "notes": "Community Shaders Team"
+ },
+ {
   "name": "dTry Plugin Updates: Stop On Slash",
   "source_url": "https://www.nexusmods.com/skyrimspecialedition/mods/85740",
   "version": "2.2.1",

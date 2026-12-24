@@ -1,0 +1,23 @@
+{"place": "fort-gysilla", "way": "boat", "why": "An island fort: one gate at the water, a landing and a boat-shed (its record)."}
+{"place": "lighthouse-9-m114", "way": "boat", "why": "A skull of rock standing in the sea; its nose is a landing for boats (its record)."}
+{"place": "luntoc", "way": "boat", "why": "An island; Fort Gysilla sends a boat for its smoked fish (its record)."}
+{"place": "marzai", "way": "boat", "why": "It stands in the lake, with a jetty and a ferryman; the kiln starts at the landing (its record)."}
+{"place": "natai", "way": "boat", "why": "Its hulls lie on the shore, and its minder goes by boat to Blackrose; two channels cut it off from the nearest road (its record; the water map)."}
+{"place": "outpost-14-m85", "way": "boat", "why": "An island; eggs go home to Helstrom by boat, and a totem-post stands at the landing (its record)."}
+{"place": "outpost-9-m85", "way": "boat", "why": "A house on its own roots in the lake shallows; its eels go to Marzai and Julo over the lake (its record)."}
+{"place": "seafalls-lighthouse", "way": "boat", "why": "A rock landing leads up to the tower door, with water between it and Seafalls (its record; the water map)."}
+{"place": "tribal-camp-9-m83", "way": "boat", "why": "The jaw of the skeleton is the landing stage, and the way in is up a tongue of planks from it (its record)."}
+{"place": "tribal-camp-m16-m82", "way": "boat", "why": "A hunting camp hidden inside a false river bank, which a road would give away; its hides go out on the rack boat (its record)."}
+{"place": "mine-16-m69", "way": "path", "why": "Its ox track goes down to the river, where the stone is sent on to Tsonac (its record); an 18 m scarp at 50 in 100 stands between it and the nearest road (measured on the land)."}
+{"place": "peak-m11-m84", "way": "path", "why": "One sentry on a bare hilltop, to whom bread and hides come up from Nacydes each week on foot (its record)."}
+{"place": "tribal-camp-m18-m91", "way": "path", "why": "The family goes out on foot, a long wet walk, and north to Hixinoag twice a year (its record)."}
+{"place": "outpost-m11-m102", "way": "roadless", "why": "The family sells its iron at Jarecai and does not say where it is from, and the ground round it burns (its record)."}
+{"place": "tribal-camp-19-m79", "way": "roadless", "why": "A winged raiders' nest on three dead trees, whose people attack whoever comes up the trunk (its record)."}
+{"place": "tribal-camp-4-m91", "way": "roadless", "why": "A camp walled by a cloud of flies, moved many times; the one way in is under the smoke (its record)."}
+{"places": ["farm-28-m89", "seafalls"], "why": "The bay lies between them; the family left Seafalls after a quarrel, and the road goes round by land (the record; the water map)."}
+{"places": ["farm-6-m97", "myroleon"], "why": "Deep channel lies between them; the farm's rice goes the other way, by boat (the record; the water map)."}
+{"places": ["guxal", "mine-28-m65"], "why": "Bay water lies between them, and neither record tells of the other."}
+{"places": ["hixinoag", "outpost-m23-m80"], "why": "The leviathan's channel lies between them; the station is come to by its own plank path from the road (its record)."}
+{"places": ["lujei", "lujei-ferry"], "why": "The lake lies between them, and the ferry along the row of oars is the way over (both records)."}
+{"places": ["outpost-1-m67", "outpost-2-m68"], "why": "The river lies between them: the plank walk under the nest crosses it (Weaverbird's record), and Ranvos Landing has its ferry."}
+{"place": "tribal-camp-m2-m68", "way": "path", "why": "The guards' own path comes in from the south; the nearest roads, 260 to 340 m off, lie across the lake, the river at its west foot or the ridge to the east (its approaches.json, measured), and the Unbound keep the store of stolen sap out of sight of the road."}

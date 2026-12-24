@@ -35,7 +35,7 @@
 {"place_id":"fort-gysilla","stop_place_id":"truowa","travel_mode_id":"boat","foot_m":358,"way":"water","remote":0,"why":"358 m over the water from the boat stop at Truowa"}
 {"place_id":"fort-reedmoth","stop_place_id":"bell-station","travel_mode_id":"boat","foot_m":800,"way":"marsh","remote":0,"why":"800 m across the marsh on foot from the boat stop at Bell Station"}
 {"place_id":"fort-rustmoth","stop_place_id":"slough-point","travel_mode_id":"coach","foot_m":135,"way":"marsh","remote":0,"why":"135 m across the marsh on foot from the coach stop at Slough Point"}
-{"place_id":"fort-shellmoth","stop_place_id":"soulrest","travel_mode_id":"boat","foot_m":209,"way":"marsh","remote":0,"why":"209 m across the marsh on foot from the boat stop at Soulrest"}
+{"place_id":"fort-shellmoth","stop_place_id":"soulrest","travel_mode_id":"boat","foot_m":210,"way":"road","remote":0,"why":"210 m by road from the boat stop at Soulrest"}
 {"place_id":"fort-silvermoth","stop_place_id":"olvani","travel_mode_id":"boat","foot_m":455,"way":"marsh","remote":0,"why":"455 m across the marsh on foot from the boat stop at Olvani"}
 {"place_id":"fort-swiftmoth","stop_place_id":"archon","travel_mode_id":"boat","foot_m":945,"way":"marsh","remote":0,"why":"945 m across the marsh on foot from the boat stop at Archon"}
 {"place_id":"fort-thornmoth","stop_place_id":"thorn","travel_mode_id":"boat","foot_m":159,"way":"water","remote":0,"why":"159 m over the water from the boat stop at Thorn"}

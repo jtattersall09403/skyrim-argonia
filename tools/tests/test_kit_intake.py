@@ -635,3 +635,16 @@ def test_an_opening_with_no_leaf_stands_from_the_door_list_and_its_room_in_the_o
 def test_a_small_place_with_no_occlusion_planes_hands_over_a_bare_list(tmp_path):
     (tmp_path / "occlusion.json").write_text("[]")
     assert K.planes(tmp_path, "p", None) == ([], [])
+
+
+def test_an_export_without_the_sheets_its_models_name_is_not_taken_in(tmp_path):
+    from tools.places import kit_intake as ki
+    data, dest = tmp_path / "Data", tmp_path / "ours"
+    (data / "meshes/Argonia/X").mkdir(parents=True)
+    (data / "meshes/Argonia/X/a.nif").write_bytes(b"\x00textures\\Argonia\\Roots\\Bark.dds\x00textures\\cubemaps\\e.dds\x00textures\\Argonia\\Roots\\Bark_n.dds")
+    assert ki.unpainted(data, dest) == ["textures/argonia/roots/bark.dds", "textures/argonia/roots/bark_n.dds"]
+    (data / "textures/Argonia/Roots").mkdir(parents=True)
+    (data / "textures/Argonia/Roots/Bark.dds").write_bytes(b"")
+    (dest / "textures/Argonia/Roots").mkdir(parents=True)
+    (dest / "textures/Argonia/Roots/bark_n.dds").write_bytes(b"")
+    assert ki.unpainted(data, dest) == []

@@ -607,6 +607,9 @@ def world_behind(base: str, repo: Path = REPO) -> str:
                           capture_output=True, text=True).stdout.strip()[:100]
 
 
+# what gives a settlement its people, its spot or its way (tools/newworld/roadnet.py)
+ROAD_SOURCES = ("newworld/sources/research/", "newworld/sources/roads/", "newworld/sources/road_corrections.json",
+                "newworld/sources/travel/network.json", "tools/newworld/roadnet.py")
 PREFLIGHT = ("no-assets guard", "ledgers one row a key", "red lesson", "skill lessons", "cards named")
 
 
@@ -1026,6 +1029,11 @@ def main(argv=None) -> int:
                       "refused while the owner streams or a walk is live), then make land again")
     own = bool(a.base and not a.paths)   # a lane's check commits what its own steps write; a main-tree commit is told
     ok = ok and makers(paths + (gone(a.base) if own else []), own)
+    if ok and any(p.startswith(ROAD_SOURCES) for p in paths):
+        # a settlement, a fort or a road changed: every one with people still has a road or a marked way (two seconds)
+        ok = step("every settlement has a way", [_py(), "-m", "tools.newworld.roadnet", "check"],
+                  "a `link` row of newworld/sources/road_corrections.json for a road, or a row of "
+                  "newworld/sources/roads/ways.jsonl for a way that is none (world-build, changes.md, Roads)")
     texts = [p for p in paths if (REPO / p).is_file()]
     if ok and texts and (REPO / "story/design/retired-names.json").exists():
         # a retired faction or office name in a changed file (the deploy check's names family, cut to the change)

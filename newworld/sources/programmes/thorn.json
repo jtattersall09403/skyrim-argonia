@@ -1484,7 +1484,7 @@
     {
      "kind": "inn-room",
      "what": "a rented room: she takes the money for the room upstairs",
-     "person": "Hloris Dravel"
+     "seq": 54
     },
     {
      "kind": "skill-book",
@@ -1502,7 +1502,7 @@
     {
      "kind": "inn-room",
      "what": "a rented room: two beds, a hearth and a chest of the player's own for as long as it is paid",
-     "person": "Hloris Dravel"
+     "seq": 54
     }
    ],
    "beds": 2
@@ -2230,7 +2230,7 @@
     {
      "kind": "inn-room",
      "what": "a rented room: the cheapest rented bed in the city",
-     "person": "Quintus Marel"
+     "seq": 55
     },
     {
      "kind": "treasure",
@@ -2426,7 +2426,7 @@
     {
      "kind": "inn-room",
      "what": "a rented room: the best rented bed in the city",
-     "person": "Selvura Hlaren"
+     "seq": 56
     },
     {
      "kind": "treasure",

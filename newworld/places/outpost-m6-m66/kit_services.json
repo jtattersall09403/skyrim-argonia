@@ -1,0 +1,18 @@
+{
+ "buildings": [
+  {
+   "section": "streets",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {
+    "hist": 1,
+    "hist pool": 1,
+    "held body": 1
+   },
+   "doors": 0
+  }
+ ],
+ "stations": [],
+ "signs": []
+}

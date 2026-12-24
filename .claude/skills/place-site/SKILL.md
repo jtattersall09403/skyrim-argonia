@@ -207,7 +207,8 @@ A source ship is carried whole and laid over as one body, on the bed as it is.
    lies along the bed with no gap, every deck is under water and the masts lean out of it. Patch the bed only when none does.
 2. `draft wholesale` with only the ship's own pieces, then `python -m tools.places draft heel <place> --hull <ref>
    --to=x,y,z --head <deg> --heel <deg> --pitch <deg>` (`--dry` first): hull, masts, doors and deck fittings turn together, so each
-   door sits in the hull as its maker set it.
+   door sits in the hull as its maker set it. A piece that appears by the source quest's marker (`enable_parent`) loses that
+   link unless the marker comes too (`python -m tools.places.draft.check <place> --only links`).
 3. Look from the shore. A ship with her rig high and whole reads as moored or parked: heel her until the yards come near the
    water, then breach the flank people see, with her own planks sprung outward and her cargo under the hole.
 4. A drowned door is swum to: its way out lands at the surface beside the hull, clear of masts, facing the nearest shore

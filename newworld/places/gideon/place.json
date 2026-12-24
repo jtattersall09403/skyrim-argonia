@@ -222,6 +222,10 @@
     {
      "kind": "trader-apothecary",
      "by": "Hul-Xeeth: the herb dryer, who sells the same dried herbs off the drying beams at home while his partner is at the gate"
+    },
+    {
+     "kind": "inn-room",
+     "by": "Neeta Kur: a pilgrim's bed to let at the Basket Weavers' House, cheaper than the baths"
     }
    ],
    "structures": [

@@ -31,3 +31,14 @@ def test_a_build_that_fails_leaves_every_table_as_it_was(tmp_path, monkeypatch):
     with pytest.raises(RuntimeError, match="a source row is wrong"):
         build_db.build()
     assert {p.name: p.read_bytes() for p in d.iterdir()} == before and len(before) > 100
+
+
+def test_a_record_whose_gives_are_listed_anew_is_refused_until_its_people_follow():
+    from tools.newworld import build_db
+    people = [{"id": "p.1", "services": [{"seq": 0, "kind": "trader-apothecary"}, {"seq": 1, "kind": "trainer"}]},
+              {"id": "p.2"}]
+    old = [{"seq": 0, "give_kind_id": "trader-apothecary"}, {"seq": 1, "give_kind_id": "trainer"}]
+    new = [{"seq": 0, "give_kind_id": "communion"}, {"seq": 1, "give_kind_id": "trainer"}]
+    assert build_db.services_astray("p", old, people) == []
+    assert ["p.1 serves give 0" in x for x in build_db.services_astray("p", new, people)] == [True]
+    assert len(build_db.services_astray("p", new[:1], people)) == 2

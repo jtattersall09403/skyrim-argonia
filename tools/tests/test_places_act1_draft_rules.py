@@ -122,6 +122,7 @@ def test_a_source_mesh_that_misses_a_bed_or_an_arrival_is_not_kept():
                   {"fk": "b", "space": "room", "kind": "furniture", "pos": [5, 5, 5]},
                   {"fk": "c", "space": "room", "kind": "clutter", "pos": [9, 9, 9]}]}
     assert B.room_stands({"space": "room"}, S) == [[1.0, 2.0, 3.0], [5.0, 5.0, 5.0]]
+    assert B.room_stands({"space": "room", "nobody": True}, S) == [[1.0, 2.0, 3.0]]   # a wreck's bench is nobody's stop
     # the build names what stands off the source's mesh (a bed set under a gallery the maker never meshed), so the
     # drafter can move it back on and keep the maker's mesh, its stair to the loft among it
     names, missed = [], []
