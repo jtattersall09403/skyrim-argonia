@@ -44,7 +44,7 @@ def test_a_draft_of_two_places_gives_each_its_own_leaves():
 
 
 def test_the_kit_pieces_file_holds_one_piece_a_line():
-    from tools.places.kit_intake import dumped
+    from tools.places.kit_table import dumped
     text = dumped({"b": {"kit": "B"}, "a": {"kit": "A", "bounds": [[0], [1]]}})
     assert json.loads(text) == {"a": {"kit": "A", "bounds": [[0], [1]]}, "b": {"kit": "B"}}
     assert len(text.splitlines()) == 4
