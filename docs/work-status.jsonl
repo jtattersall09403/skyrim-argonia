@@ -1316,3 +1316,4 @@
 {"item": "ask:mq-to-leaving-thorn:landed", "state": "done", "evidence": "d45e08561: MN07 record, lines, reviews and paper runs; game files wait on the places (docs/phases/mq7-to-thorn-handover.md)", "at": "2026-12-23T23:16:21Z"}
 {"item": "fault:gideon:F010", "state": "start", "by": "people-on-mesh-dec23: every person's spot on the joined walking mesh", "evidence": "people-on-mesh-dec23: every person's spot on the joined walking mesh", "at": "2026-12-23T20:22:01Z", "lane": "people-on-mesh-dec23"}
 {"item": "ask:i131-52:landed", "state": "done", "evidence": "da6c6be39: The built checks read what stands in a street, never the block that only draws it", "at": "2026-12-24T00:09:45Z"}
+{"item": "ask:i131-52:landed", "state": "done", "evidence": "29f3fe48c: Kit intake says at once when a hand-over was exported at the master's detail", "at": "2026-12-24T00:11:59Z"}
