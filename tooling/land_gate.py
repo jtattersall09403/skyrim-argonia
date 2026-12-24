@@ -77,8 +77,8 @@ def world_stages_of(paths: list[str]) -> list[str]:
     file its tool now imports (2026-12-23: smithing.py began to keep its gear list by rowcache.py, no test of its own
     says what the stage reads, and test_newworld_rebuild.py stayed red on main)."""
     code = {f"src:{p}" for p in paths if p.endswith(".py") and "/tests/" not in p}
-    if not any(p.startswith("src:tools/") for p in code):
-        return []
+    if not any(p.startswith("src:tools/") for p in code) or not (REPO / "tools/newworld/rebuild.py").is_file():
+        return []        # nothing of a stage's, or a tree without the world's tools (a test's own repo)
     sys.path.insert(0, str(REPO))
     from tools.newworld import rebuild
     return [s.name for s in rebuild.STAGES if code & set(s.reads + s.check_reads)]
