@@ -254,7 +254,7 @@
       "locator": "story/lore/topics/kothringi.md"
      },
      "section": "1. How they built",
-     "rests": "their round stone huts, and shrines open to the sky"
+     "rests": "the Kothringi lived in round stone huts"
     },
     {
      "rests": "the statues are still joined to the rock of a quarry under the shrine"
@@ -398,7 +398,7 @@
     },
     {
      "aspect": "history",
-     "text": "Lightning used to strike the huts on this bare bank. It is the one firm landing above Umpholo. The hunters stayed and added a joint for every wamasu killed.",
+     "text": "Lightning used to strike the huts here. The hunters stayed because this bare bank is the one firm landing above Umpholo. They added a joint for every wamasu killed.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -716,7 +716,7 @@
     },
     {
      "aspect": "people",
-     "text": "Six Chime-Keepers, Argonians of the old Kothringi places, live aboard under the boat-wife's rule. They swim down to their eels through the open roofs. A stranger who pulls on a mooring rope is shouted at, because the wire is old.",
+     "text": "Six Chime-Keepers, Argonians who settled old Kothringi towns, live aboard under the boat-wife's rule. They swim down to their eels through the open roofs. A stranger who pulls on a mooring rope is shouted at, because the wire is old.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -932,7 +932,7 @@
     },
     {
      "aspect": "history",
-     "text": "The band made the face when water reached the hall of its old totem. The best clay on the mere is round that hall. Each new coat is dug there.",
+     "text": "The band made the face when water reached the hall of its old totem. The best clay on the mere is round that hall.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1068,7 +1068,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "Seven broken white stones lean on a mound in the black wood. Each is the head of a pillar. The rest of the elven forecourt is under the silt. A Naga band makes captives dig there for stones that shine. Last week the diggers broke into a deeper hall.",
+   "summary": "Seven broken white stones lean on a mound in the dark forest. Each is the head of a pillar. The rest of the elven forecourt is under the silt. A Naga band makes captives dig there for stones that shine. Last week the diggers broke into a deeper hall.",
    "name_from": {
     "from": "built",
     "by": "Helstrom's boatmen, who see the stones from the river",
@@ -1316,7 +1316,7 @@
     },
     {
      "aspect": "history",
-     "text": "Four Kothringi families fired the red clay of this bank. Firewood grew on the slope and boats reached the yard. The Knahaten Flu killed the families in 2E 560.",
+     "text": "Four Kothringi families fired the red clay of this bank. Firewood was close by and boats reached the yard. The Knahaten Flu killed the families in 2E 560.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1474,7 +1474,7 @@
     },
     {
      "aspect": "under",
-     "text": "The willows' roots have knitted into one low room under the bank. The guards store arrows at its dry upper end. Snakes have the wet lower end, where a raider crawled in to die with his silver.",
+     "text": "The willows' roots have knitted into one low room under the bank. The guards store arrows at its dry upper end. Snakes live in the wet lower end, where a raider hid and died with his silver.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1859,7 +1859,7 @@
     },
     {
      "aspect": "present",
-     "text": "The first of the stolen eggs have hatched. The last clutch lies whole in the lowest hall, marked with a drop of sap, the Root-Folk's sign. An egg-tender who fled to Helstrom longs to have it back.",
+     "text": "The thieves came up into the cups from below. The last stolen clutch lies whole in the lowest hall, marked with a drop of sap, the Root-Folk's sign. An egg-tender who fled to Helstrom longs to have it back.",
      "tier": "EXTRAPOLATED"
     },
     {
