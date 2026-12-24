@@ -68,6 +68,17 @@ def test_clothes_are_picked_by_a_stable_hash_of_the_id_and_differ_across_a_place
     assert solo == pick.clothing(["cloth"], _who(ids[0]), 2, taken=set())["key"]
 
 
+def test_wearers_of_one_garment_are_set_apart_by_plain_footwear_gloves_and_hats():
+    """Seven of Tsonac's people wore one bare garment: there are fewer garments than people."""
+    sets = _picker().trimmings(_who("x.a"))
+    keys = [tuple(i["key"] for i in s) for s in sets]
+    assert keys[0] == () and len(set(keys)) == len(keys) >= 12
+    gear = split.item_materials()["gear"]
+    assert all("ArgonianRace" in gear[k]["races"] and not gear[k].get("people") for s in keys for k in s)
+    assert not any((i.get("slots") or 0) & 0x4 for s in sets for i in s)
+    assert _picker().trimmings(_who("x.a", race="DarkElfRace")) == [[]]
+
+
 def test_without_a_place_the_pick_is_the_banded_one():
     pick = _picker()
     assert pick.clothing(["cloth"], _who("x.a"), 1)["key"] == pick.clothing(["cloth"], _who("x.b"), 1)["key"]

@@ -526,6 +526,12 @@
      "why": "lime-burner, new to the city: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit resident) (from a neighbour (an import gate or maker, 5 km by road))"
     },
     {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F67",
+     "count": 1,
+     "worn": true,
+     "why": "lime-burner, new to the city: Rough Fiber Boots (cloth; sets their dress apart from the others who wear the same garment) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
      "item": "Skyrim.esm:00000F",
      "count": 2,
      "worn": false,
@@ -706,6 +712,18 @@
      "why": "leader of the hunters: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit hunter) (from a neighbour (an import gate or maker, 5 km by road))"
     },
     {
+     "item": "King of the Murkmire.esp:0AD638",
+     "count": 1,
+     "worn": true,
+     "why": "leader of the hunters: Sandals (cloth; sets their dress apart from the others who wear the same garment) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6C",
+     "count": 1,
+     "worn": true,
+     "why": "leader of the hunters: Rough Fiber Arm Wraps (cloth; sets their dress apart from the others who wear the same garment) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
      "item": "Skyrim.esm:03B97C",
      "count": 1,
      "worn": true,
@@ -784,6 +802,12 @@
      "why": "cook of the market, a dead guard's widow: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit guard) (from a neighbour (an import gate or maker, 5 km by road))"
     },
     {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F67",
+     "count": 1,
+     "worn": true,
+     "why": "cook of the market, a dead guard's widow: Rough Fiber Boots (cloth; sets their dress apart from the others who wear the same garment) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
      "item": "Skyrim.esm:00000F",
      "count": 9,
      "worn": false,
@@ -806,6 +830,12 @@
      "count": 1,
      "worn": true,
      "why": "quarrywoman, wedge-setter: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit resident) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6D",
+     "count": 1,
+     "worn": true,
+     "why": "quarrywoman, wedge-setter: Rough Fiber Shoes (cloth; sets their dress apart from the others who wear the same garment) (from a neighbour (an import gate or maker, 5 km by road))"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -886,6 +916,12 @@
      "why": "polisher of amulets: Orange Tunic (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit resident) (from a neighbour (an import gate or maker, 5 km by road))"
     },
     {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F67",
+     "count": 1,
+     "worn": true,
+     "why": "polisher of amulets: Rough Fiber Boots (cloth; sets their dress apart from the others who wear the same garment) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
      "item": "Skyrim.esm:00000F",
      "count": 9,
      "worn": false,
@@ -908,6 +944,12 @@
      "count": 1,
      "worn": true,
      "why": "potter and resin-boiler: Brown Tunic (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit resident) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F67",
+     "count": 1,
+     "worn": true,
+     "why": "potter and resin-boiler: Rough Fiber Boots (cloth; sets their dress apart from the others who wear the same garment) (from a neighbour (an import gate or maker, 5 km by road))"
     },
     {
      "item": "Skyrim.esm:03B97C",
@@ -994,6 +1036,12 @@
      "why": "quarryman: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit resident) (from a neighbour (an import gate or maker, 5 km by road))"
     },
     {
+     "item": "King of the Murkmire.esp:0AD638",
+     "count": 1,
+     "worn": true,
+     "why": "quarryman: Sandals (cloth; sets their dress apart from the others who wear the same garment) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
      "item": "Skyrim.esm:00000F",
      "count": 5,
      "worn": false,
@@ -1046,6 +1094,12 @@
      "count": 1,
      "worn": true,
      "why": "raft-master of the Thorn run: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit boatman) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6E",
+     "count": 1,
+     "worn": true,
+     "why": "raft-master of the Thorn run: Leather Hat (cloth; sets their dress apart from the others who wear the same garment) (from a neighbour (an import gate or maker, 5 km by road))"
     },
     {
      "item": "Skyrim.esm:03B97C",
@@ -1106,6 +1160,12 @@
      "count": 1,
      "worn": true,
      "why": "timber-cutter: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit resident) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6C",
+     "count": 1,
+     "worn": true,
+     "why": "timber-cutter: Rough Fiber Arm Wraps (cloth; sets their dress apart from the others who wear the same garment) (from a neighbour (an import gate or maker, 5 km by road))"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -1204,6 +1264,18 @@
      "why": "quarryman and finder of old carvings: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit carver) (from a neighbour (an import gate or maker, 5 km by road))"
     },
     {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F67",
+     "count": 1,
+     "worn": true,
+     "why": "quarryman and finder of old carvings: Rough Fiber Boots (cloth; sets their dress apart from the others who wear the same garment) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6C",
+     "count": 1,
+     "worn": true,
+     "why": "quarryman and finder of old carvings: Rough Fiber Arm Wraps (cloth; sets their dress apart from the others who wear the same garment) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
      "item": "Skyrim.esm:00000F",
      "count": 3,
      "worn": false,
@@ -1226,6 +1298,18 @@
      "count": 1,
      "worn": true,
      "why": "the fruit seller's son: Rough Fiber Clothes (cloth; plain woven clothes: the dress of the trade (items.md, section Clothing), kit gatherer) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6D",
+     "count": 1,
+     "worn": true,
+     "why": "the fruit seller's son: Rough Fiber Shoes (cloth; sets their dress apart from the others who wear the same garment) (from a neighbour (an import gate or maker, 5 km by road))"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6C",
+     "count": 1,
+     "worn": true,
+     "why": "the fruit seller's son: Rough Fiber Arm Wraps (cloth; sets their dress apart from the others who wear the same garment) (from a neighbour (an import gate or maker, 5 km by road))"
     }
    ],
    "why": "Jootl: resident, the fruit seller's son, W1; best tier T1"

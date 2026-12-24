@@ -180,6 +180,21 @@ class Picker:
                     return near[h % len(near)]
         return None
 
+    def trimmings(self, person) -> list[list[dict]]:
+        """What sets two wearers of one garment apart: every choice of the plain cloth footwear, gloves and headgear
+        made for the person's race and neutral of people and office (item_material gear), nothing first, headgear last
+        (it hides the face)."""
+        gear, by = split.item_materials()["gear"], {"feet": [], "hands": [], "head": []}
+        slot = {0x80: "feet", 0x8: "hands", 0x1: "head", 0x2: "head", 0x1000: "head"}
+        for i in sorted(self.items, key=lambda i: i["key"]):
+            g = gear.get(i["key"]) or {}
+            if (i["sig"] == "ARMO" and "ArmorClothing" in i["keywords"] and not (i.get("slots") or 0) & 0x4 and not i["ench"]
+                    and person.race_id in (g.get("races") or []) and not g.get("people") and dress.may_wear(g, person)):
+                at = next((n for b, n in slot.items() if (i.get("slots") or 0) & b), None)
+                if at:
+                    by[at].append(i)
+        return [[x for x in (f, h, c) if x] for c in [None, *by["head"]] for h in [None, *by["hands"]] for f in [None, *by["feet"]]]
+
     def issue_piece(self, materials: list[str], slot: str, cap: str, person=None) -> dict | None:
         """A guard's piece of armour for `slot` (an armour keyword): the first of `materials` (in order) with an
         unenchanted piece of the ladder at or below tier `cap` that is the guard's to wear, its best tier, then
@@ -416,6 +431,7 @@ def derive(p: Place) -> dict:
     issue = split.guard_issue(split.place_facts(w, pid), ceiling, sc)
     issue_plain = next(o for o in sc["owner"] if o["id"] == "faction")["issue_tier"]
     worn_clothes: set[str] = set()    # the garments given so far: no two people of a place wear the same while another fits
+    dressed: set[tuple] = set()       # and the whole sets, once the garments run out
     for r in sorted(persons.values(), key=lambda x: x.id):
         b = wb[r.person_wealth_band_id]
         guard =r.person_role_id == "guard"
@@ -449,6 +465,14 @@ def derive(p: Place) -> dict:
                 items.append({"item": cloth["key"], "count": 1, "worn": True,
                               "why": f"{r.trade}: {cloth['name'] or cloth['edid']} ({split.material_of(cloth)[0]}; "
                                      f"{row.why}, kit {row.kit_id}) ({prov})"})
+                # more people than garments: the next wearer of one has footwear, gloves or a hat the last had not
+                for trim in pick.trimmings(r):
+                    if (cloth["key"], *(x["key"] for x in trim)) not in dressed:
+                        dressed.add((cloth["key"], *(x["key"] for x in trim)))
+                        items += [{"item": x["key"], "count": 1, "worn": True,
+                                   "why": f"{r.trade}: {x['name'] or x['edid']} (cloth; sets their dress apart from the "
+                                          f"others who wear the same garment) ({provenance(x, 'clothing')[1]})"} for x in trim]
+                        break
         if guard and issue["set"]:
             keys = issue["set"].get("items") or []
             if not keys:      # a row of materials: each slot's best piece of them, the fallback materials after
