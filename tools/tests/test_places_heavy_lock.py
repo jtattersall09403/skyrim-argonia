@@ -1280,7 +1280,7 @@ def test_the_processors_are_admitted_by_the_cores_running_jobs_are_charged(tmp_p
     (d / "running" / "1-2-11").write_text(json.dumps(row("places build gideon", 11)))
     ok, why = HL.cpu_turn(d, build, [], 0, "1")
     assert not ok and "3.7 of 4 cores" in why and "patch apply 2.7" in why
-    assert HL.cpu_turn(d, build, [], HL.CPU_WAIT_S, "1")[0]                # past its wait a core unspoken for is enough
+    assert HL.cpu_turn(d, build, [], HL.CPU_WAIT_S, "1")[0]                # past its wait it waits for memory alone
     # what the play machine waits on, a first lane, a daemon an agent waits on and a running holder's own step start at once
     assert HL.cpu_turn(d, build, [], 0, "0")[0]
     assert HL.cpu_turn(d, {**build, "cwd": "/w/agent-bakery1"}, [], 0, "1")[0]
@@ -1601,6 +1601,8 @@ def test_a_lane_check_and_a_job_of_no_measure_wait_for_memory_alone(tmp_path, mo
     HL.record(d, "places kit_intake planes tsonac", HL.GB, cores=1.0, run_s=300.0)
     assert turn("places kit_intake data tsonac")                           # a sub-command its verb's long runs say nothing of
     assert not turn("places kit_intake planes gideon")
+    late = {"kind": "script b long.py thorn", "pid": 5, "cwd": "/w"}
+    assert HL.cpu_turn(d, late, [], HL.CPU_WAIT_S, "1")[0]                 # 5 of 4 cores charged: its wait still ends
     assert not turn("script b long.py thorn")                              # its runs elsewhere were long
     monkeypatch.setenv("ARGONIA_HEAVY_MEM_GB", "1.2")
     assert not HL._fits(d, "places lanecheck tsonac")[0] and not HL._fits(d, "script b new.py")[0]

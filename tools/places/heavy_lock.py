@@ -22,7 +22,7 @@ process tree used of them over the last CPU_WINDOW_S (cpu_now: a job that sits w
 core), its kind's measure (its runs' processor seconds over their wall seconds) until it has run that long; a job
 starts when its kind's cores fit beside them within the machine's. Never the load or the runnable tasks of the moment:
 those count disk waits and passing work, and a gate on them held every job for an hour (2026-12-15). A job that has
-waited CPU_WAIT_S starts as soon as any core is unspoken for, so a big one is never passed for ever. Six wait for no
+waited CPU_WAIT_S starts when memory holds it, so a long one is never passed for ever by those that wait for no core. Six wait for no
 core: a lane check (a landing waits on it), a job nothing measured says anything of (memory admits it, and it is
 charged what it uses as it runs), what the play machine waits on and the first lanes' jobs (class 0), a step of a running holder, a look
 daemon (an agent waits on its every answer), which is charged the cores of a draw while it draws (drawing), and a
@@ -925,17 +925,18 @@ def stopped(pid: int) -> bool:
 
 def cpu_fits(d: Path, kind: str, waited: float = 0.0) -> tuple[bool, str]:
     """Processor room by charges, as memory: the cores the running jobs are charged and this kind's own are within the
-    machine's. With nothing charged it runs, whatever it needs; past CPU_WAIT_S any core unspoken for is enough."""
+    machine's. With nothing charged it runs, whatever it needs, and past CPU_WAIT_S whatever is charged: jobs that wait for no
+    core can hold the charge over the cores without end (2026-12-24: 6.9 of 4, a build waiting)."""
     cores = float(os.environ.get("ARGONIA_HEAVY_CORES") or os.cpu_count() or 1)
     (held, who), need = cpu_charged(d), cpu_need(d, kind)
-    ok = not held or held + need <= cores + 0.05 or (waited >= CPU_WAIT_S and held < cores)
+    ok = not held or held + need <= cores + 0.05 or waited >= CPU_WAIT_S
     return ok, ("" if ok else f"the processors are spoken for: {held:.1f} of {cores:.0f} cores ({'; '.join(who)}), "
                 f"{kind} keeps {need:.1f} busy")
 
 
 PLAY_WEIGHT = 5000    # what the play machine waits on, ahead of the first lanes too (job_guard starts the update with it)
 FIRST_WEIGHT = 1000   # a first lane's job against 100 for the group every other process of ours is in (cpu.weight's default)
-CPU_WAIT_S = BG_AGE_S   # past this wait a job starts as soon as any core is unspoken for, whatever it needs
+CPU_WAIT_S = BG_AGE_S   # past this wait a job waits for memory alone
 
 
 def first_lanes() -> list[dict]:
