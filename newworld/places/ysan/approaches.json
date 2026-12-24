@@ -1,0 +1,54 @@
+{
+ "idea": "A landing where the stone waiting for a ship is bigger than the houses: the road runs down a street of block piles to a cook fire, and a straight jetty runs out beyond it.",
+ "heart": [
+  221144.9,
+  135151.4
+ ],
+ "landmarks": [
+  {
+   "id": "tall-pile",
+   "name": "the tallest pile",
+   "refs": [
+    "ysan.QQFAWRX7N5EVQ3BXJ5ASX1DYMM"
+   ]
+  },
+  {
+   "id": "kiln",
+   "name": "the smoking lime kiln",
+   "refs": [
+    "ysan.P5V2R1AH1TSFFBABC4ACWPDYFT"
+   ]
+  },
+  {
+   "id": "shear-legs",
+   "name": "the shear legs on the jetty",
+   "refs": [
+    "ysan.DVTJ1N2X6FE0TZ7FWRJ9RBX6HN"
+   ]
+  }
+ ],
+ "ways": [
+  {
+   "id": "road",
+   "name": "the road from the north-west",
+   "kind": "road",
+   "threshold": [
+    219478.9,
+    134297.4
+   ],
+   "why": "the only road in; it comes down between the two blocks of piles",
+   "landmark": "tall-pile"
+  },
+  {
+   "id": "jetty",
+   "name": "the jetty, from the water",
+   "kind": "landing",
+   "threshold": [
+    224763.9,
+    134843.4
+   ],
+   "why": "boats tie up at the water steps, and a swimmer comes ashore by them",
+   "landmark": "kiln"
+  }
+ ]
+}

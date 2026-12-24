@@ -5,11 +5,103 @@
  "kit": {
   "repo": "jtattersall09403/codex-city-kit-builder",
   "branch": "build/ysan",
-  "commit": "7ca4fe23",
+  "commit": "9ea80ac3",
   "namespace": "tsonac",
-  "sections": ["Ysan"],
+  "sections": [
+   "Ysan"
+  ],
   "why": "built custom for the place (owner, #131, 2026-12-23), composed in cities/ysan of the kit repository from Tsonac's stone and taken in by place-kit-intake"
  },
  "similar": [],
- "draft": {}
+ "draft": {
+  "people_from": [
+   "kingofthemurkmire.teethofsithislocation",
+   "dragonborn.dlc2ravenrocklocation"
+  ],
+  "plan": {
+   "source": "Built custom for this place in the owner's city kit (codex-city-kit-builder, branch build/ysan, cities/ysan) from Tsonac's pale stone: square piles of cut blocks sorted by size, a dry-stone jetty, a lime kiln, a loading shed and four low timber platforms. The tents, furniture and goods are held pieces.",
+   "look": [
+    {
+     "line": "a small city of stacked stone with streets, corners and squares",
+     "by": "nine square piles of cut blocks, 5 to 12 m high, each of one size of block, set as two blocks of streets either side of the road"
+    },
+    {
+     "line": "people live only in the gaps between them",
+     "by": "three woven tents on low platforms in the lanes between the piles, and the divers' tent by the jetty"
+    },
+    {
+     "line": "a reed-roofed loading shed beside the lime kiln",
+     "by": "the open shed on six posts with the keeper's mat, a chest, crates and two lanterns, and the smoking kiln beside it"
+    },
+    {
+     "line": "the jetty is dry-stone and perfectly straight",
+     "by": "the jetty, 38 m long, with water steps, a pair of shear legs and a rail of knotted cords at its end"
+    },
+    {
+     "line": "goods under the jetty",
+     "by": "a hollow in the jetty's south side just over the water, with a locked chest in it"
+    },
+    {
+     "line": "whose the place is, at every scale",
+     "by": "no faction's banner: the landing is a working yard of Tsonac's people. The stone-seller hangs a general trader's disc by her deck"
+    }
+   ],
+   "gives": [
+    {
+     "kind": "trader-general",
+     "by": "the stone-seller at her counter on the open deck of her tent, among the first piles"
+    },
+    {
+     "kind": "cooking-pot",
+     "by": "the pot that hangs over the landing's cook fire"
+    },
+    {
+     "kind": "treasure",
+     "by": "the smugglers' locked chest in the hollow under the jetty"
+    }
+   ],
+   "structures": [
+    {
+     "structure": "the piles",
+     "what": "nine piles of cut blocks and a stair up the tally pile",
+     "verdict": "kept",
+     "why": "solid stone, never designed for a door"
+    },
+    {
+     "structure": "the jetty",
+     "what": "four lengths of dry-stone jetty",
+     "verdict": "kept",
+     "why": "the quest's way to the wreck; no door"
+    },
+    {
+     "structure": "the kiln",
+     "what": "the lime kiln, burning",
+     "verdict": "kept",
+     "why": "solid but for its fire mouth; no door"
+    },
+    {
+     "structure": "the loading shed",
+     "what": "a reed roof on six posts",
+     "verdict": "kept",
+     "why": "open on every side"
+    },
+    {
+     "structure": "the tents",
+     "what": "four woven tents, open at the front",
+     "verdict": "added",
+     "why": "never designed for a door; everything in them is reached from the lane"
+    }
+   ],
+   "indoors": {
+    "kind": "hamlet",
+    "services": "none",
+    "day": "each person works at their own tent, the kiln, the shed or the jetty, and all of them eat at the fire",
+    "buildings": "none: Ysan has no interior (its record, and the Chainbreakers' line)"
+   },
+   "hostiles": []
+  }
+ },
+ "agent_saves_applied": [
+  "agent-20261224T104438"
+ ]
 }
