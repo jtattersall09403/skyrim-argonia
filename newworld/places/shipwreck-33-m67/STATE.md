@@ -10,3 +10,6 @@
   why starts "the field: ", five rows of sack banks with white saltrice (own_bases WHITE_RICE_PLANT, crop WHITE_RICE) in shin-deep water
   (space.json water), Zenithar's shrine at the first row's head. Planks and weed: rows "wreckage: ". Crew-2 and the mate walk the rows.
 - Record sentences this ship made false were rewritten at their sources (eastcoast.json, place_designs.jsonl, place_checks.jsonl); then build_db.
+- Checks, 2026-12-24: doors, ways, seat, rooms, lights, signs, life, serves, stock, promises, kits, links all 0; the place builds; `reach` yes to every
+  spot (design.md). Landed e2c3073e4.
+- Next: nothing owed here. Left at 90: floors inside stand level; bare sand round the hull; the burst side is in shade from every stand.
