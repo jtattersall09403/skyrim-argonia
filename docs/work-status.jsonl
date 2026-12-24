@@ -1355,3 +1355,4 @@
 {"item": "ask:i128-15:landed", "state": "done", "evidence": "acb3b385b: signposts at both forks Jal-Veesa to Teel-Fen: patch rows signs.0003/0004; a patch post follows the way past a fork", "at": "2026-12-15T12:19:19Z"}
 {"item": "ask:i131-52:landed", "state": "done", "evidence": "4307bdabb: Gideon 4572c14 taken in: the bank west of the reed houses slopes, two street windows are back; a turned piece taken twic", "at": "2026-12-24T14:51:16Z"}
 {"item": "ask:blended-spaces-dressing:landed", "state": "done", "evidence": "be56a1db4: place-grounds covers open-sided rooms, arcades and market stalls; rows made in 27c572893, f7d8afa31", "at": "2026-12-24T15:36:58Z"}
+{"item": "ask:i131-52:landed", "state": "done", "evidence": "fcd0378a3: A kit's hand-over is refused until every district, outwork, outlying building and room stands in a picture a stranger ha", "at": "2026-12-24T16:41:41Z"}
