@@ -18,26 +18,39 @@ The judges were two reader agents that had not written the places and were given
 | Tum-Deek's page does not say how the clearing of the well is paid | The tie has it: in salves |
 | The lines of Teel-Fen and of one tie still say Mirasel | `names.json` has the change, and the lane moves plain mentions |
 
-After the third reading three warned lines were reworded: Marzai's red glaze, Gemin's old tablets and the father at Leaning Willow.
+After the third reading three warned lines were reworded: Marzai's red glaze, Gemin's old tablets and the father at Basket Willow.
+
+## Read again after the merge of main, 2026-12-24
+
+Two fresh readers, half the region each, read the finished records and none of the reasons. First reading: 5 of 17 passed, the rest failed on
+wording or on one fact (Gemin's past, the relic-hunters of Slough Point, a drowned Argonian, a cistern with no kit). Second reading: 11.
+Third: all 17. No idea failed.
+
+| Remark that stands | Answer |
+|---|---|
+| Fort Gysilla is "a hill of straw" and its roof is reed | It is what is seen from across the lake |
+| Loriasel's stage is "empty" and lamias come on to it | They have only begun to come up |
+| Marzai's wisp draws Argonians who cannot drown | The words agree with the magic table, which this work does not own |
+| Slough Point's terrain need names a customs house | The terrain needs stay |
 
 ## The last table
 
-| Place | Verdict | Why |
-|---|---|---|
-| Aransel | PASS | stakes, collars and the hunter now follow |
-| Vanua Nen | PASS | |
-| Tum-Deek | PASS | |
-| Luntoc | PASS | |
-| Marzai | PASS | economy cured; one elliptic line |
-| Kaj-Uxith | PASS | |
-| Leaning Willow | PASS | |
-| Agia Nero | PASS | |
-| Fort Rustmoth | PASS | drain named |
-| Gandranen | PASS | |
-| Gemin | PASS | history reads; two small warnings |
-| Loriasel | PASS | lord and knights follow |
-| Slough Point | PASS | held trader and governor clear |
-| Broken Spear Camp | PASS | |
-| Fort Gysilla | PASS | |
-| The Ribcage | PASS | |
-| Yalugo | PASS | the leviathan is introduced |
+| Place | Verdict |
+|---|---|
+| Aransel | PASS |
+| Vanua Nen | PASS |
+| Tum-Deek | PASS |
+| Luntoc | PASS |
+| Marzai | PASS |
+| Kaj-Uxith | PASS |
+| Basket Willow | PASS |
+| Agia Nero | PASS |
+| Fort Rustmoth | PASS |
+| Gandranen | PASS |
+| Gemin | PASS |
+| Loriasel | PASS |
+| Slough Point | PASS |
+| Broken Spear Camp | PASS |
+| Fort Gysilla | PASS |
+| The Ribcage | PASS |
+| Yalugo | PASS |
