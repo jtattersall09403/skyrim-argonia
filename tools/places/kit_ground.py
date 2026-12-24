@@ -138,6 +138,25 @@ def weighed(land: dict) -> set[tuple[int, int]]:
     return {(int(land["x"][b]) // STEP, int(land["y"][a]) // STEP) for a, b in zip(j.tolist(), i.tolist())}
 
 
+def fine_change(land: dict, before) -> dict[tuple[int, int], float]:
+    """{(gx, gy): change in units, on the 8-unit step} for a small place's LAND.npz that is our own ground measured on
+    a fine grid (`x`, `y` rising, `z` units, no `weight`) with the kit's level floors eased into it. `before` is that
+    ground as it was measured (heights.json beside it), in units: only what the kit changed is a change, read at each
+    world vertex. Against our heights themselves the two samplings differ by a step on every slope."""
+    x, y = (np.asarray(land[k], float) for k in "xy")
+    d = np.asarray(land["z"], float) - np.asarray(before, float)
+    out = {}
+    for gx in range(int(np.ceil(x[0] / STEP)), int(np.floor(x[-1] / STEP)) + 1):
+        for gy in range(int(np.ceil(y[0] / STEP)), int(np.floor(y[-1] / STEP)) + 1):
+            i = min(int(np.searchsorted(x, gx * STEP, "right")) - 1, len(x) - 2)
+            j = min(int(np.searchsorted(y, gy * STEP, "right")) - 1, len(y) - 2)
+            u, v = (gx * STEP - x[i]) / (x[i + 1] - x[i]), (gy * STEP - y[j]) / (y[j + 1] - y[j])
+            h = (1 - v) * ((1 - u) * d[j, i] + u * d[j, i + 1]) + v * ((1 - u) * d[j + 1, i] + u * d[j + 1, i + 1])
+            if c := round(h / 8.0) * 8.0:
+                out[(gx, gy)] = c
+    return out
+
+
 def grounded_feet(place: str, land: dict) -> set[tuple[int, int]]:
     """The grid vertices under one place's kit pieces wherever a piece meets the ground: the corners of every 128-unit
     square holding a cell of a piece's underside (shape.posed, the footing check's per-model field) within 200 units
@@ -214,19 +233,20 @@ def _run(a) -> int:
     pins = {p: (float(x), float(y)) for p, x, y in a.pin}
     if a.land:
         land = dict(np.load(a.land))
-        region = weighed(land) if z is None else {(int(round(x / STEP)), int(round(y / STEP))) for x, y, d in
+        fine = z is None and "weight" not in land
+        region = set() if fine else weighed(land) if z is None else {(int(round(x / STEP)), int(round(y / STEP))) for x, y, d in
                   zip(np.ravel(z["X"]), np.ravel(z["Y"]), np.ravel(z["applied"])) if np.isfinite(d) and round(d * UNITS / 8.0)}
         feet = set()
         for f in a.feet:
             feet |= {tuple(v) for v in json.loads(f.read_text())}
-        for place in a.feet_of:
+        for place in () if fine else a.feet_of:
             feet |= grounded_feet(place, land)
         from tools.navmesh import world
         from tools.places.build import WORLD_DIR
         W = world.Land.load(WORLD_DIR)
         g, H = W.grid, np.array(W.heights(), np.float32)
         ours = lambda gx, gy: float(H[g.cy_top * 32 + 32 - gy, gx - g.cx0 * 32])   # noqa: E731 - units
-        ch = land_change(land, region, ours, feet, a.band)
+        ch = fine_change(land, UNITS * np.array(json.loads(a.land.with_name("heights.json").read_text())["z"], float)) if fine else land_change(land, region, ours, feet, a.band)
         keys = sorted(ch)
         got = rows_by_place([k[0] * STEP for k in keys], [k[1] * STEP for k in keys], [ch[k] / UNITS for k in keys], pins,
                             held=held_cells(pins))

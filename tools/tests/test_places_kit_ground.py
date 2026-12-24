@@ -53,3 +53,18 @@ def test_only_the_kit_rows_that_change_are_rewritten():
     text, n = merged("\n".join([a, b, c]) + "\n", rows)
     lines = text.splitlines()
     assert n == 1 and lines[0] == a and lines[1] == b and json.loads(lines[2])["verts"] == [[1, 1, 16.0]]
+
+
+def test_a_fine_ground_without_a_weight_changes_only_where_its_floors_were_eased_in():
+    """A small place's LAND.npz is our own ground a metre apart with its floors levelled into it (Ysan): no weight."""
+    import numpy as np
+
+    from tools.places.kit_ground import fine_change
+    x, y = -10.0 + 70.0 * np.arange(20), 5.0 + 70.0 * np.arange(20)
+    z = np.tile(x / 128 * 16, (20, 1))                                    # 16 units a vertex eastward
+    before = z.copy()
+    assert fine_change(dict(x=x, y=y, z=z), before) == {}
+    z[np.ix_(np.abs(y - 512) < 190, np.abs(x - 640) < 200)] = 160.0       # a floor levelled at 160 round (5, 4)
+    got = fine_change(dict(x=x, y=y, z=z), before)
+    assert got[(4, 4)] == 96.0 and got[(5, 4)] == 80.0 and got[(6, 4)] == 64.0
+    assert set(got) == {(gx, gy) for gx in (4, 5, 6) for gy in (3, 4, 5)}

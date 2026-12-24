@@ -1,0 +1,133 @@
+{
+ "place_id": "ysan",
+ "source_id": "kit.ysan",
+ "kind": "kit",
+ "kit": {
+  "repo": "jtattersall09403/codex-city-kit-builder",
+  "branch": "build/ysan",
+  "commit": "5fee7710",
+  "namespace": "tsonac",
+  "sections": [
+   "Ysan"
+  ],
+  "why": "built custom for the place (owner, #131, 2026-12-23, and chat, 2026-12-24), in cities/ysan of the kit repository, and taken in by place-kit-intake"
+ },
+ "similar": [],
+ "draft": {
+  "people_from": [
+   "kingofthemurkmire.teethofsithislocation",
+   "dragonborn.dlc2ravenrocklocation"
+  ],
+  "plan": {
+   "source": "Built custom for this place in the owner's city kit (codex-city-kit-builder, branch build/ysan, cities/ysan): a seated stone giant without its head, the head beside the jetty with a hall in it, a dry-stone jetty with a door in its last arch, square piles of blocks, a lime kiln, a loading shed and two timber platforms. The tents, furniture and goods are held pieces.",
+   "look": [
+    {
+     "line": "A giant of pale stone sits on the shore with its knees up and no head",
+     "by": "the giant in block courses, 22 m high, in four pieces (trunk, legs and lap, arm and hand, tail), climbed by a stair of blocks"
+    },
+    {
+     "line": "across a wide gap its head rests on its chin beside a straight jetty",
+     "by": "the head, 9 m high, with the divers' hall inside it, entered by the open mouth"
+    },
+    {
+     "line": "one open hand on the sand and the other arm still a stump",
+     "by": "the finished arm and its hand; the scaffold and the ramp at the stump on the road's side"
+    },
+    {
+     "line": "A tent stands in the hand, another in the lap",
+     "by": "the stone-seller's tent in the palm and the mason's tent in the lap"
+    },
+    {
+     "line": "Square piles of blocks sorted by size wait along the shore",
+     "by": "six square piles, each of one size of block, in lanes along the two shores"
+    },
+    {
+     "line": "a smoking lime kiln, a tall timber hoist and a reed-roofed loading shed",
+     "by": "the kiln with its smoke, the shear legs on the jetty, the open shed on six posts"
+    },
+    {
+     "line": "whose the place is, at every scale",
+     "by": "no faction's banner: the landing is a working yard of Tsonac's people, and the giant says whose it is"
+    }
+   ],
+   "gives": [
+    {
+     "kind": "trader-general",
+     "by": "the stone-seller at her counter before the tent in the giant's hand"
+    },
+    {
+     "kind": "cooking-pot",
+     "by": "the pot that hangs over the landing's cook fire"
+    },
+    {
+     "kind": "free-bed",
+     "by": "the second pallet in the lime-burner's tent"
+    },
+    {
+     "kind": "unique-item",
+     "by": "the giant's other eye on its block in the dry room of the drowned hall"
+    },
+    {
+     "kind": "combat-boss",
+     "by": "the dreugh in the flooded hall"
+    },
+    {
+     "kind": "treasure",
+     "by": "the smugglers' locked chest in the hollow of the jetty's south side"
+    }
+   ],
+   "structures": [
+    {
+     "structure": "the giant",
+     "what": "the seated figure, its scaffold and the lid at its seat",
+     "verdict": "kept",
+     "why": "solid stone; the lid of its shaft is the hall's way out and opens from below"
+    },
+    {
+     "structure": "the head",
+     "what": "the giant's head with the divers' hall",
+     "verdict": "kept",
+     "why": "open at the mouth by design; no door"
+    },
+    {
+     "structure": "the jetty",
+     "what": "four lengths of dry-stone jetty with water steps, two berths and the last arch",
+     "verdict": "kept",
+     "why": "quest 7's way to the wreck; the slab in the last arch is the door of the drowned hall"
+    },
+    {
+     "structure": "the piles",
+     "what": "six piles of cut blocks",
+     "verdict": "kept",
+     "why": "solid stone, never designed for a door"
+    },
+    {
+     "structure": "the kiln",
+     "what": "the lime kiln, burning",
+     "verdict": "kept",
+     "why": "solid but for its fire mouth; no door"
+    },
+    {
+     "structure": "the loading shed",
+     "what": "a reed roof on six posts",
+     "verdict": "kept",
+     "why": "open on every side"
+    },
+    {
+     "structure": "the tents",
+     "what": "four woven tents, open at the front",
+     "verdict": "added",
+     "why": "never designed for a door"
+    }
+   ],
+   "indoors": {
+    "kind": "hamlet",
+    "services": "none",
+    "day": "each person works at their own tent, the kiln, the shed or the jetty, and all of them eat at the fire",
+    "buildings": "one inside: the drowned hall under the jetty, three rooms, entered by the slab in the last arch"
+   },
+   "hostiles": []
+  }
+ },
+ "agent_saves_applied": []
+}

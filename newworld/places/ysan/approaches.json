@@ -1,0 +1,19 @@
+{
+ "idea": "A stone giant without a head sits on the shore, and its head waits beside the jetty: the road runs past the giant's open hand and the cook fire to the face and out along the straight jetty.",
+ "heart": [
+  222418.9,
+  134941.4
+ ],
+ "landmarks": [
+  {"id": "giant", "name": "the stone giant without a head", "refs": ["ysan.8THHJKQZF3FYH3S6EXJP1FTJNZ"]},
+  {"id": "head", "name": "the giant's head beside the jetty", "refs": ["ysan.YT1MSVT16V1MNJXGFKKN5F6EAB"]},
+  {"id": "kiln", "name": "the smoking lime kiln", "refs": ["ysan.P98T7C422DPGS1J4HDSP6DNVPB"]},
+  {"id": "hoist", "name": "the shear legs on the jetty", "refs": ["ysan.DVTJ1N2X6FE0TZ7FWRJ9RBX6HN"]}
+ ],
+ "ways": [
+  {"id": "road", "name": "the road from the north-west", "kind": "road", "threshold": [218902.0, 134269.0],
+   "why": "the only road in; it comes over the neck of the spit and past the giant's unfinished arm", "landmark": "giant"},
+  {"id": "jetty", "name": "the jetty, from the water", "kind": "landing", "threshold": [225295.9, 134955.4],
+   "why": "boats tie up at the two berths, and a swimmer comes ashore by the water steps", "landmark": "head"}
+ ]
+}

@@ -35,6 +35,9 @@ KIT_BASE = 0x0E0000          # the kit block of ArgoniaOwn.esp's pseudo keys (pa
 KIT_END = 0x0EFFFF
 # a kit made beside the towns', and each light-kit city, has its own, so two lanes never give one key
 OWN_BLOCK = {"townware": (0x0F0000, 0x0F0FFF), "tsonac": (0x0F1000, 0x0F1FFF), "thorn": (0x0F2000, 0x0F2FFF)}
+# a small place that shares a city's namespace: the block of its own pieces, by the prefix of their names. Its lane and
+# the city's give keys at the same time, and one block for both gives one key to two pieces
+PIECE_BLOCK = {"ARGYsa": (0x0F3000, 0x0F31FF)}
 PLUGIN = "ArgoniaOwn.esp"
 UNITS = 70.0
 DERIVED = Path(os.environ.get("ARGONIA_DERIVED", Path.home() / ".argonia" / "derived"))
@@ -49,8 +52,8 @@ def statics(draft: Path, namespace: str, path: Path = KIT_FILE, bases_file: Path
     bases = json.loads((bases_file or draft / "bases.json").read_text())
     have = load(path)
     by_kit = {(v["namespace"], v["kit"]): k for k, v in have.items()}
-    first, last = OWN_BLOCK.get(namespace, (KIT_BASE, KIT_END))
-    nxt = max((n for n in (int(k.split(":")[1], 16) for k in have) if first <= n <= last), default=first - 1) + 1
+    used = [int(k.split(":")[1], 16) for k in have]
+    nxt: dict[tuple[int, int], int] = {}
     for kit_key, b in sorted(bases.items()):
         if not b.get("model"):       # a stand-in (a Hist): the held piece goes there, never a base of ours
             continue
@@ -61,10 +64,13 @@ def statics(draft: Path, namespace: str, path: Path = KIT_FILE, bases_file: Path
         row.update({f: b[f] for f in ("copy", "name") if b.get(f)})
         k = by_kit.get((namespace, kit_key))
         if k is None:
-            if nxt > last:
+            block = first, last = next((b for pre, b in PIECE_BLOCK.items() if kit_key.startswith(pre)),
+                                       OWN_BLOCK.get(namespace, (KIT_BASE, KIT_END)))
+            n = nxt.get(block) or max((n for n in used if first <= n <= last), default=first - 1) + 1
+            if n > last:
                 raise SystemExit("the kit block of ArgoniaOwn.esp is full")
-            k = f"{PLUGIN}:{nxt:06X}"
-            nxt += 1
+            k = f"{PLUGIN}:{n:06X}"
+            nxt[block] = n + 1
         have[k] = row
     path.write_text(json.dumps(dict(sorted(have.items())), indent=1) + "\n")
     return have

@@ -30,6 +30,14 @@ def test_keys_are_stable_and_new_models_append(tmp_path):
     assert second["ArgoniaOwn.esp:0E0000"]["bounds"] == [[-1, -2, -3], [1, 2, 3]]
 
 
+def test_a_small_place_in_a_citys_namespace_takes_keys_of_its_own_block(tmp_path):
+    """Ysan's lane and Tsonac's gave the same keys on the same day: the pieces of each come from a block of its own."""
+    b = {"model": "Argonia\\Tsonac\\x.nif", "obnd": [0, 0, 0, 1, 1, 1], "sig": "STAT"}
+    (tmp_path / "bases.json").write_text(json.dumps({"ARGTsoWall": b, "ARGYsaHead": b, "ARGYsaKiln": b}))
+    keys = {v["kit"]: int(k.split(":")[1], 16) for k, v in K.statics(tmp_path, "tsonac", tmp_path / "t.json").items()}
+    assert keys == {"ARGTsoWall": 0x0F1000, "ARGYsaHead": 0x0F3000, "ARGYsaKiln": 0x0F3001}
+
+
 def test_place_rows_take_their_sections(tmp_path):
     table = tmp_path / "kit.json"
     ref = {"id": "k1", "base": "ArgoniaOwn.esp:a", "pos": [1.23456, 2, 3], "rx": 0, "ry": 0, "rz": 1.5, "scale": 1,
