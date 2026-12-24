@@ -2558,7 +2558,7 @@
     "made": {
      "pieces": [
       "razor raft in eight paintings",
-      "cone of rafts, outside, and its round hall with a ramp",
+      "cone of rafts with a round hall and a ramp in it",
       "moored deck",
       "eel basket"
      ]
@@ -3112,7 +3112,7 @@
     "form": "House fronts look out from the pit wall all the way round the top ledge. A neck of clay runs across the pool to the pillar. A stair is cut round the pillar to the cottage.",
     "under": {
      "scale": "large",
-     "text": "The door at the end of the neck opens on a round white hall. Seven round rooms go down below it, one under another, and all of them are dry. Outside, old diggings go down under the water, for whoever can swim."
+     "text": "The door at the end of the neck opens on a round white hall. Seven round rooms go down below it, one under another. All of them are dry. Outside, old diggings go down under the water, for whoever can swim."
     },
     "now": "The pillar has opened and shown a door.",
     "sense": "Frogs in the pool, and the ring of a pick in the wall.",
@@ -3406,7 +3406,7 @@
    "siting": "inland",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "Five spear-bearers watch the road between Renhu and Seafalls, and drum when they need help. Their mound is the drum. It is hollow, with wamasu hides sewn together and stretched across the top. The sound goes out through four mouths in the sides.",
+   "summary": "Five spear-bearers are posted on the road between Renhu and Seafalls. They drum when they need help. Their mound is the drum. It is hollow, with wamasu hides sewn together and stretched across the top. The sound goes out through four mouths in the sides.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
