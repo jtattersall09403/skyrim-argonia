@@ -281,6 +281,12 @@ def test_a_change_takes_a_joined_model_apart_and_leaves_what_we_moved(tmp_path, 
     rows = [json.loads(line) for line in (place / "refs.jsonl").read_text().splitlines()]
     assert not got["ours"] and sorted((r["pos"][0], r.get("emittance")) for r in rows) == [(140.0, None), (140.0, None), (200.0, "night")]
     assert len({r["id"] for r in rows}) == 3            # two turned about one spot are two pieces
+    # a later change that names one of the two alone says it again, and the other is not turned to its place
+    before = {r["id"]: r["rot"] for r in rows}
+    (tmp_path / "changed.json").write_text(json.dumps({
+        "made": [], "gone": [], "new": [{**piece, "position": [40, 0, 0], "yaw": 1.5, "of": [1, 0, 0]}]}))
+    K.changed(tmp_path, {"town": ()}, "gideon", (100.0, 200.0))
+    assert {r["id"]: r["rot"] for r in map(json.loads, (place / "refs.jsonl").read_text().splitlines())} == before
 
 
 def test_a_change_stands_where_its_own_place_was_set(tmp_path, monkeypatch):
@@ -544,3 +550,36 @@ def test_a_rooms_furnishing_stays_when_its_shell_is_taken_again():
     assert {r["id"] for r in rows} == {"w1", "w3", "LAY1"} and gone == 1 and rows[1]["pos"] == [0, 0, 5]
     import inspect
     assert "taken_again(there" in inspect.getsource(K.rooms_paired)
+
+
+def test_a_model_changed_where_it_stands_has_its_bounds_read_again(tmp_path, monkeypatch):
+    import json
+
+    from tools.navmesh import nif_bounds
+    from tools.places import kit_intake as K
+    monkeypatch.setattr(K, "DERIVED", tmp_path)
+    monkeypatch.setattr(nif_bounds, "bounds", lambda b: {"lo": [-1.5, 0, 0], "hi": [1.5, 2, 3]})
+    (tmp_path / "argonia-gideon/meshes/Argonia/Gideon").mkdir(parents=True)
+    (tmp_path / "argonia-gideon/meshes/Argonia/Gideon/A.nif").write_bytes(b"x")
+    f = tmp_path / "t.json"
+    row = {"kit": "A", "namespace": "gideon", "model": "Argonia/Gideon/A.nif", "bounds": [[0, 0, 0], [1, 1, 1]]}
+    f.write_text(json.dumps({"k": row, "o": {**row, "kit": "B"}}))
+    assert K.measured("gideon", {"A"}, f) == 1
+    got = json.loads(f.read_text())
+    assert got["k"]["bounds"] == [[-2, 0, 0], [2, 2, 3]] and got["o"]["bounds"] == row["bounds"]
+
+
+def test_a_piece_not_taken_yet_leaves_our_model_of_it_as_it_is(tmp_path, monkeypatch):
+    """A hand-over's waiting pieces were once left out by copying ours into its folder, solids for models: 65 walls and
+    towers had nothing to see."""
+    from tools.places import kit_intake as K
+    monkeypatch.setattr(K, "DERIVED", tmp_path / "derived")
+    monkeypatch.setattr(K, "remade", lambda d: None)
+    monkeypatch.setattr(K, "measured", lambda *a: 0)
+    new, ours = tmp_path / "x/Data/meshes/Argonia/Gideon", tmp_path / "derived/argonia-gideon/meshes/Argonia/Gideon"
+    for d, b in ((new, b"new"), (ours, b"ours")):
+        (d / "solids").mkdir(parents=True)
+        for f in ("ARGGidArch.nif", "ARGGidArch_0a1b2c3d4_lod_0.nif", "solids/ARGGidArch.nif", "ARGGidArchway.nif"):
+            (d / f).write_bytes(b)
+    K.data(tmp_path / "x", "gideon", ("Arch",))
+    assert {f.name for f in ours.rglob("*.nif") if f.read_bytes() == b"new"} == {"ARGGidArchway.nif"}

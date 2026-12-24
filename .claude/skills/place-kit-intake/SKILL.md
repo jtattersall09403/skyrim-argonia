@@ -126,6 +126,9 @@ touches and rerun only the steps of sections 2 to 7 that read them; a kit change
    every other row as it is: all the places the city was taken into in one run, each with the beginnings of its kit
    sections. A piece the transfer joined to its neighbours comes back apart, so its change is seen; the run prints each
    piece we had already moved or taken out, which stays ours.
+   A piece the hand-over asks to wait with is named by `--leave`, which leaves its row and our models of it as they are:
+   no file is ever put into or taken out of the export's own folder by hand. The run stops when a model of the export is
+   only its collision, and the draft check lists every piece that has nothing to see.
    The run deletes the change's models once ours hold them all (`--keep` leaves them, for a second run).
    Walls, stairs, bridges and quays come with collision from the kit; one without is a kit fault. Roofs, chimneys,
    creepers and drains need none.

@@ -70,8 +70,9 @@ def statics(draft: Path, namespace: str, path: Path = KIT_FILE, bases_file: Path
     return have
 
 
-def data(draft: Path, namespace: str) -> Path:
-    """The kit's models and textures into our derived folder (decision 0014: made on the machine, never committed)."""
+def data(draft: Path, namespace: str, leave: tuple[str, ...] = ()) -> Path:
+    """The kit's models and textures into our derived folder (decision 0014: made on the machine, never committed). The
+    models of the pieces in `leave` stay as ours are, each with its far one and its solids."""
     dest = DERIVED / f"argonia-{namespace}"
     ours = {f.name: f for f in (dest / "meshes").rglob("solids/*.nif")}
     if bad := [f.name for f in (draft / "Data" / "meshes").rglob("*.nif") if f.parent.name != "solids" and (s := ours.get(f.name))
@@ -80,7 +81,9 @@ def data(draft: Path, namespace: str) -> Path:
     for sub in ("meshes", "textures"):
         src = draft / "Data" / sub
         if src.is_dir():
-            shutil.copytree(src, dest / sub, dirs_exist_ok=True)
+            shutil.copytree(src, dest / sub, dirs_exist_ok=True, ignore=lambda _, names: [
+                n for n in names if n.endswith(".nif") and re.sub(r"(_[0-9a-f]{9})?(_lod_\d+)?\.nif$", "", n).removeprefix(f"ARG{namespace[:3].title()}") in leave])
+    measured(namespace, {f.stem for f in (draft / "Data" / "meshes").rglob("*.nif") if f.parent.name != "solids"})
     remade(DERIVED)
     return dest
 
@@ -308,6 +311,26 @@ def told(v, became: dict[str, list[str]]):
     return became[v][0] if isinstance(v, str) and v in became else v
 
 
+def measured(namespace: str, models: set[str], path: Path = KIT_FILE) -> int:
+    """The row of each model just taken in given the bounds of the model we hold now: a change to a model that stands where it stood
+    names no row, and its old bounds went on being read."""
+    from tools.navmesh.nif_bounds import bounds
+    raw = path.read_text() if path.is_file() else "{}"
+    table, n = json.loads(raw), 0
+    for v in table.values():
+        if not isinstance(v, dict) or v.get("namespace") != namespace or v.get("kit") not in models:
+            continue
+        f = DERIVED / f"argonia-{namespace}" / "meshes" / v["model"].replace("\\", "/")
+        if f.is_file():
+            b = bounds(f.read_bytes())
+            b = [[*map(math.floor, b["lo"])], [*map(math.ceil, b["hi"])]]
+            n += b != v["bounds"]
+            v["bounds"] = b
+    if n:
+        path.write_text(json.dumps(table, indent=1, ensure_ascii=raw.isascii()) + "\n" * raw.endswith("\n"))
+    return n
+
+
 def changed(work: Path, places: dict[str, tuple[str, ...]], namespace: str, origin: tuple[float, float],
             leave: tuple[str, ...] = (), shift: dict[str, tuple] | None = None) -> dict:
     """A change to a taken-in city's own code (the kit's tools/changed.py) brought in alone: its models over ours, its
@@ -320,7 +343,7 @@ def changed(work: Path, places: dict[str, tuple[str, ...]], namespace: str, orig
     from tools.places.hands import write_rows
     rec = json.loads((work / "changed.json").read_text())
     rec["new"] = [p for p in rec["new"] if not p["mesh"].removeprefix(f"ARG{namespace[:3].title()}").startswith(leave or ("\0",))]
-    data(work, namespace)
+    data(work, namespace, leave)
     table = room_statics(work, namespace, placed=rec["new"]) if rec["new"] else load()
     keys = {v["kit"]: k for k, v in table.items() if v["namespace"] == namespace}
     rest = next((p for p, s in places.items() if not s), None)
@@ -330,13 +353,16 @@ def changed(work: Path, places: dict[str, tuple[str, ...]], namespace: str, orig
         return [round(v + o + m * UNITS, 3) for v, o, m in zip(p, (*origin, 0), (shift or {}).get(home(sec), (0, 0, 0)))]
     files = {p: ROOT / "newworld" / "places" / p / "spaces" / "exterior" / "refs.jsonl" for p in places}
     rows = {p: [json.loads(line) for line in f.read_text().splitlines() if line.strip()] for p, f in files.items()}
+    there = {(r.get("kit") or {}).get("id"): r for rs in rows.values() for r in rs}
     named = set()
     for p in rec["new"]:         # a ring of one model turned about one spot is as many pieces, each with its own id
         k = f"{namespace}/changed/{p['mesh']}/" + "/".join(str(round(v)) for v in p["position"])
-        p["id"] = next(i for i in (k, f"{k}/{math.degrees(p['yaw']) % 360:.0f}", *(f"{k}/{n}#" for n in range(len(rec["new"])))) if i not in named)
+        ids = (k, f"{k}/{math.degrees(p['yaw']) % 360:.0f}", *(f"{k}/{n}#" for n in range(len(rec["new"]))))
+        if k in there and math.cos(there[k]["rot"][2] + p["yaw"]) < .9999:      # an earlier change gave the plain id to another of the ring
+            ids = ids[1:]
+        p["id"] = next(i for i in ids if i not in named)
         named.add(p["id"])
         p["here"] = k
-    there = {(r.get("kit") or {}).get("id"): r for rs in rows.values() for r in rs}
     spot = lambda v: tuple(round(x, 1) for x in v)   # noqa: E731
     done = {spot(p["of"]) for p in rec["new"] if p.get("of") and (p["id"] in there or p["here"] in there)}     # taken apart by an earlier change
     gone, ours = set(), []
