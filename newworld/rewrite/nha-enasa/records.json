@@ -58,7 +58,7 @@
     },
     {
      "aspect": "present",
-     "text": "The snake has laid and never leaves the den, so the hunters cannot reach this year's skin. A fifth went down for it and did not come back. The trapper has seen torches at night in the ruin at Kaochalit.",
+     "text": "The snake has laid and never leaves the den, so the hunters cannot reach this year's skin. A fifth hunter went down and did not come back. The trapper has seen torches at night in the ruin at Kaochalit.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -261,7 +261,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "There are archers on the tower top, and the yard at its foot is in plain sight of them.",
+     "text": "Archers on the tower top can see the whole yard at its foot.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -1385,7 +1385,7 @@
     },
     {
      "aspect": "history",
-     "text": "The cypress grew so old because Argonians staked their dead among its roots and left it alone. An Archein family began the cut, and Thorn's field-owners took it over.",
+     "text": "The cypress grew so old because Argonians staked their dead among its roots and left it alone. An Archein family began the cut. Thorn's field-owners took it over.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2259,7 +2259,7 @@
     },
     {
      "aspect": "history",
-     "text": "The people of this quay built boats under the hill, out of the rain. When the last was ready, in 2E 560, the slip was too shallow to launch her.",
+     "text": "The people of this quay built boats under the hill, out of the rain. When the last was ready, in 2E 560, the river was too low to launch her.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2719,7 +2719,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "There is a knocking behind the bricks of the old gate. The people of the country walled it up from top to bottom in the year of the Flu, when the Kothringi in the town behind it were still alive.",
+   "summary": "Knocking comes from behind the bricks of the old gate. The people of the country walled it up from top to bottom in the year of the Flu, when the Kothringi in the town behind it were still alive.",
    "name_from": {
     "from": "built",
     "by": "the Paatru who camp before it",
@@ -2743,7 +2743,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "The gate is tall and round-headed, and its top stands above the hillside. Its bricks are of every kind that was near on the day. Hide tents stand before it on a paved road, too wide for a camp. A small wicket at its foot is barred from within. A stream runs out of a drain beside it.",
+     "text": "The gate is tall and round-headed. Its top stands above the hillside. Its bricks are of every kind that was near on the day. Hide tents stand before it on a paved road, too wide for a camp. A small wicket at its foot is barred from within. A stream runs out of a drain beside it.",
      "tier": "EXTRAPOLATED"
     },
     {
