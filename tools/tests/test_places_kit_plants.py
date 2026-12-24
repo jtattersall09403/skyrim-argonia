@@ -1,6 +1,7 @@
 """A kit's plants at the intake (tools/places/kit_plants.py): a held plant for each row, of its kind, height and room."""
 import json
 
+import numpy as np
 import pytest
 
 from tools.places import kit_plants
@@ -44,3 +45,26 @@ def test_the_outside_reads_its_file(tmp_path):
     assert kit_plants.outside(tmp_path, "p") == []
     (tmp_path / "plants.json").write_text(json.dumps([{**FERN, "section": "A1"}, {**FERN, "id": "g", "section": "B1"}]))
     assert len(kit_plants.outside(tmp_path, "p")) == 2 and len(kit_plants.outside(tmp_path, "p", ["A"])) == 1
+
+
+def slab(z, half):
+    return np.array([[[-half, -half, z], [half, -half, z], [half, half, z]], [[-half, -half, z], [half, half, z], [-half, half, z]]], float)
+
+
+@pytest.mark.parametrize("fixture, model, words", [
+    (None, None, None), (None, "Paving", "never on paving"), ("PlantPot", "PlantPot", None), ("PlantPot", "Paving", "not in its PlantPot"),
+    ("PlantPot", None, "nothing within a hand"), ("built in", "Paving", "no bed's rim"), ("built in", "Bed", None), ("joint", "Paving", None)])
+def test_a_plants_foot_is_never_on_paving(monkeypatch, fixture, model, words):
+    from tools.places import own_bases
+    tris = {"Paving": slab(35, 400), "PlantPot": slab(35, 20), "Bed": np.concatenate([slab(35, 60), slab(0, 400)])}
+    monkeypatch.setattr("tools.places.look.outline.model_tris", lambda m, wood=False: tris.get(m))
+    monkeypatch.setattr(own_bases, "KIT_STATICS", {k: {"kit": k, "bounds": [[-400, -400, 0], [400, 400, 35]]} for k in tris})
+    row, = kit_plants.rows([{**FERN, "at": [0, 0, .5], "fixture": fixture, "why": "a test"}], "p", "Inn")
+    live = [row] + ([{"id": "p.m", "base": model, "kind": "static", "pos": [0, 0, 0], "rot": [0, 0, 0]}] if model else [])
+    got = kit_plants.footing(live, {k: {"model": k} for k in tris})
+    assert not got if words is None else len(got) == 1 and words in got[0]
+
+
+def test_a_joint_says_where_the_record_marks_it():
+    with pytest.raises(SystemExit, match="record marks it"):
+        kit_plants.rows([{**FERN, "fixture": "joint"}], "p", "exterior")

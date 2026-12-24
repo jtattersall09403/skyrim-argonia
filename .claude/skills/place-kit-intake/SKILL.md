@@ -128,6 +128,10 @@ the kit changes a row, plant a place again, alone:
 
 `python -m tools.places.kit_plants <place> [--draft <the kit's draft folder>] [--rooms A,B] --write`
 
+A plant stands only on bare earth, in a pot or a bed, or in a joint of the paving that the space's record marks as planted
+(`fixture` `joint`, with `why`). The draft check fails a row whose foot is on paving or a floor. Flowers or grass all over
+a square are not plant rows: they are grass growing up through the paving (section 5, "Under paving").
+
 A kind or a size no held plant fits stops the intake, and the row goes back to the kit agents. A city whose export still
 holds plants of its own, or pots with nothing in them, goes back the same way
 (`python kits/core/lite/plants.py check cities/<city>/draft` in the kit repository lists them). A better held plant for a

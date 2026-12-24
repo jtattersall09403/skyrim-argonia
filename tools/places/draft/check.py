@@ -523,6 +523,10 @@ def _check(place_id: str, bundles: Path, places: Path, gives: list | None, mode:
             fired += fires.faults(rrefs, bases, None, room=room,
                                   on_ship=fires.aboard(json.loads(sj.read_text()) if sj.exists() else None))
     bad += fires.ratchet(fired, pdir)
+    # 15e. no kit plant with its foot on paving or a floor (tools/places/kit_plants.py)
+    from tools.places import kit_plants
+    for room, rrefs in {**built_spaces, "exterior": refs}.items():
+        bad += kit_plants.footing(rrefs, bases, "" if room == "exterior" else f" ({room})")
     # 15d. every stall someone's: a service-giver at it by day and goods on it (tools/places/draft/stalls.py)
     from tools.places.draft import stalls
     bad += stalls.faults(built_spaces, bases, io.read_jsonl(pdir / "people.jsonl"))

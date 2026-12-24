@@ -10,13 +10,20 @@ KINDS: the held plants of each kind, one chosen for each row by its id, so a reb
 measured from its own triangles on 2026-12-23, in metres at scale 1: `tall` from its origin to its top, `across` twice the
 radius that holds nine in ten of its points, `scale` the least and most it is laid at, `pot` where its foot is narrow enough
 for one, `low` how far its foot stands over its origin. The two from Black Marsh.esm are there because no bush in flower was
-found in the other mods. A kind or a size this table lacks stops the intake."""
+found in the other mods. A kind or a size this table lacks stops the intake.
+
+A plant stands only on bare earth, in a pot or a bed, or in a joint of the paving that the space's record marks as planted
+(`fixture` `joint`, with `why`), never with its foot on paving or a floor: `footing`, which the draft check runs, reads
+what lies under each foot from the real triangles."""
 from __future__ import annotations
 
 import argparse
 import hashlib
 import json
+import math
 from pathlib import Path
+
+import numpy as np
 
 from tools.places.kit_intake import ROOT, UNITS, room_dir
 
@@ -63,6 +70,9 @@ def rows(plants: list[dict], place: str, space: str) -> list[dict]:
         if p.get("kind") not in KINDS:
             bad.append(f"{who}: no held plant is known for the kind {p.get('kind')!r} ({', '.join(KINDS)})")
             continue
+        if p.get("fixture") == "joint" and not p.get("why"):
+            bad.append(f"{who}: planted in a joint of the paving, and does not say where the space's record marks it (`why`)")
+            continue
         k = choose(p)
         if k is None:
             bad.append(f"{who}: no held {p['kind']} is {p.get('tall')} m tall" + (f" within {p['wide']} m" if p.get("wide") else "")
@@ -76,9 +86,64 @@ def rows(plants: list[dict], place: str, space: str) -> list[dict]:
                     "kind": "tree" if p["kind"] in TREES else "plant",
                     "pos": [round(x, 2), round(y, 2), round(z - k.get("low", 0) * size * UNITS, 2)], "rot": [0, 0, round(spin, 5)],
                     "scale": round(size, 3), "layer": "place", "flags": [], "seat": {"mode": "free"},
-                    "kit": {"plant": p["id"], "grows": p["kind"]}})
+                    "kit": {"plant": p["id"], "grows": p["kind"], "in": p.get("fixture") or "earth"}})
     if bad:
         raise SystemExit("\n".join(bad))
+    return out
+
+
+RING, RIM, SIDES = (.4, .8, 1.2, 1.6, 2.4), .04 * UNITS, 4     # how far out a bed's rim is looked for (m), how high it is, on how many sides of 8
+
+
+def footing(live: list[dict], bases: dict, where: str = "") -> list[str]:
+    """Each kit plant whose foot is on paving or a floor, by the first real triangle under it: one in a pot has that pot
+    under it, one in open earth has nothing the kit built, and one in a bed that is `built in` has a rim round it."""
+    from tools.places.draft.fires import _world
+    from tools.places.own_bases import KIT_STATICS
+    from tools.places.signhang import _ray_mesh
+    out, down, world = [], np.array([0.0, 0.0, -1.0]), {}
+    plants = [r for r in live if (r.get("kit") or {}).get("plant") and not r.get("removed")]
+    held = [r for r in live if r.get("base") in KIT_STATICS and not r.get("removed")] if plants else []
+    for r in plants:
+        inn, who = r["kit"].get("in") or "earth", f"plant {r['id']}{where}"
+        if inn == "joint":
+            continue
+        low = next((k.get("low", 0) for ks in KINDS.values() for k in ks if k["base"] == r["base"]), 0)
+        foot = np.asarray(r["pos"], float) + [0, 0, low * float(r.get("scale") or 1) * UNITS]
+        near, span = [], RING[-1] * UNITS + 1
+        for q in held:
+            b = KIT_STATICS[q["base"]]["bounds"]
+            if math.dist(q["pos"][:2], foot[:2]) > float(q.get("scale") or 1) * max(math.hypot(x, y) for x in (b[0][0], b[1][0]) for y in (b[0][1], b[1][1])) + span:
+                continue
+            if q["id"] not in world:
+                world[q["id"]] = _world(q, bases)
+            W = world[q["id"]]
+            if W is not None:
+                lo, hi = W.min(1), W.max(1)
+                W = W[((lo[:, :2] <= foot[:2] + span) & (hi[:, :2] >= foot[:2] - span)).all(1)]
+                if len(W):
+                    near.append((KIT_STATICS[q["base"]]["kit"], W))
+
+        def under(x: float, y: float, up: float) -> tuple[float, str] | None:
+            hits = [(d, key) for key, W in near if (d := _ray_mesh(np.array([x, y, foot[2] + up]), down, W)) is not None]
+            return (foot[2] + up - min(hits)[0], min(hits)[1]) if hits else None
+        at = under(foot[0], foot[1], 14.0)
+        on = at if at and at[0] >= foot[2] - 14.0 else None       # what it stands on, within a hand of its foot
+        if inn == "earth":
+            if on:
+                out.append(f"{who}: its foot is on {on[1]}, which the kit built: a plant stands on bare earth, in a pot or a bed, "
+                           f"never on paving or a floor")
+        elif not on:
+            out.append(f"{who}: nothing within a hand under its foot; `at` in the kit's `plants` is the soil in {inn}")
+        elif inn != "built in":
+            if on[1] != inn:
+                out.append(f"{who}: its foot is on {on[1]}, not in its {inn}")
+        else:
+            ways = [(math.cos(a), math.sin(a)) for a in np.arange(8) * math.pi / 4]
+            rims = sum(any((h := under(foot[0] + c * d * UNITS, foot[1] + s * d * UNITS, 60.0)) is None or abs(h[0] - on[0]) > RIM
+                           for d in RING) for c, s in ways)
+            if rims < SIDES:
+                out.append(f"{who}: its foot is on the open floor of {on[1]}, with no bed's rim round it")
     return out
 
 
