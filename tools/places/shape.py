@@ -311,6 +311,31 @@ def model(name: str | None, lo=None, hi=None) -> Model:
 
 
 # ---------- a piece in its pose ----------
+BIG = 2000        # columns: a piece as large as a room's shell
+_SORTED: dict = {}    # the last few such clouds in the world, sorted along x
+
+
+class Near:
+    """A posed piece whose P and N are the points of it inside a box, in the piece's own order; all else is the piece's."""
+    def __init__(self, s: "Posed", lo, hi):
+        k = (id(s._mod), s.M.tobytes())
+        if k not in _SORTED:
+            P = s.P
+            o = np.argsort(P[:, 0], kind="stable")
+            while len(_SORTED) >= 3:
+                _SORTED.pop(next(iter(_SORTED)))
+            _SORTED[k] = (s._mod, P[o], s.N[o], o)       # the model is held, so its id is nobody else's
+        _m, P, N, o = _SORTED[k]
+        a, b = np.searchsorted(P[:, 0], lo[0], "left"), np.searchsorted(P[:, 0], hi[0], "right")
+        q = P[a:b]
+        at = a + np.flatnonzero((q[:, 1] >= lo[1]) & (q[:, 1] <= hi[1]) & (q[:, 2] >= lo[2]) & (q[:, 2] <= hi[2]))
+        at = at[np.argsort(o[at], kind="stable")]
+        self._s, self.P, self.N = s, P[at], N[at]
+
+    def __getattr__(self, k):
+        return getattr(self._s, k)
+
+
 class Posed:
     """A piece's shape in the world. Grid cells are world-aligned CELL squares keyed (i, j) = floor(x / CELL)."""
     def __init__(self, p: dict):
@@ -349,6 +374,11 @@ class Posed:
         5.4 (2026-12-08: 2,703 pieces posed; the models themselves 0.28 GB). The same arithmetic, so the same answer."""
         mod, M = self._mod, self.M
         return mod.P.astype(float) @ M[:3, :3].T + M[:3, 3] if len(mod.cols) else np.zeros((0, 3))
+
+    def near(self, lo, hi) -> "Posed | Near":
+        """Itself with only the part of its cloud inside a box, for a caller that asks what of a whole building's shell
+        reaches one small thing: the last few big clouds asked of lie sorted along x. A small piece is given back whole."""
+        return Near(self, lo, hi) if len(self._mod.cols) >= BIG else self
 
     @property
     def N(self) -> np.ndarray:

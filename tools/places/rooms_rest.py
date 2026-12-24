@@ -18,7 +18,11 @@ rows: the owner's city kit placed them as built) and never a source room's own a
 from __future__ import annotations
 
 import copy
+import json
 from pathlib import Path
+
+
+SAME = 1.0     # a cut no more than this deeper than the maker's own is the maker's
 
 
 def judge(sc, also: set | None = None, only: set | None = None) -> list[dict]:
@@ -39,7 +43,8 @@ def judge(sc, also: set | None = None, only: set | None = None) -> list[dict]:
     out += [{"id": b["id"], "rule": "cuts", "into": b["into"],
              "text": f"{b['id']} ({b.get('edid')}) cuts {b['depth']:.0f} units into {b['into']} ({b.get('into_edid')}) "
                      f"in room {space}: settle it " + fix.format(b["id"])}
-            for b in interiors.bleeders(sc.pieces, of=mine) if b["id"] in mine or b["into"] in mine]
+            for b in _not_its_makers(sc, [b for b in interiors.bleeders(sc.pieces, of=mine)
+                                          if b["id"] in mine or b["into"] in mine])]
     out += [{"id": p["id"], "rule": "use", "into": u,
              "text": f"{p['id']} ({p.get('edid')}) in room {space} cannot be used: {u}: place it again " + fix.format(p["id"])}
             for p in sc.pieces if p["id"] in mine and p.get("kind") in ("furniture", "container")
@@ -48,6 +53,30 @@ def judge(sc, also: set | None = None, only: set | None = None) -> list[dict]:
              "text": f"{b['id']} ({b.get('edid')}) in room {space} is in the way: "
                      f"{b.get('blocks')}: place it again " + fix.format(b["id"])}
             for b in interiors.blocking(sc.pieces, interiors._arrivals(sc), mine, hearths=interiors._hearths(sc)) if b["id"] in mine]
+    return out
+
+
+def _not_its_makers(sc, cuts: list[dict]) -> list[dict]:
+    """The cuts the hand made: a cut between two pieces of the source room that its maker's own two pieces make as deep
+    at their own poses (a crate swapped where it stood in the floor it already cut) is the maker's arrangement."""
+    src, of = getattr(sc, "maker_src", None), (getattr(sc, "info", None) or {}).get("copy_of")
+    if not (cuts and src and of):
+        return cuts
+    from tools.places import interiors
+    f = Path(src) / "spaces" / of.split("/", 1)[-1] / "refs.jsonl"
+    if not f.is_file():
+        return cuts
+    maker = {r["id"]: r for r in map(json.loads, f.open())}
+    row = lambda i: maker.get((sc.refs.get(i) or {}).get("src") or i)  # noqa: E731
+    out = []
+    for c in cuts:
+        pair = [row(c["id"]), row(c["into"])]
+        if all(pair):
+            pieces = [p for p in (sc.piece(r) for r in pair) if p]
+            was = [b["depth"] for b in interiors.bleeders(pieces)] if len(pieces) == 2 else []
+            if was and max(was) >= c["depth"] - SAME:
+                continue
+        out.append(c)
     return out
 
 

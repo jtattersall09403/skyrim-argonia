@@ -73,7 +73,11 @@ class Ground:
         post = np.zeros(tuple(n), bool)
         if math.isfinite(self.roof):
             from .geom import in_parts
-            q = np.concatenate([p.reshape(-1, 3) for _, p in in_parts(body.tris, step=CELL / 2)])
+            T = body.tris
+            lo_, hi_ = np.minimum(np.minimum(T[:, 0], T[:, 1]), T[:, 2]), np.maximum(np.maximum(T[:, 0], T[:, 1]), T[:, 2])
+            a, b = self.lo * CELL, (self.lo + n) * CELL
+            T = T[(lo_[:, 2] < self.roof - 0.02) & (hi_[:, 2] > z + 0.02) & (lo_[:, :2] < b).all(1) & (hi_[:, :2] >= a).all(1)]
+            q = np.concatenate([np.zeros((0, 3)), *(p.reshape(-1, 3) for _, p in in_parts(T, step=CELL / 2))])
             q = q[(q[:, 2] > z + 0.02) & (q[:, 2] < self.roof - 0.02)]
             ij = np.floor(q[:, :2] / CELL).astype(int) - self.lo
             ok = ((ij >= 0) & (ij < n)).all(1)

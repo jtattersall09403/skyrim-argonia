@@ -1,0 +1,139 @@
+{
+ "save_id": "agent-20261224T162308",
+ "place_id": "gideon",
+ "name": "The Topal Bay Company's banner hung in its own house",
+ "at": "2026-12-24T16:23:08Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "HomeCompany",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.SIGNCOMPANYROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -112.0,
+     209.67,
+     190.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 0.631,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "gideon.F0KHMS8YVCQEQT27RW7PGBJQ5T"
+    },
+    "why": "the Topal Bay Company's banner in its own house, seen from the door",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-24T16:23:08Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HomeCompany",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.SIGNCOMPANYBANNER",
+    "base": "ArgoniaOwn.esp:00D011",
+    "kind": "clutter",
+    "pos": [
+     -112.0,
+     200.21,
+     189.26
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 0.75,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Topal Bay Company's banner in its own house, seen from the door",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-24T16:23:08Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HomeCompany",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.SIGNCOMPANYTIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -81.89,
+     200.15,
+     197.68
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 0.28,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Topal Bay Company's banner in its own house, seen from the door",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-24T16:23:08Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HomeCompany",
+   "call": "fault",
+   "ref": {
+    "id": "gideon.SIGNCOMPANYTIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -142.11,
+     200.15,
+     197.68
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 0.28,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Topal Bay Company's banner in its own house, seen from the door",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-24T16:23:08Z"
+  }
+ ]
+}

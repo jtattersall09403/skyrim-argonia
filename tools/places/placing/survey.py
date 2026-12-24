@@ -305,9 +305,10 @@ class Survey:
         if not self.marks:
             return bool((n[np.abs(n[:, 2]) > 0.7, 2] > 0).mean() > 0.35) if len(n) else True
         o = np.array([[m[0], m[1], m[2] + 0.5] for m in self.marks.values()], "f")
-        rays = Rays(t)
-        d, prim, _ = rays.cast(o, (0, 0, -1), 1.5)
-        got = prim[prim >= 0]
+        lo, hi = o[:, :2].min(0), o[:, :2].max(0)
+        by = np.flatnonzero((t[:, :, :2].min(1) <= hi).all(1) & (t[:, :, :2].max(1) >= lo).all(1))      # what lies under none of them is not asked of
+        d, prim, _ = Rays(t[by]).cast(o, (0, 0, -1), 1.5)
+        got = by[prim[prim >= 0]]
         return bool(len(got) == 0 or (n[got, 2] > 0).mean() >= 0.6)
 
     def surface(self, sid: str) -> Surface:

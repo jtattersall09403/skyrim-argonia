@@ -1274,7 +1274,7 @@ def faults(refs: list[dict], bases: dict, ground=None, bundles: Path | None = No
     if space == "exterior" and ground is not None:
         out += steep_ways_out(refs, ground)
     if space == "exterior":
-        out += hidden_leaves(refs, bases)
+        out += hidden_leaves(refs, bases, ground)
     if frames:
         out += empty_frames(refs, bases, space)
     return out
@@ -1287,12 +1287,15 @@ WAY_WIDTH = 80.0     # read either side of the way's middle as well
 
 
 EYE = 110.0          # the crosshair's height over a standing player's feet
+SWUM = 120.0         # a swimmer's eye this far off a drowned leaf's face
 
 
-def hidden_leaves(refs: list[dict], bases: dict) -> list[str]:
+def hidden_leaves(refs: list[dict], bases: dict, ground=None) -> list[str]:
     """Every outside load door whose leaf the crosshair cannot reach from its own approach: the line from the eye over
     its arrival to the middle of the leaf passes through another piece's real triangles (a pillar, a wall, a beam), so
-    the game gives no prompt and the door cannot be opened."""
+    the game gives no prompt and the door cannot be opened. A door under the water is swum to (`ground.swum_to`) and
+    its arrival is its way out at the surface: its leaf is read from SWUM off either face of it, and hidden only when
+    neither sees it."""
     from tools.places import signhang
     out = []
     solid = [r for r in refs if r.get("kind") in BUILT and r.get("pos") and not r.get("removed")]
@@ -1304,13 +1307,20 @@ def hidden_leaves(refs: list[dict], bases: dict) -> list[str]:
         if got is None or not len(got[0]):
             continue
         mid = got[0].mean(0)
-        eye = np.asarray(a, float) + np.array([0.0, 0.0, EYE])
-        tip = mid + (eye - mid) / max(float(np.linalg.norm(eye - mid)), 1e-6) * 6.0   # just in front of the leaf
-        for r in solid:
-            if r is d or float(np.linalg.norm(np.subtract(r["pos"][:2], d["pos"][:2]))) > 1500:
-                continue
-            T = signhang._mesh(r, bases)
-            if T is not None and signhang._seg_hits(eye, tip, T):
+        if ground is not None and ground.swum_to(d["pos"]):
+            pts = np.asarray(got[0], float)
+            n = np.linalg.svd(pts - mid, full_matrices=False)[2][2]     # the leaf's thin way: out of its face
+            half = float(np.abs((pts - mid) @ n).max())
+            eyes, off = [mid + n * SWUM, mid - n * SWUM], half + 6.0
+        else:
+            eyes, off = [np.asarray(a, float) + np.array([0.0, 0.0, EYE])], 6.0
+        near = [(r, T) for r in solid if r is not d
+                and float(np.linalg.norm(np.subtract(r["pos"][:2], d["pos"][:2]))) <= 1500
+                and (T := signhang._mesh(r, bases)) is not None]
+        tips = [mid + (eye - mid) / max(float(np.linalg.norm(eye - mid)), 1e-6) * off for eye in eyes]
+        shut = [next((r for r, T in near if signhang._seg_hits(eye, tip, T)), None) for eye, tip in zip(eyes, tips)]
+        if all(r is not None for r in shut):
+            for r in shut[:1]:
                 name = (bases.get(r.get("base")) or {}).get("edid") or r.get("base")
                 out.append(f"door {d['id']}: its leaf is hidden from its approach behind {r['id']} ({name}): the "
                            f"crosshair cannot reach it from its arrival, so the game gives no prompt")

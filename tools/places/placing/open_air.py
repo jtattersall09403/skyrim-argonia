@@ -122,11 +122,17 @@ CLEARS = 0.7          # m about a thing: a clump is a metre and more across
 LOW = 1.5             # m: a grass or a flower lower than this gives way to what is set down on it
 
 
+def promised(place: str) -> set:
+    """The rows a promise of the place points at: a harvested thing on a deck is a flower to the catalogue and treasure to the record."""
+    f = Path(__file__).resolve().parents[3] / "newworld/places" / place / "promises.jsonl"
+    return {i for x in (f.read_text().splitlines() if f.exists() else ()) if x.strip() for i in json.loads(x).get("refs") or []}
+
+
 def grown_over(place: str, things: list, origin, sizes: dict) -> list:
     """The low plants our own dressing put where a thing is to stand: a person clears the ground he sets his table on."""
     from tools.places.draft_bundle import catalogue
-    cat, out = catalogue(), []
-    plants = [r for r in ours_of(place) if not r.get("kit") and (b := cat.get(r["base"]) or {}).get("kind") in ("plant", "tree", "groundcover")
+    cat, out, said = catalogue(), [], promised(place)
+    plants = [r for r in ours_of(place) if r["id"] not in said and not r.get("kit") and (b := cat.get(r["base"]) or {}).get("kind") in ("plant", "tree", "groundcover")
               and b.get("bounds") and b["bounds"][1][2] * float(r.get("scale") or 1) < LOW * UNITS]
     at = np.array([r["pos"] for r in plants], float).reshape(-1, 3)
     for t in things:

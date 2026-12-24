@@ -131,3 +131,13 @@ def test_a_skinned_banner_row_carrying_a_tilt_fails_the_check(monkeypatch):
             {"id": "b2", "base": "x", "pos": [0, 0, 0], "rot": [0, 0, 1.0]}]
     got = signhang.faults(refs, {"x": {}})
     assert len(got) == 1 and got[0].startswith("banner b1: a skinned cloth tilted 27 degrees")
+
+
+def test_a_hanging_in_a_room_is_kept_to_its_own_wall():
+    import numpy as np
+
+    from tools.places.signhang import near_wall
+    wall = np.array([[[0, 0, 0], [10, 0, 0], [0, 0, 10]]], float)          # facing north from y 0
+    other = wall + [0, 150, 0]
+    got = near_wall(np.concatenate([wall, other]), (0, 0, 5), 0.0)
+    assert len(got) == 1 and got[0][0][1] == 0

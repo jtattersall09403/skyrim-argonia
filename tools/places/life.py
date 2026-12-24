@@ -266,7 +266,7 @@ def target_faults(P: dict, cap: int = dpeople.TARGET_CAP) -> list[str]:
 
 
 ROLL_ROOMS = re.compile(r"ship|boat|barge|dock|safe ?house|barracks|longhouse|tent|cave", re.I)
-CAMP_KINDS = {"outpost", "camp", "tribal-camp", "outlaw-camp", "fort", "mine"}
+CAMP_KINDS = {"outpost", "camp", "tribal-camp", "outlaw-camp", "fort", "mine", "shipwreck"}
 
 
 def bed_faults(P: dict, kind: str | None = None) -> list[str]:

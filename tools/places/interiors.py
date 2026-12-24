@@ -204,6 +204,7 @@ def shell_cut_depth(s, b, margin: float = BLEED) -> float:
     from tools.places import shape
     if shape.boxes_apart(s, b):
         return 0.0
+    s = s.near(b.lo, b.hi)
     wall = _wall_through(s, b, margin)
     if cut_depth(b, s, margin) <= margin:
         return wall
@@ -942,8 +943,10 @@ def _as_its_maker_set_it(sc) -> set[str]:
            if r.get("pos") and not r.get("removed") and not r.get("added")}
     if not (src and of and own):
         return set()
-    out = set()
-    with open(Path(src) / "spaces" / of.split("/", 1)[-1] / "refs.jsonl") as f:
+    out, at = set(), Path(src) / "spaces" / of.split("/", 1)[-1] / "refs.jsonl"
+    if not at.exists():        # a kit's room: the cell it names lends its light and sound, and its maker set nothing in it
+        return out
+    with open(at) as f:
         for line in f:
             m = json.loads(line)
             r = own.get(m["id"])
@@ -1259,7 +1262,8 @@ def blocking(pieces: list[dict], arrivals=(), mine: set | None = None, tris=None
             k = ln.argmax(0)
             a = np.stack([A[r, ij[c][0]] for r, c in enumerate(k)])
             b = np.stack([A[r, ij[c][1]] for r, c in enumerate(k)])
-            best = _seg_dist_min(S, a, b)
+            ab = np.unique(np.concatenate((a, b), 1), axis=0)       # a wall's many faces stand on few lines, and a corner is many triangles' own
+            best = _seg_dist_min(np.unique(S, axis=0), ab[:, :2], ab[:, 2:])
         if best > BED_WALL:
             out.append({"id": p["id"], "edid": p.get("edid"), "rule": "free", "blocks": "no wall within " + _say(BED_WALL) + " of its sides or ends",
                         "dist": None if best == math.inf else round(best, 1),

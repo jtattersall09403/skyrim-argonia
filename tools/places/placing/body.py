@@ -15,6 +15,7 @@ from dataclasses import dataclass, field
 import numpy as np
 
 from .geom import Rays, in_parts, normals
+from .kept import kept
 
 GRID = 0.02
 CLIMB = 0.12           # a surface that rises more than this from one part to another is a slope, no top
@@ -81,8 +82,15 @@ class Body:
         from tools.places import layout
         key = (base, tuple(tip) if tip else None)
         if key not in _KNOWN:
-            m = layout.measure(base)
-            b = Body.measure(str(m.get("edid") or base), layout.shape_of(m, key[1]))
+            def made():
+                from . import lay
+                m = layout.measure(base)
+                b = Body.measure(str(m.get("edid") or base), layout.shape_of(m, key[1]))
+                lay.boards(b)
+                b._rays = b.tris = None         # both follow from the piece's own triangles
+                return m, b
+            m, b = kept("shape", base, key[1], ("body.py", "lay.py", "geom.py", "../layout.py", "../look/outline.py"), made)
+            b.tris = np.asarray(layout.shape_of(m, key[1]), float).reshape(-1, 3, 3)
             b.rays()
             _KNOWN[key] = (m, b)
         m, b = _KNOWN[key]

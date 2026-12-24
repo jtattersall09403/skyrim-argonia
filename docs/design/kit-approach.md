@@ -61,7 +61,7 @@ held piece that looks right? Is it what gives this place its character? Methods 
 ## Step 3: the pass
 
 1. Draw the twelve stands: streets, ways in, water side, main square, the high view. Always the same eyes.
-2. One reader sitting with no brief says what looks wrong first. The whole scene is judged, never a part alone. A
+2. One reader sitting with no brief, a subagent the kit's own session starts, says what looks wrong first. The whole scene is judged, never a part alone. A
    picture of a part on a bench helps its maker and is never evidence.
 3. Mend what the 90 per cent bar cures ([place-system](../../.claude/skills/place-system/SKILL.md), The 90 per cent
    bar), at the level those faults share, and remake only what they touch. The rest is listed "left at 90".
