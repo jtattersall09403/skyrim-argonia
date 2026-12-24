@@ -6,6 +6,9 @@ stale; re-check before relying on one. Many files were written as lane hand-offs
 their facts and ignore their process. Black Marsh & Valenwood (BM&V) is a mod we depend on, so the files about it
 are about a source of places and pieces for ours.
 
+`places-of-wonder.md` is how Breath of the Wild, Tears of the Kingdom and Morrowind made their places, with what the lore documents
+about Black Marsh; `place-names.md` is how each people of the province names a place, with the Jel lexicon.
+
 | Folder | What is in it |
 |---|---|
 | `machines/` | streaming and hosting costs, the play machine's setup and the stack journal (install history, g4dn frame time is CPU-bound), the owner's three early play tests, S3 request cost, the gamepad and touch mapping (`lane-mobile-17.md`), and the per-chunk notes under `play-machine-chunks/` |

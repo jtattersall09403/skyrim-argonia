@@ -181,11 +181,9 @@ them; obey them. Canon shape, for reference:
 - **Dunmer**: two- or three-syllable given + house name — Bolvyn Venim, Divayth
   Fyr, Odral Helvi.
 
-**Place names** follow the per-region naming register in
-world/sources/catalogue/README.md.
-A character's speech and their region's place names must sound like the same
-world: do not write a "Bundle Racks" pirate speaking in the Hist heartland's
-definite-article abstractions.
+**Place names** follow the rules in [places of wonder](../../../docs/design/places-of-wonder.md), "Names": who gave the name
+decides its language, and every word of it is attested. A character's speech and their region's place names must sound like the
+same world.
 
 ### 1.6 What we never do
 

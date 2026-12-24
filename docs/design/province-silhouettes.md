@@ -6,8 +6,7 @@ completely including their type, as long as you obey all my rulings and work tow
 all the records and data correctly." On what may be written: "we need to only promise things that are deliverable with
 our new kit-based approach".
 
-What makes a minor place worth finding is [minor-places](minor-places.md), and its measure is the ten in
-[minor-places-models](minor-places-models.md). This page says what makes a place recognisable, what each people builds, what a settlement in the water can be, how the
+What makes a minor place worth finding is [places of wonder](places-of-wonder.md). This page says what makes a place recognisable, what each people builds, what a settlement in the water can be, how the
 difference between places is measured, and which kits the designs need. The design of each place is one row of
 [place_designs.jsonl](../../newworld/sources/styles/place_designs.jsonl), and nothing about how a place is built is
 written anywhere else: the database takes its building style, its "look" and its "built from" from that row. The row's
@@ -192,7 +191,7 @@ only, and nothing comes near them.
 
 ## 7. Changing a design
 
-1. Settle what the place is first ([what a minor place is authored to](minor-places.md)): the design leads, and the outline
+1. Settle what the place is first ([places of wonder](places-of-wonder.md)): the design leads, and the outline
    and any picture made for it are a start that changes with it. Then edit the place's row in `place_designs.jsonl`, the mass
    before the words.
 2. Run `python3 -m tools.newworld.place_designs check`. A pair that is too alike is cured by changing the mass, height or

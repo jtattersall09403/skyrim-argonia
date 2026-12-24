@@ -150,40 +150,42 @@ One researcher per batch of about 30 places, grouped by neighbouring regions, ea
 
 ## A minor place is a discovery
 
-A minor place is every place but a city or a town. Each is a find of its own: strange, exciting, grounded in Black
-Marsh's lore, and remembered by a player who saw it once. [What a minor place is authored to](../../../docs/design/minor-places.md)
-has the owner's words, the sixteen rules and the ten questions; read it whole before the first place of a batch. FORMAT.md
-says which field each answer below is written in. The order is:
+A minor place is every place but a city or a town. Each is a find of its own, wonderful first as a thing to see and walk through,
+and grounded in Black Marsh's lore. What makes one is [places of wonder](../../../docs/design/places-of-wonder.md): ten rules, the
+rules for names, places that pass and fail, and the test. Before the first place of a batch read it whole, then
+[its research](../../../docs/research/places-of-wonder.md), whose Part 3 is the lore to draw from and the hard facts. FORMAT.md says which
+field each answer below is written in. The order is:
 
 1. **What the place must carry.** Read when a player finds it and its role (place-design, "What a minor place gives the
    player"), the records and designs of its neighbours, and its people's and region's lore. Where the main quest comes here
    (the `placements` rows of `newworld/story/quests/main/` anchored at the place, and the line pages in
    `story/design/quests/lines/`), list what it needs of the place: the people, rooms, things and ways in, and what has to be
    true there at each stage. The design is built to deliver that list, and the record says each thing on it.
-2. **The one thing.** From how these people live and what the swamp does here, find what is here and nowhere else: grown,
-   shed, hunted or inherited, strange with a logic of its own, and something the player does, takes or sees happen. It is
-   said in one breath and never as a riddle. A fee, an office, a count or a guard's duty is never it.
+2. **The one thing.** Start from the ground and from whose place it is: the tribe's or people's own row in `story/lore/tribes.md` or
+   its topic file, the region's page, and what the water, the beasts and the plants do there. Pick one documented thing, open its
+   source, and write the sentence of rule 2: the lore has X; here, because of Y, it is X with one thing changed. The change makes a
+   form that a kit builds. Where nothing comes, go back to the lore for another X; never add a marvel to an ordinary place.
 3. **Above and below.** The kind says only how much stands above the ground, and changes where the design wants another. What
    lies under is designed for this place, of whatever size the idea asks for, and is a different sort of space from what shows.
 4. **The outline, from the ground up.** The one thing gives the place its largest mass, and that mass is like no other
    place's. An outline or a picture already made for it is a start, changed freely: the design leads
    ([province-silhouettes](../../../docs/design/province-silhouettes.md), "Changing a design").
-5. **What is happening now, the custom a stranger would break, and the sound, light or smell** found nowhere near. The reason
-   for the strange thing is left to be pieced together on the spot; the people there find it ordinary.
+5. **What is happening now, what people do there, and the sound, light or smell**, each a consequence of the form (rule 9). Write who or
+   what made the place and where a player finds that out (rule 4).
 6. **What it is**, in two to seven plain words that say the one thing, never the kind alone. The Atlas shows it in place of
    the kind, on the map, in the lists and in the search.
-7. **The name** promises the one thing. A Project Tamriel name stays or is changed a little. An Argonian name is good where the
-   people call it so themselves; then the traveller's name leads and theirs is an alias. At most six places of ours end in one
-   type word (Post, Camp, Farm, Station).
+7. **The name.** A name on Project Tamriel's map or in the lore stays. For any other, settle who gave it and when, build it from that
+   people's attested words ([how places are named](../../../docs/research/place-names.md)) and write `name_from` as you choose it.
+   At most six places of ours end in one type word (Post, Camp, Farm, Station).
 8. **The summary**, two to four short sentences that open on the thing itself, never on "X is a ...", and leave one plain fact
    open. Read its neighbours' summaries before and after: no two take the same shape.
 9. **The give to go there for.** Mark one give `"sharp": true`: a thing to carry away that belongs to this place alone, a service
    or knowledge acted on, fit for its role and unlike the marked give of the places next to it. Its detail says what it is and
    by whom or from where, never "boss chest" and never a view. Its kind is one of the `kinds` of `give_kinds.json`, never
    `follower` (the game has no companions).
-10. **The test.** Put the ten questions to the record, then have a fresh reader do the same with no word of yours. A record that
-    fails one is designed again from step 2. Authoring has no 90 per cent stop: it is finished when every answer is right and
-    every sentence can be built.
+10. **The test.** Put the eleven questions of places-of-wonder to the record, then have a fresh reader do the same with no word of
+    yours. A record that fails one is designed again from step 2. Authoring has no 90 per cent stop: it is finished when every
+    answer is right and every sentence can be built.
 
 A change to one part is carried through all of them: record, design row, gives, dangers, travel, quests that send a player there
 ([consistency](../../../docs/design/consistency.md)).
@@ -192,8 +194,8 @@ A change to one part is carried through all of them: record, design row, gives, 
 marked give repeats another's; `python3 -m tools.newworld.discovery tricks` lists each place's
 five tricks (mass, odd thing, what is under, what the player does, what is taken) and any two that are alike, and is read
 before the one thing is settled; `python3 -m tools.newworld.discovery measure` counts how alike the minor places are.
-[Ten places authored whole](../../../docs/design/minor-places-models.md) are the measure, and every promise is worded as
-[what the engine does](../../../docs/research/skyrim/minor-place-promises.md) allows.
+`python3 -m tools.newworld.place_names check --base origin/main` fails a name with no derivation or with a word that nobody has
+attested. Every promise is worded as [what the engine does](../../../docs/research/skyrim/minor-place-promises.md) allows.
 
 ## Finish
 

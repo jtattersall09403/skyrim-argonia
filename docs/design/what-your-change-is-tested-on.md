@@ -99,6 +99,10 @@ command (`git rebase origin/main`, then `python -m tools.places refresh <place>`
   (`trick`) is another place's, that speaks anywhere of tolls, tallies, records or dues, that promises a thing that moves, or whose marked give is missing, scenery, a
   bare "boss chest" or the same as a neighbour's. `... discovery tricks` lists what every place has taken already. Its cure is the one thing found only there (place-research, "A minor
   place is a discovery"), never a synonym.
+- Every name we give a minor place is grounded (**place names**): `~/.argonia/venv/bin/python -m tools.newworld.place_names check --base
+  origin/main` (seconds), run by `make land` on a change to a record. It fails a changed name with no `name_from`, a Jel or Ayleid
+  word that docs/research/place-names.md does not list with a meaning, a word that the derivation leaves out, and a name used
+  twice. Its cure is a name from attested words (docs/design/places-of-wonder.md, "Names"), never a gloss for a sound we liked.
 - Every place has a design whose outline is no other place's: at most 0.80 alike in the province and 0.70 among its eight
   nearest, no mass in the air, every field written (**place designs**): `python3 -m tools.newworld.place_designs check`
   (about half a minute), run by `make land` on a change to the designs or the place records. A pair too alike is cured by the mass, height

@@ -1095,6 +1095,10 @@ def main(argv=None) -> int:
                   [_py(), "-m", "tools.newworld.discovery", "check", "--base", a.base or "HEAD"],
                   "python -m tools.newworld.discovery check --base <base> lists each repeat: write the one thing found only "
                   "there (place-research, A minor place is a discovery)")
+    if ok and any(p.startswith("newworld/sources/research/places/") or p == "tools/newworld/place_names.py" for p in paths):
+        ok = step("every new place name grounded", [_py(), "-m", "tools.newworld.place_names", "check", "--base", a.base or "HEAD"],
+                  "python -m tools.newworld.place_names check --base <base> lists each name: build it from attested words and write "
+                  "`name_from` (docs/design/places-of-wonder.md, Names)")
     if ok and any(p in ("newworld/sources/styles/place_designs.jsonl", "newworld/sources/styles/place_checks.jsonl", "tools/newworld/place_designs.py", "tools/newworld/outlines.py",
                         "newworld/places/kits.jsonl", "newworld/story/data/db/place.jsonl")
                   or p.startswith("newworld/sources/own/kit_statics/") for p in paths):

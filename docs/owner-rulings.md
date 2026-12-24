@@ -2418,3 +2418,8 @@ Owner, #131, 2026-12-19. Each is also a row in `docs/rulings-index.jsonl`.
 - "Thornmoth from jetty still on the gallery from 2:44pm looks very basic, has it been fixed since? / Fort Thornmoth - yeah and like all the materials stuff looked really basic too, I don't know how this slipped through? Aren't the thorn agents owning and iterating it?"
 - A kit's hand-over is judged by its pictures, not its counts (the lead's reading): it carries one clean picture of every district, outwork, outlying building and room, each read by a reader with no brief for its form and its materials, and what looks basic is cured before it is taken in. An outlying building gets the same work as the city's own streets.
 - `tools/handover.py` in the kit repository lists and checks them; `kit_intake data` and `rooms` refuse an export that lacks them (place-kit-intake, section 1).
+
+## 2026-12-24: how a place is named (chat)
+
+- "I'm also suspicious of the names being invented for some of the minor places too, what is that grounded in? Anything? Sort it"
+- A place keeps its name on Project Tamriel's map or in the lore. A name of ours is built from the attested words of whoever gave it, with the derivation in the record's name_from; who named it and when decides the language; plain English is for a thing seen, an owner or what is done there; nothing is made up for its sound, and names already given that fail are changed. docs/design/places-of-wonder.md, Names; evidence docs/research/place-names.md; check python -m tools.newworld.place_names.

@@ -57,9 +57,11 @@ part in a playthrough", before its source is chosen or its rooms planned. The ev
    scale (`newworld/sources/stock/scale.json`; floors in `docs/design/landmark-rewards.md`); nothing is levelled
    against the player ([0035](../../../docs/decisions/0035-nothing-is-levelled-against-the-player.md)), so a hard place
    near the start keeps its full band and its full reward.
-4. **Not a second copy**: the design is built on the one thing that is found only there and on the give marked sharp,
-   both in the record ([place-research](../place-research/SKILL.md), "A minor place is a discovery"). Where the design
-   finds a better one, the record is changed first and `python3 -m tools.newworld.discovery check` run on it.
+4. **The form that is the wonder**: the design is built on the record's one thing and on the give marked sharp, by the rules of
+   [places of wonder](../../../docs/design/places-of-wonder.md). The mass, the way in and the thing a player does there with his body
+   are designed first; every room, custom and hook follows from them, and nothing in the design contradicts that page's hard facts
+   or needs a second marvel. Where the design finds a better idea, the record is changed first ([place-research](../place-research/SKILL.md),
+   "A minor place is a discovery") and `python3 -m tools.newworld.discovery check` run on it.
 5. **Hooks only** for its minor local quests, until the owner asks for them to be written.
 
 ## The yardsticks

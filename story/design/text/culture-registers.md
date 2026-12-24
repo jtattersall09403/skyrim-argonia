@@ -115,9 +115,8 @@ Applies across race. This is the layer that stops "all Dunmer sound alike".
 
 ## 3. REGION layer — the eight zones, for anyone who lives there
 
-These are the same eight zones as the place catalogue's naming register
-(world/sources/catalogue/README.md),
-so how a place is *named* and what its people *talk about* stay in agreement.
+How a place is named follows from who named it ([places of wonder](../../../docs/design/places-of-wonder.md), "Names"); the words
+below are for what its people talk about.
 **A region row is idiom and subject matter, not a race.** An Imperial fisher in
 `saxhleel-coast` uses the coast's words; a Khajiit smuggler in
 `imperial-penal-south` knows the cordon's paperwork by name.

@@ -90,6 +90,12 @@ give `facing_deg`, 0 north, clockwise), `shore-access`, `island`, `rise` (stands
 `seabed` (on the floor under the water). Settlements need a `flat-pad` of their footprint; caves, mines and dungeon
 ruins with an entrance into the ground need `entrance-in-slope`; places on the water need `shore-access`.
 
+Where the name comes from (`name_from`, every minor place; the rules are docs/design/places-of-wonder.md, "Names"): `{"from": "map"}` for
+a name on Project Tamriel's map (with `tweak`, what was changed, where it is not letter for letter), `{"from": "lore", "source": "<page>"}`,
+or `{"from": "built", "by": "<who gave it and when>", "language": "jel | ayleid | dunmer | imperial | english", "words": [{"word", "means",
+"source"}], "means": "<the whole>", "like": "<a lore name of the same pattern, and its page>"}`. A word may have its own `language`, `person`
+for somebody's name. `python3 -m tools.newworld.place_names check` reads it.
+
 Population (people living there in 4E 201, at Skyrim's scale: Solitude has about 70 named residents): an
 early estimate, as `footprint_radius_m` is; 0 for a ruin or wild place. Neither binds anybody and no check holds either
 to a range: the place as designed and built sets both, and the record is then rewritten to it (`python -m tools.places
@@ -134,7 +140,7 @@ tools read the two files joined (`place_designs.rows`).
 
 No field speaks of tolls, tallies, records, clerks, weighing or dues, and none promises that a thing of the place moves.
 The build derives its role (early help, waypost, early warning or later goal) with the reason, and the Atlas shows it all.
-Ten places written in full are the models: docs/design/minor-places-models.md.
+What each has to be is docs/design/places-of-wonder.md, with worked examples that pass and fail.
 
 ## Gives
 
