@@ -199,7 +199,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "Smoke stands from the ridge of a long turf barn west of Seafalls after sunset. Fleshflies rise from the ditches of the salt meadow at that hour and give guar a skin rot called sloughskin. The herd is shut inside in the smoke until the flies are gone.",
+   "summary": "Smoke stands from the ridge of a long turf barn west of Seafalls after sunset. Fleshflies rise from the ditches of the wet meadow at that hour and give guar a skin rot called sloughskin. The herd is shut inside in the smoke until the flies are gone.",
    "name_from": {
     "from": "built",
     "by": "the people of Seafalls, who see the smoke at dusk",
@@ -233,7 +233,7 @@
     },
     {
      "aspect": "people",
-     "text": "A householder, his wife, his grown son and two hands. With them is Jeen-Wei, an Argonian herder who works off an Owing, days of labour for a debt. Whoever leaves the door open at dusk is shouted at.",
+     "text": "A householder and his grown son, who are early sleepers. Jeen-Wei herds for them to work off an Owing, days of labour for a debt. Whoever leaves the door open at dusk is shouted at.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -356,7 +356,7 @@
     "basis": "planned",
     "reasoning": "All are Argonians of the people who built the place.",
     "counts": {
-     "ArgonianRace": 6
+     "ArgonianRace": 3
     },
     "why": {}
    },
@@ -1243,7 +1243,7 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "the household's strongbox behind the humming door, with elven arms and jewels",
+     "detail": "the household's strongbox behind the humming door, with elven arms and river pearls",
      "count": 1
     },
     {
@@ -1433,7 +1433,7 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "the boss's chest beside the stair to the bowl, with elven arms, gold and jewels",
+     "detail": "the boss's chest beside the stair to the bowl, with scaled armour and gold",
      "count": 1
     },
     {
@@ -2062,7 +2062,7 @@
     },
     {
      "aspect": "under",
-     "text": "Her hold is red and ribbed like the inside of a jar. The kiln's fire-tunnels spread like fingers below her, tall enough to walk in and black with glaze. Footsteps ring in both.",
+     "text": "Her hold is red and ribbed like the inside of a jar. The kiln's fire-tunnels spread like fingers below her, tall enough to walk in, black with glaze and deep in peat ash. Footsteps ring in both.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2503,7 +2503,7 @@
     },
     {
      "kind": "treasure",
-     "detail": "sixty years of what the dreugh took off torn boats, heaped behind the feeding stone",
+     "detail": "what the dreugh took off torn boats before they were fed, heaped behind the feeding stone",
      "count": 1
     },
     {
@@ -2802,7 +2802,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "The lamp at Seafalls is made of the glowing organs of a wamasu, a reptile that spits lightning. It nested in a half-built tower and boats that steered for its glow were lost. The pilots killed it and hung the organs under its hide. The light is failing.",
+   "summary": "The lamp at Seafalls is made of the glowing organs of a wamasu, a reptile that spits lightning. It nested in a half-built tower and boats that steered for its glow were lost. The pilots killed it and hung the organs under a tarred sail. The light is failing.",
    "name_from": {
     "from": "map"
    },
@@ -2810,7 +2810,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "A broad round stump of a tower under a hunched black hood, stretched on ship's spars. The glow in its mouth is blue-white and does not flicker. A stair goes up the outside. A kitchen and a sleeping room are within. The hide creaks in the wind and the air smells of storms.",
+     "text": "A broad round stump of a tower under a hunched black hood of tarred sail, stretched on ship's spars. The glow in its mouth is blue-white and does not flicker. A stair goes up the outside. A kitchen and a sleeping room are within. The sail creaks in the wind and the air smells of storms.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2840,7 +2840,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Mudcrabs come up from the sea into the cellar.",
+     "text": "Spider crabs come up from the sea into the cellar.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -2851,7 +2851,7 @@
       "title": "story/lore/topics/ecology-encounters-loot.md",
       "locator": "story/lore/topics/ecology-encounters-loot.md:39"
      },
-     "rests": "wamasu organs made into lanterns and wamasu hide into tarps"
+     "rests": "wamasu organs made into lanterns"
     },
     {
      "source": {
@@ -2868,13 +2868,13 @@
    "gives": [
     {
      "kind": "unique-item",
-     "detail": "the Stormhide Shield, of the wamasu's own hide, which resists shock, on the wall of the lamp room",
+     "detail": "the Stormhide Shield, cut from the wamasu's hide, which resists shock, on the wall of the lamp room",
      "count": 1,
      "sharp": true
     },
     {
      "kind": "combat-creature",
-     "detail": "mudcrabs in the cellar",
+     "detail": "spider crabs in the cellar",
      "count": 5,
      "reward": "treasure",
      "setting": "interior"
@@ -2904,9 +2904,9 @@
     "method": "kit",
     "family": "tower stump",
     "shape": "tower",
-    "crown": "the black hide hood of the lamp",
+    "crown": "the black sail hood of the lamp",
     "outline": "b0,22,2.4;q0,17,13,2;Q1,20,11,14.6",
-    "materials": "Grey Company stone, black hide, ship's spars",
+    "materials": "Grey Company stone, tarred sail, ship's spars",
     "kits": [
      {
       "kit": "imperial-frontier",
@@ -2917,10 +2917,10 @@
       "part": "the kitchen and the sleeping room"
      }
     ],
-    "interiors": "Two small round rooms, the lamp room under the hide and the cellar with the nest",
+    "interiors": "Two small round rooms, the lamp room under the sail and the cellar with the nest",
     "pieces": [
      "round tower stump with an outside stair",
-     "hide hood on spars",
+     "tarred sail hood on spars",
      "wamasu light organs, hung",
      "cellar open to the sea",
      "wamasu nest with broken eggshells"
@@ -2993,7 +2993,7 @@
     },
     {
      "aspect": "under",
-     "text": "Below the great hall the rooms are flooded and wedged to the ceiling with tables, beds and chests, with one way through. Urns lie in a row at the low end of the cellar. The vault is under that, round and dry.",
+     "text": "Below the great hall the rooms are flooded and wedged to the ceiling with tables, beds and chests, with one way through. Urns lie in a row at the low end of the cellar. The vault is under that, round, sealed and dry.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -3058,7 +3058,7 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "the family coffer in the vault, with elven arms, jewels and silver",
+     "detail": "the family coffer in the vault, with jewels and silver plate",
      "count": 1
     },
     {
