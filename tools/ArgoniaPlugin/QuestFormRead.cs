@@ -167,9 +167,16 @@ static class QuestFormRead
             // the path as the plugin holds it, with or without the data folder's "meshes\\", in either separator (Mutagen's
             // data-relative path)
             if (m != null && m.StartsWith("meshes\\", StringComparison.OrdinalIgnoreCase)) m = m["meshes\\".Length..];
-            if (tw != null && m != null && m.StartsWith("argonia\\", StringComparison.OrdinalIgnoreCase)) o["model"] = m.Replace('\\', '/');
+            if (tw != null && m != null && m.StartsWith("argonia\\", StringComparison.OrdinalIgnoreCase) && !TemplateDraws(tw, m)) o["model"] = m.Replace('\\', '/');
+            // an enchantment of ours on a weapon copy (QuestForm.OwnItem `enchantment`), where its template bears none or another
+            if (tw != null && c.Mod.Weapons.FirstOrDefault(x => x.FormKey == key) is { } we && !we.ObjectEffect.IsNull
+                && !(FormKey.TryFactory(tw, out var tk) && c.All.SelectMany(x => x.Weapons).Any(x => x.FormKey == tk && x.ObjectEffect.FormKey == we.ObjectEffect.FormKey)))
+                o["enchantment"] = we.ObjectEffect.FormKey.ToString();
             return o;
         }
+        // the template's own model already lies under argonia/ (a mod's model), so the form says nothing of it
+        bool TemplateDraws(string word, string path) => FormKey.TryFactory(word, out var t) && c.All.SelectMany(x => x.MiscItems)
+            .Any(x => x.FormKey == t && (x.Model?.File.DataRelativePath.Path ?? "").Replace('/', '\\').EndsWith(path, StringComparison.OrdinalIgnoreCase));
         string QuestName(FormKey key) => c.Rows.TryGetValue(key, out var r) ? r.qid : Name("quest", key);
 
         // ---- refs: one per alias, the alias's name is the ref id
@@ -295,6 +302,17 @@ static class QuestFormRead
                             j["outfit"] = b.DefaultOutfit.IsNull ? "none" : b.DefaultOutfit.FormKey.ToString();
                             j["weapons"] = new JsonArray([.. own.Select(x => (JsonNode)x.ToString())]);
                         }
+                    }
+                    // whom it fights as, held to that person's class, combat style, spells and perks
+                    if (names.TryGetValue(("fights", b.FormKey.ToString()), out var fw))
+                    {
+                        var f = FormKey.TryFactory(fw, out var fwk) ? QuestForm.SpellSource(x => c.Recs.GetValueOrDefault(x) as INpcGetter, fwk) : null;
+                        if (f == null || b.Class.FormKey != f.Class.FormKey || b.CombatStyle.FormKey != f.CombatStyle.FormKey
+                            || b.Configuration.TemplateFlags.HasFlag(NpcConfiguration.TemplateFlag.SpellList)
+                            || !(b.ActorEffect ?? []).Select(x => x.FormKey).SequenceEqual((f.ActorEffect ?? []).Select(x => x.FormKey))
+                            || (b.Perks?.Count ?? 0) != (f.Perks?.Count ?? 0))
+                            throw No($"{a.Name} does not fight as {fw}: its class, combat style, spells or perks are not that person's");
+                        j["fights_as"] = fw;
                     }
                     var hostile = !b.Configuration.TemplateFlags.HasFlag(NpcConfiguration.TemplateFlag.AIData) && b.AIData.Aggression >= Aggression.Aggressive;
                     if (hostile) j["hostile"] = true;

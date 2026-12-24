@@ -1,0 +1,247 @@
+{
+ "topic.mn16-way": {
+  "speaker": "npc.mn.never-writes-twice",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "How do I get to Vorannuhl?",
+    "lines": [
+     "Go to Noota-Nara first and ask about the ruin there. The people of that village hunt round it. None of the order has been inside. What I do know is that Velothi built it. They were Dunmer who came down out of Morrowind and brought their old gods with them. The Knahaten Flu killed every one of them.",
+     "You can go most of the way by water. Ride the rootworm to Tsonac and take the raft down to Thorn. Boats go from there by Archon and Inoja to Noota-Nara. You will pay a hundred and thirty gold in all, with the rootworm.",
+     "It is cheaper to walk from Tsonac. I can tell you how."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn16-nwt-between": {
+  "speaker": "npc.mn.never-writes-twice",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "You still don't have all three stones. How many have you found? Bring them to me together."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn16-nwt-end": {
+  "speaker": "npc.mn.never-writes-twice",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "How many seal-stones is it now? When you have the last of them, I want all three brought here at once."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn16-on-foot": {
+  "speaker": "npc.mn.never-writes-twice",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "How do I walk to Noota-Nara from Tsonac?",
+    "lines": [
+     "You only pay for the rootworm that way, and that's twenty-five gold. Climb from the quay in Tsonac to the market and leave by the Thorn Gate, beside the Low Watch.",
+     "Follow the road over the river bridge, then turn south and cross a black swamp. After the swamp there is a ruined Dunmer town on your left, called Kaochalit. It isn't the one you want. The people in it kill visitors, so stay away from them.",
+     "Then climb on to the chalk mesa. Go over the top between the white walls of Fort Chalkmoth and a huge skull with smoke coming out of its eyes. Noota-Nara is on the lake at the bottom of the far side, under a leaning spear that is taller than any tree."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn16-hunter-meets": {
+  "speaker": "npc.mn.noota-nara-hunter",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "I'm Leaves-Two-Tracks. I hunt for this village. You have the look of someone who is going up to the old ruin. What do you want there?"
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn16-hunter-tells": {
+  "speaker": "npc.mn.noota-nara-hunter",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "I need to get into the deepest hall of Vorannuhl.",
+    "lines": [
+     "Then you'll want a key. The old hunters say there is a bronze door at the bottom. None of them ever managed to pick the lock.",
+     "I wouldn't go down there to try it. The whole household died of the flu, but they still walk about in those halls. Their lord is down there too.",
+     "The key used to hang in the yard, on the shrine to their god Mephala. Now it's on the belt of a Sarpa called Hesh-Var. He is the leader of the four raiders who are camped among the fallen towers. They shoot at anyone they see. They have shot at me.",
+     "But the longest of the fallen towers is hollow. Its broken end lies out on the slope below the yard. I walked in there one evening and came out by the raiders' fire. I was so close behind Hesh-Var that I could smell his supper."
+    ],
+    "facts": [
+     "fact.mn16.key-on-raider",
+     "fact.mn16.hollow-tower",
+     "fact.mn16.dead-below",
+     "fact.mn16.bronze-door"
+    ]
+   }
+  ]
+ },
+ "topic.mn16-hunter-way": {
+  "speaker": "npc.mn.noota-nara-hunter",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "How do I get to Vorannuhl from here?",
+    "lines": [
+     "Go out by this gate, the one with the burned post, and walk east round the foot of the mesa. You'll see a white fort up on your left. After that there is a huge white skull on the same side, with smoke coming out of its eyes. The lime-burners have their kiln in it.",
+     "Where the ground starts to climb, look for one tower standing and three lying down. That is Vorannuhl.",
+     "If you come to a red pit with houses in it, you've gone too far. That's Joxhi."
+    ],
+    "facts": [
+     "fact.mn16.road"
+    ]
+   }
+  ]
+ },
+ "topic.mn16-hunter-waiting": {
+  "speaker": "npc.mn.noota-nara-hunter",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "The Sarpa were still up there when I last looked."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn16-hunter-meets-late": {
+  "speaker": "npc.mn.noota-nara-hunter",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "Leaves-Two-Tracks is my name. I'm a hunter here. If you had it in mind to visit the old ruin, you should know that the Sarpa there have been shooting at people."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn16-hunter-meets-end": {
+  "speaker": "npc.mn.noota-nara-hunter",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "They call me Leaves-Two-Tracks. I do the hunting for Noota-Nara. Some Sarpa made a camp in Vorannuhl this season. They have shot at people. I'm telling you in case you were thinking of going there."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn16-hunter-below": {
+  "speaker": "npc.mn.noota-nara-hunter",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "So you have the key. Then you are a better thief than I am, or a better fighter. I still wouldn't go down there."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn16-hunter-end": {
+  "speaker": "npc.mn.noota-nara-hunter",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "I've been wondering whether you went down into those halls in the end."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn16-hunter-clear": {
+  "speaker": "npc.mn.noota-nara-hunter",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "I have been back up the high tower for arrowheads! I don't know when I last enjoyed a climb so much."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn16-hunter-who": {
+  "speaker": "npc.mn.noota-nara-hunter",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "What do you do here?",
+    "lines": [
+     "I hunt for the village, but until this season I earned more from Vorannuhl than I did from the marsh.",
+     "The old armoury is at the top of the tower that is still standing. There are bronze arrowheads in the racks up there. When I bring some down, the smiths pay me for them."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn16-hunter-who-late": {
+  "speaker": "npc.mn.noota-nara-hunter",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "What do you do here?",
+    "lines": [
+     "I'm the village's hunter. Hunting in the marsh was never my best trade, though. Before this season, I did better out of the ruin at Vorannuhl.",
+     "One of its towers hasn't fallen. If you climb to the top, you come to an old armoury with racks of bronze arrowheads in it. The smiths pay me for those."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn16-sarpa": {
+  "speaker": "npc.mn.noota-nara-hunter",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Who are the Sarpa?",
+    "lines": [
+     "The Sarpa live out on the west edge of the mesa. They kill any stranger who climbs up to them.",
+     "The four at Vorannuhl have left their own people. They took to robbing whoever comes by.",
+     "On their first night there, they went down into the halls. They came up again a good deal faster than they had gone down."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn16-dead": {
+  "speaker": "npc.mn.noota-nara-hunter",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "What is down in the halls?",
+    "lines": [
+     "The dead of the house are down there. They were a Dunmer household. When they settled here, they brought the old Dunmer gods with them. The Knahaten Flu killed them all in one season.",
+     "Our potters have a story that the people of Vorannuhl used to buy their pots. It was so long ago that a story is all it is now.",
+     "I have never seen them. I've only heard them, from the top of the stair. They aren't quick, but there are a lot of them. They attack anyone they see."
+    ],
+    "facts": [
+     "fact.mn16.dead-below"
+    ]
+   }
+  ]
+ }
+}

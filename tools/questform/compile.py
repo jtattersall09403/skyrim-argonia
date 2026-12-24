@@ -1073,6 +1073,18 @@ class Compiler:
                 return p["base"].get("model")
         return None
 
+    def _view_word(self, ref: str, field: str) -> str | None:
+        """A placement's field the view carries and the database does not (`fightsAs`)."""
+        return next((p.get(field) for p in (self.rec or {}).get("placements") or [] if p.get("ref") == ref), None)
+
+    def _enchantment(self, ref: str) -> str | None:
+        """An enchantment of the load order's for a new weapon of ours (the view's `placements[].base.enchantment`, a form
+        key; quests-on-a-world.md, "Things of ours")."""
+        for p in (self.rec or {}).get("placements") or []:
+            if p.get("ref") == ref and isinstance(p.get("base"), dict):
+                return p["base"].get("enchantment")
+        return None
+
     def refs(self) -> list[dict]:
         for ref, where in sorted(self.used_refs.items()):
             if ref not in self.rows:
@@ -1097,6 +1109,12 @@ class Compiler:
                     if not re.fullmatch(r"argonia/[A-Za-z0-9_/]+\.nif", model):
                         self.refuse("placement", where, f"{ref}: a made model is a path argonia/<path>.nif, not {model!r}")
                     placement["base"]["model"] = model
+                ench = self._enchantment(ref)
+                if ench:
+                    if r["base_kind"] != "template_item" or not re.fullmatch(r"[0-9A-Fa-f]{6}:[^:]+\.es[mpl]", form_key_of(ench)):
+                        self.refuse("placement", where, f"{ref}: an enchantment (base.enchantment) is a form key on a "
+                                    f"template_item weapon, not {ench!r}")
+                    placement["base"]["enchantment"] = form_key_of(ench)
                 if sound := self._sound(ref):
                     placement["base"]["sound"] = form_key_of(sound)
                 if r["near"] or r["place"]:
@@ -1158,6 +1176,12 @@ class Compiler:
             if r.get("outfit") or r.get("weapons"):
                 # with an outfit, the person's own kit; alone, carried beside the template's kit
                 o["weapons"] = [place_key(w.strip()) or form_key_of(w.strip()) for w in (r.get("weapons") or "").split(",") if w.strip()]
+            fights = self._view_word(ref, "fightsAs")
+            if fights:
+                # her looks from one person, her class, combat style, spells and perks from another (QuestForm.Person)
+                if r["kind"] != "person" or r["form_key"]:
+                    self.refuse("placement", where, f"{ref}: fightsAs is for a new person of ours")
+                o["fights_as"] = form_key_of(fights)
             if r.get("held"):
                 if r["kind"] != "person" or r["form_key"] or r["hostile"]:
                     self.refuse("placement", where, f"{ref}: held is for a new person of ours who does not fight (a captive)")

@@ -142,7 +142,8 @@ as any change to the method; the quest skills carry it step by step, and their m
   Argonia's glass copy and setting, tools/newart/eye.py) adds `base.model: argonia/<path>.nif`: the builder gives
   the template's copy that model (a misc item only), the model built on the machine from a held donor of the same
   kind (a gem for a gem) and sent in its derived folder by places_deploy.sh; the walker picks the thing up and drops
-  it once, to see it drawn, lit and resting on the ground.
+  it once, to see it drawn, lit and resting on the ground. A weapon of ours adds `base.enchantment: <form key>` for an
+  enchantment of the load order's, and bears it with the charge of the first weapon there that has the same one.
 - **A loose thing** stays where it is seated (Don't Havok Settle on its reference, as Bethesda's placed quest pieces);
   a thing meant to fall says `falls: true`. It lies across what holds it (two logs, a board), never along one round
   crest, and clear of grass that would hide it.

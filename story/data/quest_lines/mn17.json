@@ -1,0 +1,462 @@
+{
+ "topic.mn17-report": {
+  "speaker": "npc.mn.never-writes-twice",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "I have all three seal-stones.",
+    "lines": [
+     "I've looked at all three. Take them back. You are the one who will use them. I have buried people sent for just one. From today you are a Ka-Deelith, a War-Teacher. These gauntlets and leggings finish your armour. Now your orders.",
+     "Open the Kings' Gate with the stones, go through to the Root and use the Eye where it sits, so that every sick tree in the marsh heals. Don't lift it, or you will cut every tree off from the rest for good. Then bring me the stones, so the gate stays shut.",
+     "Return by Tsonac, Thorn, Archon and Lilmoth to Bell Station, then down the rope and south-west over the trench and past the wreck to the broken tower. The gate is at the bottom, past the east halls. The Unbound have never been near Teku-Sul, so you will be first.",
+     "If Cuts-the-Old-Knot does turn up, don't listen to her. Kill her. A Ka-Deelith carries a pike that heals whoever strikes with it, or claws that strike with lightning. Which will it be?"
+    ],
+    "facts": [
+     "fact.mn17.ahead",
+     "fact.mn17.order",
+     "fact.mn17.way-back"
+    ]
+   },
+   {
+    "variant": "fail",
+    "prompt": "I have all three seal-stones.",
+    "lines": [
+     "I don't see three stones on this desk. I asked for all of them together. Go and get the rest, then come back to me."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn17-pike": {
+  "speaker": "npc.mn.never-writes-twice",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "I'll take the pike.",
+    "lines": [
+     "The pike is yours. Leave today. The sick trees won't get any better until you have used the Eye."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn17-claws": {
+  "speaker": "npc.mn.never-writes-twice",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "I'll take the claws.",
+    "lines": [
+     "Here are the claws. I want you on the rootworm today. Every day that we wait, the Unbound can drain another tree."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn17-nwt-greets": {
+  "speaker": "npc.mn.never-writes-twice",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "You're carrying something heavy. Is that all three of the stones?"
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn17-nwt-chooses": {
+  "speaker": "npc.mn.never-writes-twice",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "Both weapons are here on the desk. Do you want the pike or the claws?"
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn17-nwt-sent": {
+  "speaker": "npc.mn.never-writes-twice",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "Is the Kings' Gate open yet? If it isn't, why are you in Helstrom?"
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn17-nwt-late": {
+  "speaker": "npc.mn.never-writes-twice",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "So you've come back. Have you opened the gate at Teku-Sul? If it's still shut, what are you doing here?"
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn17-order-again": {
+  "speaker": "npc.mn.never-writes-twice",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "What are my orders?",
+    "lines": [
+     "Open the Kings' Gate with the three stones. Go through to the Root and use the Eye, but leave it in its place. Never lift it. When that is done, take the stones out of the gate and bring them back to me.",
+     "If Cuts-the-Old-Knot is there, kill her. Don't listen to anything she says.",
+     "Get to Bell Station first. Ride the rootworm to Tsonac and take the raft to Thorn. From there you go by boat, first to Archon, then to Lilmoth and out to the station.",
+     "Go down the weighted rope under the bell. Then swim south-west, over the trench and past the wreck with the crane, until you come to the tower with its top broken off."
+    ],
+    "facts": [
+     "fact.mn17.order",
+     "fact.mn17.way-back"
+    ]
+   }
+  ]
+ },
+ "topic.mn17-rank": {
+  "speaker": "npc.mn.never-writes-twice",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "What does Ka-Deelith mean?",
+    "lines": [
+     "It means 'War-Teacher'. The order's fighters will learn from you now, if there is ever time for it. There is one rank above yours. That is Toh-Nassa, the Leader of the Secret."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn17-how-know": {
+  "speaker": "npc.mn.never-writes-twice",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "How do you know the Unbound have never been there?",
+    "lines": [
+     "We listen. If they had gone to Teku-Sul, the order would have heard. Do you have a way to breathe down there?"
+    ],
+    "facts": [
+     "fact.mn17.ahead"
+    ]
+   }
+  ]
+ },
+ "topic.mn-the-hunt": {
+  "speaker": "npc.mn.never-writes-twice",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Remind me what we are hunting, and why.",
+    "lines": [
+     "We are hunting the Eye of Argonia, a jewel that the old priest-kings cut from Hist amber. That amber is solid sap. The trees no longer make it.",
+     "It is at the Root, the place under the sea where all the Hist are joined by their roots. The last king sealed a gate in front of it. If you use the Eye there, it can heal every sick tree.",
+     "The Unbound drain sap for a draught strong enough to kill the beast that guards the Root. They mean to get there first. We have to find the Root before they do, so that you can use the Eye there.",
+     "You have all three seal-stones now. They open the Kings' Gate in Teku-Sul. The way to the Root is behind that gate."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn17-cuts-meets": {
+  "speaker": "npc.mn.cuts-the-old-knot",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "I'm Cuts-the-Old-Knot. I told four of my people to stop whoever came down those halls, because I was expecting fighters from the Toh-Reel-Ka. You've got past them. I won't ask how.",
+     "You wouldn't have come this far without the seal-stones, so I suppose you have them. I don't. I've been looking at this gate for two days.",
+     "I expect Never-Writes-Twice told you that there would be no Unbound down here. She's usually right about that kind of thing. Did you never wonder how she knows it, or why she was wrong this time?"
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn17-cuts-truth": {
+  "speaker": "npc.mn.cuts-the-old-knot",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "How does she know?",
+    "lines": [
+     "The order has people locked in the cellar of Fort Chalkmoth. They are fed Hist sap until they dream. Somebody sits beside them and writes it all down. A dreamer sees whatever any Hist in the marsh has seen. That's how the order always knows where to send people.",
+     "I was one of those dreamers for nine years. Never-Writes-Twice had the key. You've probably heard that I went mad on sap and killed my gaolers. I did hit one of them quite hard.",
+     "I take sap for a draught, to kill the beast behind this gate. Then I seal the tree with the grey paste, so that the order can't draw sap from it for the cellar or see me through it.",
+     "I only wanted to blind them, but some of those trees have died. That is my doing. No Hist grows at the bottom of the sea, so for once they had no dream of me to write down."
+    ],
+    "facts": [
+     "fact.mn17.dreamers",
+     "fact.mn17.she-was-one",
+     "fact.mn17.why-seal",
+     "fact.mn17.unseen-here"
+    ]
+   }
+  ]
+ },
+ "topic.mn17-lift": {
+  "speaker": "npc.mn.cuts-the-old-knot",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "What do you want with the Eye?",
+    "lines": [
+     "I want it lifted out of the Root. That parts every tree from every other for good. The dreams stop. Everyone in that cellar wakes up.",
+     "It isn't free. Perhaps three trees in ten are too weak to live alone. I've thought a good deal about which ones, but I don't know. No egg hatches under a dead tree.",
+     "You'll have been told to use it where it sits. That heals every tree, but it also gives the order its eyes back. A dreamer sees nothing through a sick tree and everything through a well one. Once the stones are in Never-Writes-Twice's drawer, you'll never get back in to undo it.",
+     "Using it would kill me too. If you use the Eye while I'm alive, it will go through the nine years of sap in me. You can open the gate and I can't. I'd come in and help kill the beast. I want no promise about the Eye. Or kill me as ordered and take what I carry."
+    ],
+    "facts": [
+     "fact.mn17.use",
+     "fact.mn17.lift",
+     "fact.mn17.sap-in-her"
+    ]
+   }
+  ]
+ },
+ "topic.mn17-believe": {
+  "speaker": "npc.mn.cuts-the-old-knot",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "I'm not going to kill you. Come through the gate with me.",
+    "lines": [
+     "I was ready for the other answer.",
+     "If any of my people are still on their feet in the halls, they'll go up to the boat. Set the three stones in the gate. Once it opens I'm going straight in. Come in after me."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn17-fight": {
+  "speaker": "npc.mn.cuts-the-old-knot",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "My orders are to kill you.",
+    "lines": [
+     "Alive or dead, I won't go back to the cellar of Fort Chalkmoth."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn17-fight-late": {
+  "speaker": "npc.mn.cuts-the-old-knot",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "My orders are to kill you.",
+    "lines": [
+     "I know they are. You've heard why I won't go back to that cellar, alive or dead."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn17-cuts-waits": {
+  "speaker": "npc.mn.cuts-the-old-knot",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "I'm still here. So is the gate."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn17-cellar": {
+  "speaker": "npc.mn.cuts-the-old-knot",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "What is it like in the cellar?",
+    "lines": [
+     "It's dry and it's warm. The people in there are never beaten. At night they each get a cup of sap. In the morning a woman with a pen asks them what they saw.",
+     "After a year or two, most of them stop asking to leave.",
+     "I got out. I won't tell you how, because somebody else may need the same way."
+    ],
+    "facts": [
+     "fact.mn17.dreamers"
+    ]
+   }
+  ]
+ },
+ "topic.mn17-jars": {
+  "speaker": "npc.mn.cuts-the-old-knot",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "I saw jars of sap from Jal-Veesa in the fort.",
+    "lines": [
+     "What you saw is a month's supply for the cellar. Jal-Veesa's tree was one of those that I sealed. It seems the order had already filled its jars by the time I got there."
+    ],
+    "facts": [
+     "fact.mn17.dreamers"
+    ]
+   }
+  ]
+ },
+ "topic.mn17-moaning": {
+  "speaker": "npc.mn.cuts-the-old-knot",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "I heard them, behind the cellar door.",
+    "lines": [
+     "They do that when the sap wears off. It's worse from the inside.",
+     "Never-Writes-Twice used to tell the garrison that it was the wind."
+    ],
+    "facts": [
+     "fact.mn17.dreamers"
+    ]
+   }
+  ]
+ },
+ "topic.mn17-use": {
+  "speaker": "npc.mn.cuts-the-old-knot",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "What happens if I use it where it sits?",
+    "lines": [
+     "Every tree gets well. Everyone goes home happy, apart from the people in the cellar.",
+     "They'll be given their cup of sap every night, just as before. With all the trees well, there will be more for them to see."
+    ],
+    "facts": [
+     "fact.mn17.use"
+    ]
+   }
+  ]
+ },
+ "topic.mn17-which-trees": {
+  "speaker": "npc.mn.cuts-the-old-knot",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "Which trees would die?",
+    "lines": [
+     "I don't know. My guess is the ones that are sick already, so Jal-Veesa's could be one of them.",
+     "I've sat in that village. I won't tell you that it's worth it to the people who live there, but I think it's worth it to the marsh."
+    ],
+    "facts": [
+     "fact.mn17.lift"
+    ]
+   }
+  ]
+ },
+ "topic.mn17-wont-help": {
+  "speaker": "npc.mn.cuts-the-old-knot",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "What if I don't want your help?",
+    "lines": [
+     "Then you'll have to kill me, since I'm not leaving. Afterwards you can have my tomes, my staff and what's left of the draught.",
+     "I hope it's enough. The beast will still be behind that gate, but there will only be one of us to fight it."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn17-umbriel": {
+  "speaker": "npc.mn.cuts-the-old-knot",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "The order is there to stop another Umbriel.",
+    "lines": [
+     "They're not wrong to be afraid. Umbriel was a city that flew. Its dead got up and walked through Lilmoth.",
+     "The An-Xileel ruled Black Marsh then. They called it here, they and Lilmoth's mad tree between them, without asking anyone else. Umbriel finished the An-Xileel as well.",
+     "The Xeech-Leel came to power afterwards by promising to be nothing like them. In time they made the order to watch the trees, so that it couldn't happen again.",
+     "Now the Xeech-Leel are the ones who talk to the trees with none of us listening."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn17-umbriel-late": {
+  "speaker": "npc.mn.cuts-the-old-knot",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "The order is there to stop another Umbriel.",
+    "lines": [
+     "That's a good reason to be afraid. A whole city came flying over the marsh. The dead from it walked the streets of Lilmoth.",
+     "It came because it was called. The An-Xileel, who were our rulers in those days, did that together with the mad tree in Lilmoth. The rest of us weren't asked. It was the end of the An-Xileel too.",
+     "The Xeech-Leel won power by swearing that they would never be another An-Xileel. Later they set up the order, to watch the trees and stop anything like it from happening again.",
+     "But these days it's the Xeech-Leel who talk to the trees in secret."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn17-ghost": {
+  "speaker": "npc.mn.cuts-the-old-knot",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "There was a ghost here.",
+    "lines": [
+     "The dead priest? He asked me if I had brought the stones. I said that I hadn't. He looked at me as if I'd come to the wrong door, then walked back in through the gate.",
+     "I did try to follow him. It's a very solid gate."
+    ],
+    "facts": [
+     "fact.mn17.ghost"
+    ]
+   }
+  ]
+ },
+ "topic.mn17-how-here": {
+  "speaker": "npc.mn.cuts-the-old-knot",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "How did you get down here?",
+    "lines": [
+     "We came at night, in a boat of our own. We went round the far side of the spires from the bell, so the divers don't know about us either."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn17-ghost-sends-back": {
+  "speaker": "npc.mn.sul-xeeth",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": null,
+    "lines": [
+     "You have brought all three stones. I can feel them. Somebody asked you for them, so go and tell that person before you open the gate. The last king shut it so that it would never be opened by one person alone."
+    ],
+    "facts": []
+   }
+  ]
+ },
+ "topic.mn17-on-foot": {
+  "speaker": "npc.mn.never-writes-twice",
+  "infos": [
+   {
+    "variant": "main",
+    "prompt": "How do I walk to Lilmoth?",
+    "lines": [
+     "Take the rootworm to Korydon first. Walk south from there across the blackwater swamps. You go by the outpost of Orji-Hael, then round the lake into Blackrose. Leave by the road to the south-east and take each signpost arm marked Amalaja.",
+     "Past Amalaja you cross a river and an estuary, still going south-east, and come to Karketa. The road that runs east out of Karketa takes you into Lilmoth. The boat to the station leaves from the quay there. It is the only way across."
+    ],
+    "facts": []
+   }
+  ]
+ }
+}

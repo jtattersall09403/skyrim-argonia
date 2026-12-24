@@ -850,6 +850,18 @@ static class QuestForm
             if (!model.StartsWith("argonia/")) throw c.No("item", $"{id}: a made model lies under meshes/argonia/, not {model}");
             mm.Model = new Model { File = new Mutagen.Bethesda.Plugins.Assets.AssetLink<Mutagen.Bethesda.Skyrim.Assets.SkyrimModelAssetType>(model.Replace('/', '\\')) };
         }
+        // an enchantment of the load order's on a weapon of ours (base.enchantment): the copy bears it with the charge of the
+        // load order's first weapon that bears the same one
+        var ench = bas.ValueKind == JsonValueKind.Object ? So(bas, "enchantment") : null;
+        if (ench != null)
+        {
+            if (copy is not Weapon ew) throw c.No("item", $"{id}: an enchantment is given only to a weapon, not a {copy.GetType().Name}");
+            var ek = Exists<IObjectEffectGetter>(c, ench, "enchantment");
+            var like = c.Mods.SelectMany(m => m.Weapons).FirstOrDefault(w => w.ObjectEffect.FormKey == ek && w.EnchantmentAmount > 0)
+                ?? throw c.No("item", $"{id}: no weapon of the load order bears {ench}, so its charge is not known");
+            ew.ObjectEffect.SetTo(ek);
+            ew.EnchantmentAmount = like.EnchantmentAmount;
+        }
         if (template != null) Label(c, $"name=template|{k}|{template}");
         return Named(c, "item", id, k);
     }
@@ -1778,6 +1790,17 @@ static class QuestForm
         return ai;
     }
 
+    /// Where a person's spells and perks come from: up the template chain while Use Spell List is set.
+    public static INpcGetter? SpellSource(Func<FormKey, INpcGetter?> npc, FormKey key)
+    {
+        var seen = new HashSet<FormKey>();
+        var t = npc(key);
+        while (t != null && !t.Template.IsNull && t.Configuration.TemplateFlags.HasFlag(NpcConfiguration.TemplateFlag.SpellList) && seen.Add(t.FormKey)
+               && npc(t.Template.FormKey) is { } up)
+            t = up;
+        return t;
+    }
+
     static readonly Dictionary<FormKey, (uint, uint, uint)> Rings = [];
     static (uint, uint, uint) CommonRing(Ctx c, FormKey race)
     {
@@ -1843,6 +1866,19 @@ static class QuestForm
             if (o is { } of) n.DefaultOutfit.SetTo(of);
             n.Configuration.TemplateFlags &= ~NpcConfiguration.TemplateFlag.Inventory;
             n.Items = [.. items.Select(e => new ContainerEntry { Item = new ContainerItem { Item = new FormLink<IItemGetter>(e.item), Count = e.count } }), .. arms];
+        }
+        // `fights_as`: her class, combat style, spells and perks are another person's of the load order (a battlemage's),
+        // where the template that gives her looks has none; the level stays the form's
+        if (So(r.Json, "fights_as") is { } fights)
+        {
+            var fk = Exists<INpcGetter>(c, fights, "fighter");
+            var f = SpellSource(x => c.Npcs.TryGetValue(x, out var w) ? w.rec : null, fk) ?? throw c.No("person", $"{r.Id}: {fights} is no person");
+            n.Class.SetTo(f.Class.FormKey);
+            n.CombatStyle.SetTo(f.CombatStyle.FormKey);
+            n.ActorEffect = [.. (f.ActorEffect ?? []).Select(x => new FormLink<ISpellRecordGetter>(x.FormKey))];
+            n.Perks = [.. (f.Perks ?? []).Select(x => x.DeepCopy())];
+            n.Configuration.TemplateFlags &= ~NpcConfiguration.TemplateFlag.SpellList;
+            Label(c, $"name=fights|{k}|{fights}");
         }
         if (r.Hostile)
             n.AIData = HostileAI(c, t);

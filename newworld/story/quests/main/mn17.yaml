@@ -8,15 +8,15 @@ tier: 0
 status: concept
 shapes:
 - RECKONING
-- CONFRONTATION
 region: benthic-yobesh
 settlement: sunken-ruin-23-m112
 anchorPlaces:
 - helstrom
 - bell-station
 - sunken-ruin-23-m112
-premise: With three stones in hand the player is made a Ka-Deelith and sent to open the gate, finds Cuts-the-Old-Knot there
-  first, hears the truth about the Toh-Reel-Ka's dreamers, and chooses to fight her or believe her.
+premise: Never-Writes-Twice sends the player down to open the Kings' Gate and says that the Unbound have never been near it.
+  Four of them are waiting in the halls, and Cuts-the-Old-Knot is standing before the gate. She tells the player what is in
+  the cellar of Fort Chalkmoth. The player has to decide whether to kill her, as ordered, or go on beside her.
 costTier: L
 milestone: 2
 touches:
@@ -26,15 +26,31 @@ touches:
   access: write
 - id: npc.mn.nesh-deeka
   access: read
+- id: npc.mn.priest-ghost
+  access: write
 - id: faction.toh-reel-ka
   access: write
 - id: flag.mn.cuts-believed
+  access: write
+- id: flag.main.three-stones
   access: write
 - id: thing.mn.seal-stone-thief
   access: read
 - id: thing.mn.seal-stone-vault
   access: read
 - id: thing.mn.seal-stone-deep
+  access: read
+- id: quest.main.mn12
+  access: read
+- id: quest.main.mn13
+  access: read
+- id: quest.main.mn14
+  access: read
+- id: quest.main.mn15
+  access: read
+- id: quest.main.mn16
+  access: read
+- id: quest.main.mn18
   access: read
 sources:
 - story/design/quests/lines/main-plot.md §3
@@ -46,243 +62,645 @@ essentialTopics:
 - topic.mn17-pike
 - topic.mn17-claws
 - topic.mn17-cuts-truth
-- topic.mn17-fight
+- topic.mn17-lift
 - topic.mn17-believe
+- topic.mn17-fight
+- topic.mn17-fight-late
 start: 0
-recordStatus: design
-foundation: 'Written 2026-11-17 from main-plot.md quest 16''s leads-on, quest 17 and §7. The quest runs hidden from the
-  start of the game and counts the stone quests as each ends (hidden stages 0 to 7, moved by their stage 90); when the
-  third ends, stage 8 is shown, sending the player to Never-Writes-Twice. Stage 10 follows the report: at Never-Writes-Twice,
-  who stands at the back of the Runners'' Room in Helstrom''s Xanmeer, the player is made a Ka-Deelith (pike or claws, and the rest
-  of the Stormhold set) and given the last order. Then the dive; the Unbound rearguard in the east halls; Cuts-the-Old-Knot
-  before the gate speaks first (this quest''s one speaks-first) and tells the truth, calling back to MN05 to MN13; the player
-  fights her or believes her. Believing sets flag.mn.cuts-believed, which MN19 reads at the Eye.'
+recordStatus: reviewed
+foundation: 'Built from main-plot.md §5 quest 17, §7 and the rank table. Kept: the three stones handed back, the rank of Ka-Deelith
+  with an enchanted pike or claws and the rest of the armour, the last order, the dive, the Unbound rearguard nobody warned
+  of, Cuts-the-Old-Knot before the gate speaking first, the truth about the order, and the choice to fight her or go on with
+  her. The quest counts MN14 to MN16 unseen (stages 0 to 7) and shows itself when the third stone is taken. Never-Writes-Twice''s
+  death ends it up to the moment she has given the last order (stage 20); after that the plot needs her for a rank alone (§8),
+  so her death no longer stops the hunt. Filled: what Cuts-the-Old-Knot tells comes in two halves, first the cellar and the
+  sealed trees (stage 30), then what the Eye does used and lifted (stage 35), so the player hears the whole price before the
+  choice; the player can refuse to listen and fight her at any point, and a letter on her body then says why she was there.
+  The ghost Sul-Xeeth has gone in through the gate before Cuts-the-Old-Knot''s eyes, and the rearguard has cut down the tower''s
+  dead, so neither stands in the scene. Told in dialogue only what the player has met: the jars and the moaning of Fort Chalkmoth
+  are the player''s own questions, offered only to one who saw them in MN12.'
 recordSources:
-  place: 'python -m tools.newworld.place_card sunken-ruin-23-m112 --mined (Teeth of Sithis: East Xanmeer as the east halls,
-    Halls as the gallery and the gate, West Xanmeer as the guardian''s hall and the Root''s chamber); Helstrom ruling of
-    the lead (2026-11-17): Never-Writes-Twice at the back of the Runners'' Room in the Xanmeer (owner, 2026-12-05)'
+  place:
+  - the place records sunken-ruin-23-m112 and bell-station (newworld/story/data/db/place.jsonl, place_note.jsonl), read 24
+    December
+  - MN13, the same halls first walked
   lore:
   - story/lore/extrapolation/argonia-4e201-state.md §1, §2.5, §11.2 (the Xeech-Leel; the Toh-Reel-Ka; the dreamers of Fort
     Chalkmoth)
   - story/lore/topics/umbriel.md
   - story/lore/topics/hist-and-sap.md (sap and visions; roots joined)
-  - story/design/quests/lines/main-plot.md §3, §7
-centrepiece: CONFRONT
+  - story/design/quests/lines/main-plot.md §3, §7, §8
+centrepiece: COMBAT
 actionPlan:
 - skill: One-Handed
   use: fight
-  reason: the Unbound rearguard in the east halls; Cuts-the-Old-Knot, if fought (any fighting skill; Destruction and Archery
-    serve)
+  reason: the Unbound rearguard, and Cuts-the-Old-Knot if the player will not go on with her (Two-Handed, Archery and Destruction
+    alike)
 - skill: Sneak
-  use: slip-past
-  reason: past the rearguard to the gate
-- skill: Illusion
-  use: calm
-  reason: hold the rearguard off with magic (Calm, Fear) while passing
-- skill: Alteration
-  use: waterbreathing
-  reason: the long dive (or a potion from Bell Station, the Hist's blessing, an enchantment, or being Argonian)
+  use: sneak-past
+  reason: past the rearguard and into the gallery
+- skill: Alchemy
+  use: brew-or-buy-a-potion
+  reason: 'waterbreathing for the dive: the Diver''s Necklace from MN13, a potion brewed or bought from Bell Station''s steward;
+    a spell, an enchantment or an Argonian body serves as well'
 truth:
 - id: t1
-  when: 4E 187 onward
+  when: since soon after 4E 187
   who:
   - npc.mn.never-writes-twice
   where: the cellar of Fort Chalkmoth
-  what: The Toh-Reel-Ka keep dreamers in the cellar, fed sap and made to tell their dreams; a dreamer sees what any tree
-    has seen. Never-Writes-Twice ran the cellar and kept its key. Cuts-the-Old-Knot was a dreamer there for nine years until
-    she got out.
+  what: The Toh-Reel-Ka keep people locked in the cellar, feed them sap and make them tell what they dream. A dreamer sees
+    whatever any Hist has seen. Never-Writes-Twice ran the cellar and had its key. Cuts-the-Old-Knot was a dreamer there for
+    nine years, until she got out.
 - id: t2
   when: since her escape
   who:
   - npc.mn.cuts-the-old-knot
   where: across the marsh
-  what: She drains trees for a draught to kill the Root's guardian, and seals each drained tree with her paralysis poison,
-    so that the order draws no sap from it for its dreamers and its dreamers cannot see her through it. Some sealed trees
-    have died of it, which she never meant.
+  what: She drains trees for a draught strong enough to kill the beast at the Root. She seals each drained tree with her poison
+    so that the order can draw no sap from it for its dreamers, and so that they cannot see her through it. She never meant
+    a tree to die of the seal, and some have.
 - id: t3
-  when: days before the player comes
+  when: two days before the player comes
   who:
   - npc.mn.cuts-the-old-knot
-  - the Unbound rearguard
+  - npc.mn17.rearguard-1
   where: Teku-Sul Spire
-  what: She dived to Teku-Sul with a rearguard. No tree grows under the sea, so no dreamer saw them. She has no stones and
-    waits before the gate; she left her rearguard in the east halls.
+  what: She came by night in a boat of her own and dived with four of the Unbound. No Hist grows under the sea, so no dreamer
+    saw them. The four cleared the east halls of anything that still walked there and stayed on watch. She expects the order
+    to send fighters after her, so the four have been told to stop whoever comes down. She has no stones, and she is waiting
+    before the gate for someone who has.
 - id: t4
+  when: the same two days
+  who:
+  - npc.mn.priest-ghost
+  where: the Kings' Gate
+  what: Sul-Xeeth asked Cuts-the-Old-Knot whether she had brought the stones, heard that she had not, and went back in through
+    the shut gate.
+- id: t5
   when: the day the player reports
   who:
   - npc.mn.never-writes-twice
-  where: the Runners' Room of the Xanmeer, Helstrom
-  what: The dreamers have seen no Unbound near Teku-Sul, so she believes the player is ahead and sends them now.
+  where: the Runners' Room in the Xanmeer of Helstrom
+  what: The dreamers have seen no Unbound near Teku-Sul, so Never-Writes-Twice believes that the player will be there first.
 facts:
 - id: fact.mn17.ahead
-  claim: Never-Writes-Twice says the order's watchers have not seen the Unbound near Teku-Sul, so the player is ahead of
-    them.
-  from: t4
+  claim: Never-Writes-Twice says that the Unbound have never been near Teku-Sul.
+  from: t5
 - id: fact.mn17.order
-  claim: 'The last order: open the gate with the stones, use the Eye where it sits to heal the trees, bring the stones back
-    to Never-Writes-Twice so the chamber is sealed for good; and if Cuts-the-Old-Knot stands in the player''s way, not
-    to listen to her but to kill her.'
-  from: t4
+  claim: 'The last order: open the Kings'' Gate with the stones, use the Eye where it sits and never lift it, then bring the
+    stones back so that the gate stays shut for good. If Cuts-the-Old-Knot gets in the way, kill her and don''t listen to
+    her.'
+  from: t5
+- id: fact.mn17.way-back
+  claim: 'The way to Teku-Sul is the one the player took before: the rootworm to Tsonac, the raft to Thorn, the boats by Archon
+    and Lilmoth to Bell Station, then down the weighted rope and south-west, over the trench and past the wreck with the crane, to the tower
+    with its top broken off.'
+  from: t5
 - id: fact.mn17.dreamers
-  claim: The Toh-Reel-Ka keep people in the cellar of Fort Chalkmoth, feed them sap and make them tell their dreams; a dreamer
-    sees what any tree has seen. The moaning behind the door is theirs.
+  claim: The Toh-Reel-Ka keep people locked in the cellar of Fort Chalkmoth, feed them Hist sap and make them tell their dreams.
+    A dreamer sees whatever any Hist has seen, and that is how the order knows what passes in the marsh.
   from: t1
 - id: fact.mn17.she-was-one
-  claim: Cuts-the-Old-Knot was a dreamer in that cellar for nine years, and Never-Writes-Twice kept the key.
+  claim: Cuts-the-Old-Knot was a dreamer in that cellar for nine years, and Never-Writes-Twice had the key.
   from: t1
 - id: fact.mn17.why-seal
-  claim: She seals each tree after draining it, so that the order draws no sap from them for its dreamers and its dreamers cannot
-    see her through them. Some have died of it.
-  from: t2
-- id: fact.mn17.healing-for-dreamers
-  claim: The dreamers see nothing through a sick tree and everything through a healed one. Because the order keeps the stones safe, only the
-    order can ever reach the Eye.
-  from: t1
-- id: fact.mn17.lift
-  claim: 'She wants the Eye lifted: it parts the trees, ends the dreams and breaks the order, and many trees will die of
-    it, with the villages under them.'
+  claim: She seals each tree she has drained so that the order can draw no sap from it for its dreamers, and so that they
+    cannot see her through it. Some of the trees have died of it.
   from: t2
 - id: fact.mn17.unseen-here
-  claim: No tree grows under the sea, so the dreamers never saw the Unbound at Teku-Sul.
+  claim: No Hist grows under the sea, so no dreamer saw the Unbound at Teku-Sul.
   from: t3
+- id: fact.mn17.use
+  claim: Used where it sits, the Eye heals every tree. The dreamers see nothing through a sick tree and everything through
+    a healed one.
+  from: t1
+- id: fact.mn17.lift
+  claim: Lifted out of the Root, the Eye parts every tree from every other for good. The dreams end. Perhaps three trees in
+    ten die of it, and the villages under them lose their hatchings.
+  from: t2
+- id: fact.mn17.sap-in-her
+  claim: Cuts-the-Old-Knot has nine years of sap in her. If the Eye is used while she lives, its power will go through her
+    too and kill her.
+  from: t1
+- id: fact.mn17.ghost
+  claim: The ghost before the gate asked Cuts-the-Old-Knot for the stones and went back through the gate when she had none.
+  from: t4
 cast:
 - id: npc.mn.never-writes-twice
-  wants: no tree and nobody allied with one able to make another Umbriel (main-plot §4)
-  fears: Cuts-the-Old-Knot, because she knows what the cellar holds
+  name: Never-Writes-Twice
+  wants: no tree, and nobody allied with one, able to make another Umbriel (main-plot §4)
+  fears: Cuts-the-Old-Knot, because she knows what the cellar is for
+  persona:
+    status: existing in the Helstrom draft (newworld/places/helstrom/people.jsonl)
+    race: Argonian
+    sex: female
+    role: the order's officer
   knowledge:
     fact.mn17.ahead: knows
     fact.mn17.order: knows
-    fact.mn17.dreamers: 'hides: the order''s rule rests on it'
-    fact.mn17.she-was-one: 'hides: she told the player Cuts-the-Old-Knot went mad on sap (MN10)'
-  name: Never-Writes-Twice
+    fact.mn17.way-back: knows
+    fact.mn17.dreamers: 'hides: the order''s strength rests on it'
+    fact.mn17.she-was-one: 'hides: she told the player that Cuts-the-Old-Knot was one of the order who went mad on sap (MN10)'
 - id: npc.mn.cuts-the-old-knot
+  name: Cuts-the-Old-Knot
+  wants: the Eye lifted and every dreamer free (main-plot §4)
+  fears: the cellar
   persona:
+    invented: true
     race: Argonian
     sex: female
     role: leader of the Unbound; a dreamer of Fort Chalkmoth for nine years
-    invented: true
-  wants: the Eye lifted and every dreamer free (main-plot §4)
-  fears: the cellar
+    personality:
+      situation: she has spent two days in front of a gate that she cannot open
+      attitude: frank, tired, quick to admit what she has done wrong; she does not plead, and she makes a dry joke now and
+        then
+      cares: the people still in the cellar
+      register: plain
+      why: for nine years everything she said was written down and used, and she says now only what she wants known
   knowledge:
     fact.mn17.dreamers: knows
     fact.mn17.she-was-one: knows
     fact.mn17.why-seal: knows
-    fact.mn17.healing-for-dreamers: knows
-    fact.mn17.lift: knows
     fact.mn17.unseen-here: knows
-  name: Cuts-the-Old-Knot
+    fact.mn17.use: knows
+    fact.mn17.lift: knows
+    fact.mn17.sap-in-her: knows
+    fact.mn17.ghost: knows
+- id: npc.mn.priest-ghost
+  persona:
+    invented: true
+    race: Argonian
+    sex: male
+    role: the ghost of a priest of the last king
+    personality:
+      situation: he has stood before the gate since he helped to shut it
+      attitude: civil
+      cares: whether the world up there is still worth opening the gate for
+      register: careful
+      why: he has had a very long time to choose his words
+  wants: the gate opened by someone who has brought all three stones, or not at all
+  knowledge: {}
+  name: Sul-Xeeth
+- id: npc.mn17.rearguard-1
+  name: Unbound Rearguard
+  wants: nobody through to the gate until their leader comes back up
+  persona:
+    invented: true
+    race: Argonian
+    role: one of four Unbound on watch in the east halls; hostile, never speaks to the player
 things:
-- id: thing.mn17.order-pike
-  kind: item
-  name: Ka-Deelith's Pike
-  source: 'new: Animated Armoury''s pike under our name, enchanted (fixed: Absorb Health 15 on strike)'
-- id: thing.mn17.order-claws
-  kind: item
-  name: Ka-Deelith's Claws
-  source: 'new: Animated Armoury''s claws under our name, enchanted (fixed: Paralyse 1 second and Shock 15 on strike)'
-- id: thing.mn17.stormhold-rest
-  kind: item
-  name: Toh-Reel-Ka Gauntlets and Boots
-  source: 'new: the rest of the Stormhold Warrior set under our name (gauntlets and boots; MN13 gave the cuirass and helm)'
-- id: thing.mn17.cuts-draught
-  kind: item
-  name: Cuts-the-Old-Knot's Draught
-  source: 'new: a potion of ours (Fortify Health, Magicka and Destruction), three on her; she drinks one when fought'
-  where: npc.mn.cuts-the-old-knot
-- id: thing.mn17.gate
-  kind: door
-  name: The Kings' Gate
-  source: MN13's gate (King of the Murkmire's crystal pedestals in a gate of its Xanmeer pieces), in the Halls; stated alike
-    in MN13 and MN18
 - id: thing.mn.seal-stone-thief
   kind: item
   name: Seal-Stone of Blackrose
-  source: 'stated alike in MN14 to MN16: from Blackrose Prison (MN14)'
-  where: carried
+  source: 'stated alike in MN14 to MN18: three alike, each a new miscellaneous item of ours with the model of King of the
+    Murkmire''s Vakka Stone (argonia/vakkastone.nif)'
+  where: in the pack, from Blackrose Prison (MN14)
 - id: thing.mn.seal-stone-vault
   kind: item
   name: Seal-Stone of Orestheia
-  source: 'stated alike in MN14 to MN16: from Orestheia (MN15)'
-  where: carried
+  source: 'stated alike in MN14 to MN18: three alike, each a new miscellaneous item of ours with the model of King of the
+    Murkmire''s Vakka Stone (argonia/vakkastone.nif)'
+  where: in the pack, from Orestheia (MN15)
 - id: thing.mn.seal-stone-deep
   kind: item
   name: Seal-Stone of Vorannuhl
-  source: 'stated alike in MN14 to MN16: from Vorannuhl (MN16)'
-  where: carried
+  source: 'stated alike in MN14 to MN18: three alike, each a new miscellaneous item of ours with the model of King of the
+    Murkmire''s Vakka Stone (argonia/vakkastone.nif)'
+  where: in the pack, from Vorannuhl (MN16)
+- id: thing.mn17.order-pike
+  kind: item
+  name: Ka-Deelith's Pike
+  source: 'new: a copy of Animated Armoury''s Copper-edged Pike (021299:ArgoniaNewWorld.esm) under our name, with Skyrim''s
+    Absorb Health of 20 points on a strike'
+  where: taken at stage 10
+- id: thing.mn17.order-claws
+  kind: item
+  name: Ka-Deelith's Claws
+  source: 'new: a copy of Animated Armoury''s Copper-edged Claws (0212BC:ArgoniaNewWorld.esm) under our name, with Skyrim''s
+    Shock Damage of 30 points on a strike'
+  where: taken at stage 10
+- id: thing.mn17.ka-deelith-gauntlets
+  kind: item
+  name: Ka-Deelith Gauntlets
+  source: 'new: a copy of the Stormhold Warrior set''s gloves (0214BB:ArgoniaNewWorld.esm) under our name (reward-gear.md)'
+  where: given at stage 10
+- id: thing.mn17.ka-deelith-leggings
+  kind: item
+  name: Ka-Deelith Leggings
+  source: 'new: a copy of the Stormhold Warrior set''s leggings (0214B1:ArgoniaNewWorld.esm) under our name (reward-gear.md)'
+  where: given at stage 10
+- id: thing.mn17.cuts-draught
+  kind: item
+  name: Cuts-the-Old-Knot's Draught
+  source: 'new: a copy of Skyrim''s Elixir of Destruction (0398F3) under our name'
+  where: on npc.mn.cuts-the-old-knot
+  states:
+    fought: on her body
+- id: thing.mn17.cuts-letter
+  kind: item
+  name: Letter to the Stone-Bearer
+  source: new (a note under our name)
+  where: on npc.mn.cuts-the-old-knot
+  states:
+    fought: on her body
+  text: 'To whoever has the stones,
+
+
+    If you''re reading this and I''m dead, you came down here to kill me and you''ve done it. Never-Writes-Twice will be pleased
+    with you.
+
+
+    Ask her how she always knows where to send you. There are people in the cellar of Fort Chalkmoth. She gives them sap and
+    writes down what they dream, and they dream whatever the trees see. I was in there for nine years. I sealed the trees
+    I bled so that she couldn''t use them.
+
+
+    Heal the trees with the Eye, and you give her back every one of those trees to look through. Lift it, and the dreams stop.
+    Some of the trees will die of that, and I don''t know which. I had made up my mind to do it. Now you will have to make
+    up yours.
+
+
+    C.'
+- id: door.mn.kings-gate
+  kind: activator
+  name: Kings' Gate
+  source: the place's own great gate (sunken-ruin-23-m112), stated alike in MN13, MN17 and MN18
+  where: at the end of the gallery in the Halls of Teku-Sul Spire
+  states:
+    all: shut and locked; nothing opens it but the three seal-stones (MN18)
+- id: thing.mn17.cuts-tome-1
+  kind: item
+  name: 'Spell Tome: Thunderbolt'
+  source: Skyrim's own
+  where: on npc.mn.cuts-the-old-knot
+- id: thing.mn17.cuts-tome-2
+  kind: item
+  name: 'Spell Tome: Chain Lightning'
+  source: Skyrim's own
+  where: on npc.mn.cuts-the-old-knot
+- id: thing.mn17.cuts-tome-3
+  kind: item
+  name: 'Spell Tome: Ironflesh'
+  source: Skyrim's own
+  where: on npc.mn.cuts-the-old-knot
+- id: thing.mn17.rearguard-packs
+  kind: container
+  name: Unbound Packs
+  source: Skyrim's knapsack under our name
+  where: beside the lamp in the second of the east halls
 placements:
 - ref: npc.mn.never-writes-twice
   kind: person
-  base:
-    kind: template_person
-    id: as MN10 places her
+  enabled: true
+  formKey: helstrom:actor:helstrom.JVCV7101QV5QE2000KQ5RJ8WRY
+  name: Never-Writes-Twice
   anchor:
     place: helstrom
+    room: The Xanmeer
     rule: navmesh
-    need: at the back of the Runners' Room in the Xanmeer, behind Nesh-Deeka's table; by her place routine she works here 9 to 18, as Nesh-Deeka does, and lodges at Nesh-Deeka's house at night; the marker is on her, and no stage needs her at night
-  enabled: true
-  name: Never-Writes-Twice
-- ref: npc.mn.cuts-the-old-knot
-  kind: person
-  base:
-    kind: template_person
-    id: 'to choose: an Argonian battlemage template of ours'
-  anchor:
-    place: sunken-ruin-23-m112
-    rule: navmesh
-    need: before the Kings' Gate in the Halls, a step from the gallery door
-  enabled: false
-  level: 40
-  killChoice: true
-  name: Cuts-the-Old-Knot
-- ref: npc.mn17.rearguard
-  kind: person
-  base:
-    kind: template_person
-    id: our Unbound templates
-  count: 4
-  anchor:
-    place: sunken-ruin-23-m112
-    rule: navmesh
-    need: four Unbound in the east halls (East Xanmeer), where the air holds
-  name: Unbound Rearguard
-  level: 30
-  enabled: false
-  hostile: true
-- ref: thing.mn17.cuts-draught
-  kind: thing
-  base:
-    kind: template_item
-    id: 'to choose: a potion bottle (Skyrim)'
-  carriedBy: npc.mn.cuts-the-old-knot
-  count: 3
-- ref: thing.mn17.gate
+    need: Never-Writes-Twice at the back desk of the Runners' Room in the Xanmeer, apart from Nesh-Deeka
+  waits:
+    from: 0
+    to: 90
+    at: helstrom:ref:helstrom.XANTALLYOFFICER
+- ref: door.mn.tally-room
   kind: door
-  name: The Kings' Gate
-  placeName: Guardian's Hall
-  formKey: MN13's gate door (stated alike in MN13 and MN18)
-  lock:
-    level: key
-    key: none
+  enabled: true
+  formKey: helstrom:ref:HelstromXanmeer/King of the Murkmire.esp:84072C
+  anchor:
+    place: helstrom
+    rule: surface
+    need: the east door behind the throne in Helstrom's Xanmeer, named "Runners' Room"
+  placeName: Runners' Room
+- ref: marker.mn13.bell-station
+  kind: marker
+  enabled: true
+  name: Bell Station
+  base:
+    kind: existing_base
+    id: Skyrim.esm:000034
+  anchor:
+    place: bell-station
+    rule: navmesh
+    need: the plank landing with the lantern mast, where the boat from Lilmoth ties up
+- ref: marker.mn13.teku-sul
+  kind: marker
+  enabled: true
+  name: Teku-Sul Spire
+  base:
+    kind: existing_base
+    id: Skyrim.esm:000034
+  anchor:
+    place: sunken-ruin-23-m112
+    rule: navmesh
+    need: the broken top of the tower, beside the way in
+- ref: door.mn13.east-halls
+  kind: door
+  placeName: Teku-Sul East Halls
   anchor:
     place: sunken-ruin-23-m112
     rule: surface
-    need: the great gate with three empty sockets at the end of the Halls
-- ref: npc.mn18.cuts-in-hall
-  kind: person
+    need: the way in from the sea to the East Halls, where the air holds, named "Teku-Sul East Halls"
+  enabled: true
   base:
-    kind: template_person
-    id: npc.mn.cuts-the-old-knot (the same person standing in the hall; stated alike in MN17, MN18 and MN19)
+    kind: existing_base
+    id: the way in from the sea to the East Halls, where the air holds, bound by its reference once Teku-Sul Spire is drafted
+- ref: door.mn13.halls
+  kind: door
+  placeName: Teku-Sul Halls
   anchor:
     place: sunken-ruin-23-m112
+    rule: surface
+    need: the door from the far end of the East Halls into the gallery of the gate, named "Teku-Sul Halls"
+    room: Teku-Sul East Halls
+  enabled: true
+  base:
+    kind: existing_base
+    id: the door from the East Halls into the gallery of the gate, bound by its reference once Teku-Sul Spire is drafted
+- ref: door.mn.kings-gate
+  kind: door
+  enabled: true
+  name: Kings' Gate
+  placeName: Guardian's Hall
+  base:
+    kind: existing_base
+    id: the great carved gate with its three empty sockets, bound by its reference once Teku-Sul Spire is drafted
+  lock:
+    level: key
+  anchor:
+    place: sunken-ruin-23-m112
+    room: Teku-Sul Halls
+    rule: surface
+    need: the great carved gate at the end of the gallery, shut, with three empty sockets the size of a fist, named "Kings'
+      Gate"
+- ref: marker.mn13.ghost
+  kind: marker
+  enabled: true
+  name: Before the Kings' Gate
+  base:
+    kind: existing_base
+    id: Skyrim.esm:000034
+  anchor:
+    place: sunken-ruin-23-m112
+    room: Teku-Sul Halls
     rule: navmesh
-    need: just inside the great hall, a step from the gate's door
-    room: Guardian's Hall
-  name: Cuts-the-Old-Knot
+    need: before the gate, facing the way the player comes
+- ref: npc.mn.priest-ghost
+  kind: person
+  name: Ghost of Sul-Xeeth
+  base:
+    kind: template_person
+    id: Skyrim.esm:04C735
+    about: WatchesTheRoots, Skyrim's own Argonian ghost, a man; its ghost script comes with the template and no blow hurts him
+  enabled: true
+  anchor:
+    place: sunken-ruin-23-m112
+    room: Teku-Sul Halls
+    rule: navmesh
+    need: to one side of the Kings' Gate, clear of its sockets, facing the way the player comes
+  waits:
+    from: 0
+    to: 90
+    at: marker.mn13.ghost
+- ref: npc.mn.teku-attendant-1
+  kind: person
+  name: Drowned Attendant
+  level: 18
+  hostile: true
+  base:
+    kind: template_person
+    id: 02041A:ArgoniaNewWorld.esm
+    about: a Xanmeer skeleton with its own arms (ecology.md, The walking dead)
+  anchor:
+    place: sunken-ruin-23-m112
+    room: Teku-Sul East Halls
+    rule: navmesh
+    need: walking the near end of the East Halls
+  enabled: true
+- ref: npc.mn.teku-attendant-2
+  kind: person
+  name: Drowned Attendant
+  level: 18
+  hostile: true
+  base:
+    kind: template_person
+    id: 020CC7:ArgoniaNewWorld.esm
+    about: a Xanmeer skeleton with its own arms (ecology.md, The walking dead)
+  anchor:
+    place: sunken-ruin-23-m112
+    room: Teku-Sul East Halls
+    rule: navmesh
+    need: walking the middle of the East Halls
+  enabled: true
+- ref: npc.mn.teku-attendant-3
+  kind: person
+  name: Drowned Attendant
+  level: 22
+  hostile: true
+  base:
+    kind: template_person
+    id: 020428:ArgoniaNewWorld.esm
+    about: a Xanmeer skeleton with its own arms (ecology.md, The walking dead)
+  anchor:
+    place: sunken-ruin-23-m112
+    room: Teku-Sul East Halls
+    rule: navmesh
+    need: standing by the far door of the East Halls, with a wall or a row of pillars that a quiet player can stay behind
+  enabled: true
+- ref: npc.mn.cuts-the-old-knot
+  kind: person
   enabled: false
+  name: Cuts-the-Old-Knot
+  level: 45
+  killChoice: true
+  base:
+    kind: template_person
+    id: 021D7D:ArgoniaNewWorld.esm
+    about: 'our copy of Black Marsh''s tribal Argonian woman (01TribalArgf): her looks alone'
+  fightsAs: Skyrim.esm:0E1061
+  outfit: Skyrim.esm:10DD34
+  weapons: 10FCF4:Skyrim.esm
+  anchor:
+    place: sunken-ruin-23-m112
+    room: Teku-Sul Halls
+    rule: navmesh
+    need: before the Kings' Gate, to one side of its sockets so that they can be reached, facing the way the player comes
+      along the gallery, with room round her for a fight
+  waits:
+    from: 0
+    to: 90
+    at: marker.mn17.cuts
+- ref: marker.mn17.cuts
+  kind: marker
+  enabled: true
+  name: At the Kings' Gate
+  base:
+    kind: existing_base
+    id: Skyrim.esm:000034
+  anchor:
+    place: sunken-ruin-23-m112
+    room: Teku-Sul Halls
+    rule: navmesh
+    need: before the Kings' Gate, to one side of its sockets, where Cuts-the-Old-Knot stands
+- ref: thing.mn17.cuts-draught
+  kind: thing
+  enabled: true
+  name: Cuts-the-Old-Knot's Draught
+  base:
+    kind: template_item
+    id: 0398F3:Skyrim.esm
+  carriedBy: npc.mn.cuts-the-old-knot
+- ref: thing.mn17.cuts-letter
+  kind: thing
+  enabled: true
+  name: Letter to the Stone-Bearer
+  base:
+    kind: item
+    id: thing.mn17.cuts-letter
+  carriedBy: npc.mn.cuts-the-old-knot
+- ref: thing.mn17.cuts-tome-1
+  kind: thing
+  enabled: true
+  base:
+    kind: item
+    id: 10F7F5:Skyrim.esm
+  carriedBy: npc.mn.cuts-the-old-knot
+- ref: thing.mn17.cuts-tome-2
+  kind: thing
+  enabled: true
+  base:
+    kind: item
+    id: 0A2708:Skyrim.esm
+  carriedBy: npc.mn.cuts-the-old-knot
+- ref: thing.mn17.cuts-tome-3
+  kind: thing
+  enabled: true
+  base:
+    kind: item
+    id: 0A26E4:Skyrim.esm
+  carriedBy: npc.mn.cuts-the-old-knot
+- ref: npc.mn17.rearguard-1
+  kind: person
+  enabled: false
+  name: Unbound Rearguard
+  level: 30
+  hostile: true
+  base:
+    kind: template_person
+    id: Skyrim.esm:0C3C9F
+    about: EncBandit01MagicArgonianM in its own kit, as MN03's Unbound
+  weapons: 020827:ArgoniaNewWorld.esm
+  anchor:
+    place: sunken-ruin-23-m112
+    room: Teku-Sul East Halls
+    rule: navmesh
+    need: a little way inside the first of the east halls, walking its length and back, with pillars and fallen stone down
+      one side to go behind
+- ref: npc.mn17.rearguard-2
+  kind: person
+  enabled: false
+  name: Unbound Rearguard
+  level: 30
+  hostile: true
+  base:
+    kind: template_person
+    id: Skyrim.esm:0C3C9F
+    about: EncBandit01MagicArgonianM in its own kit, as MN03's Unbound
+  weapons: 0205A0:ArgoniaNewWorld.esm, 01397D:Skyrim.esm
+  anchor:
+    place: sunken-ruin-23-m112
+    room: Teku-Sul East Halls
+    rule: navmesh
+    need: on the steps at the far end of the first hall, watching the way in
+- ref: npc.mn17.rearguard-3
+  kind: person
+  enabled: false
+  name: Unbound Rearguard
+  level: 30
+  hostile: true
+  base:
+    kind: template_person
+    id: Skyrim.esm:0C3C9F
+    about: EncBandit01MagicArgonianM in its own kit, as MN03's Unbound
+  weapons: 021314:ArgoniaNewWorld.esm
+  anchor:
+    place: sunken-ruin-23-m112
+    room: Teku-Sul East Halls
+    rule: navmesh
+    need: in the second hall, sitting beside a lamp and the packs, away from the way through
+- ref: npc.mn17.rearguard-4
+  kind: person
+  enabled: false
+  name: Unbound Rearguard
+  level: 30
+  hostile: true
+  base:
+    kind: template_person
+    id: Skyrim.esm:0C3C9F
+    about: EncBandit01MagicArgonianM in its own kit, as MN03's Unbound
+  weapons: 02056A:ArgoniaNewWorld.esm
+  anchor:
+    place: sunken-ruin-23-m112
+    room: Teku-Sul East Halls
+    rule: navmesh
+    need: by the door to the gallery, whose beat takes it away from the door and back
+- ref: thing.mn17.order-pike
+  kind: thing
+  enabled: true
+  base:
+    kind: template_item
+    id: 021299:ArgoniaNewWorld.esm
+    enchantment: 0AA15C:Skyrim.esm
+  carriedBy: npc.mn.never-writes-twice
+- ref: thing.mn17.order-claws
+  kind: thing
+  enabled: true
+  base:
+    kind: template_item
+    id: 0212BC:ArgoniaNewWorld.esm
+    enchantment: 045F9E:Skyrim.esm
+  carriedBy: npc.mn.never-writes-twice
+- ref: thing.mn17.ka-deelith-gauntlets
+  kind: thing
+  enabled: true
+  base:
+    kind: template_item
+    id: 0214BB:ArgoniaNewWorld.esm
+  carriedBy: npc.mn.never-writes-twice
+- ref: thing.mn17.ka-deelith-leggings
+  kind: thing
+  enabled: true
+  base:
+    kind: template_item
+    id: 0214B1:ArgoniaNewWorld.esm
+  carriedBy: npc.mn.never-writes-twice
+- ref: thing.mn17.rearguard-packs
+  kind: thing
+  enabled: false
+  name: Unbound Packs
+  base:
+    kind: existing_base
+    id: Skyrim.esm:0B7879
+    about: Skyrim knapsack
+  contents:
+  - item: Skyrim.esm:00000F
+    count: 150
+  - item: Skyrim.esm:039BE5
+    count: 1
+  - item: Skyrim.esm:039BE5
+    count: 1
+  - item: Skyrim.esm:039BE5
+    count: 1
+  anchor:
+    place: sunken-ruin-23-m112
+    room: Teku-Sul East Halls
+    rule: surface
+    need: beside the lamp in the second hall, where the third of the rearguard sits
 conclusions:
 - id: c1
-  statement: The Toh-Reel-Ka see the marsh through dreamers kept in Fort Chalkmoth's cellar, and that is why the Unbound
-    seal the trees.
+  statement: The Toh-Reel-Ka see the marsh through people they keep dreaming in Fort Chalkmoth's cellar, and that is why the
+    Unbound seal the trees.
   clues:
   - k1
   - k2
@@ -292,48 +710,73 @@ conclusions:
 clues:
 - id: k1
   form: thing
-  carrier: Fort Chalkmoth's store
+  kind: lead
+  carrier: Fort Chalkmoth's store (MN12)
   gives:
   - fact.mn17.dreamers
   supports:
   - c1
-  note: 'MN12: sap by the stair in a fort with no tree'
+  note: jars of sap in a fort with no Hist
 - id: k2
   form: line
-  carrier: the gaoler
+  kind: lead
+  carrier: the order's gaoler (MN12)
   gives:
   - fact.mn17.dreamers
   supports:
   - c1
-  note: 'MN12: "They sleep, and they dream"'
+  note: '"They sleep, and they dream"'
 - id: k3
-  form: place
-  carrier: the cellar door
-  gives:
-  - fact.mn17.dreamers
-  supports:
-  - c1
-  note: 'MN12: moaning'
-- id: k4
-  form: behaviour
+  form: line
+  kind: lead
   carrier: npc.mn.nesh-deeka
   gives:
   - fact.mn17.dreamers
   supports:
   - c1
-  note: 'MN06 to MN10: "we listen", turning aside how she knows'
-- id: k5
-  form: behaviour
-  carrier: npc.mn17.rearguard
+  note: '"We listen", in MN06 to MN10'
+- id: k4
+  form: thing
+  kind: lead
+  carrier: npc.mn17.rearguard-1
   gives:
   - fact.mn17.unseen-here
   supports:
   - c1
-  note: the order said the Unbound were not here, and they are
+  note: the order said that there were no Unbound here, and there are four
+- id: k5
+  form: line
+  kind: proof
+  carrier: npc.mn.cuts-the-old-knot
+  gives:
+  - fact.mn17.dreamers
+  - fact.mn17.why-seal
+  supports:
+  - c1
+  note: she says it outright; her letter says it for a player who would not listen
 shapeData:
-  reckoning: the question in the journal since MN09 (why seal a tree that is already drained?) answered by the woman who seals them; every
-    earlier clue named back
-  confrontation: Cuts-the-Old-Knot before the gate; fight or believe
+  timeline:
+  - 'soon after 4E 187: the order''s cellar at Fort Chalkmoth is in use; Cuts-the-Old-Knot is taken there'
+  - 'nine years later: she gets out and gathers the Unbound'
+  - 'this year: she drains and seals the trees (MN01 to MN09)'
+  - 'two days before: she dives to Teku-Sul unseen'
+  - 'now: the player comes with the stones'
+  guiltyParties:
+  - who: npc.mn.never-writes-twice
+    of: locking people up and drugging them for what they dream, and lying to the player about it
+  - who: npc.mn.cuts-the-old-knot
+    of: sealing trees that died of it, and meaning to part them all
+  nodes:
+  - Never-Writes-Twice's certainty (stage 10)
+  - the rearguard who should not be there, and somebody at the gate (stages 20 and 25)
+  - the cellar (stage 30)
+  - the Eye used and lifted (stage 35)
+  leads:
+  - k1
+  - k2
+  - k3
+  - k4
+  - k5
 stages:
 - id: 0
   place: helstrom
@@ -437,12 +880,14 @@ stages:
       - 90
 - id: 8
   place: helstrom
-  journal: text.journal.mn17.8
-  journalText: "I carry all three seal-stones of the Kings' Gate. Never-Writes-Twice ordered them brought to her in Helstrom. I should go to the Xanmeer and find her at the back of the Runners' Room."
+  onEnter:
+  - setFlag:
+    - flag.main.three-stones
+    - true
   objectives:
   - id: bring
     text: text.objective.mn17.bring
-    objectiveText: Bring the three seal-stones to Never-Writes-Twice in the Runners' Room of the Xanmeer, Helstrom.
+    objectiveText: Show the three seal-stones to Never-Writes-Twice in the Runners' Room in Helstrom.
     target: npc.mn.never-writes-twice
     completeWhen:
       questStage:
@@ -460,26 +905,41 @@ stages:
     when:
       not:
         npcAlive: npc.mn.never-writes-twice
-  directions: Boats go up to Helstrom from Blackrose by Korydon, and from Noota-Nara by Inoja, Archon, Uluo and Truowa;
-    the rootworm runs from Jal-Veesa's Hist pool to Helstrom's city tree. Never-Writes-Twice stands in the Runners' Room, through the east door behind the throne of the Xanmeer, the great stone hall at the far end of the main street.
+  journal: text.journal.mn17.8
+  journalText: I have all three of the seal-stones that open the Kings' Gate. Never-Writes-Twice wants to see them before
+    anyone goes near it, so I should go to her in the Runners' Room of the Xanmeer in Helstrom.
   information:
-    going: I hold all three seal-stones of the Kings' Gate, and the order wants them.
-    next: bring them to Never-Writes-Twice in the Runners' Room of the Xanmeer, Helstrom
-    ways: none; the report is the step
+    going: 'I have all three seal-stones. The hunt''s aim: find the Eye of Argonia, the old kings'' jewel that can heal every
+      tree, at the Root, where all the trees'' roots meet under the sea, before the Unbound do.'
+    next: Show them to Never-Writes-Twice in the Runners' Room in Helstrom.
+    ways: none
     carriers:
-    - know: bring the stones to Never-Writes-Twice
+    - know: I have all three
+      by:
+      - journal
+      - name:thing.mn.seal-stone-thief
+      - name:thing.mn.seal-stone-vault
+      - name:thing.mn.seal-stone-deep
+    - know: show them to her
       by:
       - journal
       - objective
       - marker:npc.mn.never-writes-twice
-      - name:npc.mn.never-writes-twice
 - id: 10
   place: helstrom
-  journal: text.journal.mn17.10
-  journalText: "Never-Writes-Twice has all three seal-stones of the Kings' Gate now. I put them into her hands at the back of the Runners' Room, in the Xanmeer at Helstrom. She will make me a Ka-Deelith of the order. She asked me to choose its best weapon, a pike or claws."
+  onEnter:
+  - setFactionRank:
+    - faction.toh-reel-ka
+    - 3
+  - giveItem:
+    - thing.mn17.ka-deelith-gauntlets
+    - 1
+  - giveItem:
+    - thing.mn17.ka-deelith-leggings
+    - 1
   objectives:
-  - id: report
-    text: text.objective.mn17.report
+  - id: choose
+    text: text.objective.mn17.choose
     objectiveText: Choose the pike or the claws from Never-Writes-Twice.
     target: npc.mn.never-writes-twice
     completeWhen:
@@ -493,157 +953,178 @@ stages:
       topicHeardFrom:
       - topic.mn17-pike
       - npc.mn.never-writes-twice
-  - to: 21
+  - to: 20
     when:
       topicHeardFrom:
       - topic.mn17-claws
       - npc.mn.never-writes-twice
   - to: 91
-    until: 90
     when:
       not:
         npcAlive: npc.mn.cuts-the-old-knot
+    until: 90
   failForward:
   - to: 95
     when:
       not:
         npcAlive: npc.mn.never-writes-twice
-  directions: Boats go up to Helstrom from Blackrose by Korydon, and from Noota-Nara by Inoja, Archon, Uluo and Truowa; the rootworm runs from Jal-Veesa's Hist pool to
-    Helstrom's city tree. Never-Writes-Twice stands in the Runners' Room, through the east door behind the throne of the Xanmeer, the great stone hall at the far end of the main street.
+  learns:
+  - fact.mn17.ahead
+  - fact.mn17.order
+  - fact.mn17.way-back
+  journal: text.journal.mn17.10
+  journalText: Never-Writes-Twice looked at the three stones and gave them back to me to use. She made me a Ka-Deelith, a
+    War-Teacher, which is the fourth rank of the Toh-Reel-Ka, and gave me the gauntlets and leggings that finish the armour.
+    There is a weapon for the rank as well. I need to choose between a pike that heals whoever strikes with it and a pair
+    of claws that strike with lightning.
   information:
-    going: The Eye of Argonia, the old kings' jewel, sits at the Root under Teku-Sul, where the roots of every Hist meet;
-      used there it heals every sick tree. The Kings' Gate shuts it in and opens only with three seal-stones. I have all
-      three stones the ghost at Teku-Sul named and have brought them to the order; I am to be a Ka-Deelith
-    next: choose the pike or the claws from Never-Writes-Twice
-    ways: the pike or the claws
+    going: The Eye of Argonia, the old kings' jewel, is at the Root under the sea, where the roots of every Hist meet, and
+      it can heal every sick tree. The Kings' Gate in Teku-Sul Spire shuts it in, and the three seal-stones open that. I am
+      a Ka-Deelith now, and I am to open the gate.
+    next: Choose the pike or the claws from Never-Writes-Twice.
+    ways: The pike heals whoever strikes with it; the claws strike with lightning.
     carriers:
-    - know: what the Eye of Argonia, the Root and the seal-stones are
+    - know: the rank
       by:
       - journal
-      - ask:topic.mn-the-hunt
-    - know: choose the pike or the claws from Never-Writes-Twice
+      - line:topic.mn17-report
+    - know: the choice
       by:
       - journal
       - objective
+      - line:topic.mn17-report
       - marker:npc.mn.never-writes-twice
+    - know: the Eye and the Root
+      by:
       - line:topic.mn17-report
 - id: 20
   place: sunken-ruin-23-m112
+  onEnter:
+  - disableRef: npc.mn.priest-ghost
+  - disableRef: npc.mn.teku-attendant-1
+  - disableRef: npc.mn.teku-attendant-2
+  - disableRef: npc.mn.teku-attendant-3
+  - enableRef: npc.mn.cuts-the-old-knot
+  - enableRef: thing.mn17.rearguard-packs
+  - enableRef: npc.mn17.rearguard-1
+  - enableRef: npc.mn17.rearguard-2
+  - enableRef: npc.mn17.rearguard-3
+  - enableRef: npc.mn17.rearguard-4
+  sends:
+    from: helstrom
+    to: sunken-ruin-23-m112
+    lines:
+    - topic.mn17-report
+    - topic.mn17-on-foot
+    routes:
+    - - by: rootworm
+        to: tsonac
+        fare: 25
+      - by: boat
+        to: thorn
+        fare: 15
+      - by: boat
+        to: archon
+        fare: 45
+      - by: boat
+        to: lilmoth
+        fare: 25
+      - by: boat
+        to: bell-station
+        fare: 20
+      - by: foot
+        to: sunken-ruin-23-m112
+        way: swim
+        heading: south-west
+        note: down through the hole in the rock under the bell and along the weighted rope to a ledge, then high over a black
+          trench and past the wreck with the crane to the farthest tower, the one with its top broken off
+  objectives:
+  - id: gate20
+    text: text.objective.mn17.gate20
+    objectiveText: Dive to Teku-Sul Spire and open the Kings' Gate.
+    target: marker.mn13.bell-station, marker.mn13.teku-sul, door.mn13.east-halls, door.mn13.halls, door.mn.kings-gate
+    completeWhen:
+      questStage:
+      - quest.main.mn17
+      - ≥
+      - 25
+  successors:
+  - to: 25
+    when:
+      flag:
+      - flag.mn17.at-gate
+      - true
+  - to: 30
+    when:
+      topicHeardFrom:
+      - topic.mn17-cuts-truth
+      - npc.mn.cuts-the-old-knot
+  - to: 40
+    when:
+      topicHeardFrom:
+      - topic.mn17-fight
+      - npc.mn.cuts-the-old-knot
+  directions: 'From far off: a stepped tower stands on the sea floor with its top snapped off and lying beside it, and a green
+    light in the highest window that is left. The way in is beside the fallen top.'
+  actions:
+  - skill: Alchemy
+    use: brew-or-buy-a-potion
+    target: the dive
+    note: the Diver's Necklace from MN13, or waterbreathing brewed or bought from the steward of Bell Station; a spell, an
+      enchantment or an Argonian body serves as well
+  approaches:
+  - id: fight
+    actions:
+    - skill: One-Handed
+      use: fight
+      target: npc.mn17.rearguard-1
+      note: Two-Handed, Archery and Destruction alike
+  - id: sneak
+    actions:
+    - skill: Sneak
+      use: sneak-past
+      target: npc.mn17.rearguard-1
+      note: If the player is seen, the ones who saw attack and it becomes a fight. Nothing on the way is locked.
   journal: text.journal.mn17.20
-  journalText: Never-Writes-Twice made me a Ka-Deelith, a War-Teacher of the Toh-Reel-Ka, and gave me the order's
-    pike. Her watchers have not seen the Unbound near Teku-Sul, so I am ahead of them. She ordered me to dive to Teku-Sul
-    Spire, open the Kings' Gate with the three stones and use the Eye where it sits to heal the trees. After that,
-    she wants the stones back and Cuts-the-Old-Knot hunted down.
-  onEnter:
-  - setFactionRank:
-    - faction.toh-reel-ka
-    - 3
-  - giveItem:
-    - thing.mn17.order-pike
-    - 1
-  - giveItem:
-    - thing.mn17.stormhold-rest
-    - 1
-  - enableRef: npc.mn.cuts-the-old-knot
-  - enableRef: npc.mn17.rearguard
-  objectives:
-  - id: gate
-    text: text.objective.mn17.gate
-    objectiveText: Dive to Teku-Sul Spire and go to the Kings' Gate.
-    target: thing.mn17.gate
-    completeWhen:
-      questStage:
-      - quest.main.mn17
-      - ≥
-      - 30
-  successors:
-  - to: 30
-    when:
-      topicHeardFrom:
-      - topic.mn17-cuts-truth
-      - npc.mn.cuts-the-old-knot
-  directions: Take the boat to Bell Station, the divers' islet east of Lilmoth. Teku-Sul Spire stands on the sea floor
-    south-west of the station; the dive is long, so carry waterbreathing (the steward sells potions) or the Hist's blessing,
-    or be Argonian. The east halls hold air; the gallery past them leads to the gate.
+  journalText: 'I have the weapon that goes with my rank. Never-Writes-Twice wants me to open the Kings'' Gate, use the Eye
+    where it sits and never lift it, and then bring the stones back to her. She says that the Unbound have never been near
+    Teku-Sul. If Cuts-the-Old-Knot does get in my way, I''m supposed to kill her and not listen to her at all. I go back the
+    way I went before: the rootworm to Tsonac, the raft to Thorn, the boats by Archon and Lilmoth to Bell Station, then down
+    the weighted rope under the bell. From the ledge I swim south-west, high over the black trench and past the wreck with the crane, to the tower with its top broken off. The gate is at the bottom, beyond the east halls. I''ll need the necklace
+    or some other way to breathe down there.'
   information:
-    going: I am a Ka-Deelith now. The order thinks I am ahead of the Unbound and has sent me to open the gate and heal the
-      trees with the Eye; afterwards the stones go back to Never-Writes-Twice and I hunt Cuts-the-Old-Knot
-    next: dive to Teku-Sul and go to the Kings' Gate
-    ways: 'carry waterbreathing for the dive; in the east halls Unbound I was not warned of wait for me: fight them, slip
-      past or hold them off with magic'
+    going: The Eye of Argonia, the old kings' jewel, is at the Root under the sea, where the roots of every Hist meet, and
+      it can heal every sick tree. The Kings' Gate in Teku-Sul Spire shuts it in, and the three seal-stones open that. The
+      order has sent me to open the gate and heal the trees with the Eye.
+    next: Go by Bell Station down to Teku-Sul Spire and on to the Kings' Gate.
+    ways: The dive needs waterbreathing for anyone but an Argonian. Whoever is in the halls can be fought or passed unseen.
     carriers:
-    - know: my rank and what it means
+    - know: the order
       by:
       - journal
-      - line:topic.mn17-pike
-    - know: the last order
+      - line:topic.mn17-report
+      - ask:topic.mn17-order-again
+    - know: the way
       by:
       - journal
-      - line:topic.mn17-pike
-    - know: the dreamers saw no Unbound there
+      - line:topic.mn17-report
+      - marker:marker.mn13.bell-station
+      - marker:door.mn13.east-halls
+    - know: no Unbound expected
       by:
       - journal
-      - line:topic.mn17-pike
-    - know: dive to the gate
+      - line:topic.mn17-report
+    - know: there are Unbound
       by:
-      - objective
-      - marker:thing.mn17.gate
-    - know: Unbound in the east halls; fight
-      sneak or magic: null
-      by:
-      - look:npc.mn17.rearguard
-      - name:npc.mn17.rearguard
-  actions:
-  - skill: One-Handed
-    use: fight
-    target: the rearguard
-    note: any fighting skill
-  - skill: Sneak
-    use: slip-past
-    target: the east halls
-  - skill: Illusion
-    use: calm
-    target: the rearguard
-  approaches:
-  - id: fight
-    actions:
-    - skill: One-Handed
-      use: fight
-      target: any fighting skill
-  - id: sneak
-    actions:
-    - skill: Sneak
-      use: slip-past
-      target: the east halls
-  - id: magic
-    actions:
-    - skill: Illusion
-      use: calm
-      target: the rearguard
-- id: 21
+      - look:npc.mn17.rearguard-1
+      - name:npc.mn17.rearguard-1
+- id: 25
   place: sunken-ruin-23-m112
-  journal: text.journal.mn17.21
-  journalText: Never-Writes-Twice made me a Ka-Deelith, a War-Teacher of the Toh-Reel-Ka, and gave me the order's
-    claws. Her watchers have not seen the Unbound near Teku-Sul, so I am ahead of them. She ordered me to dive to
-    Teku-Sul Spire, open the Kings' Gate with the three stones and use the Eye where it sits to heal the trees. After
-    that, she wants the stones back and Cuts-the-Old-Knot hunted down.
-  onEnter:
-  - setFactionRank:
-    - faction.toh-reel-ka
-    - 3
-  - giveItem:
-    - thing.mn17.order-claws
-    - 1
-  - giveItem:
-    - thing.mn17.stormhold-rest
-    - 1
-  - enableRef: npc.mn.cuts-the-old-knot
-  - enableRef: npc.mn17.rearguard
   objectives:
-  - id: gate
-    text: text.objective.mn17.gate
-    objectiveText: Dive to Teku-Sul Spire and go to the Kings' Gate.
-    target: thing.mn17.gate
+  - id: who
+    text: text.objective.mn17.who
+    objectiveText: Find out who is standing before the Kings' Gate.
+    target: npc.mn.cuts-the-old-knot
     completeWhen:
       questStage:
       - quest.main.mn17
@@ -655,72 +1136,96 @@ stages:
       topicHeardFrom:
       - topic.mn17-cuts-truth
       - npc.mn.cuts-the-old-knot
-  directions: Take the boat to Bell Station, the divers' islet east of Lilmoth. Teku-Sul Spire stands on the sea floor
-    south-west of the station; the dive is long, so carry waterbreathing (the steward sells potions) or the Hist's blessing,
-    or be Argonian. The east halls hold air; the gallery past them leads to the gate.
+  - to: 40
+    when:
+      topicHeardFrom:
+      - topic.mn17-fight
+      - npc.mn.cuts-the-old-knot
+  journal: text.journal.mn17.25
+  journalText: There are Unbound on watch in the east halls of Teku-Sul, though Never-Writes-Twice said there would be none.
+    Now I'm through the last door. Somebody is standing in front of the Kings' Gate. I need to find out who it is.
   information:
-    going: I am a Ka-Deelith now. The order thinks I am ahead of the Unbound and has sent me to open the gate and heal the
-      trees with the Eye; afterwards the stones go back to Never-Writes-Twice and I hunt Cuts-the-Old-Knot
-    next: dive to Teku-Sul and go to the Kings' Gate
-    ways: 'carry waterbreathing for the dive; in the east halls Unbound I was not warned of wait for me: fight them, slip
-      past or hold them off with magic'
+    going: The Eye of Argonia, the old kings' jewel, is at the Root under the sea, where the roots of every Hist meet, and
+      it can heal every sick tree. The Kings' Gate in Teku-Sul Spire shuts it in, and the three seal-stones open that. There
+      are Unbound in the halls, and one of them is at the gate before me.
+    next: Find out who is standing before the gate.
+    ways: Talk, or attack her at once.
     carriers:
-    - know: my rank and what it means
+    - know: there are Unbound
       by:
       - journal
-      - line:topic.mn17-pike
-    - know: the last order
+      - look:npc.mn17.rearguard-1
+    - know: somebody is at the gate
       by:
       - journal
-      - line:topic.mn17-pike
-    - know: the dreamers saw no Unbound there
-      by:
-      - journal
-      - line:topic.mn17-pike
-    - know: dive to the gate
-      by:
       - objective
-      - marker:thing.mn17.gate
-    - know: Unbound in the east halls; fight
-      sneak or magic: null
-      by:
-      - look:npc.mn17.rearguard
-      - name:npc.mn17.rearguard
-  actions:
-  - skill: One-Handed
-    use: fight
-    target: the rearguard
-    note: any fighting skill
-  - skill: Sneak
-    use: slip-past
-    target: the east halls
-  - skill: Illusion
-    use: calm
-    target: the rearguard
-  approaches:
-  - id: fight
-    actions:
-    - skill: One-Handed
-      use: fight
-      target: any fighting skill
-  - id: sneak
-    actions:
-    - skill: Sneak
-      use: slip-past
-      target: the east halls
-  - id: magic
-    actions:
-    - skill: Illusion
-      use: calm
-      target: the rearguard
+      - marker:npc.mn.cuts-the-old-knot
 - id: 30
   place: sunken-ruin-23-m112
-  journal: text.journal.mn17.30
-  journalText: "Cuts-the-Old-Knot was waiting before the Kings' Gate. She had no stones. She told me what my order is. The Toh-Reel-Ka are the secret warriors of the Xeech-Leel, the party that rules Black Marsh. The order was made so that nobody could use a tree to bring another Umbriel. In the cellar of Fort Chalkmoth the order locks up dreamers. The order feeds them sap and makes them tell the visions that the trees send them. Through the dreamers the order sees the whole marsh. Cuts-the-Old-Knot was a dreamer for nine years. Never-Writes-Twice held the key to the cellar. Cuts-the-Old-Knot drains a tree and seals it so that the dreamers cannot see through it. If I use the Eye where it sits, every tree will heal. Then the dreamers will see through all of them again. If I lift the Eye, the trees will part. About three in ten of them will die. Then the dreams will end. If I fight her, I take her tomes, staff and draughts. But then I face the guardian alone and cannot give her the Eye. If I believe her, she fights the guardian beside me. I can still choose to give her the Eye. Either way the choice at the Eye is mine. First I must choose between fighting her and believing her."
   objectives:
-  - id: choose
-    text: text.objective.mn17.choose
-    objectiveText: Fight Cuts-the-Old-Knot, or believe her.
+  - id: hear
+    text: text.objective.mn17.hear
+    objectiveText: Hear what Cuts-the-Old-Knot wants with the Eye, or kill her.
+    target: npc.mn.cuts-the-old-knot
+    completeWhen:
+      questStage:
+      - quest.main.mn17
+      - ≥
+      - 35
+  successors:
+  - to: 35
+    when:
+      topicHeardFrom:
+      - topic.mn17-lift
+      - npc.mn.cuts-the-old-knot
+  - to: 40
+    when:
+      topicHeardFrom:
+      - topic.mn17-fight-late
+      - npc.mn.cuts-the-old-knot
+  learns:
+  - fact.mn17.dreamers
+  - fact.mn17.she-was-one
+  - fact.mn17.why-seal
+  - fact.mn17.unseen-here
+  journal: text.journal.mn17.30
+  journalText: The woman at the Kings' Gate is Cuts-the-Old-Knot, who leads the Unbound. She told me how the order knows so
+    much. It has people locked in the cellar of Fort Chalkmoth. It feeds them Hist sap, which makes them dream whatever any
+    tree in the marsh has seen. She was one of them for nine years. Never-Writes-Twice had the key. That is why she seals
+    a tree once she has drained it. The order can't take sap from a sealed tree, or see her through it. No Hist grows under
+    the sea, so the order didn't know that she was here. I was ordered to kill her and not listen. If I'm going to hear her
+    out, I should ask her what she wants with the Eye.
+  information:
+    going: 'Cuts-the-Old-Knot says that the order sees the marsh through people it keeps drugged with sap in a cellar, and
+      that she was one of them. The Eye of Argonia, the old kings'' jewel, is at the Root under the sea, where the roots of
+      every Hist meet, and it can heal every sick tree. The Kings'' Gate in Teku-Sul Spire shuts it in, and the three seal-stones
+      open that. '
+    next: Ask her what she wants with the Eye, or kill her as I was ordered to.
+    ways: talk or fight
+    carriers:
+    - know: the dreamers
+      by:
+      - journal
+      - line:topic.mn17-cuts-truth
+      - ask:topic.mn17-cellar
+    - know: why she seals the trees
+      by:
+      - journal
+      - line:topic.mn17-cuts-truth
+    - know: the order to kill her
+      by:
+      - journal
+    - know: what to ask
+      by:
+      - journal
+      - objective
+      - marker:npc.mn.cuts-the-old-knot
+- id: 35
+  place: sunken-ruin-23-m112
+  objectives:
+  - id: side
+    text: text.objective.mn17.side
+    objectiveText: Go on with Cuts-the-Old-Knot, or kill her.
     target: npc.mn.cuts-the-old-knot
     completeWhen:
       questStage:
@@ -728,83 +1233,52 @@ stages:
       - ≥
       - 40
   successors:
-  - to: 40
-    when:
-      topicHeardFrom:
-      - topic.mn17-fight
-      - npc.mn.cuts-the-old-knot
   - to: 90
     when:
       topicHeardFrom:
       - topic.mn17-believe
       - npc.mn.cuts-the-old-knot
+  - to: 40
+    when:
+      topicHeardFrom:
+      - topic.mn17-fight-late
+      - npc.mn.cuts-the-old-knot
   learns:
-  - fact.mn17.dreamers
-  - fact.mn17.she-was-one
-  - fact.mn17.why-seal
-  - fact.mn17.healing-for-dreamers
+  - fact.mn17.use
   - fact.mn17.lift
-  - fact.mn17.unseen-here
+  - fact.mn17.sap-in-her
+  journal: text.journal.mn17.35
+  journalText: If I use the Eye where it sits, it heals every tree. Cuts-the-Old-Knot says that the order's dreamers will
+    then see through all of them again. She says that using it would kill her as well, because of the sap in her. She wants
+    it lifted out instead. That would part every tree from every other for good and put an end to the dreams. She thinks that
+    three trees in ten would die of it. No eggs hatch under a dead tree. She can't say which trees they would be. She will
+    fight the beast at the Root beside me if I let her, and isn't asking me to promise her the Eye. My orders are to kill
+    her. I have to decide.
   information:
-    going: 'The Toh-Reel-Ka are the secret warriors of the Xeech-Leel, the party that rules Black Marsh; they were made
-      so that no tree could bring another Umbriel, the flying city. The An-Xileel called it down on Lilmoth with its mad Hist.
-      The dreamers are people the order keeps in Fort Chalkmoth''s cellar, fed sap and made to tell what the trees have
-      seen. Cuts-the-Old-Knot told me what the Toh-Reel-Ka are: they see the marsh through sap-fed dreamers in Fort Chalkmoth''s cellar, and I heard their moaning. She seals trees to blind them, not to kill the trees. The healing I was sent to do would
-      let the dreamers see again, and the stones in the order''s hands would keep the Eye theirs. She wants the Eye lifted,
-      which ends the dreams and kills many trees. This answers the question in my journal. Used where it sits, the Eye heals
-      every tree and lets the dreamers see through them all; lifted, it parts the trees for good, about three in ten die,
-      and the dreams end'
-    next: choose whether to fight her or believe her
-    ways: 'fight: the hardest fight yet (she drinks her draught and fights as a battlemage); I get her spell tomes, robes,
-      staff and draughts; I face the guardian alone; at the Eye I can only use it or take it. Believe: she waits in the
-      hall beyond the gate and fights the guardian beside me; at the Eye I can use it, take it, or give it to her. Using
-      the Eye with her alive kills her'
+    going: 'Used where it sits, the Eye heals every tree, and the dreamers see through them again, and it kills Cuts-the-Old-Knot.
+      Lifted, it parts the trees and ends the dreams, and perhaps three in ten die. The hunt''s aim: find the Eye of Argonia,
+      the old kings'' jewel that can heal every tree, at the Root, where all the trees'' roots meet under the sea, before
+      the Unbound do.'
+    next: Decide whether to go on with Cuts-the-Old-Knot or kill her.
+    ways: Go on with her, and she fights the beast beside me. Kill her, and what she carries is mine and I face the beast
+      alone.
     carriers:
-    - know: what the order is (the Xeech-Leels secret warriors, made after Umbriel) and what the dreamers are
-      by:
-      - line:topic.mn17-cuts-truth
-      - journal
-      - ask:topic.mn-umbriel
-    - know: the dreamers and the cellar
-      by:
-      - line:topic.mn17-cuts-truth
-      - journal
-      - ask:topic.mn17-cellar
-    - know: why she seals the trees
-      by:
-      - line:topic.mn17-cuts-truth
-      - journal
-      - ask:topic.mn17-why-seal
-    - know: 'callbacks: sap in a fort with no tree, the gaoler''s words, the moaning, Nesh-Deeka''s "we listen", nobody
-        warned me here'
-      by:
-      - line:topic.mn17-cuts-truth
-    - know: what the order wants the healing and the stones for
-      by:
-      - line:topic.mn17-cuts-truth
-      - ask:topic.mn17-what-order-wants
-    - know: what lifting the Eye does and costs
-      by:
-      - line:topic.mn17-cuts-truth
-      - ask:topic.mn17-lift
-    - know: the order's reason (no second Umbriel)
-      by:
-      - line:topic.mn17-cuts-truth
-      - ask:topic.mn-umbriel
-    - know: what fighting gives and costs; what believing gives and costs
+    - know: what each does
       by:
       - journal
-      - ask:topic.mn17-if-fight
-      - ask:topic.mn17-if-believe
-    - know: what the Eye does when used in place, and when lifted
+      - line:topic.mn17-lift
+    - know: what going on with her means
       by:
       - journal
-      - line:topic.mn17-cuts-truth
-      - ask:topic.mn17-lift
+      - line:topic.mn17-lift
+      - ask:topic.mn17-use
+    - know: what fighting her means
+      by:
+      - ask:topic.mn17-wont-help
+      - look:npc.mn.cuts-the-old-knot
+      - marker:npc.mn.cuts-the-old-knot
 - id: 40
   place: sunken-ruin-23-m112
-  journal: text.journal.mn17.40
-  journalText: "I chose to fight Cuts-the-Old-Knot. She drank her draught, and one of us dies before the Kings' Gate."
   objectives:
   - id: kill
     text: text.objective.mn17.kill
@@ -815,127 +1289,158 @@ stages:
       - quest.main.mn17
       - ≥
       - 91
+  approaches:
+  - id: mage-fight
+    actions:
+    - skill: Destruction
+      use: fight
+      target: npc.mn.cuts-the-old-knot
+      note: One-Handed, Two-Handed and Archery alike; she fights with lightning, wards and healing at level 45
+  journal: text.journal.mn17.40
+  journalText: I told Cuts-the-Old-Knot that I would carry out my orders. She is fighting for her life with lightning. I have
+    to kill her.
   information:
-    going: I chose to fight her; she has drunk her draught
-    next: kill her
-    ways: any fighting skill
+    going: 'I have chosen to kill Cuts-the-Old-Knot. The hunt''s aim: find the Eye of Argonia, the old kings'' jewel that
+      can heal every tree, at the Root, where all the trees'' roots meet under the sea, before the Unbound do.'
+    next: Kill her.
+    ways: any way of fighting
     carriers:
     - know: kill her
       by:
       - journal
       - objective
       - marker:npc.mn.cuts-the-old-knot
-  actions:
-  - skill: Destruction
-    use: fight
-    target: Cuts-the-Old-Knot
-    note: any fighting skill; she is a battlemage
 - id: 90
   place: sunken-ruin-23-m112
-  journal: text.journal.mn17.90
-  journalText: "I chose to believe Cuts-the-Old-Knot. She will wait in the hall beyond the gate and fight the guardian
-    with me. I have not promised her the Eye. Next, the three stones go into the Kings' Gate."
-  onEnter:
-  - setFlag:
-    - flag.mn.cuts-believed
-    - true
-  - enableRef: npc.mn18.cuts-in-hall
   ending: complete
   endingId: e-believed
+  onEnter:
+  - disableRef: npc.mn17.rearguard-1
+  - disableRef: npc.mn17.rearguard-2
+  - disableRef: npc.mn17.rearguard-3
+  - disableRef: npc.mn17.rearguard-4
+  journal: text.journal.mn17.90
+  journalText: I'm going on with Cuts-the-Old-Knot, whatever my orders were. When the gate opens she means to go in first
+    and fight the beast beside me. I haven't promised her the Eye. I need to set the three seal-stones in the three sockets
+    of the Kings' Gate.
   information:
-    going: I chose to believe Cuts-the-Old-Knot. She will wait in the hall beyond the gate and fight the guardian with me.
-      I have not promised her the Eye. I'm to set the three stones in the Kings' Gate.
-    next: nothing more in this quest; the next quests entry carries the step
+    going: 'Cuts-the-Old-Knot and I are at the Kings'' Gate together. The Eye of Argonia, the old kings'' jewel, is at the
+      Root under the sea, where the roots of every Hist meet, and it can heal every sick tree. The Kings'' Gate in Teku-Sul
+      Spire shuts it in, and the three seal-stones open that. '
+    next: Set the three stones in the Kings' Gate (MN18).
     ways: none
     carriers:
-    - know: what happened
+    - know: what I chose
       by:
       - journal
+      - line:topic.mn17-believe
+    - know: the stones go in the gate
+      by:
+      - journal
+      - look:door.mn.kings-gate
 - id: 91
   place: sunken-ruin-23-m112
-  journal: text.journal.mn17.91
-  journalText: "Cuts-the-Old-Knot is dead before the Kings' Gate. I go on alone. The three stones go into the gate."
   ending: complete
   endingId: e-killed
+  journal: text.journal.mn17.91
+  journalText: Cuts-the-Old-Knot is dead. I'm alone in front of the Kings' Gate. Behind it are the beast and the way to the
+    Root. I need to set the three seal-stones in its three sockets.
   information:
-    going: Cuts-the-Old-Knot is dead before the Kings' Gate. I go on alone. I'm to set the three stones in the gate.
-    next: nothing more in this quest; the next quests entry carries the step
+    going: 'Cuts-the-Old-Knot is dead. The Eye of Argonia, the old kings'' jewel, is at the Root under the sea, where the
+      roots of every Hist meet, and it can heal every sick tree. The Kings'' Gate in Teku-Sul Spire shuts it in, and the three
+      seal-stones open that. '
+    next: Set the three stones in the Kings' Gate (MN18).
     ways: none
     carriers:
-    - know: what happened
+    - know: she is dead
       by:
       - journal
+      - look:npc.mn.cuts-the-old-knot
+    - know: what she wanted
+      by:
+      - read:thing.mn17.cuts-letter
+    - know: the stones go in the gate
+      by:
+      - journal
+      - look:door.mn.kings-gate
 - id: 95
   place: helstrom
-  journal: text.journal.mn17.95
-  journalText: Never-Writes-Twice is dead. Nobody is left in the order to take my report or send me to the gate.
   ending: failed
   endingId: e-thread
+  journal: text.journal.mn17.95
+  journalText: Never-Writes-Twice is dead. I have all three seal-stones, but the Toh-Reel-Ka never gave me leave to open the
+    Kings' Gate. She was the only one of them who could read the old kings' signs that are carved on it. The hunt for the
+    Eye is over.
   information:
-    going: Never-Writes-Twice is dead. Nobody is left in the order to take my report or send me to the gate.
-    next: nothing; the main quest cannot go on
-    ways: none
+    going: Never-Writes-Twice, the order's officer, is dead before she gave leave to open the Kings' Gate, and nobody else
+      in the order can read the signs on it. The hunt for the Eye is over.
+    next: Nothing more in the main quest; the world stays open.
+    ways: None.
     carriers:
-    - know: what happened
+    - know: the officer is dead and the hunt is over
       by:
       - journal
+      - message:95
 endings:
 - id: e-believed
-  when: the player believed her
+  when: the player went on with her
   world:
   - setFlag:
     - flag.mn.cuts-believed
     - true
-  seen: she stands before the gate until it is unlocked; then she is in the hall beyond (MN18)
-  gives: an ally against the guardian; the Give ending stays open
-  costs: nothing yet; the order's people do not know
+  seen: she stands at the gate until it opens, and then she is in the hall beyond it (MN18); any of her rearguard still alive
+    have gone up
+  gives: an ally against the guardian, and the third way at the Eye
+  costs: what she carries; if the player later uses the Eye, it kills her
 - id: e-killed
-  when: the player fought and killed her
-  seen: her body before the gate, with her spell tomes, robes, staff and draughts
-  gives: her loot
-  costs: the guardian fought alone; the Give ending closed
+  when: the player killed her
+  seen: her body before the gate, with three spell tomes, her robes, a staff of thunderbolts, a draught and a letter
+  gives: what she carried
+  costs: the guardian fought alone, and the third way at the Eye closed
 - id: e-thread
-  when: Never-Writes-Twice died before the report
+  when: Never-Writes-Twice died before she had given the last order
   world:
   - setFlag:
     - flag.main.thread-severed
     - true
-  seen: the main quest's message that the thread is severed
+  seen: the main quest's message
 terms:
 - term: Ka-Deelith
-  meets: 10, line:topic.mn17-report
-  told: '"War-Teacher", the order''s fourth rank'
-  ask: topic.mn-ranks
+  meets: 8 line
+  told: 'topic.mn17-report: War-Teacher, the order''s fourth rank'
+  ask: topic.mn17-rank
 - term: the dreamers
-  meets: 20, line:topic.mn17-cuts-truth
-  told: "people locked in Fort Chalkmoth's cellar, fed sap and made to tell the visions that come to them through the trees"
+  meets: 25 line
+  told: 'topic.mn17-cuts-truth: people locked in the cellar of Fort Chalkmoth and fed sap, who dream whatever any Hist has
+    seen'
   ask: topic.mn17-cellar
-- term: Cuts-the-Old-Knot
-  meets: MN04 by name; 20 in person, speaks first
-  told: the leader of the Unbound
-  ask: topic.mn-cuts-the-old-knot
-- term: the draught
-  meets: 20, line:topic.mn17-if-fight
-  told: her sap-brewed draught, made to kill the guardian
-  ask: topic.mn17-if-fight
+- term: Umbriel
+  meets: 35 line
+  told: 'topic.mn17-umbriel: a flying city whose dead walked through Lilmoth; the An-Xileel called it'
+  ask: topic.mn17-umbriel
+- term: the beast at the Root
+  meets: MN05
+  told: 'told in MN05 by Nesh-Deeka and in MN13 by the ghost: it is older than the kings, and it lives behind the gate'
+  ask: topic.mn-the-hunt
 topics:
-- id: topic.mn-ranks
-  label: What do the order's ranks mean?
-  person: npc.mn.never-writes-twice
-  stages:
-  - 10
-  - 20
-  - 21
-  intent: 'Never-Writes-Twice. Tells: the Toh-Reel-Ka''s ranks, lowest first, are Voh-Vastei, "Apprentice"; Toh-Wo, "Secret-Speaker";
-    Reel-Ka, "Warrior"; Ka-Deelith, "War-Teacher", who may teach the order''s fighters; and Toh-Nassa, "Leader of the Secret",
-    the order''s highest.'
-  new: false
 - id: topic.mn17-report
   label: I have all three seal-stones.
   person: npc.mn.never-writes-twice
+  core: true
   stages:
   - 8
   essential: true
+  intent: 'Never-Writes-Twice, at the back desk of the Runners'' Room, shown the three stones. Tells: she turns each one over
+    and hands it back, because the player is the one who is going to use them. She has sent others after a single stone and
+    buried them. From today the player is a Ka-Deelith, a War-Teacher, and here are the gauntlets and leggings that finish
+    the armour. Now the order. Open the Kings'' Gate with the stones. Go through to the Root and use the Eye where it sits,
+    and every sick tree in the marsh will heal. Do not lift it; lifted, it cuts every tree off from the rest for good. Then
+    take the stones out of the gate and bring them to her, so that it stays shut. The Unbound have never been near Teku-Sul,
+    so the player will be there first. If Cuts-the-Old-Knot does turn up, don''t listen to her. Kill her. The player knows
+    the way: Tsonac, Thorn, then the boats by Archon and Lilmoth to Bell Station, down the weighted rope and south-west over
+    the trench and past the wreck with the crane to the tower with its top broken off, and the gate is at the bottom past the east halls.
+    A Ka-Deelith carries a pike that heals the one who strikes with it, or a pair of claws that strike with lightning; which
+    will it be? Checks: the player has all three stones. Does: sets stage 10.'
   when:
     all:
     - hasItem:
@@ -947,221 +1452,549 @@ topics:
     - hasItem:
       - thing.mn.seal-stone-deep
       - 1
-  intent: 'Never-Writes-Twice, at the back of the Runners'' Room. Tells: she looks at each stone and does not take them;
-    the player has done what the order''s best could not and is now a Ka-Deelith, a War-Teacher, the fourth rank, with the
-    right to teach the order''s fighters; she gives the gauntlets and boots that finish the order''s heavier armour. Her
-    watchers have not seen the Unbound anywhere near Teku-Sul, so the player is ahead of them and must go now. The order:
-    dive to Teku-Sul, set the stones in the Kings'' Gate, use the Eye where it sits so that strength runs down every root
-    and every tree is healed; do not lift it, for lifted it parts the trees. Then take the stones back from the gate and
-    bring them to her, so the chamber is sealed for good and nobody reaches the Eye again. If Cuts-the-Old-Knot stands in
-    the way, do not listen to her: kill her. She asks the player to choose between the order''s two weapons, the pike or the claws (topic.mn17-pike and topic.mn17-claws).'
+  fallback: Never-Writes-Twice counts what is on the desk, and it isn't three. She wants all three together, so the player
+    should go and get what is missing.
   uses:
   - fact.mn17.ahead
   - fact.mn17.order
+  - fact.mn17.way-back
   new: true
 - id: topic.mn17-pike
-  label: The pike.
+  label: I'll take the pike.
   person: npc.mn.never-writes-twice
+  core: true
   stages:
   - 10
   essential: true
-  intent: 'Never-Writes-Twice. Tells: a Ka-Deelith''s pike, that drinks the life of what it strikes; go now. Does: sets
-    stage 20.'
+  intent: 'Never-Writes-Twice. Tells: she gives it, and tells the player to go today. Does: gives the pike and sets stage
+    20.'
+  grants:
+  - giveItem:
+    - thing.mn17.order-pike
+    - 1
   new: true
 - id: topic.mn17-claws
-  label: The claws.
+  label: I'll take the claws.
   person: npc.mn.never-writes-twice
+  core: true
   stages:
   - 10
   essential: true
-  intent: 'Never-Writes-Twice. Tells: a Ka-Deelith''s claws, that stun and burn what they strike; go now. Does: sets stage
-    21.'
+  intent: 'Never-Writes-Twice. Tells: she gives them, and tells the player to go today. Does: gives the claws and sets stage
+    20.'
+  grants:
+  - giveItem:
+    - thing.mn17.order-claws
+    - 1
+  new: true
+- id: topic.mn17-nwt-greets
+  label: (greeting)
+  person: npc.mn.never-writes-twice
+  kind: greeting
+  stages:
+  - 8
+  essential: false
+  intent: 'Never-Writes-Twice, as the player comes to her desk with something heavy in the pack. She leads: she asks if that
+    is all of them. Does: nothing.'
+  new: true
+- id: topic.mn17-nwt-chooses
+  label: (greeting)
+  person: npc.mn.never-writes-twice
+  kind: greeting
+  stages:
+  - 10
+  essential: false
+  intent: 'Never-Writes-Twice, with both weapons on the desk. Tells: she asks whether it is the pike or the claws. Does: nothing.'
+  new: true
+- id: topic.mn17-nwt-sent
+  label: (greeting)
+  person: npc.mn.never-writes-twice
+  kind: greeting
+  stages:
+  - 20
+  - 25
+  - 30
+  - 35
+  - 40
+  essential: false
+  intent: 'Never-Writes-Twice, to a player she has sent to the gate. Tells: she asks whether the gate is open yet, and why
+    the player is here if it isn''t. Does: nothing.'
+  new: true
+- id: topic.mn17-nwt-late
+  label: (greeting)
+  person: npc.mn.never-writes-twice
+  kind: greeting
+  stages:
+  - 90
+  - 91
+  essential: false
+  intent: 'Never-Writes-Twice, to a player she has sent to the gate. Tells: she asks whether the gate is open yet, and why
+    the player is here if it isn''t. Does: nothing.'
+  new: true
+- id: topic.mn17-ghost-sends-back
+  label: (greeting)
+  person: npc.mn.priest-ghost
+  kind: greeting
+  stages:
+  - 8
+  - 10
+  essential: false
+  intent: 'The Ghost of Sul-Xeeth, to a player who has come straight to the gate with the stones. Tells: he can feel all three of them. Somebody asked for them, and he wants that person told before the gate is opened. The last king shut it
+    so that no one would ever open it alone. Does: nothing.'
+  new: true
+- id: topic.mn17-order-again
+  label: What are my orders?
+  person: npc.mn.never-writes-twice
+  stages:
+  - 20
+  - 25
+  essential: false
+  intent: 'Never-Writes-Twice, asked again for the order. Tells: open the gate with the stones, use the Eye where it sits,
+    never lift it, bring the stones back. If Cuts-the-Old-Knot is there, kill her and don''t listen. Bell Station first, by
+    Thorn, Archon and Lilmoth, then the rope, then south-west over the trench and past the wreck with the crane to the broken tower. Does:
+    nothing.'
+  uses:
+  - fact.mn17.order
+  - fact.mn17.way-back
+  new: true
+- id: topic.mn17-on-foot
+  label: How do I walk to Lilmoth?
+  person: npc.mn.never-writes-twice
+  stages:
+  - 20
+  - 25
+  essential: false
+  intent: 'Never-Writes-Twice, asked how to go without the boats. Tells: the rootworm to Korydon, then south over the blackwater
+    swamps past the outpost of Orji-Hael and round the lake to Blackrose; the road south-east by the signposts for Amalaja;
+    from there south-east over a river and an estuary to Karketa, and the road east from Karketa ends at Lilmoth. The station
+    itself can only be reached by its boat from the quay. Does: nothing.'
+  new: true
+- id: topic.mn17-rank
+  label: What does Ka-Deelith mean?
+  person: npc.mn.never-writes-twice
+  stages:
+  - 20
+  - 25
+  essential: false
+  intent: 'Never-Writes-Twice. Tells: Ka-Deelith is War-Teacher. The order''s fighters will learn from the player now, if
+    there is ever time for it. Only one rank is above it, Toh-Nassa, the Leader of the Secret. Does: nothing.'
   new: true
 - id: topic.mn17-how-know
-  label: How do you know the Unbound are not at Teku-Sul?
+  label: How do you know the Unbound have never been there?
   person: npc.mn.never-writes-twice
   stages:
-  - 10
   - 20
-  - 21
-  intent: 'Never-Writes-Twice. Tells: "We listen." The order hears what passes in the marsh; she turns the question aside,
-    as Nesh-Deeka always did.'
+  - 25
+  essential: false
+  intent: 'Never-Writes-Twice. Tells: "We listen." The order would have heard. She adds nothing to that, and asks whether
+    the player has a way to breathe down there. Does: nothing.'
   new: true
-- id: topic.mn-fort-chalkmoth
-  label: Fort Chalkmoth
-  person: npc.mn.never-writes-twice
-  stages:
-  - 10
-  - 20
-  - 21
-  intent: 'Never-Writes-Twice. Tells: a fort like any other; what is in its cellar is the order''s business and not a Ka-Deelith''s
-    yet.'
-  new: false
-- id: topic.mn17-cuts-truth
-  label: (speaks first)
-  person: npc.mn.cuts-the-old-knot
-  kind: speaks-first
-  stages:
-  - 20
-  - 21
-  essential: true
-  intent: 'Cuts-the-Old-Knot, before the gate, staff lowered, with no stones. Tells, in order: she knows who the player
-    is and what they carry; she cannot open the gate without them. "How did your handler always know where to send you?
-    Why was there sap in a fort with no tree (the jar of Jal-Veesa sap the player took from the store, thing.mn12.sap-jar)?
-    Who did you think was behind the cellar door? And why did nobody warn you that we were here?" The Toh-Reel-Ka keep people
-    in the cellar of Fort Chalkmoth, feed them sap and make them tell their dreams; a dreamer sees what any tree has seen,
-    anywhere, and through them the order sees the whole marsh. The moans were dreamers. She was one for nine years; Never-Writes-Twice
-    kept the key, and her story that Cuts went mad on sap and killed her minders is a lie. The answer to the player''s question:
-    she seals each tree once she has drained it, so the order draws no sap from it for its dreamers and its dreamers cannot see her through
-    it; under the sea there are no trees, so nobody saw her here. She never meant a tree to die of her seal, and some have.
-    She grants the order its reason: no second Umbriel, the flying city that the An-Xileel called down on Lilmoth with Lilmoth''s
-    mad Hist in 4E 48, whose dead killed the city''s people. But the Xeech-Leel, the party that has ruled Black Marsh since
-    the An-Xileel fell and that made the Toh-Reel-Ka, took the marsh by being not the An-Xileel and now rule unseen through
-    the trees as the An-Xileel did. The healing the player was sent to do is for the dreamers: the dreamers see nothing through a sick tree,
-    and everything through a healed one, and because the order keeps the stones safe, only the order can ever reach the Eye. She wants
-    the Eye lifted, which parts the trees, ends the dreams and breaks the order; many trees will die of it, with the villages
-    under them, and she will not pretend otherwise. She asks the player to stand with her or fight her here (answers: topic.mn17-fight,
-    topic.mn17-believe). Does: sets stage 30.'
-  uses:
-  - fact.mn17.dreamers
-  - fact.mn17.she-was-one
-  - fact.mn17.why-seal
-  - fact.mn17.healing-for-dreamers
-  - fact.mn17.lift
-  - fact.mn17.unseen-here
-  new: true
-- id: topic.mn17-cellar
-  label: Tell me about the cellar.
-  person: npc.mn.cuts-the-old-knot
-  stages:
-  - 30
-  intent: 'Cuts. Tells: the dreamers lie behind the locked door the player heard; they are given sap each night and asked
-    each morning what they saw; she was there nine years; she found a way out and will not say how, because the way may
-    still serve the others.'
-  new: true
-- id: topic.mn17-why-seal
-  label: Why seal a tree once it is drained?
-  person: npc.mn.cuts-the-old-knot
-  stages:
-  - 30
-  intent: 'Cuts. Tells: so the order gets no sap from it for its dreamers and its dreamers cannot see through it where she
-    goes. The seal is a paralysis poison; it numbs the scar shut. She meant it to close a tree, not kill it, and some have
-    died; she carries that.'
-  new: true
-- id: topic.mn17-what-order-wants
-  label: What does the order really want with the Eye?
-  person: npc.mn.cuts-the-old-knot
-  stages:
-  - 30
-  intent: 'Cuts. Tells: every healed tree lets their dreamers see through it again; the stones taken home mean nobody
-    but them reaches the Eye after; the Xeech-Leel''s rule rests on the dreamers.'
-  new: true
-- id: topic.mn17-lift
-  label: What happens if the Eye is lifted?
-  person: npc.mn.cuts-the-old-knot
-  stages:
-  - 30
-  intent: 'Cuts. Tells: every tree is cut from every other for good; no dreamer sees through them again; the strong trees
-    live alone; the weak die, perhaps three in ten, and their villages with them, because no egg in a dead tree''s pool
-    hatches. She thinks a free marsh is worth that. If the player asks about Jal-Veesa''s or Teel-Fen''s tree, she says
-    she does not know which will die.'
-  new: true
-- id: topic.mn17-if-fight
-  label: And if I fight you?
-  person: npc.mn.cuts-the-old-knot
-  stages:
-  - 30
-  intent: 'Cuts. Tells: then she drinks the draught brewed for the guardian and the player will have to kill her; they
-    may take what she carries, her tomes and her staff and the rest of the draught, and face the guardian alone; and the
-    Eye will be theirs to use or lift, never hers.'
-  new: true
-- id: topic.mn17-if-believe
-  label: And if I believe you?
-  person: npc.mn.cuts-the-old-knot
-  stages:
-  - 30
-  intent: 'Cuts. Tells: she goes through the gate with them when it opens and fights the guardian at their side; she asks
-    for no promise now; at the Eye the choice is theirs, to use it as the order wants, lift it themselves, or let her lift
-    it. If they use it while she lives, the sap inside her will carry its power through her, and she knows it.'
-  new: true
-- id: topic.mn17-fight
-  label: The order sent me to kill you. I will.
-  person: npc.mn.cuts-the-old-knot
-  stages:
-  - 30
-  essential: true
-  intent: 'Cuts. Tells: then so be it; she drinks. Does: sets stage 40; she turns hostile (speaker_hostile) and drinks her
-    draught.'
-  grants:
-  - speakerHostile
-  new: true
-- id: topic.mn17-believe
-  label: I believe you. Open the gate with me.
-  person: npc.mn.cuts-the-old-knot
-  stages:
-  - 30
-  essential: true
-  intent: 'Cuts. Tells: then set the stones; she will be at their side beyond the gate. Does: sets stage 90 (flag.mn.cuts-believed).'
-  new: true
-- id: topic.mn-cuts-the-old-knot
-  label: Who are you?
-  person: npc.mn.cuts-the-old-knot
-  stages:
-  - 30
-  - 90
-  intent: 'Cuts. Tells: she leads the Unbound, the tribeless who belong to no tree''s village; her name is the one she gave
-    herself when she got out of the cellar.'
-  new: false
-- id: topic.mn-umbriel
-  label: Umbriel
-  person: npc.mn.cuts-the-old-knot
-  stages:
-  - 30
-  - 90
-  intent: 'Cuts. Tells: the An-Xileel spoke alone with Lilmoth''s mad tree and brought the city down; the order was made
-    so nobody could do it again, and now the order speaks alone with every tree.'
-  new: false
 - id: topic.mn-the-hunt
   label: Remind me what we are hunting, and why.
   person: npc.mn.never-writes-twice
   stages:
-  - 10
   - 20
-  - 21
-  intent: 'Never-Writes-Twice, in the Runners'' Room of the Xanmeer. Tells: the Eye of Argonia is the old priest-kings'' jewel,
-    cut from Hist amber. It sits at the Root, the place under the sea below Teku-Sul Spire where the roots of every Hist
-    meet. Used where it sits, it pours strength down every root and heals every sick tree; lifted from its place, it cuts
-    every tree from every other for good. The last king shut it behind the Kings'' Gate, which opens only with its three seal-stones:
-    the thief''s stone in Blackrose Prison, the stone in Orestheia, the Kothringi capital in the heart of Murkwood, behind the singing door of its knights, and the stone in the deepest hall of
-    Vorannuhl. A beast guards the Root; Cuts-the-Old-Knot brews a draught from drained sap strong enough to kill it, so
-    she can reach the Eye. The order''s aim: take the stones first, open the gate, use the Eye in place to heal the trees,
-    bring the stones back to her so the chamber is sealed for good, and stop the Unbound before they reach the Eye. She looks at the player''s stones and names the places of those still missing.'
+  - 25
+  - 30
+  - 35
+  essential: false
+  intent: 'Never-Writes-Twice, her row on the shared topic. Tells: the hunt is for the Eye of Argonia, the jewel cut by the
+    old priest-kings from Hist amber (the trees no longer make solid sap); it lies at the Root, the place under the sea where
+    the roots of every Hist meet, behind a gate the last king sealed; used where it sits it can heal every sick tree. The
+    Unbound drain sap for a draught strong enough to kill the beast that guards the Root, so they mean to reach it first;
+    the order''s aim is to find the Root before them and have the player use the Eye there. So far: the player has all three
+    seal-stones that open the Kings'' Gate in Teku-Sul, and the way to the Root is behind it. Does: nothing.'
   new: false
+- id: topic.mn17-cuts-meets
+  label: (speaks first)
+  person: npc.mn.cuts-the-old-knot
+  core: true
+  stages:
+  - 20
+  - 25
+  essential: true
+  intent: 'Cuts-the-Old-Knot, before the Kings'' Gate, with her hands where the player can see them. She speaks first. She
+    is Cuts-the-Old-Knot. She told her four to stop whoever came down those halls, because she was expecting the order''s
+    fighters. The player has got past them, and she won''t ask how. Nobody would come this far without the stones, so she
+    supposes that the player has them; she hasn''t, and she has been looking at this gate for two days. Never-Writes-Twice
+    will have said that there''d be no Unbound down here. She is usually right about that kind of thing, so did the player
+    never wonder how she knows it, or why she was wrong this time (its answers are topic.mn17-cuts-truth and topic.mn17-fight).
+    Does: nothing.'
+  kind: speaks-first
+  replies:
+  - topic.mn17-cuts-truth
+  - topic.mn17-fight
+  new: true
+- id: topic.mn17-cuts-truth
+  label: How does she know?
+  person: npc.mn.cuts-the-old-knot
+  core: true
+  stages:
+  - 20
+  - 25
+  essential: true
+  intent: 'Cuts-the-Old-Knot. Tells: there are people locked in the cellar of Fort Chalkmoth. The order feeds them Hist sap,
+    and they dream, and somebody sits beside them and writes it all down. A dreamer sees whatever any Hist in the marsh has
+    seen. That is how the order always knows where to send people. She was one of them for nine years, and Never-Writes-Twice
+    had the key. The player has probably heard that she went mad on sap and killed her keepers; she did hit one of them quite
+    hard. She takes sap for a draught, to kill the beast behind this gate, and then she seals the tree, because the order
+    can''t draw sap from a sealed one for the cellar, or see her through it. She only wanted them blind. Some of those trees
+    have died, and that is her doing. And no Hist grows at the bottom of the sea, so for once nobody dreamed of her. Does:
+    sets stage 30.'
+  uses:
+  - fact.mn17.dreamers
+  - fact.mn17.she-was-one
+  - fact.mn17.why-seal
+  - fact.mn17.unseen-here
+  new: true
+- id: topic.mn17-lift
+  label: What do you want with the Eye?
+  person: npc.mn.cuts-the-old-knot
+  core: true
+  stages:
+  - 30
+  essential: true
+  intent: 'Cuts-the-Old-Knot, asked what she wants with the Eye. Tells: she wants it lifted out of the Root. The player will
+    have been told to use it where it sits, and that does heal every tree; it will also give the order all its eyes back,
+    because a dreamer sees nothing through a sick tree and everything through a well one. And once the stones are in Never-Writes-Twice''s
+    drawer nobody will ever get in here to undo it. Lifted, the Eye parts every tree from every other. The dreams stop. Everyone
+    in that cellar wakes up. It isn''t free. The weak trees won''t live alone, perhaps three in ten of them, and no egg hatches
+    under a dead tree. She doesn''t know which ones, and she has thought about that a good deal. There are nine years of sap
+    in her, so if the player uses the Eye while she is alive, it will go through her too, and she doesn''t expect to be standing
+    afterwards. She can''t open the gate and the player can. She''d like to come through it with them and help to kill the
+    beast, and she isn''t asking for any promise about the Eye. Or the player can do as they were told, and take what she
+    is carrying (the answers are topic.mn17-believe and topic.mn17-fight-late). Does: sets stage 35.'
+  uses:
+  - fact.mn17.use
+  - fact.mn17.lift
+  - fact.mn17.sap-in-her
+  new: true
+- id: topic.mn17-believe
+  label: I'm not going to kill you. Come through the gate with me.
+  person: npc.mn.cuts-the-old-knot
+  core: true
+  stages:
+  - 35
+  essential: true
+  intent: 'Cuts-the-Old-Knot. Tells: she had been ready for the other answer. Any of her people who are still on their feet
+    in the halls will go up to the boat. Once the player has set the stones she is going straight in, and they should come
+    in after her. Does: sets stage 90.'
+  new: true
+- id: topic.mn17-fight
+  label: My orders are to kill you.
+  person: npc.mn.cuts-the-old-knot
+  core: true
+  stages:
+  - 20
+  - 25
+  essential: true
+  intent: 'Cuts-the-Old-Knot, told that the player is here to kill her. Tells: she says that she won''t go back to that cellar,
+    alive or dead, drinks from a flask and lifts her staff. Does: sets stage 40; she attacks.'
+  grants:
+  - speakerHostile: true
+  new: true
+- id: topic.mn17-fight-late
+  label: My orders are to kill you.
+  person: npc.mn.cuts-the-old-knot
+  core: true
+  stages:
+  - 30
+  - 35
+  essential: true
+  intent: 'Cuts-the-Old-Knot, told that the player is here to kill her. Tells: she says that she won''t go back to that cellar,
+    alive or dead, drinks from a flask and lifts her staff. Does: sets stage 40; she attacks.'
+  grants:
+  - speakerHostile: true
+  new: true
+- id: topic.mn17-cuts-waits
+  label: (greeting)
+  person: npc.mn.cuts-the-old-knot
+  kind: greeting
+  stages:
+  - 30
+  - 35
+  essential: false
+  intent: 'Cuts-the-Old-Knot, to a player who has walked away and come back. Tells: she says that she is still here, and so
+    is the gate. Does: nothing.'
+  new: true
+- id: topic.mn17-cellar
+  label: What is it like in the cellar?
+  person: npc.mn.cuts-the-old-knot
+  core: true
+  stages:
+  - 30
+  essential: true
+  intent: 'Cuts-the-Old-Knot. Tells: it''s dry and it''s warm, and they are never beaten. They get a cup of sap at night,
+    and in the morning a woman with a pen asks what they saw. After a year or two most of them stop asking to leave. She got
+    out, and she won''t say how, because somebody else may need the same way. Does: nothing.'
+  uses:
+  - fact.mn17.dreamers
+  new: true
+- id: topic.mn17-jars
+  label: I saw jars of sap from Jal-Veesa in the fort.
+  person: npc.mn.cuts-the-old-knot
+  core: true
+  stages:
+  - 30
+  essential: true
+  intent: 'Cuts-the-Old-Knot, told of the jars. Tells: that is a month''s supply. Jal-Veesa''s tree was one that she had sealed,
+    and it seems the order had filled its jars before she got there. Checks: the player has seen the jars at the head of the
+    cellar stair (MN12). Does: nothing.'
+  when:
+    flag:
+    - flag.mn12.jars-seen
+    - true
+  uses:
+  - fact.mn17.dreamers
+  new: true
+- id: topic.mn17-moaning
+  label: I heard them, behind the cellar door.
+  person: npc.mn.cuts-the-old-knot
+  core: true
+  stages:
+  - 30
+  essential: true
+  intent: 'Cuts-the-Old-Knot, told of the moaning. Tells: they do that when the sap wears off. It''s worse from the inside.
+    Never-Writes-Twice used to tell the garrison that it was the wind. Checks: the player has listened at the cellar door
+    (MN12 is done). Does: nothing.'
+  when:
+    questStage:
+    - quest.main.mn12
+    - '='
+    - 90
+  uses:
+  - fact.mn17.dreamers
+  new: true
+- id: topic.mn17-use
+  label: What happens if I use it where it sits?
+  person: npc.mn.cuts-the-old-knot
+  core: true
+  stages:
+  - 35
+  essential: true
+  intent: 'Cuts-the-Old-Knot. Tells: every tree gets well, and everyone goes home happy, apart from the people in the cellar.
+    They will be given their cup every night as before, and there will be more for them to see. Does: nothing.'
+  uses:
+  - fact.mn17.use
+  new: true
+- id: topic.mn17-which-trees
+  label: Which trees would die?
+  person: npc.mn.cuts-the-old-knot
+  core: true
+  stages:
+  - 35
+  essential: true
+  intent: 'Cuts-the-Old-Knot. Tells: she doesn''t know. The ones that are sick already, she''d guess, so Jal-Veesa''s could
+    be one of them. She has sat in that village. She won''t say that it''s worth it to them; she thinks it is worth it to
+    the marsh. Does: nothing.'
+  uses:
+  - fact.mn17.lift
+  new: true
+- id: topic.mn17-wont-help
+  label: What if I don't want your help?
+  person: npc.mn.cuts-the-old-knot
+  core: true
+  stages:
+  - 35
+  essential: true
+  intent: 'Cuts-the-Old-Knot. Tells: then the player will have to kill her, since she isn''t leaving. They can have her tomes
+    and her staff afterwards, and what is left of the draught, and she hopes it''s enough, because the beast will still be
+    behind that gate and there will only be one of them to fight it. Does: nothing.'
+  new: true
+- id: topic.mn17-umbriel
+  label: The order is there to stop another Umbriel.
+  person: npc.mn.cuts-the-old-knot
+  core: true
+  stages:
+  - 35
+  essential: true
+  intent: 'Cuts-the-Old-Knot. Tells: the order isn''t wrong to be afraid. Umbriel was a city that flew, and its dead got up
+    and walked through Lilmoth. The An-Xileel ruled then, and they and Lilmoth''s mad tree called it here between them, and
+    nobody else was asked. Umbriel finished the An-Xileel as well. The Xeech-Leel came to power afterwards by promising to
+    be nothing like them, and in time they made the order to watch the trees, so that it couldn''t happen again. Now they
+    are the ones who talk to the trees with nobody else listening. Does: nothing.'
+  new: true
+- id: topic.mn17-umbriel-late
+  label: The order is there to stop another Umbriel.
+  person: npc.mn.cuts-the-old-knot
+  core: false
+  stages:
+  - 90
+  essential: true
+  intent: 'Cuts-the-Old-Knot. Tells: the order isn''t wrong to be afraid. Umbriel was a city that flew, and its dead got up
+    and walked through Lilmoth. The An-Xileel ruled then, and they and Lilmoth''s mad tree called it here between them, and
+    nobody else was asked. Umbriel finished the An-Xileel as well. The Xeech-Leel came to power afterwards by promising to
+    be nothing like them, and in time they made the order to watch the trees, so that it couldn''t happen again. Now they
+    are the ones who talk to the trees with nobody else listening. Does: nothing.'
+  new: true
+- id: topic.mn17-ghost
+  label: There was a ghost here.
+  person: npc.mn.cuts-the-old-knot
+  stages:
+  - 90
+  essential: false
+  intent: 'Cuts-the-Old-Knot. Tells: the dead priest? He asked if she had brought the stones. She said that she hadn''t, and the priest looked at her as if she had come to the wrong door, and walked back in through the gate. She did try
+    to follow. It''s a very solid gate. Does: nothing.'
+  uses:
+  - fact.mn17.ghost
+  new: true
+- id: topic.mn17-how-here
+  label: How did you get down here?
+  person: npc.mn.cuts-the-old-knot
+  stages:
+  - 90
+  essential: false
+  intent: 'Cuts-the-Old-Knot. Tells: in a boat of their own, at night, round the far side of the spires from the bell, so
+    the divers don''t know either. Does: nothing.'
+  uses:
+  - fact.mn17.unseen-here
+  new: true
 review:
-  reviewer: writer's lore checks; quest-reviewer round to follow
+  reviewer: quest-reviewer, one round, 24 December
   findings:
+  - id: B1
+    severity: blocking
+    ids:
+    - truth.t3
+    - topics.topic.mn17-cuts-meets
+    finding: Her guards attack the one person she waits for.
+    answer: 'Cured: they were told to stop whoever comes, since she expects the order.'
+  - id: B2
+    severity: blocking
+    ids:
+    - topics.topic.mn17-believe
+    - endings.e-believed
+    finding: She spoke of people the player may have killed.
+    answer: 'Cured: any still on their feet go up.'
+  - id: B3
+    severity: blocking
+    ids:
+    - stages.95
+    finding: The failed ending said what the player knows to be false.
+    answer: 'Cured with words of its own: no leave, and nobody else who reads the signs.'
+  - id: B4
+    severity: blocking
+    ids:
+    - topics.topic.mn17-umbriel
+    finding: The Xeech-Leel did not throw the An-Xileel out.
+    answer: Cured to argonia-4e201-state.md §1.
+  - id: H1
+    severity: high
+    ids:
+    - topics.topic.mn17-lift
+    - stages.35
+    finding: What using the Eye does to her was optional.
+    answer: 'Cured: in topic.mn17-lift and the entry at 35.'
+  - id: H2
+    severity: high
+    ids:
+    - topics.topic.mn17-umbriel
+    finding: The order's side came after the choice.
+    answer: 'Cured: open at 35.'
+  - id: H3
+    severity: high
+    ids:
+    - topics.topic.mn17-nwt-sent
+    finding: Never-Writes-Twice greeted as if nothing had happened.
+    answer: 'Cured: greetings at 10, 20 to 40, and 90 and 91; the older rows shut on flag.main.three-stones, set at 8.'
+  - id: H4
+    severity: high
+    ids:
+    - topics.topic.mn17-ghost-sends-back
+    finding: Straight to the gate got no answer.
+    answer: 'Cured: the ghost sends the player back. After 20 Cuts-the-Old-Knot stands before the gate and speaks first.'
+  - id: H5
+    severity: high
+    ids:
+    - foundation
+    finding: MN12 could declare the hunt over.
+    answer: Sent to the agent that owns MN12.
+  - id: H6
+    severity: high
+    ids:
+    - placements.thing.mn17.rearguard-packs
+    finding: The hall fight had no reward.
+    answer: 'Cured: their packs, with gold and three strong healing potions.'
+  - id: H7
+    severity: high
+    ids:
+    - approaches
+    finding: The Illusion way is not shown to reach level 30.
+    answer: 'Cured: the way is dropped; fighting and sneaking stand.'
+  - id: H8
+    severity: high
+    ids:
+    - topics.topic.mn17-report
+    finding: No answer for a stone left behind.
+    answer: 'Cured: the report has a fallback.'
+  - id: H9
+    severity: high
+    ids:
+    - endings.e-believed
+    finding: MN18 does not read what MN17 leaves.
+    answer: 'Sent to the agent that owns MN18: she is in the hall only if alive as well as believed; the gate is door.mn.kings-gate.'
+  - id: La
+    severity: low
+    ids:
+    - placements.npc.mn.cuts-the-old-knot
+    finding: The low notes L1 to L8.
+    answer: Taken.
   - id: L1
     severity: lore
     ids:
     - truth.t1
     - facts.fact.mn17.dreamers
-    finding: The dreamers of Fort Chalkmoth.
-    answer: argonia-4e201-state.md §2.5, §11.2; main-plot §3, §7
+    finding: The dreamers of Fort Chalkmoth's cellar, fed sap.
+    answer: 'extrapolated: argonia-4e201-state.md §2.5, §11.2; hist-and-sap.md (sap gives visions); main-plot §3, §7'
   - id: L2
     severity: lore
     ids:
-    - topics.topic.mn17-cuts-truth
-    finding: The Xeech-Leel rule unseen as the An-Xileel did.
-    answer: argonia-4e201-state.md §1 (the irony is the lore's own); umbriel.md
+    - topics.topic.mn17-umbriel
+    finding: The An-Xileel called Umbriel down with Lilmoth's mad Hist; Umbriel broke the An-Xileel, and the Xeech-Leel came
+      to power in the generations after.
+    answer: 'sourced: umbriel.md; argonia-4e201-state.md §1'
   - id: L3
     severity: lore
     ids:
     - topics.topic.mn17-lift
-    finding: About three in ten die; no egg hatches in a dead tree's pool.
-    answer: main-plot §2, §8; hist-and-sap.md:78-80
+    finding: About three trees in ten die if they are parted; no egg hatches under a dead tree.
+    answer: 'extrapolated: main-plot §2, §8; hist-and-sap.md'
   - id: L4
     severity: lore
     ids:
-    - topics.topic.mn17-cellar
-    finding: How she got out.
-    answer: left untold, as the plot leaves it; she will not say
+    - placements.npc.mn.cuts-the-old-knot
+    finding: Her looks are Black Marsh's tribal Argonian woman's; she fights as Skyrim's level-40 storm warlock (EncWarlockStorm06BossBretonF).
+    answer: 'measured: Skyrim.esm 0E1061, level 40, Thunderbolt, Chain Lightning, Ironflesh, Greater Ward, Grand Healing,
+      ten perks'
+hooks:
+- thing: door.mn13.halls
+  hook: activate
+  setsFlag: flag.mn17.at-gate
+playerStart:
+- the Hist
+- the Toh-Reel-Ka
+- the Xeech-Leel
+- the Unbound
+- the Eye of Argonia
+- the Root
+- Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
+- the rootworm and Cheeval-Xu
+- Jal-Veesa's sick Hist and its scar
+- the grey paste in the scars
+- the Kothringi keystone from the Pale Harvest
+- Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there
+- the knight-captain's bronze disc with the mark of Vicrium
+- the grey paste is a paralysis poison
+- Never-Writes-Twice, to whom the player reports
+- Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
+- the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
+- Ennodius Vanin, the Collector
+- the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+- Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
+- 'the three seal-stones that open the Kings'' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the
+  deepest hall of Vorannuhl'
+- Sul-Xeeth, the ghost of a priest before the gate
+- the Diver's Necklace, which lets its wearer breathe water
+- the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice
+- three seal-stones in the pack, one from each place
+- 'the tablet of the kings in Orestheia: whoever uses the Eye strengthens every root, and whoever lifts it parts the trees'

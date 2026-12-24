@@ -1,0 +1,621 @@
+# Dialogue brief: Leaves-Two-Tracks (MN16 The Deepest Hall)
+
+Built by quest-write/brief.py from the quest record and the world records. Do not add facts; ask for them.
+
+## What the player can see
+- Argonian, female; Outfit: unknown
+
+## What the player cannot see
+- Role: a hunter of Noota-Nara who sells bronze arrowheads out of Vorannuhl (npc)
+- Factions: none
+- Wants: the Sarpa gone, so that she can go back to the high tower for arrowheads
+- Fears: the halls under the ruin
+- Invented, for 2.4 to write back to the registry: the whole persona
+
+## Who you are to talk to (dialogue-write, "Who a person is")
+- situation now: she lost a season's best trade when raiders camped under her tower
+- attitude to a stranger: friendly to anyone who might shift them; honest about the odds
+- knows and cares about: the arrowheads still racked in the high tower
+- register: arch; replies sit at the middle to long end of each kind's length (a greeting about 6 words, a topic 26 to 70, directions about 52), in full plain sentences
+- why: she has been shot at from that yard and would like somebody else to have a turn
+
+## Voice
+- Argonian: 30% (almost all in anger or combat) | 6.2 words | "we" in about 1 of 5 self-references | Others by race name; Argonians as kin; non-Jel speakers are ojel. Earnest, not wry. Full sentences. (dialogue-write/voices.md)
+- No stance row for this person: 2.4 composes one before lines are written.
+
+## Others in the quest (the player may be sent to them)
+- Hesh-Var: leader of the four Sarpa raiders in the yard; hostile, never speaks to the player
+- Plague-Dead of Vorannuhl: one of the household that the flu killed
+- Lord of Vorannuhl: the household's dead lord; hostile, never speaks to the player
+- Never-Writes-Twice: the order's officer
+
+## Things lines may name (and only these)
+- `thing.mn.seal-stone-thief`: item; from Blackrose Prison (MN14); the player may already have it; {}
+- `thing.mn.seal-stone-vault`: item; from Orestheia (MN15); the player may already have it; {}
+- `thing.mn.seal-stone-deep`: item; in thing.mn16.vault-chest; {'before-take': "in the chest at the lord's feet", 'after-take': 'in the pack until the gate (MN18)'}
+- `thing.mn16.bronze-key`: item; at Hesh-Var's belt; {}
+- `thing.mn16.burial-book`: item; open on a stand beside the bronze door; {'all': 'lies there; anyone may read it'}
+- `thing.mn16.shrine`: activator; against a wall of the yard; {}
+- `thing.mn16.vault-door`: door; at the end of the deep halls; {}
+- `thing.mn16.vault-chest`: container; at the foot of the lord's tomb in the vault; {}
+
+## Topics
+### (greeting) (`topic.mn16-hunter-meets`; stages [10, 12, 17]; not essential)
+- Intent: Leaves-Two-Tracks, by the burned post at the gate of Noota-Nara, to a stranger. She leads: she says who she is, a hunter here; the player has the look of someone going up to the old ruin, and she asks what they want there (its answer is topic.mn16-hunter-tells). Does: nothing.
+- May state:
+- What the player does at these stages (set it up: who, where, what danger, what they need):
+  - Sneak: sneak-past (npc.mn16.sarpa-1)
+  - Pickpocket: lift-a-key (npc.mn16.hesh-var)
+  - One-Handed: fight (npc.mn16.hesh-var)
+  - Archery: kill-from-range (npc.mn16.hesh-var)
+- Leaves-Two-Tracks's knowledge at stage 10:
+  - `fact.mn16.key-on-raider`: knows
+  - `fact.mn16.hollow-tower`: knows
+  - `fact.mn16.dead-below`: knows
+  - `fact.mn16.bronze-door`: knows
+  - `fact.mn16.road`: knows
+- The player already knows at stage 10 (anything else is explained when first named):
+  - `the Hist`: the Hist
+  - `the Toh-Reel-Ka`: the Toh-Reel-Ka
+  - `the Xeech-Leel`: the Xeech-Leel
+  - `the Unbound`: the Unbound
+  - `the Eye of Argonia`: the Eye of Argonia
+  - `the Root`: the Root
+  - `Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer`: Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
+  - `the rootworm and Cheeval-Xu`: the rootworm and Cheeval-Xu
+  - `Jal-Veesa's sick Hist and its scar`: Jal-Veesa's sick Hist and its scar
+  - `the grey paste in the scars`: the grey paste in the scars
+  - `the Kothringi keystone from the Pale Harvest`: the Kothringi keystone from the Pale Harvest
+  - `Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there`: Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there
+  - `the knight-captain's bronze disc with the mark of Vicrium`: the knight-captain's bronze disc with the mark of Vicrium
+  - `the grey paste is a paralysis poison`: the grey paste is a paralysis poison
+  - `Never-Writes-Twice, to whom the player reports`: Never-Writes-Twice, to whom the player reports
+  - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
+  - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
+  - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
+  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
+  - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
+  - `Sul-Xeeth, the ghost of a priest before the gate`: Sul-Xeeth, the ghost of a priest before the gate
+  - `the Diver's Necklace, which lets its wearer breathe water`: the Diver's Necklace, which lets its wearer breathe water
+  - `the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice`: the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice
+
+### I need to get into the deepest hall of Vorannuhl. (`topic.mn16-hunter-tells`; stages [10, 12, 17]; essential: no refusal band)
+- Intent: Leaves-Two-Tracks, told that the player means to go down into Vorannuhl. Tells: then they'll want a key. The old hunters say that there's a bronze door at the bottom, and none of them ever picked it. She wouldn't go down to try, because the whole household died of the flu and still walks about in there, and their lord is down there too. The key used to hang on Mephala's shrine in the yard. Now it's at the belt of a Sarpa called Hesh-Var. He leads four raiders who are camped among the fallen towers, and they shoot at anyone they see; they have shot at her. But the longest of the fallen towers is hollow, and its broken end lies out on the slope below the yard. She walked in there one evening and came out by their fire, close enough behind Hesh-Var to smell his supper. Does: sets stage 20, and marks that she has told the player.
+- May state:
+  - `fact.mn16.key-on-raider`: The key to Vorannuhl's bronze door is at the belt of Hesh-Var, the leader of four Sarpa raiders camped in the outer yard.
+  - `fact.mn16.hollow-tower`: The longest of the fallen towers is hollow. Its broken top lies out on the slope below the yard, and a person can walk in there and come out beside the raiders' fire.
+  - `fact.mn16.dead-below`: The household that the flu killed still walks the deep halls, and its lord is behind the bronze door. They attack anyone they see.
+  - `fact.mn16.bronze-door`: The deepest hall is shut by a bronze door that opens to one key and that no pick will open.
+- Saying the line does: setFlag ['flag.mn16.hunter-told', True]
+- What the player does at these stages (set it up: who, where, what danger, what they need):
+  - Sneak: sneak-past (npc.mn16.sarpa-1)
+  - Pickpocket: lift-a-key (npc.mn16.hesh-var)
+  - One-Handed: fight (npc.mn16.hesh-var)
+  - Archery: kill-from-range (npc.mn16.hesh-var)
+- Leaves-Two-Tracks's knowledge at stage 10:
+  - `fact.mn16.key-on-raider`: knows
+  - `fact.mn16.hollow-tower`: knows
+  - `fact.mn16.dead-below`: knows
+  - `fact.mn16.bronze-door`: knows
+  - `fact.mn16.road`: knows
+- The player already knows at stage 10 (anything else is explained when first named):
+  - `the Hist`: the Hist
+  - `the Toh-Reel-Ka`: the Toh-Reel-Ka
+  - `the Xeech-Leel`: the Xeech-Leel
+  - `the Unbound`: the Unbound
+  - `the Eye of Argonia`: the Eye of Argonia
+  - `the Root`: the Root
+  - `Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer`: Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
+  - `the rootworm and Cheeval-Xu`: the rootworm and Cheeval-Xu
+  - `Jal-Veesa's sick Hist and its scar`: Jal-Veesa's sick Hist and its scar
+  - `the grey paste in the scars`: the grey paste in the scars
+  - `the Kothringi keystone from the Pale Harvest`: the Kothringi keystone from the Pale Harvest
+  - `Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there`: Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there
+  - `the knight-captain's bronze disc with the mark of Vicrium`: the knight-captain's bronze disc with the mark of Vicrium
+  - `the grey paste is a paralysis poison`: the grey paste is a paralysis poison
+  - `Never-Writes-Twice, to whom the player reports`: Never-Writes-Twice, to whom the player reports
+  - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
+  - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
+  - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
+  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
+  - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
+  - `Sul-Xeeth, the ghost of a priest before the gate`: Sul-Xeeth, the ghost of a priest before the gate
+  - `the Diver's Necklace, which lets its wearer breathe water`: the Diver's Necklace, which lets its wearer breathe water
+  - `the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice`: the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice
+
+### How do I get to Vorannuhl from here? (`topic.mn16-hunter-way`; stages [20]; not essential)
+- Intent: Leaves-Two-Tracks, asked the way. Tells: go out by this gate and east round the foot of the mesa, with the white fort and then a huge white skull with smoke coming out of it up on the left. Where the ground starts to climb there is one tower standing and three lying down. If they come to a red pit with houses in it, that is Joxhi, and they have gone too far. Does: nothing.
+- May state:
+  - `fact.mn16.road`: Vorannuhl is on the south slope of the mesa, east of Noota-Nara, with one tower standing and three lying on the ground.
+- What the player does at these stages (set it up: who, where, what danger, what they need):
+  - Sneak: sneak-past (npc.mn16.sarpa-1)
+  - Pickpocket: lift-a-key (npc.mn16.hesh-var)
+  - One-Handed: fight (npc.mn16.hesh-var)
+  - Archery: kill-from-range (npc.mn16.hesh-var)
+- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: three great towers lie on the slope of the mesa, all fallen the same way, and a fourth still stands beside them.
+- The way, as a walker meets it (the journal of stage 20 writes down what this line tells; tell it from these, by landmarks, in this speaker's own shape):
+  - The usual way: go across country south-east from Noota-Nara: Fort Chalkmoth (fort) about 170 m off, on the north-east side of the way; not drafted yet: if named, promise it; then Skull Kiln (quarry) about 216 m off, on the north-east side of the way; not drafted yet: if named, promise it; then across a pond about 22 m wide; then the ground rises about 20 m; then the ground falls about 16 m; then Vorannuhl (velothi-ruin) about 97 m off, on the north-east side of the way; not drafted yet: if named, promise it; then the ground falls about 15 m; then across a green marsh about 40 m wide, to Joxhi (village, on the water) (686 m).
+  - From Joxhi, what its people tell: go across country north-west from Joxhi, to Vorannuhl (velothi-ruin) (263 m).
+- Leaves-Two-Tracks's knowledge at stage 20:
+  - `fact.mn16.key-on-raider`: knows
+  - `fact.mn16.hollow-tower`: knows
+  - `fact.mn16.dead-below`: knows
+  - `fact.mn16.bronze-door`: knows
+  - `fact.mn16.road`: knows
+- The player already knows at stage 20 (anything else is explained when first named):
+  - `the Hist`: the Hist
+  - `the Toh-Reel-Ka`: the Toh-Reel-Ka
+  - `the Xeech-Leel`: the Xeech-Leel
+  - `the Unbound`: the Unbound
+  - `the Eye of Argonia`: the Eye of Argonia
+  - `the Root`: the Root
+  - `Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer`: Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
+  - `the rootworm and Cheeval-Xu`: the rootworm and Cheeval-Xu
+  - `Jal-Veesa's sick Hist and its scar`: Jal-Veesa's sick Hist and its scar
+  - `the grey paste in the scars`: the grey paste in the scars
+  - `the Kothringi keystone from the Pale Harvest`: the Kothringi keystone from the Pale Harvest
+  - `Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there`: Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there
+  - `the knight-captain's bronze disc with the mark of Vicrium`: the knight-captain's bronze disc with the mark of Vicrium
+  - `the grey paste is a paralysis poison`: the grey paste is a paralysis poison
+  - `Never-Writes-Twice, to whom the player reports`: Never-Writes-Twice, to whom the player reports
+  - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
+  - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
+  - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
+  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
+  - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
+  - `Sul-Xeeth, the ghost of a priest before the gate`: Sul-Xeeth, the ghost of a priest before the gate
+  - `the Diver's Necklace, which lets its wearer breathe water`: the Diver's Necklace, which lets its wearer breathe water
+  - `the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice`: the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice
+  - `fact.mn16.key-at-shrine`: The household hung the key at Mephala's shrine in the yard.
+  - `fact.mn16.stone-by-lord`: The seal-stone was laid beside the dead lord of Vorannuhl, behind the bronze door.
+
+### (greeting) (`topic.mn16-hunter-waiting`; stages [20]; not essential)
+- Intent: Leaves-Two-Tracks, to a player who still has the raiders to deal with. Tells: she says the Sarpa were still there when she last looked. Does: nothing.
+- May state:
+- What the player does at these stages (set it up: who, where, what danger, what they need):
+  - Sneak: sneak-past (npc.mn16.sarpa-1)
+  - Pickpocket: lift-a-key (npc.mn16.hesh-var)
+  - One-Handed: fight (npc.mn16.hesh-var)
+  - Archery: kill-from-range (npc.mn16.hesh-var)
+- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: three great towers lie on the slope of the mesa, all fallen the same way, and a fourth still stands beside them.
+- Leaves-Two-Tracks's knowledge at stage 20:
+  - `fact.mn16.key-on-raider`: knows
+  - `fact.mn16.hollow-tower`: knows
+  - `fact.mn16.dead-below`: knows
+  - `fact.mn16.bronze-door`: knows
+  - `fact.mn16.road`: knows
+- The player already knows at stage 20 (anything else is explained when first named):
+  - `the Hist`: the Hist
+  - `the Toh-Reel-Ka`: the Toh-Reel-Ka
+  - `the Xeech-Leel`: the Xeech-Leel
+  - `the Unbound`: the Unbound
+  - `the Eye of Argonia`: the Eye of Argonia
+  - `the Root`: the Root
+  - `Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer`: Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
+  - `the rootworm and Cheeval-Xu`: the rootworm and Cheeval-Xu
+  - `Jal-Veesa's sick Hist and its scar`: Jal-Veesa's sick Hist and its scar
+  - `the grey paste in the scars`: the grey paste in the scars
+  - `the Kothringi keystone from the Pale Harvest`: the Kothringi keystone from the Pale Harvest
+  - `Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there`: Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there
+  - `the knight-captain's bronze disc with the mark of Vicrium`: the knight-captain's bronze disc with the mark of Vicrium
+  - `the grey paste is a paralysis poison`: the grey paste is a paralysis poison
+  - `Never-Writes-Twice, to whom the player reports`: Never-Writes-Twice, to whom the player reports
+  - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
+  - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
+  - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
+  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
+  - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
+  - `Sul-Xeeth, the ghost of a priest before the gate`: Sul-Xeeth, the ghost of a priest before the gate
+  - `the Diver's Necklace, which lets its wearer breathe water`: the Diver's Necklace, which lets its wearer breathe water
+  - `the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice`: the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice
+  - `fact.mn16.key-at-shrine`: The household hung the key at Mephala's shrine in the yard.
+  - `fact.mn16.stone-by-lord`: The seal-stone was laid beside the dead lord of Vorannuhl, behind the bronze door.
+
+### (greeting) (`topic.mn16-hunter-meets-late`; stages [30]; not essential)
+- Intent: Leaves-Two-Tracks, by the burned post at the gate of Noota-Nara, to a stranger who never asked her about the ruin. Tells: she says who she is, and that the Sarpa in the old ruin shoot at people, if the player was thinking of going up there. Does: nothing.
+- May state:
+- What the player does at these stages (set it up: who, where, what danger, what they need):
+  - Two-Handed: fight (npc.mn16.wraith-lord)
+  - Sneak: sneak-past (npc.mn16.plague-dead-1)
+- Leaves-Two-Tracks's knowledge at stage 30:
+  - `fact.mn16.key-on-raider`: knows
+  - `fact.mn16.hollow-tower`: knows
+  - `fact.mn16.dead-below`: knows
+  - `fact.mn16.bronze-door`: knows
+  - `fact.mn16.road`: knows
+- The player already knows at stage 30 (anything else is explained when first named):
+  - `the Hist`: the Hist
+  - `the Toh-Reel-Ka`: the Toh-Reel-Ka
+  - `the Xeech-Leel`: the Xeech-Leel
+  - `the Unbound`: the Unbound
+  - `the Eye of Argonia`: the Eye of Argonia
+  - `the Root`: the Root
+  - `Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer`: Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
+  - `the rootworm and Cheeval-Xu`: the rootworm and Cheeval-Xu
+  - `Jal-Veesa's sick Hist and its scar`: Jal-Veesa's sick Hist and its scar
+  - `the grey paste in the scars`: the grey paste in the scars
+  - `the Kothringi keystone from the Pale Harvest`: the Kothringi keystone from the Pale Harvest
+  - `Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there`: Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there
+  - `the knight-captain's bronze disc with the mark of Vicrium`: the knight-captain's bronze disc with the mark of Vicrium
+  - `the grey paste is a paralysis poison`: the grey paste is a paralysis poison
+  - `Never-Writes-Twice, to whom the player reports`: Never-Writes-Twice, to whom the player reports
+  - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
+  - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
+  - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
+  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
+  - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
+  - `Sul-Xeeth, the ghost of a priest before the gate`: Sul-Xeeth, the ghost of a priest before the gate
+  - `the Diver's Necklace, which lets its wearer breathe water`: the Diver's Necklace, which lets its wearer breathe water
+  - `the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice`: the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice
+  - `fact.mn16.key-at-shrine`: The household hung the key at Mephala's shrine in the yard.
+  - `fact.mn16.stone-by-lord`: The seal-stone was laid beside the dead lord of Vorannuhl, behind the bronze door.
+  - `fact.mn16.key-on-raider`: The key to Vorannuhl's bronze door is at the belt of Hesh-Var, the leader of four Sarpa raiders camped in the outer yard.
+  - `fact.mn16.hollow-tower`: The longest of the fallen towers is hollow. Its broken top lies out on the slope below the yard, and a person can walk in there and come out beside the raiders' fire.
+  - `fact.mn16.dead-below`: The household that the flu killed still walks the deep halls, and its lord is behind the bronze door. They attack anyone they see.
+  - `fact.mn16.bronze-door`: The deepest hall is shut by a bronze door that opens to one key and that no pick will open.
+  - `fact.mn16.road`: Vorannuhl is on the south slope of the mesa, east of Noota-Nara, with one tower standing and three lying on the ground.
+
+### (greeting) (`topic.mn16-hunter-meets-end`; stages [90, 95]; not essential)
+- Intent: Leaves-Two-Tracks, by the burned post at the gate of Noota-Nara, to a stranger who never asked her about the ruin. Tells: she says who she is, and that the Sarpa in the old ruin shoot at people, if the player was thinking of going up there. Does: nothing.
+- May state:
+- Leaves-Two-Tracks's knowledge at stage 90:
+  - `fact.mn16.key-on-raider`: knows
+  - `fact.mn16.hollow-tower`: knows
+  - `fact.mn16.dead-below`: knows
+  - `fact.mn16.bronze-door`: knows
+  - `fact.mn16.road`: knows
+- The player already knows at stage 90 (anything else is explained when first named):
+  - `the Hist`: the Hist
+  - `the Toh-Reel-Ka`: the Toh-Reel-Ka
+  - `the Xeech-Leel`: the Xeech-Leel
+  - `the Unbound`: the Unbound
+  - `the Eye of Argonia`: the Eye of Argonia
+  - `the Root`: the Root
+  - `Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer`: Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
+  - `the rootworm and Cheeval-Xu`: the rootworm and Cheeval-Xu
+  - `Jal-Veesa's sick Hist and its scar`: Jal-Veesa's sick Hist and its scar
+  - `the grey paste in the scars`: the grey paste in the scars
+  - `the Kothringi keystone from the Pale Harvest`: the Kothringi keystone from the Pale Harvest
+  - `Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there`: Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there
+  - `the knight-captain's bronze disc with the mark of Vicrium`: the knight-captain's bronze disc with the mark of Vicrium
+  - `the grey paste is a paralysis poison`: the grey paste is a paralysis poison
+  - `Never-Writes-Twice, to whom the player reports`: Never-Writes-Twice, to whom the player reports
+  - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
+  - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
+  - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
+  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
+  - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
+  - `Sul-Xeeth, the ghost of a priest before the gate`: Sul-Xeeth, the ghost of a priest before the gate
+  - `the Diver's Necklace, which lets its wearer breathe water`: the Diver's Necklace, which lets its wearer breathe water
+  - `the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice`: the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice
+  - `fact.mn16.key-at-shrine`: The household hung the key at Mephala's shrine in the yard.
+  - `fact.mn16.stone-by-lord`: The seal-stone was laid beside the dead lord of Vorannuhl, behind the bronze door.
+  - `fact.mn16.key-on-raider`: The key to Vorannuhl's bronze door is at the belt of Hesh-Var, the leader of four Sarpa raiders camped in the outer yard.
+  - `fact.mn16.hollow-tower`: The longest of the fallen towers is hollow. Its broken top lies out on the slope below the yard, and a person can walk in there and come out beside the raiders' fire.
+  - `fact.mn16.dead-below`: The household that the flu killed still walks the deep halls, and its lord is behind the bronze door. They attack anyone they see.
+  - `fact.mn16.bronze-door`: The deepest hall is shut by a bronze door that opens to one key and that no pick will open.
+  - `fact.mn16.road`: Vorannuhl is on the south slope of the mesa, east of Noota-Nara, with one tower standing and three lying on the ground.
+
+### (greeting) (`topic.mn16-hunter-below`; stages [30]; not essential)
+- Intent: Leaves-Two-Tracks, told that the player has the key. Tells: then the player is a better thief, or a better fighter, than she is; she still wouldn't go down there. Does: nothing.
+- May state:
+- What the player does at these stages (set it up: who, where, what danger, what they need):
+  - Two-Handed: fight (npc.mn16.wraith-lord)
+  - Sneak: sneak-past (npc.mn16.plague-dead-1)
+- Leaves-Two-Tracks's knowledge at stage 30:
+  - `fact.mn16.key-on-raider`: knows
+  - `fact.mn16.hollow-tower`: knows
+  - `fact.mn16.dead-below`: knows
+  - `fact.mn16.bronze-door`: knows
+  - `fact.mn16.road`: knows
+- The player already knows at stage 30 (anything else is explained when first named):
+  - `the Hist`: the Hist
+  - `the Toh-Reel-Ka`: the Toh-Reel-Ka
+  - `the Xeech-Leel`: the Xeech-Leel
+  - `the Unbound`: the Unbound
+  - `the Eye of Argonia`: the Eye of Argonia
+  - `the Root`: the Root
+  - `Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer`: Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
+  - `the rootworm and Cheeval-Xu`: the rootworm and Cheeval-Xu
+  - `Jal-Veesa's sick Hist and its scar`: Jal-Veesa's sick Hist and its scar
+  - `the grey paste in the scars`: the grey paste in the scars
+  - `the Kothringi keystone from the Pale Harvest`: the Kothringi keystone from the Pale Harvest
+  - `Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there`: Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there
+  - `the knight-captain's bronze disc with the mark of Vicrium`: the knight-captain's bronze disc with the mark of Vicrium
+  - `the grey paste is a paralysis poison`: the grey paste is a paralysis poison
+  - `Never-Writes-Twice, to whom the player reports`: Never-Writes-Twice, to whom the player reports
+  - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
+  - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
+  - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
+  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
+  - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
+  - `Sul-Xeeth, the ghost of a priest before the gate`: Sul-Xeeth, the ghost of a priest before the gate
+  - `the Diver's Necklace, which lets its wearer breathe water`: the Diver's Necklace, which lets its wearer breathe water
+  - `the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice`: the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice
+  - `fact.mn16.key-at-shrine`: The household hung the key at Mephala's shrine in the yard.
+  - `fact.mn16.stone-by-lord`: The seal-stone was laid beside the dead lord of Vorannuhl, behind the bronze door.
+  - `fact.mn16.key-on-raider`: The key to Vorannuhl's bronze door is at the belt of Hesh-Var, the leader of four Sarpa raiders camped in the outer yard.
+  - `fact.mn16.hollow-tower`: The longest of the fallen towers is hollow. Its broken top lies out on the slope below the yard, and a person can walk in there and come out beside the raiders' fire.
+  - `fact.mn16.dead-below`: The household that the flu killed still walks the deep halls, and its lord is behind the bronze door. They attack anyone they see.
+  - `fact.mn16.bronze-door`: The deepest hall is shut by a bronze door that opens to one key and that no pick will open.
+  - `fact.mn16.road`: Vorannuhl is on the south slope of the mesa, east of Noota-Nara, with one tower standing and three lying on the ground.
+
+### (greeting) (`topic.mn16-hunter-end`; stages [90, 95]; not essential)
+- Intent: Leaves-Two-Tracks, to a player she once told about Vorannuhl. Tells: she asks whether they went down there in the end. Does: nothing.
+- May state:
+- Leaves-Two-Tracks's knowledge at stage 90:
+  - `fact.mn16.key-on-raider`: knows
+  - `fact.mn16.hollow-tower`: knows
+  - `fact.mn16.dead-below`: knows
+  - `fact.mn16.bronze-door`: knows
+  - `fact.mn16.road`: knows
+- The player already knows at stage 90 (anything else is explained when first named):
+  - `the Hist`: the Hist
+  - `the Toh-Reel-Ka`: the Toh-Reel-Ka
+  - `the Xeech-Leel`: the Xeech-Leel
+  - `the Unbound`: the Unbound
+  - `the Eye of Argonia`: the Eye of Argonia
+  - `the Root`: the Root
+  - `Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer`: Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
+  - `the rootworm and Cheeval-Xu`: the rootworm and Cheeval-Xu
+  - `Jal-Veesa's sick Hist and its scar`: Jal-Veesa's sick Hist and its scar
+  - `the grey paste in the scars`: the grey paste in the scars
+  - `the Kothringi keystone from the Pale Harvest`: the Kothringi keystone from the Pale Harvest
+  - `Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there`: Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there
+  - `the knight-captain's bronze disc with the mark of Vicrium`: the knight-captain's bronze disc with the mark of Vicrium
+  - `the grey paste is a paralysis poison`: the grey paste is a paralysis poison
+  - `Never-Writes-Twice, to whom the player reports`: Never-Writes-Twice, to whom the player reports
+  - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
+  - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
+  - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
+  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
+  - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
+  - `Sul-Xeeth, the ghost of a priest before the gate`: Sul-Xeeth, the ghost of a priest before the gate
+  - `the Diver's Necklace, which lets its wearer breathe water`: the Diver's Necklace, which lets its wearer breathe water
+  - `the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice`: the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice
+  - `fact.mn16.key-at-shrine`: The household hung the key at Mephala's shrine in the yard.
+  - `fact.mn16.stone-by-lord`: The seal-stone was laid beside the dead lord of Vorannuhl, behind the bronze door.
+  - `fact.mn16.key-on-raider`: The key to Vorannuhl's bronze door is at the belt of Hesh-Var, the leader of four Sarpa raiders camped in the outer yard.
+  - `fact.mn16.hollow-tower`: The longest of the fallen towers is hollow. Its broken top lies out on the slope below the yard, and a person can walk in there and come out beside the raiders' fire.
+  - `fact.mn16.dead-below`: The household that the flu killed still walks the deep halls, and its lord is behind the bronze door. They attack anyone they see.
+  - `fact.mn16.bronze-door`: The deepest hall is shut by a bronze door that opens to one key and that no pick will open.
+  - `fact.mn16.road`: Vorannuhl is on the south slope of the mesa, east of Noota-Nara, with one tower standing and three lying on the ground.
+
+### (greeting) (`topic.mn16-hunter-clear`; stages [90, 95]; not essential)
+- Intent: Leaves-Two-Tracks, to a player she once told about Vorannuhl, with Hesh-Var dead. Tells: she has been back up the high tower for arrowheads, and says so with great satisfaction. Does: nothing.
+- May state:
+- Leaves-Two-Tracks's knowledge at stage 90:
+  - `fact.mn16.key-on-raider`: knows
+  - `fact.mn16.hollow-tower`: knows
+  - `fact.mn16.dead-below`: knows
+  - `fact.mn16.bronze-door`: knows
+  - `fact.mn16.road`: knows
+- The player already knows at stage 90 (anything else is explained when first named):
+  - `the Hist`: the Hist
+  - `the Toh-Reel-Ka`: the Toh-Reel-Ka
+  - `the Xeech-Leel`: the Xeech-Leel
+  - `the Unbound`: the Unbound
+  - `the Eye of Argonia`: the Eye of Argonia
+  - `the Root`: the Root
+  - `Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer`: Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
+  - `the rootworm and Cheeval-Xu`: the rootworm and Cheeval-Xu
+  - `Jal-Veesa's sick Hist and its scar`: Jal-Veesa's sick Hist and its scar
+  - `the grey paste in the scars`: the grey paste in the scars
+  - `the Kothringi keystone from the Pale Harvest`: the Kothringi keystone from the Pale Harvest
+  - `Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there`: Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there
+  - `the knight-captain's bronze disc with the mark of Vicrium`: the knight-captain's bronze disc with the mark of Vicrium
+  - `the grey paste is a paralysis poison`: the grey paste is a paralysis poison
+  - `Never-Writes-Twice, to whom the player reports`: Never-Writes-Twice, to whom the player reports
+  - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
+  - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
+  - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
+  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
+  - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
+  - `Sul-Xeeth, the ghost of a priest before the gate`: Sul-Xeeth, the ghost of a priest before the gate
+  - `the Diver's Necklace, which lets its wearer breathe water`: the Diver's Necklace, which lets its wearer breathe water
+  - `the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice`: the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice
+  - `fact.mn16.key-at-shrine`: The household hung the key at Mephala's shrine in the yard.
+  - `fact.mn16.stone-by-lord`: The seal-stone was laid beside the dead lord of Vorannuhl, behind the bronze door.
+  - `fact.mn16.key-on-raider`: The key to Vorannuhl's bronze door is at the belt of Hesh-Var, the leader of four Sarpa raiders camped in the outer yard.
+  - `fact.mn16.hollow-tower`: The longest of the fallen towers is hollow. Its broken top lies out on the slope below the yard, and a person can walk in there and come out beside the raiders' fire.
+  - `fact.mn16.dead-below`: The household that the flu killed still walks the deep halls, and its lord is behind the bronze door. They attack anyone they see.
+  - `fact.mn16.bronze-door`: The deepest hall is shut by a bronze door that opens to one key and that no pick will open.
+  - `fact.mn16.road`: Vorannuhl is on the south slope of the mesa, east of Noota-Nara, with one tower standing and three lying on the ground.
+
+### What do you do here? (`topic.mn16-hunter-who`; stages [20, 30]; not essential)
+- Intent: Leaves-Two-Tracks. Tells: she hunts for the village, and until this season she did better out of Vorannuhl than out of the marsh. The old armoury is at the top of the tower that is still standing, and the smiths pay her for the bronze arrowheads that are racked there. Does: nothing.
+- May state:
+- What the player does at these stages (set it up: who, where, what danger, what they need):
+  - Sneak: sneak-past (npc.mn16.sarpa-1)
+  - Pickpocket: lift-a-key (npc.mn16.hesh-var)
+  - One-Handed: fight (npc.mn16.hesh-var)
+  - Archery: kill-from-range (npc.mn16.hesh-var)
+  - Two-Handed: fight (npc.mn16.wraith-lord)
+  - Sneak: sneak-past (npc.mn16.plague-dead-1)
+- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: three great towers lie on the slope of the mesa, all fallen the same way, and a fourth still stands beside them.
+- Leaves-Two-Tracks's knowledge at stage 20:
+  - `fact.mn16.key-on-raider`: knows
+  - `fact.mn16.hollow-tower`: knows
+  - `fact.mn16.dead-below`: knows
+  - `fact.mn16.bronze-door`: knows
+  - `fact.mn16.road`: knows
+- The player already knows at stage 20 (anything else is explained when first named):
+  - `the Hist`: the Hist
+  - `the Toh-Reel-Ka`: the Toh-Reel-Ka
+  - `the Xeech-Leel`: the Xeech-Leel
+  - `the Unbound`: the Unbound
+  - `the Eye of Argonia`: the Eye of Argonia
+  - `the Root`: the Root
+  - `Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer`: Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
+  - `the rootworm and Cheeval-Xu`: the rootworm and Cheeval-Xu
+  - `Jal-Veesa's sick Hist and its scar`: Jal-Veesa's sick Hist and its scar
+  - `the grey paste in the scars`: the grey paste in the scars
+  - `the Kothringi keystone from the Pale Harvest`: the Kothringi keystone from the Pale Harvest
+  - `Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there`: Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there
+  - `the knight-captain's bronze disc with the mark of Vicrium`: the knight-captain's bronze disc with the mark of Vicrium
+  - `the grey paste is a paralysis poison`: the grey paste is a paralysis poison
+  - `Never-Writes-Twice, to whom the player reports`: Never-Writes-Twice, to whom the player reports
+  - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
+  - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
+  - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
+  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
+  - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
+  - `Sul-Xeeth, the ghost of a priest before the gate`: Sul-Xeeth, the ghost of a priest before the gate
+  - `the Diver's Necklace, which lets its wearer breathe water`: the Diver's Necklace, which lets its wearer breathe water
+  - `the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice`: the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice
+  - `fact.mn16.key-at-shrine`: The household hung the key at Mephala's shrine in the yard.
+  - `fact.mn16.stone-by-lord`: The seal-stone was laid beside the dead lord of Vorannuhl, behind the bronze door.
+
+### What do you do here? (`topic.mn16-hunter-who-late`; stages [90, 95]; not essential)
+- Intent: Leaves-Two-Tracks. Tells: she hunts for the village, and until this season she did better out of Vorannuhl than out of the marsh. The old armoury is at the top of the tower that is still standing, and the smiths pay her for the bronze arrowheads that are racked there. Does: nothing.
+- May state:
+- Leaves-Two-Tracks's knowledge at stage 90:
+  - `fact.mn16.key-on-raider`: knows
+  - `fact.mn16.hollow-tower`: knows
+  - `fact.mn16.dead-below`: knows
+  - `fact.mn16.bronze-door`: knows
+  - `fact.mn16.road`: knows
+- The player already knows at stage 90 (anything else is explained when first named):
+  - `the Hist`: the Hist
+  - `the Toh-Reel-Ka`: the Toh-Reel-Ka
+  - `the Xeech-Leel`: the Xeech-Leel
+  - `the Unbound`: the Unbound
+  - `the Eye of Argonia`: the Eye of Argonia
+  - `the Root`: the Root
+  - `Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer`: Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
+  - `the rootworm and Cheeval-Xu`: the rootworm and Cheeval-Xu
+  - `Jal-Veesa's sick Hist and its scar`: Jal-Veesa's sick Hist and its scar
+  - `the grey paste in the scars`: the grey paste in the scars
+  - `the Kothringi keystone from the Pale Harvest`: the Kothringi keystone from the Pale Harvest
+  - `Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there`: Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there
+  - `the knight-captain's bronze disc with the mark of Vicrium`: the knight-captain's bronze disc with the mark of Vicrium
+  - `the grey paste is a paralysis poison`: the grey paste is a paralysis poison
+  - `Never-Writes-Twice, to whom the player reports`: Never-Writes-Twice, to whom the player reports
+  - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
+  - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
+  - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
+  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
+  - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
+  - `Sul-Xeeth, the ghost of a priest before the gate`: Sul-Xeeth, the ghost of a priest before the gate
+  - `the Diver's Necklace, which lets its wearer breathe water`: the Diver's Necklace, which lets its wearer breathe water
+  - `the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice`: the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice
+  - `fact.mn16.key-at-shrine`: The household hung the key at Mephala's shrine in the yard.
+  - `fact.mn16.stone-by-lord`: The seal-stone was laid beside the dead lord of Vorannuhl, behind the bronze door.
+  - `fact.mn16.key-on-raider`: The key to Vorannuhl's bronze door is at the belt of Hesh-Var, the leader of four Sarpa raiders camped in the outer yard.
+  - `fact.mn16.hollow-tower`: The longest of the fallen towers is hollow. Its broken top lies out on the slope below the yard, and a person can walk in there and come out beside the raiders' fire.
+  - `fact.mn16.dead-below`: The household that the flu killed still walks the deep halls, and its lord is behind the bronze door. They attack anyone they see.
+  - `fact.mn16.bronze-door`: The deepest hall is shut by a bronze door that opens to one key and that no pick will open.
+  - `fact.mn16.road`: Vorannuhl is on the south slope of the mesa, east of Noota-Nara, with one tower standing and three lying on the ground.
+
+### Who are the Sarpa? (`topic.mn16-sarpa`; stages [20, 30]; not essential)
+- Intent: Leaves-Two-Tracks. Tells: the Sarpa live out on the west edge of the mesa, and they kill strangers who climb up to them. These four have left their own people and rob whoever comes by. They went down into the halls on their first night and came up again a good deal faster. Does: nothing.
+- May state:
+- What the player does at these stages (set it up: who, where, what danger, what they need):
+  - Sneak: sneak-past (npc.mn16.sarpa-1)
+  - Pickpocket: lift-a-key (npc.mn16.hesh-var)
+  - One-Handed: fight (npc.mn16.hesh-var)
+  - Archery: kill-from-range (npc.mn16.hesh-var)
+  - Two-Handed: fight (npc.mn16.wraith-lord)
+  - Sneak: sneak-past (npc.mn16.plague-dead-1)
+- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: three great towers lie on the slope of the mesa, all fallen the same way, and a fourth still stands beside them.
+- Leaves-Two-Tracks's knowledge at stage 20:
+  - `fact.mn16.key-on-raider`: knows
+  - `fact.mn16.hollow-tower`: knows
+  - `fact.mn16.dead-below`: knows
+  - `fact.mn16.bronze-door`: knows
+  - `fact.mn16.road`: knows
+- The player already knows at stage 20 (anything else is explained when first named):
+  - `the Hist`: the Hist
+  - `the Toh-Reel-Ka`: the Toh-Reel-Ka
+  - `the Xeech-Leel`: the Xeech-Leel
+  - `the Unbound`: the Unbound
+  - `the Eye of Argonia`: the Eye of Argonia
+  - `the Root`: the Root
+  - `Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer`: Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
+  - `the rootworm and Cheeval-Xu`: the rootworm and Cheeval-Xu
+  - `Jal-Veesa's sick Hist and its scar`: Jal-Veesa's sick Hist and its scar
+  - `the grey paste in the scars`: the grey paste in the scars
+  - `the Kothringi keystone from the Pale Harvest`: the Kothringi keystone from the Pale Harvest
+  - `Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there`: Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there
+  - `the knight-captain's bronze disc with the mark of Vicrium`: the knight-captain's bronze disc with the mark of Vicrium
+  - `the grey paste is a paralysis poison`: the grey paste is a paralysis poison
+  - `Never-Writes-Twice, to whom the player reports`: Never-Writes-Twice, to whom the player reports
+  - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
+  - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
+  - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
+  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
+  - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
+  - `Sul-Xeeth, the ghost of a priest before the gate`: Sul-Xeeth, the ghost of a priest before the gate
+  - `the Diver's Necklace, which lets its wearer breathe water`: the Diver's Necklace, which lets its wearer breathe water
+  - `the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice`: the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice
+  - `fact.mn16.key-at-shrine`: The household hung the key at Mephala's shrine in the yard.
+  - `fact.mn16.stone-by-lord`: The seal-stone was laid beside the dead lord of Vorannuhl, behind the bronze door.
+
+### What is down in the halls? (`topic.mn16-dead`; stages [20, 30]; not essential)
+- Intent: Leaves-Two-Tracks. Tells: they were a Dunmer household, and they brought the old Dunmer gods here with them. The Knahaten Flu took them all in one season. The potters here have a story that Vorannuhl used to buy their pots, and that is how long ago it was: it's a story. She has only heard the dead from the top of the stair, and they aren't quick, but there are a lot of them. Does: nothing.
+- May state:
+  - `fact.mn16.dead-below`: The household that the flu killed still walks the deep halls, and its lord is behind the bronze door. They attack anyone they see.
+- What the player does at these stages (set it up: who, where, what danger, what they need):
+  - Sneak: sneak-past (npc.mn16.sarpa-1)
+  - Pickpocket: lift-a-key (npc.mn16.hesh-var)
+  - One-Handed: fight (npc.mn16.hesh-var)
+  - Archery: kill-from-range (npc.mn16.hesh-var)
+  - Two-Handed: fight (npc.mn16.wraith-lord)
+  - Sneak: sneak-past (npc.mn16.plague-dead-1)
+- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: three great towers lie on the slope of the mesa, all fallen the same way, and a fourth still stands beside them.
+- Leaves-Two-Tracks's knowledge at stage 20:
+  - `fact.mn16.key-on-raider`: knows
+  - `fact.mn16.hollow-tower`: knows
+  - `fact.mn16.dead-below`: knows
+  - `fact.mn16.bronze-door`: knows
+  - `fact.mn16.road`: knows
+- The player already knows at stage 20 (anything else is explained when first named):
+  - `the Hist`: the Hist
+  - `the Toh-Reel-Ka`: the Toh-Reel-Ka
+  - `the Xeech-Leel`: the Xeech-Leel
+  - `the Unbound`: the Unbound
+  - `the Eye of Argonia`: the Eye of Argonia
+  - `the Root`: the Root
+  - `Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer`: Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
+  - `the rootworm and Cheeval-Xu`: the rootworm and Cheeval-Xu
+  - `Jal-Veesa's sick Hist and its scar`: Jal-Veesa's sick Hist and its scar
+  - `the grey paste in the scars`: the grey paste in the scars
+  - `the Kothringi keystone from the Pale Harvest`: the Kothringi keystone from the Pale Harvest
+  - `Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there`: Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there
+  - `the knight-captain's bronze disc with the mark of Vicrium`: the knight-captain's bronze disc with the mark of Vicrium
+  - `the grey paste is a paralysis poison`: the grey paste is a paralysis poison
+  - `Never-Writes-Twice, to whom the player reports`: Never-Writes-Twice, to whom the player reports
+  - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
+  - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
+  - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
+  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
+  - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
+  - `Sul-Xeeth, the ghost of a priest before the gate`: Sul-Xeeth, the ghost of a priest before the gate
+  - `the Diver's Necklace, which lets its wearer breathe water`: the Diver's Necklace, which lets its wearer breathe water
+  - `the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice`: the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice
+  - `fact.mn16.key-at-shrine`: The household hung the key at Mephala's shrine in the yard.
+  - `fact.mn16.stone-by-lord`: The seal-stone was laid beside the dead lord of Vorannuhl, behind the bronze door.
+
+
+## Surroundings
+- Not yet built: no measured surroundings. Describe nothing physical beyond the place facts above; the truth pass checks the lines once the quest is built.
+
+## Already said near you
+
+These people stand in the same place during the same stretch of play, and the player hears them one after another. Each fact below is theirs to say: do not restate it. Say what only you would say, from your own work and stake; where the player needs the fact, point to its owner by name ("ask Wuleen-Sei about the months") in a few words. Do not reuse their wording.
+
+- Nobody else speaks near this person.
+

@@ -173,6 +173,24 @@ def test_a_person_met_before_the_quest_sends_the_player_is_marked_only_where_it_
     assert not qr._told_ahead(fm(other), ln, 10) and not qr._told_ahead(fm(ln), ln, 20)
 
 
+def _view(placement):
+    c = _compiler({"id": "quest.main.mnxx", "stages": [], "placements": [placement]})
+    return c
+
+
+def test_a_new_weapon_bears_the_enchantment_its_placement_gives():
+    c = _view({"ref": "thing.pike", "base": {"kind": "template_item", "id": "021299:ArgoniaNewWorld.esm",
+                                             "enchantment": "0AA15C:Skyrim.esm"}})
+    assert c._enchantment("thing.pike") == "0AA15C:Skyrim.esm"
+    assert c._enchantment("thing.other") is None
+
+
+def test_a_person_fights_as_the_one_the_placement_gives():
+    c = _view({"ref": "npc.mage", "fightsAs": "Skyrim.esm:0E1061"})
+    assert c._view_word("npc.mage", "fightsAs") == "Skyrim.esm:0E1061"
+    assert c._view_word("npc.other", "fightsAs") is None
+
+
 def test_a_line_can_turn_its_speaker_on_the_player():
     c = _compiler({"id": "quest.main.mnxx", "stages": []})
     assert c.results([{"speakerHostile": True}], "topic t") == [{"do": "speaker_hostile"}]

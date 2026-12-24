@@ -1,0 +1,87 @@
+{
+ "quest": "quest.main.mn17",
+ "moment": "designed",
+ "record": "newworld/story/quests/main/mn17.yaml",
+ "model": "claude-sonnet-5-6",
+ "effort": "medium",
+ "way": "fight",
+ "choose": "e-believed",
+ "know": "/home/ubuntu/.argonia/scratch/mq-b/know17.md",
+ "created": "20261224T145657Z",
+ "stages": [
+  0,
+  1,
+  4,
+  8,
+  10,
+  20,
+  30,
+  35,
+  90
+ ],
+ "ended": "complete",
+ "after": [
+  {
+   "record": "newworld/story/quests/main/mn12.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn13.yaml",
+   "ending": 90
+  },
+  {
+   "record": "/home/ubuntu/.argonia/scratch/mq-b/mn14.yaml",
+   "ending": 90
+  },
+  {
+   "record": "/home/ubuntu/argonia-wt/mq-a/newworld/story/quests/main/mn15.yaml",
+   "ending": 90
+  },
+  {
+   "record": "newworld/story/quests/main/mn16.yaml",
+   "ending": 90
+  }
+ ],
+ "milestones": 6,
+ "notes": true,
+ "commands_used": [
+  "answer 1. I am a Reel-Ka of the Toh-Reel-Ka. I have the three seal-stones (Blackrose, Orestheia, Vorannuhl) that open the Kings Gate under Teku-Sul Spire. Behind it are a beast and the Eye of Argonia, which can heal the sick Hist. The Unbound under Cuts-the-Old-Knot want it too, so it matters who gets there. Never-Writes-Twice, the order officer, wants to see the stones first. 2. Go to Never-Writes-Twice in the Runners Room of the Xanmeer in Helstrom and show her the three stones. 3. The only way I see is to go to her and talk (the marker points at her). Later there may be a choice about who gets the Eye or how it is used; a tablet said using it strengthens every root and lifting it parts the trees. 4. I do not fully understand what \"parts the trees\" means, why the Unbound poison a drained tree, how the order knows where the Unbound go, or who is in the Fort Chalkmoth cellar. I could ask Never-Writes-Twice, the Unbound, or go back to the cellar.",
+  "go marker 1",
+  "talk Never-Writes-Twice",
+  "say 1",
+  "answer 1. I work for the Toh-Reel-Ka through Never-Writes-Twice. She looked at my three stones, gave them back, and made me a Ka-Deelith (War-Teacher, fourth rank). The Eye of Argonia behind the Kings Gate can heal every sick tree if used where it sits at the Root; lifted, it cuts every tree off from the others for good. The Unbound want it too. 2. Right now: choose the pike or the claws from her. After that: go by Tsonac, Thorn, boats past Archon and Lilmoth to Bell Station, down the weighted rope, south-west past the wreck to Teku-Sul; open the gate with the stones, use the Eye without lifting it, take the stones back out and bring them to her. She says to kill Cuts if Cuts shows up. 3. Weapon choice: pike that heals the wielder, or claws that strike with lightning. Later I could follow her orders, or listen to Cuts before deciding instead of just killing her; the Eye can be used or lifted. 4. I still do not know why she is so sure the Unbound have never been near Teku-Sul, what Cuts would say, why she wants the gate kept shut with the stones in her hands, or who is in the Chalkmoth cellar. I could ask Cuts if I meet her, or look in the cellar.",
+  "look",
+  "talk Never-Writes-Twice",
+  "say 1",
+  "answer 1. I am a Ka-Deelith of the Toh-Reel-Ka, now armed with the pike. Never-Writes-Twice wants me to use the Eye of Argonia where it sits to heal the sick trees, never lift it, then bring her the three stones, and kill Cuts if she gets in my way without listening. 2. Dive to Teku-Sul Spire and open the Kings Gate: rootworm to Tsonac, raft to Thorn, boats by Archon and Lilmoth to Bell Station, down the weighted rope, swim south-west over the trench past the wreck with the crane to the broken tower, gate past the east halls. 3. I can fight through (suits me), and wear the Diver Necklace to breathe. Choices ahead: obey and kill Cuts or hear Cuts out; use the Eye or lift it; give the stones to Never-Writes-Twice or not. 4. I do not know why the order insists I not listen to Cuts, why the gate must stay shut with the stones in their hands, or who is in the Chalkmoth cellar. Cuts is the one to ask if I meet her; the cellar I could visit.",
+  "journal",
+  "go Fort Chalkmoth",
+  "go marker 2",
+  "go marker 5",
+  "say 2",
+  "answer 1. I was sent by Never-Writes-Twice to use the Eye and kill Cuts. Cuts, who leads the Unbound, told me the order keeps people locked under Fort Chalkmoth, fed on Hist sap, so their dreams reveal what any tree has seen. She was one of them for nine years and Never-Writes-Twice held the key. She seals drained trees so the order cannot take their sap or see through them. This matches what I saw at Chalkmoth (sap jars, the gaoler, moaning) and explains the order knowing everything. 2. Hear what Cuts wants with the Eye, or kill her, here at the Kings Gate. 3. Talk to her further and then decide, or fight her. Later: use the Eye or lift it, and whether to hand the stones to the order. 4. I do not yet know what Cuts wants with the Eye, or what parting the trees would do to the dreamers. I can ask her.",
+  "talk Cuts-the-Old-Knot",
+  "say 4",
+  "say 3",
+  "say 1",
+  "answer 1. Cuts, leader of the Unbound, has told me that using the Eye at the Root heals every tree but gives the order its dreamers sight back, keeps the captives in the Chalkmoth cellar, and would likely kill her. Lifting it parts every tree for good: dreams end and the captives wake, but about three trees in ten may die and no eggs hatch under a dead tree. 2. Either go on with Cuts through the Kings Gate to fight the beast at the Root, or kill her. 3. Believe her and take her along (no promise about the Eye), or obey orders and fight her. At the Root I then choose to use or lift the Eye. 4. I do not know which trees would die, what the beast is, or how Cuts got out of the cellar. Which trees die she cannot say; the beast I will see at the Root.",
+  "talk Cuts-the-Old-Knot",
+  "say 6",
+  "say 4",
+  "say 1",
+  "answer 1. I have sided with Cuts-the-Old-Knot against my orders from Never-Writes-Twice; At the Kings Gate is complete. The gate leads to the Root, where there is a beast and the Eye of Argonia. 2. Set the three seal-stones into the three sockets of the Kings Gate, go in with Cuts and fight the beast, then decide about the Eye. 3. At the Root I can use the Eye where it sits (all trees heal, the order gets its sight back, Cuts likely dies) or lift it (trees parted, dreamers wake, about three in ten trees may die). I have made no promise. 4. I do not know what the beast is or which trees would die. I would find out about the beast by going in; Cuts says she does not know which trees.",
+  "answer Notes for whoever picks up. DONE: At the Kings Gate is complete. Never-Writes-Twice made me a Ka-Deelith (War-Teacher, fourth rank) and told me to use the Eye where it sits, never lift it, bring the stones back, and kill Cuts without listening. I listened instead, did not kill her, and agreed to go through the gate with her. NEXT: set the three stones in the Kings Gate (Teku-Sul Halls); Cuts goes in first to fight the beast with me. Her surviving people go up to the boat and she wants them to follow in after her. I have promised nothing about the Eye. KNOW: the order keeps people in the Fort Chalkmoth cellar, fed Hist sap, and writes down what they dream; that is how it knows where the Unbound are. Cuts was one for nine years and Never-Writes-Twice had the key. She seals drained trees to blind the order, and some died of it. USE the Eye: every tree heals, the order sees through them all again, and Cuts likely dies. LIFT it: trees parted for good, dreamers wake, perhaps three in ten trees die (maybe including Jal-Veesa) and no eggs hatch under a dead tree. Cuts does not know which. The order says it exists to stop another Umbriel. OPEN: what the beast is, and which choice to make with the Eye. CARRY: the three seal-stones, Divers-Necklace, Bronze-Key, Ka-Deelith gauntlets, leggings and pike, about 900 gold."
+ ],
+ "player_error": null,
+ "stopped": "result",
+ "subtype": "success",
+ "cost_usd": 0.1576795,
+ "minutes": 1.7,
+ "turns": 27,
+ "tokens": {
+  "input_tokens": 44,
+  "output_tokens": 6843,
+  "cache_read_input_tokens": 232855,
+  "cache_creation_input_tokens": 16469
+ }
+}

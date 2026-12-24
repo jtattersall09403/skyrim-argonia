@@ -147,6 +147,7 @@
                       "kind": {"enum": ["template_person", "template_item", "item", "existing_base"]},
                       "id": {"$ref": "#/$defs/id"},
                       "model": {"type": "string"},
+                      "enchantment": {"type": "string"},
                       "sound": {"$ref": "#/$defs/id"}
                     }
                   },
@@ -199,6 +200,7 @@
           "level": {"type": "integer", "minimum": 1, "maximum": 81},
           "outfit": {"$ref": "#/$defs/id"},
           "weapons": {"type": "array", "items": {"$ref": "#/$defs/id"}},
+          "fights_as": {"$ref": "#/$defs/id"},
           "held": {"type": "boolean"},
           "falls": {"type": "boolean"},
           "picked": {"type": "string"},

@@ -1,0 +1,860 @@
+# Dialogue brief: Cuts-the-Old-Knot (MN17 At the Kings' Gate)
+
+Built by quest-write/brief.py from the quest record and the world records. Do not add facts; ask for them.
+
+## What the player can see
+- Argonian, female; Outfit: unknown
+
+## What the player cannot see
+- Role: leader of the Unbound; a dreamer of Fort Chalkmoth for nine years (npc)
+- Factions: none
+- Wants: the Eye lifted and every dreamer free (main-plot §4)
+- Fears: the cellar
+- Invented, for 2.4 to write back to the registry: the whole persona
+
+## Who you are to talk to (dialogue-write, "Who a person is")
+- situation now: she has spent two days in front of a gate that she cannot open
+- attitude to a stranger: frank, tired, quick to admit what she has done wrong; she does not plead, and she makes a dry joke now and then
+- knows and cares about: the people still in the cellar
+- register: plain; replies sit at the middle of each kind's length (a greeting about 6 words, a topic 26 to 70, directions about 52), in full plain sentences
+- why: for nine years everything she said was written down and used, and she says now only what she wants known
+
+## Voice
+- Argonian: 30% (almost all in anger or combat) | 6.2 words | "we" in about 1 of 5 self-references | Others by race name; Argonians as kin; non-Jel speakers are ojel. Earnest, not wry. Full sentences. (dialogue-write/voices.md)
+- No stance row for this person: 2.4 composes one before lines are written.
+
+## Others in the quest (the player may be sent to them)
+- Never-Writes-Twice: the order's officer
+- Sul-Xeeth: the ghost of a priest of the last king
+- Unbound Rearguard: one of four Unbound on watch in the east halls; hostile, never speaks to the player
+
+## Things lines may name (and only these)
+- `thing.mn.seal-stone-thief`: item; in the pack, from Blackrose Prison (MN14); {}
+- `thing.mn.seal-stone-vault`: item; in the pack, from Orestheia (MN15); {}
+- `thing.mn.seal-stone-deep`: item; in the pack, from Vorannuhl (MN16); {}
+- `thing.mn17.order-pike`: item; taken at stage 10; {}
+- `thing.mn17.order-claws`: item; taken at stage 10; {}
+- `thing.mn17.ka-deelith-gauntlets`: item; given at stage 10; {}
+- `thing.mn17.ka-deelith-leggings`: item; given at stage 10; {}
+- `thing.mn17.cuts-draught`: item; on npc.mn.cuts-the-old-knot; {'fought': 'on her body'}
+- `thing.mn17.cuts-letter`: item; on npc.mn.cuts-the-old-knot; {'fought': 'on her body'}
+- `door.mn.kings-gate`: activator; at the end of the gallery in the Halls of Teku-Sul Spire; {'all': 'shut and locked; nothing opens it but the three seal-stones (MN18)'}
+- `thing.mn17.cuts-tome-1`: item; on npc.mn.cuts-the-old-knot; {}
+- `thing.mn17.cuts-tome-2`: item; on npc.mn.cuts-the-old-knot; {}
+- `thing.mn17.cuts-tome-3`: item; on npc.mn.cuts-the-old-knot; {}
+- `thing.mn17.rearguard-packs`: container; beside the lamp in the second of the east halls; {}
+
+## Topics
+### (speaks first) (`topic.mn17-cuts-meets`; stages [20, 25]; essential: no refusal band)
+- Intent: Cuts-the-Old-Knot, before the Kings' Gate, with her hands where the player can see them. She speaks first. She is Cuts-the-Old-Knot. She told her four to stop whoever came down those halls, because she was expecting the order's fighters. The player has got past them, and she won't ask how. Nobody would come this far without the stones, so she supposes that the player has them; she hasn't, and she has been looking at this gate for two days. Never-Writes-Twice will have said that there'd be no Unbound down here. She is usually right about that kind of thing, so did the player never wonder how she knows it, or why she was wrong this time (its answers are topic.mn17-cuts-truth and topic.mn17-fight). Does: nothing.
+- May state:
+- What the player does at these stages (set it up: who, where, what danger, what they need):
+  - Alchemy: brew-or-buy-a-potion (the dive)
+  - One-Handed: fight (npc.mn17.rearguard-1)
+  - Sneak: sneak-past (npc.mn17.rearguard-1)
+- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: a stepped tower stands on the sea floor with its top snapped off and lying beside it, and a green light in the highest window that is left. The way in is beside the fallen top.
+- Cuts-the-Old-Knot's knowledge at stage 20:
+  - `fact.mn17.dreamers`: knows
+  - `fact.mn17.she-was-one`: knows
+  - `fact.mn17.why-seal`: knows
+  - `fact.mn17.unseen-here`: knows
+  - `fact.mn17.use`: knows
+  - `fact.mn17.lift`: knows
+  - `fact.mn17.sap-in-her`: knows
+  - `fact.mn17.ghost`: knows
+- The player already knows at stage 20 (anything else is explained when first named):
+  - `the Hist`: the Hist
+  - `the Toh-Reel-Ka`: the Toh-Reel-Ka
+  - `the Xeech-Leel`: the Xeech-Leel
+  - `the Unbound`: the Unbound
+  - `the Eye of Argonia`: the Eye of Argonia
+  - `the Root`: the Root
+  - `Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer`: Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
+  - `the rootworm and Cheeval-Xu`: the rootworm and Cheeval-Xu
+  - `Jal-Veesa's sick Hist and its scar`: Jal-Veesa's sick Hist and its scar
+  - `the grey paste in the scars`: the grey paste in the scars
+  - `the Kothringi keystone from the Pale Harvest`: the Kothringi keystone from the Pale Harvest
+  - `Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there`: Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there
+  - `the knight-captain's bronze disc with the mark of Vicrium`: the knight-captain's bronze disc with the mark of Vicrium
+  - `the grey paste is a paralysis poison`: the grey paste is a paralysis poison
+  - `Never-Writes-Twice, to whom the player reports`: Never-Writes-Twice, to whom the player reports
+  - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
+  - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
+  - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
+  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
+  - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
+  - `Sul-Xeeth, the ghost of a priest before the gate`: Sul-Xeeth, the ghost of a priest before the gate
+  - `the Diver's Necklace, which lets its wearer breathe water`: the Diver's Necklace, which lets its wearer breathe water
+  - `the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice`: the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice
+  - `three seal-stones in the pack, one from each place`: three seal-stones in the pack, one from each place
+  - `the tablet of the kings in Orestheia: whoever uses the Eye strengthens every root, and whoever lifts it parts the trees`: the tablet of the kings in Orestheia: whoever uses the Eye strengthens every root, and whoever lifts it parts the trees
+  - `fact.mn17.ahead`: Never-Writes-Twice says that the Unbound have never been near Teku-Sul.
+  - `fact.mn17.order`: The last order: open the Kings' Gate with the stones, use the Eye where it sits and never lift it, then bring the stones back so that the gate stays shut for good. If Cuts-the-Old-Knot gets in the way, kill her and don't listen to her.
+  - `fact.mn17.way-back`: The way to Teku-Sul is the one the player took before: the rootworm to Tsonac, the raft to Thorn, the boats by Archon and Lilmoth to Bell Station, then down the weighted rope and south-west, over the trench and past the wreck with the crane, to the tower with its top broken off.
+
+### How does she know? (`topic.mn17-cuts-truth`; stages [20, 25]; essential: no refusal band)
+- Intent: Cuts-the-Old-Knot. Tells: there are people locked in the cellar of Fort Chalkmoth. The order feeds them Hist sap, and they dream, and somebody sits beside them and writes it all down. A dreamer sees whatever any Hist in the marsh has seen. That is how the order always knows where to send people. She was one of them for nine years, and Never-Writes-Twice had the key. The player has probably heard that she went mad on sap and killed her keepers; she did hit one of them quite hard. She takes sap for a draught, to kill the beast behind this gate, and then she seals the tree, because the order can't draw sap from a sealed one for the cellar, or see her through it. She only wanted them blind. Some of those trees have died, and that is her doing. And no Hist grows at the bottom of the sea, so for once nobody dreamed of her. Does: sets stage 30.
+- May state:
+  - `fact.mn17.dreamers`: The Toh-Reel-Ka keep people locked in the cellar of Fort Chalkmoth, feed them Hist sap and make them tell their dreams. A dreamer sees whatever any Hist has seen, and that is how the order knows what passes in the marsh.
+  - `fact.mn17.she-was-one`: Cuts-the-Old-Knot was a dreamer in that cellar for nine years, and Never-Writes-Twice had the key.
+  - `fact.mn17.why-seal`: She seals each tree she has drained so that the order can draw no sap from it for its dreamers, and so that they cannot see her through it. Some of the trees have died of it.
+  - `fact.mn17.unseen-here`: No Hist grows under the sea, so no dreamer saw the Unbound at Teku-Sul.
+- What the player does at these stages (set it up: who, where, what danger, what they need):
+  - Alchemy: brew-or-buy-a-potion (the dive)
+  - One-Handed: fight (npc.mn17.rearguard-1)
+  - Sneak: sneak-past (npc.mn17.rearguard-1)
+- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: a stepped tower stands on the sea floor with its top snapped off and lying beside it, and a green light in the highest window that is left. The way in is beside the fallen top.
+- Cuts-the-Old-Knot's knowledge at stage 20:
+  - `fact.mn17.dreamers`: knows
+  - `fact.mn17.she-was-one`: knows
+  - `fact.mn17.why-seal`: knows
+  - `fact.mn17.unseen-here`: knows
+  - `fact.mn17.use`: knows
+  - `fact.mn17.lift`: knows
+  - `fact.mn17.sap-in-her`: knows
+  - `fact.mn17.ghost`: knows
+- The player already knows at stage 20 (anything else is explained when first named):
+  - `the Hist`: the Hist
+  - `the Toh-Reel-Ka`: the Toh-Reel-Ka
+  - `the Xeech-Leel`: the Xeech-Leel
+  - `the Unbound`: the Unbound
+  - `the Eye of Argonia`: the Eye of Argonia
+  - `the Root`: the Root
+  - `Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer`: Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
+  - `the rootworm and Cheeval-Xu`: the rootworm and Cheeval-Xu
+  - `Jal-Veesa's sick Hist and its scar`: Jal-Veesa's sick Hist and its scar
+  - `the grey paste in the scars`: the grey paste in the scars
+  - `the Kothringi keystone from the Pale Harvest`: the Kothringi keystone from the Pale Harvest
+  - `Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there`: Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there
+  - `the knight-captain's bronze disc with the mark of Vicrium`: the knight-captain's bronze disc with the mark of Vicrium
+  - `the grey paste is a paralysis poison`: the grey paste is a paralysis poison
+  - `Never-Writes-Twice, to whom the player reports`: Never-Writes-Twice, to whom the player reports
+  - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
+  - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
+  - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
+  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
+  - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
+  - `Sul-Xeeth, the ghost of a priest before the gate`: Sul-Xeeth, the ghost of a priest before the gate
+  - `the Diver's Necklace, which lets its wearer breathe water`: the Diver's Necklace, which lets its wearer breathe water
+  - `the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice`: the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice
+  - `three seal-stones in the pack, one from each place`: three seal-stones in the pack, one from each place
+  - `the tablet of the kings in Orestheia: whoever uses the Eye strengthens every root, and whoever lifts it parts the trees`: the tablet of the kings in Orestheia: whoever uses the Eye strengthens every root, and whoever lifts it parts the trees
+  - `fact.mn17.ahead`: Never-Writes-Twice says that the Unbound have never been near Teku-Sul.
+  - `fact.mn17.order`: The last order: open the Kings' Gate with the stones, use the Eye where it sits and never lift it, then bring the stones back so that the gate stays shut for good. If Cuts-the-Old-Knot gets in the way, kill her and don't listen to her.
+  - `fact.mn17.way-back`: The way to Teku-Sul is the one the player took before: the rootworm to Tsonac, the raft to Thorn, the boats by Archon and Lilmoth to Bell Station, then down the weighted rope and south-west, over the trench and past the wreck with the crane, to the tower with its top broken off.
+
+### What do you want with the Eye? (`topic.mn17-lift`; stages [30]; essential: no refusal band)
+- Intent: Cuts-the-Old-Knot, asked what she wants with the Eye. Tells: she wants it lifted out of the Root. The player will have been told to use it where it sits, and that does heal every tree; it will also give the order all its eyes back, because a dreamer sees nothing through a sick tree and everything through a well one. And once the stones are in Never-Writes-Twice's drawer nobody will ever get in here to undo it. Lifted, the Eye parts every tree from every other. The dreams stop. Everyone in that cellar wakes up. It isn't free. The weak trees won't live alone, perhaps three in ten of them, and no egg hatches under a dead tree. She doesn't know which ones, and she has thought about that a good deal. There are nine years of sap in her, so if the player uses the Eye while she is alive, it will go through her too, and she doesn't expect to be standing afterwards. She can't open the gate and the player can. She'd like to come through it with them and help to kill the beast, and she isn't asking for any promise about the Eye. Or the player can do as they were told, and take what she is carrying (the answers are topic.mn17-believe and topic.mn17-fight-late). Does: sets stage 35.
+- May state:
+  - `fact.mn17.use`: Used where it sits, the Eye heals every tree. The dreamers see nothing through a sick tree and everything through a healed one.
+  - `fact.mn17.lift`: Lifted out of the Root, the Eye parts every tree from every other for good. The dreams end. Perhaps three trees in ten die of it, and the villages under them lose their hatchings.
+  - `fact.mn17.sap-in-her`: Cuts-the-Old-Knot has nine years of sap in her. If the Eye is used while she lives, its power will go through her too and kill her.
+- Cuts-the-Old-Knot's knowledge at stage 30:
+  - `fact.mn17.dreamers`: knows
+  - `fact.mn17.she-was-one`: knows
+  - `fact.mn17.why-seal`: knows
+  - `fact.mn17.unseen-here`: knows
+  - `fact.mn17.use`: knows
+  - `fact.mn17.lift`: knows
+  - `fact.mn17.sap-in-her`: knows
+  - `fact.mn17.ghost`: knows
+- The player already knows at stage 30 (anything else is explained when first named):
+  - `the Hist`: the Hist
+  - `the Toh-Reel-Ka`: the Toh-Reel-Ka
+  - `the Xeech-Leel`: the Xeech-Leel
+  - `the Unbound`: the Unbound
+  - `the Eye of Argonia`: the Eye of Argonia
+  - `the Root`: the Root
+  - `Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer`: Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
+  - `the rootworm and Cheeval-Xu`: the rootworm and Cheeval-Xu
+  - `Jal-Veesa's sick Hist and its scar`: Jal-Veesa's sick Hist and its scar
+  - `the grey paste in the scars`: the grey paste in the scars
+  - `the Kothringi keystone from the Pale Harvest`: the Kothringi keystone from the Pale Harvest
+  - `Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there`: Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there
+  - `the knight-captain's bronze disc with the mark of Vicrium`: the knight-captain's bronze disc with the mark of Vicrium
+  - `the grey paste is a paralysis poison`: the grey paste is a paralysis poison
+  - `Never-Writes-Twice, to whom the player reports`: Never-Writes-Twice, to whom the player reports
+  - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
+  - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
+  - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
+  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
+  - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
+  - `Sul-Xeeth, the ghost of a priest before the gate`: Sul-Xeeth, the ghost of a priest before the gate
+  - `the Diver's Necklace, which lets its wearer breathe water`: the Diver's Necklace, which lets its wearer breathe water
+  - `the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice`: the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice
+  - `three seal-stones in the pack, one from each place`: three seal-stones in the pack, one from each place
+  - `the tablet of the kings in Orestheia: whoever uses the Eye strengthens every root, and whoever lifts it parts the trees`: the tablet of the kings in Orestheia: whoever uses the Eye strengthens every root, and whoever lifts it parts the trees
+  - `fact.mn17.ahead`: Never-Writes-Twice says that the Unbound have never been near Teku-Sul.
+  - `fact.mn17.order`: The last order: open the Kings' Gate with the stones, use the Eye where it sits and never lift it, then bring the stones back so that the gate stays shut for good. If Cuts-the-Old-Knot gets in the way, kill her and don't listen to her.
+  - `fact.mn17.way-back`: The way to Teku-Sul is the one the player took before: the rootworm to Tsonac, the raft to Thorn, the boats by Archon and Lilmoth to Bell Station, then down the weighted rope and south-west, over the trench and past the wreck with the crane, to the tower with its top broken off.
+
+### I'm not going to kill you. Come through the gate with me. (`topic.mn17-believe`; stages [35]; essential: no refusal band)
+- Intent: Cuts-the-Old-Knot. Tells: she had been ready for the other answer. Any of her people who are still on their feet in the halls will go up to the boat. Once the player has set the stones she is going straight in, and they should come in after her. Does: sets stage 90.
+- May state:
+- Cuts-the-Old-Knot's knowledge at stage 35:
+  - `fact.mn17.dreamers`: knows
+  - `fact.mn17.she-was-one`: knows
+  - `fact.mn17.why-seal`: knows
+  - `fact.mn17.unseen-here`: knows
+  - `fact.mn17.use`: knows
+  - `fact.mn17.lift`: knows
+  - `fact.mn17.sap-in-her`: knows
+  - `fact.mn17.ghost`: knows
+- The player already knows at stage 35 (anything else is explained when first named):
+  - `the Hist`: the Hist
+  - `the Toh-Reel-Ka`: the Toh-Reel-Ka
+  - `the Xeech-Leel`: the Xeech-Leel
+  - `the Unbound`: the Unbound
+  - `the Eye of Argonia`: the Eye of Argonia
+  - `the Root`: the Root
+  - `Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer`: Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
+  - `the rootworm and Cheeval-Xu`: the rootworm and Cheeval-Xu
+  - `Jal-Veesa's sick Hist and its scar`: Jal-Veesa's sick Hist and its scar
+  - `the grey paste in the scars`: the grey paste in the scars
+  - `the Kothringi keystone from the Pale Harvest`: the Kothringi keystone from the Pale Harvest
+  - `Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there`: Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there
+  - `the knight-captain's bronze disc with the mark of Vicrium`: the knight-captain's bronze disc with the mark of Vicrium
+  - `the grey paste is a paralysis poison`: the grey paste is a paralysis poison
+  - `Never-Writes-Twice, to whom the player reports`: Never-Writes-Twice, to whom the player reports
+  - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
+  - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
+  - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
+  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
+  - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
+  - `Sul-Xeeth, the ghost of a priest before the gate`: Sul-Xeeth, the ghost of a priest before the gate
+  - `the Diver's Necklace, which lets its wearer breathe water`: the Diver's Necklace, which lets its wearer breathe water
+  - `the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice`: the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice
+  - `three seal-stones in the pack, one from each place`: three seal-stones in the pack, one from each place
+  - `the tablet of the kings in Orestheia: whoever uses the Eye strengthens every root, and whoever lifts it parts the trees`: the tablet of the kings in Orestheia: whoever uses the Eye strengthens every root, and whoever lifts it parts the trees
+  - `fact.mn17.ahead`: Never-Writes-Twice says that the Unbound have never been near Teku-Sul.
+  - `fact.mn17.order`: The last order: open the Kings' Gate with the stones, use the Eye where it sits and never lift it, then bring the stones back so that the gate stays shut for good. If Cuts-the-Old-Knot gets in the way, kill her and don't listen to her.
+  - `fact.mn17.way-back`: The way to Teku-Sul is the one the player took before: the rootworm to Tsonac, the raft to Thorn, the boats by Archon and Lilmoth to Bell Station, then down the weighted rope and south-west, over the trench and past the wreck with the crane, to the tower with its top broken off.
+  - `fact.mn17.dreamers`: The Toh-Reel-Ka keep people locked in the cellar of Fort Chalkmoth, feed them Hist sap and make them tell their dreams. A dreamer sees whatever any Hist has seen, and that is how the order knows what passes in the marsh.
+  - `fact.mn17.she-was-one`: Cuts-the-Old-Knot was a dreamer in that cellar for nine years, and Never-Writes-Twice had the key.
+  - `fact.mn17.why-seal`: She seals each tree she has drained so that the order can draw no sap from it for its dreamers, and so that they cannot see her through it. Some of the trees have died of it.
+  - `fact.mn17.unseen-here`: No Hist grows under the sea, so no dreamer saw the Unbound at Teku-Sul.
+
+### My orders are to kill you. (`topic.mn17-fight`; stages [20, 25]; essential: no refusal band)
+- Intent: Cuts-the-Old-Knot, told that the player is here to kill her. Tells: she says that she won't go back to that cellar, alive or dead, drinks from a flask and lifts her staff. Does: sets stage 40; she attacks.
+- May state:
+- Saying the line does: speakerHostile True
+- What the player does at these stages (set it up: who, where, what danger, what they need):
+  - Alchemy: brew-or-buy-a-potion (the dive)
+  - One-Handed: fight (npc.mn17.rearguard-1)
+  - Sneak: sneak-past (npc.mn17.rearguard-1)
+- Directions to give (by landmarks and legs as walked; never paces; a compass point only as a broad opening or for something close): From far off: a stepped tower stands on the sea floor with its top snapped off and lying beside it, and a green light in the highest window that is left. The way in is beside the fallen top.
+- Cuts-the-Old-Knot's knowledge at stage 20:
+  - `fact.mn17.dreamers`: knows
+  - `fact.mn17.she-was-one`: knows
+  - `fact.mn17.why-seal`: knows
+  - `fact.mn17.unseen-here`: knows
+  - `fact.mn17.use`: knows
+  - `fact.mn17.lift`: knows
+  - `fact.mn17.sap-in-her`: knows
+  - `fact.mn17.ghost`: knows
+- The player already knows at stage 20 (anything else is explained when first named):
+  - `the Hist`: the Hist
+  - `the Toh-Reel-Ka`: the Toh-Reel-Ka
+  - `the Xeech-Leel`: the Xeech-Leel
+  - `the Unbound`: the Unbound
+  - `the Eye of Argonia`: the Eye of Argonia
+  - `the Root`: the Root
+  - `Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer`: Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
+  - `the rootworm and Cheeval-Xu`: the rootworm and Cheeval-Xu
+  - `Jal-Veesa's sick Hist and its scar`: Jal-Veesa's sick Hist and its scar
+  - `the grey paste in the scars`: the grey paste in the scars
+  - `the Kothringi keystone from the Pale Harvest`: the Kothringi keystone from the Pale Harvest
+  - `Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there`: Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there
+  - `the knight-captain's bronze disc with the mark of Vicrium`: the knight-captain's bronze disc with the mark of Vicrium
+  - `the grey paste is a paralysis poison`: the grey paste is a paralysis poison
+  - `Never-Writes-Twice, to whom the player reports`: Never-Writes-Twice, to whom the player reports
+  - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
+  - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
+  - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
+  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
+  - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
+  - `Sul-Xeeth, the ghost of a priest before the gate`: Sul-Xeeth, the ghost of a priest before the gate
+  - `the Diver's Necklace, which lets its wearer breathe water`: the Diver's Necklace, which lets its wearer breathe water
+  - `the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice`: the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice
+  - `three seal-stones in the pack, one from each place`: three seal-stones in the pack, one from each place
+  - `the tablet of the kings in Orestheia: whoever uses the Eye strengthens every root, and whoever lifts it parts the trees`: the tablet of the kings in Orestheia: whoever uses the Eye strengthens every root, and whoever lifts it parts the trees
+  - `fact.mn17.ahead`: Never-Writes-Twice says that the Unbound have never been near Teku-Sul.
+  - `fact.mn17.order`: The last order: open the Kings' Gate with the stones, use the Eye where it sits and never lift it, then bring the stones back so that the gate stays shut for good. If Cuts-the-Old-Knot gets in the way, kill her and don't listen to her.
+  - `fact.mn17.way-back`: The way to Teku-Sul is the one the player took before: the rootworm to Tsonac, the raft to Thorn, the boats by Archon and Lilmoth to Bell Station, then down the weighted rope and south-west, over the trench and past the wreck with the crane, to the tower with its top broken off.
+
+### My orders are to kill you. (`topic.mn17-fight-late`; stages [30, 35]; essential: no refusal band)
+- Intent: Cuts-the-Old-Knot, told that the player is here to kill her. Tells: she says that she won't go back to that cellar, alive or dead, drinks from a flask and lifts her staff. Does: sets stage 40; she attacks.
+- May state:
+- Saying the line does: speakerHostile True
+- Cuts-the-Old-Knot's knowledge at stage 30:
+  - `fact.mn17.dreamers`: knows
+  - `fact.mn17.she-was-one`: knows
+  - `fact.mn17.why-seal`: knows
+  - `fact.mn17.unseen-here`: knows
+  - `fact.mn17.use`: knows
+  - `fact.mn17.lift`: knows
+  - `fact.mn17.sap-in-her`: knows
+  - `fact.mn17.ghost`: knows
+- The player already knows at stage 30 (anything else is explained when first named):
+  - `the Hist`: the Hist
+  - `the Toh-Reel-Ka`: the Toh-Reel-Ka
+  - `the Xeech-Leel`: the Xeech-Leel
+  - `the Unbound`: the Unbound
+  - `the Eye of Argonia`: the Eye of Argonia
+  - `the Root`: the Root
+  - `Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer`: Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
+  - `the rootworm and Cheeval-Xu`: the rootworm and Cheeval-Xu
+  - `Jal-Veesa's sick Hist and its scar`: Jal-Veesa's sick Hist and its scar
+  - `the grey paste in the scars`: the grey paste in the scars
+  - `the Kothringi keystone from the Pale Harvest`: the Kothringi keystone from the Pale Harvest
+  - `Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there`: Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there
+  - `the knight-captain's bronze disc with the mark of Vicrium`: the knight-captain's bronze disc with the mark of Vicrium
+  - `the grey paste is a paralysis poison`: the grey paste is a paralysis poison
+  - `Never-Writes-Twice, to whom the player reports`: Never-Writes-Twice, to whom the player reports
+  - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
+  - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
+  - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
+  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
+  - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
+  - `Sul-Xeeth, the ghost of a priest before the gate`: Sul-Xeeth, the ghost of a priest before the gate
+  - `the Diver's Necklace, which lets its wearer breathe water`: the Diver's Necklace, which lets its wearer breathe water
+  - `the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice`: the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice
+  - `three seal-stones in the pack, one from each place`: three seal-stones in the pack, one from each place
+  - `the tablet of the kings in Orestheia: whoever uses the Eye strengthens every root, and whoever lifts it parts the trees`: the tablet of the kings in Orestheia: whoever uses the Eye strengthens every root, and whoever lifts it parts the trees
+  - `fact.mn17.ahead`: Never-Writes-Twice says that the Unbound have never been near Teku-Sul.
+  - `fact.mn17.order`: The last order: open the Kings' Gate with the stones, use the Eye where it sits and never lift it, then bring the stones back so that the gate stays shut for good. If Cuts-the-Old-Knot gets in the way, kill her and don't listen to her.
+  - `fact.mn17.way-back`: The way to Teku-Sul is the one the player took before: the rootworm to Tsonac, the raft to Thorn, the boats by Archon and Lilmoth to Bell Station, then down the weighted rope and south-west, over the trench and past the wreck with the crane, to the tower with its top broken off.
+
+### (greeting) (`topic.mn17-cuts-waits`; stages [30, 35]; not essential)
+- Intent: Cuts-the-Old-Knot, to a player who has walked away and come back. Tells: she says that she is still here, and so is the gate. Does: nothing.
+- May state:
+- Cuts-the-Old-Knot's knowledge at stage 30:
+  - `fact.mn17.dreamers`: knows
+  - `fact.mn17.she-was-one`: knows
+  - `fact.mn17.why-seal`: knows
+  - `fact.mn17.unseen-here`: knows
+  - `fact.mn17.use`: knows
+  - `fact.mn17.lift`: knows
+  - `fact.mn17.sap-in-her`: knows
+  - `fact.mn17.ghost`: knows
+- The player already knows at stage 30 (anything else is explained when first named):
+  - `the Hist`: the Hist
+  - `the Toh-Reel-Ka`: the Toh-Reel-Ka
+  - `the Xeech-Leel`: the Xeech-Leel
+  - `the Unbound`: the Unbound
+  - `the Eye of Argonia`: the Eye of Argonia
+  - `the Root`: the Root
+  - `Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer`: Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
+  - `the rootworm and Cheeval-Xu`: the rootworm and Cheeval-Xu
+  - `Jal-Veesa's sick Hist and its scar`: Jal-Veesa's sick Hist and its scar
+  - `the grey paste in the scars`: the grey paste in the scars
+  - `the Kothringi keystone from the Pale Harvest`: the Kothringi keystone from the Pale Harvest
+  - `Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there`: Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there
+  - `the knight-captain's bronze disc with the mark of Vicrium`: the knight-captain's bronze disc with the mark of Vicrium
+  - `the grey paste is a paralysis poison`: the grey paste is a paralysis poison
+  - `Never-Writes-Twice, to whom the player reports`: Never-Writes-Twice, to whom the player reports
+  - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
+  - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
+  - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
+  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
+  - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
+  - `Sul-Xeeth, the ghost of a priest before the gate`: Sul-Xeeth, the ghost of a priest before the gate
+  - `the Diver's Necklace, which lets its wearer breathe water`: the Diver's Necklace, which lets its wearer breathe water
+  - `the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice`: the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice
+  - `three seal-stones in the pack, one from each place`: three seal-stones in the pack, one from each place
+  - `the tablet of the kings in Orestheia: whoever uses the Eye strengthens every root, and whoever lifts it parts the trees`: the tablet of the kings in Orestheia: whoever uses the Eye strengthens every root, and whoever lifts it parts the trees
+  - `fact.mn17.ahead`: Never-Writes-Twice says that the Unbound have never been near Teku-Sul.
+  - `fact.mn17.order`: The last order: open the Kings' Gate with the stones, use the Eye where it sits and never lift it, then bring the stones back so that the gate stays shut for good. If Cuts-the-Old-Knot gets in the way, kill her and don't listen to her.
+  - `fact.mn17.way-back`: The way to Teku-Sul is the one the player took before: the rootworm to Tsonac, the raft to Thorn, the boats by Archon and Lilmoth to Bell Station, then down the weighted rope and south-west, over the trench and past the wreck with the crane, to the tower with its top broken off.
+
+### What is it like in the cellar? (`topic.mn17-cellar`; stages [30]; essential: no refusal band)
+- Intent: Cuts-the-Old-Knot. Tells: it's dry and it's warm, and they are never beaten. They get a cup of sap at night, and in the morning a woman with a pen asks what they saw. After a year or two most of them stop asking to leave. She got out, and she won't say how, because somebody else may need the same way. Does: nothing.
+- May state:
+  - `fact.mn17.dreamers`: The Toh-Reel-Ka keep people locked in the cellar of Fort Chalkmoth, feed them Hist sap and make them tell their dreams. A dreamer sees whatever any Hist has seen, and that is how the order knows what passes in the marsh.
+- Cuts-the-Old-Knot's knowledge at stage 30:
+  - `fact.mn17.dreamers`: knows
+  - `fact.mn17.she-was-one`: knows
+  - `fact.mn17.why-seal`: knows
+  - `fact.mn17.unseen-here`: knows
+  - `fact.mn17.use`: knows
+  - `fact.mn17.lift`: knows
+  - `fact.mn17.sap-in-her`: knows
+  - `fact.mn17.ghost`: knows
+- The player already knows at stage 30 (anything else is explained when first named):
+  - `the Hist`: the Hist
+  - `the Toh-Reel-Ka`: the Toh-Reel-Ka
+  - `the Xeech-Leel`: the Xeech-Leel
+  - `the Unbound`: the Unbound
+  - `the Eye of Argonia`: the Eye of Argonia
+  - `the Root`: the Root
+  - `Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer`: Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
+  - `the rootworm and Cheeval-Xu`: the rootworm and Cheeval-Xu
+  - `Jal-Veesa's sick Hist and its scar`: Jal-Veesa's sick Hist and its scar
+  - `the grey paste in the scars`: the grey paste in the scars
+  - `the Kothringi keystone from the Pale Harvest`: the Kothringi keystone from the Pale Harvest
+  - `Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there`: Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there
+  - `the knight-captain's bronze disc with the mark of Vicrium`: the knight-captain's bronze disc with the mark of Vicrium
+  - `the grey paste is a paralysis poison`: the grey paste is a paralysis poison
+  - `Never-Writes-Twice, to whom the player reports`: Never-Writes-Twice, to whom the player reports
+  - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
+  - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
+  - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
+  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
+  - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
+  - `Sul-Xeeth, the ghost of a priest before the gate`: Sul-Xeeth, the ghost of a priest before the gate
+  - `the Diver's Necklace, which lets its wearer breathe water`: the Diver's Necklace, which lets its wearer breathe water
+  - `the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice`: the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice
+  - `three seal-stones in the pack, one from each place`: three seal-stones in the pack, one from each place
+  - `the tablet of the kings in Orestheia: whoever uses the Eye strengthens every root, and whoever lifts it parts the trees`: the tablet of the kings in Orestheia: whoever uses the Eye strengthens every root, and whoever lifts it parts the trees
+  - `fact.mn17.ahead`: Never-Writes-Twice says that the Unbound have never been near Teku-Sul.
+  - `fact.mn17.order`: The last order: open the Kings' Gate with the stones, use the Eye where it sits and never lift it, then bring the stones back so that the gate stays shut for good. If Cuts-the-Old-Knot gets in the way, kill her and don't listen to her.
+  - `fact.mn17.way-back`: The way to Teku-Sul is the one the player took before: the rootworm to Tsonac, the raft to Thorn, the boats by Archon and Lilmoth to Bell Station, then down the weighted rope and south-west, over the trench and past the wreck with the crane, to the tower with its top broken off.
+
+### I saw jars of sap from Jal-Veesa in the fort. (`topic.mn17-jars`; stages [30]; essential: no refusal band)
+- Intent: Cuts-the-Old-Knot, told of the jars. Tells: that is a month's supply. Jal-Veesa's tree was one that she had sealed, and it seems the order had filled its jars before she got there. Checks: the player has seen the jars at the head of the cellar stair (MN12). Does: nothing.
+- May state:
+  - `fact.mn17.dreamers`: The Toh-Reel-Ka keep people locked in the cellar of Fort Chalkmoth, feed them Hist sap and make them tell their dreams. A dreamer sees whatever any Hist has seen, and that is how the order knows what passes in the marsh.
+- Cuts-the-Old-Knot's knowledge at stage 30:
+  - `fact.mn17.dreamers`: knows
+  - `fact.mn17.she-was-one`: knows
+  - `fact.mn17.why-seal`: knows
+  - `fact.mn17.unseen-here`: knows
+  - `fact.mn17.use`: knows
+  - `fact.mn17.lift`: knows
+  - `fact.mn17.sap-in-her`: knows
+  - `fact.mn17.ghost`: knows
+- The player already knows at stage 30 (anything else is explained when first named):
+  - `the Hist`: the Hist
+  - `the Toh-Reel-Ka`: the Toh-Reel-Ka
+  - `the Xeech-Leel`: the Xeech-Leel
+  - `the Unbound`: the Unbound
+  - `the Eye of Argonia`: the Eye of Argonia
+  - `the Root`: the Root
+  - `Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer`: Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
+  - `the rootworm and Cheeval-Xu`: the rootworm and Cheeval-Xu
+  - `Jal-Veesa's sick Hist and its scar`: Jal-Veesa's sick Hist and its scar
+  - `the grey paste in the scars`: the grey paste in the scars
+  - `the Kothringi keystone from the Pale Harvest`: the Kothringi keystone from the Pale Harvest
+  - `Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there`: Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there
+  - `the knight-captain's bronze disc with the mark of Vicrium`: the knight-captain's bronze disc with the mark of Vicrium
+  - `the grey paste is a paralysis poison`: the grey paste is a paralysis poison
+  - `Never-Writes-Twice, to whom the player reports`: Never-Writes-Twice, to whom the player reports
+  - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
+  - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
+  - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
+  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
+  - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
+  - `Sul-Xeeth, the ghost of a priest before the gate`: Sul-Xeeth, the ghost of a priest before the gate
+  - `the Diver's Necklace, which lets its wearer breathe water`: the Diver's Necklace, which lets its wearer breathe water
+  - `the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice`: the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice
+  - `three seal-stones in the pack, one from each place`: three seal-stones in the pack, one from each place
+  - `the tablet of the kings in Orestheia: whoever uses the Eye strengthens every root, and whoever lifts it parts the trees`: the tablet of the kings in Orestheia: whoever uses the Eye strengthens every root, and whoever lifts it parts the trees
+  - `fact.mn17.ahead`: Never-Writes-Twice says that the Unbound have never been near Teku-Sul.
+  - `fact.mn17.order`: The last order: open the Kings' Gate with the stones, use the Eye where it sits and never lift it, then bring the stones back so that the gate stays shut for good. If Cuts-the-Old-Knot gets in the way, kill her and don't listen to her.
+  - `fact.mn17.way-back`: The way to Teku-Sul is the one the player took before: the rootworm to Tsonac, the raft to Thorn, the boats by Archon and Lilmoth to Bell Station, then down the weighted rope and south-west, over the trench and past the wreck with the crane, to the tower with its top broken off.
+
+### I heard them, behind the cellar door. (`topic.mn17-moaning`; stages [30]; essential: no refusal band)
+- Intent: Cuts-the-Old-Knot, told of the moaning. Tells: they do that when the sap wears off. It's worse from the inside. Never-Writes-Twice used to tell the garrison that it was the wind. Checks: the player has listened at the cellar door (MN12 is done). Does: nothing.
+- May state:
+  - `fact.mn17.dreamers`: The Toh-Reel-Ka keep people locked in the cellar of Fort Chalkmoth, feed them Hist sap and make them tell their dreams. A dreamer sees whatever any Hist has seen, and that is how the order knows what passes in the marsh.
+- Cuts-the-Old-Knot's knowledge at stage 30:
+  - `fact.mn17.dreamers`: knows
+  - `fact.mn17.she-was-one`: knows
+  - `fact.mn17.why-seal`: knows
+  - `fact.mn17.unseen-here`: knows
+  - `fact.mn17.use`: knows
+  - `fact.mn17.lift`: knows
+  - `fact.mn17.sap-in-her`: knows
+  - `fact.mn17.ghost`: knows
+- The player already knows at stage 30 (anything else is explained when first named):
+  - `the Hist`: the Hist
+  - `the Toh-Reel-Ka`: the Toh-Reel-Ka
+  - `the Xeech-Leel`: the Xeech-Leel
+  - `the Unbound`: the Unbound
+  - `the Eye of Argonia`: the Eye of Argonia
+  - `the Root`: the Root
+  - `Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer`: Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
+  - `the rootworm and Cheeval-Xu`: the rootworm and Cheeval-Xu
+  - `Jal-Veesa's sick Hist and its scar`: Jal-Veesa's sick Hist and its scar
+  - `the grey paste in the scars`: the grey paste in the scars
+  - `the Kothringi keystone from the Pale Harvest`: the Kothringi keystone from the Pale Harvest
+  - `Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there`: Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there
+  - `the knight-captain's bronze disc with the mark of Vicrium`: the knight-captain's bronze disc with the mark of Vicrium
+  - `the grey paste is a paralysis poison`: the grey paste is a paralysis poison
+  - `Never-Writes-Twice, to whom the player reports`: Never-Writes-Twice, to whom the player reports
+  - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
+  - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
+  - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
+  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
+  - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
+  - `Sul-Xeeth, the ghost of a priest before the gate`: Sul-Xeeth, the ghost of a priest before the gate
+  - `the Diver's Necklace, which lets its wearer breathe water`: the Diver's Necklace, which lets its wearer breathe water
+  - `the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice`: the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice
+  - `three seal-stones in the pack, one from each place`: three seal-stones in the pack, one from each place
+  - `the tablet of the kings in Orestheia: whoever uses the Eye strengthens every root, and whoever lifts it parts the trees`: the tablet of the kings in Orestheia: whoever uses the Eye strengthens every root, and whoever lifts it parts the trees
+  - `fact.mn17.ahead`: Never-Writes-Twice says that the Unbound have never been near Teku-Sul.
+  - `fact.mn17.order`: The last order: open the Kings' Gate with the stones, use the Eye where it sits and never lift it, then bring the stones back so that the gate stays shut for good. If Cuts-the-Old-Knot gets in the way, kill her and don't listen to her.
+  - `fact.mn17.way-back`: The way to Teku-Sul is the one the player took before: the rootworm to Tsonac, the raft to Thorn, the boats by Archon and Lilmoth to Bell Station, then down the weighted rope and south-west, over the trench and past the wreck with the crane, to the tower with its top broken off.
+
+### What happens if I use it where it sits? (`topic.mn17-use`; stages [35]; essential: no refusal band)
+- Intent: Cuts-the-Old-Knot. Tells: every tree gets well, and everyone goes home happy, apart from the people in the cellar. They will be given their cup every night as before, and there will be more for them to see. Does: nothing.
+- May state:
+  - `fact.mn17.use`: Used where it sits, the Eye heals every tree. The dreamers see nothing through a sick tree and everything through a healed one.
+- Cuts-the-Old-Knot's knowledge at stage 35:
+  - `fact.mn17.dreamers`: knows
+  - `fact.mn17.she-was-one`: knows
+  - `fact.mn17.why-seal`: knows
+  - `fact.mn17.unseen-here`: knows
+  - `fact.mn17.use`: knows
+  - `fact.mn17.lift`: knows
+  - `fact.mn17.sap-in-her`: knows
+  - `fact.mn17.ghost`: knows
+- The player already knows at stage 35 (anything else is explained when first named):
+  - `the Hist`: the Hist
+  - `the Toh-Reel-Ka`: the Toh-Reel-Ka
+  - `the Xeech-Leel`: the Xeech-Leel
+  - `the Unbound`: the Unbound
+  - `the Eye of Argonia`: the Eye of Argonia
+  - `the Root`: the Root
+  - `Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer`: Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
+  - `the rootworm and Cheeval-Xu`: the rootworm and Cheeval-Xu
+  - `Jal-Veesa's sick Hist and its scar`: Jal-Veesa's sick Hist and its scar
+  - `the grey paste in the scars`: the grey paste in the scars
+  - `the Kothringi keystone from the Pale Harvest`: the Kothringi keystone from the Pale Harvest
+  - `Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there`: Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there
+  - `the knight-captain's bronze disc with the mark of Vicrium`: the knight-captain's bronze disc with the mark of Vicrium
+  - `the grey paste is a paralysis poison`: the grey paste is a paralysis poison
+  - `Never-Writes-Twice, to whom the player reports`: Never-Writes-Twice, to whom the player reports
+  - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
+  - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
+  - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
+  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
+  - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
+  - `Sul-Xeeth, the ghost of a priest before the gate`: Sul-Xeeth, the ghost of a priest before the gate
+  - `the Diver's Necklace, which lets its wearer breathe water`: the Diver's Necklace, which lets its wearer breathe water
+  - `the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice`: the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice
+  - `three seal-stones in the pack, one from each place`: three seal-stones in the pack, one from each place
+  - `the tablet of the kings in Orestheia: whoever uses the Eye strengthens every root, and whoever lifts it parts the trees`: the tablet of the kings in Orestheia: whoever uses the Eye strengthens every root, and whoever lifts it parts the trees
+  - `fact.mn17.ahead`: Never-Writes-Twice says that the Unbound have never been near Teku-Sul.
+  - `fact.mn17.order`: The last order: open the Kings' Gate with the stones, use the Eye where it sits and never lift it, then bring the stones back so that the gate stays shut for good. If Cuts-the-Old-Knot gets in the way, kill her and don't listen to her.
+  - `fact.mn17.way-back`: The way to Teku-Sul is the one the player took before: the rootworm to Tsonac, the raft to Thorn, the boats by Archon and Lilmoth to Bell Station, then down the weighted rope and south-west, over the trench and past the wreck with the crane, to the tower with its top broken off.
+  - `fact.mn17.dreamers`: The Toh-Reel-Ka keep people locked in the cellar of Fort Chalkmoth, feed them Hist sap and make them tell their dreams. A dreamer sees whatever any Hist has seen, and that is how the order knows what passes in the marsh.
+  - `fact.mn17.she-was-one`: Cuts-the-Old-Knot was a dreamer in that cellar for nine years, and Never-Writes-Twice had the key.
+  - `fact.mn17.why-seal`: She seals each tree she has drained so that the order can draw no sap from it for its dreamers, and so that they cannot see her through it. Some of the trees have died of it.
+  - `fact.mn17.unseen-here`: No Hist grows under the sea, so no dreamer saw the Unbound at Teku-Sul.
+
+### Which trees would die? (`topic.mn17-which-trees`; stages [35]; essential: no refusal band)
+- Intent: Cuts-the-Old-Knot. Tells: she doesn't know. The ones that are sick already, she'd guess, so Jal-Veesa's could be one of them. She has sat in that village. She won't say that it's worth it to them; she thinks it is worth it to the marsh. Does: nothing.
+- May state:
+  - `fact.mn17.lift`: Lifted out of the Root, the Eye parts every tree from every other for good. The dreams end. Perhaps three trees in ten die of it, and the villages under them lose their hatchings.
+- Cuts-the-Old-Knot's knowledge at stage 35:
+  - `fact.mn17.dreamers`: knows
+  - `fact.mn17.she-was-one`: knows
+  - `fact.mn17.why-seal`: knows
+  - `fact.mn17.unseen-here`: knows
+  - `fact.mn17.use`: knows
+  - `fact.mn17.lift`: knows
+  - `fact.mn17.sap-in-her`: knows
+  - `fact.mn17.ghost`: knows
+- The player already knows at stage 35 (anything else is explained when first named):
+  - `the Hist`: the Hist
+  - `the Toh-Reel-Ka`: the Toh-Reel-Ka
+  - `the Xeech-Leel`: the Xeech-Leel
+  - `the Unbound`: the Unbound
+  - `the Eye of Argonia`: the Eye of Argonia
+  - `the Root`: the Root
+  - `Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer`: Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
+  - `the rootworm and Cheeval-Xu`: the rootworm and Cheeval-Xu
+  - `Jal-Veesa's sick Hist and its scar`: Jal-Veesa's sick Hist and its scar
+  - `the grey paste in the scars`: the grey paste in the scars
+  - `the Kothringi keystone from the Pale Harvest`: the Kothringi keystone from the Pale Harvest
+  - `Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there`: Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there
+  - `the knight-captain's bronze disc with the mark of Vicrium`: the knight-captain's bronze disc with the mark of Vicrium
+  - `the grey paste is a paralysis poison`: the grey paste is a paralysis poison
+  - `Never-Writes-Twice, to whom the player reports`: Never-Writes-Twice, to whom the player reports
+  - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
+  - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
+  - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
+  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
+  - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
+  - `Sul-Xeeth, the ghost of a priest before the gate`: Sul-Xeeth, the ghost of a priest before the gate
+  - `the Diver's Necklace, which lets its wearer breathe water`: the Diver's Necklace, which lets its wearer breathe water
+  - `the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice`: the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice
+  - `three seal-stones in the pack, one from each place`: three seal-stones in the pack, one from each place
+  - `the tablet of the kings in Orestheia: whoever uses the Eye strengthens every root, and whoever lifts it parts the trees`: the tablet of the kings in Orestheia: whoever uses the Eye strengthens every root, and whoever lifts it parts the trees
+  - `fact.mn17.ahead`: Never-Writes-Twice says that the Unbound have never been near Teku-Sul.
+  - `fact.mn17.order`: The last order: open the Kings' Gate with the stones, use the Eye where it sits and never lift it, then bring the stones back so that the gate stays shut for good. If Cuts-the-Old-Knot gets in the way, kill her and don't listen to her.
+  - `fact.mn17.way-back`: The way to Teku-Sul is the one the player took before: the rootworm to Tsonac, the raft to Thorn, the boats by Archon and Lilmoth to Bell Station, then down the weighted rope and south-west, over the trench and past the wreck with the crane, to the tower with its top broken off.
+  - `fact.mn17.dreamers`: The Toh-Reel-Ka keep people locked in the cellar of Fort Chalkmoth, feed them Hist sap and make them tell their dreams. A dreamer sees whatever any Hist has seen, and that is how the order knows what passes in the marsh.
+  - `fact.mn17.she-was-one`: Cuts-the-Old-Knot was a dreamer in that cellar for nine years, and Never-Writes-Twice had the key.
+  - `fact.mn17.why-seal`: She seals each tree she has drained so that the order can draw no sap from it for its dreamers, and so that they cannot see her through it. Some of the trees have died of it.
+  - `fact.mn17.unseen-here`: No Hist grows under the sea, so no dreamer saw the Unbound at Teku-Sul.
+
+### What if I don't want your help? (`topic.mn17-wont-help`; stages [35]; essential: no refusal band)
+- Intent: Cuts-the-Old-Knot. Tells: then the player will have to kill her, since she isn't leaving. They can have her tomes and her staff afterwards, and what is left of the draught, and she hopes it's enough, because the beast will still be behind that gate and there will only be one of them to fight it. Does: nothing.
+- May state:
+- Cuts-the-Old-Knot's knowledge at stage 35:
+  - `fact.mn17.dreamers`: knows
+  - `fact.mn17.she-was-one`: knows
+  - `fact.mn17.why-seal`: knows
+  - `fact.mn17.unseen-here`: knows
+  - `fact.mn17.use`: knows
+  - `fact.mn17.lift`: knows
+  - `fact.mn17.sap-in-her`: knows
+  - `fact.mn17.ghost`: knows
+- The player already knows at stage 35 (anything else is explained when first named):
+  - `the Hist`: the Hist
+  - `the Toh-Reel-Ka`: the Toh-Reel-Ka
+  - `the Xeech-Leel`: the Xeech-Leel
+  - `the Unbound`: the Unbound
+  - `the Eye of Argonia`: the Eye of Argonia
+  - `the Root`: the Root
+  - `Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer`: Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
+  - `the rootworm and Cheeval-Xu`: the rootworm and Cheeval-Xu
+  - `Jal-Veesa's sick Hist and its scar`: Jal-Veesa's sick Hist and its scar
+  - `the grey paste in the scars`: the grey paste in the scars
+  - `the Kothringi keystone from the Pale Harvest`: the Kothringi keystone from the Pale Harvest
+  - `Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there`: Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there
+  - `the knight-captain's bronze disc with the mark of Vicrium`: the knight-captain's bronze disc with the mark of Vicrium
+  - `the grey paste is a paralysis poison`: the grey paste is a paralysis poison
+  - `Never-Writes-Twice, to whom the player reports`: Never-Writes-Twice, to whom the player reports
+  - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
+  - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
+  - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
+  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
+  - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
+  - `Sul-Xeeth, the ghost of a priest before the gate`: Sul-Xeeth, the ghost of a priest before the gate
+  - `the Diver's Necklace, which lets its wearer breathe water`: the Diver's Necklace, which lets its wearer breathe water
+  - `the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice`: the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice
+  - `three seal-stones in the pack, one from each place`: three seal-stones in the pack, one from each place
+  - `the tablet of the kings in Orestheia: whoever uses the Eye strengthens every root, and whoever lifts it parts the trees`: the tablet of the kings in Orestheia: whoever uses the Eye strengthens every root, and whoever lifts it parts the trees
+  - `fact.mn17.ahead`: Never-Writes-Twice says that the Unbound have never been near Teku-Sul.
+  - `fact.mn17.order`: The last order: open the Kings' Gate with the stones, use the Eye where it sits and never lift it, then bring the stones back so that the gate stays shut for good. If Cuts-the-Old-Knot gets in the way, kill her and don't listen to her.
+  - `fact.mn17.way-back`: The way to Teku-Sul is the one the player took before: the rootworm to Tsonac, the raft to Thorn, the boats by Archon and Lilmoth to Bell Station, then down the weighted rope and south-west, over the trench and past the wreck with the crane, to the tower with its top broken off.
+  - `fact.mn17.dreamers`: The Toh-Reel-Ka keep people locked in the cellar of Fort Chalkmoth, feed them Hist sap and make them tell their dreams. A dreamer sees whatever any Hist has seen, and that is how the order knows what passes in the marsh.
+  - `fact.mn17.she-was-one`: Cuts-the-Old-Knot was a dreamer in that cellar for nine years, and Never-Writes-Twice had the key.
+  - `fact.mn17.why-seal`: She seals each tree she has drained so that the order can draw no sap from it for its dreamers, and so that they cannot see her through it. Some of the trees have died of it.
+  - `fact.mn17.unseen-here`: No Hist grows under the sea, so no dreamer saw the Unbound at Teku-Sul.
+
+### The order is there to stop another Umbriel. (`topic.mn17-umbriel`; stages [35]; essential: no refusal band)
+- Intent: Cuts-the-Old-Knot. Tells: the order isn't wrong to be afraid. Umbriel was a city that flew, and its dead got up and walked through Lilmoth. The An-Xileel ruled then, and they and Lilmoth's mad tree called it here between them, and nobody else was asked. Umbriel finished the An-Xileel as well. The Xeech-Leel came to power afterwards by promising to be nothing like them, and in time they made the order to watch the trees, so that it couldn't happen again. Now they are the ones who talk to the trees with nobody else listening. Does: nothing.
+- May state:
+- Cuts-the-Old-Knot's knowledge at stage 35:
+  - `fact.mn17.dreamers`: knows
+  - `fact.mn17.she-was-one`: knows
+  - `fact.mn17.why-seal`: knows
+  - `fact.mn17.unseen-here`: knows
+  - `fact.mn17.use`: knows
+  - `fact.mn17.lift`: knows
+  - `fact.mn17.sap-in-her`: knows
+  - `fact.mn17.ghost`: knows
+- The player already knows at stage 35 (anything else is explained when first named):
+  - `the Hist`: the Hist
+  - `the Toh-Reel-Ka`: the Toh-Reel-Ka
+  - `the Xeech-Leel`: the Xeech-Leel
+  - `the Unbound`: the Unbound
+  - `the Eye of Argonia`: the Eye of Argonia
+  - `the Root`: the Root
+  - `Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer`: Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
+  - `the rootworm and Cheeval-Xu`: the rootworm and Cheeval-Xu
+  - `Jal-Veesa's sick Hist and its scar`: Jal-Veesa's sick Hist and its scar
+  - `the grey paste in the scars`: the grey paste in the scars
+  - `the Kothringi keystone from the Pale Harvest`: the Kothringi keystone from the Pale Harvest
+  - `Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there`: Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there
+  - `the knight-captain's bronze disc with the mark of Vicrium`: the knight-captain's bronze disc with the mark of Vicrium
+  - `the grey paste is a paralysis poison`: the grey paste is a paralysis poison
+  - `Never-Writes-Twice, to whom the player reports`: Never-Writes-Twice, to whom the player reports
+  - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
+  - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
+  - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
+  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
+  - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
+  - `Sul-Xeeth, the ghost of a priest before the gate`: Sul-Xeeth, the ghost of a priest before the gate
+  - `the Diver's Necklace, which lets its wearer breathe water`: the Diver's Necklace, which lets its wearer breathe water
+  - `the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice`: the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice
+  - `three seal-stones in the pack, one from each place`: three seal-stones in the pack, one from each place
+  - `the tablet of the kings in Orestheia: whoever uses the Eye strengthens every root, and whoever lifts it parts the trees`: the tablet of the kings in Orestheia: whoever uses the Eye strengthens every root, and whoever lifts it parts the trees
+  - `fact.mn17.ahead`: Never-Writes-Twice says that the Unbound have never been near Teku-Sul.
+  - `fact.mn17.order`: The last order: open the Kings' Gate with the stones, use the Eye where it sits and never lift it, then bring the stones back so that the gate stays shut for good. If Cuts-the-Old-Knot gets in the way, kill her and don't listen to her.
+  - `fact.mn17.way-back`: The way to Teku-Sul is the one the player took before: the rootworm to Tsonac, the raft to Thorn, the boats by Archon and Lilmoth to Bell Station, then down the weighted rope and south-west, over the trench and past the wreck with the crane, to the tower with its top broken off.
+  - `fact.mn17.dreamers`: The Toh-Reel-Ka keep people locked in the cellar of Fort Chalkmoth, feed them Hist sap and make them tell their dreams. A dreamer sees whatever any Hist has seen, and that is how the order knows what passes in the marsh.
+  - `fact.mn17.she-was-one`: Cuts-the-Old-Knot was a dreamer in that cellar for nine years, and Never-Writes-Twice had the key.
+  - `fact.mn17.why-seal`: She seals each tree she has drained so that the order can draw no sap from it for its dreamers, and so that they cannot see her through it. Some of the trees have died of it.
+  - `fact.mn17.unseen-here`: No Hist grows under the sea, so no dreamer saw the Unbound at Teku-Sul.
+
+### The order is there to stop another Umbriel. (`topic.mn17-umbriel-late`; stages [90]; essential: no refusal band)
+- Intent: Cuts-the-Old-Knot. Tells: the order isn't wrong to be afraid. Umbriel was a city that flew, and its dead got up and walked through Lilmoth. The An-Xileel ruled then, and they and Lilmoth's mad tree called it here between them, and nobody else was asked. Umbriel finished the An-Xileel as well. The Xeech-Leel came to power afterwards by promising to be nothing like them, and in time they made the order to watch the trees, so that it couldn't happen again. Now they are the ones who talk to the trees with nobody else listening. Does: nothing.
+- May state:
+- Cuts-the-Old-Knot's knowledge at stage 90:
+  - `fact.mn17.dreamers`: knows
+  - `fact.mn17.she-was-one`: knows
+  - `fact.mn17.why-seal`: knows
+  - `fact.mn17.unseen-here`: knows
+  - `fact.mn17.use`: knows
+  - `fact.mn17.lift`: knows
+  - `fact.mn17.sap-in-her`: knows
+  - `fact.mn17.ghost`: knows
+- The player already knows at stage 90 (anything else is explained when first named):
+  - `the Hist`: the Hist
+  - `the Toh-Reel-Ka`: the Toh-Reel-Ka
+  - `the Xeech-Leel`: the Xeech-Leel
+  - `the Unbound`: the Unbound
+  - `the Eye of Argonia`: the Eye of Argonia
+  - `the Root`: the Root
+  - `Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer`: Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
+  - `the rootworm and Cheeval-Xu`: the rootworm and Cheeval-Xu
+  - `Jal-Veesa's sick Hist and its scar`: Jal-Veesa's sick Hist and its scar
+  - `the grey paste in the scars`: the grey paste in the scars
+  - `the Kothringi keystone from the Pale Harvest`: the Kothringi keystone from the Pale Harvest
+  - `Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there`: Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there
+  - `the knight-captain's bronze disc with the mark of Vicrium`: the knight-captain's bronze disc with the mark of Vicrium
+  - `the grey paste is a paralysis poison`: the grey paste is a paralysis poison
+  - `Never-Writes-Twice, to whom the player reports`: Never-Writes-Twice, to whom the player reports
+  - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
+  - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
+  - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
+  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
+  - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
+  - `Sul-Xeeth, the ghost of a priest before the gate`: Sul-Xeeth, the ghost of a priest before the gate
+  - `the Diver's Necklace, which lets its wearer breathe water`: the Diver's Necklace, which lets its wearer breathe water
+  - `the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice`: the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice
+  - `three seal-stones in the pack, one from each place`: three seal-stones in the pack, one from each place
+  - `the tablet of the kings in Orestheia: whoever uses the Eye strengthens every root, and whoever lifts it parts the trees`: the tablet of the kings in Orestheia: whoever uses the Eye strengthens every root, and whoever lifts it parts the trees
+  - `fact.mn17.ahead`: Never-Writes-Twice says that the Unbound have never been near Teku-Sul.
+  - `fact.mn17.order`: The last order: open the Kings' Gate with the stones, use the Eye where it sits and never lift it, then bring the stones back so that the gate stays shut for good. If Cuts-the-Old-Knot gets in the way, kill her and don't listen to her.
+  - `fact.mn17.way-back`: The way to Teku-Sul is the one the player took before: the rootworm to Tsonac, the raft to Thorn, the boats by Archon and Lilmoth to Bell Station, then down the weighted rope and south-west, over the trench and past the wreck with the crane, to the tower with its top broken off.
+  - `fact.mn17.dreamers`: The Toh-Reel-Ka keep people locked in the cellar of Fort Chalkmoth, feed them Hist sap and make them tell their dreams. A dreamer sees whatever any Hist has seen, and that is how the order knows what passes in the marsh.
+  - `fact.mn17.she-was-one`: Cuts-the-Old-Knot was a dreamer in that cellar for nine years, and Never-Writes-Twice had the key.
+  - `fact.mn17.why-seal`: She seals each tree she has drained so that the order can draw no sap from it for its dreamers, and so that they cannot see her through it. Some of the trees have died of it.
+  - `fact.mn17.unseen-here`: No Hist grows under the sea, so no dreamer saw the Unbound at Teku-Sul.
+  - `fact.mn17.use`: Used where it sits, the Eye heals every tree. The dreamers see nothing through a sick tree and everything through a healed one.
+  - `fact.mn17.lift`: Lifted out of the Root, the Eye parts every tree from every other for good. The dreams end. Perhaps three trees in ten die of it, and the villages under them lose their hatchings.
+  - `fact.mn17.sap-in-her`: Cuts-the-Old-Knot has nine years of sap in her. If the Eye is used while she lives, its power will go through her too and kill her.
+
+### There was a ghost here. (`topic.mn17-ghost`; stages [90]; not essential)
+- Intent: Cuts-the-Old-Knot. Tells: the dead priest? He asked if she had brought the stones. She said that she hadn't, and the priest looked at her as if she had come to the wrong door, and walked back in through the gate. She did try to follow. It's a very solid gate. Does: nothing.
+- May state:
+  - `fact.mn17.ghost`: The ghost before the gate asked Cuts-the-Old-Knot for the stones and went back through the gate when she had none.
+- Cuts-the-Old-Knot's knowledge at stage 90:
+  - `fact.mn17.dreamers`: knows
+  - `fact.mn17.she-was-one`: knows
+  - `fact.mn17.why-seal`: knows
+  - `fact.mn17.unseen-here`: knows
+  - `fact.mn17.use`: knows
+  - `fact.mn17.lift`: knows
+  - `fact.mn17.sap-in-her`: knows
+  - `fact.mn17.ghost`: knows
+- The player already knows at stage 90 (anything else is explained when first named):
+  - `the Hist`: the Hist
+  - `the Toh-Reel-Ka`: the Toh-Reel-Ka
+  - `the Xeech-Leel`: the Xeech-Leel
+  - `the Unbound`: the Unbound
+  - `the Eye of Argonia`: the Eye of Argonia
+  - `the Root`: the Root
+  - `Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer`: Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
+  - `the rootworm and Cheeval-Xu`: the rootworm and Cheeval-Xu
+  - `Jal-Veesa's sick Hist and its scar`: Jal-Veesa's sick Hist and its scar
+  - `the grey paste in the scars`: the grey paste in the scars
+  - `the Kothringi keystone from the Pale Harvest`: the Kothringi keystone from the Pale Harvest
+  - `Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there`: Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there
+  - `the knight-captain's bronze disc with the mark of Vicrium`: the knight-captain's bronze disc with the mark of Vicrium
+  - `the grey paste is a paralysis poison`: the grey paste is a paralysis poison
+  - `Never-Writes-Twice, to whom the player reports`: Never-Writes-Twice, to whom the player reports
+  - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
+  - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
+  - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
+  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
+  - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
+  - `Sul-Xeeth, the ghost of a priest before the gate`: Sul-Xeeth, the ghost of a priest before the gate
+  - `the Diver's Necklace, which lets its wearer breathe water`: the Diver's Necklace, which lets its wearer breathe water
+  - `the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice`: the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice
+  - `three seal-stones in the pack, one from each place`: three seal-stones in the pack, one from each place
+  - `the tablet of the kings in Orestheia: whoever uses the Eye strengthens every root, and whoever lifts it parts the trees`: the tablet of the kings in Orestheia: whoever uses the Eye strengthens every root, and whoever lifts it parts the trees
+  - `fact.mn17.ahead`: Never-Writes-Twice says that the Unbound have never been near Teku-Sul.
+  - `fact.mn17.order`: The last order: open the Kings' Gate with the stones, use the Eye where it sits and never lift it, then bring the stones back so that the gate stays shut for good. If Cuts-the-Old-Knot gets in the way, kill her and don't listen to her.
+  - `fact.mn17.way-back`: The way to Teku-Sul is the one the player took before: the rootworm to Tsonac, the raft to Thorn, the boats by Archon and Lilmoth to Bell Station, then down the weighted rope and south-west, over the trench and past the wreck with the crane, to the tower with its top broken off.
+  - `fact.mn17.dreamers`: The Toh-Reel-Ka keep people locked in the cellar of Fort Chalkmoth, feed them Hist sap and make them tell their dreams. A dreamer sees whatever any Hist has seen, and that is how the order knows what passes in the marsh.
+  - `fact.mn17.she-was-one`: Cuts-the-Old-Knot was a dreamer in that cellar for nine years, and Never-Writes-Twice had the key.
+  - `fact.mn17.why-seal`: She seals each tree she has drained so that the order can draw no sap from it for its dreamers, and so that they cannot see her through it. Some of the trees have died of it.
+  - `fact.mn17.unseen-here`: No Hist grows under the sea, so no dreamer saw the Unbound at Teku-Sul.
+  - `fact.mn17.use`: Used where it sits, the Eye heals every tree. The dreamers see nothing through a sick tree and everything through a healed one.
+  - `fact.mn17.lift`: Lifted out of the Root, the Eye parts every tree from every other for good. The dreams end. Perhaps three trees in ten die of it, and the villages under them lose their hatchings.
+  - `fact.mn17.sap-in-her`: Cuts-the-Old-Knot has nine years of sap in her. If the Eye is used while she lives, its power will go through her too and kill her.
+
+### How did you get down here? (`topic.mn17-how-here`; stages [90]; not essential)
+- Intent: Cuts-the-Old-Knot. Tells: in a boat of their own, at night, round the far side of the spires from the bell, so the divers don't know either. Does: nothing.
+- May state:
+  - `fact.mn17.unseen-here`: No Hist grows under the sea, so no dreamer saw the Unbound at Teku-Sul.
+- Cuts-the-Old-Knot's knowledge at stage 90:
+  - `fact.mn17.dreamers`: knows
+  - `fact.mn17.she-was-one`: knows
+  - `fact.mn17.why-seal`: knows
+  - `fact.mn17.unseen-here`: knows
+  - `fact.mn17.use`: knows
+  - `fact.mn17.lift`: knows
+  - `fact.mn17.sap-in-her`: knows
+  - `fact.mn17.ghost`: knows
+- The player already knows at stage 90 (anything else is explained when first named):
+  - `the Hist`: the Hist
+  - `the Toh-Reel-Ka`: the Toh-Reel-Ka
+  - `the Xeech-Leel`: the Xeech-Leel
+  - `the Unbound`: the Unbound
+  - `the Eye of Argonia`: the Eye of Argonia
+  - `the Root`: the Root
+  - `Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer`: Nesh-Deeka in the Runners' Room of Helstrom's Xanmeer
+  - `the rootworm and Cheeval-Xu`: the rootworm and Cheeval-Xu
+  - `Jal-Veesa's sick Hist and its scar`: Jal-Veesa's sick Hist and its scar
+  - `the grey paste in the scars`: the grey paste in the scars
+  - `the Kothringi keystone from the Pale Harvest`: the Kothringi keystone from the Pale Harvest
+  - `Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there`: Eurydike, a ruined Kothringi hall north-east of Gideon, and the knight-captain's tomb there
+  - `the knight-captain's bronze disc with the mark of Vicrium`: the knight-captain's bronze disc with the mark of Vicrium
+  - `the grey paste is a paralysis poison`: the grey paste is a paralysis poison
+  - `Never-Writes-Twice, to whom the player reports`: Never-Writes-Twice, to whom the player reports
+  - `Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it`: Cuts-the-Old-Knot, leader of the Unbound, as Never-Writes-Twice tells it
+  - `the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle`: the knights' map with its seven sea towers and the Grey Tooth on Skeith Isle
+  - `Ennodius Vanin, the Collector`: Ennodius Vanin, the Collector
+  - `the marker stone's drowned spires off Lilmoth and the divers of Bell Station`: the marker stone's drowned spires off Lilmoth and the divers of Bell Station
+  - `Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind`: Fort Chalkmoth, whose cellar moans, and Never-Writes-Twice's word that it is the wind
+  - `the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl`: the three seal-stones that open the Kings' Gate in Teku-Sul Spire: one in Blackrose Prison, one in Orestheia, one in the deepest hall of Vorannuhl
+  - `Sul-Xeeth, the ghost of a priest before the gate`: Sul-Xeeth, the ghost of a priest before the gate
+  - `the Diver's Necklace, which lets its wearer breathe water`: the Diver's Necklace, which lets its wearer breathe water
+  - `the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice`: the rank of Reel-Ka, and that all three stones go to Never-Writes-Twice
+  - `three seal-stones in the pack, one from each place`: three seal-stones in the pack, one from each place
+  - `the tablet of the kings in Orestheia: whoever uses the Eye strengthens every root, and whoever lifts it parts the trees`: the tablet of the kings in Orestheia: whoever uses the Eye strengthens every root, and whoever lifts it parts the trees
+  - `fact.mn17.ahead`: Never-Writes-Twice says that the Unbound have never been near Teku-Sul.
+  - `fact.mn17.order`: The last order: open the Kings' Gate with the stones, use the Eye where it sits and never lift it, then bring the stones back so that the gate stays shut for good. If Cuts-the-Old-Knot gets in the way, kill her and don't listen to her.
+  - `fact.mn17.way-back`: The way to Teku-Sul is the one the player took before: the rootworm to Tsonac, the raft to Thorn, the boats by Archon and Lilmoth to Bell Station, then down the weighted rope and south-west, over the trench and past the wreck with the crane, to the tower with its top broken off.
+  - `fact.mn17.dreamers`: The Toh-Reel-Ka keep people locked in the cellar of Fort Chalkmoth, feed them Hist sap and make them tell their dreams. A dreamer sees whatever any Hist has seen, and that is how the order knows what passes in the marsh.
+  - `fact.mn17.she-was-one`: Cuts-the-Old-Knot was a dreamer in that cellar for nine years, and Never-Writes-Twice had the key.
+  - `fact.mn17.why-seal`: She seals each tree she has drained so that the order can draw no sap from it for its dreamers, and so that they cannot see her through it. Some of the trees have died of it.
+  - `fact.mn17.unseen-here`: No Hist grows under the sea, so no dreamer saw the Unbound at Teku-Sul.
+  - `fact.mn17.use`: Used where it sits, the Eye heals every tree. The dreamers see nothing through a sick tree and everything through a healed one.
+  - `fact.mn17.lift`: Lifted out of the Root, the Eye parts every tree from every other for good. The dreams end. Perhaps three trees in ten die of it, and the villages under them lose their hatchings.
+  - `fact.mn17.sap-in-her`: Cuts-the-Old-Knot has nine years of sap in her. If the Eye is used while she lives, its power will go through her too and kill her.
+
+
+## Surroundings
+- Not yet built: no measured surroundings. Describe nothing physical beyond the place facts above; the truth pass checks the lines once the quest is built.
+
+## Already said near you
+
+These people stand in the same place during the same stretch of play, and the player hears them one after another. Each fact below is theirs to say: do not restate it. Say what only you would say, from your own work and stake; where the player needs the fact, point to its owner by name ("ask Wuleen-Sei about the months") in a few words. Do not reuse their wording.
+
+- Nobody else speaks near this person.
+

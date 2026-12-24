@@ -504,7 +504,8 @@ roofless music-hall of rising rows of columns before a stage, with the crypt bel
 
 **16. The Deepest Hall** (Vorannuhl, a Velothi ruin on the Chixathe Mesa). The third stone lies in a vault that a
 bronze key opens. A band of Sarpa raiders (King of the Murkmire's Argonian raiders, tied in our ecology to the Sarpa) shelters in the outer yard, and one of them, Hesh-Var, carries the key. The player lifts it from him or
-kills him for it; raiders who catch the player at his belt all attack. The vault's bronze door takes only its key. The
+kills him for it; raiders who catch the player at his belt all attack. A hunter at the gate of Noota-Nara, Leaves-Two-Tracks,
+knows who has the key, and that the longest of the ruin's fallen towers is hollow and comes out close behind him. The vault's bronze door takes only its key. The
 plague-dead of the old household walk the deep halls, and its lord, a wraith, guards the vault; they attack whoever
 they see. Vorannuhl's deep halls lie behind the yard, half sunk in the slope, with the vault behind one of its
 doors, which is locked so that only the bronze key opens it. It is the hunt's hardest single fight or sneak. *Leads
@@ -521,11 +522,12 @@ trees and never lift it, take the stones back and bring them to her, so that the
 if Cuts-the-Old-Knot stands in their way, they are not to listen to her but to kill her. The player dives down again,
 expecting an empty tower. An Unbound
 rearguard waits in the east halls. Nobody warned the player of them. No tree grows under the sea, so the dreamers
-saw nothing. The player fights them, slips past them or holds them off with magic. Before the gate stands
+saw nothing. The player fights them or slips past them. Before the gate stands
 Cuts-the-Old-Knot. She got there first, but she has no seal-stones and cannot open it. She speaks first and tells the
 player the truth about the Toh-Reel-Ka (section 7). The player can ask her about the cellar, the seal, what the order
 wants and what each choice means. She tells them plainly what the Eye does used and lifted, and that if they use it
-while she lives, its power runs through the sap in her. The player then chooses: fight her here, or believe her.
+while she lives, its power runs through the sap in her. The player then chooses: fight her here, or believe her. A player
+who fights her before she has said it all finds the rest in a letter on her body.
 *Leads on:* the gate, and the three stones in the player's pack.
 
 **18. The Guardian** (Teku-Sul Spire, the hall beyond the gate). The player sets the three stones in their
@@ -760,11 +762,12 @@ place its rows, and the place is built to them.
 | Fort Chalkmoth | the wall captain at the gate, who carries the keep's key; three Sarpa raiders on the western approach; the keep, whose door opens only to that key, with the quartermaster's store behind an Adept lock, its key on the quartermaster, jars of sap by the stair; the guardroom with a gaoler before a locked inner door whose key is not in the fort; an unlocked trapdoor in the yard behind the barracks into the guardroom, with no marker | 12. The Cellar Door | The player kills the raiders or sneaks in, opens the store by lock, key, words or gold, faces the gaoler and hears the moaning. | the gaoler speaks first; the captain answers when asked; markers |
 | Fort Chalkmoth | the keep with its trainer, smith, bed and benches (in the place's record) | the Use ending | The keep becomes the player's house. | Never-Writes-Twice gives it to them |
 | Bell Station | the station's steward, who sells potions of waterbreathing, a head diver who knows the towers, and the divers' chart on her counter | 13. The Kings' Gate | The steward says that the tower is Teku-Sul, and marks it. | she speaks of the towers; a marker |
-| Teku-Sul Spire | east halls with air in them, a great gate with three sockets, the ghost of a priestess before it, a great hall beyond the gate and a last chamber with a plinth | 13, 17, 18 and 19 | The ghost tells where the stones went. Later the player sets them, fights the guardian and reaches the Eye. | the gate and its sockets are named; the ghost speaks; markers |
+| Teku-Sul Spire | east halls with air in them, where four Unbound keep watch beside their packs in quest 17, a great gate with three sockets, the ghost of a priest before it (in quest 17 Cuts-the-Old-Knot stands there instead), a great hall beyond the gate and a last chamber with a plinth | 13, 17, 18 and 19 | The ghost tells where the stones went. Later the player sets them, fights the guardian and reaches the Eye. | the gate and its sockets are named; the ghost speaks; markers |
 | Blackrose Prison | a gate-captain on the way in from Blackrose, out of sight and bowshot of the walls; ten of the garrison, whom the quest places, at posts that leave an unseen way from the gate to the hall; the chief's hall, its door called Raj-Kaal's Hall; the warden's vault, its door called Warden's Vault, behind an Expert lock round a corner from the chief's chair; and the Collector on a guest's bench in the hall | 14. The Thief's Stone | The player gets in as a guest, unseen or by force, and takes the stone from the vault. | the gate-captain speaks first; markers on the vault and the chief |
 | Kyrenos | the ghost of the chime-master, Thalia Anthemis, beside her empty chime-frame in the crypt below the stage; her four dead players walking the crypt; her chime-hammer at the crypt's far end  | 15. The Singing Door | The player lays the players to rest or brings the hammer, and she teaches the door's order. | she speaks first; the hammer is a named thing; markers |
 | Orestheia | a ruined Kothringi city in the heart of Murkwood: the knights' dead in its streets and barracks; an Unbound rearguard camped before a great locked door with no lock to pick; four chimes before the door, each carved with its god's sign and named Chime of Kynareth, of Dibella, of Z'en and of Mara, hung out of the tune's order; deep halls with the hunt's richest hoard; the second seal-stone, the kings' tablet and the knights' copy of it in the lowest hall, guarded by the knights' captain's wraith | 15. The Singing Door | The player strikes the chimes in the order she taught, the door opens, and they take the stone past the dead and the wraith. | the map marker's name; each chime's name on sight; the stone and the tablet are named things; markers |
-| Vorannuhl | the third seal-stone in the vault that a bronze key opens, the key on a Sarpa raider in the outer yard | 16. The Deepest Hall | The player takes the key and the stone in the hunt's hardest place. | markers; the stone is a named thing |
+| Noota-Nara | the hunter Leaves-Two-Tracks by the burned post at the gate | 16. The Deepest Hall | She says who has the key and tells of the hollow tower. | she speaks first; a marker |
+| Vorannuhl | four Sarpa raiders at a fire in the yard, Hesh-Var with the bronze key at his belt; Mephala's shrine in the yard with an empty hook; the longest of three fallen towers hollow, open on the slope and at the fire; the deep halls behind a door in the slope, with the household's burial book beside the vault's bronze door, eight plague-dead in the halls and their lord in the vault; the third seal-stone in the chest at his feet | 16. The Deepest Hall | The player takes the key and the stone in the hunt's hardest place. | markers; the book, the chest and the stone are named things; the hollow tower has no marker |
 
 
 ### What it asks of the ceiling
