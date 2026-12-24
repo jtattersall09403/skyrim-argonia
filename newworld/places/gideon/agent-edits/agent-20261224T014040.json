@@ -1,0 +1,6101 @@
+{
+ "save_id": "agent-20261224T014040",
+ "place_id": "gideon",
+ "name": "Gideon: the linen fronts, company yard and fish court hold their own people's things",
+ "at": "2026-12-24T01:40:40Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY00F265D578PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY00F265D578PLACE",
+    "base": "King of the Murkmire.esp:08EADD",
+    "kind": "clutter",
+    "pos": [
+     -242351.41,
+     2407.06,
+     209.77
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71283
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "linen fronts",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with HomeDyer-dyetubs",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY1D81561316PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY1D81561316PLACE",
+    "base": "ccBGSSSE001-Fish.esm:000D6E",
+    "kind": "clutter",
+    "pos": [
+     -242403.09,
+     2399.03,
+     191.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14071
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "linen fronts",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Dyes-Her-Hands, cloth dyer: the madder is steeped outside, where it may drip",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY4C55103074PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY4C55103074PLACE",
+    "base": "Black Marsh North.esp:03243B",
+    "kind": "static",
+    "pos": [
+     -241220.2,
+     2381.84,
+     245.74
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14217
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "linen fronts",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Gemma Ruso, linen weaver: cloth hung out in the air",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY706C19D18FPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY706C19D18FPLACE",
+    "base": "ArgoniaOwn.esp:0F0030",
+    "kind": "static",
+    "pos": [
+     -241594.49,
+     2763.73,
+     190.53
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.00102
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "linen fronts",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Meeh-Sei, herbalist of Marsh Physic: the house's firewood under its wall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY706DA6840BPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY706DA6840BPLACE",
+    "base": "King of the Murkmire.esp:0A3265",
+    "kind": "clutter",
+    "pos": [
+     -241067.61,
+     2242.6,
+     177.93
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71233
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "linen fronts",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with HomeWeaver-jarsbythewall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY7483E2AF2CPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY7483E2AF2CPLACE",
+    "base": "King of the Murkmire.esp:0A3266",
+    "kind": "clutter",
+    "pos": [
+     -241071.46,
+     2221.84,
+     177.57
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71233
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "linen fronts",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Gemma Ruso, linen weaver: store jars kept in the shade",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY8A2E4B0AC6PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY8A2E4B0AC6PLACE",
+    "base": "King of the Murkmire.esp:08EAC9",
+    "kind": "furniture",
+    "pos": [
+     -241524.13,
+     2848.44,
+     176.44
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71347
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "linen fronts",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Meeh-Sei, herbalist of Marsh Physic: herbs set out to dry",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAYAA70607999PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYAA70607999PLACE",
+    "base": "Black Marsh North.esp:03243B",
+    "kind": "static",
+    "pos": [
+     -242291.43,
+     2383.46,
+     245.52
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14071
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "linen fronts",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Dyes-Her-Hands, cloth dyer: cloth hung out in the air",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAYBB6F91E949PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYBB6F91E949PLACE",
+    "base": "Skyrim.esm:034D2C",
+    "kind": "plant",
+    "pos": [
+     -242071.34,
+     2765.42,
+     360.44
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.28266
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "linen fronts",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Meeh-Sei, herbalist of Marsh Physic: bunches hung to dry",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAYE6418F6F9CPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYE6418F6F9CPLACE",
+    "base": "King of the Murkmire.esp:08EADC",
+    "kind": "clutter",
+    "pos": [
+     -241526.88,
+     2920.11,
+     194.68
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71347
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "linen fronts",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with HomeHerbalist-herbbaskets",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY1D81561316PLACE",
+    "base": "ccBGSSSE001-Fish.esm:000D6E",
+    "kind": "clutter",
+    "pos": [
+     -242235.09,
+     2397.15,
+     190.55
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14071
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "linen fronts",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Dyes-Her-Hands, cloth dyer: the madder is steeped outside, where it may drip",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY7D6EAE1DF3PLACE",
+    "base": "ccBGSSSE001-Fish.esm:000D6E",
+    "kind": "clutter",
+    "pos": [
+     -242329.59,
+     2397.24,
+     188.92
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14071
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "linen fronts",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with HomeDyer-dyetubs",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYF8DEFD8EA4PLACE",
+    "base": "ArgoniaOwn.esp:0F0025",
+    "kind": "static",
+    "pos": [
+     -242375.08,
+     2385.27,
+     189.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14071
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "linen fronts",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with HomeDyer-dyetubs",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 13,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY00F265D578PLACE",
+    "base": "King of the Murkmire.esp:08EADD",
+    "kind": "clutter",
+    "pos": [
+     -242288.41,
+     2407.06,
+     209.13
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71283
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "linen fronts",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with HomeDyer-dyetubs",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 14,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYAA70607999PLACE",
+    "base": "Black Marsh North.esp:03243B",
+    "kind": "static",
+    "pos": [
+     -242031.32,
+     2110.6,
+     232.76
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.00078
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "linen fronts",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Dyes-Her-Hands, cloth dyer: cloth hung out in the air",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 15,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY9C95A9C0CEPLACE",
+    "base": "ArgoniaOwn.esp:0F002B",
+    "kind": "static",
+    "pos": [
+     -242029.92,
+     2024.47,
+     176.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.0618
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "linen fronts",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with HomeDyer-clothdrying",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 16,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY8A2E4B0AC6PLACE",
+    "base": "King of the Murkmire.esp:08EAC9",
+    "kind": "furniture",
+    "pos": [
+     -241612.51,
+     2759.02,
+     188.99
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.00102
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "linen fronts",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Meeh-Sei, herbalist of Marsh Physic: herbs set out to dry",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 17,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYE6418F6F9CPLACE",
+    "base": "King of the Murkmire.esp:08EADC",
+    "kind": "clutter",
+    "pos": [
+     -241540.83,
+     2773.93,
+     208.45
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.00102
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "linen fronts",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with HomeHerbalist-herbbaskets",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 18,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYBB6F91E949PLACE",
+    "base": "Skyrim.esm:034D2C",
+    "kind": "plant",
+    "pos": [
+     -242029.35,
+     2775.51,
+     360.44
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.28266
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "linen fronts",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Meeh-Sei, herbalist of Marsh Physic: bunches hung to dry",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 19,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY4C55103074PLACE",
+    "base": "Black Marsh North.esp:03243B",
+    "kind": "static",
+    "pos": [
+     -241600.82,
+     2110.36,
+     232.53
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0008
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "linen fronts",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Gemma Ruso, linen weaver: cloth hung out in the air",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 20,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY3DA3D87032PLACE",
+    "base": "ArgoniaOwn.esp:0F002B",
+    "kind": "static",
+    "pos": [
+     -241714.3,
+     2111.98,
+     175.54
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0008
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "linen fronts",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with HomeWeaver-clothdrying",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 21,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY41EDB93DD6PLACE",
+    "base": "King of the Murkmire.esp:08EADD",
+    "kind": "clutter",
+    "pos": [
+     -241638.27,
+     2757.85,
+     239.36
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.01861
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "linen fronts",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with HomeHerbalist-herbbaskets",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 22,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY110411331CPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY110411331CPLACE",
+    "base": "ArgoniaOwn.esp:0F0021",
+    "kind": "static",
+    "pos": [
+     -246449.95,
+     1378.09,
+     190.63
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.21717
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "company yard",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Earanwe, the Company's mage: the house's water",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 23,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY1D0015983BPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY1D0015983BPLACE",
+    "base": "ArgoniaOwn.esp:0F0002",
+    "kind": "static",
+    "pos": [
+     -246287.06,
+     1829.11,
+     176.92
+    ],
+    "rot": [
+     6.15722,
+     6.16206,
+     2.37965
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "company yard",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Earanwe, the Company's mage: a broom left by the step",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 24,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY2BC61CD38APLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY2BC61CD38APLACE",
+    "base": "ArgoniaOwn.esp:0F0032",
+    "kind": "static",
+    "pos": [
+     -246954.06,
+     1790.02,
+     171.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.24221
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "company yard",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with cartstoodby",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 25,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY303AE92022PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY303AE92022PLACE",
+    "base": "ArgoniaOwn.esp:0F0021",
+    "kind": "static",
+    "pos": [
+     -246518.09,
+     1158.95,
+     190.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "company yard",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with casks",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 26,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY59113DA33APLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY59113DA33APLACE",
+    "base": "King of the Murkmire.esp:0A3265",
+    "kind": "clutter",
+    "pos": [
+     -246359.13,
+     1579.56,
+     190.28
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.22063
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "company yard",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Earanwe, the Company's mage: store jars kept in the shade",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 27,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY9FC9DC62E9PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY9FC9DC62E9PLACE",
+    "base": "ArgoniaOwn.esp:0F0021",
+    "kind": "static",
+    "pos": [
+     -246569.19,
+     1162.97,
+     190.65
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.2137
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "company yard",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "casks stood by the wall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 28,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAYA673094708PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYA673094708PLACE",
+    "base": "ArgoniaOwn.esp:0F0026",
+    "kind": "static",
+    "pos": [
+     -246954.49,
+     1740.46,
+     172.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.24221
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "company yard",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with cartstoodby",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 29,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAYB3A70F246FPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYB3A70F246FPLACE",
+    "base": "Skyrim.esm:01C0C0",
+    "kind": "clutter",
+    "pos": [
+     -246874.07,
+     1757.9,
+     207.73
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.50715
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "company yard",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a cart left while its load is fetched",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 30,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY9FC9DC62E9PLACE",
+    "base": "ArgoniaOwn.esp:0F0021",
+    "kind": "static",
+    "pos": [
+     -246861.6,
+     1704.93,
+     175.41
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.07979
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "company yard",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "casks stood by the wall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 31,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY211E093C4EPLACE",
+    "base": "ArgoniaOwn.esp:0F0021",
+    "kind": "static",
+    "pos": [
+     -246840.46,
+     1752.01,
+     175.49
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.07979
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "company yard",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with casks",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 32,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY2AB19A8724PLACE",
+    "base": "ArgoniaOwn.esp:0F0021",
+    "kind": "static",
+    "pos": [
+     -246815.25,
+     1797.62,
+     175.48
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.07979
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "company yard",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with casks",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 33,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY303AE92022PLACE",
+    "base": "ArgoniaOwn.esp:0F0021",
+    "kind": "static",
+    "pos": [
+     -246912.82,
+     1709.48,
+     174.43
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "company yard",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with casks",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 34,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY970F295A00PLACE",
+    "base": "ArgoniaOwn.esp:0F0025",
+    "kind": "static",
+    "pos": [
+     -246879.19,
+     1765.58,
+     174.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "company yard",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with casks",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 35,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYB3A70F246FPLACE",
+    "base": "Skyrim.esm:01C0C0",
+    "kind": "clutter",
+    "pos": [
+     -247270.98,
+     1418.19,
+     197.84
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.67142
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "company yard",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a cart left while its load is fetched",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 36,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY2BC61CD38APLACE",
+    "base": "ArgoniaOwn.esp:0F0032",
+    "kind": "static",
+    "pos": [
+     -247199.41,
+     1406.74,
+     170.72
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "company yard",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with cartstoodby",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 37,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYA673094708PLACE",
+    "base": "ArgoniaOwn.esp:0F0026",
+    "kind": "static",
+    "pos": [
+     -247300.81,
+     1487.88,
+     167.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "company yard",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with cartstoodby",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 38,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYCC1E29D0EEPLACE",
+    "base": "Valenwood.esp:0CD547",
+    "kind": "static",
+    "pos": [
+     -247361.13,
+     1557.79,
+     170.95
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.36769
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "company yard",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a barrow left by the wall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 39,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY43384B152BPLACE",
+    "base": "ArgoniaOwn.esp:0F002B",
+    "kind": "static",
+    "pos": [
+     -247394.92,
+     1528.82,
+     169.19
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.36769
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "company yard",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with barrow",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 40,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY1D0015983BPLACE",
+    "base": "ArgoniaOwn.esp:0F0002",
+    "kind": "static",
+    "pos": [
+     -246350.16,
+     1583.99,
+     190.51
+    ],
+    "rot": [
+     0.0856,
+     0.15229,
+     5.22716
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "company yard",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Earanwe, the Company's mage: a broom left by the step",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 41,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY036D8988E4PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY036D8988E4PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     -246835.13,
+     -2535.93,
+     232.24
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.47021
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 42,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY07F3A72707PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY07F3A72707PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     -246862.1,
+     -2540.52,
+     231.97
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.65784
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 43,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY080AA1EE12PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY080AA1EE12PLACE",
+    "base": "Skyrim.esm:065C9F",
+    "kind": "clutter",
+    "pos": [
+     -246916.52,
+     -2546.97,
+     244.46
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.25117
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 44,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY0DA8FBE1D3PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY0DA8FBE1D3PLACE",
+    "base": "ccBGSSSE001-Fish.esm:000D6E",
+    "kind": "clutter",
+    "pos": [
+     -246786.4,
+     -2493.99,
+     173.56
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 45,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY12C88F8E1BPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY12C88F8E1BPLACE",
+    "base": "ccBGSSSE001-Fish.esm:000D6E",
+    "kind": "clutter",
+    "pos": [
+     -247714.18,
+     -2645.17,
+     170.71
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with fishframe",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 46,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY137CBD4829PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY137CBD4829PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     -246860.43,
+     -2527.49,
+     234.39
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.16594
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 47,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY1538A8C84BPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY1538A8C84BPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     -246865.43,
+     -2533.72,
+     233.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.22737
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 48,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY16AFB321C3PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY16AFB321C3PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:85C5A2",
+    "kind": "clutter",
+    "pos": [
+     -246912.91,
+     -2526.83,
+     232.37
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.84042
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 49,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY194E1D05BFPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY194E1D05BFPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     -246848.26,
+     -2548.56,
+     232.44
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.20922
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 50,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY1A17B69298PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY1A17B69298PLACE",
+    "base": "King of the Murkmire.esp:08EAC9",
+    "kind": "furniture",
+    "pos": [
+     -246371.67,
+     -2113.68,
+     189.19
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.68753
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "where the sellers eat at noon and buyers wait",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 51,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY1CB86DF741PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY1CB86DF741PLACE",
+    "base": "ccBGSSSE001-Fish.esm:000D6F",
+    "kind": "clutter",
+    "pos": [
+     -246045.33,
+     -2663.73,
+     173.99
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.8413
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "where the nets are mended, sat down out of the way",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 52,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY1D8FC315E9PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY1D8FC315E9PLACE",
+    "base": "Skyrim.esm:10CD5B",
+    "kind": "container",
+    "pos": [
+     -247935.2,
+     -2623.89,
+     174.16
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14191
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "fish put down in brine, out of the sun against the wall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 53,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY20B92C9849PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY20B92C9849PLACE",
+    "base": "ArgonianLakeHouse.esl:000036",
+    "kind": "static",
+    "pos": [
+     -247717.7,
+     -2768.32,
+     152.91
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71217
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "split fish hung to dry in the air behind the stalls",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 54,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY210A8314B7PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY210A8314B7PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:85C5A2",
+    "kind": "clutter",
+    "pos": [
+     -246894.39,
+     -2533.28,
+     234.76
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.93553
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 55,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY27ECBB72C0PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY27ECBB72C0PLACE",
+    "base": "ArgoniaOwn.esp:0F0025",
+    "kind": "static",
+    "pos": [
+     -246896.45,
+     -2720.87,
+     169.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with guttingtable",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 56,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY2B0980C65DPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY2B0980C65DPLACE",
+    "base": "Skyrim.esm:065C9F",
+    "kind": "clutter",
+    "pos": [
+     -246867.76,
+     -2561.86,
+     244.37
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.53128
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 57,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY2C623E336DPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY2C623E336DPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     -246843.7,
+     -2530.59,
+     232.22
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.80473
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 58,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY30B545E4A1PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY30B545E4A1PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:85C5A9",
+    "kind": "clutter",
+    "pos": [
+     -246832.11,
+     -2571.8,
+     246.63
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.54975
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 59,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY30C4E52B71PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY30C4E52B71PLACE",
+    "base": "ccBGSSSE001-Fish.esm:000D6A",
+    "kind": "clutter",
+    "pos": [
+     -247898.8,
+     -2773.5,
+     321.94
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71217
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a net hung up to dry and be mended",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 60,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY32A7192F0DPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY32A7192F0DPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:85C5A9",
+    "kind": "clutter",
+    "pos": [
+     -246819.29,
+     -2575.44,
+     244.42
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.535
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 61,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY432C90C507PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY432C90C507PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:85C5A2",
+    "kind": "clutter",
+    "pos": [
+     -246917.55,
+     -2528.36,
+     235.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.53803
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 62,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY444EDBA58FPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY444EDBA58FPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:85C5A2",
+    "kind": "clutter",
+    "pos": [
+     -246899.01,
+     -2527.26,
+     232.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.59693
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 63,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY45509863EDPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY45509863EDPLACE",
+    "base": "ArgoniaOwn.esp:0F0026",
+    "kind": "static",
+    "pos": [
+     -246073.89,
+     -2569.26,
+     175.38
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.58558
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with emptycasks",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 64,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY462522A91CPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY462522A91CPLACE",
+    "base": "ccBGSSSE001-Fish.esm:000D6E",
+    "kind": "clutter",
+    "pos": [
+     -247330.09,
+     -2923.06,
+     173.63
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with handcart",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 65,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY47AF4F6700PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY47AF4F6700PLACE",
+    "base": "ArgoniaOwn.esp:0F0021",
+    "kind": "static",
+    "pos": [
+     -246111.03,
+     -2605.85,
+     175.65
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.58558
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with emptycasks",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 66,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY4E563E1DA8PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY4E563E1DA8PLACE",
+    "base": "ArgoniaOwn.esp:00C006",
+    "kind": "clutter",
+    "pos": [
+     -246005.12,
+     -2695.03,
+     176.14
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with netmending",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 67,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY4F53556531PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY4F53556531PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:85C5A9",
+    "kind": "clutter",
+    "pos": [
+     -246820.59,
+     -2575.12,
+     246.69
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.54483
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 68,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY56085ABF42PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY56085ABF42PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:85C5A2",
+    "kind": "clutter",
+    "pos": [
+     -246896.61,
+     -2518.61,
+     234.55
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.77989
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 69,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY5D848381CEPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY5D848381CEPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     -246855.53,
+     -2534.12,
+     234.11
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.56656
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 70,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY5FC17FE713PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY5FC17FE713PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     -246852.5,
+     -2533.79,
+     232.08
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.99497
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 71,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY605C18776EPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY605C18776EPLACE",
+    "base": "ArgoniaOwn.esp:0F0021",
+    "kind": "static",
+    "pos": [
+     -246450.71,
+     -2143.68,
+     190.18
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.68753
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with waitingbench",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 72,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY60800F0A95PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY60800F0A95PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:85C5A9",
+    "kind": "clutter",
+    "pos": [
+     -246801.82,
+     -2580.78,
+     244.45
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.59273
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 73,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY68D9ECC398PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY68D9ECC398PLACE",
+    "base": "Skyrim.esm:065C9F",
+    "kind": "clutter",
+    "pos": [
+     -246883.24,
+     -2557.43,
+     244.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.55288
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 74,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY6E43A6F685PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY6E43A6F685PLACE",
+    "base": "ccBGSSSE001-Fish.esm:000D6E",
+    "kind": "clutter",
+    "pos": [
+     -246882.0,
+     -2466.77,
+     175.26
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 75,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY76904788BAPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY76904788BAPLACE",
+    "base": "ArgoniaOwn.esp:0F0021",
+    "kind": "static",
+    "pos": [
+     -247879.4,
+     -2623.94,
+     173.58
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14191
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with brinecasks",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 76,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY788DD662BBPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY788DD662BBPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:85C5A2",
+    "kind": "clutter",
+    "pos": [
+     -246907.39,
+     -2511.16,
+     232.45
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.15449
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 77,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY78B93F4AA5PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY78B93F4AA5PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:85C5A9",
+    "kind": "clutter",
+    "pos": [
+     -246834.64,
+     -2570.32,
+     244.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.44989
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 78,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY82A0AEBB50PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY82A0AEBB50PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:85C5A2",
+    "kind": "clutter",
+    "pos": [
+     -246887.3,
+     -2537.97,
+     235.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.99927
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 79,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY841CBD3C1BPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY841CBD3C1BPLACE",
+    "base": "Skyrim.esm:0176B2",
+    "kind": "plant",
+    "pos": [
+     -246895.49,
+     -2528.82,
+     309.26
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 80,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY882E9659B5PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY882E9659B5PLACE",
+    "base": "ccBGSSSE001-Fish.esm:000D6E",
+    "kind": "clutter",
+    "pos": [
+     -246925.67,
+     -2829.89,
+     169.98
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with guttingtable",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 81,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY9697A9364BPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY9697A9364BPLACE",
+    "base": "Skyrim.esm:0F5ECB",
+    "kind": "plant",
+    "pos": [
+     -246800.68,
+     -2558.16,
+     230.58
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.42625
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 82,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY96A10572F2PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY96A10572F2PLACE",
+    "base": "Skyrim.esm:01C0C0",
+    "kind": "clutter",
+    "pos": [
+     -247249.25,
+     -2908.67,
+     207.62
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.41989
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the catch comes up from the boats on it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 83,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY9B8673A949PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY9B8673A949PLACE",
+    "base": "King of the Murkmire.esp:08EADB",
+    "kind": "container",
+    "pos": [
+     -247822.29,
+     -2624.14,
+     207.63
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14191
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with brinecasks",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 84,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY9BE50D2670PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY9BE50D2670PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:85C5A2",
+    "kind": "clutter",
+    "pos": [
+     -246907.71,
+     -2518.74,
+     234.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.42509
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 85,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY9E4360C628PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY9E4360C628PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     -246864.38,
+     -2525.44,
+     232.22
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.93022
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 86,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAYA300EBAD40PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYA300EBAD40PLACE",
+    "base": "Valenwood.esp:091DC9",
+    "kind": "clutter",
+    "pos": [
+     -247657.31,
+     -2768.31,
+     257.73
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with fishframe",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 87,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAYA40D03A1B9PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYA40D03A1B9PLACE",
+    "base": "ArgoniaOwn.esp:0F0026",
+    "kind": "static",
+    "pos": [
+     -246072.39,
+     -2568.46,
+     219.44
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.64685
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with emptycasks",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 88,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAYAA501D05C6PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYAA501D05C6PLACE",
+    "base": "ArgoniaOwn.esp:0F0021",
+    "kind": "static",
+    "pos": [
+     -246179.38,
+     -2679.62,
+     175.72
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.83811
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "empties stood by the wall till the boats take them back",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 89,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAYB05F01DFEEPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYB05F01DFEEPLACE",
+    "base": "ArgoniaOwn.esp:0F0048",
+    "kind": "static",
+    "pos": [
+     -246851.37,
+     -2536.32,
+     227.76
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.46051
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 90,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAYB261556BC9PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYB261556BC9PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:85C5A2",
+    "kind": "clutter",
+    "pos": [
+     -246895.84,
+     -2517.61,
+     232.29
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.83863
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 91,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAYB2EED89C5BPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYB2EED89C5BPLACE",
+    "base": "ArgoniaOwn.esp:0F002B",
+    "kind": "static",
+    "pos": [
+     -246849.36,
+     -2552.44,
+     188.24
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.23823
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 92,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAYB6CFCDBDD9PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYB6CFCDBDD9PLACE",
+    "base": "Valenwood.esp:091DC9",
+    "kind": "clutter",
+    "pos": [
+     -247695.11,
+     -2768.32,
+     255.54
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with fishframe",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 93,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAYB8794EEB26PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYB8794EEB26PLACE",
+    "base": "Skyrim.esm:0176CD",
+    "kind": "plant",
+    "pos": [
+     -247733.05,
+     -2771.05,
+     314.01
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with fishframe",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 94,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAYBA71594838PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYBA71594838PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:85C5A2",
+    "kind": "clutter",
+    "pos": [
+     -246888.83,
+     -2531.36,
+     232.52
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.41675
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 95,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAYCE706CBD17PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYCE706CBD17PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     -246852.71,
+     -2543.39,
+     233.59
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.53873
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 96,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAYD18890BA8APLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYD18890BA8APLACE",
+    "base": "ArgoniaOwn.esp:0F0026",
+    "kind": "static",
+    "pos": [
+     -246072.0,
+     -2569.06,
+     197.49
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.75498
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with emptycasks",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 97,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAYD2D73E71A8PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYD2D73E71A8PLACE",
+    "base": "ArgoniaOwn.esp:0F0048",
+    "kind": "static",
+    "pos": [
+     -246898.17,
+     -2523.08,
+     227.88
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.44763
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 98,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAYDC975E06DAPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYDC975E06DAPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     -246840.43,
+     -2543.05,
+     232.36
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.69365
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 99,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAYDF2BF2A639PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYDF2BF2A639PLACE",
+    "base": "Skyrim.esm:065C9F",
+    "kind": "clutter",
+    "pos": [
+     -246900.1,
+     -2552.06,
+     244.43
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.48401
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 100,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAYE0A2DFF000PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYE0A2DFF000PLACE",
+    "base": "ccBGSSSE001-Fish.esm:0008F5",
+    "kind": "clutter",
+    "pos": [
+     -246902.18,
+     -2770.19,
+     169.93
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.83292
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the catch is cleaned here before it is sold",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 101,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAYE5752B3177PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYE5752B3177PLACE",
+    "base": "Skyrim.esm:0F5ECA",
+    "kind": "plant",
+    "pos": [
+     -246796.15,
+     -2538.3,
+     236.28
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.47702
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 102,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAYEAF122F72DPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYEAF122F72DPLACE",
+    "base": "ArgoniaOwn.esp:0F0020",
+    "kind": "static",
+    "pos": [
+     -246014.04,
+     -2626.27,
+     175.67
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with netmending",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 103,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAYED56C4C168PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYED56C4C168PLACE",
+    "base": "Skyrim.esm:0176B2",
+    "kind": "plant",
+    "pos": [
+     -246807.03,
+     -2555.59,
+     308.67
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 104,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAYF2FCD5F341PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYF2FCD5F341PLACE",
+    "base": "Skyrim.esm:0F5ECB",
+    "kind": "plant",
+    "pos": [
+     -246800.67,
+     -2558.28,
+     236.29
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.37057
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 105,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAYFAC2D80EF5PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYFAC2D80EF5PLACE",
+    "base": "ArgoniaOwn.esp:0F002B",
+    "kind": "static",
+    "pos": [
+     -246807.95,
+     -2564.13,
+     188.31
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.28988
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 106,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAYFDA5A2C0FAPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYFDA5A2C0FAPLACE",
+    "base": "Skyrim.esm:0F5ECB",
+    "kind": "plant",
+    "pos": [
+     -246792.57,
+     -2542.71,
+     230.67
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.36442
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 107,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAYFDD23CE9D5PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYFDD23CE9D5PLACE",
+    "base": "ArgoniaOwn.esp:0F004A",
+    "kind": "static",
+    "pos": [
+     -246853.98,
+     -2552.17,
+     170.39
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.41989
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the day's fish, sold over the counter",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 108,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYFDD23CE9D5PLACE",
+    "base": "ArgoniaOwn.esp:0F004A",
+    "kind": "static",
+    "pos": [
+     -246853.98,
+     -2580.17,
+     169.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.41989
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the day's fish, sold over the counter",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 109,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYED56C4C168PLACE",
+    "base": "Skyrim.esm:0176B2",
+    "kind": "plant",
+    "pos": [
+     -246807.03,
+     -2583.59,
+     307.48
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 110,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY841CBD3C1BPLACE",
+    "base": "Skyrim.esm:0176B2",
+    "kind": "plant",
+    "pos": [
+     -246895.49,
+     -2556.82,
+     308.07
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 111,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY0DA8FBE1D3PLACE",
+    "base": "ccBGSSSE001-Fish.esm:000D6E",
+    "kind": "clutter",
+    "pos": [
+     -246786.4,
+     -2521.99,
+     173.36
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 112,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY6E43A6F685PLACE",
+    "base": "ccBGSSSE001-Fish.esm:000D6E",
+    "kind": "clutter",
+    "pos": [
+     -246882.0,
+     -2494.77,
+     174.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 113,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYE0A2DFF000PLACE",
+    "base": "ccBGSSSE001-Fish.esm:0008F5",
+    "kind": "clutter",
+    "pos": [
+     -247569.41,
+     -3158.76,
+     171.44
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.424
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the catch is cleaned here before it is sold",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 114,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY882E9659B5PLACE",
+    "base": "ccBGSSSE001-Fish.esm:000D6E",
+    "kind": "clutter",
+    "pos": [
+     -247469.15,
+     -3153.32,
+     177.85
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.99472
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with guttingtable",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 115,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY27ECBB72C0PLACE",
+    "base": "ArgoniaOwn.esp:0F0025",
+    "kind": "static",
+    "pos": [
+     -247537.33,
+     -3121.17,
+     176.07
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with guttingtable",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 116,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY20B92C9849PLACE",
+    "base": "ArgonianLakeHouse.esl:000036",
+    "kind": "static",
+    "pos": [
+     -247647.7,
+     -2698.32,
+     149.11
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71217
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "split fish hung to dry in the air behind the stalls",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 117,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYA300EBAD40PLACE",
+    "base": "Valenwood.esp:091DC9",
+    "kind": "clutter",
+    "pos": [
+     -247587.31,
+     -2698.31,
+     253.92
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with fishframe",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 118,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYB6CFCDBDD9PLACE",
+    "base": "Valenwood.esp:091DC9",
+    "kind": "clutter",
+    "pos": [
+     -247625.11,
+     -2698.32,
+     251.73
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with fishframe",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 119,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYB8794EEB26PLACE",
+    "base": "Skyrim.esm:0176CD",
+    "kind": "plant",
+    "pos": [
+     -247663.05,
+     -2701.05,
+     310.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with fishframe",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 120,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY12C88F8E1BPLACE",
+    "base": "ccBGSSSE001-Fish.esm:000D6E",
+    "kind": "clutter",
+    "pos": [
+     -247644.18,
+     -2575.17,
+     173.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with fishframe",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 121,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY1D8FC315E9PLACE",
+    "base": "Skyrim.esm:10CD5B",
+    "kind": "container",
+    "pos": [
+     -246671.09,
+     -2939.92,
+     186.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.83434
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "fish put down in brine, out of the sun against the wall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 122,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY76904788BAPLACE",
+    "base": "ArgoniaOwn.esp:0F0021",
+    "kind": "static",
+    "pos": [
+     -246685.6,
+     -2993.79,
+     186.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.83434
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with brinecasks",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 123,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY9B8673A949PLACE",
+    "base": "King of the Murkmire.esp:08EADB",
+    "kind": "container",
+    "pos": [
+     -246700.33,
+     -3049.06,
+     221.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.83434
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with brinecasks",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 124,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY1A17B69298PLACE",
+    "base": "King of the Murkmire.esp:08EAC9",
+    "kind": "furniture",
+    "pos": [
+     -246656.27,
+     -3390.52,
+     184.85
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.1039
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "where the sellers eat at noon and buyers wait",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 125,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY605C18776EPLACE",
+    "base": "ArgoniaOwn.esp:0F0021",
+    "kind": "static",
+    "pos": [
+     -246739.88,
+     -3405.65,
+     186.08
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.1039
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with waitingbench",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 126,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY96A10572F2PLACE",
+    "base": "Skyrim.esm:01C0C0",
+    "kind": "clutter",
+    "pos": [
+     -247284.25,
+     -2908.67,
+     204.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.41989
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the catch comes up from the boats on it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 127,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY462522A91CPLACE",
+    "base": "ccBGSSSE001-Fish.esm:000D6E",
+    "kind": "clutter",
+    "pos": [
+     -247365.09,
+     -2923.06,
+     173.28
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with handcart",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 128,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY30C4E52B71PLACE",
+    "base": "ccBGSSSE001-Fish.esm:000D6A",
+    "kind": "clutter",
+    "pos": [
+     -247896.53,
+     -2819.14,
+     321.94
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71217
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a net hung up to dry and be mended",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 129,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY1CB86DF741PLACE",
+    "base": "ccBGSSSE001-Fish.esm:000D6F",
+    "kind": "clutter",
+    "pos": [
+     -246323.78,
+     -2919.68,
+     174.13
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.48807
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "where the nets are mended, sat down out of the way",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 130,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYEAF122F72DPLACE",
+    "base": "ArgoniaOwn.esp:0F0020",
+    "kind": "static",
+    "pos": [
+     -246306.5,
+     -2871.39,
+     175.84
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with netmending",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 131,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY4E563E1DA8PLACE",
+    "base": "ArgoniaOwn.esp:00C006",
+    "kind": "clutter",
+    "pos": [
+     -246335.59,
+     -2820.99,
+     176.17
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.57841
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with netmending",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 132,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY76E5B7B95BPLACE",
+    "base": "ArgonianLakeHouse.esl:000036",
+    "kind": "static",
+    "pos": [
+     -247261.83,
+     -3190.66,
+     150.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.99472
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "split fish hung to dry in the air behind the stalls",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 133,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYF652B391E0PLACE",
+    "base": "Valenwood.esp:091DC9",
+    "kind": "clutter",
+    "pos": [
+     -247217.85,
+     -3151.09,
+     255.39
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with saltfish",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 134,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY765670976FPLACE",
+    "base": "Skyrim.esm:0176B2",
+    "kind": "plant",
+    "pos": [
+     -247243.33,
+     -3173.57,
+     311.61
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with saltfish",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 135,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY9B69D5D311PLACE",
+    "base": "Skyrim.esm:0176B2",
+    "kind": "plant",
+    "pos": [
+     -247259.15,
+     -3187.38,
+     310.61
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with saltfish",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 136,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYC8AC9F5342PLACE",
+    "base": "Valenwood.esp:091DC9",
+    "kind": "clutter",
+    "pos": [
+     -247294.85,
+     -3224.34,
+     246.62
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with saltfish",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 137,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY588CB6F961PLACE",
+    "base": "ccBGSSSE001-Fish.esm:000D6E",
+    "kind": "clutter",
+    "pos": [
+     -247334.71,
+     -3093.0,
+     176.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with saltfish",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 138,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYAA501D05C6PLACE",
+    "base": "ArgoniaOwn.esp:0F0021",
+    "kind": "static",
+    "pos": [
+     -246636.19,
+     -2994.84,
+     186.11
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.17805
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "empties stood by the wall till the boats take them back",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 139,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY47AF4F6700PLACE",
+    "base": "ArgoniaOwn.esp:0F0021",
+    "kind": "static",
+    "pos": [
+     -246585.38,
+     -3002.75,
+     183.82
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.17805
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with emptycasks",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 140,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYFF143258D0PLACE",
+    "base": "ArgoniaOwn.esp:0F0021",
+    "kind": "static",
+    "pos": [
+     -246645.34,
+     -3045.65,
+     186.02
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with emptycasks",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 141,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY45509863EDPLACE",
+    "base": "ArgoniaOwn.esp:0F0026",
+    "kind": "static",
+    "pos": [
+     -246533.92,
+     -3010.24,
+     183.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.17805
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with emptycasks",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 142,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYFDA5A2C0FAPLACE",
+    "base": "Skyrim.esm:0F5ECB",
+    "kind": "plant",
+    "pos": [
+     -246792.57,
+     -2570.71,
+     229.48
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.36442
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 143,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY9697A9364BPLACE",
+    "base": "Skyrim.esm:0F5ECB",
+    "kind": "plant",
+    "pos": [
+     -246800.68,
+     -2586.16,
+     229.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.42625
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 144,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYE5752B3177PLACE",
+    "base": "Skyrim.esm:0F5ECA",
+    "kind": "plant",
+    "pos": [
+     -246796.15,
+     -2566.3,
+     235.09
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.47702
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 145,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYF2FCD5F341PLACE",
+    "base": "Skyrim.esm:0F5ECB",
+    "kind": "plant",
+    "pos": [
+     -246800.67,
+     -2586.28,
+     235.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.37057
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 146,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY60800F0A95PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:85C5A9",
+    "kind": "clutter",
+    "pos": [
+     -246801.82,
+     -2608.78,
+     243.27
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.59273
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 147,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY32A7192F0DPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:85C5A9",
+    "kind": "clutter",
+    "pos": [
+     -246819.29,
+     -2603.44,
+     243.24
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.535
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 148,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY78B93F4AA5PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:85C5A9",
+    "kind": "clutter",
+    "pos": [
+     -246834.64,
+     -2598.32,
+     243.22
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.44989
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 149,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY4F53556531PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:85C5A9",
+    "kind": "clutter",
+    "pos": [
+     -246820.59,
+     -2603.12,
+     245.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.54483
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 150,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY30B545E4A1PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:85C5A9",
+    "kind": "clutter",
+    "pos": [
+     -246832.11,
+     -2599.8,
+     245.44
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.54975
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 151,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY2B0980C65DPLACE",
+    "base": "Skyrim.esm:065C9F",
+    "kind": "clutter",
+    "pos": [
+     -246867.76,
+     -2589.86,
+     243.18
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.53128
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 152,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYDF2BF2A639PLACE",
+    "base": "Skyrim.esm:065C9F",
+    "kind": "clutter",
+    "pos": [
+     -246900.1,
+     -2580.06,
+     243.24
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.48401
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 153,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY080AA1EE12PLACE",
+    "base": "Skyrim.esm:065C9F",
+    "kind": "clutter",
+    "pos": [
+     -246916.52,
+     -2574.97,
+     243.27
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.25117
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 154,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY68D9ECC398PLACE",
+    "base": "Skyrim.esm:065C9F",
+    "kind": "clutter",
+    "pos": [
+     -246883.24,
+     -2585.43,
+     243.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.55288
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 155,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYFAC2D80EF5PLACE",
+    "base": "ArgoniaOwn.esp:0F002B",
+    "kind": "static",
+    "pos": [
+     -246807.95,
+     -2592.13,
+     187.13
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.28988
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 156,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYB2EED89C5BPLACE",
+    "base": "ArgoniaOwn.esp:0F002B",
+    "kind": "static",
+    "pos": [
+     -246849.36,
+     -2580.44,
+     187.05
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.23823
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 157,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYB05F01DFEEPLACE",
+    "base": "ArgoniaOwn.esp:0F0048",
+    "kind": "static",
+    "pos": [
+     -246851.37,
+     -2564.32,
+     226.57
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.46051
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 158,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY5FC17FE713PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     -246852.5,
+     -2561.79,
+     230.89
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.99497
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 159,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY07F3A72707PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     -246862.1,
+     -2568.52,
+     230.78
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.65784
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 160,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY036D8988E4PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     -246835.13,
+     -2563.93,
+     231.05
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.47021
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 161,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY9E4360C628PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     -246864.38,
+     -2553.44,
+     231.03
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.93022
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 162,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY194E1D05BFPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     -246848.26,
+     -2576.56,
+     231.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.20922
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 163,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYDC975E06DAPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     -246840.43,
+     -2571.05,
+     231.17
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.69365
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 164,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY1538A8C84BPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     -246865.43,
+     -2561.72,
+     231.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.22737
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 165,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY137CBD4829PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     -246860.43,
+     -2555.49,
+     233.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.16594
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 166,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYCE706CBD17PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     -246852.71,
+     -2571.39,
+     232.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.53873
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 167,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY2C623E336DPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     -246843.7,
+     -2558.59,
+     231.03
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.80473
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 168,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY5D848381CEPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     -246855.53,
+     -2562.12,
+     232.92
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.56656
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 169,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD2D73E71A8PLACE",
+    "base": "ArgoniaOwn.esp:0F0048",
+    "kind": "static",
+    "pos": [
+     -246898.17,
+     -2551.08,
+     226.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.44763
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 170,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYB261556BC9PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:85C5A2",
+    "kind": "clutter",
+    "pos": [
+     -246895.84,
+     -2545.61,
+     231.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.83863
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 171,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY788DD662BBPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:85C5A2",
+    "kind": "clutter",
+    "pos": [
+     -246907.39,
+     -2539.16,
+     231.26
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.15449
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 172,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY444EDBA58FPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:85C5A2",
+    "kind": "clutter",
+    "pos": [
+     -246899.01,
+     -2555.26,
+     231.28
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.59693
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 173,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY16AFB321C3PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:85C5A2",
+    "kind": "clutter",
+    "pos": [
+     -246912.91,
+     -2554.83,
+     231.18
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.84042
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 174,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY9BE50D2670PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:85C5A2",
+    "kind": "clutter",
+    "pos": [
+     -246907.71,
+     -2546.74,
+     233.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.42509
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 175,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY56085ABF42PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:85C5A2",
+    "kind": "clutter",
+    "pos": [
+     -246896.61,
+     -2546.61,
+     233.36
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.77989
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 176,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYBA71594838PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:85C5A2",
+    "kind": "clutter",
+    "pos": [
+     -246888.83,
+     -2559.36,
+     231.33
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.41675
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 177,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY210A8314B7PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:85C5A2",
+    "kind": "clutter",
+    "pos": [
+     -246894.39,
+     -2561.28,
+     233.58
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.93553
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 178,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY432C90C507PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:85C5A2",
+    "kind": "clutter",
+    "pos": [
+     -246917.55,
+     -2556.36,
+     234.12
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.53803
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 179,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY82A0AEBB50PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:85C5A2",
+    "kind": "clutter",
+    "pos": [
+     -246887.3,
+     -2565.97,
+     234.63
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.99927
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 180,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD18890BA8APLACE",
+    "base": "ArgoniaOwn.esp:0F0026",
+    "kind": "static",
+    "pos": [
+     -246532.56,
+     -3011.56,
+     205.71
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.34745
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with emptycasks",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 181,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYA40D03A1B9PLACE",
+    "base": "ArgoniaOwn.esp:0F0026",
+    "kind": "static",
+    "pos": [
+     -246532.35,
+     -3010.88,
+     227.66
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.23932
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "fish court",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with emptycasks",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 182,
+   "stroke": 1,
+   "at": "2026-12-24T01:40:40Z"
+  }
+ ]
+}
