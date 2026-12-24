@@ -12,7 +12,6 @@
    "other_owed": "A pilot who speaks of his sister on the shingle.",
    "open": null,
    "said": [
-    "place_note:homestead-29-m88/history",
     "place_note:homestead-29-m88/people"
    ]
   },
@@ -46,7 +45,7 @@
    "said": [
     "place_note:farm-28-m89/history",
     "place_note:farm-28-m89/economy",
-    "place_note:farm-28-m89/hooks"
+    "place_note:farm-28-m89/present"
    ]
   },
   {
@@ -76,7 +75,7 @@
    "other_owed": "The mine, where the tracks lead.",
    "open": null,
    "said": [
-    "place_note:farm-28-m89/hooks"
+    "place_note:farm-28-m89/present"
    ]
   },
   {
@@ -92,10 +91,7 @@
    "open": null,
    "said": [
     "place_note:farm-28-m87/economy",
-    "place_note:farm-28-m87/faith",
-    "place_note:farm-28-m87/history",
-    "place_note:farm-28-m87/people",
-    "place_note:farm-28-m87/present"
+    "place_note:farm-28-m87/people"
    ]
   },
   {
@@ -110,7 +106,7 @@
    "other_owed": "The fisher who uses the pole.",
    "open": null,
    "said": [
-    "place_note:icalca/hooks"
+    "place_note:icalca/present"
    ]
   },
   {
@@ -125,9 +121,7 @@
    "other_owed": "A light after dark in the fire-bowl, the dead in the halls and old bronze pieces in the graves.",
    "open": null,
    "said": [
-    "place_note:khiar/dangers",
-    "place_note:khiar/history",
-    "place_note:velothi-ruin-28-m92/people",
+    "place_note:khiar/people",
     "place_note:velothi-ruin-28-m92/present"
    ]
   },
@@ -143,7 +137,7 @@
    "other_owed": "The captive fisherman on the upper tier, and the smugglers' cache in the sea-cave below.",
    "open": null,
    "said": [
-    "place_note:velothi-ruin-28-m92/hooks"
+    "place_note:velothi-ruin-28-m92/present"
    ]
   },
   {
@@ -174,7 +168,7 @@
    "other_owed": "Give Seafalls a trader who has the prow.",
    "open": null,
    "said": [
-    "place_note:xibcan/hooks"
+    "place_note:xibcan/present"
    ]
   },
   {
@@ -206,9 +200,159 @@
    "other_owed": "The humming door and the dead behind it.",
    "open": null,
    "said": [
-    "place_note:velothi-ruin-28-m82/hooks",
-    "place_note:yina/hooks",
+    "place_note:velothi-ruin-28-m82/present",
+    "place_note:yina/present",
     "place_note:yina/people"
+   ]
+  },
+  {
+   "id": "outpost-28-m86.smuggler-prisoner-to-aroxhu",
+   "who": "the leader of the Redclay Watch",
+   "home": "outpost-28-m86",
+   "other": "aroxhu",
+   "kind": "hook",
+   "people": [],
+   "tie": "The Redclay Watch has taken a raider from Skeith alive, with Archon coin in his pack. Its leader wants a stranger with no kin in the matter to carry word to Aroxhu, so that the elders there send for him before his crew comes.",
+   "home_owed": "Give the watch a leader, a tied raider and the coin.",
+   "other_owed": "Give Aroxhu an elder who receives the word and sends for the prisoner.",
+   "open": null,
+   "said": [
+    "place_note:outpost-28-m86/present"
+   ]
+  },
+  {
+   "id": "archon.archon-privateer-held-ship",
+   "who": "Archon's chartered privateer",
+   "home": "archon",
+   "other": "seafalls",
+   "kind": "hook",
+   "people": [],
+   "tie": "The Archon privateer wants the ship whose cargo does not match its master's story quietly stopped in port.",
+   "home_owed": "Give Archon a chartered privateer who gives the errand.",
+   "other_owed": "Place the ship and the master's story at Seafalls.",
+   "open": null,
+   "said": [
+    "place_note:seafalls/present"
+   ]
+  },
+  {
+   "id": "gaweja.eggs",
+   "who": "Gaweja egg-tenders",
+   "home": "gaweja",
+   "other": "aroxhu",
+   "kind": "sent-from",
+   "people": [],
+   "tie": "Gaweja sends its eggs to the Hist at Aroxhu.",
+   "home_owed": "The habit of carrying eggs.",
+   "other_owed": "The Hist that receives eggs.",
+   "open": null,
+   "said": [
+    "place_note:gaweja/people"
+   ]
+  },
+  {
+   "id": "joxhi.eggs",
+   "who": "Joxhi egg-tenders",
+   "home": "joxhi",
+   "other": "aroxhu",
+   "kind": "sent-from",
+   "people": [],
+   "tie": "The village sends its eggs to the Hist at Aroxhu.",
+   "home_owed": "The habit of carrying eggs.",
+   "other_owed": "The Hist that receives eggs.",
+   "open": null,
+   "said": [
+    "place_note:joxhi/people"
+   ]
+  },
+  {
+   "id": "khiar.eggs",
+   "who": "Khiar egg-tenders",
+   "home": "khiar",
+   "other": "aroxhu",
+   "kind": "sent-from",
+   "people": [],
+   "tie": "Khiar sends eggs inland to the Hist at Aroxhu.",
+   "home_owed": "The habit of carrying eggs.",
+   "other_owed": "The Hist that receives eggs.",
+   "open": null,
+   "said": [
+    "place_note:khiar/people"
+   ]
+  },
+  {
+   "id": "outlaw-camp-36-m80.smuggler-crew-comes-for-him",
+   "who": "the Skeith smuggler crew",
+   "home": "outlaw-camp-36-m80",
+   "other": "outpost-28-m86",
+   "kind": "wanted",
+   "people": [],
+   "tie": "The prisoner's crew will come for him.",
+   "home_owed": "Give the camp crew members who plan to rescue the prisoner.",
+   "other_owed": "Give the Redclay Watch talk of the crew coming.",
+   "open": "The record says Skeith; the Hollow Tide record places its camp at Skeith, so the tie takes the Hollow Tide crew to be the smugglers, but no record says so outright.",
+   "said": [
+    "place_note:outpost-28-m86/present"
+   ]
+  },
+  {
+   "id": "renhu.renhu-eggs-to-aroxhu",
+   "who": "Renhu elders",
+   "home": "renhu",
+   "other": "aroxhu",
+   "kind": "sent-from",
+   "people": [],
+   "tie": "The elders of Renhu send the town's eggs inland to the Hist at Aroxhu.",
+   "home_owed": "Give Renhu elders who speak of sending the eggs inland.",
+   "other_owed": "Give Aroxhu the Hist that receives the eggs.",
+   "open": null,
+   "said": [
+    "place_note:renhu/people"
+   ]
+  },
+  {
+   "id": "seafalls.seafalls-pilots-archon",
+   "who": "Seafalls pilots",
+   "home": "seafalls",
+   "other": "archon",
+   "kind": "works",
+   "people": [],
+   "tie": "The pilots of Seafalls take boats to Archon, and a traveller can pay them for the passage.",
+   "home_owed": "Give Seafalls pilots who take boats to Archon.",
+   "other_owed": "Place the harbour at Archon where the pilots bring boats in.",
+   "open": null,
+   "said": [
+    "place_note:seafalls/economy"
+   ]
+  },
+  {
+   "id": "seafalls.seafalls-pilots-thorn",
+   "who": "Seafalls pilots",
+   "home": "seafalls",
+   "other": "thorn",
+   "kind": "works",
+   "people": [],
+   "tie": "The pilots of Seafalls take boats to Thorn. The burnt barge-store on their shore is where goods for the north used to wait.",
+   "home_owed": "Give Seafalls pilots who take boats to Thorn.",
+   "other_owed": "Place the Thorn landing where the pilots bring boats in.",
+   "open": null,
+   "said": [
+    "place_note:seafalls/economy"
+   ]
+  },
+  {
+   "id": "yulca.yulca-hedge-mage-tablets",
+   "who": "Hedge-mage of Alten Corimont",
+   "home": "yulca",
+   "other": "velothi-ruin-24-m84",
+   "kind": "wanted",
+   "people": [],
+   "tie": "The hedge-mage of Alten Corimont will pay for any carved Velothi tablet that survives.",
+   "home_owed": "Give Alten Corimont a hedge-mage who buys tablets.",
+   "other_owed": "Place carved tablets in the ruin, and a family tablet that opens the vault.",
+   "open": null,
+   "said": [
+    "place_note:velothi-ruin-24-m84/economy"
    ]
   }
  ],
