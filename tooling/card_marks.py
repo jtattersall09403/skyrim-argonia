@@ -486,7 +486,7 @@ def mark(base: str, cwd: Path = ROOT) -> list[str]:
             if row is None or row.get("state") in ("cured", "seen", "not-a-fault", "accepted", "void"):
                 continue
             row["state"] = "cured"
-            row.setdefault("log", []).append({"at": now, "state": "cured", "cure": sha[:9], "note": f"named cured by {ev}"})
+            row["log"] = (row.get("log") or []) + [{"at": now, "state": "cured", "cure": sha[:9], "note": f"named cured by {ev}"}]
             f.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
             done.append(card)
         elif card.startswith("item:"):

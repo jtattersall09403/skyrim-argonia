@@ -78,7 +78,7 @@ Cards: none - written by the landing, no card of the board" -- 'newworld/places/
   # the cards this change names cured (`Cures:` in its commit messages) marked in the same push: the fault rows cured,
   # the asks' fix steps done, the owner items given their commit (tooling/card_marks.py); never a card not named
   if [ -f "$wt/tooling/card_marks.py" ] && ! git -C "$wt" log --format=%s origin/main..HEAD | grep -q '^Cards marked: '; then
-    got=$(cd "$wt" && "$PY" tooling/card_marks.py mark origin/main 2>&1)
+    got=$(cd "$wt" && "$PY" tooling/card_marks.py mark origin/main 2>&1) || { echo "land: a card could not be marked, mark it by hand: $got" >&2; got="some, one failed"; }
     if [ -n "$(git -C "$wt" status --porcelain -- docs/work-status.jsonl docs/owner-items.jsonl docs/red-lessons.jsonl 'newworld/places/*/walk-faults.jsonl')" ]; then
       git -C "$wt" commit -q -m "Cards marked: ${got#card marks: marked }" -- docs/work-status.jsonl docs/owner-items.jsonl \
         docs/red-lessons.jsonl 'newworld/places/*/walk-faults.jsonl' || die "the cards' marks could not be committed in the worktree"

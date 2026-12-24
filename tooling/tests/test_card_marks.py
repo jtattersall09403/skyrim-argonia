@@ -21,7 +21,7 @@ def repo(tmp_path):
     (r / "newworld/places/helstrom").mkdir(parents=True)
     (r / "docs/work-status.jsonl").write_text("")
     (r / "docs/owner-items.jsonl").write_text(json.dumps({"kind": "item", "issue": 118, "k": 31, "state": "doing", "commit": ""}) + "\n")
-    rows = [{"id": "F039", "state": "open", "log": []}, {"id": "F040", "state": "open", "log": []},
+    rows = [{"id": "F039", "state": "open", "log": None}, {"id": "F040", "state": "open", "log": []},
             {"id": "F065", "state": "open", "look": True, "log": []}]
     (r / "newworld/places/helstrom/walk-faults.jsonl").write_text("".join(json.dumps(x) + "\n" for x in rows))
     sh(r, f"git init -q -b main && git add -A && {G} commit -qm base && git init -q --bare ../o.git && "
