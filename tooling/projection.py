@@ -50,6 +50,7 @@ SESSION_ID = str(_CUR["id"])
 SESSION_ISSUE = _CUR["issue"]   # this session's tab (owner, #128, 2026-12-15: "start a new tab for this next session")
 SESSION_START = dt.datetime.fromisoformat(_CUR["start"].replace("Z", "+00:00")).timestamp()
 SESSION_CARDS = tuple(_CUR["cards"])
+PAST_CARDS = tuple(c for x in load_sessions().get("past", []) for c in x["cards"])
 LAST_WEEK = ROOT / "docs" / "projection-last-week.json"   # last week's page, frozen as it stood on 2026-12-15
 START = dt.datetime(2026, 12, 2, 19, 49, tzinfo=dt.timezone.utc).timestamp()   # the owner's #118 walk ended
 SLUG = "6e2b67f7-82be-4394-b96e-06113fae2e48"   # the dashboard artifact: claude.ai/artifact/Ec3YujQ2pMJWzx9W79mAf9
@@ -1079,8 +1080,10 @@ def board(t: float, faults, items, pits, marks: list[dict], checking=(), upcomin
         elif state == "queued" and (cid in upcoming or on):
             line = ON_MACHINE + (f"; also being changed for the next round by {again}" if again else "")
         out.append({"id": cid, "title": short(title), "full": title, "where": where, "category": cat, "state": state, "line": line,
-                    "at": iso(at) if at else None, "reopened": reopened})
+                    "at": iso(at) if at else None, "reopened": reopened,
+                    **({"session": True} if session_card(cid, added.get(cid)) else {})})
 
+    added = {cid: min(i.get("added") or 0.0 for i in steps) for cid, steps in cards_of(pits).items()}
     for cid, steps in cards_of(pits).items():
         c = card_counts(steps, t, done_at, faults, latest)
         if c is None:
@@ -1575,9 +1578,17 @@ def history_row(d: dict) -> dict:
             "by_cat": dict(last.get("by", {}))}
 
 
+def session_card(cid: str, added: float | None) -> bool:
+    """Whether a card is this session's: an ask of the session's issue by its id, or any ask he gave since the session
+    began (in chat: any slug) that is not a past session's."""
+    if cid.startswith(SESSION_CARDS):
+        return True
+    return cid.startswith("ask:") and not cid.startswith(PAST_CARDS) and (added or 0.0) >= SESSION_START
+
+
 def in_session(c: dict) -> bool:
-    """A card of this session: one of the owner's #128 asks."""
-    return str(c.get("id", "")).startswith(SESSION_CARDS)
+    """A card of this session, as the board marked it (session_card)."""
+    return bool(c.get("session")) or str(c.get("id", "")).startswith(SESSION_CARDS)
 
 
 def session_view(now: float, st: dict, hist: list[dict]) -> dict:

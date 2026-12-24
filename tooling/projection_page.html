@@ -106,7 +106,7 @@ const CLS={not_started:'ns',fixing:'dg',waiting_update:'qd',on_machine:'qd',chec
 const hm=t=>{const d=new Date(t);return p2(d.getUTCHours())+':'+p2(d.getUTCMinutes())+' UTC'};
 // the tabs: one per session, each the same shape (projection.TAB_KEYS), drawn by the one template below
 const TABS=D.tabs;let LB=D.state;
-const sub=(st,pre)=>{const cards=st.cards.filter(c=>String(c.id).startsWith(pre)),n=k=>cards.filter(c=>c.column===k).length;return{...st,cards,columns:st.columns.map(k=>({...k,n:n(k.key)}))}};
+const sub=(st,pre)=>{const cards=st.cards.filter(c=>String(c.id).startsWith(pre)||(c.session&&pre===TABS[0].card_prefix)),n=k=>cards.filter(c=>c.column===k).length;return{...st,cards,columns:st.columns.map(k=>({...k,n:n(k.key)}))}};
 const TILES=[['Done',['done'],'seen right in the game, or done on your word'],['Fixed, waiting',['waiting_update','on_machine','checking'],'the fix is made; it waits for the play machine or its check there'],['Being fixed',['fixing'],'an agent has it'],['Not started',['not_started'],'no agent has it yet']];
 function tipper(fig){const tp=fig.querySelector('.tip');return{show(x,y,h){tp.innerHTML=h;tp.style.display='block';tp.style.left=Math.max(0,Math.min(fig.clientWidth-tp.offsetWidth,x+12))+'px';tp.style.top=Math.max(0,y-44)+'px'},hide(){tp.style.display='none'}}}
 const card=c=>`<li class="card">${c.reopened?'<span class="re">reopened</span>':''}<div class="t" title="${esc(c.full||c.title)}">${esc(c.title)}</div>${c.where?`<div class="w">${esc(c.where)}</div>`:''}<div class="l">${esc(c.line||'')}${c.column==='done'&&c.at?' &middot; '+esc(fmtS(T(c.at))):''}</div></li>`;

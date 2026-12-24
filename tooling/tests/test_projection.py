@@ -571,6 +571,16 @@ def test_the_session_tab_counts_only_its_issues_cards_in_four_columns():
     assert len(v["line"]) == 1   # rows before the session start are last week's
 
 
+def test_an_ask_given_in_chat_during_a_session_counts_in_that_session():
+    now = P.SESSION_START + 3600
+    item = lambda slug, added: {"id": f"ask:{slug}:landed", "card": f"ask:{slug}", "what": slug, "title": slug,
+                                "category": "ask", "added": added, "done": None, "check": False, "needs": []}
+    pits = [item("chat-x", now - 60), item("chat-old", P.SESSION_START - 60), item(P.PAST_CARDS[0][4:] + "9", now - 60)]
+    cards = {c["id"]: c for c in P.board(now, [], [], pits, [])}
+    assert [k for k, c in cards.items() if P.in_session(c)] == ["ask:chat-x"]
+    assert "c.session" in P.PAGE.read_text()   # the page's live tab reads the same flag
+
+
 def test_every_tab_has_one_shape_and_the_page_one_tab_template():
     """Each session's tab is drawn by the page's one template from the one shape (owner, #128, 2026-12-15: "the tabs
     should have exactly the same structure"): two tabs' keys and the sections the template draws cannot differ."""
