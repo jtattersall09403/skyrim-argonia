@@ -96,11 +96,15 @@ def faults(place_id: str, M: dict | None = None, share_at=None, kind: str | None
         from tools.places import ways
         share_at = ways.road_paint(place_id.split("@")[0]).many
     kind = kind if kind is not None else M.get("kind")
+    f = placemap.PLACES / place_id.split("@")[0] / "place.json"
+    own_paving = not (paths or M.get("paths")) and f.exists() and json.loads(f.read_text()).get("kind") == "kit"
     kinds = ("building", "static", "rock") if kind in TOWN_KINDS else ("building", "static")
     out = [f"{x['ref']} ({Path(x['model'] or '').name}) stands on the world road's painted bed ({x['m2']} m2): move it "
            "off the road to front it" for x in on_road_bed(M, share_at, kinds)]
     if kind in TOWN_KINDS:
         for w in M.get("ways_in") or []:
+            if own_paving:
+                break          # a kit's streets are its own paving, no paths of ours: `places reach` proves the way in
             if w.get("kind") == "road" and not w.get("designed"):
                 out.append(f"way in {w['id']} ({w.get('label')}) at {[round(v) for v in w['at']]}: no street of the "
                            "place meets the world road there; lay the street in and mark the arrival")

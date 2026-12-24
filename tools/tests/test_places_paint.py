@@ -72,6 +72,7 @@ def test_a_bad_row_is_named():
     for row, msg in (({"id": "p", "points": [[0, 0, 1]]}, "land texture"),
                      ({"id": "p", "texture": MUD, "brush": "fat", "points": [[0, 0]]}, "brush"),
                      ({"id": "p", "texture": MUD, "polygon": [[0, 0], [1, 1]]}, "three"),
+                     ({"id": "p", "texture": MUD, "width": 330, "points": [[0, 0]]}, "size"),
                      ({"id": "p", "texture": MUD}, "either")):
         with pytest.raises(paint.PaintError, match=msg):
             paint.check_row(row)

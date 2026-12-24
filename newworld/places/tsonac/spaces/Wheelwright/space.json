@@ -1,0 +1,10 @@
+{
+ "copy_of": "Skyrim.esm/WhiterunWarmaidens",
+ "cut": {
+  "empty": true
+ },
+ "name": "Wheelwright",
+ "kit": {
+  "room": "Wheelwright"
+ }
+}

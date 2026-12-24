@@ -118,6 +118,9 @@ def water_at(S: np.ndarray, lc: Path | None = None) -> np.ndarray:
     return (np.asarray(fl[r, c]) & 1) == 1
 
 
+BRIDGE_REACH = 700.0     # units from a bridge piece's middle: half the longest rope span held (1,083) and a step
+
+
 def approach(place_id: str, places: Path = PLACES, plugin: Path = PLUGIN, db: Path = DB, lc: Path | None = None,
              out_dir: Path = OUT) -> dict:
     """The place's ways in from a road: per way, its line from the nearest world road spine to the threshold, the
@@ -153,6 +156,14 @@ def approach(place_id: str, places: Path = PLACES, plugin: Path = PLUGIN, db: Pa
             S = line(route[k:] + [th])
         L = float(np.linalg.norm(np.diff(S, axis=0), axis=1).sum())
         wet = water_at(S, lc)
+        if wet.any() and any(r.get("by") == "kit" for r in _jsonl(pdir / "land.jsonl")):   # a kit's fill dries the world's water
+            from tools.places.draft.doors import place_inputs
+            g = place_inputs(place_id, places)[2]
+            wet &= np.array([g is None or g.wet(float(x), float(y)) for x, y in S])
+        bridged = np.zeros(len(S), bool)
+        for p in [r["pos"] for r in _jsonl(pdir / "spaces/exterior/refs.jsonl") if r["id"] in (w.get("bridge") or [])]:
+            bridged |= np.linalg.norm(S - p[:2], axis=1) <= BRIDGE_REACH      # carried over the water by the way's own bridge
+        wet &= ~bridged
         if wet.any():
             out.append({"way": w.get("id"), "road": w.get("road"), "threshold": [round(th[0]), round(th[1])],
                         "no_road_approach": True, "water_at": [round(v) for v in S[wet][0]],
@@ -184,6 +195,8 @@ def approach(place_id: str, places: Path = PLACES, plugin: Path = PLUGIN, db: Pa
                     g = g + wt
                     why[(wt > heavy) & (wt > 0)] = f"the place's paint ({(gkeys or {}).get(k, k)}, {k})"
                     heavy = np.maximum(heavy, wt)
+            painted = painted | ((cover >= .5) & ~(g > 0))               # a road of the place's own paint (a kit's ground paint)
+        painted, g = painted | bridged, np.where(bridged, 0.0, g)
         grassless = painted & ~(g > 0)
         grassy_why = [str(x) for x in why[painted & ~grassless][:1]]
         box = (*(S.min(0) - 600), *(S.max(0) + 600))

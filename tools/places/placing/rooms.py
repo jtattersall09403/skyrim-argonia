@@ -137,6 +137,8 @@ def main(argv: list) -> int:
         bad += row["verdict"] != "clear"
         print(f"{room}: {row['verdict']}, {row['seconds']} s; {len(row.get('stills', []))} stills" + "".join(f"\n  {i}: {w}" for i, w in (row.get("back") or {}).items())
               + "".join(f"\n  {w}" for w in [*(row.get("walking") or []), *(row.get("goods") or []), *(f"no picture: {w}" for w in row.get("undrawn") or [])]) + (f"\n  {row['said']}" if "said" in row else ""), flush=True)
+    if todo and (why := opt("--write")):       # what the session holds now goes into the place files, one save for the whole run
+        print(_look(place, "commit", "-m", why)[-600:])
     if todo and opened:            # the look this run opened goes with it, its browser too
         look.kill_daemon()
     return 1 if bad else 0

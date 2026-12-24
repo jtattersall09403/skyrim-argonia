@@ -90,6 +90,13 @@ def test_trade_sign_needs_the_trade(tmp_path):
     assert len(bad) == 1 and "town.L2" in bad[0]        # selling food is no lodging
 
 
+def test_a_sign_the_kit_left_a_place_for_reaches_across_its_court(tmp_path):
+    folk = [{"name": "Keeper", "work": {"space": "Lodge"}, "services": [{"kind": "inn-room"}]}]
+    refs = [_r("L1", INN, 6000), _r("L2", INN, 4000, kit={"id": "x", "sign": "d"}), _r("L3", INN, 6500, kit={"id": "y", "sign": "d"})]
+    bad = _faults(tmp_path, refs, folk=folk)                          # the lodge's door is at 5000, 10 m is 700
+    assert [b.split()[1] for b in bad] == ["town.L1", "town.L3"]
+
+
 def test_house_kind_sign_and_unowned_pieces(tmp_path):
     design = "| Ama's Hut | where the elders meet |\n"
     refs = [_r("C1", CLAW, 10300), _r("C2", CLAW, 5300), _r("A1", ANY, 99999)]

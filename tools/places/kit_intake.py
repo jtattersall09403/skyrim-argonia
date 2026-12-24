@@ -32,7 +32,8 @@ ROOT = Path(__file__).resolve().parents[2]
 KIT_FILE = ROOT / "newworld" / "sources" / "own" / "kit_statics.json"
 KIT_BASE = 0x0E0000          # the kit block of ArgoniaOwn.esp's pseudo keys (pack statics 00C000, banners 00D000)
 KIT_END = 0x0EFFFF
-OWN_BLOCK = {"townware": (0x0F0000, 0x0F0FFF)}     # a kit made beside the towns' has its own, so two lanes never give one key
+# a kit made beside the towns', and each light-kit city, has its own, so two lanes never give one key
+OWN_BLOCK = {"townware": (0x0F0000, 0x0F0FFF), "tsonac": (0x0F1000, 0x0F1FFF), "thorn": (0x0F2000, 0x0F2FFF)}
 PLUGIN = "ArgoniaOwn.esp"
 UNITS = 70.0
 DERIVED = Path(os.environ.get("ARGONIA_DERIVED", Path.home() / ".argonia" / "derived"))
@@ -186,6 +187,101 @@ def place_rows(draft: Path, place_id: str, prefixes: list[str], exclude: list[st
     return sorted(rows, key=lambda q: q["id"])
 
 
+DISC = {"scale": 1.6}      # our woven disc signs lie flat in their model, their face up: how one hangs on a wall
+
+
+def signs(draft: Path, place_id: str) -> list[dict]:
+    """The signs of ours a kit left a place for: a reservation whose role is `sign` and whose `note` is the piece's editor
+    id, its `pos` the middle of the sign, its `yaw` the way it looks (none: a post, stood at `pos` by its middle)."""
+    import numpy as np
+
+    from tools.places.build import angles, rotation
+    from tools.places.draft.io import mint
+    from tools.places.shape import model
+    f = ROOT / "out" / "places" / "catalogue" / "bases.jsonl"
+    want = [x for x in json.loads((draft / "reservations.json").read_text()) if x.get("role") == "sign" and x.get("note")]
+    held = {b["edid"]: b for b in map(json.loads, f.read_text().splitlines()) if b.get("edid") in {x["note"] for x in want}} if want else {}
+    if lost := {x["note"] for x in want} - set(held):
+        raise SystemExit(f"the kit left a place for signs we do not hold: {sorted(lost)}")
+    out = []
+    for x in want:
+        b, look = held[x["note"]], float(x["yaw"] or 0)
+        P = model(b["model"]).P
+        size, M = 1.0, rotation(0, 0, look)
+        if x["note"].startswith("ArgoniaSignDisc"):
+            size = DISC["scale"]
+            face = np.array([math.sin(look), math.cos(look), 0.0])            # the face, up in the model, looks out from the wall
+            up = np.array([0, 0, 1.0])
+            east = np.cross(up, face)
+            roll = rotation(1.5708, 1.05592, 3.14159).T @ up                  # the model's own up, as Helstrom's lodge has it
+            side = np.cross([0, 0, 1.0], roll)
+            M = np.column_stack([east, up, face]) @ np.column_stack([-side, roll, [0, 0, 1.0]]).T
+            if np.linalg.det(M) < 0:
+                M = np.column_stack([-east, up, face]) @ np.column_stack([-side, roll, [0, 0, 1.0]]).T
+        elif x["yaw"] is not None:
+            size = 0.8                                                        # a hung cloth: clear of the floor under it
+        mid = M @ ((P.min(0) + P.max(0)) / 2) * size
+        rot = angles(M)
+        if np.abs(rotation(*rot) - M).max() > 1e-4:
+            rot = angles(M.T)
+        row = {"id": mint(place_id, "kit-sign", x["id"]), "edid": None, "base": b["key"], "kind": "clutter" if x["yaw"] is not None else "static",
+               "pos": [round(float(v), 2) for v in np.array(x["pos"]) - mid], "rot": [round(float(v), 5) for v in rot],
+               "scale": size, "layer": "place", "flags": [], "seat": {"mode": "free"},
+               "why": f"the sign the kit left a place for at {x.get('building') or 'the street'}"}
+        row["kit"] = {"id": x["id"], "sign": x["note"], "pose": pose_key(row)}
+        out.append(row)
+        if x["note"].startswith("ArgoniaSignDisc") and not x.get("back"):    # hung from an arm, read from both ways up the street
+            face = [math.sin(look), math.cos(look)]
+            thick = float(P[:, 2].max() - P[:, 2].min()) * size
+            row["pos"] = [round(row["pos"][i] + face[i] * thick / 2, 2) for i in (0, 1)] + row["pos"][2:]
+            row["kit"]["pose"] = pose_key(row)
+            want.append({**x, "id": f"{x['id']}/back", "yaw": look + math.pi, "back": True,
+                         "pos": [x["pos"][i] - face[i] * thick / 2 for i in (0, 1)] + x["pos"][2:]})
+    return out
+
+
+PLANES = "a wall of the kit's own closed stone, hiding what stands behind it"
+
+
+def planes(draft: Path, place_id: str, height, tris=None) -> tuple[list[dict], list[str]]:
+    """The kit's occlusion planes (`occlusion.json`: `at` the middle, `wide`, `high`, `along` x or y) as rows of ours, only
+    those that hold against the pieces as they stand here (tools/places/occlusion.py). (rows, what is wrong with the rest)."""
+    from tools.places import occlusion
+    from tools.places.draft.io import mint
+    rows = []
+    for x in json.loads((draft / "occlusion.json").read_text())["planes"]:
+        rows.append({"id": mint(place_id, "kit-plane", json.dumps([x["inside"], x["at"], x["along"]])), "edid": None, "base": occlusion.PLANE,
+                     "kind": "marker", "pos": x["at"], "rot": [0, 0, round(math.pi / 2, 5) if x["along"] == "y" else 0], "scale": 1.0,
+                     "primitive": occlusion.shape(x["wide"] / 2, x["high"] / 2), "layer": "place", "flags": [], "seat": {"mode": "free"},
+                     "why": f"{PLANES}: {x['inside']}"})
+    if tris is None:
+        import numpy as np
+
+        from tools.places import footing
+        from tools.places.interiors import _solid_tris
+        there = [json.loads(ln) for ln in (ROOT / "newworld/places" / place_id / "spaces/exterior/refs.jsonl").read_text().splitlines()]
+        built = {r["id"]: {k: r.get(k) for k in ("pos", "rot", "scale")} for r in there if r.get("kit") and r.get("kind") != "door"}
+        got = [t for p in footing.scene_pieces(place_id, built)[0] if p["id"] in built and p.get("model") and p.get("m") is not None
+               and (t := _solid_tris(p)) is not None]
+        tris = np.concatenate(got) if got else np.zeros((0, 3, 3))
+    bad = occlusion.faults(rows, tris, height)
+    lost = {b.split(":")[0] for b in bad}
+    return [r for r in rows if r["id"] not in lost], bad
+
+
+def taken_again(there: list[dict], new: list[dict]) -> tuple[list[dict], list[dict], int]:
+    """A kit's rows taken in over a place that has them already: every row of ours stays, a kit row keeps its door's pair,
+    and one a hand of ours moved stays where the hand put it. (rows, the moved ones, kit rows the kit took out)."""
+    old, ids = {r["id"]: r for r in there}, {r["id"] for r in new}
+    moved = [r for r in there if (r.get("kit") or {}).get("pose") and not untouched(r) and r["id"] in ids]
+    hand = {r["id"] for r in moved}
+    ours = [r for r in there if not r.get("kit") and r["id"] not in ids]
+    gone = sum(bool(r.get("kit")) and r["id"] not in ids for r in there)
+    out = [old[r["id"]] if r["id"] in hand else {**r, **({"door": old[r["id"]]["door"]} if (old.get(r["id"]) or {}).get("door") else {})}
+           for r in new]
+    return ours + out, moved, gone
+
+
 def told(v, became: dict[str, list[str]]):
     """A record that points at a joined model, pointing at the pieces it came apart into."""
     if isinstance(v, dict):
@@ -319,11 +415,12 @@ def solid_boxes(tris, parts=()) -> list[list[float]]:
     """Each solid of a model's collision (its triangles, game units) as the box the kit's room reader takes: middle
     and size in metres, then its three axes as the columns of a matrix written by rows. `parts` is how many
     triangles each shape has (`Collision.parts`): a doorway's posts and lintel meet at their corners and are three. What
-    one shape holds is told apart by the corners it shares. A box, tilted or not, comes back exactly; any other solid is boxed about its longest level
-    edge."""
+    one shape holds is told apart by the corners it shares. A box, tilted or not, comes back exactly; any other solid stands in the
+    smallest upright box that holds it: turned along one side of its outline from above, never along its diagonal."""
     import numpy as np
     from scipy.sparse import coo_matrix
     from scipy.sparse.csgraph import connected_components
+    from scipy.spatial import ConvexHull, QhullError
     if not len(tris):
         return []
     if len(parts) > 1:
@@ -346,10 +443,16 @@ def solid_boxes(tris, parts=()) -> list[list[float]]:
                     if all(np.minimum(abs(w[:, c]), abs(w[:, c] - w[:, c].max())).max() < .01 for c in range(3)):
                         axes = e
         if axes is None:
-            d = (q[:, None] - q[None]).reshape(-1, 3)
-            d = d[abs(d[:, 2]) < .005]
-            u = d[np.argmax(np.linalg.norm(d, axis=1))] if len(d) else np.zeros(3)
-            u = u / np.linalg.norm(u) if np.linalg.norm(u) > .01 else np.array([1., 0, 0])
+            axes = np.eye(3)
+            try:
+                rim = q[ConvexHull(q[:, :2]).vertices, :2]
+            except (QhullError, ValueError):      # a line from above
+                rim = q[[0, np.argmax(np.linalg.norm(q[:, :2] - q[0, :2], axis=1))], :2]
+            side = np.roll(rim, -1, 0) - rim
+            side = side[np.linalg.norm(side, axis=1) > .005]
+            side /= np.linalg.norm(side, axis=1)[:, None]
+            size = [np.ptp(rim @ e) * np.ptp(rim @ [-e[1], e[0]]) + 1e-3 * np.ptp(rim @ [-e[1], e[0]]) for e in side]
+            u = np.r_[side[np.argmin(size)], 0] if len(side) else axes[0]
             axes = np.array([u, [-u[1], u[0], 0], [0, 0, 1]])
         if np.linalg.det(axes) < 0:
             axes = axes * [[1], [1], [-1]]
@@ -434,16 +537,99 @@ def rooms_only(export: Path, place_id: str, names: list[str], copy_of: str, name
     return lacks
 
 
+def hung(door: dict, leaf: list, two: bool = False) -> list[tuple[list[float], float]]:
+    """How a light kit's street door hangs in its room (the pose of each leaf: place in game units, turn clockwise): the
+    leaf its building wears outside, seen from within. `door` is the row of room.json's `doors`: its `position` is the
+    middle of the opening on the floor, its `arrival` turns to look into the room, counter-clockwise from +y. `leaf` is
+    the leaf's bounds; a leaf modelled from its hinge (its x from 0) stands at the jamb and runs across the opening, its
+    -y to the street as outside; a leaf modelled about its middle stands in the middle."""
+    look = -float(door["arrival"][3]) % (2 * math.pi)
+    across = (math.cos(look), -math.sin(look))
+    x, y, z = (float(v) * UNITS for v in door["position"][:3])
+    wide = float(leaf[1][0]) - float(leaf[0][0])
+    if leaf[0][0] < -wide / 4:                                   # about its middle
+        return [([round(x, 3), round(y, 3), round(z, 3)], round(look, 5))]
+    half = wide if two else wide / 2
+    return [([round(x + s * half * across[0], 3), round(y + s * half * across[1], 3), round(z, 3)], round((look + t) % (2 * math.pi), 5))
+            for s, t in (((-1, 0.0), (1, math.pi)) if two else ((-1, 0.0),))]
+
+
+def rooms_paired(export: Path, draft: Path, place_id: str, names: list[str], heads: dict, namespace: str) -> dict[str, dict]:
+    """A light-kit city's rooms with every street door paired with the exterior's leaf of the same slot, both ways, each
+    leaf of a pair with its own (`draft`: the exterior's folder, whose interactions.json says which leaf is whose).
+    `heads`: {room: {copy_of, name}}, `*` for the rest. Each piece's id comes from what it is and where it stands, so an
+    export with more pieces keeps every id of the pieces that stayed. The exterior is taken in first (`refs`)."""
+    from tools.places import kit_fires, kit_lights, kit_plants
+    from tools.places.draft.io import mint
+    from tools.places.hands import write_rows
+    data(export, namespace)
+    title = namespace.title()
+    meshes = export / "Data" / "meshes" / "Argonia" / title
+    pdir = ROOT / "newworld" / "places" / place_id
+    ext_f = pdir / "spaces" / "exterior" / "refs.jsonl"
+    ext = [json.loads(line) for line in ext_f.read_text().splitlines() if line.strip()]
+    by_kit = {(r.get("kit") or {}).get("id"): r for r in ext}
+    leaves = {}
+    for d in json.loads((draft / "interactions.json").read_text()):
+        leaves[d["slot"]] = [by_kit[i] for i in (d["id"], d.get("partner")) if i]
+    recs = {n: [json.loads((export / "rooms" / n / f).read_text()) for f in ("room.json", "survey/placements.json")] for n in names}
+    table = room_statics(export, namespace, placed=[p for _, ps in recs.values() for p in ps if (meshes / f"{p['mesh']}.nif").exists()])
+    keys = {v["kit"]: k for k, v in table.items() if v["namespace"] == namespace}
+    out = {}
+    for name, (rec, placed) in recs.items():
+        lacks = room_atlas(rec, placed, meshes, KIT_REPO / "work" / title / "atlas" / "rooms" / name)
+        rows, seen, n_doors = [], Counter(), 0
+        for p in placed:
+            if p["type"] == "DOOR":
+                continue                                          # hung below, from the record of the opening
+            at = [round(float(v), 3) for v in p["position"]]
+            what = (p["mesh"], *map(str, (round(v) for v in at)), f"{float(p['yaw']) % (2 * math.pi):.2f}")
+            seen[what] += 1
+            rows.append({"id": mint(place_id, "kit-room", name, *what, str(seen[what])), "edid": None, "base": keys[p["mesh"]],
+                         "kind": "static", "pos": at, "rot": [0, 0, float(p["yaw"])], "scale": p["scale"], "layer": "place",
+                         "flags": [], "seat": {"mode": "free"}, "kit": {"room": rec["shell"], "slot": p.get("slot")}})
+        for d in rec["doors"]:
+            outside = leaves[d["slot"]]
+            poses = hung(d, table[outside[0]["base"]]["bounds"], len(outside) == 2)
+            for i, (o, (pos, turn)) in enumerate(zip(outside, poses, strict=True)):
+                rid = mint(place_id, "kit-room", name, "door", d["slot"], str(i))
+                row = {"id": rid, "edid": None, "base": o["base"], "kind": "door", "pos": pos, "rot": [0, 0, turn], "scale": 1,
+                       "layer": "place", "flags": [], "seat": {"mode": "free"}, "kit": {"room": rec["shell"], "slot": d["slot"]},
+                       "door": {"to_space": "exterior", "to_ref": o["id"]}}
+                x, y, z, a = d["arrival"]
+                o["door"] = {**(o.get("door") or {}), "to_space": name, "to_ref": rid,
+                             "to_pos": [round(x * UNITS, 2), round(y * UNITS, 2), round(z * UNITS, 2)],
+                             "to_rot": [0, 0, round(-float(a) % (2 * math.pi), 5)]}
+                b = table[o["base"]]["bounds"]
+                ways(o, row, b[1][0] if len(outside) == 2 else (b[0][0] + b[1][0]) / 2, back=i == 1)
+                rows.append(row)
+                n_doors += 1
+        head = {**heads.get("*", {}), **heads.get(name, {})}
+        sdir = pdir / "spaces" / name
+        sdir.mkdir(parents=True, exist_ok=True)
+        (sdir / "space.json").write_text(json.dumps({"copy_of": head["copy_of"], "cut": {"empty": True},
+                                                     "name": head.get("name") or rec["title"], "kit": {"room": rec["shell"]}}, indent=1) + "\n")
+        fires = kit_fires.rows(rec.get("fires") or [], place_id, name)
+        write_rows(sdir / "refs.jsonl", rows + fires + kit_lights.rows(rec, place_id, name, fires) + kit_plants.rows(rec.get("plants") or [], place_id, name))
+        out[name] = {"pieces": len(rows) - n_doors, "doors": n_doors, "fires": len(fires), "lacks": lacks}
+    write_rows(ext_f, ext)
+    return out
+
+
 STEP_OUT = 100.0   # units: a step out from an outside door's leaf, where its way out lands (place-doors, The arrival)
 
 
-def ways(ext: dict, room_door: dict) -> None:
+def ways(ext: dict, room_door: dict, middle: float = 0.0, back: bool = False) -> None:
     """A kit door pair's ways through, each in the space it leads to: into the room at the kit's arrival (the outside
     door's `to_pos`, `to_rot`), out a step from the outside leaf on its open side, facing away from it (the room
     door's `to_pos`, `to_rot`, and the outside door's `arrival`, the same value). A kit building stands behind its
-    leaf's local +y, so its open side is local -y."""
+    leaf's local +y, so its open side is local -y. `middle`: how far along the leaf's own x the middle of its opening
+    is (0 for a leaf modelled about its middle, half its width for one modelled from its hinge)."""
     x, y, z = ext["pos"]
     t = float((ext.get("rot") or [0, 0, 0])[2])
+    x, y = x + middle * math.cos(t), y - middle * math.sin(t)
+    if back:                                                      # the second leaf of a pair hangs turned about
+        t += math.pi
     out = [round(x - STEP_OUT * math.sin(t), 2), round(y - STEP_OUT * math.cos(t), 2), round(z, 2)]
     d = room_door["door"]
     if "arrival" in d:   # an older intake wrote the room's arrival on the room's own door
@@ -452,6 +638,124 @@ def ways(ext: dict, room_door: dict) -> None:
         ext["door"].setdefault("to_rot", [0, 0, float(d.pop("arrival_yaw"))])
     d["to_pos"], d["to_rot"] = out, [0, 0, round((t + math.pi) % (2 * math.pi), 5)]
     ext["door"]["arrival"] = list(out)
+
+
+BODY = 28.0        # units: a standing body's half width, with a little room
+VIEWS = (0, 15, -15, 30, -30, 45, -45, 60, -60, 75, -75, 90, -90)
+
+
+def stand(mid, out: float, pts, floor, sees) -> tuple[list[float], float] | None:
+    """Where a player steps out of a door whose opening's middle is `mid` (on the floor) and whose open side looks along
+    `out`: the free spot nearest a step straight out with a body's room round it, 120 units open ahead and the leaf in
+    sight, and the heading. `pts`: the points of what stands near; `floor(x, y)`: the walked height there or None;
+    `sees(eye)`: whether the crosshair reaches the leaf from there. None when no spot serves."""
+    import numpy as np
+    f, s = np.array([math.sin(out), math.cos(out)]), np.array([math.cos(out), -math.sin(out)])
+    tall = pts[(pts[:, 2] > mid[2] + 30) & (pts[:, 2] < mid[2] + 125)][:, :2]
+    spots = sorted(((a, b) for a in range(40, 221, 10) for b in range(-100, 101, 10)), key=lambda v: math.hypot(v[0] - STEP_OUT, v[1]))
+    for a, b in spots:
+        at = np.array(mid[:2]) + a * f + b * s
+        if len(tall) and (np.linalg.norm(tall - at, axis=1) < BODY).any():
+            continue
+        z = floor(*at)
+        if z is None or abs(z - mid[2]) > 24 or not sees(np.array([*at, z + 110.0])):
+            continue
+        for turn in VIEWS:
+            h = out + math.radians(turn)
+            if math.cos(h - math.atan2(at[0] - mid[0], at[1] - mid[1])) < math.cos(math.radians(55)):
+                continue                                           # never looking back along the wall it came out of
+            rel = tall - at
+            ahead, across = rel @ [math.sin(h), math.cos(h)], np.abs(rel @ [math.cos(h), -math.sin(h)])
+            if not ((ahead > 0) & (ahead < 125) & (across < BODY)).any():
+                return [round(float(at[0]), 2), round(float(at[1]), 2), round(float(z), 2)], round(h % (2 * math.pi), 5)
+    return None
+
+
+def clear_ways(place: str) -> list[str]:
+    """Each street door's way out set where a body stands free of what the kit built before the door (a counter, a post),
+    and each arrival into a room turned to where the room opens. Every other arrival is left. Returns what no spot serves."""
+    import numpy as np
+
+    from tools.places import signhang
+    from tools.places.draft import doors as D
+    from tools.places.hands import write_rows
+    from tools.places.look.scene import Scene
+    pdir = ROOT / "newworld" / "places" / place
+    refs, bases, _ = D.place_inputs(place)
+    bases = D.with_catalogue(refs, bases)
+    ext_f = pdir / "spaces" / "exterior" / "refs.jsonl"
+    ext = [json.loads(x) for x in ext_f.read_text().splitlines() if x.strip()]
+    solid = [r for r in refs if r.get("kind") not in ("marker", "light", "actor", "plant", "tree", "door", "activator", "other") and not r.get("removed")]
+    short, moved = [], 0
+    for e in ext:
+        d = e.get("door") or {}
+        if not (e.get("kit") and d.get("to_space") and d["to_space"] != "exterior" and d.get("arrival")):
+            continue
+        f = pdir / "spaces" / d["to_space"] / "refs.jsonl"
+        rows = [json.loads(x) for x in f.read_text().splitlines() if x.strip()]
+        back = next(r for r in rows if r["id"] == d["to_ref"])
+        cloud = D._pose_pts(e, bases[e["base"]])[0]
+        near = [r for r in solid if (P := D._pose_pts(r, bases.get(r["base"]) or {})) is not None and len(P[0])
+                and (np.linalg.norm(P[0][:, :2] - e["pos"][:2], axis=1) < 500).any()]
+        T = [np.asarray(t).reshape(-1, 3, 3) for r in near if (t := signhang._mesh(r, bases)) is not None]
+        T = np.concatenate(T) if T else np.zeros((0, 3, 3))
+        T = T[(np.abs(T.mean(1)[:, :2] - e["pos"][:2]) < 600).all(1)]
+        P = np.concatenate([D._pose_pts(r, bases[r["base"]])[0] for r in near]) if near else np.zeros((0, 3))
+        P = P[np.linalg.norm(P[:, :2] - e["pos"][:2], axis=1) < 500]
+        yaw = float(back["door"]["to_rot"][2])
+        look = float((e.get("rot") or [0, 0, 0])[2]) + math.pi               # the open side of a kit leaf is its -y
+        if any(o is not e and (o.get("door") or {}).get("to_space") == d["to_space"] and math.dist(o["pos"], e["pos"]) < 200
+               and math.cos(float(o["rot"][2]) - float(e["rot"][2])) < 0 and o["id"] < e["id"] for o in ext):
+            look += math.pi                                                  # a pair's second leaf hangs turned about
+        mid = [*((cloud[:, :2].min(0) + cloud[:, :2].max(0)) / 2), e["pos"][2]]
+        leaf = cloud.mean(0)
+
+        def floor(x, y, T=T, z0=e["pos"][2]):
+            return D._floor_over(T, np.array([x, y, z0 + 40.0]), z0 - 40.0)
+
+        def sees(eye, T=T, leaf=leaf):
+            return not signhang._seg_hits(eye, leaf + (eye - leaf) / np.linalg.norm(eye - leaf) * 6.0, T)
+        got = stand(mid, look, P, floor, sees)
+        if got is None:
+            short.append(f"{d['to_space']}: no free spot before its street door at {mid[0]:.0f},{mid[1]:.0f}")
+        elif math.dist(got[0], d["arrival"]) > 1 or abs(math.sin(got[1] - yaw)) > .01:
+            d["arrival"], back["door"]["to_pos"], back["door"]["to_rot"] = got[0], list(got[0]), [0, 0, got[1]]
+            write_rows(f, rows)
+            moved += 1
+        sc = Scene(place, None, space=d["to_space"])
+        from tools.places import surfaces
+        from tools.places.draft import geom
+        R = [t for p in sc.pieces if p.get("model") and p.get("kind") not in ("door", "clutter", "light", "actor")
+             and geom.solid({"model": p["model"]}) for _, t in surfaces._shapes(p, sc.bases)]
+        seen = D.room_view(d["to_pos"], float(d["to_rot"][2]), np.concatenate(R), back) if R else None
+        if seen:
+            d["to_rot"] = [0, 0, round(math.radians(seen[2]), 5)]
+            moved += 1
+    for r in ext:                                                 # a post of ours (a totem) stands on the paving, clear of the kit's things
+        if not ((r.get("kit") or {}).get("sign") and r["kind"] == "static"):
+            continue
+        own = D._pose_pts(r, bases[r["base"]])[0]
+        mid, low = np.array(r["pos"], float), float(own[:, 2].min())
+        near = [q for q in solid if q["id"] != r["id"] and (P := D._pose_pts(q, bases.get(q["base"]) or {})) is not None and len(P[0])
+                and (np.linalg.norm(P[0][:, :2] - mid[:2], axis=1) < 600).any()]
+        T = np.concatenate([np.asarray(t).reshape(-1, 3, 3) for q in near if (t := signhang._mesh(q, bases)) is not None])
+        P = np.concatenate([D._pose_pts(q, bases[q["base"]])[0] for q in near])
+        wide = float(np.linalg.norm(own[:, :2] - mid[:2], axis=1).max())
+        got = sorted((math.hypot(a, b), a, b, z) for a in range(-400, 401, 25) for b in range(-400, 401, 25)
+                     if (z := D._floor_over(T, np.array([mid[0] + a, mid[1] + b, low + 60.0]), low - 200.0)) is not None)
+        pave = Counter(round(z / 8) for *_, z in got).most_common(1)[0][0] * 8 if got else 0      # the floor most of the ground there is
+        for _, a, b, z in got:
+            at = mid[:2] + [a, b]
+            tall = P[(P[:, 2] > z + 16) & (P[:, 2] < z + 150)][:, :2]
+            if abs(z - pave) < 12 and not (len(tall) and (np.linalg.norm(tall - at, axis=1) < wide + 10).any()):
+                r["pos"] = [round(float(at[0]), 2), round(float(at[1]), 2), round(float(mid[2] + z - low), 2)]
+                r["kit"]["pose"] = pose_key(r)
+                break
+        else:
+            short.append(f"no free paving for the post {r['id']}")
+    write_rows(ext_f, ext)
+    print(moved, "ways through set clear")
+    return short
 
 
 KIT_REPO = Path(os.environ.get("ARGONIA_KIT", Path.home() / "codex-city-kit-builder"))
@@ -595,6 +899,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--rooms", nargs="+", required=True)
     p.add_argument("--copy-of", default="Skyrim.esm/WhiterunAmrensHouse", help="the header cell")
     p.add_argument("--namespace", required=True)
+    p.add_argument("--draft", type=Path, help="the exterior's ProjectDraft, once taken in: every street door paired both ways")
     p = sub.add_parser("changed", help="what a change to a taken-in city's own code changed, alone")
     p.add_argument("work", type=Path, help="the folder the kit's tools/changed.py ran in")
     p.add_argument("places", nargs="+", help="each place the city was taken into, as place or place=Section,Section (the beginnings of its kit sections)")
@@ -605,7 +910,24 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("room", type=Path, help="a kit room's game folder (RoomDraft-*/<Shell>)")
     p = sub.add_parser("ways", help="write every kit door pair's ways through of a place already taken in")
     p.add_argument("place")
+    p = sub.add_parser("planes", help="a light kit's occlusion planes that hold in its walls as they stand here")
+    p.add_argument("draft", type=Path); p.add_argument("place")
+    p = sub.add_parser("clear-ways", help="every way out set clear of what stands before its door, every way in turned to the open room")
+    p.add_argument("place")
     a = ap.parse_args(argv)
+    if a.cmd == "planes":
+        from tools.places.hands import write_rows
+        from tools.places.draft.doors import place_inputs
+        rows, bad = planes(a.draft, a.place, place_inputs(a.place)[2].height)
+        f = ROOT / "newworld/places" / a.place / "spaces/exterior/refs.jsonl"
+        there = [json.loads(ln) for ln in f.read_text().splitlines() if PLANES not in ln]
+        write_rows(f, there + rows)
+        print("\n".join(bad)); print(f"{a.place}: {len(rows)} occlusion planes stand, {len(bad)} let the eye out and are left")
+        return
+    if a.cmd == "clear-ways":
+        short = clear_ways(a.place)
+        print("\n".join(short))
+        return bool(short)
     if a.cmd == "changed":
         places = {p: tuple(filter(None, s.split(","))) for p, _, s in (q.partition("=") for q in a.places)}
         got = changed(a.work, places, a.namespace, tuple(a.origin), tuple(filter(None, a.leave.split(","))))
@@ -619,9 +941,11 @@ def main(argv: list[str] | None = None) -> int:
         pdir = ROOT / "newworld" / "places" / a.place
         ext_f = pdir / "spaces" / "exterior" / "refs.jsonl"
         ext_rows = [json.loads(line) for line in ext_f.read_text().splitlines() if line.strip()]
-        n = 0
+        n, table = 0, load()
         for e in ext_rows:
             d = e.get("door") or {}
+            if e.get("base") in table and table[e["base"]]["bounds"][0][0] > -1 and d.get("to_space"):
+                raise SystemExit("a leaf modelled from its hinge has its ways written by `rooms ... --draft`")
             if not (e.get("kit") and d.get("to_space") and d["to_space"] != "exterior"):
                 continue
             f = pdir / "spaces" / d["to_space"] / "refs.jsonl"
@@ -631,6 +955,12 @@ def main(argv: list[str] | None = None) -> int:
             n += 1
         write_rows(ext_f, ext_rows)
         print(n, "door pairs given their ways through")
+        return 0
+    if a.cmd == "rooms" and a.draft:
+        meta = json.loads((ROOT / "newworld" / "places" / a.place / "place.json").read_text())
+        heads = {"*": {"copy_of": a.copy_of}, **((meta["kit"].get("rooms") or {}).get("heads") or {})}
+        for name, n in rooms_paired(a.export, a.draft, a.place, a.rooms, heads, a.namespace).items():
+            print(name, *(f"{k} {v}" for k, v in n.items() if k != "lacks"))
         return 0
     if a.cmd == "rooms":
         for name, lacks in rooms_only(a.export, a.place, a.rooms, a.copy_of, a.namespace).items():
@@ -683,12 +1013,18 @@ def main(argv: list[str] | None = None) -> int:
         from tools.places import kit_fires, kit_plants
         rows = place_rows(a.draft, a.place, a.sections, a.exclude, a.namespace)
         rows += kit_fires.outside(a.draft, a.place, a.sections, a.exclude) + kit_plants.outside(a.draft, a.place, a.sections, a.exclude)
+        rows += signs(a.draft, a.place)
         d = ROOT / "newworld" / "places" / a.place / "spaces" / "exterior"
         d.mkdir(parents=True, exist_ok=True)
+        there = [json.loads(line) for line in (d / "refs.jsonl").read_text().splitlines() if line.strip()] if (d / "refs.jsonl").exists() else []
+        rows, moved, gone = taken_again(there, rows)
         write_rows(d / "refs.jsonl", rows)
+        if there:
+            print(f"taken again: {gone} pieces the kit took out; {len(moved)} moved by a hand of ours, left where it put them"
+                  + "".join(f"\n  {r['id']} {r['kit']['id']}" for r in moved))
         for r in rows:
             if r["base"] in HELD_HIST:
-                print(f"{r['id']}: {r['why']}: {r['base']} at {r['pos']}, scale {r['scale']}")
+                print(f"{r['id']}: {r.get('why', 'a root-tree')}: {r['base']} at {r['pos']}, scale {r['scale']}")
         print(len(rows), "refs")
     return 0
 

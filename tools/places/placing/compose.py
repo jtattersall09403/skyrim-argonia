@@ -15,7 +15,7 @@ A set's part has the layout's own words, where `@` is the set's anchor and `@nam
     chance   how often the part is there (its own address in the household's seed says, so a change elsewhere
              never moves it)
     when     {household word: value or [values]}: only in such a household
-    lay      goods on it: [{"of": role or [roles], "how": "row" | "strew" | "stack" | "heap" | "one", "on": "boards" | "top"
+    lay      goods on it: [{"of": role or [roles], "how": "row" | "strew" | "show" | "stack" | "heap" | "one", "on": "boards" | "top"
              | "in" | board number, "zone": [u0, v0, u1, v1], "n", "fill", "layers", "turn", "untidy", "deep"}]
 `@wall` in a part's `walls` is the wall its anchor stands against; `ware:Name` is a piece of our own town ware. A side `@free`
 is along that wall the way there is room (out of the corner, for an anchor in one), `@other` the other way.
@@ -244,6 +244,8 @@ class Room:
                 elif how == "strew":
                     wants = [([(p, self.body(p)) for r in q["of"] for p in self.lying(r)], q["at"], q.get("turn")) for q in g.get("wants") or []]
                     got = lay.strew(ground, items, tag, self._n(g, tag), g.get("cover", 0.45), wants, g.get("most"))
+                elif how == "show":
+                    got = [q[:2] for q in lay.show(ground, items, [(p, self.body(p)) for p in self.lying(g["vessels"])], tag, g["rate"])]
                 elif how == "heap":
                     got = lay.heap(ground, items, tag, self._n(g, tag), g.get("zone"))
                 else:

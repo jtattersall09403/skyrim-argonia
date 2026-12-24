@@ -199,6 +199,16 @@ def test_a_solid_comes_back_as_its_own_box_tilted_or_not():
         assert all(np.linalg.norm(corners - p, axis=1).min() < 2e-3 for p in want.reshape(-1, 3))
 
 
+def test_a_slab_with_more_corners_than_a_box_stands_square_not_on_its_diagonal():
+    """Quay House's stair slab stood turned nineteen degrees over the floor beside it, and refused a bench and a table."""
+    import numpy as np
+    from scipy.spatial import ConvexHull
+    p = np.array([[x, y, z] for x in (0, 1.4) for y, z in ((0, 0), (0, 3), (3.6, 0), (3.6, 1.5), (1.8, 3))], float) * K.UNITS
+    (h,) = K.solid_boxes(p[ConvexHull(p).simplices])
+    r = np.reshape(h[6:], (3, 3))
+    assert np.allclose(np.sort(np.abs(r).ravel())[-3:], 1) and np.allclose(sorted(h[3:6]), [1.4, 3, 3.6])
+
+
 def test_a_doorways_posts_and_lintel_stay_three_solids():
     """They meet at their corners: joined, they were one block that shut the doorway."""
     import numpy as np
@@ -271,3 +281,198 @@ def test_a_change_takes_a_joined_model_apart_and_leaves_what_we_moved(tmp_path, 
     rows = [json.loads(line) for line in (place / "refs.jsonl").read_text().splitlines()]
     assert not got["ours"] and sorted((r["pos"][0], r.get("emittance")) for r in rows) == [(140.0, None), (140.0, None), (200.0, "night")]
     assert len({r["id"] for r in rows}) == 3            # two turned about one spot are two pieces
+
+
+def test_a_leaf_modelled_from_its_hinge_fills_its_opening_seen_from_within():
+    """Tsonac's leaves run from x 0; laid at the middle of the opening each stood half in the wall (2026-12-24)."""
+    import math
+
+    from tools.places.kit_intake import hung, ways
+    leaf, great = [[0, -6, 0], [84, 6, 163]], [[0, -8, 0], [55, 8, 227]]
+
+    def span(pose, wide):
+        (x, y, _), t = pose
+        return sorted([(round(x), round(y)), (round(x + wide * math.cos(t)), round(y - wide * math.sin(t)))])
+    south = {"position": [10, 0, 0, 0], "arrival": [10, 1, 0, 0]}                      # a door in the south wall, one looks north
+    east = {"position": [20, 5, 0, 0], "arrival": [19, 5, 0, math.pi / 2]}             # counter-clockwise: one looks west
+    assert span(hung(south, leaf)[0], 84) == [(658, 0), (742, 0)]
+    assert span(hung(east, leaf)[0], 84) == [(1400, 308), (1400, 392)]
+    assert hung(east, leaf)[0][1] == round(1.5 * math.pi, 5)                          # clockwise: west
+    a, b = hung(east, great, two=True)
+    assert span(a, 55) + span(b, 55) == [(1400, 295), (1400, 350), (1400, 350), (1400, 405)] and a[1] != b[1]
+    assert hung(south, [[-52, -11, 0], [52, 7, 160]])[0][0] == [700, 0, 0]             # one about its middle stands in the middle
+    outside = {"pos": [0, 0, 0], "rot": [0, 0, 0], "door": {}}
+    ways(outside, {"door": {}}, 42)
+    assert outside["door"]["arrival"] == [42, -100, 0]                                # out by the middle of the opening
+
+
+def test_a_light_kits_ground_and_paving_are_its_own():
+    import numpy as np
+
+    from tools.places.kit_ground import weighed
+    from tools.places.kit_land import is_paving
+    land = {"x": np.array([1280, 1408]), "y": np.array([256, 128]), "weight": np.array([[0, .5], [1, 0]])}
+    assert weighed(land) == {(11, 2), (10, 1)}
+    assert is_paving({"namespace": "tsonac", "kit": "ARGTsoGround44"}) and not is_paving({"namespace": "tsonac", "kit": "ARGTsoYardBanker"})
+    assert is_paving({"namespace": "gideon", "kit": "ARGGidYardNorth"})
+
+
+def test_a_kit_taken_in_again_leaves_our_own_rows_and_a_doors_pair():
+    from tools.places.kit_intake import pose_key, taken_again
+
+    def kit(i, x, **k):
+        r = {"id": i, "base": "b", "pos": [x, 0, 0], "rot": [0, 0, 0], "scale": 1, **k}
+        return {**r, "kit": {"id": f"k/{i}", "pose": pose_key(r)}}
+    moved = {**kit("m", 0), "pos": [50, 0, 0]}
+    there = [kit("d", 0, door={"to_space": "Home"}), moved, kit("gone", 1), {"id": "ours", "base": "sign", "pos": [1, 1, 1]}]
+    rows, hands, gone = taken_again(there, [kit("d", 9), kit("m", 7), kit("new", 3)])
+    by = {r["id"]: r for r in rows}
+    assert set(by) == {"d", "m", "new", "ours"} and gone == 1 and [r["id"] for r in hands] == ["m"]
+    assert by["d"]["pos"][0] == 9 and by["d"]["door"] == {"to_space": "Home"} and by["m"]["pos"][0] == 50
+
+
+def _wall(x0, x1, y, z0, z1, step=8.0):
+    import numpy as np
+    return np.array([[x, y, z] for x in np.arange(x0, x1 + 1, step) for z in np.arange(z0, z1 + 1, step)])
+
+
+def test_a_way_out_stands_clear_of_the_counter_before_its_door():
+    def out(pts):
+        return K.stand([0, 0, 0], 0.0, pts, lambda x, y: 0.0, lambda eye: True)
+    (x, y, _), h = out(_wall(2000, 2001, 0, 0, 100))
+    assert (x, y, h) == (0, 100, 0)                                  # nothing there: a step straight out
+    pts = _wall(-60, 60, 150, 40, 100)                               # a counter 50 in front of that step
+    (x, y, _), h = out(pts)
+    ahead, across = (pts[:, 0] - x) * math.sin(h) + (pts[:, 1] - y) * math.cos(h), abs((pts[:, 0] - x) * math.cos(h) - (pts[:, 1] - y) * math.sin(h))
+    assert not ((ahead > 0) & (ahead < 120) & (across < 25)).any()
+    assert math.cos(h - math.atan2(x, y)) >= math.cos(math.radians(55)) - 1e-6
+    assert K.stand([0, 0, 0], 0.0, pts, lambda x, y: None, lambda eye: True) is None        # no floor, no spot
+
+
+def test_a_sign_of_ours_is_no_part_of_a_street_block():
+    from tools.places import kit_blocks
+    row = {"kind": "static", "kit": {"id": "t/1"}}
+    assert kit_blocks.member(row) and not kit_blocks.member({**row, "kit": {"id": "t/1", "sign": "00GV_ArgonianTotem01"}})
+
+
+def test_the_banks_and_the_paving_of_a_kit_place_keep_the_kits_own_bound():
+    from tools.places import kit_banks, kit_land
+    from tools.places.draft import check
+    kit = {"kit": {"commit": "x"}}
+    for why in (kit_banks.WHY, kit_land.WHY):
+        assert check.land_bound({"why": why}, kit) == check.KIT_CAP
+        assert check.land_bound({"why": why}, {}) != check.KIT_CAP
+
+
+def test_a_hanging_disc_is_read_from_both_ways_up_the_street(tmp_path, monkeypatch):
+    import numpy as np
+
+    from tools.places import shape
+    from tools.places.build import rotation
+    cat = tmp_path / "out/places/catalogue"
+    cat.mkdir(parents=True)
+    (cat / "bases.jsonl").write_text(json.dumps({"edid": "ArgoniaSignDiscSmith", "key": "A.esp:1", "model": "disc.nif"}) + "\n")
+    (tmp_path / "reservations.json").write_text(json.dumps(
+        [{"id": "s1", "role": "sign", "note": "ArgoniaSignDiscSmith", "pos": [100, 200, 300], "yaw": 0.0}]))
+    monkeypatch.setattr(K, "ROOT", tmp_path)
+    monkeypatch.setattr(shape, "model", lambda m: type("M", (), {"P": np.array([[-30, -30, -2], [30, 30, 2]], float)})())
+    rows = K.signs(tmp_path, "tsonac")
+    assert len(rows) == 2 and len({r["id"] for r in rows}) == 2
+    face = [rotation(*r["rot"]) @ np.array([0, 0, 1.0]) for r in rows]
+    face = [f if abs(f[1]) > .99 else rotation(*r["rot"]).T @ np.array([0, 0, 1.0]) for f, r in zip(face, rows)]
+    assert math.isclose(float(face[0] @ face[1]), -1, abs_tol=1e-3)
+    assert (np.array(rows[0]["pos"]) - rows[1]["pos"])[:2] @ face[0][:2] > 0      # each stands on its own side
+
+
+def test_a_kits_plane_stands_only_where_its_wall_holds_it(tmp_path):
+    import numpy as np
+    (tmp_path / "occlusion.json").write_text(json.dumps({"planes": [
+        {"inside": "Hall", "at": [0, 0, 500], "wide": 400, "high": 400, "along": "y"},
+        {"inside": "Yard", "at": [9000, 0, 500], "wide": 400, "high": 400, "along": "x"}]}))
+    lo, hi = np.array([-300., -300, 0]), np.array([300., 300, 1000])       # one closed box round the first alone
+    c = np.array([[(lo, hi)[i >> k & 1][k] for k in range(3)] for i in range(8)])
+    quads = [(0, 1, 3, 2), (4, 5, 7, 6), (0, 1, 5, 4), (2, 3, 7, 6), (0, 2, 6, 4), (1, 3, 7, 5)]
+    tris = np.array([t for a, b, d, e in quads for t in ((c[a], c[b], c[d]), (c[a], c[d], c[e]))])
+    rows, bad = K.planes(tmp_path, "tsonac", None, tris)
+    assert len(rows) == 1 and rows[0]["why"].endswith("Hall") and len(bad) == 1
+    assert rows[0]["primitive"]["bounds"] == [200.0, 1.0, 200.0]
+
+
+def test_a_body_in_the_open_of_a_kits_joined_piece_stands_free(monkeypatch):
+    import numpy as np
+
+    from tools.places import seat
+    from tools.places.draft import doors
+    wall = np.array([[[0, 0, 0], [400, 0, 0], [400, 0, 300]], [[0, 0, 0], [400, 0, 300], [0, 0, 300]]], float)
+    monkeypatch.setattr(seat, "_collision_tris", lambda m: wall)
+    ref = {"model": "a.nif", "pos": [1000, 1000, 50], "rot": [0, 0, 0], "scale": 1.0}
+    assert doors.body_free(ref, [1200, 1100, 50]) and not doors.body_free(ref, [1200, 1005, 50])
+
+
+def test_a_guards_patrol_points_guard_a_threshold():
+    from tools.places import approach
+    assert approach.patrol_stops([{"patrol": {"points": [[1, 2, 3]]}, "routine": []}], []) == [[1, 2, 3]]
+
+
+def test_the_countrys_own_plants_are_no_overlap_and_ask_no_light(monkeypatch):
+    from tools.newworld.place.openpad import BANKS
+    from tools.places import check
+    from tools.places.draft import lights
+    a, b, c = ({"id": i, "space": "exterior", "pos": [0, 0, 0], **x} for i, x in (("a", {"layout": BANKS}), ("b", {"layout": BANKS}), ("c", {})))
+    monkeypatch.setattr(check, "overlap_pairs", lambda things, states=None: [(a, b), (a, c)])
+    assert [x for x in check.overlap_lines([a, b, c], []) if "stands inside" in x] == ["a stands inside c"]
+    glow = {"id": "g", "base": "King of the Murkmire.esp:046142", "kind": "plant", "layer": "place", "pos": [0, 0, 0], "rot": [0, 0, 0], "scale": 1.0}
+    assert lights.station_lights("p", [glow], {}) and not lights.station_lights("p", [{**glow, "layout": BANKS}], {})
+
+
+def test_a_kits_skirt_behind_its_terrace_wall_is_held(monkeypatch):
+    from tools.places import footing
+
+    class Wall:
+        def at(self, x, y, f):
+            return (0.0 if f == "under" else 400.0) if x >= 100 else None
+    assert footing._seamed(52, 0, 333, [("w", Wall())]) == "w" and footing._seamed(-60, 0, 333, [("w", Wall())]) is None
+
+
+def test_a_stalls_hours_run_from_its_first_stop_to_its_last():
+    from tools.places import people
+    day = [{"start": 7, "hours": 5, "kind": "work"}, {"start": 12, "hours": 1, "kind": "eat"}, {"start": 13, "hours": 6, "kind": "work"}]
+    assert people.vendor_hours(day) == (7, 19)
+
+
+def test_a_flame_under_an_ovens_dome_is_its_coals():
+    from tools.places import kit_fires as F
+    f = {"id": "c", "kind": "cook", "at": [0, 0, 0], "width": .9, "why": "dark"}
+    assert F.rows([{**f, "fixture": "ARGTsoInOven130"}], "p", "R")[0]["base"] == F.KINDS["coals"]["flame"]
+    assert F.rows([f], "p", "R")[0]["base"] == F.KINDS["cook"]["flame"]
+
+
+def test_a_city_built_to_a_programme_is_not_held_to_skyrims_count(monkeypatch, tmp_path):
+    from tools.places import populations as P
+    m = P.Measure("p", next(iter(P.RULES)) if not isinstance(P.RULES, dict) else next(r for r in P.RULES.values() if r.per_interior), 200, 0, 90, 80.0)
+    monkeypatch.setattr(P, "PROGRAMMES", tmp_path)
+    assert P.place_faults(m)
+    (tmp_path / "p.json").write_text("{}")
+    assert not P.place_faults(m)
+
+
+def test_a_split_days_two_markers_on_one_spot_are_one_stall():
+    from tools.places import check
+    def dump(second):
+        return {"factions": [{"fk": "f", "edid": "v", "vendor": True, "plvd": {"ref": "b"}, "vendor_hours": [7, 19], "buys_stolen": True}],
+                "packages": [{"fk": "p", "hour": 7, "minutes": 300, "location": "a"}], "cells": [],
+                "refs": [{"fk": "a", "space": "exterior", "pos": [1, 2, 3]}, {"fk": "b", "space": "exterior", "pos": second}]}
+    folk = [{"faction_keys": ["f"], "packages": ["p"]}]
+    assert not check.vendor_day_problems(dump([1, 2, 3]), folk)
+    assert any("its trader's package is at" in b for b in check.vendor_day_problems(dump([900, 2, 3]), folk))
+
+
+def test_a_thing_in_the_open_of_a_kits_hall_stands_in_no_wall(monkeypatch):
+    from tools.places import check
+    from tools.places.draft import doors
+    a = {"id": "a", "space": "exterior", "pos": [0, 0, 0], "kind": "furniture"}
+    b = {"id": "b", "space": "exterior", "pos": [0, 0, 0], "kind": "building", "kit": {"id": "k"}}
+    monkeypatch.setattr(check, "overlap_pairs", lambda things, states=None: [(a, b)])
+    for free in (True, False):
+        monkeypatch.setattr(doors, "body_free", lambda ref, at, free=free: free)
+        assert any("a stands inside b" in x for x in check.overlap_lines([a, b], [])) is not free

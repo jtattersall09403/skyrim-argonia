@@ -121,6 +121,13 @@ def test_approach_follows_route_skips_other_kinds_and_names_water(tmp_path, monk
     W = roadway.approach("p", tmp_path / "places", tmp_path / "plugin", db)["ways"][0]
     roadclear.world_roads.cache_clear(); roadclear._tree.cache_clear()
     assert W["no_road_approach"] and "painted" not in W
+    ways[0]["bridge"] = ["b1"]                          # a held bridge of the way's own carries it over that water
+    (pdir / "approaches.json").write_text(json.dumps({"ways": ways}))
+    (pdir / "spaces/exterior").mkdir(parents=True)
+    (pdir / "spaces/exterior/refs.jsonl").write_text(json.dumps({"id": "b1", "pos": [1000, 900, 50]}) + "\n")
+    B = roadway.approach("p", tmp_path / "places", tmp_path / "plugin", db)["ways"][0]
+    roadclear.world_roads.cache_clear(); roadclear._tree.cache_clear()
+    assert "no_road_approach" not in B and B["painted"] == 1.0
 
 
 def test_the_places_own_ground_paint_over_a_path_is_read_and_named(tmp_path):

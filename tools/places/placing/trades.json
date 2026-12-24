@@ -932,6 +932,9 @@
    },
    "cast": {
     "trade goods": [
+     "Skyrim.esm:064B2E",
+     "Skyrim.esm:064B2F",
+     "Skyrim.esm:10D666",
      "ccbgssse037-curios.esl:000D62",
      "King of the Murkmire.esp:005C43"
     ],
@@ -940,6 +943,9 @@
      "ware:OpenCrate"
     ],
     "trade shelf goods": [
+     "Skyrim.esm:064B2E",
+     "Skyrim.esm:064B2F",
+     "Skyrim.esm:10D666",
      "ccbgssse037-curios.esl:000D62",
      "King of the Murkmire.esp:005C43"
     ]

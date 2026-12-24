@@ -388,6 +388,9 @@ class Boxes:
         # a tree holds nothing up from below; a Hist's great roots are walked on like ground (furniture stands on them)
         self.tree = np.array([q.get("kind") == "tree" and "root" not in str(q.get("edid") or "").lower() for q in keep], bool)
         self.hull = np.array([vessel(q) for q in keep], bool)
+        # a city kit's piece is a whole house or 40 m of a terraced street in one model: what stands on its lower floors
+        # is far under its box's top, so the box never rules it out and its mesh decides
+        self.whole = self.hull | np.array([str(q.get("edid") or "").startswith("ArgoniaKit") for q in keep], bool)
 
     def _over(self, x, y):
         lo, hi = self.lo, self.hi
@@ -408,7 +411,8 @@ class Boxes:
         reach = REACH if reach is None else reach
         L, H = self.lo, self.hi
         return np.nonzero((L[:, 0] <= hi[0] - 1) & (lo[0] + 1 <= H[:, 0]) & (L[:, 1] <= hi[1] - 1) & (lo[1] + 1 <= H[:, 1])
-                          & (H[:, 2] >= z - tol) & ((H[:, 2] <= z + reach) | self.hull) & (L[:, 2] < z - 1) & ~self.tree)[0]
+                          & (H[:, 2] >= z - tol) & ((H[:, 2] <= z + reach) | self.whole)
+                          & ((L[:, 2] < z - 1) | (self.whole & ~self.hull & (L[:, 2] <= z + tol))) & ~self.tree)[0]
 
     def touching(self, lo, hi, gap: float = TOUCH) -> np.ndarray:
         """Indexes of the boxes (no trees) that touch or enter the box [lo, hi]: the wall or post a thing is fixed to."""
@@ -530,7 +534,33 @@ def _kept_key(p: dict, B: "Boxes", by_id: dict, near: dict, ground, tol: float) 
         cands.add(car)
     cands.discard(p["id"])
     return piecekeep.key(p, ps, sorted(cands), near, ground,
-                         (tol, REACH, FIRE_CONTACT, vessel(p), hangs(p), wall_fixed(p), car))
+                         (tol, REACH, FIRE_CONTACT, vessel(p), hangs(p), wall_fixed(p), car, "floors by triangle 2"))
+
+
+def floor_under(S, q: dict, tol: float) -> bool:
+    """Whether a level surface of the piece q, wherever among its floors, meets the underside of S (tol under its lowest
+    point to a step over it): read from q's own triangles, for a paved court is two of them and holds few cloud points."""
+    from tools.places.look.outline import model_tris
+    T = model_tris(q.get("model"))
+    if T is None or not len(T):
+        return False
+    M, low = np.asarray(q["m"], float), S.low()
+    x, y = (S.lo[:2] + S.hi[:2]) / 2
+    T = np.asarray(T, float).reshape(-1, 3) @ M[:3, :3].T + M[:3, 3]
+    T = T.reshape(-1, 3, 3)
+    T = T[(T[:, :, 0].min(1) <= x) & (T[:, :, 0].max(1) >= x) & (T[:, :, 1].min(1) <= y) & (T[:, :, 1].max(1) >= y)
+          & (T[:, :, 2].min(1) <= low + shape.STEP) & (T[:, :, 2].max(1) >= low - tol)]
+    if not len(T):
+        return False
+    u, v = T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]
+    n = np.cross(u, v)
+    k = np.abs(n[:, 2]) > shape.WALK_NZ * np.linalg.norm(n, axis=1)
+    T, u, v, n = T[k], u[k], v[k], n[k]
+    w = np.array([x, y]) - T[:, 0, :2]
+    a = (w[:, 0] * v[:, 1] - w[:, 1] * v[:, 0]) / n[:, 2]
+    b = (u[:, 0] * w[:, 1] - u[:, 1] * w[:, 0]) / n[:, 2]
+    z = T[:, 0, 2] + a * u[:, 2] + b * v[:, 2]
+    return bool(((a >= -1e-6) & (b >= -1e-6) & (a + b <= 1 + 1e-6) & (z >= low - tol) & (z <= low + shape.STEP)).any())
 
 
 def grounding(pieces: list[dict], ground, boxes: dict | None = None, tol: float = FLOAT_TOL, world=()) -> dict:
@@ -564,6 +594,9 @@ def grounding(pieces: list[dict], ground, boxes: dict | None = None, tol: float 
         if over is not None and over > tol:
             on.update(B.ids[i] for i in B.under_box(lo, hi, low, tol)          # the box first, then the meshes
                       if shape.rests_on(S, shape.posed(B.by[B.ids[i]]), tol, REACH))
+            if not on:   # a city's piece with a floor between its lowest and an awning over it: its own surface points
+                on.update(B.ids[i] for i in B.under_box(lo, hi, low, tol) if B.whole[i] and not B.hull[i]
+                          and B.ids[i] != p["id"] and floor_under(S, B.by[B.ids[i]], tol))
             on.update(feet_held(S, B, p["id"]))   # its own legs on or in a mesh: held by it (grounded if that is)
             if hangs(p):   # a lantern, a sconce, a sign: held by what its top hangs from
                 on.update(hung_from(S, B))

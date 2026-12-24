@@ -242,13 +242,15 @@ def ties(place: str, pdir: Path | None = None, db: Path = DB, art: Path = ART, d
                 cands.append(("the place", rec.place_text, set()))
             else:
                 xy = r["pos"][:2]
-                near = {s for s, at in doors if math.dist(at[:2], xy) <= REACH}
+                # a sign the city kit left a place for hangs where its street sees it, a court's width from the counter
+                reach = 2 * REACH if (r.get("kit") or {}).get("sign") else REACH
+                near = {s for s, at in doors if math.dist(at[:2], xy) <= reach}
                 if r.get("marks"):
                     near &= {r["marks"]}
                 for s in sorted(near):
                     cands.append((f"room {s}", rec.room_text(s), rec.services(s)))
                 for name, at, sv in stalls:
-                    if math.dist(at[:2], xy) <= REACH:
+                    if math.dist(at[:2], xy) <= reach:
                         cands.append((f"{name}'s stall", _text(name), sv))
             row["near"] = [c[0] for c in cands]
             for what, text, sv in cands:

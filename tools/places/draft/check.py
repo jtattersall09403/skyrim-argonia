@@ -298,6 +298,8 @@ def _check(place_id: str, bundles: Path, places: Path, gives: list | None, mode:
     reached = set()
     for d in doors:
         p = door_end(d, ends)
+        if place.get("kit") and not paths:
+            continue        # a kit's streets are its own paving, never paths of ours: `places reach` proves each door on the walking mesh
         if p is None or dist_to_paths(p, paths) > DOOR_REACH:
             bad.append(f"door {d['id']} reached by no path")
         else:
@@ -809,7 +811,9 @@ def land_bound(row: dict, place: dict) -> float:
     if row.get("by") == "ground":
         from tools.places.draft.ground import CAP
         return float((place.get("draft") or {}).get("ground_cap") or CAP)
-    if row.get("by") == "kit":   # the owner's city kit's terrain delta (kit_ground.py), bounded by the kit's own cap
+    from tools.places import kit_banks, kit_land
+    # the owner's city kit's terrain (kit_ground.py) and what lowers it to its paving and banks: the kit's own cap
+    if row.get("by") == "kit" or (place.get("kit") and row.get("why") in (kit_banks.WHY, kit_land.WHY)):
         return float((place.get("kit") or {}).get("ground_cap") or KIT_CAP)
     return float((place.get("fit") or {}).get("patch_max", 105.0))
 

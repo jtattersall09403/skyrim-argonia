@@ -1966,6 +1966,18 @@ def door_of(finding: str) -> str | None:
     return m.group(1) if m else None
 
 
+def body_free(ref: dict, at) -> bool:
+    """Whether a body stands at `at` touching nothing of a kit's piece, by its own collision: a kit joins a street, a
+    porch and a hall into one piece, whose box holds the open ground between its walls."""
+    from tools.places import build, seat
+    from tools.places.placing.geom import tris_in_box
+    tris = seat._collision_tris(ref["model"]) if ref.get("model") else None
+    if tris is None:
+        return False
+    world = tris @ np.asarray(build.rotation(*(ref.get("rot") or [0, 0, 0]))).T * float(ref.get("scale") or 1.0) + np.asarray(ref["pos"], float)
+    return not tris_in_box(world, [at[0], at[1], at[2] + 74.0], [14.0, 14.0, 48.0])
+
+
 def built_faults(ctx) -> list[str]:
     """The door check read from the built game files: every load door's partner leads back, it is persistent, it
     has its navmesh door link in its own space, its arrival is on the walking mesh and inside no other body, every room
@@ -2040,7 +2052,8 @@ def built_faults(ctx) -> list[str]:
             if o["fk"] in stands_on or o["fk"] == r["fk"]:
                 continue  # the thing the door stands on (its own building) holds the door, not the arrival
             if math.dist(at[:2], o["pos"][:2]) <= reach and stands_inside(
-                    {**o, "walk": row.get("walk"), "kind": row.get("kind"), "model": o.get("model")}, at):
+                    {**o, "walk": row.get("walk"), "kind": row.get("kind"), "model": o.get("model")}, at) \
+                    and not (row.get("kit") and body_free(o, at)):
                 bad.append(f"door {rid}: its arrival point is inside {row.get('id', o['fk'])}")
     for r in m["refs"].values():   # an auto-load door loads when a walker's feet are inside its box
         why = autoload_unreached(r, ctx["navs"], refs) or autoload_beside_a_door(r, ctx["navs"], refs)

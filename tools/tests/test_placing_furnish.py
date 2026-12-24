@@ -109,7 +109,7 @@ def test_goods_name_only_roles_and_amounts_there_are():
         return [x] if isinstance(x, str) else [] if isinstance(x, int) else [w for v in (x.values() if isinstance(x, dict) else x) for w in words(v)]
     lost = {w for part in (g["kinds"], g["own"], g["trades"]) for w in words(part)} - known
     assert lost <= {"trade shelf goods", "trade goods", "trade tools", "trade stock", "trade hung", "hung goods"}, lost
-    assert all(set(a) == {"fill", "table", "least", "cover", "most"} for a in g["amounts"].values())
+    assert all(set(a) == {"fill", "table", "least", "cover", "most", "metre"} for a in g["amounts"].values())
 
 
 def test_a_room_is_done_again_only_when_what_it_follows_from_changed(tmp_path):
@@ -221,3 +221,20 @@ def test_a_temples_chair_is_the_fine_one_and_a_poor_homes_is_not():
     from tools.places.placing import table as shapes
     assert shapes.fine("imperial poor", "temple")["chair"] == "Skyrim.esm:021375" == shapes.fine("well-off town")["chair"]
     assert not shapes.fine("imperial poor", "home") and not shapes.fine("reed lodge", "hall")
+
+
+def test_a_selling_top_is_set_out_along_its_whole_length():
+    """FruitReturn's eight metres of counter held six jars: a stall has some of every kind all along it, as many to a metre as Skyrim's."""
+    import numpy as np
+
+    from tools.places.placing import furnish, lay
+    top = np.array([[-4.0, -0.3], [4.0, 0.3]])
+    g = lay.Ground.built(lambda o, d, most=30.0: np.full(len(o), 0.08 if d[2] < 0 else most), [0, 0, 0.9], np.array([1.0, 0]), np.array([0, 1.0]), (4, 4, 0.3, 0.3))
+    items = [(b, furnish._body(b)) for b in ("Skyrim.esm:064B2E", "Skyrim.esm:064B2F", "Skyrim.esm:10D666", "_ResourcePack.esl:000119")]
+    bowl = [(b, furnish._body(b)) for b in ("_ResourcePack.esl:000116",)]
+    got = lay.show(g, items, bowl, ["t"], 5.0)
+    x = np.sort([p[0] for _, p, _ in got])
+    assert 30 <= len(got) <= 70 and np.diff([top[0, 0], *x, top[1, 0]]).max() < 0.9
+    assert {b for b, *_ in got} == {q[0] for q in (*items, *bowl)}
+    assert all(got[i][2] is None for *_, i in got if i is not None) and any(got[i][0] == bowl[0][0] for *_, i in got if i is not None)
+    assert len(lay.show(g, items, bowl, ["u"], 2.3)) < len(got)

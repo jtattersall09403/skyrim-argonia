@@ -1,0 +1,10 @@
+{
+ "copy_of": "Skyrim.esm/MarkarthTempleofDibella",
+ "cut": {
+  "empty": true
+ },
+ "name": "Listening Room",
+ "kit": {
+  "room": "ListeningRoom"
+ }
+}

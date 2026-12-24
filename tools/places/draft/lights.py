@@ -151,6 +151,7 @@ def station_lights(place_id: str, rows: list[dict], stations: dict, own=frozense
     in the base's own frame), an added station by the same table, else a forge at FORGE_OFFSET; seated `on` it.
     `own`: the ids of the lights this stage added on its last run, which never count as a source already lit (else a
     second run drops what the first added, and a third adds it again)."""
+    from tools.newworld.place.openpad import BANKS
     from tools.places.light_pairs import light_row
     by_id = {r["id"]: r for r in rows}
     out, done = [], set()
@@ -183,6 +184,8 @@ def station_lights(place_id: str, rows: list[dict], stations: dict, own=frozense
     free = [r["pos"] for r in lit if not (r.get("seat") or {}).get("on")]
     for r in rows:
         if r.get("src") or r.get("layer") != "place" or r["id"] in done or r["id"] in lit_on or r.get("removed"):
+            continue
+        if r.get("layout") == BANKS:             # the country's own plants up to the walls, as the world lays them: no light
             continue
         if (r.get("kit") or {}).get("fire"):     # a kit's fire: the kit says whether it lights, and kit_fires laid its light
             continue

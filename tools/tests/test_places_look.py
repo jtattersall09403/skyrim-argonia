@@ -1132,3 +1132,16 @@ def test_a_thin_subject_drawn_in_view_is_not_failed_for_its_area():
     small[50:52, 50:52] = 16                  # a speck: small both ways, the wall fills the rest
     s = capture.score(small, table, 16, {"pole"}, {"total": 4, "in_frame": 4}, {})
     assert s["capture"] == "failed" and "fills 0.0% of the frame" in s["why"]
+
+
+def test_what_stands_on_a_paved_court_of_a_whole_city_piece_does_not_float(monkeypatch):
+    from tools.places.look import outline
+    court = np.array([[[-500, -500, 0], [500, -500, 0], [500, 500, 0]], [[-500, -500, 0], [500, 500, 0], [-500, 500, 0]]], float)
+    monkeypatch.setattr(outline, "model_tris", lambda m, wood=False: court)
+    seat = piece("s", (0, 0, 100), (-20, -20, 0), (20, 20, 30))
+    street = {**piece("k", (0, 0, 100), (-500, -500, 0), (500, 500, 600), edid="ArgoniaKitTown_Street"), "model": "x.nif"}   # an awning far over the court
+    S = shape.posed(seat)
+    assert geom.floor_under(S, street, 24)
+    assert not geom.floor_under(shape.posed(piece("s", (0, 0, 170), (-20, -20, 0), (20, 20, 30))), street, 24)
+    B = geom.Boxes([seat, street], {q["id"]: geom.aabb(q) for q in (seat, street)})
+    assert [B.ids[i] for i in B.under_box(S.lo, S.hi, S.low(), 24) if B.ids[i] != "s"] == ["k"]

@@ -209,6 +209,66 @@ def strew(g: Ground, items: list, tag, n: int, cover: float = 0.45, wants=(), mo
     return out
 
 
+PITCH = 0.55         # metres of a counter one kind of goods takes
+HANDFUL = 1.4        # a bowl or a heap of small things is more of them than a place of jars
+SMALL = (0.24, 0.22) # across and tall: what is sold by the handful, out of a bowl or a heap
+
+
+def show(g: Ground, items: list, vessels: list, tag, rate: float):
+    """A selling top set out along its whole length, as a stall is: one kind after the other, no kind beside itself; what is
+    sold by the handful in a bowl, then in a heap on the top itself; what is larger two or three together. `rate`: how many
+    things to a metre of it (Skyrim's own stalls and shop counters: markets.py).
+    [(key, [x, y, z, yaw], which of them it lies in or on, or None)]."""
+    lo, hi = g.zone
+    ax = int(hi[1] - lo[1] > hi[0] - lo[0])
+    long, mid = float(hi[ax] - lo[ax]), float(lo[1 - ax] + hi[1 - ax]) / 2
+    n = max(1, round(long / PITCH))
+    out, order, bowls = [], [], 0
+
+    def at(along, across=0.0):
+        c = np.zeros(2)
+        c[ax], c[1 - ax] = along, mid + across
+        return c
+    for k in range(n):
+        want = int((k + 1) * rate * long / n + 0.5) - int(k * rate * long / n + 0.5)
+        if want < 1 or not items:
+            continue
+        if not order:           # every kind has its place before any has a second
+            order = sorted(range(len(items)), key=lambda q: number(tag, len(out), q, "kind"))
+            if len(order) > 1 and out and items[order[0]][0] == out[-1][0]:
+                order.append(order.pop(0))
+        key, b = items[order.pop(0)]
+        c = at(lo[ax] + long * (k + 0.5) / n, (number(tag, k, "in") - 0.5) * 0.12)
+        size = b.hi - b.lo
+        if max(size[:2]) > SMALL[0] or size[2] > SMALL[1]:
+            for q in range(max(1, min(want, 3))):
+                turn = number(tag, k, q, "turn") * 60 - 30
+                if (p := nearest(g, b, c + (0 if not q else [(number(tag, k, q, "x") - 0.5) * 0.3, (number(tag, k, q, "y") - 0.5) * 0.3]), (turn, turn + 90), PITCH)) is None:
+                    break
+                out.append((key, p, None))
+            continue
+        bowls += 1
+        fits = [v for v in vessels if min((v[1].hi - v[1].lo)[:2]) > 1.6 * max(size[:2])]
+        want, p = max(4, round(want * HANDFUL)), None
+        if bowls % 2:
+            turn = (90.0 if ax else 0.0) + (number(tag, k, "askew") - 0.5) * 24
+            for vk, vb in sorted(fits, key=lambda v: number(tag, k, str(v[0]))):        # the first of them the top is deep enough for
+                if p := nearest(g, vb, c, (turn, turn + 90), PITCH / 2):
+                    break
+        if p:
+            own = len(out)
+            out.append((vk, p, None))
+            a = math.radians(p[3])
+            inside = heap(vessel(vb), [(key, b)], [tag, k], want, over=1.1 * size[2])
+            out += [(key, [p[0] + x * math.cos(a) - y * math.sin(a), p[1] + x * math.sin(a) + y * math.cos(a), p[2] + z, yaw + p[3]], own) for _, (x, y, z, yaw) in inside]
+            continue
+        half, whole = np.full(2, min(PITCH * 0.3, 1.6 * max(size[:2]))), hi - lo       # a heap: its foot no wider than makes two layers of it
+        u, v = (c - half - lo) / whole, (c + half - lo) / whole
+        own = len(out)
+        out += [(*q, own if n else None) for n, q in enumerate(heap(g, [(key, b)], [tag, k], want, (max(u[0], 0), max(u[1], 0), min(v[0], 1), min(v[1], 1)), high=1.9 * size[2]))]
+    return out
+
+
 def _within(p, ij, slack: float = 1.5) -> bool:
     """Whether a point is over what the contact cells span (cells; their hull)."""
     if not len(ij):
@@ -345,9 +405,9 @@ def stack(g: Ground, items: list, tag, at, n: int, turn: float = 0.0, untidy: fl
     return out
 
 
-def heap(g: Ground, items: list, tag, n: int, zone=None, tries: int = 26, over: float = 0.12):
+def heap(g: Ground, items: list, tag, n: int, zone=None, tries: int = 26, over: float = 0.12, high: float = math.inf):
     """Things let fall where they come lowest: a basket filled from its floor, a pile that spreads. A thing that
-    would not stay, or would stand more than `over` proud of the vessel's rim, is not laid."""
+    would not stay, or would stand more than `over` proud of the vessel's rim, or higher than `high` over a top, is not laid."""
     lo, hi = _zone(g, zone)
     rim = float(g.first[np.isfinite(g.first)].max()) if np.isfinite(g.first).any() else 0.0
     out = []
@@ -366,6 +426,8 @@ def heap(g: Ground, items: list, tag, n: int, zone=None, tries: int = 26, over: 
                 if got is None or not got[2]:
                     continue
                 if g.z is None and got[0] + f.tall > rim + over:
+                    continue
+                if g.z is not None and got[0] + f.tall > g.z + high:
                     continue
                 if best is None or got[0] < best[0]:
                     best = (got[0], c, yaw, f)

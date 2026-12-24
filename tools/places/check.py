@@ -846,7 +846,12 @@ def overlap_lines(things: list[dict], sts: list[dict]) -> list[str]:
     """The one overlap rule's findings, worded once: the build's check runs it on the read-back, `draft check` on the
     place rows (tools/places/draft/overlap.thing), and both split off the same `draft.accepted_checks` rows."""
     from tools.places import outline_overlap as OO   # large things on their traced outlines, never their boxes
-    return [f"{a['id']} stands inside {b['id']}" for a, b in overlap_pairs(things, states=sts)] \
+    from tools.newworld.place.openpad import BANKS   # the country's own mix, as thick as the world plants it
+    from tools.places.draft.doors import body_free   # what stands in a kit's open hall stands in no wall of it
+    wild = {t["id"] for t in things if t.get("layout") == BANKS}
+    return [f"{a['id']} stands inside {b['id']}" for a, b in overlap_pairs(things, states=sts)
+            if not (a["id"] in wild and b["id"] in wild)
+            and not (b.get("kit") and not a.get("kit") and b.get("kind") in ("building", "static") and body_free(b, a["pos"]))] \
         + OO.lines(OO.pairs(things, lambda t: t.get("model"), sts)) \
         + OO.branch_lines(OO.branches(things, lambda t: t.get("model"), sts))
 
@@ -1225,6 +1230,7 @@ def held_triangles(ctx, navs: dict) -> dict:
     """{mesh key: triangles something of the place stands on}: its markers (people's stops and patrol points among
     them), furniture and door arrivals, each by the stop lookup at its own height. Streets and walks are judged by the
     streets check, which fails a point off the town's main network."""
+    from tools.places import occlusion       # a plane stands inside a wall: nobody walks to it
     plan = ctx["plan"]
     # a plain XMarker no package goes to (a quest state's enable parent, a source's own enable or map marker) is a
     # handle in the record, not a spot anyone walks to
@@ -1233,7 +1239,7 @@ def held_triangles(ctx, navs: dict) -> dict:
         return f"{what} {r.get('id') or r.get('fk')} at {[round(v) for v in r['pos'][:2]]}"
     pts = [(r["space"], r["pos"], name(r, r.get("base_edid") or r.get("kind"))) for r in plan["refs"]
            if r.get("kind") in ("marker", "furniture") and r.get("pos")
-           and not (r.get("base") == XMARKER and r.get("fk") not in went)]
+           and not (r.get("base") == XMARKER and r.get("fk") not in went) and r.get("base") != occlusion.PLANE]
     pts += [(r["space"], r["teleport"]["pos"], f"the arrival of door {r.get('id') or r.get('fk')}") for r in plan["refs"]
             if r.get("teleport")]
     pts += [("exterior", m["pos"], name(m, "stop")) for m in (plan.get("people") or {}).get("markers", []) if m.get("pos")]
@@ -1755,6 +1761,7 @@ def vendor_day_problems(dump: dict, npcs: list[dict]) -> list[str]:
     facts = {f["fk"]: f for f in dump["factions"]}
     pk = {p["fk"]: p for p in dump["packages"]}
     space = {r["fk"]: r.get("space") for r in dump["refs"]}
+    pos = {r["fk"]: r.get("pos") for r in dump["refs"]}
     cells = {c["fk"]: c.get("space") for c in dump["cells"]}
     bad = []
     for n in npcs:
@@ -1784,7 +1791,8 @@ def vendor_day_problems(dump: dict, npcs: list[dict]) -> list[str]:
             if "cell" in plvd and space.get(at) != cells.get(plvd["cell"]):
                 bad.append(f"vendor {who}: trades in {cells.get(plvd['cell'])} but at {a}:00 its trader's package is in "
                            f"{space.get(at) or 'no place'}")
-            elif "ref" in plvd and at != plvd["ref"]:
+            elif "ref" in plvd and at != plvd["ref"] and not (     # each work stop has a marker of its own, two on one spot for a split day
+                    pos.get(at) and pos.get(at) == pos.get(plvd["ref"]) and space.get(at) == space.get(plvd["ref"])):
                 bad.append(f"vendor {who}: trades at {plvd['ref']} but at {a}:00 its trader's package is at {at}")
     return bad
 

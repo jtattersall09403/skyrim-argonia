@@ -51,6 +51,7 @@ LOGS_OF_ITS_OWN = "brazier"     # a hearth whose kit modelled its logs takes the
 def rows(fires: list[dict], place: str, space: str) -> list[dict]:
     """The flame and the light of each fire, as rows of ours. The outside's `at` is in world units, a room's in metres."""
     from tools.places.draft.io import mint
+    from tools.places.kit_lights import STREET
     outside = space == "exterior"
     unit, bad, out = 1.0 if outside else UNITS, [], []
     for f in fires:
@@ -60,6 +61,8 @@ def rows(fires: list[dict], place: str, space: str) -> list[dict]:
             continue
         if f["kind"] == "hearth" and f.get("own_logs"):
             k = {**k, **{x: KINDS[LOGS_OF_ITS_OWN][x] for x in ("flame", "bed", "high", "scale")}}
+        if f["kind"] == "cook" and "oven" in str(f.get("fixture") or "").lower():    # under a dome the flame would stand through it
+            k = {**k, "flame": KINDS["coals"]["flame"]}
         size = 1.0
         if "bed" in k:
             size = float(f.get("width") or 0) * UNITS / k["bed"]
@@ -80,7 +83,8 @@ def rows(fires: list[dict], place: str, space: str) -> list[dict]:
             return {"id": mint(place, "kit-fire", space, str(f["id"]), part), "edid": None, "base": base, "kind": kind,
                     "pos": [round(v, 2) for v in pos], "rot": [0, 0, round(turn, 5) if part == "flame" else 0],
                     "scale": round(scale, 3), "layer": "place", "flags": [], "seat": {"mode": "free"},
-                    "kit": {"fire": f["id"], "burns": f["kind"]}}
+                    "kit": {"fire": f["id"], "burns": f["kind"]},
+                    **({"emittance": STREET["emittance"]} if kind == "light" and base == STREET["base"] else {})}   # brighter by night
         if "flame" in k:
             out.append(row("flame", k["flame"], "other", at, size))
         if "plain" in k and f.get("light"):

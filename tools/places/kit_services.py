@@ -74,12 +74,16 @@ def table(place: str, draft: Path | None = None, places: Path = PLACES, kit_file
     if draft:
         secs = {s for s in bld} | {r["kit"].get("section") for r in refs if r.get("kit")}
         for x in json.loads((draft / "reservations.json").read_text()):
-            if x.get("section") in secs:
-                bld[x["section"]]["roles"][x.get("role") or "?"] += 1
+            # a light kit says the building a spot belongs to, or none for the street
+            sec = x["section"] if "section" in x else x.get("building") or "streets"
+            if "section" not in x or sec in secs:
+                bld[sec]["roles"][x.get("role") or "?"] += 1
         for x in json.loads((draft / "interactions.json").read_text()):
             sec = (x.get("slot") or "").split("/")[0]
             if sec in secs and x.get("role") == "entry":
                 bld[sec]["doors"] += 1
+            elif x.get("role") == "entry" and sec not in secs:
+                bld[x["slot"].split("/", 1)[1].split(".")[0]]["doors"] += 1
     out = {"buildings": [{"section": s, "signs": v["signs"], "banners": v["banners"], "stations": dict(v["stations"]), "roles": dict(v["roles"]),
                           "doors": v["doors"]} for s, v in sorted(bld.items())
                          if v["signs"] or v["banners"] or v["stations"] or v["roles"] or v["doors"]],

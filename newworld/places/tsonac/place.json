@@ -1,0 +1,364 @@
+{
+ "place_id": "tsonac",
+ "source_id": "kit.tsonac",
+ "kind": "kit",
+ "kit": {
+  "repo": "jtattersall09403/codex-city-kit-builder",
+  "branch": "build/tsonac-exterior",
+  "commit": "4f70706",
+  "rooms": {
+   "branch": "build/tsonac-interior",
+   "commit": "011748e8",
+   "heads": {
+    "*": {
+     "copy_of": "Skyrim.esm/WhiterunAmrensHouse"
+    },
+    "Xanmeer": {
+     "copy_of": "Skyrim.esm/MarkarthTempleofDibella",
+     "name": "The Xanmeer"
+    },
+    "TreeMindersHall": {
+     "copy_of": "Skyrim.esm/MarkarthTempleofDibella"
+    },
+    "ListeningRoom": {
+     "copy_of": "Skyrim.esm/MarkarthTempleofDibella"
+    },
+    "HighWatch": {
+     "copy_of": "Skyrim.esm/SolitudeCastleDour"
+    },
+    "LowWatch": {
+     "copy_of": "Skyrim.esm/SolitudeCastleDour"
+    },
+    "QuayHouse": {
+     "copy_of": "Skyrim.esm/WhiterunBanneredMare"
+    },
+    "SapSeller": {
+     "copy_of": "Skyrim.esm/WhiterunArcadiasCauldron"
+    },
+    "CarversYard": {
+     "copy_of": "Skyrim.esm/WhiterunBelethorsGeneralGoods"
+    },
+    "MasonEast": {
+     "copy_of": "Skyrim.esm/WhiterunBelethorsGeneralGoods",
+     "name": "Skeel-Ixta's House"
+    },
+    "MasonWest": {
+     "name": "Tzalak-Ru's House"
+    },
+    "ElderWest": {
+     "name": "Xaleeth-Kur's House"
+    },
+    "ElderEast": {
+     "name": "Oxu-Meela's House"
+    },
+    "SmokeHouse": {
+     "copy_of": "Skyrim.esm/WhiterunWarmaidens"
+    },
+    "Wheelwright": {
+     "copy_of": "Skyrim.esm/WhiterunWarmaidens"
+    },
+    "ApothecaryStores": {
+     "copy_of": "Skyrim.esm/WhiterunBelethorsGeneralGoods"
+    },
+    "RaftStore": {
+     "copy_of": "Skyrim.esm/WhiterunBelethorsGeneralGoods"
+    },
+    "CartStore": {
+     "copy_of": "Skyrim.esm/WhiterunBelethorsGeneralGoods"
+    },
+    "FruitReturn": {
+     "copy_of": "Skyrim.esm/WhiterunBelethorsGeneralGoods"
+    }
+   }
+  },
+  "namespace": "tsonac",
+  "sections": [
+   "Tsonac/"
+  ],
+  "why": "built whole by the owner's city kit (owner, #131); taken in by place-kit-intake",
+  "hists": [
+   "tsonac/2e8df066802b924f"
+  ],
+  "glass": "lantern"
+ },
+ "similar": [],
+ "ground": {
+  "sha": "6e94076910a3f00c7eca91cf62a31b26cea6030f68932d53560cd541c04b0426"
+ },
+ "sap": {
+  "none": [
+   {
+    "on": "tsonac.TJRPZ16Y8WPKEAJTE672QBY4NY",
+    "why": "the sleeping Hist fills the kit's ring of carved stone steps, its roots on the stone: no ground is left to hold a pool, and the ring itself is the place of blessing"
+   },
+   {
+    "on": "tsonac.R939N8CH9P46TYXWM873C4Q0H8",
+    "why": "a young root-tree of the same sleeping Hist, in the walled bed behind the Dream Lodgings: the bed is the kit's own stone and earth"
+   }
+  ]
+ },
+ "draft": {
+  "room_names": {
+   "ApothecaryStores": {
+    "name": "Resin Stores",
+    "why": "the kit's room, by the name the city's design gives it"
+   },
+   "CaravanHouse": {
+    "name": "Caravan House",
+    "why": "the kit's room, by the name the city's design gives it"
+   },
+   "CartStore": {
+    "name": "Cart Store",
+    "why": "the kit's room, by the name the city's design gives it"
+   },
+   "CarversHomes": {
+    "name": "Carvers' Homes",
+    "why": "the kit's room, by the name the city's design gives it"
+   },
+   "CarversYard": {
+    "name": "Carvers' Yard",
+    "why": "the kit's room, by the name the city's design gives it"
+   },
+   "CookRow": {
+    "name": "Cook Row",
+    "why": "the kit's room, by the name the city's design gives it"
+   },
+   "DreamLodgings": {
+    "name": "Dream Lodgings",
+    "why": "the kit's room, by the name the city's design gives it"
+   },
+   "ElderEast": {
+    "name": "Oxu-Meela's House",
+    "why": "the kit's room, by the name the city's design gives it"
+   },
+   "ElderWest": {
+    "name": "Xaleeth-Kur's House",
+    "why": "the kit's room, by the name the city's design gives it"
+   },
+   "FruitReturn": {
+    "name": "Fruit Arcade",
+    "why": "the kit's room, by the name the city's design gives it"
+   },
+   "GamMeeshHouse": {
+    "name": "Gam-Meesh's House",
+    "why": "the kit's room, by the name the city's design gives it"
+   },
+   "HighWatch": {
+    "name": "High Watch",
+    "why": "the kit's room, by the name the city's design gives it"
+   },
+   "HuntersHouse": {
+    "name": "Hunters' House",
+    "why": "the kit's room, by the name the city's design gives it"
+   },
+   "ListeningRoom": {
+    "name": "Listening Room",
+    "why": "the kit's room, by the name the city's design gives it"
+   },
+   "LowWatch": {
+    "name": "Low Watch",
+    "why": "the kit's room, by the name the city's design gives it"
+   },
+   "MarketHomes": {
+    "name": "Market Homes",
+    "why": "the kit's room, by the name the city's design gives it"
+   },
+   "MasonEast": {
+    "name": "Skeel-Ixta's House",
+    "why": "the kit's room, by the name the city's design gives it"
+   },
+   "MasonWest": {
+    "name": "Tzalak-Ru's House",
+    "why": "the kit's room, by the name the city's design gives it"
+   },
+   "QuarryBunks": {
+    "name": "Quarry Bunks",
+    "why": "the kit's room, by the name the city's design gives it"
+   },
+   "QuarryHouse": {
+    "name": "Quarrymen's House",
+    "why": "the kit's room, by the name the city's design gives it"
+   },
+   "QuayHouse": {
+    "name": "Quay House",
+    "why": "the kit's room, by the name the city's design gives it"
+   },
+   "RaftStore": {
+    "name": "Raft Store",
+    "why": "the kit's room, by the name the city's design gives it"
+   },
+   "SapSeller": {
+    "name": "The Sap-Seller",
+    "why": "the kit's room, by the name the city's design gives it"
+   },
+   "SmokeHouse": {
+    "name": "Smokehouse",
+    "why": "the kit's room, by the name the city's design gives it"
+   },
+   "TreeMindersHall": {
+    "name": "Tree-Minders' Hall",
+    "why": "the kit's room, by the name the city's design gives it"
+   },
+   "Wheelwright": {
+    "name": "Wheelwright",
+    "why": "the kit's room, by the name the city's design gives it"
+   },
+   "Xanmeer": {
+    "name": "The Xanmeer",
+    "why": "the kit's room, by the name the city's design gives it"
+   }
+  },
+  "plan": {
+   "source": "Custom from the owner's city kit (codex-city-kit-builder, cities/tsonac): the outside from build/tsonac-exterior, 27 rooms from build/tsonac-interior, taken in as built (place-kit-intake). No source place is carried, so nothing is pruned or relabelled. Ours are the ground under it, the Hist, the plants, the river bridge that joins the world's Thorn road to the Thorn Gate, the people, light, stock, signs and talk.",
+   "look": [
+    {
+     "line": "a stepped pyramid at the head of a paved square, a sleeping Hist in a ring of carved steps before it",
+     "by": "the kit's Xanmeer, Hist Square and Hist ring; the held Hist model in the ring"
+    },
+    {
+     "line": "joined flat-roofed stone houses on terraces, with red and blue-green painted bands, vines and roof troughs",
+     "by": "the kit's 26 other buildings and streets; the held plants in its troughs and beds"
+    },
+    {
+     "line": "stone stairs down to a market and a raft quay on the river",
+     "by": "the kit's Water Stair, North Quay Stair, Bank Walk, Lower and Upper Market and Raft Quay"
+    },
+    {
+     "line": "whose the city is: the elders'",
+     "by": "the elders' watch at both gates and the carved totems beside them; the Sisei-Xul's banner at the Tree-Minders' Hall alone"
+    }
+   ],
+   "gives": [
+    {
+     "kind": "boat-stop",
+     "by": "Meesh-Ralai at the kit's raft, the raft quay"
+    },
+    {
+     "kind": "trader-general",
+     "by": "Tuxa-Leel in the Carvers' Yard"
+    },
+    {
+     "kind": "trader-blacksmith",
+     "by": "Gam-Meesh at the open forge in Hearth Court"
+    },
+    {
+     "kind": "forge",
+     "by": "the kit's forge at the point forge-forge"
+    },
+    {
+     "kind": "anvil",
+     "by": "at the point forge-anvil"
+    },
+    {
+     "kind": "grindstone",
+     "by": "at the point forge-grindstone"
+    },
+    {
+     "kind": "armour-workbench",
+     "by": "at the point forge-armour"
+    },
+    {
+     "kind": "tanning-rack",
+     "by": "by the Hunters' House, the point tanning-rack"
+    },
+    {
+     "kind": "trader-apothecary",
+     "by": "Meekta-Xol in the Sap-Seller"
+    },
+    {
+     "kind": "alchemy-lab",
+     "by": "in the Sap-Seller"
+    },
+    {
+     "kind": "trader-spells",
+     "by": "Tsixa-Neel in the Tree-Minders' Hall"
+    },
+    {
+     "kind": "trainer",
+     "by": "Akeeta-Sul (Alteration) at the Tree-Minders' Hall; Gam-Meesh (Smithing) at the forge"
+    },
+    {
+     "kind": "trader-innkeeper",
+     "by": "Haj-Tulei in the Quay House; Veelah-Mai at the fruit stall in the Upper Market"
+    },
+    {
+     "kind": "inn-room",
+     "by": "the Quay House"
+    },
+    {
+     "kind": "cooking-pot",
+     "by": "the Quay House hearth"
+    },
+    {
+     "kind": "shrine-blessing",
+     "by": "the ring round the sleeping Hist, the point hist-blessing"
+    },
+    {
+     "kind": "communion",
+     "by": "Akeeta-Sul, for the deed under the Xanmeer"
+    },
+    {
+     "kind": "rootworm-stop",
+     "by": "Uta-Xeel beside the ring of mud on the quay, the points root-ring and root-caller"
+    }
+   ],
+   "structures": [
+    {
+     "structure": "kit",
+     "what": "every piece the kit built for Tsonac (369 outside, 27 rooms)",
+     "verdict": "kept",
+     "why": "a kit-built place is taken in as built (decision 0043): nothing pruned, moved or swapped"
+    }
+   ],
+   "indoors": {
+    "kind": "city",
+    "services": "the programme's table (newworld/sources/programmes/tsonac.json)",
+    "day": "half the city works out of doors at the stone, the quay, the market and the gates; the rest in their own house's trade or the Xanmeer",
+    "buildings": "27 rooms, each with its household or its workers"
+   },
+   "hostiles": []
+  }
+ },
+ "agent_saves_applied": [
+  "agent-20261224T033700",
+  "agent-20261224T045722"
+ ],
+ "stations": {
+  "added": [
+   {
+    "station": "anvil",
+    "id": "tsonac.1YCZH1A7WWHT3H8MPQZ28S10WM",
+    "base": "Skyrim.esm:01A2AD",
+    "space": "exterior",
+    "by": "tsonac.B5W8KE1TR6C74P340C05VKYAD1"
+   },
+   {
+    "station": "grindstone",
+    "id": "tsonac.ZFJKS0CQGCC3KXRVDD0QT06F09",
+    "base": "Skyrim.esm:06E9C2",
+    "space": "exterior",
+    "by": "tsonac.B5W8KE1TR6C74P340C05VKYAD1"
+   },
+   {
+    "station": "armour-workbench",
+    "id": "tsonac.37RJKFZJ92A60671FM2EPM7DQ1",
+    "base": "Skyrim.esm:0D932F",
+    "space": "exterior",
+    "by": "tsonac.B5W8KE1TR6C74P340C05VKYAD1"
+   },
+   {
+    "station": "tanning-rack",
+    "id": "tsonac.4AKMD3V7P3MWGEHHHD8CKMWMDB",
+    "base": "King of the Murkmire.esp:0AAE85",
+    "space": "exterior",
+    "by": "tsonac.FDQ1GD32SDQSGJXS55YN5SVMFQ"
+   }
+  ],
+  "found": {
+   "shrine": [
+    "tsonac.TJRPZ16Y8WPKEAJTE672QBY4NY"
+   ]
+  },
+  "missing": []
+ }
+}

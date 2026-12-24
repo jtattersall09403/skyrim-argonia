@@ -1,0 +1,405 @@
+{
+ "buildings": [
+  {
+   "section": "ApothecaryStores",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "CaravanHouse",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "CartStore",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "CarversHomes",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 2
+  },
+  {
+   "section": "CarversYard",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {
+    "smoke": 1,
+    "fire": 1,
+    "sign": 1
+   },
+   "doors": 1
+  },
+  {
+   "section": "CookRow",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {
+    "smoke": 1
+   },
+   "doors": 1
+  },
+  {
+   "section": "DreamLodgings",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "ElderEast",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "ElderWest",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "Forge",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {
+    "smoke": 1,
+    "fire": 1,
+    "sign": 1
+   },
+   "doors": 0
+  },
+  {
+   "section": "FruitReturn",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "GamMeeshHouse",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "HighWatch",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "HuntersHouse",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {
+    "hide frame": 1,
+    "sign": 1
+   },
+   "doors": 1
+  },
+  {
+   "section": "ListeningRoom",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "LowWatch",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "LowerMarket",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {
+    "market stall": 6,
+    "hide frame": 1,
+    "sign": 1
+   },
+   "doors": 0
+  },
+  {
+   "section": "MarketHomes",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 2
+  },
+  {
+   "section": "MasonEast",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "MasonWest",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {
+    "shop shelf": 4
+   },
+   "doors": 1
+  },
+  {
+   "section": "QuarryBunks",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "QuarryHouse",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {
+    "hide frame": 1
+   },
+   "doors": 1
+  },
+  {
+   "section": "QuayHouse",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {
+    "sign": 1
+   },
+   "doors": 1
+  },
+  {
+   "section": "RaftStore",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "SapSeller",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {
+    "shop shelf": 3,
+    "sign": 1
+   },
+   "doors": 1
+  },
+  {
+   "section": "SmokeHouse",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {
+    "smoke": 1,
+    "hide frame": 1
+   },
+   "doors": 1
+  },
+  {
+   "section": "ThornCauseway",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {
+    "sign": 1
+   },
+   "doors": 0
+  },
+  {
+   "section": "TreeMindersHall",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {
+    "sign": 1
+   },
+   "doors": 2
+  },
+  {
+   "section": "Tsonac/outdoors/cart-pass",
+   "signs": [],
+   "banners": [],
+   "stations": {
+    "ARGTsoYardHandCart": 1
+   },
+   "roles": {},
+   "doors": 0
+  },
+  {
+   "section": "Tsonac/outdoors/hearth-court",
+   "signs": [],
+   "banners": [],
+   "stations": {
+    "ARGTsoYardHandCart": 1
+   },
+   "roles": {},
+   "doors": 0
+  },
+  {
+   "section": "Tsonac/quay",
+   "signs": [],
+   "banners": [],
+   "stations": {
+    "ARGTsoCartStore": 1,
+    "ARGTsoRaftStore": 1,
+    "ARGTsoRaft": 1
+   },
+   "roles": {},
+   "doors": 0
+  },
+  {
+   "section": "WestWay",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {
+    "sign": 1
+   },
+   "doors": 0
+  },
+  {
+   "section": "Wheelwright",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 1
+  },
+  {
+   "section": "Xanmeer",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {
+    "fire": 6
+   },
+   "doors": 1
+  },
+  {
+   "section": "street",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {
+    "fire": 8
+   },
+   "doors": 0
+  },
+  {
+   "section": "streets",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {
+    "planter": 215,
+    "water": 9,
+    "planting": 40,
+    "hist": 1,
+    "tree": 1,
+    "rootworm": 1,
+    "stone stack": 3,
+    "stall goods": 8,
+    "stall keeper": 8,
+    "falling water": 2,
+    "seat": 10,
+    "bedroll": 1
+   },
+   "doors": 0
+  }
+ ],
+ "stations": [
+  {
+   "id": "tsonac.7EBPJ9H962K9D6V0F4VCMC7024",
+   "section": "Tsonac/quay",
+   "model": "ARGTsoCartStore",
+   "pos": [
+    129353.0,
+    147712.0,
+    496.0
+   ]
+  },
+  {
+   "id": "tsonac.E7FPA48JR4MGW5DTKNMAWHQSZ0",
+   "section": "Tsonac/quay",
+   "model": "ARGTsoRaftStore",
+   "pos": [
+    131017.0,
+    147040.0,
+    496.0
+   ]
+  },
+  {
+   "id": "tsonac.EDBSMY9HYDF71B3A0QMQW409TT",
+   "section": "Tsonac/outdoors/cart-pass",
+   "model": "ARGTsoYardHandCart",
+   "pos": [
+    130636.0,
+    147347.0,
+    496.02
+   ]
+  },
+  {
+   "id": "tsonac.G500XKACRVWY3CG4HE8RYS0BT1",
+   "section": "Tsonac/outdoors/hearth-court",
+   "model": "ARGTsoYardHandCart",
+   "pos": [
+    128165.0,
+    146976.0,
+    688.03
+   ]
+  },
+  {
+   "id": "tsonac.ZW319BB8P1E5VMCVE2C4JN3P9F",
+   "section": "Tsonac/quay",
+   "model": "ARGTsoRaft",
+   "pos": [
+    131052.0,
+    144716.0,
+    -8.0
+   ]
+  }
+ ],
+ "signs": []
+}

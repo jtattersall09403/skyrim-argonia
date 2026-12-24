@@ -13,12 +13,12 @@ front, tops, seats and beds). A piece the table lacks is measured and added by u
 
 **The run.**
 
-    python -m tools.places.placing rooms <place> --from <folder of room folders> [--rooms A,B]
+    python -m tools.places.placing rooms <place> --from <folder of room folders> [--rooms A,B] [--write "<why>"]
     python -m tools.places.placing rooms <place> --from <outdoors folder> --draft <ProjectDraft> [--rooms A,B]
 
 The rooms' shells are taken in first (`place-kit-intake` section 4). Each room or space is placed, proved, applied to the
 look session, drawn with its real pieces from its best eyes, and hung in the gallery with a caption that counts what the
-picture shows. Only what changed since the last run is done again. Run one city at a time: the renderer takes a core and more while
+picture shows; `--write` then puts the whole run into the place files as one save. Only what changed since the last run is done again. Run one city at a time: the renderer takes a core and more while
 it draws, and the run closes the look it opened when it ends. One room alone is `placing furnish <place> <room>
 --from <its folder>`; one space is `placing space <place> <space> --from <its folder> --draft <ProjectDraft>`.
 
@@ -29,6 +29,13 @@ it draws, and the run closes the look it opened when it ends. One room alone is 
   first and in sight, with fewer of the general kind beside them (`story.json`: the words, and the held things that are
   each); a word nobody holds a loose piece for is said back by row id, and the builder makes it as a fixed thing or
   says another. The same words stand in the kit's `kits/core/furnish/words.json`: change both together;
+- which make stands for a plain word: in a temple, a hall and a well-off house a chair, bench, table, bed or cupboard is
+  the finer held make of the same size (`words.json`, `fine`); hill stone and reed lodges keep the plain one;
+- where it is drawn from: a room by the eyes that show most of it, a temple, hall, court or inn from its door and then by
+  its builder's own views; never with one piece over a third of the picture or a surface nearer than a metre;
+- how a selling top is set out (`goods: for sale` on a counter, a stall or a table): some of every kind all along it, small
+  things in a bowl or a heap, jars two or three together, as many to a metre as Skyrim's shop counters and stalls hold
+  (`goods.json`, `amounts`, `metre`; measured by `placing.markets --counters`). A counter with no goods row stays bare;
 - what gives way: a bed or a layout a hand of ours stood there before, and the spots and ways the bare shell was first
   drawn with. The room's reserves, stairs and doors stand;
 - how each thing lies: as Skyrim's own cells lay it (`resting.json`, measured from every placement we hold; `python -m

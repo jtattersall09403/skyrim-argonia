@@ -32,6 +32,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 DB = ROOT / "newworld" / "story" / "data" / "db"
 PLACES = ROOT / "newworld" / "places"
+PROGRAMMES = PLACES.parent / "sources" / "programmes"
 QUESTS = ROOT / "newworld" / "story" / "quests"
 TALK = ROOT / "newworld" / "story" / "talk"
 
@@ -217,6 +218,9 @@ def place_faults(m: Measure) -> list[str]:
     r = m.rule
     if r is None or m.count == 0 or m.place_id in OWED:
         return []
+    if (PROGRAMMES / f"{m.place_id}.json").exists():     # a city built to a programme: each person cast from its own beds and works
+        return [f"{m.place_id}: {m.per_interior:.1f} people per interior ({m.count} in {m.interiors}), over {PER_INTERIOR:g}"] \
+            if r.per_interior and m.interiors and m.per_interior > PER_INTERIOR else []
     bad = []
     if r.hi < m.count <= r.ceiling:
         bad.append(f"{m.place_id}: {m.count} people ({m.people} of its own, {m.quest} placed by quests), over the "

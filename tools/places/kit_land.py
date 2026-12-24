@@ -20,15 +20,22 @@ from tools.kits.economy import blocks as K
 from tools.places.kit_intake import ROOT, UNITS, load
 
 GROUND = re.compile(r"(Yard|Lane|Pav|Street|Plaza|Path|Road|Setts|Flags)(?!.*(Wall|Rail|Lamp|Sign))")
+# a light kit names its paving pieces its own way (Tsonac's are its ground by square, and its `Yard` pieces are furniture)
+OF_KIT = {"tsonac": re.compile(r"^ARGTsoGround\d")}
 CLEAR, STEP, WHY = 4.0, 128, ("the land lowered to lie under the kit's paving (python -m tools.places.kit_land)")
+
+
+def is_paving(row: dict) -> bool:
+    """Whether a kit static (a row of kit_statics.json) is a piece people walk on."""
+    return bool(OF_KIT.get(row.get("namespace"), GROUND).search(row.get("kit") or ""))
 
 
 def paving(places: list[str]) -> np.ndarray:
     """Points on the paving's upward faces, world units."""
     table, geo, out = load(), {}, []
     for r in (r for p in places for r in K.rows_of(p)):
-        name = table.get(r["base"], {}).get("kit", "")
-        if not GROUND.search(name):
+        t = table.get(r["base"], {})
+        if not is_paving(t):
             continue
         f = K.model_file(r, table)
         if f not in geo:

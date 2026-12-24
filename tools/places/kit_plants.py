@@ -14,7 +14,8 @@ found in the other mods. A kind or a size this table lacks stops the intake.
 
 A plant stands only on bare earth, in a pot or a bed, or in a joint of the paving that the space's record marks as planted
 (`fixture` `joint`, with `why`), never with its foot on paving or a floor: `footing`, which the draft check runs, reads
-what lies under each foot from the real triangles."""
+what lies under each foot from the real triangles.
+A kit's root-tree that is a Hist is listed by its plant id in place.json's `kit.hists` and becomes the held Hist."""
 from __future__ import annotations
 
 import argparse
@@ -53,16 +54,43 @@ KINDS = {
 TREES = {"banana", "slim", "tree", "tallpalm"}
 
 
+LOWER = .8     # how much lower than asked a plant may stand to keep inside its `wide`: a way's room is worth more than its top
+
+
 def choose(plant: dict) -> dict | None:
-    """The held plant for one row: of its kind, able to be that tall within its scales and inside `wide`."""
+    """The held plant for one row, with the `size` it is laid at: of its kind, able to be that tall within its scales and
+    inside `wide`; where none is, the one that comes nearest that height inside `wide`, down to LOWER of it."""
     t, w = float(plant.get("tall") or 0), plant.get("wide")
-    fit = [k for k in KINDS[plant["kind"]] if k["scale"][0] - .01 <= t / k["tall"] <= k["scale"][1] + .01
-           and (k.get("pot") or not plant.get("fixture")) and (not w or k["across"] * t / k["tall"] <= float(w) * 1.05)]
-    return fit[int(hashlib.sha1(str(plant["id"]).encode()).hexdigest(), 16) % len(fit)] if fit else None
+    able, near = [k for k in KINDS[plant["kind"]] if k.get("pot") or not plant.get("fixture")], []
+    for k in able:
+        top = min(t / k["tall"], k["scale"][1] + .01, float(w) * 1.05 / k["across"] if w else 9e9)
+        if top >= k["scale"][0] - .01 and top * k["tall"] >= LOWER * t:
+            near.append({**k, "size": top})
+    fit = [k for k in near if k["size"] * k["tall"] >= t - 1e-6]
+    if fit:
+        return fit[int(hashlib.sha1(str(plant["id"]).encode()).hexdigest(), 16) % len(fit)]
+    return max(near, key=lambda k: k["size"] * k["tall"], default=None)
 
 
-def rows(plants: list[dict], place: str, space: str) -> list[dict]:
-    """A held plant for each row, as a row of ours. The outside's `at` is in world units, a room's in metres."""
+# how far each held Hist's crown reaches from its trunk at scale 1 (the 90th percentile of its model's points), units
+HIST_REACH = {"King of the Murkmire.esp:035B34": 752, "King of the Murkmire.esp:035B35": 875, "King of the Murkmire.esp:0D72B7": 560,
+              "King of the Murkmire.esp:0D72B8": 236, "King of the Murkmire.esp:0D72B9": 155}
+
+
+def held_hist(tall: float, wide: float | None = None) -> dict:
+    """The held Hist for a kit's root-tree (owner, 2026-12-23: every Hist tree is our owned model)."""
+    import math
+
+    from tools.places.kit_intake import HELD_HIST
+    if wide:                                                      # the slimmest tree that serves where the kit left little room
+        base = min(HELD_HIST, key=lambda b: abs(HIST_REACH[b] * tall * UNITS / HELD_HIST[b] - wide * UNITS / 2))
+        return {"base": base, "size": tall * UNITS / HELD_HIST[base]}
+    base = min(HELD_HIST, key=lambda b: abs(math.log(tall * UNITS / HELD_HIST[b])))
+    return {"base": base, "size": tall * UNITS / HELD_HIST[base]}
+
+
+def rows(plants: list[dict], place: str, space: str, hists: set[str] | frozenset = frozenset()) -> list[dict]:
+    """A held plant for each row, as a row of ours; the held Hist nearest the height for an id in `hists`. The outside's `at` is in world units, a room's in metres."""
     from tools.places.draft.io import mint
     unit, bad, out = 1.0 if space == "exterior" else UNITS, [], []
     for p in plants:
@@ -73,12 +101,12 @@ def rows(plants: list[dict], place: str, space: str) -> list[dict]:
         if p.get("fixture") == "joint" and not p.get("why"):
             bad.append(f"{who}: planted in a joint of the paving, and does not say where the space's record marks it (`why`)")
             continue
-        k = choose(p)
+        k = held_hist(float(p["tall"]), p.get("wide")) if p["id"] in hists else choose(p)
         if k is None:
             bad.append(f"{who}: no held {p['kind']} is {p.get('tall')} m tall" + (f" within {p['wide']} m" if p.get("wide") else "")
                        + (" in a pot" if p.get("fixture") else ""))
             continue
-        size = float(p["tall"]) / k["tall"]
+        size = k["size"]
         turn = p.get("turn")
         spin = -float(turn) if turn is not None else int(hashlib.sha1(f"{p['id']}/turn".encode()).hexdigest(), 16) % 6283 / 1000
         x, y, z = (float(v) * unit for v in p["at"])
@@ -152,8 +180,12 @@ def outside(draft: Path, place: str, prefixes: list[str] | None = None, exclude:
     from tools.places.kit_intake import in_sections
     f = draft / "plants.json"
     got = json.loads(f.read_text()) if f.exists() else []
+    meta = ROOT / "newworld" / "places" / place / "place.json"
+    hists = set((json.loads(meta.read_text()).get("kit") or {}).get("hists") or []) if meta.exists() else set()
+    if lost := hists - {x["id"] for x in got}:
+        raise SystemExit(f"{place}: place.json's kit.hists lists plants the kit no longer has: {sorted(lost)}")
     return rows([x for x in got if not (prefixes and x.get("section")) or in_sections(x["section"], prefixes, exclude or [])],
-                place, "exterior")
+                place, "exterior", hists)
 
 
 def main(argv: list[str] | None = None) -> int:

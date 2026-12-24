@@ -36,6 +36,9 @@ def gather() -> dict[str, dict]:
     return out
 
 
+TWIN = "~nograss"
+
+
 def world_ltex() -> dict[str, dict]:
     """Every land texture the world file defines for a ground material (`ltex:<material>` in world_formids.json,
     ANW_Ground_<material>, its diffuse from texture.py MATERIALS), whether or not a cell a bundle carries uses it yet:
@@ -52,9 +55,10 @@ def world_ltex() -> dict[str, dict]:
     out = {}
     for name, v in ids.items():
         mat = name[5:] if name.startswith("ltex:") else None
+        mat, twin = (mat[:-len(TWIN)], TWIN) if mat and mat.endswith(TWIN) else (mat, "")    # the same look with no grass
         if mat in MATERIALS:
             out[f"ArgoniaNewWorld.esm:{int(str(v), 16):06X}"] = {
-                "edid": f"ANW_Ground_{mat}", "plugin": "ArgoniaNewWorld.esm",
+                "edid": f"ANW_Ground_{mat}{twin}", "plugin": "ArgoniaNewWorld.esm",
                 "diffuse": "textures/" + MATERIALS[mat][2].replace("\\", "/").lower()}
     return out
 

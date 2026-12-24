@@ -222,6 +222,7 @@ def patrol_stops(guards: list[dict], refs: list[dict]) -> list:
     where = {r.get("id"): r.get("pos") for r in refs if r.get("pos")}
     out = []
     for g in guards:
+        out += (g.get("patrol") or {}).get("points") or []
         for s in g.get("routine") or []:
             at = s.get("at") or {}
             if s.get("kind") != "patrol" or at.get("space") not in (None, "exterior"):
@@ -267,6 +268,7 @@ def faults(place: str, ctx: dict | None = None, sight: bool = True, blockers: di
         return []
     A = ctx.get("file")
     paths = {p["id"]: p for p in ctx.get("paths") or []}
+    kit_built = (ctx.get("place") or {}).get("kind") == "kit"
     streets = [p for p in paths.values() if p.get("kind") == "street"]
     out: list[str] = []
     mk = ctx.get("marker")
@@ -358,6 +360,8 @@ def faults(place: str, ctx: dict | None = None, sight: bool = True, blockers: di
         missing = [i for i in w.get("streets") or [] if i not in paths]
         if missing:
             out.append(f"A3 street: way {w['id']} names streets that are not in paths.jsonl: {missing}")
+        if not run and kit_built and not paths:
+            continue       # its streets are the kit's own paving: `places reach` proves each way over the walking mesh
         if not run:
             out.append(f"A3 street: way {w['id']} has no street from its threshold to the heart")
             continue
@@ -446,7 +450,6 @@ def faults(place: str, ctx: dict | None = None, sight: bool = True, blockers: di
                 out.append(f"A5 lights: {p.get('name') or p['id']} on way {w['id']} runs {L / M:.0f} m (from {s0 / M:.0f} m) "
                            f"with no light within {LIGHT_REACH / M:.0f} m: a lamp post or a brazier every {LIGHT_GAP / M:.0f} m at most")
     # A6 (a kit-built place's signs are the owner's own, kept as placed and never added to: place-signs)
-    kit_built = (ctx.get("place") or {}).get("kind") == "kit"
     signs = [r["pos"] for r in ctx.get("refs") or [] if "SIGN" in str(r.get("id")) or SIGNISH.search(f"{r.get('model') or ''} {r.get('edid') or ''}")]
     way_streets = [paths[i]["points"] for w in ways for i in w.get("streets") or [] if i in paths]
     seen = set()

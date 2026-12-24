@@ -481,8 +481,10 @@ def plan(P: dict, S: dict, ids, facts: dict, notes: list[str]) -> dict:
                                        "rot": [0.0, 0.0, 0.0], "cell": None})
                 where = vendor_where(p, who, place_at, g)
                 # its hours are the work stops at the place it trades, as a Skyrim keeper's package in the shop
-                at_where = [st for st in p.get("routine", []) if st.get("kind") == "work" and st.get("at")
-                            and (st["at"].get("space", "exterior") == where.get("cell")
+                works = [st for st in p.get("routine", []) if st.get("kind") == "work" and st.get("at")]
+                spot = max(works, key=lambda st: float(st.get("hours") or 0))["at"].get("pos") if works else None   # a stall, by its point
+                at_where = [st for st in works if (st["at"].get("space", "exterior") == where.get("cell")
+                                 or ("ref" in where and spot and st["at"].get("pos") == spot)
                                  or ("ref" in where and place_at(st["at"], f"{who}:{p['routine'].index(st)}") == where["ref"]))]
                 start, end = vendor_hours(at_where or p.get("routine", []))
                 fk = ids(f"fact:vendor:{who}:{g}")

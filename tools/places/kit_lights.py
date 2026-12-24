@@ -157,8 +157,10 @@ def windows(place: str, glass: str = WINDOW, write: bool = False) -> int:
 
 
 def glows(model: Path, glass: str) -> bool:
-    """Whether the glass wears a picture to glow by: its file named twice in the model, as picture and as glow map."""
-    return model.read_bytes().lower().count(f"\\{glass}.dds".encode()) >= 2
+    """Whether the glass wears a picture to glow by: its file named twice in the model, as picture and as glow map,
+    or a glow map of its own beside it (`<glass>_g`, a light kit's)."""
+    b = model.read_bytes().lower()
+    return b.count(f"\\{glass}.dds".encode()) >= 2 or f"\\{glass}_g.dds".encode() in b
 
 
 def outside(place: str, glass: str = GLASS, write: bool = False) -> int:

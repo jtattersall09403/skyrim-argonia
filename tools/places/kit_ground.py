@@ -126,6 +126,18 @@ def faces(Z, feet: set, x0: int, y0: int) -> dict[tuple[int, int], float]:
     return out
 
 
+def namespace(place: str, places: Path | None = None) -> str:
+    """The kit a place's models come from (`argonia/<namespace>/`), as its place.json says."""
+    f = (places or ROOT / "newworld" / "places") / place / "place.json"
+    return str((json.loads(f.read_text()).get("kit") or {}).get("namespace") or "gideon").lower()
+
+
+def weighed(land: dict) -> set[tuple[int, int]]:
+    """The patch region of a light kit's LAND.npz, which comes with no terrain_delta: every vertex its blend weighs."""
+    j, i = np.nonzero(np.asarray(land["weight"]) > 0)
+    return {(int(land["x"][b]) // STEP, int(land["y"][a]) // STEP) for a, b in zip(j.tolist(), i.tolist())}
+
+
 def grounded_feet(place: str, land: dict) -> set[tuple[int, int]]:
     """The grid vertices under one place's kit pieces wherever a piece meets the ground: the corners of every 128-unit
     square holding a cell of a piece's underside (shape.posed, the footing check's per-model field) within 200 units
@@ -135,9 +147,9 @@ def grounded_feet(place: str, land: dict) -> set[tuple[int, int]]:
     from tools.places.look.scene import Scene
     x0, y0 = int(land["x"][0]) // STEP, int(land["y"][0]) // STEP
     Z = land["z"]
-    squares = set()
+    squares, ns = set(), namespace(place)
     for p in Scene(place, None, space="exterior").pieces:
-        if "argonia/gideon/" not in str(p.get("model", "")).lower() or not geom.solid(p):
+        if f"argonia/{ns}/" not in str(p.get("model", "")).lower() or not geom.solid(p):
             continue
         S = shape.posed(p)
         U = S.cells("under") if S is not None else np.zeros((0, 3))
@@ -181,7 +193,7 @@ def merged(text: str, rows: list[dict]) -> tuple[str, int]:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="kit_ground")
-    ap.add_argument("npz", type=Path)
+    ap.add_argument("npz", type=Path, nargs="?", help="terrain_delta's terrain-applied.npz; a light kit has none, its LAND's weight is the region")
     ap.add_argument("--pin", nargs=3, action="append", required=True, metavar=("PLACE", "X", "Y"))
     ap.add_argument("--write", action="store_true", help="write each place's land.jsonl (its kit rows replaced)")
     ap.add_argument("--only", nargs="*", help="write only these places (the others' cells are still given away)")
@@ -190,17 +202,19 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--feet-of", nargs="*", default=[], help="places of this tree whose kit pieces' feet to read")
     ap.add_argument("--band", type=int, default=BAND)
     a = ap.parse_args(argv)
+    if not a.npz and not a.land:
+        ap.error("give terrain-applied.npz, or --land for a light kit")
     from tools.places.heavy_lock import heavy_lock
     with heavy_lock(f"places kit_ground {','.join(p for p, _, _ in a.pin)}", world="none"):   # the world's land read whole
         return _run(a)
 
 
 def _run(a) -> int:
-    z = np.load(a.npz)
+    z = np.load(a.npz) if a.npz else None
     pins = {p: (float(x), float(y)) for p, x, y in a.pin}
     if a.land:
         land = dict(np.load(a.land))
-        region = {(int(round(x / STEP)), int(round(y / STEP))) for x, y, d in
+        region = weighed(land) if z is None else {(int(round(x / STEP)), int(round(y / STEP))) for x, y, d in
                   zip(np.ravel(z["X"]), np.ravel(z["Y"]), np.ravel(z["applied"])) if np.isfinite(d) and round(d * UNITS / 8.0)}
         feet = set()
         for f in a.feet:

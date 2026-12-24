@@ -1,13 +1,18 @@
 # Tsonac: state
 
-**What it is.** The Stone-Sleepers' one city, being built whole by the city kit: the outside on its branch
-`build/tsonac-exterior`, the rooms on `build/tsonac-interior`. Nothing is taken in yet.
+**What it is.** The Stone-Sleepers' one city, built whole by the city kit and taken in from its branches
+`build/tsonac-exterior` (af2637b9, plant rows 4f707060) and `build/tsonac-interior` (011748e8). 0,0 of the kit is the
+place's pin; water 0.
 
-**Done.** The programme (`newworld/sources/programmes/tsonac.json`, exported to the kit repo's main), with what is
-still missing in the kit's build. The record, `design.md` and the promise rows agree with it. `runner.json`: several,
-light; the Sisei-Xul's banner on the Tree-Minders' Hall only.
+**Done.** The outside (340 pieces, 31 leaves, 9 signs, plants, fires, street lights), 27 rooms with every door paired,
+the ground patch and paint, the road and rope bridge to the Thorn Gate, the country up to the walls, wild life off the
+city's cells. 48 people with days, spots on the walking mesh and four patrols. Quest 7's spots. 79 of 83 promises built.
 
-**Next, at the intake** (`place-kit-intake`): `python -m tools.places programme check tsonac --kit <outside> --kit
-<rooms>` shows no line; the people are cast from the programme's people rows (`place-people`); the world's Thorn road
-is joined to the kit's gate; the design's row in `newworld/sources/styles/place_designs.jsonl` is compared with what
-is built; `runner.json` takes the kit's room ids.
+**Open promises.** p18, the communion, is the quest's. p22, the hall's and the inn's music, is made by `hall-music`.
+
+**Kit faults sent back.** The cornices and post caps have no underside, so sky shows through the head of a wall from
+the street (`kits/arnesian/sleeper_kit.py`, `crown` and `post`). The next hand-over also has climbers and 58 street
+things. Take it in by `refs`, then `clear-ways`, `draft clearance` and the draft check; never by `rooms`, which would
+write over the furnishing.
+
+**Decisions.** `design.md`. `kit_lights --outside --write` is not run here: the kit's 18 street lights are its own.

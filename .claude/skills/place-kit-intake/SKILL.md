@@ -30,8 +30,19 @@ what `docs/light-kit.md` in the kit repository (section 4) lists: models and bas
 fires, plants, lights, ground, far models, reserved spots, spaces, expected counts and its cost against the budget. Read the handover
 against that list first; a thing that is missing goes back to the kit agents, never made up here. The remake takes one
 to four minutes. `statics` and `refs` below read a light kit's one `refs.jsonl` as they read the first kit's
-`refs/cy*.jsonl`. A city's occlusion planes (`occlusion.json` or
-`occluders.json`) go in only wholly inside closed solids, biggest first, at most 45 in any 25 cells
+`refs/cy*.jsonl`.
+
+A light kit is taken in from worktrees of your own, one for the outside and one for the rooms, each inside a folder of
+its own (the rooms' export writes to `work/<City>` beside its checkout). `ARGONIA_KIT` names that kit's folder and
+`ARGONIA_DERIVED` a models folder of your own, so an intake never changes the models a running build reads; copy both
+over the shared ones just before the landing. In our worktree link `out/Argonia.esp` to the main tree's, or the plugin
+cannot be written. Commit the place's files as soon as they exist and read them back with
+`git ls-tree -r HEAD newworld/places/<place>`: an exclude line in the shared `.git/info/exclude` hides a new folder
+without a word.
+
+A city's occlusion planes (`occlusion.json`) go in once its pieces and ground stand:
+`python -m tools.places.kit_intake planes <ProjectDraft> <place>` lays each one that is wholly inside closed solids here
+and prints those that are not. A kit hands over at most 45 in any 25 cells, the biggest first
 (`docs/design/skyrim-asset-methods.md`, 2.9).
 
 The first kit's pieces (`kits/core/fabric.py`: Gideon, Castle Giovesse, South Watch and all their rooms) have two
@@ -109,7 +120,8 @@ A Hist tree in our world is always the held model (King of the Murkmire's `HistT
 Hist is a stand-in, under a name that ends in `Hist` (`ThornHist`). `refs` puts the held Hist nearest its height in
 its place, at its foot, turn and height, whether the stand-in has a model of its own or none, and prints each one. Look at every one: its trunk must stand clear of what
 the kit built round it, read from the real triangles, and where another held Hist fits the kit's space better, swap the
-base. Then give it its sap pool (`place-grounds`). `draft check` fails a kit's own Hist model left standing.
+base. Where its bed is narrower than a walker's way round it, the slimmest held Hist of that height is taken
+(`kit_plants.held_hist`). Then give it its sap pool (`place-grounds`). `draft check` fails a kit's own Hist model left standing.
 
 Before the first plan, extract the place's ground bundle wide enough for its land rows
 (`python -m tools.places extract --ground <place> --radius-m <m>`: the farthest land cell's corner from the pin). The
@@ -197,7 +209,13 @@ height is an underside, never an origin), its turn and its extent. Each spot is 
 authored for its room, placed by code: by `place-interiors` (beds, chests, seats), `place-stock` (what is in them), `place-light` and `place-story`, as any
 room of ours is furnished. Every door, hatch and gate leaf the kit built (its DOOR rows and their slots) is the
 kit's, never placed, moved, swapped or fitted by us, and an opening it left without a leaf stays as built
-(`place-doors`, rule 3).
+(`place-doors`, rule 3). A light kit models its leaf from the hinge; `refs` hangs it by its own edge, and every door of
+a room is paired, the second and the third with the first.
+
+`python -m tools.places.kit_intake clear-ways <place>` then gives each door its way: what stands in the first steps out
+of a leaf is moved aside, each arrival looks into the open room or street, and each signpost stands on the paving. Run
+it after every `refs`. The plugin is refused while an inn has no bed to rent, so the inn is the first room furnished; until
+then `build --keep-going` gives the walking mesh the people's spots need.
 
 A bed or a seat the kit modelled itself is taken in as furniture, never as a static: nobody can lie or sit on a static.
 Its row (`kits/core/furnish/made/<city>.json` in the kit) says `enter`, and `lie` or `sit`.
@@ -261,7 +279,7 @@ Giovesse, South Watch) read one grid, so one formula gives every place the same 
      `newworld/sources/world_formids.json`: the kit's earth track is our `earth_track`, gravel track our
      `gravel_track`), whether or not the place's ground bundle lists it yet (the studio's land table holds every world
      ground material, `tools/places/assets/land.world_ltex`, and the draft check refuses a paint key that table
-     lacks). A light kit says its ground in plain words (`want`, `ground`: "trodden dark earth"): `paint_rows` takes a
+     lacks). A stroke's breadth is its `size`, in units. A light kit says its ground in plain words (`want`, `ground`: "trodden dark earth"): `paint_rows` takes a
      table of those words to our keys, each chosen by looking at the texture. Only an id the world lacks takes our
      nearest, by its look against the kit's draft.
    - Under paving: every land vertex beneath the kit's streets, yards and squares is painted with a grassless texture
@@ -286,7 +304,9 @@ Giovesse, South Watch) read one grid, so one formula gives every place the same 
    paint) inside the footprint, and delete or paint out the wet end the place replaces. A place that is one end of a
    road between two places (a fort and its city) lays the whole of the road on its own ground, through the gates the
    kit gives it. Prove it once the walking mesh is built: `python -m tools.places reach <place> --from <the world
-   road's dry point> --to <the gate>`, and from gate to gate.
+   road's dry point> --to <the gate>`, and from gate to gate. Where a river lies between the road and the gate, the gate stays where the kit built it
+   and the road comes to it by a held bridge: its spans meet pier to pier, and the way's row in `approaches.json`
+   lists their ids under `bridge`, so the checks carry the road over the water.
 9. The open country's calm animals and critter spawners that stand on the place's cells (its `land.jsonl`), and its
    wild plants wherever the place moved the ground 15 units or more (`ecology.place.ground_moved`; the place's edge cells
    too: `python -m tools.newworld.ecology.patch lane --removes` lists each plant left with its base and cell), are taken
@@ -334,6 +354,10 @@ Giovesse, South Watch) read one grid, so one formula gives every place the same 
    e. `blocks` with the same `--mend` and `--write` makes the game models and the place's `kit_blocks.json`. A piece
       changed later is drawn alone, right but dear, until this step runs again.
 
+A light kit places its own street lights, one row each in `fires.json`: `kit_fires` lays them and gives them the night,
+so `kit_lights --outside --write` is not run for it. Its windows still take their night glow
+(`kit_lights <place> --windows --window <the kit's glass> --write`).
+
 ## 6. Records to what is built
 
 Read the kit's own list of differences (its site docs) and our records of each place; where they disagree, the
@@ -352,7 +376,9 @@ Read it with the building names before the cast is designed (`place-design`, The
 place's call of who runs it and its `the_state` entries first): it is the place's list of services, each staffed,
 and its things are given out by `place-design`, Built things first (an empty pitch is made up from the kit's own
 pieces there); a travel server stands at the boat or stop the kit built. The kit's signs are kept as it
-placed them (`place-signs`, A kit-built place's signs), and the draft check `kitsigns` judges them against this file.
+placed them (`place-signs`, A kit-built place's signs); where a light kit leaves a spot for a sign of ours
+(`reservations.json`, role `sign`), `refs` hangs the held piece it asks for, a trade disc on an arm with a second one
+at its back so it reads from both ways up the street; and the draft check `kitsigns` judges them against this file.
 Make it again whenever the kit's commit changes.
 
 ## 8. Its people on its floors

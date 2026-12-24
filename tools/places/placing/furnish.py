@@ -23,6 +23,7 @@ from .lay import number
 
 HERE = Path(__file__).parent
 MOVED = 0.05         # a piece that comes to stand this far from where the kit's check had it is said
+SOLD = 7             # kinds on a selling top: the middle of Skyrim's own shop counters (newworld/sources/life/skyrim_counters.json)
 VARIED = 5           # fewer shapes than this on one top read as one thing copied
 OPEN = ("King of the Murkmire.esp:08EADD", "ware:DeepBasket", "ware:OpenCrate")      # what is seen into from above
 MUST = ("bed",)      # what a room is never without, said `must` or not
@@ -197,10 +198,11 @@ def things(record: dict, furnish: dict, room, laid_out: dict) -> list:
     return out
 
 
-def spread(room, name: str, much: dict, seed: str, items: list, most=None) -> list:
+def spread(room, name: str, much: dict, seed: str, items: list, most=None, vessels=None) -> list:
     """What stands on a top built into the room: each of its boards read as a surface from the drawn triangles
     (lay.Ground.built), then things in twos and threes where there is room for them, as thick as `much` says.
-    items: [(base, Body)]. [(base, pose, the way it may slide)]."""
+    With `vessels` it is a selling top (lay.show). items: [(base, Body)]. [(base, pose, the way it may slide, None)], and for one in a bowl or
+    on a heap [(base, its place from there, None, which of the list that is)]."""
     from . import lay as goods_
     p = room.part(name)
     a = p.get("turn", 0.0)
@@ -222,9 +224,17 @@ def spread(room, name: str, much: dict, seed: str, items: list, most=None) -> li
     for b, top in enumerate(boards):
         g = goods_.Ground.built(cast, [*at[:2], top], t, f, (w / 2, w / 2, d / 2, d / 2))
         area = float(np.isfinite(g.first).sum()) * goods_.CELL ** 2
-        for base, (x, y, zz, yaw) in goods_.strew(g, items, [seed, b], max(much["least"], min(30, round(area * much["table"]))), much["cover"], most=most):
-            xy = at[:2] + t * x + f * y
-            out.append((base, [float(xy[0]), float(xy[1]), zz, float(np.degrees(a)) + yaw], [float(t[0]), float(t[1])]))
+        got = goods_.show(g, items, vessels, [seed, b], much["metre"]) if vessels is not None else [
+            (*q, None) for q in goods_.strew(g, items, [seed, b], max(much["least"], min(30, round(area * much["table"]))), much["cover"], most=most)]
+        first = len(out)
+        for base, (x, y, zz, yaw), into in got:
+            if into is None:
+                xy = at[:2] + t * x + f * y
+                out.append((base, [float(xy[0]), float(xy[1]), zz, float(np.degrees(a)) + yaw], [float(t[0]), float(t[1])], None))
+            else:                # in its bowl or on its heap: said from there, so it goes where that goes
+                ox, oy, oz, turn = got[into][1]
+                c, s, dx, dy = np.cos(np.radians(turn)), np.sin(np.radians(turn)), x - ox, y - oy
+                out.append((base, [float(dx * c + dy * s), float(dy * c - dx * s), float(zz - oz), yaw - turn], None, first + into))
     return out
 
 
@@ -254,7 +264,8 @@ def size(base: str) -> tuple:
 
 def ranged(t, bases: list, fill: float, seed: str) -> list:
     """What a run of goods along a wall is made of: tall things at its back and smaller ones before them, or things hung
-    side by side, each at its own real size, together in groups. [(base, pose, the way it may slide)]."""
+    side by side, each at its own real size, together in groups. [(base, pose, the way it may slide, None)], and for one in a bowl or
+    on a heap [(base, its place from there, None, which of the list that is)]."""
     wide, deep, tall = t.piece["size"]
     hung = t.piece["kind"] == "hung"
     out_, back = t.way("-y"), t.way("+y")                 # into the room, and to the wall
@@ -444,7 +455,7 @@ def goods(furnish: dict, room, roles: dict, table: dict | None = None) -> tuple[
         thing over and over; only what the top has the depth for."""
         got: list = []
         for q in [*(kind.get(where) or ()), *([table["own"]["any"]] if kind.get(where) and where in ("top", "boards", "counter") else ())]:
-            if len(dict.fromkeys(b for v in got for b in shapes[v])) >= VARIED:
+            if len(dict.fromkeys(b for v in got for b in shapes[v])) >= (SOLD if kind is kinds["for sale"] else VARIED):
                 break
             got += [v for v in (q if isinstance(q, list) else [q])
                     if v in roles and v not in got and (deep is None or any(min(size(b)[:2]) < deep - 0.02 for b in shapes[v]))]
@@ -509,6 +520,8 @@ def goods(furnish: dict, room, roles: dict, table: dict | None = None) -> tuple[
                 row = dict(of=of, why=r.get("why") or r["goods"], untidy=0.6, most=kind.get("most", much["most"]))
                 if shelf:
                     row.update(how="row", on="boards" if w.get("board") is None else w["board"], fill=max(much["fill"], 0.5), mixed=len(of) > 1)
+                elif r["goods"] == "for sale":
+                    row.update(how="show", on="top", vessels="show bowl", rate=much["metre"])
                 else:       # a table is used: things in twos and threes where hands left them, never ranks from edge to edge
                     row.update(how="strew", on="top", n=count(area(at), much), cover=much["cover"])
                     if mine and not own:
@@ -516,12 +529,14 @@ def goods(furnish: dict, room, roles: dict, table: dict | None = None) -> tuple[
                 lay.setdefault(at, []).append(row)
         else:
             of = own or with_his(pick(kind, "counter"))
-            laid_out = spread(room, at, much, r["id"], [(b, _body(b)) for q in of or [] for b in shapes[q]], kind.get("most", much["most"])) if of else []
+            laid_out = spread(room, at, much, r["id"], [(b, _body(b)) for q in of or [] for b in shapes[q]], kind.get("most", much["most"]),
+                              [(b, _body(b)) for b in shapes["show bowl"]] if r["goods"] == "for sale" else None) if of else []
             if of and not laid_out:
                 odd.append(f"{r['id']}: nothing of it fits on '{at}'")
-            for n, (base, pose, along) in enumerate(laid_out):
+            for n, (base, pose, along, into) in enumerate(laid_out):
                 built.append(as_it_lies(dict(id=f"{r['id']}.{n + 1}", base=base, role="goods", optional=True, why=r.get("why") or r["goods"],
-                                       put_at=dict(pose=pose, on=None, along=along, built=True), takes=held)))
+                                       takes=held, **(dict(put_at=dict(pose=pose, on=None, along=along, built=True)) if into is None else
+                                                      dict(on=f"{r['id']}.{into + 1}", laid=[round(v, 4) for v in pose])))))
         if not of:
             odd.append(f"{r['id']}: this palette has no piece for {r['goods']}")
     for i, t in room.things.items():

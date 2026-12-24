@@ -1,5 +1,5 @@
 {
- "about": "What a room's builder means by a kind of goods, for furnish.py: the roles laid by where they lie. `boards` and `top` are laid in rows by lay.py, `counter` stands on a top built into the room, `floor` is a run along a wall and `wall` a run hung on it. `trades` says otherwise for a room that serves that need, and `roles` adds pieces the palettes have no word for. The first role the room's trade or palette has a piece for is used, a list means they are mixed. `own` is what a home's people leave about without its being said: a place laid at a table, what is kept by a bed, what is in an open basket. `amounts`: how much of a run or a row is filled, the fewest things on a top, how many to a square metre of it, and the share of it they may cover.",
+ "about": "What a room's builder means by a kind of goods, for furnish.py: the roles laid by where they lie. `boards` and `top` are laid in rows by lay.py, `counter` stands on a top built into the room, `floor` is a run along a wall and `wall` a run hung on it. `trades` says otherwise for a room that serves that need, and `roles` adds pieces the palettes have no word for. The first role the room's trade or palette has a piece for is used, a list means they are mixed. `own` is what a home's people leave about without its being said: a place laid at a table, what is kept by a bed, what is in an open basket. `amounts`: how much of a run or a row is filled, the fewest things on a top, how many to a square metre of it, and the share of it they may cover; `metre`: how many things to a metre of a selling top, out of bowls and heaps along its whole length (Skyrim's shop counters 2.3, its stocked stalls 5 and at most 9.1: newworld/sources/life/skyrim_counters.json, skyrim_markets.json).",
  "kinds": {
   "for sale": {
    "boards": [
@@ -347,6 +347,7 @@
  },
  "roles": {
   "candle": "ware:CandleDish",
+  "show bowl": ["_ResourcePack.esl:000116", "_ResourcePack.esl:000117", "Skyrim.esm:03199A"],
   "jug": "_ResourcePack.esl:000118",
   "round basket": "_ResourcePack.esl:000115",
   "hamper": "ware:LiddedHamper",
@@ -497,19 +498,19 @@
   ]
  },
  "amounts": {
-  "few": {"most": 2, 
+  "few": {"most": 2, "metre": 2.3, 
    "fill": 0.3,
    "table": 7,
    "least": 3,
    "cover": 0.25
   },
-  "some": {"most": 3, 
+  "some": {"most": 3, "metre": 5.0, 
    "fill": 0.6,
    "table": 12,
    "least": 5,
    "cover": 0.4
   },
-  "full": {"most": 4, 
+  "full": {"most": 4, "metre": 9.1, 
    "fill": 0.92,
    "table": 20,
    "least": 8,

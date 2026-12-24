@@ -111,7 +111,10 @@ class Use:
         """What is said of a pot on a fire, less what is only that: the hearth is under it, and it stands at its mouth."""
         if not (self.by_raw[tid].get("put_at") or {}).get("fire"):
             return faults
-        return [f for f in faults if "of its footprint has floor" not in f and "the mouth of" not in f]
+        from tools.places.kit_fires import KINDS
+        flames = [str(q["id"]) for q in self.sc.look if q.get("base") in {k.get("flame") for k in KINDS.values()}]
+        return [f for f in faults if "of its footprint has floor" not in f and "mouth of" not in f
+                and not ("no way in" in f and any(i in f for i in flames))]
 
     def used(self, tid: str) -> bool:
         m = self.meas.get(tid)

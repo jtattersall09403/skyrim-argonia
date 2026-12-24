@@ -27,7 +27,7 @@ def solid_model(model: str) -> str:
 def member(row: dict) -> bool:
     """A fixed piece of the kit's own that a block may draw: never a door, a piece with a state, or one of ours."""
     k = row.get("kit") or {}
-    return bool(k) and row.get("kind") == "static" and not row.get("removed") and not row.get("disabled") \
+    return bool(k) and not k.get("sign") and row.get("kind") == "static" and not row.get("removed") and not row.get("disabled") \
         and not (row.get("door") or row.get("enable_parent") or row.get("name"))
 
 

@@ -1082,6 +1082,22 @@ KIT_HEARTH = "the kit's hearth"
 STOREY = 120.0        # units: a goal this far above or below a door is on another floor, come to by the stairs
 
 
+def door_mid(p: dict, tris=None):
+    """The middle of a door's opening in plan: where the door stands, or, for a kit's leaf modelled from its hinge, the
+    middle of the leaf. A source's door is read where its maker stood it, for it may stand open."""
+    import numpy as np
+    M = np.asarray(p["m"], float)
+    o = M[:2, 3].copy()
+    if not re.match(r"argonia[/\\]", str(p.get("model") or ""), re.I):
+        return o
+    t = tris if tris is not None else _solid_tris(p)
+    if t is None or not len(t):
+        return o
+    x = M[:2, 0] / (np.linalg.norm(M[:2, 0]) or 1.0)
+    q = np.asarray(t, float).reshape(-1, 3)[:, :2] @ x
+    return o + x * ((q.min() + q.max()) / 2 - o @ x)
+
+
 def ways(pieces: list[dict], arrivals=(), hearths=(), tris=None) -> list[tuple]:
     """Where a walker must go in a room: [(label, plan A, plan B, z)], each a segment (a point is a segment of no
     length): a stair's head and foot, a door's walk-through point (DOOR_STEP out of it into the room), a door's
@@ -1111,7 +1127,7 @@ def ways(pieces: list[dict], arrivals=(), hearths=(), tris=None) -> list[tuple]:
         if p.get("kind") != "door" or p.get("m") is None:
             continue
         M = np.asarray(p["m"], float)
-        o = M[:2, 3]
+        o = door_mid(p, T(p))
         f = M[:2, 1] / (np.linalg.norm(M[:2, 1]) or 1.0)
         pt = o + f * DOOR_STEP
         if np.linalg.norm(o - f * DOOR_STEP - mid) < np.linalg.norm(pt - mid):
@@ -1158,6 +1174,8 @@ def blocking(pieces: list[dict], arrivals=(), mine: set | None = None, tris=None
 
     fs = [p for p in pieces if furniture_like(p)]
     ways_ = ways(pieces, arrivals, hearths, T)
+    from tools.places.settle import cooks_on
+    fires = [p for p in pieces if p.get("m") is not None and HEARTH_WORDS.search(name(p))]
     out = []
     for f in fs:
         if mine is not None and f["id"] not in mine and not bed(f):
@@ -1166,8 +1184,9 @@ def blocking(pieces: list[dict], arrivals=(), mine: set | None = None, tris=None
         if t is None:
             continue
         S = None
+        over = [q["id"] for q in fires if cooks_on(f, q)]     # a pot hung over a hearth's fire is what its mouth is for
         for label, a, b, z in ways_:
-            if label.endswith(f" {f['id']}"):
+            if label.endswith(tuple(f" {i}" for i in (f["id"], *over))):
                 continue
             lo, hi = np.minimum(a, b) - BLOCK_NEAR, np.maximum(a, b) + BLOCK_NEAR
             keep = t[((t[:, :, :2].max(1) >= lo) & (t[:, :, :2].min(1) <= hi)).all(1) & (t[:, :, 2].max(1) > z - 24) & (t[:, :, 2].min(1) < z + 180)]

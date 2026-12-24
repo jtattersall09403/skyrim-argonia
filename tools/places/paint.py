@@ -66,6 +66,8 @@ def check_row(row: dict) -> None:
         if not (isinstance(pts, list) and 1 <= len(pts) <= MAX_POINTS and all(
                 isinstance(p, list) and len(p) in (2, 3) and all(_num(v) for v in p) for p in pts)):
             raise PaintError(f"{rid}: points are 1 to {MAX_POINTS} [x, y, pressure] triples")
+        if "width" in row:
+            raise PaintError(f"{rid}: a stroke's breadth is its `size` (units); `width` is read by nothing")
     else:
         if not (isinstance(poly, list) and 3 <= len(poly) <= MAX_POINTS and all(
                 isinstance(p, list) and len(p) >= 2 and all(_num(v) for v in p[:2]) for p in poly)):

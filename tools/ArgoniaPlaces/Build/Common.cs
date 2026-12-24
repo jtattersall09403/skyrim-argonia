@@ -213,12 +213,15 @@ static class C
         return cache != null && cache.TryResolve<IMajorRecordGetter>(k, out var b) ? b : null;
     }
 
+    /// XPRM's fourth shape: 354 occlusion planes of Skyrim.esm (base 000017) carry 3, which Mutagen's enum calls PortalBox.
+    const int Plane = 3;
+
     /// A ref's primitive (XPRM: the shape a collision marker, a trigger or a room marker has) as the ref shape writes it:
     /// {type: Box | Sphere | Plane | Line | Ellipsoid, bounds: [x, y, z] half extents round the ref's origin in its own
     /// frame (xEdit shows them doubled), color: [r, g, b], unknown}.
     public static Dictionary<string, object?> Primitive(IPlacedPrimitiveGetter p) => new()
     {
-        ["type"] = p.Type.ToString(), ["bounds"] = V(p.Bounds), ["color"] = new[] { (int)p.Color.R, p.Color.G, p.Color.B }, ["unknown"] = p.Unknown,
+        ["type"] = (int)p.Type == Plane ? "Plane" : p.Type.ToString(), ["bounds"] = V(p.Bounds), ["color"] = new[] { (int)p.Color.R, p.Color.G, p.Color.B }, ["unknown"] = p.Unknown,
     };
 
     /// The same shape back into a record's primitive.
@@ -228,7 +231,7 @@ static class C
         var c = e.TryGetProperty("color", out var cv) && cv.ValueKind == JsonValueKind.Array ? cv : default;
         return new PlacedPrimitive
         {
-            Type = Enum.Parse<PlacedPrimitive.TypeEnum>(e.GetProperty("type").GetString()!),
+            Type = e.GetProperty("type").GetString() is "Plane" ? (PlacedPrimitive.TypeEnum)Plane : Enum.Parse<PlacedPrimitive.TypeEnum>(e.GetProperty("type").GetString()!),
             Bounds = new P3Float((float)b[0].GetDouble(), (float)b[1].GetDouble(), (float)b[2].GetDouble()),
             Color = c.ValueKind == JsonValueKind.Array ? System.Drawing.Color.FromArgb(c[0].GetInt32(), c[1].GetInt32(), c[2].GetInt32()) : System.Drawing.Color.Black,
             Unknown = e.TryGetProperty("unknown", out var u) && u.ValueKind == JsonValueKind.Number ? (float)u.GetDouble() : 0f,

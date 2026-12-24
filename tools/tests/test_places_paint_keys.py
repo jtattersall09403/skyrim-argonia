@@ -18,3 +18,11 @@ def test_the_worlds_road_materials_are_land_textures_we_hold():
     edids = {r["edid"] for r in w.values()}
     assert {"ANW_Ground_earth_track", "ANW_Ground_mud_track", "ANW_Ground_gravel_track"} <= edids
     assert w["ArgoniaNewWorld.esm:000967"]["diffuse"] == "textures/landscape/tundra02.dds"
+
+
+def test_the_grassless_twin_of_every_ground_can_be_painted():
+    """Paving needs a ground with no grass: the world's `~nograss` twins, drawn as the texture they are the twin of."""
+    from tools.places.assets import land
+    w = {v["edid"]: v["diffuse"] for v in land.world_ltex().values()}
+    twins = [e for e in w if e.endswith("~nograss")]
+    assert len(twins) > 10 and all(w[e] == w[e[:-8]] for e in twins if e[:-8] in w)

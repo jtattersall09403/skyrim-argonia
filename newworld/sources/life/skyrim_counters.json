@@ -1,0 +1,219 @@
+{
+ "source": "Skyrim.esm",
+ "unit": "things on a shop's counters, by the counters' metres",
+ "rooms": [
+  {
+   "room": "SolitudeFletcher",
+   "long": 4.6,
+   "goods": 10,
+   "kinds": 6,
+   "a_metre": 2.18,
+   "what": {
+    "Gold": 3,
+    "FrostbiteVenom": 2,
+    "DamageHealth": 2,
+    "BoneTrollSkull": 1,
+    "FortifySkillMarksman": 1,
+    "DamageHealthLinger": 1
+   }
+  },
+  {
+   "room": "WhiterunBelethorsGeneralGoods",
+   "long": 6.43,
+   "goods": 16,
+   "kinds": 7,
+   "a_metre": 2.49,
+   "what": {
+    "FoodApple": 6,
+    "FoodPotato": 3,
+    "MiscSack02SmallFlat": 3,
+    "Book1CheapUncommonTaste": 1,
+    "HorkerTusk": 1,
+    "BearCavePelt": 1,
+    "SilverCandleStick": 1
+   }
+  },
+  {
+   "room": "FalkreathGrayPineGoods",
+   "long": 4.6,
+   "goods": 7,
+   "kinds": 6,
+   "a_metre": 1.52,
+   "what": {
+    "FoodWineBottle": 2,
+    "BasicTankard": 1,
+    "IronSword": 1,
+    "IronDagger": 1,
+    "FoodWineAlto": 1,
+    "CandleHornTable": 1
+   }
+  },
+  {
+   "room": "RiverwoodRiverwoodTrader",
+   "long": 4.6,
+   "goods": 16,
+   "kinds": 9,
+   "a_metre": 3.48,
+   "what": {
+    "Gold": 4,
+    "FoodWineAlto": 3,
+    "CandleHornTable": 2,
+    "FoodWineBottle": 2,
+    "FoodCheeseWheel01A": 1,
+    "ArmorIronHelmet": 1,
+    "IronDagger": 1,
+    "IronSword": 1,
+    "BasicTankard": 1
+   }
+  },
+  {
+   "room": "RiftenElgrimsElixirs",
+   "long": 7.34,
+   "goods": 26,
+   "kinds": 19,
+   "a_metre": 3.54,
+   "what": {
+    "DamageHealth": 3,
+    "BasicTankard": 2,
+    "Garlic": 2,
+    "BoneMeal": 2,
+    "HagravenClaw": 2,
+    "deathBell": 2,
+    "MeadBarrel": 1,
+    "Lavender": 1,
+    "MountainFlower01Blue": 1,
+    "MountainFlower01Purple": 1,
+    "Snowberry": 1,
+    "ChaurusEggs": 1
+   }
+  },
+  {
+   "room": "WhiterunArcadiasCauldron",
+   "long": 9.17,
+   "goods": 32,
+   "kinds": 26,
+   "a_metre": 3.49,
+   "what": {
+    "Mushroom": 3,
+    "RestoreHealth": 3,
+    "SoulGemHolder": 2,
+    "CanisRoot": 2,
+    "VoidSalts": 1,
+    "BoneMeal": 1,
+    "GlazedCandlesStatic": 1,
+    "ClothesMGBoots": 1,
+    "BlacksmithTongs": 1,
+    "SoulGemLesser": 1,
+    "DamageStamina": 1,
+    "BoneHumanSkullFull": 1
+   }
+  },
+  {
+   "room": "WhiterunDrunkenHuntsman",
+   "long": 5.51,
+   "goods": 7,
+   "kinds": 4,
+   "a_metre": 1.27,
+   "what": {
+    "GlazedCandlesStatic": 3,
+    "IronDagger": 2,
+    "RuinedBook": 1,
+    "ArmorLeatherBoots": 1
+   }
+  },
+  {
+   "room": "MarkarthArnleifandSonsTradingCompany",
+   "long": 11.02,
+   "goods": 9,
+   "kinds": 7,
+   "a_metre": 0.82,
+   "what": {
+    "Rag": 2,
+    "CandleHornTable": 2,
+    "BasicKnife": 1,
+    "FoodPotato": 1,
+    "FoodCabbage": 1,
+    "Garlic": 1,
+    "BasicWoodenBowl": 1
+   }
+  },
+  {
+   "room": "MarkarthHagsCure",
+   "long": 8.28,
+   "goods": 26,
+   "kinds": 23,
+   "a_metre": 3.14,
+   "what": {
+    "BoneMeal": 3,
+    "GlazedBowl": 2,
+    "DragonsTongue": 1,
+    "SilverPlate": 1,
+    "Rag": 1,
+    "GlazedJugSmall": 1,
+    "GlazedPlate": 1,
+    "Mushroom": 1,
+    "BoneHumanSkullFull": 1,
+    "Gold": 1,
+    "GlazedCup": 1,
+    "TundraCotton": 1
+   }
+  },
+  {
+   "room": "SolitudeRadiantRaiment",
+   "long": 4.6,
+   "goods": 5,
+   "kinds": 5,
+   "a_metre": 1.09,
+   "what": {
+    "ClothesFineClothes02Variant": 1,
+    "ClothesFarmBoots": 1,
+    "ClothesIron": 1,
+    "ClothesMerchantBoots": 1,
+    "ClothesCirclet": 1
+   }
+  },
+  {
+   "room": "DawnstarMortarandPestle",
+   "long": 4.6,
+   "goods": 7,
+   "kinds": 4,
+   "a_metre": 1.52,
+   "what": {
+    "FoodWineAlto": 3,
+    "FoodWineBottle": 2,
+    "BasicTankard": 1,
+    "CandleHornTable": 1
+   }
+  },
+  {
+   "room": "SolitudeBitsandPieces",
+   "long": 4.6,
+   "goods": 16,
+   "kinds": 8,
+   "a_metre": 3.48,
+   "what": {
+    "FoodTomato": 5,
+    "deathBell": 4,
+    "FoodLeek": 2,
+    "Garlic": 1,
+    "GlazedBowl": 1,
+    "FoodGourd": 1,
+    "Mushroom": 1,
+    "Rag": 1
+   }
+  }
+ ],
+ "said": {
+  "rooms": 12,
+  "a_metre": {
+   "low": 1.11,
+   "middle": 2.33,
+   "high": 3.49
+  },
+  "kinds": {
+   "low": 4.1,
+   "middle": 7.0,
+   "high": 22.6
+  }
+ }
+}

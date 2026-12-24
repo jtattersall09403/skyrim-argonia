@@ -31,4 +31,9 @@ raft, so the two stand in sight of each other.
 
 - One person calls the rootworm at every hour and another, the tree-minder's pupil, sells spells at the hall door.
 - The number of people is the number of the designed cast, counted once the rooms are taken in.
-- The road to Thorn leaves by the kit's Thorn Gate. The world's road is joined to it at the intake.
+- The road to Thorn leaves by the kit's Thorn Gate, on the south-east. The world's road comes down on the north-east,
+  across the river, so a painted road and a rope bridge join the two. Moving the gate would break the market behind it.
+- The west road meets the Tselan gate dry.
+- Both Hists are the held model. Neither has a sap pool: the city's own Hist is asleep, and the market's stands in a
+  walled bed. Torchbugs fly round each.
+- The trade discs hang two back to back on their arms, so a walker reads them from either way up the street.

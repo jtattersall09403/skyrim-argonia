@@ -218,7 +218,7 @@ def gather(place: str, room: str, ops=None, without=(), his: bool = False) -> Sc
         wide = float(np.ptp(np.asarray(t, float).reshape(-1, 3)[:, 0])) * float(np.linalg.norm(M[:3, 0])) / UNITS \
             if t is not None and len(t) else 1.0
         if step is not None:
-            doors.append(dict(id=p["id"], at=[float(v) / UNITS for v in M[:3, 3]], step=step, width=wide))
+            doors.append(dict(id=p["id"], at=[*(float(v) / UNITS for v in interiors.door_mid(p)), float(M[2, 3]) / UNITS], step=step, width=wide))
     if rd is not None:
         work = rd.parents[2]
         C, nav = kit(work)

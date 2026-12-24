@@ -120,3 +120,28 @@ def test_a_caller_that_asks_of_its_own_things_is_not_answered_for_others():
     ps = [{**piece("t_cube", "clutter", "Cube", x), "id": n, "lo": [x - 20, -20, 0], "hi": [x + 20, 20, 40]} for n, x in (("a", 0), ("b", 15), ("c", 500), ("d", 515))]
     pairs = lambda got: {frozenset((b["id"], b["into"])) for b in got}   # noqa: E731
     assert pairs(interiors.bleeders(ps)) == {frozenset("ab"), frozenset("cd")} and pairs(interiors.bleeders(ps, of={"d"})) == {frozenset("cd")}
+
+
+def test_a_kits_leaf_modelled_from_its_hinge_has_its_doorway_at_its_middle():
+    """Tsonac's leaves run from x 0: the doorway stood a pace beside the door and refused what stood clear of it (2026-12-24)."""
+    import numpy as np
+
+    from tools.places import interiors as I
+    m = np.eye(4)
+    m[:3, 3] = [100, 0, 0]
+    leaf = np.array([[[100, 0, 0], [184, 0, 0], [184, 0, 160]]], float)
+    door = {"id": "d", "kind": "door", "m": m, "model": "Argonia/Tsonac/Leaf.nif"}
+    assert list(I.door_mid(door, leaf)) == [142, 0]
+    assert list(I.door_mid({**door, "model": "architecture/door01.nif"}, leaf)) == [100, 0]
+
+
+def test_a_pot_hung_over_its_hearth_does_not_block_the_hearths_mouth():
+    from tools.places import shape
+    t = box((-20, -20, 0), (20, 20, 60))
+    shape.register("t_block", t.reshape(-1, 3), np.arange(len(t) * 3).reshape(-1, 3))
+    hearth = {**piece("t_block", "static", "CityHearth"), "id": "h"}
+
+    def said(edid):
+        pot = {**piece("t_block", "furniture", edid), "id": "p"}
+        return [b["blocks"] for b in interiors.blocking([hearth, pot], (), {"p"}, hearths=[([0, 0, 0], "hearth h")])]
+    assert not said("CraftingCookingPotSm") and said("Desk") == ["the mouth of hearth h"]

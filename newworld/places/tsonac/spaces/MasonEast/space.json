@@ -1,0 +1,10 @@
+{
+ "copy_of": "Skyrim.esm/WhiterunBelethorsGeneralGoods",
+ "cut": {
+  "empty": true
+ },
+ "name": "Skeel-Ixta's House",
+ "kit": {
+  "room": "MasonEast"
+ }
+}

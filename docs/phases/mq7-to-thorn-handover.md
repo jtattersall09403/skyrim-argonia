@@ -5,18 +5,8 @@ and the wreck, and home. No other main quest lies between it and the departure f
 paper runs and lines are done. This page lists what its game files wait on, place by place. A place's agent sets each spot as it takes its kit in
 and strikes its rows here; when the page is empty the quest is compiled, built and read back by the skill quest-build.
 
-Kit names below are those of `jtattersall09403/codex-city-kit-builder`, branches `build/tsonac-exterior` (0e5fe001) and `build/thorn-exterior`
-(8cef859b).
-
-## Tsonac
-
-| What | Record id | Kit spot or space |
-|---|---|---|
-| Meesh-Ralai, the raft-master: Tsonac's own raft operator, one person | `npc.mn07.raft-master` | |
-| where she waits, in plain sight of a rider who has come up in the ring | `marker.mn07.raft` | point `raft-wait` |
-| the raft at its berth; boarding and landing | none | points `raft-board`, `raft-arrive` |
-| the ring where the worm comes up, with somebody beside it day and night to call it | none | points `root-ring`, `root-arrive`, `root-caller` |
-| the way on foot: quay, market, Thorn Gate, and the world's road joined to that gate | none | point `guard-thorn` |
+Tsonac's spots are set (`newworld/places/tsonac/quests.jsonl`, `people.jsonl`; the way on foot from the quay to the Thorn Gate and the world's
+road measured by `places reach`). Kit names below are those of `jtattersall09403/codex-city-kit-builder`, branch `build/thorn-exterior` (8cef859b).
 
 ## Thorn
 

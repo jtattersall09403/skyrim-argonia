@@ -5,6 +5,8 @@ Real triangles throughout; numbers only are written (decision 0003).
     <kit python> -m tools.places.placing.markets [--out newworld/sources/life/skyrim_markets.json]
     <kit python> -m tools.places.placing.markets --fronts     what stands before each house door of those cities, into
                                                               newworld/sources/life/skyrim_fronts.json
+    <kit python> -m tools.places.placing.markets --counters   what lies on the counters of its shops, into
+                                                              newworld/sources/life/skyrim_counters.json
 """
 from __future__ import annotations
 
@@ -200,6 +202,76 @@ def fronts() -> dict:
     return dict(source="Skyrim.esm", unit="things within 5 m of a door that leads inside", doors=rows)
 
 
+SHOP = re.compile(r"Trader|Goods|Trading|Pawned|Cauldron|Apothecary|WhitePhial|HagsCure|Mortar|Elgrim|Fletcher|Huntsman|Bits|Jeweler|Radiant|Sadri|Store|Market|Scarlet|Shop|Stall|Mixture|Haelga|Grelka", re.I)
+COUNTER = re.compile(r"/(counter(straight|left|right|cornerin|cornerout)|commoncounter)\w*\.nif$", re.I)
+
+
+def insides(blob: bytes) -> dict:
+    """{room's editor id: [(base, pos, rot, scale)]} of every reference placed indoors."""
+    out: dict = {}
+
+    def body(at: int):
+        size, flags = struct.unpack_from("<II", blob, at + 4)
+        b = blob[at + 24:at + 24 + size]
+        return zlib.decompress(b[4:]) if flags & 0x40000 else b
+    at, end, cell = 24 + struct.unpack_from("<I", blob, 4)[0], len(blob), None
+    while at < end:
+        if blob[at:at + 4] == b"GRUP":
+            at += struct.unpack_from("<I", blob, at + 4)[0] if struct.unpack_from("<i", blob, at + 12)[0] == 0 and blob[at + 8:at + 12] != b"CELL" else 24
+            continue
+        size, flags = struct.unpack_from("<II", blob, at + 4)
+        if blob[at:at + 4] == b"CELL":
+            cell = next((v[:-1].decode("cp1252") for s, v in _subs(body(at)) if s == b"EDID"), None)
+        elif blob[at:at + 4] == b"REFR" and cell and not flags & 0x820:
+            q = dict((s, v) for s, v in _subs(body(at)) if s in (b"NAME", b"XSCL", b"DATA"))
+            if b"NAME" in q and b"DATA" in q:
+                pose = struct.unpack("<6f", q[b"DATA"])
+                out.setdefault(cell, []).append((f"Skyrim.esm:{struct.unpack('<I', q[b'NAME'])[0] & 0xFFFFFF:06X}", pose[:3], pose[3:],
+                                                 struct.unpack("<f", q[b"XSCL"])[0] if b"XSCL" in q else 1.0))
+        at += 24 + size
+    return out
+
+
+def counters() -> dict:
+    """What lies on the counters of Skyrim's shops: every loose thing whose lowest point is on a counter's top, by room."""
+    from tools.places import xform
+    from tools.places.draft_bundle import catalogue
+    from tools.places.look import outline
+    cat, rows = catalogue(), []
+    for cell, refs in insides(ESM.read_bytes()).items():
+        if not SHOP.search(cell) or not any(COUNTER.search("/" + str((cat.get(r[0]) or {}).get("model") or "")) for r in refs):
+            continue
+        tops, loose = [], []
+        for base, pos, rot, scale in refs:
+            b = cat.get(base) or {}
+            own = bool(b.get("model")) and bool(COUNTER.search("/" + str(b["model"])))
+            if not b.get("model") or NO_BODY.search(str(b.get("edid"))) or (not own and b.get("kind") in ("actor", "door", "tree", "rock", "building", "water", "static", "furniture")):
+                continue
+            if (t := outline.model_tris(b["model"])) is None or not len(t):
+                continue
+            M = np.asarray(xform.matrix(list(pos), list(rot), scale), float)
+            w = (np.asarray(t, float).reshape(-1, 3) @ M[:3, :3].T + M[:3, 3]) / UNITS
+            if own:
+                loc = np.asarray(t, float).reshape(-1, 3)
+                tops.append((np.linalg.inv(M[:3, :3]), M[:3, 3], loc.min(0), loc.max(0), w[:, 2].max(), scale))
+            else:
+                loose.append((str(b.get("edid")), (w.min(0) + w.max(0)) / 2, w[:, 2].min(), float(np.ptp(w, axis=0).max())))
+        on = Counter()
+        for name, mid, low, big in loose:
+            for inv, at, lo, hi, top, _ in tops:
+                p = inv @ (mid * UNITS - at)
+                if abs(low - top) < 0.25 and big < 1.0 and (p[:2] > lo[:2] - 3).all() and (p[:2] < hi[:2] + 3).all():
+                    on[re.sub(r"\d+$", "", name)] += 1
+                    break
+        long = sum(float(max((hi - lo)[:2])) * s for _, _, lo, hi, _, s in tops) / UNITS
+        rows.append(dict(room=cell, long=round(long, 2), goods=sum(on.values()), kinds=len(on), a_metre=round(sum(on.values()) / long, 2), what=dict(on.most_common(12))))
+
+    def of(k):
+        v = [r[k] for r in rows if r["goods"]]
+        return dict(zip(("low", "middle", "high"), (round(float(np.percentile(v, q)), 2) for q in (10, 50, 90))))
+    return dict(source="Skyrim.esm", unit="things on a shop's counters, by the counters' metres", rooms=rows, said=dict(rooms=sum(r["goods"] > 0 for r in rows), a_metre=of("a_metre"), kinds=of("kinds")))
+
+
 def fronts_said(d: dict) -> dict:
     out = {}
     for city in sorted({r["city"] for r in d["doors"]}):
@@ -228,7 +300,15 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=str(OUT))
     ap.add_argument("--fronts", action="store_true")
+    ap.add_argument("--counters", action="store_true")
     a = ap.parse_args()
+    if a.counters:
+        got = counters()
+        OUT.with_name("skyrim_counters.json").write_text(json.dumps(got, indent=1) + "\n")
+        for r in got["rooms"]:
+            print(json.dumps(r))
+        print(json.dumps(got["said"]))
+        raise SystemExit
     if a.fronts:
         got = fronts()
         got["said"] = fronts_said(got)

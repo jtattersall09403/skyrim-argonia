@@ -1,0 +1,3970 @@
+{
+ "save_id": "agent-20261224T033700",
+ "place_id": "tsonac",
+ "name": "Quay House furnished from its builder's hand-over",
+ "at": "2026-12-24T03:37:00Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAYF2271234B7PLACE",
+    "base": "King of the Murkmire.esp:08EAC7",
+    "kind": "static",
+    "pos": [
+     566.93,
+     160.02,
+     28.05
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the window table, its bench the stone ledge",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY756DE58896PLACE",
+    "base": "King of the Murkmire.esp:08EAD4",
+    "kind": "furniture",
+    "pos": [
+     521.8,
+     159.93,
+     -0.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "one each",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY1851EF454DPLACE",
+    "base": "King of the Murkmire.esp:08EAD4",
+    "kind": "furniture",
+    "pos": [
+     567.02,
+     91.16,
+     -0.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "one each",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY7F08AAB2C1PLACE",
+    "base": "ArgoniaOwn.esp:0F0022",
+    "kind": "container",
+    "pos": [
+     609.03,
+     416.64,
+     0.34
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "ale and fish",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY66F9A91BDFPLACE",
+    "base": "King of the Murkmire.esp:0157E5",
+    "kind": "static",
+    "pos": [
+     94.92,
+     442.19,
+     119.96
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "serving trays",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY8B31190FB2PLACE",
+    "base": "Skyrim.esm:034D2C",
+    "kind": "plant",
+    "pos": [
+     515.12,
+     323.59,
+     206.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "herbs over the counter's end",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY9B3F8E726APLACE",
+    "base": "ArgoniaOwn.esp:0F143F",
+    "kind": "furniture",
+    "pos": [
+     419.09,
+     726.19,
+     256.41
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the long room",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY0B240B198CPLACE",
+    "base": "ArgoniaOwn.esp:0F143D",
+    "kind": "furniture",
+    "pos": [
+     474.46,
+     588.91,
+     256.41
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the long room",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAYBF9B612F95PLACE",
+    "base": "ArgoniaOwn.esp:0F143C",
+    "kind": "furniture",
+    "pos": [
+     428.89,
+     39.43,
+     256.41
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the street room",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY85F23A7A32PLACE",
+    "base": "ArgoniaOwn.esp:0F143E",
+    "kind": "furniture",
+    "pos": [
+     472.02,
+     278.53,
+     256.41
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "behind the reed wall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY4A0867E6F7PLACE",
+    "base": "ArgoniaOwn.esp:0F0024",
+    "kind": "container",
+    "pos": [
+     283.78,
+     611.13,
+     256.54
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "samples to carry back to Thorn",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAYC3995E3BE4PLACE",
+    "base": "ArgoniaOwn.esp:0F0026",
+    "kind": "static",
+    "pos": [
+     304.7,
+     745.45,
+     256.23
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "more samples",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY16748D6407PLACE",
+    "base": "ArgoniaOwn.esp:0F002D",
+    "kind": "static",
+    "pos": [
+     419.08,
+     660.49,
+     256.42
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the good room has a mat",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 13,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAYA4A1B84EAAPLACE",
+    "base": "ArgoniaOwn.esp:0F0024",
+    "kind": "container",
+    "pos": [
+     487.34,
+     128.77,
+     256.54
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "comes with the room",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 14,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY69C0873403PLACE",
+    "base": "King of the Murkmire.esp:08EAC9",
+    "kind": "furniture",
+    "pos": [
+     201.53,
+     421.47,
+     255.28
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "guests sit over the stair",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 15,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY1FCB3B7816PLACE",
+    "base": "King of the Murkmire.esp:08EAC7",
+    "kind": "static",
+    "pos": [
+     37.52,
+     390.04,
+     28.05
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the second long table",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 16,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAYDF6D160A21PLACE",
+    "base": "ArgoniaOwn.esp:0F004B",
+    "kind": "static",
+    "pos": [
+     568.55,
+     25.22,
+     0.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the strong stuff",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 17,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAYA659DA02CFPLACE",
+    "base": "ArgoniaOwn.esp:0F004E",
+    "kind": "static",
+    "pos": [
+     607.41,
+     24.4,
+     0.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "wine from Thorn",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 18,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY8D86CB657DPLACE",
+    "base": "ArgoniaOwn.esp:0F0030",
+    "kind": "static",
+    "pos": [
+     400.14,
+     425.35,
+     0.73
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for the hearth",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 19,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY46AFCF6891PLACE",
+    "base": "ArgoniaOwn.esp:0F0026",
+    "kind": "static",
+    "pos": [
+     338.72,
+     425.27,
+     0.03
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "this morning's eels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 20,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY19D2157A12PLACE",
+    "base": "ArgoniaOwn.esp:0F000B",
+    "kind": "static",
+    "pos": [
+     325.4,
+     439.22,
+     55.08
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "guests' cloaks",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 21,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY1873A696B7PLACE",
+    "base": "King of the Murkmire.esp:0C1E6C",
+    "kind": "static",
+    "pos": [
+     337.4,
+     14.84,
+     126.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a raft race, long ago",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 22,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAYFB5FAF8FECPLACE",
+    "base": "ArgoniaOwn.esp:0F0034",
+    "kind": "static",
+    "pos": [
+     15.36,
+     390.02,
+     99.69
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "jugs with owners",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 23,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAYCBDCBE1004PLACE",
+    "base": "ArgoniaOwn.esp:0F0016",
+    "kind": "static",
+    "pos": [
+     227.49,
+     313.53,
+     213.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "smoked fish",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 24,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY32A8076FB7PLACE",
+    "base": "Skyrim.esm:034D2C",
+    "kind": "plant",
+    "pos": [
+     361.54,
+     323.59,
+     204.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "roots drying",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 25,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAYF8748F7D29PLACE",
+    "base": "King of the Murkmire.esp:198D13",
+    "kind": "clutter",
+    "pos": [
+     623.91,
+     92.41,
+     148.61
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the window draught plays it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 26,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAYB24FC11A9APLACE",
+    "base": "ArgoniaOwn.esp:0F002D",
+    "kind": "static",
+    "pos": [
+     428.81,
+     259.39,
+     0.22
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "where drinkers stand",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 27,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY390A7034C0PLACE",
+    "base": "King of the Murkmire.esp:08EAC6",
+    "kind": "static",
+    "pos": [
+     293.51,
+     511.56,
+     284.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "samples are laid out on it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 28,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD6E7DC10C3PLACE",
+    "base": "ArgoniaOwn.esp:0F000B",
+    "kind": "static",
+    "pos": [
+     508.87,
+     528.67,
+     311.28
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "good foreign cloaks",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 29,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY3588E33FE9PLACE",
+    "base": "King of the Murkmire.esp:0C1E6C",
+    "kind": "static",
+    "pos": [
+     262.22,
+     693.91,
+     383.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the best room has a cloth",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 30,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAYB93A114C05PLACE",
+    "base": "ArgoniaOwn.esp:0F004E",
+    "kind": "static",
+    "pos": [
+     295.44,
+     465.9,
+     256.41
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "washing water",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 31,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAYE11294B8C0PLACE",
+    "base": "ArgoniaOwn.esp:0F002D",
+    "kind": "static",
+    "pos": [
+     428.9,
+     107.48,
+     256.42
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "by the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 32,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAYFA1EBF9A5BPLACE",
+    "base": "ArgoniaOwn.esp:0F0034",
+    "kind": "static",
+    "pos": [
+     384.07,
+     170.35,
+     355.82
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "all the renter unpacked",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 33,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAYAC4E636B7CPLACE",
+    "base": "ArgoniaOwn.esp:0F004E",
+    "kind": "static",
+    "pos": [
+     338.82,
+     21.25,
+     256.41
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "washing water",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 34,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY0E8C58E07BPLACE",
+    "base": "King of the Murkmire.esp:08EADC",
+    "kind": "clutter",
+    "pos": [
+     423.08,
+     352.52,
+     274.86
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "clean mats for the rooms",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 35,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY160DBB2CFAPLACE",
+    "base": "ArgoniaOwn.esp:0F000B",
+    "kind": "static",
+    "pos": [
+     430.82,
+     366.77,
+     311.28
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the keeper's clothes",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 36,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY73C8B3AF66PLACE",
+    "base": "King of the Murkmire.esp:08EAC6",
+    "kind": "static",
+    "pos": [
+     207.9,
+     34.37,
+     284.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "late drinkers sit here over the noise",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 37,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY1D064EF311PLACE",
+    "base": "King of the Murkmire.esp:08EAD4",
+    "kind": "furniture",
+    "pos": [
+     212.01,
+     79.5,
+     255.99
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "one each",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 38,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY40C3FDEF64PLACE",
+    "base": "King of the Murkmire.esp:0157E5",
+    "kind": "static",
+    "pos": [
+     27.72,
+     443.59,
+     376.09
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "left by the stair",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 39,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY98A99B4E6APLACE",
+    "base": "ArgoniaOwn.esp:0F002D",
+    "kind": "static",
+    "pos": [
+     203.62,
+     364.39,
+     256.42
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "so that feet are quiet at night",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 40,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD03773C3ECPLACE",
+    "base": "ArgoniaOwn.esp:0F004B",
+    "kind": "static",
+    "pos": [
+     278.17,
+     413.68,
+     256.41
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "water for the rooms",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 41,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY8A03D81DFBPLACE",
+    "base": "_ResourcePack.esl:000118",
+    "kind": "clutter",
+    "pos": [
+     484.82,
+     309.47,
+     68.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.07592
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "jugs and cups",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 42,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY788D896567PLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     503.02,
+     302.47,
+     68.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.1808
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "jugs and cups",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 43,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY2B8C6FB9B5PLACE",
+    "base": "Skyrim.esm:03199A",
+    "kind": "clutter",
+    "pos": [
+     459.62,
+     308.77,
+     68.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.40849
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "jugs and cups",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 44,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY39F43A6FC8PLACE",
+    "base": "_ResourcePack.esl:000118",
+    "kind": "clutter",
+    "pos": [
+     507.92,
+     321.37,
+     68.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.32589
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "jugs and cups",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 45,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY6CCC5519AFPLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     444.22,
+     318.57,
+     68.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.79169
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "jugs and cups",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 46,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAYF1D2133134PLACE",
+    "base": "_ResourcePack.esl:000118",
+    "kind": "clutter",
+    "pos": [
+     470.12,
+     331.87,
+     68.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.01057
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "jugs and cups",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 47,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY7F0CD3731APLACE",
+    "base": "Skyrim.esm:03199A",
+    "kind": "clutter",
+    "pos": [
+     428.82,
+     308.77,
+     68.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.19615
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "jugs and cups",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 48,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY12995AB2F4PLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     435.12,
+     326.27,
+     68.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.17105
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "jugs and cups",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 49,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY0FA2D1DCF4PLACE",
+    "base": "Skyrim.esm:03199A",
+    "kind": "clutter",
+    "pos": [
+     417.62,
+     331.87,
+     68.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.00172
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "jugs and cups",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 50,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAYDA3E37BB09PLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     451.22,
+     328.37,
+     68.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.17302
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "jugs and cups",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 51,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY3B51C23637PLACE",
+    "base": "Skyrim.esm:03199A",
+    "kind": "clutter",
+    "pos": [
+     404.32,
+     310.87,
+     68.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.11967
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "jugs and cups",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 52,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY50ABAE2492PLACE",
+    "base": "_ResourcePack.esl:000118",
+    "kind": "clutter",
+    "pos": [
+     389.62,
+     331.87,
+     68.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.66822
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "jugs and cups",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 53,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY53F217CE6BPLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     487.9,
+     465.5,
+     113.26
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.00789
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the good bottles",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 54,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD090C8154EPLACE",
+    "base": "Skyrim.esm:0F2014",
+    "kind": "clutter",
+    "pos": [
+     445.9,
+     456.4,
+     113.26
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.62872
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the good bottles",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 55,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAYB13E3E6489PLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     436.8,
+     465.5,
+     113.26
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57586
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the good bottles",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 56,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY33AA2A1054PLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     401.8,
+     458.5,
+     75.46
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.71312
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the good bottles",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 57,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY34763D2BF8PLACE",
+    "base": "Skyrim.esm:0F2014",
+    "kind": "clutter",
+    "pos": [
+     487.2,
+     459.2,
+     35.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.36821
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the good bottles",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 58,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAYFB53AC251FPLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     403.9,
+     465.5,
+     35.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.84026
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the good bottles",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 59,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY5B3BEDE1D3PLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     628.11,
+     153.02,
+     32.41
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.00615
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a pot of cut reeds",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 60,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAYC7DFF68131PLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     617.61,
+     147.42,
+     32.41
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.9404
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a pot of cut reeds",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 61,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY65281E2102PLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     505.47,
+     11.2,
+     32.41
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.86197
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "cups nobody has cleared",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 62,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY45A4C88435PLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     519.47,
+     11.2,
+     32.41
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.96548
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "cups nobody has cleared",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 63,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY394BC0F87EPLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     511.07,
+     21.7,
+     32.41
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.24319
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "cups nobody has cleared",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 64,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAYE12B27D923PLACE",
+    "base": "King of the Murkmire.esp:08EADD",
+    "kind": "clutter",
+    "pos": [
+     473.07,
+     677.26,
+     274.86
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.60374
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what its sleeper keeps by the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 65,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAYBB579A80D7PLACE",
+    "base": "_ResourcePack.esl:000115",
+    "kind": "clutter",
+    "pos": [
+     486.18,
+     497.32,
+     256.45
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.26159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what its sleeper keeps by the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 66,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAYBBDB1CE247PLACE",
+    "base": "_ResourcePack.esl:000115",
+    "kind": "clutter",
+    "pos": [
+     337.29,
+     54.28,
+     256.45
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.4652
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what its sleeper keeps by the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 67,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAYF693349DF7PLACE",
+    "base": "_ResourcePack.esl:000115",
+    "kind": "clutter",
+    "pos": [
+     420.17,
+     311.25,
+     256.45
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.10249
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what its sleeper keeps by the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 68,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAYE77BBCFB18PLACE",
+    "base": "King of the Murkmire.esp:005C41",
+    "kind": "clutter",
+    "pos": [
+     550.13,
+     160.02,
+     60.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57282
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 69,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAYF214369FDBPLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     557.13,
+     146.02,
+     57.12
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.9015
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 70,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY18AECCD1C8PLACE",
+    "base": "King of the Murkmire.esp:005C41",
+    "kind": "clutter",
+    "pos": [
+     566.93,
+     125.72,
+     60.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.49833
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 71,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY508E887367PLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     580.93,
+     129.92,
+     57.12
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.0726
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 72,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY4BDB7F604FPLACE",
+    "base": "King of the Murkmire.esp:1C6F52",
+    "kind": "clutter",
+    "pos": [
+     567.38,
+     160.2,
+     57.19
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.40856
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 73,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAYE5E19CD787PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:800BD9",
+    "kind": "clutter",
+    "pos": [
+     568.18,
+     141.22,
+     58.18
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.39346
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 74,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY32EC8CDADFPLACE",
+    "base": "King of the Murkmire.esp:0FD88D",
+    "kind": "clutter",
+    "pos": [
+     560.87,
+     173.88,
+     57.58
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.8286
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 75,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY4E8711F3CAPLACE",
+    "base": "King of the Murkmire.esp:005C43",
+    "kind": "clutter",
+    "pos": [
+     578.29,
+     181.62,
+     57.68
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.18858
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 76,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY5F31EBF209PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     566.93,
+     197.12,
+     58.35
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.71347
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 77,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY1F7EDE2724PLACE",
+    "base": "King of the Murkmire.esp:000A14",
+    "kind": "clutter",
+    "pos": [
+     553.02,
+     186.74,
+     57.83
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.6687
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 78,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAYAC68CC37D7PLACE",
+    "base": "King of the Murkmire.esp:102BED",
+    "kind": "clutter",
+    "pos": [
+     549.43,
+     174.02,
+     60.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.90193
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 79,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY0067828DF7PLACE",
+    "base": "King of the Murkmire.esp:0FD88F",
+    "kind": "clutter",
+    "pos": [
+     553.52,
+     129.38,
+     57.18
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.83547
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 80,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAYF2B5FCA95BPLACE",
+    "base": "ccBGSSSE037-Curios.esl:00081D",
+    "kind": "clutter",
+    "pos": [
+     576.03,
+     137.62,
+     57.09
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.14785
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 81,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY68AC393D36PLACE",
+    "base": "King of the Murkmire.esp:0FD88F",
+    "kind": "clutter",
+    "pos": [
+     583.89,
+     156.38,
+     57.49
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.6959
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 82,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY9C82345C75PLACE",
+    "base": "ArgonianLakeHouse.esl:00000C",
+    "kind": "clutter",
+    "pos": [
+     43.82,
+     364.14,
+     57.12
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.42738
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "bowls, cups and the end of a loaf",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 83,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY0B933DD876PLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     27.72,
+     390.04,
+     57.12
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.20828
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "bowls, cups and the end of a loaf",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 84,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY9318EC6102PLACE",
+    "base": "Skyrim.esm:065C97",
+    "kind": "clutter",
+    "pos": [
+     43.82,
+     416.64,
+     57.12
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.19296
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "bowls, cups and the end of a loaf",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 85,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAYB04CE601CDPLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     59.22,
+     379.54,
+     58.32
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.23711
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "bowls, cups and the end of a loaf",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 86,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY5D90B11417PLACE",
+    "base": "Skyrim.esm:03199A",
+    "kind": "clutter",
+    "pos": [
+     45.92,
+     392.14,
+     57.12
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.3158
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "bowls, cups and the end of a loaf",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 87,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY1CC97469DAPLACE",
+    "base": "Skyrim.esm:064B3B",
+    "kind": "clutter",
+    "pos": [
+     29.12,
+     405.44,
+     58.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.57362
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "bowls, cups and the end of a loaf",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 88,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY9EC1BA12B5PLACE",
+    "base": "Skyrim.esm:065C97",
+    "kind": "clutter",
+    "pos": [
+     20.72,
+     371.84,
+     57.77
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.55189
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "bowls, cups and the end of a loaf",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 89,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY664BB0E6B1PLACE",
+    "base": "ccBGSSSE037-Curios.esl:00081D",
+    "kind": "clutter",
+    "pos": [
+     55.72,
+     411.04,
+     57.11
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.09862
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "bowls, cups and the end of a loaf",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 90,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY3B62AAF62EPLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     34.02,
+     424.34,
+     57.12
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.87355
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "bowls, cups and the end of a loaf",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 91,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY08895E2B90PLACE",
+    "base": "ccBGSSSE037-Curios.esl:00081D",
+    "kind": "clutter",
+    "pos": [
+     24.22,
+     421.54,
+     57.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.41905
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "bowls, cups and the end of a loaf",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 92,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY4CF4A77D40PLACE",
+    "base": "ccBGSSSE037-Curios.esl:00081D",
+    "kind": "clutter",
+    "pos": [
+     62.02,
+     393.54,
+     58.18
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.03414
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "bowls, cups and the end of a loaf",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 93,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY854D79F4A1PLACE",
+    "base": "ccBGSSSE037-Curios.esl:00081D",
+    "kind": "clutter",
+    "pos": [
+     24.22,
+     353.64,
+     57.11
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.26496
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "bowls, cups and the end of a loaf",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 94,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY8B2DEEF142PLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     17.43,
+     390.67,
+     119.14
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.59758
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "each regular keeps a cup here",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 95,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY46BF56B13DPLACE",
+    "base": "King of the Murkmire.esp:0F7A99",
+    "kind": "clutter",
+    "pos": [
+     13.06,
+     376.67,
+     119.29
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.23681
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "each regular keeps a cup here",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 96,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAYE73A19739CPLACE",
+    "base": "King of the Murkmire.esp:1C6F52",
+    "kind": "clutter",
+    "pos": [
+     15.5,
+     355.42,
+     119.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.91105
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "each regular keeps a cup here",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 97,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY0936A9DBF1PLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     18.13,
+     402.57,
+     119.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.8206
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "each regular keeps a cup here",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 98,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY283FC79D14PLACE",
+    "base": "King of the Murkmire.esp:00AF47",
+    "kind": "clutter",
+    "pos": [
+     18.13,
+     414.47,
+     119.27
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.62271
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "each regular keeps a cup here",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 99,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY9B0D4EF5CFPLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     11.83,
+     424.27,
+     119.23
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.39758
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "each regular keeps a cup here",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 100,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAYC2BFF63895PLACE",
+    "base": "King of the Murkmire.esp:00AF47",
+    "kind": "clutter",
+    "pos": [
+     19.53,
+     432.67,
+     119.35
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.71715
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "each regular keeps a cup here",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 101,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAYEC9A6464B3PLACE",
+    "base": "Skyrim.esm:033761",
+    "kind": "clutter",
+    "pos": [
+     298.41,
+     510.86,
+     315.95
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.03806
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "samples and a price list",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 102,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAYC974247148PLACE",
+    "base": "King of the Murkmire.esp:0F26BF",
+    "kind": "clutter",
+    "pos": [
+     284.0,
+     498.27,
+     314.38
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.21232
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "samples and a price list",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 103,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD17E2E422BPLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     365.12,
+     168.28,
+     375.24
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.62657
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a cup, a razor and a letter",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 104,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY6518C25AA2PLACE",
+    "base": "Skyrim.esm:033761",
+    "kind": "clutter",
+    "pos": [
+     406.42,
+     173.88,
+     378.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.30338
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a cup, a razor and a letter",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 105,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAYE0920E437FPLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     377.02,
+     168.98,
+     375.23
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.04369
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a cup, a razor and a letter",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 106,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAYAD775DC3B4PLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     388.92,
+     166.88,
+     375.31
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.03208
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a cup, a razor and a letter",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 107,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY894AB815F0PLACE",
+    "base": "King of the Murkmire.esp:005C41",
+    "kind": "clutter",
+    "pos": [
+     207.9,
+     51.17,
+     316.35
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.23228
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 108,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY2C3F5D8AB5PLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     193.9,
+     44.17,
+     313.32
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.82838
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 109,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAYC1C8CA3EEAPLACE",
+    "base": "King of the Murkmire.esp:1C6F52",
+    "kind": "clutter",
+    "pos": [
+     208.01,
+     33.38,
+     313.39
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.14418
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 110,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY39FB701D24PLACE",
+    "base": "ccBGSSSE037-Curios.esl:00081D",
+    "kind": "clutter",
+    "pos": [
+     192.5,
+     28.07,
+     313.28
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.709
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 111,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAYF2EBFB60ADPLACE",
+    "base": "King of the Murkmire.esp:000A14",
+    "kind": "clutter",
+    "pos": [
+     225.93,
+     40.68,
+     313.61
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.72069
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 112,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAYE2C58BD491PLACE",
+    "base": "ccBGSSSE037-Curios.esl:00081D",
+    "kind": "clutter",
+    "pos": [
+     224.7,
+     25.27,
+     313.53
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.96935
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 113,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAYC3993624DAPLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     226.1,
+     15.47,
+     313.56
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.12598
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 114,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY00751FB2D9PLACE",
+    "base": "King of the Murkmire.esp:005C40",
+    "kind": "clutter",
+    "pos": [
+     199.5,
+     19.67,
+     316.35
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.28374
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 115,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY443E6D91E2PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     213.5,
+     16.87,
+     315.04
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.28543
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a table laid for who sits at it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 116,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY2F686E07AEPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     466.19,
+     685.37,
+     276.36
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.00773
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what its sleeper keeps by the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 117,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAYA5FDD30AB7PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0B8A8C",
+    "kind": "clutter",
+    "pos": [
+     471.61,
+     673.61,
+     277.54
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.46996
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what its sleeper keeps by the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 118,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAY31032C5A47PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:440029",
+    "kind": "clutter",
+    "pos": [
+     483.83,
+     678.79,
+     277.56
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.74916
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what its sleeper keeps by the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 119,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "QuayHouse",
+   "call": "fault",
+   "ref": {
+    "id": "LAYAED2668C64PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0AE83D",
+    "kind": "clutter",
+    "pos": [
+     480.26,
+     687.45,
+     276.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.62638
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "QuayHouse",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what its sleeper keeps by the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 120,
+   "stroke": 1,
+   "at": "2026-12-24T03:37:00Z"
+  }
+ ]
+}

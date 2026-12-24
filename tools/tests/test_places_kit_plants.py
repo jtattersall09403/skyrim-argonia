@@ -68,3 +68,26 @@ def test_a_plants_foot_is_never_on_paving(monkeypatch, fixture, model, words):
 def test_a_joint_says_where_the_record_marks_it():
     with pytest.raises(SystemExit, match="record marks it"):
         kit_plants.rows([{**FERN, "fixture": "joint"}], "p", "exterior")
+
+
+def test_a_root_tree_that_is_a_hist_is_the_held_hist():
+    from tools.places.kit_intake import HELD_HIST
+    from tools.places.kit_plants import rows
+    p = {"id": "t/1", "kind": "tree", "at": [0, 0, 100], "tall": 12.5, "wide": 8.4, "turn": 0}
+    got = rows([p], "tsonac", "exterior", {"t/1"})[0]
+    assert got["base"] in HELD_HIST and abs(got["scale"] * HELD_HIST[got["base"]] / 70 - 12.5) < .02
+    assert rows([p], "tsonac", "exterior")[0]["base"] not in HELD_HIST
+
+
+def test_a_plant_too_broad_for_its_way_is_laid_a_little_lower():
+    from tools.places.kit_plants import choose
+    got = choose({"id": "t/2", "kind": "flowering", "tall": 1.83, "wide": 2.12})
+    assert got and got["across"] * got["size"] <= 2.12 * 1.05 + 1e-6 and got["tall"] * got["size"] >= .8 * 1.83
+    assert choose({"id": "t/2", "kind": "flowering", "tall": 1.83, "wide": 1.0}) is None
+
+
+def test_a_root_tree_in_a_narrow_bed_is_the_slimmest_hist():
+    from tools.places import kit_plants as P
+    assert set(P.HIST_REACH) == set(__import__("tools.places.kit_intake", fromlist=["HELD_HIST"]).HELD_HIST)
+    assert P.held_hist(12.5, 8.4)["base"] == "King of the Murkmire.esp:0D72B9"
+    assert P.held_hist(12.5)["base"] != "King of the Murkmire.esp:0D72B9"

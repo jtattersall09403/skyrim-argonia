@@ -1,0 +1,183 @@
+{
+ "idea": "A stepped stone city on a hill between two river heads: the Thorn road crosses the river on a rope bridge and climbs through the Thorn Gate and the market to the Hist Square; the Tselan road comes in at the top and looks down over all of it.",
+ "heart": [
+  127017,
+  145408
+ ],
+ "landmarks": [
+  {
+   "id": "xanmeer",
+   "name": "the Xanmeer at the head of the Hist Square",
+   "refs": [
+    "tsonac.VYCM891CC10D7S9Q72VVMA8NXH",
+    "tsonac.X9REKV0W9NECVDVG912CRBVTK1"
+   ]
+  },
+  {
+   "id": "hist",
+   "name": "the sleeping Hist in its ring of carved stone",
+   "refs": [
+    "tsonac.TJRPZ16Y8WPKEAJTE672QBY4NY"
+   ]
+  },
+  {
+   "id": "market",
+   "name": "the lower market inside the Thorn Gate",
+   "refs": [
+    "tsonac.7SFKMSZ3JPHYYQ9JHQE1QVQDTF"
+   ]
+  },
+  {
+   "id": "thorn-gate",
+   "name": "the Thorn Gate",
+   "refs": [
+    "tsonac.FA24BW2E83EEJY9BC608V00QP0"
+   ]
+  },
+  {
+   "id": "tselan-gate",
+   "name": "the Tselan gate",
+   "refs": [
+    "tsonac.90GQ4R6EWENCPWAR57Q4XPEBQC"
+   ]
+  },
+  {
+   "id": "quay-house",
+   "name": "the Quay House over the raft quay",
+   "refs": [
+    "tsonac.M490E8K7ZCZ8FQEBTFSZD401YP"
+   ]
+  }
+ ],
+ "ways": [
+  {
+   "id": "thorn",
+   "name": "the Thorn road over the river bridge",
+   "kind": "road",
+   "threshold": [
+    129150,
+    141200
+   ],
+   "why": "the way from Thorn on foot (MN07), where fast travel lands (arrival.json)",
+   "landmark": "thorn-gate",
+   "road": "344",
+   "route": [
+    [
+     132480,
+     153440
+    ],
+    [
+     132330,
+     151900
+    ],
+    [
+     132230,
+     150300
+    ],
+    [
+     132330,
+     148900
+    ],
+    [
+     132560,
+     147900
+    ],
+    [
+     132546.5,
+     147164
+    ],
+    [
+     132292.8,
+     143539.9
+    ],
+    [
+     132000,
+     142950
+    ],
+    [
+     131500,
+     142100
+    ],
+    [
+     131000,
+     141250
+    ],
+    [
+     130377,
+     140508
+    ],
+    [
+     129397,
+     140928
+    ],
+    [
+     129150,
+     141200
+    ]
+   ],
+   "bridge": [
+    "tsonac.0EQNQAMYMVFHDGE07YC4643330",
+    "tsonac.53CVWKH4WSH7QRT3Q1PJCJFN5B",
+    "tsonac.7KDTMSQ6E6663GC3NHRRQ3X4ZE",
+    "tsonac.JTZE3YAD9WF4WJB34WFB243PWJ",
+    "tsonac.WJNRD8TAJKDBK6T9WMB0901WBP"
+   ],
+   "seen_from": [
+    20
+   ]
+  },
+  {
+   "id": "tselan",
+   "name": "the Tselan road down into the city",
+   "kind": "road",
+   "threshold": [
+    124987,
+    149258
+   ],
+   "why": "the way from the west and the village of Tselan, entering on the high side",
+   "landmark": "tselan-gate",
+   "road": "343",
+   "route": [
+    [
+     122348,
+     147107
+    ],
+    [
+     122397,
+     147088
+    ],
+    [
+     122887,
+     148068
+    ],
+    [
+     123517,
+     148908
+    ],
+    [
+     124287,
+     149328
+    ],
+    [
+     124987,
+     149258
+    ]
+   ],
+   "seen_from": [
+    40
+   ]
+  },
+  {
+   "id": "quay",
+   "name": "the raft quay and the rootworm's ring",
+   "kind": "boat",
+   "threshold": [
+    130272,
+    144673
+   ],
+   "why": "where the raft from Thorn and the rootworm from Helstrom arrive",
+   "landmark": "quay-house",
+   "seen_from": []
+  }
+ ]
+}

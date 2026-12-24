@@ -158,6 +158,34 @@ def _held(x: float, y: float, z: float, posed: list) -> str | None:
     return None
 
 
+SEAM = 128.0        # how far a kit's wall stands from the wall it is fitted to: a pier and its batter
+
+
+def _seamed(x: float, y: float, z: float, posed: list) -> str | None:
+    """The piece of the same kit whose stone runs past a foot at (x, y, z) within SEAM: a kit builds a house's skirt
+    against its terrace's wall, so the foot ends behind stone and shows from nowhere."""
+    from tools.places import shape
+    for oid, o in posed:
+        for r in (24.0, 48.0, 72.0, 96.0, SEAM):
+            for a in (-r, 0, r):
+                for b in (-r, 0, r):
+                    u, t = o.at(x + a, y + b, "under"), o.at(x + a, y + b, "top")
+                    if u is not None and t is not None and u - shape.STEP <= z <= t:
+                        return oid
+    return None
+
+
+def _of_kit(p: dict) -> bool:
+    from tools.places import kit_intake
+    global _KIT
+    if _KIT is None:
+        _KIT = {v["model"].lower().replace("\\", "/") for v in kit_intake.load().values()}
+    return str(p.get("model") or "").lower().replace("\\", "/").removeprefix("meshes/") in _KIT
+
+
+_KIT: set | None = None
+
+
 def measure(pieces: list[dict], ground, world: list[dict] = (), tol: dict | None = None,
             raw: bool = False) -> list[dict]:
     """Every footing fault of these pieces on this ground (`ground.height(x, y)`), worst first. `raw`: every measured
@@ -172,8 +200,8 @@ def measure(pieces: list[dict], ground, world: list[dict] = (), tol: dict | None
     hi = np.array([boxes[q["id"]][1] for q in solids]).reshape(-1, 3)
     tree = np.array([q.get("kind") == "tree" and "root" not in str(q.get("edid") or "").lower() for q in solids], bool)
 
-    def others(x, y, z, skip):
-        r = shape.STEP + shape.CELL           # a foot's reach across, and the cell its middle stands in
+    def others(x, y, z, skip, wide=0.0):
+        r = wide or shape.STEP + shape.CELL           # a foot's reach across, and the cell its middle stands in
         near = np.nonzero((lo[:, 0] - r <= x) & (x <= hi[:, 0] + r) & (lo[:, 1] - r <= y) & (y <= hi[:, 1] + r)
                           & (lo[:, 2] <= z + shape.STEP) & (hi[:, 2] >= z - tol["float"] - shape.STEP) & ~tree)[0]
         return [(solids[k]["id"], shape.posed(solids[k])) for k in near
@@ -185,6 +213,7 @@ def measure(pieces: list[dict], ground, world: list[dict] = (), tol: dict | None
     def standing(i):
         return i is not None and (i not in gr or gr[i]["grounded"])
 
+    at = {q["id"]: q for q in solids}
     out = []
     for p in pieces:
         if structure(p):
@@ -227,6 +256,8 @@ def measure(pieces: list[dict], ground, world: list[dict] = (), tol: dict | None
                     continue
                 by = _held(x, y, z, near)   # each leg on its own: on or in a standing mesh
                 by = by if standing(by) else None
+                if by is None and _of_kit(p):
+                    by = _seamed(x, y, z, [(i, o) for i, o in others(x, y, z, p["id"], SEAM) if _of_kit(at[i])])
                 if raw:
                     out.append(dict(row, sample="float", held_by=by))
                 elif by is None:
