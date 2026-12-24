@@ -230,14 +230,40 @@ def plan_jail(place_id: str, sid: str, things: list[dict], bases: dict, into) ->
     return {"bed": bed, "bed_row": bed_row, "marker": marker, "chests": chests, "door": door, "how": how}
 
 
+def given_jail(pid: str, given: dict, spaces: dict) -> tuple[str, str]:
+    """`draft.jail` ({space, bed, marker, chests, rz?, release?, why}): the jail of a kit place, whose bars are part of
+    its room's shell, so no piece of it says jail. The kit's room gives the spots (its `custody`, `checks` and
+    `reserves` in room.json): the bed is a row of the room, `chests` the stolen goods' and the belongings'."""
+    lack = [k for k in ("space", "bed", "marker", "chests", "why") if not given.get(k)]
+    if lack or given["space"] not in spaces or len(given["chests"]) != 2:
+        raise ValueError(f"{pid}: place.json draft.jail gives no {', '.join(lack) or 'room of the place or no two chests'}")
+    return given["space"], given["why"]
+
+
+def given_plan(given: dict, sp: dict) -> dict:
+    bed = next((r for r in sp["refs"] if r["id"] == given["bed"] and not r.get("removed")), None)
+    if bed is None:
+        raise ValueError(f"draft.jail's bed {given['bed']} is no row of {given['space']}")
+    spot = lambda p: [round(float(v), 2) for v in p[:3]]  # noqa: E731
+    if math.dist(bed["pos"], given["marker"]) > CELL_REACH:
+        raise ValueError(f"draft.jail's marker stands over {CELL_REACH:.0f} units from its bed")
+    return {"bed": bed, "bed_row": None, "marker": spot(given["marker"]), "chests": [spot(c) for c in given["chests"]],
+            "door": None, "how": given["why"], "rz": float(given.get("rz") or 0.0)}
+
+
 def apply(st, log=print) -> None:
     """The stage: the jail's rows and place.json's crime row `jail` (None where the place has no jail)."""
     pid = st.place_id
     spaces = st.files["spaces"]
     crime = next((f for f in st.place.get("factions") or [] if f.get("kind") == "crime"), None)
-    if crime is None:
-        log(f"draft jail {pid}: place.json has no crime faction row")
-        return
+    if crime is None:   # a place taken in from the city kit has none yet: its three rows, as the drafter lays them
+        if not st.files.get("people"):
+            log(f"draft jail {pid}: nobody lives here: no crime faction")
+            return
+        from tools.places.draft.run import place_record
+        crime = {"id": f"{pid}.crime", "kind": "crime", "name": place_record(pid)[0].get("name")}
+        st.place["factions"] = [crime, {"id": f"{pid}.guard", "kind": "guard", "crime": crime["id"]},
+                                {"id": f"{pid}.town", "kind": "town", "crime": crime["id"]}, *(st.place.get("factions") or [])]
     mine = {r["id"] for sp in spaces.values() for r in sp["refs"] if str(r.get("why") or "").endswith("(draft jail)")}
     # and every row the crime row names as made here, whose why a hand may have rewritten (a swapped mat): it is
     # made again under the same id, never added beside itself
@@ -257,21 +283,25 @@ def apply(st, log=print) -> None:
     if kind != "foreign":
         log(f"draft jail {pid}: {why}: no sentence")
         return
-    found = find_jail(spaces, st.src, st.bases)
+    given = (st.place.get("draft") or {}).get("jail")
+    found = given_jail(pid, given, spaces) if given else find_jail(spaces, st.src, st.bases)
     if found is None:
         crime["jail"] = None
         log(f"draft jail {pid}: no jail interior: the crime faction fines only")
         return
     sid, known = found
     sp = spaces[sid]
-    door_from = next((r for r in spaces["exterior"]["refs"] if r["id"] == sp["space"].get("door_from")), None)
-    if door_from is None or not (door_from.get("door") or {}).get("arrival"):
+    from_ = sp["space"].get("door_from")       # a kit place's room names none: the outdoor door that leads into it
+    door_from = next((r for r in spaces["exterior"]["refs"] if (r["id"] == from_ if from_ else
+                      r.get("kind") == "door" and (r.get("door") or {}).get("to_space") == sid)), None)
+    release = (given or {}).get("release") or ((door_from or {}).get("door") or {}).get("arrival")
+    if door_from is None or not release:
         raise ValueError(f"{sid}: the jail's town door {sp['space'].get('door_from')} has no arrival outside: run `draft streets {pid}`")
     into = (door_from["door"] or {}).get("to_pos")
+    release = [round(float(v), 2) for v in release[:3]]
     for b in (STOLEN_CHEST, INVENTORY_CHEST, PRISON_MARKER, BEDROLL):
         st.bases.setdefault(b, {"key": b, "edid": "", "bounds": None})
-    got = plan_jail(pid, sid, room_things(sp, st.src, st.bases), st.bases, into)
-    release = [round(float(v), 2) for v in door_from["door"]["arrival"][:3]]
+    got = given_plan(given, sp) if given else plan_jail(pid, sid, room_things(sp, st.src, st.bases), st.bases, into)
     back = next((r for r in sp["refs"] if (r.get("door") or {}).get("to_ref") == door_from["id"]), None)
     out_rot = [0.0, 0.0, round(float(((back or {}).get("door") or {}).get("to_rot", [0, 0, 0])[2]), 5)]
     ext_id, in_id = io.mint(pid, "jail", "exterior"), io.mint(pid, "jail", sid, "marker")
@@ -282,7 +312,7 @@ def apply(st, log=print) -> None:
                     "why": WHY.format(place=pid, what="the jail marker: where an arrest puts the player")})
     for k, (key, what) in enumerate(((STOLEN_CHEST, "stolen goods"), (INVENTORY_CHEST, "player inventory"))):
         rows_in.append({"id": io.mint(pid, "jail", sid, key), "base": key, "kind": "container", "pos": got["chests"][k],
-                        "rot": [0.0, 0.0, 0.0], "scale": 1.0, "layer": "place", "flags": ["persistent"], "src": None,
+                        "rot": [0.0, 0.0, got.get("rz", 0.0)], "scale": 1.0, "layer": "place", "flags": ["persistent"], "src": None,
                         "seat": {"mode": "free"}, "owner": f"{pid}.crime",
                         "why": WHY.format(place=pid, what=f"the {what} evidence chest")})
     sp["refs"] += rows_in
@@ -403,12 +433,25 @@ def street_points(paths: list[dict], step: float = 64.0):
 
 
 def plan_owing(place_id: str, things: list[dict], people: list[dict], paths: list[dict], bases: dict, ground,
-               chest: dict | None = None) -> dict:
+               chest: dict | None = None, given: dict | None = None) -> dict:
     """The Owing's spots: {work: [x, y, z], work_how, back: [x, y, z], bed: [x, y, z], chest: {space, pos, rz}}.
-    `chest` is the drafter's `draft.owing_chest`; without it the plan refuses."""
+    `chest` is the drafter's `draft.owing_chest`; without it the plan refuses. `given` is the drafter's `draft.owing`
+    ({work, back, bed, work_at}): the spots of a kit place, whose floor is the kit's and has no street rows to find
+    them by, read from its walking mesh."""
     if not chest or not chest.get("pos"):
         raise ValueError(f"{place_id}: give the stolen goods chest a spot of the place: place.json draft.owing_chest "
                          "{space, pos, rz?} in a room of the elder, the council or the guards (place-law, The law)")
+    stood = {"space": chest.get("space") or "exterior", "pos": [float(v) for v in chest["pos"][:3]], "rz": float(chest.get("rz") or 0.0)}
+    if given:
+        lack = [k for k in ("work", "back", "bed", "work_at") if not given.get(k)]
+        if lack:
+            raise ValueError(f"{place_id}: place.json draft.owing gives no {', '.join(lack)}")
+        got = {k: [round(float(v), 2) for v in given[k][:3]] for k in ("work", "back", "bed")}
+        if math.dist(got["work"][:2], got["back"][:2]) < RETURN_MIN:
+            raise ValueError(f"{place_id}: draft.owing's return spot stands under {RETURN_MIN:.0f} units from the work spot")
+        if not 96.0 <= math.dist(got["work"], got["bed"]) <= 256.0:
+            raise ValueError(f"{place_id}: draft.owing's mat stands beside the work spot, 96 to 256 units from it")
+        return {**got, "work_how": given["work_at"], "chest": stood}
     spot, how = work_spot(people)
     wx, wy = dry_spot(spot, paths, things, bases, ground)
     if (wx, wy) != spot:
@@ -437,8 +480,7 @@ def plan_owing(place_id: str, things: list[dict], people: list[dict], paths: lis
     if bed is None:
         raise ValueError(f"{place_id}: no floor beside the Owing's work spot clear of the place's things for its bedroll")
     return {"work": work, "work_how": how, "back": back, "bed": bed,
-            "chest": {"space": chest.get("space") or "exterior", "pos": [float(v) for v in chest["pos"][:3]],
-                      "rz": float(chest.get("rz") or 0.0)}}
+            "chest": stood}
 
 
 def owing(st, crime: dict, log=print) -> None:
@@ -447,8 +489,9 @@ def owing(st, crime: dict, log=print) -> None:
     ext = st.files["spaces"]["exterior"]["refs"]
     for b in (STOLEN_CHEST, PRISON_MARKER, OWING_MAT):
         st.bases.setdefault(b, {"key": b, "edid": "", "bounds": None})
+    hand = (st.files.get("place") or {}).get("draft") or {}
     got = plan_owing(pid, [r for r in ext if not r.get("removed")], st.files["people"], st.files.get("paths") or [], st.bases, st.G,
-                     ((st.files.get("place") or {}).get("draft") or {}).get("owing_chest"))
+                     hand.get("owing_chest"), hand.get("owing"))
     back_id, work_id = io.mint(pid, "owing", "return"), io.mint(pid, "owing", "work")
     bed_id, chest_id = io.mint(pid, "owing", "bed"), io.mint(pid, "owing", STOLEN_CHEST)
     face = round(math.atan2(got["back"][0] - got["work"][0], got["back"][1] - got["work"][1]) % (2 * math.pi), 5)

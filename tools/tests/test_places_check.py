@@ -301,23 +301,40 @@ def test_a_native_resist_that_takes_a_surrender_fails(what):
     assert any("resist" in p for p in probs), (what, probs)
 
 
-@pytest.mark.parametrize("what", ["ours", "stock", "voice", "none", "foreign"])
+@pytest.mark.parametrize("what", ["ours", "stock", "voice", "none", "foreign", "apart"])
 def test_a_guard_hears_only_our_arrest_talk(what):
     """A native law's guard is in IsGuardFaction and our native guard talk faction; one in Skyrim's GuardDialogueFaction
     ("by order of the Jarl") or of a GuardVoiceTypes voice (the Jarl, an arrow in the knee) fails, as one in no talk
-    faction or the other law's does."""
+    faction or the other law's does, and one outside the place's own guard faction ("apart")."""
     from tools.places.people import GUARD_TALK
     c = with_owing(ctx())
+    c["place_id"] = "t"
+    c["plan"]["people"]["factions"] = [{"fk": k(90), "edid": "ANP_t_GuardFaction", "name": "t guard"}]
     c["plan"]["people"]["npcs"][0]["role"] = "guard"
     got = c["dump"]["npcs"][0]
+    got["faction_keys"] += [] if what == "apart" else [k(90)]
     got["faction_keys"] += {"ours": [C.IS_GUARD_FACTION, GUARD_TALK["native"]],
                             "stock": [C.IS_GUARD_FACTION, GUARD_TALK["native"], C.STOCK_GUARD_FACTION],
                             "voice": [C.IS_GUARD_FACTION, GUARD_TALK["native"]],
-                            "none": [C.IS_GUARD_FACTION], "foreign": [C.IS_GUARD_FACTION, GUARD_TALK["foreign"]]}[what]
+                            "none": [C.IS_GUARD_FACTION], "foreign": [C.IS_GUARD_FACTION, GUARD_TALK["foreign"]],
+                            "apart": [C.IS_GUARD_FACTION, GUARD_TALK["native"]]}[what]
     if what == "voice":
         got["voice_edid"] = "MaleGuard"
     probs = C.guard_talk_problems(c, "native")
     assert (probs == []) == (what == "ours"), (what, probs)
+
+
+def test_guards_of_a_place_whose_law_was_never_built_fail(monkeypatch):
+    """A crime faction that carries no law at all, with guards, where the database gives the place one: the jail stage
+    has not run. Where the database says no one keeps law, nothing is owed."""
+    from tools.places.draft import jail
+    c = ctx()
+    c["plan"]["people"]["crime_faction"] = {"fk": k(30), "edid": "ANP_t_CrimeFaction"}
+    c["plan"]["people"]["npcs"][0]["role"] = "guard"
+    monkeypatch.setattr(jail, "law", lambda pid: ("native", "Argonian law"))
+    assert any("draft jail" in p for p in C.check_jail(c))
+    monkeypatch.setattr(jail, "law", lambda pid: ("none", "no one keeps law"))
+    assert C.check_jail(c) == []
 
 
 def test_a_foreign_law_keeps_vanillas_yield():

@@ -232,7 +232,35 @@
     "tier": "AGENT_INVENTED",
     "why": "the potter's stall at the Spice market's pitch 2, built from the kit's own pieces (the owner, 2026-12-19): the kit's RimRack alone, its shelves of pots facing the square with the potter in front of it; the pitch is 1.78 m wide with its margin, too narrow for the 2.16 m RimStall"
    }
-  ]
+  ],
+  "jail": {
+   "space": "Custody",
+   "bed": "gideon.LOOK005BQPLACE",
+   "marker": [
+    92.05,
+    131.88,
+    0.43
+   ],
+   "chests": [
+    [
+     263.2,
+     -86.38,
+     239.05
+    ],
+    [
+     263.2,
+     86.38,
+     239.05
+    ]
+   ],
+   "rz": 4.71239,
+   "release": [
+    -239314.4,
+    1471.6,
+    207.13
+   ],
+   "why": "the kit's custody house: the sentence cell behind its right gate, the evidence store upstairs (room.json custody, checks and reserves)"
+  }
  },
  "agent_saves_applied": [
   "agent-20261220T004728",
@@ -329,5 +357,36 @@
  ],
  "ground": {
   "sha": "8addfc8a7ef5d16b0c9e6358c5666222e5bd8f2b869d0b5640c08d980f3f5147"
- }
+ },
+ "factions": [
+  {
+   "id": "gideon.crime",
+   "kind": "crime",
+   "name": "Gideon",
+   "law": "foreign",
+   "law_why": "kept by an office inherited from the Empire ('Governor's Mansion'): The Gideon civic council in the old Governor's Mansion, over a Lukiul Argonian majority with Nibenese-descended families; its own cell (city)",
+   "jail": {
+    "space": "Custody",
+    "known": "the kit's custody house: the sentence cell behind its right gate, the evidence store upstairs (room.json custody, checks and reserves)",
+    "cell": "the kit's custody house: the sentence cell behind its right gate, the evidence store upstairs (room.json custody, checks and reserves)",
+    "bed": "gideon.LOOK005BQPLACE",
+    "door": null,
+    "marker": "gideon.9R6R7D5CPS266JKM28NM0DB5NX",
+    "exterior": "gideon.5JQ03P6E05C2XG27A1K3BFF8Y5",
+    "stolen": "gideon.34KT8VDJS8BPGN3JXJKPW6PYTE",
+    "inventory": "gideon.1TZRAZG4BC2NJ0AES0726NM6KN"
+   },
+   "owing": null
+  },
+  {
+   "id": "gideon.guard",
+   "kind": "guard",
+   "crime": "gideon.crime"
+  },
+  {
+   "id": "gideon.town",
+   "kind": "town",
+   "crime": "gideon.crime"
+  }
+ ]
 }

@@ -34,6 +34,11 @@ section sets where they work and sleep.
 ## The law
 
 The sentence follows `place_law` (`docs/design/law.md`); the `jail` stage builds it (`draft jail <place_id>`) once the walks and doors stand.
+A place taken in from the city kit goes through the same stage; it differs only in who gives the spots (below).
+
+- Every guard's `faction_ranks` in `people.jsonl` is `<place>.crime` and `<place>.guard`: the guards' shared answers,
+  the arrest lines and the resist line all find a guard by them. The stage lays the place's crime, guard and town rows
+  in `place.json` where it has none.
 
 - A guard's shown name is place-people's (step 5): "<Place> Guard" in a town or city, who they are at anything smaller.
 - Guards hear only our arrest talk: in IsGuardFaction and, where the place has a sentence, our guard talk faction of
@@ -45,14 +50,20 @@ The sentence follows `place_law` (`docs/design/law.md`); the `jail` stage builds
   answer clears nothing, as Skyrim's: its words let the player go and say the debt is still owed, never a pardon.
 - No law: no sentence; guards speak no arrest lines.
 - A foreign law jails, in the copied room holding the jail kit; the tools place the prisoner's bed, the jail marker,
-  the release point and the two evidence chests. Look at the cell (`look at`).
+  the release point and the two evidence chests. Look at the cell (`look at`). A kit room's bars are part of its shell,
+  so its spots come from the kit: `place.json` `draft.jail` `{space, bed, marker, chests, rz, release, why}`, read from
+  the room's `room.json` (`custody`, `checks`, `reserves`; metres by 70), `bed` the row of the sentence cell's bed,
+  `chests` the stolen goods' then the belongings', `release` the walk in front of its street door.
 - A native law has the Owing (labour served in place of a jail, `docs/design/law.md`): a work spot where the place's labour is done with a bedroll, a return spot at least
   384 units off on a street, the stolen goods chest, our Owing line and resist line for the
-  place's guards, who must share one guard faction (`<place>.guard` in `people.jsonl`). Look at both spots.
+  place's guards. Look at both spots. A kit place's floor is the kit's and it has no street rows to find them by:
+  give them in `draft.owing` `{work, back, bed, work_at}`, each on open mesh the arrival reaches (`people-mesh` reads
+  the built mesh), the mat 96 to 256 units from the work spot.
 - The stolen goods chest keeps what the law takes from a thief: the goods go back to their owners, and a player who
   dares may break in and take them back, as Skyrim keeps its stolen goods chest in each hold's jail room. Give it a
   spot before the `jail` stage runs: `place.json` `draft.owing_chest` `{space, pos, rz?}`, in the room of whoever
-  keeps the law (the elder's house, the council hall, the guards' post), on its floor against a wall. The stage
+  keeps the law (the elder's house, the council hall, the guards' post), on its floor against a wall where
+  `python -m tools.places.placing fit <place> <room> Skyrim.esm:0267E7` says it stands. The stage
   lays it there, locked and owned by the crime faction, and refuses without the spot.
 - Only a chest nothing in play opens by hand (a merchant's stock) stands under the floor, out of sight, at Skyrim's
   depth (60 to 320 units); its row carries `unseen: true`, which the studio labels "hidden stock chest (not seen in

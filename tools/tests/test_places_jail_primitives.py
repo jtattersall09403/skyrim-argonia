@@ -99,6 +99,37 @@ def test_the_owing_works_at_the_landing_and_returns_the_player_to_the_street_bes
     assert jail.work_spot(people_ + [{"id": "t.r2", "work": {"pos": [900.0, 900.0]}}])[0] == (900.0, 900.0)
 
 
+def test_a_kit_rooms_jail_stands_where_its_room_says(monkeypatch):
+    """A kit's bars are part of its shell, so no piece says jail: draft.jail carries the kit room's own spots."""
+    from types import SimpleNamespace
+    monkeypatch.setattr(jail, "law", lambda pid: ("foreign", "an office of the Empire"))
+    door = {"id": "t.door", "kind": "door", "pos": [0.0, 0.0, 0.0], "door": {"to_space": "Custody"}}
+    room = [{"id": "t.bed", "kind": "furniture", "base": "S:bed", "pos": [197.0, 143.0, 0.0]}]
+    given = {"space": "Custody", "bed": "t.bed", "marker": [92.0, 132.0, 0.0], "chests": [[263.0, -86.0, 239.0], [263.0, 86.0, 239.0]],
+             "rz": 1.5, "release": [100.0, 0.0, 5.0], "why": "the kit's custody house"}
+    st = SimpleNamespace(place_id="t", place={"factions": [{"id": "t.crime", "kind": "crime"}], "draft": {"jail": given}}, src=None, bases={},
+                         files={"people": [{"role": "guard"}], "spaces": {
+                             "exterior": {"refs": [door], "space": {}}, "Custody": {"refs": room, "space": {}}}})
+    jail.apply(st, log=lambda *a: None)
+    row = st.place["factions"][0]["jail"]
+    refs = {r["id"]: r for r in st.files["spaces"]["Custody"]["refs"]}
+    assert row["space"] == "Custody" and refs[row["marker"]]["pos"] == [92.0, 132.0, 0.0]
+    assert refs[row["stolen"]]["pos"] == [263.0, -86.0, 239.0] and refs[row["stolen"]]["rot"][2] == 1.5
+    assert next(r for r in st.files["spaces"]["exterior"]["refs"] if r["id"] == row["exterior"])["pos"] == [100.0, 0.0, 5.0]
+    with pytest.raises(ValueError, match="draft.jail"):
+        jail.given_plan({**given, "bed": "t.none"}, {"refs": room})
+
+
+def test_a_kit_places_owing_stands_where_its_drafter_put_it():
+    spot = {"space": "Watch", "pos": [10.0, 20.0, 0.0]}
+    given = {"work": [0.0, 0.0, 112.0], "back": [500.0, 0.0, 97.0], "bed": [128.0, 0.0, 112.0], "work_at": "the quay"}
+    got = jail.plan_owing("t", [], [], [], {}, Ground(), spot, given)
+    assert (got["work"], got["back"], got["bed"], got["work_how"]) == (given["work"], given["back"], given["bed"], "the quay")
+    for wrong in ({"back": [100.0, 0.0, 112.0]}, {"bed": [900.0, 0.0, 112.0]}, {"work_at": ""}):
+        with pytest.raises(ValueError, match="owing"):
+            jail.plan_owing("t", [], [], [], {}, Ground(), spot, {**given, **wrong})
+
+
 def test_a_point_at_the_joint_of_two_dock_sections_stands_on_the_planks_not_under_them():
     dock = {"key": "S:dock", "edid": "DockStrSol01", "bounds": [[-167, -256, -438], [161, 256, 69]]}
     things = [{"id": "t.a", "base": "S:dock", "kind": "building", "pos": [0.0, 0.0, 158.0], "rot": [0, 0, 0], "walk": 0.1},
@@ -143,6 +174,22 @@ def test_the_owing_is_made_again_under_its_ids_even_where_a_hand_rewrote_a_rows_
     jail.apply(st, log=lambda *a: None)
     ids = [r["id"] for r in st.files["spaces"]["exterior"]["refs"]]
     assert ids.count("t.bed") == 1 and "t.hut" in ids
+
+
+def test_a_kit_place_with_people_and_no_faction_rows_is_given_them(monkeypatch):
+    from types import SimpleNamespace
+    from tools.places.draft import run
+    monkeypatch.setattr(jail, "law", lambda pid: ("native", "Argonian law"))
+    monkeypatch.setattr(run, "place_record", lambda pid: ({"name": "Tee"}, []))
+    monkeypatch.setattr(jail, "owing", lambda st, crime, log: crime.update(owing={"bed": "t.bed"}))
+    st = SimpleNamespace(place_id="t", place={}, files={"people": [{"role": "guard"}], "spaces": {"exterior": {"refs": []}}})
+    jail.apply(st, log=lambda *a: None)
+    assert [f["kind"] for f in st.place["factions"]] == ["crime", "guard", "town"]
+    assert st.place["factions"][0] == {"id": "t.crime", "kind": "crime", "name": "Tee", "law": "native",
+                                       "law_why": "Argonian law", "jail": None, "owing": {"bed": "t.bed"}}
+    empty = SimpleNamespace(place_id="t", place={}, files={"people": [], "spaces": {}})
+    jail.apply(empty, log=lambda *a: None)
+    assert "factions" not in empty.place
 
 
 def test_the_faction_names_its_jail_rows_and_a_missing_row_is_a_problem():

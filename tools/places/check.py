@@ -2374,6 +2374,15 @@ def check_jail(ctx) -> list[str]:
     if not jail:
         if cf.get("law") == "native":
             return [f"{pid}: native law with no Owing: run `draft jail {pid}`"]
+        if not cf.get("law") and any(n.get("role") == "guard" for n in ppl.get("npcs", [])):
+            # a place whose law was never built (one taken in from the city kit): the database says what it owes
+            from tools.places.draft.jail import law as place_law
+            try:
+                kind, why = place_law(pid)
+            except ValueError:
+                kind, why = "none", ""
+            if kind != "none":
+                return [f"{pid}: it has guards and a {kind} law ({why}), and none of it is built: run `draft jail {pid}`"]
         NOTES.append(f"jail: {pid} has no sentence ({cf.get('law_why') or cf.get('law') or 'no jail room'}): its crime faction fines only")
         # with no sentence, no "go to jail" line may be offered: no guard speaks the arrest lines
         return guard_talk_problems(ctx, None)
@@ -2472,6 +2481,9 @@ def guard_talk_problems(ctx, law: str | None) -> list[str]:
     from tools.places.people import GUARD_TALK
     ppl = ctx["plan"].get("people") or {}
     m = mine(ctx)
+    pid = ctx.get("place_id") or ctx["plan"].get("place_id")
+    guard = next((f["fk"] for f in ppl.get("factions") or [] if f.get("name") == f"{pid} guard"), None)
+    watch = guard or (law and "none made")     # a place with a sentence has one, whoever forgot to give it
     bad = []
     for n in ppl.get("npcs", []):
         got = m["npcs"].get(n["fk"])
@@ -2482,6 +2494,9 @@ def guard_talk_problems(ctx, law: str | None) -> list[str]:
             bad.append(f"{n['id']}: a guard in Skyrim's GuardDialogueFaction, whose arrest lines name the Jarl and the hold")
         if (got.get("voice_edid") or "") in STOCK_GUARD_VOICES:
             bad.append(f"{n['id']}: a guard of voice {got['voice_edid']}, which Skyrim's guard chatter (DialogueGuardsGeneral) reaches")
+        if watch and watch not in fks:
+            bad.append(f"{n['id']}: a guard outside the place's guard faction ({pid}.guard in people.jsonl faction_ranks), "
+                       "so the guards' shared answers and the resist line pass them by")
         if law is None:
             bad += [f"{n['id']}: a guard in our {k} guard talk faction, whose arrest lines offer a sentence the place does not have"
                     for k, f in GUARD_TALK.items() if f in fks]

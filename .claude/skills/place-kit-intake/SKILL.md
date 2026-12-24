@@ -428,7 +428,12 @@ the built mesh, once the cast has its days and before the place is handed on:
 4. A quarter built out past the province's walked edge, where the world has no walking mesh, is meshed by the build
    wherever the kit's solids stand (`build.edge_cells`): a door there that lands off the mesh is a fault of its landing.
 
-The built checks `people` and `navmesh` hold every kit place to both.
+5. A table, chest or basin beside a room's inner doorway leaves the walking mesh a body's width there, or the room past it
+   is an island its sleeper never reaches: where `people_mesh` says a room's spot is off the mesh, the thing by the
+   doorway moves along its wall.
+6. The place's law is built last, by `draft jail <place>` (`place-law`, The law), with the spots given from the kit's rooms.
+
+The built checks `people`, `navmesh` and `jail` hold every kit place to these.
 
 ## 9. Findings on what the kit built
 

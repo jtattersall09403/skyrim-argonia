@@ -327,7 +327,34 @@
     "why": "two corners behind the planted bed and the terrace wall; seen from the terrace and from the bed, the wall meets the earth and no gap shows",
     "still": "/home/ubuntu/.argonia/state/accepted-stills/tsonac/9925715f3f286a1f.png"
    }
-  ]
+  ],
+  "owing": {
+   "work": [
+    130123,
+    145456,
+    112
+   ],
+   "back": [
+    129632,
+    145381,
+    97
+   ],
+   "bed": [
+    130251,
+    145471,
+    112
+   ],
+   "work_at": "the quay, where the porters work: loading and hauling"
+  },
+  "owing_chest": {
+   "space": "HighWatch",
+   "pos": [
+    240.0,
+    31.4,
+    0.2
+   ],
+   "rz": 3.14159
+  }
  },
  "agent_saves_applied": [
   "agent-20261224T033700",
@@ -372,5 +399,32 @@
    ]
   },
   "missing": []
- }
+ },
+ "factions": [
+  {
+   "id": "tsonac.crime",
+   "kind": "crime",
+   "name": "Tsonac",
+   "law": "native",
+   "law_why": "Argonian law, no cell: The Stone-Sleepers of Tsonac, whose council of elders and tree-minder rule the city",
+   "jail": null,
+   "owing": {
+    "work": "tsonac.G97V5A32Z81BE9AN2CJKQQQ51H",
+    "return": "tsonac.J85HMHD7NHZBR3SGR78V8QRD7J",
+    "bed": "tsonac.VW00ZKXMS6EEB2BHRAWMX1SE0G",
+    "stolen": "tsonac.H22Z2CJCQ753MZ0KCPBZCZJ2EK",
+    "work_at": "the quay, where the porters work: loading and hauling"
+   }
+  },
+  {
+   "id": "tsonac.guard",
+   "kind": "guard",
+   "crime": "tsonac.crime"
+  },
+  {
+   "id": "tsonac.town",
+   "kind": "town",
+   "crime": "tsonac.crime"
+  }
+ ]
 }
