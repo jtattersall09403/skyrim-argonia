@@ -23,12 +23,10 @@
 {"place_id":"abandoned-village-m11-m107","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the miners' gold, buried under the hall where the leaves have turned yellow, nuggets and a small gold idol in an ore box)"}
 {"place_id":"abandoned-village-m11-m107","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: the scavengers' packs, with pulled nails, a good knife and a miner's boots)"}
 {"place_id":"abandoned-village-m11-m107","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-common: swamp fungus and newts at the trough)"}
-{"place_id":"abandoned-village-m4-m109","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: the Driver's Bell, which teaches the player a power that makes beasts near him stop fighting, on its nail in the bell-founder's loft)"}
-{"place_id":"abandoned-village-m4-m109","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: crocodiles in old collars, lying on the three roofs)"}
-{"place_id":"abandoned-village-m4-m109","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the lead bull of the last team, on the highest roof)"}
-{"place_id":"abandoned-village-m4-m109","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: a chest under water in the drowned street, with a family's carved grave-stake in it)"}
-{"place_id":"abandoned-village-m4-m109","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: gold ore and a paymaster's box on the loaded wagon at the end of the street)"}
-{"place_id":"abandoned-village-m4-m109","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (fishing: fishing from the shore beside the eel lines that Natai's trappers have set between the wheels)"}
+{"place_id":"abandoned-village-m4-m109","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: crocodiles among the roof peaks)"}
+{"place_id":"abandoned-village-m4-m109","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: an old bull crocodile on the highest roof)"}
+{"place_id":"abandoned-village-m4-m109","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: a chest under water in the drowned street, with a family's grave-stake in it)"}
+{"place_id":"abandoned-village-m4-m109","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (fishing: eel weirs between the posts)"}
 {"place_id":"acra-tiin","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boat-stop: a fishing boat across the bay to Soulrest, from the jetty of masts)"}
 {"place_id":"acra-tiin","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-innkeeper: fish soup, salt fish and ale, sold through a hatch in the grain ship)"}
 {"place_id":"acra-tiin","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (free-bed: a hammock slung under a hanging helm, for a guest who has said where he would like to wake)"}
@@ -48,14 +46,12 @@
 {"place_id":"amalaja","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: the sea-drake in the pool, who can be fought from the stair, calmed or slipped past)"}
 {"place_id":"amalaja","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (fishing: fishing for red snapper from the boats in the mouth of the trap)"}
 {"place_id":"amalaja","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-common: dried fish, rice and sea-lavender)"}
-{"place_id":"aphon-belvedere","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boat-stop: the ferry to Olvani, from the jetty at the landing)"}
+{"place_id":"aphon-belvedere","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boat-stop: the Brethren's boat to Olvani)"}
 {"place_id":"aphon-belvedere","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (fishing: bay fish off the landing)"}
-{"place_id":"aphon-belvedere","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (cooking-pot: the crews' hearth in the tower)"}
-{"place_id":"aphon-belvedere","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: pirate crews on the landing, the stair and the tower, who attack strangers and not their own)"}
-{"place_id":"aphon-belvedere","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: One-Eye, the captain, in the white hall)"}
-{"place_id":"aphon-belvedere","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: One-Eye's sea chest in the hall, with the Brethren's prize money, a pearl-handled cutlass and a chart of the bay)"}
-{"place_id":"aphon-belvedere","give_seq":6,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: the old tavern crab and its brood in the flooded end of Bramman's street)"}
-{"place_id":"aphon-belvedere","give_seq":7,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: Bramman's Glass, an hourglass that teaches the power to slow the world once a day, in the street under the crag)"}
+{"place_id":"aphon-belvedere","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (cooking-pot: the crews' hearth in the view-house)"}
+{"place_id":"aphon-belvedere","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: pirate crews on the landing and the tower, who attack strangers)"}
+{"place_id":"aphon-belvedere","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: One-Eye, the captain, in the view-house)"}
+{"place_id":"aphon-belvedere","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the captain's sea chest in the view-house)"}
 {"place_id":"archon","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boat-stop: harbour boatmen at the wharves)"}
 {"place_id":"archon","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-general: Ship chandler selling lockpicks, torches, fishing spears, iron tools, rope and lamp oil, with 750 gold and new stock every 48 hours)"}
 {"place_id":"archon","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-blacksmith: Wharf smith in the old Company yard: iron and steel arms and armour, hooks, ingots, ore and hides)"}
@@ -124,12 +120,10 @@
 {"place_id":"ayleid-ruin-m15-m69","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (spell-tome: the Expert lightning tome Thundering Grasp, in the study of the second house)"}
 {"place_id":"ayleid-ruin-m15-m69","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: silver plates, an exile's travelling chest and skates with bone blades in the first house)"}
 {"place_id":"ayleid-ruin-m15-m69","give_seq":6,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the Fenlord's chest beside the cold hearth of the last house, with furs, a silver circlet and an exile's sword)"}
-{"place_id":"ayleid-ruin-m18-m71","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: the ghosts of the Ayleid gardeners in the root hall, who take a stranger for a runaway slave)"}
-{"place_id":"ayleid-ruin-m18-m71","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: silver tools, welkynd stones and a bag of cut crystal leaves, on benches in the root hall)"}
-{"place_id":"ayleid-ruin-m18-m71","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: giant snakes in the flooded half of the lowest hall)"}
-{"place_id":"ayleid-ruin-m18-m71","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the ghost of the head gardener, beside the chained root)"}
-{"place_id":"ayleid-ruin-m18-m71","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: the Fallen Leaf, on the block by the chained root)"}
-{"place_id":"ayleid-ruin-m18-m71","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: a chest in the gardeners' store, up a dry stair behind the lowest hall)"}
+{"place_id":"ayleid-ruin-m18-m71","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: Ayleid undead guardians)"}
+{"place_id":"ayleid-ruin-m18-m71","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: giant snakes in the flooded hall)"}
+{"place_id":"ayleid-ruin-m18-m71","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: a ghost-knight in the drowned hall)"}
+{"place_id":"ayleid-ruin-m18-m71","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: in the drowned hall, reached by swimming)"}
 {"place_id":"ayleid-ruin-m8-m65","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: the Mirasel Mirror, a shield that turns aside part of any spell, on the arm of the marble chair in the last hall)"}
 {"place_id":"ayleid-ruin-m8-m65","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (ore-vein: quicksilver ore in the red walls of the spring cavern)"}
 {"place_id":"ayleid-ruin-m8-m65","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-rare: nirnroot in the shade of the basin's north wall)"}
@@ -159,14 +153,14 @@
 {"place_id":"balormaak","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the raised Velothi captain, a bare skeleton in bronze, in the crypt under the far tower)"}
 {"place_id":"balormaak","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: House Cardruhn's chest of coin and soul gems behind the captain)"}
 {"place_id":"bell-station","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boat-stop: the station's boat to Lilmoth)"}
-{"place_id":"bell-station","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-jeweller: Meer-Tasi's counter: drowned bronze, jewels, soul gems and vakka stones, and potions of waterbreathing)"}
-{"place_id":"bell-station","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-innkeeper: rice, fish and grog from the cook's hut under the arch)"}
-{"place_id":"bell-station","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (free-bed: a bunk under the arch)"}
-{"place_id":"bell-station","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: the Ringer's Mallet, a bronze maul that saps the strength of whoever it hits, on the wall of the lowest ringers' cell)"}
-{"place_id":"bell-station","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: dreugh in the lower ringers' cells, beside the ledge)"}
-{"place_id":"bell-station","give_seq":6,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the great dreugh that comes up on to the ledge after the bell has sounded)"}
-{"place_id":"bell-station","give_seq":7,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the ringers' offering-box, at the back of the ledge under the last lamp)"}
-{"place_id":"bell-station","give_seq":8,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-rare: pearl oysters on the outside of the rim)"}
+{"place_id":"bell-station","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-jeweller: the steward trades salvaged jewellery, brass and vakka stones for gold and sells potions of waterbreathing)"}
+{"place_id":"bell-station","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-innkeeper: crew mess: fish, rice, grog)"}
+{"place_id":"bell-station","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (free-bed: bunks in the crew hut)"}
+{"place_id":"bell-station","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-rare: pearl oysters on the spires, taken by diving)"}
+{"place_id":"bell-station","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: dreugh among the drowned spires)"}
+{"place_id":"bell-station","give_seq":6,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: a great dreugh nesting in the tallest spire)"}
+{"place_id":"bell-station","give_seq":7,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: sunken salvage chest)"}
+{"place_id":"bell-station","give_seq":8,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: salvage crates in the spires)"}
 {"place_id":"blackrose","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boat-stop: canoe-men at the landing of the island core)"}
 {"place_id":"blackrose","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-general: island-core trader in lake goods and Rose plunder: weapons and armour taken from the prison, lockpicks, chimes and saltrice)"}
 {"place_id":"blackrose","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-blacksmith: island-core smith working bog iron into iron weapons, armour and arrows)"}
@@ -187,17 +181,13 @@
 {"place_id":"blackrose","give_seq":17,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (fishing: fishing from the stilt districts)"}
 {"place_id":"blackrose","give_seq":18,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-spells: a boardwalk hedge-witch: Illusion and Restoration to Apprentice, Detect Life)"}
 {"place_id":"blackrose","give_seq":19,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (communion: the Hist's communion: Drowned Sight (see the living through water, mud and walls for 60 seconds), given once by the drowned Hist's minder for a deed: picking up Sheh-Ara's egg-stone on the leaning minder's platform starts it; carry it past the crocodiles to the drowned tree's roots)"}
-{"place_id":"blackrose-prison","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: the Fox-Latch, a bronze latch worn at the neck that makes lockpicking far easier, on the door of the one rebuilt house)"}
-{"place_id":"blackrose-prison","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: Blackguards' heirs on the walls and in the yard, archers and swordsmen)"}
-{"place_id":"blackrose-prison","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: bog blights and bare human skeletons, inmates who drowned behind their bars, in the dead levels)"}
-{"place_id":"blackrose-prison","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the Naga raj-kaal in his hall, for those who come in as enemies)"}
-{"place_id":"blackrose-prison","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: giant spiders webbed across the sideways hallways)"}
-{"place_id":"blackrose-prison","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the raj-kaal's own chest behind his seat)"}
-{"place_id":"blackrose-prison","give_seq":6,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (gold-hoard: the wardens' gold, walled up in a fox-folk pantry below the gate and never found by the heirs)"}
-{"place_id":"blackrose-prison","give_seq":7,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: a fox-folk bride's box on what is now a ceiling, reached by climbing the furniture)"}
-{"place_id":"blackrose-prison","give_seq":8,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (forge: a working forge in the yard)"}
-{"place_id":"blackrose-prison","give_seq":9,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (anvil: an anvil beside the forge, cut from the hinge-stone of a cell door)"}
-{"place_id":"blackrose-prison","give_seq":10,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (skill-book: a Lockpicking book on a dead man's bunk in the north bastion, with his own notes in the margin)"}
+{"place_id":"blackrose-prison","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: Blackguard heirs on the walls, outlaw archers and swordsmen)"}
+{"place_id":"blackrose-prison","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: risen inmates in the drowned lower cells)"}
+{"place_id":"blackrose-prison","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the Naga raj-kaal in his hall)"}
+{"place_id":"blackrose-prison","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the raj-kaal's chest)"}
+{"place_id":"blackrose-prison","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (gold-hoard: the Rose's highway tolls, in the old warden's vault)"}
+{"place_id":"blackrose-prison","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (forge: the Blackguards' forge in the yard with its anvil)"}
+{"place_id":"blackrose-prison","give_seq":6,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (skill-book: a Lockpicking skill book in the old warden's office)"}
 {"place_id":"bucalos","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: the Sermon, an onyx mace that breaks a raised guard, on the king's plinth below the cut)"}
 {"place_id":"bucalos","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: tomb-robbers camped in the footings under the painted sail)"}
 {"place_id":"bucalos","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the last king's priest, a tailed xanmeer skeleton, standing to the waist in the king's bath)"}
@@ -210,13 +200,12 @@
 {"place_id":"cave-11-m71","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the war-leader's chest, full of caravan silver)"}
 {"place_id":"cave-11-m71","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: a caravan's cloth, tools and money in the first turn's larder)"}
 {"place_id":"cave-11-m71","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-common: white mushrooms and feathers at the shaft's foot)"}
-{"place_id":"cave-m32-m92","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: four Brethren sailors in the dry chamber)"}
-{"place_id":"cave-m32-m92","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: Selvo Arenim, quartermaster of the Brethren, at the card table in the dry chamber)"}
-{"place_id":"cave-m32-m92","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the store chest, standing on the pool's floor over the turtle, with the Brethren's prizes and One-Eye's copy of the Stormwidow's letter in a sealed jar)"}
-{"place_id":"cave-m32-m92","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: the crew's packs under the bunks in the dry chamber)"}
-{"place_id":"cave-m32-m92","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: slaughterfish in the pool and a sea-drake in the drowned hall below it)"}
-{"place_id":"cave-m32-m92","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-common: kelp from the brow, and clams on the sand below the pool)"}
-{"place_id":"cave-m32-m92","give_seq":6,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: the Little Turtle, a light stone shield, on the sand of the drowned hall under the turtle-shaped hole)"}
+{"place_id":"cave-m32-m92","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: Brethren store crew in the dry outer chamber)"}
+{"place_id":"cave-m32-m92","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the store's mate in the dry outer chamber)"}
+{"place_id":"cave-m32-m92","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the store chest in the flooded inner chamber, reached by swimming)"}
+{"place_id":"cave-m32-m92","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: the crew's packs by their fire)"}
+{"place_id":"cave-m32-m92","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: slaughterfish in the inner pool)"}
+{"place_id":"cave-m32-m92","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-common: kelp and clams at the cave mouth)"}
 {"place_id":"chasepoint","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-innkeeper: stew, bread and ale in the stern gallery)"}
 {"place_id":"chasepoint","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (inn-room: the captain's cabin in the stern, with a sloping window and a desk)"}
 {"place_id":"chasepoint","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-general: the salvage store in the second slice: rope, tools, lanterns, ingots and weapons out of wrecks)"}
@@ -249,11 +238,9 @@
 {"place_id":"estate-15-m110","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: the planter's silver, built into the wall of the lowest gallery)"}
 {"place_id":"estate-15-m110","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-rare: pale fungus from the gardens under the house)"}
 {"place_id":"estate-15-m110","give_seq":6,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-common: rice in the paddies)"}
-{"place_id":"estate-16-m108","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: the Dropped Earrings, a necklace that makes its wearer a better pickpocket, hung on the carved wall of the light gallery)"}
-{"place_id":"estate-16-m108","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: slaughterfish in the outer reed channels, well away from the hall)"}
-{"place_id":"estate-16-m108","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: a land dreugh that has nested at the dark end of the light gallery)"}
-{"place_id":"estate-16-m108","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: rings and shoe-buckles caught in the gallery's drain)"}
-{"place_id":"estate-16-m108","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-common: white lilies and reeds round the hall)"}
+{"place_id":"estate-16-m108","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-common: rice and reed at the paddies and channels)"}
+{"place_id":"estate-16-m108","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: mudcrabs and slaughterfish in the reed channels)"}
+{"place_id":"estate-16-m108","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: salvage chest from the drowned quarter in the cellar)"}
 {"place_id":"estate-23-m106","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: a jar of palm wine from one of six palms of the player's choice, three cups, each of which lends that palm's skill for an hour, from the steward)"}
 {"place_id":"estate-23-m106","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-innkeeper: the steward sells plain palm wine, which puts back stamina, with cooked rice and fowl)"}
 {"place_id":"estate-23-m106","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (free-bed: the guest bed on the upper floor of the mansion)"}
@@ -318,14 +305,13 @@
 {"place_id":"farm-m6-m64","give_seq":4,"seq":0,"by":"ref","ref_id":"Skyrim.esm:10D3EB","status":"delivered","why":"the place's cooking-pot (place.json stations)"}
 {"place_id":"farm-m6-m64","give_seq":5,"seq":0,"by":"ref","ref_id":"Skyrim.esm:0DE282","status":"delivered","why":"Song of the Alchemists lies in the farmhouse"}
 {"place_id":"farm-m6-m64","give_seq":6,"seq":0,"by":"container","ref_id":"farm-m6-m64.TRAVCHEST","status":"delivered","why":"the travellers' chest beside the mat in the barn loft"}
-{"place_id":"fort-chalkmoth","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trainer: Archery, Journeyman, the wall captain Sakeeus-Wan, on the wall walk)"}
-{"place_id":"fort-chalkmoth","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-blacksmith: the smith Theyne Indarys sells arms and mail in the smithy by the north wall)"}
-{"place_id":"fort-chalkmoth","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (grindstone: a grindstone in the smithy)"}
-{"place_id":"fort-chalkmoth","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (armour-workbench: an armour workbench in the smithy)"}
-{"place_id":"fort-chalkmoth","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (free-bed: a bunk in the barracks)"}
-{"place_id":"fort-chalkmoth","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: the Long Charcoal, a staff of paralysis, at the bottom of the last prison gallery)"}
-{"place_id":"fort-chalkmoth","give_seq":6,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: three Sarpa raiders dug in below the west wall)"}
-{"place_id":"fort-chalkmoth","give_seq":7,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: the raiders' sack of stolen spearheads and silver)"}
+{"place_id":"fort-chalkmoth","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-blacksmith: the Dunmer quartermaster in his store in the keep: iron and steel arms, arrows)"}
+{"place_id":"fort-chalkmoth","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (grindstone: in the yard)"}
+{"place_id":"fort-chalkmoth","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (armour-workbench: in the yard)"}
+{"place_id":"fort-chalkmoth","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trainer: Archery, Journeyman, the wall captain who watches the Sarpa and sits in the keep's hall off watch)"}
+{"place_id":"fort-chalkmoth","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (free-bed: a bunk in the barracks, and a bed with benches in the keep's hall)"}
+{"place_id":"fort-chalkmoth","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: Sarpa raiders on the western approach)"}
+{"place_id":"fort-chalkmoth","give_seq":6,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: an Imperial strongbox in the quartermaster's store)"}
 {"place_id":"fort-gysilla","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trainer: the captain, a Journeyman trainer in One-handed, who teaches the heron's stroke, which begins with standing still)"}
 {"place_id":"fort-gysilla","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: the Heron's Bill, a thin sword with a far better chance of a critical blow, in the pressed roofs beside the third flue-lid)"}
 {"place_id":"fort-gysilla","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-blacksmith: the smith in the stone yard, who sells steel arms and mail, imperial shields and arrows fletched with heron)"}
@@ -352,12 +338,10 @@
 {"place_id":"fort-rustmoth","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trainer: the captain, who teaches Heavy Armor to Adept)"}
 {"place_id":"fort-rustmoth","give_seq":6,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the iron mudcrab, as large as a cart, in the spring cave)"}
 {"place_id":"fort-rustmoth","give_seq":7,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: Eastgate, a mace that drains the stamina of whatever it hits, struck by the smith for whoever clears the crab out of the spring)"}
-{"place_id":"fort-shellmoth","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-blacksmith: the quartermaster at the forge, who sells arrows, steel weapons and pearled armour with a flaw in the lustre)"}
-{"place_id":"fort-shellmoth","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (forge: the fort's forge and anvil, in the long corridor)"}
-{"place_id":"fort-shellmoth","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (free-bed: a barracks bunk over the third arch)"}
-{"place_id":"fort-shellmoth","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trainer: Journeyman Heavy Armor, the sergeant, who drills recruits up and down the corridor)"}
-{"place_id":"fort-shellmoth","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: the Shellmoth helm, pearl over steel, given for clearing the clam's hinge from the old guardroom)"}
-{"place_id":"fort-shellmoth","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (fishing: fishing from the quay)"}
+{"place_id":"fort-shellmoth","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-blacksmith: the garrison quartermaster: arrows, steel weapons and armour)"}
+{"place_id":"fort-shellmoth","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (forge: the fort's forge and anvil)"}
+{"place_id":"fort-shellmoth","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (free-bed: a barracks bunk)"}
+{"place_id":"fort-shellmoth","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trainer: Journeyman Heavy Armor trainer, the fort sergeant)"}
 {"place_id":"fort-silvermoth","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (communion: a sleep in the open cocoon at the top of the infirmary tower, after which the player's skin turns blades a little for good. The captain allows it to a traveller who has brought in a hurt soldier's lost gear)"}
 {"place_id":"fort-silvermoth","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trainer: Journeyman Block, taught by Captain Tullan in the yard)"}
 {"place_id":"fort-silvermoth","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-blacksmith: the company's smith in the yard, who sells hide and scale armour, silk-faced shields and arrows)"}
@@ -573,13 +557,10 @@
 {"place_id":"imperial-ruin-22-m105","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the leader's chest beside his chair, with furs, coin and a list of names)"}
 {"place_id":"imperial-ruin-22-m105","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (fishing: blind white fish, through the hole in the frozen cistern)"}
 {"place_id":"imperial-ruin-22-m105","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: the garrison's swords, still in their grease, in a rack on the ice steps)"}
-{"place_id":"imperial-ruin-m17-m113","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-apothecary: the elder son sells venom, poisons, dried adder and cures for bites at the milking bench)"}
-{"place_id":"imperial-ruin-m17-m113","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (alchemy-lab: the milking bench in the bottom room, with its horn cups and burners)"}
-{"place_id":"imperial-ruin-m17-m113","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (free-bed: a spare hammock in the family's room on the second floor)"}
-{"place_id":"imperial-ruin-m17-m113","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-rare: moon-adder venom from the taps on the beam, which coats a blade)"}
-{"place_id":"imperial-ruin-m17-m113","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the giant snake that lies round the largest pool in the cavern)"}
-{"place_id":"imperial-ruin-m17-m113","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: two smaller giant snakes on the cavern's ledges)"}
-{"place_id":"imperial-ruin-m17-m113","give_seq":6,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: the Snakestone, an amulet that turns aside most of any venom, in the burst bladder at the back of the cavern)"}
+{"place_id":"imperial-ruin-m17-m113","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: smugglers guarding the tower)"}
+{"place_id":"imperial-ruin-m17-m113","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: giant mudcrabs on the rocks below the tower)"}
+{"place_id":"imperial-ruin-m17-m113","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the smugglers' signal-keeper)"}
+{"place_id":"imperial-ruin-m17-m113","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the smugglers' chest in the tower base)"}
 {"place_id":"imperial-ruin-m19-m74","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: the Smoke Shawl, given by the ghost in the last room of the buried street, or taken from its peg)"}
 {"place_id":"imperial-ruin-m19-m74","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: silver spoons, rings and one good dagger, under the hearthstones in the buried street)"}
 {"place_id":"imperial-ruin-m19-m74","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: giant spiders in the thicket round the tower and in two rooms of the buried street)"}
@@ -593,25 +574,22 @@
 {"place_id":"imperial-ruin-m19-m82","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: stolen caravan goods in the granary)"}
 {"place_id":"imperial-ruin-m19-m82","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (shrine-blessing: a shrine of Zenithar beside the road, with a statue that has lost an arm)"}
 {"place_id":"imperial-ruin-m19-m82","give_seq":6,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-common: crab-apples and clover honey in the meadow at the top)"}
-{"place_id":"imperial-ruin-m23-m103","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: six outlaws in the yard, on the wall walk and at the forge)"}
+{"place_id":"imperial-ruin-m23-m103","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: outlaws camped in the yard)"}
 {"place_id":"imperial-ruin-m23-m103","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: mudcrabs and crocodiles in the flooded gate)"}
-{"place_id":"imperial-ruin-m23-m103","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the outlaw captain in the room over the gate arch)"}
-{"place_id":"imperial-ruin-m23-m103","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the great death hopper in the drill hall under the yard)"}
-{"place_id":"imperial-ruin-m23-m103","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the Legion's strongbox in the cellar of the gatehouse, behind an iron door)"}
-{"place_id":"imperial-ruin-m23-m103","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: the outlaws' stash in a cold oven beside the forge)"}
-{"place_id":"imperial-ruin-m23-m103","give_seq":6,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (forge: the Legion forge on its island in the yard)"}
-{"place_id":"imperial-ruin-m23-m103","give_seq":7,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (grindstone: a sharpening wheel beside the forge)"}
-{"place_id":"imperial-ruin-m23-m103","give_seq":8,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: Wrackglass, a clear shield that turns aside part of any spell, in the drill hall behind the mother frog)"}
+{"place_id":"imperial-ruin-m23-m103","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the outlaw captain in the gatehouse)"}
+{"place_id":"imperial-ruin-m23-m103","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the strongroom under the gatehouse)"}
+{"place_id":"imperial-ruin-m23-m103","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: treasure: the outlaws' stash in the yard)"}
+{"place_id":"imperial-ruin-m23-m103","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (forge: the Legion forge in the yard with its anvil)"}
+{"place_id":"imperial-ruin-m23-m103","give_seq":6,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (grindstone: grindstone by the Legion forge)"}
 {"place_id":"imperial-ruin-m25-m85","give_seq":0,"seq":0,"by":"record","status":"delivered","why":"combat-foes 'delta smugglers with crossbows on the landing and the pier, and a guard in the cellar': the place's band, built hostile (Nuxi-Lah with a crossbow on the landing, Marus Venatus with a crossbow on the pier, the cellar keeper at the kit's sentry spot facing the strongroom), the quest's own keeper among them: quest.main.mn06/npc.mn06.cellar-keeper"}
 {"place_id":"imperial-ruin-m25-m85","give_seq":1,"seq":0,"by":"person","person_id":"imperial-ruin-m25-m85.VZM9FK5YXKH9G0F2KNHBT9M3T6","status":"delivered","why":"the Smuggler Boss on the open lantern floor at the top of the tower, carrying MN06's chest key"}
 {"place_id":"imperial-ruin-m25-m85","give_seq":2,"seq":0,"by":"record","status":"delivered","why":"the smugglers' strongroom chest is main quest 6's own (Apprentice lock, key on the boss), at the kit's chest spot in the strongroom: quest.main.mn06/thing.mn06.chest"}
 {"place_id":"imperial-ruin-m25-m85","give_seq":3,"seq":0,"by":"container","ref_id":"imperial-ruin-m25-m85.LOOK019XCPLACE","status":"delivered","why":"the moon-sugar sack on the pier's tip deck, and beside it Skyrim's coin purse (imperial-ruin-m25-m85.LOOK025XCPLACE)"}
-{"place_id":"imperial-ruin-m34-m96","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: four Brethren lookouts, in the base room, on the stair and in the lamp-room, who are at peace with their own)"}
-{"place_id":"imperial-ruin-m34-m96","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: dreugh in the hollow legs)"}
-{"place_id":"imperial-ruin-m34-m96","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the dreugh matron who has made her nest under the heart)"}
-{"place_id":"imperial-ruin-m34-m96","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: the lookouts' satchels on the stair and their box in the base room)"}
-{"place_id":"imperial-ruin-m34-m96","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (skill-book: a Legion signaller's Marksman book, wedged under the lamp-room's one good chair)"}
-{"place_id":"imperial-ruin-m34-m96","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: the Nail, an iron mace that holds a struck foe fast, at the point of the tower)"}
+{"place_id":"imperial-ruin-m34-m96","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: Brethren lookouts on the stair and the top)"}
+{"place_id":"imperial-ruin-m34-m96","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the lookouts' mate in the lamp-room)"}
+{"place_id":"imperial-ruin-m34-m96","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the lookouts' chest in the tower base)"}
+{"place_id":"imperial-ruin-m34-m96","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: the lookouts' satchels on the stair)"}
+{"place_id":"imperial-ruin-m34-m96","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (skill-book: a Legion signaller's copy of a Marksman skill book left in the lamp-room)"}
 {"place_id":"imperial-ruin-m7-m61","give_seq":0,"seq":0,"by":"person","person_id":"imperial-ruin-m7-m61.DHKWFE71BPPKKA8YSW5X355GBB","status":"delivered","why":"the four scavengers, asleep and awake in the corners of the ruin; this one watches the gate"}
 {"place_id":"imperial-ruin-m7-m61","give_seq":1,"seq":0,"by":"person","person_id":"imperial-ruin-m7-m61.GG9EHA87A2REJFB91C1MBWGGCN","status":"delivered","why":"Sevran Uvenas, their leader, in the tower corner"}
 {"place_id":"imperial-ruin-m7-m61","give_seq":2,"seq":0,"by":"container","ref_id":"imperial-ruin-m7-m61.8G1FYS2JHRKEDV01R1WDKPBS5C","status":"delivered","why":"the locked chest in the plinth's hollow, at the reward band's tier (T4)"}
@@ -661,16 +639,10 @@
 {"place_id":"joxhi","give_seq":6,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (free-bed: a guest bed in a dug room on the first ledge)"}
 {"place_id":"joxhi","give_seq":7,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: crocodiles at the river mouth)"}
 {"place_id":"joxhi","give_seq":8,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: a digger's jar of old jade walled up in the second ledge, with a clay mask that has gold teeth)"}
-{"place_id":"julo","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: the Snail's Door, a shield that blocks far more of each blow, cut from the horn wall at the back of the hall)"}
-{"place_id":"julo","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boat-stop: the ferry raft to and from Helstrom, for 20 gold)"}
-{"place_id":"julo","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: fighters of the House at the shells and the ferry, who draw on a thief or a freer of slaves)"}
-{"place_id":"julo","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: Aldyne Ulvarys, with a glass sword, in his hall)"}
-{"place_id":"julo","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the coffers of the House in the cellar, with glass and ebony arms and gold)"}
-{"place_id":"julo","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: crocodiles in the side channels, and rogue Nagas after the rice)"}
-{"place_id":"julo","give_seq":6,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: an overseer's locked box in the fourth shell)"}
-{"place_id":"julo","give_seq":7,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-common: saltrice in the paddies)"}
-{"place_id":"julo","give_seq":8,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (cooking-pot: a cooking pot on the hearth of the kitchen shell)"}
-{"place_id":"julo","give_seq":9,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (free-bed: a bench to sleep on in the ferry hut)"}
+{"place_id":"julo","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boat-stop: the ferryman's raft at the delta crossing)"}
+{"place_id":"julo","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-common: saltrice)"}
+{"place_id":"julo","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (cooking-pot: the farm hearth)"}
+{"place_id":"julo","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (free-bed: the ferry hut)"}
 {"place_id":"ka-asei","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: the Spoon Cap, a helm of hammered spoons that improves its wearer's smithing, on the dreugh's best shelf; she will trade it for a pan with a lid)"}
 {"place_id":"ka-asei","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-general: the boatwright's family on the longhouse deck, who sell rope, tools, fishing spears, lanterns and arrows)"}
 {"place_id":"ka-asei","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (free-bed: a mat in the longhouse)"}
@@ -680,13 +652,12 @@
 {"place_id":"ka-asei","give_seq":6,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: slaughterfish among the drowned branches)"}
 {"place_id":"ka-asei","give_seq":7,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: rings, coins and a silver comb among the dreugh's spoons, which she will fight for)"}
 {"place_id":"ka-asei","give_seq":8,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (fishing: fishing from the longhouse deck)"}
-{"place_id":"kaochalit","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: House Cardruhn's necromancers and hired swords round the bed)"}
-{"place_id":"kaochalit","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: the bound dead in the rows and in the halls below, all bare Velothi skeletons)"}
-{"place_id":"kaochalit","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the crowned priestess of Mephala, a Velothi skeleton raised in her veil, in the chapel under the well)"}
-{"place_id":"kaochalit","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: House Cardruhn's store of gold, black soul gems and an ebony mace, beside the priestess)"}
-{"place_id":"kaochalit","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: the Gardener's Sickle, which traps souls, stuck upright in the nursery bed)"}
-{"place_id":"kaochalit","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-rare: lamp-blue mushrooms from the planted dead)"}
-{"place_id":"kaochalit","give_seq":6,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: alchemist's stores and potions in the outer tomb)"}
+{"place_id":"kaochalit","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: the house's necromancers in the lower halls)"}
+{"place_id":"kaochalit","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: the necromancers' tomes and reagents in their workroom)"}
+{"place_id":"kaochalit","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: the bound flu-dead, skeletons and ghosts, in the lower halls)"}
+{"place_id":"kaochalit","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: a Velothi priestess of Mephala, risen in the hall under the well)"}
+{"place_id":"kaochalit","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the house's chest in the hall under the well)"}
+{"place_id":"kaochalit","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-rare: glowing and white cap fungus in the cellars)"}
 {"place_id":"karketa","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: the Karketa Wrap, a length of the oldest cloth that gives its wearer's stamina back faster, on the dry ledge of the reef cave)"}
 {"place_id":"karketa","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-general: fish, sea salt, cloth, fishing spears and boat-mending tools)"}
 {"place_id":"karketa","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-hunter: buys hides, raw meat and anything taken off a sea-drake)"}
@@ -710,13 +681,12 @@
 {"place_id":"khariton","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the captain's locker under his cot, with orders from the prison and a good pair of gloves)"}
 {"place_id":"khariton","give_seq":6,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: a grown sea-chest in the largest ship's cabin, which opens like a nut on Kothringi jewellery)"}
 {"place_id":"khariton","give_seq":7,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (ore-vein: tin and copper in the old workings of the dry bank)"}
-{"place_id":"kharraluhl","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: a digging crew from Thorn who fight for their camp in the upper walls)"}
-{"place_id":"kharraluhl","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: the diggers' sacks of Velothi silver and pots)"}
-{"place_id":"kharraluhl","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: bare skeletons and ghosts of the Velothi plague-dead in the eight halls)"}
-{"place_id":"kharraluhl","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the ghost of the household's head at the shrine, every thread in her hands)"}
-{"place_id":"kharraluhl","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: a chest at the household shrine with silver, an ancestor's glowing blade and soul gems)"}
-{"place_id":"kharraluhl","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: the Eighth Thimble, on the rack of rings before the altar, which teaches Telekinesis)"}
-{"place_id":"kharraluhl","give_seq":6,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-rare: glowing mushrooms in the cold lower halls)"}
+{"place_id":"kharraluhl","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: a Thorn scavenger crew camped in the upper walls)"}
+{"place_id":"kharraluhl","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: skeletons and ghosts of the Velothi flu-dead in the lower halls)"}
+{"place_id":"kharraluhl","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the ghost of the household's head at the shrine in the deepest hall)"}
+{"place_id":"kharraluhl","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: boss chest at the household shrine)"}
+{"place_id":"kharraluhl","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: the scavengers' sacks of Velothi silver and pottery)"}
+{"place_id":"kharraluhl","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-rare: glowing mushrooms in the cold lower halls)"}
 {"place_id":"khiar","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: Sounder, a mallet that does extra harm to the walking dead, given by the boat-wright when the player strikes along the hull and finds the lump of bronze fired into it)"}
 {"place_id":"khiar","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-general: the boat-wright's store, with fishing spears, hide armour, iron arrows, salted fish, clay flasks and Seafalls pearls)"}
 {"place_id":"khiar","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (free-bed: a sleeping niche in the warm wall of the kiln)"}
@@ -749,11 +719,10 @@
 {"place_id":"korydon","give_seq":16,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-spells: the chime-smiths' elder: Illusion to Adept: Muffle, Calm, Throw Noise, Darkness)"}
 {"place_id":"korydon","give_seq":17,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trainer: Illusion, Journeyman trainer, the chime-smiths' elder)"}
 {"place_id":"korydon","give_seq":18,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (communion: the Hist's communion, Still the Beasts (beasts within 30 feet will not attack for 60 seconds), given once by the tender of the Hist-shrine for a deed. Taking the cracked Kothringi chime from the bead cairn wakes the Kothringi dead; the deed is to put them down, then hang the chime at the Hist-shrine)"}
-{"place_id":"kothringi-ruin-m12-m93","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the players' chest in the string-makers' room, with their gold)"}
-{"place_id":"kothringi-ruin-m12-m93","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: the Bow-Harp of Kyrenos, a bow whose arrows put fear into a foe, on the wall over the string-maker's bench)"}
-{"place_id":"kothringi-ruin-m12-m93","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: Kothringi skeletons in glass beads, dead of the Flu, who walk the row of columns at night)"}
-{"place_id":"kothringi-ruin-m12-m93","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: Thalia's four players, Kothringi skeletons with their instruments on their backs, among the strings of the crypt)"}
-{"place_id":"kothringi-ruin-m12-m93","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: the trough of rings by the crypt steps, most of them silver)"}
+{"place_id":"kothringi-ruin-m12-m93","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: Kothringi dead who walk the colonnade at night)"}
+{"place_id":"kothringi-ruin-m12-m93","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: bronze chime-fittings and coins among the leaves)"}
+{"place_id":"kothringi-ruin-m12-m93","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: Thalia's four dead players in the crypt)"}
+{"place_id":"kothringi-ruin-m12-m93","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the players' chest at the crypt's far end)"}
 {"place_id":"kothringi-ruin-m14-m71","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (spell-tome: Reveal Secrets, an Expert Illusion spell, in the lap of the moonstone statue at the bottom of the well)"}
 {"place_id":"kothringi-ruin-m14-m71","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: moonstones set in the wall of the well stair; a player who has first said something at the rim can take one and be left in peace)"}
 {"place_id":"kothringi-ruin-m14-m71","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: Sul-Xan diggers in the trench on the south side)"}
@@ -793,12 +762,11 @@
 {"place_id":"kothringi-ruin-m24-m89","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: crocodiles and mudcrabs in the pools round the bank)"}
 {"place_id":"kothringi-ruin-m24-m89","give_seq":6,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-rare: white root-flowers on the dome, used in potions of Illusion)"}
 {"place_id":"kothringi-ruin-m24-m89","give_seq":7,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: the diggers' chest, buried on the hummock, with silver mirrors and the jar of the caretaker's wife)"}
-{"place_id":"kothringi-ruin-m25-m80","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: Heron's Bill, a greatsword that drains stamina, in the knight-captain's nest at the end of the tomb)"}
-{"place_id":"kothringi-ruin-m25-m80","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: Restless Knights in the barracks wing, Kothringi skeletons in mail)"}
-{"place_id":"kothringi-ruin-m25-m80","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the knight-captain, a Kothringi skeleton in silvered mail, who guards the last nest in the tomb)"}
-{"place_id":"kothringi-ruin-m25-m80","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the stone tomb chest beside the last nest, with a bronze disc and the riders' silver in it)"}
-{"place_id":"kothringi-ruin-m25-m80","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: crocodiles in the peat pools below the hill)"}
-{"place_id":"kothringi-ruin-m25-m80","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: a saddle-bag on the standing bird, reached by the mounting-stair, with a rider's silver and a good bow)"}
+{"place_id":"kothringi-ruin-m25-m80","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: the knights' restless dead in the barracks)"}
+{"place_id":"kothringi-ruin-m25-m80","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the knight-captain's dead, in mail, in the tomb under the end wall)"}
+{"place_id":"kothringi-ruin-m25-m80","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the knight-captain's tomb chest behind the sealed door)"}
+{"place_id":"kothringi-ruin-m25-m80","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: burial urns in the knights' tombs)"}
+{"place_id":"kothringi-ruin-m25-m80","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: wild boars and wolves denning in the roofless nave)"}
 {"place_id":"lighthouse-9-m114","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (free-bed: a spare bed in the round house on the right horn)"}
 {"place_id":"lighthouse-9-m114","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (cooking-pot: the lamp family's kettle in the round house)"}
 {"place_id":"lighthouse-9-m114","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (fishing: fishing from the landing on the skull's nose)"}
@@ -849,10 +817,11 @@
 {"place_id":"lilmothiit-ruin-12-m110","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the headman's chest in the largest dome, with a pearl-shell mask and silver bells)"}
 {"place_id":"lilmothiit-ruin-12-m110","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: giant mudcrabs along the foot of the heap)"}
 {"place_id":"lilmothiit-ruin-12-m110","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: grave goods in the round rooms)"}
-{"place_id":"lilmothiit-ruin-14-m113","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: the Thrown Voice, a clay horn that teaches a call to draw enemies off, on the wall of the silent eighth room)"}
-{"place_id":"lilmothiit-ruin-14-m113","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: smugglers of two crews in the seven rooms, fewer if they have been frightened)"}
-{"place_id":"lilmothiit-ruin-14-m113","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: crates of moon sugar, Elsweyr gold and fine lockpicks in the store room)"}
-{"place_id":"lilmothiit-ruin-14-m113","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-common: clams, driftwood and dune grass on the point)"}
+{"place_id":"lilmothiit-ruin-14-m113","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: smugglers (Khajiit and Dunmer sloop crews with swords and bows) at the cut door and in the tunnels)"}
+{"place_id":"lilmothiit-ruin-14-m113","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the smuggler captain in the inner burrow)"}
+{"place_id":"lilmothiit-ruin-14-m113","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the captain's strongbox)"}
+{"place_id":"lilmothiit-ruin-14-m113","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: crates of stolen goods and moon sugar: coins)"}
+{"place_id":"lilmothiit-ruin-14-m113","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-common: driftwood and wreck-wood, clam shell and dune grass along the tip)"}
 {"place_id":"lilmothiit-ruin-19-m110","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: the Fox Crown, a circlet that makes its wearer more persuasive, on the chief)"}
 {"place_id":"lilmothiit-ruin-19-m110","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: ghosts of the clans' hunters, masked, in the tail passage)"}
 {"place_id":"lilmothiit-ruin-19-m110","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the chief's ghost, in the room behind the eyes)"}
@@ -878,11 +847,11 @@
 {"place_id":"lilmothiit-ruin-m6-m104","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: a cupboard bent out of living root, with kites, a silver knife and clothes for a very small person)"}
 {"place_id":"lilmothiit-ruin-m6-m104","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: a silver comb and jet beads in the room below the arch)"}
 {"place_id":"lilmothiit-ruin-m6-m104","give_seq":6,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-common: willow bark and bog moss about the bank)"}
-{"place_id":"lilmothiit-ruin-m6-m97","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: the Straw Kit, a doll worn at the neck that adds greatly to its wearer's health, on the smallest bed of the hidden den, beside the ghost)"}
-{"place_id":"lilmothiit-ruin-m6-m97","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the giant mudcrab in the hearth chamber)"}
-{"place_id":"lilmothiit-ruin-m6-m97","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the Shadowscales' chest beside the hearth, with their poisons and a novice's black gloves)"}
-{"place_id":"lilmothiit-ruin-m6-m97","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: mudcrabs in the round passage and crocodiles in the pools outside)"}
-{"place_id":"lilmothiit-ruin-m6-m97","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: elven spearheads, some of them silvered, still in the straw)"}
+{"place_id":"lilmothiit-ruin-m6-m97","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: mudcrabs in the dome and crocodiles in the pools)"}
+{"place_id":"lilmothiit-ruin-m6-m97","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: bone-charms and fox-kite scraps in the passages)"}
+{"place_id":"lilmothiit-ruin-m6-m97","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: a giant crab in the hearth chamber)"}
+{"place_id":"lilmothiit-ruin-m6-m97","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the Shadowscales' cache in the hearth chamber)"}
+{"place_id":"lilmothiit-ruin-m6-m97","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: the Kit-Charm, a fox-folk charm of orange paper and bone that helps its wearer go unseen, in the hidden kit-cache past the traps)"}
 {"place_id":"logging-camp-25-m63","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: the Shut Man's axe, beside his bones in the house inside the tree)"}
 {"place_id":"logging-camp-25-m63","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-general: the cook sells food, rope, woodcutter's axes and firewood)"}
 {"place_id":"logging-camp-25-m63","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (free-bed: a bunk in the bunkhouse, under the whole of the tree)"}
@@ -974,14 +943,12 @@
 {"place_id":"mine-5-m64","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the wraith in the throne, a priestess whose voice comes from the stones)"}
 {"place_id":"mine-5-m64","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: under the crystal throne)"}
 {"place_id":"mine-5-m64","give_seq":6,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: the Listener, on the throne's arm)"}
-{"place_id":"mine-m12-m107","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: five outlaws at the mine mouth and in the galleries)"}
-{"place_id":"mine-m12-m107","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: crocodiles in the cavern pools behind the broken wall)"}
+{"place_id":"mine-m12-m107","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: outlaws from the Percar hills in the mine mouth)"}
+{"place_id":"mine-m12-m107","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: skeevers and giant snakes in the galleries)"}
 {"place_id":"mine-m12-m107","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the outlaw chief in the winch house)"}
-{"place_id":"mine-m12-m107","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the chief's chest in the winch house, full of raw gold)"}
-{"place_id":"mine-m12-m107","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (ore-vein: gold in the upper gallery)"}
-{"place_id":"mine-m12-m107","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (ore-vein: gold ore lying in wagons five to eight, for a climber)"}
-{"place_id":"mine-m12-m107","give_seq":6,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: the Imperial payroll that the overseer dropped at the wall, in a tin box)"}
-{"place_id":"mine-m12-m107","give_seq":7,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: the Pit Lamp, a cap that lights the way and leaves the hands free, in the diggers' tunnel)"}
+{"place_id":"mine-m12-m107","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the outlaw chief's chest)"}
+{"place_id":"mine-m12-m107","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: a buried Imperial payroll in a gallery, the mine's treasure)"}
+{"place_id":"mine-m12-m107","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (ore-vein: gold ore veins left in the upper gallery)"}
 {"place_id":"mine-m17-m106","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: armed scavengers and their headman at the portal, among the stalks)"}
 {"place_id":"mine-m17-m106","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the marsh centipede in the overseers' strongroom)"}
 {"place_id":"mine-m17-m106","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the overseers' gold in the strongroom behind the fallen stone)"}
@@ -1101,27 +1068,26 @@
 {"place_id":"olvani","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (cooking-pot: a cooking pot over the ale-house fire)"}
 {"place_id":"olvani","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (fishing: fish from the walk of planks round the light)"}
 {"place_id":"olvani","give_seq":6,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: the barge crew's sea-chest in the drowned cabin)"}
-{"place_id":"orestheia","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: Dead Knights, Kothringi skeletons with their own scimitars and shortspears, in twos and threes in the lower town's streets and the barracks)"}
-{"place_id":"orestheia","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: five Unbound camped round a fire at the near end of the royal hall)"}
-{"place_id":"orestheia","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: Kothringi skeletons of the knights in the chime galleries, the bier hall and the undercroft)"}
-{"place_id":"orestheia","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the Wraith of the Knight-Captain, before the plinth in the kings' vault)"}
-{"place_id":"orestheia","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (gold-hoard: the Kings' Hoard of coin, gems and chime-silver, against the far wall of the kings' vault)"}
-{"place_id":"orestheia","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: the Hymn-Blade, a sword laid across the Kings' Hoard in the vault)"}
-{"place_id":"orestheia","give_seq":6,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: a locked chest in a side vault off the chime galleries)"}
-{"place_id":"orestheia","give_seq":7,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: beads and silver in the round houses, Kothringi arms in the barracks and the Unbound's packs in the royal hall)"}
-{"place_id":"outlaw-camp-36-m80","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: smuggler lookouts and boatmen on the bluff)"}
-{"place_id":"outlaw-camp-36-m80","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: mudcrabs in the pool at the foot of the falls)"}
-{"place_id":"outlaw-camp-36-m80","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: Rajeel-Kosh, a Khajiit smuggler, with two men on the dry rock in the middle of the cave)"}
-{"place_id":"outlaw-camp-36-m80","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: his cache in the room behind the widest fall, with gold and a heavy shield)"}
-{"place_id":"outlaw-camp-36-m80","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: moon sugar, brandy, silver plate and gems in the stores behind the other falls)"}
-{"place_id":"outlaw-camp-36-m80","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (cooking-pot: a cooking pot over the camp fire under the boat)"}
-{"place_id":"outlaw-camp-36-m80","give_seq":6,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boat-stop: Arorha's boat on the south-west beach below the camp, crewed by Arorha's own people)"}
-{"place_id":"outlaw-camp-38-m77","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (shrine-blessing: five portraits with candles and rum in the chapel ship; a cup drunk to one of them gives that captain's blessing)"}
-{"place_id":"outlaw-camp-38-m77","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: pirate crews on the hulks and the jetty)"}
-{"place_id":"outlaw-camp-38-m77","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: slaughterfish under the jetty)"}
-{"place_id":"outlaw-camp-38-m77","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: Hasha-Jeen on the master's hulk)"}
-{"place_id":"outlaw-camp-38-m77","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: Hasha-Jeen's sea chest in the master's cabin, with ransom silver, a good sword and a ring)"}
-{"place_id":"outlaw-camp-38-m77","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (cooking-pot: a cooking pot over the crew's fire on the jetty)"}
+{"place_id":"orestheia","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: the knights' restless dead in the lower town's streets)"}
+{"place_id":"orestheia","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: the knights' dead in the barracks)"}
+{"place_id":"orestheia","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: the Unbound rearguard in the royal hall)"}
+{"place_id":"orestheia","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: the round houses' small caches, the barracks' racks of Kothringi arms and the Unbound's packs)"}
+{"place_id":"orestheia","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: the knights' dead in the chime galleries and the side hall)"}
+{"place_id":"orestheia","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the side vault off the chime galleries, behind a lock)"}
+{"place_id":"orestheia","give_seq":6,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: slaughterfish in the undercroft's deep water)"}
+{"place_id":"orestheia","give_seq":7,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the knight-captain's wraith in the kings' vault)"}
+{"place_id":"orestheia","give_seq":8,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (gold-hoard: the kings' hoard in the vault, with a Kothringi knight's enchanted arms, gold, gems and chime-silver in a great chest and on the plinths)"}
+{"place_id":"outlaw-camp-36-m80","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: smuggler lookouts and boat crew)"}
+{"place_id":"outlaw-camp-36-m80","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: mudcrabs in the bluff caves)"}
+{"place_id":"outlaw-camp-36-m80","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the camp leader)"}
+{"place_id":"outlaw-camp-36-m80","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: smugglers' cache in the bluff cave)"}
+{"place_id":"outlaw-camp-36-m80","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (cooking-pot: camp cook fire and drying-rack)"}
+{"place_id":"outlaw-camp-36-m80","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boat-stop: Arorha's boat at the south-west beach below the camp, crewed by Arorha's own boatmen, who are not of the camp)"}
+{"place_id":"outlaw-camp-38-m77","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: pirate crews on the hulks and jetty)"}
+{"place_id":"outlaw-camp-38-m77","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: slaughterfish under the jetty)"}
+{"place_id":"outlaw-camp-38-m77","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: Hasha-Jeen, master of the outpost)"}
+{"place_id":"outlaw-camp-38-m77","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: captain's sea chest)"}
+{"place_id":"outlaw-camp-38-m77","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (cooking-pot: crew cook fire on the jetty)"}
 {"place_id":"outpost-1-m67","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: rings, coins, gems and gold wire that the birds have knotted into the walls of the old rooms)"}
 {"place_id":"outpost-1-m67","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (fishing: fishing from the plank walk over the weir, for eels and gar)"}
 {"place_id":"outpost-1-m67","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (cooking-pot: a cooking pot over the fire at the near end of the hall)"}
@@ -1258,7 +1224,6 @@
 {"place_id":"outpost-m13-m65","give_seq":2,"seq":0,"by":"ref","ref_id":"outpost-m13-m65.68EAJXYRPECKKYN6FWBXZTBZ8K","status":"delivered","why":"the place's cooking-pot (place.json stations)"}
 {"place_id":"outpost-m13-m65","give_seq":3,"seq":0,"by":"ref","ref_id":"outpost-m13-m65.LOOK026PLACE","status":"delivered","why":"the reed beds on the river bank: three marshmerrow sedge and three swamp fungus along the bank below the camp and by the landing"}
 {"place_id":"outpost-m13-m65","give_seq":4,"seq":0,"by":"container","ref_id":"outpost-m13-m65.LOOK034PLACE","status":"delivered","why":"the gang-master's strongbox stands in his hut beside his hammock, stocked at T2 behind a Novice lock"}
-{"place_id":"outpost-m13-m65","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: the Green Stave, a mace in leaf that takes a little health from whatever it hits, given by Naa-wulm on the landing)"}
 {"place_id":"outpost-m13-m79","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: the Blue Knuckle, a shield, given by the naheesh to a visitor who brings a live lightning up from the cellar in a clay jar)"}
 {"place_id":"outpost-m13-m79","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (free-bed: the guests' bed in the hut on the middle claw)"}
 {"place_id":"outpost-m13-m79","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-hunter: a hide-seller in the lowest hut, who buys hides and sells arrows, eel-skins and rubber gloves)"}
@@ -1325,12 +1290,11 @@
 {"place_id":"outpost-m19-m103","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the voriplasm under the dark trunk)"}
 {"place_id":"outpost-m19-m103","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: a Legion sappers' chest beyond the voriplasm)"}
 {"place_id":"outpost-m19-m103","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-rare: ember-moss at the foot of each trunk)"}
-{"place_id":"outpost-m2-m79","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (free-bed: the guests' mattress inside the first rootworm in the stable)"}
-{"place_id":"outpost-m2-m79","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (altar-power: the Worm's Rest, strong resistance to poison and disease for a day, given by a night's sleep in the first rootworm)"}
-{"place_id":"outpost-m2-m79","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (cooking-pot: a cooking pot over the wardens' fire, beneath the root arch)"}
-{"place_id":"outpost-m2-m79","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-general: the quartermaster in the store under the arch, who sells arrows, torches, poultices, healing potions and potions to cure disease)"}
-{"place_id":"outpost-m2-m79","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trainer: Expert Archery, taught by the warden-captain, who shoots from the top of the arch)"}
-{"place_id":"outpost-m2-m79","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (alchemy-lab: the egg-tender's bench for mixing salves, beside the nest-pit)"}
+{"place_id":"outpost-m2-m79","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (free-bed: the travellers' hut beside the wardens' huts)"}
+{"place_id":"outpost-m2-m79","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (cooking-pot: the wardens' fire under the lamp pole)"}
+{"place_id":"outpost-m2-m79","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-general: the quartermaster sells arrows, healing and cure-disease potions, poultices against poison and torches for the marsh)"}
+{"place_id":"outpost-m2-m79","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trainer: Expert Archery (the warden-captain))"}
+{"place_id":"outpost-m2-m79","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (alchemy-lab: the egg-tender's bench of salves)"}
 {"place_id":"outpost-m20-m77","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: the pale crocodile on the gravel bar downstream, as long as the deck)"}
 {"place_id":"outpost-m20-m77","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: the Pale Cuirass, light scaled armour that the tanner makes from the pale crocodile's hide, if it is not given to the picture)"}
 {"place_id":"outpost-m20-m77","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-hunter: scaled hide armour, bows, arrows, smoked meat, baits and monster teeth, sold in the shop on the deck)"}
@@ -1414,13 +1378,10 @@
 {"place_id":"oxayo","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (free-bed: a guest bed in the shed on the quay)"}
 {"place_id":"oxayo","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (fishing: fish from the quay)"}
 {"place_id":"oxayo","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: what has been collected from the spikes, in a box in the lookout)"}
-{"place_id":"peak-39-m79","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: a pirate lookout and his relief on the south path and the top)"}
-{"place_id":"peak-39-m79","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: nesting hackwings on the ledges)"}
-{"place_id":"peak-39-m79","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the hackwing matriarch, in the chip under the crown)"}
-{"place_id":"peak-39-m79","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: a stone chest among the old kings' offerings, at the tip of the hollow root)"}
-{"place_id":"peak-39-m79","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: a pirate's small iron box under the cairn at the top)"}
-{"place_id":"peak-39-m79","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-common: sea-bird eggs and feathers from the ledges)"}
-{"place_id":"peak-39-m79","give_seq":6,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-rare: chips of enamel from the walls of the root, for the strongest potions of armour)"}
+{"place_id":"peak-39-m79","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: pirate lookouts on the south path and summit)"}
+{"place_id":"peak-39-m79","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: nesting hackwings on the crags)"}
+{"place_id":"peak-39-m79","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: buried cache under the cairn)"}
+{"place_id":"peak-39-m79","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-common: sea-bird eggs and feathers from the nesting ledges)"}
 {"place_id":"peak-m11-m84","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: the Four Pots, on a shelf in the black hearth-room)"}
 {"place_id":"peak-m11-m84","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (free-bed: the second bunk in the white hearth-room, which is the sentry's home)"}
 {"place_id":"peak-m11-m84","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (cooking-pot: a cooking pot on the white hearth)"}
@@ -1451,10 +1412,9 @@
 {"place_id":"quarry-m18-m109","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (ore-vein: corundum in the red face of the ninth floor)"}
 {"place_id":"quarry-m18-m109","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (skill-book: a worn book on Two-handed fighting, under the pillow on the fourth floor)"}
 {"place_id":"quarry-m18-m109","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: Grandmother's Pick, a red war-pick that goes through armour, given to whoever looks into the hole and comes back to tell)"}
-{"place_id":"rainbreaker-keep","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: pirates in both halves of the keep, on the net bridges and on the jetty)"}
-{"place_id":"rainbreaker-keep","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the quartermaster at the table in the hall of the south half)"}
-{"place_id":"rainbreaker-keep","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the strong room jammed in the crack, opened with both halves of the key: prize gold, gems and a captain's sword)"}
-{"place_id":"rainbreaker-keep","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: the upside-down kitchen's cupboards and the slanted chapel's silver, on the way down the crack)"}
+{"place_id":"rainbreaker-keep","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: pirate crew in the hall, stair and jetty)"}
+{"place_id":"rainbreaker-keep","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the quartermaster)"}
+{"place_id":"rainbreaker-keep","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: strong-room chest of prize cargo)"}
 {"place_id":"renhu","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: the Carver, a dagger of dreugh shell whose cut may paralyse, given to the first guest who sits down at the dreugh's end of the table)"}
 {"place_id":"renhu","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (inn-room: a round guest room in the great mound)"}
 {"place_id":"renhu","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-innkeeper: the cook, who sells grilled fish, eel, samphire, rice and palm wine)"}
@@ -1500,60 +1460,44 @@
 {"place_id":"shalaia","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: the Uneaten Pearl, inside the shut oyster in the jaw of the beast in the lowest hall)"}
 {"place_id":"shalaia","give_seq":6,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: blind white crabs in the older rooms, and mudcrabs on the flats)"}
 {"place_id":"shalaia","give_seq":7,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: Velothi beads and a jeweller's silver tools on the floor of the narrow doors)"}
-{"place_id":"shipwreck-0-m111","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: the Sweet Tooth, a sugared drake's tooth on a chain that greatly increases its wearer's magicka, in the nest)"}
-{"place_id":"shipwreck-0-m111","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: slaughterfish about the hull, fat and slow)"}
-{"place_id":"shipwreck-0-m111","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the sea-drake curled in the hold)"}
-{"place_id":"shipwreck-0-m111","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the captain's chest behind the thin sheet of sugar in the stern)"}
-{"place_id":"shipwreck-0-m111","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: gold pearls, a pouch of them, set in the wall beyond the nest)"}
-{"place_id":"shipwreck-0-m111","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-rare: moon sugar, broken from the wreck)"}
-{"place_id":"shipwreck-0-m111","give_seq":6,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-common: salt from the dry crust on the upper ribs)"}
-{"place_id":"shipwreck-25-m111","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: the Paring, a sword that bites deepest into guardians of the old country, in the captain's chest in the ship's cabin, behind the fingers until the hand is opened)"}
-{"place_id":"shipwreck-25-m111","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: the rival salvage crew, Lilmoth men with boathooks and crossbows, in the shoulder hall and the head)"}
-{"place_id":"shipwreck-25-m111","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: dreugh in the flooded chest, round the green heart)"}
-{"place_id":"shipwreck-25-m111","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the rival crew's strongbox, beside the stone seat in the head)"}
-{"place_id":"shipwreck-25-m111","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: bronze boats as long as a hand, left as offerings on a ledge round the heart)"}
-{"place_id":"shipwreck-25-m111","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-common: kelp and pearl clams on the giant's raised arm)"}
-{"place_id":"shipwreck-25-m95","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: the Captain's Moon-Prayer, a book that teaches its reader to see in the dark once a day, on the bunk in the private cabin at the forward end of the hold, once the crab has moved out)"}
-{"place_id":"shipwreck-25-m95","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: the captain's strongbox on the broken lower deck, with her logbook and Leyawiin gold)"}
-{"place_id":"shipwreck-25-m95","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: young hermit crabs that live in ship's lamps, helmets and jars on the sand under the ship)"}
-{"place_id":"shipwreck-25-m95","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (free-bed: the captain's bunk in the dry stern cabin)"}
-{"place_id":"shipwreck-25-m95","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (fishing: whiting and rays from the shallows below the dune)"}
-{"place_id":"shipwreck-25-m95","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-common: ship's timber, nails, brass and sea salt along the furrow)"}
-{"place_id":"shipwreck-32-m62","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: skeletons of the drowned Dunmer crew with bonemould arms, and the shackled Argonian dead as Bog Blights)"}
-{"place_id":"shipwreck-32-m62","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: slaughterfish round the bows and in the lowest hold)"}
-{"place_id":"shipwreck-32-m62","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the drowned captain's skeleton in the topmost cabin, with the key)"}
-{"place_id":"shipwreck-32-m62","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the captain's strongbox in the topmost cabin, with Dunmer gold and ebony)"}
-{"place_id":"shipwreck-32-m62","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (spell-tome: a power given by the freed dead when the last chain on the slave deck is undone; once a day the player throws off paralysis and slowing)"}
+{"place_id":"shipwreck-0-m111","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: slaughterfish and a sea-drake over the wreck)"}
+{"place_id":"shipwreck-0-m111","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: a sea-drake that dens in the cave behind the hull)"}
+{"place_id":"shipwreck-0-m111","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the captain's locked chest in the dry back of the drake's cave)"}
+{"place_id":"shipwreck-0-m111","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-common: salt from the broken casks)"}
+{"place_id":"shipwreck-25-m111","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: Slaughterfish shoal over the wreck)"}
+{"place_id":"shipwreck-25-m111","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: Brass-fitting salvage and a few coins in the hull)"}
+{"place_id":"shipwreck-25-m111","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-common: Pearl clams in the silt around the hull)"}
+{"place_id":"shipwreck-25-m95","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: mudcrabs on the hull and in the sand)"}
+{"place_id":"shipwreck-25-m95","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: the captain's strongbox and cargo left in the hold)"}
+{"place_id":"shipwreck-25-m95","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-common: ship's timber, nails and brass fittings to strip and sea salt)"}
+{"place_id":"shipwreck-32-m62","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: drowned slaver crew and shackled dead in the hold)"}
+{"place_id":"shipwreck-32-m62","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: slaughterfish around the hull)"}
+{"place_id":"shipwreck-32-m62","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the drowned captain in the stern cabin)"}
+{"place_id":"shipwreck-32-m62","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: captain's strongbox)"}
 {"place_id":"shipwreck-33-m67","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: skeletons of the drowned sailors, in the rags of Company coats, among the rows)"}
 {"place_id":"shipwreck-33-m67","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: slaughterfish round the hull)"}
 {"place_id":"shipwreck-33-m67","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the Drowned Captain, a skeleton with his key round his neck, at the end of the hold)"}
 {"place_id":"shipwreck-33-m67","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the Captain's Strongbox, with Company coin and the best pieces of a Gideon dealer's stock)"}
 {"place_id":"shipwreck-33-m67","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-rare: white saltrice from the rows in the hold; eaten raw it gives breath under water and sight in the dark)"}
-{"place_id":"shipwreck-35-m71","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: skeletons of the crew who were shut in, with cutlasses)"}
-{"place_id":"shipwreck-35-m71","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: slaughterfish in the bow and dreugh between the trunks)"}
-{"place_id":"shipwreck-35-m71","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the drowned captain's skeleton, the key still on it)"}
-{"place_id":"shipwreck-35-m71","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: a strongbox of Skeith coin, pearls and stolen jewellery in the barred deckhouse of the stern half)"}
-{"place_id":"shipwreck-36-m82","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: four thieves from Hollow Tide's crew at the stern cabin)"}
-{"place_id":"shipwreck-36-m82","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: mudcrabs in the sand of the hold and in the cabin)"}
-{"place_id":"shipwreck-36-m82","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the captain's strongbox in the stern cabin)"}
-{"place_id":"shipwreck-36-m82","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: the Widow's Veil, a hood that improves buying and selling prices, given by the widows for clearing the stern cabin)"}
-{"place_id":"shipwreck-42-m78","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: skeletons of six Septim marines on the main deck, with Legion arms)"}
-{"place_id":"shipwreck-42-m78","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: slaughterfish in the lower hold where the ice has broken)"}
-{"place_id":"shipwreck-42-m78","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the marine captain's skeleton on the quarterdeck)"}
-{"place_id":"shipwreck-42-m78","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the Akaviri chest lashed to the quarterdeck: gold, jade and silk)"}
-{"place_id":"shipwreck-42-m78","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: the Resolute, an Akaviri blade with frost damage)"}
-{"place_id":"shipwreck-m25-m113","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: slaughterfish and ripper eels in the wet well)"}
-{"place_id":"shipwreck-m25-m113","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the egg-tender's ghost, who takes a stranger for a thief of eggs, and sits down again for one who has a painted shell from Acra-Tiin)"}
-{"place_id":"shipwreck-m25-m113","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the captain's chest on the top deck, with moonstone, arrows and a bow of grown horn)"}
-{"place_id":"shipwreck-m25-m113","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: bolts of Valenwood silk from the empty nests, still dry in their oilcloth)"}
-{"place_id":"shipwreck-m25-m113","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: the Nest Robe, which makes healing spells easier, on a hook beside the ghost)"}
-{"place_id":"shipwreck-m30-m91","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: slaughterfish that have come in after the eels)"}
-{"place_id":"shipwreck-m30-m91","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: iron ingots under the beams, and whole casks of old Nibenay red)"}
+{"place_id":"shipwreck-35-m71","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: drowned sloop crew)"}
+{"place_id":"shipwreck-35-m71","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: slaughterfish over the shoals)"}
+{"place_id":"shipwreck-35-m71","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the drowned captain)"}
+{"place_id":"shipwreck-35-m71","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: locked strongbox of Skeith coin)"}
+{"place_id":"shipwreck-36-m82","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: scavengers from both camps)"}
+{"place_id":"shipwreck-36-m82","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: mudcrabs in the sand-filled hold)"}
+{"place_id":"shipwreck-36-m82","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: captain's sealed strongbox)"}
+{"place_id":"shipwreck-42-m78","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: drowned Septim marines on the decks)"}
+{"place_id":"shipwreck-42-m78","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: slaughterfish in the lower hold)"}
+{"place_id":"shipwreck-42-m78","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the drowned marine captain on the quarterdeck)"}
+{"place_id":"shipwreck-42-m78","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: Akaviri tribute chest)"}
+{"place_id":"shipwreck-m25-m113","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: slaughterfish over the wreck)"}
+{"place_id":"shipwreck-m25-m113","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: a sea-drake that lies among the ribs)"}
+{"place_id":"shipwreck-m25-m113","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the Bosmer captain's chest in the stern)"}
+{"place_id":"shipwreck-m30-m91","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: slaughterfish in the hold)"}
+{"place_id":"shipwreck-m30-m91","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: Cyrodiilic wine casks and iron ingots in the hold)"}
 {"place_id":"shipwreck-m30-m91","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (fishing: clams on the sand round the hull)"}
-{"place_id":"shipwreck-m30-m91","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-rare: Heron eels, a food that strengthens health and stamina for a day, on the lines in the hold)"}
-{"place_id":"shipwreck-m36-m95","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: slaughterfish in the drowned bow)"}
-{"place_id":"shipwreck-m36-m95","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: oilcloth bundles still lashed in the hold, with whole bolts of silk, moon sugar and skooma)"}
-{"place_id":"shipwreck-m36-m95","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: Anne's Gloves, which make thieving hands lighter, in the captain's strongbox in the highest fold)"}
+{"place_id":"shipwreck-m36-m95","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: slaughterfish in the rock cleft)"}
+{"place_id":"shipwreck-m36-m95","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: oilcloth bundles of Valenwood silk and moon sugar in the hold)"}
 {"place_id":"siluo","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (free-bed: a reed mattress in the guest corner of the third segment)"}
 {"place_id":"siluo","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-general: the reed-master's store in the fourth segment: mats, thatch, eel traps, fishing spears, strong cord and healing herbs of the reed bed)"}
 {"place_id":"siluo","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: the Fox's Reed Shoes, which walk on water, under the smallest of the nine beds in the fox)"}
@@ -1618,25 +1562,22 @@
 {"place_id":"stormhold","give_seq":17,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trainer: Adept Light Armor trainer, a sergeant of the frontier screen)"}
 {"place_id":"stormhold","give_seq":18,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (shrine-blessing: a blessing of resist poison, given by the tree-minder of the Hist in the square's sap pool)"}
 {"place_id":"stormhold","give_seq":19,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (communion: the Hist's communion of Storm Skin (for 60 seconds lightning strikes whoever is near the bearer for 10 a second), given once by the sap pool's tree-minder for a deed. A thief took a clutch from the sap pool. The deed is to follow the signs to the outlaws' hideout in the Silyanorn tunnels and bring the eggs back. Then the Dunmer boy who sold the eggs to the outlaws is handed to the Vicecanons or let go)"}
-{"place_id":"sunken-ruin-23-m112","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: the drowned attendants, tailed Xanmeer skeletons in bronze, in the east hall)"}
-{"place_id":"sunken-ruin-23-m112","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the great mudcrab of the shell gallery)"}
-{"place_id":"sunken-ruin-23-m112","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: an attendants' chest under the shells)"}
-{"place_id":"sunken-ruin-23-m112","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: slaughterfish on the flooded stair)"}
-{"place_id":"sunken-ruin-23-m112","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: soul gems and a king's drinking cup in the wall of the green window room)"}
-{"place_id":"sunken-ruin-23-m112","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-rare: pearl clams on the drowned crown)"}
-{"place_id":"sunken-ruin-23-m112","give_seq":6,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (altar-power: the grating in the room of the green window, where the Root's breath blows over a visitor and health, stamina and magicka come back faster for a day)"}
-{"place_id":"sunken-ruin-23-m112","give_seq":7,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: the King's Censer, a bronze mace that freezes what it hits, in the hands of the third attendant in the east hall)"}
+{"place_id":"sunken-ruin-23-m112","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: Slaughterfish at the lower windows)"}
+{"place_id":"sunken-ruin-23-m112","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: Giant mudcrab in the gallery)"}
+{"place_id":"sunken-ruin-23-m112","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: Bronze, vakka stone and bone left in the lower galleries)"}
+{"place_id":"sunken-ruin-23-m112","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: Chest behind the mudcrab)"}
+{"place_id":"sunken-ruin-23-m112","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-common: Pearl clams on the reef)"}
+{"place_id":"sunken-ruin-23-m112","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: the drowned priests' attendants in the east halls)"}
 {"place_id":"sunken-ruin-24-m109","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: slaughterfish in the two drowned halls)"}
 {"place_id":"sunken-ruin-24-m109","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the old bull dreugh, on the dry floor below the drowned halls)"}
 {"place_id":"sunken-ruin-24-m109","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the temple's chest, behind the grate on the lowest drowned floor; the key is in the bull dreugh's bed)"}
 {"place_id":"sunken-ruin-24-m109","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: salvage stacked for the next boat: vakka stones, a bronze door-face and soul gems in a crate)"}
 {"place_id":"sunken-ruin-24-m109","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: a Breath of the First Morning, in a niche of the globe that the crew have sworn not to open, which teaches a power of new breath and strength)"}
 {"place_id":"sunken-ruin-24-m109","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (free-bed: a salvager's cot in the golden room)"}
-{"place_id":"sunken-ruin-27-m111","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: dreugh of last year's brood on the lower floors, who have not learnt to leave people alone)"}
-{"place_id":"sunken-ruin-27-m111","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the mother, who comes from the far side of the tower when any cradle is opened)"}
-{"place_id":"sunken-ruin-27-m111","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: the Nurse's Shell, light armour as strong as plate, on the level floor where she sleeps)"}
-{"place_id":"sunken-ruin-27-m111","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: the drowned diver's kit, with a carved token, two storm scrolls and potions against venom)"}
-{"place_id":"sunken-ruin-27-m111","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-rare: shed dreugh shell under the oldest boats)"}
+{"place_id":"sunken-ruin-27-m111","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: Young dreugh in the upper rooms)"}
+{"place_id":"sunken-ruin-27-m111","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: The brood-mother dreugh)"}
+{"place_id":"sunken-ruin-27-m111","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: Bronze and bone in the leaning galleries)"}
+{"place_id":"sunken-ruin-27-m111","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: Chest in the nest)"}
 {"place_id":"sunken-ruin-28-m103","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: dreugh in the flooded rooms)"}
 {"place_id":"sunken-ruin-28-m103","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the dreugh matriarch, who has planted the bud and guards it)"}
 {"place_id":"sunken-ruin-28-m103","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: in the sealed hall, at the feet of the first row)"}
@@ -1649,13 +1590,9 @@
 {"place_id":"sunken-ruin-30-m101","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: the Lamp-Bearer's Rod, a staff whose light burns the undead, on the walkway below the sun)"}
 {"place_id":"sunken-ruin-30-m101","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: jars of a wine that has dried to sweets, in the second terrace)"}
 {"place_id":"sunken-ruin-30-m101","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (altar-power: the basin on the summit, where a prayer and a sip of the sap let a visitor breathe water for the rest of the day)"}
-{"place_id":"sunken-ruin-30-m108","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: white crab-spiders in the webbed chapel of the second link)"}
-{"place_id":"sunken-ruin-30-m108","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: chain-wardens' bronze and pearls in the stone beds of the second link)"}
-{"place_id":"sunken-ruin-30-m108","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the kraken wound through the last link, in the anchor hall)"}
-{"place_id":"sunken-ruin-30-m108","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the anchor-smith's stone chest, against the wall behind the kraken's eye)"}
-{"place_id":"sunken-ruin-30-m108","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: the Anchor-Smith's Sleeves, gauntlets that raise its wearer's smithing, on the cold anvil in the anchor hall)"}
-{"place_id":"sunken-ruin-30-m108","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (spell-tome: a tome wrapped in seal gut on the newest grave in the third link, with a spell that burns the guardian of the Kings' Gate worst of all creatures)"}
-{"place_id":"sunken-ruin-30-m108","give_seq":6,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-common: pale mushrooms along the passage of the first link)"}
+{"place_id":"sunken-ruin-30-m108","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: Slaughterfish in the lower gallery)"}
+{"place_id":"sunken-ruin-30-m108","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: Remaining salvage in the upper floors)"}
+{"place_id":"sunken-ruin-30-m108","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-common: Kelp and sea-grass around the anchor chains)"}
 {"place_id":"sunken-ruin-31-m110","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: those of the drowned who mind being pushed past, Bog Blights and sailors' bare skeletons, in the six rooms)"}
 {"place_id":"sunken-ruin-31-m110","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the sea-priest's ghost, in the sixth room, on a dry floor)"}
 {"place_id":"sunken-ruin-31-m110","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: what they brought with them for the other side, heaped at the blank wall)"}
@@ -1822,8 +1759,6 @@
 {"place_id":"tribal-camp-m18-m91","give_seq":7,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: giant leeches in the flooded lower rooms, in front of the deepest dome)"}
 {"place_id":"tribal-camp-m2-m68","give_seq":0,"seq":0,"by":"record","status":"delivered","why":"combat-foes 'two hired Naga guards, one at the fire by day and one asleep in the longhouse; Hesseth, who counts the jars, and old Vuxalt of the bone shrine, who fight beside them with their knives; one more at the fire with the quest': the place's two hired guards, Jeeta-Sakka by day and Mazh-Teel by night, built hostile as a bandit band that challenges at Skyrim's aggro radius; and the quest's own placement at a fixed level (main quest 4: a hostile Naga guard at the fire by the longhouse), standing at its spot in the studio's Quests layer: quest.main.mn04/npc.mn04.guard-1"}
 {"place_id":"tribal-camp-m2-m68","give_seq":1,"seq":0,"by":"container","ref_id":"Skyrim.esm:097E36","status":"delivered","why":"the longhouse's store chest holds the guards' pay and stolen goods, T3 behind an Adept lock"}
-{"place_id":"tribal-camp-m2-m68","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-rare: Hist sap left in the Glazed Urns stacked beside the longhouse, for healing potions)"}
-{"place_id":"tribal-camp-m2-m68","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: the Guard's Fruit, eaten once for a full healing, given by the rooted Naga in the cellar)"}
 {"place_id":"tribal-camp-m2-m71","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: the Naga band, among the hanging tents and in the gateway)"}
 {"place_id":"tribal-camp-m2-m71","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: the band's loot in the cellar in the side of the mound)"}
 {"place_id":"tribal-camp-m2-m71","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: slaughterfish in the entry pool and giant wasps nesting on the upended altars)"}
@@ -1933,13 +1868,12 @@
 {"place_id":"umpholo","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (fishing: river fish from the landing below the west door)"}
 {"place_id":"umpholo","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (cooking-pot: a cooking pot on the chapel steps)"}
 {"place_id":"umpholo","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (free-bed: a guest's bed in the smallest house in the nave)"}
-{"place_id":"velothi-ruin-23-m73","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: Hesh-Var and three Sarpa raiders in the outer yard, one with a bow on the fallen tower)"}
-{"place_id":"velothi-ruin-23-m73","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: the household's plague-dead, bare Velothi skeletons in bronze, in the deep halls)"}
-{"place_id":"velothi-ruin-23-m73","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the Lord of Vorannuhl, a wraith, before the Household's Hoard)"}
-{"place_id":"velothi-ruin-23-m73","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the Household's Hoard at the back of the bronze-doored vault, with vakka gold, bronze and gems)"}
-{"place_id":"velothi-ruin-23-m73","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (gold-hoard: the household's money in seven jars round the hoard)"}
-{"place_id":"velothi-ruin-23-m73","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: the Upright Blade, a greatsword that takes health from an enemy and gives it to its bearer, on its point in the crown of the towers)"}
-{"place_id":"velothi-ruin-23-m73","give_seq":6,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: bronze arrowheads by the hundred, still racked, in the armoury at the crown)"}
+{"place_id":"velothi-ruin-23-m73","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: a Sarpa warband sheltering in the outer yard)"}
+{"place_id":"velothi-ruin-23-m73","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: the Sarpa's spoils in the outer yard)"}
+{"place_id":"velothi-ruin-23-m73","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: the flu-dead of the household, skeletons and ghosts, in the deep halls)"}
+{"place_id":"velothi-ruin-23-m73","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the household's lord, a Velothi wraith in the vault opened by the bronze key)"}
+{"place_id":"velothi-ruin-23-m73","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: boss chest in the vault)"}
+{"place_id":"velothi-ruin-23-m73","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (gold-hoard: the household's hoard in the vault)"}
 {"place_id":"velothi-ruin-23-m97","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: Velothi ghosts and the bare skeletons of shrine guards, with Dunmer blades, along the line of cut trees and among the tombs)"}
 {"place_id":"velothi-ruin-23-m97","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the ghosts of the three first settlers, who fight together before their house at the foot of the red mountain)"}
 {"place_id":"velothi-ruin-23-m97","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: giant wasps and leeches in the mangroves on the near side)"}
@@ -1967,15 +1901,14 @@
 {"place_id":"velothi-ruin-28-m92","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the household's jewel chest beside the hearth in the topmost court)"}
 {"place_id":"velothi-ruin-28-m92","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: the smugglers' strongbox and bales in the sea-cave)"}
 {"place_id":"velothi-ruin-28-m92","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-common: sea-fennel and fire-black mushrooms in the lower courts)"}
-{"place_id":"vicrium","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: the Tower Pick, a Kothringi war-pick that ignores much of a foe's armour, cut out of the crystal in the blue gallery)"}
-{"place_id":"vicrium","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (ore-vein: iron veins in the rust gallery of the Vicrium mine)"}
-{"place_id":"vicrium","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (ore-vein: ochre in the yellow gallery of the Vicrium mine)"}
-{"place_id":"vicrium","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (smelter: a smelter in the cut, beside the miners' rooms)"}
-{"place_id":"vicrium","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: smugglers in the lower galleries)"}
-{"place_id":"vicrium","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the smugglers' captain in the violet hall)"}
-{"place_id":"vicrium","give_seq":6,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: the captain's chest in the violet hall, with steel and orcish arms and gold)"}
-{"place_id":"vicrium","give_seq":7,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: crocodiles in the old lower adit, asleep by day)"}
-{"place_id":"vicrium","give_seq":8,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: the Knights' Strongbox past the captain's hall, with silver pieces, garnets and an old parchment map of the marsh as the Kothringi knew it)"}
+{"place_id":"vicrium","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (ore-vein: iron ore seams in the upper galleries)"}
+{"place_id":"vicrium","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (ore-vein: ochre (clay-type) seams in the adit)"}
+{"place_id":"vicrium","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (smelter: the Company-era smelter by the headframe)"}
+{"place_id":"vicrium","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: crocodiles in the flooded drift)"}
+{"place_id":"vicrium","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: smuggler guards in the lower galleries)"}
+{"place_id":"vicrium","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the smuggler captain who has taken over the lower galleries)"}
+{"place_id":"vicrium","give_seq":6,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: boss chest)"}
+{"place_id":"vicrium","give_seq":7,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: the knights' old strongbox in the lower galleries and an ore-cart cache)"}
 {"place_id":"virtluush","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: ghosts and skeletons of the Velothi house in the rooms below the shadow)"}
 {"place_id":"virtluush","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: Sarpa lookouts on the reed path, who shoot at strangers)"}
 {"place_id":"virtluush","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: the steward's ghost, with the ring of the house, in the last room before the cistern)"}

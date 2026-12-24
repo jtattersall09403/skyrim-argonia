@@ -55,24 +55,6 @@ Law: native law. It meets a visitor as friendly (its people live there and welco
 It is a boat spoke, kept by harbour boatmans (a small-draft coaster or lighter with a sail), with passage to Helstrom (1.7 km, 25 gold, 2 hours). Roads run from it to Fort Willowmoth (track, 320 m east), Sedge-Kal Camp (track, 320 m north), The Smallest Gate (cart road, 430 m north-east), The Crooked Causeway (track, 480 m south-east) and Jal-Veesa (cart road, 630 m west). <!-- travel_stop:stormhold/boat; travel_route:helstrom/stormhold/boat; road_node:place=stormhold -->
 
 
-### Karsh-Naal Camp
-
-A tribal camp, about 90 m across, sited on swamp, whose culture the data does not say. In 4E 201 it is occupied, held by the Naga warband; 5 people live there. It is drafted: its place files are in newworld/places/tribal-camp-m2-m68. <!-- place:tribal-camp-m2-m68 -->
-
-The Naga guards have been drinking the sap that they were paid to guard, and leaves are growing out of them. Medium, two tented stilt towers, a fire pit and a longhouse on a knoll. <!-- place_note:tribal-camp-m2-m68/overview --> The sap in the jars is running low, and the Unbound's carrier, Keel-Raa, is due to fetch it. Hesseth has been filling the empty jars with creek water. The guards cut each other's leaves every evening, in turn, and do not talk about it. <!-- place_note:tribal-camp-m2-m68/present --> Jeeta-Sakka, Hesseth, Vuxalt and Mazh-Teel, tribeless Naga in the pay of the Unbound, and the fifth in the cellar. <!-- place_note:tribal-camp-m2-m68/people --> The longhouse belonged to a family of marsh traders who left no kin. The carved stair below it belonged to an old temple. <!-- place_note:tribal-camp-m2-m68/history -->
-
-Two tall stilt towers with hide tents on top and a long roof on a knoll between them. The cage stands at the west edge, facing the creek, a long way from the fire. A prisoner of the Unbound is in it when the main story brings the player here. The fire pit has hide tents and bone totems round it, with the loot chest beside the pot. Old Xanmeer steps climb the knoll to the longhouse and its trophy pole, and the urns are stacked against its wall. The Naga guards have been drinking the sap that they were paid to guard, and leaves are growing out of them. <!-- place_note:tribal-camp-m2-m68/look --> The Unbound pay the guards in gold. Travellers on the creek are robbed as well. <!-- place_note:tribal-camp-m2-m68/economy --> Vuxalt has made a shrine of bones to Sithis, the god of change. He asks him every night to stop, and it has not worked. <!-- place_note:tribal-camp-m2-m68/faith -->
-
-Built custom from the kits Argonian stilt and reed with its from the carried source, Root and Sap (the Root-Roads) and Outdoor and half-open dressing, to an outline of its own. <!-- place_note:tribal-camp-m2-m68/source -->
-
-It promises the player: Hostile occupants: four tribeless Naga, at the fire pit, by the longhouse and on the towers; Lesser treasure: the guards' pay and stolen goods in the longhouse cellar, and a chest beside the cook fire; Rare harvestable: Hist sap left in the Glazed Urns stacked beside the longhouse, for healing potions; Unique item: the Guard's Fruit, eaten once for a full healing, given by the rooted Naga in the cellar. <!-- place_give:tribal-camp-m2-m68/0; place_give:tribal-camp-m2-m68/1; place_give:tribal-camp-m2-m68/2; place_give:tribal-camp-m2-m68/3 -->
-
-Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is dangerous (band 3 of 5, foes about level 20); the calmest way in crosses dangerous ground; its loot is of the dangerous band. Four Naga warriors who attack on sight. The one in the cellar is harmless. <!-- place_note:tribal-camp-m2-m68/dangers --> <!-- place_law:tribal-camp-m2-m68; place_danger:tribal-camp-m2-m68 -->
-
-The nearest stop is the boat stop at Stormhold, 700 m away across the marsh on foot. No road reaches it. <!-- travel_approach:tribal-camp-m2-m68; road_node:place=tribal-camp-m2-m68 -->
-
-It is to be built from Ree-An-Wo in King of the Murkmire.esp (a hamlet: 31 buildings, 0 interiors, 16 residents, 5 hostile, about 54 m across). The source reads: "Ree-An-Wo: a hamlet built in argonian and ayleid style with mine, camp, ruin pieces. 16 people live there, 5 hostile. By water." Similar sources: near Loreisian (camp tribal, 8 buildings, 0 interiors), Kazmalgur (camp tribal, 30 buildings, 1 interior) and Dushnikh Yal (camp tribal, 257 buildings, 3 interiors). <!-- place_source:tribal-camp-m2-m68/0; source_place:kingofthemurkmire.marker.ree-an-wo; place_source:tribal-camp-m2-m68/1; place_source:tribal-camp-m2-m68/2; place_source:tribal-camp-m2-m68/3 -->
-
 ### Jal-Veesa
 
 A town, about 240 m across, sited on swamp, of The Sedge-Wardens of Jal-Veesa (Veesa-Teeleel). In 4E 201 it is inhabited, held by The Veesa-Teeleel elders; their own, not the Vicecanons; 13 people live there. It is drafted: its place files are in newworld/places/jal-veesa. <!-- place:jal-veesa -->
@@ -210,6 +192,24 @@ Law: native law. It meets a visitor as friendly (its people live there and welco
 The nearest stop is the boat stop at Stormhold, 930 m away across the marsh on foot. Roads run from it to Nuxhal (track, 250 m south-east), Tenmal (track, 550 m north-west), Ranvos Landing (track, 670 m south-west) and Reeka-Veesa (track, 970 m south). <!-- travel_approach:mine-5-m64; road_node:place=mine-5-m64 -->
 
 
+### Karsh-Naal Camp
+
+A tribal camp, about 90 m across, sited on swamp, whose culture the data does not say. In 4E 201 it is inhabited, held by Tribeless Naga hired as guards by the Unbound, a sap-takers' cult; 4 people live there. It is drafted: its place files are in newworld/places/tribal-camp-m2-m68. <!-- place:tribal-camp-m2-m68 -->
+
+Karsh-Naal Camp is a camp of tribeless Naga in the marsh south of Stormhold, hired out to the Unbound as guards. The Naga are the tribeless Argonians of canon who sell their blades to whoever pays; the Unbound use the camp as the store for their crews' sap. <!-- place_note:tribal-camp-m2-m68/overview --> A few Naga guards man the camp, standing at the fire by the longhouse. A cage stands at the camp's edge for those who try to leave the Unbound's work. <!-- place_note:tribal-camp-m2-m68/present --> Tribeless Naga, tall and hard-eyed, who guard for pay and answer to the Unbound; they have no chief of their own. <!-- place_note:tribal-camp-m2-m68/people --> The Naga once lived off the road traffic from Stormhold to Helstrom. When the Unbound came with coin, they took to guarding the sap jars instead. <!-- place_note:tribal-camp-m2-m68/history -->
+
+Hide tents stand on stilt watch towers and round a cook fire, with bone totems beside them. A timber longhouse stands on a knoll above a fire pit, with jars of sap stacked by its wall, a pole of trophies below it and a cage at the camp's far edge. <!-- place_note:tribal-camp-m2-m68/look --> The Unbound pay the guards in coin; jars of Hist sap are stacked by the longhouse until the cult's crews carry them on. <!-- place_note:tribal-camp-m2-m68/economy --> The Naga worship Sithis at a shrine of bones; no Hist tree stands in the camp. <!-- place_note:tribal-camp-m2-m68/faith -->
+
+Built from: Its main source, Ree-An-Wo (King of the Murkmire), is an Argonian camp of hide tents and hide fences on cypress platforms and walkways by water, with no interior. Its dark hide tents, bedrolls, campfire and cook spot make up the Naga camp. Its cypress platforms are the watch towers. A Xanmeer ruin stands in the middle of the camp and the Naga loot chest stands by the cook fire. The longhouse and its cellar come from Dushnikh Yal (Skyrim). This is the Naga longhouse, where the pay and the stolen goods lie, on a knoll at the camp's east edge; old Xanmeer steps lead up to it. Only Ree-An-Wo's low cypress decks are used at Highwater, set beside its weir. Ayiin is rebuilt in squared stone. Karsh-Naal is made from the whole camp with its watch towers, with bone totems and trophies added. Added to the source are a fire pit before the longhouse, the stacked jars of sap by the longhouse wall, a pole of trophies, Skyrim's long metal cage at the camp's west edge and a covered boat on the creek bank. Still to add: nothing the record promises. <!-- place_note:tribal-camp-m2-m68/source -->
+
+It promises the player: Hostile occupants: two hired Naga guards, one at the fire by day and one asleep in the longhouse; Hesseth, who counts the jars, and old Vuxalt of the bone shrine, who fight beside them with their knives; one more at the fire with the quest (x5); Lesser treasure: the guards' pay and stolen goods in the longhouse (x2). <!-- place_give:tribal-camp-m2-m68/0; place_give:tribal-camp-m2-m68/1 -->
+
+Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is dangerous (band 3 of 5, foes about level 20); the calmest way in crosses dangerous ground; its loot is of the dangerous band. The guards attack strangers on sight, but they are few and stay by the fire, away from the cage at the edge. <!-- place_note:tribal-camp-m2-m68/dangers --> <!-- place_law:tribal-camp-m2-m68; place_danger:tribal-camp-m2-m68 -->
+
+The nearest stop is the boat stop at Stormhold, 700 m away across the marsh on foot. No road reaches it. <!-- travel_approach:tribal-camp-m2-m68; road_node:place=tribal-camp-m2-m68 -->
+
+It is to be built from Ree-An-Wo in King of the Murkmire.esp (a hamlet: 31 buildings, 0 interiors, 16 residents, 5 hostile, about 54 m across). The source reads: "Ree-An-Wo: a hamlet built in argonian and ayleid style with mine, camp, ruin pieces. 16 people live there, 5 hostile. By water." Similar sources: near Loreisian (camp tribal, 8 buildings, 0 interiors), Kazmalgur (camp tribal, 30 buildings, 1 interior) and Dushnikh Yal (camp tribal, 257 buildings, 3 interiors). <!-- place_source:tribal-camp-m2-m68/0; source_place:kingofthemurkmire.marker.ree-an-wo; place_source:tribal-camp-m2-m68/1; place_source:tribal-camp-m2-m68/2; place_source:tribal-camp-m2-m68/3 -->
+
 ### Sedge-Kal Camp
 
 An outpost, about 80 m across, sited on swamp, of The Sedge-Wardens of Jal-Veesa (Veesa-Teeleel). In 4E 201 it is seasonal, held by the eldest cutter; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:outpost-m3-m60 -->
@@ -301,7 +301,7 @@ Risky away from the roads: crocodiles, Naga bands and the haunted ruins. The nor
 
 Away from roads and towns its baseline is wild (band 2 of 5, foes about level 10). Its ground, cell by cell: 6% safe, 8% settled, 50% wild and 36% dangerous. <!-- region:valley-of-storms; cell:region=valley-of-storms -->
 
-Places that fight a visitor: Karsh-Naal Camp (hostile, dangerous: occupied: the Naga warband); Nenria (abandoned, deadly: ruined; what moved in: giant snakes in the drowned cellar; Ayleid skeletons and a ghost at the arch; a ghost-knight of the hall); Calvian Waystation (hostile, deadly: ruined, held by scavenger bandits sleeping in the corners); Proving Ground (abandoned, wild: abandoned and empty: Unclaimed). <!-- place_danger:tribal-camp-m2-m68; place_danger:nenria; place_danger:imperial-ruin-m7-m61; place_danger:proving-ground -->
+Places that fight a visitor: Karsh-Naal Camp (hostile, dangerous: a camp whose own people attack: two hired Naga guards, one at the fire by day and one asleep in the longhouse; Hesseth, who counts the jars, and old Vuxalt of the bone shrine, who fight beside them with their knives; one more at the fire with the quest); Nenria (abandoned, deadly: ruined; what moved in: giant snakes in the drowned cellar; Ayleid skeletons and a ghost at the arch; a ghost-knight of the hall); Calvian Waystation (hostile, deadly: ruined, held by scavenger bandits sleeping in the corners); Proving Ground (abandoned, wild: abandoned and empty: Unclaimed). <!-- place_danger:tribal-camp-m2-m68; place_danger:nenria; place_danger:imperial-ruin-m7-m61; place_danger:proving-ground -->
 
 ## Hooks the data already holds
 
@@ -319,10 +319,6 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 - The Vicecanons want the thief found before the two sides settle it themselves. <!-- place_note:stormhold/hooks -->
 - The Dunmer used the site as the foothold of their slave trade and added stone roads, light posts and bridges. <!-- place_note:stormhold/history -->
 - Stormhold's people created the office of Vicecanon to try slavers. <!-- place_note:stormhold/history -->
-
-**Karsh-Naal Camp.**
-
-- The fifth guard can tell which tree each jar was stolen from. <!-- place_note:tribal-camp-m2-m68/hooks -->
 
 **Jal-Veesa.**
 
@@ -367,6 +363,10 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 
 - The pit-boss wants a stranger to go behind the wall, since the stones do not know a stranger's name yet. <!-- place_note:mine-5-m64/hooks -->
 - A hollow stone sold by mistake to Stormhold has begun to give its buyer advice. <!-- place_note:mine-5-m64/hooks -->
+
+**Karsh-Naal Camp.**
+
+- A Naga sap-drawer caged at the camp's edge for trying to leave; jars of Hist sap stacked by the longhouse, more than any camp would need. <!-- place_note:tribal-camp-m2-m68/hooks -->
 
 **Sedge-Kal Camp.**
 

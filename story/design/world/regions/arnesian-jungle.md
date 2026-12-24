@@ -91,23 +91,6 @@ Law: foreign law, with cells at Fort Thornmoth. It meets a visitor as friendly (
 The nearest stop is the boat stop at Thorn, 160 m away over water. Roads run from it to Kharraluhl (track, 600 m west) and Thornway Watch (track, 770 m west). <!-- travel_approach:fort-thornmoth; road_node:place=fort-thornmoth -->
 
 
-### Kharraluhl
-
-A Cantemiric Velothi ruin, about 140 m across, sited on inland, whose culture the data does not say. In 4E 201 it is ruined, held by the plague-dead below and a digging crew above; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:kharraluhl -->
-
-A silver thread runs from every doorpost down into the ground. Pull one, and something below pulls back. Medium: eight streets of roofless houses round a plaza, under eight curved black legs of stone. <!-- place_note:kharraluhl/overview --> The diggers have lost two men down the stair. Both are alive, shut in the first hall behind a door that a thread bolted, and they can be heard shouting from the plaza. A rule is carved at the plaza in letters that still read clearly. One pull calls the hall beneath to its door, two send it on to the next hall, and three wake every hall at once. <!-- place_note:kharraluhl/present --> None of its own people. Diggers from Thorn camp in the upper walls while the work lasts. <!-- place_note:kharraluhl/people --> The Velothi of the eastern coast settled this rise in the First Era. The Knahaten Flu ended them after 2E 560. In the Arnesian War a Dunmer family of Thorn hid its ancestor mask in the shrine and could not go back for it. <!-- place_note:kharraluhl/history -->
-
-Eight thin jointed legs bent at the knee, four to a side, over a low huddle of broken walls, like a spider with the middle missing. Each leg is a hollow buttress that once carried a shell-shaped roof, and all eight roofs lie broken in the streets. The houses are small and have one door each and no windows on the plaza side. In the middle a round stair goes down through a hole in the paving. The diggers have piled stones over it a dozen times. A silver thread runs from every doorpost down into the ground. Pull one, and something below pulls back. <!-- place_note:kharraluhl/look --> Once masons and weavers of metal thread. Buyers in Thorn pay for whatever silver and bronze the diggers bring out. <!-- place_note:kharraluhl/economy --> The Webspinner's altar has a rack of rings on it where other altars have a statue. The Hist will not send a root under the plaza. <!-- place_note:kharraluhl/faith -->
-
-Built custom from the kits Velothi stone and Wild Deep, to an outline of its own. <!-- place_note:kharraluhl/source -->
-
-It promises the player: Hostile occupants: a digging crew from Thorn who fight for their camp in the upper walls; Lesser treasure: the diggers' sacks of Velothi silver and pots; Dangerous wildlife: bare skeletons and ghosts of the Velothi plague-dead in the eight halls; Boss fight: the ghost of the household's head at the shrine, every thread in her hands; Boss chest: a chest at the household shrine with silver, an ancestor's glowing blade and soul gems; Unique item: the Eighth Thimble, on the rack of rings before the altar, which teaches Telekinesis; Rare harvestable: glowing mushrooms in the cold lower halls. <!-- place_give:kharraluhl/0; place_give:kharraluhl/1; place_give:kharraluhl/2; place_give:kharraluhl/3; place_give:kharraluhl/4; place_give:kharraluhl/5; place_give:kharraluhl/6 -->
-
-Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is deadly (band 4 of 5, foes about level 35); the calmest way in crosses wild ground; its loot is of the deadly band. The diggers fight for their finds. Below, the plague-dead rise to a pulled thread, and some of the threads near the floor are tripwires. <!-- place_note:kharraluhl/dangers --> <!-- place_law:kharraluhl; place_danger:kharraluhl -->
-
-The nearest stop is the boat stop at Thorn, 530 m away across the marsh on foot. Roads run from it to Thornway Watch (track, 580 m south-west) and Fort Thornmoth (track, 600 m east). <!-- travel_approach:kharraluhl; road_node:place=kharraluhl -->
-
-
 ### Ovezza
 
 A Cantemiric Velothi ruin, about 140 m across, sited on riverbank, whose culture the data does not say. In 4E 201 it is ruined, held by the plague-dead, and House Cardruhn beneath; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:ovezza -->
@@ -210,13 +193,30 @@ Law: native law. It meets a visitor as friendly (its people live there and welco
 The nearest stop is the boat stop at Tsonac, 1.2 km away by road. Roads run from it to Tselan (track, 520 m south-east), Tsonac (track, 1.2 km east), Oxayo (track, 1.3 km south), Reeka-Veesa (track, 1.9 km south-west) and Tseli-Oon (track, 3.1 km south-west). <!-- travel_approach:outpost-12-m63; road_node:place=outpost-12-m63 -->
 
 
+### Kharraluhl
+
+A Cantemiric Velothi ruin, about 140 m across, sited on inland, whose culture the data does not say. In 4E 201 it is ruined, held by Nothing living; scavengers and the dead; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:kharraluhl -->
+
+A ruin of the Cantemiric Velothi, the Dunmer dissident settlers of the eastern seaboard around Thorn, Archon and Arnesia. <!-- place_note:kharraluhl/overview --> Roofless, overgrown and picked over by Thorn's scavengers. The lower halls are cut into the slope. Cut stone and old Velothi goods still lie in them, where the scavengers have not yet got to them. <!-- place_note:kharraluhl/present --> The ruin has no living inhabitants. A scavenger crew out of Thorn camps among the walls when it is working the halls, and the Dunmer families of Thorn come to leave food and incense for ancestors whose names they have lost. <!-- place_note:kharraluhl/people --> The Velothi settled the coast between the First Era and the Second. The Knahaten Flu of 2E 560-603 killed every non-Argonian in the province, the Velothi among them. <!-- place_note:kharraluhl/history -->
+
+Kharraluhl is a nest of curved stone ribs standing out of the vine, pair after pair, like the chests of great animals lying on their backs. The houses had shell-shaped roofs carried on stone ribs. The shells have fallen and the ribs stand, over a cracked round plaza from which every street leaves at a slant. In the plaza a stair goes down into the slope to eight lower halls cut into the hill; the household's shrine stands in the last of them, with the boss chest, and a cave with a river opens off it into the hillside, no deeper than the halls. <!-- place_note:kharraluhl/look --> It was a settlement of masons and farmers; now it is a quarry of cut stone and a source of old Velothi goods for Thorn's markets. <!-- place_note:kharraluhl/economy --> According to the Chimeri story, the Cantemiric Velothi followed Mephala; some shrine marks may remain. The Hist believe the ground is sick. <!-- place_note:kharraluhl/faith -->
+
+Built custom from the kits Velothi stone and Wild Deep, to an outline of its own. <!-- place_note:kharraluhl/source -->
+
+It promises the player: Hostile occupants: a Thorn scavenger crew camped in the upper walls (x4); Dangerous wildlife: skeletons and ghosts of the Velothi flu-dead in the lower halls (x6); Boss fight: the ghost of the household's head at the shrine in the deepest hall; Boss chest: boss chest at the household shrine; Lesser treasure: the scavengers' sacks of Velothi silver and pottery; Rare harvestable: glowing mushrooms in the cold lower halls (x4). <!-- place_give:kharraluhl/0; place_give:kharraluhl/1; place_give:kharraluhl/2; place_give:kharraluhl/3; place_give:kharraluhl/4; place_give:kharraluhl/5 -->
+
+Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is deadly (band 4 of 5, foes about level 35); the calmest way in crosses wild ground; its loot is of the deadly band. Undead of the flu-dead, tripwire traps and scavenger crews who guard their finds; it is dark and cold below. <!-- place_note:kharraluhl/dangers --> <!-- place_law:kharraluhl; place_danger:kharraluhl -->
+
+The nearest stop is the boat stop at Thorn, 530 m away across the marsh on foot. Roads run from it to Thornway Watch (track, 580 m south-west) and Fort Thornmoth (track, 600 m east). <!-- travel_approach:kharraluhl; road_node:place=kharraluhl -->
+
+
 ## What ranges it
 
 Risky away from roads and dangerous at the Velothi ruins. The Thorn road and the towns are mostly safe. <!-- region_note:arnesian-jungle/dangers -->
 
 Away from roads and towns its baseline is wild (band 2 of 5, foes about level 10). Its ground, cell by cell: 4% safe, 2% settled, 63% wild and 31% dangerous. <!-- region:arnesian-jungle; cell:region=arnesian-jungle -->
 
-Places that fight a visitor: Kharraluhl (hostile, deadly: ruined, held by a digging crew from Thorn who fight for their camp in the upper walls); Ovezza (abandoned, deadly: ruined; what moved in: ghosts of the plague-dead in the towers and the square; slaughterfish over the drowned quay; a Velothi wraith before the inner door of the cellar hall). <!-- place_danger:kharraluhl; place_danger:ovezza -->
+Places that fight a visitor: Ovezza (abandoned, deadly: ruined; what moved in: ghosts of the plague-dead in the towers and the square; slaughterfish over the drowned quay; a Velothi wraith before the inner door of the cellar hall); Kharraluhl (hostile, deadly: ruined, held by a Thorn scavenger crew camped in the upper walls). <!-- place_danger:ovezza; place_danger:kharraluhl -->
 
 ## Hooks the data already holds
 
@@ -246,13 +246,6 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 **Fort Thornmoth.**
 
 - A captain who wants an outsider to carry a word to Thorn without passing the gate, a guard who lets a certain cart through untouched every few days and a locked store room full of moon sugar the garrison took from smugglers and has not burned. <!-- place_note:fort-thornmoth/hooks -->
-
-**Kharraluhl.**
-
-- Two diggers are shut in the first hall and will tell where the silver is for a rescue. <!-- place_note:kharraluhl/hooks -->
-- A Dunmer grandmother in Thorn wants her family's mask from the shrine. <!-- place_note:kharraluhl/hooks -->
-- The diggers have lost two men down the stair. <!-- place_note:kharraluhl/present -->
-- The Hist will not send a root under the plaza. <!-- place_note:kharraluhl/faith -->
 
 **Ovezza.**
 
@@ -289,3 +282,11 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 
 - The trapper has seen torches moving at night in the ruin at Kaochalit. <!-- place_note:outpost-12-m63/hooks -->
 - An old Helstrom rhyme counts nine seeds and gives the last of them a name. <!-- place_note:outpost-12-m63/hooks -->
+
+**Kharraluhl.**
+
+- A Thorn scavenger crew that went down the stair to the lower halls and has not come back up, and a Dunmer grandmother in Thorn who wants a carved ancestor mask from the household shrine below. <!-- place_note:kharraluhl/hooks -->
+- A scavenger crew out of Thorn camps among the walls when it is working the halls, and the Dunmer families of Thorn come to leave food and incense for ancestors whose names they have lost. <!-- place_note:kharraluhl/people -->
+- The Knahaten Flu of 2E 560-603 killed every non-Argonian in the province, the Velothi among them. <!-- place_note:kharraluhl/history -->
+- It was a settlement of masons and farmers; now it is a quarry of cut stone and a source of old Velothi goods for Thorn's markets. <!-- place_note:kharraluhl/economy -->
+- The Hist believe the ground is sick. <!-- place_note:kharraluhl/faith -->

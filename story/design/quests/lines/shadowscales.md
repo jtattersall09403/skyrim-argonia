@@ -301,7 +301,7 @@ choice, written as the player meets it.
 
 **13. The Trial at Ra'tal Den** (Ra'tal Den, a Lilmothiit ruin of the Banujha Basin). The order's last trial for the
 player. The journal says: "Reach the Eldest in the hearth chamber of Ra'tal Den." The marker leads to the den, a walk
-west from Blackrose's landing (the design has one turf dome with a round passage and its sleeping-rooms winding in to the hearth chamber).
+west from Blackrose's landing (the design has one turf dome over the hearth chamber, with the warren behind it).
 Three novices wait in the dark passages, set against the player for the trial alone. The player
 must pass them unseen, or fight past them without killing one (a Shadowscale may not kill a Shadowscale,
 `topics/sithis-nisswo-shadowscales.md:69-70`); a dead novice fails the trial, and Hulee-Tah sets it again after three

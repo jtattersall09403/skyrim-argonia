@@ -1910,13 +1910,13 @@
    "id": "kharraluhl",
    "name": "Kharraluhl",
    "status": "ruined",
-   "held_by": "the plague-dead below and a digging crew above",
+   "held_by": "Nothing living; scavengers and the dead",
    "population": 0,
    "footprint_radius_m": 70,
    "siting": "inland",
    "danger_band_id": "D3",
-   "importance": 3,
-   "summary": "Eight legs of black stone as high as a keep stand over Kharraluhl with their knees bent and no body between them. Under them eight streets run in to one plaza, and by every door in every street a silver thread comes out of the doorpost and goes down through the sill. A digging crew from Thorn camps in the upper walls. They pull no threads and they sleep in boots.",
+   "importance": 2,
+   "summary": "Kharraluhl is a ruined Cantemiric Velothi settlement on the high ground north of the bay, a short ride from Thorn. The Knahaten Flu killed its people and it has stood empty since.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -1931,213 +1931,186 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "A silver thread runs from every doorpost down into the ground. Pull one, and something below pulls back. Medium: eight streets of roofless houses round a plaza, under eight curved black legs of stone.",
-     "tier": "EXTRAPOLATED",
+     "text": "A ruin of the Cantemiric Velothi, the Dunmer dissident settlers of the eastern seaboard around Thorn, Archon and Arnesia.",
+     "tier": "CANON_DERIVED",
      "sources": [
       {
-       "kind": "reasoning",
-       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
+       "kind": "uesp",
+       "title": "Lore:Cantemiric Velothi",
+       "locator": "Lore:Cantemiric Velothi",
+       "url": "https://en.uesp.net/wiki/Lore:Cantemiric_Velothi"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Arnesia",
+       "locator": "Lore:Arnesia",
+       "url": "https://en.uesp.net/wiki/Lore:Arnesia"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/thornmarsh-and-east.md",
-       "locator": "story/lore/regions/thornmarsh-and-east.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a town laid out as a web and strung with silver thread"
+       "title": "Lost peoples",
+       "locator": "story/lore/topics/lost-peoples.md",
+       "section": "Cantemiric Velothi"
       }
      ]
     },
     {
      "aspect": "history",
-     "text": "The Velothi of the eastern coast settled this rise in the First Era. The Knahaten Flu ended them after 2E 560. In the Arnesian War a Dunmer family of Thorn hid its ancestor mask in the shrine and could not go back for it.",
-     "tier": "EXTRAPOLATED",
+     "text": "The Velothi settled the coast between the First Era and the Second. The Knahaten Flu of 2E 560-603 killed every non-Argonian in the province, the Velothi among them.",
+     "tier": "CANON_DERIVED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
+       "kind": "uesp",
+       "title": "Lore:Cantemiric Velothi",
+       "locator": "Lore:Cantemiric Velothi",
+       "url": "https://en.uesp.net/wiki/Lore:Cantemiric_Velothi"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Arnesia",
+       "locator": "Lore:Arnesia",
+       "url": "https://en.uesp.net/wiki/Lore:Arnesia"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/thornmarsh-and-east.md",
-       "locator": "story/lore/regions/thornmarsh-and-east.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a town laid out as a web and strung with silver thread"
+       "title": "Lost peoples",
+       "locator": "story/lore/topics/lost-peoples.md",
+       "section": "Cantemiric Velothi"
       }
      ]
     },
     {
      "aspect": "present",
-     "text": "The diggers have lost two men down the stair. Both are alive, shut in the first hall behind a door that a thread bolted, and they can be heard shouting from the plaza. A rule is carved at the plaza in letters that still read clearly. One pull calls the hall beneath to its door, two send it on to the next hall, and three wake every hall at once.",
+     "text": "Roofless, overgrown and picked over by Thorn's scavengers. The lower halls are cut into the slope. Cut stone and old Velothi goods still lie in them, where the scavengers have not yet got to them.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
+       "kind": "reasoning",
+       "title": "Kharraluhl: no UESP page; the Cantemiric Velothi coast between Archon, Arnesia and Thorn"
+      },
+      {
+       "kind": "map",
+       "title": "Kharraluhl is the dark ruin glyph north of the bay and just west of Thorn",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/thornmarsh-and-east.md",
-       "locator": "story/lore/regions/thornmarsh-and-east.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a town laid out as a web and strung with silver thread"
+       "title": "Lost peoples",
+       "locator": "story/lore/topics/lost-peoples.md",
+       "section": "Cantemiric Velothi"
       }
      ]
     },
     {
      "aspect": "people",
-     "text": "None of its own people. Diggers from Thorn camp in the upper walls while the work lasts.",
+     "text": "The ruin has no living inhabitants. A scavenger crew out of Thorn camps among the walls when it is working the halls, and the Dunmer families of Thorn come to leave food and incense for ancestors whose names they have lost.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
+       "kind": "reasoning",
+       "title": "Cantemiric Velothi settled the east coast and died in the Knahaten Flu, 2E 560-603 (Lore:Cantemiric Velothi, Lore:Knahaten Flu, spine 10.1); Thorn's scavenger trade; the Hist hold Flu ground sick"
+      },
+      {
+       "kind": "map",
+       "title": "Kharraluhl is the dark ruin glyph north of the bay and just west of Thorn",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/thornmarsh-and-east.md",
-       "locator": "story/lore/regions/thornmarsh-and-east.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a town laid out as a web and strung with silver thread"
+       "title": "Lost peoples",
+       "locator": "story/lore/topics/lost-peoples.md",
+       "section": "Cantemiric Velothi"
       }
      ]
     },
     {
      "aspect": "economy",
-     "text": "Once masons and weavers of metal thread. Buyers in Thorn pay for whatever silver and bronze the diggers bring out.",
+     "text": "It was a settlement of masons and farmers; now it is a quarry of cut stone and a source of old Velothi goods for Thorn's markets.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
+       "kind": "reasoning",
+       "title": "Kharraluhl: no UESP page; the Cantemiric Velothi coast between Archon, Arnesia and Thorn"
+      },
+      {
+       "kind": "map",
+       "title": "Kharraluhl is the dark ruin glyph north of the bay and just west of Thorn",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/thornmarsh-and-east.md",
-       "locator": "story/lore/regions/thornmarsh-and-east.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a town laid out as a web and strung with silver thread"
+       "title": "Lost peoples",
+       "locator": "story/lore/topics/lost-peoples.md",
+       "section": "Cantemiric Velothi"
       }
      ]
     },
     {
      "aspect": "faith",
-     "text": "The Webspinner's altar has a rack of rings on it where other altars have a statue. The Hist will not send a root under the plaza.",
-     "tier": "EXTRAPOLATED",
+     "text": "According to the Chimeri story, the Cantemiric Velothi followed Mephala; some shrine marks may remain. The Hist believe the ground is sick.",
+     "tier": "CANON_DERIVED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
+       "kind": "uesp",
+       "title": "Lore:Cantemiric Velothi",
+       "locator": "Lore:Cantemiric Velothi",
+       "url": "https://en.uesp.net/wiki/Lore:Cantemiric_Velothi"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Arnesia",
+       "locator": "Lore:Arnesia",
+       "url": "https://en.uesp.net/wiki/Lore:Arnesia"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/thornmarsh-and-east.md",
-       "locator": "story/lore/regions/thornmarsh-and-east.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a town laid out as a web and strung with silver thread"
+       "title": "Lost peoples",
+       "locator": "story/lore/topics/lost-peoples.md",
+       "section": "Cantemiric Velothi"
       }
      ]
     },
     {
      "aspect": "dangers",
-     "text": "The diggers fight for their finds. Below, the plague-dead rise to a pulled thread, and some of the threads near the floor are tripwires.",
+     "text": "Undead of the flu-dead, tripwire traps and scavenger crews who guard their finds; it is dark and cold below.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
+       "kind": "reasoning",
+       "title": "Kharraluhl: no UESP page; the Cantemiric Velothi coast between Archon, Arnesia and Thorn"
+      },
+      {
+       "kind": "map",
+       "title": "Kharraluhl is the dark ruin glyph north of the bay and just west of Thorn",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/thornmarsh-and-east.md",
-       "locator": "story/lore/regions/thornmarsh-and-east.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a town laid out as a web and strung with silver thread"
+       "title": "Lost peoples",
+       "locator": "story/lore/topics/lost-peoples.md",
+       "section": "Cantemiric Velothi"
       }
      ]
     },
     {
      "aspect": "hooks",
-     "text": "Two diggers are shut in the first hall and will tell where the silver is for a rescue. A Dunmer grandmother in Thorn wants her family's mask from the shrine.",
+     "text": "A Thorn scavenger crew that went down the stair to the lower halls and has not come back up, and a Dunmer grandmother in Thorn who wants a carved ancestor mask from the household shrine below.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
+       "kind": "reasoning",
+       "title": "Cantemiric Velothi settled the east coast and died in the Knahaten Flu, 2E 560-603 (Lore:Cantemiric Velothi, Lore:Knahaten Flu, spine 10.1); Thorn's scavenger trade; the Hist hold Flu ground sick"
+      },
+      {
+       "kind": "map",
+       "title": "Kharraluhl is the dark ruin glyph north of the bay and just west of Thorn",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/thornmarsh-and-east.md",
-       "locator": "story/lore/regions/thornmarsh-and-east.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a town laid out as a web and strung with silver thread"
+       "title": "Lost peoples",
+       "locator": "story/lore/topics/lost-peoples.md",
+       "section": "Cantemiric Velothi"
       }
      ]
     }
@@ -2145,45 +2118,38 @@
    "gives": [
     {
      "kind": "combat-foes",
-     "detail": "a digging crew from Thorn who fight for their camp in the upper walls",
-     "count": 1,
+     "detail": "a Thorn scavenger crew camped in the upper walls",
+     "count": 4,
      "reward": "treasure"
-    },
-    {
-     "kind": "treasure",
-     "detail": "the diggers' sacks of Velothi silver and pots",
-     "count": 1
     },
     {
      "kind": "combat-creature",
-     "detail": "bare skeletons and ghosts of the Velothi plague-dead in the eight halls",
-     "count": 1,
-     "reward": "treasure"
+     "detail": "skeletons and ghosts of the Velothi flu-dead in the lower halls",
+     "count": 6,
+     "reward": "boss-chest"
     },
     {
      "kind": "combat-boss",
-     "detail": "the ghost of the household's head at the shrine, every thread in her hands",
+     "detail": "the ghost of the household's head at the shrine in the deepest hall",
      "count": 1,
      "reward": "boss-chest"
     },
     {
      "kind": "boss-chest",
-     "detail": "a chest at the household shrine with silver, an ancestor's glowing blade and soul gems",
+     "detail": "boss chest at the household shrine",
      "count": 1
     },
     {
-     "kind": "unique-item",
-     "detail": "the Eighth Thimble, on the rack of rings before the altar, which teaches Telekinesis",
-     "count": 1,
-     "sharp": true
+     "kind": "treasure",
+     "detail": "the scavengers' sacks of Velothi silver and pottery",
+     "count": 1
     },
     {
      "kind": "harvest-rare",
      "detail": "glowing mushrooms in the cold lower halls",
-     "count": 1
+     "count": 4
     }
-   ],
-   "place_kind_id": "velothi-ruin"
+   ]
   },
   {
    "id": "ovezza",
@@ -3536,13 +3502,13 @@
    "id": "kaochalit",
    "name": "Kaochalit",
    "status": "occupied",
-   "held_by": "House Cardruhn of Thorn",
+   "held_by": "House Cardruhn, a Dunmer house of necromancers, and its bound dead",
    "population": 5,
    "footprint_radius_m": 70,
    "siting": "inland",
    "danger_band_id": "D5",
    "importance": 3,
-   "summary": "House Cardruhn of Thorn needs the dead to be whole, limber and in order. The dead of Kaochalit had been lying in wells and cellars for close to a thousand years. So the house has a gardener. He has dug the plaza over, set the bodies in it in rows up to the ribs, and waters them in the evening from a can. Bright mushrooms have come up on their shoulders, and he is very pleased with the third row.",
+   "summary": "Kaochalit is a ruined Cantemiric Velothi town on the mesa south of Tsonac, emptied by the Knahaten Flu. House Cardruhn, a Dunmer house that trades in the dead, has made it its seat. Its master sits in the hall under the well. Flu-dead whom he has bound guard him, with a priestess of Mephala whom he has raised.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -3557,213 +3523,263 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "Inside the ring of houses a gardener waters forty dead people, planted upright to the chest in black soil. Medium, a ring of black houses with their windows walled up, round a sunken garden bed.",
+     "text": "Kaochalit is a ruin of the Cantemiric Velothi, the Dunmer settlers of the eastern coast, on the mesa top south of Tsonac. House Cardruhn's necromancers live in it and work the dead of its lower halls.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
+       "kind": "map",
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell 16,15"
+      },
+      {
        "kind": "reasoning",
-       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "docs/design/wonders.md",
-       "locator": "docs/design/wonders.md"
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a necromancer who knits old bones in a mushroom bed"
+       "title": "story/design/quests/lines/sisei-xul.md",
+       "locator": "story/design/quests/lines/sisei-xul.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/design/quests/lines/house-cardruhn.md",
+       "locator": "story/design/quests/lines/house-cardruhn.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
       }
      ]
     },
     {
      "aspect": "history",
-     "text": "The Velothi walled up their windows in 2E 560 to shut the Flu out, and it was in there with them. A stone-carver of Tsonac was the last to work here, and he left his chisel.",
+     "text": "Dunmer dissidents settled here in the First or Second Era, and the Knahaten Flu emptied the town in 2E 560. The Stone-Sleepers of the mesa avoided its halls. Morvayn Cardruhn bought the ruin's dead late in the Third Era, as he bought living Argonians, and made the hall under the well his seat.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
+       "kind": "map",
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell 16,15"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "docs/design/wonders.md",
-       "locator": "docs/design/wonders.md"
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a necromancer who knits old bones in a mushroom bed"
+       "title": "story/design/quests/lines/sisei-xul.md",
+       "locator": "story/design/quests/lines/sisei-xul.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/design/quests/lines/house-cardruhn.md",
+       "locator": "story/design/quests/lines/house-cardruhn.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
       }
      ]
     },
     {
      "aspect": "present",
-     "text": "A hole has been dug in the fourth row with a peg beside it. The name on the peg is that of a living woman in Thorn. He gives each one a name when it goes in, and he will not sell one to a buyer whose hands are dirty. Members of the house who visit bring him seedlings and wipe their feet.",
+     "text": "A Dunmer herbalist in the outer tomb is the house's watch. Necromancers of the house work in the lower halls, binding the flu-dead. Their master, Morvayn, sits in the hall under the well with a risen priestess of Mephala at his side.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
+       "kind": "map",
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell 16,15"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "docs/design/wonders.md",
-       "locator": "docs/design/wonders.md"
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a necromancer who knits old bones in a mushroom bed"
+       "title": "story/design/quests/lines/sisei-xul.md",
+       "locator": "story/design/quests/lines/sisei-xul.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/design/quests/lines/house-cardruhn.md",
+       "locator": "story/design/quests/lines/house-cardruhn.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
       }
      ]
     },
     {
      "aspect": "people",
-     "text": "A gardener who is also the house's herbalist, and four of the house who come in turn.",
+     "text": "Five living people of House Cardruhn live here. They are the herbalist of the outer tomb, three necromancers and Morvayn Cardruhn, master of the house.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
+       "kind": "map",
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell 16,15"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "docs/design/wonders.md",
-       "locator": "docs/design/wonders.md"
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a necromancer who knits old bones in a mushroom bed"
+       "title": "story/design/quests/lines/sisei-xul.md",
+       "locator": "story/design/quests/lines/sisei-xul.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/design/quests/lines/house-cardruhn.md",
+       "locator": "story/design/quests/lines/house-cardruhn.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
       }
      ]
     },
     {
      "aspect": "economy",
-     "text": "Mushrooms for Thorn's apothecaries, sold as mesa-grown. The dead go to the house's own halls by night.",
+     "text": "Once a mason town; now the house's seat, where its necromancers bind the dead whom its traders sell as servants and guards. Tsonac's quarrymen take dressed stone from the outer wall and do not go further in.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
+       "kind": "map",
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell 16,15"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "docs/design/wonders.md",
-       "locator": "docs/design/wonders.md"
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a necromancer who knits old bones in a mushroom bed"
+       "title": "story/design/quests/lines/sisei-xul.md",
+       "locator": "story/design/quests/lines/sisei-xul.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/design/quests/lines/house-cardruhn.md",
+       "locator": "story/design/quests/lines/house-cardruhn.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
       }
      ]
     },
     {
      "aspect": "faith",
-     "text": "The chapel is the Webspinner's. The gardener prays to the bed.",
+     "text": "The Cantemiric Velothi followed Mephala, and shrine marks of the web still stand in the lower halls. The house's priestess is one of the old priests, raised.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
+       "kind": "map",
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell 16,15"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "docs/design/wonders.md",
-       "locator": "docs/design/wonders.md"
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a necromancer who knits old bones in a mushroom bed"
+       "title": "story/design/quests/lines/sisei-xul.md",
+       "locator": "story/design/quests/lines/sisei-xul.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/design/quests/lines/house-cardruhn.md",
+       "locator": "story/design/quests/lines/house-cardruhn.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
       }
      ]
     },
     {
      "aspect": "dangers",
-     "text": "The house's necromancers and swordsmen, and the planted dead, who climb out of the bed when they give the word.",
+     "text": "The herbalist raises the alarm. The flu-dead, skeletons and ghosts bound by the house, fill the lower halls, and the necromancers fight with them. The risen priestess guards the hall under the well. Loose stone and rockfall traps lie on the stair.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
+       "kind": "map",
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell 16,15"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/design/quests/lines/sisei-xul.md",
+       "locator": "story/design/quests/lines/sisei-xul.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/design/quests/lines/house-cardruhn.md",
+       "locator": "story/design/quests/lines/house-cardruhn.md"
+      },
+      {
+       "kind": "extrapolation",
        "title": "story/lore/topics/lost-peoples.md",
        "locator": "story/lore/topics/lost-peoples.md"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "docs/design/wonders.md",
-       "locator": "docs/design/wonders.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a necromancer who knits old bones in a mushroom bed"
+       "kind": "reasoning",
+       "title": "the rules lethal places are authored by",
+       "locator": "docs/research/world/late-game-dangerous-places.md",
+       "section": "9"
       }
      ]
     },
     {
      "aspect": "hooks",
-     "text": "The hunters at the Warm Seed have seen its torches. Quarrymen from Tsonac at the outer wall hear knocking behind it, evenly spaced, at about the height of a man's chest. A Tsonac mason would like his grandfather's chisel back. The gardener has heard that Oxayo has a sick child and has asked, kindly, how sick.",
+     "text": "A back way into the hall, a door at the foot of the old well, opens to a key which the herbalist carries. A Tsonac mason's grandfather's chisel lies in the cellars where he dropped it when the dead rose. The house's bill of sale for the town's dead lies on Morvayn's table.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
+       "kind": "map",
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell 16,15"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "docs/design/wonders.md",
-       "locator": "docs/design/wonders.md"
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a necromancer who knits old bones in a mushroom bed"
+       "title": "story/design/quests/lines/sisei-xul.md",
+       "locator": "story/design/quests/lines/sisei-xul.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/design/quests/lines/house-cardruhn.md",
+       "locator": "story/design/quests/lines/house-cardruhn.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
       }
      ]
     }
@@ -3771,56 +3787,39 @@
    "gives": [
     {
      "kind": "combat-foes",
-     "detail": "House Cardruhn's necromancers and hired swords round the bed",
-     "count": 1,
+     "detail": "the house's necromancers in the lower halls",
+     "count": 3,
      "reward": "treasure"
+    },
+    {
+     "kind": "treasure",
+     "detail": "the necromancers' tomes and reagents in their workroom",
+     "count": 1
     },
     {
      "kind": "combat-creature",
-     "detail": "the bound dead in the rows and in the halls below, all bare Velothi skeletons",
-     "count": 1,
-     "reward": "treasure"
+     "detail": "the bound flu-dead, skeletons and ghosts, in the lower halls",
+     "count": 6,
+     "reward": "boss-chest"
     },
     {
      "kind": "combat-boss",
-     "detail": "the crowned priestess of Mephala, a Velothi skeleton raised in her veil, in the chapel under the well",
+     "detail": "a Velothi priestess of Mephala, risen in the hall under the well",
      "count": 1,
      "reward": "boss-chest"
     },
     {
      "kind": "boss-chest",
-     "detail": "House Cardruhn's store of gold, black soul gems and an ebony mace, beside the priestess",
+     "detail": "the house's chest in the hall under the well",
      "count": 1
-    },
-    {
-     "kind": "unique-item",
-     "detail": "the Gardener's Sickle, which traps souls, stuck upright in the nursery bed",
-     "count": 1,
-     "sharp": true
     },
     {
      "kind": "harvest-rare",
-     "detail": "lamp-blue mushrooms from the planted dead",
-     "count": 1
-    },
-    {
-     "kind": "treasure",
-     "detail": "alchemist's stores and potions in the outer tomb",
-     "count": 1
+     "detail": "glowing and white cap fungus in the cellars",
+     "count": 4
     }
    ],
-   "culture_id": "sky-blue",
-   "place_kind_id": "velothi-ruin",
-   "demographics": {
-    "basis": "planned",
-    "reasoning": "Household members of a Dunmer house of Thorn.",
-    "counts": {
-     "DarkElfRace": 5
-    },
-    "why": {
-     "DarkElfRace": "House Cardruhn is a Dunmer house, and only its own people know of the garden."
-    }
-   }
+   "culture_id": "sky-blue"
   },
   {
    "id": "balormaak",
@@ -4100,13 +4099,13 @@
    "id": "velothi-ruin-23-m73",
    "name": "Vorannuhl",
    "status": "ruined",
-   "held_by": "the plague-dead, with Hesh-Var's raiders in the yard",
+   "held_by": "A Sarpa warband in the outer yard; the flu-dead and their wraith lord below",
    "population": 0,
    "footprint_radius_m": 90,
    "siting": "inland",
    "danger_band_id": "D5",
-   "importance": 4,
-   "summary": "Vorannuhl had eight towers in a ring. On one night in the plague year the hill under them slid, and seven fell inward and caught one another by the crown. The eighth fell out and broke in three down the slope. They have stood like stacked spears for close to a thousand years, with their floors on edge and their stairs going along the walls. The lord's household was at supper at the top, and is still sitting there.",
+   "importance": 3,
+   "summary": "Vorannuhl is the deepest Cantemiric Velothi ruin of the east, half sunk into the mesa's south slope near Middle Argonia. Sarpa raiders shelter among its fallen towers. Below, its deep halls go down past the household's flu-dead to a vault behind a bronze-locked door, where the household's lord waits as a wraith beside one of the seal-stones of the old kings.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -4121,213 +4120,263 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "Seven towers fell in one night, met head to head and stuck, and the way up through them is now sideways. Large, a cone of seven black towers leaning together at the top, with one more lying flat and the lower halls sunk into the hillside.",
+     "text": "Vorannuhl is a Velothi town of the east, half sunk into the mesa's south slope. Its fallen towers stand above; its deep halls run far into the mesa. The hunters of Noota-Nara call it by this name.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
+       "kind": "map",
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell 19,10"
+      },
+      {
        "kind": "reasoning",
-       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/middle-argonia.md",
-       "locator": "story/lore/regions/middle-argonia.md"
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a lord's towers that fell together and were caught"
+       "title": "newworld/story/quests/main/mn16.yaml",
+       "locator": "newworld/story/quests/main/mn16.yaml"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "newworld/story/quests/main/mn13.yaml",
+       "locator": "newworld/story/quests/main/mn13.yaml"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
       }
      ]
     },
     {
      "aspect": "history",
-     "text": "Built by a lord of the Cantemiric Velothi, struck by the Flu in 2E 560 and thrown down the same winter. The household in the towers had already died at the table.",
+     "text": "The Knahaten Flu emptied the town in 2E 560. It lies too far from any road to have been scavenged. The priests of the last Argonian king hid one of their three seal-stones in its deepest hall, where the household's lord had been laid to rest.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
+       "kind": "map",
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell 19,10"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/middle-argonia.md",
-       "locator": "story/lore/regions/middle-argonia.md"
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a lord's towers that fell together and were caught"
+       "title": "newworld/story/quests/main/mn16.yaml",
+       "locator": "newworld/story/quests/main/mn16.yaml"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "newworld/story/quests/main/mn13.yaml",
+       "locator": "newworld/story/quests/main/mn13.yaml"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
       }
      ]
     },
     {
      "aspect": "present",
-     "text": "Hesh-Var's raiders have the outer yard and the Bronze Key. They opened the vault once, saw the wraith who was standing in it and locked it again. They have not decided what to do next. The household dined in order of birth, eldest at the top of the table. They are still sitting that way, and the chairs have been bolted to what is now the floor.",
+     "text": "A Sarpa warband shelters in the outer yard and leaves bones there. One of them carries a key of Velothi bronze taken from the ruin. Below, the flu-dead of the household are unquiet.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
+       "kind": "map",
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell 19,10"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/middle-argonia.md",
-       "locator": "story/lore/regions/middle-argonia.md"
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a lord's towers that fell together and were caught"
+       "title": "newworld/story/quests/main/mn16.yaml",
+       "locator": "newworld/story/quests/main/mn16.yaml"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "newworld/story/quests/main/mn13.yaml",
+       "locator": "newworld/story/quests/main/mn13.yaml"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
       }
      ]
     },
     {
      "aspect": "people",
-     "text": "None alive but the raiders in the yard.",
+     "text": "The ruin is empty of the living but for four Sarpa raiders who shelter in the outer yard.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
+       "kind": "map",
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell 19,10"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/middle-argonia.md",
-       "locator": "story/lore/regions/middle-argonia.md"
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a lord's towers that fell together and were caught"
+       "title": "newworld/story/quests/main/mn16.yaml",
+       "locator": "newworld/story/quests/main/mn16.yaml"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "newworld/story/quests/main/mn13.yaml",
+       "locator": "newworld/story/quests/main/mn13.yaml"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
       }
      ]
     },
     {
      "aspect": "economy",
-     "text": "Its bronze arrowheads turn up in Noota-Nara, where the hunters pay well and ask little.",
+     "text": "Once a river-quay market; now a ruin with uncollected goods and no trade.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
+       "kind": "map",
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell 19,10"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/middle-argonia.md",
-       "locator": "story/lore/regions/middle-argonia.md"
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a lord's towers that fell together and were caught"
+       "title": "newworld/story/quests/main/mn16.yaml",
+       "locator": "newworld/story/quests/main/mn16.yaml"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "newworld/story/quests/main/mn13.yaml",
+       "locator": "newworld/story/quests/main/mn13.yaml"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
       }
      ]
     },
     {
      "aspect": "faith",
-     "text": "The lord had a chapel to Mephala with its altar on the ceiling. It was built like that, as a spider would like it.",
+     "text": "The Velothi followed Mephala. The hunters of Noota-Nara believe that the Hist-guarded land beyond is worse than the ruin itself.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
+       "kind": "map",
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell 19,10"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/middle-argonia.md",
-       "locator": "story/lore/regions/middle-argonia.md"
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a lord's towers that fell together and were caught"
+       "title": "newworld/story/quests/main/mn16.yaml",
+       "locator": "newworld/story/quests/main/mn16.yaml"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "newworld/story/quests/main/mn13.yaml",
+       "locator": "newworld/story/quests/main/mn13.yaml"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
       }
      ]
     },
     {
      "aspect": "dangers",
-     "text": "Raiders, plague-dead and a wraith, and the fall between the third tower and the crown.",
+     "text": "The Sarpa shoot at travellers they take for robbers. The flu-dead, skeletons and ghosts of the household, fill the deep halls. The household's lord, a Velothi wraith, guards the vault.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
+       "kind": "map",
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell 19,10"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "newworld/story/quests/main/mn16.yaml",
+       "locator": "newworld/story/quests/main/mn16.yaml"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "newworld/story/quests/main/mn13.yaml",
+       "locator": "newworld/story/quests/main/mn13.yaml"
+      },
+      {
+       "kind": "extrapolation",
        "title": "story/lore/topics/lost-peoples.md",
        "locator": "story/lore/topics/lost-peoples.md"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/middle-argonia.md",
-       "locator": "story/lore/regions/middle-argonia.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a lord's towers that fell together and were caught"
+       "kind": "reasoning",
+       "title": "the rules lethal places are authored by",
+       "locator": "docs/research/world/late-game-dangerous-places.md",
+       "section": "9"
       }
      ]
     },
     {
      "aspect": "hooks",
-     "text": "Two sons of the chief of the Hanaxi lie dead in the deep halls with their wings on. Yuvexa's silent boy wears a bronze ring from these towers that a Sarpa gave him, so there is a way in from the air.",
+     "text": "The Sarpa raider with the bronze key; the bronze arrowheads still racked in the high tower's armoury, for which the hunters of Noota-Nara pay; and the seal-stone in the deepest hall.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
+       "kind": "map",
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell 19,10"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/middle-argonia.md",
-       "locator": "story/lore/regions/middle-argonia.md"
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a lord's towers that fell together and were caught"
+       "title": "newworld/story/quests/main/mn16.yaml",
+       "locator": "newworld/story/quests/main/mn16.yaml"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "newworld/story/quests/main/mn13.yaml",
+       "locator": "newworld/story/quests/main/mn13.yaml"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "story/lore/topics/lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
       }
      ]
     }
@@ -4335,46 +4384,39 @@
    "gives": [
     {
      "kind": "combat-foes",
-     "detail": "Hesh-Var and three Sarpa raiders in the outer yard, one with a bow on the fallen tower",
-     "count": 1,
+     "detail": "a Sarpa warband sheltering in the outer yard",
+     "count": 4,
      "reward": "treasure"
+    },
+    {
+     "kind": "treasure",
+     "detail": "the Sarpa's spoils in the outer yard",
+     "count": 1
     },
     {
      "kind": "combat-creature",
-     "detail": "the household's plague-dead, bare Velothi skeletons in bronze, in the deep halls",
-     "count": 1,
-     "reward": "treasure"
-    },
-    {
-     "kind": "combat-boss",
-     "detail": "the Lord of Vorannuhl, a wraith, before the Household's Hoard",
-     "count": 1,
+     "detail": "the flu-dead of the household, skeletons and ghosts, in the deep halls",
+     "count": 8,
      "reward": "boss-chest"
     },
     {
+     "kind": "combat-boss",
+     "detail": "the household's lord, a Velothi wraith in the vault opened by the bronze key",
+     "count": 1,
+     "reward": "gold-hoard"
+    },
+    {
      "kind": "boss-chest",
-     "detail": "the Household's Hoard at the back of the bronze-doored vault, with vakka gold, bronze and gems",
+     "detail": "boss chest in the vault",
      "count": 1
     },
     {
      "kind": "gold-hoard",
-     "detail": "the household's money in seven jars round the hoard",
-     "count": 1
-    },
-    {
-     "kind": "unique-item",
-     "detail": "the Upright Blade, a greatsword that takes health from an enemy and gives it to its bearer, on its point in the crown of the towers",
-     "count": 1,
-     "sharp": true
-    },
-    {
-     "kind": "treasure",
-     "detail": "bronze arrowheads by the hundred, still racked, in the armoury at the crown",
+     "detail": "the household's hoard in the vault",
      "count": 1
     }
    ],
-   "culture_id": "sky-blue",
-   "place_kind_id": "velothi-ruin"
+   "culture_id": "sky-blue"
   },
   {
    "id": "ayiin",
@@ -5135,13 +5177,13 @@
    "id": "fort-chalkmoth",
    "name": "Fort Chalkmoth",
    "status": "garrisoned",
-   "held_by": "the Archwardens' garrison under Sakeeus-Wan",
+   "held_by": "The Archwardens' garrison, ex-Archein families",
    "population": 10,
    "footprint_radius_m": 60,
    "siting": "hilltop",
    "danger_band_id": "D4",
-   "importance": 4,
-   "summary": "From the lake it looks like a great dark tree on the hill above Noota-Nara. It is a fort. The Legion cut its lime from round the foot of its own keep until the keep stood on a waist like an anvil, and now a tree has been drawn on it, with the trunk going up the waist and the branches spreading over the head. The garrison are the artists. They get up in the night with burnt sticks and come down in the morning with no memory of it.",
+   "importance": 3,
+   "summary": "Fort Chalkmoth is a stone fort on the mesa top above Noota-Nara. A small garrison of the Archwardens mans it and guards the chalk pit and the road across the mesa.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -5160,278 +5202,251 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "A black tree as tall as the keep is drawn on its white walls, and the soldiers who draw it do so in their sleep. Large, a chalk keep that is broad at the head and narrow at the waist, with a black tree drawn on it from foot to roof.",
+     "text": "Fort Chalkmoth is an Imperial fort whose name follows the Legion's '-moth' style. In 4E 201 it serves as a toll and watch post across the mesa.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "reasoning",
-       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
+       "title": "Fort Chalkmoth: no UESP page; the Legion's '-moth' fort style"
+      },
+      {
+       "kind": "map",
+       "title": "Fort Chalkmoth is the red triangle on the mesa just north of Noota-Nara",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "title": "Argonia in 4E 201 (state document)",
        "locator": "story/lore/extrapolation/argonia-4e201-state.md"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/topics/hist-and-sap.md",
-       "locator": "story/lore/topics/hist-and-sap.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/middle-argonia.md",
-       "locator": "story/lore/regions/middle-argonia.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a sleepers' drawing that spreads to those who sleep above them"
+       "title": "Settlement register",
+       "locator": "story/lore/extrapolation/settlement-register.md"
       }
      ]
     },
     {
      "aspect": "history",
-     "text": "The Legion built it out of the hill, and the secession emptied it. The Archwardens' men took it over with its gaol. The drawing began in the cells a year ago and came upstairs in the spring.",
+     "text": "The Empire built it to guard the chalk and limestone working beside it. The Legion left at the secession (4E 5-10). Since then an ex-Archein family has had charge of the keys in the Archwardens' name.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
+       "kind": "reasoning",
+       "title": "Fort Chalkmoth: no UESP page; the Legion's '-moth' fort style"
+      },
+      {
+       "kind": "map",
+       "title": "Fort Chalkmoth is the red triangle on the mesa just north of Noota-Nara",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+      },
+      {
        "kind": "dossier",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "title": "Argonia in 4E 201 (state document)",
        "locator": "story/lore/extrapolation/argonia-4e201-state.md"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/topics/hist-and-sap.md",
-       "locator": "story/lore/topics/hist-and-sap.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/middle-argonia.md",
-       "locator": "story/lore/regions/middle-argonia.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a sleepers' drawing that spreads to those who sleep above them"
+       "title": "Settlement register",
+       "locator": "story/lore/extrapolation/settlement-register.md"
       }
      ]
     },
     {
      "aspect": "present",
-     "text": "Last night they stopped drawing branches. A dark mark has been started low on the waist, and by its shape it is the top of a root. Soldiers are tied to their bunks by one ankle with a slip knot. They undo it in their sleep.",
+     "text": "A dozen at most man it. They take a toll on the chalk carts that leave the mesa and watch the Sarpa to the west.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
+       "kind": "reasoning",
+       "title": "Fort Chalkmoth: no UESP page; the Legion's '-moth' fort style"
+      },
+      {
+       "kind": "map",
+       "title": "Fort Chalkmoth is the red triangle on the mesa just north of Noota-Nara",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+      },
+      {
        "kind": "dossier",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "title": "Argonia in 4E 201 (state document)",
        "locator": "story/lore/extrapolation/argonia-4e201-state.md"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/topics/hist-and-sap.md",
-       "locator": "story/lore/topics/hist-and-sap.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/middle-argonia.md",
-       "locator": "story/lore/regions/middle-argonia.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a sleepers' drawing that spreads to those who sleep above them"
+       "title": "Settlement register",
+       "locator": "story/lore/extrapolation/settlement-register.md"
       }
      ]
     },
     {
      "aspect": "people",
-     "text": "The wall captain, the smith who is also quartermaster, a gaoler and seven soldiers.",
+     "text": "Argonian garrison families of old Archein lines, with a Dunmer quartermaster.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
+       "kind": "reasoning",
+       "title": "Fort Chalkmoth: no UESP page; the Legion's '-moth' fort style"
+      },
+      {
+       "kind": "map",
+       "title": "Fort Chalkmoth is the red triangle on the mesa just north of Noota-Nara",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+      },
+      {
        "kind": "dossier",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "title": "Argonia in 4E 201 (state document)",
        "locator": "story/lore/extrapolation/argonia-4e201-state.md"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/topics/hist-and-sap.md",
-       "locator": "story/lore/topics/hist-and-sap.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/middle-argonia.md",
-       "locator": "story/lore/regions/middle-argonia.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a sleepers' drawing that spreads to those who sleep above them"
+       "title": "Settlement register",
+       "locator": "story/lore/extrapolation/settlement-register.md"
       }
      ]
     },
     {
      "aspect": "economy",
-     "text": "Flour and pay come from the Archwardens. Spearheads and clay pots come up from Noota-Nara.",
+     "text": "The garrison of Fort Chalkmoth lives on tolls from the mesa road and on a share of the chalk that its carters take on to Thorn.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
+       "kind": "reasoning",
+       "title": "Fort Chalkmoth: no UESP page; the Legion's '-moth' fort style"
+      },
+      {
+       "kind": "map",
+       "title": "Fort Chalkmoth is the red triangle on the mesa just north of Noota-Nara",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+      },
+      {
        "kind": "dossier",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "title": "Argonia in 4E 201 (state document)",
        "locator": "story/lore/extrapolation/argonia-4e201-state.md"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/topics/hist-and-sap.md",
-       "locator": "story/lore/topics/hist-and-sap.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/middle-argonia.md",
-       "locator": "story/lore/regions/middle-argonia.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a sleepers' drawing that spreads to those who sleep above them"
+       "title": "Settlement register",
+       "locator": "story/lore/extrapolation/settlement-register.md"
       }
      ]
     },
     {
      "aspect": "faith",
-     "text": "The garrison has no Hist here and goes down to Noota-Nara's. That tree has a burnt side, and the tree on the keep has none, so it is a drawing of some other Hist.",
+     "text": "No Hist; the garrison goes to Noota-Nara's tree for hatching and burial.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
+       "kind": "reasoning",
+       "title": "Fort Chalkmoth: no UESP page; the Legion's '-moth' fort style"
+      },
+      {
+       "kind": "map",
+       "title": "Fort Chalkmoth is the red triangle on the mesa just north of Noota-Nara",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+      },
+      {
        "kind": "dossier",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "title": "Argonia in 4E 201 (state document)",
        "locator": "story/lore/extrapolation/argonia-4e201-state.md"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/topics/hist-and-sap.md",
-       "locator": "story/lore/topics/hist-and-sap.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/middle-argonia.md",
-       "locator": "story/lore/regions/middle-argonia.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a sleepers' drawing that spreads to those who sleep above them"
+       "title": "Settlement register",
+       "locator": "story/lore/extrapolation/settlement-register.md"
       }
      ]
     },
     {
      "aspect": "dangers",
-     "text": "Sarpa raiders on the west side. The soldiers stop visitors at the cellar stair.",
+     "text": "The garrison guards the walls and the road. Sarpa raids come to its western approach. The gaoler turns away all who try to go down the prison stair.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
+       "kind": "reasoning",
+       "title": "Fort Chalkmoth: no UESP page; the Legion's '-moth' fort style"
+      },
+      {
+       "kind": "map",
+       "title": "Fort Chalkmoth is the red triangle on the mesa just north of Noota-Nara",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+      },
+      {
        "kind": "dossier",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "title": "Argonia in 4E 201 (state document)",
        "locator": "story/lore/extrapolation/argonia-4e201-state.md"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/topics/hist-and-sap.md",
-       "locator": "story/lore/topics/hist-and-sap.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/middle-argonia.md",
-       "locator": "story/lore/regions/middle-argonia.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a sleepers' drawing that spreads to those who sleep above them"
+       "title": "Settlement register",
+       "locator": "story/lore/extrapolation/settlement-register.md"
       }
      ]
     },
     {
      "aspect": "hooks",
-     "text": "The captain sleeps in a helm lined with lime plaster, and he is the one man who has never drawn. He would like to know why it works. A runaway from Thorn's plantations is hiding behind the barracks and has not dared to sleep.",
+     "text": "A garrison captain whose chalk cart and its driver vanished on the western road. The old Legion prison below the keep stays locked. A gaoler of the Toh-Reel-Ka, not of the garrison, stands at its door. The carters say they hear moaning from it at night. A trapdoor in the yard behind the barracks, hidden from the walls, opens on the prison's old passage. The passage's ladder comes up into the guardroom at the foot of the prison stair.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
+       "kind": "reasoning",
+       "title": "Fort Chalkmoth: no UESP page; the Legion's '-moth' fort style"
+      },
+      {
+       "kind": "map",
+       "title": "Fort Chalkmoth is the red triangle on the mesa just north of Noota-Nara",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+      },
+      {
        "kind": "dossier",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "title": "Argonia in 4E 201 (state document)",
        "locator": "story/lore/extrapolation/argonia-4e201-state.md"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/topics/hist-and-sap.md",
-       "locator": "story/lore/topics/hist-and-sap.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/middle-argonia.md",
-       "locator": "story/lore/regions/middle-argonia.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a sleepers' drawing that spreads to those who sleep above them"
+       "title": "Settlement register",
+       "locator": "story/lore/extrapolation/settlement-register.md"
       }
      ]
     }
    ],
    "gives": [
     {
-     "kind": "trainer",
-     "detail": "Archery, Journeyman, the wall captain Sakeeus-Wan, on the wall walk",
-     "count": 1
-    },
-    {
      "kind": "trader-blacksmith",
-     "detail": "the smith Theyne Indarys sells arms and mail in the smithy by the north wall",
+     "detail": "the Dunmer quartermaster in his store in the keep: iron and steel arms, arrows",
      "count": 1
     },
     {
      "kind": "grindstone",
-     "detail": "a grindstone in the smithy",
+     "detail": "in the yard",
      "count": 1
     },
     {
      "kind": "armour-workbench",
-     "detail": "an armour workbench in the smithy",
+     "detail": "in the yard",
+     "count": 1
+    },
+    {
+     "kind": "trainer",
+     "detail": "Archery, Journeyman, the wall captain who watches the Sarpa and sits in the keep's hall off watch",
      "count": 1
     },
     {
      "kind": "free-bed",
-     "detail": "a bunk in the barracks",
+     "detail": "a bunk in the barracks, and a bed with benches in the keep's hall",
      "count": 1
     },
     {
-     "kind": "unique-item",
-     "detail": "the Long Charcoal, a staff of paralysis, at the bottom of the last prison gallery",
-     "count": 1,
-     "sharp": true
-    },
-    {
      "kind": "combat-foes",
-     "detail": "three Sarpa raiders dug in below the west wall",
-     "count": 1,
-     "reward": "treasure",
-     "setting": "nearby",
-     "spot": "the western approach under the broken tower",
-     "bearing_deg": 270,
-     "distance_m": 90
+     "detail": "Sarpa raiders on the western approach",
+     "count": 3,
+     "reward": "treasure"
     },
     {
      "kind": "treasure",
-     "detail": "the raiders' sack of stolen spearheads and silver",
-     "count": 1,
-     "setting": "nearby"
+     "detail": "an Imperial strongbox in the quartermaster's store",
+     "count": 1
     }
-   ],
-   "place_kind_id": "fort",
-   "demographics": {
-    "basis": "planned",
-    "reasoning": "An Archwarden garrison, mostly Argonian, with Dunmer who came with the Thorn trade.",
-    "counts": {
-     "ArgonianRace": 8,
-     "DarkElfRace": 2
-    },
-    "why": {
-     "DarkElfRace": "The smith Theyne Indarys and one soldier from Thorn."
-    }
-   }
+   ]
   },
   {
    "id": "noota-nara",

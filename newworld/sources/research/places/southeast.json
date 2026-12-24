@@ -3468,228 +3468,192 @@
   },
   {
    "id": "shipwreck-25-m95",
-   "name": "The Tidewarden",
+   "name": "Wreck of the Tidewarden",
    "status": "ruined",
-   "held_by": "the crab and her young",
+   "held_by": "Unclaimed, the haunt of gulls, crabs and beachcombers",
    "population": 0,
    "footprint_radius_m": 40,
    "siting": "coast",
    "danger_band_id": "D1",
-   "importance": 2,
-   "summary": "The Tidewarden ran onto the bar north of Archon with her pilot aboard and went no further. Then she went further. She has come up the beach, over the first dune and along the second, and under her bow there are ten legs. The crab has worn her for years. Now there is crab showing at both ends.",
+   "importance": 1,
+   "summary": "The Tidewarden is a Khajiit-crewed merchant cog. It ran aground on the shore north of Archon in the years when Leyawiin was occupied and the Blackwood Road was shut, and was never refloated. It is a beachcombers' site with a few valuables left and a ghost story.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "A giant hermit crab is wearing the wreck and has outgrown it, and it will move into a better house if the player finds one. Medium: one merchant cog lifted clear of the sand on the legs of a crab as wide as she is.",
+     "text": "A wrecked trading ship on the shore a short walk from Archon.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "reasoning",
-       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/thornmarsh-and-east.md",
-       "locator": "story/lore/regions/thornmarsh-and-east.md"
+       "kind": "map",
+       "title": "PT3 map, cell (25,-95)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a hermit crab large enough to wear a cog"
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "argonia-4e201-state.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "A Khajiit-crewed cog out of Senchal is a Southern Sea seafarer (spine 10.3, Elsweyr row, any date); in 4E 171-172 Leyawiin's seizure shut the Blackwood Road, so Cyrodiil and Elsweyr goods went by sea to Archon, the principal legal port (10.1, 10.3 Cyrodiil row; the consequence is EXTRAPOLATED)",
+       "locator": "argonia-4e201-state.md §10.1, §10.3"
       }
      ]
     },
     {
      "aspect": "history",
-     "text": "When the Blackwood Road was shut in the Great War, goods from Elsweyr came to Archon by sea. The Tidewarden was bringing cloth and moon sugar when her pilot put her on the bar. Her crew walked home.",
+     "text": "In the years when Naarifin's army occupied Leyawiin and the Blackwood Road was shut, goods from Cyrodiil and Elsweyr came to Archon by sea. The Tidewarden, out of Senchal, missed the channel, struck a reef and went onto the bar. The crew lived. The reef still shows off the beach, with her mast and rudder lying across it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/thornmarsh-and-east.md",
-       "locator": "story/lore/regions/thornmarsh-and-east.md"
+       "kind": "map",
+       "title": "PT3 map, cell (25,-95)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a hermit crab large enough to wear a cog"
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "argonia-4e201-state.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "A Khajiit-crewed cog out of Senchal is a Southern Sea seafarer (spine 10.3, Elsweyr row, any date); in 4E 171-172 Leyawiin's seizure shut the Blackwood Road, so Cyrodiil and Elsweyr goods went by sea to Archon, the principal legal port (10.1, 10.3 Cyrodiil row; the consequence is EXTRAPOLATED)",
+       "locator": "argonia-4e201-state.md §10.1, §10.3"
       }
      ]
     },
     {
      "aspect": "present",
-     "text": "Twice this month she has been down to the shipyard's fence and back, and the furrow is there to be seen. The shipwrights have sent for crossbows. The old crab-catcher says that she needs a house and a trail of fish to it, and he cannot carry enough fish. Beachcombers knock on the hull before they come aboard. They leave a fish on the bow when they go.",
+     "text": "The hull sits upright in the sand up to her rail, stripped of cargo and rigging by locals long ago.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/thornmarsh-and-east.md",
-       "locator": "story/lore/regions/thornmarsh-and-east.md"
+       "kind": "map",
+       "title": "PT3 map, cell (25,-95)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a hermit crab large enough to wear a cog"
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "argonia-4e201-state.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "A Khajiit-crewed cog out of Senchal is a Southern Sea seafarer (spine 10.3, Elsweyr row, any date); in 4E 171-172 Leyawiin's seizure shut the Blackwood Road, so Cyrodiil and Elsweyr goods went by sea to Archon, the principal legal port (10.1, 10.3 Cyrodiil row; the consequence is EXTRAPOLATED)",
+       "locator": "argonia-4e201-state.md §10.1, §10.3"
       }
      ]
     },
     {
      "aspect": "people",
-     "text": "None on the ship. Beachcombers come out from Archon by day, and an old crab-catcher has a tent on the next dune.",
+     "text": "The wreck has no inhabitants. Beachcombers from Archon come to the hull. A hermit crab-catcher camps nearby.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/thornmarsh-and-east.md",
-       "locator": "story/lore/regions/thornmarsh-and-east.md"
+       "kind": "map",
+       "title": "PT3 map, cell (25,-95)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a hermit crab large enough to wear a cog"
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "argonia-4e201-state.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "A Khajiit-crewed cog out of Senchal is a Southern Sea seafarer (spine 10.3, Elsweyr row, any date); in 4E 171-172 Leyawiin's seizure shut the Blackwood Road, so Cyrodiil and Elsweyr goods went by sea to Archon, the principal legal port (10.1, 10.3 Cyrodiil row; the consequence is EXTRAPOLATED)",
+       "locator": "argonia-4e201-state.md §10.1, §10.3"
       }
      ]
     },
     {
      "aspect": "economy",
-     "text": "Brass, timber and the smaller crabs, which taste sweet.",
+     "text": "She was bringing Elsweyr cloth and moon sugar for the Archon trade. Now people strip timber, nails and brass.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/thornmarsh-and-east.md",
-       "locator": "story/lore/regions/thornmarsh-and-east.md"
+       "kind": "map",
+       "title": "PT3 map, cell (25,-95)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a hermit crab large enough to wear a cog"
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "argonia-4e201-state.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "A Khajiit-crewed cog out of Senchal is a Southern Sea seafarer (spine 10.3, Elsweyr row, any date); in 4E 171-172 Leyawiin's seizure shut the Blackwood Road, so Cyrodiil and Elsweyr goods went by sea to Archon, the principal legal port (10.1, 10.3 Cyrodiil row; the consequence is EXTRAPOLATED)",
+       "locator": "argonia-4e201-state.md §10.1, §10.3"
       }
      ]
     },
     {
      "aspect": "faith",
-     "text": "The captain was Khajiit and hung the moons over her bunk. The beachcombers have left them up.",
+     "text": "Sailors leave bits of cord on the stern post for the drowned.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/thornmarsh-and-east.md",
-       "locator": "story/lore/regions/thornmarsh-and-east.md"
+       "kind": "map",
+       "title": "PT3 map, cell (25,-95)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a hermit crab large enough to wear a cog"
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "argonia-4e201-state.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "A Khajiit-crewed cog out of Senchal is a Southern Sea seafarer (spine 10.3, Elsweyr row, any date); in 4E 171-172 Leyawiin's seizure shut the Blackwood Road, so Cyrodiil and Elsweyr goods went by sea to Archon, the principal legal port (10.1, 10.3 Cyrodiil row; the consequence is EXTRAPOLATED)",
+       "locator": "argonia-4e201-state.md §10.1, §10.3"
       }
      ]
     },
     {
      "aspect": "dangers",
-     "text": "The young crabs nip. The deck has holes in it. The large one does not fight, and her shell turns arrows.",
+     "text": "Crabs swarm the hull, and the rotten decks hide holes down to the hold.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/thornmarsh-and-east.md",
-       "locator": "story/lore/regions/thornmarsh-and-east.md"
+       "kind": "map",
+       "title": "PT3 map, cell (25,-95)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a hermit crab large enough to wear a cog"
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "argonia-4e201-state.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "A Khajiit-crewed cog out of Senchal is a Southern Sea seafarer (spine 10.3, Elsweyr row, any date); in 4E 171-172 Leyawiin's seizure shut the Blackwood Road, so Cyrodiil and Elsweyr goods went by sea to Archon, the principal legal port (10.1, 10.3 Cyrodiil row; the consequence is EXTRAPOLATED)",
+       "locator": "argonia-4e201-state.md §10.1, §10.3"
       }
      ]
     },
     {
      "aspect": "hooks",
-     "text": "The captain's logbook has the pilot's name in it. The shipwrights will pay a player who drives her off, and the crab-catcher begs him not to.",
+     "text": "A sealed strongbox lies in the hold. In the Khajiit captain's logbook is written the name of the Archon pilot who ran her onto the bar.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/thornmarsh-and-east.md",
-       "locator": "story/lore/regions/thornmarsh-and-east.md"
+       "kind": "map",
+       "title": "PT3 map, cell (25,-95)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a hermit crab large enough to wear a cog"
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "argonia-4e201-state.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "A Khajiit-crewed cog out of Senchal is a Southern Sea seafarer (spine 10.3, Elsweyr row, any date); in 4E 171-172 Leyawiin's seizure shut the Blackwood Road, so Cyrodiil and Elsweyr goods went by sea to Archon, the principal legal port (10.1, 10.3 Cyrodiil row; the consequence is EXTRAPOLATED)",
+       "locator": "argonia-4e201-state.md §10.1, §10.3"
       }
      ]
     }
@@ -3703,39 +3667,22 @@
    ],
    "gives": [
     {
-     "kind": "unique-item",
-     "detail": "the Captain's Moon-Prayer, a book that teaches its reader to see in the dark once a day, on the bunk in the private cabin at the forward end of the hold, once the crab has moved out",
-     "count": 1,
-     "sharp": true
-    },
-    {
-     "kind": "treasure",
-     "detail": "the captain's strongbox on the broken lower deck, with her logbook and Leyawiin gold",
-     "count": 1
-    },
-    {
      "kind": "combat-creature",
-     "detail": "young hermit crabs that live in ship's lamps, helmets and jars on the sand under the ship",
-     "count": 5,
+     "detail": "mudcrabs on the hull and in the sand",
+     "count": 4,
      "reward": "treasure"
     },
     {
-     "kind": "free-bed",
-     "detail": "the captain's bunk in the dry stern cabin",
-     "count": 1
-    },
-    {
-     "kind": "fishing",
-     "detail": "whiting and rays from the shallows below the dune",
-     "count": 1
+     "kind": "treasure",
+     "detail": "the captain's strongbox and cargo left in the hold",
+     "count": 2
     },
     {
      "kind": "harvest-common",
-     "detail": "ship's timber, nails, brass and sea salt along the furrow",
+     "detail": "ship's timber, nails and brass fittings to strip and sea salt",
      "count": 3
     }
-   ],
-   "place_kind_id": "shipwreck"
+   ]
   },
   {
    "id": "karketa",
@@ -5310,189 +5257,297 @@
   },
   {
    "id": "estate-16-m108",
-   "name": "The Silt-Orrel Ballroom",
+   "name": "Silt-Orrel Estate",
    "place_kind_id": "estate",
    "status": "inhabited",
-   "held_by": "the Orrel family of Lilmoth",
-   "population": 5,
+   "held_by": "An Argonian family of Lilmoth that settled the empty planter house, worked by tenant kin",
+   "population": 4,
    "footprint_radius_m": 40,
    "siting": "inland",
    "danger_band_id": "D3",
    "importance": 1,
-   "summary": "Gold light comes up out of the pond at Silt-Orrel every night. It comes from shines, small harmless wisps that gather under a planter's ballroom, whose floor is glass. The planter's guests danced on the light. The Argonians who tended it worked below, up to their waists, looking up at the soles of their shoes.",
+   "summary": "Silt-Orrel is a small rice and reed estate on the road north of Lilmoth, set in the shell of an Archein planter's house. An Argonian family took the unused house after 4E 48 and hires out its boats to Lilmoth's harbour.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "A ballroom has a floor of glass laid over a pond full of living lights, which brighten when the right steps are danced above them. Medium, a barrel-roofed hall on brick arches in a pond, with a boathouse, a storehouse and a landing.",
+     "text": "A rice and reed estate on the road north of Lilmoth, in an Archein planter's house that is now an Argonian family's home.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "reasoning",
-       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
-      },
-      {
        "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/labour-and-bondage.md",
-       "locator": "story/lore/topics/labour-and-bondage.md"
+       "title": "story/lore/lilmoth.md",
+       "locator": "lilmoth.md"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a floor of glass over the shines, shines that brighten to music, and the tenders' carvings"
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "argonia-4e201-state.md"
+      },
+      {
+       "kind": "map",
+       "title": "PT3 map, cell (16,-108)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Hereguard Plantation is the canon precedent: one of the few Breton rice estates beside Lilmoth (story/lore/regions/murkmire.md)"
+      },
+      {
+       "kind": "reasoning",
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Silt-Orrel Estate: a Project Tamriel name"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Spine 10.4: Archein plantations were derelict already in the 3E, so no planter family holds the house in 4E 201; 10.1: the Legion and Company left at the secession (4E 5-10) and the delta was resettled after 4E 48; 10.2: Lilmoth's merchant council and the Warden forts hold this coast",
+       "locator": "argonia-4e201-state.md §10.1, §10.2, §10.4"
       }
      ]
     },
     {
      "aspect": "history",
-     "text": "The Archein planter built the hall in the Third Era and gave it up when his fields failed. The tenders' families stayed on in the reeds. The Orrel family came from Lilmoth after 4E 48 for the landing and mended the roof with beams from the city's drowned quarter.",
+     "text": "The Archein planters who built the house left it empty in the Third Era. In the first generation after 4E 48 the family moved in, salvaging beams and fittings from the drowned Imperial quarter of Lilmoth to make it sound.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/labour-and-bondage.md",
-       "locator": "story/lore/topics/labour-and-bondage.md"
+       "title": "story/lore/lilmoth.md",
+       "locator": "lilmoth.md"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a floor of glass over the shines, shines that brighten to music, and the tenders' carvings"
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "argonia-4e201-state.md"
+      },
+      {
+       "kind": "map",
+       "title": "PT3 map, cell (16,-108)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Hereguard Plantation is the canon precedent: one of the few Breton rice estates beside Lilmoth (story/lore/regions/murkmire.md)"
+      },
+      {
+       "kind": "reasoning",
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Silt-Orrel Estate: a Project Tamriel name"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Spine 10.4: Archein plantations were derelict already in the 3E, so no planter family holds the house in 4E 201; 10.1: the Legion and Company left at the secession (4E 5-10) and the delta was resettled after 4E 48; 10.2: Lilmoth's merchant council and the Warden forts hold this coast",
+       "locator": "argonia-4e201-state.md §10.1, §10.2, §10.4"
       }
      ]
     },
     {
      "aspect": "present",
-     "text": "Orrel-Sakka wants to sell the hall's glass, pane by pane. The tenants whose grandparents tended the lights want it left whole. Any tune hummed in the hall is stopped at the third bar. The shines brighten to music, the whole pond lights up and every crocodile for a mile comes to look.",
+     "text": "Four people live on the estate; the family hires out its boats to the harbour.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/labour-and-bondage.md",
-       "locator": "story/lore/topics/labour-and-bondage.md"
+       "title": "story/lore/lilmoth.md",
+       "locator": "lilmoth.md"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a floor of glass over the shines, shines that brighten to music, and the tenders' carvings"
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "argonia-4e201-state.md"
+      },
+      {
+       "kind": "map",
+       "title": "PT3 map, cell (16,-108)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Hereguard Plantation is the canon precedent: one of the few Breton rice estates beside Lilmoth (story/lore/regions/murkmire.md)"
+      },
+      {
+       "kind": "reasoning",
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Silt-Orrel Estate: a Project Tamriel name"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Spine 10.4: Archein plantations were derelict already in the 3E, so no planter family holds the house in 4E 201; 10.1: the Legion and Company left at the secession (4E 5-10) and the delta was resettled after 4E 48; 10.2: Lilmoth's merchant council and the Warden forts hold this coast",
+       "locator": "argonia-4e201-state.md §10.1, §10.2, §10.4"
       }
      ]
     },
     {
      "aspect": "people",
-     "text": "Orrel-Sakka, master of the boats, his mate and two sons, a guard at the road and the tenants who cut reed.",
+     "text": "An Argonian landholder lives with his kin and the tenant families who cut the reeds and work the paddies.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/labour-and-bondage.md",
-       "locator": "story/lore/topics/labour-and-bondage.md"
+       "title": "story/lore/lilmoth.md",
+       "locator": "lilmoth.md"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a floor of glass over the shines, shines that brighten to music, and the tenders' carvings"
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "argonia-4e201-state.md"
+      },
+      {
+       "kind": "map",
+       "title": "PT3 map, cell (16,-108)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Hereguard Plantation is the canon precedent: one of the few Breton rice estates beside Lilmoth (story/lore/regions/murkmire.md)"
+      },
+      {
+       "kind": "reasoning",
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Silt-Orrel Estate: a Project Tamriel name"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Spine 10.4: Archein plantations were derelict already in the 3E, so no planter family holds the house in 4E 201; 10.1: the Legion and Company left at the secession (4E 5-10) and the delta was resettled after 4E 48; 10.2: Lilmoth's merchant council and the Warden forts hold this coast",
+       "locator": "argonia-4e201-state.md §10.1, §10.2, §10.4"
       }
      ]
     },
     {
      "aspect": "economy",
-     "text": "Boats for hire to Lilmoth's harbour, rice and cut reed.",
+     "text": "The estate grows rice and reed and hires out its boats to the Lilmoth harbour.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/labour-and-bondage.md",
-       "locator": "story/lore/topics/labour-and-bondage.md"
+       "title": "story/lore/lilmoth.md",
+       "locator": "lilmoth.md"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a floor of glass over the shines, shines that brighten to music, and the tenders' carvings"
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "argonia-4e201-state.md"
+      },
+      {
+       "kind": "map",
+       "title": "PT3 map, cell (16,-108)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Hereguard Plantation is the canon precedent: one of the few Breton rice estates beside Lilmoth (story/lore/regions/murkmire.md)"
+      },
+      {
+       "kind": "reasoning",
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Silt-Orrel Estate: a Project Tamriel name"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Spine 10.4: Archein plantations were derelict already in the 3E, so no planter family holds the house in 4E 201; 10.1: the Legion and Company left at the secession (4E 5-10) and the delta was resettled after 4E 48; 10.2: Lilmoth's merchant council and the Warden forts hold this coast",
+       "locator": "argonia-4e201-state.md §10.1, §10.2, §10.4"
       }
      ]
     },
     {
      "aspect": "faith",
-     "text": "At the landing stands a post of woven reed for the tenders who died in the gallery. The reed-cutters put a lily on it before each cutting.",
+     "text": "The family and its tenants carry their eggs to Lilmoth's tree for hatching and naming. A small post of woven reed at the channel landing holds offerings for the water-spirits, left before every cutting.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/labour-and-bondage.md",
-       "locator": "story/lore/topics/labour-and-bondage.md"
+       "title": "story/lore/lilmoth.md",
+       "locator": "lilmoth.md"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a floor of glass over the shines, shines that brighten to music, and the tenders' carvings"
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "argonia-4e201-state.md"
+      },
+      {
+       "kind": "map",
+       "title": "PT3 map, cell (16,-108)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Hereguard Plantation is the canon precedent: one of the few Breton rice estates beside Lilmoth (story/lore/regions/murkmire.md)"
+      },
+      {
+       "kind": "reasoning",
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Silt-Orrel Estate: a Project Tamriel name"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Spine 10.4: Archein plantations were derelict already in the 3E, so no planter family holds the house in 4E 201; 10.1: the Legion and Company left at the secession (4E 5-10) and the delta was resettled after 4E 48; 10.2: Lilmoth's merchant council and the Warden forts hold this coast",
+       "locator": "argonia-4e201-state.md §10.1, §10.2, §10.4"
       }
      ]
     },
     {
      "aspect": "dangers",
-     "text": "Slaughterfish in the channels and a dreugh at the far end of the gallery.",
+     "text": "Hired guards and dogs watch the barn, and the reed channels hide mudcrabs and slaughterfish. Thieves at night are the usual trouble, since the north road is busy.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/labour-and-bondage.md",
-       "locator": "story/lore/topics/labour-and-bondage.md"
+       "title": "story/lore/lilmoth.md",
+       "locator": "lilmoth.md"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a floor of glass over the shines, shines that brighten to music, and the tenders' carvings"
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "argonia-4e201-state.md"
+      },
+      {
+       "kind": "map",
+       "title": "PT3 map, cell (16,-108)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Hereguard Plantation is the canon precedent: one of the few Breton rice estates beside Lilmoth (story/lore/regions/murkmire.md)"
+      },
+      {
+       "kind": "reasoning",
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Silt-Orrel Estate: a Project Tamriel name"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Spine 10.4: Archein plantations were derelict already in the 3E, so no planter family holds the house in 4E 201; 10.1: the Legion and Company left at the secession (4E 5-10) and the delta was resettled after 4E 48; 10.2: Lilmoth's merchant council and the Warden forts hold this coast",
+       "locator": "argonia-4e201-state.md §10.1, §10.2, §10.4"
       }
      ]
     },
     {
      "aspect": "hooks",
-     "text": "Orrel-Sakka has been cutting a new hole in the hall's end wall, and will not say what the crate beside it is for. The tenants know the end of the tune that the family always stops.",
+     "text": "A salvage chest from the drowned quarter lies hidden in the cellar, and the family will not say whose it was. A cousin who left for the Warden fort has come back wanting a share of the boats.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/labour-and-bondage.md",
-       "locator": "story/lore/topics/labour-and-bondage.md"
+       "title": "story/lore/lilmoth.md",
+       "locator": "lilmoth.md"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a floor of glass over the shines, shines that brighten to music, and the tenders' carvings"
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "argonia-4e201-state.md"
+      },
+      {
+       "kind": "map",
+       "title": "PT3 map, cell (16,-108)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Hereguard Plantation is the canon precedent: one of the few Breton rice estates beside Lilmoth (story/lore/regions/murkmire.md)"
+      },
+      {
+       "kind": "reasoning",
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Silt-Orrel Estate: a Project Tamriel name"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Spine 10.4: Archein plantations were derelict already in the 3E, so no planter family holds the house in 4E 201; 10.1: the Legion and Company left at the secession (4E 5-10) and the delta was resettled after 4E 48; 10.2: Lilmoth's merchant council and the Warden forts hold this coast",
+       "locator": "argonia-4e201-state.md §10.1, §10.2, §10.4"
       }
      ]
     }
@@ -5506,37 +5561,20 @@
    ],
    "gives": [
     {
-     "kind": "unique-item",
-     "detail": "the Dropped Earrings, a necklace that makes its wearer a better pickpocket, hung on the carved wall of the light gallery",
-     "count": 1,
-     "sharp": true
+     "kind": "harvest-common",
+     "detail": "rice and reed at the paddies and channels",
+     "count": 6
     },
     {
      "kind": "combat-creature",
-     "detail": "slaughterfish in the outer reed channels, well away from the hall",
-     "count": 3,
-     "reward": "treasure",
-     "setting": "nearby",
-     "spot": "in the outer reed channels",
-     "bearing_deg": 30,
-     "distance_m": 120
-    },
-    {
-     "kind": "combat-boss",
-     "detail": "a land dreugh that has nested at the dark end of the light gallery",
-     "count": 1,
-     "reward": "unique-item",
-     "setting": "interior"
+     "detail": "mudcrabs and slaughterfish in the reed channels",
+     "count": 4,
+     "reward": "treasure"
     },
     {
      "kind": "treasure",
-     "detail": "rings and shoe-buckles caught in the gallery's drain",
+     "detail": "salvage chest from the drowned quarter in the cellar",
      "count": 1
-    },
-    {
-     "kind": "harvest-common",
-     "detail": "white lilies and reeds round the hall",
-     "count": 6
     }
    ]
   },
@@ -7606,193 +7644,281 @@
   },
   {
    "id": "lilmothiit-ruin-14-m113",
-   "name": "Eight Vents",
+   "name": "Kitsa Burrow",
    "place_kind_id": "lilmothiit-ruin",
-   "status": "occupied",
-   "held_by": "two smuggling crews",
-   "population": 9,
+   "status": "ruined",
+   "held_by": "Smugglers in the tunnels, and the spirits of the dead",
+   "population": 0,
    "footprint_radius_m": 40,
    "siting": "coast",
    "danger_band_id": "D2",
    "importance": 3,
-   "summary": "Eight clay horns stand in the dune at the southern tip of the island. The fox-folk set them there to hear who was coming. They work as well the other way, and a player lying in the sea-grass can follow a smugglers' quarrel from room to room under the sand. Then he can join in.",
+   "summary": "A small ruined Lilmothiit burrow-village at the southern tip of the island, with tunnels under the dunes that smugglers now use.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
-   "aliases": [
-    {
-     "alias": "Kitsa"
-    }
-   ],
+   "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "Eight clay horns on a dune are ears on the rooms beneath, and a word spoken into one is heard below as a giant's voice. Tiny, eight clay horns standing out of a long dune.",
+     "text": "Kitsa Burrow is a line of domes buried under a dune, with only their clay vents showing and a door that smugglers have cut into its tunnel.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "reasoning",
-       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
+       "kind": "uesp",
+       "title": "Lore:Lilmothiit",
+       "locator": "Lore:Lilmothiit",
+       "url": "https://en.uesp.net/wiki/Lore:Lilmothiit"
       },
       {
        "kind": "dossier",
        "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
+       "locator": "topics/lost-peoples.md",
+       "section": "Lilmothiit - the Fox-Folk"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+       "kind": "map",
+       "title": "PT3 map, cell (14,-113)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a den built to listen with"
+       "kind": "reasoning",
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Kitsa Burrow: a Project Tamriel name"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Kitsa is a small Lilmothiit den; The Lilmothiit withdrew inland from the coasts over generations and the Knahaten Flu (2E 560-603) finished the remnant, so no Lilmothiit lives or builds after 2E 603; the den is empty, and Argonians know it through the old sickness; the smugglers are Khajiit and other Southern Sea crews moving moon sugar in transit (spine 10.3, Elsweyr row, any date)",
+       "locator": "argonia-4e201-state.md §10.1, §10.4, §10.3 (Lore:Lilmothiit, Lore:Knahaten Flu)"
       }
      ]
     },
     {
      "aspect": "history",
-     "text": "The flu emptied Kitsa in 2E 560 and the dune came over it. Smugglers cut their own door this century and have been hearing things since the first night.",
+     "text": "A small den of kits and elders, built over and silted up across the centuries and left empty when the Knahaten Flu ended in 2E 603.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
+       "kind": "uesp",
+       "title": "Lore:Lilmothiit",
+       "locator": "Lore:Lilmothiit",
+       "url": "https://en.uesp.net/wiki/Lore:Lilmothiit"
+      },
+      {
        "kind": "dossier",
        "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
+       "locator": "topics/lost-peoples.md",
+       "section": "Lilmothiit - the Fox-Folk"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+       "kind": "map",
+       "title": "PT3 map, cell (14,-113)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a den built to listen with"
+       "kind": "reasoning",
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Kitsa Burrow: a Project Tamriel name"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Kitsa is a small Lilmothiit den; The Lilmothiit withdrew inland from the coasts over generations and the Knahaten Flu (2E 560-603) finished the remnant, so no Lilmothiit lives or builds after 2E 603; the den is empty, and Argonians know it through the old sickness; the smugglers are Khajiit and other Southern Sea crews moving moon sugar in transit (spine 10.3, Elsweyr row, any date)",
+       "locator": "argonia-4e201-state.md §10.1, §10.4, §10.3 (Lore:Lilmothiit, Lore:Knahaten Flu)"
       }
      ]
     },
     {
      "aspect": "present",
-     "text": "The smugglers are two crews who share the den, and each believes that the other is robbing it. Both have heard the proof at night through the ceiling, in a voice that they took for a sailor's. Smugglers never speak a true name under the sand. They think that the dune is haunted.",
+     "text": "Kitsa Burrow lies at the southern tip of the island. Dune sand buries its domes and half fills its tunnels. Argonians who pass by walk on the water side of the dunes.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
+       "kind": "uesp",
+       "title": "Lore:Lilmothiit",
+       "locator": "Lore:Lilmothiit",
+       "url": "https://en.uesp.net/wiki/Lore:Lilmothiit"
+      },
+      {
        "kind": "dossier",
        "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
+       "locator": "topics/lost-peoples.md",
+       "section": "Lilmothiit - the Fox-Folk"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+       "kind": "map",
+       "title": "PT3 map, cell (14,-113)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a den built to listen with"
+       "kind": "reasoning",
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Kitsa Burrow: a Project Tamriel name"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Kitsa is a small Lilmothiit den; The Lilmothiit withdrew inland from the coasts over generations and the Knahaten Flu (2E 560-603) finished the remnant, so no Lilmothiit lives or builds after 2E 603; the den is empty, and Argonians know it through the old sickness; the smugglers are Khajiit and other Southern Sea crews moving moon sugar in transit (spine 10.3, Elsweyr row, any date)",
+       "locator": "argonia-4e201-state.md §10.1, §10.4, §10.3 (Lore:Lilmothiit, Lore:Knahaten Flu)"
       }
      ]
     },
     {
      "aspect": "people",
-     "text": "Two sloops' crews in one burrow, nine Khajiit and Dunmer.",
+     "text": "Kitsa Burrow is uninhabited. Smugglers have cut a door into the tunnel for their own use; most of their crews are Khajiit off the Southern Sea sloops.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
+       "kind": "uesp",
+       "title": "Lore:Lilmothiit",
+       "locator": "Lore:Lilmothiit",
+       "url": "https://en.uesp.net/wiki/Lore:Lilmothiit"
+      },
+      {
        "kind": "dossier",
        "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
+       "locator": "topics/lost-peoples.md",
+       "section": "Lilmothiit - the Fox-Folk"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+       "kind": "map",
+       "title": "PT3 map, cell (14,-113)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a den built to listen with"
+       "kind": "reasoning",
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Kitsa Burrow: a Project Tamriel name"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Kitsa is a small Lilmothiit den; The Lilmothiit withdrew inland from the coasts over generations and the Knahaten Flu (2E 560-603) finished the remnant, so no Lilmothiit lives or builds after 2E 603; the den is empty, and Argonians know it through the old sickness; the smugglers are Khajiit and other Southern Sea crews moving moon sugar in transit (spine 10.3, Elsweyr row, any date)",
+       "locator": "argonia-4e201-state.md §10.1, §10.4, §10.3 (Lore:Lilmothiit, Lore:Knahaten Flu)"
       }
      ]
     },
     {
      "aspect": "economy",
-     "text": "Moon sugar goes north and stolen silver goes south. Eggs, shells and wreck-wood were the foxes' trade.",
+     "text": "Kitsa was a small burrow of kits and elders who gleaned the southern shore for eggs, shells and wreck-wood. Now smugglers hide moon sugar and stolen goods in its tunnels and a few treasure-hunters dig for bones.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
+       "kind": "uesp",
+       "title": "Lore:Lilmothiit",
+       "locator": "Lore:Lilmothiit",
+       "url": "https://en.uesp.net/wiki/Lore:Lilmothiit"
+      },
+      {
        "kind": "dossier",
        "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
+       "locator": "topics/lost-peoples.md",
+       "section": "Lilmothiit - the Fox-Folk"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+       "kind": "map",
+       "title": "PT3 map, cell (14,-113)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a den built to listen with"
+       "kind": "reasoning",
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Kitsa Burrow: a Project Tamriel name"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Kitsa is a small Lilmothiit den; The Lilmothiit withdrew inland from the coasts over generations and the Knahaten Flu (2E 560-603) finished the remnant, so no Lilmothiit lives or builds after 2E 603; the den is empty, and Argonians know it through the old sickness; the smugglers are Khajiit and other Southern Sea crews moving moon sugar in transit (spine 10.3, Elsweyr row, any date)",
+       "locator": "argonia-4e201-state.md §10.1, §10.4, §10.3 (Lore:Lilmothiit, Lore:Knahaten Flu)"
       }
      ]
     },
     {
      "aspect": "faith",
-     "text": "Shell charms hang on the inside of each horn. The smugglers have added a small shrine to luck.",
+     "text": "Tiny shell charms hang in the tunnel niches. Kit-stories are scratched in ash on the walls. Their full meaning is lost, but as far as can be told the Lilmothiit made them for a hearth-faith of ancestors and small guardian beasts.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
+       "kind": "uesp",
+       "title": "Lore:Lilmothiit",
+       "locator": "Lore:Lilmothiit",
+       "url": "https://en.uesp.net/wiki/Lore:Lilmothiit"
+      },
+      {
        "kind": "dossier",
        "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
+       "locator": "topics/lost-peoples.md",
+       "section": "Lilmothiit - the Fox-Folk"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+       "kind": "map",
+       "title": "PT3 map, cell (14,-113)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a den built to listen with"
+       "kind": "reasoning",
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Kitsa Burrow: a Project Tamriel name"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Kitsa is a small Lilmothiit den; The Lilmothiit withdrew inland from the coasts over generations and the Knahaten Flu (2E 560-603) finished the remnant, so no Lilmothiit lives or builds after 2E 603; the den is empty, and Argonians know it through the old sickness; the smugglers are Khajiit and other Southern Sea crews moving moon sugar in transit (spine 10.3, Elsweyr row, any date)",
+       "locator": "argonia-4e201-state.md §10.1, §10.4, §10.3 (Lore:Lilmothiit, Lore:Knahaten Flu)"
       }
      ]
     },
     {
      "aspect": "dangers",
-     "text": "Armed crews in round tunnels, and bone-chime tripwires that the foxes left.",
+     "text": "Old bone-chime tripwires hang in the tunnels, and the smugglers' door is guarded by armed crews. The wind makes sounds like footsteps among the dunes.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
+       "kind": "uesp",
+       "title": "Lore:Lilmothiit",
+       "locator": "Lore:Lilmothiit",
+       "url": "https://en.uesp.net/wiki/Lore:Lilmothiit"
+      },
+      {
        "kind": "dossier",
        "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
+       "locator": "topics/lost-peoples.md",
+       "section": "Lilmothiit - the Fox-Folk"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+       "kind": "map",
+       "title": "PT3 map, cell (14,-113)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a den built to listen with"
+       "kind": "reasoning",
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Kitsa Burrow: a Project Tamriel name"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Kitsa is a small Lilmothiit den; The Lilmothiit withdrew inland from the coasts over generations and the Knahaten Flu (2E 560-603) finished the remnant, so no Lilmothiit lives or builds after 2E 603; the den is empty, and Argonians know it through the old sickness; the smugglers are Khajiit and other Southern Sea crews moving moon sugar in transit (spine 10.3, Elsweyr row, any date)",
+       "locator": "argonia-4e201-state.md §10.1, §10.4, §10.3 (Lore:Lilmothiit, Lore:Knahaten Flu)"
       }
      ]
     },
     {
      "aspect": "hooks",
-     "text": "A kits' story is scratched round the wall of the eighth room, about a fox who hid inside a sound. One crew's sloop has a hole in it, and the other crew did not make it.",
+     "text": "A kit's story scratched on the walls; a smugglers' door added to the tunnel, with moon-sugar crates behind it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
+       "kind": "uesp",
+       "title": "Lore:Lilmothiit",
+       "locator": "Lore:Lilmothiit",
+       "url": "https://en.uesp.net/wiki/Lore:Lilmothiit"
+      },
+      {
        "kind": "dossier",
        "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
+       "locator": "topics/lost-peoples.md",
+       "section": "Lilmothiit - the Fox-Folk"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+       "kind": "map",
+       "title": "PT3 map, cell (14,-113)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a den built to listen with"
+       "kind": "reasoning",
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Kitsa Burrow: a Project Tamriel name"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Kitsa is a small Lilmothiit den; The Lilmothiit withdrew inland from the coasts over generations and the Knahaten Flu (2E 560-603) finished the remnant, so no Lilmothiit lives or builds after 2E 603; the den is empty, and Argonians know it through the old sickness; the smugglers are Khajiit and other Southern Sea crews moving moon sugar in transit (spine 10.3, Elsweyr row, any date)",
+       "locator": "argonia-4e201-state.md §10.1, §10.4, §10.3 (Lore:Lilmothiit, Lore:Knahaten Flu)"
       }
      ]
     }
@@ -7807,25 +7933,30 @@
    ],
    "gives": [
     {
-     "kind": "unique-item",
-     "detail": "the Thrown Voice, a clay horn that teaches a call to draw enemies off, on the wall of the silent eighth room",
-     "count": 1,
-     "sharp": true
-    },
-    {
      "kind": "combat-foes",
-     "detail": "smugglers of two crews in the seven rooms, fewer if they have been frightened",
-     "count": 6,
+     "detail": "smugglers (Khajiit and Dunmer sloop crews with swords and bows) at the cut door and in the tunnels",
+     "count": 4,
      "reward": "treasure"
     },
     {
+     "kind": "combat-boss",
+     "detail": "the smuggler captain in the inner burrow",
+     "count": 1,
+     "reward": "boss-chest"
+    },
+    {
+     "kind": "boss-chest",
+     "detail": "the captain's strongbox",
+     "count": 1
+    },
+    {
      "kind": "treasure",
-     "detail": "crates of moon sugar, Elsweyr gold and fine lockpicks in the store room",
+     "detail": "crates of stolen goods and moon sugar: coins",
      "count": 2
     },
     {
      "kind": "harvest-common",
-     "detail": "clams, driftwood and dune grass on the point",
+     "detail": "driftwood and wreck-wood, clam shell and dune grass along the tip",
      "count": 3
     }
    ]
@@ -8542,227 +8673,244 @@
   {
    "id": "bell-station",
    "name": "Bell Station",
-   "status": "inhabited",
-   "held_by": "Meer-Tasi, steward for Lilmoth's merchant council, and her divers",
-   "population": 5,
-   "footprint_radius_m": 45,
+   "status": "garrisoned",
+   "held_by": "A salvage-and-watch crew whom Lilmoth's merchant council sent out to dive the drowned spires; they pay the council a share of each haul in kind",
+   "population": 4,
+   "footprint_radius_m": 40,
    "siting": "island",
    "danger_band_id": "D2",
-   "importance": 4,
-   "summary": "East of Lilmoth there is a bare round islet with a natural arch on it, some timber huts and a lantern. The rock is green bronze where a boot has scraped it. In the cook's hut is a hatch. Under the hatch is the dark inside of a bell, and the sea at the bottom of it.",
+   "importance": 3,
+   "summary": "Bell Station is a salvage station of timber huts on a rock islet above the drowned spires of Benthic Yobesh. A small crew from Lilmoth's delta families dive the spires from its landing and stand watch over the deep sea for the merchant council. They pay the council a share of the bronze and vakka stones they raise.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "The islet that the station stands on is the top of a bronze bell as large as a hill. Small: timber huts, a lantern mast and a landing on a bare rock under a great crusted arch.",
+     "text": "A working station on a bare islet at sea, east of Lilmoth. No other settlement stands in Benthic Yobesh. The station is named for the diving bell that an Imperial salvage company cast and worked here before the Knahaten Flu; the crew now rest in it. Under it a weighted rope goes down through a hole in the rock to a ledge halfway to the drowned spires, and the divers swim the rest; they come back in when they see the lantern lit on the landing mast.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "reasoning",
-       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/murkmire.md",
-       "locator": "story/lore/regions/murkmire.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "docs/design/wonders.md",
-       "locator": "docs/design/wonders.md"
-      },
-      {
        "kind": "extrapolation",
-       "title": "Extrapolation: that the drowned land had a bell, and that it is an islet now"
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "argonia-4e201-state.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/ecology-encounters-loot.md",
+       "locator": "topics/ecology-encounters-loot.md",
+       "section": "5. Underwater ecology"
+      },
+      {
+       "kind": "map",
+       "title": "PT3 map, cell (29,-108)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+      },
+      {
+       "kind": "map",
+       "title": "PT3 map key: Station (Bell Station: a diving-bell station)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+      },
+      {
+       "kind": "reasoning",
+       "title": "No UESP page for the name (a Project Tamriel place); identity reasoned from: The Dawn Era sinking of the Hist's land (§10.1), Umbriel's destruction of Lilmoth in 4E 48 and the rebuilding after (§10.1), the Archwardens' revenue as tolls and customs at ports (§10.2), and Lilmoth's merchant council as the buyer; Khajiit crews as Southern Sea seafarers and Imperial people remaining (§10.2, §10.3)",
+       "locator": "argonia-4e201-state.md §10"
       }
      ]
     },
     {
      "aspect": "history",
-     "text": "The spires and the bell are of one age and one people, and the land that they stood on went down in the Dawn. Lilmoth's families found the islet after 4E 48, when there was salvage to be had along the whole ruined coast, and the merchant council has paid for the boat since.",
+     "text": "Built in the generations after 4E 48, when divers working Lilmoth's ruined waterfront found the spires of the land that sank in the Dawn Era. Lilmoth's merchant council then sent a crew of the delta families to the islet to bring the salvage up for the council.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/murkmire.md",
-       "locator": "story/lore/regions/murkmire.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "docs/design/wonders.md",
-       "locator": "docs/design/wonders.md"
-      },
-      {
        "kind": "extrapolation",
-       "title": "Extrapolation: that the drowned land had a bell, and that it is an islet now"
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "argonia-4e201-state.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/ecology-encounters-loot.md",
+       "locator": "topics/ecology-encounters-loot.md",
+       "section": "5. Underwater ecology"
+      },
+      {
+       "kind": "map",
+       "title": "PT3 map, cell (29,-108)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+      },
+      {
+       "kind": "reasoning",
+       "title": "No UESP page for the name (a Project Tamriel place); identity reasoned from: The Dawn Era sinking of the Hist's land (§10.1), Umbriel's destruction of Lilmoth in 4E 48 and the rebuilding after (§10.1), the Archwardens' revenue as tolls and customs at ports (§10.2), and Lilmoth's merchant council as the buyer; Khajiit crews as Southern Sea seafarers and Imperial people remaining (§10.2, §10.3)",
+       "locator": "argonia-4e201-state.md §10"
       }
      ]
     },
     {
      "aspect": "present",
-     "text": "Half of the divers want to ring it. They have cut a log for the purpose and slung it beside the clapper. Meer-Tasi has forbidden it, and Sees-Below has not said what he thinks, and both sides ask the player. Iron is not brought ashore without a cloth round it, and boots are left on the landing. The bell answers a dropped hammer with a hum that goes on until supper, and dreugh come up at the sound.",
+     "text": "Four crew live on the islet: two divers, a cook and a steward who weighs every find, takes the council's share of each haul and sells potions of waterbreathing to divers.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/murkmire.md",
-       "locator": "story/lore/regions/murkmire.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "docs/design/wonders.md",
-       "locator": "docs/design/wonders.md"
-      },
-      {
        "kind": "extrapolation",
-       "title": "Extrapolation: that the drowned land had a bell, and that it is an islet now"
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "argonia-4e201-state.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/ecology-encounters-loot.md",
+       "locator": "topics/ecology-encounters-loot.md",
+       "section": "5. Underwater ecology"
+      },
+      {
+       "kind": "map",
+       "title": "PT3 map, cell (29,-108)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+      },
+      {
+       "kind": "reasoning",
+       "title": "No UESP page for the name (a Project Tamriel place); identity reasoned from: The Dawn Era sinking of the Hist's land (§10.1), Umbriel's destruction of Lilmoth in 4E 48 and the rebuilding after (§10.1), the Archwardens' revenue as tolls and customs at ports (§10.2), and Lilmoth's merchant council as the buyer; Khajiit crews as Southern Sea seafarers and Imperial people remaining (§10.2, §10.3)",
+       "locator": "argonia-4e201-state.md §10"
       }
      ]
     },
     {
      "aspect": "people",
-     "text": "Meer-Tasi the steward, of the Archein line, brisk and proud of her divers. Sees-Below, the head diver. Two younger divers of the delta families and the Khajiit cook, who found the bell by falling through the floor of the first kitchen.",
+     "text": "Argonian divers, still called bell-divers by the station's old name, a steward of the Archein line and a few hired Khajiit and Imperial specialists.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/murkmire.md",
-       "locator": "story/lore/regions/murkmire.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "docs/design/wonders.md",
-       "locator": "docs/design/wonders.md"
-      },
-      {
        "kind": "extrapolation",
-       "title": "Extrapolation: that the drowned land had a bell, and that it is an islet now"
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "argonia-4e201-state.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/ecology-encounters-loot.md",
+       "locator": "topics/ecology-encounters-loot.md",
+       "section": "5. Underwater ecology"
+      },
+      {
+       "kind": "map",
+       "title": "PT3 map, cell (29,-108)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+      },
+      {
+       "kind": "reasoning",
+       "title": "No UESP page for the name (a Project Tamriel place); identity reasoned from: The Dawn Era sinking of the Hist's land (§10.1), Umbriel's destruction of Lilmoth in 4E 48 and the rebuilding after (§10.1), the Archwardens' revenue as tolls and customs at ports (§10.2), and Lilmoth's merchant council as the buyer; Khajiit crews as Southern Sea seafarers and Imperial people remaining (§10.2, §10.3)",
+       "locator": "argonia-4e201-state.md §10"
       }
      ]
     },
     {
      "aspect": "economy",
-     "text": "The divers bring up bronze, vakka stones and jewels from the spires, and Meer-Tasi sells them over her counter.",
+     "text": "The divers bring up bronze, vakka stones, jewellery and brass from the spires. The steward sets aside the council's share of each haul in kind. The crew then sell the rest to Lilmoth merchants, who pay them for it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/murkmire.md",
-       "locator": "story/lore/regions/murkmire.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "docs/design/wonders.md",
-       "locator": "docs/design/wonders.md"
-      },
-      {
        "kind": "extrapolation",
-       "title": "Extrapolation: that the drowned land had a bell, and that it is an islet now"
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "argonia-4e201-state.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/ecology-encounters-loot.md",
+       "locator": "topics/ecology-encounters-loot.md",
+       "section": "5. Underwater ecology"
+      },
+      {
+       "kind": "map",
+       "title": "PT3 map, cell (29,-108)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+      },
+      {
+       "kind": "reasoning",
+       "title": "No UESP page for the name (a Project Tamriel place); identity reasoned from: The Dawn Era sinking of the Hist's land (§10.1), Umbriel's destruction of Lilmoth in 4E 48 and the rebuilding after (§10.1), the Archwardens' revenue as tolls and customs at ports (§10.2), and Lilmoth's merchant council as the buyer; Khajiit crews as Southern Sea seafarers and Imperial people remaining (§10.2, §10.3)",
+       "locator": "argonia-4e201-state.md §10"
       }
      ]
     },
     {
      "aspect": "faith",
-     "text": "No Hist can hear them out here. They touch the mast before a dive and pray to the drowned. A grave-stake beside the huts is cut with the names of a crew who did not come back from the Chained Spire, and those names are never said aloud.",
+     "text": "Divers pray to the Hist and to the drowned before they go down. None of them carry Hist amulets, since out here the Hist cannot hear them.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/murkmire.md",
-       "locator": "story/lore/regions/murkmire.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "docs/design/wonders.md",
-       "locator": "docs/design/wonders.md"
-      },
-      {
        "kind": "extrapolation",
-       "title": "Extrapolation: that the drowned land had a bell, and that it is an islet now"
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "argonia-4e201-state.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/ecology-encounters-loot.md",
+       "locator": "topics/ecology-encounters-loot.md",
+       "section": "5. Underwater ecology"
+      },
+      {
+       "kind": "map",
+       "title": "PT3 map, cell (29,-108)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+      },
+      {
+       "kind": "reasoning",
+       "title": "No UESP page for the name (a Project Tamriel place); identity reasoned from: The Dawn Era sinking of the Hist's land (§10.1), Umbriel's destruction of Lilmoth in 4E 48 and the rebuilding after (§10.1), the Archwardens' revenue as tolls and customs at ports (§10.2), and Lilmoth's merchant council as the buyer; Khajiit crews as Southern Sea seafarers and Imperial people remaining (§10.2, §10.3)",
+       "locator": "argonia-4e201-state.md §10"
       }
      ]
     },
     {
      "aspect": "dangers",
-     "text": "None above the hatch. In the lower cells there are dreugh, and the water below the ledge is deep. Meer-Tasi will send no diver past the rim of Echo Deep.",
+     "text": "There is no danger on the platform. Below it, dreugh live among the spires. A diver can also run out of breath in the deep.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/murkmire.md",
-       "locator": "story/lore/regions/murkmire.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "docs/design/wonders.md",
-       "locator": "docs/design/wonders.md"
-      },
-      {
        "kind": "extrapolation",
-       "title": "Extrapolation: that the drowned land had a bell, and that it is an islet now"
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "argonia-4e201-state.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/ecology-encounters-loot.md",
+       "locator": "topics/ecology-encounters-loot.md",
+       "section": "5. Underwater ecology"
+      },
+      {
+       "kind": "map",
+       "title": "PT3 map, cell (29,-108)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+      },
+      {
+       "kind": "reasoning",
+       "title": "No UESP page for the name (a Project Tamriel place); identity reasoned from: The Dawn Era sinking of the Hist's land (§10.1), Umbriel's destruction of Lilmoth in 4E 48 and the rebuilding after (§10.1), the Archwardens' revenue as tolls and customs at ports (§10.2), and Lilmoth's merchant council as the buyer; Khajiit crews as Southern Sea seafarers and Imperial people remaining (§10.2, §10.3)",
+       "locator": "argonia-4e201-state.md §10"
       }
      ]
     },
     {
      "aspect": "hooks",
-     "text": "Whether to ring it. Sees-Below can read some of the verses. They say that the bell was sounded to call boats home before a storm.",
+     "text": "A diver who failed to come up; a diver who wants to hide a find from the steward so that it is not weighed; a salvage crate brought up with something clinging to it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/murkmire.md",
-       "locator": "story/lore/regions/murkmire.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "docs/design/wonders.md",
-       "locator": "docs/design/wonders.md"
-      },
-      {
        "kind": "extrapolation",
-       "title": "Extrapolation: that the drowned land had a bell, and that it is an islet now"
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "argonia-4e201-state.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "story/lore/topics/ecology-encounters-loot.md",
+       "locator": "topics/ecology-encounters-loot.md",
+       "section": "5. Underwater ecology"
+      },
+      {
+       "kind": "map",
+       "title": "PT3 map, cell (29,-108)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+      },
+      {
+       "kind": "reasoning",
+       "title": "No UESP page for the name (a Project Tamriel place); identity reasoned from: The Dawn Era sinking of the Hist's land (§10.1), Umbriel's destruction of Lilmoth in 4E 48 and the rebuilding after (§10.1), the Archwardens' revenue as tolls and customs at ports (§10.2), and Lilmoth's merchant council as the buyer; Khajiit crews as Southern Sea seafarers and Imperial people remaining (§10.2, §10.3)",
+       "locator": "argonia-4e201-state.md §10"
       }
      ]
     }
@@ -8787,51 +8935,47 @@
     },
     {
      "kind": "trader-jeweller",
-     "detail": "Meer-Tasi's counter: drowned bronze, jewels, soul gems and vakka stones, and potions of waterbreathing",
+     "detail": "the steward trades salvaged jewellery, brass and vakka stones for gold and sells potions of waterbreathing",
      "count": 1
     },
     {
      "kind": "trader-innkeeper",
-     "detail": "rice, fish and grog from the cook's hut under the arch",
+     "detail": "crew mess: fish, rice, grog",
      "count": 1
     },
     {
      "kind": "free-bed",
-     "detail": "a bunk under the arch",
-     "count": 1
-    },
-    {
-     "kind": "unique-item",
-     "detail": "the Ringer's Mallet, a bronze maul that saps the strength of whoever it hits, on the wall of the lowest ringers' cell",
-     "count": 1,
-     "sharp": true
-    },
-    {
-     "kind": "combat-creature",
-     "detail": "dreugh in the lower ringers' cells, beside the ledge",
-     "count": 3,
-     "reward": "boss-chest",
-     "setting": "interior"
-    },
-    {
-     "kind": "combat-boss",
-     "detail": "the great dreugh that comes up on to the ledge after the bell has sounded",
-     "count": 1,
-     "reward": "boss-chest",
-     "setting": "interior"
-    },
-    {
-     "kind": "boss-chest",
-     "detail": "the ringers' offering-box, at the back of the ledge under the last lamp",
+     "detail": "bunks in the crew hut",
      "count": 1
     },
     {
      "kind": "harvest-rare",
-     "detail": "pearl oysters on the outside of the rim",
+     "detail": "pearl oysters on the spires, taken by diving",
      "count": 2
+    },
+    {
+     "kind": "combat-creature",
+     "detail": "dreugh among the drowned spires",
+     "count": 3,
+     "reward": "treasure"
+    },
+    {
+     "kind": "combat-boss",
+     "detail": "a great dreugh nesting in the tallest spire",
+     "count": 1,
+     "reward": "boss-chest"
+    },
+    {
+     "kind": "boss-chest",
+     "detail": "sunken salvage chest",
+     "count": 1
+    },
+    {
+     "kind": "treasure",
+     "detail": "salvage crates in the spires",
+     "count": 1
     }
-   ],
-   "place_kind_id": "station"
+   ]
   },
   {
    "id": "echo-deep",
@@ -9149,13 +9293,13 @@
    "id": "shipwreck-25-m111",
    "name": "The Kelp Lantern",
    "status": "sunken",
-   "held_by": "a rival salvage crew inside the giant, dreugh in its chest",
+   "held_by": "Left to kelp and a slaughterfish shoal",
    "population": 0,
-   "footprint_radius_m": 45,
+   "footprint_radius_m": 25,
    "siting": "seabed",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "The people of the old country had a stone giant for a harbour. Boats were rowed into its open palm, and the arm set them up on the cliff road. The land sank and the giant is still standing. Forty years ago a salvage ship from Lilmoth tied up to one of its hands while her mate went exploring inside, and he pulled a bar to see what it did.",
+   "summary": "The Kelp Lantern is the wreck of an East Empire Company salvage barge on the sea floor near Echo Deep, lost before the secession. Kelp has grown over its hull, and its brass stern lantern still hangs from the rail.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [
@@ -9171,173 +9315,201 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "A drowned stone giant has a ship shut in its fist, and the bar that opens the hand is inside its head. Small: a ship's bow and four stone knuckles out of the sea; under them one stone giant as tall as a cliff.",
+     "text": "A sunken Company salvage barge on the sea floor near Echo Deep, reached by swimming down to it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
+       "kind": "map",
+       "title": "PT3 map, cell (25,-111)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+      },
+      {
        "kind": "reasoning",
-       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
+       "title": "The map labels it [Downed Bathysphere]; the diving-bell trade at Bell Station makes a salvage sphere a natural neighbour"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/murkmire.md",
-       "locator": "story/lore/regions/murkmire.md"
+       "kind": "reasoning",
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Downed Bathysphere: a Project Tamriel name"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/hist-and-sap.md",
-       "locator": "story/lore/topics/hist-and-sap.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a stone giant that was the old country's harbour, worked by a vakka stone"
+       "kind": "reasoning",
+       "title": "A Company salvage sphere is a pre-secession foreigner (spine 10.3 Cyrodiil: Imperial and Company ships only before the secession, 4E 5-10); Bell Station and Lilmoth's merchants hold the sea off the south-east (10.2); the Imperial and Company presence is gone since the secession (10.4)",
+       "locator": "argonia-4e201-state.md §10.3"
       }
      ]
     },
     {
      "aspect": "history",
-     "text": "The ship's crew got off in her boat and rowed to Bell Station. The mate who pulled the bar is an old man in Lilmoth now, and he still tells it as something that the captain did.",
+     "text": "The East Empire Company sent it out to strip the drowned xanmeer spires of bronze in the years before the secession. It capsized lifting a block of carved xanmeer stone from a spire, and the crane's hook is still fast to the block. Its Company crew left when the Company did.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/murkmire.md",
-       "locator": "story/lore/regions/murkmire.md"
+       "kind": "map",
+       "title": "PT3 map, cell (25,-111)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/hist-and-sap.md",
-       "locator": "story/lore/topics/hist-and-sap.md"
+       "kind": "reasoning",
+       "title": "The map labels it [Downed Bathysphere]; the diving-bell trade at Bell Station makes a salvage sphere a natural neighbour"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a stone giant that was the old country's harbour, worked by a vakka stone"
+       "kind": "reasoning",
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Downed Bathysphere: a Project Tamriel name"
+      },
+      {
+       "kind": "reasoning",
+       "title": "A Company salvage sphere is a pre-secession foreigner (spine 10.3 Cyrodiil: Imperial and Company ships only before the secession, 4E 5-10); Bell Station and Lilmoth's merchants hold the sea off the south-east (10.2); the Imperial and Company presence is gone since the secession (10.4)",
+       "locator": "argonia-4e201-state.md §10.3"
       }
      ]
     },
     {
      "aspect": "present",
-     "text": "A rival crew from Lilmoth is inside. They want the ship's cargo and they have been arguing for two days about which bar is which. Their own boat is moored to the open hand. Bell Station's divers tap the stern lantern three times for luck before a day's work, as they touch the mast at home. They swim to it, because none of them will stand on the hand.",
+     "text": "It lies on its side, half buried in silt, with its cargo deck broken open and its stern lantern hanging in the kelp. To Bell Station's divers it is a landmark and a salvage prize that they have not yet cleared.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/murkmire.md",
-       "locator": "story/lore/regions/murkmire.md"
+       "kind": "map",
+       "title": "PT3 map, cell (25,-111)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/hist-and-sap.md",
-       "locator": "story/lore/topics/hist-and-sap.md"
+       "kind": "reasoning",
+       "title": "The map labels it [Downed Bathysphere]; the diving-bell trade at Bell Station makes a salvage sphere a natural neighbour"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a stone giant that was the old country's harbour, worked by a vakka stone"
+       "kind": "reasoning",
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Downed Bathysphere: a Project Tamriel name"
+      },
+      {
+       "kind": "reasoning",
+       "title": "A Company salvage sphere is a pre-secession foreigner (spine 10.3 Cyrodiil: Imperial and Company ships only before the secession, 4E 5-10); Bell Station and Lilmoth's merchants hold the sea off the south-east (10.2); the Imperial and Company presence is gone since the secession (10.4)",
+       "locator": "argonia-4e201-state.md §10.3"
       }
      ]
     },
     {
      "aspect": "people",
-     "text": "None live here. The rival crew will leave when they have the cargo.",
+     "text": "There is no living crew aboard the wreck.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/murkmire.md",
-       "locator": "story/lore/regions/murkmire.md"
+       "kind": "map",
+       "title": "PT3 map, cell (25,-111)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/hist-and-sap.md",
-       "locator": "story/lore/topics/hist-and-sap.md"
+       "kind": "reasoning",
+       "title": "The map labels it [Downed Bathysphere]; the diving-bell trade at Bell Station makes a salvage sphere a natural neighbour"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a stone giant that was the old country's harbour, worked by a vakka stone"
+       "kind": "reasoning",
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Downed Bathysphere: a Project Tamriel name"
+      },
+      {
+       "kind": "reasoning",
+       "title": "A Company salvage sphere is a pre-secession foreigner (spine 10.3 Cyrodiil: Imperial and Company ships only before the secession, 4E 5-10); Bell Station and Lilmoth's merchants hold the sea off the south-east (10.2); the Imperial and Company presence is gone since the secession (10.4)",
+       "locator": "argonia-4e201-state.md §10.3"
       }
      ]
     },
     {
      "aspect": "economy",
-     "text": "Her cargo was bronze from the spires. Bell Station and the rival crew each say that it is theirs.",
+     "text": "It was a Company salvage barge; now the wreck itself is the salvage: brass fittings, tools and the crew's things left in the hold.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/murkmire.md",
-       "locator": "story/lore/regions/murkmire.md"
+       "kind": "map",
+       "title": "PT3 map, cell (25,-111)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/hist-and-sap.md",
-       "locator": "story/lore/topics/hist-and-sap.md"
+       "kind": "reasoning",
+       "title": "The map labels it [Downed Bathysphere]; the diving-bell trade at Bell Station makes a salvage sphere a natural neighbour"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a stone giant that was the old country's harbour, worked by a vakka stone"
+       "kind": "reasoning",
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Downed Bathysphere: a Project Tamriel name"
+      },
+      {
+       "kind": "reasoning",
+       "title": "A Company salvage sphere is a pre-secession foreigner (spine 10.3 Cyrodiil: Imperial and Company ships only before the secession, 4E 5-10); Bell Station and Lilmoth's merchants hold the sea off the south-east (10.2); the Imperial and Company presence is gone since the secession (10.4)",
+       "locator": "argonia-4e201-state.md §10.3"
       }
      ]
     },
     {
      "aspect": "faith",
-     "text": "The old country thanked the giant with small bronze boats, one for each voyage that ended well.",
+     "text": "As they pass, Argonian divers tap its stern lantern three times for luck, just as they touch the landing mast at Bell Station for luck.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/murkmire.md",
-       "locator": "story/lore/regions/murkmire.md"
+       "kind": "map",
+       "title": "PT3 map, cell (25,-111)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/hist-and-sap.md",
-       "locator": "story/lore/topics/hist-and-sap.md"
+       "kind": "reasoning",
+       "title": "The map labels it [Downed Bathysphere]; the diving-bell trade at Bell Station makes a salvage sphere a natural neighbour"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a stone giant that was the old country's harbour, worked by a vakka stone"
+       "kind": "reasoning",
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Downed Bathysphere: a Project Tamriel name"
+      },
+      {
+       "kind": "reasoning",
+       "title": "A Company salvage sphere is a pre-secession foreigner (spine 10.3 Cyrodiil: Imperial and Company ships only before the secession, 4E 5-10); Bell Station and Lilmoth's merchants hold the sea off the south-east (10.2); the Imperial and Company presence is gone since the secession (10.4)",
+       "locator": "argonia-4e201-state.md §10.3"
       }
      ]
     },
     {
      "aspect": "dangers",
-     "text": "Armed salvagers on dry floors, then dreugh in waist-deep water. The dive to the lantern is short, and the cabin can be reached without swimming once the hand is open.",
+     "text": "A slaughterfish shoal circles the wreck, and its hold has no air, so a diver's breath runs out fast inside.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/murkmire.md",
-       "locator": "story/lore/regions/murkmire.md"
+       "kind": "map",
+       "title": "PT3 map, cell (25,-111)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/hist-and-sap.md",
-       "locator": "story/lore/topics/hist-and-sap.md"
+       "kind": "reasoning",
+       "title": "The map labels it [Downed Bathysphere]; the diving-bell trade at Bell Station makes a salvage sphere a natural neighbour"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a stone giant that was the old country's harbour, worked by a vakka stone"
+       "kind": "reasoning",
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Downed Bathysphere: a Project Tamriel name"
+      },
+      {
+       "kind": "reasoning",
+       "title": "A Company salvage sphere is a pre-secession foreigner (spine 10.3 Cyrodiil: Imperial and Company ships only before the secession, 4E 5-10); Bell Station and Lilmoth's merchants hold the sea off the south-east (10.2); the Imperial and Company presence is gone since the secession (10.4)",
+       "locator": "argonia-4e201-state.md §10.3"
       }
      ]
     },
     {
      "aspect": "hooks",
-     "text": "The rival crew's boat is moored to the left hand, and the left bar works too. The old mate in Lilmoth would like the ship's bell back, and will say at last who pulled the bar.",
+     "text": "The salvage master's locked chest in the stern cabin; an anchor chain to follow across the sand toward the spires.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/murkmire.md",
-       "locator": "story/lore/regions/murkmire.md"
+       "kind": "map",
+       "title": "PT3 map, cell (25,-111)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/hist-and-sap.md",
-       "locator": "story/lore/topics/hist-and-sap.md"
+       "kind": "reasoning",
+       "title": "The map labels it [Downed Bathysphere]; the diving-bell trade at Bell Station makes a salvage sphere a natural neighbour"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a stone giant that was the old country's harbour, worked by a vakka stone"
+       "kind": "reasoning",
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Downed Bathysphere: a Project Tamriel name"
+      },
+      {
+       "kind": "reasoning",
+       "title": "A Company salvage sphere is a pre-secession foreigner (spine 10.3 Cyrodiil: Imperial and Company ships only before the secession, 4E 5-10); Bell Station and Lilmoth's merchants hold the sea off the south-east (10.2); the Imperial and Company presence is gone since the secession (10.4)",
+       "locator": "argonia-4e201-state.md §10.3"
       }
      ]
     }
@@ -9351,266 +9523,301 @@
    ],
    "gives": [
     {
-     "kind": "unique-item",
-     "detail": "the Paring, a sword that bites deepest into guardians of the old country, in the captain's chest in the ship's cabin, behind the fingers until the hand is opened",
-     "count": 1,
-     "sharp": true
-    },
-    {
-     "kind": "combat-foes",
-     "detail": "the rival salvage crew, Lilmoth men with boathooks and crossbows, in the shoulder hall and the head",
-     "count": 5,
-     "reward": "boss-chest"
-    },
-    {
      "kind": "combat-creature",
-     "detail": "dreugh in the flooded chest, round the green heart",
-     "count": 3,
+     "detail": "Slaughterfish shoal over the wreck",
+     "count": 4,
      "reward": "treasure"
     },
     {
-     "kind": "boss-chest",
-     "detail": "the rival crew's strongbox, beside the stone seat in the head",
-     "count": 1
-    },
-    {
      "kind": "treasure",
-     "detail": "bronze boats as long as a hand, left as offerings on a ledge round the heart",
-     "count": 1
+     "detail": "Brass-fitting salvage and a few coins in the hull",
+     "count": 2
     },
     {
      "kind": "harvest-common",
-     "detail": "kelp and pearl clams on the giant's raised arm",
-     "count": 3
+     "detail": "Pearl clams in the silt around the hull",
+     "count": 1
     }
-   ],
-   "place_kind_id": "shipwreck"
+   ]
   },
   {
    "id": "sunken-ruin-23-m112",
    "name": "Teku-Sul Spire",
    "place_kind_id": "sunken-ruin",
    "status": "sunken",
-   "held_by": "the dead attendants of the kings",
+   "held_by": "The drowned priests' attendants, reef fish and a giant mudcrab",
    "population": 0,
    "footprint_radius_m": 60,
    "siting": "seabed",
    "danger_band_id": "D3",
-   "importance": 5,
-   "summary": "The nearest of the seven spires to Lilmoth is taller than any tower in the city, and the lip of it just breaks the sea. The gate at its foot breathes. Warm air comes out under the stone and goes back, a few times in an hour, and it has done so since before the sea came. The tower carries the breath up to its highest window, which shines green.",
+   "importance": 3,
+   "summary": "Teku-Sul Spire is a drowned xanmeer tower on the sea floor of Benthic Yobesh. It lies closest to Lilmoth's drowned quarter and is half stripped.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "At the foot of the tower is a gate that breathes, slowly, in and out, and the tower is its chimney. Small: one broken ring of black stone awash in the open sea, with a green light under the water beside it.",
+     "text": "A drowned xanmeer tower standing on the sea floor, reached by diving. It is the spire nearest Lilmoth.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
+       "kind": "dossier",
+       "title": "story/lore/topics/ecology-encounters-loot.md",
+       "locator": "topics/ecology-encounters-loot.md",
+       "section": "5. Underwater ecology"
+      },
+      {
+       "kind": "map",
+       "title": "PT3 map, cell (23,-112)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+      },
+      {
        "kind": "reasoning",
-       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Teku-Sul Spire: a Project Tamriel name"
       },
       {
-       "kind": "dossier",
-       "title": "docs/design/wonders.md",
-       "locator": "docs/design/wonders.md"
+       "kind": "reasoning",
+       "title": "Seven spires stand in the open sea off the south-east; Bell Station and Echo Deep lie among them (key.json icon.sunken-ruin)"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/kothringi.md",
-       "locator": "story/lore/topics/kothringi.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: that what is shut in there breathes, and that the tower was built to carry the breath off"
+       "kind": "reasoning",
+       "title": "A drowned xanmeer tower: xanmeers are Argonian-built, ancient in the Stone-Nest age, and a ruin once their tribe is gone; the Dawn Era sinking is myth (10.1); Lilmoth's merchant council and Bell Station hold this sea (10.2)",
+       "locator": "argonia-4e201-state.md §10.1, §10.2"
       }
      ]
     },
     {
      "aspect": "history",
-     "text": "It was the seat of the last kings before the land went down. The three stones that open the gate were sent out of the tower by three roads in the last week, and the king stayed on the inside.",
+     "text": "Argonians raised it in the Stone-Nest age, before the land sank. According to legend, Murkmire went down beneath the Southern Sea and the Padomaic took most of the Hist's first domain. When the last of the old kings fell, his priests shut the tower's lowest halls behind a great gate.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "docs/design/wonders.md",
-       "locator": "docs/design/wonders.md"
+       "title": "story/lore/topics/ecology-encounters-loot.md",
+       "locator": "topics/ecology-encounters-loot.md",
+       "section": "5. Underwater ecology"
+      },
+      {
+       "kind": "map",
+       "title": "PT3 map, cell (23,-112)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+      },
+      {
+       "kind": "reasoning",
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Teku-Sul Spire: a Project Tamriel name"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Seven spires stand in the open sea off the south-east; Bell Station and Echo Deep lie among them (key.json icon.sunken-ruin)"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+       "title": "story/lore/regions/waters.md",
+       "locator": "regions/waters.md"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/kothringi.md",
-       "locator": "story/lore/topics/kothringi.md"
+       "kind": "uesp",
+       "title": "Lore:Black Marsh",
+       "locator": "Lore:Black Marsh",
+       "url": "https://en.uesp.net/wiki/Lore:Black_Marsh"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: that what is shut in there breathes, and that the tower was built to carry the breath off"
+       "kind": "reasoning",
+       "title": "A drowned xanmeer tower: xanmeers are Argonian-built, ancient in the Stone-Nest age, and a ruin once their tribe is gone; the Dawn Era sinking is myth (10.1); Lilmoth's merchant council and Bell Station hold this sea (10.2)",
+       "locator": "argonia-4e201-state.md §10.1, §10.2"
       }
      ]
     },
     {
      "aspect": "present",
-     "text": "The breath is quicker than it was last year. The divers have timed it. Bell Station's divers rest in the green window room and let the breath blow over them, for their joints. They have been down the stair and have stood in front of the gate. It has no hinge and no edge to put a bar under, so they left it alone.",
+     "text": "It is silted and overgrown with kelp and coral. It lies close enough to Lilmoth for a day's dive. Bell Station's divers have stripped its upper floors bare. There is still air in its east halls, where the attendants of the drowned priests walk.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "docs/design/wonders.md",
-       "locator": "docs/design/wonders.md"
+       "title": "story/lore/topics/ecology-encounters-loot.md",
+       "locator": "topics/ecology-encounters-loot.md",
+       "section": "5. Underwater ecology"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+       "kind": "map",
+       "title": "PT3 map, cell (23,-112)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/kothringi.md",
-       "locator": "story/lore/topics/kothringi.md"
+       "kind": "reasoning",
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Teku-Sul Spire: a Project Tamriel name"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: that what is shut in there breathes, and that the tower was built to carry the breath off"
+       "kind": "reasoning",
+       "title": "Seven spires stand in the open sea off the south-east; Bell Station and Echo Deep lie among them (key.json icon.sunken-ruin)"
+      },
+      {
+       "kind": "reasoning",
+       "title": "A drowned xanmeer tower: xanmeers are Argonian-built, ancient in the Stone-Nest age, and a ruin once their tribe is gone; the Dawn Era sinking is myth (10.1); Lilmoth's merchant council and Bell Station hold this sea (10.2)",
+       "locator": "argonia-4e201-state.md §10.1, §10.2"
       }
      ]
     },
     {
      "aspect": "people",
-     "text": "None alive. Sul-Xeeth, the priest who shut the gate, stands before it and will speak to a player who has come with a reason.",
+     "text": "The drowned priests' attendants guard the east halls. A giant mudcrab has taken one gallery. Divers say that a priest's ghost stands before the great gate but never speaks to them.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "docs/design/wonders.md",
-       "locator": "docs/design/wonders.md"
+       "title": "story/lore/topics/ecology-encounters-loot.md",
+       "locator": "topics/ecology-encounters-loot.md",
+       "section": "5. Underwater ecology"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+       "kind": "map",
+       "title": "PT3 map, cell (23,-112)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/kothringi.md",
-       "locator": "story/lore/topics/kothringi.md"
+       "kind": "reasoning",
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Teku-Sul Spire: a Project Tamriel name"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: that what is shut in there breathes, and that the tower was built to carry the breath off"
+       "kind": "reasoning",
+       "title": "Seven spires stand in the open sea off the south-east; Bell Station and Echo Deep lie among them (key.json icon.sunken-ruin)"
+      },
+      {
+       "kind": "reasoning",
+       "title": "A drowned xanmeer tower: xanmeers are Argonian-built, ancient in the Stone-Nest age, and a ruin once their tribe is gone; the Dawn Era sinking is myth (10.1); Lilmoth's merchant council and Bell Station hold this sea (10.2)",
+       "locator": "argonia-4e201-state.md §10.1, §10.2"
       }
      ]
     },
     {
      "aspect": "economy",
-     "text": "Divers cleared the bronze from its upper halls long ago.",
+     "text": "Bell Station's divers raised bronze, vakka stones and bone from the upper floors. The crew sell finds like these on to Lilmoth's merchants. What is left of them lies in the mudcrab's gallery and beyond the great gate.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "docs/design/wonders.md",
-       "locator": "docs/design/wonders.md"
+       "title": "story/lore/topics/ecology-encounters-loot.md",
+       "locator": "topics/ecology-encounters-loot.md",
+       "section": "5. Underwater ecology"
+      },
+      {
+       "kind": "map",
+       "title": "PT3 map, cell (23,-112)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+      },
+      {
+       "kind": "reasoning",
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Teku-Sul Spire: a Project Tamriel name"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Seven spires stand in the open sea off the south-east; Bell Station and Echo Deep lie among them (key.json icon.sunken-ruin)"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+       "title": "story/lore/topics/ecology-encounters-loot.md",
+       "locator": "topics/ecology-encounters-loot.md",
+       "section": "S3 - The ruin layers"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/kothringi.md",
-       "locator": "story/lore/topics/kothringi.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: that what is shut in there breathes, and that the tower was built to carry the breath off"
+       "kind": "reasoning",
+       "title": "A drowned xanmeer tower: xanmeers are Argonian-built, ancient in the Stone-Nest age, and a ruin once their tribe is gone; the Dawn Era sinking is myth (10.1); Lilmoth's merchant council and Bell Station hold this sea (10.2)",
+       "locator": "argonia-4e201-state.md §10.1, §10.2"
       }
      ]
     },
     {
      "aspect": "faith",
-     "text": "The kings had prayed to what they shut in there. A row of worn hollows in the floor shows where they knelt to it afterwards, in front of the gate.",
+     "text": "Divers say that it belonged to Sithis and the water-spirits, so they pray before going in. The great gate bears the old kings' marks, carved round three empty sockets.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "docs/design/wonders.md",
-       "locator": "docs/design/wonders.md"
+       "title": "story/lore/topics/ecology-encounters-loot.md",
+       "locator": "topics/ecology-encounters-loot.md",
+       "section": "5. Underwater ecology"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+       "kind": "map",
+       "title": "PT3 map, cell (23,-112)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/kothringi.md",
-       "locator": "story/lore/topics/kothringi.md"
+       "kind": "reasoning",
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Teku-Sul Spire: a Project Tamriel name"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: that what is shut in there breathes, and that the tower was built to carry the breath off"
+       "kind": "reasoning",
+       "title": "Seven spires stand in the open sea off the south-east; Bell Station and Echo Deep lie among them (key.json icon.sunken-ruin)"
+      },
+      {
+       "kind": "reasoning",
+       "title": "A drowned xanmeer tower: xanmeers are Argonian-built, ancient in the Stone-Nest age, and a ruin once their tribe is gone; the Dawn Era sinking is myth (10.1); Lilmoth's merchant council and Bell Station hold this sea (10.2)",
+       "locator": "argonia-4e201-state.md §10.1, §10.2"
       }
      ]
     },
     {
      "aspect": "dangers",
-     "text": "The attendants are slow and do not tire. The stair has slaughterfish in it. Nothing in the tower follows a player past the crab gallery toward the gate.",
+     "text": "A diver can drown on the long spiral stair when his breath gives out. The attendants attack every intruder in the east halls, the giant mudcrab guards its gallery and reef slaughterfish dart out of the lower windows.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "docs/design/wonders.md",
-       "locator": "docs/design/wonders.md"
+       "title": "story/lore/topics/ecology-encounters-loot.md",
+       "locator": "topics/ecology-encounters-loot.md",
+       "section": "5. Underwater ecology"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+       "kind": "map",
+       "title": "PT3 map, cell (23,-112)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/kothringi.md",
-       "locator": "story/lore/topics/kothringi.md"
+       "kind": "reasoning",
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Teku-Sul Spire: a Project Tamriel name"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: that what is shut in there breathes, and that the tower was built to carry the breath off"
+       "kind": "reasoning",
+       "title": "Seven spires stand in the open sea off the south-east; Bell Station and Echo Deep lie among them (key.json icon.sunken-ruin)"
+      },
+      {
+       "kind": "reasoning",
+       "title": "A drowned xanmeer tower: xanmeers are Argonian-built, ancient in the Stone-Nest age, and a ruin once their tribe is gone; the Dawn Era sinking is myth (10.1); Lilmoth's merchant council and Bell Station hold this sea (10.2)",
+       "locator": "argonia-4e201-state.md §10.1, §10.2"
       }
      ]
     },
     {
      "aspect": "hooks",
-     "text": "The three sockets are three different sizes. What it is that breathes.",
+     "text": "A salvage chest left half-opened in the mudcrab's gallery; the great gate with three empty sockets that Bell Station's divers have never forced; the ghost of a priest who stands before it. Teku-Sul is the main way into the Undermarsh of the Seven Spires, the widest of the drowned ways under the sea.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "docs/design/wonders.md",
-       "locator": "docs/design/wonders.md"
+       "title": "story/lore/topics/ecology-encounters-loot.md",
+       "locator": "topics/ecology-encounters-loot.md",
+       "section": "5. Underwater ecology"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+       "kind": "map",
+       "title": "PT3 map, cell (23,-112)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/kothringi.md",
-       "locator": "story/lore/topics/kothringi.md"
+       "kind": "reasoning",
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Teku-Sul Spire: a Project Tamriel name"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: that what is shut in there breathes, and that the tower was built to carry the breath off"
+       "kind": "reasoning",
+       "title": "Seven spires stand in the open sea off the south-east; Bell Station and Echo Deep lie among them (key.json icon.sunken-ruin)"
+      },
+      {
+       "kind": "reasoning",
+       "title": "A drowned xanmeer tower: xanmeers are Argonian-built, ancient in the Stone-Nest age, and a ruin once their tribe is gone; the Dawn Era sinking is myth (10.1); Lilmoth's merchant council and Bell Station hold this sea (10.2)",
+       "locator": "argonia-4e201-state.md §10.1, §10.2"
       }
      ]
     }
@@ -9624,48 +9831,37 @@
    ],
    "gives": [
     {
-     "kind": "combat-foes",
-     "detail": "the drowned attendants, tailed Xanmeer skeletons in bronze, in the east hall",
-     "count": 3,
-     "reward": "boss-chest"
-    },
-    {
-     "kind": "combat-boss",
-     "detail": "the great mudcrab of the shell gallery",
-     "count": 1,
-     "reward": "boss-chest"
-    },
-    {
-     "kind": "boss-chest",
-     "detail": "an attendants' chest under the shells",
-     "count": 1
-    },
-    {
      "kind": "combat-creature",
-     "detail": "slaughterfish on the flooded stair",
+     "detail": "Slaughterfish at the lower windows",
      "count": 3,
      "reward": "treasure"
     },
     {
-     "kind": "treasure",
-     "detail": "soul gems and a king's drinking cup in the wall of the green window room",
-     "count": 1
+     "kind": "combat-boss",
+     "detail": "Giant mudcrab in the gallery",
+     "count": 1,
+     "reward": "boss-chest"
     },
     {
-     "kind": "harvest-rare",
-     "detail": "pearl clams on the drowned crown",
+     "kind": "treasure",
+     "detail": "Bronze, vakka stone and bone left in the lower galleries",
      "count": 3
     },
     {
-     "kind": "altar-power",
-     "detail": "the grating in the room of the green window, where the Root's breath blows over a visitor and health, stamina and magicka come back faster for a day",
-     "count": 1,
-     "sharp": true
+     "kind": "boss-chest",
+     "detail": "Chest behind the mudcrab",
+     "count": 1
     },
     {
-     "kind": "unique-item",
-     "detail": "the King's Censer, a bronze mace that freezes what it hits, in the hands of the third attendant in the east hall",
+     "kind": "harvest-common",
+     "detail": "Pearl clams on the reef",
      "count": 1
+    },
+    {
+     "kind": "combat-foes",
+     "detail": "the drowned priests' attendants in the east halls",
+     "count": 3,
+     "reward": "treasure"
     }
    ]
   },
@@ -9947,193 +10143,282 @@
   },
   {
    "id": "sunken-ruin-27-m111",
-   "name": "The Leaning Nest",
+   "name": "Zeshul-Tha Spire",
    "place_kind_id": "sunken-ruin",
    "status": "sunken",
-   "held_by": "a dreugh and her brood",
+   "held_by": "A dreugh and its brood",
    "population": 0,
-   "footprint_radius_m": 40,
+   "footprint_radius_m": 60,
    "siting": "seabed",
    "danger_band_id": "D4",
-   "importance": 2,
-   "summary": "Small boats go missing off this coast in the autumn. They are taken from their moorings at night, without a sound, with the oars laid neatly on the beach. All of them are here, under the sea, hung in rows down the side of a leaning tower. In each there is something wrapped in weed, and it is breathing.",
+   "importance": 3,
+   "summary": "Zeshul-Tha Spire is a drowned xanmeer tower on the sea floor of Benthic Yobesh, near Echo Deep. A dreugh has its nest and hoard inside.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
-   "aliases": [
-    {
-     "alias": "Zeshul-Tha"
-    }
-   ],
+   "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "A dreugh has carried off two dozen small boats and hung them from a leaning tower as cradles for her young. None above the water; on the sea floor, a leaning tower with rowing boats hung along it like fruit.",
+     "text": "A drowned xanmeer tower leaning on the sea floor near Echo Deep, reached by deep diving.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "reasoning",
-       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
-      },
-      {
        "kind": "dossier",
        "title": "story/lore/topics/ecology-encounters-loot.md",
-       "locator": "story/lore/topics/ecology-encounters-loot.md"
+       "locator": "topics/ecology-encounters-loot.md",
+       "section": "5. Underwater ecology"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a dreugh mother who steals boats for cradles"
+       "kind": "map",
+       "title": "PT3 map, cell (27,-111)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+      },
+      {
+       "kind": "reasoning",
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Zeshul-Tha Spire: a Project Tamriel name"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Seven spires stand in the open sea off the south-east; Bell Station and Echo Deep lie among them (key.json icon.sunken-ruin)"
+      },
+      {
+       "kind": "reasoning",
+       "title": "A drowned xanmeer tower: xanmeers are Argonian-built, ancient in the Stone-Nest age, and a ruin once their tribe is gone; the Dawn Era sinking is myth (10.1); Lilmoth's merchant council and Bell Station hold this sea (10.2)",
+       "locator": "argonia-4e201-state.md §10.1, §10.2"
       }
      ]
     },
     {
      "aspect": "history",
-     "text": "There is a boat of Imperial build near the top, a hundred years old, and its cradle has been mended with new cord. Her mother may have hung it.",
+     "text": "Argonians raised it as a temple-tower in the Stone-Nest age. No tribe has lived in it since the sea came. It leans because one corner stood on the edge of the trench when the trench grew.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
+       "title": "story/lore/topics/ecology-encounters-loot.md",
+       "locator": "topics/ecology-encounters-loot.md",
+       "section": "5. Underwater ecology"
+      },
+      {
+       "kind": "map",
+       "title": "PT3 map, cell (27,-111)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+      },
+      {
+       "kind": "reasoning",
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Zeshul-Tha Spire: a Project Tamriel name"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Seven spires stand in the open sea off the south-east; Bell Station and Echo Deep lie among them (key.json icon.sunken-ruin)"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/topics/ecology-encounters-loot.md",
-       "locator": "story/lore/topics/ecology-encounters-loot.md"
+       "title": "story/lore/regions/waters.md",
+       "locator": "regions/waters.md"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a dreugh mother who steals boats for cradles"
+       "kind": "uesp",
+       "title": "Lore:Black Marsh",
+       "locator": "Lore:Black Marsh",
+       "url": "https://en.uesp.net/wiki/Lore:Black_Marsh"
+      },
+      {
+       "kind": "reasoning",
+       "title": "A drowned xanmeer tower: xanmeers are Argonian-built, ancient in the Stone-Nest age, and a ruin once their tribe is gone; the Dawn Era sinking is myth (10.1); Lilmoth's merchant council and Bell Station hold this sea (10.2)",
+       "locator": "argonia-4e201-state.md §10.1, §10.2"
       }
      ]
     },
     {
      "aspect": "present",
-     "text": "One cradle is too long for a dreugh. It is a skiff from Bell Station, and in it lies a drowned diver with his hands folded and sea-lace tucked round him to the chin, changed that morning. In Lilmoth it is usual to leave an old boat unlocked at the end of the harbour in autumn, with a bit of blanket in it. Fishermen who do it say that it is to save the good ones.",
+     "text": "It is dark with weed. A dreugh has its nests in the upper galleries. Bell Station's divers rarely go inside, and never alone.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
-      },
-      {
-       "kind": "dossier",
        "title": "story/lore/topics/ecology-encounters-loot.md",
-       "locator": "story/lore/topics/ecology-encounters-loot.md"
+       "locator": "topics/ecology-encounters-loot.md",
+       "section": "5. Underwater ecology"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a dreugh mother who steals boats for cradles"
+       "kind": "map",
+       "title": "PT3 map, cell (27,-111)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+      },
+      {
+       "kind": "reasoning",
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Zeshul-Tha Spire: a Project Tamriel name"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Seven spires stand in the open sea off the south-east; Bell Station and Echo Deep lie among them (key.json icon.sunken-ruin)"
+      },
+      {
+       "kind": "reasoning",
+       "title": "A drowned xanmeer tower: xanmeers are Argonian-built, ancient in the Stone-Nest age, and a ruin once their tribe is gone; the Dawn Era sinking is myth (10.1); Lilmoth's merchant council and Bell Station hold this sea (10.2)",
+       "locator": "argonia-4e201-state.md §10.1, §10.2"
       }
      ]
     },
     {
      "aspect": "people",
-     "text": "None that speak.",
+     "text": "A dreugh and its brood live in it and defend the nests. A dead diver's kit lies at the foot of the stair.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
-      },
-      {
-       "kind": "dossier",
        "title": "story/lore/topics/ecology-encounters-loot.md",
-       "locator": "story/lore/topics/ecology-encounters-loot.md"
+       "locator": "topics/ecology-encounters-loot.md",
+       "section": "5. Underwater ecology"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a dreugh mother who steals boats for cradles"
+       "kind": "map",
+       "title": "PT3 map, cell (27,-111)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+      },
+      {
+       "kind": "reasoning",
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Zeshul-Tha Spire: a Project Tamriel name"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Seven spires stand in the open sea off the south-east; Bell Station and Echo Deep lie among them (key.json icon.sunken-ruin)"
+      },
+      {
+       "kind": "reasoning",
+       "title": "A drowned xanmeer tower: xanmeers are Argonian-built, ancient in the Stone-Nest age, and a ruin once their tribe is gone; the Dawn Era sinking is myth (10.1); Lilmoth's merchant council and Bell Station hold this sea (10.2)",
+       "locator": "argonia-4e201-state.md §10.1, §10.2"
       }
      ]
     },
     {
      "aspect": "economy",
-     "text": "Dreugh shell fetches a high price in every port, and there is a lot of it here.",
+     "text": "The bronze and bone of a temple-tower lie where few can reach. The dreugh's hoard in the nest draws the bravest divers.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
+       "title": "story/lore/topics/ecology-encounters-loot.md",
+       "locator": "topics/ecology-encounters-loot.md",
+       "section": "5. Underwater ecology"
+      },
+      {
+       "kind": "map",
+       "title": "PT3 map, cell (27,-111)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+      },
+      {
+       "kind": "reasoning",
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Zeshul-Tha Spire: a Project Tamriel name"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Seven spires stand in the open sea off the south-east; Bell Station and Echo Deep lie among them (key.json icon.sunken-ruin)"
       },
       {
        "kind": "dossier",
        "title": "story/lore/topics/ecology-encounters-loot.md",
-       "locator": "story/lore/topics/ecology-encounters-loot.md"
+       "locator": "topics/ecology-encounters-loot.md",
+       "section": "S3 - The ruin layers"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a dreugh mother who steals boats for cradles"
+       "kind": "reasoning",
+       "title": "A drowned xanmeer tower: xanmeers are Argonian-built, ancient in the Stone-Nest age, and a ruin once their tribe is gone; the Dawn Era sinking is myth (10.1); Lilmoth's merchant council and Bell Station hold this sea (10.2)",
+       "locator": "argonia-4e201-state.md §10.1, §10.2"
       }
      ]
     },
     {
      "aspect": "faith",
-     "text": "The Bogmother's Argonians once lived beside a dreugh queen and took care not to upset her. The old boat with the blanket in it may come from that.",
+     "text": "Argonian divers say that it belonged to Sithis and the water-spirits, so they pray before going in. Many of them believe that the water-spirits sent the dreugh as their answer to the salvagers who come to strip the spire.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
-      },
-      {
-       "kind": "dossier",
        "title": "story/lore/topics/ecology-encounters-loot.md",
-       "locator": "story/lore/topics/ecology-encounters-loot.md"
+       "locator": "topics/ecology-encounters-loot.md",
+       "section": "5. Underwater ecology"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a dreugh mother who steals boats for cradles"
+       "kind": "map",
+       "title": "PT3 map, cell (27,-111)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+      },
+      {
+       "kind": "reasoning",
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Zeshul-Tha Spire: a Project Tamriel name"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Seven spires stand in the open sea off the south-east; Bell Station and Echo Deep lie among them (key.json icon.sunken-ruin)"
+      },
+      {
+       "kind": "reasoning",
+       "title": "A drowned xanmeer tower: xanmeers are Argonian-built, ancient in the Stone-Nest age, and a ruin once their tribe is gone; the Dawn Era sinking is myth (10.1); Lilmoth's merchant council and Bell Station hold this sea (10.2)",
+       "locator": "argonia-4e201-state.md §10.1, §10.2"
       }
      ]
     },
     {
      "aspect": "dangers",
-     "text": "The young ones on the lower floors attack. She is worse than all of them together. The whole place is in the open sea, without air.",
+     "text": "The dreugh attacks at once on sight. A diver deep in the galleries has no air but the breath in his lungs. Young dreugh swim in its upper rooms.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
-      },
-      {
-       "kind": "dossier",
        "title": "story/lore/topics/ecology-encounters-loot.md",
-       "locator": "story/lore/topics/ecology-encounters-loot.md"
+       "locator": "topics/ecology-encounters-loot.md",
+       "section": "5. Underwater ecology"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a dreugh mother who steals boats for cradles"
+       "kind": "map",
+       "title": "PT3 map, cell (27,-111)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+      },
+      {
+       "kind": "reasoning",
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Zeshul-Tha Spire: a Project Tamriel name"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Seven spires stand in the open sea off the south-east; Bell Station and Echo Deep lie among them (key.json icon.sunken-ruin)"
+      },
+      {
+       "kind": "reasoning",
+       "title": "A drowned xanmeer tower: xanmeers are Argonian-built, ancient in the Stone-Nest age, and a ruin once their tribe is gone; the Dawn Era sinking is myth (10.1); Lilmoth's merchant council and Bell Station hold this sea (10.2)",
+       "locator": "argonia-4e201-state.md §10.1, §10.2"
       }
      ]
     },
     {
      "aspect": "hooks",
-     "text": "The drowned diver's wife at Lilmoth wants to know where he is, and may choose to leave him there. The mother dreugh lays the oars side by side on the beach, as she has seen people do.",
+     "text": "A dreugh's hoard lies in the nests; the dead diver's kit at the foot of the stair carries a carved diver's token from Bell Station.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
-      },
-      {
-       "kind": "dossier",
        "title": "story/lore/topics/ecology-encounters-loot.md",
-       "locator": "story/lore/topics/ecology-encounters-loot.md"
+       "locator": "topics/ecology-encounters-loot.md",
+       "section": "5. Underwater ecology"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a dreugh mother who steals boats for cradles"
+       "kind": "map",
+       "title": "PT3 map, cell (27,-111)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+      },
+      {
+       "kind": "reasoning",
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Zeshul-Tha Spire: a Project Tamriel name"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Seven spires stand in the open sea off the south-east; Bell Station and Echo Deep lie among them (key.json icon.sunken-ruin)"
+      },
+      {
+       "kind": "reasoning",
+       "title": "A drowned xanmeer tower: xanmeers are Argonian-built, ancient in the Stone-Nest age, and a ruin once their tribe is gone; the Dawn Era sinking is myth (10.1); Lilmoth's merchant council and Bell Station hold this sea (10.2)",
+       "locator": "argonia-4e201-state.md §10.1, §10.2"
       }
      ]
     }
@@ -10147,32 +10432,26 @@
    ],
    "gives": [
     {
-     "kind": "combat-creature",
-     "detail": "dreugh of last year's brood on the lower floors, who have not learnt to leave people alone",
-     "count": 4,
+     "kind": "combat-foes",
+     "detail": "Young dreugh in the upper rooms",
+     "count": 3,
      "reward": "treasure"
     },
     {
      "kind": "combat-boss",
-     "detail": "the mother, who comes from the far side of the tower when any cradle is opened",
+     "detail": "The brood-mother dreugh",
      "count": 1,
-     "reward": "unique-item"
-    },
-    {
-     "kind": "unique-item",
-     "detail": "the Nurse's Shell, light armour as strong as plate, on the level floor where she sleeps",
-     "count": 1,
-     "sharp": true
+     "reward": "boss-chest"
     },
     {
      "kind": "treasure",
-     "detail": "the drowned diver's kit, with a carved token, two storm scrolls and potions against venom",
-     "count": 1
+     "detail": "Bronze and bone in the leaning galleries",
+     "count": 3
     },
     {
-     "kind": "harvest-rare",
-     "detail": "shed dreugh shell under the oldest boats",
-     "count": 2
+     "kind": "boss-chest",
+     "detail": "Chest in the nest",
+     "count": 1
     }
    ]
   },
@@ -10690,233 +10969,282 @@
   },
   {
    "id": "sunken-ruin-30-m108",
-   "name": "The Chained Spire",
+   "name": "Va-Seeth Spire",
    "place_kind_id": "sunken-ruin",
    "status": "sunken",
-   "held_by": "a kraken, and white crab-spiders",
+   "held_by": "The grave of a failed salvage crew, and slaughterfish",
    "population": 0,
-   "footprint_radius_m": 50,
+   "footprint_radius_m": 60,
    "siting": "seabed",
    "danger_band_id": "D3",
    "importance": 3,
-   "summary": "The people of the old country thought that their land was floating. They were afraid that it would drift, so they made it an anchor chain. The chain is still there. It stands straight up from the sea bed with each link hung through the next, and each is a hollow ring that a crowd could live in. The top one is broken where the country came off.",
+   "summary": "Va-Seeth Spire is a drowned xanmeer tower beside Bell Station, wrapped in the Company's anchor chains, where a failed salvage crew lies in the lower gallery.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
-   "aliases": [
-    {
-     "alias": "Va-Seeth"
-    }
-   ],
+   "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "The spire is a length of stone chain standing on end, each link as big as a temple, that once anchored a country. Small: two curved horns of black stone out of the sea, the broken top of a ring, with a dry door in one of them.",
+     "text": "A drowned xanmeer tower beside Bell Station, the nearest spire to the platform and the easiest to reach.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
+       "kind": "dossier",
+       "title": "story/lore/topics/ecology-encounters-loot.md",
+       "locator": "topics/ecology-encounters-loot.md",
+       "section": "5. Underwater ecology"
+      },
+      {
+       "kind": "map",
+       "title": "PT3 map, cell (30,-108)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+      },
+      {
        "kind": "reasoning",
-       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Va-Seeth Spire: a Project Tamriel name"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
+       "kind": "reasoning",
+       "title": "Seven spires stand in the open sea off the south-east; Bell Station and Echo Deep lie among them (key.json icon.sunken-ruin)"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/murkmire.md",
-       "locator": "story/lore/regions/murkmire.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "docs/design/wonders.md",
-       "locator": "docs/design/wonders.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: an anchor chain for a whole country"
+       "kind": "reasoning",
+       "title": "A drowned xanmeer tower: xanmeers are Argonian-built, ancient in the Stone-Nest age, and a ruin once their tribe is gone; the Dawn Era sinking is myth (10.1); Lilmoth's merchant council and Bell Station hold this sea (10.2)",
+       "locator": "argonia-4e201-state.md §10.1, §10.2"
       }
      ]
     },
     {
      "aspect": "history",
-     "text": "There were other chains, by the wardens' carvings, one at each corner of the country. This is the one that has been found.",
+     "text": "Because Argonians raised it in the Stone-Nest age, the station's founders built over it. Their first diving platform stood at its foot.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
+       "title": "story/lore/topics/ecology-encounters-loot.md",
+       "locator": "topics/ecology-encounters-loot.md",
+       "section": "5. Underwater ecology"
+      },
+      {
+       "kind": "map",
+       "title": "PT3 map, cell (30,-108)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+      },
+      {
+       "kind": "reasoning",
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Va-Seeth Spire: a Project Tamriel name"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Seven spires stand in the open sea off the south-east; Bell Station and Echo Deep lie among them (key.json icon.sunken-ruin)"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/regions/murkmire.md",
-       "locator": "story/lore/regions/murkmire.md"
+       "title": "story/lore/regions/waters.md",
+       "locator": "regions/waters.md"
       },
       {
-       "kind": "dossier",
-       "title": "docs/design/wonders.md",
-       "locator": "docs/design/wonders.md"
+       "kind": "uesp",
+       "title": "Lore:Black Marsh",
+       "locator": "Lore:Black Marsh",
+       "url": "https://en.uesp.net/wiki/Lore:Black_Marsh"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: an anchor chain for a whole country"
+       "kind": "reasoning",
+       "title": "A drowned xanmeer tower: xanmeers are Argonian-built, ancient in the Stone-Nest age, and a ruin once their tribe is gone; the Dawn Era sinking is myth (10.1); Lilmoth's merchant council and Bell Station hold this sea (10.2)",
+       "locator": "argonia-4e201-state.md §10.1, §10.2"
       }
      ]
     },
     {
      "aspect": "present",
-     "text": "It should have fallen when its top broke, and it stands as tight as a plumb line. Sees-Below hung a lead beside it last month. The chain is being pulled, and the pull is from underneath. The old wardens slept head-down along the curve of their link, so that they would wake if it tilted. Bell Station's divers call it the Chained Spire and do not go below the second ring.",
+     "text": "Around its foot stands a platform made of old salvage, in the shadow of the Company's anchor chains that wrap the spire. Bell Station's divers have taken most of what was valuable above the grave.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
+       "title": "story/lore/topics/ecology-encounters-loot.md",
+       "locator": "topics/ecology-encounters-loot.md",
+       "section": "5. Underwater ecology"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/murkmire.md",
-       "locator": "story/lore/regions/murkmire.md"
+       "kind": "map",
+       "title": "PT3 map, cell (30,-108)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
-       "kind": "dossier",
-       "title": "docs/design/wonders.md",
-       "locator": "docs/design/wonders.md"
+       "kind": "reasoning",
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Va-Seeth Spire: a Project Tamriel name"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: an anchor chain for a whole country"
+       "kind": "reasoning",
+       "title": "Seven spires stand in the open sea off the south-east; Bell Station and Echo Deep lie among them (key.json icon.sunken-ruin)"
+      },
+      {
+       "kind": "reasoning",
+       "title": "A drowned xanmeer tower: xanmeers are Argonian-built, ancient in the Stone-Nest age, and a ruin once their tribe is gone; the Dawn Era sinking is myth (10.1); Lilmoth's merchant council and Bell Station hold this sea (10.2)",
+       "locator": "argonia-4e201-state.md §10.1, §10.2"
       }
      ]
     },
     {
      "aspect": "people",
-     "text": "None.",
+     "text": "Only fish live in it. A failed salvage crew lies in the lower gallery. Their names are carved on a grave-stake at the station, but the station's crews never say them aloud.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
+       "title": "story/lore/topics/ecology-encounters-loot.md",
+       "locator": "topics/ecology-encounters-loot.md",
+       "section": "5. Underwater ecology"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/murkmire.md",
-       "locator": "story/lore/regions/murkmire.md"
+       "kind": "map",
+       "title": "PT3 map, cell (30,-108)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
-       "kind": "dossier",
-       "title": "docs/design/wonders.md",
-       "locator": "docs/design/wonders.md"
+       "kind": "reasoning",
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Va-Seeth Spire: a Project Tamriel name"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: an anchor chain for a whole country"
+       "kind": "reasoning",
+       "title": "Seven spires stand in the open sea off the south-east; Bell Station and Echo Deep lie among them (key.json icon.sunken-ruin)"
+      },
+      {
+       "kind": "reasoning",
+       "title": "A drowned xanmeer tower: xanmeers are Argonian-built, ancient in the Stone-Nest age, and a ruin once their tribe is gone; the Dawn Era sinking is myth (10.1); Lilmoth's merchant council and Bell Station hold this sea (10.2)",
+       "locator": "argonia-4e201-state.md §10.1, §10.2"
       }
      ]
     },
     {
      "aspect": "economy",
-     "text": "Bell Station gave it up after the crew was lost.",
+     "text": "Divers from Bell Station have worked it since the station was founded. They take the bronze and the vakka stones that the upper floors still yield. Out of respect, they leave the crew's cache below shut.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
+       "title": "story/lore/topics/ecology-encounters-loot.md",
+       "locator": "topics/ecology-encounters-loot.md",
+       "section": "5. Underwater ecology"
+      },
+      {
+       "kind": "map",
+       "title": "PT3 map, cell (30,-108)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+      },
+      {
+       "kind": "reasoning",
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Va-Seeth Spire: a Project Tamriel name"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Seven spires stand in the open sea off the south-east; Bell Station and Echo Deep lie among them (key.json icon.sunken-ruin)"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/regions/murkmire.md",
-       "locator": "story/lore/regions/murkmire.md"
+       "title": "story/lore/topics/ecology-encounters-loot.md",
+       "locator": "topics/ecology-encounters-loot.md",
+       "section": "S3 - The ruin layers"
       },
       {
-       "kind": "dossier",
-       "title": "docs/design/wonders.md",
-       "locator": "docs/design/wonders.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: an anchor chain for a whole country"
+       "kind": "reasoning",
+       "title": "A drowned xanmeer tower: xanmeers are Argonian-built, ancient in the Stone-Nest age, and a ruin once their tribe is gone; the Dawn Era sinking is myth (10.1); Lilmoth's merchant council and Bell Station hold this sea (10.2)",
+       "locator": "argonia-4e201-state.md §10.1, §10.2"
       }
      ]
     },
     {
      "aspect": "faith",
-     "text": "The wardens prayed to the Hist to stay where it was put. Over the first door they carved a tree with a chain round its trunk.",
+     "text": "Before going down, divers touch the mooring post of the old platform and pray to Sithis and the water-spirits. The station's custom forbids its divers to strip the crew's grave.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
+       "title": "story/lore/topics/ecology-encounters-loot.md",
+       "locator": "topics/ecology-encounters-loot.md",
+       "section": "5. Underwater ecology"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/murkmire.md",
-       "locator": "story/lore/regions/murkmire.md"
+       "kind": "map",
+       "title": "PT3 map, cell (30,-108)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
-       "kind": "dossier",
-       "title": "docs/design/wonders.md",
-       "locator": "docs/design/wonders.md"
+       "kind": "reasoning",
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Va-Seeth Spire: a Project Tamriel name"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: an anchor chain for a whole country"
+       "kind": "reasoning",
+       "title": "Seven spires stand in the open sea off the south-east; Bell Station and Echo Deep lie among them (key.json icon.sunken-ruin)"
+      },
+      {
+       "kind": "reasoning",
+       "title": "A drowned xanmeer tower: xanmeers are Argonian-built, ancient in the Stone-Nest age, and a ruin once their tribe is gone; the Dawn Era sinking is myth (10.1); Lilmoth's merchant council and Bell Station hold this sea (10.2)",
+       "locator": "argonia-4e201-state.md §10.1, §10.2"
       }
      ]
     },
     {
      "aspect": "dangers",
-     "text": "Spiders in the second link and a kraken at the bottom, which can reach any part of its hall. The last floor is knee-deep in sea water, and there is no required dive.",
+     "text": "Divers drown in the lower gallery where the crew died. Slaughterfish shelter in the grave-rooms. The lock on the cache is trapped with a poison needle.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
+       "title": "story/lore/topics/ecology-encounters-loot.md",
+       "locator": "topics/ecology-encounters-loot.md",
+       "section": "5. Underwater ecology"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/murkmire.md",
-       "locator": "story/lore/regions/murkmire.md"
+       "kind": "map",
+       "title": "PT3 map, cell (30,-108)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
-       "kind": "dossier",
-       "title": "docs/design/wonders.md",
-       "locator": "docs/design/wonders.md"
+       "kind": "reasoning",
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Va-Seeth Spire: a Project Tamriel name"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: an anchor chain for a whole country"
+       "kind": "reasoning",
+       "title": "Seven spires stand in the open sea off the south-east; Bell Station and Echo Deep lie among them (key.json icon.sunken-ruin)"
+      },
+      {
+       "kind": "reasoning",
+       "title": "A drowned xanmeer tower: xanmeers are Argonian-built, ancient in the Stone-Nest age, and a ruin once their tribe is gone; the Dawn Era sinking is myth (10.1); Lilmoth's merchant council and Bell Station hold this sea (10.2)",
+       "locator": "argonia-4e201-state.md §10.1, §10.2"
       }
      ]
     },
     {
      "aspect": "hooks",
-     "text": "The diver who dug the graves is not in one. His lamp and spade are at the top of the last stair. What the country was tied to at the other corners.",
+     "text": "A failed crew's cache lies in the lower gallery under its trapped lock; the station's first diving platform lies wrecked by the spire.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
+       "title": "story/lore/topics/ecology-encounters-loot.md",
+       "locator": "topics/ecology-encounters-loot.md",
+       "section": "5. Underwater ecology"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/murkmire.md",
-       "locator": "story/lore/regions/murkmire.md"
+       "kind": "map",
+       "title": "PT3 map, cell (30,-108)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
-       "kind": "dossier",
-       "title": "docs/design/wonders.md",
-       "locator": "docs/design/wonders.md"
+       "kind": "reasoning",
+       "title": "UESP search of the Lore namespace (2026-11-08) finds no page for Va-Seeth Spire: a Project Tamriel name"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: an anchor chain for a whole country"
+       "kind": "reasoning",
+       "title": "Seven spires stand in the open sea off the south-east; Bell Station and Echo Deep lie among them (key.json icon.sunken-ruin)"
+      },
+      {
+       "kind": "reasoning",
+       "title": "A drowned xanmeer tower: xanmeers are Argonian-built, ancient in the Stone-Nest age, and a ruin once their tribe is gone; the Dawn Era sinking is myth (10.1); Lilmoth's merchant council and Bell Station hold this sea (10.2)",
+       "locator": "argonia-4e201-state.md §10.1, §10.2"
       }
      ]
     }
@@ -10931,41 +11259,19 @@
    "gives": [
     {
      "kind": "combat-creature",
-     "detail": "white crab-spiders in the webbed chapel of the second link",
-     "count": 5,
+     "detail": "Slaughterfish in the lower gallery",
+     "count": 3,
      "reward": "treasure"
     },
     {
      "kind": "treasure",
-     "detail": "chain-wardens' bronze and pearls in the stone beds of the second link",
-     "count": 1
-    },
-    {
-     "kind": "combat-boss",
-     "detail": "the kraken wound through the last link, in the anchor hall",
-     "count": 1,
-     "reward": "boss-chest"
-    },
-    {
-     "kind": "boss-chest",
-     "detail": "the anchor-smith's stone chest, against the wall behind the kraken's eye",
-     "count": 1
-    },
-    {
-     "kind": "unique-item",
-     "detail": "the Anchor-Smith's Sleeves, gauntlets that raise its wearer's smithing, on the cold anvil in the anchor hall",
-     "count": 1,
-     "sharp": true
-    },
-    {
-     "kind": "spell-tome",
-     "detail": "a tome wrapped in seal gut on the newest grave in the third link, with a spell that burns the guardian of the Kings' Gate worst of all creatures",
-     "count": 1
+     "detail": "Remaining salvage in the upper floors",
+     "count": 2
     },
     {
      "kind": "harvest-common",
-     "detail": "pale mushrooms along the passage of the first link",
-     "count": 3
+     "detail": "Kelp and sea-grass around the anchor chains",
+     "count": 1
     }
    ]
   },

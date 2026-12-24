@@ -20,7 +20,7 @@ What grows commonest, by share of its plants: reed (12%), boulder (11%), undergr
 
 Lilmoth-coast Argonians, tenants and labourers on the estates, garrison families of the Warden forts and the Three Waters Tribe. <!-- region_note:althii-archipelago/people -->
 
-The places here belong to Lilmoth and the Murkmire Coast (11 places, about 145 people), The Warden Marches (2 places, about 19 people) and The Three Waters Tribe (1 place, about 13 people); 8 places carry no culture in the data. <!-- place:region=althii-archipelago -->
+The places here belong to Lilmoth and the Murkmire Coast (11 places, about 144 people), The Warden Marches (2 places, about 19 people) and The Three Waters Tribe (1 place, about 13 people); 8 places carry no culture in the data. <!-- place:region=althii-archipelago -->
 
 ## Its history, faith, trade and the present
 
@@ -52,7 +52,7 @@ It promises the player: Boat stop: lighter-men at the harbour; General goods tra
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are safe (band 0 of 5), as its record sets them; the calmest way in crosses safe ground; its loot is of the safe band. The council's men guard the streets and walkways, which are safe, though slaughterfish swim the canals. Smugglers occupy the drowned Imperial cellars under Pusbottom. The drowned Imperial quarter and the Hist's roots are dangerous. Beyond them, sea-drakes swim in the deep water. <!-- place_note:lilmoth/dangers --> <!-- place_law:lilmoth; place_danger:lilmoth -->
 
-It is a boat hub, kept by harbour boatmans (a small-draft coaster or lighter with a sail), with passage to Archon (1.8 km, 25 gold, 2 hours), Bell Station (1.3 km, 20 gold, 2 hours), Delta Ferry (1.7 km, 25 gold, 2 hours), Nundi (660 m, 15 gold, 1 hour), Salaxul (2.6 km, 30 gold, 2 hours), Soulrest (5.1 km, 50 gold, 3 hours) and Uluo (1.3 km, 20 gold, 2 hours). Roads run from it to Guar Ring (track, 250 m north-west), Eight Vents (track, 290 m south-west), Dunhallow (cart road, 330 m north-west), The Singing Farm (track, 370 m west), Honeytree (track, 480 m north-east) and The Silt-Orrel Ballroom (cart road, 520 m north). <!-- travel_stop:lilmoth/boat; travel_route:archon/lilmoth/boat; travel_route:bell-station/lilmoth/boat; travel_route:delta-ferry/lilmoth/boat; travel_route:lilmoth/nundi/boat; travel_route:lilmoth/salaxul/boat; travel_route:lilmoth/soulrest/boat; travel_route:lilmoth/uluo/boat; road_node:place=lilmoth -->
+It is a boat hub, kept by harbour boatmans (a small-draft coaster or lighter with a sail), with passage to Archon (1.8 km, 25 gold, 2 hours), Bell Station (1.3 km, 20 gold, 2 hours), Delta Ferry (1.7 km, 25 gold, 2 hours), Nundi (660 m, 15 gold, 1 hour), Salaxul (2.6 km, 30 gold, 2 hours), Soulrest (5.1 km, 50 gold, 3 hours) and Uluo (1.3 km, 20 gold, 2 hours). Roads run from it to Guar Ring (track, 250 m north-west), Kitsa Burrow (track, 290 m south-west), Dunhallow (cart road, 330 m north-west), The Singing Farm (track, 370 m west), Honeytree (track, 480 m north-east) and Silt-Orrel Estate (cart road, 520 m north). <!-- travel_stop:lilmoth/boat; travel_route:archon/lilmoth/boat; travel_route:bell-station/lilmoth/boat; travel_route:delta-ferry/lilmoth/boat; travel_route:lilmoth/nundi/boat; travel_route:lilmoth/salaxul/boat; travel_route:lilmoth/soulrest/boat; travel_route:lilmoth/uluo/boat; road_node:place=lilmoth -->
 
 
 ### Uluo
@@ -89,23 +89,6 @@ Law: foreign law, with cells at Fort Reedmoth. It meets a visitor as friendly (i
 The nearest stop is the boat stop at Bell Station, 800 m away across the marsh on foot. Roads run from it to The Black Ribs (track, 380 m south-west), Palmwine House (cart road, 450 m south), Sal-Axan (track, 600 m north-west), Nundi (track, 850 m south-west), Archon (cart road, 950 m north-east) and Uluo (cart road, 980 m west). <!-- travel_approach:fort-reedmoth; road_node:place=fort-reedmoth -->
 
 
-### Eight Vents (also called Kitsa)
-
-A Lilmothiit ruin, about 80 m across, sited on coast, whose culture the data does not say. In 4E 201 it is occupied, held by two smuggling crews; 9 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:lilmothiit-ruin-14-m113 -->
-
-Eight clay horns on a dune are ears on the rooms beneath, and a word spoken into one is heard below as a giant's voice. Tiny, eight clay horns standing out of a long dune. <!-- place_note:lilmothiit-ruin-14-m113/overview --> The smugglers are two crews who share the den, and each believes that the other is robbing it. Both have heard the proof at night through the ceiling, in a voice that they took for a sailor's. Smugglers never speak a true name under the sand. They think that the dune is haunted. <!-- place_note:lilmothiit-ruin-14-m113/present --> Two sloops' crews in one burrow, nine Khajiit and Dunmer. <!-- place_note:lilmothiit-ruin-14-m113/people --> The flu emptied Kitsa in 2E 560 and the dune came over it. Smugglers cut their own door this century and have been hearing things since the first night. <!-- place_note:lilmothiit-ruin-14-m113/history -->
-
-One long low dune with eight fat horns along its crest, each curled over at the top and pointing a different way, like a row of snails looking for one another. Each horn goes down to one room. The first is over the kitchen and smokes. The next six serve a store, two bunk rooms, a hall, a well and the captain's bed. The eighth is wider than the rest, and an ear laid to it hears nothing at all. The smugglers' own door is on the beach side, square, shored with ship's timber and guarded. Eight clay horns on a dune are ears on the rooms beneath, and a word spoken into one is heard below as a giant's voice. <!-- place_note:lilmothiit-ruin-14-m113/look --> Moon sugar goes north and stolen silver goes south. Eggs, shells and wreck-wood were the foxes' trade. <!-- place_note:lilmothiit-ruin-14-m113/economy --> Shell charms hang on the inside of each horn. The smugglers have added a small shrine to luck. <!-- place_note:lilmothiit-ruin-14-m113/faith -->
-
-Built custom from the kit Lilmothiit den, to an outline of its own. <!-- place_note:lilmothiit-ruin-14-m113/source -->
-
-It promises the player: Unique item: the Thrown Voice, a clay horn that teaches a call to draw enemies off, on the wall of the silent eighth room; Hostile occupants: smugglers of two crews in the seven rooms, fewer if they have been frightened (x6); Lesser treasure: crates of moon sugar, Elsweyr gold and fine lockpicks in the store room (x2); Common harvestables: clams, driftwood and dune grass on the point (x3). <!-- place_give:lilmothiit-ruin-14-m113/0; place_give:lilmothiit-ruin-14-m113/1; place_give:lilmothiit-ruin-14-m113/2; place_give:lilmothiit-ruin-14-m113/3 -->
-
-Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is dangerous (band 3 of 5, foes about level 20); the calmest way in crosses settled ground; its loot is of the dangerous band. Armed crews in round tunnels, and bone-chime tripwires that the foxes left. <!-- place_note:lilmothiit-ruin-14-m113/dangers --> <!-- place_law:lilmothiit-ruin-14-m113; place_danger:lilmothiit-ruin-14-m113 -->
-
-The nearest stop is the boat stop at Lilmoth, 290 m away by road. Roads run from it to Lilmoth (track, 290 m north-east), The Singing Farm (track, 310 m north), Southwatch Keep (track, 520 m west) and Karketa (track, 660 m north-west). <!-- travel_approach:lilmothiit-ruin-14-m113; road_node:place=lilmothiit-ruin-14-m113 -->
-
-
 ### Southwatch Keep
 
 A fort, about 80 m across, sited on coast, of The Warden Marches. In 4E 201 it is garrisoned, held by a small garrison of the Archwardens, the Xeech-Leel's wardens, drawn from old Archein families; 9 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:southwatch-keep -->
@@ -120,7 +103,7 @@ It promises the player: General goods trader: fish, rope, torches, arrows and he
 
 Law: foreign law, with cells at Southwatch Keep. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are wild (band 2 of 5, foes about level 10), as its record sets them; the calmest way in crosses settled ground; its loot is of the wild band. Slaughterfish off the landing, and in the cave a kraken that has been shut in for a long time. <!-- place_note:southwatch-keep/dangers --> <!-- place_law:southwatch-keep; place_danger:southwatch-keep -->
 
-The nearest stop is the boat stop at Lilmoth, 580 m away by road. Roads run from it to The Singing Farm (track, 310 m north-east), Karketa (cart road, 450 m north-west), Eight Vents (track, 520 m east) and Lilmoth (cart road, 580 m east). <!-- travel_approach:southwatch-keep; road_node:place=southwatch-keep -->
+The nearest stop is the boat stop at Lilmoth, 580 m away by road. Roads run from it to The Singing Farm (track, 310 m north-east), Karketa (cart road, 450 m north-west), Kitsa Burrow (track, 520 m east) and Lilmoth (cart road, 580 m east). <!-- travel_approach:southwatch-keep; road_node:place=southwatch-keep -->
 
 
 ### Tailfall Mound
@@ -138,6 +121,23 @@ It promises the player: Unique item: the Fox's Boots, which quicken their wearer
 Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is dangerous (band 3 of 5, foes about level 20); the calmest way in crosses wild ground; its loot is of the dangerous band. Armed smugglers, a cracked roof on props, and giant centipedes in the stores behind the painted post. <!-- place_note:lilmothiit-ruin-23-m103/dangers --> <!-- place_law:lilmothiit-ruin-23-m103; place_danger:lilmothiit-ruin-23-m103 -->
 
 The nearest stop is the boat stop at Nundi, 610 m away across the marsh on foot. No road reaches it. <!-- travel_approach:lilmothiit-ruin-23-m103; road_node:place=lilmothiit-ruin-23-m103 -->
+
+
+### Kitsa Burrow
+
+A Lilmothiit ruin, about 80 m across, sited on coast, whose culture the data does not say. In 4E 201 it is ruined, held by Smugglers in the tunnels, and the spirits of the dead; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:lilmothiit-ruin-14-m113 -->
+
+Kitsa Burrow is a line of domes buried under a dune, with only their clay vents showing and a door that smugglers have cut into its tunnel. <!-- place_note:lilmothiit-ruin-14-m113/overview --> Kitsa Burrow lies at the southern tip of the island. Dune sand buries its domes and half fills its tunnels. Argonians who pass by walk on the water side of the dunes. <!-- place_note:lilmothiit-ruin-14-m113/present --> Kitsa Burrow is uninhabited. Smugglers have cut a door into the tunnel for their own use; most of their crews are Khajiit off the Southern Sea sloops. <!-- place_note:lilmothiit-ruin-14-m113/people --> A small den of kits and elders, built over and silted up across the centuries and left empty when the Knahaten Flu ended in 2E 603. <!-- place_note:lilmothiit-ruin-14-m113/history -->
+
+Kitsa Burrow is a long dune with a row of eight clay chimney pots along its top, and one of them smokes. The domes are wholly buried and only their vents show. Tunnels run the length of the dune from one buried dome to the next, and the smugglers have cut a square door in the landward side and shored it with ship's timber. The seventh vent is wide enough to drop through, and comes down behind the captain's room. <!-- place_note:lilmothiit-ruin-14-m113/look --> Kitsa was a small burrow of kits and elders who gleaned the southern shore for eggs, shells and wreck-wood. Now smugglers hide moon sugar and stolen goods in its tunnels and a few treasure-hunters dig for bones. <!-- place_note:lilmothiit-ruin-14-m113/economy --> Tiny shell charms hang in the tunnel niches. Kit-stories are scratched in ash on the walls. Their full meaning is lost, but as far as can be told the Lilmothiit made them for a hearth-faith of ancestors and small guardian beasts. <!-- place_note:lilmothiit-ruin-14-m113/faith -->
+
+Built custom from the kit Lilmothiit den, to an outline of its own. <!-- place_note:lilmothiit-ruin-14-m113/source -->
+
+It promises the player: Hostile occupants: smugglers (Khajiit and Dunmer sloop crews with swords and bows) at the cut door and in the tunnels (x4); Boss fight: the smuggler captain in the inner burrow; Boss chest: the captain's strongbox; Lesser treasure: crates of stolen goods and moon sugar: coins (x2); Common harvestables: driftwood and wreck-wood, clam shell and dune grass along the tip (x3). <!-- place_give:lilmothiit-ruin-14-m113/0; place_give:lilmothiit-ruin-14-m113/1; place_give:lilmothiit-ruin-14-m113/2; place_give:lilmothiit-ruin-14-m113/3; place_give:lilmothiit-ruin-14-m113/4 -->
+
+Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is dangerous (band 3 of 5, foes about level 20); the calmest way in crosses settled ground; its loot is of the dangerous band. Old bone-chime tripwires hang in the tunnels, and the smugglers' door is guarded by armed crews. The wind makes sounds like footsteps among the dunes. <!-- place_note:lilmothiit-ruin-14-m113/dangers --> <!-- place_law:lilmothiit-ruin-14-m113; place_danger:lilmothiit-ruin-14-m113 -->
+
+The nearest stop is the boat stop at Lilmoth, 290 m away by road. Roads run from it to Lilmoth (track, 290 m north-east), The Singing Farm (track, 310 m north), Southwatch Keep (track, 520 m west) and Karketa (track, 660 m north-west). <!-- travel_approach:lilmothiit-ruin-14-m113; road_node:place=lilmothiit-ruin-14-m113 -->
 
 
 ### Little Ashiit (also called Ashiit)
@@ -205,7 +205,7 @@ It promises the player: Unique item: the Karketa Wrap, a length of the oldest cl
 
 Law: native law. It meets a visitor as wary (its people live there and fight only a visitor who provokes them: who trespasses, comes armed or refuses their terms). Fights here are wild (band 2 of 5, foes about level 10), as its record sets them; the calmest way in crosses settled ground; its loot is of the wild band. A sea-drake outside the reef, and the dreugh, who defends the oldest folds. <!-- place_note:karketa/dangers --> <!-- place_law:karketa; place_danger:karketa -->
 
-The nearest stop is the boat stop at Lilmoth, 720 m away by road. Roads run from it to The Singing Farm (track, 450 m east), Southwatch Keep (cart road, 450 m south-east), Eight Vents (track, 660 m south-east) and Lilmoth (cart road, 720 m east). <!-- travel_approach:karketa; road_node:place=karketa -->
+The nearest stop is the boat stop at Lilmoth, 720 m away by road. Roads run from it to The Singing Farm (track, 450 m east), Southwatch Keep (cart road, 450 m south-east), Kitsa Burrow (track, 660 m south-east) and Lilmoth (cart road, 720 m east). <!-- travel_approach:karketa; road_node:place=karketa -->
 
 
 ### Nundi
@@ -273,7 +273,7 @@ It promises the player: Unique item: the Bottomless Drawer, which teaches a powe
 
 Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is deadly (band 4 of 5, foes about level 35); the calmest way in crosses wild ground; its loot is of the deadly band. Hard fighters in tight rooms, a long fall from the ledges and a serpent in the flooded cellar. <!-- place_note:imperial-ruin-14-m109/dangers --> <!-- place_law:imperial-ruin-14-m109; place_danger:imperial-ruin-14-m109 -->
 
-The nearest stop is the boat stop at Lilmoth, 660 m away by road. Roads run from it to The Silt-Orrel Ballroom (track, 380 m east), Dunhallow (track, 480 m south-east), Guar Ring (track, 660 m south-east), Lilmoth (track, 660 m south-east) and Honeytree (track, 800 m east). <!-- travel_approach:imperial-ruin-14-m109; road_node:place=imperial-ruin-14-m109 -->
+The nearest stop is the boat stop at Lilmoth, 660 m away by road. Roads run from it to Silt-Orrel Estate (track, 380 m east), Dunhallow (track, 480 m south-east), Guar Ring (track, 660 m south-east), Lilmoth (track, 660 m south-east) and Honeytree (track, 800 m east). <!-- travel_approach:imperial-ruin-14-m109; road_node:place=imperial-ruin-14-m109 -->
 
 
 ### The Toppled Tower
@@ -307,7 +307,7 @@ It promises the player: Innkeeper or food seller: the steward sells cooked rice,
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are wild (band 2 of 5, foes about level 10), as its record sets them; the calmest way in crosses settled ground; its loot is of the wild band. Spiders in the galleries, and two unrested Breton dead in the brick cellar of the old house, whose boards have been moved. <!-- place_note:estate-15-m110/dangers --> <!-- place_law:estate-15-m110; place_danger:estate-15-m110 -->
 
-The nearest stop is the boat stop at Lilmoth, 330 m away by road. Roads run from it to Guar Ring (track, 320 m south), Lilmoth (cart road, 330 m south-east), The Silt-Orrel Ballroom (cart road, 340 m north-east), Honeytree (track, 470 m east) and Fort Halfwall (track, 480 m north-west). <!-- travel_approach:estate-15-m110; road_node:place=estate-15-m110 -->
+The nearest stop is the boat stop at Lilmoth, 330 m away by road. Roads run from it to Guar Ring (track, 320 m south), Lilmoth (cart road, 330 m south-east), Silt-Orrel Estate (cart road, 340 m north-east), Honeytree (track, 470 m east) and Fort Halfwall (track, 480 m north-west). <!-- travel_approach:estate-15-m110; road_node:place=estate-15-m110 -->
 
 
 ### Guar Ring
@@ -324,7 +324,7 @@ It promises the player: Unique item: the Glowgill Mark, a tattoo that lights the
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are wild (band 2 of 5, foes about level 10), as its record sets them; the calmest way in crosses safe ground; its loot is of the wild band. Crocodiles and giant snakes at the marsh edge come to the light. That is what the stakes are for. <!-- place_note:farm-15-m111/dangers --> <!-- place_law:farm-15-m111; place_danger:farm-15-m111 -->
 
-The nearest stop is the boat stop at Lilmoth, 250 m away by road. Roads run from it to The Singing Farm (track, 190 m south-west), Lilmoth (track, 250 m south-east), Dunhallow (track, 320 m north), Honeytree (track, 480 m east), The Silt-Orrel Ballroom (track, 520 m north-east) and Fort Halfwall (track, 660 m north-west). <!-- travel_approach:farm-15-m111; road_node:place=farm-15-m111 -->
+The nearest stop is the boat stop at Lilmoth, 250 m away by road. Roads run from it to The Singing Farm (track, 190 m south-west), Lilmoth (track, 250 m south-east), Dunhallow (track, 320 m north), Honeytree (track, 480 m east), Silt-Orrel Estate (track, 520 m north-east) and Fort Halfwall (track, 660 m north-west). <!-- travel_approach:farm-15-m111; road_node:place=farm-15-m111 -->
 
 
 ### Palmwine House
@@ -344,23 +344,6 @@ Law: native law. It meets a visitor as friendly (its people live there and welco
 The nearest stop is the boat stop at Nundi, 500 m away across the marsh on foot. Roads run from it to The Black Ribs (track, 230 m north-west), Fort Reedmoth (cart road, 450 m north), Sal-Axan (track, 620 m north), Nundi (track, 870 m west) and Uluo (cart road, 1.0 km north-west). <!-- travel_approach:estate-23-m106; road_node:place=estate-23-m106 -->
 
 
-### The Silt-Orrel Ballroom
-
-An estate, about 80 m across, sited on inland, of Lilmoth and the Murkmire Coast. In 4E 201 it is inhabited, held by the Orrel family of Lilmoth; 5 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:estate-16-m108 -->
-
-A ballroom has a floor of glass laid over a pond full of living lights, which brighten when the right steps are danced above them. Medium, a barrel-roofed hall on brick arches in a pond, with a boathouse, a storehouse and a landing. <!-- place_note:estate-16-m108/overview --> Orrel-Sakka wants to sell the hall's glass, pane by pane. The tenants whose grandparents tended the lights want it left whole. Any tune hummed in the hall is stopped at the third bar. The shines brighten to music, the whole pond lights up and every crocodile for a mile comes to look. <!-- place_note:estate-16-m108/present --> Orrel-Sakka, master of the boats, his mate and two sons, a guard at the road and the tenants who cut reed. <!-- place_note:estate-16-m108/people --> The Archein planter built the hall in the Third Era and gave it up when his fields failed. The tenders' families stayed on in the reeds. The Orrel family came from Lilmoth after 4E 48 for the landing and mended the roof with beams from the city's drowned quarter. <!-- place_note:estate-16-m108/history -->
-
-A long round-backed roof carried over the water on a row of low arches, like a loaf on a rack, with a small glass lantern-house at the middle of the ridge. Steps go up from the landing to one long hall. The glass floor fills it from wall to wall in panes as wide as a cart, and five of the panes have brass rims. A painted frieze of dancers runs round the walls. The Orrel family lives in the side rooms, where the floor is wood. A storehouse and a guardhouse stand on the bank by the road. A ballroom has a floor of glass laid over a pond full of living lights, which brighten when the right steps are danced above them. <!-- place_note:estate-16-m108/look --> Boats for hire to Lilmoth's harbour, rice and cut reed. <!-- place_note:estate-16-m108/economy --> At the landing stands a post of woven reed for the tenders who died in the gallery. The reed-cutters put a lily on it before each cutting. <!-- place_note:estate-16-m108/faith -->
-
-Built custom from the kits Imperial frontier (the Gideon kit) with its drowned set and Argonian stilt and reed, to an outline of its own. <!-- place_note:estate-16-m108/source -->
-
-It promises the player: Unique item: the Dropped Earrings, a necklace that makes its wearer a better pickpocket, hung on the carved wall of the light gallery; Dangerous wildlife: slaughterfish in the outer reed channels, well away from the hall (x3), 120 m north-east at in the outer reed channels; Boss fight: a land dreugh that has nested at the dark end of the light gallery, inside; Lesser treasure: rings and shoe-buckles caught in the gallery's drain; Common harvestables: white lilies and reeds round the hall (x6). <!-- place_give:estate-16-m108/0; place_give:estate-16-m108/1; place_give:estate-16-m108/2; place_give:estate-16-m108/3; place_give:estate-16-m108/4 -->
-
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses settled ground; its loot is of the dangerous band. Slaughterfish in the channels and a dreugh at the far end of the gallery. <!-- place_note:estate-16-m108/dangers --> <!-- place_law:estate-16-m108; place_danger:estate-16-m108 -->
-
-The nearest stop is the boat stop at Nundi, 430 m away across the marsh on foot. Roads run from it to Dunhallow (cart road, 340 m south-west), Fort Halfwall (track, 380 m west), Guar Ring (track, 520 m south-west), Lilmoth (cart road, 520 m south) and Honeytree (track, 660 m south-east). <!-- travel_approach:estate-16-m108; road_node:place=estate-16-m108 -->
-
-
 ### The Singing Farm
 
 A farm, about 50 m across, sited on coast, of Lilmoth and the Murkmire Coast. In 4E 201 it is inhabited, held by a farming family of Lilmoth stock; 5 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:farm-14-m112 -->
@@ -375,7 +358,24 @@ It promises the player: Free bed: a hammock in the bellows room; Innkeeper or fo
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Its record sets no fight here; the calmest way in crosses settled ground; its loot is of the wild band. Fleshflies come to the frogs at dusk. Nothing worse comes near while the pipes are sounding. <!-- place_note:farm-14-m112/dangers --> <!-- place_law:farm-14-m112; place_danger:farm-14-m112 -->
 
-The nearest stop is the boat stop at Lilmoth, 370 m away by road. Roads run from it to Guar Ring (track, 190 m north-east), Southwatch Keep (track, 310 m south-west), Eight Vents (track, 310 m south), Lilmoth (track, 370 m east) and Karketa (track, 450 m west). <!-- travel_approach:farm-14-m112; road_node:place=farm-14-m112 -->
+The nearest stop is the boat stop at Lilmoth, 370 m away by road. Roads run from it to Guar Ring (track, 190 m north-east), Southwatch Keep (track, 310 m south-west), Kitsa Burrow (track, 310 m south), Lilmoth (track, 370 m east) and Karketa (track, 450 m west). <!-- travel_approach:farm-14-m112; road_node:place=farm-14-m112 -->
+
+
+### Silt-Orrel Estate
+
+An estate, about 80 m across, sited on inland, of Lilmoth and the Murkmire Coast. In 4E 201 it is inhabited, held by an Argonian family of Lilmoth that settled the empty planter house, worked by tenant kin; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:estate-16-m108 -->
+
+A rice and reed estate on the road north of Lilmoth, in an Archein planter's house that is now an Argonian family's home. <!-- place_note:estate-16-m108/overview --> Four people live on the estate; the family hires out its boats to the harbour. <!-- place_note:estate-16-m108/present --> An Argonian landholder lives with his kin and the tenant families who cut the reeds and work the paddies. <!-- place_note:estate-16-m108/people --> The Archein planters who built the house left it empty in the Third Era. In the first generation after 4E 48 the family moved in, salvaging beams and fittings from the drowned Imperial quarter of Lilmoth to make it sound. <!-- place_note:estate-16-m108/history -->
+
+Silt-Orrel is a hall on five open arches, seen right through from the road, with a row of tall oars standing along its ridge like a comb. The planter's hall was built over a brick undercroft of five arches. The family dug the channels up to the undercroft, and their boats now lie under the arches where the carriages stood; a thatched rice barn stands at each end, and a small guardhouse of timber stands where the channels meet the road. Behind the middle arch a brick wall is newer than the rest, and the cellar beyond it has salvage from Lilmoth's drowned quarter. <!-- place_note:estate-16-m108/look --> The estate grows rice and reed and hires out its boats to the Lilmoth harbour. <!-- place_note:estate-16-m108/economy --> The family and its tenants carry their eggs to Lilmoth's tree for hatching and naming. A small post of woven reed at the channel landing holds offerings for the water-spirits, left before every cutting. <!-- place_note:estate-16-m108/faith -->
+
+Built custom from the kits Imperial frontier (the Gideon kit) and Argonian stilt and reed, to an outline of its own. <!-- place_note:estate-16-m108/source -->
+
+It promises the player: Common harvestables: rice and reed at the paddies and channels (x6); Dangerous wildlife: mudcrabs and slaughterfish in the reed channels (x4); Lesser treasure: salvage chest from the drowned quarter in the cellar. <!-- place_give:estate-16-m108/0; place_give:estate-16-m108/1; place_give:estate-16-m108/2 -->
+
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses settled ground; its loot is of the dangerous band. Hired guards and dogs watch the barn, and the reed channels hide mudcrabs and slaughterfish. Thieves at night are the usual trouble, since the north road is busy. <!-- place_note:estate-16-m108/dangers --> <!-- place_law:estate-16-m108; place_danger:estate-16-m108 -->
+
+The nearest stop is the boat stop at Nundi, 430 m away across the marsh on foot. Roads run from it to Dunhallow (cart road, 340 m south-west), Fort Halfwall (track, 380 m west), Guar Ring (track, 520 m south-west), Lilmoth (cart road, 520 m south) and Honeytree (track, 660 m south-east). <!-- travel_approach:estate-16-m108; road_node:place=estate-16-m108 -->
 
 
 ### Honeytree
@@ -392,7 +392,7 @@ It promises the player: Unique item: the Sting, a wasp's sting set as a short sw
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are wild (band 2 of 5, foes about level 10), as its record sets them; the calmest way in crosses settled ground; its loot is of the wild band. The wasps, which take a heavy step for a quarrel. Slaughterfish have been seen in the deep end of the pool. <!-- place_note:farm-18-m110/dangers --> <!-- place_law:farm-18-m110; place_danger:farm-18-m110 -->
 
-The nearest stop is the boat stop at Lilmoth, 480 m away by road. Roads run from it to Dunhallow (track, 470 m west), Guar Ring (track, 480 m west), Lilmoth (track, 480 m south-west), The Silt-Orrel Ballroom (track, 660 m north-west) and Fort Halfwall (track, 800 m west). <!-- travel_approach:farm-18-m110; road_node:place=farm-18-m110 -->
+The nearest stop is the boat stop at Lilmoth, 480 m away by road. Roads run from it to Dunhallow (track, 470 m west), Guar Ring (track, 480 m west), Lilmoth (track, 480 m south-west), Silt-Orrel Estate (track, 660 m north-west) and Fort Halfwall (track, 800 m west). <!-- travel_approach:farm-18-m110; road_node:place=farm-18-m110 -->
 
 
 ### The Horned Barn
@@ -418,7 +418,7 @@ Risky in the interior: bandits in the burnt forts, predators in the dens, slaugh
 
 Away from roads and towns its baseline is wild (band 2 of 5, foes about level 10). Its ground, cell by cell: 8% safe, 24% settled, 43% wild and 25% dangerous. <!-- region:althii-archipelago; cell:region=althii-archipelago -->
 
-Places that fight a visitor: Eight Vents (hostile, dangerous: occupied: two smuggling crews); Tailfall Mound (hostile, dangerous: occupied: smugglers in the outer turn); Little Ashiit (abandoned, dangerous: ruined; what moved in: ghosts of the fox-folk in masks, in the barred rooms under the domes; the ghost of the last nurse, a tall fox-woman with a bar of driftwood, in the largest dome; giant mudcrabs along the foot of the heap); The Gold-Ringed Bull (abandoned, deadly: ruined; what moved in: the Bull, if he is woken; smaller crocodiles in the torn passage mouths); The Sleeping Fox (abandoned, dangerous: ruined; what moved in: ghosts of the clans' hunters, masked, in the tail passage; the chief's ghost, in the room behind the eyes; giant snakes in the warm haunch); The Black Ribs (hostile, dangerous: occupied: road bandits); Fort Halfwall (hostile, deadly: occupied: squatters, with smugglers in the yard); The Toppled Tower (hostile, dangerous: occupied: smugglers in the cave). <!-- place_danger:lilmothiit-ruin-14-m113; place_danger:lilmothiit-ruin-23-m103; place_danger:lilmothiit-ruin-12-m110; place_danger:lilmothiit-ruin-20-m105; place_danger:lilmothiit-ruin-19-m110; place_danger:imperial-ruin-22-m105; place_danger:imperial-ruin-14-m109; place_danger:imperial-ruin-18-m112 -->
+Places that fight a visitor: Tailfall Mound (hostile, dangerous: occupied: smugglers in the outer turn); Kitsa Burrow (hostile, dangerous: ruined, held by smugglers (Khajiit and Dunmer sloop crews with swords and bows) at the cut door and in the tunnels); Little Ashiit (abandoned, dangerous: ruined; what moved in: ghosts of the fox-folk in masks, in the barred rooms under the domes; the ghost of the last nurse, a tall fox-woman with a bar of driftwood, in the largest dome; giant mudcrabs along the foot of the heap); The Gold-Ringed Bull (abandoned, deadly: ruined; what moved in: the Bull, if he is woken; smaller crocodiles in the torn passage mouths); The Sleeping Fox (abandoned, dangerous: ruined; what moved in: ghosts of the clans' hunters, masked, in the tail passage; the chief's ghost, in the room behind the eyes; giant snakes in the warm haunch); The Black Ribs (hostile, dangerous: occupied: road bandits); Fort Halfwall (hostile, deadly: occupied: squatters, with smugglers in the yard); The Toppled Tower (hostile, dangerous: occupied: smugglers in the cave). <!-- place_danger:lilmothiit-ruin-23-m103; place_danger:lilmothiit-ruin-14-m113; place_danger:lilmothiit-ruin-12-m110; place_danger:lilmothiit-ruin-20-m105; place_danger:lilmothiit-ruin-19-m110; place_danger:imperial-ruin-22-m105; place_danger:imperial-ruin-14-m109; place_danger:imperial-ruin-18-m112 -->
 
 ## Hooks the data already holds
 
@@ -459,18 +459,6 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 - The last patrol came back with frostbite. <!-- place_note:fort-reedmoth/hooks -->
 - A round fort was built as a stopper in the throat of a drowned volcano, and its yard is a pool of hot sea. <!-- place_note:fort-reedmoth/overview -->
 
-**Eight Vents.**
-
-- A kits' story is scratched round the wall of the eighth room, about a fox who hid inside a sound. <!-- place_note:lilmothiit-ruin-14-m113/hooks -->
-- One crew's sloop has a hole in it, and the other crew did not make it. <!-- place_note:lilmothiit-ruin-14-m113/hooks -->
-- The smugglers are two crews who share the den, and each believes that the other is robbing it. <!-- place_note:lilmothiit-ruin-14-m113/present -->
-- Smugglers never speak a true name under the sand. <!-- place_note:lilmothiit-ruin-14-m113/present -->
-- They think that the dune is haunted. <!-- place_note:lilmothiit-ruin-14-m113/present -->
-- The flu emptied Kitsa in 2E 560 and the dune came over it. <!-- place_note:lilmothiit-ruin-14-m113/history -->
-- Smugglers cut their own door this century and have been hearing things since the first night. <!-- place_note:lilmothiit-ruin-14-m113/history -->
-- Moon sugar goes north and stolen silver goes south. <!-- place_note:lilmothiit-ruin-14-m113/economy -->
-- The smugglers have added a small shrine to luck. <!-- place_note:lilmothiit-ruin-14-m113/faith -->
-
 **Southwatch Keep.**
 
 - A fishing boat's nameboard has washed up under the bluff, with sucker marks on it. <!-- place_note:southwatch-keep/hooks -->
@@ -482,6 +470,14 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 - A painted wamasu in the long gallery has a door in its belly. <!-- place_note:lilmothiit-ruin-23-m103/hooks -->
 - His men have kicked it, levered it and burnt it. <!-- place_note:lilmothiit-ruin-23-m103/present -->
 - Seven smugglers, all in the outer turn. <!-- place_note:lilmothiit-ruin-23-m103/people -->
+
+**Kitsa Burrow.**
+
+- A kit's story scratched on the walls; a smugglers' door added to the tunnel, with moon-sugar crates behind it. <!-- place_note:lilmothiit-ruin-14-m113/hooks -->
+- Kitsa Burrow is a line of domes buried under a dune, with only their clay vents showing and a door that smugglers have cut into its tunnel. <!-- place_note:lilmothiit-ruin-14-m113/overview -->
+- Smugglers have cut a door into the tunnel for their own use; most of their crews are Khajiit off the Southern Sea sloops. <!-- place_note:lilmothiit-ruin-14-m113/people -->
+- Now smugglers hide moon sugar and stolen goods in its tunnels and a few treasure-hunters dig for bones. <!-- place_note:lilmothiit-ruin-14-m113/economy -->
+- Their full meaning is lost, but as far as can be told the Lilmothiit made them for a hearth-faith of ancestors and small guardian beasts. <!-- place_note:lilmothiit-ruin-14-m113/faith -->
 
 **Little Ashiit.**
 
@@ -563,17 +559,16 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 - A rice lighter for Archon never arrived. <!-- place_note:estate-23-m106/hooks -->
 - Its crew walked home and will not say why. <!-- place_note:estate-23-m106/hooks -->
 
-**The Silt-Orrel Ballroom.**
-
-- Orrel-Sakka has been cutting a new hole in the hall's end wall, and will not say what the crate beside it is for. <!-- place_note:estate-16-m108/hooks -->
-- The tenants know the end of the tune that the family always stops. <!-- place_note:estate-16-m108/hooks -->
-- The Archein planter built the hall in the Third Era and gave it up when his fields failed. <!-- place_note:estate-16-m108/history -->
-- The Orrel family came from Lilmoth after 4E 48 for the landing and mended the roof with beams from the city's drowned quarter. <!-- place_note:estate-16-m108/history -->
-
 **The Singing Farm.**
 
 - One pipe is quiet. <!-- place_note:farm-14-m112/hooks -->
 - The note that its frog is waiting for comes from under the sea, at dusk. <!-- place_note:farm-14-m112/hooks -->
+
+**Silt-Orrel Estate.**
+
+- A salvage chest from the drowned quarter lies hidden in the cellar, and the family will not say whose it was. <!-- place_note:estate-16-m108/hooks -->
+- A cousin who left for the Warden fort has come back wanting a share of the boats. <!-- place_note:estate-16-m108/hooks -->
+- In the first generation after 4E 48 the family moved in, salvaging beams and fittings from the drowned Imperial quarter of Lilmoth to make it sound. <!-- place_note:estate-16-m108/history -->
 
 **Honeytree.**
 

@@ -186,7 +186,7 @@ cast:
     personality:
       situation: three raiders are making him look a fool on his own road
       attitude: curt
-      cares: his walls; his archers; the chalk carts
+      cares: his walls; his archers; the chalk toll
       register: brisk
       why: he offers a stranger the job because he cannot spare a man for it and is too proud to ask one
   wants: the raiders gone from the chalk road
@@ -1256,7 +1256,7 @@ topics:
   - 30
   essential: false
   intent: 'Sakeeus-Wan answering the shared topic in his own words. Tells: the Legion built it and left it, and the Archwardens
-    have manned it since. They guard the chalk carts and watch the Sarpa. The prison under the keep belongs to the
+    have manned it since. They take a toll on the chalk carts and watch the Sarpa. The prison under the keep belongs to the
     order, and he does not go down there. Does: nothing.'
   new: true
 - id: topic.mn12-captain-who

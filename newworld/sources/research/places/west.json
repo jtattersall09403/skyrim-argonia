@@ -2238,186 +2238,179 @@
    "id": "kothringi-ruin-m25-m80",
    "name": "Eurydike",
    "status": "ruined",
-   "held_by": "the Restless Knights",
+   "held_by": "Abandoned to the dead; diggers and Naka-Desh chime-hangers come and go",
    "population": 0,
    "footprint_radius_m": 50,
    "siting": "swamp",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "The knights of Eurydike rode birds. No horse can cross a swamp, so they tamed waders with legs as long as mainmasts and went over the reeds in the saddle. The last of the birds died at its tether. Its skeleton still stands in the roofless hall, with the saddle on.",
+   "summary": "Eurydike is a Kothringi ruin in the Kotherra Mangroves. It is the hall of Kothringi knights who served in Gideon's Second-Era garrison. Its dead still walk the barracks, and Gideon's diggers work its tombs.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "The knights here rode wading birds taller than houses, and one still stands in the hall as bones, saddled. Medium, one long roofless hall with a giant bird's skeleton standing in it.",
+     "text": "A ruin of the Kothringi, the silver-skinned humans of the Blackwood who died of the Knahaten Flu. It is a hall of Kothringi knights who served in Gideon's garrison in the Second Era.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "reasoning",
-       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
+       "kind": "uesp",
+       "title": "Lore:Kothringi",
+       "locator": "Lore:Kothringi",
+       "url": "https://en.uesp.net/wiki/Lore:Kothringi"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Knahaten Flu",
+       "locator": "Lore:Knahaten Flu",
+       "url": "https://en.uesp.net/wiki/Lore:Knahaten_Flu"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/topics/kothringi.md",
-       "locator": "story/lore/topics/kothringi.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: that they rode giant waders. No other cavalry could use this ground"
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "§10 the spine"
       }
      ]
     },
     {
      "aspect": "history",
-     "text": "Kothringi knights served in Gideon's garrison, and the bird-riders were their messengers. The Knahaten Flu killed them in 2E 560. The first to die were buried below with their birds. The last five died in their bunks, with no person left to bury them, and those are the five who walk.",
+     "text": "Eurydike was a hall of Kothringi knights who served in Gideon's garrison in the Second Era. They died in the Knahaten Flu with the rest of their people, and the hall has stood empty since; its barracks block fell in long ago.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/kothringi.md",
-       "locator": "story/lore/topics/kothringi.md"
+       "kind": "uesp",
+       "title": "Lore:Knahaten Flu",
+       "locator": "Lore:Knahaten Flu",
+       "url": "https://en.uesp.net/wiki/Lore:Knahaten_Flu"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Kothringi",
+       "locator": "Lore:Kothringi",
+       "url": "https://en.uesp.net/wiki/Lore:Kothringi"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: that they rode giant waders. No other cavalry could use this ground"
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "§10 the spine"
       }
      ]
     },
     {
      "aspect": "present",
-     "text": "There are three-toed footprints as long as a bed in the mud below the hill. They are fresh, and the guards in the doorway do not like to talk about them. Gideon's guards push a coin into the carving of the wind before a journey, as the riders did.",
+     "text": "It stands empty. It lies within a day's walk of Gideon, so Gideon's watch and the diggers both know it. Carters on the Gideon road steer by its broken gable.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/kothringi.md",
-       "locator": "story/lore/topics/kothringi.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: that they rode giant waders. No other cavalry could use this ground"
+       "kind": "reasoning",
+       "title": "a ruin a day from Gideon",
+       "locator": "reasoning"
       }
      ]
     },
     {
      "aspect": "people",
-     "text": "None. Two of Gideon's guards camp in the doorway and are changed every week.",
+     "text": "The hall is uninhabited. Off-duty guards from Gideon sometimes camp in its doorway and tell the hall's story to newcomers. Treasure-hunters come for the knights' tombs.",
      "tier": "EXTRAPOLATED",
      "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/kothringi.md",
-       "locator": "story/lore/topics/kothringi.md"
-      },
       {
        "kind": "dossier",
        "title": "story/lore/topics/lost-peoples.md",
        "locator": "story/lore/topics/lost-peoples.md"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: that they rode giant waders. No other cavalry could use this ground"
+       "kind": "uesp",
+       "title": "Lore:Kothringi",
+       "locator": "Lore:Kothringi",
+       "url": "https://en.uesp.net/wiki/Lore:Kothringi"
+      },
+      {
+       "kind": "map",
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell -25,-80"
       }
      ]
     },
     {
      "aspect": "economy",
-     "text": "Nothing is made here now. Diggers come for the bronze and the saddle-silver.",
+     "text": "The knights' hall was maintained with the garrison's pay and with grain sent from the farms around Gideon. Today Gideon's builders take dressed stone from it. The odd corroded blade or buckle turns up there too.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/kothringi.md",
-       "locator": "story/lore/topics/kothringi.md"
+       "kind": "reasoning",
+       "title": "a garrison hall near Gideon",
+       "locator": "reasoning"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: that they rode giant waders. No other cavalry could use this ground"
+       "kind": "uesp",
+       "title": "Lore:Kothringi",
+       "locator": "Lore:Kothringi",
+       "url": "https://en.uesp.net/wiki/Lore:Kothringi"
       }
      ]
     },
     {
      "aspect": "faith",
-     "text": "Kynareth had the hall, and the carving of wind and waves by the door is hers.",
+     "text": "The knights took Kynareth and Mara as their patrons, as many Kothringi did. A worn wave-and-wind carving is cut into the hall's end wall. A soldier from Gideon will leave a coin on it for luck.",
      "tier": "EXTRAPOLATED",
      "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/kothringi.md",
-       "locator": "story/lore/topics/kothringi.md"
-      },
       {
        "kind": "dossier",
        "title": "story/lore/topics/lost-peoples.md",
        "locator": "story/lore/topics/lost-peoples.md"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: that they rode giant waders. No other cavalry could use this ground"
+       "kind": "uesp",
+       "title": "Lore:Kothringi",
+       "locator": "Lore:Kothringi",
+       "url": "https://en.uesp.net/wiki/Lore:Kothringi"
+      },
+      {
+       "kind": "map",
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell -25,-80"
       }
      ]
     },
     {
      "aspect": "dangers",
-     "text": "The five knights attack any player who enters the barracks wing. Diggers there have a grey poison that stops the limbs. Crocodiles lie in the pools below the hill.",
+     "text": "Restless dead of the knights walk the barracks at night, and wild boars and wolves den in the roofless nave. The tomb steps are narrow and dark.",
      "tier": "EXTRAPOLATED",
      "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/kothringi.md",
-       "locator": "story/lore/topics/kothringi.md"
-      },
       {
        "kind": "dossier",
        "title": "story/lore/topics/lost-peoples.md",
        "locator": "story/lore/topics/lost-peoples.md"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: that they rode giant waders. No other cavalry could use this ground"
+       "kind": "uesp",
+       "title": "Lore:Kothringi",
+       "locator": "Lore:Kothringi",
+       "url": "https://en.uesp.net/wiki/Lore:Kothringi"
+      },
+      {
+       "kind": "map",
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell -25,-80"
       }
      ]
     },
     {
      "aspect": "hooks",
-     "text": "Where has the young bird gone? The footprints go south into the reeds. A second mounting-stair stood at the foot of the hill by the water. The villagers of Hixinoag have it now.",
+     "text": "The knight-captain's tomb under the end wall, sealed behind a stone door with a socket for a Kothringi keystone that no digger has opened; a re-opened grave or a quarrel over a silver-skinned mummy that two diggers both found.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/kothringi.md",
-       "locator": "story/lore/topics/kothringi.md"
+       "kind": "uesp",
+       "title": "Lore:Kothringi",
+       "locator": "Lore:Kothringi",
+       "url": "https://en.uesp.net/wiki/Lore:Kothringi"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: that they rode giant waders. No other cavalry could use this ground"
+       "kind": "reasoning",
+       "title": "Kothringi knights' tombs",
+       "locator": "reasoning"
       }
      ]
     }
@@ -2432,38 +2425,32 @@
    ],
    "gives": [
     {
-     "kind": "unique-item",
-     "detail": "Heron's Bill, a greatsword that drains stamina, in the knight-captain's nest at the end of the tomb",
-     "count": 1,
-     "sharp": true
-    },
-    {
      "kind": "combat-foes",
-     "detail": "Restless Knights in the barracks wing, Kothringi skeletons in mail",
-     "count": 5,
+     "detail": "the knights' restless dead in the barracks",
+     "count": 1,
      "reward": "treasure"
     },
     {
      "kind": "combat-boss",
-     "detail": "the knight-captain, a Kothringi skeleton in silvered mail, who guards the last nest in the tomb",
+     "detail": "the knight-captain's dead, in mail, in the tomb under the end wall",
      "count": 1,
      "reward": "boss-chest"
     },
     {
      "kind": "boss-chest",
-     "detail": "the stone tomb chest beside the last nest, with a bronze disc and the riders' silver in it",
+     "detail": "the knight-captain's tomb chest behind the sealed door",
      "count": 1
-    },
-    {
-     "kind": "combat-creature",
-     "detail": "crocodiles in the peat pools below the hill",
-     "count": 3,
-     "reward": "treasure"
     },
     {
      "kind": "treasure",
-     "detail": "a saddle-bag on the standing bird, reached by the mounting-stair, with a rider's silver and a good bow",
-     "count": 1
+     "detail": "burial urns in the knights' tombs",
+     "count": 3
+    },
+    {
+     "kind": "combat-creature",
+     "detail": "wild boars and wolves denning in the roofless nave",
+     "count": 1,
+     "reward": "treasure"
     }
    ]
   },
@@ -3089,186 +3076,190 @@
    "id": "kothringi-ruin-m12-m93",
    "name": "Kyrenos",
    "status": "ruined",
-   "held_by": "the Kothringi dead, and the ghost of their chime-master",
+   "held_by": "The Kothringi dead; the ghost of the chime-master Thalia Anthemis in the crypt",
    "population": 0,
    "footprint_radius_m": 50,
    "siting": "inland",
    "danger_band_id": "D5",
    "importance": 2,
-   "summary": "Eight stone columns stand in a row at Kyrenos and climb like a scale. From the road they look like the last of a great hall. They are the pegs of a giant harp. The Kothringi strung it from the tops of the columns down through the stage and into the ground, and the crypt underneath is its sounding-box. Its players died among the strings and still play it at night.",
+   "summary": "Kyrenos is a Kothringi music-hall in the Banujha Basin, a long hall of columns open to the sky where a few chimes still turn. Its dead walk the colonnade at night. In the crypt below the stage the ghost of its chime-master, Thalia Anthemis, waits with her four dead players.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "Eight stone columns are the pegs of a harp, and its strings cross the crypt underneath from floor to roof. Medium, one row of eight tall columns beside a broad stone stage.",
+     "text": "Kyrenos is a Kothringi music-hall on dry ground at the north edge of the Banujha Basin. It is a long hall of tall columns open to the sky, with a crypt below its stage. Its chime-master's ghost, Thalia Anthemis, stands in the crypt beside her empty chime-frame.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
+       "kind": "map",
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell -16,-10"
+      },
+      {
        "kind": "reasoning",
-       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/kothringi.md",
-       "locator": "story/lore/topics/kothringi.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
+       "title": "the story lane's needs for the capital and Kyrenos",
+       "locator": "~/.argonia/state/story-128b.md, For the places lane; story/design/quests/lines/main-plot.md q15"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a bow-harp built at the size of a hall"
+       "title": "the Kothringi dossier",
+       "locator": "story/lore/topics/kothringi.md"
       }
      ]
     },
     {
      "aspect": "history",
-     "text": "The Kothringi of the whole river came here for festivals and brought their Argonian neighbours. Thalia Anthemis was chime-master, and she taught the knights of Orestheia the hymn that opens their door. The Knahaten Flu came in 2E 560 in the middle of a rehearsal.",
+     "text": "The Kothringi played and feasted here until the Knahaten Flu of 2E 560 killed the players. Thalia Anthemis taught the knights of Orestheia the hymn that opens their door. She died with her four players in the crypt, and she has stayed with them.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/kothringi.md",
-       "locator": "story/lore/topics/kothringi.md"
+       "kind": "map",
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell -16,-10"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
+       "kind": "reasoning",
+       "title": "the story lane's needs for the capital and Kyrenos",
+       "locator": "~/.argonia/state/story-128b.md, For the places lane; story/design/quests/lines/main-plot.md q15"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a bow-harp built at the size of a hall"
+       "title": "the Kothringi dossier",
+       "locator": "story/lore/topics/kothringi.md"
       }
      ]
     },
     {
      "aspect": "present",
-     "text": "One of the great strings snapped this spring. It lies in a coil across the stage, as thick as a wrist, and the gap that it left is the easiest way through the first rank below. The player who had that string has come up the steps and walks the row in daylight. They took off everything that could knock against a string. A stone trough by the steps is still full of rings.",
+     "text": "The hall is empty of the living. Its dead walk the colonnade at night, and the four dead players walk the crypt. Thalia's ghost is not hostile; she speaks first to a living visitor.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/kothringi.md",
-       "locator": "story/lore/topics/kothringi.md"
+       "kind": "map",
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell -16,-10"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
+       "kind": "reasoning",
+       "title": "the story lane's needs for the capital and Kyrenos",
+       "locator": "~/.argonia/state/story-128b.md, For the places lane; story/design/quests/lines/main-plot.md q15"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a bow-harp built at the size of a hall"
+       "title": "the Kothringi dossier",
+       "locator": "story/lore/topics/kothringi.md"
       }
      ]
     },
     {
      "aspect": "people",
-     "text": "None alive. A Breton singer from Gideon walks out on some days to sit under the north columns and listen.",
+     "text": "The hall is dead. The ghost of Thalia Anthemis, the chime-master, stands in the crypt. The bards of Gideon still talk of the hall as a place where the columns sing.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/kothringi.md",
-       "locator": "story/lore/topics/kothringi.md"
+       "kind": "map",
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell -16,-10"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
+       "kind": "reasoning",
+       "title": "the story lane's needs for the capital and Kyrenos",
+       "locator": "~/.argonia/state/story-128b.md, For the places lane; story/design/quests/lines/main-plot.md q15"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a bow-harp built at the size of a hall"
+       "title": "the Kothringi dossier",
+       "locator": "story/lore/topics/kothringi.md"
       }
      ]
     },
     {
      "aspect": "economy",
-     "text": "It was a hall of music and lived on its feasts. Diggers come for the bronze eyes in the stage and mostly leave without them.",
+     "text": "A hall of music and festival. Diggers prise its bronze chime-fittings off for scrap when they dare.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/kothringi.md",
-       "locator": "story/lore/topics/kothringi.md"
+       "kind": "map",
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell -16,-10"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
+       "kind": "reasoning",
+       "title": "the story lane's needs for the capital and Kyrenos",
+       "locator": "~/.argonia/state/story-128b.md, For the places lane; story/design/quests/lines/main-plot.md q15"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a bow-harp built at the size of a hall"
+       "title": "the Kothringi dossier",
+       "locator": "story/lore/topics/kothringi.md"
       }
      ]
     },
     {
      "aspect": "faith",
-     "text": "Kynareth had the wind in the columns, Dibella the strings, Z'en the labour of tuning and Mara the feast afterwards.",
+     "text": "Music was the Kothringi's prayer to Dibella and Kynareth, and the columns were tuned so that the wind would sing for both. Thalia's hymn is sung to Kynareth, Dibella, Z'en and Mara.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/kothringi.md",
-       "locator": "story/lore/topics/kothringi.md"
+       "kind": "map",
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell -16,-10"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
+       "kind": "reasoning",
+       "title": "the story lane's needs for the capital and Kyrenos",
+       "locator": "~/.argonia/state/story-128b.md, For the places lane; story/design/quests/lines/main-plot.md q15"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a bow-harp built at the size of a hall"
+       "title": "the Kothringi dossier",
+       "locator": "story/lore/topics/kothringi.md"
       }
      ]
     },
     {
      "aspect": "dangers",
-     "text": "The dead of the hall attack on sight at night. In the crypt every touched string brings a player nearer. Two columns lean on cracked footings, and their strings are the tightest.",
+     "text": "The hall's dead walk the colonnade at night and attack on sight. In the crypt, Thalia's four dead players walk between her frame and the far end, hostile to the living. Two of the tall columns lean over the floor with their footings cracked.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/kothringi.md",
-       "locator": "story/lore/topics/kothringi.md"
+       "kind": "map",
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell -16,-10"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
+       "kind": "reasoning",
+       "title": "the story lane's needs for the capital and Kyrenos",
+       "locator": "~/.argonia/state/story-128b.md, For the places lane; story/design/quests/lines/main-plot.md q15"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a bow-harp built at the size of a hall"
+       "title": "the Kothringi dossier",
+       "locator": "story/lore/topics/kothringi.md"
       }
      ]
     },
     {
      "aspect": "hooks",
-     "text": "Thalia asks the living to lay her four players to rest or to bring her the chime-hammer from the far end. She cannot fetch it herself, because the players no longer know her and drive her back. The bard from Gideon wants to know what the lowest string sounds like when it is played on purpose.",
+     "text": "Thalia asks the living to lay her four players to rest or to bring her chime-hammer from the crypt's far end; a quiet player can take it unseen. The tune that she sings is also cut into her chime-frame's beam. A few chimes of fine Kothringi tuning still hang on the north columns.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/kothringi.md",
-       "locator": "story/lore/topics/kothringi.md"
+       "kind": "map",
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell -16,-10"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
+       "kind": "reasoning",
+       "title": "the story lane's needs for the capital and Kyrenos",
+       "locator": "~/.argonia/state/story-128b.md, For the places lane; story/design/quests/lines/main-plot.md q15"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a bow-harp built at the size of a hall"
+       "title": "the Kothringi dossier",
+       "locator": "story/lore/topics/kothringi.md"
       }
      ]
     }
@@ -3283,31 +3274,25 @@
    ],
    "gives": [
     {
-     "kind": "boss-chest",
-     "detail": "the players' chest in the string-makers' room, with their gold",
-     "count": 1
-    },
-    {
-     "kind": "unique-item",
-     "detail": "the Bow-Harp of Kyrenos, a bow whose arrows put fear into a foe, on the wall over the string-maker's bench",
-     "count": 1,
-     "sharp": true
-    },
-    {
-     "kind": "combat-foes",
-     "detail": "Kothringi skeletons in glass beads, dead of the Flu, who walk the row of columns at night",
+     "kind": "combat-creature",
+     "detail": "Kothringi dead who walk the colonnade at night",
      "count": 4,
      "reward": "treasure"
     },
     {
-     "kind": "combat-foes",
-     "detail": "Thalia's four players, Kothringi skeletons with their instruments on their backs, among the strings of the crypt",
+     "kind": "treasure",
+     "detail": "bronze chime-fittings and coins among the leaves",
+     "count": 1
+    },
+    {
+     "kind": "combat-creature",
+     "detail": "Thalia's four dead players in the crypt",
      "count": 4,
      "reward": "boss-chest"
     },
     {
-     "kind": "treasure",
-     "detail": "the trough of rings by the crypt steps, most of them silver",
+     "kind": "boss-chest",
+     "detail": "the players' chest at the crypt's far end",
      "count": 1
     }
    ],
@@ -3520,7 +3505,7 @@
    "siting": "inland",
    "danger_band_id": "D2",
    "importance": 2,
-   "summary": "The Empire built this tower to watch the delta south of Gideon, and it leans toward it now. Smugglers have the lantern floor, from which every boat in the channels can be seen. They land moon sugar at the pier after dark and lower it through a hatch to the cellar.",
+   "summary": "Gideon South Watch is an Imperial ruin in the Kotherra Mangroves, a watch tower on the south side of Gideon built to watch the delta approaches.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -3780,8 +3765,7 @@
     {
      "kind": "boss-chest",
      "detail": "the smugglers' strongroom chest in the cellar under the hatch",
-     "count": 1,
-     "sharp": true
+     "count": 1
     },
     {
      "kind": "treasure",
@@ -3801,196 +3785,201 @@
      "DarkElfRace": "the Smuggler Boss, a Dunmer who brings moon sugar up the delta from the coast (main quest 6's cast)",
      "ImperialRace": "Marus Venatus, of Gideon's Nibenese-descended families, who knows the town's buyers"
     }
-   },
-   "discovery": {
-    "what": "leaning lantern tower over the delta",
-    "only": "The open lantern floor from which the smugglers watch every boat on the delta."
    }
   },
   {
    "id": "imperial-ruin-m34-m96",
-   "name": "The Loose Stair",
+   "name": "Aphon Signal Tower",
    "status": "occupied",
-   "held_by": "Bramman's Brethren: four lookouts",
-   "population": 4,
+   "held_by": "Bramman's Brethren: lookouts on the tower",
+   "population": 0,
    "footprint_radius_m": 40,
    "siting": "hilltop",
    "danger_band_id": "D2",
    "importance": 2,
-   "summary": "An Imperial signal tower stands on the bare crest of Aphon Isle with its stair on the outside, for there is no room within. It is solid stone all the way up and all the way down. It goes through turf and shell into the body of a dreugh king, whose ridged back is the hill and whose claw lies on the shingle.",
+   "summary": "Aphon Signal Tower is an Imperial ruin on Aphon Isle, a signal tower on the island's high ground that the Brethren use as a lookout over the bay.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "This tower is a nail. The Empire drove it through the back of a dead dreugh king as big as a hill, to be sure of him. Small, one thin solid tower on a ribbed hill with a giant claw lying at its foot.",
-     "tier": "EXTRAPOLATED",
+     "text": "A ruined Imperial signal tower on the high ground of Aphon Isle, paired with the view-house that is now Bramman's Watch.",
+     "tier": "CANON_DERIVED",
      "sources": [
       {
-       "kind": "reasoning",
-       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
-      },
-      {
        "kind": "extrapolation",
-       "title": "Extrapolation: a dreugh as large as a hill and a tower driven through it"
+       "title": "story/lore/extrapolation/settlement-register.md",
+       "locator": "story/lore/extrapolation/settlement-register.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "UESP has no page for this ruin (Project Tamriel name, searched 2026-11-08); name AGENT_INVENTED"
+      },
+      {
+       "kind": "map",
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell -34,-96"
+      },
+      {
+       "kind": "reasoning",
+       "title": "owner, story explorer notes 37, 42 and 43 (2026-11-17): Aphon Isle is the Brethren's seat, Skeith Isle their outpost; no captives; Brethren places let a member in; story/design/quests/lines/pirates.md",
+       "locator": "story/design/quests/lines/pirates.md"
       }
      ]
     },
     {
      "aspect": "history",
-     "text": "The Empire built it with the view-house on the next crag, so that a fire on one could be seen from the other. The lamp was let out at the secession. The Brethren took both in 4E 196.",
+     "text": "Aphon Signal Tower stands on the high ground of Aphon Isle, paired with the view-house so that a fire on one could be seen from the other across the bay. It was built under the Empire. Its lamp has gone untended since the secession. In 4E 196 the Brethren took it with the Watch.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "§10 the spine"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
+       "kind": "uesp",
+       "title": "Lore:Fourth Era",
+       "locator": "Lore:Fourth Era",
+       "url": "https://en.uesp.net/wiki/Lore:Fourth_Era"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a dreugh as large as a hill and a tower driven through it"
+       "kind": "reasoning",
+       "title": "owner, story explorer notes 37, 42 and 43 (2026-11-17): Aphon Isle is the Brethren's seat, Skeith Isle their outpost; no captives; Brethren places let a member in; story/design/quests/lines/pirates.md",
+       "locator": "story/design/quests/lines/pirates.md"
       }
      ]
     },
     {
      "aspect": "present",
-     "text": "Hired men dug down along the shaft last year and came out into air. The lookouts have put a table over the hole. This week the youngest of them, Dar-Jee, went down for a dropped knife and found the iron at the tower's foot wet. Sailors who land for water tie a rope knot to the door for Kynareth. The lookouts stamp twice on the floor before they go to bed, and listen.",
+     "text": "Four Brethren lookouts live in the tower's base and watch the bay from its top. Hired men once lifted the floor of the base in a dig and left it open.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
+       "kind": "extrapolation",
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a dreugh as large as a hill and a tower driven through it"
+       "title": "story/lore/extrapolation/settlement-register.md",
+       "locator": "story/lore/extrapolation/settlement-register.md"
+      },
+      {
+       "kind": "map",
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell -34,-96"
+      },
+      {
+       "kind": "reasoning",
+       "title": "owner, story explorer notes 37, 42 and 43 (2026-11-17): Aphon Isle is the Brethren's seat, Skeith Isle their outpost; no captives; Brethren places let a member in; story/design/quests/lines/pirates.md",
+       "locator": "story/design/quests/lines/pirates.md"
       }
      ]
     },
     {
      "aspect": "people",
-     "text": "Four lookouts, who watch for ships and have not been told why the pay is good.",
+     "text": "Four lookouts of the Brethren under a mate in the lamp-room.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
+       "kind": "reasoning",
+       "title": "a smugglers' lookout on an island with a Warden watch",
+       "locator": "reasoning"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a dreugh as large as a hill and a tower driven through it"
+       "kind": "reasoning",
+       "title": "owner, story explorer notes 37, 42 and 43 (2026-11-17): Aphon Isle is the Brethren's seat, Skeith Isle their outpost; no captives; Brethren places let a member in; story/design/quests/lines/pirates.md",
+       "locator": "story/design/quests/lines/pirates.md"
       }
      ]
     },
     {
      "aspect": "economy",
-     "text": "The lookouts sight ships for the Watch and shoot gulls for themselves.",
+     "text": "A signal post for the bay's shipping, once paid for out of Imperial dues. Today the Brethren use it to sight the Company's ships.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
+       "kind": "extrapolation",
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a dreugh as large as a hill and a tower driven through it"
+       "title": "story/lore/extrapolation/settlement-register.md",
+       "locator": "story/lore/extrapolation/settlement-register.md"
+      },
+      {
+       "kind": "map",
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell -34,-96"
+      },
+      {
+       "kind": "reasoning",
+       "title": "owner, story explorer notes 37, 42 and 43 (2026-11-17): Aphon Isle is the Brethren's seat, Skeith Isle their outpost; no captives; Brethren places let a member in; story/design/quests/lines/pirates.md",
+       "locator": "story/design/quests/lines/pirates.md"
       }
      ]
     },
     {
      "aspect": "faith",
-     "text": "Hundreds of rope knots for Kynareth hang on the door.",
+     "text": "Sailors who shelter on the isle leave a knot of rope on the tower door for Kynareth and for safe sailing.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a dreugh as large as a hill and a tower driven through it"
+       "kind": "reasoning",
+       "title": "Imperial and Nibenese sailors' habits in the bay",
+       "locator": "reasoning"
       }
      ]
     },
     {
      "aspect": "dangers",
-     "text": "The stair in a wind, the lookouts' arrows, and below the floor a brood that does not like lamps.",
+     "text": "The climb is steep and open to the wind. The lookouts shoot strangers on the stair. Mudcrabs crowd the rocks around its base. The lookouts let members of Bramman's Brethren through. Once a newcomer joins the Brethren, the crews are at peace with them.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
+       "kind": "extrapolation",
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a dreugh as large as a hill and a tower driven through it"
+       "title": "story/lore/extrapolation/settlement-register.md",
+       "locator": "story/lore/extrapolation/settlement-register.md"
+      },
+      {
+       "kind": "map",
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell -34,-96"
+      },
+      {
+       "kind": "reasoning",
+       "title": "owner, story explorer notes 37, 42 and 43 (2026-11-17): Aphon Isle is the Brethren's seat, Skeith Isle their outpost; no captives; Brethren places let a member in; story/design/quests/lines/pirates.md",
+       "locator": "story/design/quests/lines/pirates.md"
       }
      ]
     },
     {
      "aspect": "hooks",
-     "text": "Dar-Jee has not told the others what he found. The engineers' plan had a second tower on it, for the head.",
+     "text": "The open dig in the tower's base. The lookouts sight every boat that comes for Aphon before it lands.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "§10 the spine"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
+       "kind": "reasoning",
+       "title": "the tower paired with the Warden watch at Fort Shellmoth",
+       "locator": "reasoning"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a dreugh as large as a hill and a tower driven through it"
+       "kind": "reasoning",
+       "title": "owner, story explorer notes 37, 42 and 43 (2026-11-17): Aphon Isle is the Brethren's seat, Skeith Isle their outpost; no captives; Brethren places let a member in; story/design/quests/lines/pirates.md",
+       "locator": "story/design/quests/lines/pirates.md"
       }
      ]
     }
@@ -4006,37 +3995,30 @@
    "gives": [
     {
      "kind": "combat-foes",
-     "detail": "four Brethren lookouts, in the base room, on the stair and in the lamp-room, who are at peace with their own",
-     "count": 1,
+     "detail": "Brethren lookouts on the stair and the top",
+     "count": 3,
      "reward": "treasure"
     },
     {
-     "kind": "combat-creature",
-     "detail": "dreugh in the hollow legs",
+     "kind": "combat-boss",
+     "detail": "the lookouts' mate in the lamp-room",
      "count": 1,
-     "reward": "unique-item"
+     "reward": "boss-chest"
     },
     {
-     "kind": "combat-boss",
-     "detail": "the dreugh matron who has made her nest under the heart",
-     "count": 1,
-     "reward": "unique-item"
+     "kind": "boss-chest",
+     "detail": "the lookouts' chest in the tower base",
+     "count": 1
     },
     {
      "kind": "treasure",
-     "detail": "the lookouts' satchels on the stair and their box in the base room",
-     "count": 1
+     "detail": "the lookouts' satchels on the stair",
+     "count": 2
     },
     {
      "kind": "skill-book",
-     "detail": "a Legion signaller's Marksman book, wedged under the lamp-room's one good chair",
+     "detail": "a Legion signaller's copy of a Marksman skill book left in the lamp-room",
      "count": 1
-    },
-    {
-     "kind": "unique-item",
-     "detail": "the Nail, an iron mace that holds a struck foe fast, at the point of the tower",
-     "count": 1,
-     "sharp": true
     }
    ]
   },
@@ -8656,186 +8638,276 @@
    "id": "lilmothiit-ruin-m6-m97",
    "name": "Ra'tal Den",
    "status": "ruined",
-   "held_by": "a giant mudcrab in the hearth chamber; the Shadowscales, who train here in secret",
+   "held_by": "Uninhabited; mudcrabs, crocodiles and a giant crab; the Shadowscales train here in secret",
    "population": 0,
    "footprint_radius_m": 40,
    "siting": "inland",
    "danger_band_id": "D5",
    "importance": 2,
-   "summary": "In every bed of this warren lies a child made of straw, with a painted fox face and a blanket up to its chin. The Lilmothiit put them there for the elves to find. Most have a spearhead in them. The Shadowscales have used the den ever since as a place to teach killing, since the beds were already full.",
+   "summary": "Ra'tal Den is a grassed dome of the Lilmothiit, the fox-folk who once lived along the southern coast. When an invader came, the fox-folk hid their young in a warren behind its hearth chamber. The Shadowscales now use the dome for their trials, and they have set the warren with traps.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "In every bed lies a straw fox-child, put there to be killed in place of a real one. Tiny, one round hill of turf with a door in its bank.",
+     "text": "Ra'tal Den is an unbroken low dome of turf and leaf, built by the Lilmothiit, on dry ground in the Banujha Basin. Behind its hearth chamber is a hidden warren where the fox-folk once hid their kits.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "reasoning",
-       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
+       "kind": "map",
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell -10,-14"
       },
       {
-       "kind": "dossier",
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
+      },
+      {
+       "kind": "extrapolation",
        "title": "story/lore/topics/lost-peoples.md",
        "locator": "story/lore/topics/lost-peoples.md"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/sithis-nisswo-shadowscales.md",
-       "locator": "story/lore/topics/sithis-nisswo-shadowscales.md"
+       "kind": "extrapolation",
+       "title": "story/design/quests/lines/shadowscales.md",
+       "locator": "story/design/quests/lines/shadowscales.md"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: the false den and its straw children"
+       "title": "story/design/quests/lines/lamps.md",
+       "locator": "story/design/quests/lines/lamps.md"
       }
      ]
     },
     {
      "aspect": "history",
-     "text": "The Barsaebic elves raided the south for slaves. One tribe of Lilmothiit chose to hide with its kits, and this den bought it a night. The fox-folk are gone all the same, since the Knahaten Flu of 2E 560. Shadowscale teachers found the place long afterwards and admired the workmanship.",
+     "text": "The Lilmothiit founded Lilmoth and Blackrose and withdrew inland over many generations. Canon tells of a tribe that chose to hide with its kits instead of fighting an invader. This den was one of their hiding places, and the Knahaten Flu took the last of them.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
+       "kind": "map",
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell -10,-14"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
+      },
+      {
+       "kind": "extrapolation",
        "title": "story/lore/topics/lost-peoples.md",
        "locator": "story/lore/topics/lost-peoples.md"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/sithis-nisswo-shadowscales.md",
-       "locator": "story/lore/topics/sithis-nisswo-shadowscales.md"
+       "kind": "extrapolation",
+       "title": "story/design/quests/lines/shadowscales.md",
+       "locator": "story/design/quests/lines/shadowscales.md"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: the false den and its straw children"
+       "title": "story/design/quests/lines/lamps.md",
+       "locator": "story/design/quests/lines/lamps.md"
       }
      ]
     },
     {
      "aspect": "present",
-     "text": "The straw children have been mended with new red thread. The Shadowscales think that a novice is doing it and have beaten two for it. A Shadowscale novice is sent in without a light and told that one of the ninety breathes. The one that breathes is a teacher.",
+     "text": "The den is empty of the living. Crocodiles lie in the pools round the mound, and mudcrabs and a giant crab live in the dark passages. The Shadowscales train their novices here in secret, and have set the warren with the traps of their trial.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
+       "kind": "map",
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell -10,-14"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
+      },
+      {
+       "kind": "extrapolation",
        "title": "story/lore/topics/lost-peoples.md",
        "locator": "story/lore/topics/lost-peoples.md"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/sithis-nisswo-shadowscales.md",
-       "locator": "story/lore/topics/sithis-nisswo-shadowscales.md"
+       "kind": "extrapolation",
+       "title": "story/design/quests/lines/shadowscales.md",
+       "locator": "story/design/quests/lines/shadowscales.md"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: the false den and its straw children"
+       "title": "story/design/quests/lines/lamps.md",
+       "locator": "story/design/quests/lines/lamps.md"
       }
      ]
     },
     {
      "aspect": "people",
-     "text": "None by day. The Shadowscales come and go at night.",
+     "text": "The den has no residents. The Shadowscales come and go by night.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
+       "kind": "map",
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell -10,-14"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
+      },
+      {
+       "kind": "extrapolation",
        "title": "story/lore/topics/lost-peoples.md",
        "locator": "story/lore/topics/lost-peoples.md"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/sithis-nisswo-shadowscales.md",
-       "locator": "story/lore/topics/sithis-nisswo-shadowscales.md"
+       "kind": "extrapolation",
+       "title": "story/design/quests/lines/shadowscales.md",
+       "locator": "story/design/quests/lines/shadowscales.md"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: the false den and its straw children"
+       "title": "story/design/quests/lines/lamps.md",
+       "locator": "story/design/quests/lines/lamps.md"
       }
      ]
     },
     {
      "aspect": "economy",
-     "text": "It fed itself on nuts and lake fish. Now a few diggers come for orange paper and fox-charms, and fewer go home.",
+     "text": "The den was a camp of the fox-folk. Diggers now find scraps of fox-kite fabric and bone-charms there.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
+       "kind": "map",
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell -10,-14"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
+      },
+      {
+       "kind": "extrapolation",
        "title": "story/lore/topics/lost-peoples.md",
        "locator": "story/lore/topics/lost-peoples.md"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/sithis-nisswo-shadowscales.md",
-       "locator": "story/lore/topics/sithis-nisswo-shadowscales.md"
+       "kind": "extrapolation",
+       "title": "story/design/quests/lines/shadowscales.md",
+       "locator": "story/design/quests/lines/shadowscales.md"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: the false den and its straw children"
+       "title": "story/design/quests/lines/lamps.md",
+       "locator": "story/design/quests/lines/lamps.md"
       }
      ]
     },
     {
      "aspect": "faith",
-     "text": "A clay fox sits over every bed as over the door. The Shadowscales leave it a drop of blood each, for Sithis.",
+     "text": "Charms of orange paper to the fox spirits still hang inside the dome. Small bones and carved toys lie by the kit-cache, where the last kits died hidden.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
+       "kind": "map",
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell -10,-14"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
+      },
+      {
+       "kind": "extrapolation",
        "title": "story/lore/topics/lost-peoples.md",
        "locator": "story/lore/topics/lost-peoples.md"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/sithis-nisswo-shadowscales.md",
-       "locator": "story/lore/topics/sithis-nisswo-shadowscales.md"
+       "kind": "extrapolation",
+       "title": "story/design/quests/lines/shadowscales.md",
+       "locator": "story/design/quests/lines/shadowscales.md"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: the false den and its straw children"
+       "title": "story/design/quests/lines/lamps.md",
+       "locator": "story/design/quests/lines/lamps.md"
       }
      ]
     },
     {
      "aspect": "dangers",
-     "text": "Crocodiles lie in the pools. Darts and swinging blades are set along the dark passage, and the plates that loose them are in the floor. A mudcrab as large as a cart lives at the hearth. The Shadowscales' novices are dangerous when they are there.",
+     "text": "The dome's low passages are dark and narrow. Mudcrabs and a giant crab den in the hearth chamber, and crocodiles lie in the pools round the mound. The warren beyond is set with the Shadowscales' traps: swinging blades, pressure plates and darts.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
+       "kind": "map",
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell -10,-14"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
+      },
+      {
+       "kind": "extrapolation",
        "title": "story/lore/topics/lost-peoples.md",
        "locator": "story/lore/topics/lost-peoples.md"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/sithis-nisswo-shadowscales.md",
-       "locator": "story/lore/topics/sithis-nisswo-shadowscales.md"
+       "kind": "extrapolation",
+       "title": "story/design/quests/lines/shadowscales.md",
+       "locator": "story/design/quests/lines/shadowscales.md"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: the false den and its straw children"
+       "title": "story/design/quests/lines/lamps.md",
+       "locator": "story/design/quests/lines/lamps.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the rules lethal places are authored by",
+       "locator": "docs/research/world/late-game-dangerous-places.md",
+       "section": "9"
       }
      ]
     },
     {
      "aspect": "hooks",
-     "text": "A novice's notes in the first room mark where the traps are, up to the seventh bed. The ghost in the hidden den mends the dolls in case the elves come back. She can be told that they will not. From the hidden shore the player can see across the lake to Blackrose, whose prison is built over the fox-folk's old town.",
+     "text": "At the warren's heart the fox-folk's kit-cache holds the Kit-Charm that their elders gave the kits to keep them hidden from an invader; it still hides its wearer. A Shadowscale novice dropped training notes that mark where the warren's traps are, for a player who finds them first.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
+       "kind": "map",
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell -10,-14"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
+      },
+      {
+       "kind": "extrapolation",
        "title": "story/lore/topics/lost-peoples.md",
        "locator": "story/lore/topics/lost-peoples.md"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/sithis-nisswo-shadowscales.md",
-       "locator": "story/lore/topics/sithis-nisswo-shadowscales.md"
+       "kind": "extrapolation",
+       "title": "story/design/quests/lines/shadowscales.md",
+       "locator": "story/design/quests/lines/shadowscales.md"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: the false den and its straw children"
+       "title": "story/design/quests/lines/lamps.md",
+       "locator": "story/design/quests/lines/lamps.md"
       }
      ]
     }
@@ -8850,31 +8922,30 @@
    ],
    "gives": [
     {
-     "kind": "unique-item",
-     "detail": "the Straw Kit, a doll worn at the neck that adds greatly to its wearer's health, on the smallest bed of the hidden den, beside the ghost",
-     "count": 1,
-     "sharp": true
-    },
-    {
-     "kind": "combat-boss",
-     "detail": "the giant mudcrab in the hearth chamber",
-     "count": 1,
-     "reward": "boss-chest"
-    },
-    {
-     "kind": "boss-chest",
-     "detail": "the Shadowscales' chest beside the hearth, with their poisons and a novice's black gloves",
-     "count": 1
-    },
-    {
      "kind": "combat-creature",
-     "detail": "mudcrabs in the round passage and crocodiles in the pools outside",
+     "detail": "mudcrabs in the dome and crocodiles in the pools",
      "count": 4,
      "reward": "treasure"
     },
     {
      "kind": "treasure",
-     "detail": "elven spearheads, some of them silvered, still in the straw",
+     "detail": "bone-charms and fox-kite scraps in the passages",
+     "count": 1
+    },
+    {
+     "kind": "combat-boss",
+     "detail": "a giant crab in the hearth chamber",
+     "count": 1,
+     "reward": "boss-chest"
+    },
+    {
+     "kind": "boss-chest",
+     "detail": "the Shadowscales' cache in the hearth chamber",
+     "count": 1
+    },
+    {
+     "kind": "unique-item",
+     "detail": "the Kit-Charm, a fox-folk charm of orange paper and bone that helps its wearer go unseen, in the hidden kit-cache past the traps",
      "count": 1
     }
    ],
@@ -8885,13 +8956,13 @@
    "culture_id": "umber",
    "name": "Bramman's Watch",
    "status": "occupied",
-   "held_by": "Bramman's Brethren, under Captain Wazei-Vos, called One-Eye",
+   "held_by": "Bramman's Brethren, the pirates' seat under Captain Wazei-Vos, called One-Eye",
    "population": 7,
    "footprint_radius_m": 40,
    "siting": "hilltop",
    "danger_band_id": "D1",
    "importance": 3,
-   "summary": "The seat of the Topal Bay pirates looks as if it had been made of cream. Whoever held it has whitewashed it every spring since the Empire left, inside and out, coat over coat. Corners have gone round. The windows are deep as tunnels. Behind the captain's chair there is a door under the paint, and the present crew does not know of it.",
+   "summary": "Bramman's Watch is the seat of Bramman's Brethren on Aphon Isle. It is an old Imperial view-house and its tower on the island's rise, which the pirates took from the Xeech-Leel's customs watch in 4E 196.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [
@@ -8907,18 +8978,9 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "This house has been painted white every spring for two hundred years, by pirates for the most part, and the paint is as thick as the walls. Medium, one swollen white house on a crag, a covered stair and a tower in the water.",
+     "text": "A view-house built for an Imperial governor, with a tower on the water below it; now the seat of the pirates of Topal Bay, who call it Bramman's Watch.",
      "tier": "EXTRAPOLATED",
      "sources": [
-      {
-       "kind": "reasoning",
-       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
-      },
       {
        "kind": "dossier",
        "title": "story/lore/regions/waters.md",
@@ -8926,20 +8988,30 @@
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: the painted house and the street beneath it"
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "UESP search of the Lore namespace for 'Aphon Belvedere' found no page (2026-11-08): a Project Tamriel name"
+      },
+      {
+       "kind": "map",
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell -35,-92"
+      },
+      {
+       "kind": "reasoning",
+       "title": "owner, story explorer notes 37, 42 and 43 (2026-11-17): Aphon Isle is the Brethren's seat, Skeith Isle their outpost; no captives; Brethren places let a member in; story/design/quests/lines/pirates.md",
+       "locator": "story/design/quests/lines/pirates.md"
       }
      ]
     },
     {
      "aspect": "history",
-     "text": "Red Bramman had it first, then the Empire's governor, then the Archwardens' harbour watch, with pirates between each. One-Eye's crews took it back in 4E 196.",
+     "text": "Built under the Empire as a governor's retreat. The Imperial garrison left at the secession and a customs watch of the Archwardens used it for two centuries. In 4E 196 One-Eye's crews took it, and the watch withdrew to Fort Shellmoth by Soulrest.",
      "tier": "EXTRAPOLATED",
      "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
-      },
       {
        "kind": "dossier",
        "title": "story/lore/regions/waters.md",
@@ -8947,20 +9019,30 @@
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: the painted house and the street beneath it"
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "UESP search of the Lore namespace for 'Aphon Belvedere' found no page (2026-11-08): a Project Tamriel name"
+      },
+      {
+       "kind": "map",
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell -35,-92"
+      },
+      {
+       "kind": "reasoning",
+       "title": "owner, story explorer notes 37, 42 and 43 (2026-11-17): Aphon Isle is the Brethren's seat, Skeith Isle their outpost; no captives; Brethren places let a member in; story/design/quests/lines/pirates.md",
+       "locator": "story/design/quests/lines/pirates.md"
       }
      ]
     },
     {
      "aspect": "present",
-     "text": "One-Eye had a hole cut for a new lamp bracket this week. The cutter went through thirty-one black lines, one for each captain, and then hit wood. When a captain dies, one line of black is painted before the next coat goes on.",
+     "text": "Seven pirates live at the Watch. Their lookouts count every ship that comes into the bay for Gideon, and their boat crosses to Olvani.",
      "tier": "EXTRAPOLATED",
      "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
-      },
       {
        "kind": "dossier",
        "title": "story/lore/regions/waters.md",
@@ -8968,20 +9050,30 @@
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: the painted house and the street beneath it"
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "UESP search of the Lore namespace for 'Aphon Belvedere' found no page (2026-11-08): a Project Tamriel name"
+      },
+      {
+       "kind": "map",
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell -35,-92"
+      },
+      {
+       "kind": "reasoning",
+       "title": "owner, story explorer notes 37, 42 and 43 (2026-11-17): Aphon Isle is the Brethren's seat, Skeith Isle their outpost; no captives; Brethren places let a member in; story/design/quests/lines/pirates.md",
+       "locator": "story/design/quests/lines/pirates.md"
       }
      ]
     },
     {
      "aspect": "people",
-     "text": "One-Eye the captain, Bar-Neeus the bosun, Selvo Arenim the quartermaster, who sells scrolls, a cook, two lookouts and the boy who mixes the paint. They are Argonian, Khajiit and Dunmer.",
+     "text": "Argonian, Khajiit and Dunmer pirates under their captain, One-Eye, with a Dunmer quartermaster and an Argonian bosun.",
      "tier": "EXTRAPOLATED",
      "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
-      },
       {
        "kind": "dossier",
        "title": "story/lore/regions/waters.md",
@@ -8989,41 +9081,47 @@
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: the painted house and the street beneath it"
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "UESP search of the Lore namespace for 'Aphon Belvedere' found no page (2026-11-08): a Project Tamriel name"
+      },
+      {
+       "kind": "map",
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell -35,-92"
+      },
+      {
+       "kind": "reasoning",
+       "title": "owner, story explorer notes 37, 42 and 43 (2026-11-17): Aphon Isle is the Brethren's seat, Skeith Isle their outpost; no captives; Brethren places let a member in; story/design/quests/lines/pirates.md",
+       "locator": "story/design/quests/lines/pirates.md"
       }
      ]
     },
     {
      "aspect": "economy",
-     "text": "The Brethren take prize cargoes from the Topal Bay Company, lay them up in Kelp-Mouth Cave and sell them up Bramman's river at Alten Corimont.",
+     "text": "The pirates take prize cargoes from the Topal Bay Company's ships, store them in Kelp-Mouth Cave and sell them up Bramman's river at Alten Corimont.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "§10 the spine"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/waters.md",
-       "locator": "story/lore/regions/waters.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: the painted house and the street beneath it"
+       "kind": "reasoning",
+       "title": "owner, story explorer notes 37, 42 and 43 (2026-11-17): Aphon Isle is the Brethren's seat, Skeith Isle their outpost; no captives; Brethren places let a member in; story/design/quests/lines/pirates.md",
+       "locator": "story/design/quests/lines/pirates.md"
       }
      ]
     },
     {
      "aspect": "faith",
-     "text": "The crews swear by a figurehead at the head of the stair. The governor's small shrine to the Nine is still in the wall, as nine soft white lumps.",
+     "text": "The crews swear by a figurehead set at the head of the stair. The small Nine shrine of the old retreat still stands, untended.",
      "tier": "EXTRAPOLATED",
      "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
-      },
       {
        "kind": "dossier",
        "title": "story/lore/regions/waters.md",
@@ -9031,20 +9129,30 @@
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: the painted house and the street beneath it"
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "UESP search of the Lore namespace for 'Aphon Belvedere' found no page (2026-11-08): a Project Tamriel name"
+      },
+      {
+       "kind": "map",
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell -35,-92"
+      },
+      {
+       "kind": "reasoning",
+       "title": "owner, story explorer notes 37, 42 and 43 (2026-11-17): Aphon Isle is the Brethren's seat, Skeith Isle their outpost; no captives; Brethren places let a member in; story/design/quests/lines/pirates.md",
+       "locator": "story/design/quests/lines/pirates.md"
       }
      ]
     },
     {
      "aspect": "dangers",
-     "text": "The crews attack strangers who land without the Brethren's word, and let their own come and go.",
+     "text": "The crews attack strangers who land without the Brethren's word. They let members of Bramman's Brethren come ashore. When the player joins the Brethren, the crews make peace with the player.",
      "tier": "EXTRAPOLATED",
      "sources": [
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
-      },
       {
        "kind": "dossier",
        "title": "story/lore/regions/waters.md",
@@ -9052,28 +9160,44 @@
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: the painted house and the street beneath it"
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "UESP search of the Lore namespace for 'Aphon Belvedere' found no page (2026-11-08): a Project Tamriel name"
+      },
+      {
+       "kind": "map",
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell -35,-92"
+      },
+      {
+       "kind": "reasoning",
+       "title": "owner, story explorer notes 37, 42 and 43 (2026-11-17): Aphon Isle is the Brethren's seat, Skeith Isle their outpost; no captives; Brethren places let a member in; story/design/quests/lines/pirates.md",
+       "locator": "story/design/quests/lines/pirates.md"
       }
      ]
     },
     {
      "aspect": "hooks",
-     "text": "The bosun fights every newcomer. The cook has heard glass break behind the wall at night.",
+     "text": "The bosun fights every newcomer before the captain will see them. The captain wants the Stormwidow's letter of marque brought from Skeith Isle.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "§10 the spine"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/waters.md",
-       "locator": "story/lore/regions/waters.md"
+       "kind": "reasoning",
+       "title": "a Warden customs watch on Topal Bay; the smugglers' cave on the same isle",
+       "locator": "reasoning"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: the painted house and the street beneath it"
+       "kind": "reasoning",
+       "title": "owner, story explorer notes 37, 42 and 43 (2026-11-17): Aphon Isle is the Brethren's seat, Skeith Isle their outpost; no captives; Brethren places let a member in; story/design/quests/lines/pirates.md",
+       "locator": "story/design/quests/lines/pirates.md"
       }
      ]
     }
@@ -9094,7 +9218,7 @@
    "gives": [
     {
      "kind": "boat-stop",
-     "detail": "the ferry to Olvani, from the jetty at the landing",
+     "detail": "the Brethren's boat to Olvani",
      "count": 1
     },
     {
@@ -9104,40 +9228,25 @@
     },
     {
      "kind": "cooking-pot",
-     "detail": "the crews' hearth in the tower",
+     "detail": "the crews' hearth in the view-house",
      "count": 1
     },
     {
      "kind": "combat-foes",
-     "detail": "pirate crews on the landing, the stair and the tower, who attack strangers and not their own",
-     "count": 1,
-     "reward": "boss-chest",
-     "setting": "provoked"
+     "detail": "pirate crews on the landing and the tower, who attack strangers",
+     "count": 8,
+     "reward": "boss-chest"
     },
     {
      "kind": "combat-boss",
-     "detail": "One-Eye, the captain, in the white hall",
+     "detail": "One-Eye, the captain, in the view-house",
      "count": 1,
-     "reward": "boss-chest",
-     "setting": "provoked"
+     "reward": "boss-chest"
     },
     {
      "kind": "boss-chest",
-     "detail": "One-Eye's sea chest in the hall, with the Brethren's prize money, a pearl-handled cutlass and a chart of the bay",
+     "detail": "the captain's sea chest in the view-house",
      "count": 1
-    },
-    {
-     "kind": "combat-creature",
-     "detail": "the old tavern crab and its brood in the flooded end of Bramman's street",
-     "count": 1,
-     "reward": "unique-item",
-     "setting": "interior"
-    },
-    {
-     "kind": "unique-item",
-     "detail": "Bramman's Glass, an hourglass that teaches the power to slow the world once a day, in the street under the crag",
-     "count": 1,
-     "sharp": true
     }
    ]
   },
@@ -9151,220 +9260,287 @@
    "siting": "coast",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "A sea-drake as long as a ship shines on the roof of Kelp-Mouth Cave, with herons, crocodiles and a turtle round it, all made of blue light. The light comes up from the sea through beast-shaped holes in the floor of the pool. Bramman's Brethren store their prizes here and hang their washing under it.",
+   "summary": "Kelp-Mouth Cave is a sea cave on Aphon Isle's eastern shore, with a dry outer chamber and a flooded inner one. Bramman's Brethren keep their prize store in it.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "The floor of this cave's pool is pierced with holes in the shapes of beasts, and the sun shining up through them draws the beasts in light on the roof. Small, one overhanging brow of pale rock fringed with drying kelp.",
+     "text": "A sea-cut cave on Aphon Isle's eastern shore, on the side away from Bramman's Watch. Its outer chamber is dry; its inner chamber is flooded and reached by swimming.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
+       "kind": "dossier",
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "§10 the spine"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Soulrest",
+       "locator": "Lore:Soulrest",
+       "url": "https://en.uesp.net/wiki/Lore:Soulrest"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Black Marsh",
+       "locator": "Lore:Black Marsh",
+       "url": "https://en.uesp.net/wiki/Lore:Black_Marsh"
+      },
+      {
        "kind": "reasoning",
-       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
+       "title": "Khajiit seafarers and moon-sugar smuggling through Topal Bay (spine 10.3; Lore:Black Marsh: most Southern Sea seafarers are Khajiit); a Warden customs watch at Fort Shellmoth, off the isle (Bramman's Watch)",
+       "locator": "reasoning"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/waters.md",
-       "locator": "story/lore/regions/waters.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a stone floor cut through in the shapes of beasts"
+       "kind": "reasoning",
+       "title": "owner, story explorer notes 37, 42 and 43 (2026-11-17): Aphon Isle is the Brethren's seat, Skeith Isle their outpost; no captives; Brethren places let a member in; story/design/quests/lines/pirates.md",
+       "locator": "story/design/quests/lines/pirates.md"
       }
      ]
     },
     {
      "aspect": "history",
-     "text": "The floor was cut in the time of the xanmeers. Red Bramman's crews found it already old. The Brethren have stored prizes here since they took Aphon Isle back in 4E 196.",
+     "text": "Pirates have used the coves of Topal Bay since Red Bramman's day. The customs watch that once manned the view-house could not see this cave, which is why the Brethren chose it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "§10 the spine"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md"
+       "kind": "uesp",
+       "title": "Lore:Soulrest",
+       "locator": "Lore:Soulrest",
+       "url": "https://en.uesp.net/wiki/Lore:Soulrest"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/waters.md",
-       "locator": "story/lore/regions/waters.md"
+       "kind": "uesp",
+       "title": "Lore:Black Marsh",
+       "locator": "Lore:Black Marsh",
+       "url": "https://en.uesp.net/wiki/Lore:Black_Marsh"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a stone floor cut through in the shapes of beasts"
+       "kind": "reasoning",
+       "title": "Khajiit seafarers and moon-sugar smuggling through Topal Bay (spine 10.3; Lore:Black Marsh: most Southern Sea seafarers are Khajiit); a Warden customs watch at Fort Shellmoth, off the isle (Bramman's Watch)",
+       "locator": "reasoning"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Soulrest",
+       "locator": "Lore:Soulrest",
+       "url": "https://en.uesp.net/wiki/Lore:Soulrest"
+      },
+      {
+       "kind": "reasoning",
+       "title": "owner, story explorer notes 37, 42 and 43 (2026-11-17): Aphon Isle is the Brethren's seat, Skeith Isle their outpost; no captives; Brethren places let a member in; story/design/quests/lines/pirates.md",
+       "locator": "story/design/quests/lines/pirates.md"
       }
      ]
     },
     {
      "aspect": "present",
-     "text": "The turtle on the roof has a square dark patch in the middle of its back this month. Selvo Arenim put the store chest over that hole to hide it, and none of his crew has looked up and thought about it. The crew tells the hour by the roof, for each beast is brightest at a different time of day. The heron is breakfast.",
+     "text": "A store crew of five camps in the dry outer chamber. The store chest stands in the flooded inner chamber, reached only by swimming.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "§10 the spine"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md"
+       "kind": "uesp",
+       "title": "Lore:Soulrest",
+       "locator": "Lore:Soulrest",
+       "url": "https://en.uesp.net/wiki/Lore:Soulrest"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/waters.md",
-       "locator": "story/lore/regions/waters.md"
+       "kind": "uesp",
+       "title": "Lore:Black Marsh",
+       "locator": "Lore:Black Marsh",
+       "url": "https://en.uesp.net/wiki/Lore:Black_Marsh"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a stone floor cut through in the shapes of beasts"
+       "kind": "reasoning",
+       "title": "Khajiit seafarers and moon-sugar smuggling through Topal Bay (spine 10.3; Lore:Black Marsh: most Southern Sea seafarers are Khajiit); a Warden customs watch at Fort Shellmoth, off the isle (Bramman's Watch)",
+       "locator": "reasoning"
+      },
+      {
+       "kind": "reasoning",
+       "title": "owner, story explorer notes 37, 42 and 43 (2026-11-17): Aphon Isle is the Brethren's seat, Skeith Isle their outpost; no captives; Brethren places let a member in; story/design/quests/lines/pirates.md",
+       "locator": "story/design/quests/lines/pirates.md"
       }
      ]
     },
     {
      "aspect": "people",
-     "text": "Selvo Arenim and four sailors of Elsweyr and Black Marsh, who take turns to sleep under the heron. Another of the crew is at the Watch.",
+     "text": "Khajiit and Argonian sailors of the Brethren under a mate who answers to the quartermaster of Bramman's Watch.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "§10 the spine"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md"
+       "kind": "uesp",
+       "title": "Lore:Soulrest",
+       "locator": "Lore:Soulrest",
+       "url": "https://en.uesp.net/wiki/Lore:Soulrest"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/waters.md",
-       "locator": "story/lore/regions/waters.md"
+       "kind": "uesp",
+       "title": "Lore:Black Marsh",
+       "locator": "Lore:Black Marsh",
+       "url": "https://en.uesp.net/wiki/Lore:Black_Marsh"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a stone floor cut through in the shapes of beasts"
+       "kind": "reasoning",
+       "title": "Khajiit seafarers and moon-sugar smuggling through Topal Bay (spine 10.3; Lore:Black Marsh: most Southern Sea seafarers are Khajiit); a Warden customs watch at Fort Shellmoth, off the isle (Bramman's Watch)",
+       "locator": "reasoning"
+      },
+      {
+       "kind": "reasoning",
+       "title": "owner, story explorer notes 37, 42 and 43 (2026-11-17): Aphon Isle is the Brethren's seat, Skeith Isle their outpost; no captives; Brethren places let a member in; story/design/quests/lines/pirates.md",
+       "locator": "story/design/quests/lines/pirates.md"
       }
      ]
     },
     {
      "aspect": "economy",
-     "text": "Prize goods come in by night and go up Bramman's river to Alten Corimont.",
+     "text": "The Brethren store prize cargo here before it goes up Bramman's river to be sold at Alten Corimont.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "§10 the spine"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md"
+       "kind": "uesp",
+       "title": "Lore:Soulrest",
+       "locator": "Lore:Soulrest",
+       "url": "https://en.uesp.net/wiki/Lore:Soulrest"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/waters.md",
-       "locator": "story/lore/regions/waters.md"
+       "kind": "uesp",
+       "title": "Lore:Black Marsh",
+       "locator": "Lore:Black Marsh",
+       "url": "https://en.uesp.net/wiki/Lore:Black_Marsh"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a stone floor cut through in the shapes of beasts"
+       "kind": "reasoning",
+       "title": "Khajiit seafarers and moon-sugar smuggling through Topal Bay (spine 10.3; Lore:Black Marsh: most Southern Sea seafarers are Khajiit); a Warden customs watch at Fort Shellmoth, off the isle (Bramman's Watch)",
+       "locator": "reasoning"
+      },
+      {
+       "kind": "reasoning",
+       "title": "owner, story explorer notes 37, 42 and 43 (2026-11-17): Aphon Isle is the Brethren's seat, Skeith Isle their outpost; no captives; Brethren places let a member in; story/design/quests/lines/pirates.md",
+       "locator": "story/design/quests/lines/pirates.md"
       }
      ]
     },
     {
      "aspect": "faith",
-     "text": "The Khajiit of the crew say that the two brightest beasts belong to Jone and Jode. The Argonian cook says that they were made for Sithis, because each of them is a hole.",
+     "text": "A Khajiit charm of moon-shaped shell hangs in the cave mouth above the kelp, for the crew's safe sailing under Jone and Jode.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "§10 the spine"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md"
+       "kind": "uesp",
+       "title": "Lore:Soulrest",
+       "locator": "Lore:Soulrest",
+       "url": "https://en.uesp.net/wiki/Lore:Soulrest"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/waters.md",
-       "locator": "story/lore/regions/waters.md"
+       "kind": "uesp",
+       "title": "Lore:Black Marsh",
+       "locator": "Lore:Black Marsh",
+       "url": "https://en.uesp.net/wiki/Lore:Black_Marsh"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a stone floor cut through in the shapes of beasts"
+       "kind": "reasoning",
+       "title": "Khajiit seafarers and moon-sugar smuggling through Topal Bay (spine 10.3; Lore:Black Marsh: most Southern Sea seafarers are Khajiit); a Warden customs watch at Fort Shellmoth, off the isle (Bramman's Watch)",
+       "locator": "reasoning"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Khajiit",
+       "locator": "Lore:Khajiit",
+       "url": "https://en.uesp.net/wiki/Lore:Khajiit"
       }
      ]
     },
     {
      "aspect": "dangers",
-     "text": "The crew, the slaughterfish in the pool and the sea-drake under it.",
+     "text": "The crew who guard the store fight intruders who come in without the Brethren's word. The flooded inner chamber is a long swim, with slaughterfish in the water. The crew let members of Bramman's Brethren in. After the player joins the Brethren, the crews are at peace with the player.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "§10 the spine"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md"
+       "kind": "uesp",
+       "title": "Lore:Soulrest",
+       "locator": "Lore:Soulrest",
+       "url": "https://en.uesp.net/wiki/Lore:Soulrest"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/waters.md",
-       "locator": "story/lore/regions/waters.md"
+       "kind": "uesp",
+       "title": "Lore:Black Marsh",
+       "locator": "Lore:Black Marsh",
+       "url": "https://en.uesp.net/wiki/Lore:Black_Marsh"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a stone floor cut through in the shapes of beasts"
+       "kind": "reasoning",
+       "title": "Khajiit seafarers and moon-sugar smuggling through Topal Bay (spine 10.3; Lore:Black Marsh: most Southern Sea seafarers are Khajiit); a Warden customs watch at Fort Shellmoth, off the isle (Bramman's Watch)",
+       "locator": "reasoning"
+      },
+      {
+       "kind": "reasoning",
+       "title": "owner, story explorer notes 37, 42 and 43 (2026-11-17): Aphon Isle is the Brethren's seat, Skeith Isle their outpost; no captives; Brethren places let a member in; story/design/quests/lines/pirates.md",
+       "locator": "story/design/quests/lines/pirates.md"
       }
      ]
     },
     {
      "aspect": "hooks",
-     "text": "Selvo thinks that the store chest is well hidden. The largest hole is a long-legged bird that none of the crew can put a name to.",
+     "text": "The store chest in the flooded inner chamber, where the captain keeps the prize silver and her papers.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "§10 the spine"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md"
+       "kind": "uesp",
+       "title": "Lore:Soulrest",
+       "locator": "Lore:Soulrest",
+       "url": "https://en.uesp.net/wiki/Lore:Soulrest"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/waters.md",
-       "locator": "story/lore/regions/waters.md"
+       "kind": "uesp",
+       "title": "Lore:Black Marsh",
+       "locator": "Lore:Black Marsh",
+       "url": "https://en.uesp.net/wiki/Lore:Black_Marsh"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a stone floor cut through in the shapes of beasts"
+       "kind": "reasoning",
+       "title": "Khajiit seafarers and moon-sugar smuggling through Topal Bay (spine 10.3; Lore:Black Marsh: most Southern Sea seafarers are Khajiit); a Warden customs watch at Fort Shellmoth, off the isle (Bramman's Watch)",
+       "locator": "reasoning"
+      },
+      {
+       "kind": "reasoning",
+       "title": "owner, story explorer notes 37, 42 and 43 (2026-11-17): Aphon Isle is the Brethren's seat, Skeith Isle their outpost; no captives; Brethren places let a member in; story/design/quests/lines/pirates.md",
+       "locator": "story/design/quests/lines/pirates.md"
       }
      ]
     }
@@ -9380,230 +9556,331 @@
    "gives": [
     {
      "kind": "combat-foes",
-     "detail": "four Brethren sailors in the dry chamber",
-     "count": 1,
+     "detail": "Brethren store crew in the dry outer chamber",
+     "count": 4,
      "reward": "treasure"
     },
     {
      "kind": "combat-boss",
-     "detail": "Selvo Arenim, quartermaster of the Brethren, at the card table in the dry chamber",
+     "detail": "the store's mate in the dry outer chamber",
      "count": 1,
      "reward": "boss-chest"
     },
     {
      "kind": "boss-chest",
-     "detail": "the store chest, standing on the pool's floor over the turtle, with the Brethren's prizes and One-Eye's copy of the Stormwidow's letter in a sealed jar",
+     "detail": "the store chest in the flooded inner chamber, reached by swimming",
      "count": 1
     },
     {
      "kind": "treasure",
-     "detail": "the crew's packs under the bunks in the dry chamber",
-     "count": 1
+     "detail": "the crew's packs by their fire",
+     "count": 2
     },
     {
      "kind": "combat-creature",
-     "detail": "slaughterfish in the pool and a sea-drake in the drowned hall below it",
+     "detail": "slaughterfish in the inner pool",
      "count": 1,
-     "reward": "unique-item"
+     "reward": "treasure"
     },
     {
      "kind": "harvest-common",
-     "detail": "kelp from the brow, and clams on the sand below the pool",
+     "detail": "kelp and clams at the cave mouth",
      "count": 1
-    },
-    {
-     "kind": "unique-item",
-     "detail": "the Little Turtle, a light stone shield, on the sand of the drowned hall under the turtle-shaped hole",
-     "count": 1,
-     "sharp": true
     }
-   ],
-   "place_kind_id": "cave"
+   ]
   },
   {
    "id": "shipwreck-m30-m91",
    "name": "The Grey Heron",
    "status": "sunken",
-   "held_by": "Olvani's divers, who use her for a larder",
+   "held_by": "Unclaimed; salvagers visit it",
    "population": 0,
    "footprint_radius_m": 30,
    "siting": "seabed",
    "danger_band_id": "D2",
    "importance": 1,
-   "summary": "The Grey Heron went down off Gideon's river with a cargo of wine and iron. The iron bars broke loose and smashed the casks, and the hold filled with wine that has never got out. The divers of Olvani found that an eel hung in it for a month comes out as dark as a plum and is the best thing on the coast to eat.",
+   "summary": "The Grey Heron is the wreck of a Leyawiin merchantman that struck the bar off Gideon's estuary in the last years before the secession. It lies on the floor of Topal Bay with part of its Cyrodiilic cargo still in the hold.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "The hold of this wreck is full of red wine, and the marsh divers of Olvani use it for a larder, hung from end to end with eels. None above the water; on the bay floor, a low broken hull with a heron's head.",
+     "text": "The Grey Heron is a Leyawiin merchantman that sank off Gideon's estuary and now lies on the floor of Topal Bay.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
+       "kind": "dossier",
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "§10 the spine"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Gideon",
+       "locator": "Lore:Gideon",
+       "url": "https://en.uesp.net/wiki/Lore:Gideon"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Leyawiin",
+       "locator": "Lore:Leyawiin",
+       "url": "https://en.uesp.net/wiki/Lore:Leyawiin"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Fourth Era",
+       "locator": "Lore:Fourth Era",
+       "url": "https://en.uesp.net/wiki/Lore:Fourth_Era"
+      },
+      {
        "kind": "reasoning",
-       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/waters.md",
-       "locator": "story/lore/regions/waters.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/ecology-encounters-loot.md",
-       "locator": "story/lore/topics/ecology-encounters-loot.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a hold that has not lost its wine, and eels cured in it"
+       "title": "Leyawiin and Gideon both lie on Topal Bay; Imperial and Company ships sailed here only before the secession (spine 10.3)",
+       "locator": "reasoning"
       }
      ]
     },
     {
      "aspect": "history",
-     "text": "She traded across Topal Bay from Leyawiin to Gideon in the last years before the secession and struck the bar in a gale. Olvani's divers hung the first eels in her a generation ago.",
+     "text": "The Grey Heron carried wine and iron across Topal Bay from Leyawiin to Gideon in the last years of Imperial shipping before the secession. It struck the sand-bar off the estuary in a gale and went down with most of its cargo. The bar is a long white ridge under the water. Her keel cut a furrow across it, and her casks lie along the furrow, one after another, down to the hull.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "story/lore/regions/waters.md",
-       "locator": "story/lore/regions/waters.md"
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "§10 the spine"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/ecology-encounters-loot.md",
-       "locator": "story/lore/topics/ecology-encounters-loot.md"
+       "kind": "uesp",
+       "title": "Lore:Gideon",
+       "locator": "Lore:Gideon",
+       "url": "https://en.uesp.net/wiki/Lore:Gideon"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a hold that has not lost its wine, and eels cured in it"
+       "kind": "uesp",
+       "title": "Lore:Leyawiin",
+       "locator": "Lore:Leyawiin",
+       "url": "https://en.uesp.net/wiki/Lore:Leyawiin"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Fourth Era",
+       "locator": "Lore:Fourth Era",
+       "url": "https://en.uesp.net/wiki/Lore:Fourth_Era"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Leyawiin and Gideon both lie on Topal Bay; Imperial and Company ships sailed here only before the secession (spine 10.3)",
+       "locator": "reasoning"
       }
      ]
     },
     {
      "aspect": "present",
-     "text": "Two strangers have moved into the stern cabin and are cutting the eel lines to get at the iron. The divers are angry and would like them gone. Olvani's divers go down in pairs, and the first to begin to sing is pulled up.",
+     "text": "Olvani's divers have worked the wreck and hauled up the wine casks and iron bars they could reach. Part of the cargo is still in the hold, behind beams too heavy to shift.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "story/lore/regions/waters.md",
-       "locator": "story/lore/regions/waters.md"
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "§10 the spine"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/ecology-encounters-loot.md",
-       "locator": "story/lore/topics/ecology-encounters-loot.md"
+       "kind": "uesp",
+       "title": "Lore:Gideon",
+       "locator": "Lore:Gideon",
+       "url": "https://en.uesp.net/wiki/Lore:Gideon"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a hold that has not lost its wine, and eels cured in it"
+       "kind": "uesp",
+       "title": "Lore:Leyawiin",
+       "locator": "Lore:Leyawiin",
+       "url": "https://en.uesp.net/wiki/Lore:Leyawiin"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Fourth Era",
+       "locator": "Lore:Fourth Era",
+       "url": "https://en.uesp.net/wiki/Lore:Fourth_Era"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Leyawiin and Gideon both lie on Topal Bay; Imperial and Company ships sailed here only before the secession (spine 10.3)",
+       "locator": "reasoning"
       }
      ]
     },
     {
      "aspect": "people",
-     "text": "None. Two divers of Olvani come out by punt.",
+     "text": "It is uninhabited. Two of Olvani's divers come out by punt, and the fishers mark the spot with a float.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "story/lore/regions/waters.md",
-       "locator": "story/lore/regions/waters.md"
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "§10 the spine"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/ecology-encounters-loot.md",
-       "locator": "story/lore/topics/ecology-encounters-loot.md"
+       "kind": "uesp",
+       "title": "Lore:Gideon",
+       "locator": "Lore:Gideon",
+       "url": "https://en.uesp.net/wiki/Lore:Gideon"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a hold that has not lost its wine, and eels cured in it"
+       "kind": "uesp",
+       "title": "Lore:Leyawiin",
+       "locator": "Lore:Leyawiin",
+       "url": "https://en.uesp.net/wiki/Lore:Leyawiin"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Fourth Era",
+       "locator": "Lore:Fourth Era",
+       "url": "https://en.uesp.net/wiki/Lore:Fourth_Era"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Leyawiin and Gideon both lie on Topal Bay; Imperial and Company ships sailed here only before the secession (spine 10.3)",
+       "locator": "reasoning"
       }
      ]
     },
     {
      "aspect": "economy",
-     "text": "Heron eel is sold in Gideon by the slice. The divers do not say where it is cured.",
+     "text": "Cyrodiilic wine casks and iron bars still lie in the ship's hold, and the divers have brought up a few.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "story/lore/regions/waters.md",
-       "locator": "story/lore/regions/waters.md"
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "§10 the spine"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/ecology-encounters-loot.md",
-       "locator": "story/lore/topics/ecology-encounters-loot.md"
+       "kind": "uesp",
+       "title": "Lore:Gideon",
+       "locator": "Lore:Gideon",
+       "url": "https://en.uesp.net/wiki/Lore:Gideon"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a hold that has not lost its wine, and eels cured in it"
+       "kind": "uesp",
+       "title": "Lore:Leyawiin",
+       "locator": "Lore:Leyawiin",
+       "url": "https://en.uesp.net/wiki/Lore:Leyawiin"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Fourth Era",
+       "locator": "Lore:Fourth Era",
+       "url": "https://en.uesp.net/wiki/Lore:Fourth_Era"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Leyawiin and Gideon both lie on Topal Bay; Imperial and Company ships sailed here only before the secession (spine 10.3)",
+       "locator": "reasoning"
       }
      ]
     },
     {
      "aspect": "faith",
-     "text": "The divers tie a reed knot for Sithis to the heron's neck before they go in. An older charm for Dibella, of shell and copper, is tied beside it.",
+     "text": "A Nibenese sailor's Dibella charm of shell and copper is tied to the stern post, where the last of the crew left it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "story/lore/regions/waters.md",
-       "locator": "story/lore/regions/waters.md"
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "§10 the spine"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/ecology-encounters-loot.md",
-       "locator": "story/lore/topics/ecology-encounters-loot.md"
+       "kind": "uesp",
+       "title": "Lore:Gideon",
+       "locator": "Lore:Gideon",
+       "url": "https://en.uesp.net/wiki/Lore:Gideon"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a hold that has not lost its wine, and eels cured in it"
+       "kind": "uesp",
+       "title": "Lore:Leyawiin",
+       "locator": "Lore:Leyawiin",
+       "url": "https://en.uesp.net/wiki/Lore:Leyawiin"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Fourth Era",
+       "locator": "Lore:Fourth Era",
+       "url": "https://en.uesp.net/wiki/Lore:Fourth_Era"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Leyawiin and Gideon both lie on Topal Bay; Imperial and Company ships sailed here only before the secession (spine 10.3)",
+       "locator": "reasoning"
       }
      ]
     },
     {
      "aspect": "dangers",
-     "text": "Slaughterfish that come for the eels, beams that have slipped, and the two strangers.",
+     "text": "Slaughterfish nest in the hold, and a visitor caught among the fallen beams can run out of breath before finding the way back up.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "story/lore/regions/waters.md",
-       "locator": "story/lore/regions/waters.md"
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "§10 the spine"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/ecology-encounters-loot.md",
-       "locator": "story/lore/topics/ecology-encounters-loot.md"
+       "kind": "uesp",
+       "title": "Lore:Gideon",
+       "locator": "Lore:Gideon",
+       "url": "https://en.uesp.net/wiki/Lore:Gideon"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a hold that has not lost its wine, and eels cured in it"
+       "kind": "uesp",
+       "title": "Lore:Leyawiin",
+       "locator": "Lore:Leyawiin",
+       "url": "https://en.uesp.net/wiki/Lore:Leyawiin"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Fourth Era",
+       "locator": "Lore:Fourth Era",
+       "url": "https://en.uesp.net/wiki/Lore:Fourth_Era"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Leyawiin and Gideon both lie on Topal Bay; Imperial and Company ships sailed here only before the secession (spine 10.3)",
+       "locator": "reasoning"
       }
      ]
     },
     {
      "aspect": "hooks",
-     "text": "A Gideon family has been waiting for its wine since before the secession. The captain's chest in the stern cabin is still locked.",
+     "text": "The captain's chest still in the stern cabin, the iron Olvani's divers cannot lift or a Gideon family's wine that never arrived.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "story/lore/regions/waters.md",
-       "locator": "story/lore/regions/waters.md"
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "§10 the spine"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/ecology-encounters-loot.md",
-       "locator": "story/lore/topics/ecology-encounters-loot.md"
+       "kind": "uesp",
+       "title": "Lore:Gideon",
+       "locator": "Lore:Gideon",
+       "url": "https://en.uesp.net/wiki/Lore:Gideon"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a hold that has not lost its wine, and eels cured in it"
+       "kind": "uesp",
+       "title": "Lore:Leyawiin",
+       "locator": "Lore:Leyawiin",
+       "url": "https://en.uesp.net/wiki/Lore:Leyawiin"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Fourth Era",
+       "locator": "Lore:Fourth Era",
+       "url": "https://en.uesp.net/wiki/Lore:Fourth_Era"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Leyawiin and Gideon both lie on Topal Bay; Imperial and Company ships sailed here only before the secession (spine 10.3)",
+       "locator": "reasoning"
       }
      ]
     }
@@ -9618,25 +9895,19 @@
    "gives": [
     {
      "kind": "combat-creature",
-     "detail": "slaughterfish that have come in after the eels",
+     "detail": "slaughterfish in the hold",
      "count": 1,
      "reward": "treasure"
     },
     {
      "kind": "treasure",
-     "detail": "iron ingots under the beams, and whole casks of old Nibenay red",
-     "count": 1
+     "detail": "Cyrodiilic wine casks and iron ingots in the hold",
+     "count": 3
     },
     {
      "kind": "fishing",
      "detail": "clams on the sand round the hull",
      "count": 1
-    },
-    {
-     "kind": "harvest-rare",
-     "detail": "Heron eels, a food that strengthens health and stamina for a day, on the lines in the hold",
-     "count": 1,
-     "sharp": true
     }
    ],
    "at": {
@@ -9655,186 +9926,204 @@
    "id": "shipwreck-m36-m95",
    "name": "The Sallow Anne",
    "status": "sunken",
-   "held_by": "none: salvagers from Aphon and Soulrest",
+   "held_by": "Unclaimed; salvagers visit it",
    "population": 0,
    "footprint_radius_m": 30,
    "siting": "seabed",
    "danger_band_id": "D2",
    "importance": 1,
-   "summary": "The Sallow Anne went into the gap between two rocks at full sail with rivals behind her. Her side opened, and the bolts of silk that she carried ran out and wound round the rocks, the masts and the ship. She never reached the bottom. She hangs there still, with silk all round her and herons nesting on top.",
+   "summary": "The Sallow Anne is a smuggler's sloop wrecked on the rocks off Aphon Isle while a rival crew chased it. Its moon sugar and Valenwood silk lie in the hold, and its captain's strongbox has never been found.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "A smuggler's ship is slung between two sea stacks in a hammock of her own silk, with her bow just dipped in the water. Medium, one sloop slung between two sea stacks in swags of yellow silk.",
+     "text": "The Sallow Anne is a Khajiit smuggler's sloop that was wrecked on the rocks off Aphon Isle.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
+       "kind": "dossier",
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "§10 the spine"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Black Marsh",
+       "locator": "Lore:Black Marsh",
+       "url": "https://en.uesp.net/wiki/Lore:Black_Marsh"
+      },
+      {
        "kind": "reasoning",
-       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/waters.md",
-       "locator": "story/lore/regions/waters.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: the silk and the hanging ship"
+       "title": "Khajiit crews and moon-sugar smuggling by sea from Senchal; Valenwood silk by sea (spine 10.3); no Argonian navy, so a smuggler runs from a rival crew (spine-conflicts)",
+       "locator": "reasoning"
       }
      ]
     },
     {
      "aspect": "history",
-     "text": "She was a sloop bought in Leyawiin by a crew from Senchal, running moon sugar and silk into Topal Bay. Rivals chased her onto the stacks some years ago. One of her crew must have lived long enough to climb up and sew.",
+     "text": "The Sallow Anne was a sloop bought in Leyawiin by a Khajiit crew from Senchal, running moon sugar and Valenwood silk into Topal Bay. A rival crew chased it onto the rocks off Aphon some years ago, and none of its crew came ashore.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "story/lore/regions/waters.md",
-       "locator": "story/lore/regions/waters.md"
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "§10 the spine"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
+       "kind": "uesp",
+       "title": "Lore:Black Marsh",
+       "locator": "Lore:Black Marsh",
+       "url": "https://en.uesp.net/wiki/Lore:Black_Marsh"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: the silk and the hanging ship"
+       "kind": "reasoning",
+       "title": "Khajiit crews and moon-sugar smuggling by sea from Senchal; Valenwood silk by sea (spine 10.3); no Argonian navy, so a smuggler runs from a rival crew (spine-conflicts)",
+       "locator": "reasoning"
       }
      ]
     },
     {
      "aspect": "present",
-     "text": "The rival crew who chased her have come back with scaffold poles and a sailmaker who is to cut her down. Khajiit crews who pass her dip a yellow flag. Divers from Aphon will not cut the lowest swag, because the ship hangs on it.",
+     "text": "Divers from Aphon and Soulrest have searched the wreck. The Kelp-Mouth crew are still looking for the captain's strongbox, which has never been found.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "story/lore/regions/waters.md",
-       "locator": "story/lore/regions/waters.md"
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "§10 the spine"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
+       "kind": "uesp",
+       "title": "Lore:Black Marsh",
+       "locator": "Lore:Black Marsh",
+       "url": "https://en.uesp.net/wiki/Lore:Black_Marsh"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: the silk and the hanging ship"
+       "kind": "reasoning",
+       "title": "Khajiit crews and moon-sugar smuggling by sea from Senchal; Valenwood silk by sea (spine 10.3); no Argonian navy, so a smuggler runs from a rival crew (spine-conflicts)",
+       "locator": "reasoning"
       }
      ]
     },
     {
      "aspect": "people",
-     "text": "None live aboard. Two Argonian sisters from Soulrest come by punt and unpick loose silk from the lower folds to line egg-baskets.",
+     "text": "It is uninhabited. Aphon fishers dive for the silk, moon sugar and skooma flasks they can sell, and a smuggler from the bay comes now and then to search.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "story/lore/regions/waters.md",
-       "locator": "story/lore/regions/waters.md"
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "§10 the spine"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
+       "kind": "uesp",
+       "title": "Lore:Black Marsh",
+       "locator": "Lore:Black Marsh",
+       "url": "https://en.uesp.net/wiki/Lore:Black_Marsh"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: the silk and the hanging ship"
+       "kind": "reasoning",
+       "title": "Khajiit crews and moon-sugar smuggling by sea from Senchal; Valenwood silk by sea (spine 10.3); no Argonian navy, so a smuggler runs from a rival crew (spine-conflicts)",
+       "locator": "reasoning"
       }
      ]
     },
     {
      "aspect": "economy",
-     "text": "A yard of the silk buys supper in Soulrest. The best of it goes to egg-tenders, who like its warmth.",
+     "text": "Its hold carried moon sugar, skooma flasks and bolts of Valenwood silk, some of it still wrapped in oilcloth.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "story/lore/regions/waters.md",
-       "locator": "story/lore/regions/waters.md"
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "§10 the spine"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
+       "kind": "uesp",
+       "title": "Lore:Black Marsh",
+       "locator": "Lore:Black Marsh",
+       "url": "https://en.uesp.net/wiki/Lore:Black_Marsh"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: the silk and the hanging ship"
+       "kind": "reasoning",
+       "title": "Khajiit crews and moon-sugar smuggling by sea from Senchal; Valenwood silk by sea (spine 10.3); no Argonian navy, so a smuggler runs from a rival crew (spine-conflicts)",
+       "locator": "reasoning"
       }
      ]
     },
     {
      "aspect": "faith",
-     "text": "The sisters leave a fish on the bow for the herons. A tin cup of coins for Jone and Jode is wedged by the helm.",
+     "text": "A tin cup of offering-coins for Jone and Jode is wedged below the helm, where the Khajiit crew left it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "story/lore/regions/waters.md",
-       "locator": "story/lore/regions/waters.md"
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "§10 the spine"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
+       "kind": "uesp",
+       "title": "Lore:Black Marsh",
+       "locator": "Lore:Black Marsh",
+       "url": "https://en.uesp.net/wiki/Lore:Black_Marsh"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: the silk and the hanging ship"
+       "kind": "reasoning",
+       "title": "Khajiit crews and moon-sugar smuggling by sea from Senchal; Valenwood silk by sea (spine 10.3); no Argonian navy, so a smuggler runs from a rival crew (spine-conflicts)",
+       "locator": "reasoning"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Khajiit",
+       "locator": "Lore:Khajiit",
+       "url": "https://en.uesp.net/wiki/Lore:Khajiit"
       }
      ]
     },
     {
      "aspect": "dangers",
-     "text": "The climb, the drop, the fish at the bottom.",
+     "text": "Slaughterfish rest in the shade of the cleft. The way into the hold is long enough for a diver to drown.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "story/lore/regions/waters.md",
-       "locator": "story/lore/regions/waters.md"
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "§10 the spine"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
+       "kind": "uesp",
+       "title": "Lore:Black Marsh",
+       "locator": "Lore:Black Marsh",
+       "url": "https://en.uesp.net/wiki/Lore:Black_Marsh"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: the silk and the hanging ship"
+       "kind": "reasoning",
+       "title": "Khajiit crews and moon-sugar smuggling by sea from Senchal; Valenwood silk by sea (spine 10.3); no Argonian navy, so a smuggler runs from a rival crew (spine-conflicts)",
+       "locator": "reasoning"
       }
      ]
     },
     {
      "aspect": "hooks",
-     "text": "The strongbox was sewn in with very small stitches, and none of the crew was ever found. The Brethren at Kelp-Mouth would pay for what is in the strongbox.",
+     "text": "The captain's strongbox is wedged somewhere in the cleft. The rival crew who sank the sloop are still on the bay, and Bramman's Brethren from Kelp-Mouth Cave want the cargo first.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "story/lore/regions/waters.md",
-       "locator": "story/lore/regions/waters.md"
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "§10 the spine"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
+       "kind": "uesp",
+       "title": "Lore:Black Marsh",
+       "locator": "Lore:Black Marsh",
+       "url": "https://en.uesp.net/wiki/Lore:Black_Marsh"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: the silk and the hanging ship"
+       "kind": "reasoning",
+       "title": "Khajiit crews and moon-sugar smuggling by sea from Senchal; Valenwood silk by sea (spine 10.3); no Argonian navy, so a smuggler runs from a rival crew (spine-conflicts)",
+       "locator": "reasoning"
       }
      ]
     }
@@ -9849,20 +10138,14 @@
    "gives": [
     {
      "kind": "combat-creature",
-     "detail": "slaughterfish in the drowned bow",
+     "detail": "slaughterfish in the rock cleft",
      "count": 1,
      "reward": "treasure"
     },
     {
      "kind": "treasure",
-     "detail": "oilcloth bundles still lashed in the hold, with whole bolts of silk, moon sugar and skooma",
-     "count": 1
-    },
-    {
-     "kind": "unique-item",
-     "detail": "Anne's Gloves, which make thieving hands lighter, in the captain's strongbox in the highest fold",
-     "count": 1,
-     "sharp": true
+     "detail": "oilcloth bundles of Valenwood silk and moon sugar in the hold",
+     "count": 2
     }
    ]
   },
@@ -9870,186 +10153,194 @@
    "id": "fort-shellmoth",
    "name": "Fort Shellmoth",
    "status": "garrisoned",
-   "held_by": "a small garrison of the Archwardens",
+   "held_by": "A small garrison of the Archwardens, Archein-descended",
    "population": 8,
    "footprint_radius_m": 40,
    "siting": "coast",
    "danger_band_id": "D1",
    "importance": 3,
-   "summary": "Fort Shellmoth crosses the mouth of Soulrest's harbour on three arches. Ships use two. The third belongs to a giant clam, which stands a little open, day and night. What is put in its mouth comes out in a year coated in pearl. The soldiers of Shellmoth wear helmets that shine like the inside of a shell.",
+   "summary": "Fort Shellmoth is an Imperial-built coastal fort near Soulrest. The Archwardens man it as a harbour watch and customs station.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "A clam as wide as a city gate fills one arch of this fort, and the garrison hang their helmets in it to be turned to pearl. Large, one wall on three arches across a harbour mouth, a clam filling the middle one.",
+     "text": "A small stone fort at the mouth of Topal Bay near Soulrest, one of the '-moth' forts.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "reasoning",
-       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/soulrest.md",
-       "locator": "story/lore/soulrest.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
+       "kind": "extrapolation",
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a clam that size, and the pearling of helmets"
+       "title": "story/lore/extrapolation/settlement-register.md",
+       "locator": "story/lore/extrapolation/settlement-register.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "UESP search of the Lore namespace for 'Fort Shellmoth' found no page (2026-11-08): a Project Tamriel name"
+      },
+      {
+       "kind": "map",
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell -26,-108"
       }
      ]
     },
     {
      "aspect": "history",
-     "text": "It is one of the '-moth' forts, built to guard the approach to Soulrest. The Legion left at the secession. The harbour watch whom One-Eye drove from Aphon Isle in 4E 196 now serve here and still miss the view.",
+     "text": "The Legion built it to guard the harbour approach to Soulrest. Its Imperial garrison left at the secession, and since then Archein families have garrisoned it in the Archwardens' name.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "story/lore/soulrest.md",
-       "locator": "story/lore/soulrest.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a clam that size, and the pearling of helmets"
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "§10 the spine"
       }
      ]
     },
     {
      "aspect": "present",
-     "text": "The clam has closed by the width of a hand since midsummer. Something is caught in its hinge, and it is not the usual goat. A recruit gives up his helmet on his first day and goes bareheaded for a year, until it comes out pearled.",
+     "text": "Eight soldiers log shipping and collect tolls; they co-operate with Soulrest's merchant council.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/soulrest.md",
-       "locator": "story/lore/soulrest.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
+       "kind": "extrapolation",
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a clam that size, and the pearling of helmets"
+       "title": "story/lore/extrapolation/settlement-register.md",
+       "locator": "story/lore/extrapolation/settlement-register.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "UESP search of the Lore namespace for 'Fort Shellmoth' found no page (2026-11-08): a Project Tamriel name"
+      },
+      {
+       "kind": "map",
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell -26,-108"
       }
      ]
     },
     {
      "aspect": "people",
-     "text": "A captain, a sergeant with a pearl breastplate and rheumatism, five soldiers of Archein family and a Khajiit pilot.",
+     "text": "Argonian soldiers of Archein descent garrison the fort, with a Khajiit pilot.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/soulrest.md",
-       "locator": "story/lore/soulrest.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
+       "kind": "extrapolation",
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a clam that size, and the pearling of helmets"
+       "title": "story/lore/extrapolation/settlement-register.md",
+       "locator": "story/lore/extrapolation/settlement-register.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "UESP search of the Lore namespace for 'Fort Shellmoth' found no page (2026-11-08): a Project Tamriel name"
+      },
+      {
+       "kind": "map",
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell -26,-108"
       }
      ]
     },
     {
      "aspect": "economy",
-     "text": "They guide ships in, and are fed by Soulrest for it. Pearl chips swept up under the middle trap buy the wine.",
+     "text": "The garrison collects tolls and runs a ferry for its own needs.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/soulrest.md",
-       "locator": "story/lore/soulrest.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
+       "kind": "extrapolation",
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a clam that size, and the pearling of helmets"
+       "title": "story/lore/extrapolation/settlement-register.md",
+       "locator": "story/lore/extrapolation/settlement-register.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "UESP search of the Lore namespace for 'Fort Shellmoth' found no page (2026-11-08): a Project Tamriel name"
+      },
+      {
+       "kind": "map",
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell -26,-108"
       }
      ]
     },
     {
      "aspect": "faith",
-     "text": "Argonian soldiers touch the doorpost by the kitchen for Sithis, and there is a cupboard shrine to the Nine for the others.",
+     "text": "The soldiers honour Sithis and tend a small shrine to the Nine.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/soulrest.md",
-       "locator": "story/lore/soulrest.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
+       "kind": "extrapolation",
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a clam that size, and the pearling of helmets"
+       "title": "story/lore/extrapolation/settlement-register.md",
+       "locator": "story/lore/extrapolation/settlement-register.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "UESP search of the Lore namespace for 'Fort Shellmoth' found no page (2026-11-08): a Project Tamriel name"
+      },
+      {
+       "kind": "map",
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell -26,-108"
       }
      ]
     },
     {
      "aspect": "dangers",
-     "text": "Pirates try the landing on dark nights. Slaughterfish live on what the clam drops.",
+     "text": "Bay pirates test the fort's landing at night, and slaughterfish crowd the rocks below its sea wall.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "story/lore/soulrest.md",
-       "locator": "story/lore/soulrest.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a clam that size, and the pearling of helmets"
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "§10 the spine"
       }
      ]
     },
     {
      "aspect": "hooks",
-     "text": "The boot by the hinge belongs to a pearl thief from Soulrest, and he has a brother in the garrison. The commander's sword can be seen in the great pearl.",
+     "text": "A smuggler in the lock-up, a missing log or a captain bribed.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/soulrest.md",
-       "locator": "story/lore/soulrest.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
+       "kind": "extrapolation",
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a clam that size, and the pearling of helmets"
+       "title": "story/lore/extrapolation/settlement-register.md",
+       "locator": "story/lore/extrapolation/settlement-register.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "UESP search of the Lore namespace for 'Fort Shellmoth' found no page (2026-11-08): a Project Tamriel name"
+      },
+      {
+       "kind": "map",
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell -26,-108"
       }
      ]
     }
@@ -10070,33 +10361,22 @@
    "gives": [
     {
      "kind": "trader-blacksmith",
-     "detail": "the quartermaster at the forge, who sells arrows, steel weapons and pearled armour with a flaw in the lustre",
+     "detail": "the garrison quartermaster: arrows, steel weapons and armour",
      "count": 1
     },
     {
      "kind": "forge",
-     "detail": "the fort's forge and anvil, in the long corridor",
+     "detail": "the fort's forge and anvil",
      "count": 1
     },
     {
      "kind": "free-bed",
-     "detail": "a barracks bunk over the third arch",
+     "detail": "a barracks bunk",
      "count": 1
     },
     {
      "kind": "trainer",
-     "detail": "Journeyman Heavy Armor, the sergeant, who drills recruits up and down the corridor",
-     "count": 1
-    },
-    {
-     "kind": "unique-item",
-     "detail": "the Shellmoth helm, pearl over steel, given for clearing the clam's hinge from the old guardroom",
-     "count": 1,
-     "sharp": true
-    },
-    {
-     "kind": "fishing",
-     "detail": "fishing from the quay",
+     "detail": "Journeyman Heavy Armor trainer, the fort sergeant",
      "count": 1
     }
    ]

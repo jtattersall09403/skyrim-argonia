@@ -2332,188 +2332,245 @@
   },
   {
    "id": "shipwreck-32-m62",
-   "name": "The Silt Bride",
+   "name": "Wreck of the Silt Bride",
    "status": "sunken",
-   "held_by": "the drowned captain",
+   "held_by": "Empty of the living; the drowned dead of the hold",
    "population": 0,
    "footprint_radius_m": 45,
    "siting": "seabed",
    "danger_band_id": "D4",
-   "importance": 3,
-   "summary": "Gulls nest in the stern windows of a ship that is pointing straight down. She went in under full sail and buried herself to the foremast. Under the water the rest of her stands like a tower, and the way in is at the top.",
+   "importance": 1,
+   "summary": "Wreck of the Silt Bride is a Dunmer slaver brig lost off the coast of Thorn in the late Third Era, before the Red Year. Shackles still hang in her hold and the drowned crew and captives still walk it.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "A slave ship stands on her bows on the sea floor, so that every deck is a wall and every wall a floor. Medium, a whole ship on end, with her stern gallery just clear of the waves.",
+     "text": "The Silt Bride stands on her bow on the shelf off Thorn, a short swim from shore. She was a Dres-chartered slaver of the Arnesian trade.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "reasoning",
-       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
+       "kind": "map",
+       "title": "Project Tamriel Black Marsh map (PT3-map-Black_Marsh.png)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Arnesia",
+       "locator": "Lore:Arnesia",
+       "url": "https://en.uesp.net/wiki/Lore:Arnesia"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/thorn.md",
-       "locator": "story/lore/thorn.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/thornmarsh-and-east.md",
+       "title": "Thornmarsh and the eastern seaboard",
        "locator": "story/lore/regions/thornmarsh-and-east.md"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: captives who scuttled their ship because some of them could breathe"
+       "kind": "uesp",
+       "title": "Lore:Wreck of the Silt Bride (searched 2026-11-08: no page)",
+       "locator": "no page"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Dres slaving from Thorn into the late Third Era (Lore:Thorn, Lore:Arnesia); slaver wrecks dated before the Red Year (state §10.3, Morrowind row)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md section 10"
       }
      ]
     },
     {
      "aspect": "history",
-     "text": "A slaver of House Dres in the last years of the Third Era, out of Thorn for Tear with her hold full. Eleven of the captives reached the beach. The rest swam out to the reefs and never came back to land. Argonians of the outer reefs are their descendants.",
+     "text": "A brig of the kind that carried Argonian captives out of Thorn for House Dres, and ran Arnesia's coast after the Arnesian War. She went down with captives chained in the hold in the late Third Era, before the Red Year ended the Dunmer slavers' trade here.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/thorn.md",
-       "locator": "story/lore/thorn.md"
+       "kind": "map",
+       "title": "Project Tamriel Black Marsh map (PT3-map-Black_Marsh.png)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Arnesia",
+       "locator": "Lore:Arnesia",
+       "url": "https://en.uesp.net/wiki/Lore:Arnesia"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/regions/thornmarsh-and-east.md",
+       "title": "Thornmarsh and the eastern seaboard",
        "locator": "story/lore/regions/thornmarsh-and-east.md"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: captives who scuttled their ship because some of them could breathe"
+       "kind": "reasoning",
+       "title": "Dres slaving from Thorn into the late Third Era (Lore:Thorn, Lore:Arnesia); slaver wrecks dated before the Red Year (state §10.3, Morrowind row)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md section 10"
       }
      ]
     },
     {
      "aspect": "present",
-     "text": "Divers hired by a Dunmer family in Thorn have been asking the price of a boat with no name on it. They want the captain's book before others read whose names are in it. In Thorn each family that lost a forebear on the Bride empties a cup of sea water on the doorstep on the night that she sank.",
+     "text": "The brig stands on her bow on the shelf, her stern cabin whole. Fish have taken the cabin windows.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/thorn.md",
-       "locator": "story/lore/thorn.md"
+       "kind": "map",
+       "title": "Project Tamriel Black Marsh map (PT3-map-Black_Marsh.png)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Arnesia",
+       "locator": "Lore:Arnesia",
+       "url": "https://en.uesp.net/wiki/Lore:Arnesia"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/regions/thornmarsh-and-east.md",
+       "title": "Thornmarsh and the eastern seaboard",
        "locator": "story/lore/regions/thornmarsh-and-east.md"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: captives who scuttled their ship because some of them could breathe"
+       "kind": "reasoning",
+       "title": "Dres slaving from Thorn into the late Third Era (Lore:Thorn, Lore:Arnesia); slaver wrecks dated before the Red Year (state §10.3, Morrowind row)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md section 10"
       }
      ]
     },
     {
      "aspect": "people",
-     "text": "None alive.",
+     "text": "The wreck has no living residents. The slaver crew drowned in the hold with their captives, and the shackled dead still move in the cabin and along the lower deck.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/thorn.md",
-       "locator": "story/lore/thorn.md"
+       "kind": "map",
+       "title": "Project Tamriel Black Marsh map (PT3-map-Black_Marsh.png)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Arnesia",
+       "locator": "Lore:Arnesia",
+       "url": "https://en.uesp.net/wiki/Lore:Arnesia"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/regions/thornmarsh-and-east.md",
+       "title": "Thornmarsh and the eastern seaboard",
        "locator": "story/lore/regions/thornmarsh-and-east.md"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: captives who scuttled their ship because some of them could breathe"
+       "kind": "reasoning",
+       "title": "Dres slaving from Thorn into the late Third Era (Lore:Thorn, Lore:Arnesia); slaver wrecks dated before the Red Year (state §10.3, Morrowind row)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md section 10"
       }
      ]
     },
     {
      "aspect": "economy",
-     "text": "Dres once made a fortune by this road. Wreckers from Thorn have had the silver out of the gallery and got no lower.",
+     "text": "Nothing is made here. Divers from Thorn go down for the captain's strongbox and the brass fittings, and Dunmer relic-hunters pay for anything marked with Dres colours.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/thorn.md",
-       "locator": "story/lore/thorn.md"
+       "kind": "map",
+       "title": "Project Tamriel Black Marsh map (PT3-map-Black_Marsh.png)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Arnesia",
+       "locator": "Lore:Arnesia",
+       "url": "https://en.uesp.net/wiki/Lore:Arnesia"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/regions/thornmarsh-and-east.md",
+       "title": "Thornmarsh and the eastern seaboard",
        "locator": "story/lore/regions/thornmarsh-and-east.md"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: captives who scuttled their ship because some of them could breathe"
+       "kind": "reasoning",
+       "title": "Dres slaving from Thorn into the late Third Era (Lore:Thorn, Lore:Arnesia); slaver wrecks dated before the Red Year (state §10.3, Morrowind row)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md section 10"
       }
      ]
     },
     {
      "aspect": "faith",
-     "text": "A captive scratched a tree on the wall of the slave deck, roots up. In the ship as she stands it is the right way round.",
+     "text": "Thorn's coast Argonians do not pray at the Silt Bride, because she carried their kin in chains. They leave a painted shell on the nearest shore for the captives and spit on the water over the hull.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/thorn.md",
-       "locator": "story/lore/thorn.md"
+       "kind": "map",
+       "title": "Project Tamriel Black Marsh map (PT3-map-Black_Marsh.png)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Arnesia",
+       "locator": "Lore:Arnesia",
+       "url": "https://en.uesp.net/wiki/Lore:Arnesia"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/regions/thornmarsh-and-east.md",
+       "title": "Thornmarsh and the eastern seaboard",
        "locator": "story/lore/regions/thornmarsh-and-east.md"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: captives who scuttled their ship because some of them could breathe"
+       "kind": "reasoning",
+       "title": "Dres slaving from Thorn into the late Third Era (Lore:Thorn, Lore:Arnesia); slaver wrecks dated before the Red Year (state §10.3, Morrowind row)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md section 10"
       }
      ]
     },
     {
      "aspect": "dangers",
-     "text": "Slaughterfish, falls from deck to deck, the crew's skeletons and the captain in the topmost room.",
+     "text": "Drowned crew and shackled dead in the hold, slaughterfish around the hull and a captain who keeps his strongbox. The wreck is a short swim from shore.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/thorn.md",
-       "locator": "story/lore/thorn.md"
+       "kind": "map",
+       "title": "Project Tamriel Black Marsh map (PT3-map-Black_Marsh.png)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Arnesia",
+       "locator": "Lore:Arnesia",
+       "url": "https://en.uesp.net/wiki/Lore:Arnesia"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/regions/thornmarsh-and-east.md",
+       "title": "Thornmarsh and the eastern seaboard",
        "locator": "story/lore/regions/thornmarsh-and-east.md"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: captives who scuttled their ship because some of them could breathe"
+       "kind": "reasoning",
+       "title": "Dres slaving from Thorn into the late Third Era (Lore:Thorn, Lore:Arnesia); slaver wrecks dated before the Red Year (state §10.3, Morrowind row)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md section 10"
       }
      ]
     },
     {
      "aspect": "hooks",
-     "text": "The saw is Dunmer work. A sailor of the crew passed it down through the grating, and his family in Thorn would like to know.",
+     "text": "The captain's log, still in the stern cabin, lists the Dunmer families who bought captives from Thorn; some of them still trade there. The Thorn Vicecanon wants the log, and so do the families on its pages.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/thorn.md",
-       "locator": "story/lore/thorn.md"
+       "kind": "map",
+       "title": "Project Tamriel Black Marsh map (PT3-map-Black_Marsh.png)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Arnesia",
+       "locator": "Lore:Arnesia",
+       "url": "https://en.uesp.net/wiki/Lore:Arnesia"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/regions/thornmarsh-and-east.md",
+       "title": "Thornmarsh and the eastern seaboard",
        "locator": "story/lore/regions/thornmarsh-and-east.md"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: captives who scuttled their ship because some of them could breathe"
+       "kind": "reasoning",
+       "title": "Dres slaving from Thorn into the late Third Era (Lore:Thorn, Lore:Arnesia); slaver wrecks dated before the Red Year (state §10.3, Morrowind row)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md section 10"
       }
      ]
     }
@@ -2528,220 +2585,270 @@
    "gives": [
     {
      "kind": "combat-foes",
-     "detail": "skeletons of the drowned Dunmer crew with bonemould arms, and the shackled Argonian dead as Bog Blights",
-     "count": 1,
+     "detail": "drowned slaver crew and shackled dead in the hold",
+     "count": 5,
      "reward": "boss-chest"
     },
     {
      "kind": "combat-creature",
-     "detail": "slaughterfish round the bows and in the lowest hold",
-     "count": 1,
+     "detail": "slaughterfish around the hull",
+     "count": 3,
      "reward": "boss-chest"
     },
     {
      "kind": "combat-boss",
-     "detail": "the drowned captain's skeleton in the topmost cabin, with the key",
+     "detail": "the drowned captain in the stern cabin",
      "count": 1,
      "reward": "boss-chest"
     },
     {
      "kind": "boss-chest",
-     "detail": "the captain's strongbox in the topmost cabin, with Dunmer gold and ebony",
+     "detail": "captain's strongbox",
      "count": 1
-    },
-    {
-     "kind": "spell-tome",
-     "detail": "a power given by the freed dead when the last chain on the slave deck is undone; once a day the player throws off paralysis and slowing",
-     "count": 1,
-     "sharp": true
     }
-   ],
-   "place_kind_id": "shipwreck"
+   ]
   },
   {
    "id": "shipwreck-35-m71",
-   "name": "The Brindle Gull",
+   "name": "Wreck of the Brindle Gull",
    "status": "sunken",
-   "held_by": "the drowned captain",
+   "held_by": "Ownerless; the drowned dead of the sloop",
    "population": 0,
    "footprint_radius_m": 45,
    "siting": "seabed",
    "danger_band_id": "D4",
-   "importance": 2,
-   "summary": "A swimmer who puts his head under off Kornakim sees a forest far below with a ship sailing over it. She has stood there since the night she sank. Her back broke on the way down. The bow half caught in the crowns, level and with her jib set, and the stern half went through to the forest floor.",
+   "importance": 1,
+   "summary": "Wreck of the Brindle Gull is a smuggler's sloop that went down on the Kornakim shoals running from a rival crew, with her strongbox still locked in the deckhouse.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "The sloop never reached the bottom: half of her is lodged upright in the top of a kelp forest, sails set. Medium, a sloop's topmast with a rag of brown sail standing out of a patch of fronds; below it a forest as tall as a tower.",
+     "text": "The Brindle Gull was a fast sloop on the Skeith Isle run to the Arorha shore. She lies broken over a tall rock on the Kornakim shoals, down in green water.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "reasoning",
-       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/waters.md",
-       "locator": "story/lore/regions/waters.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md"
+       "kind": "map",
+       "title": "Project Tamriel Black Marsh map (PT3-map-Black_Marsh.png)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a kelp forest tall enough to catch a ship"
+       "title": "The 4E 201 state of Argonia",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Padomaic Ocean",
+       "locator": "Lore:Padomaic Ocean",
+       "url": "https://en.uesp.net/wiki/Lore:Padomaic_Ocean"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Wreck of the Brindle Gull (searched 2026-11-08: no page)",
+       "locator": "no page"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Smugglers from Skeith Isle run untaxed goods to avoid customs, and the state's only arm on the water is the chartered Archon privateer, no navy (state §10.2); moon sugar through Elsweyr trade (state §10.3)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md section 10"
       }
      ]
     },
     {
      "aspect": "history",
-     "text": "A sloop of Skeith, built for running moon sugar past Archon. Her mate barred the crew in below and took the boat. He got as far as the beach at Kornakim.",
+     "text": "A fast sloop running untaxed goods from Skeith Isle to the Arorha shore. In recent years she ran onto the Kornakim shoals at night while a chartered Archon privateer, or a rival Skeith crew, chased her without lights.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/waters.md",
-       "locator": "story/lore/regions/waters.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md"
+       "kind": "map",
+       "title": "Project Tamriel Black Marsh map (PT3-map-Black_Marsh.png)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a kelp forest tall enough to catch a ship"
+       "title": "The 4E 201 state of Argonia",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Padomaic Ocean",
+       "locator": "Lore:Padomaic Ocean",
+       "url": "https://en.uesp.net/wiki/Lore:Padomaic_Ocean"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Smugglers from Skeith Isle run untaxed goods to avoid customs, and the state's only arm on the water is the chartered Archon privateer, no navy (state §10.2); moon sugar through Elsweyr trade (state §10.3)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md section 10"
       }
      ]
     },
     {
      "aspect": "present",
-     "text": "Rajeel-Kosh and Hasha-Jeen each claim her strongbox. Neither has told the other that he has already lost divers here. Pirates of both camps on Skeith swear their oaths elsewhere, because the mate who sank her had sworn one aboard.",
+     "text": "The hull lies broken over the top of a rock with an arch through it, bow and stern hanging down either side and kelp all round. A diver can swim through the arch and up into the stern half, the deckhouse slid onto the stern half with its hatch still shut.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/waters.md",
-       "locator": "story/lore/regions/waters.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md"
+       "kind": "map",
+       "title": "Project Tamriel Black Marsh map (PT3-map-Black_Marsh.png)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a kelp forest tall enough to catch a ship"
+       "title": "The 4E 201 state of Argonia",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Padomaic Ocean",
+       "locator": "Lore:Padomaic Ocean",
+       "url": "https://en.uesp.net/wiki/Lore:Padomaic_Ocean"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Smugglers from Skeith Isle run untaxed goods to avoid customs, and the state's only arm on the water is the chartered Archon privateer, no navy (state §10.2); moon sugar through Elsweyr trade (state §10.3)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md section 10"
       }
      ]
     },
     {
      "aspect": "people",
-     "text": "None alive.",
+     "text": "The wreck has no living residents. The smuggler crew died on the shoals, and the captain stands guard over the strongbox as a drowned dead man.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/waters.md",
-       "locator": "story/lore/regions/waters.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md"
+       "kind": "map",
+       "title": "Project Tamriel Black Marsh map (PT3-map-Black_Marsh.png)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a kelp forest tall enough to catch a ship"
+       "title": "The 4E 201 state of Argonia",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Padomaic Ocean",
+       "locator": "Lore:Padomaic Ocean",
+       "url": "https://en.uesp.net/wiki/Lore:Padomaic_Ocean"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Smugglers from Skeith Isle run untaxed goods to avoid customs, and the state's only arm on the water is the chartered Archon privateer, no navy (state §10.2); moon sugar through Elsweyr trade (state §10.3)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md section 10"
       }
      ]
     },
     {
      "aspect": "economy",
-     "text": "Kelp cutters from Yuva-Goli harvest the edges and will not go near the middle.",
+     "text": "Divers go down for her cargo: moon-sugar casks gone to rot and a strongbox of Skeith coin. The Skeith crews who dive for it do not talk about it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/waters.md",
-       "locator": "story/lore/regions/waters.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md"
+       "kind": "map",
+       "title": "Project Tamriel Black Marsh map (PT3-map-Black_Marsh.png)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a kelp forest tall enough to catch a ship"
+       "title": "The 4E 201 state of Argonia",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Padomaic Ocean",
+       "locator": "Lore:Padomaic Ocean",
+       "url": "https://en.uesp.net/wiki/Lore:Padomaic_Ocean"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Smugglers from Skeith Isle run untaxed goods to avoid customs, and the state's only arm on the water is the chartered Archon privateer, no navy (state §10.2); moon sugar through Elsweyr trade (state §10.3)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md section 10"
       }
      ]
     },
     {
      "aspect": "faith",
-     "text": "Spray-Folk believe that a drowned sailor's memories stay in the sea. They will not cut this kelp in case the crew's are in it.",
+     "text": "Skeith smugglers drop a coin in the water above the Brindle Gull before a night run, for luck against the privateers. Arorha's fishers leave a knotted cord on the shore for the crew.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/waters.md",
-       "locator": "story/lore/regions/waters.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md"
+       "kind": "map",
+       "title": "Project Tamriel Black Marsh map (PT3-map-Black_Marsh.png)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a kelp forest tall enough to catch a ship"
+       "title": "The 4E 201 state of Argonia",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Padomaic Ocean",
+       "locator": "Lore:Padomaic Ocean",
+       "url": "https://en.uesp.net/wiki/Lore:Padomaic_Ocean"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Smugglers from Skeith Isle run untaxed goods to avoid customs, and the state's only arm on the water is the chartered Archon privateer, no navy (state §10.2); moon sugar through Elsweyr trade (state §10.3)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md section 10"
       }
      ]
     },
     {
      "aspect": "dangers",
-     "text": "Dreugh among the trunks where there is no room to turn, and a cabin full of men who have waited a long time for the door.",
+     "text": "Slaughterfish and the drowned captain who guards the strongbox. The shoal bottom is jagged and the hull is crowded with weed.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/waters.md",
-       "locator": "story/lore/regions/waters.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md"
+       "kind": "map",
+       "title": "Project Tamriel Black Marsh map (PT3-map-Black_Marsh.png)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a kelp forest tall enough to catch a ship"
+       "title": "The 4E 201 state of Argonia",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Padomaic Ocean",
+       "locator": "Lore:Padomaic Ocean",
+       "url": "https://en.uesp.net/wiki/Lore:Padomaic_Ocean"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Smugglers from Skeith Isle run untaxed goods to avoid customs, and the state's only arm on the water is the chartered Archon privateer, no navy (state §10.2); moon sugar through Elsweyr trade (state §10.3)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md section 10"
       }
      ]
     },
     {
      "aspect": "hooks",
-     "text": "The mate's skeleton lies on the beach at Kornakim under his boat, with a letter that says who paid him.",
+     "text": "The Hollow Tide crew says the sloop was theirs and the strongbox is owed to them; the Marque Landing captain says his privateers sank her and the strongbox is a prize. Whoever brings it up has both camps asking after it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/waters.md",
-       "locator": "story/lore/regions/waters.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md"
+       "kind": "map",
+       "title": "Project Tamriel Black Marsh map (PT3-map-Black_Marsh.png)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a kelp forest tall enough to catch a ship"
+       "title": "The 4E 201 state of Argonia",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Padomaic Ocean",
+       "locator": "Lore:Padomaic Ocean",
+       "url": "https://en.uesp.net/wiki/Lore:Padomaic_Ocean"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Smugglers from Skeith Isle run untaxed goods to avoid customs, and the state's only arm on the water is the chartered Archon privateer, no navy (state §10.2); moon sugar through Elsweyr trade (state §10.3)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md section 10"
       }
      ]
     }
@@ -2756,27 +2863,26 @@
    "gives": [
     {
      "kind": "combat-foes",
-     "detail": "skeletons of the crew who were shut in, with cutlasses",
-     "count": 1,
+     "detail": "drowned sloop crew",
+     "count": 3,
      "reward": "boss-chest"
     },
     {
      "kind": "combat-creature",
-     "detail": "slaughterfish in the bow and dreugh between the trunks",
-     "count": 1,
+     "detail": "slaughterfish over the shoals",
+     "count": 3,
      "reward": "boss-chest"
     },
     {
      "kind": "combat-boss",
-     "detail": "the drowned captain's skeleton, the key still on it",
+     "detail": "the drowned captain",
      "count": 1,
      "reward": "boss-chest"
     },
     {
      "kind": "boss-chest",
-     "detail": "a strongbox of Skeith coin, pearls and stolen jewellery in the barred deckhouse of the stern half",
-     "count": 1,
-     "sharp": true
+     "detail": "locked strongbox of Skeith coin",
+     "count": 1
     }
    ],
    "at": {
@@ -2789,201 +2895,254 @@
     "symbol_id": "icon.shipwreck",
     "place_kind_id": "shipwreck",
     "why": "moved from the map's mark (Skyrim cell (63, 25) after the origin move, on the mainland's wall) to the Kornakim shoals closer to the coast (owner, #111, 2026-11-30): 24 m of water at the centre and water all round for 60 m, measured on the world's heights; 5 cells inside the mainland's wall, about 160 m off Kornakim"
-   },
-   "place_kind_id": "shipwreck"
+   }
   },
   {
    "id": "shipwreck-42-m78",
-   "name": "The Resolute Crest",
+   "name": "Wreck of the Resolute Crest",
    "status": "sunken",
-   "held_by": "the dead marine captain",
+   "held_by": "Abandoned; the drowned marines",
    "population": 0,
    "footprint_radius_m": 60,
    "siting": "seabed",
    "danger_band_id": "D3",
-   "importance": 3,
-   "summary": "Off Skeith a white hump of ice shows above the sea, no bigger than a barn, in water warm enough to bathe in. Two gilded wings stick out of the top. A swimmer who goes down beside it sees the rest. A whole warship is standing on the bottom, in ice as clear as glass, and her flags are still spread.",
+   "importance": 1,
+   "summary": "Wreck of the Resolute Crest is a Septim man-of-war of Uriel V's Akavir fleet, sunk in deep water off Skeith Isle with an Akaviri chest still aboard.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "On the bottom of a warm sea a warship of the Septims lies frozen in a hill of blue ice. Medium, a small white island of ice in a warm sea with a pair of golden wings on it; the ship stands below, in the same ice.",
+     "text": "The Resolute Crest sailed in Uriel Septim V's fleet against Akavir in 3E 288 and went down off the east coast. She rests upright on the deep shelf east of Skeith Isle.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "reasoning",
-       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+       "kind": "map",
+       "title": "Project Tamriel Black Marsh map (PT3-map-Black_Marsh.png)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
        "kind": "uesp",
-       "title": "Lore:Disaster at Ionith",
-       "locator": "Lore:Disaster at Ionith",
-       "url": "https://en.uesp.net/wiki/Lore:Disaster_at_Ionith"
+       "title": "Lore:Padomaic Ocean",
+       "locator": "Lore:Padomaic Ocean",
+       "url": "https://en.uesp.net/wiki/Lore:Padomaic_Ocean"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a captured blade with that winter in it"
+       "kind": "dossier",
+       "title": "Foreign powers",
+       "locator": "story/lore/topics/foreign-powers.md"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Wreck of the Resolute Crest (searched 2026-11-08: no page)",
+       "locator": "no page"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Uriel V's fleet sailed the Padomaic against Akavir in 3E 288 and was lost at Ionith in 3E 290 (Lore:Akavir; state §10.1), the one canon reason for a Septim warship off the east coast (state §10.3)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md section 10"
       }
      ]
     },
     {
      "aspect": "history",
-     "text": "Uriel V sailed in 3E 288 and was lost at Ionith in 3E 290. The few ships that returned did so singly. The Resolute Crest was given up as lost and has a stone in the Imperial City.",
+     "text": "One of the Septim ships that crossed the Padomaic Ocean with Uriel V in 3E 288. She was lost off Black Marsh in the years of that campaign, long before the secession.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+       "kind": "map",
+       "title": "Project Tamriel Black Marsh map (PT3-map-Black_Marsh.png)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
        "kind": "uesp",
-       "title": "Lore:Disaster at Ionith",
-       "locator": "Lore:Disaster at Ionith",
-       "url": "https://en.uesp.net/wiki/Lore:Disaster_at_Ionith"
+       "title": "Lore:Padomaic Ocean",
+       "locator": "Lore:Padomaic Ocean",
+       "url": "https://en.uesp.net/wiki/Lore:Padomaic_Ocean"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a captured blade with that winter in it"
+       "kind": "dossier",
+       "title": "Foreign powers",
+       "locator": "story/lore/topics/foreign-powers.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Uriel V's fleet sailed the Padomaic against Akavir in 3E 288 and was lost at Ionith in 3E 290 (Lore:Akavir; state §10.1), the one canon reason for a Septim warship off the east coast (state §10.3)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md section 10"
       }
      ]
     },
     {
      "aspect": "present",
-     "text": "Pirates and merchants have both heard about the golden wings. Two divers have been washed up on Skeith's north beach, frozen, on a hot day. Fishers of Skeith drop a net over the place in summer, to bring up fish that are already frozen for market.",
+     "text": "The great hull rests on the deep shelf east of Skeith Isle, upright, weedgrown, the quarterdeck still above the silt.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+       "kind": "map",
+       "title": "Project Tamriel Black Marsh map (PT3-map-Black_Marsh.png)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
        "kind": "uesp",
-       "title": "Lore:Disaster at Ionith",
-       "locator": "Lore:Disaster at Ionith",
-       "url": "https://en.uesp.net/wiki/Lore:Disaster_at_Ionith"
+       "title": "Lore:Padomaic Ocean",
+       "locator": "Lore:Padomaic Ocean",
+       "url": "https://en.uesp.net/wiki/Lore:Padomaic_Ocean"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a captured blade with that winter in it"
+       "kind": "dossier",
+       "title": "Foreign powers",
+       "locator": "story/lore/topics/foreign-powers.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Uriel V's fleet sailed the Padomaic against Akavir in 3E 288 and was lost at Ionith in 3E 290 (Lore:Akavir; state §10.1), the one canon reason for a Septim warship off the east coast (state §10.3)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md section 10"
       }
      ]
     },
     {
      "aspect": "people",
-     "text": "None alive.",
+     "text": "The wreck has no living residents. The marines went down with the ship, and their drowned dead still stand on the quarterdeck.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+       "kind": "map",
+       "title": "Project Tamriel Black Marsh map (PT3-map-Black_Marsh.png)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
        "kind": "uesp",
-       "title": "Lore:Disaster at Ionith",
-       "locator": "Lore:Disaster at Ionith",
-       "url": "https://en.uesp.net/wiki/Lore:Disaster_at_Ionith"
+       "title": "Lore:Padomaic Ocean",
+       "locator": "Lore:Padomaic Ocean",
+       "url": "https://en.uesp.net/wiki/Lore:Padomaic_Ocean"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a captured blade with that winter in it"
+       "kind": "dossier",
+       "title": "Foreign powers",
+       "locator": "story/lore/topics/foreign-powers.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Uriel V's fleet sailed the Padomaic against Akavir in 3E 288 and was lost at Ionith in 3E 290 (Lore:Akavir; state §10.1), the one canon reason for a Septim warship off the east coast (state §10.3)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md section 10"
       }
      ]
     },
     {
      "aspect": "economy",
-     "text": "Gold leaf from her wings has been sold in Seafalls for as much as a house.",
+     "text": "Nothing is made here. A chest of Akaviri tribute and the ship's brass would fetch a great price from a collector at Archon. They are still down there because the swim to them is so long.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+       "kind": "map",
+       "title": "Project Tamriel Black Marsh map (PT3-map-Black_Marsh.png)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
        "kind": "uesp",
-       "title": "Lore:Disaster at Ionith",
-       "locator": "Lore:Disaster at Ionith",
-       "url": "https://en.uesp.net/wiki/Lore:Disaster_at_Ionith"
+       "title": "Lore:Padomaic Ocean",
+       "locator": "Lore:Padomaic Ocean",
+       "url": "https://en.uesp.net/wiki/Lore:Padomaic_Ocean"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a captured blade with that winter in it"
+       "kind": "dossier",
+       "title": "Foreign powers",
+       "locator": "story/lore/topics/foreign-powers.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Uriel V's fleet sailed the Padomaic against Akavir in 3E 288 and was lost at Ionith in 3E 290 (Lore:Akavir; state §10.1), the one canon reason for a Septim warship off the east coast (state §10.3)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md section 10"
       }
      ]
     },
     {
      "aspect": "faith",
-     "text": "A shrine to Talos stands in the captain's cabin, with a candle whose flame has frozen.",
+     "text": "Skeith's crews tie a knotted cord at their camp for the Navy dead. The coast Argonians call the wreck a drowned Imperial's grave and do not touch the figurehead.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+       "kind": "map",
+       "title": "Project Tamriel Black Marsh map (PT3-map-Black_Marsh.png)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
        "kind": "uesp",
-       "title": "Lore:Disaster at Ionith",
-       "locator": "Lore:Disaster at Ionith",
-       "url": "https://en.uesp.net/wiki/Lore:Disaster_at_Ionith"
+       "title": "Lore:Padomaic Ocean",
+       "locator": "Lore:Padomaic Ocean",
+       "url": "https://en.uesp.net/wiki/Lore:Padomaic_Ocean"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a captured blade with that winter in it"
+       "kind": "dossier",
+       "title": "Foreign powers",
+       "locator": "story/lore/topics/foreign-powers.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Uriel V's fleet sailed the Padomaic against Akavir in 3E 288 and was lost at Ionith in 3E 290 (Lore:Akavir; state §10.1), the one canon reason for a Septim warship off the east coast (state §10.3)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md section 10"
       }
      ]
     },
     {
      "aspect": "dangers",
-     "text": "Cold deep water, slaughterfish, six marines' skeletons and their captain.",
+     "text": "A long swim down through dark water to a deep hull, drowned Imperial marines on the decks and slaughterfish in the dark below the quarterdeck.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+       "kind": "map",
+       "title": "Project Tamriel Black Marsh map (PT3-map-Black_Marsh.png)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
        "kind": "uesp",
-       "title": "Lore:Disaster at Ionith",
-       "locator": "Lore:Disaster at Ionith",
-       "url": "https://en.uesp.net/wiki/Lore:Disaster_at_Ionith"
+       "title": "Lore:Padomaic Ocean",
+       "locator": "Lore:Padomaic Ocean",
+       "url": "https://en.uesp.net/wiki/Lore:Padomaic_Ocean"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a captured blade with that winter in it"
+       "kind": "dossier",
+       "title": "Foreign powers",
+       "locator": "story/lore/topics/foreign-powers.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Uriel V's fleet sailed the Padomaic against Akavir in 3E 288 and was lost at Ionith in 3E 290 (Lore:Akavir; state §10.1), the one canon reason for a Septim warship off the east coast (state §10.3)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md section 10"
       }
      ]
     },
     {
      "aspect": "hooks",
-     "text": "A letter to a wife in Bravil, never sent, lies on the captain's desk.",
+     "text": "Two Skeith divers have gone down to it and have not come back. The pirates of Marque Landing will pay the diver who returns with the chest. A Seafalls diver at Rainbreaker Keep will tell a buyer the way in by the stern ports, for coin.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/extrapolation/argonia-4e201-state.md",
-       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+       "kind": "map",
+       "title": "Project Tamriel Black Marsh map (PT3-map-Black_Marsh.png)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
        "kind": "uesp",
-       "title": "Lore:Disaster at Ionith",
-       "locator": "Lore:Disaster at Ionith",
-       "url": "https://en.uesp.net/wiki/Lore:Disaster_at_Ionith"
+       "title": "Lore:Padomaic Ocean",
+       "locator": "Lore:Padomaic Ocean",
+       "url": "https://en.uesp.net/wiki/Lore:Padomaic_Ocean"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a captured blade with that winter in it"
+       "kind": "dossier",
+       "title": "Foreign powers",
+       "locator": "story/lore/topics/foreign-powers.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Uriel V's fleet sailed the Padomaic against Akavir in 3E 288 and was lost at Ionith in 3E 290 (Lore:Akavir; state §10.1), the one canon reason for a Septim warship off the east coast (state §10.3)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md section 10"
+      },
+      {
+       "kind": "reasoning",
+       "title": "owner, story explorer notes 37, 42 and 43 (2026-11-17): Aphon Isle is the Brethren's seat, Skeith Isle their outpost; no captives; Brethren places let a member in; story/design/quests/lines/pirates.md",
+       "locator": "story/design/quests/lines/pirates.md"
       }
      ]
     }
@@ -2998,220 +3157,222 @@
    "gives": [
     {
      "kind": "combat-foes",
-     "detail": "skeletons of six Septim marines on the main deck, with Legion arms",
-     "count": 1,
+     "detail": "drowned Septim marines on the decks",
+     "count": 6,
      "reward": "boss-chest"
     },
     {
      "kind": "combat-creature",
-     "detail": "slaughterfish in the lower hold where the ice has broken",
-     "count": 1,
+     "detail": "slaughterfish in the lower hold",
+     "count": 3,
      "reward": "boss-chest"
     },
     {
      "kind": "combat-boss",
-     "detail": "the marine captain's skeleton on the quarterdeck",
+     "detail": "the drowned marine captain on the quarterdeck",
      "count": 1,
      "reward": "boss-chest"
     },
     {
      "kind": "boss-chest",
-     "detail": "the Akaviri chest lashed to the quarterdeck: gold, jade and silk",
+     "detail": "Akaviri tribute chest",
      "count": 1
-    },
-    {
-     "kind": "unique-item",
-     "detail": "the Resolute, an Akaviri blade with frost damage",
-     "count": 1,
-     "sharp": true
     }
-   ],
-   "place_kind_id": "shipwreck"
+   ]
   },
   {
    "id": "outlaw-camp-36-m80",
-   "name": "Hollow Tide",
-   "status": "occupied",
-   "held_by": "Rajeel-Kosh, a Khajiit smuggler",
+   "name": "Hollow Tide Camp",
+   "status": "inhabited",
+   "held_by": "Skeith smugglers, a hardened crew",
    "population": 7,
    "footprint_radius_m": 40,
    "siting": "coast",
    "danger_band_id": "D3",
-   "importance": 3,
-   "summary": "Seven smugglers live on the bluff round a cook fire, under a boat. They talk with their hands even when it is quiet, from habit. Their cave lies below the level of the sea. Sea water comes in through cracks all round the roof and falls to the floor on every side, and the noise is like standing inside a drum.",
+   "importance": 2,
+   "summary": "Hollow Tide Camp is the smugglers' beach camp on the south-west of Skeith Isle. Its smugglers run untaxed goods between the isle and the Okuwun-Rahei shore and slip past the customs men of Archon and Thorn.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "The smugglers' cave is ringed by waterfalls so loud that a thief can run through it and never be heard. Small, two rock stacks with a longboat laid across them for a roof.",
+     "text": "Hollow Tide Camp is a smugglers' camp in the lee of Skeith Isle's low south-western bluffs, hidden from the sea lanes between Thorn and Archon.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "reasoning",
-       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/waters.md",
-       "locator": "story/lore/regions/waters.md"
+       "kind": "uesp",
+       "title": "Lore:Hollow Tide Camp (searched 2026-11-08: no page)",
+       "locator": "no page"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a cave below the sea with the sea falling into it"
+       "title": "The 4E 201 state of Argonia",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      },
+      {
+       "kind": "map",
+       "title": "Project Tamriel Black Marsh map (PT3-map-Black_Marsh.png)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Customs stand only at the recognised ports and the Warden forts, and the Archwardens have no navy (state §10.2); moon sugar and Khajiit crews on the Southern Sea (state §10.3); Skeith holds half-chartered pirates and smugglers (state §10.2 holdings)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md section 10"
       }
      ]
     },
     {
      "aspect": "history",
-     "text": "Skeith has had two outlaw crews since the garrison left the keep. The larger takes ships. This one lands moon sugar and brandy by night and is seldom seen.",
+     "text": "Customs stand only at the recognised ports, so smugglers use any unwatched beach near one. Skeith lies between Thorn, Seafalls and Archon, which makes it the obvious cache for goods that dodge both customs houses.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/waters.md",
-       "locator": "story/lore/regions/waters.md"
+       "kind": "map",
+       "title": "Project Tamriel Black Marsh map (PT3-map-Black_Marsh.png)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a cave below the sea with the sea falling into it"
+       "title": "The 4E 201 state of Argonia",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Customs stand only at the recognised ports and the Warden forts, and the Archwardens have no navy (state §10.2); moon sugar and Khajiit crews on the Southern Sea (state §10.3); Skeith holds half-chartered pirates and smugglers (state §10.2 holdings)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md section 10"
       }
      ]
     },
     {
      "aspect": "present",
-     "text": "One of the crew has gone deaf. He has stopped being afraid of the cave and has begun to look behind the falls. The crew swear at one another with their hands. Rajeel-Kosh has forbidden it at meals, because too much soup was spilt.",
+     "text": "Seven men and women live under hung boats and canvas above the shingle, with two hidden coves and a cache in the caves under the bluff. Their boats are hauled up in the coves.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/waters.md",
-       "locator": "story/lore/regions/waters.md"
+       "kind": "map",
+       "title": "Project Tamriel Black Marsh map (PT3-map-Black_Marsh.png)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a cave below the sea with the sea falling into it"
+       "title": "The 4E 201 state of Argonia",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Customs stand only at the recognised ports and the Warden forts, and the Archwardens have no navy (state §10.2); moon sugar and Khajiit crews on the Southern Sea (state §10.3); Skeith holds half-chartered pirates and smugglers (state §10.2 holdings)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md section 10"
       }
      ]
     },
     {
      "aspect": "people",
-     "text": "Rajeel-Kosh, four Argonian boatmen, a Bosmer trapper and a Dunmer from Tear who cooks.",
+     "text": "Mixed crews: Argonian boatmen of the Okuwun coast, a few Dunmer from Tear, runaway Archein families and Khajiit moon-sugar dealers. The leader is a former Archon harbour hand who knows every customs man on the quay by name.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/waters.md",
-       "locator": "story/lore/regions/waters.md"
+       "kind": "map",
+       "title": "Project Tamriel Black Marsh map (PT3-map-Black_Marsh.png)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a cave below the sea with the sea falling into it"
+       "title": "The 4E 201 state of Argonia",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Customs stand only at the recognised ports and the Warden forts, and the Archwardens have no navy (state §10.2); moon sugar and Khajiit crews on the Southern Sea (state §10.3); Skeith holds half-chartered pirates and smugglers (state §10.2 holdings)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md section 10"
       }
      ]
     },
     {
      "aspect": "economy",
-     "text": "Moon sugar and brandy, brought in at night and sold in Archon.",
+     "text": "They move moon sugar, salt, ash-glass, Dunmer wine and untaxed saltrice, and they take a cut from every cargo. Unlike the chartered pirates of Marque Landing, they are outlaws in full. The two crews are rivals.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/waters.md",
-       "locator": "story/lore/regions/waters.md"
+       "kind": "map",
+       "title": "Project Tamriel Black Marsh map (PT3-map-Black_Marsh.png)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a cave below the sea with the sea falling into it"
+       "title": "The 4E 201 state of Argonia",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Customs stand only at the recognised ports and the Warden forts, and the Archwardens have no navy (state §10.2); moon sugar and Khajiit crews on the Southern Sea (state §10.3); Skeith holds half-chartered pirates and smugglers (state §10.2 holdings)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md section 10"
       }
      ]
     },
     {
      "aspect": "faith",
-     "text": "Rajeel-Kosh leaves a sweet for Khenarthi, goddess of winds, at the cave mouth before each crossing.",
+     "text": "Mostly none; some Dunmer keep a Tribunal-era charm, some Argonians a village-tree token. Everyone shows the sea respect.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/waters.md",
-       "locator": "story/lore/regions/waters.md"
+       "kind": "map",
+       "title": "Project Tamriel Black Marsh map (PT3-map-Black_Marsh.png)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a cave below the sea with the sea falling into it"
+       "title": "The 4E 201 state of Argonia",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Customs stand only at the recognised ports and the Warden forts, and the Archwardens have no navy (state §10.2); moon sugar and Khajiit crews on the Southern Sea (state §10.3); Skeith holds half-chartered pirates and smugglers (state §10.2 holdings)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md section 10"
       }
      ]
     },
     {
      "aspect": "dangers",
-     "text": "Snares and seven armed outlaws who shoot at landings. In the cave the player cannot hear them coming either.",
+     "text": "Armed lookouts attack strangers quickly. The smugglers have strung snares and tripwires across the coves. Mudcrabs live in the bluff caves, where there is also a trapped store room.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/waters.md",
-       "locator": "story/lore/regions/waters.md"
+       "kind": "map",
+       "title": "Project Tamriel Black Marsh map (PT3-map-Black_Marsh.png)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a cave below the sea with the sea falling into it"
+       "title": "The 4E 201 state of Argonia",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Customs stand only at the recognised ports and the Warden forts, and the Archwardens have no navy (state §10.2); moon sugar and Khajiit crews on the Southern Sea (state §10.3); Skeith holds half-chartered pirates and smugglers (state §10.2 holdings)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md section 10"
       }
      ]
     },
     {
      "aspect": "hooks",
-     "text": "The deaf man wants to leave the crew and knows which fall the cell is behind.",
+     "text": "The leader will hire a stranger to carry a cargo past Marshgate Watch. A rival pirate crew has burned one of his boats, and war between the two camps is close.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/waters.md",
-       "locator": "story/lore/regions/waters.md"
+       "kind": "map",
+       "title": "Project Tamriel Black Marsh map (PT3-map-Black_Marsh.png)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a cave below the sea with the sea falling into it"
+       "title": "The 4E 201 state of Argonia",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Customs stand only at the recognised ports and the Warden forts, and the Archwardens have no navy (state §10.2); moon sugar and Khajiit crews on the Southern Sea (state §10.3); Skeith holds half-chartered pirates and smugglers (state §10.2 holdings)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md section 10"
       }
      ]
     }
@@ -3231,245 +3392,298 @@
    "gives": [
     {
      "kind": "combat-foes",
-     "detail": "smuggler lookouts and boatmen on the bluff",
-     "count": 1,
+     "detail": "smuggler lookouts and boat crew",
+     "count": 8,
      "reward": "boss-chest"
     },
     {
      "kind": "combat-creature",
-     "detail": "mudcrabs in the pool at the foot of the falls",
-     "count": 1,
+     "detail": "mudcrabs in the bluff caves",
+     "count": 3,
      "reward": "boss-chest"
     },
     {
      "kind": "combat-boss",
-     "detail": "Rajeel-Kosh, a Khajiit smuggler, with two men on the dry rock in the middle of the cave",
+     "detail": "the camp leader",
      "count": 1,
      "reward": "boss-chest"
     },
     {
      "kind": "boss-chest",
-     "detail": "his cache in the room behind the widest fall, with gold and a heavy shield",
+     "detail": "smugglers' cache in the bluff cave",
      "count": 1
     },
     {
-     "kind": "treasure",
-     "detail": "moon sugar, brandy, silver plate and gems in the stores behind the other falls",
-     "count": 1,
-     "sharp": true
-    },
-    {
      "kind": "cooking-pot",
-     "detail": "a cooking pot over the camp fire under the boat",
+     "detail": "camp cook fire and drying-rack",
      "count": 1
     },
     {
      "kind": "boat-stop",
-     "detail": "Arorha's boat on the south-west beach below the camp, crewed by Arorha's own people",
+     "detail": "Arorha's boat at the south-west beach below the camp, crewed by Arorha's own boatmen, who are not of the camp",
      "count": 1
     }
-   ],
-   "place_kind_id": "outlaw-camp",
-   "demographics": {
-    "basis": "planned",
-    "reasoning": "a smuggling crew of the Archon coast, mixed like all of Skeith",
-    "counts": {
-     "ArgonianRace": 4,
-     "KhajiitRace": 1,
-     "WoodElfRace": 1,
-     "DarkElfRace": 1
-    },
-    "why": {
-     "KhajiitRace": "Rajeel-Kosh leads the crew and deals in moon sugar",
-     "WoodElfRace": "a trapper who sets the snares",
-     "DarkElfRace": "the cook, who left Tear in a hurry"
-    }
-   }
+   ]
   },
   {
    "id": "outlaw-camp-38-m77",
    "name": "Marque Landing",
-   "status": "occupied",
-   "held_by": "Hasha-Jeen, master of the landing",
+   "status": "inhabited",
+   "held_by": "Bramman's Brethren under Hasha-Jeen, as their outpost on the Archon coast",
    "population": 7,
    "footprint_radius_m": 45,
    "siting": "coast",
    "danger_band_id": "D3",
    "importance": 3,
-   "summary": "The tavern is in a grain ship, the barber is in a warship and the hammocks are in a floating chapel. None of the five ships has sailed for years. They are chained side by side with a street sawn straight through all their rails, and by midnight it takes skill to walk down it.",
+   "summary": "Marque Landing is the pirates' camp of hide tents on five moored hulks in the shallows below Rainbreaker Keep, the outpost of Bramman's Brethren on the Archon coast. Its name comes from the chartered crews who lived here before.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "The pirates pray to portraits of the five captains whose ships they took, and get better luck from them than from any god. Large, five hulks chained rail to rail across a cove and joined by a street.",
+     "text": "Marque Landing is a pirate camp of hide tents on five hulks chained out from the keep's jetty, joined by plank walks and a broken Imperial mole, in the shallows on Skeith Isle's western shore. Its pirates also man Rainbreaker Keep above it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "reasoning",
-       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
+       "kind": "uesp",
+       "title": "Lore:Marque Landing (searched 2026-11-08: no page)",
+       "locator": "no page"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/regions/thornmarsh-and-east.md",
-       "locator": "story/lore/regions/thornmarsh-and-east.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
+       "title": "Archon",
+       "locator": "story/lore/archon.md"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: the cult of the five beaten captains"
+       "title": "The 4E 201 state of Argonia",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      },
+      {
+       "kind": "map",
+       "title": "Project Tamriel Black Marsh map (PT3-map-Black_Marsh.png)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+      },
+      {
+       "kind": "reasoning",
+       "title": "General Falco's letters of marque to the Archon coast pirates in the Blackwater War (Lore:Archon; state §10.1); the Archwardens have no navy, so the chartered privateer is the state's arm on the water (state §10.2)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md section 10"
       }
      ]
     },
     {
      "aspect": "history",
-     "text": "The first hulks were beached here when the Imperial garrison left the keep. Bramman's Brethren took the landing in 4E 189 from a crew that had no portraits.",
+     "text": "Pirates swarmed along the Archon coast, and in the Blackwater War General Falco sent them letters of marque. Their successors still sailed in 4E 201 as a half-chartered fleet, which the state used as its navy. In 4E 189 Bramman's Brethren of Topal Bay took the landing and the keep above it from the chartered crews, and some of those crews came over to them.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/thornmarsh-and-east.md",
-       "locator": "story/lore/regions/thornmarsh-and-east.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
+       "kind": "uesp",
+       "title": "Lore:Archon",
+       "locator": "Lore:Archon",
+       "url": "https://en.uesp.net/wiki/Lore:Archon"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: the cult of the five beaten captains"
+       "title": "The 4E 201 state of Argonia",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "General Falco's letters of marque to the Archon coast pirates in the Blackwater War (Lore:Archon; state §10.1); the Archwardens have no navy, so the chartered privateer is the state's arm on the water (state §10.2)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md section 10"
+      },
+      {
+       "kind": "reasoning",
+       "title": "owner, story explorer notes 37, 42 and 43 (2026-11-17): Aphon Isle is the Brethren's seat, Skeith Isle their outpost; no captives; Brethren places let a member in; story/design/quests/lines/pirates.md",
+       "locator": "story/design/quests/lines/pirates.md"
       }
      ]
     },
     {
      "aspect": "present",
-     "text": "The Black Kestrel is at anchor off the north shore, and her crew are ashore with money. They have asked the painter to come at once, and will not say whose ship they are after. Rum is poured for all five portraits before a raid. A pirate who drinks before the portraits have been served pays for the evening.",
+     "text": "Four ships' crews of the Brethren share the camp under Hasha-Jeen, master of the outpost. They use the keep above as a strong room and raid the Archwardens' chartered ships.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/thornmarsh-and-east.md",
-       "locator": "story/lore/regions/thornmarsh-and-east.md"
+       "kind": "map",
+       "title": "Project Tamriel Black Marsh map (PT3-map-Black_Marsh.png)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
+       "title": "Archon",
+       "locator": "story/lore/archon.md"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: the cult of the five beaten captains"
+       "title": "The 4E 201 state of Argonia",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "General Falco's letters of marque to the Archon coast pirates in the Blackwater War (Lore:Archon; state §10.1); the Archwardens have no navy, so the chartered privateer is the state's arm on the water (state §10.2)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md section 10"
+      },
+      {
+       "kind": "reasoning",
+       "title": "owner, story explorer notes 37, 42 and 43 (2026-11-17): Aphon Isle is the Brethren's seat, Skeith Isle their outpost; no captives; Brethren places let a member in; story/design/quests/lines/pirates.md",
+       "locator": "story/design/quests/lines/pirates.md"
       }
      ]
     },
     {
      "aspect": "people",
-     "text": "Hasha-Jeen, a quartermaster, a boatman, four of a crew that is larger when a ship is in, and a cook with a past.",
+     "text": "Seven pirates, mostly Argonian boat-crews with a few Dunmer and Khajiit seamen. Their master, Hasha-Jeen, an Argonian, sailed with the chartered crews before he came over to the Brethren.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/thornmarsh-and-east.md",
-       "locator": "story/lore/regions/thornmarsh-and-east.md"
+       "kind": "map",
+       "title": "Project Tamriel Black Marsh map (PT3-map-Black_Marsh.png)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
+       "title": "Archon",
+       "locator": "story/lore/archon.md"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: the cult of the five beaten captains"
+       "title": "The 4E 201 state of Argonia",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "General Falco's letters of marque to the Archon coast pirates in the Blackwater War (Lore:Archon; state §10.1); the Archwardens have no navy, so the chartered privateer is the state's arm on the water (state §10.2)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md section 10"
+      },
+      {
+       "kind": "reasoning",
+       "title": "owner, story explorer notes 37, 42 and 43 (2026-11-17): Aphon Isle is the Brethren's seat, Skeith Isle their outpost; no captives; Brethren places let a member in; story/design/quests/lines/pirates.md",
+       "locator": "story/design/quests/lines/pirates.md"
       }
      ]
     },
     {
      "aspect": "economy",
-     "text": "Prizes are sold at Alten Corimont. What cannot be sold is nailed to the street.",
+     "text": "The crews take prize cargoes and sell them at Alten Corimont. The masters of coast boats pay them for protection. For the Chainbreakers, they carry freed people out by sea.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/thornmarsh-and-east.md",
-       "locator": "story/lore/regions/thornmarsh-and-east.md"
+       "kind": "map",
+       "title": "Project Tamriel Black Marsh map (PT3-map-Black_Marsh.png)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
+       "title": "Archon",
+       "locator": "story/lore/archon.md"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: the cult of the five beaten captains"
+       "title": "The 4E 201 state of Argonia",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "General Falco's letters of marque to the Archon coast pirates in the Blackwater War (Lore:Archon; state §10.1); the Archwardens have no navy, so the chartered privateer is the state's arm on the water (state §10.2)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md section 10"
+      },
+      {
+       "kind": "reasoning",
+       "title": "owner, story explorer notes 37, 42 and 43 (2026-11-17): Aphon Isle is the Brethren's seat, Skeith Isle their outpost; no captives; Brethren places let a member in; story/design/quests/lines/pirates.md",
+       "locator": "story/design/quests/lines/pirates.md"
       }
      ]
     },
     {
      "aspect": "faith",
-     "text": "The pirates call the five the Laugher, the Miser, the Brave, the Cook and the Drowned Lady. Each is asked for a different kind of luck.",
+     "text": "A rough sea-faith. Each crew swears by the carved figurehead of its ship, and the dead are put out on a raft.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/thornmarsh-and-east.md",
-       "locator": "story/lore/regions/thornmarsh-and-east.md"
+       "kind": "map",
+       "title": "Project Tamriel Black Marsh map (PT3-map-Black_Marsh.png)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
+       "title": "Archon",
+       "locator": "story/lore/archon.md"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: the cult of the five beaten captains"
+       "title": "The 4E 201 state of Argonia",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "General Falco's letters of marque to the Archon coast pirates in the Blackwater War (Lore:Archon; state §10.1); the Archwardens have no navy, so the chartered privateer is the state's arm on the water (state §10.2)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md section 10"
       }
      ]
     },
     {
      "aspect": "dangers",
-     "text": "Pirates by the dozen when a ship is in, slaughterfish and the drink.",
+     "text": "Lookouts with bows and crossbows, and crews who fight strangers together. The keep above is a stronghold. Slaughterfish crowd the water below the jetty. The crews let a member of Bramman's Brethren in; once the player joins, they are at peace with the player.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/thornmarsh-and-east.md",
-       "locator": "story/lore/regions/thornmarsh-and-east.md"
+       "kind": "map",
+       "title": "Project Tamriel Black Marsh map (PT3-map-Black_Marsh.png)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
+       "title": "Archon",
+       "locator": "story/lore/archon.md"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: the cult of the five beaten captains"
+       "title": "The 4E 201 state of Argonia",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "General Falco's letters of marque to the Archon coast pirates in the Blackwater War (Lore:Archon; state §10.1); the Archwardens have no navy, so the chartered privateer is the state's arm on the water (state §10.2)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md section 10"
+      },
+      {
+       "kind": "reasoning",
+       "title": "owner, story explorer notes 37, 42 and 43 (2026-11-17): Aphon Isle is the Brethren's seat, Skeith Isle their outpost; no captives; Brethren places let a member in; story/design/quests/lines/pirates.md",
+       "locator": "story/design/quests/lines/pirates.md"
       }
      ]
     },
     {
      "aspect": "hooks",
-     "text": "The Cook would go home to Cyrodiil if a ship would take him.",
+     "text": "The master wants the Stormwidow's strongbox raised from her stern cabin. He also wants the chartered privateer that watches the landing captured.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/thornmarsh-and-east.md",
-       "locator": "story/lore/regions/thornmarsh-and-east.md"
+       "kind": "map",
+       "title": "Project Tamriel Black Marsh map (PT3-map-Black_Marsh.png)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
+       "title": "Archon",
+       "locator": "story/lore/archon.md"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: the cult of the five beaten captains"
+       "title": "The 4E 201 state of Argonia",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "General Falco's letters of marque to the Archon coast pirates in the Blackwater War (Lore:Archon; state §10.1); the Archwardens have no navy, so the chartered privateer is the state's arm on the water (state §10.2)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md section 10"
+      },
+      {
+       "kind": "reasoning",
+       "title": "owner, story explorer notes 37, 42 and 43 (2026-11-17): Aphon Isle is the Brethren's seat, Skeith Isle their outpost; no captives; Brethren places let a member in; story/design/quests/lines/pirates.md",
+       "locator": "story/design/quests/lines/pirates.md"
       }
      ]
     }
@@ -3488,201 +3702,240 @@
    ],
    "gives": [
     {
-     "kind": "shrine-blessing",
-     "detail": "five portraits with candles and rum in the chapel ship; a cup drunk to one of them gives that captain's blessing",
-     "count": 1,
-     "sharp": true
-    },
-    {
      "kind": "combat-foes",
-     "detail": "pirate crews on the hulks and the jetty",
-     "count": 1,
+     "detail": "pirate crews on the hulks and jetty",
+     "count": 8,
      "reward": "boss-chest"
     },
     {
      "kind": "combat-creature",
      "detail": "slaughterfish under the jetty",
-     "count": 1,
+     "count": 3,
      "reward": "boss-chest"
     },
     {
      "kind": "combat-boss",
-     "detail": "Hasha-Jeen on the master's hulk",
+     "detail": "Hasha-Jeen, master of the outpost",
      "count": 1,
      "reward": "boss-chest"
     },
     {
      "kind": "boss-chest",
-     "detail": "Hasha-Jeen's sea chest in the master's cabin, with ransom silver, a good sword and a ring",
+     "detail": "captain's sea chest",
      "count": 1
     },
     {
      "kind": "cooking-pot",
-     "detail": "a cooking pot over the crew's fire on the jetty",
+     "detail": "crew cook fire on the jetty",
      "count": 1
     }
-   ],
-   "place_kind_id": "outlaw-camp",
-   "demographics": {
-    "basis": "planned",
-    "reasoning": "a Brethren crew drawn from the whole coast",
-    "counts": {
-     "ArgonianRace": 4,
-     "DarkElfRace": 1,
-     "RedguardRace": 1,
-     "ImperialRace": 1
-    },
-    "why": {
-     "DarkElfRace": "a gunner from Tear",
-     "RedguardRace": "the quartermaster, once of a merchant ship",
-     "ImperialRace": "the cook, who was the fourth captain"
-    }
-   }
+   ]
   },
   {
    "id": "peak-39-m79",
    "name": "The Grey Tooth",
    "status": "abandoned",
-   "held_by": "a hackwing matriarch",
+   "held_by": "Untenanted; sea-birds",
    "population": 0,
    "footprint_radius_m": 40,
    "siting": "inland",
    "danger_band_id": "D2",
-   "importance": 3,
-   "summary": "Sailors steer by it and have called it the Tooth for as long as there have been charts. They think that it is a rock. Up close it has no grain, no cracks and no moss, and rain runs off it in sheets. A player who puts a knife to it gets a white scratch.",
+   "importance": 1,
+   "summary": "The Grey Tooth is the one crag on Skeith Isle, a grey-green stone spire that seamen use as a mark. The summit gives a view of the whole coast.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "The Grey Tooth is a tooth, and the cave in its north face is where it has gone bad. Medium, one leaning crag, smooth as a plate on three sides.",
+     "text": "A bare grey-green peak of dark, sea-worn rock at the island's centre, called the Grey Tooth for its look. Its stone is dark green-grey like the rest of the island.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
+       "kind": "uesp",
+       "title": "Lore:Arnesia",
+       "locator": "Lore:Arnesia",
+       "url": "https://en.uesp.net/wiki/Lore:Arnesia"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Skeith Isle (searched 2026-11-08: no page)",
+       "locator": "no page"
+      },
+      {
+       "kind": "map",
+       "title": "Project Tamriel Black Marsh map (PT3-map-Black_Marsh.png)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+      },
+      {
        "kind": "reasoning",
-       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/waters.md",
-       "locator": "story/lore/regions/waters.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a beast of that war under Skeith"
+       "title": "The Arnesian island has dark green-grey terrain unlike the rest of the province (Lore:Arnesia); both Skeith camps need a lookout over the Thorn and Archon sea lanes (state §10.2 holdings)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md section 10"
       }
      ]
     },
     {
      "aspect": "history",
-     "text": "The old kings of the coast cut the niche in the north cave and stood a carved stone in it. They left offerings in the root. A pirate captain took the stone in 4E 181 and ran his ship aground the same week.",
+     "text": "Seamen of every age have steered by it as a landmark. The Empire built the keep on the shore in sight of it. An Imperial garrison manned the keep until the secession.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/waters.md",
-       "locator": "story/lore/regions/waters.md"
+       "kind": "map",
+       "title": "Project Tamriel Black Marsh map (PT3-map-Black_Marsh.png)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a beast of that war under Skeith"
+       "kind": "uesp",
+       "title": "Lore:Arnesia",
+       "locator": "Lore:Arnesia",
+       "url": "https://en.uesp.net/wiki/Lore:Arnesia"
+      },
+      {
+       "kind": "reasoning",
+       "title": "The Arnesian island has dark green-grey terrain unlike the rest of the province (Lore:Arnesia); both Skeith camps need a lookout over the Thorn and Archon sea lanes (state §10.2 holdings)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md section 10"
       }
      ]
     },
     {
      "aspect": "present",
-     "text": "A lookout from Marque Landing watches the sea from the top. The matriarch has a clutch in the nest and has begun to object. Pirates touch the Tooth before a voyage, for luck.",
+     "text": "It serves as a seamark. A rough cairn stands at the top. A goat-path climbs the south face. The pirates watch the sea from a lookout post on it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/waters.md",
-       "locator": "story/lore/regions/waters.md"
+       "kind": "map",
+       "title": "Project Tamriel Black Marsh map (PT3-map-Black_Marsh.png)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a beast of that war under Skeith"
+       "kind": "uesp",
+       "title": "Lore:Arnesia",
+       "locator": "Lore:Arnesia",
+       "url": "https://en.uesp.net/wiki/Lore:Arnesia"
+      },
+      {
+       "kind": "reasoning",
+       "title": "The Arnesian island has dark green-grey terrain unlike the rest of the province (Lore:Arnesia); both Skeith camps need a lookout over the Thorn and Archon sea lanes (state §10.2 holdings)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md section 10"
       }
      ]
     },
     {
      "aspect": "people",
-     "text": "None but birds, goats and whoever drew the short straw at Marque Landing.",
+     "text": "No residents. A lookout from Marque Landing climbs it in the day.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/waters.md",
-       "locator": "story/lore/regions/waters.md"
+       "kind": "map",
+       "title": "Project Tamriel Black Marsh map (PT3-map-Black_Marsh.png)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a beast of that war under Skeith"
+       "kind": "uesp",
+       "title": "Lore:Arnesia",
+       "locator": "Lore:Arnesia",
+       "url": "https://en.uesp.net/wiki/Lore:Arnesia"
+      },
+      {
+       "kind": "reasoning",
+       "title": "The Arnesian island has dark green-grey terrain unlike the rest of the province (Lore:Arnesia); both Skeith camps need a lookout over the Thorn and Archon sea lanes (state §10.2 holdings)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md section 10"
       }
      ]
     },
     {
      "aspect": "economy",
-     "text": "Chips of enamel are sold in Archon as a cure for toothache, and they do cure it.",
+     "text": "Nothing is made here. Both camps use it as their lookout, and boats on the Okuwun coast steer by it as a mark.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/waters.md",
-       "locator": "story/lore/regions/waters.md"
+       "kind": "map",
+       "title": "Project Tamriel Black Marsh map (PT3-map-Black_Marsh.png)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a beast of that war under Skeith"
+       "kind": "uesp",
+       "title": "Lore:Arnesia",
+       "locator": "Lore:Arnesia",
+       "url": "https://en.uesp.net/wiki/Lore:Arnesia"
+      },
+      {
+       "kind": "reasoning",
+       "title": "The Arnesian island has dark green-grey terrain unlike the rest of the province (Lore:Arnesia); both Skeith camps need a lookout over the Thorn and Archon sea lanes (state §10.2 holdings)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md section 10"
       }
      ]
     },
     {
      "aspect": "faith",
-     "text": "The Tooth is from a beast that fought in the first war of the gods, which sank most of the land that the Hist had. The beast fell here, and the island has grown over it.",
+     "text": "Sailors leave a pebble on the cairn for luck. The Argonians say that the stone is an old bone of a Hist.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/waters.md",
-       "locator": "story/lore/regions/waters.md"
+       "kind": "map",
+       "title": "Project Tamriel Black Marsh map (PT3-map-Black_Marsh.png)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a beast of that war under Skeith"
+       "kind": "uesp",
+       "title": "Lore:Arnesia",
+       "locator": "Lore:Arnesia",
+       "url": "https://en.uesp.net/wiki/Lore:Arnesia"
+      },
+      {
+       "kind": "reasoning",
+       "title": "The Arnesian island has dark green-grey terrain unlike the rest of the province (Lore:Arnesia); both Skeith camps need a lookout over the Thorn and Archon sea lanes (state §10.2 holdings)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md section 10"
       }
      ]
     },
     {
      "aspect": "dangers",
-     "text": "Hackwings that strike and come back, a bad path on the south face and a long way down inside the root.",
+     "text": "Steep cliffs, loose rock and nesting hackwings, plus a pirate lookout who shoots at strangers.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/waters.md",
-       "locator": "story/lore/regions/waters.md"
+       "kind": "map",
+       "title": "Project Tamriel Black Marsh map (PT3-map-Black_Marsh.png)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a beast of that war under Skeith"
+       "kind": "uesp",
+       "title": "Lore:Arnesia",
+       "locator": "Lore:Arnesia",
+       "url": "https://en.uesp.net/wiki/Lore:Arnesia"
+      },
+      {
+       "kind": "reasoning",
+       "title": "The Arnesian island has dark green-grey terrain unlike the rest of the province (Lore:Arnesia); both Skeith camps need a lookout over the Thorn and Archon sea lanes (state §10.2 holdings)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md section 10"
       }
      ]
     },
     {
      "aspect": "hooks",
-     "text": "A healer in Archon will buy a basket of chips, and does not want to know where they come from.",
+     "text": "Both camps believe the captain of the Stormwidow buried his share under the cairn, and both have dug around it and found only stones. Pirates tell of a shaman's bones in a cave on the north face. An Imperial relic-hunter's hired men camp at the foot of the goat-path and dig in the cave on the north face.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/waters.md",
-       "locator": "story/lore/regions/waters.md"
+       "kind": "map",
+       "title": "Project Tamriel Black Marsh map (PT3-map-Black_Marsh.png)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a beast of that war under Skeith"
+       "kind": "uesp",
+       "title": "Lore:Arnesia",
+       "locator": "Lore:Arnesia",
+       "url": "https://en.uesp.net/wiki/Lore:Arnesia"
+      },
+      {
+       "kind": "reasoning",
+       "title": "The Arnesian island has dark green-grey terrain unlike the rest of the province (Lore:Arnesia); both Skeith camps need a lookout over the Thorn and Archon sea lanes (state §10.2 holdings)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md section 10"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the main quest's plot, quests 1 to 4 (story/design/quests/lines/main-plot.md; owner's story explorer notes of 2026-11-17, notes 3 and 10)"
       }
      ]
     }
@@ -3697,230 +3950,286 @@
    "gives": [
     {
      "kind": "combat-foes",
-     "detail": "a pirate lookout and his relief on the south path and the top",
-     "count": 1,
-     "reward": "treasure"
+     "detail": "pirate lookouts on the south path and summit",
+     "count": 3,
+     "reward": "boss-chest"
     },
     {
      "kind": "combat-creature",
-     "detail": "nesting hackwings on the ledges",
-     "count": 1,
-     "reward": "treasure"
-    },
-    {
-     "kind": "combat-boss",
-     "detail": "the hackwing matriarch, in the chip under the crown",
-     "count": 1,
+     "detail": "nesting hackwings on the crags",
+     "count": 4,
      "reward": "boss-chest"
     },
     {
      "kind": "boss-chest",
-     "detail": "a stone chest among the old kings' offerings, at the tip of the hollow root",
-     "count": 1
-    },
-    {
-     "kind": "treasure",
-     "detail": "a pirate's small iron box under the cairn at the top",
+     "detail": "buried cache under the cairn",
      "count": 1
     },
     {
      "kind": "harvest-common",
-     "detail": "sea-bird eggs and feathers from the ledges",
-     "count": 1
-    },
-    {
-     "kind": "harvest-rare",
-     "detail": "chips of enamel from the walls of the root, for the strongest potions of armour",
-     "count": 1,
-     "sharp": true
+     "detail": "sea-bird eggs and feathers from the nesting ledges",
+     "count": 3
     }
-   ],
-   "place_kind_id": "peak"
+   ]
   },
   {
    "id": "rainbreaker-keep",
    "name": "Rainbreaker Keep",
    "status": "occupied",
-   "held_by": "the quartermaster of the Brethren",
+   "held_by": "Bramman's Brethren of Marque Landing, the Rainbreaker crew",
    "population": 12,
    "footprint_radius_m": 60,
    "siting": "coast",
    "danger_band_id": "D3",
-   "importance": 3,
-   "summary": "Rainbreaker was one tower until the ground shook in 4E 5. Now it is two, leaning away from each other over a crack with the sea at the bottom. Rooms were cut through the middle, so that half a chapel faces the other half across the gap. Twelve pirates live here. Six live on each side, and the two sides speak to each other in insults.",
+   "importance": 4,
+   "summary": "Rainbreaker Keep is an old Imperial sea-watch keep on Skeith Isle, garrisoned by the Archwardens' chartered crews until the Brethren took it in 4E 189. The Brethren of Marque Landing now use it as their strong room.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "The keep has split in half from roof to foundation, and the pirates have laced it up with anchor chains like a boot. Large, one square keep broken in two from top to bottom, with a sea chasm between the halves.",
+     "text": "A stone keep on a sea rock at the shore of Skeith Isle. The Empire built it; pirates occupy it now.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "reasoning",
-       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
+       "kind": "uesp",
+       "title": "Lore:Rainbreaker Keep (searched 2026-11-08: no page)",
+       "locator": "no page"
+      },
+      {
+       "kind": "map",
+       "title": "Project Tamriel Black Marsh map (PT3-map-Black_Marsh.png)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/topics/history-timeline.md",
-       "locator": "story/lore/topics/history-timeline.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/thornmarsh-and-east.md",
-       "locator": "story/lore/regions/thornmarsh-and-east.md"
+       "title": "Archon",
+       "locator": "story/lore/archon.md"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a keep broken by that shock"
+       "title": "The 4E 201 state of Argonia",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Imperial forts and posts were left at the secession (4E 5-10), most re-held by the Archwardens and the rest empty (state §10.4); Archon coast pirates and Falco's letters of marque (Lore:Archon; state §10.1)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md section 10"
       }
      ]
     },
     {
      "aspect": "history",
-     "text": "The Empire built it against the pirates of the Archon coast. The shock that destroyed Vvardenfell in 4E 5 was felt here, and the keep broke. Pirates have lived in it since the garrison left, and the Brethren are the latest.",
+     "text": "The Empire built it to watch the Archon coast and break the pirate trade, and the garrison used it as a signal tower until the secession, when they left. After them the Archwardens' chartered crews manned it, until Bramman's Brethren took it from them in 4E 189.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/history-timeline.md",
-       "locator": "story/lore/topics/history-timeline.md"
+       "kind": "map",
+       "title": "Project Tamriel Black Marsh map (PT3-map-Black_Marsh.png)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/regions/thornmarsh-and-east.md",
-       "locator": "story/lore/regions/thornmarsh-and-east.md"
+       "title": "Archon",
+       "locator": "story/lore/archon.md"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a keep broken by that shock"
+       "title": "The 4E 201 state of Argonia",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Imperial forts and posts were left at the secession (4E 5-10), most re-held by the Archwardens and the rest empty (state §10.4); Archon coast pirates and Falco's letters of marque (Lore:Archon; state §10.1)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md section 10"
       }
      ]
     },
     {
      "aspect": "present",
-     "text": "The quarrel is over a key. The strong-room key was a big one with two wards, and it was sawn in half in the quarrel. Each side has one piece. At meal times the two sides throw food across the gap. Bread is thrown to be caught, and fish is thrown to hit.",
+     "text": "The Brethren took it in 4E 189. They use the upper hall as their moot-room and the old powder room and cistern below the hall as a strong room. The undercroft, once the garrison's cells, stands empty.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/history-timeline.md",
-       "locator": "story/lore/topics/history-timeline.md"
+       "kind": "map",
+       "title": "Project Tamriel Black Marsh map (PT3-map-Black_Marsh.png)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/regions/thornmarsh-and-east.md",
-       "locator": "story/lore/regions/thornmarsh-and-east.md"
+       "title": "Archon",
+       "locator": "story/lore/archon.md"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a keep broken by that shock"
+       "title": "The 4E 201 state of Argonia",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Imperial forts and posts were left at the secession (4E 5-10), most re-held by the Archwardens and the rest empty (state §10.4); Archon coast pirates and Falco's letters of marque (Lore:Archon; state §10.1)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md section 10"
+      },
+      {
+       "kind": "reasoning",
+       "title": "owner, story explorer notes 37, 42 and 43 (2026-11-17): Aphon Isle is the Brethren's seat, Skeith Isle their outpost; no captives; Brethren places let a member in; story/design/quests/lines/pirates.md",
+       "locator": "story/design/quests/lines/pirates.md"
       }
      ]
     },
     {
      "aspect": "people",
-     "text": "Twelve pirates of the Brethren, six a side, with their quartermaster in the south half, and a diver from Seafalls who is staying as a guest.",
+     "text": "Twelve of the Marque Landing pirates live here under the quartermaster, with a Seafalls diver who works for pay.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/history-timeline.md",
-       "locator": "story/lore/topics/history-timeline.md"
+       "kind": "map",
+       "title": "Project Tamriel Black Marsh map (PT3-map-Black_Marsh.png)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/regions/thornmarsh-and-east.md",
-       "locator": "story/lore/regions/thornmarsh-and-east.md"
+       "title": "Archon",
+       "locator": "story/lore/archon.md"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a keep broken by that shock"
+       "title": "The 4E 201 state of Argonia",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Imperial forts and posts were left at the secession (4E 5-10), most re-held by the Archwardens and the rest empty (state §10.4); Archon coast pirates and Falco's letters of marque (Lore:Archon; state §10.1)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md section 10"
+      },
+      {
+       "kind": "reasoning",
+       "title": "owner, story explorer notes 37, 42 and 43 (2026-11-17): Aphon Isle is the Brethren's seat, Skeith Isle their outpost; no captives; Brethren places let a member in; story/design/quests/lines/pirates.md",
+       "locator": "story/design/quests/lines/pirates.md"
       }
      ]
     },
     {
      "aspect": "economy",
-     "text": "Prizes are brought here from Marque Landing to be stored. None have come out since the key was cut.",
+     "text": "A strong room for prize cargoes before they go to Alten Corimont.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/history-timeline.md",
-       "locator": "story/lore/topics/history-timeline.md"
+       "kind": "map",
+       "title": "Project Tamriel Black Marsh map (PT3-map-Black_Marsh.png)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/regions/thornmarsh-and-east.md",
-       "locator": "story/lore/regions/thornmarsh-and-east.md"
+       "title": "Archon",
+       "locator": "story/lore/archon.md"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a keep broken by that shock"
+       "title": "The 4E 201 state of Argonia",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Imperial forts and posts were left at the secession (4E 5-10), most re-held by the Archwardens and the rest empty (state §10.4); Archon coast pirates and Falco's letters of marque (Lore:Archon; state §10.1)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md section 10"
+      },
+      {
+       "kind": "reasoning",
+       "title": "owner, story explorer notes 37, 42 and 43 (2026-11-17): Aphon Isle is the Brethren's seat, Skeith Isle their outpost; no captives; Brethren places let a member in; story/design/quests/lines/pirates.md",
+       "locator": "story/design/quests/lines/pirates.md"
       }
      ]
     },
     {
      "aspect": "faith",
-     "text": "Half of a shrine to the Divines is on each side. Prayers have to be shouted.",
+     "text": "The Imperial shrine to Akatosh in the chapel was left standing and is now stacked with crates; the pirates swear by their figureheads.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/history-timeline.md",
-       "locator": "story/lore/topics/history-timeline.md"
+       "kind": "map",
+       "title": "Project Tamriel Black Marsh map (PT3-map-Black_Marsh.png)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/regions/thornmarsh-and-east.md",
-       "locator": "story/lore/regions/thornmarsh-and-east.md"
+       "title": "Archon",
+       "locator": "story/lore/archon.md"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a keep broken by that shock"
+       "title": "The 4E 201 state of Argonia",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Imperial forts and posts were left at the secession (4E 5-10), most re-held by the Archwardens and the rest empty (state §10.4); Archon coast pirates and Falco's letters of marque (Lore:Archon; state §10.1)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md section 10"
       }
      ]
     },
     {
      "aspect": "dangers",
-     "text": "Pirates on both sides, a long fall, and slaughterfish in the dock.",
+     "text": "Pirates attack strangers here. There is a locked strong room, and the stairs are trapped. The pirates let a member of Bramman's Brethren in, and once the player joins, the crews are at peace with the player.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/history-timeline.md",
-       "locator": "story/lore/topics/history-timeline.md"
+       "kind": "map",
+       "title": "Project Tamriel Black Marsh map (PT3-map-Black_Marsh.png)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/regions/thornmarsh-and-east.md",
-       "locator": "story/lore/regions/thornmarsh-and-east.md"
+       "title": "Archon",
+       "locator": "story/lore/archon.md"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a keep broken by that shock"
+       "title": "The 4E 201 state of Argonia",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Imperial forts and posts were left at the secession (4E 5-10), most re-held by the Archwardens and the rest empty (state §10.4); Archon coast pirates and Falco's letters of marque (Lore:Archon; state §10.1)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md section 10"
+      },
+      {
+       "kind": "reasoning",
+       "title": "owner, story explorer notes 37, 42 and 43 (2026-11-17): Aphon Isle is the Brethren's seat, Skeith Isle their outpost; no captives; Brethren places let a member in; story/design/quests/lines/pirates.md",
+       "locator": "story/design/quests/lines/pirates.md"
       }
      ]
     },
     {
      "aspect": "hooks",
-     "text": "Each side will pay the player to steal the other half of the key. The quartermaster wants the quarrel ended before the Black Kestrel comes back.",
+     "text": "A Seafalls diver who dives for the keep knows the way into the Resolute Crest. The quartermaster knows which wardens took the pirates' money.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/history-timeline.md",
-       "locator": "story/lore/topics/history-timeline.md"
+       "kind": "map",
+       "title": "Project Tamriel Black Marsh map (PT3-map-Black_Marsh.png)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/regions/thornmarsh-and-east.md",
-       "locator": "story/lore/regions/thornmarsh-and-east.md"
+       "title": "Archon",
+       "locator": "story/lore/archon.md"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a keep broken by that shock"
+       "title": "The 4E 201 state of Argonia",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Imperial forts and posts were left at the secession (4E 5-10), most re-held by the Archwardens and the rest empty (state §10.4); Archon coast pirates and Falco's letters of marque (Lore:Archon; state §10.1)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md section 10"
+      },
+      {
+       "kind": "reasoning",
+       "title": "owner, story explorer notes 37, 42 and 43 (2026-11-17): Aphon Isle is the Brethren's seat, Skeith Isle their outpost; no captives; Brethren places let a member in; story/design/quests/lines/pirates.md",
+       "locator": "story/design/quests/lines/pirates.md"
       }
      ]
     }
@@ -3941,231 +4250,180 @@
    "gives": [
     {
      "kind": "combat-foes",
-     "detail": "pirates in both halves of the keep, on the net bridges and on the jetty",
-     "count": 1,
+     "detail": "pirate crew in the hall, stair and jetty",
+     "count": 8,
      "reward": "boss-chest"
     },
     {
      "kind": "combat-boss",
-     "detail": "the quartermaster at the table in the hall of the south half",
+     "detail": "the quartermaster",
      "count": 1,
      "reward": "boss-chest"
     },
     {
      "kind": "boss-chest",
-     "detail": "the strong room jammed in the crack, opened with both halves of the key: prize gold, gems and a captain's sword",
-     "count": 1,
-     "sharp": true
-    },
-    {
-     "kind": "treasure",
-     "detail": "the upside-down kitchen's cupboards and the slanted chapel's silver, on the way down the crack",
+     "detail": "strong-room chest of prize cargo",
      "count": 1
     }
-   ],
-   "place_kind_id": "keep",
-   "demographics": {
-    "basis": "planned",
-    "reasoning": "pirates of the Brethren from every port of the coast",
-    "counts": {
-     "ArgonianRace": 7,
-     "DarkElfRace": 2,
-     "ImperialRace": 1,
-     "RedguardRace": 1,
-     "KhajiitRace": 1
-    },
-    "why": {
-     "DarkElfRace": "deckhands who left Tear",
-     "ImperialRace": "a deserter's grandson who knows the dock",
-     "RedguardRace": "a sailmaker",
-     "KhajiitRace": "a lookout with good eyes"
-    }
-   }
+   ]
   },
   {
    "id": "shipwreck-36-m82",
    "name": "Wreck of the Stormwidow",
-   "status": "seasonal",
-   "held_by": "the widows who come to sew",
-   "population": 3,
+   "status": "ruined",
+   "held_by": "Unclaimed; scavengers from both camps strip it",
+   "population": 0,
    "footprint_radius_m": 45,
    "siting": "coast",
    "danger_band_id": "D2",
-   "importance": 4,
-   "summary": "The thing on the beach is as big as a barn and quite black, and it stirs in the wind. Under the cloth is the Stormwidow, a pirate ship that ran aground here in 4E 181. She had sunk forty ships. Three old women are sitting in her shadow with needles, adding a veil.",
+   "importance": 1,
+   "summary": "The Stormwidow is a privateer galleon wrecked on the south-west beach of Skeith Isle. Scavengers from both camps strip her, but they have not yet found her captain's strongbox.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "Widows of the men that she sank have covered the whole ship in their black veils, thousands of them, sewn edge to edge. Medium, a beached ship covered from masthead to sand in black cloth.",
+     "text": "The Stormwidow lies beached on the south-west shore of Skeith Isle, where both island camps can reach her.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
+       "kind": "uesp",
+       "title": "Lore:Wreck of the Stormwidow (searched 2026-11-08: no page)",
+       "locator": "no page"
+      },
+      {
+       "kind": "map",
+       "title": "Project Tamriel Black Marsh map (PT3-map-Black_Marsh.png)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+      },
+      {
        "kind": "reasoning",
-       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/tribes.md",
-       "locator": "story/lore/tribes.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/regions/thornmarsh-and-east.md",
-       "locator": "story/lore/regions/thornmarsh-and-east.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: the widows' sewing"
+       "title": "The chartered privateers of the Archon coast are the state's arm on the water (state §10.2); wreck and strip by rival camps follows from the two crews being rivals (Hollow Tide against Marque Landing)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md section 10"
       }
      ]
     },
     {
      "aspect": "history",
-     "text": "She sailed under a letter of marque from Archon and then under none. Her captain took a carved stone from the cave in the Grey Tooth and had it stowed in the hold with the ballast. The Black Kestrel chased her ashore the same week. The stone is still in the hold.",
+     "text": "A ship of Bramman's Brethren that sailed under a letter of marque. In 4E 181 Gaius Cassena of the Topal Bay Company told the Archwardens where she would sail, and their chartered privateers under Captain Dravos Indrelo of the Black Kestrel ran her onto this beach and killed her crew. Before he died, her captain hid her letter of marque in the cache under the cairn on the Grey Tooth.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/tribes.md",
-       "locator": "story/lore/tribes.md"
+       "kind": "map",
+       "title": "Project Tamriel Black Marsh map (PT3-map-Black_Marsh.png)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/thornmarsh-and-east.md",
-       "locator": "story/lore/regions/thornmarsh-and-east.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: the widows' sewing"
+       "kind": "reasoning",
+       "title": "The chartered privateers of the Archon coast are the state's arm on the water (state §10.2); wreck and strip by rival camps follows from the two crews being rivals (Hollow Tide against Marque Landing)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md section 10"
       }
      ]
     },
     {
      "aspect": "present",
-     "text": "Four men from Hollow Tide's crew have broken into the stern cabin and are stripping it. The women will not go near them, but they have hidden the men's boat under a pile of veils. A widow sews with white thread in her first year and with black after that. Black thread is cut freely when a seam needs mending. White thread is never cut.",
+     "text": "Her upper hull is picked clean; the lower hold is full of sand and rarely entered.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/tribes.md",
-       "locator": "story/lore/tribes.md"
+       "kind": "map",
+       "title": "Project Tamriel Black Marsh map (PT3-map-Black_Marsh.png)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/thornmarsh-and-east.md",
-       "locator": "story/lore/regions/thornmarsh-and-east.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: the widows' sewing"
+       "kind": "reasoning",
+       "title": "The chartered privateers of the Archon coast are the state's arm on the water (state §10.2); wreck and strip by rival camps follows from the two crews being rivals (Hollow Tide against Marque Landing)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md section 10"
       }
      ]
     },
     {
      "aspect": "people",
-     "text": "Three widows, from Archon, Seafalls and Thorn, camped beside the bow. Others take their places through the year.",
+     "text": "The wreck has no living residents. Scavengers from both camps sneak in at night.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/tribes.md",
-       "locator": "story/lore/tribes.md"
+       "kind": "map",
+       "title": "Project Tamriel Black Marsh map (PT3-map-Black_Marsh.png)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/thornmarsh-and-east.md",
-       "locator": "story/lore/regions/thornmarsh-and-east.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: the widows' sewing"
+       "kind": "reasoning",
+       "title": "The chartered privateers of the Archon coast are the state's arm on the water (state §10.2); wreck and strip by rival camps follows from the two crews being rivals (Hollow Tide against Marque Landing)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md section 10"
       }
      ]
     },
     {
      "aspect": "economy",
-     "text": "The women bring their own bread and cloth. Thieves sell the ship's nails.",
+     "text": "Scavengers strip the timber, copper sheathing and cordage for use in the camps. The captain's strongbox is the real prize.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/tribes.md",
-       "locator": "story/lore/tribes.md"
+       "kind": "map",
+       "title": "Project Tamriel Black Marsh map (PT3-map-Black_Marsh.png)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/thornmarsh-and-east.md",
-       "locator": "story/lore/regions/thornmarsh-and-east.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: the widows' sewing"
+       "kind": "reasoning",
+       "title": "The chartered privateers of the Archon coast are the state's arm on the water (state §10.2); wreck and strip by rival camps follows from the two crews being rivals (Hollow Tide against Marque Landing)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md section 10"
       }
      ]
     },
     {
      "aspect": "faith",
-     "text": "Each widow stitches the hull of her husband's ship in small on her veil, with the port that it sailed from. There are more than a thousand.",
+     "text": "None; the pirates say the figurehead is bad luck and have turned it to face the sea.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/tribes.md",
-       "locator": "story/lore/tribes.md"
+       "kind": "map",
+       "title": "Project Tamriel Black Marsh map (PT3-map-Black_Marsh.png)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/thornmarsh-and-east.md",
-       "locator": "story/lore/regions/thornmarsh-and-east.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: the widows' sewing"
+       "kind": "reasoning",
+       "title": "The chartered privateers of the Archon coast are the state's arm on the water (state §10.2); wreck and strip by rival camps follows from the two crews being rivals (Hollow Tide against Marque Landing)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md section 10"
       }
      ]
     },
     {
      "aspect": "dangers",
-     "text": "Thieves in the stern cabin and mudcrabs in the hold, and strangers who have made a fire there.",
+     "text": "Rotten decks, mudcrabs below decks and scavengers who attack strangers at the wreck.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/tribes.md",
-       "locator": "story/lore/tribes.md"
+       "kind": "map",
+       "title": "Project Tamriel Black Marsh map (PT3-map-Black_Marsh.png)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/thornmarsh-and-east.md",
-       "locator": "story/lore/regions/thornmarsh-and-east.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: the widows' sewing"
+       "kind": "reasoning",
+       "title": "The chartered privateers of the Archon coast are the state's arm on the water (state §10.2); wreck and strip by rival camps follows from the two crews being rivals (Hollow Tide against Marque Landing)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md section 10"
       }
      ]
     },
     {
      "aspect": "hooks",
-     "text": "The youngest widow is looking for one ship among the veils, and has been told that it was not sunk by the Stormwidow at all.",
+     "text": "The captain's strongbox is still sealed in the stern. The pirates believe its brass key opens the cache under the cairn on the Grey Tooth. Scavengers from both camps search for it, but neither camp has found it. Unbound scouts camp in the sand-filled hold and search the ballast crates. One of the scouts lies wounded on the beach below the bow.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/tribes.md",
-       "locator": "story/lore/tribes.md"
+       "kind": "map",
+       "title": "Project Tamriel Black Marsh map (PT3-map-Black_Marsh.png)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/regions/thornmarsh-and-east.md",
-       "locator": "story/lore/regions/thornmarsh-and-east.md"
+       "kind": "reasoning",
+       "title": "The chartered privateers of the Archon coast are the state's arm on the water (state §10.2); wreck and strip by rival camps follows from the two crews being rivals (Hollow Tide against Marque Landing)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md section 10"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: the widows' sewing"
+       "kind": "reasoning",
+       "title": "the main quest's plot, quests 1 to 4 (story/design/quests/lines/main-plot.md; owner's story explorer notes of 2026-11-17, notes 3 and 10)"
       }
      ]
     }
@@ -4180,30 +4438,22 @@
    "gives": [
     {
      "kind": "combat-foes",
-     "detail": "four thieves from Hollow Tide's crew at the stern cabin",
-     "count": 1,
-     "setting": "interior",
+     "detail": "scavengers from both camps",
+     "count": 4,
      "reward": "boss-chest"
     },
     {
      "kind": "combat-creature",
-     "detail": "mudcrabs in the sand of the hold and in the cabin",
-     "count": 1,
+     "detail": "mudcrabs in the sand-filled hold",
+     "count": 3,
      "reward": "boss-chest"
     },
     {
      "kind": "boss-chest",
-     "detail": "the captain's strongbox in the stern cabin",
+     "detail": "captain's sealed strongbox",
      "count": 1
-    },
-    {
-     "kind": "unique-item",
-     "detail": "the Widow's Veil, a hood that improves buying and selling prices, given by the widows for clearing the stern cabin",
-     "count": 1,
-     "sharp": true
     }
-   ],
-   "place_kind_id": "shipwreck"
+   ]
   },
   {
    "id": "aroxhu",
@@ -5917,186 +6167,199 @@
    "id": "vicrium",
    "name": "Vicrium",
    "status": "inhabited",
-   "held_by": "the gallery-boss Ah-Zish, for the diggers",
-   "population": 10,
+   "held_by": "Seafalls families and Aroxhu clay-miners, jointly",
+   "population": 6,
    "footprint_radius_m": 40,
    "siting": "inland",
    "danger_band_id": "D2",
-   "importance": 4,
-   "summary": "A slice has been cut out of the hill at Vicrium and the stripes show, rust over yellow over white over violet. The miners match. Each gang digs one colour, and it never washes off. At the bottom is a band of clear blue crystal with Kothringi knights standing in it. The crystal grew over them, and it is still growing.",
+   "importance": 3,
+   "summary": "Vicrium is an old ochre and alum mine in the clay country behind Seafalls. The Imperial name has stayed in use. Its lower galleries run deeper than the miners work.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "Each gang of miners is dyed for life by its own stripe of the hill, and there is no blue gang, because the blue grows on whatever it touches. A hill in coloured stripes with a slice cut out like cake.",
+     "text": "A mine on the road between Renhu and Seafalls whose Imperial-sounding name marks an old East Empire Company working.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
+       "kind": "uesp",
+       "title": "Lore:Vicrium (searched 2026-11-08: no page)",
+       "locator": "no page"
+      },
+      {
+       "kind": "map",
+       "title": "Project Tamriel Black Marsh map (PT3-map-Black_Marsh.png)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+      },
+      {
        "kind": "reasoning",
-       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/kothringi.md",
-       "locator": "story/lore/topics/kothringi.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
+       "title": "East Empire Company wharves and stores outlast the Company (argonia-4e201-state.md)"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: the bands, the dyed gangs and the blue crystal, which is the blue ore that grows on buried bone in wet clay"
+       "title": "The 4E 201 state of Argonia",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "East Empire Company departs at the secession (§10.1, §10.4) + Aroxhu clay-diggers (cultures.json rust) + Skeith smugglers (§10.2)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
       }
      ]
     },
     {
      "aspect": "history",
-     "text": "Kothringi knights opened the hill for the blue. Their mark, a pick crossed with a tower, is on the oldest props. The crystal took the ones who stayed too long. An Imperial company worked the hill again late in the Third Era and went home when the Empire did.",
+     "text": "The Company worked this ochre and alum mine in the last years of the Third Era and left at the secession. Aroxhu's clay-diggers and Seafalls families reopened the upper galleries in the generations after.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/kothringi.md",
-       "locator": "story/lore/topics/kothringi.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
+       "kind": "map",
+       "title": "Project Tamriel Black Marsh map (PT3-map-Black_Marsh.png)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: the bands, the dyed gangs and the blue crystal, which is the blue ore that grows on buried bone in wet clay"
+       "title": "The 4E 201 state of Argonia",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "East Empire Company departs at the secession (§10.1, §10.4) + Aroxhu clay-diggers (cultures.json rust) + Skeith smugglers (§10.2)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
       }
      ]
     },
     {
      "aspect": "present",
-     "text": "The roof came down in the lower galleries and killed two men, and the timber door to them has been locked since. At night there are footsteps and voices behind it. They are smugglers, who have found the old wet adit and moved in. The gallery-boss knows it, and has hung the key on his own belt. Most of the miners will not be told. They say that the knights have got loose. A stranger is asked what colour he is. The polite answer is to hold out clean hands and say that he has not begun yet.",
+     "text": "The upper galleries are worked. The lower ones are plugged with clay behind a locked timber door after a roof fall killed two men.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/kothringi.md",
-       "locator": "story/lore/topics/kothringi.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
+       "kind": "map",
+       "title": "Project Tamriel Black Marsh map (PT3-map-Black_Marsh.png)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: the bands, the dyed gangs and the blue crystal, which is the blue ore that grows on buried bone in wet clay"
+       "title": "The 4E 201 state of Argonia",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "East Empire Company departs at the secession (§10.1, §10.4) + Aroxhu clay-diggers (cultures.json rust) + Skeith smugglers (§10.2)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
       }
      ]
     },
     {
      "aspect": "people",
-     "text": "Four gangs, rust, yellow, white and violet, with their families. They are Oxhu clay-diggers and people of Seafalls. The gallery-boss, Ah-Zish, is rust to the elbow.",
+     "text": "About six miners, Oxhu clay-diggers and Seafalls families. A gallery-boss leads them and has the key.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/kothringi.md",
-       "locator": "story/lore/topics/kothringi.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
+       "kind": "map",
+       "title": "Project Tamriel Black Marsh map (PT3-map-Black_Marsh.png)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: the bands, the dyed gangs and the blue crystal, which is the blue ore that grows on buried bone in wet clay"
+       "title": "The 4E 201 state of Argonia",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "East Empire Company departs at the secession (§10.1, §10.4) + Aroxhu clay-diggers (cultures.json rust) + Skeith smugglers (§10.2)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
       }
      ]
     },
     {
      "aspect": "economy",
-     "text": "Ochre, alum and iron go out by the creek road. Aroxhu's reds are Vicrium's.",
+     "text": "Ochre for dye and alum for fixing it. Both go to Aroxhu's dyers, and any surplus is sold to Archon.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/kothringi.md",
-       "locator": "story/lore/topics/kothringi.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
+       "kind": "map",
+       "title": "Project Tamriel Black Marsh map (PT3-map-Black_Marsh.png)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: the bands, the dyed gangs and the blue crystal, which is the blue ore that grows on buried bone in wet clay"
+       "title": "The 4E 201 state of Argonia",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "East Empire Company departs at the secession (§10.1, §10.4) + Aroxhu clay-diggers (cultures.json rust) + Skeith smugglers (§10.2)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
       }
      ]
     },
     {
      "aspect": "faith",
-     "text": "The dead are carried to Aroxhu, where the grave-singers can tell which gallery by looking.",
+     "text": "The miners leave a pot of ochre at the mouth. Their dead are carried to Aroxhu and staked there.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/kothringi.md",
-       "locator": "story/lore/topics/kothringi.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
+       "kind": "map",
+       "title": "Project Tamriel Black Marsh map (PT3-map-Black_Marsh.png)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: the bands, the dyed gangs and the blue crystal, which is the blue ore that grows on buried bone in wet clay"
+       "title": "The 4E 201 state of Argonia",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "East Empire Company departs at the secession (§10.1, §10.4) + Aroxhu clay-diggers (cultures.json rust) + Skeith smugglers (§10.2)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
       }
      ]
     },
     {
      "aspect": "dangers",
-     "text": "Crocodiles in the wet adit, four guards and a captain below them, and the blue, which should not be leant on.",
+     "text": "Rock-fall traps in the old galleries, a crocodile nest in the flooded drift and smugglers who use the sealed lower galleries as a store.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/kothringi.md",
-       "locator": "story/lore/topics/kothringi.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
+       "kind": "map",
+       "title": "Project Tamriel Black Marsh map (PT3-map-Black_Marsh.png)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: the bands, the dyed gangs and the blue crystal, which is the blue ore that grows on buried bone in wet clay"
+       "title": "The 4E 201 state of Argonia",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "East Empire Company departs at the secession (§10.1, §10.4) + Aroxhu clay-diggers (cultures.json rust) + Skeith smugglers (§10.2)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
       }
      ]
     },
     {
      "aspect": "hooks",
-     "text": "Who is walking about behind the roof fall? The miners will not go and see. A yellow girl and a rust boy want to start a new blue gang, and have asked a stranger to find out how long a person has down there.",
+     "text": "An old strongbox of the Kothringi knights of Gideon lies in the sealed lower galleries. The gallery-boss has the key to the timber door. There is also a way round the door through the flooded drift, past the crocodiles.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/kothringi.md",
-       "locator": "story/lore/topics/kothringi.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
+       "kind": "map",
+       "title": "Project Tamriel Black Marsh map (PT3-map-Black_Marsh.png)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: the bands, the dyed gangs and the blue crystal, which is the blue ore that grows on buried bone in wet clay"
+       "title": "The 4E 201 state of Argonia",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "East Empire Company departs at the secession (§10.1, §10.4) + Aroxhu clay-diggers (cultures.json rust) + Skeith smugglers (§10.2)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
       }
      ]
     }
@@ -6116,59 +6379,49 @@
    ],
    "gives": [
     {
-     "kind": "unique-item",
-     "detail": "the Tower Pick, a Kothringi war-pick that ignores much of a foe's armour, cut out of the crystal in the blue gallery",
-     "count": 1,
-     "sharp": true
-    },
-    {
      "kind": "ore-vein",
-     "detail": "iron veins in the rust gallery of the Vicrium mine",
+     "detail": "iron ore seams in the upper galleries",
      "count": 4
     },
     {
      "kind": "ore-vein",
-     "detail": "ochre in the yellow gallery of the Vicrium mine",
-     "count": 4
+     "detail": "ochre (clay-type) seams in the adit",
+     "count": 3
     },
     {
      "kind": "smelter",
-     "detail": "a smelter in the cut, beside the miners' rooms",
-     "count": 1
-    },
-    {
-     "kind": "combat-foes",
-     "detail": "smugglers in the lower galleries",
-     "count": 4,
-     "reward": "treasure",
-     "setting": "interior"
-    },
-    {
-     "kind": "combat-boss",
-     "detail": "the smugglers' captain in the violet hall",
-     "count": 1,
-     "reward": "boss-chest",
-     "setting": "interior"
-    },
-    {
-     "kind": "boss-chest",
-     "detail": "the captain's chest in the violet hall, with steel and orcish arms and gold",
+     "detail": "the Company-era smelter by the headframe",
      "count": 1
     },
     {
      "kind": "combat-creature",
-     "detail": "crocodiles in the old lower adit, asleep by day",
+     "detail": "crocodiles in the flooded drift",
      "count": 3,
-     "reward": "treasure",
-     "setting": "interior"
+     "reward": "treasure"
+    },
+    {
+     "kind": "combat-foes",
+     "detail": "smuggler guards in the lower galleries",
+     "count": 4,
+     "reward": "boss-chest"
+    },
+    {
+     "kind": "combat-boss",
+     "detail": "the smuggler captain who has taken over the lower galleries",
+     "count": 1,
+     "reward": "boss-chest"
+    },
+    {
+     "kind": "boss-chest",
+     "detail": "boss chest",
+     "count": 1
     },
     {
      "kind": "treasure",
-     "detail": "the Knights' Strongbox past the captain's hall, with silver pieces, garnets and an old parchment map of the marsh as the Kothringi knew it",
+     "detail": "the knights' old strongbox in the lower galleries and an ore-cart cache",
      "count": 1
     }
-   ],
-   "place_kind_id": "mine"
+   ]
   },
   {
    "id": "seafalls",

@@ -108,14 +108,14 @@
   {
    "id": "aphon-belvedere",
    "name": "Bramman's Watch",
-   "disposition_id": "wary",
-   "reward_band_id": "D2",
-   "danger_tier": "T2",
+   "disposition_id": "hostile",
+   "reward_band_id": "D3",
+   "danger_tier": "T3",
    "wealth_score": 44,
    "band": "P2",
    "open_tier": "T1",
-   "ceiling_tier": "T2",
-   "why": "score 44 = belvedere 16 + importance 3 15 + population 7 9 + trade 4 (0 roads, boat stop, 0 traders) + economy +0 (no telling words) -> P2 Modest; ceiling T2 (wary: its people's own goods, its wealth's T2; reward band D2 T2)",
+   "ceiling_tier": "T3",
+   "why": "score 44 = belvedere 16 + importance 3 15 + population 7 9 + trade 4 (0 roads, boat stop, 0 traders) + economy +0 (no telling words) -> P2 Modest; ceiling T3 (hostile: the higher of wealth T2 and reward tier T3; reward band D3 T3)",
    "owner": null
   },
   {
@@ -267,11 +267,11 @@
    "disposition_id": "friendly",
    "reward_band_id": "D3",
    "danger_tier": "T3",
-   "wealth_score": 48,
+   "wealth_score": 45,
    "band": "P2",
    "open_tier": "T1",
    "ceiling_tier": "T2",
-   "why": "score 48 = station 12 + importance 4 20 + population 5 8 + trade 8 (0 roads, boat stop, 2 traders) + economy +0 (no telling words) -> P2 Modest; ceiling T2 (friendly: its people's own goods, its wealth's T2; reward band D3 T3)",
+   "why": "score 45 = station 12 + importance 3 15 + population 4 7 + trade 8 (0 roads, boat stop, 2 traders) + economy +3 (+merchant) -> P2 Modest; ceiling T2 (friendly: its people's own goods, its wealth's T2; reward band D3 T3)",
    "owner": null
   },
   {
@@ -293,11 +293,11 @@
    "disposition_id": "hostile",
    "reward_band_id": "D4",
    "danger_tier": "T4",
-   "wealth_score": 43,
+   "wealth_score": 46,
    "band": "P2",
    "open_tier": "T1",
    "ceiling_tier": "T4",
-   "why": "score 43 = prison 10 + importance 4 20 + population 12 11 + trade 2 (1 roads, 0 traders) + economy +0 (no telling words) -> P2 Modest; ceiling T4 (hostile: the higher of wealth T2 and reward tier T4; reward band D4 T4)",
+   "why": "score 46 = prison 10 + importance 4 20 + population 12 11 + trade 2 (1 roads, 0 traders) + economy +3 (+toll) -> P2 Modest; ceiling T4 (hostile: the higher of wealth T2 and reward tier T4; reward band D4 T4)",
    "owner": null
   },
   {
@@ -393,15 +393,15 @@
   },
   {
    "id": "estate-16-m108",
-   "name": "The Silt-Orrel Ballroom",
+   "name": "Silt-Orrel Estate",
    "disposition_id": "friendly",
    "reward_band_id": "D3",
    "danger_tier": "T3",
-   "wealth_score": 37,
+   "wealth_score": 36,
    "band": "P2",
    "open_tier": "T1",
    "ceiling_tier": "T2",
-   "why": "score 37 = estate 18 + importance 1 5 + population 5 8 + trade 6 (1 roads, major, 0 traders) + economy +0 (no telling words) -> P2 Modest; ceiling T2 (friendly: its people's own goods, its wealth's T2; reward band D3 T3)",
+   "why": "score 36 = estate 18 + importance 1 5 + population 4 7 + trade 6 (1 roads, major, 0 traders) + economy +0 (no telling words) -> P2 Modest; ceiling T2 (friendly: its people's own goods, its wealth's T2; reward band D3 T3)",
    "owner": null
   },
   {
@@ -537,14 +537,14 @@
   {
    "id": "fort-chalkmoth",
    "name": "Fort Chalkmoth",
-   "disposition_id": "friendly",
+   "disposition_id": "wary",
    "reward_band_id": "D4",
    "danger_tier": "T4",
-   "wealth_score": 50,
-   "band": "P3",
+   "wealth_score": 48,
+   "band": "P2",
    "open_tier": "T1",
-   "ceiling_tier": "T3",
-   "why": "score 50 = fort 14 + importance 4 20 + population 10 10 + trade 6 (2 roads, 1 traders) + economy +0 (no telling words) -> P3 Comfortable; ceiling T3 (friendly: its people's own goods, its wealth's T3; reward band D4 T4)",
+   "ceiling_tier": "T2",
+   "why": "score 48 = fort 14 + importance 3 15 + population 10 10 + trade 6 (2 roads, 1 traders) + economy +3 (+toll) -> P2 Modest; ceiling T2 (wary: its people's own goods, its wealth's T2; reward band D4 T4)",
    "owner": null
   },
   {
@@ -596,7 +596,7 @@
    "band": "P3",
    "open_tier": "T1",
    "ceiling_tier": "T3",
-   "why": "score 50 = fort 14 + importance 3 15 + population 8 10 + trade 8 (1 roads, major, 1 traders) + economy +3 (+pearl) -> P3 Comfortable; ceiling T3 (friendly: its people's own goods, its wealth's T3; reward band D2 T2)",
+   "why": "score 50 = fort 14 + importance 3 15 + population 8 10 + trade 8 (1 roads, major, 1 traders) + economy +3 (+toll) -> P3 Comfortable; ceiling T3 (friendly: its people's own goods, its wealth's T3; reward band D2 T2)",
    "owner": null
   },
   {
@@ -861,15 +861,15 @@
   },
   {
    "id": "imperial-ruin-m17-m113",
-   "name": "Two-Lamp Tower",
-   "disposition_id": "friendly",
-   "reward_band_id": "D2",
-   "danger_tier": "T2",
-   "wealth_score": 20,
-   "band": "P1",
-   "open_tier": "T1",
-   "ceiling_tier": "T1",
-   "why": "score 20 = imperial-ruin 4 + importance 1 5 + population 4 7 + trade 4 (1 roads, 1 traders) + economy +0 (no telling words) -> P1 Poor; ceiling T1 (friendly: its people's own goods, its wealth's T1; reward band D2 T2)",
+   "name": "Mistwatch",
+   "disposition_id": "hostile",
+   "reward_band_id": "D3",
+   "danger_tier": "T3",
+   "wealth_score": null,
+   "band": null,
+   "open_tier": "T2",
+   "ceiling_tier": "T3",
+   "why": "abandoned: no residents' wealth; the reward band D3 sets it (T3 at the hardest spot, T2 along the way)",
    "owner": null
   },
   {
@@ -908,7 +908,7 @@
    "band": null,
    "open_tier": "T2",
    "ceiling_tier": "T3",
-   "why": "occupied: no residents' wealth; the reward band D3 sets it (T3 at the hardest spot, T2 along the way)",
+   "why": "abandoned: no residents' wealth; the reward band D3 sets it (T3 at the hardest spot, T2 along the way)",
    "owner": null
   },
   {
@@ -926,15 +926,15 @@
   },
   {
    "id": "imperial-ruin-m34-m96",
-   "name": "The Loose Stair",
+   "name": "Aphon Signal Tower",
    "disposition_id": "hostile",
    "reward_band_id": "D3",
    "danger_tier": "T3",
-   "wealth_score": 23,
-   "band": "P1",
-   "open_tier": "T1",
+   "wealth_score": null,
+   "band": null,
+   "open_tier": "T2",
    "ceiling_tier": "T3",
-   "why": "score 23 = imperial-ruin 4 + importance 2 10 + population 4 7 + trade 2 (1 roads, 0 traders) + economy +0 (no telling words) -> P1 Poor; ceiling T3 (hostile: the higher of wealth T1 and reward tier T3; reward band D3 T3)",
+   "why": "occupied: no residents' wealth; the reward band D3 sets it (T3 at the hardest spot, T2 along the way)",
    "owner": null
   },
   {
@@ -1018,14 +1018,14 @@
   {
    "id": "julo",
    "name": "Julo",
-   "disposition_id": "wary",
+   "disposition_id": "friendly",
    "reward_band_id": "D4",
    "danger_tier": "T4",
-   "wealth_score": 43,
-   "band": "P2",
+   "wealth_score": 29,
+   "band": "P1",
    "open_tier": "T1",
-   "ceiling_tier": "T2",
-   "why": "score 43 = outpost 6 + importance 4 20 + population 20 13 + trade 4 (0 roads, boat stop, 0 traders) + economy +0 (no telling words) -> P2 Modest; ceiling T2 (wary: its people's own goods, its wealth's T2; reward band D4 T4)",
+   "ceiling_tier": "T1",
+   "why": "score 29 = outpost 6 + importance 1 5 + population 6 8 + trade 4 (0 roads, boat stop, 0 traders) + economy +6 (+trade +toll) -> P1 Poor; ceiling T1 (friendly: its people's own goods, its wealth's T1; reward band D4 T4)",
    "owner": null
   },
   {
@@ -1047,11 +1047,11 @@
    "disposition_id": "hostile",
    "reward_band_id": "D5",
    "danger_tier": "T5",
-   "wealth_score": 29,
-   "band": "P1",
+   "wealth_score": 32,
+   "band": "P2",
    "open_tier": "T1",
    "ceiling_tier": "T5",
-   "why": "score 29 = velothi-ruin 4 + importance 3 15 + population 5 8 + trade 2 (1 roads, 0 traders) + economy +0 (no telling words) -> P1 Poor; ceiling T5 (hostile: the higher of wealth T1 and reward tier T5; reward band D5 T5)",
+   "why": "score 32 = velothi-ruin 4 + importance 3 15 + population 5 8 + trade 2 (1 roads, 0 traders) + economy +3 (+trade) -> P2 Modest; ceiling T5 (hostile: the higher of wealth T2 and reward tier T5; reward band D5 T5)",
    "owner": null
   },
   {
@@ -1316,15 +1316,15 @@
   },
   {
    "id": "lilmothiit-ruin-14-m113",
-   "name": "Eight Vents",
+   "name": "Kitsa Burrow",
    "disposition_id": "hostile",
    "reward_band_id": "D3",
    "danger_tier": "T3",
-   "wealth_score": 37,
-   "band": "P2",
-   "open_tier": "T1",
+   "wealth_score": null,
+   "band": null,
+   "open_tier": "T2",
    "ceiling_tier": "T3",
-   "why": "score 37 = lilmothiit-ruin 4 + importance 3 15 + population 9 10 + trade 2 (1 roads, 0 traders) + economy +6 (+trade +silver) -> P2 Modest; ceiling T3 (hostile: the higher of wealth T2 and reward tier T3; reward band D3 T3)",
+   "why": "ruined: no residents' wealth; the reward band D3 sets it (T3 at the hardest spot, T2 along the way)",
    "owner": null
   },
   {
@@ -1563,7 +1563,7 @@
   },
   {
    "id": "mine-m12-m107",
-   "name": "The Broken Trestle",
+   "name": "Old Goldseam",
    "disposition_id": "hostile",
    "reward_band_id": "D4",
    "danger_tier": "T4",
@@ -1571,7 +1571,7 @@
    "band": null,
    "open_tier": "T3",
    "ceiling_tier": "T4",
-   "why": "occupied: no residents' wealth; the reward band D4 sets it (T4 at the hardest spot, T3 along the way)",
+   "why": "abandoned: no residents' wealth; the reward band D4 sets it (T4 at the hardest spot, T3 along the way)",
    "owner": null
   },
   {
@@ -1784,15 +1784,15 @@
   },
   {
    "id": "outlaw-camp-36-m80",
-   "name": "Hollow Tide",
+   "name": "Hollow Tide Camp",
    "disposition_id": "hostile",
    "reward_band_id": "D3",
    "danger_tier": "T3",
-   "wealth_score": 38,
+   "wealth_score": 33,
    "band": "P2",
    "open_tier": "T1",
    "ceiling_tier": "T3",
-   "why": "score 38 = outlaw-camp 10 + importance 3 15 + population 7 9 + trade 4 (0 roads, boat stop, 0 traders) + economy +0 (no telling words) -> P2 Modest; ceiling T3 (hostile: the higher of wealth T2 and reward tier T3; reward band D3 T3)",
+   "why": "score 33 = outlaw-camp 10 + importance 2 10 + population 7 9 + trade 4 (0 roads, boat stop, 0 traders) + economy +0 (no telling words) -> P2 Modest; ceiling T3 (hostile: the higher of wealth T2 and reward tier T3; reward band D3 T3)",
    "owner": null
   },
   {
@@ -2061,11 +2061,11 @@
    "disposition_id": "friendly",
    "reward_band_id": "D1",
    "danger_tier": "T1",
-   "wealth_score": 38,
-   "band": "P2",
+   "wealth_score": 28,
+   "band": "P1",
    "open_tier": "T1",
-   "ceiling_tier": "T2",
-   "why": "score 38 = None 4 + importance 3 15 + population 4 7 + trade 12 (3 roads, major, 1 traders) + economy +0 (no telling words) -> P2 Modest; ceiling T2 (friendly: its people's own goods, its wealth's T2; reward band D1 T1)",
+   "ceiling_tier": "T1",
+   "why": "score 28 = None 4 + importance 1 5 + population 4 7 + trade 12 (3 roads, major, 1 traders) + economy +0 (no telling words) -> P1 Poor; ceiling T1 (friendly: its people's own goods, its wealth's T1; reward band D1 T1)",
    "owner": null
   },
   {
@@ -2204,11 +2204,11 @@
    "disposition_id": "friendly",
    "reward_band_id": "D5",
    "danger_tier": "T5",
-   "wealth_score": 33,
+   "wealth_score": 32,
    "band": "P2",
    "open_tier": "T1",
    "ceiling_tier": "T2",
-   "why": "score 33 = outpost 6 + importance 3 15 + population 6 8 + trade 4 (1 roads, 1 traders) + economy +0 (no telling words) -> P2 Modest; ceiling T2 (friendly: its people's own goods, its wealth's T2; reward band D5 T5)",
+   "why": "score 32 = outpost 6 + importance 3 15 + population 4 7 + trade 4 (1 roads, 1 traders) + economy +0 (no telling words) -> P2 Modest; ceiling T2 (friendly: its people's own goods, its wealth's T2; reward band D5 T5)",
    "owner": null
   },
   {
@@ -2371,13 +2371,13 @@
    "id": "peak-39-m79",
    "name": "The Grey Tooth",
    "disposition_id": "hostile",
-   "reward_band_id": "D3",
-   "danger_tier": "T3",
+   "reward_band_id": "D2",
+   "danger_tier": "T2",
    "wealth_score": null,
    "band": null,
-   "open_tier": "T2",
-   "ceiling_tier": "T3",
-   "why": "abandoned: no residents' wealth; the reward band D3 sets it (T3 at the hardest spot, T2 along the way)",
+   "open_tier": "T1",
+   "ceiling_tier": "T2",
+   "why": "abandoned: no residents' wealth; the reward band D2 sets it (T2 at the hardest spot, T1 along the way)",
    "owner": null
   },
   {
@@ -2464,11 +2464,11 @@
    "disposition_id": "hostile",
    "reward_band_id": "D3",
    "danger_tier": "T3",
-   "wealth_score": 42,
+   "wealth_score": 47,
    "band": "P2",
    "open_tier": "T1",
    "ceiling_tier": "T3",
-   "why": "score 42 = keep 16 + importance 3 15 + population 12 11 + trade 0 (0 roads, 0 traders) + economy +0 (no telling words) -> P2 Modest; ceiling T3 (hostile: the higher of wealth T2 and reward tier T3; reward band D3 T3)",
+   "why": "score 47 = keep 16 + importance 4 20 + population 12 11 + trade 0 (0 roads, 0 traders) + economy +0 (no telling words) -> P2 Modest; ceiling T3 (hostile: the higher of wealth T2 and reward tier T3; reward band D3 T3)",
    "owner": null
   },
   {
@@ -2551,7 +2551,7 @@
   },
   {
    "id": "shipwreck-0-m111",
-   "name": "The Sugar Cat",
+   "name": "Wreck of the Salt Heron",
    "disposition_id": "abandoned",
    "reward_band_id": "D3",
    "danger_tier": "T3",
@@ -2565,19 +2565,19 @@
   {
    "id": "shipwreck-25-m111",
    "name": "The Kelp Lantern",
-   "disposition_id": "hostile",
-   "reward_band_id": "D4",
-   "danger_tier": "T4",
+   "disposition_id": "abandoned",
+   "reward_band_id": "D3",
+   "danger_tier": "T3",
    "wealth_score": null,
    "band": null,
-   "open_tier": "T3",
-   "ceiling_tier": "T4",
-   "why": "sunken: no residents' wealth; the reward band D4 sets it (T4 at the hardest spot, T3 along the way)",
+   "open_tier": "T2",
+   "ceiling_tier": "T3",
+   "why": "sunken: no residents' wealth; the reward band D3 sets it (T3 at the hardest spot, T2 along the way)",
    "owner": null
   },
   {
    "id": "shipwreck-25-m95",
-   "name": "The Tidewarden",
+   "name": "Wreck of the Tidewarden",
    "disposition_id": "abandoned",
    "reward_band_id": "D2",
    "danger_tier": "T2",
@@ -2590,7 +2590,7 @@
   },
   {
    "id": "shipwreck-32-m62",
-   "name": "The Silt Bride",
+   "name": "Wreck of the Silt Bride",
    "disposition_id": "abandoned",
    "reward_band_id": "D4",
    "danger_tier": "T4",
@@ -2616,7 +2616,7 @@
   },
   {
    "id": "shipwreck-35-m71",
-   "name": "The Brindle Gull",
+   "name": "Wreck of the Brindle Gull",
    "disposition_id": "abandoned",
    "reward_band_id": "D4",
    "danger_tier": "T4",
@@ -2630,19 +2630,19 @@
   {
    "id": "shipwreck-36-m82",
    "name": "Wreck of the Stormwidow",
-   "disposition_id": "friendly",
-   "reward_band_id": "D2",
-   "danger_tier": "T2",
+   "disposition_id": "hostile",
+   "reward_band_id": "D3",
+   "danger_tier": "T3",
    "wealth_score": null,
    "band": null,
-   "open_tier": "T1",
-   "ceiling_tier": "T2",
-   "why": "seasonal: no residents' wealth; the reward band D2 sets it (T2 at the hardest spot, T1 along the way)",
+   "open_tier": "T2",
+   "ceiling_tier": "T3",
+   "why": "ruined: no residents' wealth; the reward band D3 sets it (T3 at the hardest spot, T2 along the way)",
    "owner": null
   },
   {
    "id": "shipwreck-42-m78",
-   "name": "The Resolute Crest",
+   "name": "Wreck of the Resolute Crest",
    "disposition_id": "abandoned",
    "reward_band_id": "D4",
    "danger_tier": "T4",
@@ -2655,7 +2655,7 @@
   },
   {
    "id": "shipwreck-m25-m113",
-   "name": "The Black Egg",
+   "name": "Wreck of the Brine Gull",
    "disposition_id": "abandoned",
    "reward_band_id": "D3",
    "danger_tier": "T3",
@@ -2785,7 +2785,7 @@
   },
   {
    "id": "sunken-ruin-27-m111",
-   "name": "The Leaning Nest",
+   "name": "Zeshul-Tha Spire",
    "disposition_id": "abandoned",
    "reward_band_id": "D4",
    "danger_tier": "T4",
@@ -2824,15 +2824,15 @@
   },
   {
    "id": "sunken-ruin-30-m108",
-   "name": "The Chained Spire",
+   "name": "Va-Seeth Spire",
    "disposition_id": "abandoned",
-   "reward_band_id": "D4",
-   "danger_tier": "T4",
+   "reward_band_id": "D3",
+   "danger_tier": "T3",
    "wealth_score": null,
    "band": null,
-   "open_tier": "T3",
-   "ceiling_tier": "T4",
-   "why": "sunken: no residents' wealth; the reward band D4 sets it (T4 at the hardest spot, T3 along the way)",
+   "open_tier": "T2",
+   "ceiling_tier": "T3",
+   "why": "sunken: no residents' wealth; the reward band D3 sets it (T3 at the hardest spot, T2 along the way)",
    "owner": null
   },
   {
@@ -3062,11 +3062,11 @@
    "disposition_id": "hostile",
    "reward_band_id": "D3",
    "danger_tier": "T3",
-   "wealth_score": 35,
-   "band": "P2",
+   "wealth_score": 21,
+   "band": "P1",
    "open_tier": "T1",
    "ceiling_tier": "T3",
-   "why": "score 35 = tribal-camp 4 + importance 4 20 + population 5 8 + trade 0 (0 roads, 0 traders) + economy +3 (+gold) -> P2 Modest; ceiling T3 (hostile: the higher of wealth T2 and reward tier T3; reward band D3 T3)",
+   "why": "score 21 = tribal-camp 4 + importance 2 10 + population 4 7 + trade 0 (0 roads, 0 traders) + economy +0 (no telling words) -> P1 Poor; ceiling T3 (hostile: the higher of wealth T1 and reward tier T3; reward band D3 T3)",
    "owner": null
   },
   {
@@ -3270,11 +3270,11 @@
    "disposition_id": "friendly",
    "reward_band_id": "D3",
    "danger_tier": "T3",
-   "wealth_score": 44,
+   "wealth_score": 37,
    "band": "P2",
    "open_tier": "T1",
    "ceiling_tier": "T2",
-   "why": "score 44 = mine 10 + importance 4 20 + population 10 10 + trade 4 (2 roads, 0 traders) + economy +0 (no telling words) -> P2 Modest; ceiling T2 (friendly: its people's own goods, its wealth's T2; reward band D3 T3)",
+   "why": "score 37 = mine 10 + importance 3 15 + population 6 8 + trade 4 (2 roads, 0 traders) + economy +0 (no telling words) -> P2 Modest; ceiling T2 (friendly: its people's own goods, its wealth's T2; reward band D3 T3)",
    "owner": null
   },
   {

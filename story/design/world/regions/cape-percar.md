@@ -20,7 +20,7 @@ What grows commonest, by share of its plants: undergrowth (14%), boulder (13%), 
 
 Umber coast folk: Argonians, Khajiit coasters and Imperial-descended families, with Banujha watchers and a Naka-Desh river station at the edges. <!-- region_note:cape-percar/people -->
 
-The places here belong to Soulrest and the Topal Coast (13 places, about 123 people), The Warden Marches (2 places, about 4 people), The Naka-Desh (Riverbacks) (1 place, about 4 people) and The Mine-Burners of the Banujha (Banu-Jaleel) (1 place, about 4 people). <!-- place:region=cape-percar -->
+The places here belong to Soulrest and the Topal Coast (13 places, about 123 people), The Warden Marches (2 places, about 0 people), The Naka-Desh (Riverbacks) (1 place, about 4 people) and The Mine-Burners of the Banujha (Banu-Jaleel) (1 place, about 4 people). <!-- place:region=cape-percar -->
 
 ## Its history, faith, trade and the present
 
@@ -32,7 +32,7 @@ Timber, stone, fish and salt for Soulrest; the mines are derelict. <!-- region_n
 
 Villagers and the crews of licensed camps work timber and stone under Soulrest's council. The mines stand derelict. Banujha mine-burners man watch posts at the cape's edges. <!-- region_note:cape-percar/present -->
 
-Law here, place by place: 9 under native law, 7 under no law and 1 under foreign law. <!-- place_law:region=cape-percar -->
+Law here, place by place: 8 under no law, 8 under native law and 1 under foreign law. <!-- place_law:region=cape-percar -->
 
 ## Its places
 
@@ -86,7 +86,7 @@ It promises the player: Boat stop: a fishing boat across the bay to Soulrest, fr
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Its record sets no fight here; the calmest way in crosses settled ground; its loot is of the wild band. Wreckers on the dunes at night. Mudcrabs in the cave, and sea-drakes in deep water beyond the bar. <!-- place_note:acra-tiin/dangers --> <!-- place_law:acra-tiin; place_danger:acra-tiin -->
 
-It is a boat spoke, kept by raft-masters (a poled raft or a paddled canoe), with passage to Soulrest (600 m, 15 gold, 1 hour). Roads run from it to Fort Shellmoth (cart road, 840 m north-west), The Red Chimney (cart road, 1.0 km north-east), Chasepoint (cart road, 1.1 km north-east), The Giant's Chair (cart road, 1.1 km north), Blackdrift (cart road, 1.2 km north-east) and Two-Lamp Tower (track, 1.4 km east). <!-- travel_stop:acra-tiin/boat; travel_route:acra-tiin/soulrest/boat; road_node:place=acra-tiin -->
+It is a boat spoke, kept by raft-masters (a poled raft or a paddled canoe), with passage to Soulrest (600 m, 15 gold, 1 hour). Roads run from it to Fort Shellmoth (cart road, 840 m north-west), The Red Chimney (cart road, 1.0 km north-east), Chasepoint (cart road, 1.1 km north-east), The Giant's Chair (cart road, 1.1 km north), Blackdrift (cart road, 1.2 km north-east) and Mistwatch (track, 1.4 km east). <!-- travel_stop:acra-tiin/boat; travel_route:acra-tiin/soulrest/boat; road_node:place=acra-tiin -->
 
 
 ### Chasepoint
@@ -103,7 +103,7 @@ It promises the player: Innkeeper or food seller: stew, bread and ale in the ste
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses settled ground; its loot is of the dangerous band. Robbers on the Percar road, and the dreugh under the street. <!-- place_note:chasepoint/dangers --> <!-- place_law:chasepoint; place_danger:chasepoint -->
 
-The nearest stop is the boat stop at Soulrest, 640 m away across the marsh on foot. Roads run from it to The Giant's Chair (cart road, 220 m south-west), Blackdrift (cart road, 320 m east), The Red Chimney (cart road, 770 m south), Two-Lamp Tower (track, 1.1 km south), Acra-Tiin (cart road, 1.1 km south-west) and Xal-Tarek (track, 1.3 km south-east). <!-- travel_approach:chasepoint; road_node:place=chasepoint -->
+The nearest stop is the boat stop at Soulrest, 640 m away across the marsh on foot. Roads run from it to The Giant's Chair (cart road, 220 m south-west), Blackdrift (cart road, 320 m east), The Red Chimney (cart road, 770 m south), Mistwatch (track, 1.1 km south), Acra-Tiin (cart road, 1.1 km south-west) and Xal-Tarek (track, 1.3 km south-east). <!-- travel_approach:chasepoint; road_node:place=chasepoint -->
 
 
 ### Naxan
@@ -154,58 +154,24 @@ It promises the player: Fish and clams: fishing from the landing at the foot of 
 
 Law: native law. It meets a visitor as wary (its people live there and fight only a visitor who provokes them: who trespasses, comes armed or refuses their terms). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses settled ground; its loot is of the dangerous band. Four of the best shots on the coast. <!-- place_note:outpost-m15-m112/dangers --> <!-- place_law:outpost-m15-m112; place_danger:outpost-m15-m112 -->
 
-The nearest stop is the boat stop at Acra-Tiin, 830 m away over water. Roads run from it to Two-Lamp Tower (track, 340 m south-west), The Empty Pyramid (track, 800 m north), The Red Chimney (track, 970 m north-west), Chasepoint (track, 1.3 km north-west), The Giant's Chair (track, 1.3 km north-west) and Blackdrift (track, 1.4 km north). <!-- travel_approach:outpost-m15-m112; road_node:place=outpost-m15-m112 -->
+The nearest stop is the boat stop at Acra-Tiin, 830 m away over water. Roads run from it to Mistwatch (track, 340 m south-west), The Empty Pyramid (track, 800 m north), The Red Chimney (track, 970 m north-west), Chasepoint (track, 1.3 km north-west), The Giant's Chair (track, 1.3 km north-west) and Blackdrift (track, 1.4 km north). <!-- travel_approach:outpost-m15-m112; road_node:place=outpost-m15-m112 -->
 
 
-### The Broken Trestle
+### Old Goldseam
 
-A mine, about 80 m across, sited on inland, of Soulrest and the Topal Coast. In 4E 201 it is occupied, held by outlaws of the Percar hills; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:mine-m12-m107 -->
+A mine, about 80 m across, sited on inland, of Soulrest and the Topal Coast. In 4E 201 it is abandoned, held by Abandoned; scavengers; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:mine-m12-m107 -->
 
-A mine railway runs out from this hill and stops in the sky, and the last train still hangs from the end, wagon under wagon, down into a lake. Medium, one high trestle that stops in the air with a train hung from its end. <!-- place_note:mine-m12-m107/overview --> The chief has promised wagon five to whoever cuts away the fig. The iron pin above it is worn as thin as a finger. An outlaw who joins the crew climbs down to the next full wagon and brings up a hatful of ore. <!-- place_note:mine-m12-m107/present --> None but outlaws. Scavengers go between here and Zeh-Orun. <!-- place_note:mine-m12-m107/people --> The Soulrest concession dug it for gold. The diggers and their families were Argonians from the hills. When the tribes came the overseer ran, and he did not tell them about the wall. <!-- place_note:mine-m12-m107/history -->
+Old Goldseam is a high timber trestle of rusted rails that comes out of the hill, crosses half a valley and stops where the sluice stood, with collapsed timber props, flooded shafts and a ruined winch house over the mine mouth. Outlaws from the Percar hills shelter in the mine mouth. <!-- place_note:mine-m12-m107/overview --> The mine is a ruin of flooded shafts and a winch house fallen into disrepair, with outlaws sheltering at its mouth. <!-- place_note:mine-m12-m107/present --> Old Goldseam has no residents. A few outlaws from the Percar hills shelter in the mine mouth, and scavengers pass between the Empty Pyramid and Zeh-Orun. <!-- place_note:mine-m12-m107/people --> Dug by the Empire's Soulrest concession; destroyed in 3E 427. <!-- place_note:mine-m12-m107/history -->
 
-A line of tall trestle legs running from a hill to the middle of a valley, where they stop, and at the last leg a long string of wagons hanging straight down to the water. The winch house stands on the hill end over the mine mouth, with the outlaw chief's bed in it. The rails run through it and out along the trestle for the width of a city street before they stop. The wagons hang nose to tail, each with its iron side outward, so that a climber with a good grip can go down the train from wagon to wagon. A mine railway runs out from this hill and stops in the sky, and the last train still hangs from the end, wagon under wagon, down into a lake. <!-- place_note:mine-m12-m107/look --> Ore goes to Soulrest a hatful at a time. The outlaws say that they found it in a stream. <!-- place_note:mine-m12-m107/economy --> A Hist-token on a pole at the mine mouth, put up by the tribes when they took the mine and now bleached to bare wood. <!-- place_note:mine-m12-m107/faith -->
+Old Goldseam is a high timber trestle that comes out of a hole in the hill, crosses half a valley and stops. The ore rails ran out along the trestle to a sluice that has gone. The winch house stands at the hill end over the mine mouth. In the lowest gallery a wall of newer Imperial brick seals off a natural cavern, and it has been broken from the far side. <!-- place_note:mine-m12-m107/look --> Old Goldseam was a gold mine worked under the Soulrest concession until the tribes burned it in 3E 427. <!-- place_note:mine-m12-m107/economy --> A crooked Hist-token on a pole at the mine mouth is the last shrine, put up by tribal raiders who burned the works in 3E 427. Rain has bleached it to bare wood. <!-- place_note:mine-m12-m107/faith -->
 
 Built custom from the kits Imperial Workings and Wild Deep, to an outline of its own. <!-- place_note:mine-m12-m107/source -->
 
-It promises the player: Hostile occupants: five outlaws at the mine mouth and in the galleries; Dangerous wildlife: crocodiles in the cavern pools behind the broken wall; Boss fight: the outlaw chief in the winch house; Boss chest: the chief's chest in the winch house, full of raw gold; Ore or mineral vein: gold in the upper gallery; Ore or mineral vein: gold ore lying in wagons five to eight, for a climber; Lesser treasure: the Imperial payroll that the overseer dropped at the wall, in a tin box; Unique item: the Pit Lamp, a cap that lights the way and leaves the hands free, in the diggers' tunnel. <!-- place_give:mine-m12-m107/0; place_give:mine-m12-m107/1; place_give:mine-m12-m107/2; place_give:mine-m12-m107/3; place_give:mine-m12-m107/4; place_give:mine-m12-m107/5; place_give:mine-m12-m107/6; place_give:mine-m12-m107/7 -->
+It promises the player: Hostile occupants: outlaws from the Percar hills in the mine mouth (x5); Dangerous wildlife: skeevers and giant snakes in the galleries (x4); Boss fight: the outlaw chief in the winch house; Boss chest: the outlaw chief's chest; Lesser treasure: a buried Imperial payroll in a gallery, the mine's treasure; Ore or mineral vein: gold ore veins left in the upper gallery (x3). <!-- place_give:mine-m12-m107/0; place_give:mine-m12-m107/1; place_give:mine-m12-m107/2; place_give:mine-m12-m107/3; place_give:mine-m12-m107/4; place_give:mine-m12-m107/5 -->
 
-Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is deadly (band 4 of 5, foes about level 35); the calmest way in crosses wild ground; its loot is of the deadly band. The drop, the outlaws, black water in the lower galleries, and props that lean. <!-- place_note:mine-m12-m107/dangers --> <!-- place_law:mine-m12-m107; place_danger:mine-m12-m107 -->
+Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is deadly (band 4 of 5, foes about level 35); the calmest way in crosses wild ground; its loot is of the deadly band. The lower shafts stand full of black water, rotten props have dropped stone across two galleries and predators and outlaws shelter in the workings. Beyond the broken seal lies a river cavern with crocodiles in its pools. <!-- place_note:mine-m12-m107/dangers --> <!-- place_law:mine-m12-m107; place_danger:mine-m12-m107 -->
 
 The nearest stop is the boat stop at Salaxul, 640 m away across the marsh on foot. Roads run from it to The Empty Pyramid (track, 190 m west), Mir-Xal (track, 1.0 km east) and Salaxul (track, 1.0 km south-east). <!-- travel_approach:mine-m12-m107; road_node:place=mine-m12-m107 -->
-
-
-### Wrackmoth
-
-An Imperial ruin, about 80 m across, sited on inland, of The Warden Marches. In 4E 201 it is occupied, held by outlaws from the bay road; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:imperial-ruin-m23-m103 -->
-
-The flooded yard of this fort is heaped to the walltop with frogspawn, clear eggs as big as cottages, and the way across is over them. Medium, one gatehouse and a broken wall round a yard heaped with clear eggs. <!-- place_note:imperial-ruin-m23-m103/overview --> The outlaw captain has found that a hatched egg dries as hard as horn and means to armour his men in it. Something in the barracks answers when they hammer. Naxan people come to the gate in spring with buckets for the jelly, which they boil down for lamp glass and glue. <!-- place_note:imperial-ruin-m23-m103/present --> None but outlaws. Naxan people come to the gate and no further. <!-- place_note:imperial-ruin-m23-m103/people --> It is one of the '-moth' forts. The yard sank in its second winter and the garrison learned to drill on the walls. They marched out at the secession, and the frog was in the yard by the next spring. <!-- place_note:imperial-ruin-m23-m103/history -->
-
-A tall square gatehouse at one end of a broken wall, and behind the wall a heap of great clear balls piled like fruit in a bowl. The gatehouse has the one good roof, with the captain's room over the arch and a stockade behind a locked door beside it. Walls run back on two sides, and the third has a breach that can be climbed. The spawn fills the yard between them. It is firm to walk on and gives a little. In the middle the Legion forge stands on a stone island. The barracks doors open at the level of the water. The flooded yard of this fort is heaped to the walltop with frogspawn, clear eggs as big as cottages, and the way across is over them. <!-- place_note:imperial-ruin-m23-m103/look --> Naxan takes the jelly and the loose stone. The outlaws take what passes on the road. <!-- place_note:imperial-ruin-m23-m103/economy --> The standard-shrine at the gate has lost its image. Naxan people leave a shell there for the frog. <!-- place_note:imperial-ruin-m23-m103/faith -->
-
-Built custom from the kits Imperial frontier (the Gideon kit) with its ruin set and Imperial Workings with its drowned set, to an outline of its own. <!-- place_note:imperial-ruin-m23-m103/source -->
-
-It promises the player: Hostile occupants: six outlaws in the yard, on the wall walk and at the forge; Dangerous wildlife: mudcrabs and crocodiles in the flooded gate; Boss fight: the outlaw captain in the room over the gate arch; Boss fight: the great death hopper in the drill hall under the yard; Boss chest: the Legion's strongbox in the cellar of the gatehouse, behind an iron door; Lesser treasure: the outlaws' stash in a cold oven beside the forge; Forge: the Legion forge on its island in the yard; Grindstone: a sharpening wheel beside the forge; Unique item: Wrackglass, a clear shield that turns aside part of any spell, in the drill hall behind the mother frog. <!-- place_give:imperial-ruin-m23-m103/0; place_give:imperial-ruin-m23-m103/1; place_give:imperial-ruin-m23-m103/2; place_give:imperial-ruin-m23-m103/3; place_give:imperial-ruin-m23-m103/4; place_give:imperial-ruin-m23-m103/5; place_give:imperial-ruin-m23-m103/6; place_give:imperial-ruin-m23-m103/7; place_give:imperial-ruin-m23-m103/8 -->
-
-Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is dangerous (band 3 of 5, foes about level 20); the calmest way in crosses settled ground; its loot is of the dangerous band. Outlaws in the yard, beasts in the gate and the mother frog below. <!-- place_note:imperial-ruin-m23-m103/dangers --> <!-- place_law:imperial-ruin-m23-m103; place_danger:imperial-ruin-m23-m103 -->
-
-The nearest stop is the boat stop at Soulrest, 470 m away across the marsh on foot. No road reaches it. <!-- travel_approach:imperial-ruin-m23-m103; road_node:place=imperial-ruin-m23-m103 -->
-
-
-### Two-Lamp Tower
-
-An Imperial ruin, about 80 m across, sited on inland, of The Warden Marches. In 4E 201 it is inhabited, held by a family of Argonian venom-milkers; 4 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:imperial-ruin-m17-m113 -->
-
-The two lamps of this tower are swamp jelly bladders as big as rowing boats, full of snake venom that glows green in the dark. Small, one old tower with two bladders as big as rowing boats hung from its top. <!-- place_note:imperial-ruin-m17-m113/overview --> The lower bladder is ready and a buyer from Soulrest is due. The old mother will not climb to the taps any more, and her two sons each say that the other should go into the cavern for the stone. The family milks at noon, when the adders are slow. A cut hand is no danger to them. They still sing to the jar before they put a hand in, because an adder that is calm gives more. <!-- place_note:imperial-ruin-m17-m113/present --> An old mother who has been bitten more often than she can remember, her two sons, and a granddaughter who names the adders. <!-- place_note:imperial-ruin-m17-m113/people --> The Empire's signallers burned two lamps here to bring ships into Soulrest, and left at the secession. The family's grandmother moved in with six jars of adders and hung the first bladder where one of the lamps had been. <!-- place_note:imperial-ruin-m17-m113/history -->
-
-A thin tower with a long beam across the top and one fat bag hanging from each end, the left one much lower than the right. The bottom room has clay jars of moon-adders, each jar with a net over it, and a bench where the family milks them. The next is where they sleep. A stair winds up the outside to the roof. From there a gangway of planks goes out along the beam to each bladder, with a tap of horn at its end. The Empire's brass mirror is bolted between them. The two lamps of this tower are swamp jelly bladders as big as rowing boats, full of snake venom that glows green in the dark. <!-- place_note:imperial-ruin-m17-m113/look --> Daril goes to Argonians in Soulrest at a high price. Poison and cures go to any traveller. <!-- place_note:imperial-ruin-m17-m113/economy --> The family puts the first cup of each bladder on the ground for Sithis. A stone niche by the door still has the Imperial sailors' bowl of rainwater for Kynareth, and the watchers of Xal-Tarek, who come for daril, step round it. <!-- place_note:imperial-ruin-m17-m113/faith -->
-
-Built custom from the kits Imperial frontier (the Gideon kit) with its ruin set and Wild Deep, to an outline of its own. <!-- place_note:imperial-ruin-m17-m113/source -->
-
-It promises the player: Apothecary: the elder son sells venom, poisons, dried adder and cures for bites at the milking bench; Alchemy lab: the milking bench in the bottom room, with its horn cups and burners; Free bed: a spare hammock in the family's room on the second floor; Rare harvestable: moon-adder venom from the taps on the beam, which coats a blade; Boss fight: the giant snake that lies round the largest pool in the cavern, inside; Dangerous wildlife: two smaller giant snakes on the cavern's ledges, inside; Unique item: the Snakestone, an amulet that turns aside most of any venom, in the burst bladder at the back of the cavern. <!-- place_give:imperial-ruin-m17-m113/0; place_give:imperial-ruin-m17-m113/1; place_give:imperial-ruin-m17-m113/2; place_give:imperial-ruin-m17-m113/3; place_give:imperial-ruin-m17-m113/4; place_give:imperial-ruin-m17-m113/5; place_give:imperial-ruin-m17-m113/6 -->
-
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are wild (band 2 of 5, foes about level 10), as its record sets them; the calmest way in crosses settled ground; its loot is of the wild band. The pools in the cavern, which burn the skin, and the giant snakes. <!-- place_note:imperial-ruin-m17-m113/dangers --> <!-- place_law:imperial-ruin-m17-m113; place_danger:imperial-ruin-m17-m113 -->
-
-The nearest stop is the boat stop at Acra-Tiin, 630 m away across the marsh on foot. Roads run from it to Xal-Tarek (track, 340 m north-east), The Red Chimney (track, 800 m north), The Empty Pyramid (track, 960 m north-east), Chasepoint (track, 1.1 km north), The Giant's Chair (track, 1.1 km north-west) and Blackdrift (track, 1.2 km north). <!-- travel_approach:imperial-ruin-m17-m113; road_node:place=imperial-ruin-m17-m113 -->
 
 
 ### The Empty Pyramid
@@ -222,7 +188,7 @@ It promises the player: General goods trader: the crew sells picks, tools and cu
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses settled ground; its loot is of the dangerous band. Loose blocks, bandits at the bend of the road, and the priests below. <!-- place_note:quarry-m14-m107/dangers --> <!-- place_law:quarry-m14-m107; place_danger:quarry-m14-m107 -->
 
-The nearest stop is the boat stop at Salaxul, 770 m away across the marsh on foot. Roads run from it to The Broken Trestle (track, 190 m east), Percar Scar (cart road, 420 m west), Xal-Tarek (track, 800 m south), Two-Lamp Tower (track, 960 m south-west), The Red Chimney (track, 1.6 km south-west) and Chasepoint (track, 1.9 km west). <!-- travel_approach:quarry-m14-m107; road_node:place=quarry-m14-m107 -->
+The nearest stop is the boat stop at Salaxul, 770 m away across the marsh on foot. Roads run from it to Old Goldseam (track, 190 m east), Percar Scar (cart road, 420 m west), Xal-Tarek (track, 800 m south), Mistwatch (track, 960 m south-west), The Red Chimney (track, 1.6 km south-west) and Chasepoint (track, 1.9 km west). <!-- travel_approach:quarry-m14-m107; road_node:place=quarry-m14-m107 -->
 
 
 ### The Giant's Chair
@@ -239,7 +205,7 @@ It promises the player: Dangerous wildlife: the marsh giant, who stands beside h
 
 Law: native law. It meets a visitor as wary (its people live there and fight only a visitor who provokes them: who trespasses, comes armed or refuses their terms). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses settled ground; its loot is of the dangerous band. Bears and snakes in the dead wood. The giant is gentle unless he is struck. <!-- place_note:logging-camp-m20-m107/dangers --> <!-- place_law:logging-camp-m20-m107; place_danger:logging-camp-m20-m107 -->
 
-The nearest stop is the boat stop at Soulrest, 520 m away across the marsh on foot. Roads run from it to Chasepoint (cart road, 220 m north-east), Blackdrift (cart road, 350 m east), The Red Chimney (cart road, 790 m south-east), Two-Lamp Tower (track, 1.1 km south-east), Acra-Tiin (cart road, 1.1 km south) and Xal-Tarek (track, 1.3 km south-east). <!-- travel_approach:logging-camp-m20-m107; road_node:place=logging-camp-m20-m107 -->
+The nearest stop is the boat stop at Soulrest, 520 m away across the marsh on foot. Roads run from it to Chasepoint (cart road, 220 m north-east), Blackdrift (cart road, 350 m east), The Red Chimney (cart road, 790 m south-east), Mistwatch (track, 1.1 km south-east), Acra-Tiin (cart road, 1.1 km south) and Xal-Tarek (track, 1.3 km south-east). <!-- travel_approach:logging-camp-m20-m107; road_node:place=logging-camp-m20-m107 -->
 
 
 ### The Red Chimney
@@ -256,7 +222,7 @@ It promises the player: Free bed: a guest cot on the seventh floor; Cooking pot:
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Its record sets no fight here; the calmest way in crosses settled ground; its loot is of the dangerous band. The open side of every floor. A rival crew comes at night to cut ropes, and one plank of the tenth floor has been sawn half through from below. <!-- place_note:quarry-m18-m109/dangers --> <!-- place_law:quarry-m18-m109; place_danger:quarry-m18-m109 -->
 
-The nearest stop is the boat stop at Acra-Tiin, 610 m away across the marsh on foot. Roads run from it to Chasepoint (cart road, 770 m north), The Giant's Chair (cart road, 790 m north-west), Two-Lamp Tower (track, 800 m south), Blackdrift (cart road, 890 m north), Xal-Tarek (track, 970 m south-east) and Acra-Tiin (cart road, 1.0 km south-west). <!-- travel_approach:quarry-m18-m109; road_node:place=quarry-m18-m109 -->
+The nearest stop is the boat stop at Acra-Tiin, 610 m away across the marsh on foot. Roads run from it to Chasepoint (cart road, 770 m north), The Giant's Chair (cart road, 790 m north-west), Mistwatch (track, 800 m south), Blackdrift (cart road, 890 m north), Xal-Tarek (track, 970 m south-east) and Acra-Tiin (cart road, 1.0 km south-west). <!-- travel_approach:quarry-m18-m109; road_node:place=quarry-m18-m109 -->
 
 
 ### Ashfall Cut
@@ -290,7 +256,24 @@ It promises the player: Hostile occupants: armed scavengers and their headman at
 
 Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is deadly (band 4 of 5, foes about level 35); the calmest way in crosses settled ground; its loot is of the deadly band. Scavengers at the mouth, black water that looks like floor, and the centipede. <!-- place_note:mine-m17-m106/dangers --> <!-- place_law:mine-m17-m106; place_danger:mine-m17-m106 -->
 
-The nearest stop is the boat stop at Soulrest, 850 m away across the marsh on foot. Roads run from it to Percar Scar (cart road, 200 m east), Chasepoint (cart road, 320 m west), The Giant's Chair (cart road, 350 m west), The Red Chimney (cart road, 890 m south), Two-Lamp Tower (track, 1.2 km south) and Acra-Tiin (cart road, 1.2 km south-west). <!-- travel_approach:mine-m17-m106; road_node:place=mine-m17-m106 -->
+The nearest stop is the boat stop at Soulrest, 850 m away across the marsh on foot. Roads run from it to Percar Scar (cart road, 200 m east), Chasepoint (cart road, 320 m west), The Giant's Chair (cart road, 350 m west), The Red Chimney (cart road, 890 m south), Mistwatch (track, 1.2 km south) and Acra-Tiin (cart road, 1.2 km south-west). <!-- travel_approach:mine-m17-m106; road_node:place=mine-m17-m106 -->
+
+
+### Mistwatch
+
+An Imperial ruin, about 80 m across, sited on inland, of The Warden Marches. In 4E 201 it is abandoned, held by Deserted but for scavengers; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:imperial-ruin-m17-m113 -->
+
+Mistwatch is a broken stone tower on a rise, with a chipped Divines' niche at its base. Its watchmen signalled ships bound for Soulrest when Soulrest was the Imperial capital of the province. Smugglers use it now. <!-- place_note:imperial-ruin-m17-m113/overview --> The tower stands empty. Smugglers use it as a lookout and a place to hide goods. <!-- place_note:imperial-ruin-m17-m113/present --> Mistwatch has no residents. Xal-Tarek's patrols pass by, and sea-wreckers sometimes light a fire in the driftwood frame on the tower stump. <!-- place_note:imperial-ruin-m17-m113/people --> Mistwatch was built as a coast watch on the cape's south shore, and was left empty when the Legion withdrew at the secession. <!-- place_note:imperial-ruin-m17-m113/history -->
+
+Mistwatch is a broken stone tower with a rickety wooden one built on its stump, so that it is thin where it should be thick and leans where it should be straight. The stone part is one round room and a stair. The driftwood part above it is the smugglers' signal frame, lashed with net-rope. The signal-keeper has two lamps, and the wrecks on the rocks below came in to the second. <!-- place_note:imperial-ruin-m17-m113/look --> It was a south-shore watch post and signal tower for the Imperial coast, abandoned at the secession. Scavengers now come to it after worked stone and brass, with the odd smuggler. <!-- place_note:imperial-ruin-m17-m113/economy --> A rain-filled bowl sits in a chipped Imperial Divines' niche in the tower base. The smugglers' signaller, who comes of an Imperial-descended family, still fills it for Kynareth before each run. Xal-Tarek's men do not touch it. <!-- place_note:imperial-ruin-m17-m113/faith -->
+
+Built custom from the kits Imperial frontier (the Gideon kit) with its ruin set and Wreck timber, to an outline of its own. <!-- place_note:imperial-ruin-m17-m113/source -->
+
+It promises the player: Hostile occupants: smugglers guarding the tower (x4); Dangerous wildlife: giant mudcrabs on the rocks below the tower (x3); Boss fight: the smugglers' signal-keeper; Boss chest: the smugglers' chest in the tower base. <!-- place_give:imperial-ruin-m17-m113/0; place_give:imperial-ruin-m17-m113/1; place_give:imperial-ruin-m17-m113/2; place_give:imperial-ruin-m17-m113/3 -->
+
+Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is dangerous (band 3 of 5, foes about level 20); the calmest way in crosses settled ground; its loot is of the dangerous band. Smugglers use the tower and post their own guard on it. Sea-birds nest in the driftwood frame on the broken top. <!-- place_note:imperial-ruin-m17-m113/dangers --> <!-- place_law:imperial-ruin-m17-m113; place_danger:imperial-ruin-m17-m113 -->
+
+The nearest stop is the boat stop at Acra-Tiin, 630 m away across the marsh on foot. Roads run from it to Xal-Tarek (track, 340 m north-east), The Red Chimney (track, 800 m north), The Empty Pyramid (track, 960 m north-east), Chasepoint (track, 1.1 km north), The Giant's Chair (track, 1.1 km north-west) and Blackdrift (track, 1.2 km north). <!-- travel_approach:imperial-ruin-m17-m113; road_node:place=imperial-ruin-m17-m113 -->
 
 
 ### Ninth Shaft
@@ -310,11 +293,28 @@ Law: no law. It meets a visitor as hostile (held by people who attack on sight: 
 The nearest stop is the boat stop at Acra-Tiin, 550 m away across the marsh on foot. No road reaches it. <!-- travel_approach:mine-m17-m112; road_node:place=mine-m17-m112 -->
 
 
+### Wrackmoth
+
+An Imperial ruin, about 80 m across, sited on inland, of The Warden Marches. In 4E 201 it is abandoned, held by Abandoned; scavengers; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:imperial-ruin-m23-m103 -->
+
+Wrackmoth is a flooded fort of stone walls grown over with creepers. From it the Legion guarded the Topal Bay road. The Archwardens watch from Aphon and have left the fort empty. <!-- place_note:imperial-ruin-m23-m103/overview --> The fort is empty and its yard and lower rooms stand flooded. <!-- place_note:imperial-ruin-m23-m103/present --> Wrackmoth has no residents. Naxan fishermen shelter in its gate on wet nights, and scavengers camp in its yard. <!-- place_note:imperial-ruin-m23-m103/people --> Wrackmoth is a Legion '-moth' fort on the north coast. It has stood empty since the Legion marched out at the secession. No garrison has manned it since. <!-- place_note:imperial-ruin-m23-m103/history -->
+
+Wrackmoth is a green gate. A tall square gatehouse and the low walls on each side of it are one sheet of creeper from the ground to the battlements, with a black arch in the middle and water shining through it. Behind the front the yard is a square lake with a bank of shingle along the barracks and the Legion forge on an island in it. The outlaws camp on the bank and the island, their stash and a locked stockade door are in the yard, and the barracks stand round it with their doors at water level. Under the gatehouse the strongroom has a drowned cellar. <!-- place_note:imperial-ruin-m23-m103/look --> It was a fort on the north coast of the cape, guarding the Topal Bay road. Naxan builders now come for its stone and timber; scavengers come after Legion iron. <!-- place_note:imperial-ruin-m23-m103/economy --> A weathered Imperial standard-shrine at the gate has lost its image. Naxan fishermen leave a shell on the sill for the soldiers who died here. <!-- place_note:imperial-ruin-m23-m103/faith -->
+
+Built custom from the kits Imperial frontier (the Gideon kit) with its ruin set and Imperial Workings, to an outline of its own. <!-- place_note:imperial-ruin-m23-m103/source -->
+
+It promises the player: Hostile occupants: outlaws camped in the yard (x6); Dangerous wildlife: mudcrabs and crocodiles in the flooded gate (x3); Boss fight: the outlaw captain in the gatehouse; Boss chest: the strongroom under the gatehouse; Lesser treasure: treasure: the outlaws' stash in the yard; Forge: the Legion forge in the yard with its anvil; Grindstone: grindstone by the Legion forge. <!-- place_give:imperial-ruin-m23-m103/0; place_give:imperial-ruin-m23-m103/1; place_give:imperial-ruin-m23-m103/2; place_give:imperial-ruin-m23-m103/3; place_give:imperial-ruin-m23-m103/4; place_give:imperial-ruin-m23-m103/5; place_give:imperial-ruin-m23-m103/6 -->
+
+Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is dangerous (band 3 of 5, foes about level 20); the calmest way in crosses settled ground; its loot is of the dangerous band. Outlaws camp in the yard and predators come in through the flooded gate. <!-- place_note:imperial-ruin-m23-m103/dangers --> <!-- place_law:imperial-ruin-m23-m103; place_danger:imperial-ruin-m23-m103 -->
+
+The nearest stop is the boat stop at Soulrest, 470 m away across the marsh on foot. No road reaches it. <!-- travel_approach:imperial-ruin-m23-m103; road_node:place=imperial-ruin-m23-m103 -->
+
+
 ### Zeh-Orun
 
 An abandoned stilt village, about 80 m across, sited on inland, of Soulrest and the Topal Coast. In 4E 201 it is abandoned, held by none: scavengers in the dry halls; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:abandoned-village-m11-m107 -->
 
-Every hall in this dead village has grown a litter of smaller houses out of its own roof, down to one that would fit a doll. Medium, eight green halls with smaller houses heaped on their roofs. <!-- place_note:abandoned-village-m11-m107/overview --> Salvagers cut the last thick vine poles from one hall this month, and scavengers from the mine sleep in the two driest. The floor of the largest hall crackles underfoot, because a storm-wamasu has denned beneath it. Hunters from Salaxul lay a ring of bird bones round the hollow stump in the middle of the village before a hunt. <!-- place_note:abandoned-village-m11-m107/present --> None. Salaxul people come for vine poles and hunting luck, and scavengers from the Broken Trestle for a dry night. <!-- place_note:abandoned-village-m11-m107/people --> The families walked away in 3E 426, when the overseer told them that their men had died in a rockfall. The men had been walled in. They dug their way here through the clay that winter, came up through the floor of the largest hall and found the village empty. <!-- place_note:abandoned-village-m11-m107/history -->
+Every hall in this dead village has grown a litter of smaller houses out of its own roof, down to one that would fit a doll. Medium, eight green halls with smaller houses heaped on their roofs. <!-- place_note:abandoned-village-m11-m107/overview --> Salvagers cut the last thick vine poles from one hall this month, and scavengers from the mine sleep in the two driest. The floor of the largest hall crackles underfoot, because a storm-wamasu has denned beneath it. Hunters from Salaxul lay a ring of bird bones round the hollow stump in the middle of the village before a hunt. <!-- place_note:abandoned-village-m11-m107/present --> None. Salaxul people come for vine poles and hunting luck, and scavengers from Old Goldseam for a dry night. <!-- place_note:abandoned-village-m11-m107/people --> The families walked away in 3E 426, when the overseer told them that their men had died in a rockfall. The men had been walled in. They dug their way here through the clay that winter, came up through the floor of the largest hall and found the village empty. <!-- place_note:abandoned-village-m11-m107/history -->
 
 Green domes heaped on green domes, each pile narrowing to a single knob, like a cluster of houseleeks as high as a church. The eight old halls stand in a ring on the ground, with walls and roof all of leaf. Woven steps lead up through each roof into the house above, which has the same crooked lintel, the same round window and the same step worn on the left. The third lintel brushes the player's hair. From there on the way up is over the outside, from roof to roof. Every hall in this dead village has grown a litter of smaller houses out of its own roof, down to one that would fit a doll. <!-- place_note:abandoned-village-m11-m107/look --> Salvagers sell its vine poles in Salaxul. Cuttings of the vine are planted in three villages, whose people clip the roofs every spring to stop them from budding. <!-- place_note:abandoned-village-m11-m107/economy --> The hollow stump was the tree-minder's shrine. The miners who dug their way out drove a boot nail each into it. <!-- place_note:abandoned-village-m11-m107/faith -->
 
@@ -333,7 +333,7 @@ Highwaymen, burn-gas, flooded mines and hostile tribes; roads and towns are safe
 
 Away from roads and towns its baseline is wild (band 2 of 5, foes about level 10). Its ground, cell by cell: 4% safe, 39% settled, 38% wild and 18% dangerous. <!-- region:cape-percar; cell:region=cape-percar -->
 
-Places that fight a visitor: Percar Scar (abandoned, deadly: ruined; what moved in: flame atronachs in the cinder galleries; the singing atronach under the flame); The Broken Trestle (hostile, deadly: occupied: outlaws of the Percar hills); Wrackmoth (hostile, dangerous: occupied: outlaws from the bay road); Ashfall Cut (abandoned, dangerous: abandoned; what moved in: the miners, burnt black, Bog Blights since their grave-stakes were lost to the fire, on the benches where they fell; the overseer, bare bones in a foreman's coat, walking round the mouth of the vent shaft); Blackdrift (hostile, deadly: occupied: a scavenger crew under a headman); Ninth Shaft (hostile, dangerous: occupied: smugglers under a quartermaster); Zeh-Orun (hostile, deadly: abandoned, held by scavengers asleep in the two dry halls). <!-- place_danger:percar-scar; place_danger:mine-m12-m107; place_danger:imperial-ruin-m23-m103; place_danger:mine-m22-m103; place_danger:mine-m17-m106; place_danger:mine-m17-m112; place_danger:abandoned-village-m11-m107 -->
+Places that fight a visitor: Percar Scar (abandoned, deadly: ruined; what moved in: flame atronachs in the cinder galleries; the singing atronach under the flame); Old Goldseam (hostile, deadly: abandoned, held by outlaws from the Percar hills in the mine mouth); Ashfall Cut (abandoned, dangerous: abandoned; what moved in: the miners, burnt black, Bog Blights since their grave-stakes were lost to the fire, on the benches where they fell; the overseer, bare bones in a foreman's coat, walking round the mouth of the vent shaft); Blackdrift (hostile, deadly: occupied: a scavenger crew under a headman); Mistwatch (hostile, dangerous: abandoned, held by smugglers guarding the tower); Ninth Shaft (hostile, dangerous: occupied: smugglers under a quartermaster); Wrackmoth (hostile, dangerous: abandoned, held by outlaws camped in the yard); Zeh-Orun (hostile, deadly: abandoned, held by scavengers asleep in the two dry halls). <!-- place_danger:percar-scar; place_danger:mine-m12-m107; place_danger:mine-m22-m103; place_danger:mine-m17-m106; place_danger:imperial-ruin-m17-m113; place_danger:mine-m17-m112; place_danger:imperial-ruin-m23-m103; place_danger:abandoned-village-m11-m107 -->
 
 ## Hooks the data already holds
 
@@ -382,24 +382,13 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 - The admiral has a letter in his breast pocket that the watchers have never opened. <!-- place_note:outpost-m15-m112/hooks -->
 - The war-captain, who is deaf in one ear, a cook who was an archer until he burned his hand, a youth and his older sister. <!-- place_note:outpost-m15-m112/people -->
 
-**The Broken Trestle.**
+**Old Goldseam.**
 
-- The hole in the brick wall was broken from the far side. <!-- place_note:mine-m12-m107/hooks -->
-- The ore in wagon five is under a heron's nest, and the birds have eggs. <!-- place_note:mine-m12-m107/hooks -->
-
-**Wrackmoth.**
-
-- The iron-doored cellar has never been opened by the outlaws. <!-- place_note:imperial-ruin-m23-m103/hooks -->
-- One egg near the breach is split, and wide wet prints go from it to the road. <!-- place_note:imperial-ruin-m23-m103/hooks -->
-- The standard-shrine at the gate has lost its image. <!-- place_note:imperial-ruin-m23-m103/faith -->
-
-**Two-Lamp Tower.**
-
-- The lamp family of Mistfall Light has asked for the brass mirror on the roof. <!-- place_note:imperial-ruin-m17-m113/hooks -->
-- A Dunmer in Soulrest wants to taste daril and has offered the elder son a great deal of gold for a cup that would kill him. <!-- place_note:imperial-ruin-m17-m113/hooks -->
-- The old mother will not climb to the taps any more, and her two sons each say that the other should go into the cavern for the stone. <!-- place_note:imperial-ruin-m17-m113/present -->
-- The Empire's signallers burned two lamps here to bring ships into Soulrest, and left at the secession. <!-- place_note:imperial-ruin-m17-m113/history -->
-- Poison and cures go to any traveller. <!-- place_note:imperial-ruin-m17-m113/economy -->
+- A buried payroll, a rich vein left unmined and a rescue of trapped diggers. <!-- place_note:mine-m12-m107/hooks -->
+- The diggers broke into a cavern in 3E 426 and the overseer walled it up the same week. <!-- place_note:mine-m12-m107/hooks -->
+- Something has broken the wall since. <!-- place_note:mine-m12-m107/hooks -->
+- Old Goldseam was a gold mine worked under the Soulrest concession until the tribes burned it in 3E 427. <!-- place_note:mine-m12-m107/economy -->
+- A crooked Hist-token on a pole at the mine mouth is the last shrine, put up by tribal raiders who burned the works in 3E 427. <!-- place_note:mine-m12-m107/faith -->
 
 **The Empty Pyramid.**
 
@@ -434,6 +423,16 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 - It burned in the uprisings of 3E 427. <!-- place_note:mine-m17-m106/history -->
 - A half-burned plank with the miners' marks for Sithis stands by the portal. <!-- place_note:mine-m17-m106/faith -->
 
+**Mistwatch.**
+
+- At night the smugglers light a signal lamp in the tower. <!-- place_note:imperial-ruin-m17-m113/hooks -->
+- The lamp-tenders of Mistfall Light want the old watch's brass signal mirror, which is still bolted to the driftwood frame at the top. <!-- place_note:imperial-ruin-m17-m113/hooks -->
+- Smugglers use it now. <!-- place_note:imperial-ruin-m17-m113/overview -->
+- Smugglers use it as a lookout and a place to hide goods. <!-- place_note:imperial-ruin-m17-m113/present -->
+- Mistwatch was built as a coast watch on the cape's south shore, and was left empty when the Legion withdrew at the secession. <!-- place_note:imperial-ruin-m17-m113/history -->
+- Scavengers now come to it after worked stone and brass, with the odd smuggler. <!-- place_note:imperial-ruin-m17-m113/economy -->
+- The smugglers' signaller, who comes of an Imperial-descended family, still fills it for Kynareth before each run. <!-- place_note:imperial-ruin-m17-m113/faith -->
+
 **Ninth Shaft.**
 
 - An apothecary in Soulrest has bought a white plate-flower and wants to know where it grew. <!-- place_note:mine-m17-m112/hooks -->
@@ -442,7 +441,13 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 - The men of Xal-Tarek check the shaft head on their rounds and touch the drowned lamp in its niche. <!-- place_note:mine-m17-m112/present -->
 - None but the smugglers, who sleep with their boots on. <!-- place_note:mine-m17-m112/people -->
 
+**Wrackmoth.**
+
+- The fort's iron-doored strongroom under the gatehouse has never been opened. <!-- place_note:imperial-ruin-m23-m103/hooks -->
+- Outlaws have hidden a stash in the yard. <!-- place_note:imperial-ruin-m23-m103/hooks -->
+- A weathered Imperial standard-shrine at the gate has lost its image. <!-- place_note:imperial-ruin-m23-m103/faith -->
+
 **Zeh-Orun.**
 
-- The tunnel in the mother house runs back to the broken brick wall in the Broken Trestle. <!-- place_note:abandoned-village-m11-m107/hooks -->
+- The tunnel in the mother house runs back to the broken brick wall in Old Goldseam. <!-- place_note:abandoned-village-m11-m107/hooks -->
 - The miners' gold is buried under the hall where the vine has yellow leaves. <!-- place_note:abandoned-village-m11-m107/hooks -->

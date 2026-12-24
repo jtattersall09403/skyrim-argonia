@@ -53,19 +53,19 @@ Law: foreign law, with cells at Southwatch Keep. It meets a visitor as friendly 
 The nearest stop is the boat stop at Lilmoth, 900 m away over water. <!-- travel_approach:lighthouse-9-m114 -->
 
 
-### The Black Egg
+### Wreck of the Brine Gull
 
-A shipwreck, about 80 m across, sited on seabed, whose culture the data does not say. In 4E 201 it is sunken, held by none; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:shipwreck-m25-m113 -->
+A shipwreck, about 80 m across, sited on seabed, whose culture the data does not say. In 4E 201 it is sunken, held by Empty; salvagers from Soulrest work the wreck; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:shipwreck-m25-m113 -->
 
-On the sea floor lies a black ship sealed shut like an egg, still full of air, and inside her is a nursery of two hundred hatched shells. None above the water; on the sea floor, a round black hull without a mast. <!-- place_note:shipwreck-m25-m113/overview --> A Soulrest salvager has paid for an axe and means to open the hatch from above. That would be the end of the air. Acra-Tiin's fishermen will not set a net over her. The oldest of them lay in one of these nests. <!-- place_note:shipwreck-m25-m113/present --> None. Salvagers from Soulrest have knocked on her and gone home. <!-- place_note:shipwreck-m25-m113/people --> She left Falinesti's river in the last weeks of 3E 433 with a Bosmer crew to sail her and one old Argonian to sing. The Bosmer took to a boat when she foundered and were never heard of. The singer went down with the eggs and lived long enough to see them hatch. <!-- place_note:shipwreck-m25-m113/history -->
+The Brine Gull is a Bosmer coaster from Valenwood lying on the sea floor off the south-west of the cape, near Acra-Tiin's islands. <!-- place_note:shipwreck-m25-m113/overview --> Soulrest salvagers dive the Brine Gull. <!-- place_note:shipwreck-m25-m113/present --> The wreck has no residents. The salvagers who dive her are its only visitors. <!-- place_note:shipwreck-m25-m113/people --> The Brine Gull was bound for Soulrest when she struck a reef off the cape in the dark and sank, and her grown planking has since dissolved, leaving her keel, ribs and stern cabin beside the reef. A gully runs through the reef, and bales of her silk have caught along it in their oilcloth, all the way down to the stern. Her Bosmer crew drowned with her. <!-- place_note:shipwreck-m25-m113/history -->
 
-A smooth black egg of a hull, blunt at both ends, lying tilted on the white sea floor with a rudder for a tail. She has no ports and no doors, and the deck hatch is under a palm's depth of pitch. Low on the shaded side there is a ragged round hole, just wide enough for the shoulders, with the planks broken outward. It leads up into a wet well, and from there to dry decks. On the sea floor lies a black ship sealed shut like an egg, still full of air, and inside her is a nursery of two hundred hatched shells. <!-- place_note:shipwreck-m25-m113/look --> A buyer in Soulrest will pay for any silk brought up dry. <!-- place_note:shipwreck-m25-m113/economy --> There was no Hist aboard. The egg-tender drew one on the wall in pitch, with its roots round every nest. <!-- place_note:shipwreck-m25-m113/faith -->
+The Brine Gull is a wreck of pale curved ribs and no planks, open as a basket on the blue sea floor. Her planking was grown and not sawn, and it has dissolved. The keel, the ribs and the stern cabin of real timber are left. The captain's chest is in the stern, and the creatures living in the hold go in and out between the ribs. <!-- place_note:shipwreck-m25-m113/look --> The Brine Gull carried Valenwood silk and bundled bows, and Soulrest salvagers still bring up the silk and bows the sea has spared. <!-- place_note:shipwreck-m25-m113/economy --> Acra-Tiin's fishermen will not set nets over the Brine Gull. They say that the Bosmer dead follow their own rites and resent Argonian hands. <!-- place_note:shipwreck-m25-m113/faith -->
 
 Built custom from the kit Wreck timber with its whole ships, to an outline of its own. <!-- place_note:shipwreck-m25-m113/source -->
 
-It promises the player: Dangerous wildlife: slaughterfish and ripper eels in the wet well; Boss fight: the egg-tender's ghost, who takes a stranger for a thief of eggs, and sits down again for one who has a painted shell from Acra-Tiin; Boss chest: the captain's chest on the top deck, with moonstone, arrows and a bow of grown horn; Lesser treasure: bolts of Valenwood silk from the empty nests, still dry in their oilcloth; Unique item: the Nest Robe, which makes healing spells easier, on a hook beside the ghost. <!-- place_give:shipwreck-m25-m113/0; place_give:shipwreck-m25-m113/1; place_give:shipwreck-m25-m113/2; place_give:shipwreck-m25-m113/3; place_give:shipwreck-m25-m113/4 -->
+It promises the player: Dangerous wildlife: slaughterfish over the wreck (x4); Boss fight: a sea-drake that lies among the ribs; Boss chest: the Bosmer captain's chest in the stern. <!-- place_give:shipwreck-m25-m113/0; place_give:shipwreck-m25-m113/1; place_give:shipwreck-m25-m113/2 -->
 
-Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever has moved in (beasts, the dead) attacks, or it lies empty). What lives inside is dangerous (band 3 of 5, foes about level 20); the calmest way in crosses wild ground; its loot is of the dangerous band. Eels in the way in, bad air on the lowest deck, and the ghost, who takes a stranger for a thief. <!-- place_note:shipwreck-m25-m113/dangers --> <!-- place_law:shipwreck-m25-m113; place_danger:shipwreck-m25-m113 -->
+Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever has moved in (beasts, the dead) attacks, or it lies empty). What lives inside is dangerous (band 3 of 5, foes about level 20); the calmest way in crosses wild ground; its loot is of the dangerous band. Sea-drakes hunt over the wreck. A visitor who cannot breathe water can be caught in the weed among her ribs and drown. <!-- place_note:shipwreck-m25-m113/dangers --> <!-- place_law:shipwreck-m25-m113; place_danger:shipwreck-m25-m113 -->
 
 The nearest stop is the boat stop at Acra-Tiin, 330 m away by diving. <!-- travel_approach:shipwreck-m25-m113 -->
 
@@ -76,7 +76,7 @@ Sea-drakes, shoals, pirates and sudden fog threaten every boat that leaves the s
 
 Away from roads and towns its baseline is wild (band 2 of 5, foes about level 10). Its ground, cell by cell: 94% wild and 6% dangerous. <!-- region:sea-of-mists; cell:region=sea-of-mists -->
 
-Places that fight a visitor: The Black Egg (abandoned, dangerous: sunken; what moved in: slaughterfish and ripper eels in the wet well; the egg-tender's ghost, who takes a stranger for a thief of eggs, and sits down again for one who has a painted shell from Acra-Tiin). <!-- place_danger:shipwreck-m25-m113 -->
+Places that fight a visitor: Wreck of the Brine Gull (abandoned, dangerous: sunken; what moved in: slaughterfish over the wreck; a sea-drake that lies among the ribs). <!-- place_danger:shipwreck-m25-m113 -->
 
 ## Hooks the data already holds
 
@@ -90,12 +90,13 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 
 **Mistfall Light.**
 
-- The family wants the brass mirror from the Two-Lamp Tower. <!-- place_note:lighthouse-9-m114/hooks -->
+- The family wants the brass mirror from the Mistwatch. <!-- place_note:lighthouse-9-m114/hooks -->
 - Divers far offshore have found the beast's ribs. <!-- place_note:lighthouse-9-m114/hooks -->
 - Wreckers have stolen the spare brass lamp and lit it in the right eye to draw ships onto the shoal. <!-- place_note:lighthouse-9-m114/present -->
 
-**The Black Egg.**
+**Wreck of the Brine Gull.**
 
-- The oldest woman in Acra-Tiin would like the drawing of the sun. <!-- place_note:shipwreck-m25-m113/hooks -->
-- The ghost does not know that the hatchlings got out. <!-- place_note:shipwreck-m25-m113/hooks -->
-- Acra-Tiin's fishermen will not set a net over her. <!-- place_note:shipwreck-m25-m113/present -->
+- A Bosmer captain's chest lies in the stern, and a Soulrest buyer pays for any silk raised dry in its oilcloth. <!-- place_note:shipwreck-m25-m113/hooks -->
+- Her Bosmer crew drowned with her. <!-- place_note:shipwreck-m25-m113/history -->
+- Acra-Tiin's fishermen will not set nets over the Brine Gull. <!-- place_note:shipwreck-m25-m113/faith -->
+- They say that the Bosmer dead follow their own rites and resent Argonian hands. <!-- place_note:shipwreck-m25-m113/faith -->

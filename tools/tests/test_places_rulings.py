@@ -151,3 +151,14 @@ def test_audit_refuses_a_rule_that_is_no_object(tmp_path):
     (tmp_path / "rulings.jsonl").write_text(json.dumps({"id": "x", "words": "w", "source": "owner", "rule": "a check"}) + "\n")
     got = rulings.audit(tmp_path, tmp_path / "none.jsonl", tmp_path / "none.md")
     assert any("x: its rule is str" in g for g in got)
+
+
+def test_the_places_a_quest_sends_the_player_to_keep_their_names():
+    """The owner, 2026-12-24: main quest destinations and the factions' chief places are not reauthored or renamed."""
+    root = Path(__file__).resolve().parents[2]
+    kept = {i: n for r in rulings.read(root / "newworld/places/rulings.jsonl") if (r.get("rule") or {}).get("reauthor") == "no"
+            for i, n in r["rule"]["kept"].items()}
+    names = {r["id"]: r["name"] for f in (root / "newworld/sources/research/places").glob("*.json")
+             for r in json.loads(f.read_text())["records"]}
+    assert len(kept) > 40
+    assert {i: names.get(i) for i in kept} == kept

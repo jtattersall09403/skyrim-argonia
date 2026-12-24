@@ -33,7 +33,8 @@ swords and carries the Brethren's goods to buyers who ask no questions.
 rise in Topal Bay, which One-Eye's crews took from the Archwardens' harbour watch in 4E 196. The watch withdrew to
 Fort Shellmoth by Soulrest. From the Watch the Brethren see every ship that comes into the bay to Gideon. Its bay
 crew works out of the mangrove landing at Soulrest, at the mouth of Bramman's hidden river, which runs inland to
-Blackrose. Its outpost on the Archon coast is Marque Landing on Skeith Isle, five captured ships chained side by side across a cove with a street sawn through their rails, with the old sea-watch keep of
+Blackrose. Its outpost on the Archon coast is Marque Landing on Skeith Isle, a camp of tents and shacks on five
+hulks chained in a line over the shallows, among old Imperial ruins, with the old sea-watch keep of
 Rainbreaker Keep above it, which the Brethren took from the Archwardens' chartered crews in 4E 189. Canon
 gives the province two pirate grounds: the Archon coast of chartered ex-privateers and the heirs of Red Bramman in
 Topal Bay (`archon.md:43-47`, `soulrest.md:13-15`, `soulrest.md:66-69`; lore §5). The Brethren are the second, and
@@ -97,8 +98,9 @@ hid her letter of marque in a cache under the cairn on the Grey Tooth. Gaius had
 The player finds the letter in quest 7. Its seal is the Company's seal. Gaius is dead. His daughter, Opilia Cassena,
 now runs the Company and says the pirates are thieves and always were.
 
-**What the Brethren hide.** In 4E 194, while the Brethren and the smugglers of Hollow Tide quarrelled over the
-Skeith coves, the Brethren paid the mate of Hollow Tide's sloop, the *Brindle Gull*, to bar her crew in below and take the boat, and she sank in the kelp off Kornakim. Hasha-Jeen, master of Marque Landing, told Hollow Tide that the Archwardens' privateers did it.
+**What the Brethren hide.** In 4E 194, while the Brethren and the smugglers of Hollow Tide Camp quarrelled over the
+Skeith coves, Brethren crews shut the crew of Hollow Tide's sloop, the *Brindle Gull*, in her deckhouse and sank her on
+the Kornakim shoals. Hasha-Jeen, master of Marque Landing, told Hollow Tide that the Archwardens' privateers did it.
 The player opens that deckhouse in quest 11.
 
 **The extrapolation.** The Company, its founder and his letters are ours (**X**). They follow from the canon
@@ -114,8 +116,8 @@ the recorded view that a shipless power charters the pirates it cannot beat
 | **Wazei-Vos, called One-Eye**, captain of the Brethren at Bramman's Watch | the Company broken and Gideon's quay hers | she takes the name of the old pirate captain of Alten Corimont (`alten-corimont.md:45`). She has known for years what is written in the *Stormwidow*'s letter: a copy came to her from the dead captain's mate. She waited for a hand who could fetch the original |
 | **Bar-Neeus**, bosun of Bramman's Watch | a newcomer who can fight | he has lost two crews to the Company and trusts nobody he has not fought |
 | **Selvo Arenim**, a Dunmer, quartermaster of Bramman's Watch | the Watch's store full | he runs the Brethren's prize store in Kelp-Mouth Cave and sells scrolls to members |
-| **Hasha-Jeen**, master of Marque Landing and Rainbreaker Keep | the Archon coast's grudge paid | he sailed on Dravos Indrelo's deck as a chartered privateer the night the *Stormwidow* died, and came over to the Brethren later. He says he was never there. He paid the mate who sank the *Brindle Gull* |
-| **Rajeel-Kosh**, leader of the smugglers of Hollow Tide on Skeith Isle | his camp left out of the Brethren's war, and his sloop's strongbox back | he sells to anyone, the Archwardens' sergeants among them |
+| **Hasha-Jeen**, master of Marque Landing and Rainbreaker Keep | the Archon coast's grudge paid | he sailed on Dravos Indrelo's deck as a chartered privateer the night the *Stormwidow* died, and came over to the Brethren later. He says he was never there. He sank the *Brindle Gull* |
+| **Rajeel-Kosh**, leader of the smugglers of Hollow Tide Camp on Skeith Isle | his camp left out of the Brethren's war, and his sloop's strongbox back | he sells to anyone, the Archwardens' sergeants among them |
 | **Dravos Indrelo**, a Dunmer, captain of the chartered privateer *Black Kestrel* | the Archwardens' bounty on Brethren hulls | he still keeps the bounty purse paid to him for the *Stormwidow* |
 | **Kesh-Ulee**, a bosun of the bay crew | out of the stockade at Fort Silvermoth before Gideon hangs him | he was caught carrying the Brethren's purse to the fort's captain |
 | **Captain Hareel Tullan**, the Archwarden captain of Fort Silvermoth | his toll and his family's old fields near the fort | he takes money from the Brethren and from the Company |
@@ -138,7 +140,7 @@ Brethren* completes. The stage that makes the player a Deckhand also makes peace
 Brethren's crews, a faction of ours. From then on the crews at Bramman's Watch, Kelp-Mouth Cave, Marque Landing and
 Rainbreaker Keep, who attack strangers on sight, let the player walk among them.
 
-The Hollow Tide crew, Rajeel-Kosh's smugglers at Hollow Tide on Skeith Isle, is one crew of Bramman's Brethren.
+The Hollow Tide crew, Rajeel-Kosh's smugglers at Hollow Tide Camp on Skeith Isle, is one crew of Bramman's Brethren.
 
 **What shuts the door.** Joining the Topal Bay Company. The two lines tell the same events from the two sides from
 their second quests on, so a player plays only one of them. When Nuxal-Tei signs the player on in Gideon,
@@ -277,8 +279,9 @@ for 150 gold (the design has a great ship aground among stilt houses, opened as 
 berths and the fence in her hold). Inside the port nobody draws a blade, by the captain of the port's rule, and two
 Company men drinking in the tavern only watch the player go. From Alten Corimont the player walks east to Arorha on
 Hatandros Bight and takes the boat from its quay across the strait to Skeith Isle (the boat is the network's
-crossing to the south-west beach below Hollow Tide). From the beach the player walks north along the shore to
-Marque Landing, whose jetty has slaughterfish under it (five captured ships chained side by side across a cove). Hasha-Jeen meets the player on the jetty and speaks
+crossing to the south-west beach below Hollow Tide Camp). From the beach the player walks north along the shore to
+Marque Landing, whose jetty has slaughterfish under it (the design has tents and shacks on a chain of moored hulks
+along a broken mole; the jetty and the slaughterfish are added). Hasha-Jeen meets the player on the jetty and speaks
 first. He tells them the story of the coast: the chartered crews who used to live here, and the Brethren who took
 the landing and the keep from them in 4E 189. Then he gives the job. The *Stormwidow* lies on the beach. Her
 captain's strongbox is in her stern cabin, and the crews believe the brass key inside it opens the cache under the
@@ -302,19 +305,21 @@ in Gaius Cassena's hand.
 *Leads on:* the player reads the letter. Hasha-Jeen reads it after them and tells the player the story of section 2.
 Gaius bought the Brethren's letters, used them and then told the Archwardens where the *Stormwidow* would sail. He
 says he will send the letter to One-Eye, and that the war on Gideon starts with Hollow Tide's crews on the Brethren's
-side. He sends the player to Rajeel-Kosh. The journal marks Hollow Tide, a short walk south along the shore.
+side. He sends the player to Rajeel-Kosh. The journal marks Hollow Tide Camp, a short walk south along the shore.
 
-**8. The Hollow Tide Run** (Hollow Tide, the smugglers' camp on a bluff of Skeith Isle; Marshgate Watch, an
+**8. The Hollow Tide Run** (Hollow Tide Camp, the smugglers' beach camp on Skeith Isle; Marshgate Watch, an
 Archwarden road post south of Thorn; Ysan, a stone landing on Hatandros Bight). Rajeel-Kosh will join the war for a
 price. He wants a cargo of moon sugar (Skyrim's) carried to his buyer at Ysan, on the far side of Marshgate Watch.
-His lookouts are wary (a longboat laid across two rock stacks makes a roof), and the journal
+His lookouts are wary (the design has boats slung upside down between boulders with canvas walls), and the journal
 warns that they shoot strangers who come in without a word. The player gives
 One-Eye's word at the camp's edge; that line makes peace with the smugglers' faction, and the player walks in.
 Rajeel-Kosh gives the player the cargo and two scrolls of Water Walking. The player takes the boat from the beach below
 the camp back to Arorha. The watch searches goods on the road. The journal names the three ways, and the player
 chooses as they come:
 
-- *By the road, paying.* The warden at the gate stops the player and speaks first (a round stone post with a great glass bowl of shining fish on its roof, and a bar beside the road that stands open). A bribe of 250 gold buys him blind. He is the warden whom his sergeant suspects in House Cardruhn's 2, The Blind Gate, and he is at the gate
+- *By the road, paying.* The warden at the gate stops the player and speaks first (a round stone post with a
+  great glass bowl of shining fish on its roof, and a bar beside the road that stands open). A
+  bribe of 250 gold buys him blind. He is the warden whom his sergeant suspects in House Cardruhn's 2, The Blind Gate, and he is at the gate
   in either outcome of that quest for his sergeant. A player who freed Romi-Tei's son in the Chainbreakers' 6, The Toll Chain,
   has heard from him the hour the watch changes, and can slip past the warden at that hour unseen (Sneak).
 - *By the road, fighting.* The player kills the watch of four. The Archwardens set a bounty on the player, which
@@ -349,29 +354,31 @@ divers need a fighter for the *Resolute Crest*. The journal marks Rainbreaker Ke
 
 ### Act III: the war on Gideon
 
-**10. The Akaviri Chest** (Rainbreaker Keep, the Brethren's keep on Skeith Isle; the Resolute Crest, a
+**10. The Akaviri Chest** (Rainbreaker Keep, the Brethren's keep on Skeith Isle; Wreck of the Resolute Crest, a
 Septim man-of-war sunk in deep water off the isle). Two of the island's divers have died trying to reach the
 *Resolute Crest*'s Akaviri tribute chest. One-Eye wants it for the war. In the keep's hall Ixil-Ma, a Seafalls
 diver, says he knows a way into the hull by the stern ports, away from the marines on the main deck, and will sell
 it for 300 gold. The player pays him and he tells the way; or the player keeps the gold and goes in by the main
 deck. Hasha-Jeen gives the player two scrolls of Swift Swim and one of Waterbreathing for the long dive from the
-keep's jetty. Air has stayed inside the hull (a warship upright on the bottom, frozen in a hill of ice; the stern ports are a second door into her). By the main deck,
+keep's jetty. Air has stayed inside the hull (the design has a four-decked man-of-war upright on the sea floor; the
+stern ports are a second added door into the same interior). By the main deck,
 six drowned marines (bare skeletons with cutlasses, under our name) and their captain stand between the player and the chest. By
 the stern ports, only the captain does. The player fights them with blade and shield or shoots them down the length
 of the gun deck. The chest holds 600 gold in Akaviri coin and an Akaviri blade, *the Resolute* (Skyrim's Blades
 sword under our name), enchanted with frost. *Leads on:* Hasha-Jeen sends the coin to One-Eye and gives the player
 the blade. He says Rajeel-Kosh and he cannot agree about the *Brindle Gull*, and one of them must have her strongbox
-before the war. The journal marks the wreck of the *Brindle Gull* in the kelp off Kornakim, off the mainland north of Arorha:
+before the war. The journal marks the wreck of the *Brindle Gull* on the Kornakim shoals, off the mainland north of Arorha:
 the boat from the isle to Arorha, then a walk up the coast and a short swim out.
 
-**11. The Brindle Gull** (The Brindle Gull, a smuggler's sloop sunk in the kelp off Kornakim). Rajeel-Kosh says
+**11. The Brindle Gull** (Wreck of the Brindle Gull, a smuggler's sloop sunk on the Kornakim shoals). Rajeel-Kosh says
 the *Brindle Gull* was his, and her strongbox of Skeith coin is owed to him. Hasha-Jeen says his privateers sank
-her and the strongbox is a prize. She is caught in the tops of a kelp forest, with only her topmast above the water. The deckhouse hatch is barred with
-a timber from outside (her back is broken, her bow half is caught in the kelp tops and her stern half with the deckhouse has gone through to the forest floor; the bar is a locked door with no key, which opens from the hatch's own side). The player lifts the bar
+her and the strongbox is a prize. The water is shallow, but weed crowds the hull. The deckhouse hatch is barred with
+a timber from outside (the design has a small clinker sloop broken over a rock, with the deckhouse slid onto the
+stern half; the bar is a locked door with no key, which opens from the hatch's own side). The player lifts the bar
 and goes in. Inside, the drowned crew and their captain (bare skeletons with cutlasses, under our name) fight. The player fights
 them in the deckhouse. The strongbox key is on the drowned captain. The player now knows, and Rajeel-Kosh does not, that
-the crew were shut in before she sank, and that the Brethren paid for it. The journal says so. The player then
-chooses whom to give the strongbox to, at Marque Landing or at Hollow Tide, back on the isle by the boat from
+the crew were shut in before she sank, and only the Brethren knew where she lay. The journal says so. The player then
+chooses whom to give the strongbox to, at Marque Landing or at Hollow Tide Camp, back on the isle by the boat from
 Arorha:
 
 - *To Hasha-Jeen.* He gives the player a fifth of it, 150 gold, and makes them Mate in One-Eye's name. Rajeel-Kosh
@@ -384,17 +391,18 @@ found one, the ruined fort of Wrackmoth. The way back west is by boat from Arorh
 The journal marks Wrackmoth, a short walk north of Soulrest.
 
 **12. Wrackmoth** (Wrackmoth, a ruined Imperial fort on the cape's north coast). Six outlaws camp in the yard under a
-captain in the gatehouse. Mudcrabs and crocodiles (Black Marsh & Valenwood's) lie in the flooded gate (the design has a gatehouse and a broken wall round a flooded yard heaped with giant clear frogspawn, with the old barracks
-under it). The journal says the player may come in by the flooded gate or over the broken wall.
+captain in the gatehouse. Mudcrabs and crocodiles (Black Marsh & Valenwood's) lie in the flooded gate (the design
+has a creeper-covered fort front round a flooded yard, with the
+barracks doors at water level). The journal says the player may come in by the flooded gate or over the broken wall.
 The player fights in through the gate in heavy armour, or shoots the outlaws in the yard from the wall top, or reads
 a scroll of Frenzy among them and kills those left standing. The outlaw captain is the last fight. *Leads on:*
 Ma'jirra's crew move into the fort. The player gets a bed in the gatehouse and the use of the Legion forge in the yard
 (the design has the Legion forge on an island in the yard). Ma'jirra says the war needs gold and the Company's
-gold comes from the Broken Trestle, which the Company has opened again. The journal marks the mine, a walk east across the
+gold comes from Old Goldseam, which the Company has opened again. The journal marks the mine, a walk east across the
 cape.
 
-**13. The Company's Gold** (The Broken Trestle, a gold mine of the old Imperial concession on Cape Percar). The tribes
-burned the Imperial mines in 3E 427 (`soulrest.md:41-48`). The Company has opened the Broken Trestle again with its own
+**13. The Company's Gold** (Old Goldseam, a gold mine of the old Imperial concession on Cape Percar). The tribes
+burned the Imperial mines in 3E 427 (`soulrest.md:41-48`). The Company has opened Old Goldseam again with its own
 miners and five sellswords. The overseer keeps the gold in his hut at the shaft head (the design has the winch house
 at the hill end over the mine mouth, with a broken ore trestle). The journal says the player may fight in by the
 mine mouth or swim in by the flooded lower shafts (the lower galleries stand full of water). By the mouth, the
@@ -428,10 +436,10 @@ other's door.
 | the race for the *Grey Heron*'s salvage | quest 2: the player kills the Company's divers and takes the captain's chest | quest 2: the player kills the Brethren's salvors and raises the iron |
 | Captain Hareel Tullan and Kesh-Ulee at Fort Silvermoth | quest 4: the player pays for Kesh-Ulee or breaks him out | quest 3: the player gets the toll chain lifted, and may have Kesh-Ulee handed to Gideon |
 | the night of the *Leyawiin Pride*, at anchor off Fort Shellmoth | quest 5: the player boards her and takes her strongbox | quest 5: the player is rowed out to her and kills the boarding party. The Brethren's door shuts |
-| Hollow Tide | quest 8: the player runs its cargo and wins its crew | quest 7: the player kills its crew and kills or turns Rajeel-Kosh |
+| Hollow Tide Camp | quest 8: the player runs its cargo and wins its crew | quest 7: the player kills its crew and kills or turns Rajeel-Kosh |
 | Wrackmoth | quest 12: the bay crew's base | quest 8: the Company's post on the cape |
 | the *Resolute Crest*'s Akaviri chest | quest 10: the Brethren's war chest | quest 10: the Company's claim |
-| The Broken Trestle | quest 13: the player raids the Company's gold | quest 9: the player opens the mine for the Company |
+| Old Goldseam | quest 13: the player raids the Company's gold | quest 9: the player opens the mine for the Company |
 | the *Stormwidow*'s letter of marque | quest 7: the player finds the original under the Grey Tooth's cairn | quest 14: the player finds One-Eye's copy in the Brethren's store at Kelp-Mouth Cave |
 | the end | quest 14: Gideon taken, Opilia dead | quests 13 and 14: Aphon Isle taken, One-Eye dead |
 
@@ -487,15 +495,15 @@ stay as they were. Every Company player and trader in the province is gone, so t
 | Marque Landing | Hasha-Jeen on the jetty, his boatman (the jetty is a named addition) | 7; 8; 9; 11 | The player takes Hasha-Jeen's jobs and is rowed out to the *Kestrel*. | Hasha-Jeen speaks first; the marker on the jetty |
 | Wreck of the Stormwidow | the strongbox in the stern cabin under mudcrabs, with the brass key in it, and four scavengers on the deck (the stern cabin by its own door; never the hold) | 7. The Widow's Strongbox | The player kills the scavengers on the deck and takes the key. | the marker on the stern deck; the key is a named thing |
 | The Grey Tooth | the goat-path and a cairn on the summit with a small iron box under it, holding the letter of marque (named additions; never the north-face cave) | 7. The Widow's Strongbox | The player opens the box with the brass key. | the marker on the summit; the letter is a named thing |
-| Hollow Tide | Rajeel-Kosh by the cook fire, his lookouts | 8. The Hollow Tide Run; 11 | The player is let in and given the cargo. | the marker on the camp; the lookouts call out |
+| Hollow Tide Camp | Rajeel-Kosh by the cook fire, his lookouts | 8. The Hollow Tide Run; 11 | The player is let in and given the cargo. | the marker on the camp; the lookouts call out |
 | Marshgate Watch | a warden at the post's gate who speaks first, the sergeant and two more wardens (the post) | 8. The Hollow Tide Run | The player pays, fights or goes round by the sea. | the warden speaks first |
 | Ysan | the buyer on the jetty | 8. The Hollow Tide Run | The player hands over the cargo. | the marker on the jetty |
 | Marque Landing | the *Black Kestrel* at anchor off the north shore, with a small boat at her stern, eight privateers and Dravos in his cabin with the chest (Murkwood's ship interior, Black Marsh & Valenwood) | 9. The Black Kestrel | The player boards her and takes the purse. | the ship's name on her door; the marker on the cabin door |
 | Rainbreaker Keep | Ixil-Ma in the hall | 10. The Akaviri Chest | The player buys the way or goes without it. | Hasha-Jeen tells them; the marker on the hall |
-| The Resolute Crest | a hull with air inside, a hull door by the main deck and a second door by the stern ports, six drowned marines, their captain and the Akaviri chest (the added interior, with a stern-port door that we add) | 10. The Akaviri Chest | The player takes the chest by either door. | the game names the wreck and the chest; the marker on the wreck |
-| The Brindle Gull | the barred deckhouse hatch, the drowned crew and captain inside, the strongbox, its key on the captain | 11. The Brindle Gull | The player raises the strongbox and chooses whom it goes to. | the marker on the wreck; the strongbox is a named thing |
+| Wreck of the Resolute Crest | a hull with air inside, a hull door by the main deck and a second door by the stern ports, six drowned marines, their captain and the Akaviri chest (the added interior, with a stern-port door that we add) | 10. The Akaviri Chest | The player takes the chest by either door. | the game names the wreck and the chest; the marker on the wreck |
+| Wreck of the Brindle Gull | the barred deckhouse hatch, the drowned crew and captain inside, the strongbox, its key on the captain | 11. The Brindle Gull | The player raises the strongbox and chooses whom it goes to. | the marker on the wreck; the strongbox is a named thing |
 | Wrackmoth | the outlaws in the yard, the captain in the gatehouse, the flooded gate and the Legion forge (the forge a named addition) | 12. Wrackmoth | The player takes the fort for the bay crew. | the marker on the fort; the forge is in sight |
-| The Broken Trestle | the Company's miners and five sellswords, the overseer and his chest in the hut at the shaft head, and the flooded lower shafts (the added shed and the flooded shaft interior) | 13. The Company's Gold | The player takes the Company's gold. | the marker on the mine |
+| Old Goldseam | the Company's miners and five sellswords, the overseer and his chest in the hut at the shaft head, and the flooded lower shafts (the added shed and the flooded shaft interior) | 13. The Company's Gold | The player takes the Company's gold. | the marker on the mine |
 | Gideon | a large hall on Blackwood Way named the Topal Bay Company House, with a strong room (one of the source city's larger halls, a door named for the Company) | 14. The Taking of Gideon | The player kills Opilia at her strong room. | its door shows the name; the marker on the house |
 | Gideon | the guard-captain at the gate, Gideon's guards and the Company's sellswords on Blackwood Way, One-Eye's crews at the quay | 14. The Taking of Gideon | The assault on the city. | the marker on the gate, then on the house |
 | Gideon | Brethren crews in the guards' places, Selvo's stall on the quay | the ending | The city is the Brethren's. | its look; the crews speak to the player as Captain |
@@ -524,8 +532,8 @@ is the line's hardest fight. The guards and sellswords there are placed at the D
 
 - *Place records* changed with this page: Aphon Belvedere becomes Bramman's Watch, the Brethren's seat, with its
   source note; the Xeech-Leel's customs watch has gone from it to Fort Shellmoth. Kelp-Mouth Cave becomes the
-  Brethren's store and the Loose Stair their lookout, since the main quest has left Aphon Isle. Marque Landing
-  and Rainbreaker Keep become the Brethren's outpost, with no captives, and the five cells below Marque Landing stand empty. Each place of the Brethren
+  Brethren's store and Aphon Signal Tower their lookout, since the main quest has left Aphon Isle. Marque Landing
+  and Rainbreaker Keep become the Brethren's outpost, with no captives and no wet cells. Each place of the Brethren
   says that its crews let a member walk among them. The *Resolute Crest*'s hook no longer names a captive.
 - *Region records* changed with this page: Aphon Isle's (its summary and notes, `newworld/sources/research/regions/west.json`)
   says the Brethren hold the island, their seat at the Watch and their store in Kelp-Mouth Cave, and its culture is

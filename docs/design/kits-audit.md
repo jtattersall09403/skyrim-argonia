@@ -344,7 +344,7 @@ So, by name and why:
   Bell Station, Mistfall Light, Coldbrine Mine, Echo Deep, Cutbank Camp): square stone forts with towers and curtain
   walls are what the wall, tower, gate, keep and jail pieces make.
 - **The Imperial ruins** (Calvian Waystation, the House of Doors, Agia Nero, the Toppled Tower, Nine Reeds
-  Waystation, the Loose Stair, Two-Lamp Tower, Mudmoth, Wrackmoth, the Black Ribs and Fort Halfwall): the ruined castle,
+  Waystation, Aphon Signal Tower, Mistwatch, Mudmoth, Wrackmoth, the Black Ribs and Fort Halfwall): the ruined castle,
   wall remains and leaning tower pieces, weathered.
 - **Blackrose and Blackrose Prison**: a walled stone core on an island and a prison; the wall, gaol and quay pieces,
   with stilt villages round it.
@@ -356,7 +356,7 @@ So, by name and why:
 - **Thorn's Imperial quarter**, "a walled keep town" in its style row: the walls and keep pieces beside the rest of
   its kit-built city.
 - **The stone parts of the coast's farms, estates, quarries and mines** (Dunhallow, Palmwine House,
-  the Silt-Orrel Ballroom, the Red Chimney and the Empty Pyramid, the Broken Trestle, Ninth Shaft).
+  Silt-Orrel Estate, the Red Chimney and the Empty Pyramid, Old Goldseam, Ninth Shaft).
 
 ## 5. How agents are steered to the kits
 

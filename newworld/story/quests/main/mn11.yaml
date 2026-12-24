@@ -318,7 +318,7 @@ placements:
 - ref: marker.mn11.skeith-landing
   kind: marker
   name: Skeith Isle Landing
-  placeName: Hollow Tide
+  placeName: Hollow Tide Camp
   anchor:
     place: outlaw-camp-36-m80
     rule: surface
@@ -1342,7 +1342,7 @@ topics:
   intent: 'Never-Writes-Twice, first speaker of this shared topic. Tells: an old Legion fort on the Chixathe Mesa, just north-west
     of Noota-Nara, with chalk-white walls. Boats go from Archon to Inoja and from Inoja to Noota-Nara. A walker can take the
     rootworm to Tsonac and go south over the marsh instead. The Archwardens, the soldiers who man the marsh''s old forts and
-    roads for its rulers, have a garrison there and guard the chalk carts. She served there. There is nothing in
+    roads for its rulers, have a garrison there and take a toll on the chalk carts. She served there. There is nothing in
     the cellar but the cold. Does: nothing.'
   uses:
   - fact.mn11.fort-like-any

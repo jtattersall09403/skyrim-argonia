@@ -621,15 +621,15 @@
    "id": "blackrose-prison",
    "name": "Blackrose Prison",
    "status": "occupied",
-   "held_by": "The Blackguards' heirs under the Naga raj-kaal Okaz-Teel. The drowned inmates have the levels below the yard",
+   "held_by": "The Blackguards' heirs under a Naga raj-kaal; the risen inmates in the lower levels",
    "population": 12,
    "footprint_radius_m": 40,
    "siting": "inland",
    "danger_band_id": "D4",
    "importance": 4,
-   "summary": "Little round doors are set in the outer wall of Blackrose Prison at every height, some sideways and some upside down. The Potentate wanted a prison by nightfall, and the stone atronachs that his battlemage set to work did not stop to break up the old city before using it. Behind the cells the rooms of the fox-folk are still there, end to end in the thickness of the wall. The prisoners' great-grandchildren found the first way in with a spoon.",
+   "summary": "The Rose is the Second Empire's fortress prison, built in a day from the ruins of Lilmothiit Blackrose. In 4E 201 the prison-born heirs of the Blackguards live in it under a Naga raj-kaal. The risen dead of its old inmates haunt its drowned lower levels.",
    "lore_page": "Lore:Blackrose Prison",
-   "statement_tier_id": "EXTRAPOLATED",
+   "statement_tier_id": "CANON_DERIVED",
    "aliases": [
     {
      "alias": "The Rose",
@@ -651,173 +651,170 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "Stone atronachs built the prison in a day and used the fox-folk's houses whole, as bricks, so a town lies on its side inside the walls. Large, one drum of dark stone as big as a town square inside a ring of eight bastions.",
-     "tier": "EXTRAPOLATED",
+     "text": "The Imperial prison, 'the Rose', a short walk east of Blackrose city across the marsh (canon's 'a day's march' is the old measure; here the city's quay is about 280 m away). It is a ruin reoccupied by the Blackguards' heirs.",
+     "tier": "CANON_EXPLICIT",
      "sources": [
       {
-       "kind": "reasoning",
-       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
+       "kind": "uesp",
+       "title": "Lore:Blackrose Prison",
+       "locator": "Lore:Blackrose Prison",
+       "url": "https://en.uesp.net/wiki/Lore:Blackrose_Prison"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/topics/prisons.md",
+       "title": "The prison province",
        "locator": "story/lore/topics/prisons.md"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: that the houses were used whole, and that families have gone to live in the walls"
+       "kind": "reasoning",
+       "title": "prison in the Tulmek Washes, Warden Marches culture, owner ruling Q3"
       }
      ]
     },
     {
      "aspect": "history",
-     "text": "Pelladil Direnni raised it for the Potentate early in the Second Era. The Empire has emptied it and filled it three times, and three times the inmates' children have had it afterwards. The last wardens went home at the secession. Those who drowned at their bars when the marsh came into the lower cells are under the yard, behind the heirs' best gate.",
-     "tier": "EXTRAPOLATED",
+     "text": "Pelladil Direnni raised it with stone atronachs for Potentate Versidue-Shaie. After the Second Empire fell it was abandoned, and the inmates' descendants lived on in it. The Third Empire took it back, but it was broken again late in the Third Era. When the Empire left at the secession, the inmates' heirs took it a third time.",
+     "tier": "CANON_EXPLICIT",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/prisons.md",
-       "locator": "story/lore/topics/prisons.md"
+       "kind": "uesp",
+       "title": "Lore:Blackrose Prison",
+       "locator": "Lore:Blackrose Prison",
+       "url": "https://en.uesp.net/wiki/Lore:Blackrose_Prison"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Fourth Era",
+       "locator": "Lore:Fourth Era",
+       "url": "https://en.uesp.net/wiki/Lore:Fourth_Era"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: that the houses were used whole, and that families have gone to live in the walls"
+       "title": "Argonia in 4E 201, section 10 (the spine)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
       }
      ]
     },
     {
      "aspect": "present",
-     "text": "Forty families lived here once and twelve people do now. The rest went into the wall, one family at a time. Smoke comes from hearths that lie on their sides, and food left at the round doors is gone in the morning. A child born in the prison is passed through a fox-folk door on the first night, in at one side of the wall and out at the other, so that it can be said to have got out once. Its people call it the Rose, and never say prison in front of the children.",
+     "text": "Blackguard families many generations deep and a Naga raj-kaal control it; all of them resent the word prison. They have made the upper walls their stronghold. The undead haunt the lower levels.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "story/lore/topics/prisons.md",
+       "title": "The prison province",
        "locator": "story/lore/topics/prisons.md"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
+       "title": "Argonia in 4E 201",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: that the houses were used whole, and that families have gone to live in the walls"
+       "kind": "reasoning",
+       "title": "prison in the Tulmek Washes, Warden Marches culture, owner ruling Q3"
       }
      ]
     },
     {
      "aspect": "people",
-     "text": "Twelve live in the open. They are the raj-kaal Okaz-Teel, the gate-captain Corvus Ulvius, and ten of the garrison, a mage, a cook and a smith among them. The rest live hidden inside the wall.",
+     "text": "Blackguards' heirs, escapees' descendants, exiles and outlaws, Naga allies and a few dozen hangers-on. They raid the roads and trade quietly with the lake villages.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "story/lore/topics/prisons.md",
+       "title": "The prison province",
        "locator": "story/lore/topics/prisons.md"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
+       "title": "Argonia in 4E 201",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: that the houses were used whole, and that families have gone to live in the walls"
+       "kind": "reasoning",
+       "title": "prison in the Tulmek Washes, Warden Marches culture, owner ruling Q3"
       }
      ]
     },
     {
      "aspect": "economy",
-     "text": "Its people rob the Blackrose roads, strip the old Imperial stations and send goods up the lake channels by night to a buyer on the boardwalk.",
+     "text": "Highway tolls and robbery, stripping the old Imperial settlements around it, smuggling through Blackrose's channels.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "story/lore/topics/prisons.md",
+       "title": "The prison province",
        "locator": "story/lore/topics/prisons.md"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
+       "kind": "map",
+       "title": "Project Tamriel: Black Marsh map",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png",
+       "url": "https://en.uesp.net/wiki/File:PT3-map-Black_Marsh.png"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: that the houses were used whole, and that families have gone to live in the walls"
+       "kind": "reasoning",
+       "title": "prison in the Tulmek Washes, Warden Marches culture, owner ruling Q3"
       }
      ]
     },
     {
      "aspect": "faith",
-     "text": "No Hist will have the place, and its families have been burying each other in the wall. The raj-kaal practises rites of his own over the grating to the dead levels, chiefly to be sure that it is shut.",
+     "text": "Sithis and a Naga raj-kaal's necromantic rites; the old Hist tradition is absent behind these walls.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "story/lore/topics/prisons.md",
+       "title": "The prison province",
        "locator": "story/lore/topics/prisons.md"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: that the houses were used whole, and that families have gone to live in the walls"
+       "kind": "reasoning",
+       "title": "prison in the Tulmek Washes, Warden Marches culture, owner ruling Q3"
       }
      ]
     },
     {
      "aspect": "dangers",
-     "text": "The garrison attacks strangers on sight unless the gate-captain has let them in. Spiders have the upper hallways of the wall, and the dead have the bottom.",
+     "text": "Blackguard bands above, Naga and undead below and a sanctum path left open to test challengers.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "story/lore/topics/prisons.md",
+       "title": "The prison province",
        "locator": "story/lore/topics/prisons.md"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
+       "kind": "uesp",
+       "title": "Lore:Blackrose Prison",
+       "locator": "Lore:Blackrose Prison",
+       "url": "https://en.uesp.net/wiki/Lore:Blackrose_Prison"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: that the houses were used whole, and that families have gone to live in the walls"
+       "kind": "reasoning",
+       "title": "prison in the Tulmek Washes, Warden Marches culture, owner ruling Q3"
       }
      ]
     },
     {
      "aspect": "hooks",
-     "text": "A seal-stone that a masked thief brought here lies in the warden's vault. Why do twelve people steal food for sixty? The city of Blackrose refuses to deal with the prison and will not say why.",
+     "text": "A quest to break in, to bargain with the raj-kaal, to find the legacy of Jagar Tharn's last associates or to learn why the Rose is not the city's.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "story/lore/topics/prisons.md",
+       "title": "The prison province",
        "locator": "story/lore/topics/prisons.md"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
-       "locator": "story/lore/topics/lost-peoples.md"
+       "title": "Argonia in 4E 201",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: that the houses were used whole, and that families have gone to live in the walls"
+       "kind": "reasoning",
+       "title": "prison in the Tulmek Washes, Warden Marches culture, owner ruling Q3"
       }
      ]
     }
@@ -836,81 +833,44 @@
    ],
    "gives": [
     {
-     "kind": "unique-item",
-     "detail": "the Fox-Latch, a bronze latch worn at the neck that makes lockpicking far easier, on the door of the one rebuilt house",
-     "count": 1,
-     "sharp": true
-    },
-    {
      "kind": "combat-foes",
-     "detail": "Blackguards' heirs on the walls and in the yard, archers and swordsmen",
+     "detail": "Blackguard heirs on the walls, outlaw archers and swordsmen",
      "count": 10,
      "reward": "boss-chest"
     },
     {
      "kind": "combat-foes",
-     "detail": "bog blights and bare human skeletons, inmates who drowned behind their bars, in the dead levels",
+     "detail": "risen inmates in the drowned lower cells",
      "count": 8,
      "reward": "gold-hoard"
     },
     {
      "kind": "combat-boss",
-     "detail": "the Naga raj-kaal in his hall, for those who come in as enemies",
+     "detail": "the Naga raj-kaal in his hall",
      "count": 1,
      "reward": "boss-chest"
     },
     {
-     "kind": "combat-creature",
-     "detail": "giant spiders webbed across the sideways hallways",
-     "count": 5,
-     "reward": "treasure"
-    },
-    {
      "kind": "boss-chest",
-     "detail": "the raj-kaal's own chest behind his seat",
+     "detail": "the raj-kaal's chest",
      "count": 1
     },
     {
      "kind": "gold-hoard",
-     "detail": "the wardens' gold, walled up in a fox-folk pantry below the gate and never found by the heirs",
-     "count": 1
-    },
-    {
-     "kind": "treasure",
-     "detail": "a fox-folk bride's box on what is now a ceiling, reached by climbing the furniture",
+     "detail": "the Rose's highway tolls, in the old warden's vault",
      "count": 1
     },
     {
      "kind": "forge",
-     "detail": "a working forge in the yard",
-     "count": 1
-    },
-    {
-     "kind": "anvil",
-     "detail": "an anvil beside the forge, cut from the hinge-stone of a cell door",
+     "detail": "the Blackguards' forge in the yard with its anvil",
      "count": 1
     },
     {
      "kind": "skill-book",
-     "detail": "a Lockpicking book on a dead man's bunk in the north bastion, with his own notes in the margin",
+     "detail": "a Lockpicking skill book in the old warden's office",
      "count": 1
     }
-   ],
-   "demographics": {
-    "basis": "planned",
-    "reasoning": "The heirs descend from the Empire's prisoners, mostly Naga and marsh Argonians, and their forebears took in inmates of every people.",
-    "counts": {
-     "ArgonianRace": 8,
-     "ImperialRace": 2,
-     "OrcRace": 1,
-     "DarkElfRace": 1
-    },
-    "why": {
-     "ImperialRace": "Corvus Ulvius, the gate-captain, and his sister, descended from a political prisoner of the Third Empire",
-     "OrcRace": "the smith, whose grandfather was sent here for a killing in Cyrodiil",
-     "DarkElfRace": "an archer of the garrison, great-granddaughter of a smuggler from Tear"
-    }
-   }
+   ]
   },
   {
    "id": "toklea",
@@ -4734,146 +4694,183 @@
    "id": "abandoned-village-m4-m109",
    "name": "Zul-Etha",
    "status": "abandoned",
-   "held_by": "The last of the carters' crocodiles",
+   "held_by": "Abandoned to scavengers and wildlife",
    "population": 0,
    "footprint_radius_m": 60,
    "siting": "swamp",
    "danger_band_id": "D3",
    "importance": 1,
-   "summary": "An ox drowns in the washes. Zul-Etha's carters hauled ore with crocodiles, eight to a wagon, and built their roofs in steps so that the beasts could go up and lie in the sun. The trade died, the water rose and the people left. The crocodiles had always liked the roofs best. They live a very long time, and on still days a harness bell can be heard across the water.",
+   "summary": "Zul-Etha is a drowned village in the southern washes, a carting stage emptied when the Soulrest gold trade ended in 3E 427.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "Zul-Etha's carters drove crocodiles, and the ones lying on the roofs are the last teams, still in their collars and bells. Medium, three steep gables with stepped roofs standing out of green water.",
+     "text": "Zul-Etha stood between Mir-Xal and Natai on the old cart road. Three roof peaks and a leaning platform now show above green water, and Natai fishermen call it the drowned place.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "reasoning",
-       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
+       "kind": "map",
+       "title": "Project Tamriel: Black Marsh map",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/topics/ecology-encounters-loot.md",
-       "locator": "story/lore/topics/ecology-encounters-loot.md"
+       "title": "Soulrest dossier",
+       "locator": "story/lore/soulrest.md"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: that carters drove them in teams, and that the last teams outlived the trade"
+       "kind": "uesp",
+       "title": "Lore:Soulrest",
+       "locator": "Lore:Soulrest",
+       "url": "https://en.uesp.net/wiki/Lore:Soulrest"
+      },
+      {
+       "kind": "dossier",
+       "title": "Argonia in 4E 201, section 10 (the spine)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "an abandoned village on the map on the old road between Mir-Xal and Natai; the gold and timber trade it carted died when the tribes burned the concessions in 3E 427 (Lore:Soulrest)"
       }
      ]
     },
     {
      "aspect": "history",
-     "text": "Zul-Etha's people hauled ore, gold and timber from the concession road to the south coast. In 3E 427 the tribes burned the mines and there was nothing left to carry. The washes came up over the street in the years after, and the families moved to Mir-Xal.",
+     "text": "Carters from Zul-Etha hauled ore and timber from the concession road to the south coast. When the tribes burned the mines in 3E 427, the carts stopped. Its families moved to Mir-Xal. The street now lies under the washes.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/ecology-encounters-loot.md",
-       "locator": "story/lore/topics/ecology-encounters-loot.md"
+       "kind": "map",
+       "title": "Project Tamriel: Black Marsh map",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: that carters drove them in teams, and that the last teams outlived the trade"
+       "kind": "dossier",
+       "title": "Soulrest dossier",
+       "locator": "story/lore/soulrest.md"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Soulrest",
+       "locator": "Lore:Soulrest",
+       "url": "https://en.uesp.net/wiki/Lore:Soulrest"
+      },
+      {
+       "kind": "dossier",
+       "title": "Argonia in 4E 201, section 10 (the spine)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "an abandoned village on the map on the old road between Mir-Xal and Natai; the gold and timber trade it carted died when the tribes burned the concessions in 3E 427 (Lore:Soulrest)"
       }
      ]
     },
     {
      "aspect": "present",
-     "text": "The brood on the roofs has young this year, and the young have no collars. One of the trappers has found the harness room and has started to think about it. Natai's trappers set their eel lines here with rags tied round anything that might ring. They will not say why to a stranger until they have seen him to the shore.",
+     "text": "The village has fallen into the water. Three roof peaks and a bent tree-minder's platform are all that shows. Natai fishermen call it the drowned place.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/ecology-encounters-loot.md",
-       "locator": "story/lore/topics/ecology-encounters-loot.md"
+       "kind": "map",
+       "title": "Project Tamriel: Black Marsh map",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png",
+       "url": "https://en.uesp.net/wiki/File:PT3-map-Black_Marsh.png"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: that carters drove them in teams, and that the last teams outlived the trade"
+       "kind": "dossier",
+       "title": "Argonia in 4E 201",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "abandoned village in the Tulmek Washes"
       }
      ]
     },
     {
      "aspect": "people",
-     "text": "None. Trappers from Natai set lines by day and are gone before dark.",
+     "text": "Zul-Etha has no residents. Natai trappers set lines among the posts by day and go home before dark.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/ecology-encounters-loot.md",
-       "locator": "story/lore/topics/ecology-encounters-loot.md"
+       "kind": "map",
+       "title": "Project Tamriel: Black Marsh map",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png",
+       "url": "https://en.uesp.net/wiki/File:PT3-map-Black_Marsh.png"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: that carters drove them in teams, and that the last teams outlived the trade"
+       "kind": "reasoning",
+       "title": "abandoned village in the Tulmek Washes"
       }
      ]
     },
     {
      "aspect": "economy",
-     "text": "It lived by carting and by breeding teams. Mir-Xal's salvagers have had the iron from the shallow end.",
+     "text": "Mir-Xal salvagers wade in for roof timber and iron fittings, and eel-trappers set weirs between the posts. The salvage is nearly exhausted.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/ecology-encounters-loot.md",
-       "locator": "story/lore/topics/ecology-encounters-loot.md"
+       "kind": "map",
+       "title": "Project Tamriel: Black Marsh map",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png",
+       "url": "https://en.uesp.net/wiki/File:PT3-map-Black_Marsh.png"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: that carters drove them in teams, and that the last teams outlived the trade"
+       "kind": "reasoning",
+       "title": "abandoned village in the Tulmek Washes"
       }
      ]
     },
     {
      "aspect": "faith",
-     "text": "They belonged to the Hist at Blackrose. A carter's grave-stake was cut from the axle of his own wagon. One was put in a chest in the street to be moved later, and was not.",
+     "text": "A fish-bone shrine to the Hist is set on the highest roof peak by Natai fishermen who still make the offering for luck at the trap lines. No minder tends it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "story/lore/topics/ecology-encounters-loot.md",
-       "locator": "story/lore/topics/ecology-encounters-loot.md"
+       "title": "Lost peoples",
+       "locator": "story/lore/topics/lost-peoples.md"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: that carters drove them in teams, and that the last teams outlived the trade"
+       "kind": "reasoning",
+       "title": "abandoned village in the Tulmek Washes"
       }
      ]
     },
     {
      "aspect": "dangers",
-     "text": "Crocodiles have every dry place, and there is deep water under all of it. They defend the roofs and do not care for swimmers who stay low.",
+     "text": "Deep water hides the old lanes and house floors, and crocodiles lie among the roof peaks. Drowning is a greater danger than any person.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/ecology-encounters-loot.md",
-       "locator": "story/lore/topics/ecology-encounters-loot.md"
+       "kind": "map",
+       "title": "Project Tamriel: Black Marsh map",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png",
+       "url": "https://en.uesp.net/wiki/File:PT3-map-Black_Marsh.png"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: that carters drove them in teams, and that the last teams outlived the trade"
+       "kind": "reasoning",
+       "title": "abandoned village in the Tulmek Washes"
       }
      ]
     },
     {
      "aspect": "hooks",
-     "text": "The loaded wagon was to be the last run to the coast. Its driver's family at Mir-Xal never heard what became of him. A trapper would pay for a collar and a small bell, and swears that it is not for what it looks like.",
+     "text": "A Natai fisherman saw a carved grave-stake in a chest in the drowned street, and a Chime-Keeper family of Toklea wants its ancestor's stake raised before the eels have it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "story/lore/topics/ecology-encounters-loot.md",
-       "locator": "story/lore/topics/ecology-encounters-loot.md"
+       "title": "Argonia in 4E 201",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: that carters drove them in teams, and that the last teams outlived the trade"
+       "kind": "reasoning",
+       "title": "abandoned village in the Tulmek Washes"
       }
      ]
     }
@@ -4888,36 +4885,25 @@
    "culture_id": "olive",
    "gives": [
     {
-     "kind": "unique-item",
-     "detail": "the Driver's Bell, which teaches the player a power that makes beasts near him stop fighting, on its nail in the bell-founder's loft",
-     "count": 1,
-     "sharp": true
-    },
-    {
      "kind": "combat-creature",
-     "detail": "crocodiles in old collars, lying on the three roofs",
+     "detail": "crocodiles among the roof peaks",
      "count": 4,
-     "reward": "treasure"
+     "reward": "boss-chest"
     },
     {
      "kind": "combat-boss",
-     "detail": "the lead bull of the last team, on the highest roof",
+     "detail": "an old bull crocodile on the highest roof",
      "count": 1,
      "reward": "boss-chest"
     },
     {
      "kind": "boss-chest",
-     "detail": "a chest under water in the drowned street, with a family's carved grave-stake in it",
-     "count": 1
-    },
-    {
-     "kind": "treasure",
-     "detail": "gold ore and a paymaster's box on the loaded wagon at the end of the street",
+     "detail": "a chest under water in the drowned street, with a family's grave-stake in it",
      "count": 1
     },
     {
      "kind": "fishing",
-     "detail": "fishing from the shore beside the eel lines that Natai's trappers have set between the wheels",
+     "detail": "eel weirs between the posts",
      "count": 1
     }
    ]
@@ -5956,188 +5942,216 @@
   },
   {
    "id": "shipwreck-0-m111",
-   "name": "The Sugar Cat",
+   "name": "Wreck of the Salt Heron",
    "status": "sunken",
-   "held_by": "A sea-drake",
+   "held_by": "Empty; Natai salvagers work the wreck",
    "population": 0,
    "footprint_radius_m": 40,
    "siting": "seabed",
    "danger_band_id": "D2",
-   "importance": 2,
-   "summary": "Off Natai a wreck stands in shallow water and shines like a lamp in a bottle. She was the Sugar Cat of Senchal, she caught fire in fog, and her cargo went over her like icing before she sank. Burnt with pitch and lamp oil, the sugar set as hard as glass, and sea water does not melt it. A sea-drake found it. The whole starboard side has been licked into curves, and the animal sleeps in the hold with a sweet tooth and a very bad temper.",
+   "importance": 1,
+   "summary": "The Salt Heron is a Khajiit coaster out of Senchal, wrecked off Natai in shallow water. Natai's salvagers work her cargo.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "The ship's cargo of moon sugar melted and set hard all over her, and for eleven years a sea-drake has been licking her smooth. Small, the ribs and one mast of a wreck, coated to the crosstrees in something like amber.",
+     "text": "The Salt Heron is a Khajiit coaster from Senchal lying off the south shore of the washes, a short wade from Natai.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
+       "kind": "map",
+       "title": "Project Tamriel: Black Marsh map",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+      },
+      {
+       "kind": "dossier",
+       "title": "Argonia in 4E 201, section 10 (the spine)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Black Marsh",
+       "locator": "Lore:Black Marsh",
+       "url": "https://en.uesp.net/wiki/Lore:Black_Marsh"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Elsweyr",
+       "locator": "Lore:Elsweyr",
+       "url": "https://en.uesp.net/wiki/Lore:Elsweyr"
+      },
+      {
        "kind": "reasoning",
-       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: that a hold of it could boil with pitch and set proof against the sea, and that a sea-drake would like it"
+       "title": "a wreck on the map off Natai; most Southern Sea seafarers are Khajiit and Senchal trades through Topal Bay, moon sugar among it (Lore:Black Marsh; spine 10.3)"
       }
      ]
     },
     {
      "aspect": "history",
-     "text": "She went down eleven years ago in fog. Two of the crew came ashore at Natai. One of them went home. The other married into the salt-pans and still will not have sugar in the house.",
+     "text": "The Salt Heron was running to Soulrest on a night of fog when she struck the shoals off Natai. She stuck fast on the bar, against a shelf of rock on her seaward side, and Natai has stripped her planks above the waterline since. Her crew were Khajiit, as most Southern Sea crews are. Two of them came ashore alive.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
+       "kind": "map",
+       "title": "Project Tamriel: Black Marsh map",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md"
+       "title": "Argonia in 4E 201, section 10 (the spine)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: that a hold of it could boil with pitch and set proof against the sea, and that a sea-drake would like it"
+       "kind": "uesp",
+       "title": "Lore:Black Marsh",
+       "locator": "Lore:Black Marsh",
+       "url": "https://en.uesp.net/wiki/Lore:Black_Marsh"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Elsweyr",
+       "locator": "Lore:Elsweyr",
+       "url": "https://en.uesp.net/wiki/Lore:Elsweyr"
+      },
+      {
+       "kind": "reasoning",
+       "title": "a wreck on the map off Natai; most Southern Sea seafarers are Khajiit and Senchal trades through Topal Bay, moon sugar among it (Lore:Black Marsh; spine 10.3)"
       }
      ]
     },
     {
      "aspect": "present",
-     "text": "The sheet of sugar over the captain's door has been licked as thin as a window, and the captain's chest can be seen behind it. In another month the drake will be through. The divers of Natai go out one at a time, by turns. They suck a pebble on the way so as not to be tempted. One diver got a taste for it and still swims out whenever he can.",
+     "text": "Natai's salvagers dive the Salt Heron by turns, each taking a share of the Senchal cloth, brass lamps and salt they bring up. A sea-drake broke through her seaward planks into a cave in the rock behind, and it dens there. The back of the cave is dry.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
+       "kind": "map",
+       "title": "Project Tamriel: Black Marsh map",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png",
+       "url": "https://en.uesp.net/wiki/File:PT3-map-Black_Marsh.png"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: that a hold of it could boil with pitch and set proof against the sea, and that a sea-drake would like it"
+       "kind": "reasoning",
+       "title": "shipwreck off Natai"
       }
      ]
     },
     {
      "aspect": "people",
-     "text": "None. One diver from Natai is likely to be here in fair weather.",
+     "text": "The wreck has no residents. The Natai salvagers who dive it are its only visitors.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
+       "kind": "map",
+       "title": "Project Tamriel: Black Marsh map",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png",
+       "url": "https://en.uesp.net/wiki/File:PT3-map-Black_Marsh.png"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: that a hold of it could boil with pitch and set proof against the sea, and that a sea-drake would like it"
+       "kind": "reasoning",
+       "title": "shipwreck off Natai"
       }
      ]
     },
     {
      "aspect": "economy",
-     "text": "Natai lives partly on what the divers break out of her.",
+     "text": "The Salt Heron carried Senchal cloth, brass lamps and casks of salt; Natai's divers still bring pieces of it up.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
+       "kind": "map",
+       "title": "Project Tamriel: Black Marsh map",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md"
+       "title": "Argonia in 4E 201, section 10 (the spine)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: that a hold of it could boil with pitch and set proof against the sea, and that a sea-drake would like it"
+       "kind": "uesp",
+       "title": "Lore:Black Marsh",
+       "locator": "Lore:Black Marsh",
+       "url": "https://en.uesp.net/wiki/Lore:Black_Marsh"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Elsweyr",
+       "locator": "Lore:Elsweyr",
+       "url": "https://en.uesp.net/wiki/Lore:Elsweyr"
+      },
+      {
+       "kind": "reasoning",
+       "title": "a wreck on the map off Natai; most Southern Sea seafarers are Khajiit and Senchal trades through Topal Bay, moon sugar among it (Lore:Black Marsh; spine 10.3)"
       }
      ]
     },
     {
      "aspect": "faith",
-     "text": "Moon sugar is crystallised moonlight to the Khajiit, caught by the bay from Masser and Secunda. The mate cut both moons in the mast while she burned, and they are there under the glaze.",
+     "text": "Natai's divers lay a fish on the bow before they go in, so the drowned Khajiit let them take from the hold.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
+       "kind": "uesp",
+       "title": "Lore:Sithis",
+       "locator": "Lore:Sithis",
+       "url": "https://en.uesp.net/wiki/Lore:Sithis"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: that a hold of it could boil with pitch and set proof against the sea, and that a sea-drake would like it"
+       "kind": "reasoning",
+       "title": "Argonians give the drowned to Sithis; divers working a foreign wreck appease its dead"
       }
      ]
     },
     {
      "aspect": "dangers",
-     "text": "The drake can be fought from the deck or slipped past while she sleeps. Sugar edges cut.",
+     "text": "Sea-drakes hunt the shallows over the wreck, a visitor who cannot breathe water can drown in the hull, and broken timbers are sharp.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
+       "kind": "map",
+       "title": "Project Tamriel: Black Marsh map",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png",
+       "url": "https://en.uesp.net/wiki/File:PT3-map-Black_Marsh.png"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: that a hold of it could boil with pitch and set proof against the sea, and that a sea-drake would like it"
+       "kind": "reasoning",
+       "title": "shipwreck off Natai"
       }
      ]
     },
     {
      "aspect": "hooks",
-     "text": "Her owners in Senchal will pay for the figurehead, and care less about the sugar. Two drake's eggs in a nest of sugar will hatch into something.",
+     "text": "The captain's locked chest was dragged through the broken planks into the drake's cave, and moon sugar is packed in a false bottom of the salt casks.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
+       "kind": "map",
+       "title": "Project Tamriel: Black Marsh map",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md"
+       "title": "Argonia in 4E 201, section 10 (the spine)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: that a hold of it could boil with pitch and set proof against the sea, and that a sea-drake would like it"
+       "kind": "uesp",
+       "title": "Lore:Black Marsh",
+       "locator": "Lore:Black Marsh",
+       "url": "https://en.uesp.net/wiki/Lore:Black_Marsh"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Elsweyr",
+       "locator": "Lore:Elsweyr",
+       "url": "https://en.uesp.net/wiki/Lore:Elsweyr"
+      },
+      {
+       "kind": "reasoning",
+       "title": "a wreck on the map off Natai; most Southern Sea seafarers are Khajiit and Senchal trades through Topal Bay, moon sugar among it (Lore:Black Marsh; spine 10.3)"
       }
      ]
     }
@@ -6151,41 +6165,25 @@
    ],
    "gives": [
     {
-     "kind": "unique-item",
-     "detail": "the Sweet Tooth, a sugared drake's tooth on a chain that greatly increases its wearer's magicka, in the nest",
-     "count": 1,
-     "sharp": true
-    },
-    {
      "kind": "combat-creature",
-     "detail": "slaughterfish about the hull, fat and slow",
-     "count": 3,
-     "reward": "treasure"
+     "detail": "slaughterfish and a sea-drake over the wreck",
+     "count": 4,
+     "reward": "boss-chest"
     },
     {
      "kind": "combat-boss",
-     "detail": "the sea-drake curled in the hold",
+     "detail": "a sea-drake that dens in the cave behind the hull",
      "count": 1,
      "reward": "boss-chest"
     },
     {
      "kind": "boss-chest",
-     "detail": "the captain's chest behind the thin sheet of sugar in the stern",
+     "detail": "the captain's locked chest in the dry back of the drake's cave",
      "count": 1
-    },
-    {
-     "kind": "treasure",
-     "detail": "gold pearls, a pouch of them, set in the wall beyond the nest",
-     "count": 1
-    },
-    {
-     "kind": "harvest-rare",
-     "detail": "moon sugar, broken from the wreck",
-     "count": 5
     },
     {
      "kind": "harvest-common",
-     "detail": "salt from the dry crust on the upper ribs",
+     "detail": "salt from the broken casks",
      "count": 1
     }
    ]
@@ -7043,148 +7041,174 @@
   },
   {
    "id": "mine-m12-m107",
-   "name": "The Broken Trestle",
-   "status": "occupied",
-   "held_by": "outlaws of the Percar hills",
+   "name": "Old Goldseam",
+   "status": "abandoned",
+   "held_by": "Abandoned; scavengers",
    "population": 0,
    "footprint_radius_m": 40,
    "siting": "inland",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "In 3E 427 the tribes burned the far half of this trestle and sent the night's ore train off the end of it. The couplings did not break. The wagons have hung there ever since, one below another like beads, with the last three under the water. They were full of gold ore, and those that hang lowest still are.",
+   "summary": "A derelict gold mine of the Imperial concession, burned out by the tribes in 3E 427.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "A mine railway runs out from this hill and stops in the sky, and the last train still hangs from the end, wagon under wagon, down into a lake. Medium, one high trestle that stops in the air with a train hung from its end.",
+     "text": "Old Goldseam is a high timber trestle of rusted rails that comes out of the hill, crosses half a valley and stops where the sluice stood, with collapsed timber props, flooded shafts and a ruined winch house over the mine mouth. Outlaws from the Percar hills shelter in the mine mouth.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "reasoning",
-       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
-      },
-      {
        "kind": "dossier",
-       "title": "story/lore/soulrest.md",
+       "title": "Soulrest dossier",
        "locator": "story/lore/soulrest.md"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: the hanging train, the bricked-in diggers and their way out"
+       "kind": "dossier",
+       "title": "Argonia in 4E 201",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "ruin on Cape Percar"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Old Goldseam: no page (API title lookup and namespace-130 search, 2026-11-08)",
+       "locator": "Lore:Old Goldseam"
       }
      ]
     },
     {
      "aspect": "history",
-     "text": "The Soulrest concession dug it for gold. The diggers and their families were Argonians from the hills. When the tribes came the overseer ran, and he did not tell them about the wall.",
+     "text": "Dug by the Empire's Soulrest concession; destroyed in 3E 427.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "story/lore/soulrest.md",
+       "title": "Soulrest dossier",
        "locator": "story/lore/soulrest.md"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: the hanging train, the bricked-in diggers and their way out"
+       "kind": "dossier",
+       "title": "Argonia in 4E 201",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "ruin on Cape Percar"
       }
      ]
     },
     {
      "aspect": "present",
-     "text": "The chief has promised wagon five to whoever cuts away the fig. The iron pin above it is worn as thin as a finger. An outlaw who joins the crew climbs down to the next full wagon and brings up a hatful of ore.",
+     "text": "The mine is a ruin of flooded shafts and a winch house fallen into disrepair, with outlaws sheltering at its mouth.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/soulrest.md",
-       "locator": "story/lore/soulrest.md"
+       "kind": "map",
+       "title": "Project Tamriel: Black Marsh map",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png",
+       "url": "https://en.uesp.net/wiki/File:PT3-map-Black_Marsh.png"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: the hanging train, the bricked-in diggers and their way out"
+       "kind": "reasoning",
+       "title": "ruin on Cape Percar"
       }
      ]
     },
     {
      "aspect": "people",
-     "text": "None but outlaws. Scavengers go between here and Zeh-Orun.",
+     "text": "Old Goldseam has no residents. A few outlaws from the Percar hills shelter in the mine mouth, and scavengers pass between the Empty Pyramid and Zeh-Orun.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/soulrest.md",
-       "locator": "story/lore/soulrest.md"
+       "kind": "map",
+       "title": "Project Tamriel: Black Marsh map",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png",
+       "url": "https://en.uesp.net/wiki/File:PT3-map-Black_Marsh.png"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: the hanging train, the bricked-in diggers and their way out"
+       "kind": "reasoning",
+       "title": "ruin on Cape Percar"
       }
      ]
     },
     {
      "aspect": "economy",
-     "text": "Ore goes to Soulrest a hatful at a time. The outlaws say that they found it in a stream.",
+     "text": "Old Goldseam was a gold mine worked under the Soulrest concession until the tribes burned it in 3E 427.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
+       "kind": "map",
+       "title": "Project Tamriel: Black Marsh map",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png",
+       "url": "https://en.uesp.net/wiki/File:PT3-map-Black_Marsh.png"
+      },
+      {
        "kind": "dossier",
-       "title": "story/lore/soulrest.md",
+       "title": "Soulrest dossier",
        "locator": "story/lore/soulrest.md"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: the hanging train, the bricked-in diggers and their way out"
+       "kind": "reasoning",
+       "title": "ruin on Cape Percar"
       }
      ]
     },
     {
      "aspect": "faith",
-     "text": "A Hist-token on a pole at the mine mouth, put up by the tribes when they took the mine and now bleached to bare wood.",
+     "text": "A crooked Hist-token on a pole at the mine mouth is the last shrine, put up by tribal raiders who burned the works in 3E 427. Rain has bleached it to bare wood.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/soulrest.md",
-       "locator": "story/lore/soulrest.md"
+       "kind": "map",
+       "title": "Project Tamriel: Black Marsh map",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png",
+       "url": "https://en.uesp.net/wiki/File:PT3-map-Black_Marsh.png"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: the hanging train, the bricked-in diggers and their way out"
+       "kind": "reasoning",
+       "title": "ruin on Cape Percar"
       }
      ]
     },
     {
      "aspect": "dangers",
-     "text": "The drop, the outlaws, black water in the lower galleries, and props that lean.",
+     "text": "The lower shafts stand full of black water, rotten props have dropped stone across two galleries and predators and outlaws shelter in the workings. Beyond the broken seal lies a river cavern with crocodiles in its pools.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/soulrest.md",
-       "locator": "story/lore/soulrest.md"
+       "kind": "map",
+       "title": "Project Tamriel: Black Marsh map",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png",
+       "url": "https://en.uesp.net/wiki/File:PT3-map-Black_Marsh.png"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: the hanging train, the bricked-in diggers and their way out"
+       "kind": "reasoning",
+       "title": "ruin on Cape Percar"
       }
      ]
     },
     {
      "aspect": "hooks",
-     "text": "The hole in the brick wall was broken from the far side. The ore in wagon five is under a heron's nest, and the birds have eggs.",
+     "text": "A buried payroll, a rich vein left unmined and a rescue of trapped diggers. The diggers broke into a cavern in 3E 426 and the overseer walled it up the same week. Something has broken the wall since.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "story/lore/soulrest.md",
+       "title": "Soulrest dossier",
        "locator": "story/lore/soulrest.md"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: the hanging train, the bricked-in diggers and their way out"
+       "kind": "dossier",
+       "title": "Argonia in 4E 201",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "ruin on Cape Percar"
       }
      ]
     }
@@ -7201,15 +7225,15 @@
    "gives": [
     {
      "kind": "combat-foes",
-     "detail": "five outlaws at the mine mouth and in the galleries",
-     "count": 1,
-     "reward": "treasure"
+     "detail": "outlaws from the Percar hills in the mine mouth",
+     "count": 5,
+     "reward": "boss-chest"
     },
     {
      "kind": "combat-creature",
-     "detail": "crocodiles in the cavern pools behind the broken wall",
-     "count": 1,
-     "reward": "unique-item"
+     "detail": "skeevers and giant snakes in the galleries",
+     "count": 4,
+     "reward": "treasure"
     },
     {
      "kind": "combat-boss",
@@ -7219,29 +7243,18 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "the chief's chest in the winch house, full of raw gold",
-     "count": 1
-    },
-    {
-     "kind": "ore-vein",
-     "detail": "gold in the upper gallery",
-     "count": 1
-    },
-    {
-     "kind": "ore-vein",
-     "detail": "gold ore lying in wagons five to eight, for a climber",
+     "detail": "the outlaw chief's chest",
      "count": 1
     },
     {
      "kind": "treasure",
-     "detail": "the Imperial payroll that the overseer dropped at the wall, in a tin box",
+     "detail": "a buried Imperial payroll in a gallery, the mine's treasure",
      "count": 1
     },
     {
-     "kind": "unique-item",
-     "detail": "the Pit Lamp, a cap that lights the way and leaves the hands free, in the diggers' tunnel",
-     "count": 1,
-     "sharp": true
+     "kind": "ore-vein",
+     "detail": "gold ore veins left in the upper gallery",
+     "count": 3
     }
    ]
   },
@@ -8718,228 +8731,191 @@
   },
   {
    "id": "imperial-ruin-m17-m113",
-   "name": "Two-Lamp Tower",
-   "status": "inhabited",
-   "held_by": "a family of Argonian venom-milkers",
-   "population": 4,
+   "name": "Mistwatch",
+   "status": "abandoned",
+   "held_by": "Deserted but for scavengers",
+   "population": 0,
    "footprint_radius_m": 40,
    "siting": "inland",
    "danger_band_id": "D2",
    "importance": 1,
-   "summary": "An Argonian family milks moon-adders here and ferments the venom into daril, a drink that kills any other people. It has to hang in the sea wind for a year, so they hang it from the old signal tower in two swamp jelly bladders. The venom glows as it works. Ships steer by it.",
+   "summary": "Mistwatch is a ruined Imperial signal tower on the cape's south shore, left at the secession and used by smugglers.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "The two lamps of this tower are swamp jelly bladders as big as rowing boats, full of snake venom that glows green in the dark. Small, one old tower with two bladders as big as rowing boats hung from its top.",
+     "text": "Mistwatch is a broken stone tower on a rise, with a chipped Divines' niche at its base. Its watchmen signalled ships bound for Soulrest when Soulrest was the Imperial capital of the province. Smugglers use it now.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
+       "kind": "map",
+       "title": "Project Tamriel: Black Marsh map",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+      },
+      {
+       "kind": "dossier",
+       "title": "Soulrest dossier",
+       "locator": "story/lore/soulrest.md"
+      },
+      {
+       "kind": "dossier",
+       "title": "Argonia in 4E 201, section 10 (the spine)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Fourth Era",
+       "locator": "Lore:Fourth Era",
+       "url": "https://en.uesp.net/wiki/Lore:Fourth_Era"
+      },
+      {
        "kind": "reasoning",
-       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/ecology-encounters-loot.md",
-       "locator": "story/lore/topics/ecology-encounters-loot.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: that fermenting adder venom glows, and bladders of that size"
+       "title": "an Imperial ruin on the map on a rise of the south shore; the Imperial coast watch served Soulrest, the Third Era capital (Lore:Soulrest); posts and lights were left at the secession (spine 10.4)"
       }
      ]
     },
     {
      "aspect": "history",
-     "text": "The Empire's signallers burned two lamps here to bring ships into Soulrest, and left at the secession. The family's grandmother moved in with six jars of adders and hung the first bladder where one of the lamps had been.",
+     "text": "Mistwatch was built as a coast watch on the cape's south shore, and was left empty when the Legion withdrew at the secession.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
+       "kind": "map",
+       "title": "Project Tamriel: Black Marsh map",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/topics/ecology-encounters-loot.md",
-       "locator": "story/lore/topics/ecology-encounters-loot.md"
+       "title": "Soulrest dossier",
+       "locator": "story/lore/soulrest.md"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md"
+       "title": "Argonia in 4E 201, section 10 (the spine)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: that fermenting adder venom glows, and bladders of that size"
+       "kind": "uesp",
+       "title": "Lore:Fourth Era",
+       "locator": "Lore:Fourth Era",
+       "url": "https://en.uesp.net/wiki/Lore:Fourth_Era"
+      },
+      {
+       "kind": "reasoning",
+       "title": "an Imperial ruin on the map on a rise of the south shore; the Imperial coast watch served Soulrest, the Third Era capital (Lore:Soulrest); posts and lights were left at the secession (spine 10.4)"
       }
      ]
     },
     {
      "aspect": "present",
-     "text": "The lower bladder is ready and a buyer from Soulrest is due. The old mother will not climb to the taps any more, and her two sons each say that the other should go into the cavern for the stone. The family milks at noon, when the adders are slow. A cut hand is no danger to them. They still sing to the jar before they put a hand in, because an adder that is calm gives more.",
+     "text": "The tower stands empty. Smugglers use it as a lookout and a place to hide goods.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
+       "kind": "map",
+       "title": "Project Tamriel: Black Marsh map",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png",
+       "url": "https://en.uesp.net/wiki/File:PT3-map-Black_Marsh.png"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/ecology-encounters-loot.md",
-       "locator": "story/lore/topics/ecology-encounters-loot.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: that fermenting adder venom glows, and bladders of that size"
+       "kind": "reasoning",
+       "title": "ruin on Cape Percar"
       }
      ]
     },
     {
      "aspect": "people",
-     "text": "An old mother who has been bitten more often than she can remember, her two sons, and a granddaughter who names the adders.",
+     "text": "Mistwatch has no residents. Xal-Tarek's patrols pass by, and sea-wreckers sometimes light a fire in the driftwood frame on the tower stump.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
+       "kind": "map",
+       "title": "Project Tamriel: Black Marsh map",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png",
+       "url": "https://en.uesp.net/wiki/File:PT3-map-Black_Marsh.png"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/ecology-encounters-loot.md",
-       "locator": "story/lore/topics/ecology-encounters-loot.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: that fermenting adder venom glows, and bladders of that size"
+       "kind": "reasoning",
+       "title": "ruin on Cape Percar"
       }
      ]
     },
     {
      "aspect": "economy",
-     "text": "Daril goes to Argonians in Soulrest at a high price. Poison and cures go to any traveller.",
+     "text": "It was a south-shore watch post and signal tower for the Imperial coast, abandoned at the secession. Scavengers now come to it after worked stone and brass, with the odd smuggler.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
+       "kind": "map",
+       "title": "Project Tamriel: Black Marsh map",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png",
+       "url": "https://en.uesp.net/wiki/File:PT3-map-Black_Marsh.png"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/topics/ecology-encounters-loot.md",
-       "locator": "story/lore/topics/ecology-encounters-loot.md"
+       "title": "Soulrest dossier",
+       "locator": "story/lore/soulrest.md"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: that fermenting adder venom glows, and bladders of that size"
+       "kind": "reasoning",
+       "title": "ruin on Cape Percar"
       }
      ]
     },
     {
      "aspect": "faith",
-     "text": "The family puts the first cup of each bladder on the ground for Sithis. A stone niche by the door still has the Imperial sailors' bowl of rainwater for Kynareth, and the watchers of Xal-Tarek, who come for daril, step round it.",
+     "text": "A rain-filled bowl sits in a chipped Imperial Divines' niche in the tower base. The smugglers' signaller, who comes of an Imperial-descended family, still fills it for Kynareth before each run. Xal-Tarek's men do not touch it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
+       "kind": "map",
+       "title": "Project Tamriel: Black Marsh map",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png",
+       "url": "https://en.uesp.net/wiki/File:PT3-map-Black_Marsh.png"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/ecology-encounters-loot.md",
-       "locator": "story/lore/topics/ecology-encounters-loot.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: that fermenting adder venom glows, and bladders of that size"
+       "kind": "reasoning",
+       "title": "ruin on Cape Percar"
       }
      ]
     },
     {
      "aspect": "dangers",
-     "text": "The pools in the cavern, which burn the skin, and the giant snakes.",
+     "text": "Smugglers use the tower and post their own guard on it. Sea-birds nest in the driftwood frame on the broken top.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
+       "kind": "map",
+       "title": "Project Tamriel: Black Marsh map",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png",
+       "url": "https://en.uesp.net/wiki/File:PT3-map-Black_Marsh.png"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/ecology-encounters-loot.md",
-       "locator": "story/lore/topics/ecology-encounters-loot.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: that fermenting adder venom glows, and bladders of that size"
+       "kind": "reasoning",
+       "title": "ruin on Cape Percar"
       }
      ]
     },
     {
      "aspect": "hooks",
-     "text": "The lamp family of Mistfall Light has asked for the brass mirror on the roof. A Dunmer in Soulrest wants to taste daril and has offered the elder son a great deal of gold for a cup that would kill him.",
+     "text": "At night the smugglers light a signal lamp in the tower. The lamp-tenders of Mistfall Light want the old watch's brass signal mirror, which is still bolted to the driftwood frame at the top.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
+       "title": "Soulrest dossier",
+       "locator": "story/lore/soulrest.md"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/topics/ecology-encounters-loot.md",
-       "locator": "story/lore/topics/ecology-encounters-loot.md"
+       "title": "Argonia in 4E 201",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: that fermenting adder venom glows, and bladders of that size"
+       "kind": "reasoning",
+       "title": "ruin on Cape Percar"
       }
      ]
     }
@@ -8954,231 +8930,217 @@
    "culture_id": "crimson-red",
    "gives": [
     {
-     "kind": "trader-apothecary",
-     "detail": "the elder son sells venom, poisons, dried adder and cures for bites at the milking bench",
-     "count": 1
-    },
-    {
-     "kind": "alchemy-lab",
-     "detail": "the milking bench in the bottom room, with its horn cups and burners",
-     "count": 1
-    },
-    {
-     "kind": "free-bed",
-     "detail": "a spare hammock in the family's room on the second floor",
-     "count": 1
-    },
-    {
-     "kind": "harvest-rare",
-     "detail": "moon-adder venom from the taps on the beam, which coats a blade",
-     "count": 1
-    },
-    {
-     "kind": "combat-boss",
-     "detail": "the giant snake that lies round the largest pool in the cavern",
-     "count": 1,
-     "reward": "unique-item",
-     "setting": "interior"
+     "kind": "combat-foes",
+     "detail": "smugglers guarding the tower",
+     "count": 4,
+     "reward": "boss-chest"
     },
     {
      "kind": "combat-creature",
-     "detail": "two smaller giant snakes on the cavern's ledges",
-     "count": 1,
-     "reward": "unique-item",
-     "setting": "interior"
+     "detail": "giant mudcrabs on the rocks below the tower",
+     "count": 3,
+     "reward": "boss-chest"
     },
     {
-     "kind": "unique-item",
-     "detail": "the Snakestone, an amulet that turns aside most of any venom, in the burst bladder at the back of the cavern",
+     "kind": "combat-boss",
+     "detail": "the smugglers' signal-keeper",
      "count": 1,
-     "sharp": true
+     "reward": "boss-chest"
+    },
+    {
+     "kind": "boss-chest",
+     "detail": "the smugglers' chest in the tower base",
+     "count": 1
     }
    ]
   },
   {
    "id": "imperial-ruin-m23-m103",
    "name": "Wrackmoth",
-   "status": "occupied",
-   "held_by": "outlaws from the bay road",
+   "status": "abandoned",
+   "held_by": "Abandoned; scavengers",
    "population": 0,
    "footprint_radius_m": 40,
    "siting": "inland",
    "danger_band_id": "D3",
-   "importance": 2,
-   "summary": "Wrackmoth's parade ground sank long ago and became a warm black lake. An enormous death hopper found it, walled on all sides and full of mud, and has spawned in it each spring since. The eggs are clear as glass and as big as cottages. Outlaws hold the walls and cross the yard on top of them.",
+   "importance": 1,
+   "summary": "Wrackmoth is a ruined Imperial fort on the cape's north coast. It was abandoned at the secession and never garrisoned again.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "The flooded yard of this fort is heaped to the walltop with frogspawn, clear eggs as big as cottages, and the way across is over them. Medium, one gatehouse and a broken wall round a yard heaped with clear eggs.",
+     "text": "Wrackmoth is a flooded fort of stone walls grown over with creepers. From it the Legion guarded the Topal Bay road. The Archwardens watch from Aphon and have left the fort empty.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "reasoning",
-       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
+       "kind": "map",
+       "title": "Project Tamriel: Black Marsh map",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/soulrest.md",
+       "title": "Soulrest dossier",
        "locator": "story/lore/soulrest.md"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a death hopper of that size, and her spawn"
+       "kind": "dossier",
+       "title": "Argonia in 4E 201, section 10 (the spine)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Fourth Era",
+       "locator": "Lore:Fourth Era",
+       "url": "https://en.uesp.net/wiki/Lore:Fourth_Era"
+      },
+      {
+       "kind": "reasoning",
+       "title": "an Imperial fort on the map on the cape's north coast, on the Topal Bay road; the Archwardens re-held some -moth forts and left the rest (spine 10.4), and keep only a customs watch on Aphon in this corner (spine 10.2)"
       }
      ]
     },
     {
      "aspect": "history",
-     "text": "It is one of the '-moth' forts. The yard sank in its second winter and the garrison learned to drill on the walls. They marched out at the secession, and the frog was in the yard by the next spring.",
+     "text": "Wrackmoth is a Legion '-moth' fort on the north coast. It has stood empty since the Legion marched out at the secession. No garrison has manned it since.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
+       "kind": "map",
+       "title": "Project Tamriel: Black Marsh map",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/soulrest.md",
+       "title": "Soulrest dossier",
        "locator": "story/lore/soulrest.md"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a death hopper of that size, and her spawn"
+       "kind": "dossier",
+       "title": "Argonia in 4E 201, section 10 (the spine)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Fourth Era",
+       "locator": "Lore:Fourth Era",
+       "url": "https://en.uesp.net/wiki/Lore:Fourth_Era"
+      },
+      {
+       "kind": "reasoning",
+       "title": "an Imperial fort on the map on the cape's north coast, on the Topal Bay road; the Archwardens re-held some -moth forts and left the rest (spine 10.4), and keep only a customs watch on Aphon in this corner (spine 10.2)"
       }
      ]
     },
     {
      "aspect": "present",
-     "text": "The outlaw captain has found that a hatched egg dries as hard as horn and means to armour his men in it. Something in the barracks answers when they hammer. Naxan people come to the gate in spring with buckets for the jelly, which they boil down for lamp glass and glue.",
+     "text": "The fort is empty and its yard and lower rooms stand flooded.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
+       "kind": "map",
+       "title": "Project Tamriel: Black Marsh map",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png",
+       "url": "https://en.uesp.net/wiki/File:PT3-map-Black_Marsh.png"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/soulrest.md",
-       "locator": "story/lore/soulrest.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a death hopper of that size, and her spawn"
+       "kind": "reasoning",
+       "title": "ruin on Cape Percar"
       }
      ]
     },
     {
      "aspect": "people",
-     "text": "None but outlaws. Naxan people come to the gate and no further.",
+     "text": "Wrackmoth has no residents. Naxan fishermen shelter in its gate on wet nights, and scavengers camp in its yard.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
+       "kind": "map",
+       "title": "Project Tamriel: Black Marsh map",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png",
+       "url": "https://en.uesp.net/wiki/File:PT3-map-Black_Marsh.png"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/soulrest.md",
-       "locator": "story/lore/soulrest.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a death hopper of that size, and her spawn"
+       "kind": "reasoning",
+       "title": "ruin on Cape Percar"
       }
      ]
     },
     {
      "aspect": "economy",
-     "text": "Naxan takes the jelly and the loose stone. The outlaws take what passes on the road.",
+     "text": "It was a fort on the north coast of the cape, guarding the Topal Bay road. Naxan builders now come for its stone and timber; scavengers come after Legion iron.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
+       "kind": "map",
+       "title": "Project Tamriel: Black Marsh map",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png",
+       "url": "https://en.uesp.net/wiki/File:PT3-map-Black_Marsh.png"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/soulrest.md",
+       "title": "Soulrest dossier",
        "locator": "story/lore/soulrest.md"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a death hopper of that size, and her spawn"
+       "kind": "reasoning",
+       "title": "ruin on Cape Percar"
       }
      ]
     },
     {
      "aspect": "faith",
-     "text": "The standard-shrine at the gate has lost its image. Naxan people leave a shell there for the frog.",
+     "text": "A weathered Imperial standard-shrine at the gate has lost its image. Naxan fishermen leave a shell on the sill for the soldiers who died here.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
+       "kind": "map",
+       "title": "Project Tamriel: Black Marsh map",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png",
+       "url": "https://en.uesp.net/wiki/File:PT3-map-Black_Marsh.png"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/soulrest.md",
-       "locator": "story/lore/soulrest.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a death hopper of that size, and her spawn"
+       "kind": "reasoning",
+       "title": "ruin on Cape Percar"
       }
      ]
     },
     {
      "aspect": "dangers",
-     "text": "Outlaws in the yard, beasts in the gate and the mother frog below.",
+     "text": "Outlaws camp in the yard and predators come in through the flooded gate.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
+       "kind": "map",
+       "title": "Project Tamriel: Black Marsh map",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png",
+       "url": "https://en.uesp.net/wiki/File:PT3-map-Black_Marsh.png"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/soulrest.md",
-       "locator": "story/lore/soulrest.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a death hopper of that size, and her spawn"
+       "kind": "reasoning",
+       "title": "ruin on Cape Percar"
       }
      ]
     },
     {
      "aspect": "hooks",
-     "text": "The iron-doored cellar has never been opened by the outlaws. One egg near the breach is split, and wide wet prints go from it to the road.",
+     "text": "The fort's iron-doored strongroom under the gatehouse has never been opened. Outlaws have hidden a stash in the yard.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/soulrest.md",
+       "title": "Soulrest dossier",
        "locator": "story/lore/soulrest.md"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a death hopper of that size, and her spawn"
+       "kind": "dossier",
+       "title": "Argonia in 4E 201",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "ruin on Cape Percar"
       }
      ]
     }
@@ -9194,53 +9156,41 @@
    "gives": [
     {
      "kind": "combat-foes",
-     "detail": "six outlaws in the yard, on the wall walk and at the forge",
-     "count": 1,
-     "reward": "treasure"
+     "detail": "outlaws camped in the yard",
+     "count": 6,
+     "reward": "boss-chest"
     },
     {
      "kind": "combat-creature",
      "detail": "mudcrabs and crocodiles in the flooded gate",
-     "count": 1,
+     "count": 3,
      "reward": "treasure"
     },
     {
      "kind": "combat-boss",
-     "detail": "the outlaw captain in the room over the gate arch",
+     "detail": "the outlaw captain in the gatehouse",
      "count": 1,
      "reward": "boss-chest"
     },
     {
-     "kind": "combat-boss",
-     "detail": "the great death hopper in the drill hall under the yard",
-     "count": 1,
-     "reward": "unique-item"
-    },
-    {
      "kind": "boss-chest",
-     "detail": "the Legion's strongbox in the cellar of the gatehouse, behind an iron door",
+     "detail": "the strongroom under the gatehouse",
      "count": 1
     },
     {
      "kind": "treasure",
-     "detail": "the outlaws' stash in a cold oven beside the forge",
+     "detail": "treasure: the outlaws' stash in the yard",
      "count": 1
     },
     {
      "kind": "forge",
-     "detail": "the Legion forge on its island in the yard",
+     "detail": "the Legion forge in the yard with its anvil",
      "count": 1
     },
     {
      "kind": "grindstone",
-     "detail": "a sharpening wheel beside the forge",
+     "detail": "grindstone by the Legion forge",
      "count": 1
-    },
-    {
-     "kind": "unique-item",
-     "detail": "Wrackglass, a clear shield that turns aside part of any spell, in the drill hall behind the mother frog",
-     "count": 1,
-     "sharp": true
     }
    ]
   },
@@ -9254,7 +9204,7 @@
    "siting": "inland",
    "danger_band_id": "D3",
    "importance": 1,
-   "summary": "Eight halls of living vine were planted here for the families of the Broken Trestle's miners, who left when the mine closed. The vine went on growing in the one shape that it had been trained to. Each hall has a smaller house on its roof, with a door, and that house has a smaller one on top of it. The highest are the size of a hen coop.",
+   "summary": "Eight halls of living vine were planted here for the families of Old Goldseam's miners, who left when the mine closed. The vine went on growing in the one shape that it had been trained to. Each hall has a smaller house on its roof, with a door, and that house has a smaller one on top of it. The highest are the size of a hen coop.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -9343,7 +9293,7 @@
     },
     {
      "aspect": "people",
-     "text": "None. Salaxul people come for vine poles and hunting luck, and scavengers from the Broken Trestle for a dry night.",
+     "text": "None. Salaxul people come for vine poles and hunting luck, and scavengers from Old Goldseam for a dry night.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9447,7 +9397,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "The tunnel in the mother house runs back to the broken brick wall in the Broken Trestle. The miners' gold is buried under the hall where the vine has yellow leaves.",
+     "text": "The tunnel in the mother house runs back to the broken brick wall in Old Goldseam. The miners' gold is buried under the hall where the vine has yellow leaves.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -10445,7 +10395,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "The family wants the brass mirror from the Two-Lamp Tower. Divers far offshore have found the beast's ribs.",
+     "text": "The family wants the brass mirror from the Mistwatch. Divers far offshore have found the beast's ribs.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -10515,188 +10465,216 @@
   },
   {
    "id": "shipwreck-m25-m113",
-   "name": "The Black Egg",
+   "name": "Wreck of the Brine Gull",
    "status": "sunken",
-   "held_by": "none",
+   "held_by": "Empty; salvagers from Soulrest work the wreck",
    "population": 0,
    "footprint_radius_m": 40,
    "siting": "seabed",
    "danger_band_id": "D2",
    "importance": 1,
-   "summary": "A round black hull lies closed on the sand off the cape, with no mast, no name and no door or hatch that will open. She came from Valenwood in 3E 433 with every Argonian egg that could be got out of that country in a week. She was tarred and shut tight for warmth. She sank, and the eggs hatched inside her.",
+   "summary": "The Brine Gull is a Valenwood coaster sunk off the south-west of the cape, on the sea floor near Acra-Tiin's islands.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "On the sea floor lies a black ship sealed shut like an egg, still full of air, and inside her is a nursery of two hundred hatched shells. None above the water; on the sea floor, a round black hull without a mast.",
+     "text": "The Brine Gull is a Bosmer coaster from Valenwood lying on the sea floor off the south-west of the cape, near Acra-Tiin's islands.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
+       "kind": "map",
+       "title": "Project Tamriel: Black Marsh map",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+      },
+      {
+       "kind": "dossier",
+       "title": "Argonia in 4E 201, section 10 (the spine)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Valenwood",
+       "locator": "Lore:Valenwood",
+       "url": "https://en.uesp.net/wiki/Lore:Valenwood"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Soulrest",
+       "locator": "Lore:Soulrest",
+       "url": "https://en.uesp.net/wiki/Lore:Soulrest"
+      },
+      {
        "kind": "reasoning",
-       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/hist-and-sap.md",
-       "locator": "story/lore/topics/hist-and-sap.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a ship of eggs that hatched on the sea floor, and the village that came of them"
+       "title": "a wreck on the map off the cape's south-west; Bosmer coasters sail the Southern Sea to Soulrest with silk and timber the Green Pact forbids Bosmer to fell (spine 10.3)"
       }
      ]
     },
     {
      "aspect": "history",
-     "text": "She left Falinesti's river in the last weeks of 3E 433 with a Bosmer crew to sail her and one old Argonian to sing. The Bosmer took to a boat when she foundered and were never heard of. The singer went down with the eggs and lived long enough to see them hatch.",
+     "text": "The Brine Gull was bound for Soulrest when she struck a reef off the cape in the dark and sank, and her grown planking has since dissolved, leaving her keel, ribs and stern cabin beside the reef. A gully runs through the reef, and bales of her silk have caught along it in their oilcloth, all the way down to the stern. Her Bosmer crew drowned with her.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/hist-and-sap.md",
-       "locator": "story/lore/topics/hist-and-sap.md"
+       "kind": "map",
+       "title": "Project Tamriel: Black Marsh map",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
+       "title": "Argonia in 4E 201, section 10 (the spine)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a ship of eggs that hatched on the sea floor, and the village that came of them"
+       "kind": "uesp",
+       "title": "Lore:Valenwood",
+       "locator": "Lore:Valenwood",
+       "url": "https://en.uesp.net/wiki/Lore:Valenwood"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Soulrest",
+       "locator": "Lore:Soulrest",
+       "url": "https://en.uesp.net/wiki/Lore:Soulrest"
+      },
+      {
+       "kind": "reasoning",
+       "title": "a wreck on the map off the cape's south-west; Bosmer coasters sail the Southern Sea to Soulrest with silk and timber the Green Pact forbids Bosmer to fell (spine 10.3)"
       }
      ]
     },
     {
      "aspect": "present",
-     "text": "A Soulrest salvager has paid for an axe and means to open the hatch from above. That would be the end of the air. Acra-Tiin's fishermen will not set a net over her. The oldest of them lay in one of these nests.",
+     "text": "Soulrest salvagers dive the Brine Gull.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/hist-and-sap.md",
-       "locator": "story/lore/topics/hist-and-sap.md"
+       "kind": "map",
+       "title": "Project Tamriel: Black Marsh map",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png",
+       "url": "https://en.uesp.net/wiki/File:PT3-map-Black_Marsh.png"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a ship of eggs that hatched on the sea floor, and the village that came of them"
+       "kind": "reasoning",
+       "title": "shipwreck on the Sea of Mists"
       }
      ]
     },
     {
      "aspect": "people",
-     "text": "None. Salvagers from Soulrest have knocked on her and gone home.",
+     "text": "The wreck has no residents. The salvagers who dive her are its only visitors.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/hist-and-sap.md",
-       "locator": "story/lore/topics/hist-and-sap.md"
+       "kind": "map",
+       "title": "Project Tamriel: Black Marsh map",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png",
+       "url": "https://en.uesp.net/wiki/File:PT3-map-Black_Marsh.png"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a ship of eggs that hatched on the sea floor, and the village that came of them"
+       "kind": "reasoning",
+       "title": "shipwreck on the Sea of Mists"
       }
      ]
     },
     {
      "aspect": "economy",
-     "text": "A buyer in Soulrest will pay for any silk brought up dry.",
+     "text": "The Brine Gull carried Valenwood silk and bundled bows, and Soulrest salvagers still bring up the silk and bows the sea has spared.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/hist-and-sap.md",
-       "locator": "story/lore/topics/hist-and-sap.md"
+       "kind": "map",
+       "title": "Project Tamriel: Black Marsh map",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
+       "title": "Argonia in 4E 201, section 10 (the spine)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a ship of eggs that hatched on the sea floor, and the village that came of them"
+       "kind": "uesp",
+       "title": "Lore:Valenwood",
+       "locator": "Lore:Valenwood",
+       "url": "https://en.uesp.net/wiki/Lore:Valenwood"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Soulrest",
+       "locator": "Lore:Soulrest",
+       "url": "https://en.uesp.net/wiki/Lore:Soulrest"
+      },
+      {
+       "kind": "reasoning",
+       "title": "a wreck on the map off the cape's south-west; Bosmer coasters sail the Southern Sea to Soulrest with silk and timber the Green Pact forbids Bosmer to fell (spine 10.3)"
       }
      ]
     },
     {
      "aspect": "faith",
-     "text": "There was no Hist aboard. The egg-tender drew one on the wall in pitch, with its roots round every nest.",
+     "text": "Acra-Tiin's fishermen will not set nets over the Brine Gull. They say that the Bosmer dead follow their own rites and resent Argonian hands.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/hist-and-sap.md",
-       "locator": "story/lore/topics/hist-and-sap.md"
+       "kind": "uesp",
+       "title": "Lore:Bosmer",
+       "locator": "Lore:Bosmer",
+       "url": "https://en.uesp.net/wiki/Lore:Bosmer"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a ship of eggs that hatched on the sea floor, and the village that came of them"
+       "kind": "reasoning",
+       "title": "Bosmer dead are foreign to Argonian rites; a fishing village gives a foreign wreck a wide berth"
       }
      ]
     },
     {
      "aspect": "dangers",
-     "text": "Eels in the way in, bad air on the lowest deck, and the ghost, who takes a stranger for a thief.",
+     "text": "Sea-drakes hunt over the wreck. A visitor who cannot breathe water can be caught in the weed among her ribs and drown.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/hist-and-sap.md",
-       "locator": "story/lore/topics/hist-and-sap.md"
+       "kind": "map",
+       "title": "Project Tamriel: Black Marsh map",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png",
+       "url": "https://en.uesp.net/wiki/File:PT3-map-Black_Marsh.png"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a ship of eggs that hatched on the sea floor, and the village that came of them"
+       "kind": "reasoning",
+       "title": "shipwreck on the Sea of Mists"
       }
      ]
     },
     {
      "aspect": "hooks",
-     "text": "The oldest woman in Acra-Tiin would like the drawing of the sun. The ghost does not know that the hatchlings got out.",
+     "text": "A Bosmer captain's chest lies in the stern, and a Soulrest buyer pays for any silk raised dry in its oilcloth.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/hist-and-sap.md",
-       "locator": "story/lore/topics/hist-and-sap.md"
+       "kind": "map",
+       "title": "Project Tamriel: Black Marsh map",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/topics/loading-facts.md",
-       "locator": "story/lore/topics/loading-facts.md"
+       "title": "Argonia in 4E 201, section 10 (the spine)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: a ship of eggs that hatched on the sea floor, and the village that came of them"
+       "kind": "uesp",
+       "title": "Lore:Valenwood",
+       "locator": "Lore:Valenwood",
+       "url": "https://en.uesp.net/wiki/Lore:Valenwood"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Soulrest",
+       "locator": "Lore:Soulrest",
+       "url": "https://en.uesp.net/wiki/Lore:Soulrest"
+      },
+      {
+       "kind": "reasoning",
+       "title": "a wreck on the map off the cape's south-west; Bosmer coasters sail the Southern Sea to Soulrest with silk and timber the Green Pact forbids Bosmer to fell (spine 10.3)"
       }
      ]
     }
@@ -10711,31 +10689,20 @@
    "gives": [
     {
      "kind": "combat-creature",
-     "detail": "slaughterfish and ripper eels in the wet well",
-     "count": 1,
-     "reward": "treasure"
+     "detail": "slaughterfish over the wreck",
+     "count": 4,
+     "reward": "boss-chest"
     },
     {
      "kind": "combat-boss",
-     "detail": "the egg-tender's ghost, who takes a stranger for a thief of eggs, and sits down again for one who has a painted shell from Acra-Tiin",
+     "detail": "a sea-drake that lies among the ribs",
      "count": 1,
      "reward": "boss-chest"
     },
     {
      "kind": "boss-chest",
-     "detail": "the captain's chest on the top deck, with moonstone, arrows and a bow of grown horn",
+     "detail": "the Bosmer captain's chest in the stern",
      "count": 1
-    },
-    {
-     "kind": "treasure",
-     "detail": "bolts of Valenwood silk from the empty nests, still dry in their oilcloth",
-     "count": 1
-    },
-    {
-     "kind": "unique-item",
-     "detail": "the Nest Robe, which makes healing spells easier, on a hook beside the ghost",
-     "count": 1,
-     "sharp": true
     }
    ]
   }

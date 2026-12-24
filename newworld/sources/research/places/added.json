@@ -55,13 +55,13 @@
    "id": "orestheia",
    "name": "Orestheia",
    "status": "ruined",
-   "held_by": "the restless dead of the Kothringi knights, with five Unbound in the royal hall",
+   "held_by": "The restless dead of the Kothringi knights; an Unbound rearguard in the royal hall",
    "population": 0,
-   "footprint_radius_m": 150,
+   "footprint_radius_m": 150.0,
    "siting": "swamp",
    "danger_band_id": "D5",
    "importance": 4,
-   "summary": "Thirty stone towers stand over a dead city in the middle of Murkwood, their iron arms still hung with tin and copper. Below them the streets climb in rings to one round hall. Its door has no lock. Four chimes hang in front of it, and the knights who died here march about the streets in step.",
+   "summary": "Orestheia is one of the vast ruins of the Kothringi capitals, in the heart of Murkwood south-east of Helstrom. It was the seat of the knights who served the Kothringi kings, and it has stood empty since the Knahaten Flu. Its dead knights still walk the streets above, and below the royal hall, behind a door that opens only to their music, lie the deep halls and the kings' vault.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -89,47 +89,53 @@
    "gives": [
     {
      "kind": "combat-foes",
-     "detail": "Dead Knights, Kothringi skeletons with their own scimitars and shortspears, in twos and threes in the lower town's streets and the barracks",
-     "count": 1,
+     "detail": "the knights' restless dead in the lower town's streets",
+     "count": 6,
      "reward": "treasure"
     },
     {
      "kind": "combat-foes",
-     "detail": "five Unbound camped round a fire at the near end of the royal hall",
-     "count": 1,
+     "detail": "the knights' dead in the barracks",
+     "count": 4,
      "reward": "treasure"
     },
     {
+     "kind": "combat-foes",
+     "detail": "the Unbound rearguard in the royal hall",
+     "count": 5,
+     "reward": "treasure"
+    },
+    {
+     "kind": "treasure",
+     "detail": "the round houses' small caches, the barracks' racks of Kothringi arms and the Unbound's packs",
+     "count": 3
+    },
+    {
      "kind": "combat-creature",
-     "detail": "Kothringi skeletons of the knights in the chime galleries, the bier hall and the undercroft",
-     "count": 1,
+     "detail": "the knights' dead in the chime galleries and the side hall",
+     "count": 8,
      "reward": "boss-chest"
     },
     {
+     "kind": "boss-chest",
+     "detail": "the side vault off the chime galleries, behind a lock",
+     "count": 1
+    },
+    {
+     "kind": "combat-creature",
+     "detail": "slaughterfish in the undercroft's deep water",
+     "count": 4,
+     "reward": "treasure"
+    },
+    {
      "kind": "combat-boss",
-     "detail": "the Wraith of the Knight-Captain, before the plinth in the kings' vault",
+     "detail": "the knight-captain's wraith in the kings' vault",
      "count": 1,
      "reward": "gold-hoard"
     },
     {
      "kind": "gold-hoard",
-     "detail": "the Kings' Hoard of coin, gems and chime-silver, against the far wall of the kings' vault",
-     "count": 1
-    },
-    {
-     "kind": "unique-item",
-     "detail": "the Hymn-Blade, a sword laid across the Kings' Hoard in the vault",
-     "count": 1,
-     "sharp": true
-    },
-    {
-     "kind": "boss-chest",
-     "detail": "a locked chest in a side vault off the chime galleries",
-     "count": 1
-    },
-    {
-     "kind": "treasure",
-     "detail": "beads and silver in the round houses, Kothringi arms in the barracks and the Unbound's packs in the royal hall",
+     "detail": "the kings' hoard in the vault, with a Kothringi knight's enchanted arms, gold, gems and chime-silver in a great chest and on the plinths",
      "count": 1
     }
    ],
@@ -147,219 +153,222 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "The great door of a dead capital has no lock and no handle, and it opens to a tune struck on four chimes. Large, a stone city climbing a rise out of drowned forest under thirty chime-towers.",
+     "text": "Orestheia is a dead Kothringi city on a rise of firm ground among drowned marsh, about 1.2 km south-east of Helstrom in a straight line, past the warden post of Ixu-Maan and the old egg station of Gaxu-Reet. No road reaches it, and the nearest boat stop is at Julo, about 560 m away across the marsh. The one way in that a traveller can follow is a broken stone causeway, a path of fallen slabs and no road, which runs to it through the drowned ground from the river junction at Gaxu-Reet.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "reasoning",
-       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
+       "kind": "map",
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell -4,-1 (not marked on the map: ours)"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/kothringi.md",
+       "kind": "reasoning",
+       "title": "the story lane's needs for the capital and Kyrenos",
+       "locator": "~/.argonia/state/story-128b.md, For the places lane; story/design/quests/lines/main-plot.md q15"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "the Kothringi dossier",
        "locator": "story/lore/topics/kothringi.md"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
+       "title": "The Argonian Account, Book IV: the vast complicated ruins of the Kothringi capitals",
        "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "docs/design/wonders.md",
-       "locator": "docs/design/wonders.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: that each tower was tuned to a family, and that the dead still march in step"
       }
      ]
     },
     {
      "aspect": "history",
-     "text": "The Kothringi raised the city over an Ayleid town. Its knights guarded the road of the last Argonian king, and when he fell they carried one of his seal-stones home. In 2E 560 the Knahaten Flu came. The knights shut the stone behind the singing door and died in their halls within the season.",
+     "text": "The Kothringi built Orestheia on the stone of an older Ayleid town, as they built Zuuk. Their knights, who also served in Gideon's Imperial garrison, made it their seat and played their music in its galleries. When the Knahaten Flu came in 2E 560 the knights carried a seal-stone of the last Argonian king home and sealed it in the kings' vault behind a door of chimes. Then the flu killed them in their halls.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/kothringi.md",
+       "kind": "map",
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell -4,-1 (not marked on the map: ours)"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the story lane's needs for the capital and Kyrenos",
+       "locator": "~/.argonia/state/story-128b.md, For the places lane; story/design/quests/lines/main-plot.md q15"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "the Kothringi dossier",
        "locator": "story/lore/topics/kothringi.md"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
+       "title": "The Argonian Account, Book IV: the vast complicated ruins of the Kothringi capitals",
        "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "docs/design/wonders.md",
-       "locator": "docs/design/wonders.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: that each tower was tuned to a family, and that the dead still march in step"
       }
      ]
     },
     {
      "aspect": "present",
-     "text": "Five of the Unbound have been camped inside the royal hall for a month, round a fire of broken pews. They are waiting for a stranger who knows the tune, and none of them will touch a chime. Root-Folk who have to pass the causeway walk out of step with one another, so as not to be taken for knights.",
+     "text": "Orestheia has stood empty of the living since the flu. The knights' dead walk its streets and lie on their biers below. A rearguard of the Unbound has camped in the royal hall, in front of the great door they cannot open.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/kothringi.md",
+       "kind": "map",
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell -4,-1 (not marked on the map: ours)"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the story lane's needs for the capital and Kyrenos",
+       "locator": "~/.argonia/state/story-128b.md, For the places lane; story/design/quests/lines/main-plot.md q15"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "the Kothringi dossier",
        "locator": "story/lore/topics/kothringi.md"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
+       "title": "The Argonian Account, Book IV: the vast complicated ruins of the Kothringi capitals",
        "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "docs/design/wonders.md",
-       "locator": "docs/design/wonders.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: that each tower was tuned to a family, and that the dead still march in step"
       }
      ]
     },
     {
      "aspect": "people",
-     "text": "None alive but the five Unbound, who take watches by the fire and sleep badly.",
+     "text": "The city is dead. Five Unbound camp in the royal hall. The knights' dead are many.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/kothringi.md",
+       "kind": "map",
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell -4,-1 (not marked on the map: ours)"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the story lane's needs for the capital and Kyrenos",
+       "locator": "~/.argonia/state/story-128b.md, For the places lane; story/design/quests/lines/main-plot.md q15"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "the Kothringi dossier",
        "locator": "story/lore/topics/kothringi.md"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
+       "title": "The Argonian Account, Book IV: the vast complicated ruins of the Kothringi capitals",
        "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "docs/design/wonders.md",
-       "locator": "docs/design/wonders.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: that each tower was tuned to a family, and that the dead still march in step"
       }
      ]
     },
     {
      "aspect": "economy",
-     "text": "It sold music, glass beads, moonstone and swords. Nothing has left it for more than nine hundred years.",
+     "text": "It was the seat of the knights and a city of music and craft. Now nothing comes out of it, and the Root-Folk do not go in.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/kothringi.md",
+       "kind": "map",
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell -4,-1 (not marked on the map: ours)"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the story lane's needs for the capital and Kyrenos",
+       "locator": "~/.argonia/state/story-128b.md, For the places lane; story/design/quests/lines/main-plot.md q15"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "the Kothringi dossier",
        "locator": "story/lore/topics/kothringi.md"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
+       "title": "The Argonian Account, Book IV: the vast complicated ruins of the Kothringi capitals",
        "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "docs/design/wonders.md",
-       "locator": "docs/design/wonders.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: that each tower was tuned to a family, and that the dead still march in step"
       }
      ]
     },
     {
      "aspect": "faith",
-     "text": "Its workshops prayed to Z'en. The city also honoured the three mothers of the world, Dibella, Mara and Kynareth. The four chimes at the door are cut with the four signs. The ring of standing stones is open to the sky for Kynareth's sake.",
+     "text": "The Kothringi worshipped Z'en with Dibella, Mara and Kynareth, the mothers of the Around-us. Their knights' door opens to four chimes, one for each of those gods, struck in the order of the knights' hymn.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/kothringi.md",
+       "kind": "map",
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell -4,-1 (not marked on the map: ours)"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the story lane's needs for the capital and Kyrenos",
+       "locator": "~/.argonia/state/story-128b.md, For the places lane; story/design/quests/lines/main-plot.md q15"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "the Kothringi dossier",
        "locator": "story/lore/topics/kothringi.md"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
+       "title": "The Argonian Account, Book IV: the vast complicated ruins of the Kothringi capitals",
        "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "docs/design/wonders.md",
-       "locator": "docs/design/wonders.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: that each tower was tuned to a family, and that the dead still march in step"
       }
      ]
     },
     {
      "aspect": "dangers",
-     "text": "Knights attack on sight in the streets. A wrong chime wakes the two dead who lie on biers just inside the great door. Slaughterfish lie in the deep end of the undercroft, and the knight-captain does not leave the vault.",
+     "text": "The knights' restless dead walk the streets in twos and threes and attack on sight. The Unbound rearguard guards the royal hall. A wrong chime at the great door wakes the dead who lie on biers in the side hall. Below, the chime galleries hold more of the dead, the undercroft is half flooded with slaughterfish in its deep water, and the knight-captain's wraith stands in the kings' vault.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/kothringi.md",
+       "kind": "map",
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell -4,-1 (not marked on the map: ours)"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the story lane's needs for the capital and Kyrenos",
+       "locator": "~/.argonia/state/story-128b.md, For the places lane; story/design/quests/lines/main-plot.md q15"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "the Kothringi dossier",
        "locator": "story/lore/topics/kothringi.md"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
+       "title": "The Argonian Account, Book IV: the vast complicated ruins of the Kothringi capitals",
        "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "docs/design/wonders.md",
-       "locator": "docs/design/wonders.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: that each tower was tuned to a family, and that the dead still march in step"
       }
      ]
     },
     {
      "aspect": "hooks",
-     "text": "A journal page in one of the round houses tells the last week of the city, by a knight who was still well. In the Unbound's note there is a line about waiting for a singer. Nemeon's boats all point toward this city, and a player who follows the line of their ropes comes to its gate.",
+     "text": "A knight's journal page lies in one of the round houses and tells of the last days of the flu. One of the Unbound's packs holds their note about the door. The kings' tablet stands beside the second seal-stone in the vault. A Kothringi knight's enchanted arms lie in the kings' hoard.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/kothringi.md",
+       "kind": "map",
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell -4,-1 (not marked on the map: ours)"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the story lane's needs for the capital and Kyrenos",
+       "locator": "~/.argonia/state/story-128b.md, For the places lane; story/design/quests/lines/main-plot.md q15"
+      },
+      {
+       "kind": "extrapolation",
+       "title": "the Kothringi dossier",
        "locator": "story/lore/topics/kothringi.md"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/topics/lost-peoples.md",
+       "title": "The Argonian Account, Book IV: the vast complicated ruins of the Kothringi capitals",
        "locator": "story/lore/topics/lost-peoples.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "docs/design/wonders.md",
-       "locator": "docs/design/wonders.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: that each tower was tuned to a family, and that the dead still march in step"
       }
      ]
     }
    ],
-   "culture_id": "forest-green",
-   "place_kind_id": "kothringi-ruin"
+   "culture_id": "forest-green"
   }
  ]
 }

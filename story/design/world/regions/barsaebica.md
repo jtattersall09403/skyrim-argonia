@@ -20,7 +20,7 @@ What grows commonest, by share of its plants: reed (17%), marsh herb (15%), lily
 
 Veesa-Teeleel reed-wardens, Naga bands and the Lukiul of Slough Point. <!-- region_note:barsaebica/people -->
 
-The places here belong to The Shadowfen Border (Stormhold) (2 places, about 8 people), The Sedge-Wardens of Jal-Veesa (Veesa-Teeleel) (2 places, about 7 people), The Warden Marches (1 place, about 12 people), The Gideon Frontier (1 place, about 8 people) and The Root-Folk of Helstrom (1 place, about 4 people); 7 places carry no culture in the data. <!-- place:region=barsaebica -->
+The places here belong to The Sedge-Wardens of Jal-Veesa (Veesa-Teeleel) (2 places, about 7 people), The Shadowfen Border (Stormhold) (2 places, about 8 people), The Warden Marches (1 place, about 12 people), The Gideon Frontier (1 place, about 8 people) and The Root-Folk of Helstrom (1 place, about 4 people); 7 places carry no culture in the data. <!-- place:region=barsaebica -->
 
 ## Its history, faith, trade and the present
 
@@ -105,24 +105,6 @@ Law: native law. It meets a visitor as friendly (its people live there and welco
 
 It is a coach spoke, kept by carters (a covered cart drawn by a horse-lizard), with passage to Gideon (3.3 km, 30 gold, 2 hours). Roads run from it to Umpholo (cart road, 870 m south-west) and Meliton (track, 930 m south-west). <!-- travel_stop:slough-point/coach; travel_route:gideon/slough-point/coach; road_node:place=slough-point -->
 
-
-### Ashgate Landing
-
-An outpost, about 100 m across, sited on inland, of The Shadowfen Border (Stormhold). In 4E 201 it is inhabited, held by Dralin Uveran's reed gang; 4 people live there. It is drafted: its place files are in newworld/places/outpost-m13-m65. <!-- place:outpost-m13-m65 -->
-
-The barge that brought the player here is still alive, with twigs on its walls, leaves on its masts and its first roots in the mud. Small, with a sprouting work barge at a jetty, a stone hut, a few hide tents and stacks of cut reed. <!-- place_note:outpost-m13-m65/overview --> The branches have been there since the barge was new, but it has never rooted before. The gang-master wants the roots cut. Naa-wulm, who has the axe, has sat down on the landing and will not do it. The gang lays the first reed of each month on the water for the dead. Every morning the last cutter to get up has to trim the ceiling. <!-- place_note:outpost-m13-m65/present --> Dralin Uveran, a Dunmer, is the gang-master. Okeeh cooks, Naa-wulm is the oldest cutter and Hara-Jeel came on the same barge as the player. <!-- place_note:outpost-m13-m65/people --> An Imperial road post stood here, and the hut is what is left of it. The gangs came for the reed. The barge has worked this river for two years. <!-- place_note:outpost-m13-m65/history -->
-
-A fat wooden barge with two whole willow trees where its masts should be, trailing green over the water, beside a square stone hut and a row of low tents. The hold is one furnished room with a stove, a food table, hammocks and a door in the waist that locks from the outside. The deck is shaded from end to end. A boarding plank goes to the jetty, and the jetty to a landing of trodden clay where the camp begins: hide tents round the cook's fire, reed stacked in cones, the gang-master's stone hut. The barge that brought the player here is still alive, with twigs on its walls, leaves on its masts and its first roots in the mud. <!-- place_note:outpost-m13-m65/look --> Cut reed goes by boat to the mat-makers of Stormhold. <!-- place_note:outpost-m13-m65/economy --> The cutters thank the reed before they cut it. Naa-wulm says that a plank with leaves on it is a tree and has to be asked. <!-- place_note:outpost-m13-m65/faith -->
-
-Built custom from the kits Wreck timber, Argonian stilt and reed and Imperial frontier (the Gideon kit) with its ruin set, to an outline of its own. <!-- place_note:outpost-m13-m65/source -->
-
-It promises the player: General goods trader: Okeeh, behind her table in the hold, sells hot stew, dried fish, a few healing potions, cooking herbs, torches and a fishing spear; Free bed: a hammock in the hold; Cooking pot: a cooking pot over the cook's fire in the middle of the tents; Common harvestables: cut reed, willow bark and moorhens' eggs round the landing; Lesser treasure: the strongbox beside the hammock in the gang-master's hut, with his ring and two scrolls; Unique item: the Green Stave, a mace in leaf that takes a little health from whatever it hits, given by Naa-wulm on the landing. <!-- place_give:outpost-m13-m65/0; place_give:outpost-m13-m65/1; place_give:outpost-m13-m65/2; place_give:outpost-m13-m65/3; place_give:outpost-m13-m65/4; place_give:outpost-m13-m65/5 -->
-
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Its record sets no fight here; the calmest way in crosses settled ground; its loot is of the settled band. None by the landing, on the jetty or in the camp. The water beyond the last square of cut reed is another matter. <!-- place_note:outpost-m13-m65/dangers --> <!-- place_law:outpost-m13-m65; place_danger:outpost-m13-m65 -->
-
-The nearest stop is the coach stop at Slough Point, 470 m away across the marsh on foot. Roads run from it to Loriasel (track, 170 m south-east), Highwater (cart road, 380 m north-east), Vel-Sapha Stand (cart road, 750 m south-west) and Gemin (track, 940 m north). <!-- travel_approach:outpost-m13-m65; road_node:place=outpost-m13-m65 -->
-
-It is to be built from Military Camp Hjaalmarch Imperial in Skyrim.esm (a camp military: 6 buildings, 0 interiors, 16 residents, 1 hostile, about 29 m across). The source reads: "Military Camp Hjaalmarch Imperial: a camp military built in imperial style with camp, mine, fort pieces. 16 people live there, 1 hostile. Dry ground." Similar sources: Ree-An-Wo (hamlet, 31 buildings, 0 interiors), BlackMarsh 22,-4 (hamlet, 23 buildings, 0 interiors) and Lair of the Kraken (hamlet, 9 buildings, 0 interiors). <!-- place_source:outpost-m13-m65/0; source_place:skyrim.marker.militarycamphjaalmarchimperialmapmarker; place_source:outpost-m13-m65/1; place_source:outpost-m13-m65/2; place_source:outpost-m13-m65/3 -->
 
 ### Highwater
 
@@ -262,6 +244,24 @@ Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever
 The nearest stop is the coach stop at Slough Point, 370 m away across the marsh on foot. Roads run from it to Vel-Sapha Stand (cart road, 390 m north-west). <!-- travel_approach:ayleid-ruin-m15-m69; road_node:place=ayleid-ruin-m15-m69 -->
 
 
+### Ashgate Landing
+
+An outpost, about 100 m across, sited on inland, of The Shadowfen Border (Stormhold). In 4E 201 it is inhabited, held by a Dunmer gang-master and his Owing reed-cutters; 4 people live there. It is drafted: its place files are in newworld/places/outpost-m13-m65. <!-- place:outpost-m13-m65 -->
+
+Ashgate Landing is a camp of Owing reed-cutters on the river west of Loriasel. The gangs serve their days of the Owing cutting reed for Stormhold's mat-makers. The barge that brings each gang lies moored at the landing. The camp still bears the name of the road post whose stone hut stands there. <!-- place_note:outpost-m13-m65/overview --> Two Argonians serving their days of the Owing and their cook work the reed beds along the river under a Dunmer gang-master. The barge's hold is where a new gang sleeps until the gang-master takes its names onto his roll. <!-- place_note:outpost-m13-m65/present --> A Dunmer gang-master, Dralin Uveran, a cook named Okeeh and two Argonian reed-hands, each serving days of the Owing. <!-- place_note:outpost-m13-m65/people --> The Vicecanons, Stormhold's civil magistrates, ran a road post here on the Slough Point road. When the toll moved to Slough Point, they gave the post over to the reed gangs. The gangs' barges can reach it up the river from the sea. <!-- place_note:outpost-m13-m65/history -->
+
+A low stone hut stands on the river bank, with the cutters' hide tents, bundled reed stacked by the landing and a work barge moored in the pool below the camp. <!-- place_note:outpost-m13-m65/look --> Cut reed goes downriver to Stormhold's mat-makers by barge. The cook sells the gang's food in the barge's hold, where she cooks and sleeps: cooked fish and stew that restore a tired body, dried fish and salted meat for the road, a few healing potions bought in Jal-Veesa, and cooking herbs, which an alchemist can use too. <!-- place_note:outpost-m13-m65/economy --> The cutters lay the first reed of each month on the river for those who died here. It is the camp's sole mark of worship. <!-- place_note:outpost-m13-m65/faith -->
+
+Built from: Its main source is Military Camp Hjaalmarch Imperial (Skyrim). The whole camp comes from it: six Imperial hide tents round a cook's fire and spit, pitched on a level floor cut into the bank. The Legion's war table, smithy and field hospital are left out. The stone hut and its one room come from Baan Malur (Journey to Baan Malur), a house of dark stone under reed thatch. The barge is Black Marsh & Valenwood's Imperial ship (Black Marsh.esm, hull 0ShipImperial, 29.3 m long and 10.1 m in the beam by its bounds). Its furnished hold, the interior cell 01dock3to4, lies behind a door in its waist. The ship lies moored along the pool's east bank at its own waterline with its keel in the river mud. A Raven Rock jetty, laid level with its rail, joins it to the bank. For 200 m around the hut, the river is 29 to 41 m wide, and the pool west-north-west of the hut is 81 m across and about 3.8 m deep. Still to add: nothing; the camp, the barge and its hold, the hut and its room, the reed and the strongbox are built. <!-- place_note:outpost-m13-m65/source -->
+
+It promises the player: General goods trader: the cook's stall in the barge's hold: cooked fish and stew that restore health, dried fish and salted meat for the road, a few healing potions bought in Jal-Veesa, and cooking herbs that are alchemy ingredients; Free bed: a bench in the hut; Cooking pot: the cook's fire among the tents; Common harvestables: sedge and swamp fungus on the reed beds (x2); Lesser treasure: the gang-master's strongbox in the hut. <!-- place_give:outpost-m13-m65/0; place_give:outpost-m13-m65/1; place_give:outpost-m13-m65/2; place_give:outpost-m13-m65/3; place_give:outpost-m13-m65/4 -->
+
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Its record sets no fight here; the calmest way in crosses settled ground; its loot is of the settled band. The camp and its landing are safe. The river's mudcrabs and crocodiles stay on the wild banks, well away from both. <!-- place_note:outpost-m13-m65/dangers --> <!-- place_law:outpost-m13-m65; place_danger:outpost-m13-m65 -->
+
+The nearest stop is the coach stop at Slough Point, 470 m away across the marsh on foot. Roads run from it to Loriasel (track, 170 m south-east), Highwater (cart road, 380 m north-east), Vel-Sapha Stand (cart road, 750 m south-west) and Gemin (track, 940 m north). <!-- travel_approach:outpost-m13-m65; road_node:place=outpost-m13-m65 -->
+
+It is to be built from Military Camp Hjaalmarch Imperial in Skyrim.esm (a camp military: 6 buildings, 0 interiors, 16 residents, 1 hostile, about 29 m across). The source reads: "Military Camp Hjaalmarch Imperial: a camp military built in imperial style with camp, mine, fort pieces. 16 people live there, 1 hostile. Dry ground." Similar sources: Ree-An-Wo (hamlet, 31 buildings, 0 interiors), BlackMarsh 22,-4 (hamlet, 23 buildings, 0 interiors) and Lair of the Kraken (hamlet, 9 buildings, 0 interiors). <!-- place_source:outpost-m13-m65/0; source_place:skyrim.marker.militarycamphjaalmarchimperialmapmarker; place_source:outpost-m13-m65/1; place_source:outpost-m13-m65/2; place_source:outpost-m13-m65/3 -->
+
 ### Urvyn Farm
 
 A farm, about 50 m across, sited on inland, of The Shadowfen Border (Stormhold). In 4E 201 it is inhabited, held by The Urvyn family; 4 people live there. It is drafted: its place files are in newworld/places/farm-m6-m64. <!-- place:farm-m6-m64 -->
@@ -322,12 +322,6 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 - Relic-hunters in the inn buy drinks for whoever will talk about Orimel. <!-- place_note:slough-point/hooks -->
 - Fishing lines let down near the third drowned lamp come up cut. <!-- place_note:slough-point/present -->
 
-**Ashgate Landing.**
-
-- Dralin will let one of the gang go free if the roots are cut. <!-- place_note:outpost-m13-m65/hooks -->
-- The blue flames in the marsh at night stand in straight lines, and Okeeh warns the player to stay away from them. <!-- place_note:outpost-m13-m65/hooks -->
-- Naa-wulm, who has the axe, has sat down on the landing and will not do it. <!-- place_note:outpost-m13-m65/present -->
-
 **Highwater.**
 
 - Dee-kai wants to know what is down the hole. <!-- place_note:outpost-m11-m63/hooks -->
@@ -376,6 +370,11 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 - It is so cold that he stores fish on it, and he wants to be rid of it. <!-- place_note:ayleid-ruin-m15-m69/hooks -->
 - A sergeant at Fort Rustmoth has orders to catch whoever sets the stakes up again. <!-- place_note:ayleid-ruin-m15-m69/hooks -->
 - The hall was finished soon after the exiles of 1E 198 reached this country. <!-- place_note:ayleid-ruin-m15-m69/history -->
+
+**Ashgate Landing.**
+
+- The barge's hold locks from outside, and a new gang waits in it until the gang-master frees them. <!-- place_note:outpost-m13-m65/hooks -->
+- The gang-master keeps a strongbox with the easiest of locks in the hut, and its key hangs on his belt. <!-- place_note:outpost-m13-m65/hooks -->
 
 **Urvyn Farm.**
 

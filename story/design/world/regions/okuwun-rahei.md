@@ -106,23 +106,6 @@ Law: native law. It meets a visitor as friendly (its people live there and welco
 It is a boat spoke, kept by raft-masters (a poled raft or a paddled canoe), with passage to Archon (2.3 km, 30 gold, 2 hours), Arorha (1.9 km, 25 gold, 2 hours) and Noota-Nara (860 m, 15 gold, 1 hour). Roads run from it to Arorha (track, 740 m east), Joxhi (track, 900 m north-west), Yuvexa (track, 940 m north), The Weapon Mat (track, 1.0 km north-east), Yina (track, 1.0 km south-east) and Gaweja (track, 1.1 km south-west). <!-- travel_stop:inoja/boat; travel_route:archon/inoja/boat; travel_route:arorha/inoja/boat; travel_route:inoja/noota-nara/boat; road_node:place=inoja -->
 
 
-### Vicrium
-
-A mine, about 80 m across, sited on inland, whose culture the data does not say. In 4E 201 it is inhabited, held by the gallery-boss Ah-Zish, for the diggers; 10 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:vicrium -->
-
-Each gang of miners is dyed for life by its own stripe of the hill, and there is no blue gang, because the blue grows on whatever it touches. A hill in coloured stripes with a slice cut out like cake. <!-- place_note:vicrium/overview --> The roof came down in the lower galleries and killed two men, and the timber door to them has been locked since. At night there are footsteps and voices behind it. They are smugglers, who have found the old wet adit and moved in. The gallery-boss knows it, and has hung the key on his own belt. Most of the miners will not be told. They say that the knights have got loose. A stranger is asked what colour he is. The polite answer is to hold out clean hands and say that he has not begun yet. <!-- place_note:vicrium/present --> Four gangs, rust, yellow, white and violet, with their families. They are Oxhu clay-diggers and people of Seafalls. The gallery-boss, Ah-Zish, is rust to the elbow. <!-- place_note:vicrium/people --> Kothringi knights opened the hill for the blue. Their mark, a pick crossed with a tower, is on the oldest props. The crystal took the ones who stayed too long. An Imperial company worked the hill again late in the Third Era and went home when the Empire did. <!-- place_note:vicrium/history -->
-
-A tall rounded hill with one clean wedge cut out of it to the ground, and a gaunt timber headframe on the higher side. The road ends in the cut, with coloured walls on both sides and galleries let into each stripe. The headframe on the hilltop stands over an old shaft and is joined to the works by a plank stair. The upper galleries go in through the rust. Below the frame, on the creek bank, an old lower adit lies half under water and is not used. Each gang of miners is dyed for life by its own stripe of the hill, and there is no blue gang, because the blue grows on whatever it touches. <!-- place_note:vicrium/look --> Ochre, alum and iron go out by the creek road. Aroxhu's reds are Vicrium's. <!-- place_note:vicrium/economy --> The dead are carried to Aroxhu, where the grave-singers can tell which gallery by looking. <!-- place_note:vicrium/faith -->
-
-Built custom from the kits Imperial Workings and Kothringi Deep, to an outline of its own. <!-- place_note:vicrium/source -->
-
-It promises the player: Unique item: the Tower Pick, a Kothringi war-pick that ignores much of a foe's armour, cut out of the crystal in the blue gallery; Ore or mineral vein: iron veins in the rust gallery of the Vicrium mine (x4); Ore or mineral vein: ochre in the yellow gallery of the Vicrium mine (x4); Smelter: a smelter in the cut, beside the miners' rooms; Hostile occupants: smugglers in the lower galleries (x4), inside; Boss fight: the smugglers' captain in the violet hall, inside; Boss chest: the captain's chest in the violet hall, with steel and orcish arms and gold; Dangerous wildlife: crocodiles in the old lower adit, asleep by day (x3), inside; Lesser treasure: the Knights' Strongbox past the captain's hall, with silver pieces, garnets and an old parchment map of the marsh as the Kothringi knew it. <!-- place_give:vicrium/0; place_give:vicrium/1; place_give:vicrium/2; place_give:vicrium/3; place_give:vicrium/4; place_give:vicrium/5; place_give:vicrium/6; place_give:vicrium/7; place_give:vicrium/8 -->
-
-Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Crocodiles in the wet adit, four guards and a captain below them, and the blue, which should not be leant on. <!-- place_note:vicrium/dangers --> <!-- place_law:vicrium; place_danger:vicrium -->
-
-The nearest stop is the boat stop at Seafalls, 520 m away by road. Roads run from it to The Weather Pans (track, 90 m south-west) and Redclay Watch (track, 140 m north-west). <!-- travel_approach:vicrium; road_node:place=vicrium -->
-
-
 ### Renhu
 
 A village, about 120 m across, sited on coast, of The Clay-Mound People of Aroxhu (Oxhu-Teeleel). In 4E 201 it is inhabited, held by the elders of Renhu, under the Aroxhu council; 12 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:renhu -->
@@ -223,6 +206,23 @@ It promises the player: Unique item: the Blank, a mask that makes persuasion and
 Law: native law. It meets a visitor as wary (its people live there and fight only a visitor who provokes them: who trespasses, comes armed or refuses their terms). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Slaughterfish and a crocodile in the front water, and a killer who has begun to lose patience. <!-- place_note:xibcan/dangers --> <!-- place_law:xibcan; place_danger:xibcan -->
 
 The nearest stop is the boat stop at Seafalls, 790 m away across the marsh on foot. Roads run from it to Redclay Watch (track, 600 m east), Gaweja (track, 1.1 km north-west), Inoja (track, 1.8 km north), Tazhul (track, 2.6 km north), Noota-Nara (track, 2.8 km north) and Joxhi (track, 2.8 km north). <!-- travel_approach:xibcan; road_node:place=xibcan -->
+
+
+### Vicrium
+
+A mine, about 80 m across, sited on inland, whose culture the data does not say. In 4E 201 it is inhabited, held by Seafalls families and Aroxhu clay-miners, jointly; 6 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:vicrium -->
+
+A mine on the road between Renhu and Seafalls whose Imperial-sounding name marks an old East Empire Company working. <!-- place_note:vicrium/overview --> The upper galleries are worked. The lower ones are plugged with clay behind a locked timber door after a roof fall killed two men. <!-- place_note:vicrium/present --> About six miners, Oxhu clay-diggers and Seafalls families. A gallery-boss leads them and has the key. <!-- place_note:vicrium/people --> The Company worked this ochre and alum mine in the last years of the Third Era and left at the secession. Aroxhu's clay-diggers and Seafalls families reopened the upper galleries in the generations after. <!-- place_note:vicrium/history -->
+
+Vicrium is a hill cut open in four broad terraces, rust, yellow, white and rust again, with a tall headframe on the highest of them. Each colour of ochre has its own bench with a two- or three-pace rise. The miners' cabins stand along the yellow one and ore carts run on the white. On the creek bank below, the Old Lower Adit's timber frame stands half in still water, its door long rotted away. In the upper galleries a locked timber door leads to the lower ones. <!-- place_note:vicrium/look --> Ochre for dye and alum for fixing it. Both go to Aroxhu's dyers, and any surplus is sold to Archon. <!-- place_note:vicrium/economy --> The miners leave a pot of ochre at the mouth. Their dead are carried to Aroxhu and staked there. <!-- place_note:vicrium/faith -->
+
+Built custom from the kits Imperial Workings and Red-clay mound, to an outline of its own. <!-- place_note:vicrium/source -->
+
+It promises the player: Ore or mineral vein: iron ore seams in the upper galleries (x4); Ore or mineral vein: ochre (clay-type) seams in the adit (x3); Smelter: the Company-era smelter by the headframe; Dangerous wildlife: crocodiles in the flooded drift (x3); Hostile occupants: smuggler guards in the lower galleries (x4); Boss fight: the smuggler captain who has taken over the lower galleries; Boss chest: boss chest; Lesser treasure: the knights' old strongbox in the lower galleries and an ore-cart cache. <!-- place_give:vicrium/0; place_give:vicrium/1; place_give:vicrium/2; place_give:vicrium/3; place_give:vicrium/4; place_give:vicrium/5; place_give:vicrium/6; place_give:vicrium/7 -->
+
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Rock-fall traps in the old galleries, a crocodile nest in the flooded drift and smugglers who use the sealed lower galleries as a store. <!-- place_note:vicrium/dangers --> <!-- place_law:vicrium; place_danger:vicrium -->
+
+The nearest stop is the boat stop at Seafalls, 520 m away by road. Roads run from it to The Weather Pans (track, 90 m south-west) and Redclay Watch (track, 140 m north-west). <!-- travel_approach:vicrium; road_node:place=vicrium -->
 
 
 ### Anvadas
@@ -455,15 +455,6 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 - The ferryman saw something on the river that night but will only tell a friend. <!-- place_note:inoja/hooks -->
 - The elders rule disputes between buyers and sellers. <!-- place_note:inoja/present -->
 
-**Vicrium.**
-
-- Who is walking about behind the roof fall? <!-- place_note:vicrium/hooks -->
-- The miners will not go and see. <!-- place_note:vicrium/hooks -->
-- A yellow girl and a rust boy want to start a new blue gang, and have asked a stranger to find out how long a person has down there. <!-- place_note:vicrium/hooks -->
-- The roof came down in the lower galleries and killed two men, and the timber door to them has been locked since. <!-- place_note:vicrium/present -->
-- They are smugglers, who have found the old wet adit and moved in. <!-- place_note:vicrium/present -->
-- Most of the miners will not be told. <!-- place_note:vicrium/present -->
-
 **Renhu.**
 
 - What does the shell plate say? <!-- place_note:renhu/hooks -->
@@ -504,6 +495,13 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 - The faces are alike and the hands are not. <!-- place_note:xibcan/hooks -->
 - The eldest wants lamp-glass from the drowned mission and pays in books. <!-- place_note:xibcan/hooks -->
 - Books are bought with lamp-glass from the drowned mission, which goes to a trader at Seafalls. <!-- place_note:xibcan/economy -->
+
+**Vicrium.**
+
+- An old strongbox of the Kothringi knights of Gideon lies in the sealed lower galleries. <!-- place_note:vicrium/hooks -->
+- The gallery-boss has the key to the timber door. <!-- place_note:vicrium/hooks -->
+- There is also a way round the door through the flooded drift, past the crocodiles. <!-- place_note:vicrium/hooks -->
+- The lower ones are plugged with clay behind a locked timber door after a roof fall killed two men. <!-- place_note:vicrium/present -->
 
 **Anvadas.**
 

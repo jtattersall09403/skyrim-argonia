@@ -1427,186 +1427,174 @@
    "id": "julo",
    "name": "Julo",
    "status": "inhabited",
-   "held_by": "Aldyne Ulvarys, for House Ulvarys",
-   "population": 20,
+   "held_by": "House Ulvarys, the Dunmer house of Thorn that buys Owings, as its saltrice estate",
+   "population": 6,
    "footprint_radius_m": 40,
    "siting": "riverbank",
    "danger_band_id": "D4",
-   "importance": 4,
-   "summary": "A giant snail came down to the river here long ago and grew as it came. It left five shells behind it, each larger than the last, and a road of silver slime as hard as glass. House Ulvarys has put doors in the shells and farms rice on both sides of the road. The sixth shell is the great hall. The snail is still in it.",
+   "importance": 1,
+   "summary": "Julo is a hamlet of stone-footed farmhouses at the mouth of the river braid where it enters the north-west corner of Lake Ulaish. A few families farm saltrice and run a ferry across the braid.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "The estate is strung along one snail's trail in the shells that it outgrew, and the snail is at the end of it. Six houses in snail shells, along a road of dried silver slime.",
+     "text": "Julo is House Ulvarys' saltrice estate at the delta where Helstrom's waters spread into the lake. It follows the Stormhold manner of raised stone footings and causeways.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "reasoning",
-       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
+       "kind": "uesp",
+       "title": "Lore:Julo (no page)",
+       "locator": "UESP search and page lookup, 2026-11-08: no Lore page for Julo",
+       "url": "https://en.uesp.net/w/index.php?search=Julo"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/ingredients-alchemy.md",
-       "locator": "story/lore/topics/ingredients-alchemy.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
+       "kind": "map",
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell 5,-83"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a snail of this size"
+       "title": "newworld/sources/research/cultures.json",
+       "locator": "newworld/sources/research/cultures.json",
+       "section": "stone-grey"
       }
      ]
     },
     {
      "aspect": "history",
-     "text": "House Ulvarys took the bank after the war. The river people had left the shells alone. They told the Dunmer that the owner was at home, and were laughed at.",
+     "text": "Its founding is not recorded on any stake. The farm is built in the Stormhold manner, though it lies far inland. Families who left the northern river in the generations after 4E 48 probably set it up and brought stone footings with them.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/ingredients-alchemy.md",
-       "locator": "story/lore/topics/ingredients-alchemy.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
+       "kind": "map",
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell 5,-83"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a snail of this size"
+       "title": "newworld/sources/research/cultures.json",
+       "locator": "newworld/sources/research/cultures.json",
+       "section": "stone-grey"
       }
      ]
     },
     {
      "aspect": "present",
-     "text": "The hall floor has risen by a hand's breadth at the back since the spring. The snail is waking. Aldyne Ulvarys has told his steward that shells settle, and has moved his own bed to the store, where the salt is. Salt is taken from every guest at the ferry and locked in the store. Only Aldyne Ulvarys knows the whole reason, and he does not give it.",
+     "text": "In 4E 201 Aldyne Ulvarys, the house's matriarch, has her hall here. The great roll of the Owings that Aldyne Ulvarys and her family have bought lies in the cellar under it. The people whose Owings they own work the saltrice paddies. The house's fighters guard the farmhouses and the ferry. At each Root Talk the house still sends a gift of rice to Helstrom.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/ingredients-alchemy.md",
-       "locator": "story/lore/topics/ingredients-alchemy.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
+       "kind": "map",
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell 5,-83"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a snail of this size"
+       "title": "newworld/sources/research/cultures.json",
+       "locator": "newworld/sources/research/cultures.json",
+       "section": "stone-grey"
       }
      ]
     },
     {
      "aspect": "people",
-     "text": "Aldyne Ulvarys, his steward, four fighters and two overseers. Twelve people work the paddies who are not free to leave.",
+     "text": "About six residents: Aldyne Ulvarys and her household of Dunmer in the hall, and the house's fighters. About twelve bound workers, Argonians who owe the house their Owings, sleep in the huts by the paddies.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/ingredients-alchemy.md",
-       "locator": "story/lore/topics/ingredients-alchemy.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
+       "kind": "map",
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell 5,-83"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a snail of this size"
+       "title": "newworld/sources/research/cultures.json",
+       "locator": "newworld/sources/research/cultures.json",
+       "section": "stone-grey"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Settlement people and hooks reasoned from the place's kind, culture and neighbours on the PT map (cultures.json; state §10.2, §10.3)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
       }
      ]
     },
     {
      "aspect": "economy",
-     "text": "Saltrice, and sap and eggs passed on from the outposts of Helstrom. Fish and mats are bought from the lake. The people in the paddies are paid nothing.",
+     "text": "Saltrice, a ferry toll across the braid and small trade with Helstrom's outposts for sap and eggs.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/ingredients-alchemy.md",
-       "locator": "story/lore/topics/ingredients-alchemy.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
+       "kind": "map",
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell 5,-83"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a snail of this size"
+       "title": "newworld/sources/research/cultures.json",
+       "locator": "newworld/sources/research/cultures.json",
+       "section": "stone-grey"
       }
      ]
     },
     {
      "aspect": "faith",
-     "text": "A Dunmer ancestor shrine stands in the hall. The people of the paddies lay rice flowers for the snail when they are sent in to clean, and ask it to get up.",
+     "text": "Hist and Sithis at a little roadside tree; Aldyne Ulvarys has a household Ancestor shrine in the hall.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/ingredients-alchemy.md",
-       "locator": "story/lore/topics/ingredients-alchemy.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
+       "kind": "map",
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell 5,-83"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a snail of this size"
+       "title": "newworld/sources/research/cultures.json",
+       "locator": "newworld/sources/research/cultures.json",
+       "section": "stone-grey"
       }
      ]
     },
     {
      "aspect": "dangers",
-     "text": "Fighters if they are crossed, crocodiles and Nagas.",
+     "text": "A Naga band hunts the delta shallows; crocodiles in the braid; the ferry is the weak point. Grave-robbers have opened a cairn on the near bank.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/ingredients-alchemy.md",
-       "locator": "story/lore/topics/ingredients-alchemy.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
+       "kind": "map",
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell 5,-83"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a snail of this size"
+       "title": "newworld/sources/research/cultures.json",
+       "locator": "newworld/sources/research/cultures.json",
+       "section": "stone-grey"
       }
      ]
     },
     {
      "aspect": "hooks",
-     "text": "The people in the paddies are not allowed near the hall this month. They ask a guest to lay the flowers for them. The steward has noticed the floor. He wants to be told why his master sleeps among the salt.",
+     "text": "The great roll lies in the cellar under the hall, behind a Master lock; the ferry-rope has been cut twice; a cairn on the nearest firm bank has been opened; a salt trader's body washed up at the paddies.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/ingredients-alchemy.md",
-       "locator": "story/lore/topics/ingredients-alchemy.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
+       "kind": "map",
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell 5,-83"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: a snail of this size"
+       "title": "newworld/sources/research/cultures.json",
+       "locator": "newworld/sources/research/cultures.json",
+       "section": "stone-grey"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Settlement people and hooks reasoned from the place's kind, culture and neighbours on the PT map (cultures.json; state §10.2, §10.3)",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
       }
      ]
     }
@@ -1625,77 +1613,26 @@
    ],
    "gives": [
     {
-     "kind": "unique-item",
-     "detail": "the Snail's Door, a shield that blocks far more of each blow, cut from the horn wall at the back of the hall",
-     "count": 1,
-     "sharp": true
-    },
-    {
      "kind": "boat-stop",
-     "detail": "the ferry raft to and from Helstrom, for 20 gold",
-     "count": 1
-    },
-    {
-     "kind": "combat-foes",
-     "detail": "fighters of the House at the shells and the ferry, who draw on a thief or a freer of slaves",
-     "count": 4,
-     "reward": "treasure",
-     "setting": "provoked"
-    },
-    {
-     "kind": "combat-boss",
-     "detail": "Aldyne Ulvarys, with a glass sword, in his hall",
-     "count": 1,
-     "reward": "boss-chest",
-     "setting": "provoked"
-    },
-    {
-     "kind": "boss-chest",
-     "detail": "the coffers of the House in the cellar, with glass and ebony arms and gold",
-     "count": 1
-    },
-    {
-     "kind": "combat-creature",
-     "detail": "crocodiles in the side channels, and rogue Nagas after the rice",
-     "count": 3,
-     "reward": "treasure",
-     "setting": "nearby",
-     "spot": "in the side channels beyond the rice",
-     "bearing_deg": 320,
-     "distance_m": 120
-    },
-    {
-     "kind": "treasure",
-     "detail": "an overseer's locked box in the fourth shell",
+     "detail": "the ferryman's raft at the delta crossing",
      "count": 1
     },
     {
      "kind": "harvest-common",
-     "detail": "saltrice in the paddies",
-     "count": 8
+     "detail": "saltrice",
+     "count": 4
     },
     {
      "kind": "cooking-pot",
-     "detail": "a cooking pot on the hearth of the kitchen shell",
+     "detail": "the farm hearth",
      "count": 1
     },
     {
      "kind": "free-bed",
-     "detail": "a bench to sleep on in the ferry hut",
+     "detail": "the ferry hut",
      "count": 1
     }
-   ],
-   "demographics": {
-    "basis": "planned",
-    "reasoning": "A Dunmer house's working estate. Its master, steward, overseers and fighters are Dunmer, and the twelve held workers are Argonians of the lake.",
-    "counts": {
-     "ArgonianRace": 12,
-     "DarkElfRace": 8
-    },
-    "why": {
-     "DarkElfRace": "House Ulvarys' own people, who hold the estate and its paddies"
-    }
-   }
+   ]
   },
   {
    "id": "luntoc",
@@ -4186,226 +4123,284 @@
    "id": "outpost-m2-m79",
    "name": "Ixu-Maan",
    "status": "garrisoned",
-   "held_by": "the root-wardens of Helstrom",
-   "population": 6,
+   "held_by": "Root-Folk wardens of Helstrom, with grave-singers of the Sisei-Xul",
+   "population": 4,
    "footprint_radius_m": 40,
    "siting": "swamp",
    "danger_band_id": "D5",
    "importance": 3,
-   "summary": "The last lamp before the heart of the marsh is alive, a cage of torchbugs as big as a hut, and it is never put out. Under it four rootworms doze in the hollow of a root. They are clear as wet glass. There is a mattress in the first one, and a lodger with a grey blanket in the third.",
+   "summary": "Ixu-Maan is a staked rise south of Helstrom, where the Root-Folk light the last lamp before the heart of the marsh. Wardens live on the rise, beside the egg-tenders' nest-pit and the grave-ground of the Sisei-Xul. It is the one safe place in the lethal country: travellers sleep, buy and heal there before they go further in.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "Guests sleep in the bellies of live rootworms, on a mattress, and the traveller in one of them has not woken for eleven years. Small, a knuckle of root under one great lamp, ringed three times with stakes.",
+     "text": "Ixu-Maan is the Root-Folk's warden post on a low rise between the river arms south of Helstrom. Three rings of sharpened stakes circle the rise, and a lamp burns all night on a tall pole at its crest. Beyond the lamp the marsh is lethal ground.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "reasoning",
-       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
+       "kind": "map",
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell -6,4"
       },
       {
-       "kind": "dossier",
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
+      },
+      {
+       "kind": "extrapolation",
        "title": "story/lore/regions/middle-argonia.md",
        "locator": "story/lore/regions/middle-argonia.md"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/sithis-nisswo-shadowscales.md",
-       "locator": "story/lore/topics/sithis-nisswo-shadowscales.md"
-      },
-      {
        "kind": "extrapolation",
-       "title": "Extrapolation: that a worm can be slept in as lodging, and that the sleep cures"
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Ghostgate, Morrowind's last safe post before Red Mountain",
+       "locator": "docs/research/world/late-game-dangerous-places.md",
+       "section": "2.1"
       }
      ]
     },
     {
      "aspect": "history",
-     "text": "Helstrom put a lamp on this root when the wood began to take travellers. The wardens slept in huts until a boy hid from a storm in a worm's mouth and could not be found for two days, in excellent health.",
+     "text": "There was a night watch on this rise in the Third Era, when the Root-Folk wanted warning of any war party coming up from the south. The Sisei-Xul, the grave-singers who lay the dead to rest, have buried their dead on the rise for longer than that. In 4E 201 the Root-Folk raised the stakes and set wardens here, because hunters were coming back from the heart of the marsh fewer each season.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
+       "kind": "map",
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell -6,4"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
+      },
+      {
+       "kind": "extrapolation",
        "title": "story/lore/regions/middle-argonia.md",
        "locator": "story/lore/regions/middle-argonia.md"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/sithis-nisswo-shadowscales.md",
-       "locator": "story/lore/topics/sithis-nisswo-shadowscales.md"
-      },
-      {
        "kind": "extrapolation",
-       "title": "Extrapolation: that a worm can be slept in as lodging, and that the sleep cures"
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Ghostgate, Morrowind's last safe post before Red Mountain",
+       "locator": "docs/research/world/late-game-dangerous-places.md",
+       "section": "2.1"
       }
      ]
     },
     {
      "aspect": "present",
-     "text": "Naga from Salt-Tooth have been seen at the outer stakes three nights running. There are eggs in the pit, and the wardens are two spears short. The wardens rub each worm's back with a wet cloth at dusk. A guest is handed a cloth too, for it is the price of the bed.",
+     "text": "The warden-captain and a second warden stand watch in turns, and the captain sends hunters, sap-gatherers and any traveller with a blade to the places in the marsh that have gone bad. An egg-tender tends the nest-pit, and a grave-singer of the Sisei-Xul tends the grave-ground. A quartermaster sells what a traveller needs before going further in.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
+       "kind": "map",
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell -6,4"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
+      },
+      {
+       "kind": "extrapolation",
        "title": "story/lore/regions/middle-argonia.md",
        "locator": "story/lore/regions/middle-argonia.md"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/sithis-nisswo-shadowscales.md",
-       "locator": "story/lore/topics/sithis-nisswo-shadowscales.md"
-      },
-      {
        "kind": "extrapolation",
-       "title": "Extrapolation: that a worm can be slept in as lodging, and that the sleep cures"
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Ghostgate, Morrowind's last safe post before Red Mountain",
+       "locator": "docs/research/world/late-game-dangerous-places.md",
+       "section": "2.1"
       }
      ]
     },
     {
      "aspect": "people",
-     "text": "A warden-captain, two wardens and a quartermaster, the egg-tender, two grave-singers who take turns to sleep, and the sleeper in the third worm.",
+     "text": "Four Saxhleel live on the rise: the warden-captain, a second warden, the egg-tender who is also the quartermaster, and an old grave-singer of the Sisei-Xul.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
+       "kind": "map",
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell -6,4"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
+      },
+      {
+       "kind": "extrapolation",
        "title": "story/lore/regions/middle-argonia.md",
        "locator": "story/lore/regions/middle-argonia.md"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/sithis-nisswo-shadowscales.md",
-       "locator": "story/lore/topics/sithis-nisswo-shadowscales.md"
-      },
-      {
        "kind": "extrapolation",
-       "title": "Extrapolation: that a worm can be slept in as lodging, and that the sleep cures"
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Ghostgate, Morrowind's last safe post before Red Mountain",
+       "locator": "docs/research/world/late-game-dangerous-places.md",
+       "section": "2.1"
       }
      ]
     },
     {
      "aspect": "economy",
-     "text": "Everything comes by boat from Helstrom: arrows, grain, oil for the cooking and moth-sugar for the lamp.",
+     "text": "The wardens live on what Helstrom's tree-minders send them by boat: food, arrows and poultices, which the quartermaster sells on to travellers. The egg-tender takes a small fee from rafts that pass between the south fork and the city.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
+       "kind": "map",
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell -6,4"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
+      },
+      {
+       "kind": "extrapolation",
        "title": "story/lore/regions/middle-argonia.md",
        "locator": "story/lore/regions/middle-argonia.md"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/sithis-nisswo-shadowscales.md",
-       "locator": "story/lore/topics/sithis-nisswo-shadowscales.md"
-      },
-      {
        "kind": "extrapolation",
-       "title": "Extrapolation: that a worm can be slept in as lodging, and that the sleep cures"
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Ghostgate, Morrowind's last safe post before Red Mountain",
+       "locator": "docs/research/world/late-game-dangerous-places.md",
+       "section": "2.1"
       }
      ]
     },
     {
      "aspect": "faith",
-     "text": "Loose stakes are sung back into the ground each dusk by the two Sisei-Xul. The torchbugs are fed at the same hour and belong, it is said, to Seth.",
+     "text": "No Hist grows on the rise, so the egg-tender carries hatchlings the short way to Helstrom's tree. The grave-singer sings over each grave-stake at dusk. The wardens say the lamp must never go out, because a hunter lost in the marsh walks toward it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
+       "kind": "map",
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell -6,4"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
+      },
+      {
+       "kind": "extrapolation",
        "title": "story/lore/regions/middle-argonia.md",
        "locator": "story/lore/regions/middle-argonia.md"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/sithis-nisswo-shadowscales.md",
-       "locator": "story/lore/topics/sithis-nisswo-shadowscales.md"
-      },
-      {
        "kind": "extrapolation",
-       "title": "Extrapolation: that a worm can be slept in as lodging, and that the sleep cures"
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Ghostgate, Morrowind's last safe post before Red Mountain",
+       "locator": "docs/research/world/late-game-dangerous-places.md",
+       "section": "2.1"
       }
      ]
     },
     {
      "aspect": "dangers",
-     "text": "Three rings of stakes hold off the forest. Outside them medusas, bog blights and voriplasm are a short walk away in any direction. The wardens fight for a guest who runs to the light.",
+     "text": "Nothing hostile lives on the rise. The heart of the marsh begins at the foot of the south slope: medusas, wamasu, the Ghost People who steal eggs, and the Naga of Salt-Tooth Mound, who raid the nest-pit when the wardens are few.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
+       "kind": "map",
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell -6,4"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
+      },
+      {
+       "kind": "extrapolation",
        "title": "story/lore/regions/middle-argonia.md",
        "locator": "story/lore/regions/middle-argonia.md"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/sithis-nisswo-shadowscales.md",
-       "locator": "story/lore/topics/sithis-nisswo-shadowscales.md"
-      },
-      {
        "kind": "extrapolation",
-       "title": "Extrapolation: that a worm can be slept in as lodging, and that the sleep cures"
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Ghostgate, Morrowind's last safe post before Red Mountain",
+       "locator": "docs/research/world/late-game-dangerous-places.md",
+       "section": "2.1"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the rules lethal places are authored by",
+       "locator": "docs/research/world/late-game-dangerous-places.md",
+       "section": "9"
       }
      ]
     },
     {
      "aspect": "hooks",
-     "text": "A warden's brother went feather-hunting last winter to the great fig at the river bend and has not come back. Two people here have walked past the gate called the Naga's Throat and heard a gatherer whom they know calling from the cellar beside it. The sleeper has a map in his boot, and the wardens would like to know what it is of.",
+     "text": "The warden-captain has a list of places in the marsh that have gone bad and pays for word of each. The grave-singer asks travellers to bring back the grave-stakes of any dead whom they find out there. A warden's brother walked east to the Smiling Stones and has not come back.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
+       "kind": "map",
+       "title": "PT3-map-Black_Marsh.png",
+       "locator": "cell -6,4"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the cast of lethal places, owner #128 item 62",
+       "locator": "docs/design/d5-places.md"
+      },
+      {
+       "kind": "extrapolation",
        "title": "story/lore/regions/middle-argonia.md",
        "locator": "story/lore/regions/middle-argonia.md"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/fauna-hazards.md",
-       "locator": "story/lore/topics/fauna-hazards.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/sithis-nisswo-shadowscales.md",
-       "locator": "story/lore/topics/sithis-nisswo-shadowscales.md"
-      },
-      {
        "kind": "extrapolation",
-       "title": "Extrapolation: that a worm can be slept in as lodging, and that the sleep cures"
+       "title": "story/lore/extrapolation/argonia-4e201-state.md",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      },
+      {
+       "kind": "reasoning",
+       "title": "Ghostgate, Morrowind's last safe post before Red Mountain",
+       "locator": "docs/research/world/late-game-dangerous-places.md",
+       "section": "2.1"
       }
      ]
     }
@@ -4425,37 +4420,30 @@
    "gives": [
     {
      "kind": "free-bed",
-     "detail": "the guests' mattress inside the first rootworm in the stable",
+     "detail": "the travellers' hut beside the wardens' huts",
      "count": 1
     },
     {
-     "kind": "altar-power",
-     "detail": "the Worm's Rest, strong resistance to poison and disease for a day, given by a night's sleep in the first rootworm",
-     "count": 1,
-     "sharp": true
-    },
-    {
      "kind": "cooking-pot",
-     "detail": "a cooking pot over the wardens' fire, beneath the root arch",
+     "detail": "the wardens' fire under the lamp pole",
      "count": 1
     },
     {
      "kind": "trader-general",
-     "detail": "the quartermaster in the store under the arch, who sells arrows, torches, poultices, healing potions and potions to cure disease",
+     "detail": "the quartermaster sells arrows, healing and cure-disease potions, poultices against poison and torches for the marsh",
      "count": 1
     },
     {
      "kind": "trainer",
-     "detail": "Expert Archery, taught by the warden-captain, who shoots from the top of the arch",
+     "detail": "Expert Archery (the warden-captain)",
      "count": 1
     },
     {
      "kind": "alchemy-lab",
-     "detail": "the egg-tender's bench for mixing salves, beside the nest-pit",
+     "detail": "the egg-tender's bench of salves",
      "count": 1
     }
-   ],
-   "place_kind_id": "outpost"
+   ]
   },
   {
    "id": "outpost-m3-m83",

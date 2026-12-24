@@ -6,7 +6,7 @@
 {"place_id":"acra-tiin","law_id":"native","why":"Argonian law, no cell: its eight boat families, under Soulrest's protection"}
 {"place_id":"agia-nero","law_id":"none","why":"no one keeps law: abandoned, ruined"}
 {"place_id":"amalaja","law_id":"native","why":"Argonian law, no cell: The village elders"}
-{"place_id":"aphon-belvedere","law_id":"none","why":"no one keeps law: wary, occupied"}
+{"place_id":"aphon-belvedere","law_id":"none","why":"no one keeps law: hostile, occupied"}
 {"place_id":"archon","law_id":"foreign","jail_place_id":"archon","why":"kept by an office inherited from the Empire ('East Empire Company'): A harbour authority and a merchant council in the East Empire Company's old buildings, with the Xeech-Leel's customs officers alongside them; its own cell (city)"}
 {"place_id":"armanias","law_id":"native","why":"Argonian law, no cell: Four potter families"}
 {"place_id":"arorha","law_id":"native","why":"Argonian law, no cell: the pot-painter elder and the six families of the ring"}
@@ -18,7 +18,7 @@
 {"place_id":"badal","law_id":"native","why":"Argonian law, no cell: the elders of three dye houses, kin to the mounds of Aroxhu"}
 {"place_id":"bala-karag","law_id":"none","why":"no one keeps law: abandoned, ruined"}
 {"place_id":"balormaak","law_id":"none","why":"no one keeps law: abandoned, ruined"}
-{"place_id":"bell-station","law_id":"native","why":"Argonian law, no cell: Meer-Tasi, steward for Lilmoth's merchant council, and her divers"}
+{"place_id":"bell-station","law_id":"native","why":"Argonian law, no cell: A salvage-and-watch crew whom Lilmoth's merchant council sent out to dive the drowned spires; they pay the council a share of each haul in kind"}
 {"place_id":"blackrose","law_id":"native","why":"Argonian law, no cell: The island core: a narrow, defensive, self-perpetuating government whose legitimacy is possession"}
 {"place_id":"blackrose-prison","law_id":"none","why":"no one keeps law: hostile, occupied"}
 {"place_id":"bucalos","law_id":"none","why":"no one keeps law: hostile, abandoned"}
@@ -28,7 +28,7 @@
 {"place_id":"delta-ferry","law_id":"native","why":"Argonian law, no cell: Two sisters, who do not discuss it"}
 {"place_id":"echo-deep","law_id":"none","why":"no one keeps law: abandoned, sunken"}
 {"place_id":"estate-15-m110","law_id":"native","why":"Argonian law, no cell: a Lilmoth family that settled the planter's fields after 4E 48"}
-{"place_id":"estate-16-m108","law_id":"native","why":"Argonian law, no cell: the Orrel family of Lilmoth"}
+{"place_id":"estate-16-m108","law_id":"native","why":"Argonian law, no cell: An Argonian family of Lilmoth that settled the empty planter house, worked by tenant kin"}
 {"place_id":"estate-23-m106","law_id":"native","why":"Argonian law, no cell: an Argonian family from the Lilmoth coast"}
 {"place_id":"farm-14-m112","law_id":"native","why":"Argonian law, no cell: a farming family of Lilmoth stock"}
 {"place_id":"farm-15-m111","law_id":"native","why":"Argonian law, no cell: a farm family of the Lilmoth coast"}
@@ -39,11 +39,11 @@
 {"place_id":"farm-6-m97","law_id":"native","why":"Argonian law, no cell: A rice-farming family"}
 {"place_id":"farm-m1-m64","law_id":"native","why":"Argonian law, no cell: the Vandrel family"}
 {"place_id":"farm-m6-m64","law_id":"native","why":"Argonian law, no cell: The Urvyn family"}
-{"place_id":"fort-chalkmoth","law_id":"foreign","jail_place_id":"fort-chalkmoth","why":"kept by an office inherited from the Empire ('Archwarden'): the Archwardens' garrison under Sakeeus-Wan; its own cell (fort)"}
+{"place_id":"fort-chalkmoth","law_id":"foreign","jail_place_id":"fort-chalkmoth","why":"kept by an office inherited from the Empire ('Archwarden'): The Archwardens' garrison, ex-Archein families; its own cell (fort)"}
 {"place_id":"fort-gysilla","law_id":"native","why":"Argonian law, no cell: Captain and commander of the Archein garrison"}
 {"place_id":"fort-reedmoth","law_id":"foreign","jail_place_id":"fort-reedmoth","why":"kept by an office inherited from the Empire ('Archwarden'): a small garrison of the Archwardens, the Xeech-Leel's wardens, drawn from old Archein families; its own cell (fort)"}
 {"place_id":"fort-rustmoth","law_id":"foreign","jail_place_id":"fort-rustmoth","why":"kept by an office inherited from the Empire ('Archwarden'): An Archwarden captain and his soldiers; its own cell (keep)"}
-{"place_id":"fort-shellmoth","law_id":"foreign","jail_place_id":"fort-shellmoth","why":"kept by an office inherited from the Empire ('Archwarden'): a small garrison of the Archwardens; its own cell (fort)"}
+{"place_id":"fort-shellmoth","law_id":"foreign","jail_place_id":"fort-shellmoth","why":"kept by an office inherited from the Empire ('Archwarden'): A small garrison of the Archwardens, Archein-descended; its own cell (fort)"}
 {"place_id":"fort-silvermoth","law_id":"native","why":"Argonian law, no cell: Captain Hareel Tullan and his company"}
 {"place_id":"fort-swiftmoth","law_id":"none","why":"no one keeps law: hostile, occupied"}
 {"place_id":"fort-thornmoth","law_id":"foreign","jail_place_id":"fort-thornmoth","why":"kept by an office inherited from the Empire ('Archwarden'): The Archwardens' garrison of ex-Archein families; its own cell (fort)"}
@@ -64,10 +64,10 @@
 {"place_id":"imperial-ruin-18-m112","law_id":"none","why":"no one keeps law: hostile, occupied"}
 {"place_id":"imperial-ruin-2-m109","law_id":"none","why":"no one keeps law: hostile, occupied"}
 {"place_id":"imperial-ruin-22-m105","law_id":"none","why":"no one keeps law: hostile, occupied"}
-{"place_id":"imperial-ruin-m17-m113","law_id":"native","why":"Argonian law, no cell: a family of Argonian venom-milkers"}
+{"place_id":"imperial-ruin-m17-m113","law_id":"none","why":"no one keeps law: hostile, abandoned"}
 {"place_id":"imperial-ruin-m19-m74","law_id":"none","why":"no one keeps law: abandoned, ruined"}
 {"place_id":"imperial-ruin-m19-m82","law_id":"none","why":"no one keeps law: hostile, occupied"}
-{"place_id":"imperial-ruin-m23-m103","law_id":"none","why":"no one keeps law: hostile, occupied"}
+{"place_id":"imperial-ruin-m23-m103","law_id":"none","why":"no one keeps law: hostile, abandoned"}
 {"place_id":"imperial-ruin-m25-m85","law_id":"none","why":"no one keeps law: hostile, ruined"}
 {"place_id":"imperial-ruin-m34-m96","law_id":"none","why":"no one keeps law: hostile, occupied"}
 {"place_id":"imperial-ruin-m7-m61","law_id":"none","why":"no one keeps law: hostile, ruined"}
@@ -76,7 +76,7 @@
 {"place_id":"jal-veesa","law_id":"native","why":"Argonian law, no cell: The Veesa-Teeleel elders; their own, not the Vicecanons"}
 {"place_id":"jarecai","law_id":"native","why":"Argonian law, no cell: The Mine-Burner tribes' council of elders"}
 {"place_id":"joxhi","law_id":"native","why":"Argonian law, no cell: the elders of Joxhi, under the Aroxhu council"}
-{"place_id":"julo","law_id":"native","why":"Argonian law, no cell: Aldyne Ulvarys, for House Ulvarys"}
+{"place_id":"julo","law_id":"native","why":"Argonian law, no cell: House Ulvarys, the Dunmer house of Thorn that buys Owings, as its saltrice estate"}
 {"place_id":"ka-asei","law_id":"native","why":"Argonian law, no cell: The village elders"}
 {"place_id":"kaochalit","law_id":"none","why":"no one keeps law: hostile, occupied"}
 {"place_id":"karketa","law_id":"native","why":"Argonian law, no cell: a village moot answering to Lilmoth's council"}
@@ -99,7 +99,7 @@
 {"place_id":"lilmothiit-ruin-1-m107","law_id":"none","why":"no one keeps law: abandoned, abandoned"}
 {"place_id":"lilmothiit-ruin-10-m103","law_id":"none","why":"no one keeps law: abandoned, ruined"}
 {"place_id":"lilmothiit-ruin-12-m110","law_id":"none","why":"no one keeps law: abandoned, ruined"}
-{"place_id":"lilmothiit-ruin-14-m113","law_id":"none","why":"no one keeps law: hostile, occupied"}
+{"place_id":"lilmothiit-ruin-14-m113","law_id":"none","why":"no one keeps law: hostile, ruined"}
 {"place_id":"lilmothiit-ruin-19-m110","law_id":"none","why":"no one keeps law: abandoned, ruined"}
 {"place_id":"lilmothiit-ruin-20-m105","law_id":"none","why":"no one keeps law: abandoned, ruined"}
 {"place_id":"lilmothiit-ruin-23-m103","law_id":"none","why":"no one keeps law: hostile, occupied"}
@@ -118,7 +118,7 @@
 {"place_id":"mine-25-m68","law_id":"native","why":"Argonian law, no cell: the Stone-Sleepers of Ayiin"}
 {"place_id":"mine-28-m65","law_id":"native","why":"Argonian law, no cell: the overseer of House Ulvarys"}
 {"place_id":"mine-5-m64","law_id":"native","why":"Argonian law, no cell: a pit-boss and the crew who live on the slope"}
-{"place_id":"mine-m12-m107","law_id":"none","why":"no one keeps law: hostile, occupied"}
+{"place_id":"mine-m12-m107","law_id":"none","why":"no one keeps law: hostile, abandoned"}
 {"place_id":"mine-m17-m106","law_id":"none","why":"no one keeps law: hostile, occupied"}
 {"place_id":"mine-m17-m112","law_id":"none","why":"no one keeps law: hostile, occupied"}
 {"place_id":"mine-m22-m103","law_id":"none","why":"no one keeps law: abandoned, abandoned"}
@@ -135,8 +135,8 @@
 {"place_id":"oju","law_id":"native","why":"Argonian law, no cell: its fishing families"}
 {"place_id":"olvani","law_id":"native","why":"Argonian law, no cell: fishing families, with the two companies' boatmen at the jetty"}
 {"place_id":"orestheia","law_id":"none","why":"no one keeps law: abandoned, ruined"}
-{"place_id":"outlaw-camp-36-m80","law_id":"none","why":"no one keeps law: hostile, occupied"}
-{"place_id":"outlaw-camp-38-m77","law_id":"none","why":"no one keeps law: hostile, occupied"}
+{"place_id":"outlaw-camp-36-m80","law_id":"none","why":"no one keeps law: hostile, inhabited"}
+{"place_id":"outlaw-camp-38-m77","law_id":"none","why":"no one keeps law: hostile, inhabited"}
 {"place_id":"outpost-1-m67","law_id":"native","why":"Argonian law, no cell: the oldest weir-warden"}
 {"place_id":"outpost-1-m75","law_id":"none","why":"no one keeps law: hostile, occupied"}
 {"place_id":"outpost-1-m81","law_id":"none","why":"no one keeps law: hostile, occupied"}
@@ -156,7 +156,7 @@
 {"place_id":"outpost-m1-m61","law_id":"native","why":"Argonian law, no cell: the eldest warden"}
 {"place_id":"outpost-m11-m102","law_id":"native","why":"Argonian law, no cell: a Mine-Burner family above; the last Imperial shift below"}
 {"place_id":"outpost-m11-m63","law_id":"native","why":"Argonian law, no cell: Three lake-wardens of the Veesa-Teeleel"}
-{"place_id":"outpost-m13-m65","law_id":"native","why":"Argonian law, no cell: Dralin Uveran's reed gang"}
+{"place_id":"outpost-m13-m65","law_id":"native","why":"Argonian law, no cell: A Dunmer gang-master and his Owing reed-cutters"}
 {"place_id":"outpost-m13-m79","law_id":"native","why":"Argonian law, no cell: the Hutan-Tzel, under their naheesh"}
 {"place_id":"outpost-m13-m96","law_id":"native","why":"Argonian law, no cell: a Mine-Burner family of hide-workers"}
 {"place_id":"outpost-m14-m89","law_id":"native","why":"Argonian law, no cell: a Naka-Desh family and its three gars"}
@@ -167,7 +167,7 @@
 {"place_id":"outpost-m17-m97","law_id":"native","why":"Argonian law, no cell: four Root-Folk egg-tenders"}
 {"place_id":"outpost-m18-m84","law_id":"native","why":"Argonian law, no cell: Four Naka-Desh"}
 {"place_id":"outpost-m19-m103","law_id":"native","why":"Argonian law, no cell: a Mine-Burner family and their neighbours"}
-{"place_id":"outpost-m2-m79","law_id":"native","why":"Argonian law, no cell: the root-wardens of Helstrom"}
+{"place_id":"outpost-m2-m79","law_id":"native","why":"Argonian law, no cell: Root-Folk wardens of Helstrom, with grave-singers of the Sisei-Xul"}
 {"place_id":"outpost-m20-m77","law_id":"native","why":"Argonian law, no cell: Four Naka-Desh"}
 {"place_id":"outpost-m21-m74","law_id":"native","why":"Argonian law, no cell: the Hutan-Tzel under an elder styled naheesh"}
 {"place_id":"outpost-m22-m98","law_id":"native","why":"Argonian law, no cell: a Naka-Desh river family"}
@@ -195,12 +195,12 @@
 {"place_id":"seafalls-lighthouse","law_id":"native","why":"Argonian law, no cell: a lamp-tender, for the pilots of Seafalls"}
 {"place_id":"shalaia","law_id":"native","why":"Argonian law, no cell: the raft families of Shalaia"}
 {"place_id":"shipwreck-0-m111","law_id":"none","why":"no one keeps law: abandoned, sunken"}
-{"place_id":"shipwreck-25-m111","law_id":"none","why":"no one keeps law: hostile, sunken"}
+{"place_id":"shipwreck-25-m111","law_id":"none","why":"no one keeps law: abandoned, sunken"}
 {"place_id":"shipwreck-25-m95","law_id":"none","why":"no one keeps law: abandoned, ruined"}
 {"place_id":"shipwreck-32-m62","law_id":"none","why":"no one keeps law: abandoned, sunken"}
 {"place_id":"shipwreck-33-m67","law_id":"none","why":"no one keeps law: abandoned, sunken"}
 {"place_id":"shipwreck-35-m71","law_id":"none","why":"no one keeps law: abandoned, sunken"}
-{"place_id":"shipwreck-36-m82","law_id":"none","why":"no one keeps law: friendly, seasonal"}
+{"place_id":"shipwreck-36-m82","law_id":"none","why":"no one keeps law: hostile, ruined"}
 {"place_id":"shipwreck-42-m78","law_id":"none","why":"no one keeps law: abandoned, sunken"}
 {"place_id":"shipwreck-m25-m113","law_id":"none","why":"no one keeps law: abandoned, sunken"}
 {"place_id":"shipwreck-m30-m91","law_id":"none","why":"no one keeps law: abandoned, sunken"}
@@ -233,7 +233,7 @@
 {"place_id":"tribal-camp-m13-m77","law_id":"none","why":"no one keeps law: hostile, occupied"}
 {"place_id":"tribal-camp-m16-m82","law_id":"native","why":"Argonian law, no cell: Six Paatru"}
 {"place_id":"tribal-camp-m18-m91","law_id":"native","why":"Argonian law, no cell: a Paatru family of hunters"}
-{"place_id":"tribal-camp-m2-m68","law_id":"none","why":"no one keeps law: hostile, occupied"}
+{"place_id":"tribal-camp-m2-m68","law_id":"none","why":"no one keeps law: hostile, inhabited"}
 {"place_id":"tribal-camp-m2-m71","law_id":"none","why":"no one keeps law: hostile, occupied"}
 {"place_id":"tribal-camp-m22-m83","law_id":"native","why":"Argonian law, no cell: Six Paatru"}
 {"place_id":"tribal-camp-m7-m80","law_id":"none","why":"no one keeps law: hostile, occupied"}
@@ -249,7 +249,7 @@
 {"place_id":"velothi-ruin-24-m84","law_id":"none","why":"no one keeps law: abandoned, ruined"}
 {"place_id":"velothi-ruin-28-m82","law_id":"none","why":"no one keeps law: abandoned, ruined"}
 {"place_id":"velothi-ruin-28-m92","law_id":"none","why":"no one keeps law: hostile, occupied"}
-{"place_id":"vicrium","law_id":"native","why":"Argonian law, no cell: the gallery-boss Ah-Zish, for the diggers"}
+{"place_id":"vicrium","law_id":"native","why":"Argonian law, no cell: Seafalls families and Aroxhu clay-miners, jointly"}
 {"place_id":"virtluush","law_id":"none","why":"no one keeps law: hostile, ruined"}
 {"place_id":"xi-inou","law_id":"native","why":"Argonian law, no cell: the raft-master's family; a pilot's widow has the theatre"}
 {"place_id":"xibcan","law_id":"native","why":"Argonian law, no cell: the eldest of Xibcan, whichever that is"}

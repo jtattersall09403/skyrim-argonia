@@ -20,7 +20,7 @@ What grows commonest, by share of its plants: reed (19%), lily (15%), kelp (14%)
 
 A mix: the Root-Folk's islet stations, stone-footed farm hamlets in the Stormhold manner, clay-mound people at Marzai, Tumnatu fishers, the Archein garrison at Gysilla and Truowa's Lilmoth-linked merchants. <!-- region_note:lake-ulaish/people -->
 
-The places here belong to The Shadowfen Border (Stormhold) (3 places, about 34 people), The Root-Folk of Helstrom (2 places, about 10 people), Lilmoth and the Murkmire Coast (1 place, about 31 people), The Warden Marches (1 place, about 20 people) and The Clay-Mound People of Aroxhu (Oxhu-Teeleel) (1 place, about 16 people); 1 place carries no culture in the data. <!-- place:region=lake-ulaish -->
+The places here belong to The Shadowfen Border (Stormhold) (3 places, about 20 people), The Root-Folk of Helstrom (2 places, about 10 people), Lilmoth and the Murkmire Coast (1 place, about 31 people), The Warden Marches (1 place, about 20 people) and The Clay-Mound People of Aroxhu (Oxhu-Teeleel) (1 place, about 16 people); 1 place carries no culture in the data. <!-- place:region=lake-ulaish -->
 
 ## Its history, faith, trade and the present
 
@@ -70,23 +70,6 @@ It promises the player: Skill trainer: the captain, a Journeyman trainer in One-
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses dangerous ground; its loot is of the dangerous band. Guards who fight if they are crossed, skeevers below and a fire in the foundations. <!-- place_note:fort-gysilla/dangers --> <!-- place_law:fort-gysilla; place_danger:fort-gysilla -->
 
 The nearest stop is the boat stop at Truowa, 360 m away over water. <!-- travel_approach:fort-gysilla -->
-
-
-### Julo
-
-A hamlet, about 80 m across, sited on riverbank, of The Shadowfen Border (Stormhold). In 4E 201 it is inhabited, held by Aldyne Ulvarys, for House Ulvarys; 20 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:julo -->
-
-The estate is strung along one snail's trail in the shells that it outgrew, and the snail is at the end of it. Six houses in snail shells, along a road of dried silver slime. <!-- place_note:julo/overview --> The hall floor has risen by a hand's breadth at the back since the spring. The snail is waking. Aldyne Ulvarys has told his steward that shells settle, and has moved his own bed to the store, where the salt is. Salt is taken from every guest at the ferry and locked in the store. Only Aldyne Ulvarys knows the whole reason, and he does not give it. <!-- place_note:julo/present --> Aldyne Ulvarys, his steward, four fighters and two overseers. Twelve people work the paddies who are not free to leave. <!-- place_note:julo/people --> House Ulvarys took the bank after the war. The river people had left the shells alone. They told the Dunmer that the owner was at home, and were laughed at. <!-- place_note:julo/history -->
-
-Six coiled shells in a row, each larger than the one before it, the last as high as a temple. The first and smallest shell is the ferry hut. After it come the guards, the kitchen, the store and the overseers. The road then climbs a bank between the paddies to the last shell, which is as large as a temple, with a carved door set into its mouth and Dunmer lamps on each side. A reed shed by the kitchen is where the field workers sleep. The estate is strung along one snail's trail in the shells that it outgrew, and the snail is at the end of it. <!-- place_note:julo/look --> Saltrice, and sap and eggs passed on from the outposts of Helstrom. Fish and mats are bought from the lake. The people in the paddies are paid nothing. <!-- place_note:julo/economy --> A Dunmer ancestor shrine stands in the hall. The people of the paddies lay rice flowers for the snail when they are sent in to clean, and ask it to get up. <!-- place_note:julo/faith -->
-
-Built custom from the kit Woven reed with its Shell set, to an outline of its own. <!-- place_note:julo/source -->
-
-It promises the player: Unique item: the Snail's Door, a shield that blocks far more of each blow, cut from the horn wall at the back of the hall; Boat stop: the ferry raft to and from Helstrom, for 20 gold; Hostile occupants: fighters of the House at the shells and the ferry, who draw on a thief or a freer of slaves (x4), only if its own people are provoked; Boss fight: Aldyne Ulvarys, with a glass sword, in his hall, only if its own people are provoked; Boss chest: the coffers of the House in the cellar, with glass and ebony arms and gold; Dangerous wildlife: crocodiles in the side channels, and rogue Nagas after the rice (x3), 120 m north-west at in the side channels beyond the rice; Lesser treasure: an overseer's locked box in the fourth shell; Common harvestables: saltrice in the paddies (x8); Cooking pot: a cooking pot on the hearth of the kitchen shell; Free bed: a bench to sleep on in the ferry hut. <!-- place_give:julo/0; place_give:julo/1; place_give:julo/2; place_give:julo/3; place_give:julo/4; place_give:julo/5; place_give:julo/6; place_give:julo/7; place_give:julo/8; place_give:julo/9 -->
-
-Law: native law. It meets a visitor as wary (its people live there and fight only a visitor who provokes them: who trespasses, comes armed or refuses their terms). Fights here are deadly (band 4 of 5, foes about level 35), as its record sets them; the calmest way in crosses deadly ground; its loot is of the deadly band. Fighters if they are crossed, crocodiles and Nagas. <!-- place_note:julo/dangers --> <!-- place_law:julo; place_danger:julo -->
-
-It is a boat spoke, kept by raft-masters (a poled raft or a paddled canoe), with passage to Helstrom (1.2 km, 20 gold, 1 hour). No road reaches it. <!-- travel_stop:julo/boat; travel_route:helstrom/julo/boat; road_node:place=julo -->
 
 
 ### Marzai
@@ -191,6 +174,23 @@ Law: native law. It meets a visitor as friendly (its people live there and welco
 The nearest stop is the boat stop at Truowa, 580 m away over water. <!-- travel_approach:outpost-9-m85 -->
 
 
+### Julo
+
+A hamlet, about 80 m across, sited on riverbank, of The Shadowfen Border (Stormhold). In 4E 201 it is inhabited, held by House Ulvarys, the Dunmer house of Thorn that buys Owings, as its saltrice estate; 6 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:julo -->
+
+Julo is House Ulvarys' saltrice estate at the delta where Helstrom's waters spread into the lake. It follows the Stormhold manner of raised stone footings and causeways. <!-- place_note:julo/overview --> In 4E 201 Aldyne Ulvarys, the house's matriarch, has her hall here. The great roll of the Owings that Aldyne Ulvarys and her family have bought lies in the cellar under it. The people whose Owings they own work the saltrice paddies. The house's fighters guard the farmhouses and the ferry. At each Root Talk the house still sends a gift of rice to Helstrom. <!-- place_note:julo/present --> About six residents: Aldyne Ulvarys and her household of Dunmer in the hall, and the house's fighters. About twelve bound workers, Argonians who owe the house their Owings, sleep in the huts by the paddies. <!-- place_note:julo/people --> Its founding is not recorded on any stake. The farm is built in the Stormhold manner, though it lies far inland. Families who left the northern river in the generations after 4E 48 probably set it up and brought stone footings with them. <!-- place_note:julo/history -->
+
+Julo is a string of round-ended farmhouses along a laid-stone causeway, each smaller than the one before, going out into the lake like stepping stones. Six low houses have stone footings and reed-and-mud walls. The causeway passes door to door through five of them; the sixth, the hall, has the causeway beside it and a cellar under it. A few reed huts for the bound workers stand by the paddies. A traveller who walks to the ferry walks through five farm kitchens, and the ferryman knows from their faces what each was cooking. The sixth house, House Ulvarys' hall, stands at the landward end beside the causeway, with its cellar door inside and the house's fighters at its door. <!-- place_note:julo/look --> Saltrice, a ferry toll across the braid and small trade with Helstrom's outposts for sap and eggs. <!-- place_note:julo/economy --> Hist and Sithis at a little roadside tree; Aldyne Ulvarys has a household Ancestor shrine in the hall. <!-- place_note:julo/faith -->
+
+Built custom from the kits Argonian stilt and reed and Red-clay mound, to an outline of its own. <!-- place_note:julo/source -->
+
+It promises the player: Boat stop: the ferryman's raft at the delta crossing; Common harvestables: saltrice (x4); Cooking pot: the farm hearth; Free bed: the ferry hut. <!-- place_give:julo/0; place_give:julo/1; place_give:julo/2; place_give:julo/3 -->
+
+Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Its record sets no fight here; the calmest way in crosses deadly ground; its loot is of the deadly band. A Naga band hunts the delta shallows; crocodiles in the braid; the ferry is the weak point. Grave-robbers have opened a cairn on the near bank. <!-- place_note:julo/dangers --> <!-- place_law:julo; place_danger:julo -->
+
+It is a boat spoke, kept by raft-masters (a poled raft or a paddled canoe), with passage to Helstrom (1.2 km, 20 gold, 1 hour). No road reaches it. <!-- travel_stop:julo/boat; travel_route:helstrom/julo/boat; road_node:place=julo -->
+
+
 ## What ranges it
 
 Slaughterfish in the deep water, boat-robbers and smugglers; the Gysilla toll and Truowa's quarrels are the social hazards. <!-- region_note:lake-ulaish/dangers -->
@@ -209,13 +209,6 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 
 - The three flue-lids have to be shut, from the top one down, before the smoke reaches the straw that people sleep in. <!-- place_note:fort-gysilla/hooks -->
 - The captain has three runaways in his lock-room and would be glad to lose them without being seen to. <!-- place_note:fort-gysilla/hooks -->
-
-**Julo.**
-
-- The people in the paddies are not allowed near the hall this month. <!-- place_note:julo/hooks -->
-- They ask a guest to lay the flowers for them. <!-- place_note:julo/hooks -->
-- The steward has noticed the floor. <!-- place_note:julo/hooks -->
-- He wants to be told why his master sleeps among the salt. <!-- place_note:julo/hooks -->
 
 **Marzai.**
 
@@ -261,3 +254,7 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 - He will need to be told a good many things at breakfast. <!-- place_note:outpost-9-m85/hooks -->
 - Each storey of the willow house grows with one of the family's children, and the storey of the boy who drowned has just put out a leaf. <!-- place_note:outpost-9-m85/overview -->
 - The mother will not have it touched, and the father has not spoken. <!-- place_note:outpost-9-m85/present -->
+
+**Julo.**
+
+- The great roll lies in the cellar under the hall, behind a Master lock; the ferry-rope has been cut twice; a cairn on the nearest firm bank has been opened; a salt trader's body washed up at the paddies. <!-- place_note:julo/hooks -->

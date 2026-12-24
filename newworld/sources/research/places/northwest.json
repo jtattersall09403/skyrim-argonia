@@ -3212,14 +3212,14 @@
   {
    "id": "tribal-camp-m2-m68",
    "name": "Karsh-Naal Camp",
-   "status": "occupied",
-   "held_by": "the Naga warband",
-   "population": 5,
+   "status": "inhabited",
+   "held_by": "Tribeless Naga hired as guards by the Unbound, a sap-takers' cult",
+   "population": 4,
    "footprint_radius_m": 45,
    "siting": "swamp",
    "danger_band_id": "D3",
-   "importance": 4,
-   "summary": "Four tribeless Naga were hired to look after some jars for one night. That was a month ago. They got bored, and thirsty. One has moss down his back now, one has twigs in his crest that flowered last week, and one stands in the creek at dawn with his arms out and cannot say why.",
+   "importance": 2,
+   "summary": "A Naga camp in the marsh south of Stormhold, where the Unbound keep the sap drawn from the Hist by their crews and pay a few tribeless Naga to guard it.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -3242,173 +3242,254 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "The Naga guards have been drinking the sap that they were paid to guard, and leaves are growing out of them. Medium, two tented stilt towers, a fire pit and a longhouse on a knoll.",
+     "text": "Karsh-Naal Camp is a camp of tribeless Naga in the marsh south of Stormhold, hired out to the Unbound as guards. The Naga are the tribeless Argonians of canon who sell their blades to whoever pays; the Unbound use the camp as the store for their crews' sap.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
+       "kind": "uesp",
+       "title": "Lore:Naga",
+       "locator": "Lore:Naga",
+       "url": "https://en.uesp.net/wiki/Lore:Naga"
+      },
+      {
        "kind": "reasoning",
-       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
+       "title": "Naga highwaymen (Lore:Naga); tribal-camp icon S of Stormhold near the Helstrom road (map)"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/hist-and-sap.md",
-       "locator": "story/lore/topics/hist-and-sap.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/tribes.md",
-       "locator": "story/lore/tribes.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: leaves on those who drink too much of it"
+       "kind": "map",
+       "title": "tribal-camp icon S of Stormhold",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       }
      ]
     },
     {
      "aspect": "history",
-     "text": "The longhouse belonged to a family of marsh traders who left no kin. The carved stair below it belonged to an old temple.",
+     "text": "The Naga once lived off the road traffic from Stormhold to Helstrom. When the Unbound came with coin, they took to guarding the sap jars instead.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/hist-and-sap.md",
-       "locator": "story/lore/topics/hist-and-sap.md"
+       "kind": "map",
+       "title": "[Naga Camp] icon (-2,-68)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Naga",
+       "locator": "Lore:Naga",
+       "url": "https://en.uesp.net/wiki/Lore:Naga"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/tribes.md",
+       "title": "tribes.md",
        "locator": "story/lore/tribes.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: leaves on those who drink too much of it"
       }
      ]
     },
     {
      "aspect": "present",
-     "text": "The sap in the jars is running low, and the Unbound's carrier, Keel-Raa, is due to fetch it. Hesseth has been filling the empty jars with creek water. The guards cut each other's leaves every evening, in turn, and do not talk about it.",
+     "text": "A few Naga guards man the camp, standing at the fire by the longhouse. A cage stands at the camp's edge for those who try to leave the Unbound's work.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/hist-and-sap.md",
-       "locator": "story/lore/topics/hist-and-sap.md"
+       "kind": "map",
+       "title": "[Naga Camp] icon (-2,-68)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Naga",
+       "locator": "Lore:Naga",
+       "url": "https://en.uesp.net/wiki/Lore:Naga"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/tribes.md",
+       "title": "tribes.md",
        "locator": "story/lore/tribes.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: leaves on those who drink too much of it"
       }
      ]
     },
     {
      "aspect": "people",
-     "text": "Jeeta-Sakka, Hesseth, Vuxalt and Mazh-Teel, tribeless Naga in the pay of the Unbound, and the fifth in the cellar.",
+     "text": "Tribeless Naga, tall and hard-eyed, who guard for pay and answer to the Unbound; they have no chief of their own.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/hist-and-sap.md",
-       "locator": "story/lore/topics/hist-and-sap.md"
+       "kind": "map",
+       "title": "[Naga Camp] icon (-2,-68)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Naga",
+       "locator": "Lore:Naga",
+       "url": "https://en.uesp.net/wiki/Lore:Naga"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/tribes.md",
+       "title": "tribes.md",
        "locator": "story/lore/tribes.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: leaves on those who drink too much of it"
       }
      ]
     },
     {
      "aspect": "economy",
-     "text": "The Unbound pay the guards in gold. Travellers on the creek are robbed as well.",
+     "text": "The Unbound pay the guards in coin; jars of Hist sap are stacked by the longhouse until the cult's crews carry them on.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/hist-and-sap.md",
-       "locator": "story/lore/topics/hist-and-sap.md"
+       "kind": "map",
+       "title": "[Naga Camp] icon (-2,-68)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Naga",
+       "locator": "Lore:Naga",
+       "url": "https://en.uesp.net/wiki/Lore:Naga"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/tribes.md",
+       "title": "tribes.md",
        "locator": "story/lore/tribes.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: leaves on those who drink too much of it"
       }
      ]
     },
     {
      "aspect": "faith",
-     "text": "Vuxalt has made a shrine of bones to Sithis, the god of change. He asks him every night to stop, and it has not worked.",
+     "text": "The Naga worship Sithis at a shrine of bones; no Hist tree stands in the camp.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/hist-and-sap.md",
-       "locator": "story/lore/topics/hist-and-sap.md"
+       "kind": "map",
+       "title": "[Naga Camp] icon (-2,-68)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Naga",
+       "locator": "Lore:Naga",
+       "url": "https://en.uesp.net/wiki/Lore:Naga"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/tribes.md",
+       "title": "tribes.md",
        "locator": "story/lore/tribes.md"
+      }
+     ]
+    },
+    {
+     "aspect": "look",
+     "text": "Hide tents stand on stilt watch towers and round a cook fire, with bone totems beside them. A timber longhouse stands on a knoll above a fire pit, with jars of sap stacked by its wall, a pole of trophies below it and a cage at the camp's far edge.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "map",
+       "title": "[Naga Camp] icon (-2,-68)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
-       "kind": "extrapolation",
-       "title": "Extrapolation: leaves on those who drink too much of it"
+       "kind": "uesp",
+       "title": "Lore:Naga",
+       "locator": "Lore:Naga",
+       "url": "https://en.uesp.net/wiki/Lore:Naga"
+      },
+      {
+       "kind": "dossier",
+       "title": "tribes.md",
+       "locator": "story/lore/tribes.md"
       }
      ]
     },
     {
      "aspect": "dangers",
-     "text": "Four Naga warriors who attack on sight. The one in the cellar is harmless.",
+     "text": "The guards attack strangers on sight, but they are few and stay by the fire, away from the cage at the edge.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/hist-and-sap.md",
-       "locator": "story/lore/topics/hist-and-sap.md"
+       "kind": "map",
+       "title": "[Naga Camp] icon (-2,-68)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Naga",
+       "locator": "Lore:Naga",
+       "url": "https://en.uesp.net/wiki/Lore:Naga"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/tribes.md",
+       "title": "tribes.md",
        "locator": "story/lore/tribes.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: leaves on those who drink too much of it"
       }
      ]
     },
     {
      "aspect": "hooks",
-     "text": "The fifth guard can tell which tree each jar was stolen from.",
+     "text": "A Naga sap-drawer caged at the camp's edge for trying to leave; jars of Hist sap stacked by the longhouse, more than any camp would need.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/hist-and-sap.md",
-       "locator": "story/lore/topics/hist-and-sap.md"
+       "kind": "map",
+       "title": "[Naga Camp] icon (-2,-68)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
+      },
+      {
+       "kind": "uesp",
+       "title": "Lore:Naga",
+       "locator": "Lore:Naga",
+       "url": "https://en.uesp.net/wiki/Lore:Naga"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/tribes.md",
+       "title": "tribes.md",
        "locator": "story/lore/tribes.md"
-      },
+      }
+     ]
+    },
+    {
+     "aspect": "source",
+     "text": "Its main source, Ree-An-Wo (King of the Murkmire), is an Argonian camp of hide tents and hide fences on cypress platforms and walkways by water, with no interior. Its dark hide tents, bedrolls, campfire and cook spot make up the Naga camp. Its cypress platforms are the watch towers. A Xanmeer ruin stands in the middle of the camp and the Naga loot chest stands by the cook fire. The longhouse and its cellar come from Dushnikh Yal. This is the Naga longhouse, where the pay and the stolen goods lie, on a knoll at the camp's east edge; old Xanmeer steps lead up to it. Only Ree-An-Wo's low cypress decks are used at Highwater, set beside its weir. Ayiin is rebuilt in squared stone. Karsh-Naal is made from the whole camp with its watch towers, with bone totems and trophies added. Added to the source are a fire pit before the longhouse, the stacked jars of sap by the longhouse wall, a pole of trophies, a long metal cage at the camp's west edge and a covered boat on the creek bank. Still to add: nothing the record promises.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "reasoning",
+       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
+      }
+     ]
+    },
+    {
+     "aspect": "idea",
+     "text": "Karsh-Naal Camp is a camp of tribeless Naga who once robbed the road and now guard stolen Hist sap for the Unbound's coin, and the cage at the edge of the camp is for any of them who tries to leave.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: leaves on those who drink too much of it"
+       "title": "the place's character, from its record and the living-towns study",
+       "locator": "docs/design/town-character.md"
+      }
+     ]
+    },
+    {
+     "aspect": "conflict",
+     "text": "Vuxalt tends the bone shrine and believes that the Naga should guard for Sithis and not for coin. Hesseth counts the Unbound's jars and tells him to stay quiet about it.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "extrapolation",
+       "title": "the place's character, from its record and the living-towns study",
+       "locator": "docs/design/town-character.md"
+      }
+     ]
+    },
+    {
+     "aspect": "arrival",
+     "text": "The guards attack a stranger on sight, so the player sees the camp first from the marsh: Jeeta-Sakka at the fire by the longhouse, the jars stacked by its wall and the cage at the far edge.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "extrapolation",
+       "title": "the place's character, from its record and the living-towns study",
+       "locator": "docs/design/town-character.md"
       }
      ]
     }
@@ -3423,25 +3504,14 @@
    "gives": [
     {
      "kind": "combat-foes",
-     "detail": "four tribeless Naga, at the fire pit, by the longhouse and on the towers",
-     "count": 1,
+     "detail": "two hired Naga guards, one at the fire by day and one asleep in the longhouse; Hesseth, who counts the jars, and old Vuxalt of the bone shrine, who fight beside them with their knives; one more at the fire with the quest",
+     "count": 5,
      "reward": "treasure"
     },
     {
      "kind": "treasure",
-     "detail": "the guards' pay and stolen goods in the longhouse cellar, and a chest beside the cook fire",
-     "count": 1
-    },
-    {
-     "kind": "harvest-rare",
-     "detail": "Hist sap left in the Glazed Urns stacked beside the longhouse, for healing potions",
-     "count": 1
-    },
-    {
-     "kind": "unique-item",
-     "detail": "the Guard's Fruit, eaten once for a full healing, given by the rooted Naga in the cellar",
-     "count": 1,
-     "sharp": true
+     "detail": "the guards' pay and stolen goods in the longhouse",
+     "count": 2
     }
    ],
    "demographics": {
@@ -3451,8 +3521,7 @@
      "ArgonianRace": 4
     },
     "why": {}
-   },
-   "place_kind_id": "tribal-camp"
+   }
   },
   {
    "id": "slough-point",
@@ -5683,13 +5752,13 @@
    "symbol_id": "icon.camp",
    "culture_id": "stone-grey",
    "status": "inhabited",
-   "held_by": "Dralin Uveran's reed gang",
+   "held_by": "A Dunmer gang-master and his Owing reed-cutters",
    "population": 4,
    "footprint_radius_m": 50,
    "siting": "inland",
    "danger_band_id": "D2",
-   "importance": 3,
-   "summary": "The work barge at Ashgate Landing was built of willow cut too green, and the willow is still alive. There are catkins on the masts and moorhens nesting in the rigging. Three nights ago it was tied up in the pool with a new gang in the hold. This morning it had put down roots into the mud, and it will not be going anywhere else.",
+   "importance": 1,
+   "summary": "A camp on the river west of Loriasel where reed-cutters serve the Owing, a debt counted in days of work. The old road post's stone hut still stands there. A work barge lies moored at the landing.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -5705,173 +5774,187 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "The barge that brought the player here is still alive, with twigs on its walls, leaves on its masts and its first roots in the mud. Small, with a sprouting work barge at a jetty, a stone hut, a few hide tents and stacks of cut reed.",
+     "text": "Ashgate Landing is a camp of Owing reed-cutters on the river west of Loriasel. The gangs serve their days of the Owing cutting reed for Stormhold's mat-makers. The barge that brings each gang lies moored at the landing. The camp still bears the name of the road post whose stone hut stands there.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
+       "kind": "dossier",
+       "title": "the Owing, the marsh's sentence of owed work",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      },
+      {
        "kind": "reasoning",
-       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
+       "title": "the main quest's plot, quests 1 to 4 (story/design/quests/lines/main-plot.md; owner's story explorer notes of 2026-11-17, notes 3 and 10)"
       },
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "docs/design/wonders.md",
-       "locator": "docs/design/wonders.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: bog willow sawn green for a hull that goes on growing"
+       "kind": "map",
+       "title": "outpost icon W of Loriasel on the road",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       }
      ]
     },
     {
      "aspect": "history",
-     "text": "An Imperial road post stood here, and the hut is what is left of it. The gangs came for the reed. The barge has worked this river for two years.",
+     "text": "The Vicecanons, Stormhold's civil magistrates, ran a road post here on the Slough Point road. When the toll moved to Slough Point, they gave the post over to the reed gangs. The gangs' barges can reach it up the river from the sea.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "docs/design/wonders.md",
-       "locator": "docs/design/wonders.md"
+       "kind": "reasoning",
+       "title": "the river at the post is joined to the sea (water raster, 2026-11-17)"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: bog willow sawn green for a hull that goes on growing"
+       "title": "argonia-4e201-state.md",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
       }
      ]
     },
     {
      "aspect": "present",
-     "text": "The branches have been there since the barge was new, but it has never rooted before. The gang-master wants the roots cut. Naa-wulm, who has the axe, has sat down on the landing and will not do it. The gang lays the first reed of each month on the water for the dead. Every morning the last cutter to get up has to trim the ceiling.",
+     "text": "Two Argonians serving their days of the Owing and their cook work the reed beds along the river under a Dunmer gang-master. The barge's hold is where a new gang sleeps until the gang-master takes its names onto his roll.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
+       "title": "the Owing, the marsh's sentence of owed work",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
       },
       {
-       "kind": "dossier",
-       "title": "docs/design/wonders.md",
-       "locator": "docs/design/wonders.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: bog willow sawn green for a hull that goes on growing"
+       "kind": "reasoning",
+       "title": "the main quest's plot, quests 1 to 4 (story/design/quests/lines/main-plot.md; owner's story explorer notes of 2026-11-17, notes 3 and 10)"
       }
      ]
     },
     {
      "aspect": "people",
-     "text": "Dralin Uveran, a Dunmer, is the gang-master. Okeeh cooks, Naa-wulm is the oldest cutter and Hara-Jeel came on the same barge as the player.",
+     "text": "A Dunmer gang-master, Dralin Uveran, a cook named Okeeh and two Argonian reed-hands, each serving days of the Owing.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
+       "title": "the Owing, the marsh's sentence of owed work",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
       },
       {
-       "kind": "dossier",
-       "title": "docs/design/wonders.md",
-       "locator": "docs/design/wonders.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: bog willow sawn green for a hull that goes on growing"
+       "kind": "reasoning",
+       "title": "the main quest's plot, quests 1 to 4 (story/design/quests/lines/main-plot.md; owner's story explorer notes of 2026-11-17, notes 3 and 10)"
       }
      ]
     },
     {
      "aspect": "economy",
-     "text": "Cut reed goes by boat to the mat-makers of Stormhold.",
+     "text": "Cut reed goes downriver to Stormhold's mat-makers by barge. The cook sells the gang's food in the barge's hold, where she cooks and sleeps: cooked fish and stew that restore a tired body, dried fish and salted meat for the road, a few healing potions bought in Jal-Veesa, and cooking herbs, which an alchemist can use too.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
        "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "docs/design/wonders.md",
-       "locator": "docs/design/wonders.md"
+       "title": "the Owing, the marsh's sentence of owed work",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
       },
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: bog willow sawn green for a hull that goes on growing"
+       "title": "argonia-4e201-state.md",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
       }
      ]
     },
     {
      "aspect": "faith",
-     "text": "The cutters thank the reed before they cut it. Naa-wulm says that a plank with leaves on it is a tree and has to be asked.",
+     "text": "The cutters lay the first reed of each month on the river for those who died here. It is the camp's sole mark of worship.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "docs/design/wonders.md",
-       "locator": "docs/design/wonders.md"
-      },
-      {
        "kind": "extrapolation",
-       "title": "Extrapolation: bog willow sawn green for a hull that goes on growing"
+       "title": "argonia-4e201-state.md",
+       "locator": "story/lore/extrapolation/argonia-4e201-state.md"
+      }
+     ]
+    },
+    {
+     "aspect": "look",
+     "text": "A low stone hut stands on the river bank, with the cutters' hide tents, bundled reed stacked by the landing and a work barge moored in the pool below the camp.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "reasoning",
+       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
+      },
+      {
+       "kind": "reasoning",
+       "title": "the main quest's plot, quests 1 to 4 (story/design/quests/lines/main-plot.md; owner's story explorer notes of 2026-11-17, notes 3 and 10)"
       }
      ]
     },
     {
      "aspect": "dangers",
-     "text": "None by the landing, on the jetty or in the camp. The water beyond the last square of cut reed is another matter.",
+     "text": "The camp and its landing are safe. The river's mudcrabs and crocodiles stay on the wild banks, well away from both.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "docs/design/wonders.md",
-       "locator": "docs/design/wonders.md"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: bog willow sawn green for a hull that goes on growing"
+       "kind": "reasoning",
+       "title": "the main quest's plot, quests 1 to 4 (story/design/quests/lines/main-plot.md; owner's story explorer notes of 2026-11-17, notes 3 and 10)"
       }
      ]
     },
     {
      "aspect": "hooks",
-     "text": "Dralin will let one of the gang go free if the roots are cut. The blue flames in the marsh at night stand in straight lines, and Okeeh warns the player to stay away from them.",
+     "text": "The barge's hold locks from outside, and a new gang waits in it until the gang-master frees them. The gang-master keeps a strongbox with the easiest of locks in the hut, and its key hangs on his belt.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/material-culture.md",
-       "locator": "story/lore/topics/material-culture.md"
+       "kind": "reasoning",
+       "title": "the main quest's plot, quests 1 to 4 (story/design/quests/lines/main-plot.md; owner's story explorer notes of 2026-11-17, notes 3 and 10)"
+      }
+     ]
+    },
+    {
+     "aspect": "source",
+     "text": "Its main source is Military Camp Hjaalmarch Imperial. The whole camp comes from it: six Imperial hide tents round a cook's fire and spit, pitched on a level floor cut into the bank. The Legion's war table, smithy and field hospital are left out. The stone hut and its one room come from Baan Malur (Journey to Baan Malur), a house of dark stone under reed thatch. The barge is Black Marsh & Valenwood's Imperial ship (Black Marsh.esm, hull 0ShipImperial, 29.3 m long and 10.1 m in the beam by its bounds). Its furnished hold, the interior cell 01dock3to4, lies behind a door in its waist. The ship lies moored along the pool's east bank at its own waterline with its keel in the river mud. A Raven Rock jetty, laid level with its rail, joins it to the bank. For 200 m around the hut, the river is 29 to 41 m wide, and the pool west-north-west of the hut is 81 m across and about 3.8 m deep. Still to add: nothing; the camp, the barge and its hold, the hut and its room, the reed and the strongbox are built.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "reasoning",
+       "title": "the place's source places and what they hold (python3 -m tools.newworld.place_card --mined; out/newworld/sources/mined)"
       },
       {
-       "kind": "dossier",
-       "title": "docs/design/wonders.md",
-       "locator": "docs/design/wonders.md"
-      },
+       "kind": "reasoning",
+       "title": "barge measured 2026-11-17: tools/argonia_world/esm.py OBND of ImperialShip01Base; out/newworld/water_classified.png and terrain/heightmap.npy"
+      }
+     ]
+    },
+    {
+     "aspect": "idea",
+     "text": "Ashgate Landing is a camp of Argonians serving out their Owing. The barge that brought them lies moored at the landing, where they can see it every day. They cut reed for a Dunmer who cuts none himself.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
       {
        "kind": "extrapolation",
-       "title": "Extrapolation: bog willow sawn green for a hull that goes on growing"
+       "title": "the place's character, from its record and the living-towns study",
+       "locator": "docs/design/town-character.md"
+      }
+     ]
+    },
+    {
+     "aspect": "conflict",
+     "text": "Dralin Uveran counts the bundles. The cutters count the days they still owe, but they never say so to his face.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "extrapolation",
+       "title": "the place's character, from its record and the living-towns study",
+       "locator": "docs/design/town-character.md"
+      }
+     ]
+    },
+    {
+     "aspect": "arrival",
+     "text": "At the start of the game the player wakes in the barge's hold, meets Okeeh at her spit pot and is then freed by Dralin Uveran on the landing. A player who comes later by the road sees the cutters wading the reed beds and Dralin Uveran watching them from the door of the stone hut.",
+     "tier": "EXTRAPOLATED",
+     "sources": [
+      {
+       "kind": "extrapolation",
+       "title": "the place's character, from its record and the living-towns study",
+       "locator": "docs/design/town-character.md"
       }
      ]
     }
@@ -5886,45 +5969,39 @@
    "gives": [
     {
      "kind": "trader-general",
-     "detail": "Okeeh, behind her table in the hold, sells hot stew, dried fish, a few healing potions, cooking herbs, torches and a fishing spear",
+     "detail": "the cook's stall in the barge's hold: cooked fish and stew that restore health, dried fish and salted meat for the road, a few healing potions bought in Jal-Veesa, and cooking herbs that are alchemy ingredients",
      "count": 1
     },
     {
      "kind": "free-bed",
-     "detail": "a hammock in the hold",
+     "detail": "a bench in the hut",
      "count": 1
     },
     {
      "kind": "cooking-pot",
-     "detail": "a cooking pot over the cook's fire in the middle of the tents",
+     "detail": "the cook's fire among the tents",
      "count": 1
     },
     {
      "kind": "harvest-common",
-     "detail": "cut reed, willow bark and moorhens' eggs round the landing",
-     "count": 1
+     "detail": "sedge and swamp fungus on the reed beds",
+     "count": 2
     },
     {
      "kind": "treasure",
-     "detail": "the strongbox beside the hammock in the gang-master's hut, with his ring and two scrolls",
+     "detail": "the gang-master's strongbox in the hut",
      "count": 1
-    },
-    {
-     "kind": "unique-item",
-     "detail": "the Green Stave, a mace in leaf that takes a little health from whatever it hits, given by Naa-wulm on the landing",
-     "count": 1,
-     "sharp": true
     }
    ],
    "demographics": {
-    "basis": "planned",
-    "reasoning": "The cutters are Argonians working off debts; the gang-master is a Dunmer.",
+    "basis": "as-built",
+    "reasoning": "Ashgate Landing is a work camp of the Owing: three Argonians serve their days under a Dunmer gang-master, as its record says. The owner ruled the places drafted before this plan fine as they stand.",
     "counts": {
      "ArgonianRace": 3,
      "DarkElfRace": 1
     },
     "why": {
-     "DarkElfRace": "Dralin Uveran, gang-master of the landing"
+     "DarkElfRace": "Dralin Uveran, the gang-master who runs the reed gang's days and keeps the strongbox key: a Dunmer of the Stormhold frontier, the region's oldest outsider people."
     }
    },
    "the_state": {
@@ -8591,226 +8668,152 @@
    "id": "ayleid-ruin-m18-m71",
    "name": "Anutasil",
    "status": "ruined",
-   "held_by": "ghosts of the tree's Ayleid gardeners",
+   "held_by": "Wild",
    "population": 0,
    "footprint_radius_m": 60,
    "siting": "swamp",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "A tree of polished marble stands over the pools with four thousand leaves of blue crystal, and they light one after another as the evening comes on. The elves copied a living Hist with great care. They stood under the copy for a generation and asked it questions, and it said nothing. That was a very long time ago. High on the north side, among the crystal, there is now one leaf that is green and soft.",
+   "summary": "A small Barsaebic ayleid ruin in the western marsh, white arches in the reeds.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "The Ayleids carved a Hist out of white marble so that they could ask it questions, and at last it has begun to answer. Small, one white tree of stone on a mound in a black swamp.",
+     "text": "Anutasil is a Barsaebic Ayleid hall in the western marsh, the furthest west of their halls in the province. According to the lore, the Barsaebics ruled parts of Blackwood after 1E 198. The name is of Ayleid form.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "reasoning",
-       "title": "authored in the overhaul of the minor places (owner, 2026-12-24)"
+       "kind": "uesp",
+       "title": "Lore:Black Marsh",
+       "locator": "Lore:Black Marsh",
+       "url": "https://en.uesp.net/wiki/Lore:Black_Marsh",
+       "section": "History"
+      },
+      {
+       "kind": "map",
+       "title": "Ayleid-ruin icon in the western marsh",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/topics/history-timeline.md",
-       "locator": "story/lore/topics/history-timeline.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/hist-and-sap.md",
-       "locator": "story/lore/topics/hist-and-sap.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/loading-facts.json",
-       "locator": "story/lore/loading-facts.json"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: the marble copy, that the cut root has grown into it, and that it holds its gardeners' ghosts"
+       "title": "lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
       }
      ]
     },
     {
      "aspect": "history",
-     "text": "Ayleids driven east from Cyrodiil in the First Era raised the tree with Argonian slaves. When the marble would not speak, the head gardener cut a root from a living Hist and chained it here to teach the stone. He and his gardeners died that night, and the root has not let their ghosts go.",
-     "tier": "EXTRAPOLATED",
+     "text": "Barsaebic Ayleids reached Blackwood after 1E 198, and Anutasil is one of the halls abandoned in the western marsh.",
+     "tier": "CANON_EXPLICIT",
      "sources": [
       {
        "kind": "dossier",
-       "title": "story/lore/topics/history-timeline.md",
-       "locator": "story/lore/topics/history-timeline.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/topics/hist-and-sap.md",
-       "locator": "story/lore/topics/hist-and-sap.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/loading-facts.json",
-       "locator": "story/lore/loading-facts.json"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: the marble copy, that the cut root has grown into it, and that it holds its gardeners' ghosts"
+       "title": "lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
       }
      ]
     },
     {
      "aspect": "present",
-     "text": "A second leaf is opening. The ghost of a gardener stands under it with a stone watering can. Naka-Desh fishermen put the tree a riddle whenever they go by. It has never answered a fisherman, and they enjoy trying.",
+     "text": "The hall of the ruin in the western marsh is sunk under the water. The people who live nearby avoid it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/history-timeline.md",
-       "locator": "story/lore/topics/history-timeline.md"
+       "kind": "map",
+       "title": "Ayleid-ruin icon (-18,-71)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/topics/hist-and-sap.md",
-       "locator": "story/lore/topics/hist-and-sap.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/loading-facts.json",
-       "locator": "story/lore/loading-facts.json"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: the marble copy, that the cut root has grown into it, and that it holds its gardeners' ghosts"
+       "title": "lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
       }
      ]
     },
     {
      "aspect": "people",
-     "text": "None alive. The gardeners' ghosts are still at work.",
+     "text": "Anutasil has no residents. Umpholo reed-cutters see its arches from their flats and stay away from it. Now and then a traveller bound for Meliton sleeps in the wood on top of its arches.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/history-timeline.md",
-       "locator": "story/lore/topics/history-timeline.md"
+       "kind": "map",
+       "title": "Ayleid-ruin icon (-18,-71)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/topics/hist-and-sap.md",
-       "locator": "story/lore/topics/hist-and-sap.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/loading-facts.json",
-       "locator": "story/lore/loading-facts.json"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: the marble copy, that the cut root has grown into it, and that it holds its gardeners' ghosts"
+       "title": "lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
       }
      ]
     },
     {
      "aspect": "economy",
-     "text": "None. Umpholo's reed-cutters used to sell leaves that fell. None has fallen for years.",
+     "text": "The old Ayleid hall now lies unused under the black water, its roof an arm's length below the surface.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/history-timeline.md",
-       "locator": "story/lore/topics/history-timeline.md"
+       "kind": "map",
+       "title": "Ayleid-ruin icon (-18,-71)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/topics/hist-and-sap.md",
-       "locator": "story/lore/topics/hist-and-sap.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/loading-facts.json",
-       "locator": "story/lore/loading-facts.json"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: the marble copy, that the cut root has grown into it, and that it holds its gardeners' ghosts"
+       "title": "lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
       }
      ]
     },
     {
      "aspect": "faith",
-     "text": "The elves prayed to the Ten Ancestors and to anything else that might answer.",
+     "text": "Fragments of an Ayleid shrine lie among the standing arches and the roots of the trees on top of them.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/history-timeline.md",
-       "locator": "story/lore/topics/history-timeline.md"
+       "kind": "map",
+       "title": "Ayleid-ruin icon (-18,-71)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/topics/hist-and-sap.md",
-       "locator": "story/lore/topics/hist-and-sap.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/loading-facts.json",
-       "locator": "story/lore/loading-facts.json"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: the marble copy, that the cut root has grown into it, and that it holds its gardeners' ghosts"
+       "title": "lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
       }
      ]
     },
     {
      "aspect": "dangers",
-     "text": "Ghosts with files and shears, a few at a time. Snakes lie in the water of the last hall. There is a dry way along its wall.",
+     "text": "In the flooded ruin there are undead guardians and giant snakes.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/history-timeline.md",
-       "locator": "story/lore/topics/history-timeline.md"
+       "kind": "map",
+       "title": "Ayleid-ruin icon (-18,-71)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/topics/hist-and-sap.md",
-       "locator": "story/lore/topics/hist-and-sap.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/loading-facts.json",
-       "locator": "story/lore/loading-facts.json"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: the marble copy, that the cut root has grown into it, and that it holds its gardeners' ghosts"
+       "title": "lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
       }
      ]
     },
     {
      "aspect": "hooks",
-     "text": "The reed-cutters at Umpholo see a white light over the swamp at night and will say where it is. One of the Unbound, whom the player let live, knows a riddle that is answered by the soft leaf. One question in the root hall has been scratched out by the person who cut it.",
+     "text": "Umpholo reed-cutters say a white light moves in the flooded hall at night, and a Welkynd stone lies on the stair below the water.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
-       "kind": "dossier",
-       "title": "story/lore/topics/history-timeline.md",
-       "locator": "story/lore/topics/history-timeline.md"
+       "kind": "map",
+       "title": "Ayleid-ruin icon (-18,-71)",
+       "locator": "newworld/sources/maps/PT3-map-Black_Marsh.png"
       },
       {
        "kind": "dossier",
-       "title": "story/lore/topics/hist-and-sap.md",
-       "locator": "story/lore/topics/hist-and-sap.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "story/lore/loading-facts.json",
-       "locator": "story/lore/loading-facts.json"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "Extrapolation: the marble copy, that the cut root has grown into it, and that it holds its gardeners' ghosts"
+       "title": "lost-peoples.md",
+       "locator": "story/lore/topics/lost-peoples.md"
       }
      ]
     }
@@ -8825,40 +8828,28 @@
    "gives": [
     {
      "kind": "combat-foes",
-     "detail": "the ghosts of the Ayleid gardeners in the root hall, who take a stranger for a runaway slave",
-     "count": 1,
-     "reward": "treasure"
-    },
-    {
-     "kind": "treasure",
-     "detail": "silver tools, welkynd stones and a bag of cut crystal leaves, on benches in the root hall",
-     "count": 1
+     "detail": "Ayleid undead guardians",
+     "count": 4,
+     "reward": "boss-chest"
     },
     {
      "kind": "combat-creature",
-     "detail": "giant snakes in the flooded half of the lowest hall",
-     "count": 1,
+     "detail": "giant snakes in the flooded hall",
+     "count": 2,
      "reward": "boss-chest"
     },
     {
      "kind": "combat-boss",
-     "detail": "the ghost of the head gardener, beside the chained root",
+     "detail": "a ghost-knight in the drowned hall",
      "count": 1,
-     "reward": "unique-item"
-    },
-    {
-     "kind": "unique-item",
-     "detail": "the Fallen Leaf, on the block by the chained root",
-     "count": 1,
-     "sharp": true
+     "reward": "boss-chest"
     },
     {
      "kind": "boss-chest",
-     "detail": "a chest in the gardeners' store, up a dry stair behind the lowest hall",
+     "detail": "in the drowned hall, reached by swimming",
      "count": 1
     }
-   ],
-   "place_kind_id": "ayleid-ruin"
+   ]
   }
  ]
 }

@@ -233,7 +233,7 @@ get the sack of Coldbrine salt for the spikes from him at Thorn's west gate; Gam
 Okan-Zeel makes the player a Stake-Keeper. She has heard of the *Silt Bride*: if her captain's log names the
 Cardruhns, the Vicecanon of Thorn can close their stall in the market.
 
-**7. The Slaver's Log** (The Silt Bride, a slaver brig off Thorn; Thorn, the grassland border city). The
+**7. The Slaver's Log** (Wreck of the Silt Bride, a slaver brig off Thorn; Thorn, the grassland border city). The
 order teaches Waterbreathing; an Argonian player has no need of it. The brig lies on the sea floor a short swim off
 Thorn's coast, ringed by slaughterfish (the broken hull is Pilgrims Trench in Skyrim, a ship hull of 48 pieces on a
 rocky shore, and the inside is Icerunner, another Skyrim ship, whose one real interior is a hold of crates, barrels
@@ -333,7 +333,7 @@ waiting on the quay and speaks first (section 6).
 
 **13. Under the Well** (Kaochalit, a ruined Velothi settlement on the mesa south of Tsonac). The order teaches Sun
 Fire (Restoration, Dawnguard's). Kaochalit is a walk from Tsonac's boat stop. A Dunmer herbalist tends a bench in the
-outer tomb, and he is the house's watch (the design has the outer tomb as the one house that keeps its roof, with
+outer tomb, and she is the house's watch (the design has the outer tomb as the one house that keeps its roof, with
 the herbalist in it). The lower halls are full of the flu-dead,
 and Morvayn has raised a priestess of Mephala to guard the hall under the well (the design has the stair under the
 well-house going down to Velothi tomb halls, with the hall
@@ -437,7 +437,7 @@ player plays one line or the other.
 | Joxhi | the buried Ayleid hall, with three of the house's men and the bundle of Tazhul's stakes | 5. Drag-Marks to Joxhi | The player takes the stakes by force or stealth. | the diggers tell them of the hall; a marker on the hall |
 | Helstrom | the tree-minders' hall (an added interior built from King of the Murkmire's Hist-root pieces) with its arcane enchanter, Okan-Zeel, the order's enchanter and an urn niche | 5 to 10, and the ending | The order's mother hall: ranks, teaching and the urn. | its door shows its name; markers |
 | Balormaak | the raised Velothi captain in the tower crypt, with the house's cache and its letter (the record's crypt and boss) | 6. Grave-Iron | The player kills the captain with grave-iron and finds the letter. | Ayiin's children speak of torches; a marker on the cellars |
-| The Silt Bride | the drowned captain's strongbox in the topmost cabin, its key on him, holding the log | 7. The Slaver's Log | The player takes the log. | a marker on the wreck; the log is a named thing |
+| Wreck of the Silt Bride | the drowned captain's strongbox at the stern-cabin end of the ship's one interior (Icerunner's), its key on him, holding the log | 7. The Slaver's Log | The player takes the log. | a marker on the wreck; the log is a named thing |
 | Thorn | the Vicecanon's factor in the Vicecanons' hall, and the Cardruhns' stall in the market square, which closes after quest 7 | 7. The Slaver's Log | The player hands over the log, and the stall shuts. | markers; the stall's trader and goods switched off |
 | The Spine | the hired Naga, a chest with an expert lock in the seer's den holding the urn, and Neeja apart at the landing | 8. The Empty Niche | The player takes the urn and hears Neeja. | a marker on the camp, then on Neeja; she speaks first |
 | Sethiral | the humming door with the bound ghost behind it, the house's stakes and the store-keeper with the spider key (the record's door and ghost) | 9. The Humming Door | The player opens the door and takes the key. | Yina's eldest tells them; a marker on the ruin |

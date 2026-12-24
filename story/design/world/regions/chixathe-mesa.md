@@ -20,7 +20,7 @@ What grows commonest, by share of its plants: boulder (18%), dry tree (15%), und
 
 No single culture: Stone-Sleepers, Root-Folk, Agaceph, Sedge-Wardens and Clay-Mound families, with Sarpa to the west. <!-- region_note:chixathe-mesa/people -->
 
-The places here belong to The Stone-Sleepers of Tsonac (Tsona-Kaleel) (6 places, about 33 people), The Root-Folk of Helstrom (2 places, about 8 people), The Warden Marches (1 place, about 10 people), The Clay-Mound People of Aroxhu (Oxhu-Teeleel) (1 place, about 8 people), The Agaceph (1 place, about 7 people) and The Sedge-Wardens of Jal-Veesa (Veesa-Teeleel) (1 place, about 4 people); 4 places carry no culture in the data. <!-- place:region=chixathe-mesa -->
+The places here belong to The Stone-Sleepers of Tsonac (Tsona-Kaleel) (6 places, about 33 people), The Root-Folk of Helstrom (2 places, about 8 people), The Clay-Mound People of Aroxhu (Oxhu-Teeleel) (1 place, about 8 people), The Warden Marches (1 place, about 10 people), The Agaceph (1 place, about 7 people) and The Sedge-Wardens of Jal-Veesa (Veesa-Teeleel) (1 place, about 4 people); 4 places carry no culture in the data. <!-- place:region=chixathe-mesa -->
 
 ## Its history, faith, trade and the present
 
@@ -37,23 +37,6 @@ Law here, place by place: 10 under native law, 5 under no law and 1 under foreig
 ## Its places
 
 Each place below says what its record promises the player, how it is reached, and what it is to be built from: its allocated source place, quoted as the source mining describes it, and the next most similar sources. The mining counts a source's buildings, interiors and people and names its piece families; how many of each kind of building it holds the data does not say.
-
-### Fort Chalkmoth
-
-A fort, about 120 m across, sited on hilltop, of The Warden Marches. In 4E 201 it is garrisoned, held by the Archwardens' garrison under Sakeeus-Wan; 10 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:fort-chalkmoth -->
-
-A black tree as tall as the keep is drawn on its white walls, and the soldiers who draw it do so in their sleep. Large, a chalk keep that is broad at the head and narrow at the waist, with a black tree drawn on it from foot to roof. <!-- place_note:fort-chalkmoth/overview --> Last night they stopped drawing branches. A dark mark has been started low on the waist, and by its shape it is the top of a root. Soldiers are tied to their bunks by one ankle with a slip knot. They undo it in their sleep. <!-- place_note:fort-chalkmoth/present --> The wall captain, the smith who is also quartermaster, a gaoler and seven soldiers. <!-- place_note:fort-chalkmoth/people --> The Legion built it out of the hill, and the secession emptied it. The Archwardens' men took it over with its gaol. The drawing began in the cells a year ago and came upstairs in the spring. <!-- place_note:fort-chalkmoth/history -->
-
-A white mass as broad as a hall balanced on a waist half as wide, with a low wall and a gatehouse round its foot. The gatehouse opens on a yard of bare chalk. Stairs cut in the waist go up to the keep hall, which is in the broad part and has windows on every side. Barracks and smithy stand along the north wall, and a trapdoor behind the barracks has a barrel in front of it. Ropes hang down the outside of the keep, where the sleepers climb. A black tree as tall as the keep is drawn on its white walls, and the soldiers who draw it do so in their sleep. <!-- place_note:fort-chalkmoth/look --> Flour and pay come from the Archwardens. Spearheads and clay pots come up from Noota-Nara. <!-- place_note:fort-chalkmoth/economy --> The garrison has no Hist here and goes down to Noota-Nara's. That tree has a burnt side, and the tree on the keep has none, so it is a drawing of some other Hist. <!-- place_note:fort-chalkmoth/faith -->
-
-Built custom from the kit Imperial frontier (the Gideon kit) with its fort set, to an outline of its own. <!-- place_note:fort-chalkmoth/source -->
-
-It promises the player: Skill trainer: Archery, Journeyman, the wall captain Sakeeus-Wan, on the wall walk; Blacksmith trader: the smith Theyne Indarys sells arms and mail in the smithy by the north wall; Grindstone: a grindstone in the smithy; Workbench: an armour workbench in the smithy; Free bed: a bunk in the barracks; Unique item: the Long Charcoal, a staff of paralysis, at the bottom of the last prison gallery; Hostile occupants: three Sarpa raiders dug in below the west wall, 90 m west at the western approach under the broken tower; Lesser treasure: the raiders' sack of stolen spearheads and silver. <!-- place_give:fort-chalkmoth/0; place_give:fort-chalkmoth/1; place_give:fort-chalkmoth/2; place_give:fort-chalkmoth/3; place_give:fort-chalkmoth/4; place_give:fort-chalkmoth/5; place_give:fort-chalkmoth/6; place_give:fort-chalkmoth/7 -->
-
-Law: foreign law, with cells at Fort Chalkmoth. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are deadly (band 4 of 5, foes about level 35), as its record sets them; the calmest way in crosses dangerous ground; its loot is of the deadly band. Sarpa raiders on the west side. The soldiers stop visitors at the cellar stair. <!-- place_note:fort-chalkmoth/dangers --> <!-- place_law:fort-chalkmoth; place_danger:fort-chalkmoth -->
-
-The nearest stop is the boat stop at Noota-Nara, 170 m away across the marsh on foot. Roads run from it to Skull Kiln (track, 330 m east), Oxayo (track, 880 m north-west), Yuvexa (track, 1.0 km east), Joxhi (track, 1.2 km south-east), Daystone Cut (track, 1.4 km north-east) and Inoja (track, 1.7 km south-east). <!-- travel_approach:fort-chalkmoth; road_node:place=fort-chalkmoth -->
-
 
 ### Noota-Nara
 
@@ -72,21 +55,21 @@ Law: native law. It meets a visitor as friendly (its people live there and welco
 It is a boat spoke, kept by raft-masters (a poled raft or a paddled canoe), with passage to Inoja (860 m, 15 gold, 1 hour). Roads run from it to Hirecan (track, 930 m west), Tazhul (track, 980 m south-east), Joxhi (track, 1.2 km south-east), Aroxhu (track, 1.4 km south-west), Yuvexa (track, 1.8 km east) and Inoja (track, 2.0 km south-east). <!-- travel_stop:noota-nara/boat; travel_route:inoja/noota-nara/boat; road_node:place=noota-nara -->
 
 
-### Vorannuhl
+### Fort Chalkmoth
 
-A Cantemiric Velothi ruin, about 180 m across, sited on inland, of The Stone-Sleepers of Tsonac (Tsona-Kaleel). In 4E 201 it is ruined, held by the plague-dead, with Hesh-Var's raiders in the yard; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:velothi-ruin-23-m73 -->
+A fort, about 120 m across, sited on hilltop, of The Warden Marches. In 4E 201 it is garrisoned, held by The Archwardens' garrison, ex-Archein families; 10 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:fort-chalkmoth -->
 
-Seven towers fell in one night, met head to head and stuck, and the way up through them is now sideways. Large, a cone of seven black towers leaning together at the top, with one more lying flat and the lower halls sunk into the hillside. <!-- place_note:velothi-ruin-23-m73/overview --> Hesh-Var's raiders have the outer yard and the Bronze Key. They opened the vault once, saw the wraith who was standing in it and locked it again. They have not decided what to do next. The household dined in order of birth, eldest at the top of the table. They are still sitting that way, and the chairs have been bolted to what is now the floor. <!-- place_note:velothi-ruin-23-m73/present --> None alive but the raiders in the yard. <!-- place_note:velothi-ruin-23-m73/people --> Built by a lord of the Cantemiric Velothi, struck by the Flu in 2E 560 and thrown down the same winter. The household in the towers had already died at the table. <!-- place_note:velothi-ruin-23-m73/history -->
+Fort Chalkmoth is an Imperial fort whose name follows the Legion's '-moth' style. In 4E 201 it serves as a toll and watch post across the mesa. <!-- place_note:fort-chalkmoth/overview --> A dozen at most man it. They take a toll on the chalk carts that leave the mesa and watch the Sarpa to the west. <!-- place_note:fort-chalkmoth/present --> Argonian garrison families of old Archein lines, with a Dunmer quartermaster. <!-- place_note:fort-chalkmoth/people --> The Empire built it to guard the chalk and limestone working beside it. The Legion left at the secession (4E 5-10). Since then an ex-Archein family has had charge of the keys in the Archwardens' name. <!-- place_note:fort-chalkmoth/history -->
 
-Seven black shafts leaning into a single point like a hunters' tent of poles, and an eighth lying in three lengths along the slope. The outer yard and the ruin's door are level, being on rock. The three lengths of the eighth tower lie round it. The longest is hollow and can be walked from its broken mouth, on the slope below, to its other end behind the raiders' fire, and the shortest can be walked along the top. A shrine to Mephala with an empty hook stands on the yard wall over a few old graves. Inside, a hall half sunk in the hill leads to the feet of the towers. The third one can be entered. The player walks up it along what was its wall, over doorways that are now pits with planks on them, past a bed bolted to the ceiling, and comes out at the crown where all seven meet: seven rooms broken into one, tables, chairs, bronze racks and windows at every angle, with the sky coming in between. Seven towers fell in one night, met head to head and stuck, and the way up through them is now sideways. <!-- place_note:velothi-ruin-23-m73/look --> Its bronze arrowheads turn up in Noota-Nara, where the hunters pay well and ask little. <!-- place_note:velothi-ruin-23-m73/economy --> The lord had a chapel to Mephala with its altar on the ceiling. It was built like that, as a spider would like it. <!-- place_note:velothi-ruin-23-m73/faith -->
+Chalkmoth is dead white. Dust from the pit has covered it from the gate to the tower, and it stands on the brown mesa like a tooth. A gatehouse, a yard and a square keep are set in a line back from the edge, with the barracks on the left and the watch tower on the right. The old prison is below the keep, and its old passage comes up under a trapdoor in the yard. Behind the barracks a trapdoor comes up in the yard from the prison, and the dust on it is always disturbed. <!-- place_note:fort-chalkmoth/look --> The garrison of Fort Chalkmoth lives on tolls from the mesa road and on a share of the chalk that its carters take on to Thorn. <!-- place_note:fort-chalkmoth/economy --> No Hist; the garrison goes to Noota-Nara's tree for hatching and burial. <!-- place_note:fort-chalkmoth/faith -->
 
-Built custom from the kits Velothi stone and Wild Deep, to an outline of its own. <!-- place_note:velothi-ruin-23-m73/source -->
+Built custom from the kits Imperial frontier (the Gideon kit) with its fort set and Imperial Workings, to an outline of its own. <!-- place_note:fort-chalkmoth/source -->
 
-It promises the player: Hostile occupants: Hesh-Var and three Sarpa raiders in the outer yard, one with a bow on the fallen tower; Dangerous wildlife: the household's plague-dead, bare Velothi skeletons in bronze, in the deep halls; Boss fight: the Lord of Vorannuhl, a wraith, before the Household's Hoard; Boss chest: the Household's Hoard at the back of the bronze-doored vault, with vakka gold, bronze and gems; Gold hoard: the household's money in seven jars round the hoard; Unique item: the Upright Blade, a greatsword that takes health from an enemy and gives it to its bearer, on its point in the crown of the towers; Lesser treasure: bronze arrowheads by the hundred, still racked, in the armoury at the crown. <!-- place_give:velothi-ruin-23-m73/0; place_give:velothi-ruin-23-m73/1; place_give:velothi-ruin-23-m73/2; place_give:velothi-ruin-23-m73/3; place_give:velothi-ruin-23-m73/4; place_give:velothi-ruin-23-m73/5; place_give:velothi-ruin-23-m73/6 -->
+It promises the player: Blacksmith trader: the Dunmer quartermaster in his store in the keep: iron and steel arms, arrows; Grindstone: in the yard; Workbench: in the yard; Skill trainer: Archery, Journeyman, the wall captain who watches the Sarpa and sits in the keep's hall off watch; Free bed: a bunk in the barracks, and a bed with benches in the keep's hall; Hostile occupants: Sarpa raiders on the western approach (x3); Lesser treasure: an Imperial strongbox in the quartermaster's store. <!-- place_give:fort-chalkmoth/0; place_give:fort-chalkmoth/1; place_give:fort-chalkmoth/2; place_give:fort-chalkmoth/3; place_give:fort-chalkmoth/4; place_give:fort-chalkmoth/5; place_give:fort-chalkmoth/6 -->
 
-Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is lethal (band 5 of 5, foes about level 50); the calmest way in crosses dangerous ground; its loot is of the lethal band. Raiders, plague-dead and a wraith, and the fall between the third tower and the crown. <!-- place_note:velothi-ruin-23-m73/dangers --> <!-- place_law:velothi-ruin-23-m73; place_danger:velothi-ruin-23-m73 -->
+Law: foreign law, with cells at Fort Chalkmoth. It meets a visitor as wary (its people live there and fight only a visitor who provokes them: who trespasses, comes armed or refuses their terms). Fights here are deadly (band 4 of 5, foes about level 35), as its record sets them; the calmest way in crosses dangerous ground; its loot is of the deadly band. The garrison guards the walls and the road. Sarpa raids come to its western approach. The gaoler turns away all who try to go down the prison stair. <!-- place_note:fort-chalkmoth/dangers --> <!-- place_law:fort-chalkmoth; place_danger:fort-chalkmoth -->
 
-The nearest stop is the boat stop at Noota-Nara, 450 m away across the marsh on foot. No road reaches it. <!-- travel_approach:velothi-ruin-23-m73; road_node:place=velothi-ruin-23-m73 -->
+The nearest stop is the boat stop at Noota-Nara, 170 m away across the marsh on foot. Roads run from it to Skull Kiln (track, 330 m east), Oxayo (track, 880 m north-west), Yuvexa (track, 1.0 km east), Joxhi (track, 1.2 km south-east), Daystone Cut (track, 1.4 km north-east) and Inoja (track, 1.7 km south-east). <!-- travel_approach:fort-chalkmoth; road_node:place=fort-chalkmoth -->
 
 
 ### Ayiin
@@ -176,17 +159,17 @@ The nearest stop is the rootworm stop at Aroxhu, 910 m away across the marsh on 
 
 ### Kaochalit
 
-A Cantemiric Velothi ruin, about 140 m across, sited on inland, of The Stone-Sleepers of Tsonac (Tsona-Kaleel). In 4E 201 it is occupied, held by House Cardruhn of Thorn; 5 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:kaochalit -->
+A Cantemiric Velothi ruin, about 140 m across, sited on inland, of The Stone-Sleepers of Tsonac (Tsona-Kaleel). In 4E 201 it is occupied, held by House Cardruhn, a Dunmer house of necromancers, and its bound dead; 5 people live there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:kaochalit -->
 
-Inside the ring of houses a gardener waters forty dead people, planted upright to the chest in black soil. Medium, a ring of black houses with their windows walled up, round a sunken garden bed. <!-- place_note:kaochalit/overview --> A hole has been dug in the fourth row with a peg beside it. The name on the peg is that of a living woman in Thorn. He gives each one a name when it goes in, and he will not sell one to a buyer whose hands are dirty. Members of the house who visit bring him seedlings and wipe their feet. <!-- place_note:kaochalit/present --> A gardener who is also the house's herbalist, and four of the house who come in turn. <!-- place_note:kaochalit/people --> The Velothi walled up their windows in 2E 560 to shut the Flu out, and it was in there with them. A stone-carver of Tsonac was the last to work here, and he left his chisel. <!-- place_note:kaochalit/history -->
+Kaochalit is a ruin of the Cantemiric Velothi, the Dunmer settlers of the eastern coast, on the mesa top south of Tsonac. House Cardruhn's necromancers live in it and work the dead of its lower halls. <!-- place_note:kaochalit/overview --> A Dunmer herbalist in the outer tomb is the house's watch. Necromancers of the house work in the lower halls, binding the flu-dead. Their master, Morvayn, sits in the hall under the well with a risen priestess of Mephala at his side. <!-- place_note:kaochalit/present --> Five living people of House Cardruhn live here. They are the herbalist of the outer tomb, three necromancers and Morvayn Cardruhn, master of the house. <!-- place_note:kaochalit/people --> Dunmer dissidents settled here in the First or Second Era, and the Knahaten Flu emptied the town in 2E 560. The Stone-Sleepers of the mesa avoided its halls. Morvayn Cardruhn bought the ruin's dead late in the Third Era, as he bought living Argonians, and made the hall under the well his seat. <!-- place_note:kaochalit/history -->
 
-A closed black ring like a crown lying on a hill, all blind walls outside, and over it a round tomb whose roof gapes like a split fig. Twelve houses back on to one another round the bed, with a single covered passage in on the south side. Planks go between the rows. The gardener lives in the outer tomb, which has a roof, an alchemy bench and a kettle. On the north side the well-house stands over a stair. A nursery bed near it has small ones in it, and he does not talk about that. Inside the ring of houses a gardener waters forty dead people, planted upright to the chest in black soil. <!-- place_note:kaochalit/look --> Mushrooms for Thorn's apothecaries, sold as mesa-grown. The dead go to the house's own halls by night. <!-- place_note:kaochalit/economy --> The chapel is the Webspinner's. The gardener prays to the bed. <!-- place_note:kaochalit/faith -->
+Kaochalit is a wheel of roofless houses round one well, all of their doors facing inward, with a light where there should not be one. Eleven black stone houses stand in a circle at the mesa's edge with their doors facing inward. Ten have no roof; the eleventh, the outer tomb, still has its roof and a lamp, and the herbalist watches from it. The court between them is laid with graves, some freshly turned. The well-house in the middle covers the stair. The well's stair goes down into the mesa to Velothi tomb halls with ash pits, burial urns and low mist, and the hall under the well lies at their end. <!-- place_note:kaochalit/look --> Once a mason town; now the house's seat, where its necromancers bind the dead whom its traders sell as servants and guards. Tsonac's quarrymen take dressed stone from the outer wall and do not go further in. <!-- place_note:kaochalit/economy --> The Cantemiric Velothi followed Mephala, and shrine marks of the web still stand in the lower halls. The house's priestess is one of the old priests, raised. <!-- place_note:kaochalit/faith -->
 
-Built custom from the kits Velothi stone and Root and Sap (the Root-Roads), to an outline of its own. <!-- place_note:kaochalit/source -->
+Built custom from the kit Velothi stone, to an outline of its own. <!-- place_note:kaochalit/source -->
 
-It promises the player: Hostile occupants: House Cardruhn's necromancers and hired swords round the bed; Dangerous wildlife: the bound dead in the rows and in the halls below, all bare Velothi skeletons; Boss fight: the crowned priestess of Mephala, a Velothi skeleton raised in her veil, in the chapel under the well; Boss chest: House Cardruhn's store of gold, black soul gems and an ebony mace, beside the priestess; Unique item: the Gardener's Sickle, which traps souls, stuck upright in the nursery bed; Rare harvestable: lamp-blue mushrooms from the planted dead; Lesser treasure: alchemist's stores and potions in the outer tomb. <!-- place_give:kaochalit/0; place_give:kaochalit/1; place_give:kaochalit/2; place_give:kaochalit/3; place_give:kaochalit/4; place_give:kaochalit/5; place_give:kaochalit/6 -->
+It promises the player: Hostile occupants: the house's necromancers in the lower halls (x3); Lesser treasure: the necromancers' tomes and reagents in their workroom; Dangerous wildlife: the bound flu-dead, skeletons and ghosts, in the lower halls (x6); Boss fight: a Velothi priestess of Mephala, risen in the hall under the well; Boss chest: the house's chest in the hall under the well; Rare harvestable: glowing and white cap fungus in the cellars (x4). <!-- place_give:kaochalit/0; place_give:kaochalit/1; place_give:kaochalit/2; place_give:kaochalit/3; place_give:kaochalit/4; place_give:kaochalit/5 -->
 
-Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is lethal (band 5 of 5, foes about level 50); the calmest way in crosses dangerous ground; its loot is of the lethal band. The house's necromancers and swordsmen, and the planted dead, who climb out of the bed when they give the word. <!-- place_note:kaochalit/dangers --> <!-- place_law:kaochalit; place_danger:kaochalit -->
+Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is lethal (band 5 of 5, foes about level 50); the calmest way in crosses dangerous ground; its loot is of the lethal band. The herbalist raises the alarm. The flu-dead, skeletons and ghosts bound by the house, fill the lower halls, and the necromancers fight with them. The risen priestess guards the hall under the well. Loose stone and rockfall traps lie on the stair. <!-- place_note:kaochalit/dangers --> <!-- place_law:kaochalit; place_danger:kaochalit -->
 
 The nearest stop is the boat stop at Tsonac, 290 m away across the marsh on foot. Roads run from it to Skull Kiln (track, 510 m south). <!-- travel_approach:kaochalit; road_node:place=kaochalit -->
 
@@ -240,6 +223,23 @@ It promises the player: Hostile occupants: House Cardruhn's hired men on the lan
 Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever has moved in (beasts, the dead) attacks, or it lies empty). What lives inside is deadly (band 4 of 5, foes about level 35); the calmest way in crosses wild ground; its loot is of the deadly band. Skeletons walk the harness hall, hired men stand on the lips above, and there is a long drop between. <!-- place_note:balormaak/dangers --> <!-- place_law:balormaak; place_danger:balormaak -->
 
 The nearest stop is the boat stop at Inoja, 830 m away across the marsh on foot. Roads run from it to Ayiin (track, 730 m north-west), Marshgate Watch (track, 930 m north), Ysan (track, 1.1 km north-east), Yuva-Goli (track, 1.1 km east), The Weapon Mat (track, 1.9 km south) and Arorha (track, 1.9 km south-east). <!-- travel_approach:balormaak; road_node:place=balormaak -->
+
+
+### Vorannuhl
+
+A Cantemiric Velothi ruin, about 180 m across, sited on inland, of The Stone-Sleepers of Tsonac (Tsona-Kaleel). In 4E 201 it is ruined, held by a Sarpa warband in the outer yard; the flu-dead and their wraith lord below; nobody lives there. It is not built yet: its size and number of people here are early estimates, set by the place as it is designed and built. <!-- place:velothi-ruin-23-m73 -->
+
+Vorannuhl is a Velothi town of the east, half sunk into the mesa's south slope. Its fallen towers stand above; its deep halls run far into the mesa. The hunters of Noota-Nara call it by this name. <!-- place_note:velothi-ruin-23-m73/overview --> A Sarpa warband shelters in the outer yard and leaves bones there. One of them carries a key of Velothi bronze taken from the ruin. Below, the flu-dead of the household are unquiet. <!-- place_note:velothi-ruin-23-m73/present --> The ruin is empty of the living but for four Sarpa raiders who shelter in the outer yard. <!-- place_note:velothi-ruin-23-m73/people --> The Knahaten Flu emptied the town in 2E 560. It lies too far from any road to have been scavenged. The priests of the last Argonian king hid one of their three seal-stones in its deepest hall, where the household's lord had been laid to rest. <!-- place_note:velothi-ruin-23-m73/history -->
+
+Vorannuhl is four towers, three lying down and one standing, all pointing the same way, as if they had been felled by one stroke. The fallen towers divide the outer yard into rooms, and the raiders camp between them. The deep halls behind are half sunk in the slope, of darker stonework than the northern ruins. The deep halls are thick with fungus and open at last into rough cave passages and the vault with its bronze-locked door. <!-- place_note:velothi-ruin-23-m73/look --> Once a river-quay market; now a ruin with uncollected goods and no trade. <!-- place_note:velothi-ruin-23-m73/economy --> The Velothi followed Mephala. The hunters of Noota-Nara believe that the Hist-guarded land beyond is worse than the ruin itself. <!-- place_note:velothi-ruin-23-m73/faith -->
+
+Built custom from the kits Velothi stone and Wild Deep, to an outline of its own. <!-- place_note:velothi-ruin-23-m73/source -->
+
+It promises the player: Hostile occupants: a Sarpa warband sheltering in the outer yard (x4); Lesser treasure: the Sarpa's spoils in the outer yard; Dangerous wildlife: the flu-dead of the household, skeletons and ghosts, in the deep halls (x8); Boss fight: the household's lord, a Velothi wraith in the vault opened by the bronze key; Boss chest: boss chest in the vault; Gold hoard: the household's hoard in the vault. <!-- place_give:velothi-ruin-23-m73/0; place_give:velothi-ruin-23-m73/1; place_give:velothi-ruin-23-m73/2; place_give:velothi-ruin-23-m73/3; place_give:velothi-ruin-23-m73/4; place_give:velothi-ruin-23-m73/5 -->
+
+Law: no law. It meets a visitor as hostile (held by people who attack on sight: outlaws, raiders, a warband). What lives inside is lethal (band 5 of 5, foes about level 50); the calmest way in crosses dangerous ground; its loot is of the lethal band. The Sarpa shoot at travellers they take for robbers. The flu-dead, skeletons and ghosts of the household, fill the deep halls. The household's lord, a Velothi wraith, guards the vault. <!-- place_note:velothi-ruin-23-m73/dangers --> <!-- place_law:velothi-ruin-23-m73; place_danger:velothi-ruin-23-m73 -->
+
+The nearest stop is the boat stop at Noota-Nara, 450 m away across the marsh on foot. No road reaches it. <!-- travel_approach:velothi-ruin-23-m73; road_node:place=velothi-ruin-23-m73 -->
 
 
 ### Daystone Cut
@@ -316,7 +316,7 @@ Dangerous away from roads: Sarpa raiders, Velothi undead and cliff falls. <!-- r
 
 Away from roads and towns its baseline is dangerous (band 3 of 5, foes about level 20). Its ground, cell by cell: 17% wild, 45% dangerous and 38% deadly. <!-- region:chixathe-mesa; cell:region=chixathe-mesa -->
 
-Places that fight a visitor: Vorannuhl (hostile, lethal: ruined, held by Hesh-Var and three Sarpa raiders in the outer yard, one with a bow on the fallen tower); Hanaxi Roost (hostile, lethal: occupied: the Hanaxi warband of the Sarpa); Sahlpesh Cave (hostile, lethal: occupied: the Sahlpesh warband of the Sarpa); Kaochalit (hostile, lethal: occupied: House Cardruhn of Thorn); Balormaak (abandoned, deadly: ruined; what moved in: House Cardruhn's hired men on the landing stages, one with a bow; Velothi skeletons and skeevers in the harness hall; the raised Velothi captain, a bare skeleton in bronze, in the crypt under the far tower). <!-- place_danger:velothi-ruin-23-m73; place_danger:tribal-camp-12-m71; place_danger:cave-11-m71; place_danger:kaochalit; place_danger:balormaak -->
+Places that fight a visitor: Hanaxi Roost (hostile, lethal: occupied: the Hanaxi warband of the Sarpa); Sahlpesh Cave (hostile, lethal: occupied: the Sahlpesh warband of the Sarpa); Kaochalit (hostile, lethal: occupied: House Cardruhn, a Dunmer house of necromancers, and its bound dead); Balormaak (abandoned, deadly: ruined; what moved in: House Cardruhn's hired men on the landing stages, one with a bow; Velothi skeletons and skeevers in the harness hall; the raised Velothi captain, a bare skeleton in bronze, in the crypt under the far tower); Vorannuhl (hostile, lethal: ruined, held by a Sarpa warband sheltering in the outer yard). <!-- place_danger:tribal-camp-12-m71; place_danger:cave-11-m71; place_danger:kaochalit; place_danger:balormaak; place_danger:velothi-ruin-23-m73 -->
 
 ## Hooks the data already holds
 
@@ -326,14 +326,6 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 
 - The Cantemiric Velothi settled the east of Black Marsh before the Knahaten Flu of 2E 560-603 killed them; their ruins at Kaochalit, Balormaak and Vorannuhl stand on the mesa. <!-- region_note:chixathe-mesa/history -->
 
-**Fort Chalkmoth.**
-
-- The captain sleeps in a helm lined with lime plaster, and he is the one man who has never drawn. <!-- place_note:fort-chalkmoth/hooks -->
-- He would like to know why it works. <!-- place_note:fort-chalkmoth/hooks -->
-- A runaway from Thorn's plantations is hiding behind the barracks and has not dared to sleep. <!-- place_note:fort-chalkmoth/hooks -->
-- The Legion built it out of the hill, and the secession emptied it. <!-- place_note:fort-chalkmoth/history -->
-- That tree has a burnt side, and the tree on the keep has none, so it is a drawing of some other Hist. <!-- place_note:fort-chalkmoth/faith -->
-
 **Noota-Nara.**
 
 - Fire salts lie in the Sarpa roost on the mesa edge. <!-- place_note:noota-nara/hooks -->
@@ -341,12 +333,14 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 - A hunter will buy bronze arrowheads from Vorannuhl. <!-- place_note:noota-nara/hooks -->
 - The last breath of the dragon that Noota-Nara killed is still burning in the smithy, and it is now the size of a candle flame. <!-- place_note:noota-nara/overview -->
 
-**Vorannuhl.**
+**Fort Chalkmoth.**
 
-- Two sons of the chief of the Hanaxi lie dead in the deep halls with their wings on. <!-- place_note:velothi-ruin-23-m73/hooks -->
-- Yuvexa's silent boy wears a bronze ring from these towers that a Sarpa gave him, so there is a way in from the air. <!-- place_note:velothi-ruin-23-m73/hooks -->
-- Hesh-Var's raiders have the outer yard and the Bronze Key. <!-- place_note:velothi-ruin-23-m73/present -->
-- None alive but the raiders in the yard. <!-- place_note:velothi-ruin-23-m73/people -->
+- A garrison captain whose chalk cart and its driver vanished on the western road. <!-- place_note:fort-chalkmoth/hooks -->
+- The old Legion prison below the keep stays locked. <!-- place_note:fort-chalkmoth/hooks -->
+- A gaoler of the Toh-Reel-Ka, not of the garrison, stands at its door. <!-- place_note:fort-chalkmoth/hooks -->
+- The carters say they hear moaning from it at night. <!-- place_note:fort-chalkmoth/hooks -->
+- A trapdoor in the yard behind the barracks, hidden from the walls, opens on the prison's old passage. <!-- place_note:fort-chalkmoth/hooks -->
+- The passage's ladder comes up into the guardroom at the foot of the prison stair. <!-- place_note:fort-chalkmoth/hooks -->
 
 **Ayiin.**
 
@@ -383,11 +377,10 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 
 **Kaochalit.**
 
-- The hunters at the Warm Seed have seen its torches. <!-- place_note:kaochalit/hooks -->
-- Quarrymen from Tsonac at the outer wall hear knocking behind it, evenly spaced, at about the height of a man's chest. <!-- place_note:kaochalit/hooks -->
-- A Tsonac mason would like his grandfather's chisel back. <!-- place_note:kaochalit/hooks -->
-- The gardener has heard that Oxayo has a sick child and has asked, kindly, how sick. <!-- place_note:kaochalit/hooks -->
-- He gives each one a name when it goes in, and he will not sell one to a buyer whose hands are dirty. <!-- place_note:kaochalit/present -->
+- A back way into the hall, a door at the foot of the old well, opens to a key which the herbalist carries. <!-- place_note:kaochalit/hooks -->
+- A Tsonac mason's grandfather's chisel lies in the cellars where he dropped it when the dead rose. <!-- place_note:kaochalit/hooks -->
+- The house's bill of sale for the town's dead lies on Morvayn's table. <!-- place_note:kaochalit/hooks -->
+- Dunmer dissidents settled here in the First or Second Era, and the Knahaten Flu emptied the town in 2E 560. <!-- place_note:kaochalit/history -->
 
 **Skull Kiln.**
 
@@ -406,6 +399,12 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 - An Ayiin child dropped her egg-charm down a cellar and will not say which. <!-- place_note:balormaak/hooks -->
 - A smith of Thorn will pay for the chest of bronze in the harness hall. <!-- place_note:balormaak/hooks -->
 - The letters on the string are between two people who both had the Flu. <!-- place_note:balormaak/hooks -->
+
+**Vorannuhl.**
+
+- The Sarpa raider with the bronze key; the bronze arrowheads still racked in the high tower's armoury, for which the hunters of Noota-Nara pay; and the seal-stone in the deepest hall. <!-- place_note:velothi-ruin-23-m73/hooks -->
+- The ruin is empty of the living but for four Sarpa raiders who shelter in the outer yard. <!-- place_note:velothi-ruin-23-m73/people -->
+- The Knahaten Flu emptied the town in 2E 560. <!-- place_note:velothi-ruin-23-m73/history -->
 
 **Daystone Cut.**
 

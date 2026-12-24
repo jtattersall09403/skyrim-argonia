@@ -114,9 +114,12 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     minor, place, _ = discovery.load()
     only = None
-    if a.base:
+    if not a.base:
+        stand = discovery.kept()    # signed-off places keep their names, whatever gave them
+        minor = {i: r for i, r in minor.items() if i not in stand}
+    else:
         old = discovery.records(a.base)
-        only = {i for i, r in minor.items() if any(r.get(k) != old.get(i, {}).get(k) for k in ("name", "name_from"))}
+        only = {i for i, r in minor.items() if any(r.get(k) != old.get(i, {}).get(k) for k in ("name", "name_from"))} - discovery.kept()
     bad = check(minor, place, only)
     print("\n".join(bad))
     print(f"place names: {len(minor) if only is None else len(only)} read, {len(bad)} fault(s)")

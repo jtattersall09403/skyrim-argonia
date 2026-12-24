@@ -50,7 +50,7 @@ cellars by lamplight, and the city started calling us the ones who bring a lamp 
 **What the player is shown.** Cases climb from a stolen pay chest to murder. Late in Act II the player finds three
 killings done with one clean cut by people who leave nothing behind. The arbiter says the Shadowscales are gone and
 the last of them died this year in Skyrim. Then Orrel-Sakka, the first voice of Lilmoth's merchant council, is found
-dead on his own boat landing at the Silt-Orrel Ballroom.
+dead on his own boat landing at Silt-Orrel Estate.
 
 **What is true.** The Shadowscales never ended. The Shadowscale who died in Skyrim this year, Veezara, was real
 (`topics/sithis-nisswo-shadowscales.md:4`, `:85`). The word that he was the last was spread by the order itself, as
@@ -260,7 +260,7 @@ boatman sails there.
 
 From here the cases are killings. In quest 9 the structure begins to break.
 
-**5. The Pilot's Bar** (Archon, the eastern harbour city; the Tidewarden, a cog aground north of Archon). An
+**5. The Pilot's Bar** (Archon, the eastern harbour city; Wreck of the Tidewarden, a cog aground north of Archon). An
 Archon pilot has been found drowned in the harbour. Marcella teaches the player Throw Noise before they go. The
 suspects are the daughter of the Khajiit captain whose cog the pilot ran onto the bar years ago, a rival pilot, and
 a fence on the lower wharves (the design has a brick arcade of warehouses on the quay with stilt houses above it).
@@ -362,9 +362,10 @@ hatchlings from the Dark Brotherhood. She will not hear any case against them. *
 Lilmoth brings word that Orrel-Sakka is dead. Marcella takes the case herself, pays 500 gold and sends the player to
 Silt-Orrel, a walk north of Lilmoth's harbour.
 
-**12. The Night at Silt-Orrel** (the Silt-Orrel Ballroom, a rice estate north of Lilmoth; Lilmoth). The grand case. Two
+**12. The Night at Silt-Orrel** (Silt-Orrel Estate, a rice estate north of Lilmoth; Lilmoth). The grand case. Two
 Lampbearers and the family's guards watch the estate. Orrel-Sakka was found at dawn on his own boat landing, by the
-woven reed post, and the family carried him into the planter's house (the design has a planter's barrel-roofed ballroom on brick arches in a pond, with a boathouse, a storehouse, and a landing with its woven reed post). There are four suspects. Orrel-Sakka's cousin
+woven reed post, and the family carried him into the planter's house (the design has a planter's hall on a brick
+undercroft of five arches; the landing and its reed post are added). There are four suspects. Orrel-Sakka's cousin
 is back from his service in an Archwarden fort and wants a share of the boats. Lucan Vetrix paid gold for the
 hatchlings that the boats carried. A thief robbed the estate that
 night. The fourth is the killer. The journal says: "Look at the
@@ -524,7 +525,7 @@ Lampbearers drop every case against the Eelskins and take no new one. The player
 | Lilmoth | a guar butcher in the market | 3. The Missing Guar | The butcher names the seller. | a marker on the market |
 | Dunhallow | the walled cellar's door with its boards pried loose, two of the record's unrested dead inside, the steward's chest in the great house (an Apprentice lock) with the planters' strongbox and an axe | 4. The Walled Cellar | The player proves the steward robbed the cellar and killed the watchman. | the journal names the cellar and the house; markers |
 | Archon | the fence's store on the lower wharves with a watchman before it and the pilot's bloody knife inside | 5. The Pilot's Bar | The player draws off the watchman and finds the knife. | a marker on the store |
-| The Tidewarden | the captain's strongbox on the broken lower deck (an Apprentice lock) with the logbook (in the place's record) | 5. The Pilot's Bar | The player takes the logbook past the mudcrabs. | a marker on the wreck |
+| Wreck of the Tidewarden | the captain's strongbox on the broken lower deck (an Apprentice lock) with the logbook (in the place's record) | 5. The Pilot's Bar | The player takes the logbook past the mudcrabs. | a marker on the wreck |
 | The Giant's Chair | the stolen cart at the camp's edge with two of the salvager's cousins, and the foreman | 6. The Lost Cart | The player finds the cart and the foreman's word. | markers on the camp's edge and the camp |
 | Lujei Ferry | the ferryman's body in the reeds by the landing, and the outlaw's boat hidden further in | 7. The Ferryman | The player follows Clairvoyance to the boat. | a marker on the landing; the spell shows the way |
 | Lujei | the kinsman's house with the boat-hook (an Adept lock), and the full toll-box | 7. The Ferryman | The player finds the weapon. | a marker on the village |
@@ -533,7 +534,7 @@ Lampbearers drop every case against the Eelskins and take no new one. The player
 | Mir-Xal | the toll-man's house (an Adept lock) with the travellers' things | 9. The Road Watcher | The player recovers what was stolen. | his key; a marker |
 | Fort Halfwall | the boat-builder in the armoury of the upper hall, the lookout on the north wall and smugglers in the yard (in the place's record) | 10. Come Quietly | The player brings him in or kills him. | he speaks first; a marker on the upper hall |
 | Tarak Shan | the west xanmeer past the serpent's den, with a hatchling's practice blade, a brass chain link and the sale-notes | 11. The Clean Kills | The player finds the Shadowscales' sign. | a marker on the ruin; named things |
-| the Silt-Orrel Ballroom | the body in the planter's house with the torn chain, blood by the landing's reed post, the storehouse's picked lock and empty salvage chest, the guard at the guardhouse, two Lampbearers on watch | 12. The Night at Silt-Orrel | The player reads the scene. | the journal names the house, landing and storehouse; markers on each |
+| Silt-Orrel Estate | the body in the planter's house with the torn chain, blood by the landing's reed post, the storehouse's picked lock and empty salvage chest, the guard at the guardhouse, two Lampbearers on watch | 12. The Night at Silt-Orrel | The player reads the scene. | the journal names the house, landing and storehouse; markers on each |
 | Lilmoth | Lucan Vetrix's room at the stilt-hall tavern (an Expert lock) with the Listener's letter; a boatman at the harbour | 12. The Night at Silt-Orrel | The player learns what Orrel-Sakka took a share of. | a marker on the tavern and the harbour |
 | Blackrose | the boardwalk fence | 12. The Night at Silt-Orrel | The fence names Meris-Keth. | a marker on the boardwalks |
 | Meris-Keth | Drips-From-Eaves in the headman's hall with the smugglers' captain, and three Shadowscales on the walkways, switched on when he has spoken | 13. The Witness in the Dead Village | The witness speaks; the Shadowscales attack. | a marker on the hall; Drips-From-Eaves speaks first |

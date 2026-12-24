@@ -303,7 +303,7 @@
    "mode": "boat",
    "operator": "sea-coaster",
    "rank": "spoke",
-   "why": "Skeith Isle is its own worldspace, reached only by boat (owner, #111). Arorha's boatmen land at the south-west beach below Hollow Tide, where the smugglers' own boats come in (merchants line, quest 7). The boat and its crew at the beach are Arorha's, not the camp's. Nobody is protected: if the crew die, the boat on the beach still takes the player across, so a cleared camp never strands the player."
+   "why": "Skeith Isle is its own worldspace, reached only by boat (owner, #111). Arorha's boatmen land at the south-west beach below Hollow Tide Camp, where the smugglers' own boats come in (merchants line, quest 7). The boat and its crew at the beach are Arorha's, not the camp's. Nobody is protected: if the crew die, the boat on the beach still takes the player across, so a cleared camp never strands the player."
   },
   {
    "place": "korydon",
@@ -719,7 +719,7 @@
    "a": "arorha",
    "b": "outlaw-camp-36-m80",
    "mode": "boat",
-   "why": "The crossing to Skeith Isle from Arorha's quay to the south-west beach below Hollow Tide, open from the start for the fare: the one way onto the isle and off it (owner, #111; merchants 6 and 7, pirates 7, the main quest's eleventh)."
+   "why": "The crossing to Skeith Isle from Arorha's quay to the south-west beach below Hollow Tide Camp, open from the start for the fare: the one way onto the isle and off it (owner, #111; merchants 6 and 7, pirates 7, the main quest's eleventh)."
   }
  ],
  "remote": [

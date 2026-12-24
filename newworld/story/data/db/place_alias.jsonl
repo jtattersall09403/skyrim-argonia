@@ -6,7 +6,6 @@
 {"place_id":"giovesse","alias":"Castle Giovesse","source_id":"dossier-story-lore-gideon-md"}
 {"place_id":"helstrom","alias":"The immortal capital of the Argonians","source_id":"uesp-lore-helstrom"}
 {"place_id":"lilmothiit-ruin-12-m110","alias":"Ashiit"}
-{"place_id":"lilmothiit-ruin-14-m113","alias":"Kitsa"}
 {"place_id":"lilmothiit-ruin-19-m110","alias":"Reknaa-iit"}
 {"place_id":"lilmothiit-ruin-20-m105","alias":"Rushiit"}
 {"place_id":"outpost-m11-m102","alias":"Banu-Veeth"}
@@ -19,10 +18,8 @@
 {"place_id":"shipwreck-25-m111","alias":"Downed Bathysphere","source_id":"map-downed-bathysphere"}
 {"place_id":"stormhold","alias":"Silyanorn","source_id":"uesp-lore-stormhold"}
 {"place_id":"sunken-ruin-24-m109","alias":"Haxtil-Meht"}
-{"place_id":"sunken-ruin-27-m111","alias":"Zeshul-Tha"}
 {"place_id":"sunken-ruin-28-m103","alias":"Naxiil-Ru"}
 {"place_id":"sunken-ruin-30-m101","alias":"Okhu-Thteel"}
-{"place_id":"sunken-ruin-30-m108","alias":"Va-Seeth"}
 {"place_id":"tarak-shan","alias":"Storming of Tarak Shan","source_id":"uesp-lore-places-t"}
 {"place_id":"thorn","alias":"Jewel of the East","source_id":"uesp-lore-thorn"}
 {"place_id":"tribal-camp-m12-m74","alias":"Hiss-Bank"}

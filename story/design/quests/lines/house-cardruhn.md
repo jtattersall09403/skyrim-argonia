@@ -232,9 +232,12 @@ Bride*'s log, and Morvayn wants it before them.
 
 ### Act II: the inner house
 
-**7. The Drowned Coffle** (The Silt Bride, a slaver brig off Thorn). Dalvela teaches Command Undead
+**7. The Drowned Coffle** (Wreck of the Silt Bride, a slaver brig off Thorn). Dalvela teaches Command Undead
 (Conjuration 50, Magic Expanded) and gives the player two potions of waterbreathing (Skyrim's own); an Argonian has no
-need of them. The brig lies on the sea floor a short swim off Thorn (she stands on her bows on the sea floor with her stern just clear of the waves, seven decks one above another; the log is added). Her drowned crew (Skyrim's
+need of them. The brig lies on the sea floor a short swim off Thorn (the broken hull is Pilgrims Trench in Skyrim, a
+ship hull of 48 pieces on a rocky shore, and the inside is Icerunner, another Skyrim ship, whose one real interior is
+a hold of crates, barrels and hay with a table, benches and shelves at one end, which serves as both the hold and the
+stern cabin; the sea-floor shelf, the shackles, the strongbox and the log are added). Her drowned crew (Skyrim's
 skeletons) and the shackled dead (King of the Murkmire's Argonian skeletons, with Curse of Cipactli's shackles about
 the hold) walk the hold. The player commands the shackled dead to turn on the crew, or fights them all. The captain
 carries the key to his strongbox in the stern cabin, or the player picks it (an adept lock). In it is the log (a
@@ -416,7 +419,7 @@ plays one line or the other.
 | Thorn | the arcane enchanter in the Conclave of the One (an added interior) | 5. The Lord's Urn | The player learns Resist Frost as an enchantment. | Ervyn tells them; a marker |
 | Bala Karag | the lord's ghost with the key, the barred lowest hall with knee-deep water and slaughterfish, and the chest with the lord's ash urn (the record's lord, key and lowest hall) | 5. The Lord's Urn | The player wades the lowest hall for the urn. | Ervyn tells them; the urn is a named thing; a marker on the rock |
 | Tselan | the sealed Velothi chamber (an added interior of Redeyn Ancestral Tomb's tomb pieces) with its skeletons and a welkynd stone in its wall; Akeeta-Sul and two quarrymen at its door | 6. The Mason's Stone | The player takes the stone. | Dalvela's word; a marker on the chamber |
-| The Silt Bride | the drowned captain with the key, the strongbox with an adept lock, the log, the shackled dead and the drowned crew (the record's strongbox, and the log) | 7. The Drowned Coffle | The player takes the log. | Dalvela tells them; a marker on the wreck |
+| Wreck of the Silt Bride | the drowned captain with the key, the strongbox with an adept lock, the log, the shackled dead and the drowned crew (the record's strongbox and log in the ship's one interior, Icerunner's) | 7. The Drowned Coffle | The player takes the log. | Dalvela tells them; a marker on the wreck |
 | Ovezza | the barred cellar behind the market, its door carved with the spider and locked to the key; the house's hall with the bound dead in rows, the loose wraith and Morvayn in the inner room (the record's barred cellar and wraith) | 8. Below the Spider; 12 | The player is let into the inner house. | the key's sign matches the carving on the cellar door; a marker on the cellar |
 | Helstrom | the tree-minders' hall (an added interior of Hist-root pieces), its urn in a case with an expert lock, and two grave-singers | 9. The Urn | The player steals the urn. | Morvayn tells them; a marker on the hall |
 | The Spine | the house's hired Naga, its boat and boatman at the landing, and Neeja | 9. The Urn | The player gives the urn to Neeja or to the boat. | she speaks first; a marker on the landing |

@@ -1335,7 +1335,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "He sells sap resin bought from Guxal and mixes most of what he sells himself. His brother left the city to garden among the tombs at Kaochalit and sends him herbs with no letter.",
+     "text": "He sells sap resin bought from Guxal and mixes most of what he sells himself. His sister left the city to live among the tombs at Kaochalit and sends him herbs with no letter.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_give:thorn/9",
@@ -1625,7 +1625,7 @@
     },
     {
      "aspect": "news",
-     "text": "Two diggers went down at Kharraluhl with my lamps and my rope. A door has shut behind them, and nobody else will go in after them.",
+     "text": "A crew went down at Kharraluhl a fortnight ago with my lamps and my rope. None of them has come up, and nobody else will go in after them.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:kharraluhl/hooks"

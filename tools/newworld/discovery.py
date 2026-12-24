@@ -307,6 +307,12 @@ def measure(base: str | None = None) -> dict[str, int]:
     }
 
 
+def kept() -> set[str]:
+    """The places a main quest or a faction's line sends the player to, and the wrecks: they stand as the owner signed them off
+    (newworld/places/rulings.jsonl, kept-destinations), so no rule for a rewritten place is asked of them."""
+    return {i for r in _lines("newworld/places/rulings.jsonl", None) if (r.get("rule") or {}).get("reauthor") == "no" for i in r["rule"]["kept"]}
+
+
 def changed(base: str, minor: dict[str, dict]) -> set[str]:
     old = records(base)
     was, now = _designs(base), _designs(None)
@@ -329,11 +335,11 @@ def main(argv=None) -> int:
             if t := ((r.get("discovery") or {}).get("design") or {}).get("trick"):
                 print(f"{i} | {r['name']} | " + " | ".join(t[k] for k in ("mass", "odd", "under", "does", "takes")))
         return 0
-    only = changed(a.base, minor) if a.base else None
+    only = (changed(a.base, minor) if a.base else set(minor)) - kept()
     bad = faults(minor, place, names, only)
     print("\n".join(bad))
     whole = sum("design" in (r.get("discovery") or {}) for r in minor.values())
-    print(f"discoveries: {len(minor) if only is None else len(only)} place(s) read, {len(bad)} fault(s); {whole} of {len(minor)} authored whole")
+    print(f"discoveries: {len(only)} place(s) read, {len(bad)} fault(s); {whole} of {len(minor)} authored whole")
     return 1 if bad else 0
 
 
