@@ -14,7 +14,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "A green stain runs slantwise up the grey cliff at Nacydes. Lit doors stand along it. Miners took a sheet of ore out of the rock, and Argonians live in the gap that it left. Their mine ends at a clay wall with hand prints all over the near side.",
+   "summary": "A green stain runs slantwise up the grey cliff at Nacydes. Lit doors stand along it. Miners took a sheet of ore out of the rock. Argonians live in the gap that it left. The mine ends at a clay wall with hand prints all over the near side.",
    "name_from": {
     "from": "map"
    },
@@ -32,7 +32,7 @@
     },
     {
      "aspect": "people",
-     "text": "The chime-founder, his sister and nephew and the nephew's wife are Chime-Keepers, Argonians of the old Kothringi towns. They honour Z'en, the god of toil. A lost guide's daughter lodges here. Strangers steady the new chimes, which are hung to sound.",
+     "text": "The chime-founder, his sister, nephew and nephew's wife are Chime-Keepers, Argonians of the old Kothringi towns. They honour Z'en, the god of toil. A lost guide's daughter lodges here. Strangers steady the new chimes, which are hung to ring.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -42,7 +42,7 @@
     },
     {
      "aspect": "present",
-     "text": "The nephew broke through the clay last month. The dead behind it walk, and the tin is out of reach. The guide was last seen near a fire at Vesh-Aneel. The chime-founder would pay to see Salt-Tooth's Naga gone.",
+     "text": "The nephew broke through the clay last month. The dead behind it walk. The tin is out of reach. The guide was last seen near a fire at Vesh-Aneel. The chime-founder would pay to see Salt-Tooth's Naga gone.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -711,7 +711,7 @@
     },
     {
      "aspect": "people",
-     "text": "Six families of potters, divers and fishers live here under a pot-painter elder. One elder sits on Aroxhu's council. Deegla-Tsei, the tree-minder, takes the village's eggs to Aroxhu's Hist. An old Dunmer trader buys jars for Tear.",
+     "text": "Six families of potters, divers and fishers live here under a pot-painter elder. An elder from here sits on Aroxhu's council. Deegla-Tsei, the tree-minder, takes the village's eggs to Aroxhu's Hist. An old Dunmer trader buys jars for Tear.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -752,7 +752,7 @@
       "locator": "story/lore/topics/material-culture.md"
      },
      "section": "Building",
-     "rests": "Argonians of the lowlands build huts of mud"
+     "rests": "the Argonians of Shadowfen build huts of mud"
     },
     {
      "rests": "one clay pit was dug so deep that the sea broke in, and it is used as a harbour"
@@ -808,7 +808,7 @@
     },
     {
      "kind": "treasure",
-     "detail": "blue jars stacked in the drowned kiln, with a potter's silver in one of them",
+     "detail": "a potter's strongbox on the slope of broken pots by the mouth of the drowned kiln, with silver",
      "count": 1
     }
    ],
