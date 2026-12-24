@@ -25,6 +25,7 @@
   },
   "gate.alive": {
    "used_by": [
+    "MN02",
     "MN07",
     "MN08",
     "MN10",
@@ -43,6 +44,7 @@
   },
   "gate.dead": {
    "used_by": [
+    "MN02",
     "MN07",
     "MN10",
     "MN12",
@@ -88,6 +90,7 @@
   "gate.number": {
    "used_by": [
     "MN01",
+    "MN02",
     "MN04",
     "MN07",
     "MN10",
@@ -105,6 +108,7 @@
   },
   "gate.skill": {
    "used_by": [
+    "MN02",
     "MN06",
     "MN10",
     "MN12",
@@ -116,6 +120,7 @@
   },
   "gate.stage": {
    "used_by": [
+    "MN02",
     "MN07",
     "MN12",
     "MN17"
@@ -144,6 +149,7 @@
   "line.results": {
    "used_by": [
     "MN01",
+    "MN02",
     "MN04",
     "MN07",
     "MN08",
@@ -280,6 +286,7 @@
   },
   "ref.created:container": {
    "used_by": [
+    "MN02",
     "MN05",
     "MN06",
     "MN07",
@@ -429,6 +436,7 @@
   },
   "result.give_ownership:thing@inside": {
    "used_by": [
+    "MN02",
     "MN05"
    ]
   },
@@ -541,6 +549,7 @@
   "result.set_number": {
    "used_by": [
     "MN01",
+    "MN02",
     "MN04",
     "MN07",
     "MN09",
@@ -609,6 +618,7 @@
   },
   "result.switch_off:person@inside": {
    "used_by": [
+    "MN02",
     "MN14",
     "MN17",
     "MN19"
@@ -721,6 +731,7 @@
   },
   "stage.told": {
    "used_by": [
+    "MN02",
     "MN05",
     "MN14",
     "MN15",
@@ -919,6 +930,7 @@
   },
   "trigger.take:container@outside": {
    "used_by": [
+    "MN02",
     "MN05",
     "MN06",
     "MN07",
@@ -940,7 +952,6 @@
   },
   "trigger.take:thing@outside": {
    "used_by": [
-    "MN02",
     "MN03",
     "MN06",
     "MN12",
@@ -1248,6 +1259,7 @@
   },
   "trigger.line:topic:person@inside > trigger.take:container@outside": {
    "used_by": [
+    "MN02",
     "MN05",
     "MN07",
     "MN08",
@@ -1324,6 +1336,7 @@
   },
   "trigger.line:topic:person@outside > trigger.take:container@outside": {
    "used_by": [
+    "MN02",
     "MN06",
     "MN07",
     "MN10",
@@ -1375,6 +1388,7 @@
   },
   "trigger.take:container@outside > trigger.line:topic:person@inside": {
    "used_by": [
+    "MN02",
     "MN05",
     "MN06",
     "MN07",
@@ -1415,11 +1429,6 @@
    "used_by": [],
    "planned_by": [
     "story/design/quests/lines/*.md: the faction outlines"
-   ]
-  },
-  "trigger.take:thing@outside > trigger.line:topic:person@inside": {
-   "used_by": [
-    "MN02"
    ]
   },
   "trigger.take:thing@outside > trigger.line:topic:person@outside": {
