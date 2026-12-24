@@ -1456,7 +1456,7 @@ def acquire(kind: str, wait: bool = True, world: str = "read", fixed: float | No
     t0, said, cycled, waited_for = time.time(), "", False, ""
     _brake_since = [0.0]
     need = estimate(d, kind) if fixed is None else fixed
-    if need is not None:
+    if need is not None and need > mem_available() - RESERVE:   # (each running job's memory read only where it can matter)
         # what the machine could give with every admitted job ended: a need above it would wait for ever
         held = sum(tree_rss(e["pid"]) for _, e in _entries(d, "running"))
         ceiling = mem_available() + held - RESERVE
@@ -1590,7 +1590,7 @@ def record(d: Path, kind: str, peak: float, cores: float | None = None, to_peak:
             c = e.setdefault("_cpu", {})
             c[kind] = (c.get(kind) or [])[-4:] + [round(max(cores, 0.05), 2)]
         tmp = d / "estimates.json.tmp"
-        tmp.write_text(json.dumps(e, indent=1, sort_keys=True) + "\n")
+        tmp.write_text(json.dumps(e, sort_keys=True) + "\n")   # no indent: it takes Python's slow writer, 1.2 s at load 20
         tmp.replace(d / "estimates.json")
 
 
