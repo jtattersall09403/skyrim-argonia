@@ -15,7 +15,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "A ring of four hundred haj mota shells stands in the lake east of Lujei, each lapped over the next like a roof tile. A village lived dry inside it, on ground lower than the water. One length of the ring is missing.",
+   "summary": "A ring of four hundred haj mota shells stands in the lake east of Lujei, each lapped over the next like a roof tile. The villagers lived dry inside it, on ground lower than the water. One length of the ring is missing.",
    "name_from": {
     "from": "built",
     "by": "Lujei's boatmen, after raiders breached the wall",
@@ -44,7 +44,7 @@
     },
     {
      "aspect": "under",
-     "text": "The burrow opens in the yard's bank, above the water. It goes down beneath the wall and climbs to a dry den. At the bend a pole tied with orange-grass lies among bones. A shield-maker's stall sank into the den with the ground above it. Its rack is still upright.",
+     "text": "The burrow opens in the yard's bank, above the water. It dips under the yard and climbs to a dry den. At the bend a pole tied with orange-grass lies among bones. A shield-maker's stall sank into the den with the ground above it. Its rack is still upright.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -171,7 +171,7 @@
       "part": "the burrow and the den"
      }
     ],
-    "interiors": "One burrow in three parts, which are a slope of wet clay, a low bend under the wall and a dry den with the nest and the sunken stall.",
+    "interiors": "One burrow in three parts, which are a slope of wet clay, a low bend under the yard and a dry den with the nest and the sunken stall.",
     "pieces": [
      "wall of lapped haj mota shells, straight, curved and fallen",
      "leaning platform with a hut on it",
@@ -231,17 +231,17 @@
     },
     {
      "aspect": "under",
-     "text": "The hollow under the slab is as wide as the slab is high. Old water-lines run round its walls. The broken end of the village dyke sticks out over the mouth. The floor is dry at the edge. In the middle the miregaunt stands in knee-deep water among fallen posts.",
+     "text": "The hollow under the slab is as wide as the slab is high. Old water-lines run round its walls. The broken end of the village dyke sticks out over the mouth. The floor is dry at the edge. In the middle a miregaunt stands in knee-deep water among fallen posts.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "None. Farmers from Tei-Kur and the Open Hands farm dry their nets here and go home by dark. Tei-Kur families have grave-stakes in the salt field behind the slab. A stranger should walk round those and never between them.",
+     "text": "None. Farmers from Tei-Kur and the Open Hands dry their nets here and go home by dark. Tei-Kur families have grave-stakes in the salt field behind the slab. A stranger should walk round those and never between them.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "The village grew rice for Lilmoth. It has nothing to sell now but its planks.",
+     "text": "Villagers here grew rice for Lilmoth. Only the planks are worth taking now.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -369,7 +369,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "Two tall reed houses face each other across the delta channel. A thick clay shaft goes down between the legs of each. When the floods stop the boat, the ferry family walk their passengers under the river. This year they have not dared to try it.",
+   "summary": "Two tall reed houses face each other across the delta channel. A thick clay shaft goes down between the legs of each. When the floods stop the boat, the ferry family walk their passengers under the river. Giant leeches are in the tunnel this year.",
    "name_from": {
     "from": "map"
    },
@@ -382,7 +382,7 @@
     },
     {
      "aspect": "under",
-     "text": "A stair inside each shaft leads to a tunnel lined with logs, wide enough for two people abreast. Every year's digging ends in a ring of newer clay. Both ends are wet to the knee. Halfway along is a dry room with benches, a hearth and a store of rice.",
+     "text": "A stair inside each shaft leads to a tunnel lined with logs, wide enough for two people abreast. A ring of newer clay marks each year's digging. Both ends are wet to the knee. Halfway along is a dry room with benches, a hearth and a store of rice.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -418,7 +418,7 @@
       "title": "Loading facts",
       "locator": "story/lore/topics/loading-facts.md:870"
      },
-     "rests": "That the ground of the delta can be tunnelled. The outlaws' refuge in Lilmoth is reached by damp underground tunnels."
+     "rests": "That wet ground here can be tunnelled. The outlaws' refuge in Lilmoth is reached by damp underground tunnels."
     },
     {
      "source": {
@@ -437,7 +437,7 @@
      "rests": "The two reed houses on high stilts."
     },
     {
-     "rests": "Lilmoth's outlaws reach their refuge by tunnels through the wet ground of the delta. Here the river floods each season and the boat cannot cross, so a ferry family has dug such a tunnel from one bank to the other."
+     "rests": "Lilmoth's outlaws reach their refuge by damp tunnels. Here the river floods each season and the boat cannot cross, so a ferry family has dug such a tunnel from one bank to the other."
     }
    ],
    "gives": [
@@ -536,7 +536,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "A dozen Kothringi ships stand deep in turf, side by side as they were moored, with no water near them. Big cypresses have grown up through the holds. Tin ore still lies in the bottoms as ballast. Last week the floor of one hold fell in.",
+   "summary": "A dozen Kothringi ships stand deep in turf, side by side as they were moored, with no water near them. Big cypresses have grown up through the holds. Tin ore still lies in the bottoms as ballast. Under one hull is a new hole with cut stone below.",
    "name_from": {
     "from": "map"
    },
@@ -554,7 +554,7 @@
     },
     {
      "aspect": "people",
-     "text": "None by right. The Blackguards have a watch on two decks under a captain and shoot at whoever comes up without hailing them. Hunters from Delta Ferry left their bedding in the stern of the southernmost hull.",
+     "text": "Blackguards from Blackrose Prison have a watch on two decks under a captain. They shoot at whoever comes up without hailing them. Hunters from Delta Ferry left their bedding in the stern of the southernmost hull.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -564,12 +564,12 @@
     },
     {
      "aspect": "present",
-     "text": "The Blackguards have been digging out the ballast to sell. Under one hull they broke through into the quay. The captain wants it filled. His men have seen bronze down there. The watch horn hangs between his tent and theirs.",
+     "text": "The Blackguards were digging out the ballast to sell when they broke through onto the old quay. The captain wants the hole filled. His men have seen bronze down there. The watch horn hangs between his tent and theirs.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "The Kothringi of this harbour died of the Knahaten Flu in 2E 560. The river moved away that year. Peat filled the basin. Wood does not rot in peat.",
+     "text": "The Kothringi of this harbour died of the Knahaten Flu in 2E 560. The river moved away that year. Peat filled the basin and has saved the hulls from rot.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -596,7 +596,7 @@
      "rests": "The wire in the trees. The Kothringi wove metal strands into their rope."
     },
     {
-     "rests": "Kothringi ships were made for rivers and swamps. Here the river moved in the plague year with no crews left to follow it, so a whole fleet stands in turf."
+     "rests": "Kothringi ships were made for swamps and coasts. Here the river moved in the plague year with no crews left to follow it, so a whole fleet stands in turf."
     }
    ],
    "gives": [
@@ -772,7 +772,7 @@
    "gives": [
     {
      "kind": "unique-item",
-     "detail": "the Bramble Sword, an elven sword that takes magicka from whoever it cuts, grown into the trunk where the three ways meet",
+     "detail": "the Bramble Sword, an elven sword that traps the soul of whatever it kills, grown into the trunk where the three ways meet",
      "count": 1,
      "sharp": true
     },
@@ -1025,7 +1025,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "Nine houses lie about on the beach at Salaxul like wine casks off a wreck, each with a door in the lid and smoke at the bung-hole. One stands on its end. Coopers built them. Under the oldest is a store that visitors are not shown.",
+   "summary": "Nine houses lie on the beach at Salaxul like wine casks off a wreck, with smoke at the bung-holes. Eight have a door in one end. The ninth stands upright with a door in its side. Coopers built them. Under the oldest is a store that visitors are not shown.",
    "name_from": {
     "from": "map"
    },
@@ -1033,12 +1033,12 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "The staves are ship's oak and still have old caulk and flakes of paint on them. Iron hoops as wide as a hand have streaked the wood with rust. Sea-grapes cover the oldest cask. A jetty goes out from the middle of the row. The air smells of pitch and scorched oak.",
+     "text": "The staves are ship's oak and still have old caulk and flakes of paint on them. Iron hoops as wide as a hand have streaked the wood with rust. Sea-grapes cover the oldest cask. A jetty goes out from the middle of the village. The air smells of pitch and scorched oak.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "under",
-     "text": "A stair goes down through the floor of the oldest cask into a store buried in the beach. It is one long vault, staved and hooped like a barrel on its side. Sacks of moon sugar lie on racks at the dry end. The other is flooded to the chest.",
+     "text": "A stair goes down through the floor of the oldest cask into a store buried in the beach. It is one long vault, staved and hooped like a barrel on its side. Casks of moon sugar lie on racks at the dry end. The other is flooded to the chest.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1053,12 +1053,12 @@
     },
     {
      "aspect": "present",
-     "text": "A stave has sprung at the seaward end of the store and let slaughterfish in. The next Khajiit boat is due. The new stave has to be fitted from inside, so the coopers need the fish killed first.",
+     "text": "A stave has sprung at the seaward end of the store and let the water in. The next Khajiit boat is due. The coopers have a new stave, but it is as long as a house and the merchants' man would ask.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "The first cooper came ashore from a wreck about ninety years ago. No post stands in this sand, so he bent ship's planks over a fire and hooped them.",
+     "text": "The first cooper came ashore from a wreck about ninety years ago. This beach grows no timber, so he bent wreck planks over a fire and hooped them.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1316,7 +1316,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "A fish trap as long as a street lies on this headland, with its mouth in the sea and its tail on the dune. Eight people live inside its wall, which is double and has windows. At its inner end is a pool with a live sea-drake in it.",
+   "summary": "A fish trap as long as a street lies on a headland, with its mouth in the sea and its tail on the dune. Eight people live inside its wall, which is double and has windows. At its inner end is a pool with a live sea-drake in it.",
    "name_from": {
     "from": "map"
    },
@@ -1329,12 +1329,12 @@
     },
     {
      "aspect": "under",
-     "text": "Three rings of sharp poles point inwards along the trap, each as wide as a barn door. A swimmer can pass between the poles. The deep pool beyond has a dry ledge and a stair up to the cook-house.",
+     "text": "Three rings of sharp poles point inwards along the trap, each wide enough for a boat. A swimmer can pass between the poles. The deep pool beyond has a dry ledge and a stair up to the cook-house.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "A cook, a weaver and her two sons, a rice trader's widow, a drake-feeder, the tree-minder and a fisherman whose best net was never returned. The first fish of every catch goes to the drake. Guests wait until then.",
+     "text": "A cook, a weaver and her two sons, a rice trader's widow, a drake-feeder, the tree-minder and a fisherman whose best net was never returned. The first fish of every catch goes to the drake. Guests eat after the drake.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1344,7 +1344,7 @@
     },
     {
      "aspect": "present",
-     "text": "For nineteen years the smell of the drake has driven others away. Now she has stopped eating. A bull from the deep leans on the weave at night. The village fears that it will have to kill her.",
+     "text": "For nineteen years the smell of the drake has driven others away. Now she has stopped eating. A bull from the deep leans on the weave at night. The villagers fear that they must kill her.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1395,7 +1395,7 @@
     },
     {
      "kind": "trader-innkeeper",
-     "detail": "the cook over the pool, who sells smoked fish, rice cakes, palm wine and drake teeth",
+     "detail": "the cook in the cook-house above the pool, who sells smoked fish, rice cakes, palm wine and drake teeth",
      "count": 1
     },
     {
@@ -1672,12 +1672,12 @@
     },
     {
      "aspect": "present",
-     "text": "The harvest is on. The crack runs from the bowl down into the wrist, where a stair has come to light. The family have roped that hand off. They are reaping the other bowls early, in case more crack.",
+     "text": "The harvest is on. The crack runs from the bowl down into the wrist, where a stair has come to light. The family have roped that hand off. They are reaping early, in case more hands crack.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "The old Argonians raised these bearers to offer food to Sithis under the sky. The bearers stand in a hall and reach through its roof, which silt has buried.",
+     "text": "The old Argonians raised these bearers to offer food to Sithis under the sky. Silt has since buried the roof of their hall.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2000,7 +2000,7 @@
     },
     {
      "aspect": "people",
-     "text": "A boatwright and his wife, two elders, a fisherman, his daughter, a diver and the tree-minder, who sends the clutches by barge to Blackrose's Hist. A jumper shouts first, for the swimmers. A stranger who forgets is scolded.",
+     "text": "A boatwright and his wife, two elders, a fisherman, his daughter, a diver and the tree-minder, who sends the clutches by barge to Blackrose's Hist. Whoever jumps shouts first, to warn swimmers. Strangers who forget are scolded.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2015,7 +2015,7 @@
     },
     {
      "aspect": "history",
-     "text": "The families were boatwrights who had lost house after house to floods and lake bandits. About a hundred years ago they raised their hulls into the trees and moved aboard.",
+     "text": "The families were boatwrights who had lost many houses to floods and lake bandits. About a hundred years ago they raised their hulls into the trees and moved aboard.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2151,7 +2151,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "Eighty orange kites hang in the air of a round hall under a hill. They were put there by the fox-folk for children who had to stay hidden. The last of those children died in the plague year of 2E 560, but the paper is new.",
+   "summary": "Orange kites hang in the air of a round hall under a hill, over eighty sleeping-holes. The fox-folk first hung kites here for children who had to stay hidden. The last of those children died in the plague year of 2E 560, but the paper is new.",
    "name_from": {
     "from": "built",
     "by": "the people of Natai, for what hangs inside",
@@ -2180,7 +2180,7 @@
     },
     {
      "aspect": "under",
-     "text": "A ramp goes down round the wall of one great hall. Eighty sleeping-holes open off it, each with a kite before it and a fox's tail on the kite. The kitchen, the school and the sickroom are at the bottom. The lowest holes are flooded.",
+     "text": "A ramp goes down round the wall of one great hall. Eighty sleeping-holes open off it, and kites with real fox tails hang before most of them. The kitchen, the school and the sickroom are at the bottom. The lowest holes are flooded.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2317,7 +2317,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "Seven willows were planted in a ring and plaited together while they were thin. It is now as tall as a lighthouse and curls over until its tip touches the water. Six rooms go up the inside. The family who lived there gave up the seventh, at the root.",
+   "summary": "Seven willows were planted in a ring and plaited together while they were thin. Together they are now a tower as tall as a lighthouse. The tip curls over to touch the water. Six rooms go up the inside. The family there gave up a seventh room, at the root.",
    "name_from": {
     "from": "built",
     "by": "Mir-Xal's reed-cutters, who work the beds below it",
@@ -2356,17 +2356,17 @@
     },
     {
      "aspect": "economy",
-     "text": "Honey, willow bark and pruned staves for Mir-Xal. Reed-cutters work the beds round it.",
+     "text": "Honey, willow bark and pruned staves for Mir-Xal. Reed-cutters work the reed beds round the tower.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "present",
-     "text": "A voriplasm, the slime that lives in the root-room, has begun to climb the stair. Last week a hive was stripped to the frame. Fire would kill it, but fire in here would also kill the tree.",
+     "text": "A voriplasm, the slime that lives in the root-room, has begun to climb the stair. Last week a hive was stripped to the frame. Fire would kill it, but fire inside would kill the willows too.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "Argonian growers from the interior trained the willows over three generations. The bank had room for one ring of trees. They left after two elders died in the root-room.",
+     "text": "Argonian growers from the interior trained the willows over three generations. The bank had room for one ring of trees. The family left after two elders died in the root-room.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2488,12 +2488,12 @@
     },
     {
      "aspect": "under",
-     "text": "A burrow left by the last butcher eel opens beside the cook-house. It slants down through the lake floor to a flooded hall with air under the roof and a dry shelf at one side. Blue gizzard-stones cover the bottom. Ripper eels have moved in.",
+     "text": "A hatch in the cook-house floor opens on the burrow of the last butcher eel. It slants down to a flooded hall under the lake, with air under the roof and a dry shelf at one side. Blue gizzard-stones cover the bottom. Ripper eels have moved in.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "An elder, the cook, a hide buyer, a widow and her son, a young couple and the tree-minder, who takes the dead to Blackrose's Hist. A stranger should use the plank walk and call before stepping on a porch.",
+     "text": "An elder, the cook, a hide buyer, a widow and her son, a young couple and the tree-minder, who has a funeral boat for Blackrose. Swimmers come in from below. Walkers call before stepping on a porch.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2508,7 +2508,7 @@
     },
     {
      "aspect": "history",
-     "text": "This lake has no building timber and no thatch. After the Umbriel year a family raised the skin of a dead eel on poles. The village caught the other four.",
+     "text": "No tree by this lake is fit for walls or thatch. After the Umbriel year a family set a dead eel's skin on poles. The villagers caught four more.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2527,13 +2527,13 @@
      "rests": "The geels-ha butcher eel, a river eel that swallowed haj mota whole, and the blue jasper of its gizzard."
     },
     {
-     "rests": "Kothringi folklore has a river eel big enough to swallow a haj mota whole. Here people had no timber or thatch, so they made houses of its skin."
+     "rests": "Kothringi folklore has a river eel big enough to swallow a haj mota whole. Here people had no wood for walls and no thatch, so they made houses of its skin."
     }
    ],
    "gives": [
     {
      "kind": "unique-item",
-     "detail": "the Gizzard-Stone, an amulet of bog-blue jasper that gives its wearer more stamina, on the dry shelf in the eel's hall",
+     "detail": "the Gizzard-Stone, an amulet of bog-blue jasper that protects its wearer from poison, on the dry shelf in the eel's hall",
      "count": 1,
      "sharp": true
     },
@@ -2648,7 +2648,7 @@
     },
     {
      "aspect": "people",
-     "text": "A salt-pan couple, a salvager, two divers, a fisherman, a herb-woman and the tree-minder, who takes the dead to Blackrose once a year. Every find is shared out in the longhouse. A visitor must not pocket one.",
+     "text": "A salt-pan couple, a salvager, two divers, a fisherman, a herb-woman and the tree-minder. The dead go to Blackrose once a year. Every find is shared out in the longhouse. Pocketing one is theft from all of them.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2825,7 +2825,7 @@
     },
     {
      "aspect": "under",
-     "text": "Two mines run in under the gate. The Legion's is square and propped with wagon-beds. The defenders' is round and wet. They broke into each other in the dark, in a chamber as big as a barn. The dead of both sides are still fighting in it.",
+     "text": "Two mines run in under the gate. The Legion's is square and propped with wagon-beds. The defenders' is round and wet. The two sides broke through to each other in the dark, in a wide chamber. The dead of both sides are still fighting in it.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2886,7 +2886,7 @@
     },
     {
      "kind": "combat-foes",
-     "detail": "dead legionaries and dead defenders in the mines, who fight each other until a third party comes",
+     "detail": "dead legionaries and dead defenders in the mines, who fight each other until a living person comes",
      "count": 12,
      "reward": "gold-hoard"
     },

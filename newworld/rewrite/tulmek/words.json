@@ -82,5 +82,11 @@
   "old": "The raftman takes fares from travellers on the Lilmoth road (Delta Ferry record, economy).",
   "new": "The ferry family take fares from travellers on the Lilmoth road (Delta Ferry record, economy).",
   "why": "the boat is the family's, with the son as boatman"
+ },
+ {
+  "file": "story/design/quests/lines/lamps.md",
+  "old": "(the\n  record's gar and crocodilians)",
+  "new": "(they\n  are in the record's dangers)",
+  "why": "the record has crocodiles there and no gar"
  }
 ]

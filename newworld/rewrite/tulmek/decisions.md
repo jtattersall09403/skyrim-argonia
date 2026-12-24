@@ -39,7 +39,7 @@ No row has any magic in it but the dead who fight in the tombs of Khariton, Brus
 | Hanging Paddies (was Oru-Neel) | a form found: ground stood on its edge; from afar | one upright slab with huts sticking out sideways | climbs a street that stands on end, from doorway to doorway | a war axe of volcanic glass, that burns | the scooped hollow that the slab fell into |
 | Delta Ferry | a form found: a crossing under a river; from afar | two high-legged reed houses face to face, each round one thick clay shaft | walks under the river from one bank to the other | a leech-jaw dagger that takes health | a clay tunnel, with a dry room halfway |
 | Khariton | ships on land; from afar | big trees growing up out of ribbed hulls in a lawn | drops through a deck hatch on to a buried quay | an anchor hafted as a warhammer, that paralyses | a silted harbour arcade roofed with roots |
-| Brushmound | delve; from afar | a bramble as big as a barn, with bright points in it | draws an elven blade out of a bramble | an elven sword that takes magicka | a long low hall of sword-shelves |
+| Brushmound | delve; from afar | a bramble as big as a barn, with bright points in it | draws an elven blade out of a bramble | an elven sword that traps souls | a long low hall of sword-shelves |
 | Lujei Ferry | a form found: a line of tall stakes across a lake; from afar | a row of upright oars going away over open water | follows the oars out over the lake to the gap by the rock | the first ferryman's gloves, for two-handed arms | the lake bed, with a sunken raft |
 | Salaxul | ships on land; from afar | hooped casks as big as houses, lying and standing on a beach | goes down through the floor of a cask | smugglers' boots that muffle a step | one barrel-vaulted store under the sand |
 | Tei-Kur | a form found: one folded wall of matting; from afar | sharp pale pleats stepping up a bank to a point | goes down through a hillside, pit by pit, and comes out at the river | a straw cuirass that betters light armour | rice pits cut in the clay |
@@ -50,7 +50,7 @@ No row has any magic in it but the dead who fight in the tombs of Khariton, Brus
 | Ka-Asei | canopy; from afar | six hulls high up on bare trunks | steps off a bow, high over deep water | a dreugh-shell helm for breathing water | a drowned forest and a dreugh's den |
 | Kite Hollow | delve; inside | a turf hump with thin bent poles | goes down a ramp among eighty hanging kites | a kit's fox mask that eases Illusion | a round hall ringed with sleeping-holes |
 | Tailhollow | living root; from afar | a plait of living willows that curls over to the water | climbs the inside of a plait, room by room | a bow grown on the tree, that takes stamina | a flooded root-room with a voriplasm in it |
-| Lujei | half in the water; from afar | five tall tapering hide houses with toothed heads | swims in at the bottom of a house and climbs up through it | a gizzard-stone amulet that gives stamina | an eel's hole floored with blue stones |
+| Lujei | half in the water; from afar | five tall tapering hide houses with toothed heads | swims in at the bottom of a house and climbs up through it | a gizzard-stone amulet against poison | an eel's hole floored with blue stones |
 | Natai | canopy; from afar | round discs of root standing on edge along a beach | crosses from one root-crown to the next over the sand | bronze armlets for carrying more | a sand cave of older trees |
 | Tarak Shan | xanmeer; from afar | a pyramid with a hill of wreckage leaning on it | walks up an army to a broken roof | a banner-blade that sends what it strikes running | two mines that met in the dark |
 
@@ -161,7 +161,7 @@ that. The marks A, B and C are candidates; the first is the one chosen.
 - **The form.** One bramble as large as a barn, blue-black, its old canes as thick as a leg. Three trodden ways go in under it and meet
   at the trunk. Bright points show in it from the road at sunrise.
 - **Under.** The hall of shelves, low and long, turning twice. Sword points stick down out of its ceiling, halfway up through the roof.
-- **Prize.** An elven sword that is grown fast into the old trunk. It takes magicka from whoever it cuts.
+- **Prize.** An elven sword that is grown fast into the old trunk. It traps the soul of whatever it kills (Soul Trap), as fits a people who worked with souls.
 - **Now.** Mir-Xal's fruit-pickers come for the berries in the dry months. Snakes lie in the canes. This year one of the three ways has
   been cut wider with an axe, by a trader who means to have that sword out. He is camped on the bank below.
 - **Name.** Brushmound: English, given by Mir-Xal's fruit-pickers: brush, and the mound that it grows on.
@@ -202,7 +202,8 @@ that. The marks A, B and C are candidates; the first is the one chosen.
 - **Under.** One store, below the oldest cask: a single vault built like a barrel on its side and buried in the beach. The sugar is stored
   there until the next Khajiit boat. Its seaward end has sprung a stave and is flooded.
 - **Prize.** Felt boots that muffle a step (Muffle), which the carriers wore on the Lilmoth road, in a chest at the flooded end.
-- **Now.** The sprung stave has to be replaced from inside, among the slaughterfish, before the next boat brings its cargo.
+- **Now.** A stave of the store has sprung, and the new one is as long as a house. It cannot be moved without the merchants' man of Soulrest asking
+  what it is for, and the next boat is due.
 - **Danger D1, early.** A boat-stop, a general trader, a pot to cook in, one small swim with a dry way round to the trader and the boat.
 - **Name.** The map's.
 - **Candidates.** A, the casks. B, upturned hulls: Acra-Tiin, and the reviewer rules it out. C, a sugar house with a tall stack: the lore
@@ -341,7 +342,7 @@ that. The marks A, B and C are candidates; the first is the one chosen.
   blue stones: its gizzard "was thought the source of bog-blue jasper" (the same row).
 - **Now.** The newest skin has split down the lake side. There has been no eel in thirty years to mend it from, and the couple who live
   there sleep at the cook-house.
-- **Prize.** The Gizzard-Stone amulet (Fortify Stamina).
+- **Prize.** The Gizzard-Stone amulet (Resist Poison): it comes from a beast that swallowed the poison-spitting haj mota.
 - **Gone.** Manners about the heads, smoke from the mouths, the hunt with ropes, children with pet eels.
 
 ### Natai (`natai`), mend
@@ -415,6 +416,9 @@ lane of the minor places removes them. The brief's `git restore` is refused by t
   Natai's bunk does not wait on a chore. Brushmound has a hole beside the trunk as the way into its hall.
 - **Dry ways.** Lujei has a plank walk from the shore.
 - **The Open Hands** has forty hands and thirty-nine bowls, and each bearer raises one arm. Its rice goes on by Tei-Kur's boat, since Tei-Kur grows its own.
+- **Second reading.** Two of three draining weapons and three of three amulets and rings that raise a pool were too many of a kind: the Bramble Sword traps
+  souls and the Gizzard-Stone resists poison. Salaxul's trouble is no longer Delta Ferry's (beasts in the passage). Khariton's break is told once.
+  Lujei's burrow is entered by a hatch in the cook-house, since a door is not yet used by a swimmer.
 - **Not taken from the reader.** (1) The dead who fight in tombs are not marvels, by the review's ruling. (2) A tie's asks and things are not written into the
   record: ties have their home in `ties.jsonl` (place-record, "Where each fact has its home"), and `said` points to the section where the person or
   the thing is. (3) The line of the main quest that calls Bucalos an empty village stays: he ruled that the main quest's text stands, and the footings are that village.
