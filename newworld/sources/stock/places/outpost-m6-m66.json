@@ -109,7 +109,67 @@
    "lock": null
   }
  ],
- "loose": [],
+ "loose": [
+  {
+   "id": "outpost-m6-m66.HANDCPLACE",
+   "space": "RoomOfHands",
+   "item": "Skyrim.esm:03B97C",
+   "count": 1,
+   "why": "a silver ring left in a wooden hand by a visitor from Jal-Veesa and never taken back (the record's faith and give 8)"
+  },
+  {
+   "id": "outpost-m6-m66.HANDDPLACE",
+   "space": "RoomOfHands",
+   "item": "Skyrim.esm:00000F",
+   "count": 1,
+   "why": "a gold coin left in a wooden hand by a visitor from Jal-Veesa and never taken back (the record's faith and give 8)"
+  },
+  {
+   "id": "outpost-m6-m66.HANDFPLACE",
+   "space": "RoomOfHands",
+   "item": "Skyrim.esm:01CF2B",
+   "count": 1,
+   "why": "a gold ring left in a wooden hand by a visitor from Jal-Veesa and never taken back (the record's faith and give 8)"
+  },
+  {
+   "id": "outpost-m6-m66.HANDHPLACE",
+   "space": "RoomOfHands",
+   "item": "Skyrim.esm:0FCEFD",
+   "count": 1,
+   "why": "a silver ring that wards its wearer from harm left in a wooden hand by a visitor from Jal-Veesa and never taken back (the record's faith and give 8)"
+  },
+  {
+   "id": "outpost-m6-m66.HULZEETHSPEARPLACE",
+   "space": "RoomOfHands",
+   "item": "PrvtI_ArgonianWeapons.esp:00080D",
+   "count": 1,
+   "why": "Hulzeeth's spear, lying where the man that he threw it at pulled it out (the record's present note); nobody has been down for it"
+  },
+  {
+   "id": "outpost-m6-m66.SPEARONEPLACE",
+   "space": "exterior",
+   "item": "PrvtI_ArgonianWeapons.esp:00080D",
+   "count": 1,
+   "owner_person": "outpost-m6-m66.1KMM80HDW5J3X6H9W7F0P42E82",
+   "why": "one of Paa-shei's three fishing spears on the rest at the creek (give 3); hers, so taking it is stealing"
+  },
+  {
+   "id": "outpost-m6-m66.SPEARTWOPLACE",
+   "space": "exterior",
+   "item": "PrvtI_ArgonianWeapons.esp:00080D",
+   "count": 1,
+   "owner_person": "outpost-m6-m66.1KMM80HDW5J3X6H9W7F0P42E82",
+   "why": "one of Paa-shei's three fishing spears on the rest at the creek (give 3); hers, so taking it is stealing"
+  },
+  {
+   "id": "outpost-m6-m66.SPEARTHREEPLACE",
+   "space": "exterior",
+   "item": "PrvtI_ArgonianWeapons.esp:00080D",
+   "count": 1,
+   "owner_person": "outpost-m6-m66.1KMM80HDW5J3X6H9W7F0P42E82",
+   "why": "one of Paa-shei's three fishing spears on the rest at the creek (give 3); hers, so taking it is stealing"
+  }
+ ],
  "possessions": [
   {
    "person": "outpost-m6-m66.1KMM80HDW5J3X6H9W7F0P42E82",
