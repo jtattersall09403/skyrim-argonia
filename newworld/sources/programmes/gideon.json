@@ -3282,7 +3282,7 @@
     {
      "kind": "inn-room",
      "what": "a pilgrim's bed to let, cheaper than the baths, from Neeta Kur",
-     "person": "Neeta Kur"
+     "seq": 46
     },
     {
      "kind": "trader-apothecary",

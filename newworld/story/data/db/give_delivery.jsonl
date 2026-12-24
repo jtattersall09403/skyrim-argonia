@@ -438,6 +438,7 @@
 {"place_id":"gideon","give_seq":43,"seq":0,"by":"person","person_id":"gideon.7ARD3QZYXBM2NH4748F5ESV51V","status":"delivered","why":"Ree-Sheeh (resident) gives it (people.jsonl services)"}
 {"place_id":"gideon","give_seq":44,"seq":0,"by":"person","person_id":"gideon.BD6K01D3J37ETE5C6CPAFWWGKB","status":"delivered","why":"Moon-Shell (resident) gives it (people.jsonl services)"}
 {"place_id":"gideon","give_seq":45,"seq":0,"by":"person","person_id":"gideon.8MXES5GT1P5ZRZ4R67NSBQ39X0","status":"delivered","why":"Hul-Xeeth (resident) gives it (people.jsonl services)"}
+{"place_id":"gideon","give_seq":46,"seq":0,"by":"person","person_id":"gideon.00VGN61H54DBBTYDY7P9TAMMN3","status":"delivered","why":"Neeta Kur (resident) gives it (people.jsonl services)"}
 {"place_id":"giovesse","give_seq":0,"seq":0,"by":"container","ref_id":"giovesse.342J0SYVE1DH3HAF8EGCZWM242","status":"delivered","why":"the gaoler's chest stands in Tavia's old cell in the Gaol under the castle, under its own Adept lock, stocked at T2 with twice its gold"}
 {"place_id":"giovesse","give_seq":1,"seq":0,"by":"ref","ref_id":"giovesse.CA5006CTEERFRBB44ZQ46YYS5J","status":"delivered","why":"the free bedroll in the guest hut (Outshut1), owned by nobody: the kit's own 'freeBedroll'"}
 {"place_id":"giovesse","give_seq":2,"seq":0,"by":"ref","ref_id":"giovesse.LOOK010DHPLACE","status":"delivered","why":"ash yams to pick in both yam beds (LOOK010, LOOK011, LOOK012) and swamp fungus at the castle wall's foot (LOOK013, LOOK014)"}
@@ -930,12 +931,12 @@
 {"place_id":"mine-25-m68","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: giant white centipedes in the lower seats of the dark theatre)"}
 {"place_id":"mine-25-m68","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: the surveyor's bag of gold, silver compass and enchanted boots in the third row of the theatre)"}
 {"place_id":"mine-25-m68","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (free-bed: a cot in the windowless hut, for the day)"}
-{"place_id":"mine-28-m65","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: the overseer's gold in the hatch under the bed in his house)"}
-{"place_id":"mine-28-m65","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-common: salt piles at the working face)"}
-{"place_id":"mine-28-m65","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (ore-vein: iron veins in the older shaft)"}
-{"place_id":"mine-28-m65","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: mudcrabs in the spoil heap and by the brine pool)"}
-{"place_id":"mine-28-m65","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: an old giant mudcrab in its burrow beside the walled gallery)"}
-{"place_id":"mine-28-m65","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: a sealed chest in the walled gallery at the end of the older shaft)"}
+{"place_id":"mine-28-m65","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (boss-chest: a sealed chest in the walled gallery at the end of the older shaft)"}
+{"place_id":"mine-28-m65","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-boss: an old giant mudcrab in its burrow beside the walled gallery)"}
+{"place_id":"mine-28-m65","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-common: salt piles along the lowest pan and at the working face)"}
+{"place_id":"mine-28-m65","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (ore-vein: iron veins in the older shaft)"}
+{"place_id":"mine-28-m65","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: mudcrabs on the lake shore below the slope)"}
+{"place_id":"mine-28-m65","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: the strongbox of a salt cart that went into the lake)"}
 {"place_id":"mine-5-m64","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (ore-vein: amethyst and garnet in the first level)"}
 {"place_id":"mine-5-m64","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (ore-vein: iron in the old drift)"}
 {"place_id":"mine-5-m64","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (smelter: in the yard above the adit)"}
@@ -1169,11 +1170,11 @@
 {"place_id":"outpost-28-m86","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: a scorched pack in the ditch where the wamasu lie, with a merchant's gold and amber)"}
 {"place_id":"outpost-28-m86","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (grindstone: a grindstone beside the spear rack)"}
 {"place_id":"outpost-28-m86","give_seq":6,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (free-bed: a mat in the scale-hide tent, where a guest sleeps through the noise or does not sleep)"}
-{"place_id":"outpost-29-m66","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (free-bed: a bunk on the ground floor of the post)"}
-{"place_id":"outpost-29-m66","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (cooking-pot: a stew pot over the hearth on the ground floor)"}
-{"place_id":"outpost-29-m66","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-rare: glow-fish netted in the ditch, or given in a jar by the sergeant for three put in the bowl; eaten, they let the player see in the dark)"}
-{"place_id":"outpost-29-m66","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: crocodiles in the ditch and giant snakes in the reeds)"}
-{"place_id":"outpost-29-m66","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: a smuggler's dropped pack on the shore below the post)"}
+{"place_id":"outpost-29-m66","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: the bribed warden's pay, coin and potions in a box sunk in the channel under the hedge, at the foot of his rope)"}
+{"place_id":"outpost-29-m66","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (free-bed: a hammock in the wardens' house)"}
+{"place_id":"outpost-29-m66","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (cooking-pot: the wardens' stew pot, over a clay hearth in the same house)"}
+{"place_id":"outpost-29-m66","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: crocodiles in the ditch and giant snakes in the grass)"}
+{"place_id":"outpost-29-m66","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: the pack of a smuggler whom the crocodiles caught)"}
 {"place_id":"outpost-6-m65","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: the Brace, a ring that strengthens blocking, on the hand of the elder's dead son in the root hollow)"}
 {"place_id":"outpost-6-m65","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-hunter: hides, reeds, lamp oil and smoked meat)"}
 {"place_id":"outpost-6-m65","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-common: reeds and oil palm in the gully)"}
@@ -1691,6 +1692,9 @@
 {"place_id":"thorn","give_seq":51,"seq":0,"by":"person","person_id":"thorn.F9JER7PCVY0W06RQRCZZ7GGW4E","status":"delivered","why":"Cassia Voren (resident) gives it (people.jsonl services)"}
 {"place_id":"thorn","give_seq":52,"seq":0,"by":"person","person_id":"thorn.YF4TY3XYTH87Z57XMHP7EV2VZQ","status":"delivered","why":"Llaros Seloth (resident) gives it (people.jsonl services)"}
 {"place_id":"thorn","give_seq":53,"seq":0,"by":"person","person_id":"thorn.N5WFNQZG8VCCCN4AXSBHFS32NV","status":"delivered","why":"Ildrene Moril (merchant) gives it (people.jsonl services)"}
+{"place_id":"thorn","give_seq":54,"seq":0,"by":"person","person_id":"thorn.VMDC12AH547B79N5QNP63S6BSR","status":"delivered","why":"Hloris Dravel (resident) gives it (people.jsonl services)"}
+{"place_id":"thorn","give_seq":55,"seq":0,"by":"person","person_id":"thorn.FMBJMT2QD1DY7FRVW129J98S7P","status":"delivered","why":"Quintus Marel (priest) gives it (people.jsonl services)"}
+{"place_id":"thorn","give_seq":56,"seq":0,"by":"person","person_id":"thorn.0R2RRMNEVAYS2AKVX5Z1JET325","status":"delivered","why":"Selvura Hlaren (merchant) gives it (people.jsonl services)"}
 {"place_id":"toklea","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-general: chime-maker and general trader on the stone footing: tin and copper ingots, chimes, iron tools and picks, and metal-woven rope)"}
 {"place_id":"toklea","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-jeweller: tin, copper and glass chime-smith who buys and sells ingots and gems)"}
 {"place_id":"toklea","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-innkeeper: river-fork inn with rooms: eel stew, rice and ale)"}

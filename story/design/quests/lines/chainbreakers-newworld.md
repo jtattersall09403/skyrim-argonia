@@ -270,15 +270,13 @@ faction's first ranks. The last is one of two, and the player is told before the
 **1. The Salt Shed** (Thorn, the grassland border city; Coldbrine Mine, a salt working of Thorn's field-owners). In
 Thorn, Llaros Seloth tells the player what House Ulvarys is and why he left them, in his version. His first job is
 close by, 377 m by road from Thorn's quay. At Coldbrine Mine six diggers work under Owings House Ulvarys bought. The
-overseer locks them in the bunk shed each night and carries the key (the design has a long pan-house and a
-salt-crusted headframe; the bunk shed is added as a small reed-roofed hut with a Novice lock, like the reed-roofed
-carts and salt blocks the record adds). The overseer speaks first at the headframe. An easy Speech check (15) makes
+overseer locks them in the bunk shed each night and carries the key (the headframe, a long pan-house and the bunk shed,
+a small reed-roofed hut with a Novice lock, stand in the yard below seven coloured salt pans). The overseer speaks first at the headframe. An easy Speech check (15) makes
 him give up the key. If it fails, he and two hired hands fight, and they are weak. By night a quiet player picks the
 shed's Novice lock while the overseer sleeps in his hut. One digger, Huzei, will not go until his father's bones are
 brought out to be staked. His father died in the collapse of the old shaft, and an old giant mudcrab (Skyrim's giant
-mudcrab) dragged his body into its burrow by the walled-off gallery (the older shaft has timbered galleries and
-cave halls; the
-walled gallery, the brine pools and the crab are the record's own additions). The journal says "search the old shaft for the bones" and the marker leads to the shaft's mouth. The player
+mudcrab) dragged his body into its burrow by the walled-off gallery (the older shaft has timbered galleries, and
+the crab came into it by a hole from the brine-pool hollow outside). The journal says "search the old shaft for the bones" and the marker leads to the shaft's mouth. The player
 kills the crab or slips past it, and brings out the bones in a sack. (House Cardruhn's 1 and the Sisei-Xul's 3 also
 reach the walled gallery.) The diggers fade and are gone. *Skills:* any combat skill, Sneak, Lockpicking, Speech to
 intimidate. *Reward:* 100 gold, five lockpicks and the crab's boss chest. *Leads on:* Llaros says the player has

@@ -407,10 +407,14 @@ Giovesse, South Watch) read one grid, so one formula gives every place the same 
 8. Where the kit's own road meets the world's, the gap between them inside the place's pad is the intake's, never a
    world patch: find the world road's last dry point (a road that ends on a map pin in water stops being used where it
    gets wet), lay the kit's road from its gate to that point with the rows of steps 3 to 5 and 7 (its ground, its
-   paint) inside the footprint, and delete or paint out the wet end the place replaces. A place that is one end of a
-   road between two places (a fort and its city) lays the whole of the road on its own ground, through the gates the
-   kit gives it. Prove it once the walking mesh is built: `python -m tools.places reach <place> --from <the world
-   road's dry point> --to <the gate>`, and from gate to gate. Where a river lies between the road and the gate, the gate stays where the kit built it
+   paint) inside the footprint, and stop the world's road there with a row of `newworld/sources/roads/ends.jsonl`
+   (`road`, `place`, `at` the point where the kit's road begins, `why`), so the next world run lays none of its own
+   road over the kit's. A place that is one end of a road between two places (a fort and its city) lays the whole of
+   the road on its own ground, through the gates the kit gives it, and the road is in the world's database too, or the
+   Atlas and every reader of the network show none: a `link` row of class `place` (world-build, changes.md, Roads),
+   named as the way's `road` in both places' `approaches.json`; `python -m tools.newworld.roadnet check` names a
+   neighbour left unjoined. Prove it once the walking mesh is built: `python -m tools.places reach <place> --from
+   <the world road's dry point, x,y,z> --to <the gate, x,y,z>`, and from gate to gate. Where a river lies between the road and the gate, the gate stays where the kit built it
    and the road comes to it by a held bridge: its spans meet pier to pier, and the way's row in `approaches.json`
    lists their ids under `bridge`, so the checks carry the road over the water.
 9. The open country's calm animals and critter spawners that stand on the place's cells (its `land.jsonl`), and its

@@ -576,6 +576,7 @@ def roads_and_borders(w: db.World) -> None:
     places = {(round(r.px), round(r.py)): r.id for r in w.rows("place")}
     syms = json.loads((f.OUT / "symbols.json").read_text())
     join_dead_ends(w, rd, syms)
+    links(w, rd, syms)
     for n in rd["nodes"]:
         pid = None
         if n.get("place_index") is not None:
@@ -633,6 +634,43 @@ def join_dead_ends(w: db.World, rd: dict, syms: list) -> None:
         rd["edges"].append({"id": f"join-{j['place']}", "class": cls, "from": node["id"], "to": target["id"],
                             "points": pts})
         node["kind"] = "junction"
+
+
+def links(w: db.World, rd: dict, syms: list) -> None:
+    """The roads the map leaves out and the records tell of: the `link` rows of road_corrections.json. Each runs from the
+    place `from` through its `via` points (map px) to the place `to`, or to a vertex of a standing road (`to_road`, at the
+    point `at`), which keeps its id and its line: the end is a junction `on-<road>@<link>`, where
+    `tools/newworld/roadnet.py` cuts the road for every reader of the network."""
+    cp = SRC / "road_corrections.json"
+    if not cp.exists():
+        return
+    sym_index = {(round(s["px"]), round(s["py"])): i for i, s in enumerate(syms)}
+    edges = {str(e["id"]): e for e in rd["edges"]}
+
+    def pin(pid: str) -> dict:
+        p = w.get("place", pid)
+        n = next((n for n in rd["nodes"] if n.get("place_index") is not None
+                  and math.dist((n["px"], n["py"]), (p.px, p.py)) < 3), None)
+        if n is None:
+            n = {"id": f"n-{pid}", "kind": "place", "px": p.px, "py": p.py, "place_index": sym_index.get((round(p.px), round(p.py)))}
+            rd["nodes"].append(n)
+        return n
+    for ln in json.loads(cp.read_text()).get("link", []):
+        a = pin(ln["from"])
+        if "to_road" in ln:
+            on = min(edges[ln["to_road"]]["points"], key=lambda q: math.dist(q, ln["at"]))
+            if math.dist(on, ln["at"]) > 1.5:
+                raise ValueError(f"road link {ln['id']}: no vertex of road {ln['to_road']} at {ln['at']}")
+            b = {"id": f"on-{ln['to_road']}@{ln['id']}", "kind": "junction", "px": on[0], "py": on[1]}
+            rd["nodes"].append(b)
+        else:
+            b = pin(ln["to"])
+        way = [(a["px"], a["py"]), *map(tuple, ln.get("via", [])), (b["px"], b["py"])]
+        pts = [list(way[0])]
+        for p, q in zip(way, way[1:]):
+            n = max(1, round(math.dist(p, q) / 3))
+            pts += [[p[0] + (q[0] - p[0]) * k / n, p[1] + (q[1] - p[1]) * k / n] for k in range(1, n + 1)]
+        rd["edges"].append({"id": ln["id"], "class": ln["class"], "from": a["id"], "to": b["id"], "points": pts})
 
 
 SOURCE_MATCH = SRC / "source_match"   # each place's source place (tools/places/sources_match.py)

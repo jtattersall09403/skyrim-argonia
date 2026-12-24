@@ -39,6 +39,8 @@
 {"place_id":"gideon","space_id":"CouncilSeat","ref_id":"LAYFB0B3F5C01PLACE","source_id":"cite-person-gideon-pmabdqyaxz7mbrhexkq7ezey61"}
 {"place_id":"gideon","space_id":"Custody","ref_id":"LAY29AF67BB6EPLACE","source_id":"cite-fill-words"}
 {"place_id":"gideon","space_id":"Custody","ref_id":"LAYDE52A1BD88PLACE","source_id":"cite-fill-words"}
+{"place_id":"gideon","space_id":"Custody","ref_id":"gideon.34KT8VDJS8BPGN3JXJKPW6PYTE","source_id":"cite-person-gideon-anq3ct8vnfmkexgfxdw982kyyt"}
+{"place_id":"gideon","space_id":"Custody","ref_id":"gideon.34KT8VDJS8BPGN3JXJKPW6PYTE","source_id":"cite-place-note-gideon-present"}
 {"place_id":"gideon","space_id":"Dibellaseum","ref_id":"LAYB5F9A1D832PLACE","source_id":"cite-fill-words"}
 {"place_id":"gideon","space_id":"Dibellaseum","ref_id":"LAYB5F9A1D832PLACE","source_id":"cite-person-gideon-f2n7kf7aytqgy0099mnycvpz9v"}
 {"place_id":"gideon","space_id":"Dibellaseum","ref_id":"LAYFD4885827EPLACE","source_id":"cite-fill-words"}
@@ -161,7 +163,6 @@
 {"place_id":"gideon","space_id":"Home30","ref_id":"LAYB738C161A5PLACE","source_id":"cite-person-gideon-mf0pch6nps0gwh0eap4qppfrhp"}
 {"place_id":"gideon","space_id":"Home30","ref_id":"LAYC580419704PLACE","source_id":"cite-fill-words"}
 {"place_id":"gideon","space_id":"Home30","ref_id":"LAYC580419704PLACE","source_id":"cite-person-gideon-mf0pch6nps0gwh0eap4qppfrhp"}
-{"place_id":"gideon","space_id":"Home30","ref_id":"LAYD991D06113PLACE","source_id":"cite-fill-words"}
 {"place_id":"gideon","space_id":"Home30","ref_id":"LAYD991D06113PLACE","source_id":"cite-person-gideon-mf0pch6nps0gwh0eap4qppfrhp"}
 {"place_id":"gideon","space_id":"Home31","ref_id":"LAY008ACB3B87PLACE","source_id":"cite-fill-words"}
 {"place_id":"gideon","space_id":"Home31","ref_id":"LAY008ACB3B87PLACE","source_id":"cite-person-gideon-ks1r8hh0zft652aqkrdqbfwnk8"}
@@ -179,7 +180,6 @@
 {"place_id":"gideon","space_id":"Home33","ref_id":"LAY1A89714B7BPLACE","source_id":"cite-person-gideon-0v6cswm5x5hmqx0a542143tc3y"}
 {"place_id":"gideon","space_id":"Home33","ref_id":"LAY772151DCB2PLACE","source_id":"cite-fill-words"}
 {"place_id":"gideon","space_id":"Home33","ref_id":"LAY772151DCB2PLACE","source_id":"cite-person-gideon-0v6cswm5x5hmqx0a542143tc3y"}
-{"place_id":"gideon","space_id":"Home33","ref_id":"LAY7AB1471E41PLACE","source_id":"cite-fill-words"}
 {"place_id":"gideon","space_id":"Home33","ref_id":"LAY7AB1471E41PLACE","source_id":"cite-person-gideon-0v6cswm5x5hmqx0a542143tc3y"}
 {"place_id":"gideon","space_id":"Home33","ref_id":"LAY95F29191E1PLACE","source_id":"cite-fill-words"}
 {"place_id":"gideon","space_id":"Home33","ref_id":"LAY95F29191E1PLACE","source_id":"cite-person-gideon-0v6cswm5x5hmqx0a542143tc3y"}
@@ -284,7 +284,6 @@
 {"place_id":"gideon","space_id":"HomeUpperGateHerbDryer","ref_id":"LAYD8ABB17C13PLACE","source_id":"cite-person-gideon-jvdbnyh7pmsbam735pk943g7s9"}
 {"place_id":"gideon","space_id":"HomeWeaver","ref_id":"LAY0561E12109PLACE","source_id":"cite-fill-words"}
 {"place_id":"gideon","space_id":"HomeWeaver","ref_id":"LAY0561E12109PLACE","source_id":"cite-person-gideon-xvqjta74mxjda2e1zmc942e67q"}
-{"place_id":"gideon","space_id":"HomeWeaver","ref_id":"LAY24C84EAADDPLACE","source_id":"cite-fill-words"}
 {"place_id":"gideon","space_id":"HomeWeaver","ref_id":"LAY24C84EAADDPLACE","source_id":"cite-person-gideon-xvqjta74mxjda2e1zmc942e67q"}
 {"place_id":"gideon","space_id":"HomeWeaver","ref_id":"LAY8F6F08D044PLACE","source_id":"cite-fill-words"}
 {"place_id":"gideon","space_id":"HomeWeaver","ref_id":"LAY8F6F08D044PLACE","source_id":"cite-person-gideon-xvqjta74mxjda2e1zmc942e67q"}

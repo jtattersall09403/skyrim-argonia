@@ -105,9 +105,10 @@ bounded area:
   (the world file's ground and plants, less its own road pieces and the plants `clear.json` names, with the stages' rows and the road-kit's patches drawn
   over it; the ground is read again whenever the world file, the job or the extractor changes). An eye still stood on a
   kit piece does not draw that piece: judge a kit road's surface and its joins from `--high`, its edges at eye height
-  from beside it. Decks, a bridge's steps and a road's paving chunks are marked `floor`: the
+  from beside it. Decks, a bridge's steps and a road's bodies and paving chunks are marked `floor`: the
   navmesh walks on their up-facing faces (`tools/navmesh/floors.py`, each judged against the highest face over its own
-  plan spot, so an arched deck keeps its low ends) and never cuts round them. A place or road point in a cut-off piece
+  plan spot, so an arched deck keeps its low ends) and never cuts round them. The ground under them is the LAND with its
+  patches laid, the road's bed among them (`tools/navmesh/world.py`, `finished`). A place or road point in a cut-off piece
   fails the navmesh stage unless `tools/navmesh/cutoff_accepted.json` holds it with its measured reason. A deck or span
   crosses cell lines at any slant: the stitch splits and links seam edges by height as well as plan (`stitch.STACKED`,
   on for the world and the places), so a deck joins only the deck across the line, and the seam check counts an
@@ -386,7 +387,9 @@ A change of ground is a patch, never a change to a base stage's rule or source:
   height. Every row is applied to the base each time, never over another patch's output, so removing a row returns
   its cells to the base. The `ground-patch` stage, then `esm`, run; nothing before them.
 - **A road the database gains** after the base is not in the base's landcover or paint: the plan lists it as an
-  owed patch. Its ground is the nearest place's path (its place build) or a row of the patches file.
+  owed patch. Its row in `newworld/sources/roads/builders.jsonl` says what gives it its ground: the road stages
+  (class `main`) or the places it joins (class `place`). How a road is added, and the check that every settlement
+  has one, is the Roads row of [changes.md](changes.md).
 
 The province's magic table (`newworld/sources/magic/magic.json`) is read by no stage: the place skills read it,
 and what it gives a place reaches the world as that place's research-record gives (`db` stale). A magic mod is a

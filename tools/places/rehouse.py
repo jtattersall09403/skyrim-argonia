@@ -23,7 +23,7 @@ from tools.places.draft import adds, io
 
 ROOT = Path(__file__).resolve().parents[2]
 PLACES = ROOT / "newworld" / "places"
-BED_WORDS = ("bed", "hammock", "mat")
+BED_WORDS = ("bed", "hammock", "mat", "pallet", "bunk")
 DOUBLE_WORDS = ("double",)
 
 

@@ -613,6 +613,21 @@
      "kind": "trader-general",
      "detail": "a chandler who sells torches, lanterns, incense resins and offerings for every faith in the city",
      "count": 1
+    },
+    {
+     "kind": "inn-room",
+     "detail": "a rented room over the landlady's own, with a hearth",
+     "count": 1
+    },
+    {
+     "kind": "inn-room",
+     "detail": "a rented bed at the chapel's lodging house",
+     "count": 1
+    },
+    {
+     "kind": "inn-room",
+     "detail": "a rented bed at the Tear traders' lodging house",
+     "count": 1
     }
    ],
    "demographics": {

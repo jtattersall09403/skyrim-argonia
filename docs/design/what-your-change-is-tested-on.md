@@ -219,6 +219,9 @@ checks on them: `tooling/check_my_quests.sh` (under tooling/job_guard.sh). A sha
 them: the quest walk in the game is the proof (`python3 -m tools.questform proven` reports such shapes). It prints one row a quest (read back from
 the built files, matching its design) and one for the whole set (seed, talk, quest records, placements, every quest
 starts, core holds, speaks first, hostiles at switch-on, reach, start states), the same rows as the table the game files are judged on. Every row must read ok.
+- A quest whose places are not made yet is judged on its form alone, in the same command's first step (its row says what
+  it waits on), and the run ends there when nothing else the game files read is changed. The command's own test:
+  `pytest tools/tests/test_quest_places.py`.
 - Every price a quest asks (a line that needs the player to hold some gold) is within the gold the quests before it
   and its own earlier stages give, which is also what its walk's start state hands the player (**start states**):
   `python3 -m tools.questform.startstate --check`.
@@ -338,6 +341,11 @@ starts, core holds, speaks first, hostiles at switch-on, reach, start states), t
   ARGONIA_NW_ROOT=/home/ubuntu/skyrim-argonia tools/newworld/rebuild.sh small` has ended green in the lane; until
   then `rebuild.sh run` refuses every world patch. First, in a second: `pytest tools/tests/test_newworld_music.py -k
   master`, which fails a master (Skyrim.esm, Update.esm, a DLC) opened with no read parameters.
+
+- A settlement, a fort, a road or a travel stop, added or changed: `python -m tools.newworld.build_db`, then
+  `python -m tools.newworld.roadnet check` (two seconds). Every one with people has a road, a travel stop or a marked
+  way, and two neighbours within 300 m are joined or a row says why not; a road laid or cut also passes
+  `python -m tools.newworld.roadpieces check` over a lay in a scratch folder (world-build, changes.md, Roads).
 
 ## The world's creatures
 
