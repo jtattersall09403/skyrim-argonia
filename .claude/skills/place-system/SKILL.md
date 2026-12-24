@@ -326,10 +326,13 @@ with builds and checks run beside his editing:
   start, every minute after and every opened place level the main tree with `origin/main`
   (`tooling/level_main.sh`), and the studio restarts itself for landed studio code once the owner has nothing in
   flight. Nobody fast-forwards, restores or restarts anything by hand.
-- The heavy steps, and the look daemon that opens a place's scene, are admitted machine-wide by measured memory
-  (`tools/places/heavy_lock.py`): each starts when the memory free then covers its kind's measured peak, so as many
-  places are worked at once as the machine holds, never a fixed count of agents; `python3 -m tools.places.heavy_lock
-  status` shows what runs, what waits and each kind's need. Touch nothing in the place while a build or `draft check`
+- The heavy steps, and the look daemon that opens a place's scene, are admitted machine-wide by measured memory and cores
+  (`tools/places/heavy_lock.py`): each starts when what is free then covers what its kind was measured to take, so as many
+  places are worked at once as the machine holds, never a fixed count of agents; `~/.argonia/bin/heavy --list` shows
+  what runs, what waits and each kind's need. Send every other job that may pass 0.5 GB (a script, a render, a browser)
+  as `~/.argonia/bin/heavy <command>`, and the first run of a new one with the memory you expect of it in front,
+  `HEAVY_NEED_MB=2000 ~/.argonia/bin/heavy <command>`: until it is measured it is charged like the lane's other scripts,
+  most of them small edits. Touch nothing in the place while a build or `draft check`
   is running.
 
 ## How the skills learn

@@ -20,6 +20,7 @@ def is_verb(m) -> bool:
 # machine swapped): they take it themselves; a build plans a whole place in this process (Gideon 1.8 GB, Giovesse 1.1 GB
 # measured 2026-12-20, outside the admission), so it runs inside it whole; check and refresh take it for their heavy steps
 HEAVY_VERBS = ("draft", "rest", "layout", "build")
+QUERY = ["search", "query"]      # reads the whole piece index (0.8 GB), whatever it is asked: one kind
 
 
 VENV = Path.home() / ".argonia/venv"
@@ -80,14 +81,16 @@ def main(argv: list[str]) -> int:
     from tools.places import timelog
     st, rc = timelog.begin(argv), 1
     try:
-        if name in HEAVY_VERBS and not {"-h", "--help"} & set(argv[1:]):   # a verb that loads a whole place runs inside the machine-wide memory admission
+        if (name in HEAVY_VERBS or argv[:2] == QUERY) and not {"-h", "--help"} & set(argv[1:]):   # a verb that loads a whole place runs inside the machine-wide memory admission
             from tools.places.heavy_lock import heavy_lock
             kind = ["places", name, *[a for a in argv[1:] if not a.startswith("-") and "/" not in a][:2]]
             if "--only" in argv:   # a few rules alone: its own measured kind, far lighter than the whole check
                 kind += ["only", argv[argv.index("--only") + 1] if argv.index("--only") + 1 < len(argv) else ""]
             from tools.places.heavy_lock import flags_of
             kind += flags_of(argv[1:])
-            with heavy_lock(" ".join(kind)):
+            if argv[:2] == QUERY:
+                kind = ["places", *QUERY]
+            with heavy_lock(" ".join(kind), world="none" if argv[:2] == QUERY else None):
                 rc = int(mod.main(argv[1:]) or 0)
         else:
             rc = int(mod.main(argv[1:]) or 0)

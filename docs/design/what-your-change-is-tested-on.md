@@ -14,7 +14,8 @@ checked against the checks themselves (tools/tests/test_what_your_change_is_test
   `READY_IN_TREE=1 ~/.argonia/venv/bin/python -m pytest -q <your test files>`.
 
 - Any script of yours that may hold over about 1 GB (a scratch audit over several places, a loop of builds) runs
-  inside the machine's memory admission: `python3 -m tools.places.heavy_lock run --kind <a name for it> -- <command>`. When
+  inside the machine's memory admission: `HEAVY_NEED_MB=<what its first run is expected to hold> ~/.argonia/bin/heavy
+  <command>` (once measured, its own peaks are its charge). When
   the processors are full, a picture or a measuring run waits for the lanes the lead has put first (`python3
   ~/.argonia/lib/heavy_lock/heavy_lock.py first` lists them), ten minutes at most.
   Outside it, it can push the whole machine into swap.

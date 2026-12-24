@@ -106,7 +106,7 @@ def _start() -> None:
         full = [argv[0], *[script if os.path.abspath(x) == script else x for x in argv[1:]]]
         d, kind = lib.lock_dir(), lib.command_kind(full)
         up = set(lib.ancestors(os.getpid()))
-        inside = any(e["pid"] in up for _, e in lib._entries(d, "running"))
+        inside = any(e["pid"] in up and not e.get("booked") for _, e in lib._entries(d, "running"))
         if not inside and (ours or lib.for_admission(d, kind)):
             # one that has held over half a gigabyte is a job that may read the world, as `heavy` runs it
             _admit(lib, kind, lib.call_of(full, here), "read" if (lib.estimate(d, kind) or 0) > _OVER else "none")

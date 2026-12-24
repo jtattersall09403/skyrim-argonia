@@ -1,13 +1,14 @@
 """Admission of heavy jobs by measured memory, machine-wide across every worktree.
 
 A heavy job of a kind starts when the kind's expected peak fits in the memory free now: MemAvailable, less what the
-running heavy jobs are still owed (each one's charge less what its process tree holds now), less RESERVE. A running
+running heavy jobs have in swap (swap_debt: they read it back), less what they are still owed (each one's charge less
+what its process tree holds, swap included), less RESERVE; and nothing starts while the machine thrashes (brake). A running
 job is charged its expected peak; a settled long-lived one (a look daemon, its scene loaded) its largest resident size
 of the last ten minutes and the margin. Waiters go by class (what the play machine waits on first), then arrival;
 when the head cannot fit, a job behind it that fits runs, the smallest first, until the head has been passed
 PASS_HEAD_S (two minutes for what the play machine waits on), after which freed memory is kept for it. A first-class
 job that waits asks every look daemon to finish its call and quit (tools/places/look/daemon.py). Each run's peak
-resident memory (its whole process tree, sampled every two seconds) is written to the kind's record when it ends.
+memory (its whole process tree, what of it is in swap included, sampled every two seconds) is written to the kind's record when it ends.
 
 The world (out/newworld: the world file and what is built on it) is granted in the same decision as memory. A job
 declares what it does to the world: `read` (a place build or check, the shared test's pass: the default), `write` (a
@@ -18,8 +19,10 @@ of memory bars no reader). A job started inside a world grant (`ARGONIA_WORLD_GR
 declares no world of its own: its parent's covers it, and it waits for memory alone.
 
 The processors are admitted as memory is, by measured charges (cpu_fits): each running job is charged what its own
-process tree used of them over the last CPU_WINDOW_S (cpu_now: a job that sits waiting on a child or on disk holds no
-core), its kind's measure (its runs' processor seconds over their wall seconds) until it has run that long; a job
+process tree would have kept busy of them over the last CPU_WINDOW_S with none to share, every worker counted (cpu_now: a
+job that sits waiting on a child or on disk holds no core), its kind's measure until it has run that long; what runs
+outside the admission is charged as the machine's busy cores less the admitted jobs' (outside_cores); a job's pools open
+as many workers as cores were free when it started (worker_room); a job
 starts when its kind's cores fit beside them within the machine's. Never the load or the runnable tasks of the moment:
 those count disk waits and passing work, and a gate on them held every job for an hour (2026-12-15). A job that has
 waited CPU_WAIT_S starts when memory holds it, so a long one is never passed for ever by those that wait for no core. Six wait for no
@@ -58,7 +61,7 @@ import subprocess
 import sys
 import threading
 import time
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 from pathlib import Path
 
 GB = 2**30
@@ -99,93 +102,112 @@ def mem_available() -> float:
 
 
 
-def swap_free() -> float:
-    if os.environ.get("ARGONIA_HEAVY_SWAP_GB"):                      # tests
-        return float(os.environ["ARGONIA_HEAVY_SWAP_GB"]) * GB
-    for ln in Path("/proc/meminfo").read_text().splitlines():
-        if ln.startswith("SwapFree:"):
-            return int(ln.split()[1]) * 1024
-    return 0.0
-
-
-def swap_used() -> float:
-    if os.environ.get("ARGONIA_HEAVY_SWAP_USED_GB"):                 # tests
-        return float(os.environ["ARGONIA_HEAVY_SWAP_USED_GB"]) * GB
-    if os.environ.get("PYTEST_CURRENT_TEST"):
-        return 0.0
-    info = {ln.split(":")[0]: int(ln.split()[1]) * 1024 for ln in Path("/proc/meminfo").read_text().splitlines()
-            if ln.startswith(("SwapTotal:", "SwapFree:"))}
-    return max(0.0, info.get("SwapTotal", 0) - info.get("SwapFree", 0))
-
-
 # a job of this size or less always passes a head that drains the machine for itself (_admissible); it is still
 # admitted only against what is truly free (_fits)
 SMALL_GB = float(os.environ.get("ARGONIA_HEAVY_SMALL_GB", "1.5"))
 
 
-def tree_swap(pid: int) -> float:
-    """Swapped-out bytes of a process and all its descendants: pages it will fault back into memory."""
-    kids: dict[int, list[int]] = {}
-    sw: dict[int, int] = {}
-    for d in Path("/proc").iterdir():
-        if not d.name.isdigit():
-            continue
-        try:
-            ppid = int((d / "stat").read_text().rsplit(")", 1)[1].split()[1])
-            line = next((ln for ln in (d / "status").read_text().splitlines() if ln.startswith("VmSwap:")), "")
-            sw[int(d.name)] = int(line.split()[1]) * 1024 if line else 0
-        except (OSError, ValueError, IndexError, StopIteration):
-            continue
-        kids.setdefault(ppid, []).append(int(d.name))
-    total, todo = 0, [pid]
-    while todo:
-        p = todo.pop()
-        total += sw.get(p, 0)
-        todo += kids.get(p, [])
-    return float(total)
-
-
-def proc_pss(p: int) -> int:
-    """A process's proportional set size in bytes (smaps_rollup's Pss), its resident size where that is not readable."""
+def proc_mem(p: int) -> tuple[int, int]:
+    """A process's proportional share in bytes of what is in memory and of what stands in swap (smaps_rollup's Pss and
+    SwapPss: a page forked workers share is one page in either), its whole sizes where that is not readable."""
     try:
         with open(f"/proc/{p}/smaps_rollup") as f:
-            for ln in f:
-                if ln.startswith("Pss:"):
-                    return int(ln.split()[1]) * 1024
+            kb = {ln.split(":")[0]: int(ln.split()[1]) for ln in f if ln.startswith(("Pss:", "SwapPss:"))}
+        if "Pss" in kb:
+            return kb["Pss"] * 1024, kb.get("SwapPss", 0) * 1024
     except (OSError, ValueError, IndexError):
         pass
-    with open(f"/proc/{p}/statm") as f:
-        return int(f.read().split()[1]) * os.sysconf("SC_PAGE_SIZE")
+    with open(f"/proc/{p}/status") as f:
+        kb = {ln.split(":")[0]: int(ln.split()[1]) for ln in f if ln.startswith(("VmRSS:", "VmSwap:"))}
+    return kb.get("VmRSS", 0) * 1024, kb.get("VmSwap", 0) * 1024
 
 
-def tree_rss(pid: int) -> float:
-    """Resident bytes of a process and all its descendants: the tree walked by each thread's children list, never every
-    process on the machine (the sampler read /proc whole every two seconds: 26 to 42 s of a Helstrom check's time,
-    2026-12-08). Each process counts its proportional share (Pss): a page a forked worker shares with its parent is
-    counted once over the tree, never once per process (2026-12-20: a place refresh's four forked row workers read
-    10.6 GB as resident sums while the tree held 4.2 GB)."""
-    total, todo, seen = 0, [pid], set()
+_LOOK: dict | None = None
+
+
+@contextmanager
+def one_look(d: Path):
+    """Each running job's memory read once for the length of one decision, and once for every waiter on the machine in
+    STRAY_EVERY_S (held.json): a large process takes 40 ms to read, and sixteen waiters each reading every running job
+    every two seconds took 5.6% of the machine (2026-12-24). A job admitted since is read when it is asked for."""
+    global _LOOK
+    if _LOOK is not None:
+        yield
+        return
+    f, now = d / "held.json", time.time()
+    kept = _read(f) or {}
+    if not 0 <= now - kept.get("at", 0) < STRAY_EVERY_S:
+        kept = {"at": now, "held": {}}
+    _LOOK = {int(p): tuple(v) for p, v in kept["held"].items()}
+    known = len(_LOOK)
+    try:
+        yield
+    finally:
+        look, _LOOK = _LOOK, None
+        if len(look) > known:
+            try:
+                tmp = d / f"held.json.{os.getpid()}"
+                tmp.write_text(json.dumps({"at": kept["at"], "held": look}))
+                tmp.replace(f)
+            except OSError:
+                pass
+
+
+def tree_mem(pid: int) -> tuple[float, float]:
+    """What a process and all its descendants hold in memory and in swap: the tree walked by each thread's children
+    list, never every process on the machine (the sampler read /proc whole every two seconds: 26 to 42 s of a Helstrom
+    check's time, 2026-12-08). Each process counts its proportional share: a page a forked worker shares with its parent
+    is counted once over the tree (2026-12-20: four forked row workers read 10.6 GB as resident sums while the tree held
+    4.2; 2026-12-24: five forked bed walks read 4.1 GB in swap that were 0.8)."""
+    if (look := _LOOK) is not None and pid in look:
+        return look[pid]
+    held, swapped, todo, seen = 0, 0, [pid], set()
     while todo:
         p = todo.pop()
         if p in seen:
             continue
         seen.add(p)
         try:
-            total += proc_pss(p)
+            h, s = proc_mem(p)
             tasks = os.listdir(f"/proc/{p}/task")
         except (OSError, ValueError, IndexError):
             continue
+        held, swapped = held + h, swapped + s
         for t in tasks:
             try:
                 with open(f"/proc/{p}/task/{t}/children") as f:
                     todo += [int(x) for x in f.read().split()]
             except (OSError, ValueError):
                 continue
-    return float(total)
+    if look is not None:
+        look[pid] = (float(held), float(swapped))
+    return float(held), float(swapped)
+
+
+def tree_rss(pid: int) -> float:
+    """What a process and its descendants hold in memory (tree_mem)."""
+    return tree_mem(pid)[0]
+
+
+def tree_swap(pid: int) -> float:
+    """What a process and its descendants have in swap: pages the job reads back as it runs on (tree_mem)."""
+    return tree_mem(pid)[1]
 
 
 def own_rss(pid: int) -> float:
-    """What a job holds itself: its tree less every descendant admitted as a job of its own (a place build's source,
+    """What a job holds itself in memory (own_held without its swap)."""
+    return _own(pid, tree_rss)
+
+
+def own_held(pid: int) -> float:
+    """What a job takes, its peak's measure and its charge's: what it holds in memory and what of it was pushed out to
+    swap. A peak read in memory alone falls as the machine runs short, so the next run was charged less just when there
+    was least room (2026-12-24)."""
+    return _own(pid, lambda p: sum(tree_mem(p)))
+
+
+def _own(pid: int, size) -> float:
+    """A tree's size less every descendant admitted as a job of its own (a place build's source,
     dump and write steps), which records its own peak. Counting them twice made a place build's parent 6.2 GB when
     its own planning held 2 GB (2026-12-15)."""
     try:
@@ -195,7 +217,7 @@ def own_rss(pid: int) -> float:
     mine = _descendants(pid) & others
     # an admitted descendant's own tree is left out once (a nested one lies inside an outer one already left out)
     tops = {o for o in mine if not any(o in _descendants(t) - {t} for t in mine)}
-    return max(0.0, tree_rss(pid) - sum(tree_rss(o) for o in tops))
+    return max(0.0, size(pid) - sum(size(o) for o in tops))
 
 
 def _descendants(pid: int) -> set:
@@ -439,7 +461,7 @@ def ancestors(pid: int) -> list[int]:
 def holder_of(d: Path, e: dict) -> dict | None:
     """The running job this waiter was started inside (a --children holder's step): part of that holder."""
     up = set(e.get("ancestors") or [])
-    return next((r for _, r in _entries(d, "running") if r.get("pid") in up), None) if up else None
+    return next((r for _, r in _entries(d, "running") if r.get("pid") in up and not r.get("booked")), None) if up else None
 
 
 UPDATE_LAYS = "update-lays"     # <state>/update-lays: the pid of an update of the play machine with mods still to lay
@@ -600,7 +622,7 @@ def fits_once_readers_end(d: Path, e: dict) -> bool:
     running = _entries(d, "running")
     need = float(e.get("fixed") or estimate(d, e.get("kind", "")) or 0.0)
     freed = sum(charge(r) for _, r in running if world_mode(r) == "read")
-    return need <= _free(running) + freed
+    return need <= _free(running, d) + freed
 
 
 def _admissible(d: Path, f: Path, e: dict, q: list) -> bool:
@@ -665,28 +687,33 @@ YOUNG_S = 60.0   # a job of a kind with no measured time to peak counts as still
 
 
 def owed(e: dict, d: Path | None = None) -> float:
-    """What a running job may still take: its charge less what it holds, only while it is younger than its kind's
-    measured seconds to peak and the margin (`_tpk`), or YOUNG_S for a kind with none; after that it is what it holds,
-    which MemAvailable already counts. A daemon is what it holds. Admission is against what is truly free now; the
-    safety is the pressure brake (brake), never a standing reservation (2026-12-15 14:37: five jobs holding 3.0 GB were
-    charged 15.6 while 11.1 GB stood available and a 7.6 GB job waited 34 minutes)."""
+    """What a running job may still take: its charge less what it holds, in memory and in swap (MemAvailable already
+    leaves out the first, swap_debt takes off the second), for its whole run until it has reached its kind's measured
+    peak. A daemon is what it holds."""
     if long_lived(e.get("kind")):
         return 0.0
-    held = tree_rss(e["pid"])
+    held = tree_rss(e["pid"]) + tree_swap(e["pid"])
     ran = time.time() - float(e.get("t0") or time.time())
+    due = charge(e)
     if e.get("stray") and e.get("measuring") and ran > YOUNG_S:
         return 0.0   # a script nothing measured: no measure says it will grow, and what it holds is counted as it does
-    if holds_children(e) or (ran > YOUNG_S and held < 0.1 * charge(e)):
+    if holds_children(e) or (ran > YOUNG_S and held < 0.1 * due):
         return 0.0   # a wrapper whose work runs in children admitted on their own (the shared test): owed nothing
     # owed for its whole run until it has reached its kind's measured peak (its charge): a job admitted on a small early
     # reading grows to its known peak later (2026-12-15 21:50: eight jobs admitted with under 1 GB available, memory
     # pressure full 62% over ten minutes, the processors 36% busy); a job that peaked and fell is owed nothing more
     top = float(e.get("held_peak") or 0.0)
-    if held < FELL * top and charge(e) <= top * MARGIN * 1.01 and held + tree_swap(e["pid"]) < FELL * top:
+    if held < FELL * top and due <= top * MARGIN * 1.01:
         return 0.0   # it peaked within the margin of its charge and let go of it: the margin is no growth to come (2026-12-23:
-                     # a kit shot that had peaked at 5.5 GB and held 2.9, 1.0 more in swap, was owed 1.1 GB). What stands in
-                     # swap is not let go of: it comes back as the job runs on
-    return max(0.0, charge(e) - max(held, top))
+                     # a kit shot that had peaked at 5.5 GB and held 2.9 was owed 1.1 GB)
+    return max(0.0, due - max(held, top))
+
+
+def swap_debt(running: list) -> float:
+    """What the running jobs have in swap: they read it back as they run on, into memory that MemAvailable shows as free
+    because it was pushed out. A job inside another's tree is counted with it."""
+    pids = {e["pid"] for _, e in running}
+    return sum(tree_swap(e["pid"]) for _, e in running if not pids & set(e.get("ancestors") or []))
 
 
 def mem_pressure() -> float:
@@ -702,23 +729,26 @@ def mem_pressure() -> float:
         return 0.0
 
 
-def mem_pressure_full() -> float:
-    """/proc/pressure/memory `full avg10`: the share of the last ten seconds every runnable task waited for memory
-    (ARGONIA_HEAVY_PSI_FULL under a test; 0 inside pytest)."""
-    if os.environ.get("ARGONIA_HEAVY_PSI_FULL") not in (None, ""):
-        return float(os.environ["ARGONIA_HEAVY_PSI_FULL"])
+def mem_pressure_full(over: int = 10) -> float:
+    """/proc/pressure/memory `full avg10` (or avg60): the share of the last ten (sixty) seconds every runnable task
+    waited for memory (ARGONIA_HEAVY_PSI_FULL, ARGONIA_HEAVY_PSI_FULL60 under a test; 0 inside pytest)."""
+    said = os.environ.get("ARGONIA_HEAVY_PSI_FULL" + ("60" if over == 60 else ""))
+    if said not in (None, ""):
+        return float(said)
     if os.environ.get("PYTEST_CURRENT_TEST"):
         return 0.0
     try:
         full = next(ln for ln in Path("/proc/pressure/memory").read_text().splitlines() if ln.startswith("full"))
-        return float(full.split()[1].split("=")[1])
-    except (OSError, IndexError, ValueError, StopIteration):
+        return float(dict(x.split("=") for x in full.split()[1:])[f"avg{over}"])
+    except (OSError, KeyError, ValueError, StopIteration):
         return 0.0
 
 
 # new starts stop at this "full" pressure, measured (sar, 14 and 15 Dec, ten-minute rows with 4 or more runnable): at
 # full 0-10% the processors were 86-93% busy, at 10-15% 77% (iowait 14%), 30-35% 64%, 60-75% 26-36%: past 10% wall
-# time measurably exceeds processor time
+# time measurably exceeds processor time (again 16 to 24 Dec, 603 rows: busy 90% at full 5-10%, 72% at 10-20%, 65% at
+# 20-40%). It is read over ten seconds and over sixty: a storm comes in waves, and of the 19 rows whose minute stood
+# past 10%, ten led to ten more minutes past it; of the 571 under 5%, 2 in a hundred
 BRAKE_START_FULL = float(os.environ.get("ARGONIA_HEAVY_BRAKE_START_FULL", "10"))
 BRAKE_PSI = float(os.environ.get("ARGONIA_HEAVY_BRAKE_PSI", "10"))   # some avg10, %: tasks stalled on memory a tenth of the time
 # new starts stop only at this pressure: in the shared test's pass of e5624c8cf, 10 to 49% came with 3 to 10 GB
@@ -769,16 +799,17 @@ BRAKE_HOLD_S = 60.0
 def brake() -> str:
     """Why nothing new starts now, or '': memory pressure past BRAKE_PSI. The brake, not a reservation, is what stops
     the machine swapping."""
-    p, f = mem_pressure(), mem_pressure_full()
-    if f >= BRAKE_START_FULL:
-        return f"memory pressure full {f:.0f}% (avg10) past {BRAKE_START_FULL:.0f}%: nothing new starts until it eases"
+    p = mem_pressure()
+    for over in (10, 60):
+        if (f := mem_pressure_full(over)) >= BRAKE_START_FULL:
+            return f"memory pressure full {f:.0f}% (avg{over}) past {BRAKE_START_FULL:.0f}%: nothing new starts until it eases"
     return (f"memory pressure {p:.0f}% (some avg10) past {BRAKE_START_PSI:.0f}%: nothing new starts until it eases"
             if p >= BRAKE_START_PSI else "")
 
 
-def _free(running) -> float:
-    """Available memory less what running jobs are still owed and the reserve."""
-    return mem_available() - sum(owed(e) for _, e in running) - RESERVE
+def _free(running, d: Path | None = None) -> float:
+    """Available memory less what running jobs are still owed, what they have in swap, and the reserve."""
+    return mem_available() - swap_debt(running) - sum(owed(e, d) for _, e in running) - RESERVE
 
 
 def first_run_floor(d: Path, kind: str) -> float:
@@ -801,10 +832,11 @@ LEAST_CORES = 0.5   # a kind's charge never falls under this: its runs were meas
 
 
 def cpu_need(d: Path, kind: str) -> float:
-    """The cores a kind keeps busy, measured: its runs' processor seconds over their wall seconds (record), largest of
-    the last five; a kind never measured, one core."""
+    """The cores a kind keeps busy, measured: what its runs would have kept busy with none to share (wanted), at least
+    their processor seconds over their wall seconds; largest of the last five, up to the machine's; a kind never
+    measured, one core."""
     runs = (estimates(d).get("_cpu") or {}).get(kind) or []
-    return max(LEAST_CORES, *runs) if runs else 1.0
+    return min(max(LEAST_CORES, *runs), _cores()) if runs else 1.0
 
 
 CPU_WINDOW_S = 30.0   # what a running job is charged is its use over this long: six looks, STRAY_EVERY_S apart
@@ -856,7 +888,7 @@ def sample_cpu(d: Path, now: float | None = None) -> None:
     """One look at every running job's processor use, kept in cpu.json: every running and waiting job looks, by the rule
     installed now (catch), so one admitted by older code is measured too."""
     now = now or time.time()
-    old, new = _read(d / "cpu.json") or {}, {}
+    old, new, inside = _read(d / "cpu.json") or {}, {}, 0.0
     entries = [e for _, e in _entries(d, "running")]
     pids = {int(e["pid"]) for e in entries}
     for e in entries:
@@ -867,17 +899,53 @@ def sample_cpu(d: Path, now: float | None = None) -> None:
         row = old.get(str(pid)) or {}
         same = row.get("t0") == e.get("t0")
         uses = [u for u in row.get("uses", []) if now - u[0] < CPU_WINDOW_S] if same else []
+        secs, wants = row.get("wants", (0.0, 0.0)) if same else (0.0, 0.0)
         if same and now > row["look"]["at"]:
-            uses.append([row["look"]["at"], now, *use_between(row["look"], look), bool(e.get("draws"))])
-        new[str(pid)] = {"t0": e.get("t0"), "look": look, "uses": uses}
+            dt, (used, alone) = now - row["look"]["at"], use_between(row["look"], look)
+            uses.append([row["look"]["at"], now, used, alone, bool(e.get("draws"))])
+            secs, wants, inside = secs + dt, wants + dt * alone, inside + used
+        new[str(pid)] = {"t0": e.get("t0"), "look": look, "uses": uses, "wants": [secs, wants]}
+    was, busy = old.get("machine") or {}, _busy_s()
+    rest = [u for u in was.get("uses", []) if now - u[0] < CPU_WINDOW_S]
+    if was and now > was["at"]:
+        rest.append([was["at"], now, max(0.0, (busy - was["busy"]) / (now - was["at"]) - inside)])
+    new["machine"] = {"at": now, "busy": busy, "uses": rest}
     tmp = d / f"cpu.json.{os.getpid()}"
     tmp.write_text(json.dumps(new))
     tmp.replace(d / "cpu.json")
 
 
+def _busy_s() -> float:
+    """The processor seconds the whole machine has spent on work since it started, every core together."""
+    with open("/proc/stat") as f:
+        t = [int(x) for x in f.readline().split()[1:8]]
+    return (t[0] + t[1] + t[2] + t[5] + t[6]) / os.sysconf("SC_CLK_TCK")
+
+
+def outside_cores(samples: dict, now: float | None = None) -> float:
+    """The cores kept busy by what no admitted job is (landings' git and builds, tests, the session itself): the
+    machine's own reading less the admitted jobs' use, over the window. Nothing has to ask to be counted."""
+    uses = (samples.get("machine") or {}).get("uses") or []
+    if not uses or (now or time.time()) - uses[-1][1] > CPU_WINDOW_S / 2:
+        return 0.0
+    return sum((b - a) * n for a, b, n in uses) / sum(b - a for a, b, _ in uses)
+
+
+def wanted(d: Path, pid: int, t0) -> float:
+    """The cores a run would have kept busy with none to share, over its whole length so far (sample_cpu): four workers
+    that got a third of a core each want four. 0 when it was never looked at."""
+    row = (_read(d / "cpu.json") or {}).get(str(pid)) or {}
+    secs, wants = row.get("wants", (0.0, 0.0)) if row.get("t0") == t0 else (0.0, 0.0)
+    return min(wants / secs, _cores()) if secs else 0.0
+
+
+def _cores() -> float:
+    return float(os.environ.get("ARGONIA_HEAVY_CORES") or os.cpu_count() or 1)
+
+
 def cpu_now(e: dict, samples: dict, need: float, now: float | None = None) -> float:
-    """The cores a running job is charged: what it used over the window; when it stood short of cores, what it would
-    have kept busy alone, up to its kind's measure `need`. Until it has been looked at over half the window (or when
+    """The cores a running job is charged: what it would have kept busy over the window with none to share, each worker
+    process it started counted (a job that forks four is charged four), up to the machine's. Until it has been looked at over half the window (or when
     nobody has looked since), its kind's measure."""
     now = now or time.time()
     row = samples.get(str(e.get("pid"))) or {}
@@ -892,7 +960,7 @@ def cpu_now(e: dict, samples: dict, need: float, now: float | None = None) -> fl
     if span < CPU_WINDOW_S / 2 or now - uses[0][1] > CPU_WINDOW_S / 2:
         return need
     used, alone = (sum((u[1] - u[0]) * u[i] for u in uses) / span for i in (2, 3))
-    return max(used, min(alone, need))
+    return max(used, min(alone, _cores()))
 
 
 def cpu_charged(d: Path) -> tuple[float, list[str]]:
@@ -908,7 +976,8 @@ def cpu_charged(d: Path) -> tuple[float, list[str]]:
         who.append(f"{e['kind'][:60]} {n:.1f}")
     tests = d.parent.glob("cpu.run.*") if d == lock_dir() else ()
     n = sum(1 for f in tests if f.name.rsplit(".", 1)[-1].isdigit() and _alive(int(f.name.rsplit(".", 1)[-1])))
-    return total + n, who + ([f"{n} test runs"] if n else [])
+    rest = max(float(n), outside_cores(samples))     # a test run that holds a turn wants its core even while it gets none
+    return total + rest, who + ([f"outside the admission {rest:.1f}"] if rest else [])
 
 
 def stopped(pid: int) -> bool:
@@ -929,11 +998,17 @@ def cpu_fits(d: Path, kind: str, waited: float = 0.0) -> tuple[bool, str]:
     """Processor room by charges, as memory: the cores the running jobs are charged and this kind's own are within the
     machine's. With nothing charged it runs, whatever it needs, and past CPU_WAIT_S whatever is charged: jobs that wait for no
     core can hold the charge over the cores without end (2026-12-24: 6.9 of 4, a build waiting)."""
-    cores = float(os.environ.get("ARGONIA_HEAVY_CORES") or os.cpu_count() or 1)
+    cores = _cores()
     (held, who), need = cpu_charged(d), cpu_need(d, kind)
     ok = not held or held + need <= cores + 0.05 or waited >= CPU_WAIT_S
     return ok, ("" if ok else f"the processors are spoken for: {held:.1f} of {cores:.0f} cores ({'; '.join(who)}), "
                 f"{kind} keeps {need:.1f} busy")
+
+
+def worker_room(d: Path, first: bool) -> int:
+    """How many workers a job admitted now may open (tooling/worker_cap.py): the cores nobody is charged for, one at the
+    least; every core for what goes first."""
+    return max(1, int(_cores() - (0.0 if first else cpu_charged(d)[0])))
 
 
 PLAY_WEIGHT = 5000    # what the play machine waits on, ahead of the first lanes too (job_guard starts the update with it)
@@ -1084,7 +1159,7 @@ def shorter(d: Path, me: dict, q: list) -> dict | None:
     """The waiter that starts before this one though both fit alone: its kind's measured work is less, the cores free
     now do not hold both, and it could start now (memory, the world, its turn). None once this one has waited CPU_WAIT_S."""
     raw, held = estimates(d), cpu_charged(d)[0]
-    cores = float(os.environ.get("ARGONIA_HEAVY_CORES") or os.cpu_count() or 1) + 0.05
+    cores = _cores() + 0.05
     work = lambda k: max(_core_s(raw, k), default=float("inf"))   # noqa: E731
     mine, need = work(me["kind"]), cpu_need(d, me["kind"])
     for f, e in q:
@@ -1207,22 +1282,23 @@ def _fits(d: Path, kind: str, fixed: float | None = None, pid: int | None = None
     # alone on the machine it runs, whatever its estimate: waiting could never make more room. Running jobs charged
     # nothing (a holder whose work runs in its children: the shared test) never free anything either (2026-12-08 05:30:
     # a 9.1 GB head behind a 0.0 GB holder waited forever, six fitting jobs behind it)
-    if not [e for _, e in running if float(e.get("est") or 0.0) > 0.2 * GB]:
+    # (a browser or another program that stays open is no job that ends)
+    if not [e for _, e in running if float(e.get("est") or 0.0) > 0.2 * GB and not e.get("resident")]:
         return True, f"{kind} runs alone (nothing charged is running)"
     if (why := brake()):
         return False, f"{why}; running: {names}"
 
-    # free: available, less what running jobs are still owed to their measured peaks and the reserve. Swap in use is the
-    # running jobs' own pages, never a debt of the newcomer (2026-12-16 03:30: a 0.4 GB check waited 18 minutes with
-    # 4.9 GB available because 4.9 GB of others' swap was taken off it); pages coming back in, and thrash, are held by
-    # the full-pressure brake above (21:52 replay: 1.2 GB in swap, eight jobs, pressure full 62%)
-    owe = sum(owed(e, d) for _, e in running)
-    avail, swapped = mem_available(), swap_used()
-    free = avail - owe - RESERVE
-    return est <= free, (f"{kind} needs {est / GB:.1f} GB, free {free / GB:.1f} GB (available {avail / GB:.1f}, swap in "
-                         f"use {swapped / GB:.1f}, still owe to running jobs {owe / GB:.1f}, reserve {RESERVE / GB:.1f}); "
+    # free: available, less what the running jobs have in swap, less their growth to their measured peaks, less the
+    # reserve. MemAvailable grows by every page pushed out, and the job it belongs to reads it back: of the 24 ten-minute
+    # rows of 16 to 24 Dec with more in swap than available, 10 led to ten minutes of full pressure past 10%; of the 573
+    # others, 14. (The state of 2026-12-16 03:30, for which swap was once left out of this sum, was itself a storm: sar
+    # has full 42% and 60% over its two ten-minute rows.) A light job never comes here
+    with one_look(d):
+        owe, debt, avail = sum(owed(e, d) for _, e in running), swap_debt(running), mem_available()
+    free = avail - debt - owe - RESERVE
+    return est <= free, (f"{kind} needs {est / GB:.1f} GB, free {free / GB:.1f} GB (available {avail / GB:.1f}, running "
+                         f"jobs' own in swap {debt / GB:.1f}, still owed to them {owe / GB:.1f}, reserve {RESERVE / GB:.1f}); "
                          f"running: {names}")
-
 
 
 RELEASE = "release-idle-daemons"   # in the lock folder: a first-class job short of memory asks idle look daemons to quit
@@ -1256,22 +1332,36 @@ STRAY = 0.5 * GB        # the lane rules' line: a job over half a gigabyte runs 
 STRAY_EVERY_S = 5.0
 
 
-def _pythons() -> list[dict]:
-    """Every python on the machine: {pid, argv, cwd, rss}."""
-    out = []
-    page = os.sysconf("SC_PAGE_SIZE")
+SHELLS = ("bash", "sh", "dash", "tmux", "timeout", "nice", "env", "time", "setsid", "sudo", "xargs")
+RESIDENT = ("claude", "sshd", "systemd", "cloudflared", "dbus-daemon", "(sd-pam)")   # the session and the machine's own
+
+
+def _programs() -> list[dict]:
+    """Every program of ours on the machine, whatever it is written in: the topmost process under a shell or the session,
+    with what its whole tree takes (a browser is a dozen processes, none large): {pid, argv, cwd, rss, inside}, `inside`
+    its descendants. Sizes are whole ones, the cheap reading; _catch reads the shares of a large one."""
+    procs, page = {}, os.sysconf("SC_PAGE_SIZE")
     for p in Path("/proc").iterdir():
         if not p.name.isdigit():
             continue
         try:
-            argv = [a for a in (p / "cmdline").read_bytes().decode(errors="replace").split("\0") if a]
-            if not argv or not argv[0].rsplit("/", 1)[-1].startswith("python"):
+            if p.stat().st_uid != os.getuid():
                 continue
-            rss = int((p / "statm").read_text().split()[1]) * page
-            out.append({"pid": int(p.name), "argv": argv, "cwd": os.readlink(p / "cwd"), "rss": rss})
+            argv = [a for a in (p / "cmdline").read_bytes().decode(errors="replace").split("\0") if a]
+            up = int((p / "stat").read_text().rsplit(")", 1)[1].split()[1])
+            procs[int(p.name)] = {"pid": int(p.name), "argv": argv, "up": up, "cwd": os.readlink(p / "cwd"),
+                                  "rss": int((p / "statm").read_text().split()[1]) * page}
         except (OSError, ValueError, IndexError):
             continue
-    return out
+    ours = {p for p, r in procs.items() if r["argv"] and Path(r["argv"][0].split()[0].rstrip(":")).name not in SHELLS + RESIDENT}
+    out: dict[int, dict] = {}
+    for p in ours:
+        top, at = p, procs[p]["up"]
+        while at in procs:
+            top, at = (at if at in ours else top), procs[at]["up"]
+        out.setdefault(top, {**procs[top], "rss": 0, "inside": set()})["inside"].add(p)
+        out[top]["rss"] += procs[p]["rss"]
+    return list(out.values())
 
 
 def stray_kind(argv: list[str], cwd: str) -> str:
@@ -1297,49 +1387,69 @@ def _look(d: Path) -> None:
         pass
 
 
-def catch(d: Path | None = None, pythons=None, say=None) -> list[str]:
-    """Book every python that holds over STRAY and never came through the admission: it is charged there from now on
-    (nothing is admitted into its room), its kind is known from then, and it is told so on its own stderr and in
+def catch(d: Path | None = None, programs=None, say=None) -> list[str]:
+    """Book every program (a python, a browser, Blender) that holds over STRAY and never came through the admission: it is
+    charged there from now on, more as it grows (regrow), its kind is known from then, and it is told so on its own stderr and in
     ~/.argonia/state/heavy-bypass.log. Looked for by every running and waiting job, STRAY_EVERY_S apart. -> the kinds."""
     d = d or lock_dir()
     if not (d / "running").is_dir():
         return []
     mark = d / "stray-look"
     try:
-        if pythons is None and time.time() - mark.stat().st_mtime < STRAY_EVERY_S:
+        if programs is None and time.time() - mark.stat().st_mtime < STRAY_EVERY_S:
             return []
     except OSError:
         pass
     with open(mark, "w") as m:
         try:
-            fcntl.flock(m, fcntl.LOCK_EX | fcntl.LOCK_NB)      # one look at a time: a python is booked once
+            fcntl.flock(m, fcntl.LOCK_EX | fcntl.LOCK_NB)      # one look at a time: a program is booked once
         except OSError:
             return []
         os.utime(mark)
-        if pythons is None:
+        if programs is None:
             try:
+                regrow(d)
                 sample_cpu(d)
             except (OSError, ValueError, KeyError, TypeError):   # a look lost: the next takes it
                 pass
-        return _catch(d, _pythons() if pythons is None else pythons, say or _tell)
+        return _catch(d, _programs() if programs is None else programs, say or _tell)
 
 
-def _catch(d: Path, pythons: list[dict], say) -> list[str]:
-    inside = {e["pid"] for _, e in _entries(d, "running")}
+def regrow(d: Path) -> None:
+    """Each program booked outside its own asking is charged what it has grown to and the margin, and its kind's measure
+    follows: it was booked the moment it passed half a gigabyte, and that is no peak (2026-12-24: the map page, booked
+    at 0.8 GB, reached 2.7, and its next run was charged 0.9)."""
+    for f, e in _entries(d, "running"):
+        if e.get("booked") and (held := own_held(e["pid"])) > float(e.get("held_peak") or 0.0) * 1.05 + 0.02 * GB:
+            e.update(held_peak=held, est=held * MARGIN)
+            tmp = d / f"tmp-{f.name}"
+            tmp.write_text(json.dumps(e))
+            tmp.replace(f)
+            record(d, e["kind"], held, again=True)
+
+
+def _catch(d: Path, programs: list[dict], say) -> list[str]:
+    known = {e["pid"] for sub in ("running", "queue") for _, e in _entries(d, sub)}
     out = []
-    for p in sorted(pythons, key=lambda p: p["pid"]):      # a parent before what it started
+    for p in sorted(programs, key=lambda p: p["pid"]):      # a parent before what it started
         words = " ".join(p["argv"])
         if p["rss"] <= STRAY or "studio --port 8765" in words or "studio --host 127.0.0.1 --port 8765" in words:
             continue                                      # the owner's own studio is never queued for him
-        if inside & {p["pid"], *ancestors(p["pid"])}:
+        if known & {p["pid"], *ancestors(p["pid"])}:
             continue
+        if "inside" in p:      # a whole tree: its shares, less the jobs in it that asked for themselves
+            p = {**p, "rss": own_held(p["pid"])}
+            if p["rss"] <= STRAY:
+                continue
         kind = stray_kind(p["argv"], p["cwd"])
+        python = p["argv"][0].rsplit("/", 1)[-1].startswith("python")
         (d / "running" / f"1-{time.time_ns():020d}-{p['pid']}").write_text(json.dumps(
             {"kind": kind, "pid": p["pid"], "cwd": p["cwd"], "world": "none", "admission": VERSION, "stray": True,
+             "booked": True, **({} if python else {"resident": True}), "ancestors": ancestors(p["pid"]),
              "est": p["rss"] * MARGIN, "held_peak": p["rss"], "t0": time.time(), "since": time.strftime("%H:%M:%S")}))
         record(d, kind, p["rss"])
         out.append(kind)
-        inside.add(p["pid"])
+        known.add(p["pid"])
         say(p, kind)
     return out
 
@@ -1348,7 +1458,7 @@ def _tell(p: dict, kind: str) -> None:
     words = " ".join(p["argv"])
     try:
         with open(f"/proc/{p['pid']}/fd/2", "a") as h:    # the lane reads it where it reads its own errors
-            h.write(f"\nheavy: this python holds {p['rss'] / GB:.1f} GB and did not come through the machine's admission. "
+            h.write(f"\nheavy: this program holds {p['rss'] / GB:.1f} GB and did not come through the machine's admission. "
                     f"It is booked there now as `{kind}`; run it as `~/.argonia/bin/heavy {words[:300]}`\n\n")
     except OSError:
         pass
@@ -1491,6 +1601,8 @@ def acquire(kind: str, wait: bool = True, world: str = "read", fixed: float | No
                 q = [(f, e) for f, e in _entries(d, "queue") if f == ticket or _fresh(f, now)]
                 first = bool(q) and q[0][0] == ticket
                 rules = _rules()   # the rule as it stands on disk now: a waiter started under an older one follows it
+                look = rules.one_look(d) if hasattr(rules, "one_look") else nullcontext()
+                look.__enter__()
                 ok, why = rules._fits(d, kind, pid=os.getpid()) if fixed is None else rules._fits(d, kind, fixed, pid=os.getpid())
                 why = (rules.world_free(d, ticket, me, q)[1] if hasattr(rules, "world_free") else "") or why
                 if world == "write" and not cycled and hasattr(rules, "cycles") and (cyc := rules.cycles(d, q, now)):
@@ -1506,9 +1618,13 @@ def acquire(kind: str, wait: bool = True, world: str = "read", fixed: float | No
                 if run_now and hasattr(rules, "cpu_turn"):
                     run_now, turn = rules.cpu_turn(d, me, q, time.time() - t0)
                     why = turn or why
+                look.__exit__(None, None, None)
                 if hasattr(rules, "twin") and (same := rules.twin(d, me)):
                     run_now, why = False, f"the same call runs already, pid {same['pid']}: this one starts when it has ended"
                 if run_now:
+                    if hasattr(rules, "worker_room") and not long_lived(kind):
+                        os.environ["ARGONIA_WORKERS"] = str(rules.worker_room(d, asked == "0"))
+                        _cap_pools()
                     est = (rules.admit_estimate(d, kind) if hasattr(rules, "admit_estimate") else estimate(d, kind)) \
                         if fixed is None else fixed
                     first = est is None
@@ -1538,6 +1654,15 @@ def acquire(kind: str, wait: bool = True, world: str = "read", fixed: float | No
         ticket.unlink(missing_ok=True)
 
 
+def _cap_pools() -> None:
+    """The pools this very process opens from now on; what it starts reads ARGONIA_WORKERS for itself."""
+    try:
+        import argonia_worker_cap
+        argonia_worker_cap.cap()
+    except ImportError:
+        pass
+
+
 def note_wait(d: Path, kind: str, waited: float, why: str) -> None:
     """One row an admission: when, what, the seconds it waited and what for last. Past a megabyte the older half goes."""
     f = d / "waits.jsonl"
@@ -1565,12 +1690,19 @@ def fits_now(kind: str) -> tuple[bool, str]:
 
 
 def record(d: Path, kind: str, peak: float, cores: float | None = None, to_peak: float | None = None,
-           run_s: float | None = None) -> None:
+           run_s: float | None = None, again: bool = False) -> None:
+    """A run's measures joined to its kind's; `again`: the last run's peak, higher now."""
     with open(d / "admit.lock", "w") as m:
         fcntl.flock(m, fcntl.LOCK_EX)
         e = _read(d / "estimates.json") or {}
         e.pop("_code", None)
         e.pop("_max", None)   # the largest ever seen is no longer kept: a lighter program's runs replace a heavier's
+        if again and e.get(kind):
+            e[kind][-1] = max(e[kind][-1], round(peak / GB, 2))
+            tmp = d / "estimates.json.tmp"
+            tmp.write_text(json.dumps(e, sort_keys=True) + "\n")
+            tmp.replace(d / "estimates.json")
+            return
         old = e.get(kind) or []
         ver = e.setdefault("_ver", {})
         vs = ver.get(kind) or []
@@ -1706,7 +1838,7 @@ def heavy_lock(kind: str = "place build", expect_gb: float | None = None, wait: 
             def sample():
                 window, last_w = [], 0.0
                 while not stop.wait(2.0):
-                    now_rss = own_rss(os.getpid())
+                    now_rss = own_held(os.getpid())
                     _look(lock_dir())
                     if now_rss > peak[0]:
                         tpeak[0] = time.time() - t_run
@@ -1753,11 +1885,12 @@ def heavy_lock(kind: str = "place build", expect_gb: float | None = None, wait: 
                 os.environ.pop(GRANT, None)
             if _depth == 0:
                 stop.set()
-                peak[0] = max(peak[0], own_rss(os.getpid()))
-                charged = 0.0
+                peak[0] = max(peak[0], own_held(os.getpid()))
+                charged = wants = 0.0
                 try:   # the kind it ends as (relabel): a daemon's peak is its place's
                     ent = json.loads(_held.read_text())
                     kind, charged = ent.get("kind", kind), float(ent.get("est") or 0.0)
+                    wants = wanted(lock_dir(), os.getpid(), ent.get("t0"))
                 except (OSError, ValueError):
                     pass
                 if os.environ.get("ARGONIA_HEAVY_STEPLOG"):   # a run's steps: waiting, work, peak and charge apart
@@ -1778,7 +1911,7 @@ def heavy_lock(kind: str = "place build", expect_gb: float | None = None, wait: 
                     import resource
                     _ru1 = [resource.getrusage(w) for w in (resource.RUSAGE_SELF, resource.RUSAGE_CHILDREN)]
                     cpu_s = sum((b.ru_utime + b.ru_stime) - (a.ru_utime + a.ru_stime) for a, b in zip(_ru0, _ru1))
-                    record(lock_dir(), kind, max(peak[0], 0.05 * GB), cpu_s / max(time.time() - t_run, 1.0), tpeak[0],
+                    record(lock_dir(), kind, max(peak[0], 0.05 * GB), max(cpu_s / max(time.time() - t_run, 1.0), wants), tpeak[0],
                            time.time() - t_run)
 
 
@@ -1832,7 +1965,7 @@ def command_kind(argv) -> str:
             out.append(base)
         else:
             out.append(x.split("=")[0] if x.startswith("--") else " ".join(x.split())[:80])   # inline code: its first words
-        if len(out) >= 6:
+        if len(out) >= 6 or out[-3:] == ["tools.places", "search", "query"]:   # what is asked of the index is no kind
             break
     return alone_word(" ".join(out) or "heavy")
 

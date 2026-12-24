@@ -72,13 +72,16 @@ def test_the_same_call_waits_for_the_first_and_another_does_not(home):
     """2026-12-24 12:21: 12 to 21 `sheet.py check` at once, bayou.json twice, at load 49."""
     f = home / ".argonia/state/lane/sheet.py"
     f.write_text("import sys, time, pathlib\nprint(time.time(), flush=True)\n"
-                 "time.sleep(6 if sys.argv[-1] == 'slow' else 0)\nprint(time.time())\n")
+                 "go = pathlib.Path(__file__).with_name('go')\n"
+                 "while sys.argv[-1] == 'slow' and not go.exists():\n    time.sleep(0.1)\nprint(time.time())\n")
     (home / "a.json").write_text("")
     first = _go(home, f, "check", home / "a.json", "slow")
-    begun = float(first.stdout.readline())
+    first.stdout.readline()
     same = _go(home, f, "check", "a.json", "slow")                  # the same file by its short name
     other = _go(home, f, "check", "b.json")
-    assert float(other.communicate(timeout=60)[0].split()[0]) < begun + 6
+    other.communicate(timeout=60)                                   # it ends while the first still runs
+    assert first.poll() is None
+    f.with_name("go").write_text("")
     out, err = same.communicate(timeout=60)
     assert float(out.split()[0]) >= float(first.communicate(timeout=60)[0].split()[-1])
     assert f"the same call runs already, pid {first.pid}" in err

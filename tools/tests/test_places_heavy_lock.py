@@ -8,6 +8,8 @@ import sys
 import time
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[2]
 CODE = ("import sys,time\nfrom tools.places.heavy_lock import heavy_lock\n"
         "with heavy_lock(sys.argv[2]):\n    print('got',sys.argv[2],time.time(),flush=True)\n    time.sleep(float(sys.argv[1]))\n")
@@ -22,6 +24,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 CODE = ("import sys,time\nfrom tools.places.heavy_lock import heavy_lock\n"
         "with heavy_lock(sys.argv[2]):\n    print('got',sys.argv[2],time.time(),flush=True)\n    time.sleep(float(sys.argv[1]))\n")
+
+
+@pytest.fixture(autouse=True)
+def _nothing_in_swap(monkeypatch):
+    """The jobs of these states stand under made-up pids: none has anything of this machine's in swap."""
+    from tools.places import heavy_lock as HL
+    monkeypatch.setattr(HL, "tree_swap", lambda pid: 0.0)
 
 
 def _env(lock, mem, prio=False):
@@ -556,7 +565,7 @@ def test_tree_rss_walks_only_the_tree_and_counts_the_children():
     from tools.places import heavy_lock as HL
     kid = sp.Popen(["cat"], stdin=sp.PIPE)
     try:
-        own, kids = HL.proc_pss(os.getpid()), HL.proc_pss(kid.pid)
+        own, kids = HL.proc_mem(os.getpid())[0], HL.proc_mem(kid.pid)[0]
         got = HL.tree_rss(os.getpid())
         assert got >= own + kids - 2 ** 20
     finally:
@@ -751,11 +760,13 @@ def test_a_small_job_is_admitted_only_against_what_is_truly_free(tmp_path, monke
     assert not HL._fits(d, "small step")[0]                           # 4.0 - 4.4 owed - 1.0 reserve
     (d / "running" / "1-0001-1").unlink()
     assert HL._fits(d, "small step")[0]
-    monkeypatch.setenv("ARGONIA_HEAVY_SWAP_USED_GB", "2.5")            # others' swap is theirs, never the newcomer's debt
     _running(d, "1-0002-1", "other", "read", 0.5)
     monkeypatch.setattr(HL, "tree_rss", lambda pid: 0.5 * HL.GB)
     ok, why = HL._fits(d, "small step")
-    assert ok and "swap in use 2.5" in why                             # 4.0 - 0 owed - 1.0 >= 1.0
+    assert ok, why                                                     # 4.0 - 0 owed - 1.0 >= 1.0
+    monkeypatch.setattr(HL, "tree_swap", lambda pid: 2.5 * HL.GB)      # the running job reads it back
+    ok, why = HL._fits(d, "small step")
+    assert not ok and "own in swap 2.5" in why                         # 4.0 - 2.5 - 1.0 < 1.0
 
 
 def test_a_waiter_declaring_its_peak_sorts_and_shows_by_it(tmp_path, monkeypatch):
@@ -1094,7 +1105,7 @@ def test_the_state_of_21_50_thrashing_nothing_new_starts(tmp_path, monkeypatch):
     monkeypatch.setattr(HL, "_alive", lambda pid: True)
     monkeypatch.setattr(HL, "tree_rss", lambda pid: holds.get(pid, 0.0))
     monkeypatch.setattr(HL, "mem_available", lambda: 0.9 * HL.GB)
-    monkeypatch.setenv("ARGONIA_HEAVY_SWAP_USED_GB", "1.2")
+    monkeypatch.setattr(HL, "tree_swap", lambda pid: 0.15 * HL.GB if pid in holds else 0.0)
     HL.record(tmp_path, "place check jal-veesa", 1.6 * HL.GB)
     HL.record(tmp_path, "build_db", 0.6 * HL.GB)
     monkeypatch.setenv("ARGONIA_HEAVY_PSI_FULL", "62")
@@ -1103,7 +1114,7 @@ def test_the_state_of_21_50_thrashing_nothing_new_starts(tmp_path, monkeypatch):
     monkeypatch.setenv("ARGONIA_HEAVY_PSI_FULL", "0")
     for k in ("place check jal-veesa", "build_db"):
         ok, why = HL._fits(tmp_path, k)
-        assert not ok and "swap in use 1.2" in why, why
+        assert not ok and "own in swap 1.2" in why, why
     # memory frees: the jobs end, swap drains; a fitting job starts
     for f in (tmp_path / "running").iterdir():
         f.unlink()
@@ -1111,28 +1122,75 @@ def test_the_state_of_21_50_thrashing_nothing_new_starts(tmp_path, monkeypatch):
     holds[os.getpid()] = 6.5 * HL.GB
     monkeypatch.setattr(HL, "tree_rss", lambda pid: 6.5 * HL.GB)
     monkeypatch.setattr(HL, "mem_available", lambda: 5.0 * HL.GB)
-    monkeypatch.setenv("ARGONIA_HEAVY_SWAP_USED_GB", "0")
+    monkeypatch.setattr(HL, "tree_swap", lambda pid: 0.0)
     assert HL._fits(tmp_path, "place check jal-veesa")[0]                 # 5.0 - 0.7 owed - 1.0 >= 1.84
 
 
-def test_the_state_of_03_30_a_small_job_that_fits_starts_beside_others_swap(tmp_path, monkeypatch):
-    """2026-12-16 03:30Z: available 4.9 GB, 4.9 GB in swap (the running jobs' own pages), 3.1 GB still owed to running
-    jobs, pressure full under 10%: a 0.4 GB interiors check waited 18 minutes on free = -4.1 GB. Replayed: it starts."""
+def test_what_a_running_job_has_in_swap_is_owed_back_and_a_light_job_still_starts(tmp_path, monkeypatch):
+    """2026-12-16 03:30Z: available 4.9 GB, 4.9 GB of the running jobs' own in swap. Swap was left out of the sum that
+    day on the word that pressure was under 10%; sar has it full 42% and 60% over the two ten-minute rows. Replayed: a
+    check of 0.8 GB waits until the job has its pages back; a measured light one (0.4 GB, a core-minute) starts."""
     from tools.places import heavy_lock as HL
     for sub in ("queue", "running"):
         (tmp_path / sub).mkdir()
     (tmp_path / "running" / "1-0-1").write_text(json.dumps({"kind": "script mem6 trial.sh", "pid": 1, "cwd": "/x",
                                                             "est": 5.2 * HL.GB, "t0": time.time() - 400}))
+    swap = [4.9]
     monkeypatch.setattr(HL, "_alive", lambda pid: True)
     monkeypatch.setattr(HL, "tree_rss", lambda pid: 2.1 * HL.GB if pid == 1 else 0.0)
+    monkeypatch.setattr(HL, "tree_swap", lambda pid: swap[0] * HL.GB if pid == 1 else 0.0)
     monkeypatch.setattr(HL, "mem_available", lambda: 4.9 * HL.GB)
-    monkeypatch.setenv("ARGONIA_HEAVY_SWAP_USED_GB", "4.9")
-    monkeypatch.setenv("ARGONIA_HEAVY_PSI_FULL", "3")
-    HL.record(tmp_path, "places interiors helstrom check --space", 0.4 * HL.GB)
-    ok, why = HL._fits(tmp_path, "places interiors helstrom check --space")
-    assert ok, why
-    monkeypatch.setenv("ARGONIA_HEAVY_PSI_FULL", "15")      # thrash still stops it
-    assert not HL._fits(tmp_path, "places interiors helstrom check --space")[0]
+    HL.record(tmp_path, "places check helstrom", 0.8 * HL.GB)
+    HL.record(tmp_path, "places interiors helstrom check --space", 0.4 * HL.GB, cores=0.5, run_s=40.0)
+    ok, why = HL._fits(tmp_path, "places check helstrom")
+    assert not ok and "own in swap 4.9" in why
+    assert HL._fits(tmp_path, "places interiors helstrom check --space")[0]
+    swap[0] = 0.0
+    monkeypatch.setattr(HL, "tree_rss", lambda pid: 5.0 * HL.GB if pid == 1 else 0.0)
+    assert HL._fits(tmp_path, "places check helstrom")[0]
+
+
+def test_the_state_of_21_36_nothing_more_goes_into_the_room_swap_made(tmp_path, monkeypatch):
+    """2026-12-24 21:36Z: 4.6 GB read as available, the running jobs' own 3.2 GB in swap (each tree's proportional share),
+    all of them at the peaks they were charged for in memory alone, and between two waves of the storm full avg10 stood
+    under 10% with avg60 past it. Before: 3.6 GB free, so a 2 GB build started. A job inside another is counted once."""
+    from tools.places import heavy_lock as HL
+    for sub in ("queue", "running"):
+        (tmp_path / sub).mkdir()
+    jobs = {1: (1.1, 0.8, 1.93), 2: (1.1, 0.6, 1.97), 3: (1.3, 0.0, 1.7), 4: (1.2, 0.3, 1.5), 5: (0.6, 0.8, 1.64),
+            6: (0.8, 0.15, 1.1), 7: (0.7, 0.15, 1.09), 8: (0.3, 0.4, 0.8)}
+    for pid, (_, _, c) in jobs.items():
+        (tmp_path / "running" / f"1-0-{pid}").write_text(json.dumps({
+            "kind": f"k{pid}", "pid": pid, "cwd": "/x", "est": c * HL.GB, "held_peak": c / HL.MARGIN * HL.GB, "t0": 0}))
+    monkeypatch.setattr(HL, "_alive", lambda pid: True)
+    monkeypatch.setattr(HL, "tree_rss", lambda pid: jobs.get(pid, (0,))[0] * HL.GB)
+    monkeypatch.setattr(HL, "tree_swap", lambda pid: jobs[pid][1] * HL.GB if pid in jobs else 0.0)
+    monkeypatch.setattr(HL, "mem_available", lambda: 4.6 * HL.GB)
+    HL.record(tmp_path, "places build thorn", 1.7 * HL.GB)
+    ok, why = HL._fits(tmp_path, "places build thorn")
+    assert not ok and "own in swap 3.2" in why, why
+    run = [(None, {"pid": 1}), (None, {"pid": 8, "ancestors": [5, 1]})]
+    assert abs(HL.swap_debt(run) / HL.GB - 0.8) < 0.01
+    monkeypatch.setattr(HL, "tree_swap", lambda pid: 0.0)
+    monkeypatch.setattr(HL, "mem_available", lambda: 9.0 * HL.GB)
+    monkeypatch.setenv("ARGONIA_HEAVY_PSI_FULL", "4")
+    monkeypatch.setenv("ARGONIA_HEAVY_PSI_FULL60", "33")
+    ok, why = HL._fits(tmp_path, "places build thorn")
+    assert not ok and "full 33% (avg60)" in why
+    monkeypatch.setenv("ARGONIA_HEAVY_PSI_FULL60", "6")
+    assert HL._fits(tmp_path, "places build thorn")[0]
+
+
+def test_a_jobs_measure_counts_what_was_pushed_out(monkeypatch, tmp_path):
+    """A peak read in memory alone falls as the machine runs short, and the next run is charged less."""
+    from tools.places import heavy_lock as HL
+    monkeypatch.setattr(HL, "_entries", lambda d, sub: [])
+    monkeypatch.setattr(HL, "tree_mem", lambda pid: (1.1 * HL.GB, 0.8 * HL.GB))
+    assert abs(HL.own_held(5) / HL.GB - 1.9) < 0.01
+    HL.record(tmp_path, "k", 0.5 * HL.GB)
+    HL.record(tmp_path, "k", 0.8 * HL.GB)
+    HL.record(tmp_path, "k", 2.7 * HL.GB, again=True)          # the same run, grown
+    assert HL.estimates(tmp_path)["k"] == [0.5, 2.7]
 
 
 def test_a_place_step_never_measured_for_its_place_is_charged_by_the_places_size(monkeypatch):
@@ -1415,6 +1473,43 @@ def test_a_python_outside_the_admission_is_booked_once_and_told(tmp_path):
         assert HL.catch(d, [small], lambda p, k: told.append(k)) == []
 
 
+def test_a_program_outside_the_admission_is_charged_what_it_grows_to_and_no_step_runs_under_it(tmp_path, monkeypatch):
+    """2026-12-24: the map page, booked at 0.8 GB as it passed the line, reached 2.7 and was charged 0.9 throughout; a
+    browser of a dozen small processes was never seen."""
+    from tools.places import heavy_lock as HL
+    d = tmp_path / "pool"
+    for sub in ("running", "queue"):
+        (d / sub).mkdir(parents=True)
+    held = [0.8]
+    monkeypatch.setattr(HL, "own_held", lambda pid: held[0] * HL.GB)
+    browser = {"pid": os.getpid(), "argv": ["/opt/chrome/chrome", "--headless"], "cwd": "/x", "rss": 1.4 * HL.GB, "inside": set()}
+    assert HL.catch(d, [browser], lambda p, k: None) == ["chrome --headless"]
+    held[0] = 2.7
+    HL.regrow(d)
+    e = HL._entries(d, "running")[0][1]
+    assert abs(e["est"] / HL.GB - 2.7 * HL.MARGIN) < 0.01 and HL.estimates(d)["chrome --headless"] == [2.7]
+    assert HL.holder_of(d, {"ancestors": [os.getpid()]}) is None          # what it starts asks for itself
+    monkeypatch.setattr(HL, "mem_available", lambda: 2.0 * HL.GB)
+    HL.record(d, "big", 6.0 * HL.GB)
+    assert HL._fits(d, "big")[0]                                          # a browser left open is no job that ends
+
+
+def test_every_program_is_seen_as_its_whole_tree():
+    from tools.places import heavy_lock as HL
+    kid = subprocess.Popen(["cat"], stdin=subprocess.PIPE)
+    try:
+        mine = [p for p in HL._programs() if os.getpid() in p["inside"]]
+        assert len(mine) == 1 and mine[0]["rss"] > 0 and kid.pid in mine[0]["inside"]
+    finally:
+        kid.kill()
+
+
+def test_asking_the_piece_index_is_one_kind():
+    """Every query was a kind of its own, 0.5 to 0.8 GB each, so none was ever measured before it ran."""
+    from tools.places import heavy_lock as HL
+    assert HL.command_kind(["python", "-m", "tools.places", "search", "query", "fish bones"]) == "tools.places search query"
+
+
 def test_what_an_admitted_job_starts_is_never_a_stray(tmp_path):
     from tools.places import heavy_lock as HL
     d = tmp_path / "pool"
@@ -1501,7 +1596,8 @@ def test_a_running_job_is_charged_the_cores_it_uses_never_its_kinds_guess(tmp_pa
         [100.0 + 5 * i, 105.0 + 5 * i, used, alone, draws] for i in range(6)]}}
     assert HL.cpu_now(e, use(0.0, 0.05), 1.0, 131.0) == 0.05               # it waits on a disk or a child: next to nothing
     assert HL.cpu_now(e, use(0.3, 0.9), 1.0, 131.0) == 0.9                 # it stood short of cores: what it would keep busy
-    assert HL.cpu_now(e, use(0.3, 5.0), 1.0, 131.0) == 1.0                 # never past its kind's measure for what it did not get
+    assert HL.cpu_now(e, use(0.3, 4.0), 1.0, 131.0) == 4.0                 # four workers with a tenth of a core each want four
+    assert HL.cpu_now(e, use(0.3, 9.0), 1.0, 131.0) == 4.0                 # and never more than there are
     assert HL.cpu_now(e, use(2.5, 2.5), 1.0, 131.0) == 2.5                 # and all it truly takes
     assert HL.cpu_now(e, {}, 1.0, 131.0) == 1.0 == HL.cpu_now(e, use(0.0, 0.0), 1.0, 200.0)   # no look, or an old one
     assert HL.cpu_now(e, use(0.0, 0.0, t0=2.0), 1.0, 131.0) == 1.0         # another job's looks
@@ -1546,6 +1642,36 @@ def test_two_looks_give_a_jobs_own_use(tmp_path):
     now = {"at": 10.0, "total": 54.0, "threads": {"1": [7.0, 11.0]}, "inner": {}}
     used, alone = HL.use_between(was, now)                                 # the inner job's 40 s joined its parent's account
     assert abs(used - 0.4) < 1e-6 and abs(alone - 0.5) < 1e-6              # 2 s run, 6 of 10 stood ready: 2 of 4 alone
+
+
+def test_what_runs_outside_is_charged_and_a_job_opens_workers_for_the_cores_left(tmp_path, monkeypatch):
+    """2026-12-24 22:25: load 30 on 4 cores, waiting for a core 96% of the time; 3 of 10 processor seconds were used by
+    landings, tests and the session, which no job was charged for, and kit builds let in on one core forked four."""
+    HL, d = _first(tmp_path, monkeypatch)
+    now = time.time()
+    look = {"machine": {"uses": [[now - 10, now - 5, 1.0], [now - 5, now, 2.0]]}}
+    assert abs(HL.outside_cores(look, now) - 1.5) < 1e-6 and HL.outside_cores(look, now + 60) == 0.0
+    (d / "cpu.json").write_text(json.dumps(look))
+    assert HL.worker_room(d, False) == 2 and HL.worker_room(d, True) == 4  # 4 - 1.5; what goes first takes them all
+    HL.record(d, "wide", HL.GB, cores=9.0, run_s=900.0)
+    assert HL.cpu_need(d, "wide") == 4.0                                   # a kind that wants more than there is still runs
+    (d / "cpu.json").write_text(json.dumps({"7": {"t0": 1.0, "wants": [100.0, 380.0]}}))
+    assert abs(HL.wanted(d, 7, 1.0) - 3.8) < 1e-6 and HL.wanted(d, 7, 2.0) == 0.0
+
+
+def test_every_waiter_shares_one_reading_of_what_the_jobs_hold(tmp_path, monkeypatch):
+    from tools.places import heavy_lock as HL
+    read = []
+    monkeypatch.setattr(HL, "proc_mem", lambda p: read.append(p) or (5, 3))
+    for _ in range(3):                                                     # three waiters' decisions
+        with HL.one_look(tmp_path):
+            assert HL.tree_mem(os.getpid()) == HL.tree_mem(os.getpid())
+    assert read.count(os.getpid()) == 1
+    f = tmp_path / "held.json"
+    f.write_text(json.dumps({**json.loads(f.read_text()), "at": time.time() - 60}))
+    with HL.one_look(tmp_path):
+        HL.tree_mem(os.getpid())
+    assert read.count(os.getpid()) == 2                                    # an old reading is taken again
 
 
 def test_a_sleeping_job_and_a_busy_one_are_told_apart(tmp_path, monkeypatch):

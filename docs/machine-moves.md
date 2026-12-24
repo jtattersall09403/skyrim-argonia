@@ -252,18 +252,28 @@ anything else a lane runs that may pass 0.5 GB (a scratch script, a render, a ca
    switches included); its charge is its own measured peaks, its processor use its own measured cores. A kind never
    measured starts on the typical peak of its family (the lane's scripts, then every script, then every kind) and is
    charged more as soon as it holds more. `HEAVY_NEED_MB` says what a new kind expects until it is measured.
-2. A job starts when its charge fits what is truly free now: MemAvailable less a 1 GB reserve less the growth still
-   to come of jobs younger than their kind's measured time to peak (60 s for a kind not yet measured; a wrapper whose
-   work runs in its own admitted children is owed nothing), whatever waits ahead of it. The safety is a brake, not a
-   reservation: memory pressure (`/proc/pressure/memory` some avg10) past 10% stops new starts, and past it for a
-   minute the youngest measurement or background job is paused (SIGSTOP) until pressure is under half (SIGCONT); never
-   a kill, never work. Full processors hold only a job whose own
-   runs, or runs like it, were measured over a core-minute, ten minutes at most. A head short of memory past
+2. A job starts when its charge fits what is truly free now: MemAvailable, less what the running jobs have in swap
+   (they read it back, into the very memory that was freed by pushing it out), less the growth each is still owed to
+   its charge, less a 1 GB reserve. What a job holds, its peak and its charge all count its pages in swap, each shared
+   page once over its tree; a job that outgrows its charge is charged what it holds and 15% more, and nothing new fits
+   until there is room again. A wrapper whose work runs in its own admitted children is owed nothing. Beside that sum
+   stands a brake: nothing new starts while memory pressure (`/proc/pressure/memory`) stands at full 10% or more over
+   ten seconds or over sixty, or at some 50%; past some 10% for a minute the youngest measurement or background job is
+   paused (SIGSTOP) until pressure is under half (SIGCONT); never a kill, never work. A light job (a measured
+   core-minute and 0.5 GB at most) waits for neither. The
+   processors are charged as memory is: a running job the cores its processes would keep busy with none to share (four
+   workers are four, however little each gets), and what runs outside the admission (landings, tests, the session) the
+   machine's busy cores less the jobs'. Full processors hold only a job whose own
+   runs, or runs like it, were measured over a core-minute, ten minutes at most. A job's process pools open as many
+   workers as cores were free when it started, one at the least, whatever its code asks for
+   (`tooling/worker_cap.py`). A head short of memory past
    its pass time drains the machine (no new start above 1.5 GB) only when every job that must end has a measured
    duration due within that time; a look daemon at the head never drains. A job alone always starts.
 3. A lane's studio and a look daemon are admitted, charged what they hold, and leave after five minutes with no
    request; the owner's studio (port 8765) is never queued or closed.
-4. What escapes it is seen: the tick lists every process over 0.5 GB outside the admission with its lane
+4. What escapes it is charged and seen: every running and waiting job looks for programs over 0.5 GB that never asked,
+   each with its whole tree and whatever it is written in (a python, a browser, Blender), and books each at what it
+   holds, more as it grows (`heavy_lock.catch`, `regrow`; the log is `~/.argonia/state/heavy-bypass.log`). The tick lists every process over 0.5 GB outside the admission with its lane
    (`python3 tooling/machine_memory.py bypass`), and no script of a lane does: one in `~/.argonia/scratch`,
    `~/.argonia/state` or the session scratchpad is admitted in its own process before its first line runs, as is any
    script measured over 0.5 GB or a core-minute (`tooling/scratch_guard.py`, loaded by the venv), and the same script on
