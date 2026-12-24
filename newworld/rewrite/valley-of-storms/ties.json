@@ -186,6 +186,21 @@
    "said": [
     "place_note:tenmal/economy"
    ]
+  },
+  {
+   "id": "outpost-m1-m61.jade-to-stormhold",
+   "who": "the wardens of Turtle Gate",
+   "home": "outpost-m1-m61",
+   "other": "stormhold",
+   "kind": "trades",
+   "people": [],
+   "tie": "The wardens of Turtle Gate sell a jade bead in Stormhold now and then.",
+   "home_owed": "A jade bead or two in the wardens' huts.",
+   "other_owed": "A jeweller at Stormhold who buys jade.",
+   "open": null,
+   "said": [
+    "place_note:outpost-m1-m61/economy"
+   ]
   }
  ],
  "drop": [

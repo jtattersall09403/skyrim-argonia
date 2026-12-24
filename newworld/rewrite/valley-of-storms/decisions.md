@@ -299,6 +299,28 @@ The nine records were moved to the form of `docs/design/place-record.md`, each s
 - **Three outlines are drawn afresh.** Fort Willowmoth has two towers taller than its trees, because a plain dome was 0.83 like Tenmal Pits, its
   neighbour. Tenmal Pits is a steep cone with a scoop at the top. Tall Sedge is five metres high, as sedge grows, with deep notches.
 
+## The reading of the records in the one form
+
+A third fresh reader passed five places and failed four. What it found changed these ideas, and where a section above says otherwise this one
+wins:
+
+- **Fort Willowmoth.** Umbriel's dead cannot be bog blights: those are Argonians whose grave-stake has come loose (`topics/fauna-hazards.md`).
+  The dead in the cells are now the fort's own Argonian wardens, who fell in 4E 48 and were buried there with their stakes. The roots have pushed the
+  stakes out, so the trouble grows from the form. No torch is forbidden, because a forge burns in the yard. Strangers must not cut the bark.
+- **Crooked Causeway.** The whole family is under the Owing, as in the quest, and Saveri is the one who is worked and locked in. The causeway
+  bends because the builders met soft ground.
+- **Tenmal Pits.** No Hist sap is put on the stones, which was a second power without a source. The stones lie buried behind the locked wall.
+- **Tall Sedge.** The prize is the Sedge Hood, since Skyrim has no worn cloak and has a hood that helps in sneaking. It lay in the peat, which preserved it.
+- **Thatched Reach.** The trouble was a theft like Tenmal's. It is now the lowest barge, broken open by the last flood, whose bones come up in the
+  eel traps and have drawn the slaughterfish in.
+- **Tenmal.** The dead in the halls are slaves and their overseer, from the camp that the lore puts there, because Turtle Gate has the skeletons of
+  priests.
+- **Surkina.** The families go up with their beds and seed rice, which the flood would spoil. They could breathe the water themselves. The
+  leeches of the outer fields are a give, and Neetra's mother no longer asks for the ring, which no quest delivers.
+- **Lore lines shared by neighbours** are divided: being built to be replaced is Tall Sedge's, and the fact of Thorn's saltrice is Surkina's.
+- **Ranor's Prod** is free to whoever pulls it out.
+- A tie is added for the jade that Turtle Gate sells in Stormhold.
+
 ## What the lane of the minor places has to know
 
 - **The record's form.** The records are in the one form of `docs/design/place-record.md`, moved there on 24 December in a second session.

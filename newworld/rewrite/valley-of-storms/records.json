@@ -15,7 +15,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "The Legion cut the stockade of Fort Willowmoth from green bog willow, a wood that does not rot. Every post took root. The fort stands now inside four straight rows of old trees. Their roots have split the wall of the cells, where the dead were once shut in.",
+   "summary": "The Legion cut the stockade of Fort Willowmoth from green bog willow, a wood that does not rot. Every post took root. The fort stands now inside four straight rows of old trees. Their roots have split the cellar wall, behind which the dead of 4E 48 lie buried.",
    "name_from": {
     "from": "map"
    },
@@ -23,17 +23,17 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "From the river it is a square green mass with a flagpole out of the top, between two taller towers of grey stone. The trunks stand shoulder to shoulder, with the Legion's iron bands sunk in the bark. Inside them the yard is so dark that the forge is lit at noon. The air smells sweetly of willow oil.",
+     "text": "From the river it is a square green mass with a flagpole out of the top, between two taller towers of grey stone. The trunks stand shoulder to shoulder, with the Legion's iron bands sunk in the bark. Inside them the yard is so dark that lamps are lit at noon. The air smells sweetly of willow oil.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "under",
-     "text": "The cellar under the barracks has a store and a brick wall. A root as thick as a barrel has come through the bricks and left a gap as high as a door. Behind it a vaulted passage runs between eight cells to a ninth, where the captain is.",
+     "text": "The cellar under the barracks ends at a brick wall. A root as thick as a barrel has come through and left a gap as high as a door. Behind it a passage runs past nine old cells. Each is a grave. The roots have pushed out the grave-stakes.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "A captain, a quartermaster, a smith and seven wardens, three of them from Imperial families of Stormhold. The Argonians belong to the city's Hist. Strangers are told to leave their torches at the gate, because the trunks sweat oil.",
+     "text": "A captain, a quartermaster, a smith and seven wardens, three of them from Imperial families of Stormhold. The Argonians belong to the city's Hist. Strangers are told not to cut the bark, because the trees are the fort's outer wall.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -43,17 +43,17 @@
     },
     {
      "aspect": "present",
-     "text": "At night the wardens hear footsteps behind the gap. They cannot cut the root, which bears the cellar roof. A Vicecanon has had a Dunmer trader's barge stopped at the jetty, with a covered cage on its deck.",
+     "text": "At night the wardens hear footsteps behind the gap. They cannot cut the root, which bears the cellar roof. A magistrate of Stormhold has had a Dunmer trader's barge stopped at the jetty, with a covered cage on deck.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "Legion carpenters wanted posts that would not rot in a wet bank. In 4E 48, when Umbriel's dead overran Stormhold, the garrison bricked some of them into the cells.",
+     "text": "The Legion's carpenters chose willow because the bank is wet. In 4E 48 Umbriel's dead overran Stormhold. The Argonian wardens who fell were buried in the cells with their captain.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "dangers",
-     "text": "The yard is safe. Bog blights, the dead of 4E 48, fight whoever goes through the gap. Crocodiles lie upstream.",
+     "text": "The yard is safe. The buried wardens have risen as bog blights and attack whoever goes through the gap.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -74,25 +74,16 @@
       "locator": "story/lore/stormhold.md"
      },
      "section": "History additions: 4E 48",
-     "rests": "Umbriel's dead, who overran the city beside the fort"
+     "rests": "Umbriel's dead, who overran the city and killed the wardens buried here"
     },
     {
      "source": {
       "kind": "dossier",
-      "title": "story/lore/topics/umbriel.md",
-      "locator": "story/lore/topics/umbriel.md"
+      "title": "story/lore/topics/fauna-hazards.md",
+      "locator": "story/lore/topics/fauna-hazards.md"
      },
-     "section": "the horde after Umbriel's removal",
-     "rests": "that some of those dead may still lie in buildings along the way that Umbriel took"
-    },
-    {
-     "source": {
-      "kind": "dossier",
-      "title": "story/lore/topics/magic-practice.md",
-      "locator": "story/lore/topics/magic-practice.md"
-     },
-     "section": "grave-stakes",
-     "rests": "that a body without its grave-stake rises as a bog blight"
+     "section": "Bog blights",
+     "rests": "that an Argonian whose grave-stake has come loose rises as a bog blight"
     },
     {
      "source": {
@@ -110,20 +101,20 @@
    "gives": [
     {
      "kind": "unique-item",
-     "detail": "the Willow Shield, split from a living post of the stockade, which gives its bearer more health and lies beside the dead captain in the last cell",
+     "detail": "the Willow Shield, split from a living post of the stockade, which gives its bearer more health and lies in the captain's grave in the last cell",
      "count": 1,
      "sharp": true
     },
     {
      "kind": "combat-foes",
-     "detail": "bog blights, the unstaked dead of 4E 48, in the bricked-up cells",
+     "detail": "bog blights, the buried wardens of 4E 48, in the old cells",
      "count": 4,
      "setting": "interior",
      "reward": "unique-item"
     },
     {
      "kind": "combat-boss",
-     "detail": "the captain of 4E 48, a bog blight like the rest, in the last cell",
+     "detail": "the captain of 4E 48, a bog blight, in the last cell",
      "count": 1,
      "setting": "interior",
      "reward": "unique-item"
@@ -196,7 +187,7 @@
       "part": "the forge and the yard"
      }
     ],
-    "interiors": "The barracks with the captain's room and a barred room for lawbreakers; the cellar with its store; the cells behind the split wall, their floors heaved up by roots.",
+    "interiors": "The barracks with the captain's room and a barred room for lawbreakers; the cellar with its store; the cells behind the split wall, their floors and grave-stakes heaved up by roots.",
     "pieces": [
      "willow trunks in runs, shoulder to shoulder with iron bands, with a corner and a gateway",
      "a closed willow crown over a square yard",
@@ -243,7 +234,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "The river goes in under one long roof of thatch and comes out at the other end. House Dres used to bring captives up it by barge. Sedge-Wardens wove the roof to put the steersmen in the dark. They drove stakes under it. Four of the barges are still there.",
+   "summary": "The river goes in under one long roof of thatch and comes out at the other end. House Dres used to bring captives up it by barge. Sedge-Wardens wove the roof to put the steersmen in the dark and drove stakes under it. Four of the barges are still there.",
    "name_from": {
     "from": "built",
     "by": "the rivermen of Stormhold, in the Second Era",
@@ -261,7 +252,7 @@
      }
     ],
     "means": "the stretch of river that has a thatched roof",
-    "like": "Weeping Wamasu Falls (Online:Weeping Wamasu Falls), a water told by what is seen on it"
+    "like": "Weeping Wamasu Falls (Online:Weeping Wamasu Falls), a water called after what is seen on it"
    },
    "under": "small",
    "notes": [
@@ -272,27 +263,27 @@
     },
     {
      "aspect": "under",
-     "text": "The river bed is a short dive below the plank walk. The barges lie on it among the stakes, one on another, with irons still ringed to their ribs. A swimmer can go in through the broken decks. In the lowest an axe is sunk in a rib.",
+     "text": "The river bed is a short dive below the plank walk. The barges lie on it among the stakes, one on another, with the captives' irons still bolted to their ribs. A swimmer can go in through the broken decks. In the lowest an axe is sunk in a rib.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "An old warden, who knows every trap on the river, two who are learning from her and one sent from Jal-Veesa for a season. A stranger's boat is stopped outside the shade, since the stakes are still sharp.",
+     "text": "Four Sedge-Wardens, a tribe of reed-cutters. The eldest knows every trap on the river. One is from Jal-Veesa for a season. A stranger's boat is stopped outside the shade, since the stakes are still sharp.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "The wardens trap eels, which like the dark, and gar. They smoke both for Stormhold and send spare sedge.",
+     "text": "The wardens trap gar, and eels, which gather in the dark. They smoke both for Stormhold and send spare sedge.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "present",
-     "text": "Irons are being taken from the barges at night. One hull has been stripped. The wardens have found a stranger's rope tied to a post of the hall. The old warden wants to know who is buying the irons.",
+     "text": "The last flood broke open the lowest barge. Slavers' bones have come up in the eel traps since. Slaughterfish followed them in under the roof. The young wardens will not dive to free the traps snagged on the hulls.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "In the Second Era slavers raided the southern villages. The wardens waited for them on the plank walk. The thatch rots and is woven again, because Argonians build to replace.",
+     "text": "In the Second Era slavers raided the southern villages. The wardens waited for them on the plank walk. They have woven the thatch afresh each time that it rots.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -309,7 +300,7 @@
       "locator": "story/lore/topics/material-culture.md"
      },
      "section": "Building",
-     "rests": "settlements woven of reed on wooden stilts over the water, which are built to be replaced"
+     "rests": "settlements woven of reed on wooden stilts over the water"
     },
     {
      "source": {
@@ -367,7 +358,7 @@
     },
     {
      "kind": "treasure",
-     "detail": "a drowned slaver's strongbox, washed down to the edge of the pool",
+     "detail": "a slaver's strongbox on the bed of the pool, among the crocodiles",
      "count": 1,
      "setting": "nearby"
     },
@@ -458,7 +449,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "One brown line runs across every roof at Surkina, at the height of a man's chest. The river comes up to it each year. Then five families leave their houses and climb into the straw tower in the middle, where rings for their boats hang in the thatch.",
+   "summary": "One brown line runs across every roof at Surkina, at the height of a man's chest. The river comes up to it each year. Then five families carry their beds and seed rice into the straw tower in the middle, where rings for their boats hang in the thatch.",
    "name_from": {
     "from": "map"
    },
@@ -486,7 +477,7 @@
     },
     {
      "aspect": "present",
-     "text": "Neetra is away under an Owing, a debt of labour that has grown from ninety days to two hundred and seventy. She sank a box in the rice first. Her mother marked it with a stake out of line.",
+     "text": "Neetra is away under an Owing, a debt of labour that has grown from ninety days to two hundred and seventy. She sank a box in the rice first. Her mother set one stake out of its row above it.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -526,7 +517,7 @@
       "locator": "story/lore/topics/loading-facts.md"
      },
      "section": "fact.thorn-saltrice",
-     "rests": "saltrice grown for the Dres, here by one planter of theirs near Stormhold"
+     "rests": "saltrice as a crop that Dunmer planters grow in the north"
     },
     {
      "source": {
@@ -553,9 +544,15 @@
    "gives": [
     {
      "kind": "treasure",
-     "detail": "Neetra's box, sunk in the rice at the foot of the stake that stands out of its row when seen from the top of the tower, with a planter's gold in it and a garnet ring that Neetra's mother wants back",
+     "detail": "Neetra's box, sunk in the rice at the foot of the stake that stands out of its row when seen from the top of the tower, with a planter's gold and a garnet ring in it",
      "count": 1,
      "sharp": true
+    },
+    {
+     "kind": "combat-creature",
+     "detail": "giant leeches in the outer fields",
+     "count": 3,
+     "reward": "treasure"
     },
     {
      "kind": "trader-innkeeper",
@@ -644,7 +641,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "Netch hang over the rice here, pale and slow, with their tentacles trailing among the stalks. They belong on the other side of the border. A Dunmer family brought the first of them south four generations ago and lives under their hides, in three domes that glow after dark.",
+   "summary": "Netch hang over the rice here, pale and slow, with their tentacles trailing among the stalks. They belong on the other side of the border. A Dunmer family brought the first of them south four generations ago and lives in a dome of netch hide that glows after dark.",
    "name_from": {
     "from": "built",
     "by": "the rice farmers of the valley, when the Vandrels settled on it",
@@ -662,7 +659,7 @@
      }
     ],
     "means": "the causeway with the bend in it",
-    "like": "Broken Tusk (Online:Broken Tusk), a place told by the shape of what stands there"
+    "like": "Percolating Mire (Online:Percolating Mire), a place called after what can be seen of its ground"
    },
    "under": "none",
    "notes": [
@@ -673,7 +670,7 @@
     },
     {
      "aspect": "under",
-     "text": "There is nothing under the farm. The farmhouse is one round room, gold by day where the sun comes through the hide. The curing house has vats of jelly and a rack of skins. The calf shed has a loft. The barn is bare stone with a lock.",
+     "text": "There is nothing under the farm. The farmhouse is one round room, gold by day where the sun comes through the hide. The curing house has vats of jelly and racks of skins. The calf shed has a loft with a bed. The stone barn is bare and can be locked.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -688,12 +685,12 @@
     },
     {
      "aspect": "present",
-     "text": "The oldest cow is heavy with calf and has left the herd. Crocodiles have gathered under her in the outer ditch. The farmer is bound by an Owing, a debt of labour. Its overseer will not let him go.",
+     "text": "The oldest cow, heavy with calf, has left the herd. Crocodiles have gathered under her. The family is under an Owing, a debt of labour. Its overseer works Saveri in the fields and locks him in the barn at night.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "The Dunmer who ruled Stormhold laid the causeway but never finished it. The first Vandrel wanted still water and flat ground for his netch, near the city's leather-workers.",
+     "text": "The Dunmer who ruled Stormhold laid the causeway. It turned back at soft ground and was never finished. The first Vandrel wanted still water there for his netch.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -719,16 +716,7 @@
       "locator": "story/lore/stormhold.md"
      },
      "section": "Site and History additions",
-     "rests": "the Dunmer of Stormhold, who ruled the country round it, and the stone causeways there"
-    },
-    {
-     "source": {
-      "kind": "dossier",
-      "title": "story/lore/topics/loading-facts.md",
-      "locator": "story/lore/topics/loading-facts.md"
-     },
-     "section": "fact.thorn-saltrice",
-     "rests": "saltrice fields under Dunmer landlords, here near Stormhold"
+     "rests": "the Dunmer of Stormhold, who ruled the country round it and built roads of stone"
     },
     {
      "source": {
@@ -746,7 +734,7 @@
    "gives": [
     {
      "kind": "harvest-rare",
-     "detail": "netch jelly from the curing house, the main part of a poison that paralyses",
+     "detail": "netch jelly from the curing house, the main ingredient of a poison that paralyses",
      "count": 3,
      "sharp": true
     },
@@ -762,7 +750,7 @@
     },
     {
      "kind": "treasure",
-     "detail": "a bundle of cured netch hides and a healer's pouch, left at the ditch's edge by the farmer's mother",
+     "detail": "a bundle of cured netch hides and a healer's pouch, which the farmer's mother dropped at the ditch when she went out to the cow",
      "count": 1,
      "setting": "nearby"
     },
@@ -884,7 +872,7 @@
      }
     ],
     "means": "the pits that belong to Tenmal",
-    "like": "Tsonashap Mine (Online:Tsonashap Mine), a mine told by the name beside it"
+    "like": "Blackrose Prison (Lore:Blackrose Prison), a place called after the older one beside it"
    },
    "under": "sprawling",
    "notes": [
@@ -895,22 +883,22 @@
     },
     {
      "aspect": "under",
-     "text": "Past the second bend there is no timber, since the walls are standing blades of crystal that throw back torchlight. A wall with a locked timber door closes the oldest gallery. Beyond it are the clay floor, the hall that the priests cut and a crystal throne.",
+     "text": "Past the second bend there is no timber, since the walls are standing blades of crystal that throw back torchlight. A wall with a locked timber door closes the oldest gallery, where the hollow stones are buried. Beyond are the hall that the priests cut and a crystal throne.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "The pit-boss, his foreman, two Argonian sisters and two Dunmer. Three delvers whose Owings he bought work behind the wall. The sisters press Hist sap into the clay over each hollow stone. Visitors walk round it.",
+     "text": "The pit-boss, his foreman, two Argonian sisters and two Dunmer. The sisters wrap each hollow stone in wet clay. Visitors stand well back from them. Three delvers, whose debts of labour the pit-boss bought, work behind the wall.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "Stormhold's cutters send a boat for clear crystal. Reeka-Veesa's people send sedge for baskets. The crew owe Nuxhal's hunters iron.",
+     "text": "Stormhold's cutters send for clear crystal. Reeka-Veesa's people send sedge for baskets. The crew have promised Nuxhal's hunters iron.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "present",
-     "text": "Hollow stones store corruption. Two crews once slept beside a heap of them and had killed one another by morning. Free miners will not work where it is buried. The pit-boss put the three delvers there.",
+     "text": "Hollow stones store corruption. Two crews once slept beside a heap of them and had killed one another by morning. Free miners will not work where they are buried. The pit-boss put the three delvers there.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1092,7 +1080,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "A Dunmer driver called Ranor brought eleven people out of the ash in 4E 5, farther south than a silt strider had ever gone. His strider stopped here in the river and would not take another step. She has been dead for almost two centuries and is still standing.",
+   "summary": "A Dunmer driver called Ranor brought eleven people out of the ash in 4E 5, farther south than a silt strider had ever gone. His strider stopped here in the river and would not take another step. She has been dead for almost two centuries but is still standing.",
    "name_from": {
     "from": "built",
     "by": "the ferry family, for the driver who founded the inn",
@@ -1111,7 +1099,7 @@
      }
     ],
     "means": "the boat landing at Ranor's inn",
-    "like": "Captain Bones' Ship (Online:Captain Bones' Ship), a place told by its owner"
+    "like": "Captain Bones' Ship (Online:Captain Bones' Ship), a place called after its owner"
    },
    "under": "none",
    "notes": [
@@ -1122,7 +1110,7 @@
     },
     {
      "aspect": "under",
-     "text": "There is nothing under the river bed but the driver's grave. The common room is the hollow where passengers sat, with the bar at the driver's seat. Behind it are a back room and a bed in the hollow of the tail. Every floor slopes toward the river.",
+     "text": "There is nothing below the river bed. The common room is the hollow where passengers sat, with the bar at the driver's seat. Behind it are a back room and a bed in the hollow of the tail. Every floor slopes toward the river.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1195,7 +1183,7 @@
    "gives": [
     {
      "kind": "unique-item",
-     "detail": "Ranor's Prod, the curved spike with which he drove the strider, a dagger that strikes with a small shock and still stands in the dead nerve in front of the driver's seat",
+     "detail": "Ranor's Prod, the curved spike with which he drove the strider, a dagger that strikes with a small shock and still stands in the dead nerve before the driver's seat, free to whoever pulls it out",
      "count": 1,
      "sharp": true
     },
@@ -1299,7 +1287,7 @@
      }
     ],
     "means": "the gate with the turtle on it",
-    "like": "Teeth of Sithis (Online:Teeth of Sithis), a ruin told by what is carved there"
+    "like": "Teeth of Sithis (Online:Teeth of Sithis), a ruin called after what is carved there"
    },
    "under": "large",
    "notes": [
@@ -1315,7 +1303,7 @@
     },
     {
      "aspect": "people",
-     "text": "Three wardens and a trader. The wardens look after the old stone as a warning. They add rope and reed to it but no blocks. A visitor may carry off what lies on the stone, but none of the stone.",
+     "text": "Three wardens and a trader. The wardens look after the old stone as a warning against building to last. They add rope and reed but no blocks. Visitors may take what they find, but none of the stone.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1325,12 +1313,12 @@
     },
     {
      "aspect": "present",
-     "text": "The wardens have cleared four terraces. One of them went on down nine days ago. Her rope is still tied to the fourth terrace and goes over the edge. She lies dead on the sixth, jade beads in her hand.",
+     "text": "The wardens have cleared four terraces. Nine days ago one warden went farther down. Her rope is still tied to the fourth terrace and goes over the edge. She lies dead on the sixth, jade beads in her hand.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "Argonians built the pyramid before the Duskfall and floods buried it. A stream broke in below and carried off the silt. Its bands can be seen in the cavern wall.",
+     "text": "Argonians built the pyramid before the Duskfall and floods buried it. A stream broke in below and carried off the silt. Bands of it line the cavern wall.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1481,7 +1469,7 @@
      }
     ],
     "means": "the bed where the sedge grows tall",
-    "like": "Hatching Pools (Lore:Hatching Pools), a place told by what is there"
+    "like": "Hatching Pools (Lore:Hatching Pools), a place called after what is there"
    },
    "under": "small",
    "notes": [
@@ -1497,7 +1485,7 @@
     },
     {
      "aspect": "people",
-     "text": "Three cutters and an old watcher from Jal-Veesa. The last strip of the bed is always left for the animals that lived in the rest. A guest cuts nothing, since the stalks still standing are the walls.",
+     "text": "Three cutters and an old watcher from Jal-Veesa. The last strip of the bed is always left for the animals that lived in the rest. A guest cuts nothing, because one gap would let the wind through the camp.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1507,12 +1495,12 @@
     },
     {
      "aspect": "present",
-     "text": "The cutters, who do not know of the drain, have searched the channels for a week. Smugglers poled their barge up it by night and left it loaded. They have not come back for it yet.",
+     "text": "The cutters, who do not know of the drain, have searched the channels for a week. Smugglers stole the barge by night, poled it up the drain and left it there with their goods aboard.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "Cutters have come here since before Stormhold had walls. Runaways from the Dres hid in the bed in cloaks of cut sedge, because riders could not search it.",
+     "text": "Cutters have come here for many generations. Runaways from the Dres hid in the bed in hoods of cut sedge, because riders could not search it.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1541,22 +1529,13 @@
      "rests": "the Sedge-Wardens, a tribe of ours, and their memory of the Dunmer raids"
     },
     {
-     "source": {
-      "kind": "dossier",
-      "title": "story/lore/stormhold.md",
-      "locator": "story/lore/stormhold.md"
-     },
-     "section": "Site and History additions",
-     "rests": "the Dres slavers of the city, from whom the runaways hid"
-    },
-    {
      "rests": "the camp's walls are the crop itself, because the bed is cut afresh every season"
     }
    ],
    "gives": [
     {
      "kind": "unique-item",
-     "detail": "the Sedge Cloak, a runaway's cloak that helps its wearer to move unseen, on a peg in the peat hollow behind the leaned bundles",
+     "detail": "the Sedge Hood, a runaway's hood preserved by the peat, which helps its wearer to move unseen, on a peg in the hollow behind the leaned bundles",
      "count": 1,
      "sharp": true
     },
@@ -1617,7 +1596,7 @@
      "walls of standing sedge as tall as a house, with corners, doorways and cut ends",
      "bundles leaned across a gap",
      "a peat hollow with a drain",
-     "the Sedge Cloak, a worn cloak of plaited sedge"
+     "the Sedge Hood, a hood and shoulder cape of plaited sedge"
     ]
    },
    "demographics": {
@@ -1662,7 +1641,7 @@
     },
     {
      "aspect": "under",
-     "text": "The passage runs the length of the wall and on through five halls in the hill. The painted people have bundles, lamps and guar. Each face is different. They arrive at the rim of a well. Its floor, a short dive down, is painted as a meadow.",
+     "text": "The passage runs the length of the wall and on through five halls in the hill. The painted people have bundles, lamps and guar. They arrive at the rim of a well. Its floor, a short dive down, is painted as the green country that they hoped for.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1677,17 +1656,17 @@
     },
     {
      "aspect": "present",
-     "text": "Faces are being cut out of the plaster and sold in Stormhold. The old painter is painting them back from memory. He does not remember the last one well enough, a woman with a lamp. He wants it found.",
+     "text": "Thieves are cutting faces out of the plaster to sell in Stormhold. The old painter paints them back from memory. He cannot remember the last one stolen, a woman with a lamp, well enough. He wants it found.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "Dunmer fled the Tribunal after 1E 700, built a temple here to Boethiah and Vaermina and painted their walk inside its front. Pit workers added the houses.",
+     "text": "Dunmer fled the Tribunal after 1E 700, built a temple here to Boethiah and Vaermina and painted their walk inside its front. Slavers penned captives in its halls.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "dangers",
-     "text": "The top of the wall is safe. Skeletons of the temple's priests fight whoever goes past the first hall.",
+     "text": "The top of the wall is safe. Skeletons of slaves and their overseer attack whoever goes past the first hall.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -1741,14 +1720,14 @@
     },
     {
      "kind": "combat-foes",
-     "detail": "skeletons of the temple's priests, in the halls inside the hill",
+     "detail": "skeletons of the slaves who died there, in the halls inside the hill",
      "count": 6,
      "setting": "interior",
      "reward": "treasure"
     },
     {
      "kind": "combat-boss",
-     "detail": "the skeleton of their high priest, beside the well where the crowd arrives",
+     "detail": "the skeleton of their overseer, beside the well where the crowd arrives",
      "count": 1,
      "setting": "interior",
      "reward": "gold-hoard"
