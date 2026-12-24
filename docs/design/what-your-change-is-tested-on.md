@@ -98,7 +98,8 @@ command (`git rebase origin/main`, then `python -m tools.places refresh <place>`
 - Every person has a face and clothes the player's files hold, and no two people of a place share one (**faces**).
 - What a person sells, wears, stores or leaves lying keeps the owner's 34 rules on stock (**stock**): `python -m
   tools.places.stock.rules <place>` judges the stock source's own rows in seconds, with no built place, and names the rule, the
-  holder, the item and the cure (`--table`: what judges each of the 34, and why four cannot be judged by a tool). The lane check
+  holder, the item and the cure (`--table`: what judges each of the 34, and why four cannot be judged by a tool). Its rule `owned` is the build's
+  own rule of ownership (`tools/places/stock/owners.py`), so an owner the build would stop on fails here first. The lane check
   runs it for a change to the place's stock source, people source, people or refs, `make land` runs it at every place for a change to
   a rule or a scale, and the built stock check runs it after landing. A new break fails; one main already has is main's; one that waits
   on another step is a row of the place's `stock_owed.jsonl`, and a row whose break is gone fails until it is deleted.

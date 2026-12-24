@@ -221,7 +221,9 @@ tools at a bench. Each lies on a ref or at a position, with an owner where peopl
   place has its row too, or the build leaves it out of the game. A furnishing run writes its own; after laying anything by
   hand run `python -m tools.places.placing loose <place> --every --write` and read each new row: its owner, and a thing the
   place may not hold (a unique, a mesh on the never list) swapped in the place's `refs.jsonl`.
-- A thing in a home is the household's: give `owner_faction` the household's id. A thing in a shared room is the
+- A thing in a home is the household's: give `owner_faction` the id of the household its residents are in by the world's
+  tables (`person.household_id`), which is not always the room's name: the build stops on any other, and
+  `stock.rules` (its rule `owned`) says so first. A thing in a shared room is the
   town's (`<place>.town`). A thing in a body's hall (place-design, Who runs it) is the hall household's; its
   members' chest and its officers' things say whose they are by what they are (the council's sealed jars, a warden's
   spare spear), never by a document.

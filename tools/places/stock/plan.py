@@ -34,7 +34,7 @@ from collections import defaultdict
 from pathlib import Path
 
 from tools.places.own_bases import is_own, own_copy
-from tools.places.stock import doors, hearing_stock, split
+from tools.places.stock import doors, hearing_stock, owners, split
 from tools.places.stock.records import GOLD, ITEM_SIGS, Records
 
 REPO = Path(__file__).resolve().parents[3]
@@ -226,29 +226,17 @@ def plan(P: dict, S: dict, people: dict, ids, problem, notes: list[str], st: "St
     fac_by_fk = {f["fk"]: f for f in (people or {}).get("factions", [])}
     households_used: set[str] = set()
 
+    def faction_fk(name: str) -> str:
+        return ids("fact:town" if name == "town" else f"fact:{name}")
+
     def owner(person=None, household=None, faction=None, where="") -> str | None:
-        if person:
-            if person not in npc_of:
-                problem(f"stock: {where}: owner {person} is no person of {pid}")
-                return None
-            return npc_of[person]["fk"]
-        if household or (faction and faction in st.households):
-            hid = household or faction
-            if hid not in st.households:
-                problem(f"stock: {where}: owner household {hid} is no household of {pid}")
-                return None
-            households_used.add(hid)
-            return ids(f"fact:household:{hid}")
-        if faction:
-            if ":" in faction and not faction.startswith(f"{pid}."):
-                return faction
-            name = faction.split(".", 1)[1] if faction.startswith(f"{pid}.") else faction
-            fk = ids("fact:town" if name == "town" else f"fact:{name}")
-            if fk not in fac_by_fk:
-                problem(f"stock: {where}: owner faction {faction} is not a faction of {pid}'s people")
-                return None
-            return fk
-        return None
+        kind, key, wrong = owners.find(pid, person, household, faction, npc_of, st.households, lambda n: faction_fk(n) in fac_by_fk)
+        if wrong:
+            problem(f"stock: {where}: {wrong}")
+        if kind == "household":
+            households_used.add(key)
+            return ids(f"fact:household:{key}")
+        return npc_of[key]["fk"] if kind == "person" else faction_fk(key) if kind == "faction" else key
 
     # containers and loose refs, by the stock source's way of naming a ref: our id outside, the source key in a room
     def stock_ref(r: dict) -> str:

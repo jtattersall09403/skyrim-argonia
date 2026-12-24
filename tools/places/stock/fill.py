@@ -17,6 +17,8 @@ import math
 import re
 from pathlib import Path
 
+from tools.places.stock import owners
+
 ROOT = Path(__file__).resolve().parents[3]
 HERE = Path(__file__).parent
 DB = ROOT / "newworld" / "story" / "data" / "db"
@@ -170,7 +172,7 @@ def fill(place: str, taken: Path | None, again: bool = False, root: Path = ROOT,
     the place's own files (`placed`)."""
     table, scale = json.loads((HERE / "fill.json").read_text()), json.loads((root / "newworld/sources/stock/scale.json").read_text())
     items = {i["id"]: i for i in json.loads((root / "newworld/sources/stock/items.json").read_text())["items"]}
-    folk = rows(root / "newworld/places" / place / "people.jsonl")
+    folk = owners.housed(rows(root / "newworld/places" / place / "people.jsonl"), root / "newworld/story/data/db")
     who_is = {p["id"]: p for p in rows(root / "newworld/story/data/db/person.jsonl") if p["place_id"] == place}
     ceiling = next(int(p["ceiling_tier_id"][1:]) for p in rows(root / "newworld/story/data/db/place_wealth.jsonl") if p["place_id"] == place)
     bands = {b["id"]: b for b in scale["person_wealth_bands"]}

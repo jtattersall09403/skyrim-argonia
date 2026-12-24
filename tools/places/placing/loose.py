@@ -14,6 +14,8 @@ from pathlib import Path
 
 import numpy as np
 
+from tools.places.stock import owners
+
 ROOT = Path(__file__).resolve().parents[3]
 AT_STALL = 8 / 0.01428      # a thing this near a seller's own spot is his
 WHY = "laid out by the furnishing run: "
@@ -36,6 +38,7 @@ def rows(place: str, places: Path = ROOT / "newworld/places", significant=None, 
     """A row for each significant item standing in the place by a layout of ours; `every`: and by any hand of ours."""
     base = places / place
     folk = [json.loads(x) for x in (base / "people.jsonl").read_text().splitlines() if x.strip()] if (base / "people.jsonl").exists() else []
+    folk = owners.housed(folk, places.parent / "story/data/db")   # the build knows the tables' households alone
     homes = {p["home"]: p["household"]["id"] for p in folk if p.get("home") and (p.get("household") or {}).get("id")}
     laid = [(f.parent.name, r) for f in sorted((base / "spaces").glob("*/refs.jsonl")) for r in map(json.loads, filter(str.strip, f.read_text().splitlines()))
             if (r["id"].split(".")[-1].startswith("LAY") and r.get("layout") or every and r.get("layer") == "place" and not r.get("src") and not r.get("removed")) and r.get("kind") != "container" and not r["base"].startswith("ArgoniaOwn")]

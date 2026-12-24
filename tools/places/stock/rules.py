@@ -61,7 +61,7 @@ TABLE = [
     (19, "P-stall-wares-move-with-it", "the draft check's seat and rooms rules: a ware left behind stands on nothing"),
     (20, "F-held-or-made-pieces", "held"),
     (21, "C-room-goods-and-lights", "none: whether a room's dressing fits its people's culture is a look; docs/design/room-goods.md"),
-    (22, "C-homes-lock-as-skyrim", "locks"),
+    (22, "C-homes-lock-as-skyrim", "locks, owned (taking a thing is stealing from an owner the build knows)"),
     (23, "C-nothing-far-underground", "the built ground: python -m tools.places check <place>"),
     (24, "loose-things-picked-up-chests-open", "empty (a chest with no row), laid (goods with no row), stands; the prompt itself: the built takeable check"),
     (25, "hostile-chests-hold-the-reward", "reward"),
@@ -441,6 +441,18 @@ def locks(P: Place) -> list[Found]:
     return out
 
 
+def owned(P: Place) -> list[Found]:
+    """Whose each thing is, by the build's own rule: an owner the build does not know stops the place's build."""
+    from tools.places.stock import owners
+    if not P.folk:
+        return []
+    homes, made = {h.id for h in P.w.rows("household", place_id=P.pid)}, owners.factions(P.pid, P.folk.values())
+    rows = [(f"container {c['ref']} in {c['space']}", c) for c in P.doc.get("containers") or []] + \
+           [(f"loose {x['id']} in {x['space']}", x) for x in P.doc.get("loose") or []]
+    return [(h, "", f"{wrong}: the build stops on it") for h, x in rows
+            if (wrong := owners.find(P.pid, x.get("owner_person"), x.get("owner_household"), x.get("owner_faction"), P.folk, homes, made.__contains__)[2])]
+
+
 def stands(P: Place) -> list[Found]:
     """A row's chest is a thing that stands in the place and opens, and its owner a group somebody of the place is in."""
     out = [(f"container {c['ref']} in {c['space']}", "", f"owned by {c['owner_faction']}, the faction a crime is reported to, which nobody "
@@ -518,7 +530,7 @@ def script(P: Place) -> list[Found]:
 
 
 RULES = {f.__name__: f for f in (useful, food, province, offered, arms, worth, armour, reason, show, levelled, make, never, region,
-                                 alike, ceiling, budget, people, held, locks, stands, empty, laid, reward, script)}
+                                 alike, ceiling, budget, people, held, locks, owned, stands, empty, laid, reward, script)}
 
 
 def judge(P: Place, only: set[str] | None = None) -> list[tuple[str, str, str, str]]:
