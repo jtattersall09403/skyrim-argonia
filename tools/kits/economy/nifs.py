@@ -102,3 +102,13 @@ def write_glow(models: list[Path], glass: str, jobs: int = 3, window: bool = Fal
     """The glass (a texture's name) of these models made to shine by itself: a lantern's always; a window's by its
     `<glass>_g` picture and by the hour, as strong as the emittance its reference is given."""
     _run("glow", [_text(p) + _text(glass) + struct.pack("<I", window) for p in models], jobs)
+
+
+def nights(models: list[Path], glass: str) -> list[int]:
+    """Of each model: 0 no such glass (by its texture's name, or its shape's), 1 it is dark or glows at every hour, 2 it
+    glows by the hour."""
+    if not models:
+        return []
+    b = struct.pack("<I", len(models)) + b"".join(_text(p) + _text(glass) + struct.pack("<I", 1) for p in models)
+    r = subprocess.run([str(writer()), "night"], input=b, stdout=subprocess.PIPE, check=True)
+    return [int(x) for x in r.stdout.split()]

@@ -98,16 +98,33 @@ static void floored() {
 
 // Glass that shines by itself: the glow shader. A lantern's wears its own picture as the glow map and the candle lantern's
 // colour, always. A window's wears <glass>_g and takes its strength from the emittance its reference gives, as SHouseForSale's.
+// A window that glows already (a light kit's) keeps its picture, colour and strength, and gains the hour. Glass is known by its
+// texture's name or, where a lamp and a window share a sheet, by its shape's.
+static bool glass_of(NifFile& m, NiShape* s, const string& glass) {
+	auto low = [](string t) { for (auto& c : t) c = tolower(c); return t; };
+	string t, n = low(s->name.get()); m.GetTextureSlot(s, t, 0); return low(t).find("\\"+glass+".dds") != string::npos || n == glass || n.rfind(glass+"_", 0) == 0;
+}
+// night < stream as glow's; writes a line a model: 0 no such glass, 1 it is dark or glows at every hour, 2 it takes the hour
+static void night() {
+	string path = text(), glass = text(); num(); NifFile f; if (f.Load(filesystem::path(path))) throw runtime_error("load "+path); int got = 0;
+	for (auto* s : f.GetShapes()) if (glass_of(f, s, glass)) {
+		auto* sh = dynamic_cast<BSLightingShaderProperty*>(f.GetShader(s)); bool on = sh && sh->bslspShaderType == 2 && (sh->shaderFlags1 & SLSF1_EXTERNAL_EMITTANCE);
+		got = !on ? 1 : got ? got : 2;
+	}
+	cout << got << "\n";
+}
 static void glow() {
 	string path = text(), glass = text(); bool window = num(); float times = 2.f; NifFile f; if (f.Load(filesystem::path(path))) throw runtime_error("load "+path);
-	auto ours = [&](NifFile& m, NiShape* s) { string t; m.GetTextureSlot(s, t, 0); for (auto& c : t) c = tolower(c); return t.find("\\"+glass+".dds") != string::npos; };
+	auto ours = [&](NifFile& m, NiShape* s) { return glass_of(m, s, glass); };
 	unsigned lit = 0;
 	for (auto* s : f.GetShapes()) {
 		if (!ours(f, s)) continue;
 		auto* sh = dynamic_cast<BSLightingShaderProperty*>(f.GetShader(s)); if (!sh) throw runtime_error("shader "+path);
-		sh->SetShaderType(2); sh->shaderFlags1 |= SLSF1_OWN_EMIT | (window ? SLSF1_EXTERNAL_EMITTANCE : 0u); sh->shaderFlags2 |= SLSF2_GLOW_MAP;
+		string was; f.GetTextureSlot(s, was, 2); bool has = window && sh->bslspShaderType == 2 && !was.empty();
+		sh->SetShaderType(2); sh->shaderFlags1 |= SLSF1_OWN_EMIT | (window ? SLSF1_EXTERNAL_EMITTANCE : 0u); sh->shaderFlags2 |= SLSF2_GLOW_MAP; lit++;
+		if (has) continue;
 		sh->SetEmissiveColor(window ? Color4(.898f, .898f, .898f, 1.f) : Color4(1.f, .804f, .463f, 1.f)); sh->SetEmissiveMultiple(times);
-		string t; f.GetTextureSlot(s, t, 0); if (window) t = t.substr(0, t.size() - 4) + "_g.dds"; f.SetTextureSlot(s, t, 2); lit++;
+		string t; f.GetTextureSlot(s, t, 0); if (window) t = t.substr(0, t.size() - 4) + "_g.dds"; f.SetTextureSlot(s, t, 2);
 	}
 	if (window) flag(f, 512);
 	if (!lit) throw runtime_error("no "+glass+" in "+path);
@@ -115,13 +132,13 @@ static void glow() {
 	NifFile c; if (c.Load(filesystem::path(next)) || c.GetShapes().size() != shapes || solids(c) != had) throw runtime_error("lost "+path);
 	for (auto* s : c.GetShapes()) if (ours(c, s)) {
 		auto* sh = dynamic_cast<BSLightingShaderProperty*>(c.GetShader(s)); string t; c.GetTextureSlot(s, t, 2);
-		if (!sh || sh->bslspShaderType != 2 || t.empty() || sh->GetEmissiveMultiple() != times || window != bool(sh->shaderFlags1 & SLSF1_EXTERNAL_EMITTANCE)) throw runtime_error("glow not kept "+path);
+		if (!sh || sh->bslspShaderType != 2 || t.empty() || (!window && sh->GetEmissiveMultiple() != times) || window != bool(sh->shaderFlags1 & SLSF1_EXTERNAL_EMITTANCE)) throw runtime_error("glow not kept "+path);
 	}
 	filesystem::rename(next, path);
 }
 
 int main(int argc, char** argv) {
-	try { string how = argc > 1 ? argv[1] : ""; if (how != "join" && how != "solid" && how != "floor" && how != "glow") return 2;
-		unsigned n = num(); for (unsigned i = 0; i < n; i++) how == "join" ? join() : how == "solid" ? solid() : how == "glow" ? glow() : floored(); return 0;
+	try { string how = argc > 1 ? argv[1] : ""; if (how != "join" && how != "solid" && how != "floor" && how != "glow" && how != "night") return 2;
+		unsigned n = num(); for (unsigned i = 0; i < n; i++) how == "join" ? join() : how == "solid" ? solid() : how == "glow" ? glow() : how == "night" ? night() : floored(); return 0;
 	} catch (const exception& e) { cerr << e.what() << "\n"; return 1; }
 }

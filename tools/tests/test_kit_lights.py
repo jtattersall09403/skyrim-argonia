@@ -90,6 +90,7 @@ def test_a_house_window_is_dark_by_day_and_glows_by_night(monkeypatch, tmp_path)
     monkeypatch.setattr(kit_intake, "load", dict)
     monkeypatch.setattr(blocks, "rows_of", lambda p: rows)
     monkeypatch.setattr(blocks, "model_file", lambda r, t: mesh / f"{r['base']}.nif")
+    monkeypatch.setattr(nifs, "nights", lambda ms, g: [2 if b"_g.dds" in m.read_bytes() else 1 for m in ms])
     monkeypatch.setattr(nifs, "write_glow", lambda m, g, window: [f.write_bytes(f.read_bytes() + b"\\quarry_g.dds") for f in m])
     assert K.windows("p") == 2
     assert K.windows("p", write=True) == 0 and K.windows("p") == 0

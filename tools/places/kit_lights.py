@@ -1,7 +1,8 @@
 """The lights a kit built into its rooms, placed as Skyrim lights a room of its kind.
 
     python -m tools.places.kit_lights <place> [--rooms A,B] [--write]     (the intake runs it for each room it takes in)
-    python -m tools.places.kit_lights <place> --outside [--write]         (its lanterns outdoors)
+    python -m tools.places.kit_lights <place> --outside [--write]         (its lanterns and windows outdoors)
+    python -m tools.places.kit_lights <place> --windows --window <glass> [--write]     (its windows alone: a light kit)
 
 A kit room's room.json gives each light it was drawn by: daylight at a window, a lamp, a fire. Each becomes a light of
 Skyrim's own Solitude and Whiterun houses, the pair of kinds measured there most often at a window, a candle and a hearth
@@ -18,7 +19,7 @@ do) at as many lanterns as can have one with no two nearer than Solitude's neare
 the wall between them white, and a street's joined model is lit by every lamp that touches it. The check fails on a
 lantern whose glass is dark, or that has no light within that reach.
 
-A house's window glows by night and is dark by day: its glass glows as strongly as the region its reference names says for
+A house's window glows by night and is dark by day (a light kit's, which come glowing, too): its glass glows as strongly as the region its reference names says for
 the hour, and Solitude's houses (SHouseForSale, SBluePalaceEntrance, SCastle) name the region of `INSIDE`."""
 from __future__ import annotations
 
@@ -124,10 +125,6 @@ def panes(model: Path, glass: str) -> list[np.ndarray]:
     return [(C[k == i].min(0) + C[k == i].max(0)) / 2 for i in np.unique(k)]
 
 
-def wears(model: Path, glass: str) -> bool:
-    return f"\\{glass}.dds".encode() in model.read_bytes().lower()
-
-
 def windows(place: str, glass: str = WINDOW, write: bool = False) -> int:
     """Each placed piece with house windows made to glow by night. Returns the pieces whose windows stay dark."""
     from tools.kits.economy import blocks as K
@@ -135,23 +132,23 @@ def windows(place: str, glass: str = WINDOW, write: bool = False) -> int:
     from tools.places.hands import write_rows
     from tools.places.kit_intake import load
     f = ROOT / "newworld" / "places" / place / "spaces" / "exterior" / "refs.jsonl"
-    rows, table, has = [json.loads(line) for line in f.read_text().splitlines() if line.strip()], load(), {}
+    rows, table = [json.loads(line) for line in f.read_text().splitlines() if line.strip()], load()
     ours = {r["id"]: K.model_file(r, table) for r in K.rows_of(place)}
-    for m in set(ours.values()):
-        has[m] = wears(m, glass)
-    lit = lambda m: f"\\{glass}_g.dds".encode() in m.read_bytes().lower()
-    dark = [m for m, h in has.items() if h and not lit(m)]
+    models = sorted({m for m in ours.values() if glass.encode() in m.read_bytes().lower()})
+    has = dict(zip(models, nifs.nights(models, glass)))      # 0 no such glass, 1 dark or lit at every hour, 2 by the hour
+    dark = [m for m, h in has.items() if h == 1]
     owed = [r for r in rows if has.get(ours.get(r["id"])) and r.get("emittance") != INSIDE]
     if write:
         for d in {next(p for p in m.parents if p.name == "meshes").parent / "textures" for m in dark}:
             for t in d.rglob(f"{glass}.dds"):
-                textures.night(t, t.with_name(f"{glass}_g.dds"))
+                if not t.with_name(f"{glass}_g.dds").exists():      # a light kit brings its own
+                    textures.night(t, t.with_name(f"{glass}_g.dds"))
         nifs.write_glow(dark, glass, window=True)
         for r in owed:
             r["emittance"] = INSIDE
         write_rows(f, rows)
-        dark, owed = [m for m in dark if not lit(m)], []
-    print(f"{place}: {sum(bool(has.get(m)) for m in ours.values())} pieces with windows, in {sum(has.values())} models; "
+        dark, owed = [m for m, h in zip(dark, nifs.nights(dark, glass)) if h != 2], []
+    print(f"{place}: {sum(bool(has.get(m)) for m in ours.values())} pieces with windows, in {sum(map(bool, has.values()))} models; "
           f"{len(dark)} models whose windows stay dark at night, {len(owed)} pieces that take no hour")
     return len(dark) + len(owed)
 
@@ -209,7 +206,10 @@ def main(argv: list[str] | None = None) -> int:
     a.add_argument("--outside", action="store_true")
     a.add_argument("--glass", default=GLASS)
     a.add_argument("--window", default=WINDOW)
+    a.add_argument("--windows", action="store_true", help="its windows alone: a light kit's lamps are lit by its fires")
     q = a.parse_args(argv)
+    if q.windows:
+        return bool(windows(q.place, q.window, q.write))
     if q.outside:
         return bool(outside(q.place, q.glass, q.write) + windows(q.place, q.window, q.write))
     f = ROOT / "out" / "places" / "catalogue" / "lights.jsonl"
