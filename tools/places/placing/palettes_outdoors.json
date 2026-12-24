@@ -70,6 +70,7 @@
    "store basket": "King of the Murkmire.esp:08EADC",
    "wide basket": "King of the Murkmire.esp:08EADD",
    "tall jar": "ArgonianLakeHouse.esl:000004",
+   "jug": "_ResourcePack.esl:000118",
    "store jar": [
     "ware:ClayJar",
     "_ResourcePack.esl:000118",

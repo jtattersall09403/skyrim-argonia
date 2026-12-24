@@ -1,0 +1,613 @@
+{
+ "save_id": "agent-20261224T030017",
+ "place_id": "gideon",
+ "name": "Gideon's streets: clay jugs for the glazed ones",
+ "at": "2026-12-24T03:00:17Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "call": "fault",
+   "before": {
+    "id": "LAY0A5F81EE92PLACE",
+    "base": "Skyrim.esm:0B9BDE",
+    "kind": "clutter",
+    "pos": [
+     -243480.9,
+     307.16,
+     866.64
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "palace return",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with winecomein",
+    "tier": "AGENT_INVENTED"
+   },
+   "id": "LAY0A5F81EE92PLACE",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-24T03:00:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY0A5F81EE92PLACE",
+    "base": "_ResourcePack.esl:000118",
+    "kind": "clutter",
+    "pos": [
+     -243480.9,
+     307.16,
+     866.64
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "palace return",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with winecomein",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-24T03:00:17Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "call": "fault",
+   "before": {
+    "id": "LAY5E4648CCD5PLACE",
+    "base": "Skyrim.esm:0B9BDE",
+    "kind": "clutter",
+    "pos": [
+     -243199.85,
+     -4818.81,
+     203.19
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.05132
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "gatehouse yard",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with cartersbench",
+    "tier": "AGENT_INVENTED"
+   },
+   "id": "LAY5E4648CCD5PLACE",
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-24T03:00:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY5E4648CCD5PLACE",
+    "base": "_ResourcePack.esl:000118",
+    "kind": "clutter",
+    "pos": [
+     -243199.85,
+     -4818.81,
+     203.19
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.05132
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "gatehouse yard",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with cartersbench",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-24T03:00:17Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "call": "fault",
+   "before": {
+    "id": "LAY8CB8707DC5PLACE",
+    "base": "Skyrim.esm:0B9BDE",
+    "kind": "clutter",
+    "pos": [
+     -247883.02,
+     -2707.78,
+     199.83
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.7604
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "west vomitory",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with drinkersbench",
+    "tier": "AGENT_INVENTED"
+   },
+   "id": "LAY8CB8707DC5PLACE",
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-24T03:00:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY8CB8707DC5PLACE",
+    "base": "_ResourcePack.esl:000118",
+    "kind": "clutter",
+    "pos": [
+     -247883.02,
+     -2707.78,
+     199.83
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.7604
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "west vomitory",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with drinkersbench",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-24T03:00:17Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "call": "fault",
+   "before": {
+    "id": "LAY9ED4DF7A78PLACE",
+    "base": "Skyrim.esm:0B9BDE",
+    "kind": "clutter",
+    "pos": [
+     -247028.6,
+     -1873.57,
+     176.92
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "cloister south",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with clayurns",
+    "tier": "AGENT_INVENTED"
+   },
+   "id": "LAY9ED4DF7A78PLACE",
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-24T03:00:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY9ED4DF7A78PLACE",
+    "base": "_ResourcePack.esl:000118",
+    "kind": "clutter",
+    "pos": [
+     -247028.6,
+     -1873.57,
+     176.92
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "cloister south",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with clayurns",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-24T03:00:17Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "call": "fault",
+   "before": {
+    "id": "LAYC845C7DF3BPLACE",
+    "base": "Skyrim.esm:0B9BDE",
+    "kind": "clutter",
+    "pos": [
+     -242067.17,
+     -4693.34,
+     171.84
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "south prospect",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with clayurns",
+    "tier": "AGENT_INVENTED"
+   },
+   "id": "LAYC845C7DF3BPLACE",
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-12-24T03:00:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYC845C7DF3BPLACE",
+    "base": "_ResourcePack.esl:000118",
+    "kind": "clutter",
+    "pos": [
+     -242067.17,
+     -4693.34,
+     171.84
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "south prospect",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with clayurns",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 1,
+   "at": "2026-12-24T03:00:17Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "call": "fault",
+   "before": {
+    "id": "LAYDD9FF6B23APLACE",
+    "base": "Skyrim.esm:0B9BDE",
+    "kind": "clutter",
+    "pos": [
+     -237462.43,
+     340.25,
+     223.68
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.37381
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "castle bank",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with cartersbench",
+    "tier": "AGENT_INVENTED"
+   },
+   "id": "LAYDD9FF6B23APLACE",
+   "n": 11,
+   "stroke": 1,
+   "at": "2026-12-24T03:00:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYDD9FF6B23APLACE",
+    "base": "_ResourcePack.esl:000118",
+    "kind": "clutter",
+    "pos": [
+     -237462.43,
+     340.25,
+     223.68
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.37381
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "castle bank",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with cartersbench",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 1,
+   "at": "2026-12-24T03:00:17Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "call": "fault",
+   "before": {
+    "id": "LAYDEC0C7BECFPLACE",
+    "base": "Skyrim.esm:0B9BDE",
+    "kind": "clutter",
+    "pos": [
+     -242437.01,
+     -1130.87,
+     792.22
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "governor garden walk",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with clayurns",
+    "tier": "AGENT_INVENTED"
+   },
+   "id": "LAYDEC0C7BECFPLACE",
+   "n": 13,
+   "stroke": 1,
+   "at": "2026-12-24T03:00:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYDEC0C7BECFPLACE",
+    "base": "_ResourcePack.esl:000118",
+    "kind": "clutter",
+    "pos": [
+     -242437.01,
+     -1130.87,
+     792.22
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "governor garden walk",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with clayurns",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 14,
+   "stroke": 1,
+   "at": "2026-12-24T03:00:17Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "call": "fault",
+   "before": {
+    "id": "LAYE52D7A8108PLACE",
+    "base": "Skyrim.esm:0B9BDE",
+    "kind": "clutter",
+    "pos": [
+     -244587.41,
+     2018.08,
+     175.88
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "scriptorium passage",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with clayurns",
+    "tier": "AGENT_INVENTED"
+   },
+   "id": "LAYE52D7A8108PLACE",
+   "n": 15,
+   "stroke": 1,
+   "at": "2026-12-24T03:00:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYE52D7A8108PLACE",
+    "base": "_ResourcePack.esl:000118",
+    "kind": "clutter",
+    "pos": [
+     -244587.41,
+     2018.08,
+     175.88
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "scriptorium passage",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with clayurns",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 16,
+   "stroke": 1,
+   "at": "2026-12-24T03:00:17Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "call": "fault",
+   "before": {
+    "id": "LAYEAEF1E8077PLACE",
+    "base": "Skyrim.esm:0B9BDE",
+    "kind": "clutter",
+    "pos": [
+     -241781.41,
+     -259.08,
+     792.05
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "court of justice",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with clayurns",
+    "tier": "AGENT_INVENTED"
+   },
+   "id": "LAYEAEF1E8077PLACE",
+   "n": 17,
+   "stroke": 1,
+   "at": "2026-12-24T03:00:17Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYEAEF1E8077PLACE",
+    "base": "_ResourcePack.esl:000118",
+    "kind": "clutter",
+    "pos": [
+     -241781.41,
+     -259.08,
+     792.05
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "court of justice",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with clayurns",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 18,
+   "stroke": 1,
+   "at": "2026-12-24T03:00:17Z"
+  }
+ ]
+}
