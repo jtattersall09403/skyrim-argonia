@@ -137,3 +137,9 @@ def test_a_tent_furnished_out_of_doors_has_its_own_built_beds(tmp_path):
     refs = BF._refs(places / "p")
     assert refs["p.mat"]["space"] == "Tent"
     assert BF.added([_who(1, "service", "p.mat")], refs, {"Tent": 1}) == set()
+
+
+def test_the_bed_an_open_shelter_was_furnished_with_is_a_built_one():
+    """Highwater's guard sleeps in the dried flower, an outdoor space: its bed came from the flower's own builder."""
+    refs = {"A": {"id": "A", "space": "exterior", "layout": "Flower"}, "B": {"id": "B", "space": "exterior"}}
+    assert BF.added([_who(1, "guard", "A"), _who(2, "colour", "B")], refs, {}) == {"B"}

@@ -1,13 +1,18 @@
 {
  "place_id": "outpost-m11-m63",
- "about": "Highwater's people as world facts (person, household, person_note tables; tools/newworld/stockdb.py). Placement (bed, work, routine) stays in newworld/places/outpost-m11-m63/people.jsonl under the same ids. The three wardens sleep in the dried flower on the first leaf, one household. Sinks-Slowly, Zee-nassa's mother, lives in the floating house in the cavern below and is cast when that house stands. The two young crocodiles of the main quest's second quest are the quest's to place.",
+ "about": "Highwater's people as world facts (person, household, person_note tables; tools/newworld/stockdb.py). Placement (bed, work, routine) stays in newworld/places/outpost-m11-m63/people.jsonl under the same ids. The three wardens sleep in the dried flower on the first leaf, one household. Sinks-Slowly, Zee-nassa's mother, lives in the floating house in the cavern below (the space Cavern), a household of her own, and the wardens speak of her openly. The two young crocodiles of the main quest's second quest are the quest's to place.",
  "guard_body": "levy",
  "guard_name": "Warden",
- "cast_from": "bfa3f3f987ed",
+ "cast_from": "fc232a12071a",
  "households": [
   {
    "id": "outpost-m11-m63.household.exterior",
    "home_space": "exterior",
+   "name": null
+  },
+  {
+   "id": "outpost-m11-m63.household.Cavern",
+   "home_space": "Cavern",
    "name": null
   }
  ],
@@ -23,7 +28,7 @@
     "role": "head"
    },
    "role": "guard",
-   "trade": "lake-warden of the levy, who leads the three and stands the day watch from the first leaf",
+   "trade": "warden of the levy, who leads the three and stands the day watch from the first leaf",
    "wealth": "W2",
    "level": null,
    "status": "alive",
@@ -31,10 +36,11 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "She was out on the leaves on the night the lake drained away, and her mother was in the house that went down with it. She has led the wardens since, and every evening she lets a basket of smoked eel down into the hole on a line and draws it up empty.",
+     "text": "She was hatched in Jal-Veesa and came out to the leaves with her mother, Sinks-Slowly, and she has led the wardens since her mother moved down to the cave for good. At dusk she draws up the basket with her mother's catch in it and sends it down again with bread and lamp oil.",
      "tier": "AGENT_INVENTED",
      "cites": [
-      "place_note:outpost-m11-m63/people"
+      "place_note:outpost-m11-m63/people",
+      "place_note:outpost-m11-m63/economy"
      ]
     }
    ],
@@ -42,21 +48,25 @@
    "age_band_why": "the household's head",
    "age_band": "grown",
    "personality": {
-    "situation": "she minds a lake that is not there, and every evening she lowers a basket of eel down the hole that it went down",
+    "situation": "she has a tree-minder asking for moss, a dead curtain of it on the last leaf, and two wardens who disagree about feeding the crocodiles",
     "attitude": "civil",
-    "cares": "the leaves and the lines, her two wardens, and what is at the bottom of the hole, which she tells strangers is frogs",
+    "cares": "dry fires, sound planks, her mother below, and nobody losing an arm to a crocodile",
     "register": "careful",
     "ties": [
      {
       "who": "Nur-daro",
-      "how": "her line-fisher, who has been with her since before the lake went"
+      "how": "her line-fisher, who says that the crocodiles will be under the ramp at the next flood; she thinks that he may be right"
      },
      {
       "who": "Dee-kai",
-      "how": "the youngest, whom she cannot bear to watch walking about on the lake bed and talking"
+      "how": "the youngest, who feeds the crocodiles, and she has not told him to stop"
+     },
+     {
+      "who": "Sinks-Slowly",
+      "how": "her mother, whose catch she draws up in the basket every evening"
      }
     ],
-    "why": "the grown warden who leads the three; her mother lives in the lake below"
+    "why": "the grown warden who leads the three; her mother fishes in the cave below"
    }
   },
   {
@@ -70,7 +80,7 @@
     "role": "lodger"
    },
    "role": "resident",
-   "trade": "lake-warden, who guts the catch and does what has to be done on the ground",
+   "trade": "warden, who guts the catch at the stone on the ground and carries the smoked eels to Jal-Veesa",
    "wealth": "W2",
    "level": null,
    "status": "alive",
@@ -78,49 +88,50 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "He was hatched the spring after the lake went, so the ground under the leaves has never been water to him and he walks about on it talking. He guts the eels there and throws the leavings in at the far end of the pool, where the young crocodiles wait.",
+     "text": "He came from Jal-Veesa three floods ago, and the gutting falls to him because he came last. He throws the guts in at the far end of the pool, where the young crocodiles wait for them.",
      "tier": "AGENT_INVENTED",
      "cites": [
-      "place_note:outpost-m11-m63/people"
+      "place_note:outpost-m11-m63/people",
+      "place_note:outpost-m11-m63/conflict"
      ]
     },
     {
      "aspect": "relationships",
-     "text": "Nur-daro and Zee-nassa turn their heads away when he climbs down, and he has given up telling them that there is air.",
+     "text": "Nur-daro tells him that he is teaching the crocodiles to come to people for their dinner. Dee-kai answers that they have not come any nearer since he began.",
      "tier": "AGENT_INVENTED",
      "cites": [
-      "place_note:outpost-m11-m63/people"
+      "place_note:outpost-m11-m63/conflict"
      ]
     },
     {
      "aspect": "news",
-     "text": "The other two say that the hole is only wet, and they have never once let him look.",
+     "text": "The two crocodiles are young and came in with the last flood. They lie at the eastern end, under the ninth leaf.",
      "tier": "AGENT_INVENTED",
      "cites": [
-      "place_note:outpost-m11-m63/people"
+      "place_note:outpost-m11-m63/present",
+      "place_note:outpost-m11-m63/dangers"
      ]
     }
    ],
    "relations": [],
-   "age_band_why": "the row: 'young'",
+   "age_band_why": "the youngest of the three",
    "age_band": "young",
    "personality": {
-    "situation": "he is sent down to the ground for everything, because the other two have to hold their breath there",
+    "situation": "he feeds two crocodiles every day to keep them away from the ramp, and he is told every evening that it is a mistake",
     "attitude": "curt",
-    "cares": "finding out what is down the hole, and being believed about the air",
+    "cares": "a sharp knife, the road to Jal-Veesa, and being right about the crocodiles",
     "register": "brisk",
     "ties": [
      {
       "who": "Nur-daro",
-      "how": "his rival, who tells him that he will drown one of these days"
+      "how": "his rival, who wants the feeding stopped"
      },
      {
       "who": "Zee-nassa",
-      "how": "leads the three, and changes the subject when he asks about the hole"
+      "how": "leads the three, and has let the feeding go on"
      }
     ],
-    "plan": "means to go down the hole when the others are asleep",
-    "why": "a young warden who never saw the lake and is short with people who talk about it"
+    "why": "the youngest warden, with the dirtiest of the work and an idea of his own"
    }
   },
   {
@@ -134,7 +145,7 @@
     "role": "lodger"
    },
    "role": "resident",
-   "trade": "lake-warden, who fishes from the edge of the first leaf with a long line",
+   "trade": "warden, who fishes from the edge of the first leaf with a long line",
    "wealth": "W2",
    "level": null,
    "status": "alive",
@@ -142,26 +153,27 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "He fishes as he did when there was a lake, sitting on the rim with his feet over, but the line is longer. He has fallen off twice and says both times that he was diving.",
+     "text": "He fished this hollow from a boat, as the first wardens did, and he helped to drag the flower up on to the first leaf. Between floods he sits on the rim with his feet over and lets a long line down into the pool, and in the flood he uses a short one.",
      "tier": "AGENT_INVENTED",
      "cites": [
+      "place_note:outpost-m11-m63/history",
       "place_note:outpost-m11-m63/people"
      ]
     },
     {
      "aspect": "relationships",
-     "text": "Nur-daro thinks that Dee-kai will drown, and tells him so whenever he comes up for a meal.",
+     "text": "He wants Dee-kai to bury the guts. He has seen what a crocodile does when its dinner is late.",
      "tier": "AGENT_INVENTED",
      "cites": [
-      "place_note:outpost-m11-m63/people"
+      "place_note:outpost-m11-m63/conflict"
      ]
     },
     {
      "aspect": "news",
-     "text": "The moss on the last leaf is as warm this year as it was on the night the lake went.",
+     "text": "The moss on the last leaf died when the stalk broke under it, and it is cold now. The living moss grows only on the stalks in the cave, where the mud is warm.",
      "tier": "AGENT_INVENTED",
      "cites": [
-      "place_note:outpost-m11-m63/people"
+      "place_note:outpost-m11-m63/economy"
      ]
     }
    ],
@@ -171,24 +183,78 @@
      "kind": "rival-of"
     }
    ],
-   "age_band_why": "the row: 'young'",
-   "age_band": "young",
+   "age_band_why": "he has been here since before the flower was dried",
+   "age_band": "grown",
    "personality": {
-    "situation": "he fishes a lake that went twenty years ago, with a line long enough to reach what is left of it",
+    "situation": "he can see from his seat on the rim where the crocodiles lie, and they are longer than they were",
     "attitude": "warm",
-    "cares": "his line, the evening light on the leaves, and how the water used to feel",
+    "cares": "his line, the height of the next flood, and keeping his feet",
     "register": "plain",
     "ties": [
      {
       "who": "Dee-kai",
-      "how": "his rival, who walks about down there with his mouth open"
+      "how": "his rival, who feeds the crocodiles"
      },
      {
       "who": "Zee-nassa",
-      "how": "leads the three; he has never asked her about the basket"
+      "how": "leads the three; he has told her twice what he thinks about the guts"
      }
     ],
-    "why": "old enough to remember swimming here and too polite to say that it is over"
+    "why": "the oldest hand on the leaves, who has watched a good many floods go down"
+   }
+  },
+  {
+   "id": "outpost-m11-m63.MJRXAYG82RBZK5KDN35979C2A5",
+   "name": "Sinks-Slowly",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "jade",
+   "household": {
+    "id": "outpost-m11-m63.household.Cavern",
+    "role": "head"
+   },
+   "role": "resident",
+   "trade": "fisher of the lake in the cave, whose eels come up to the wardens in a basket",
+   "wealth": "W1",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She was one of the first wardens, and she followed the eels down the hole and found them lying thick in the cave. She built her floating house down there out of the timber that the floods had carried in, and her daughter Zee-nassa leads the wardens now.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:outpost-m11-m63/history",
+      "place_note:outpost-m11-m63/economy",
+      "place_note:outpost-m11-m63/people"
+     ]
+    },
+    {
+     "aspect": "news",
+     "text": "The water in the cave goes on falling for weeks after the pool above has stopped feeding it. She thinks that there is a second hole in the floor of the lake.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:outpost-m11-m63/hooks"
+     ]
+    }
+   ],
+   "relations": [],
+   "age_band": "old",
+   "age_band_why": "mother of the grown warden who leads the three",
+   "personality": {
+    "situation": "the eels are thickest just after the flood, so she fishes every day, and she watches the water go somewhere that she has not found",
+    "attitude": "warm",
+    "cares": "the eels, her lamp, and where the water goes",
+    "plan": "means to drop a float on a long line and see where it is drawn to",
+    "register": "plain",
+    "ties": [
+     {
+      "who": "Zee-nassa",
+      "how": "her daughter, who draws up the catch every evening and sends down bread and oil"
+     }
+    ],
+    "why": "the first of the wardens, who went where the fish are"
    }
   }
  ]

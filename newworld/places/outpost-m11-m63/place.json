@@ -1,336 +1,26 @@
 {
  "place_id": "outpost-m11-m63",
- "source_id": "kingofthemurkmire.marker.ree-an-wo",
- "draft": {
-  "plan": {
-   "source": "Ree-An-Wo (King of the Murkmire). Only its low cypress platform group on the south-west shore of the pool, four small decks with their ramps and planks over the water's edge, comes into this place (draft wholesale --take 560); it stands on our creek's north bank as the weir camp and its landing; the rest of the camp belongs to Karsh-Naal Camp and is not placed here. The owner's rulings: main quest places get their closest match (2026-11-19); Reed-Sill and Karsh-Naal share Ree-An-Wo, each its own (2026-11-21).",
-   "differs": [
-    {
-     "place": "tribal-camp-m2-m68",
-     "takes": "Only the low cypress platform group at the south-west shore of Ree-An-Wo's pool (four small decks, their ramps and planks, within 560 units of its middle); Karsh-Naal has the whole camp round the pool.",
-     "turn_and_approach": "Turned 45 degrees, not 90, so the decks' water side faces our creek to the south; the player comes down the open mud bank from the north and sees the tents with the weir and the water beyond them.",
-     "landmark": "A woven fish weir across the head of the creek with a log walk along its top and grey moss on its fences: water and a crossing, where Karsh-Naal's landmark is its two stilt watch towers and longhouse.",
-     "prunes": "Both stilt watch towers, the ramp up to them, the Xanmeer floor and busts, the fire camp's ground tents, the gas traps, the loot chest and the source's marsh trees and rocks round the pool are left out.",
-     "adds": "The weir with its log walk and posts, pale hide tents set on the low decks themselves, the cooking pot and fire set at the landing deck by the water, the weir traps, Sithis' beard moss on the fences and the thief's sack in the reeds.",
-     "dressing_and_people": "Our own open riverbank plants instead of the source's cypress canopy, and no bones, cage or trophies; five weir-wardens sleep in the tents on the decks, work the weir walk and the landing and cook by the water, but at Karsh-Naal the guards man towers and tend a fire."
-    }
-   ],
-   "look": [
-    {
-     "line": "pale hide tents",
-     "by": "three of Black Marsh's own small hide tents (Black Marsh.esm Tent, pale hide over poles), added one to a deck: Ree-An-Wo's scale-hide tents look dark. Ree-An-Wo's tents also stood on the towers, which are not part of this place."
-    },
-    {
-     "line": "on cypress platforms",
-     "by": "Ree-An-Wo's low cypress platform group as the source has it (its decks on cypress posts, the ramp to its high deck and the ground ramp), the landing deck turned to close on the middle deck, a fourth deck of the same kit added to close the square"
-    },
-    {
-     "line": "on a mud bank",
-     "by": "our creek's north bank, left as it is (no relief carried), with the decks standing over its mud and the landing deck's posts in the water's edge"
-    },
-    {
-     "line": "a woven weir across the creek",
-     "by": "four of King of the Murkmire's woven Saxhleel fences set in the creek bed bank to bank across the creek's narrow head, west of the camp"
-    },
-    {
-     "line": "with a log walk along its top",
-     "by": "two of King of the Murkmire's extra-long cypress log walks along the weir's top, each end on a bank"
-    },
-    {
-     "line": "and long grey moss draped on its fences over the water",
-     "by": "ten hanks of Skyrim's hanging moss hung on both faces of the weir's fences, draped from the log walk into the water"
-    },
-    {
-     "line": "the landing and its cooking pot (source note)",
-     "by": "the landing deck at the water's edge with a fish basket and a lifted trap; Ree-An-Wo's own cook fire, cook stand and pot on the bank beside it"
-    },
-    {
-     "line": "a Hist-shoot post stands at the landing (faith note)",
-     "by": "a young Hist shoot (King of the Murkmire HistTree05 at half size) tied to a cypress pole on the bank east of the landing decks; a cut shoot, so no sap pool (sap.none)"
-    }
-   ],
-   "gives": [
-    {
-     "kind": "fishing",
-     "by": "Skyrim's deep-pond fish spawner in the water below the weir; traps lifted on the landing and the log walk, a fish rack by the fire"
-    },
-    {
-     "kind": "cooking-pot",
-     "by": "King of the Murkmire's cooking pot on its Argonian cook stand at the fire on the bank beside the landing"
-    },
-    {
-     "kind": "combat-creature",
-     "by": "quest 2's own placements (quests.jsonl): two young crocodiles in the shallows below the weir, two mudcrabs on the banks"
-    },
-    {
-     "kind": "treasure",
-     "by": "a flat sack hidden in the reeds at the south end of the log walk, on the far bank from the camp"
-    },
-    {
-     "kind": "harvest-rare",
-     "by": "the hanging moss on the weir's fences (Sithis' beard), picked from the log walk"
-    }
-   ],
-   "structures": [
-    {
-     "structure": "walls",
-     "what": "Ree-An-Wo's cypress stockade kit: the low platform decks on their posts, and the two stilt watch towers with their scale fences and the ramp up to them",
-     "verdict": "kept",
-     "why": "carried in part. The twelve pieces of the low platform group are the camp's decks, unchanged from the source; the towers, their fences and the ramp up to them were left outside the part taken or pruned by hand (on this source they are Karsh-Naal Camp's landmark; a weir camp of five has no watch towers)"
-    },
-    {
-     "structure": "mine",
-     "what": "the source's mine piece",
-     "verdict": "dropped",
-     "why": "outside the part taken (--take 560); the record has no mine"
-    },
-    {
-     "cluster": "landing",
-     "what": "the low cypress platform group at the pool's south-west shore: three low decks, the ramp to the high deck, the ground ramp, the landing deck",
-     "verdict": "kept",
-     "why": "unchanged from the source and relabelled as the wardens' camp and landing on our creek bank; the landing deck moved to close on the middle deck (with the screen of planks from the source pruned) so the player can walk onto it"
-    },
-    {
-     "cluster": "w01",
-     "what": "the high cypress deck on its posts",
-     "verdict": "kept",
-     "why": "as the source has it: the camp's high deck, now with a warden's tent; the ramp that led from it up to the towers pruned"
-    }
-   ],
-   "hostiles": [
-    {
-     "what": "the weir with MN02's two young crocodiles, two mudcrabs, the offal stones and Sithis' beard",
-     "where": "across the creek beyond its bend, some 100 m east of the decks: the weir across the water at (-107100, 165250), Sithis' beard on the log walk's north bank end, crocodile-1 in the pool a few strides downstream of it, crocodile-2 in the pool further down facing the offal stones, both in water about a metre deep, the stones and both mudcrabs at the north bank's water's edge beyond them (98 to 121 m from the nearest stop)",
-     "reasoning": "Who lives here and what they see: five weir-wardens on the pool's north bank. Zee-nassa leads them and has the day watch: from 9 to 21 she walks the camp's loop from the way in, down the west side of the decks, to the bank mats. She sleeps on the fifth deck. Ula-ja has the night watch, walks the same loop from 21 to 9 and sleeps on the high deck. Heeta-daro and Nur-daro sleep on the bank mats west of the decks and spend the day round them and the cook fire. Dee-kai sleeps on the fourth deck by the landing and guts the catch on the landing deck, the stop nearest the water. From every one of these stops the wardens see the camp's pool, its banks and some 40 m of the creek where it runs east out of the pool. If a crocodile came there, they would see it at once and go down with spears to kill it; Ula-ja's watch is set to do that. Some 60 m east of the decks the creek bends north-east and runs down into a cut between banks a metre or more high. Beyond that bend the wardens cannot see the water or the north bank from any stop of the camp, nor from the way in. So the weir stands there, with everything that belongs to it (the owner's notes g2 and g3: the whole lot further along the water, so the crocodiles never meet the wardens or the player arriving at the camp). The weir is the wardens' charge, but they stay off it while the young crocodiles live in the water under it. They empty the traps on the landing; none of their stops is at the weir. The player comes from the camp along the north bank and reaches the north end of the weir first. The moss lies there on the log walk, with crocodile-1 a short way downstream and crocodile-2 facing away from the weir towards the stones, so the player can reach the moss by sneaking, by shooting from the log walk or by fighting. Under the rule the 60 m applies only to beasts (crocodiles and mudcrabs are not people whom the wardens would go and fight on sight, and Sithis' beard is a thing that the player is sent to find), so the weir could stand nearer, where the wardens would see it. The drafter set it beyond the bend by choice, because the owner asked for the whole lot further along the water, away from the camp and from the player arriving. At 98 m a crocodile that wanders from the shallows still never reaches the decks. From the landing the player follows the creek to the weir."
-    },
-    {
-     "what": "the thief's sack of eels and coin (a treasure give that the wardens have not found)",
-     "where": "in the reeds at the weir's north end, beside the log walk (about 104 m from the nearest stop)",
-     "reasoning": "The wardens find their traps robbed at dawn but cannot see the weir's reeds from the camp beyond the bend; the sack lies where a thief working the traps by night would leave it, out of their sight."
-    }
-   ],
-   "indoors": {
-    "kind": "outpost",
-    "services": "none. The wardens sell nothing; what the record lists for the place to offer (fishing, the cooking pot, the weir moss) is all outdoors",
-    "day": "no share owed: an outpost with no building (place-routines, Indoors by kind of place); the wardens sleep in their tents on the decks",
-    "buildings": "none: tents on decks, no enterable building"
-   }
-  },
-  "accepted": [
-   {
-    "unit": "dock.01",
-    "flag": "foot not reaching the ground",
-    "why": "the 'feet' are the underside of the east deck's floor (CypressStockadeScaffoldFloor01), which stands on its own cypress post base (HPEA3GW2) as the source builds every deck, base below and floor on top; the unit table holds the floor apart from its base. probe --all: nothing floats; seen from E and N at eye level (151142399-0025)"
-   },
-   {
-    "unit": "dock.01",
-    "flag": "steps not reaching the ground",
-    "why": "the source's own ramp from the middle low deck up to the high deck: its foot rests on its own post base (6MQGM5XW) beside the low deck, as Ree-An-Wo built it; seen from NE at eye level (151138012-0024): the ramp climbs from the low deck to the high deck"
-   },
-   {
-    "unit": "small.01",
-    "flag": "foot buried deeper than its leg",
-    "why": "the high deck's cypress post bases stand 88 into our bank, as Ree-An-Wo's posts stood in its mud (its bases at -110 under a -50 bank); posts going into the ground read as built; the deck stands 3 m over the bank"
-   },
-   {
-    "unit": "added.small.01",
-    "flag": "foot not reaching the ground",
-    "why": "the high deck's tent and its bedroll stand on the high deck's floor (top 387), not on the ground 3 m below; probe --all: nothing floats"
-   },
-   {
-    "unit": "QBWSJSRPF1J3",
-    "flag": "stands on: LOOK0340000",
-    "why": "the ground ramp lands on the east deck; the fourth deck that closes the square only touches its south rail at the corner, seen from above (151558492-0026): the walk up the ramp onto the east deck is open"
-   },
-   {
-    "unit": "2KZ0D8RPRFHQ",
-    "flag": "stands on: LOOK0460000",
-    "why": "the ramp up to the high deck runs beside the fifth deck, which closes on its east side; seen from above (154331971-0033) the ramp is clear from the middle deck to the high deck, the fifth deck and its tent beside it, not on it"
-   }
+ "source_id": "kit.outpost-m11-m63",
+ "kind": "kit",
+ "kit": {
+  "repo": "jtattersall09403/codex-city-kit-builder",
+  "branch": "build/highwater",
+  "commit": "74a02b80",
+  "namespace": "highwater",
+  "sections": [
+   "Highwater"
   ],
-  "accepted_checks": [
-   {
-    "check": "overlap",
-    "ids": [
-     "outpost-m11-m63.6FVNJAGX5BA9R26921Y3DCDGXH",
-     "outpost-m11-m63.LOOK042PLACE"
-    ],
-    "why": "a pale hide tent set on its cypress deck, its poles' feet on the deck boards, as Ree-An-Wo sets its tents on its decks; seen at eye level from E and N (151142399-0025, 151138012-0024)"
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "outpost-m11-m63.LOOK048PLACE",
-     "outpost-m11-m63.LOOK0460000"
-    ],
-    "why": "a pale hide tent set on its cypress deck, its poles' feet on the deck boards, as Ree-An-Wo sets its tents on its decks; seen at eye level from E and N (151142399-0025, 151138012-0024)"
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "outpost-m11-m63.LOOK048PLACE",
-     "outpost-m11-m63.LOOK038PLACE"
-    ],
-    "why": "a warden's bedroll laid on the deck inside the tent, as a camp bed lies under its tent; the deck under it carries it"
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "outpost-m11-m63.LOOK038PLACE",
-     "outpost-m11-m63.LOOK0460000"
-    ],
-    "why": "a warden's bedroll laid on the deck inside the tent, as a camp bed lies under its tent; the deck under it carries it"
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "outpost-m11-m63.LOOK0460000",
-     "outpost-m11-m63.LOOK0470000"
-    ],
-    "why": "the fifth deck's floor on its own cypress post base, base below and floor on top, as every deck of the source's kit is built"
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "outpost-m11-m63.LOOK0340000",
-     "outpost-m11-m63.LOOK0350000"
-    ],
-    "why": "the fourth deck's floor on its own cypress post base, base below and floor on top, as every deck of the source's kit is built (the source's own pairs carry the same overlap)"
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "outpost-m11-m63.LOOK0340000",
-     "outpost-m11-m63.LOOK049PLACE"
-    ],
-    "why": "a pale hide tent set on its cypress deck, its poles' feet on the deck boards, as Ree-An-Wo sets its tents on its decks; seen at eye level from E and N (151142399-0025, 151138012-0024)"
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "outpost-m11-m63.LOOK0340000",
-     "outpost-m11-m63.LOOK039PLACE"
-    ],
-    "why": "a warden's bedroll laid on the deck inside the tent, as a camp bed lies under its tent; the deck under it carries it"
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "outpost-m11-m63.LOOK049PLACE",
-     "outpost-m11-m63.LOOK039PLACE"
-    ],
-    "why": "a warden's bedroll laid on the deck inside the tent, as a camp bed lies under its tent; the deck under it carries it"
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "outpost-m11-m63.LOOK032PLACE",
-     "outpost-m11-m63.LOOK020PLACE"
-    ],
-    "why": "a lifted weir trap set down on the log walk's logs, its net frame resting on them (seen from the water below the weir, 150020188-0019)"
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "outpost-m11-m63.LOOK031PLACE",
-     "outpost-m11-m63.CTPG99Z82K1N8ZYDWPPBVPAAD8"
-    ],
-    "why": "a lifted weir trap set down on the landing deck, its frame on the boards"
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "outpost-m11-m63.LOOK059PLACE",
-     "outpost-m11-m63.LOOK060PLACE"
-    ],
-    "why": "the two small river-mud rock piles laid into each other as one heap of offal stones at the water's edge below the weir (look 063947014-0001)"
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "outpost-m11-m63.LOOK020PLACE",
-     "outpost-m11-m63.LOOK016PLACE"
-    ],
-    "why": "the log walk laid along the top of the woven weir's fences, which carry it: the weir is the fences with the walk on them (section 070159754-0001)"
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "outpost-m11-m63.LOOK020PLACE",
-     "outpost-m11-m63.LOOK021PLACE"
-    ],
-    "why": "the weir's two log walks meet end to end over the middle of the creek, the end of one laid over the end of the other as King of the Murkmire lays its log walks, so the walk along the weir top has no gap; seen from above beyond the bend (165021709-0028)"
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "outpost-m11-m63.LOOK084PLACE",
-     "outpost-m11-m63.LOOK083PLACE"
-    ],
-    "why": "the far lantern post's own light hangs at its lantern, inside the post's mesh box; a light has no body (as the land-end post's light)"
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "outpost-m11-m63.LOOK085PLACE",
-     "outpost-m11-m63.LOOK068PLACE"
-    ],
-    "why": "the land-end lantern post's own light hangs at its lantern, inside the post's mesh box; a light has no body (as the far-end one's)"
-   }
-  ],
-  "owing_chest": {
-   "space": "exterior",
-   "pos": [
-    -114650.0,
-    166305.0,
-    195.0
-   ],
-   "rz": 5.85,
-   "why": "on Zee-nassa's deck beside her tent: she leads the wardens and keeps the law of the camp; a camp of tents has no room, so the chest stands by the keeper's tent as the law skill allows"
-  }
+  "why": "built custom for the place (owner, chat, 2026-12-24: \"re-do Teel-Fen Weir and Reed-Sill Weir ... overhaul them completely\"; #131, 2026-12-23), in cities/highwater of the kit repository, and taken in by place-kit-intake"
  },
- "fit": {
-  "pivot": [
-   -126530.8,
-   -118116.3
-  ],
-  "anchor": [
-   -114891.9,
-   166185.4
-  ],
-  "rot_deg": 45.0,
-  "relief_norm": 64.0,
-  "patch_max": 105.0
- },
- "clearance": {
-  "tree": {
-   "building": 530.7,
-   "door": 539.3,
-   "street": 143.0,
-   "samples": 74
-  },
-  "low": {
-   "building": 474.0,
-   "door": 411.6,
-   "street": 16.1,
-   "samples": 80
-  }
- },
+ "similar": [],
  "factions": [
   {
    "id": "outpost-m11-m63.crime",
    "kind": "crime",
    "name": "Highwater",
    "jail": null,
-   "owing": {
-    "work": "outpost-m11-m63.X814J4J3ABFVNB7519XA537RE6",
-    "return": "outpost-m11-m63.AW2NMB2EAE0FK55MB7PXGARXQZ",
-    "bed": "outpost-m11-m63.73K6A8CD0V9GYC669AMKQ1YP6S",
-    "stolen": "outpost-m11-m63.0VYNGFTVFKDYP5KXRFQTWNVXGB",
-    "work_at": "the work stop 3 of the place's people share"
-   },
    "law": "native",
-   "law_why": "Argonian law, no cell: Veesa-Teeleel weir-wardens"
+   "law_why": "Argonian law, no cell: wardens of the Veesa-Teeleel"
   },
   {
    "id": "outpost-m11-m63.guard",
@@ -343,499 +33,247 @@
    "crime": "outpost-m11-m63.crime"
   }
  ],
- "stations": {
-  "needed": [
-   "cooking-pot"
+ "draft": {
+  "people_from": [
+   "kingofthemurkmire.marker.ree-an-wo"
   ],
-  "found": {
-   "cooking-pot": [
-    "outpost-m11-m63.LOOK013PLACE"
+  "plan": {
+   "source": "Built custom for this place in the owner's city kit (branch build/highwater, cities/highwater): nine giant lotus leaves on their stalks, a dried flower with a room in it, the snail-wound throat and the cavern that the floods drain into, with its floating house. The boat, beds, chests, pots, lines and bones are held pieces. It replaces a camp of hide tents beside a woven fish weir, of which nothing is kept but the three wardens and quest 2's row names.",
+   "look": [
+    {
+     "line": "A dead flat line drawn across the sky on thin bent legs",
+     "by": "the seven whole leaves, all with their deck 6.4 m over the water"
+    },
+    {
+     "line": "one ragged flower standing at its western end",
+     "by": "the dried flower on the first leaf, lit pink from inside at night"
+    },
+    {
+     "line": "a small boat in the middle",
+     "by": "the held boat moored to a knot of the third leaf"
+    },
+    {
+     "line": "the last leaf drooping at the east",
+     "by": "the broken ninth leaf with its dead curtain of moss"
+    },
+    {
+     "line": "Nine leaves stand in a curve over a long crooked pool",
+     "by": "the kit's leaves over our ground's hollow; its pool is unchanged"
+    },
+    {
+     "line": "a step goes across from the grass to the fourth leaf",
+     "by": "the fourth leaf's broken rim against the top of the north bank"
+    },
+    {
+     "line": "planks go from leaf to leaf as far as the eighth",
+     "by": "split planks with a rope between leaves 4 to 8"
+    },
+    {
+     "line": "whose the place is, at every scale",
+     "by": "no banner and no sign: the lines, the smoke rack, the shoot at the foot of the ramp and the basket's line say who lives here"
+    }
+   ],
+   "gives": [
+    {
+     "kind": "player-home",
+     "by": "the boat moored on the third leaf: a bunk under the tilt, a chest and a lantern"
+    },
+    {
+     "kind": "fishing",
+     "by": "long lines and spears at the southern rim of the first leaf, and fish in the pool"
+    },
+    {
+     "kind": "cooking-pot",
+     "by": "the one hanging pot over its own fire on the first leaf"
+    },
+    {
+     "kind": "combat-creature",
+     "by": "quest 2's own placements: two young crocodiles and two mudcrabs at the pool's far end"
+    },
+    {
+     "kind": "combat-creature",
+     "by": "two small blind slaughterfish on the floor of the lake below"
+    },
+    {
+     "kind": "treasure",
+     "by": "the strongbox on the floor of the lake below"
+    }
+   ],
+   "structures": [
+    {
+     "structure": "the leaves",
+     "what": "nine giant lotus leaves on their stalks, seven of them at exactly one height",
+     "verdict": "kept",
+     "why": "never designed for a door"
+    },
+    {
+     "structure": "the leaning leaf",
+     "what": "leaf 2, its northern rim on the grass and its southern against the first at deck height",
+     "verdict": "kept",
+     "why": "the wardens' ramp"
+    },
+    {
+     "structure": "the broken leaf",
+     "what": "leaf 9, sloping down to the end of the pool, with its curtain of dead moss",
+     "verdict": "kept",
+     "why": "the first sign for quest 2 that the living moss is somewhere else"
+    },
+    {
+     "structure": "the flower",
+     "what": "a dried lotus flower as big as a hut with a room in it",
+     "verdict": "kept",
+     "why": "open between two petals by design; no door"
+    },
+    {
+     "structure": "the hole and the cavern",
+     "what": "the snail-wound throat under leaf 4 and the lake below with its floating house",
+     "verdict": "kept",
+     "why": "one dark passage with its partner inside; the floating house is open to its porch"
+    }
+   ],
+   "indoors": {
+    "kind": "hamlet",
+    "services": "none",
+    "day": "each warden works outdoors: the watch on the first leaf, the line at its rim, the gutting stone on the grass; the old woman works on her porch in the cavern",
+    "buildings": "one inside: the lake below, with the floating house open to its porch. The flower and the boat are open shelters outdoors."
+   },
+   "hostiles": [
+    {
+     "id": "quest.main.mn02/npc.mn02.crocodile-1",
+     "what": "two young crocodiles and two mudcrabs",
+     "where": "the end of the pool under the ninth leaf and the grass north of it",
+     "unseen": false,
+     "reasoning": "Dee-kai throws the guts there, so the beasts stay there. The boat is over 100 m from them and the flower over 140 m, the pool narrows to grass between, and the wardens leave them alone, because a fed crocodile stays where its dinner is and nothing that the wardens want lies past them."
+    },
+    {
+     "id": "fish-1",
+     "what": "two small blind slaughterfish",
+     "where": "the floor of the lake below by the strongbox, 4 m down",
+     "reasoning": "Under the water where nobody who lives here swims; the old woman stays on her raft and fishes them from the rail.",
+     "space": "Cavern"
+    }
    ]
   },
-  "added": [],
-  "missing": []
- },
- "lights": {
-  "added": [
-   {
-    "id": "outpost-m11-m63.MRG830QZ3SP5H3X6CDB6GGM90P",
-    "base": "Skyrim.esm:03F29D",
-    "on": "outpost-m11-m63.LOOK012PLACE"
+  "room_names": {
+   "Cavern": {
+    "name": "Under Highwater",
+    "why": "the whole cavern under the hollow, the lake and the way down; the old woman's house is one raft in it"
    }
-  ]
- },
- "hang": {
-  "added": []
- },
- "ground": {
-  "bundle": "ground.outpost-m11-m63",
-  "sha": "8a485458ba83475e5a42a819ace6cfcd01d27dc145367ce382ff0b8a7087c67a",
-  "stamp": "622b5cd9568310bd"
- },
- "source": {
-  "bundle": "src.kingofthemurkmire.cluster.argoniaworld-29-29.-29.-29",
-  "stamp": "28927c19e386e2c7"
- },
- "radius_m": 55,
- "counts": {
-  "source_refs": 224,
-  "placed": 20,
-  "adapted": 105,
-  "replaced": 3,
-  "dropped": 96,
-  "exterior_refs": 138,
-  "clusters": 14,
-  "land_patches": 0,
-  "plants_cleared": 27,
-  "paths": 1,
-  "interiors": 0,
-  "people": {
-   "guard": 2
   },
-  "beds": 0
- },
- "draft_key": "4719e555cf84fdd2",
- "sap": {
-  "added": [],
-  "none": [
+  "accepted_faults": [
    {
-    "on": "outpost-m11-m63.LOOK057PLACE",
-    "why": "the Hist-shoot post: a cut shoot of Jal-Veesa's Hist tied to its post at the landing (record faith note), not a rooted tree, so it holds no sap pool; the stage would put one 7 m off on the bank, which reads as nothing of the shoot's"
+    "id": "outpost-m11-m63.2RB0WF699MQ7Z9Y4PQRYY841WX",
+    "fault": "floats",
+    "why": "the ninth leaf stands on its own stalk (ARGHigStalk9, a piece apart, whose foot is in the bed of the pool), its low rim clear of the water by design"
+   },
+   {
+    "id": "outpost-m11-m63.B1W0N2X0B18YR6K6A6PNSFZVYC",
+    "fault": "floats",
+    "why": "hangs from the ninth leaf's low rim, as the kit hung it, over the pool's end: dead moss with nothing under it by design"
+   }
+  ],
+  "accepted_checks": [
+   {
+    "check": "overlap",
+    "ids": [
+     "outpost-m11-m63.2474SGC4606T8CCRMFDG2BC0X4",
+     "outpost-m11-m63.HWFIRSTLEAFPOT"
+    ],
+    "why": "the pot hangs inside the three poles of its own fire, on their rope"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "outpost-m11-m63.HWBOATLEAFBOAT",
+     "outpost-m11-m63.HWHOMEBED"
+    ],
+    "why": "the player's bunk and chest are aboard the boat, on its seats and boards"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "outpost-m11-m63.HWBOATLEAFBOAT",
+     "outpost-m11-m63.HWHOMECHEST"
+    ],
+    "why": "the player's bunk and chest are aboard the boat, on its seats and boards"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "outpost-m11-m63.HWNETLEAFNET",
+     "outpost-m11-m63.TQ7KXMBFV4AJR2A4HEV454KZVW"
+    ],
+    "why": "the net hangs on the stand the kit built for it"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "outpost-m11-m63.39ZQ90AT0S162ENZ9X1BMVTD9G",
+     "outpost-m11-m63.HWPOND4"
+    ],
+    "why": "the rain's pond lies in the hollow of this leaf, at the height the kit gives for it"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "outpost-m11-m63.9DVFDX1C2PKC4XA0DTNSWSXV0V",
+     "outpost-m11-m63.HWPOND1"
+    ],
+    "why": "the rain's pond lies in the hollow of this leaf, at the height the kit gives for it"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "outpost-m11-m63.BSXATWGN93CEH31TEWAGS7VSKS",
+     "outpost-m11-m63.HWPOND3"
+    ],
+    "why": "the rain's pond lies in the hollow of this leaf, at the height the kit gives for it"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "outpost-m11-m63.G4NVHP37244GMF2T4WFKWYEJK2",
+     "outpost-m11-m63.HWPOND2"
+    ],
+    "why": "the rain's pond lies in the hollow of this leaf, at the height the kit gives for it"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "outpost-m11-m63.HWPOND5",
+     "outpost-m11-m63.VZ3NZ9P26EHDRJE6HEZSMZDE5M"
+    ],
+    "why": "the rain's pond lies in the hollow of this leaf, at the height the kit gives for it"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "outpost-m11-m63.HWBOATLEAFBOAT",
+     "outpost-m11-m63.M346NCQEJK5G3WCVS4CPP73MV0"
+    ],
+    "why": "the boat rests on the bed of reeds and under the tilt that the kit built for it"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "outpost-m11-m63.HWBOATLEAFBOAT",
+     "outpost-m11-m63.PVM95MPC0VMP14BMKWQRR36X4Q"
+    ],
+    "why": "the boat rests on the bed of reeds and under the tilt that the kit built for it"
    }
   ]
- },
- "wholesale": {
-  "offset": 110.0,
-  "band": 512.0,
-  "pieces": 32,
-  "dropped": 445,
-  "raised_max": 0.0,
-  "lowered_max": -0.0,
-  "band_steepest_deg": 0.0,
-  "source_water_area_m2": 120,
-  "held_by_water": 0,
-  "take": 560.0,
-  "laid": "2026-11-21T14:46:50Z"
  },
  "agent_saves_applied": [
-  "agent-20261121T144825",
-  "agent-20261121T145216",
-  "agent-20261121T145605",
-  "agent-20261121T145859",
-  "agent-20261121T145940",
-  "agent-20261121T150126",
-  "agent-20261121T150308",
-  "agent-20261121T151226",
-  "agent-20261121T151747",
-  "agent-20261121T152813",
-  "agent-20261121T153500",
-  "agent-20261121T154103",
-  "agent-20261121T155000",
-  "agent-20261121T160846",
-  "agent-20261121T161609",
-  "agent-20261122T063731",
-  "agent-20261122T064137",
-  "agent-20261122T070613",
-  "agent-20261124T202712",
-  "agent-20261129T131923",
-  "agent-20261129T131925",
-  "agent-20261129T131927",
-  "agent-20261129T131928",
-  "agent-20261129T164207",
-  "agent-20261129T181927",
-  "agent-20261129T193256",
-  "agent-20261129T193544",
-  "agent-20261129T194612",
-  "agent-20261129T194706",
-  "agent-20261129T204719",
-  "agent-20261129T214252",
-  "agent-20261130T162434",
-  "agent-20261130T162448",
-  "agent-20261130T162455",
-  "agent-20261130T162504",
-  "agent-20261130T162543",
-  "agent-20261130T162544",
-  "agent-20261130T162547",
-  "agent-20261130T162549",
-  "agent-20261130T162735",
-  "agent-20261130T165515",
-  "agent-20261130T171353",
-  "agent-20261130T172816",
-  "agent-20261130T174914",
-  "agent-20261130T174935",
-  "agent-20261130T184356",
-  "agent-20261130T184844",
-  "agent-20261130T190658",
-  "agent-20261130T190702",
-  "agent-20261201T225747",
-  "agent-20261203T032221",
-  "agent-20261203T032329",
-  "agent-20261203T032349",
-  "agent-20261203T032448",
-  "agent-20261203T032657",
-  "agent-20261203T033413",
-  "agent-20261203T033659",
-  "agent-20261203T034120",
-  "agent-20261203T034417",
-  "agent-20261203T034419",
-  "agent-20261203T034425",
-  "agent-20261203T034604",
-  "agent-20261203T034612",
-  "agent-20261203T034618",
-  "agent-20261203T034800",
-  "agent-20261203T034834",
-  "agent-20261203T035544",
-  "agent-20261203T043124",
-  "agent-20261203T043518",
-  "agent-20261203T051547",
-  "agent-20261203T060320",
-  "agent-20261203T060446",
-  "agent-20261204T035408",
-  "agent-20261204T035735",
-  "agent-20261204T035847",
-  "agent-20261204T040122",
-  "agent-20261204T041729",
-  "agent-20261204T041756",
-  "agent-20261204T041801",
-  "agent-20261204T090129",
-  "agent-20261204T121222",
-  "agent-20261204T163800",
-  "agent-20261204T165211",
-  "agent-20261204T165503",
-  "agent-20261204T165643",
-  "agent-20261204T183008",
-  "agent-20261205T113029",
-  "agent-20261205T190335",
-  "agent-20261207T091732",
-  "agent-20261207T092436",
-  "agent-20261207T092825",
-  "agent-20261208T103226",
-  "agent-20261208T105411",
-  "agent-20261209T212639"
+  "agent-20261224T161916",
+  "agent-20261224T164006",
+  "agent-20261224T173356"
  ],
- "agent_answers": [
-  {
-   "save": "agent-20261129T131923",
-   "stroke": 1,
-   "answers": "g3",
-   "note": "ok i have been trying to move the whole weir thing and hanging moss and crocodiles further from the camp but it's been a pain and I've left them in a bad place. Basically the whole lot should be further along the water away from the camp, so that the crocodiles don't get into contact with the NPCs (or with the player just when they arrive at the camp). Sort out the positioning of all of this so it's not a mess (and the lying down tree trunk things too). And just have a couple of clumps of moss in the middle, not all the way along.",
-   "owner_save": "open session",
-   "rows": [
-    "outpost-m11-m63.01M89E6HGQNK4F008P29ENKFJZ",
-    "outpost-m11-m63.01M89E747ZWVJZ2ETXK0JP7T7W",
-    "outpost-m11-m63.01M89E8GFY1F6SMV8MHG0X3HVM",
-    "outpost-m11-m63.LOOK016PLACE",
-    "outpost-m11-m63.LOOK017PLACE",
-    "outpost-m11-m63.LOOK018PLACE",
-    "outpost-m11-m63.LOOK019PLACE",
-    "outpost-m11-m63.LOOK020PLACE",
-    "outpost-m11-m63.LOOK021PLACE",
-    "outpost-m11-m63.LOOK023PLACE",
-    "outpost-m11-m63.LOOK026PLACE",
-    "outpost-m11-m63.LOOK027PLACE",
-    "outpost-m11-m63.LOOK028PLACE",
-    "outpost-m11-m63.LOOK029PLACE",
-    "outpost-m11-m63.LOOK032PLACE",
-    "outpost-m11-m63.LOOK050PLACE",
-    "outpost-m11-m63.LOOK051PLACE",
-    "outpost-m11-m63.LOOK052PLACE",
-    "outpost-m11-m63.LOOK053PLACE",
-    "outpost-m11-m63.LOOK054PLACE",
-    "outpost-m11-m63.LOOK055PLACE",
-    "outpost-m11-m63.LOOK056PLACE",
-    "outpost-m11-m63.LOOK061PLACE"
-   ]
-  },
-  {
-   "save": "agent-20261129T131925",
-   "stroke": 1,
-   "answers": "g1",
-   "note": "I cannot see where the young crocodile is or how to move it? May be some other changes bundled with this too",
-   "owner_save": "open session",
-   "rows": [
-    "quest.main.mn02/npc.mn02.crocodile-1",
-    "quest.main.mn02/thing.mn02.sithis-beard"
-   ]
-  },
-  {
-   "save": "agent-20261129T131927",
-   "stroke": 1,
-   "answers": "g2",
-   "note": "The crocodiles and weir and moss all need to be far enough from the main camp that they dont just gt into combat with the inhabitants!",
-   "owner_save": "open session",
-   "rows": [
-    "quest.main.mn02/npc.mn02.crocodile-2"
-   ]
-  },
-  {
-   "save": "agent-20261129T164207",
-   "stroke": 1,
-   "answers": "lead-agent-20261129T164207",
-   "note": "C9 (#108, the owner's order): pieces plainly of another culture swapped for held ones that fit who lives here",
-   "owner_save": "open session",
-   "rows": [
-    "outpost-m11-m63.LOOK037PLACE",
-    "outpost-m11-m63.LOOK038PLACE",
-    "outpost-m11-m63.LOOK039PLACE",
-    "outpost-m11-m63.LOOK040PLACE",
-    "outpost-m11-m63.LOOK045PLACE"
-   ]
-  },
-  {
-   "save": "agent-20261129T164207",
-   "stroke": 2,
-   "answers": "lead-agent-20261129T164207",
-   "note": "C9 (#108, the owner's order): pieces plainly of another culture swapped for held ones that fit who lives here",
-   "owner_save": "open session",
-   "rows": [
-    "outpost-m11-m63.73K6A8CD0V9GYC669AMKQ1YP6S"
-   ]
-  },
-  {
-   "save": "agent-20261129T181927",
-   "stroke": 1,
-   "answers": "lead-agent-20261129T181927",
-   "note": "C9 (#108, the owner's order): pieces plainly of another culture swapped for held ones that fit who lives here",
-   "owner_save": "open session",
-   "rows": [
-    "outpost-m11-m63.LOOK045PLACE"
-   ]
-  },
-  {
-   "save": "agent-20261129T181927",
-   "stroke": 2,
-   "answers": "lead-agent-20261129T181927",
-   "note": "C9 (#108, the owner's order): pieces plainly of another culture swapped for held ones that fit who lives here",
-   "owner_save": "open session",
-   "rows": [
-    "outpost-m11-m63.LOOK045PLACE"
-   ]
-  },
-  {
-   "save": "agent-20261129T193256",
-   "stroke": 1,
-   "answers": "lead-agent-20261129T193256",
-   "note": "C9 (#108, the owner's order): pieces plainly of another culture swapped for held ones that fit who lives here",
-   "owner_save": "open session",
-   "rows": [
-    "outpost-m11-m63.LOOK045PLACE"
-   ]
-  },
-  {
-   "save": "agent-20261129T193544",
-   "stroke": 1,
-   "answers": "lead-agent-20261129T193544",
-   "note": "C9 (#108, the owner's order): pieces plainly of another culture swapped for held ones that fit who lives here",
-   "owner_save": "open session",
-   "rows": [
-    "outpost-m11-m63.LOOK045PLACE"
-   ]
-  },
-  {
-   "save": "agent-20261129T194612",
-   "stroke": 1,
-   "answers": "lead-agent-20261129T194612",
-   "note": "C9 (#108, the owner's order): pieces plainly of another culture swapped for held ones that fit who lives here",
-   "owner_save": "open session",
-   "rows": [
-    "outpost-m11-m63.LOOK040PLACE"
-   ]
-  },
-  {
-   "save": "agent-20261129T194706",
-   "stroke": 1,
-   "answers": "lead-agent-20261129T194706",
-   "note": "C9 (#108, the owner's order): pieces plainly of another culture swapped for held ones that fit who lives here",
-   "owner_save": "open session",
-   "rows": [
-    "outpost-m11-m63.LOOK040PLACE"
-   ]
-  },
-  {
-   "save": "agent-20261129T194706",
-   "stroke": 2,
-   "answers": "lead-agent-20261129T194706",
-   "note": "C9 (#108, the owner's order): pieces plainly of another culture swapped for held ones that fit who lives here",
-   "owner_save": "open session",
-   "rows": [
-    "outpost-m11-m63.LOOK045PLACE"
-   ]
-  },
-  {
-   "save": "agent-20261129T204719",
-   "stroke": 1,
-   "answers": "lead-agent-20261129T204719",
-   "note": "C9 (#108, the owner's order): pieces plainly of another culture swapped for held ones that fit who lives here",
-   "owner_save": "open session",
-   "rows": [
-    "outpost-m11-m63.LOOK045PLACE"
-   ]
-  },
-  {
-   "save": "agent-20261129T214252",
-   "stroke": 1,
-   "answers": "lead-agent-20261129T214252",
-   "note": "C9 (#108, the owner's order): pieces plainly of another culture swapped for held ones that fit who lives here",
-   "owner_save": "open session",
-   "rows": [
-    "outpost-m11-m63.LOOK040PLACE"
-   ]
-  },
-  {
-   "save": "agent-20261130T162434",
-   "stroke": 1,
-   "answers": "g1",
-   "note": "I cannot see where the young crocodile is or how to move it? May be some other changes bundled with this too",
-   "owner_save": "open session",
-   "rows": [
-    "quest.main.mn02/npc.mn02.crocodile-1",
-    "quest.main.mn02/thing.mn02.sithis-beard"
-   ]
-  },
-  {
-   "save": "agent-20261130T162448",
-   "stroke": 1,
-   "answers": "g2",
-   "note": "The crocodiles and weir and moss all need to be far enough from the main camp that they dont just gt into combat with the inhabitants!",
-   "owner_save": "open session",
-   "rows": [
-    "quest.main.mn02/npc.mn02.crocodile-2"
-   ]
-  },
-  {
-   "save": "agent-20261130T162455",
-   "stroke": 1,
-   "answers": "g3",
-   "note": "ok i have been trying to move the whole weir thing and hanging moss and crocodiles further from the camp but it's been a pain and I've left them in a bad place. Basically the whole lot should be further along the water away from the camp, so that the crocodiles don't get into contact with the NPCs (or with the player just when they arrive at the camp). Sort out the positioning of all of this so it's not a mess (and the lying down tree trunk things too). And just have a couple of clumps of moss in the middle, not all the way along.",
-   "owner_save": "open session",
-   "rows": [
-    "outpost-m11-m63.01M89E6HGQNK4F008P29ENKFJZ",
-    "outpost-m11-m63.01M89E747ZWVJZ2ETXK0JP7T7W",
-    "outpost-m11-m63.01M89E8GFY1F6SMV8MHG0X3HVM",
-    "outpost-m11-m63.LOOK016PLACE",
-    "outpost-m11-m63.LOOK017PLACE",
-    "outpost-m11-m63.LOOK018PLACE",
-    "outpost-m11-m63.LOOK019PLACE",
-    "outpost-m11-m63.LOOK020PLACE",
-    "outpost-m11-m63.LOOK021PLACE",
-    "outpost-m11-m63.LOOK023PLACE",
-    "outpost-m11-m63.LOOK028PLACE",
-    "outpost-m11-m63.LOOK029PLACE",
-    "outpost-m11-m63.LOOK032PLACE",
-    "outpost-m11-m63.LOOK053PLACE",
-    "outpost-m11-m63.LOOK061PLACE"
-   ]
-  },
-  {
-   "save": "agent-20261130T162543",
-   "stroke": 1,
-   "answers": "g1",
-   "note": "I cannot see where the young crocodile is or how to move it? May be some other changes bundled with this too",
-   "owner_save": "open session",
-   "rows": [
-    "quest.main.mn02/npc.mn02.crocodile-1",
-    "quest.main.mn02/thing.mn02.sithis-beard"
-   ]
-  },
-  {
-   "save": "agent-20261130T162544",
-   "stroke": 1,
-   "answers": "g2",
-   "note": "The crocodiles and weir and moss all need to be far enough from the main camp that they dont just gt into combat with the inhabitants!",
-   "owner_save": "open session",
-   "rows": [
-    "quest.main.mn02/npc.mn02.crocodile-2"
-   ]
-  },
-  {
-   "save": "agent-20261130T162547",
-   "stroke": 1,
-   "answers": "g3",
-   "note": "ok i have been trying to move the whole weir thing and hanging moss and crocodiles further from the camp but it's been a pain and I've left them in a bad place. Basically the whole lot should be further along the water away from the camp, so that the crocodiles don't get into contact with the NPCs (or with the player just when they arrive at the camp). Sort out the positioning of all of this so it's not a mess (and the lying down tree trunk things too). And just have a couple of clumps of moss in the middle, not all the way along.",
-   "owner_save": "open session",
-   "rows": [
-    "outpost-m11-m63.01M89E6HGQNK4F008P29ENKFJZ",
-    "outpost-m11-m63.01M89E747ZWVJZ2ETXK0JP7T7W",
-    "outpost-m11-m63.01M89E8GFY1F6SMV8MHG0X3HVM",
-    "outpost-m11-m63.LOOK028PLACE",
-    "outpost-m11-m63.LOOK061PLACE"
-   ]
-  },
-  {
-   "save": "agent-20261130T165515",
-   "stroke": 1,
-   "answers": "g3",
-   "note": "ok i have been trying to move the whole weir thing and hanging moss and crocodiles further from the camp but it's been a pain and I've left them in a bad place. Basically the whole lot should be further along the water away from the camp, so that the crocodiles don't get into contact with the NPCs (or with the player just when they arrive at the camp). Sort out the positioning of all of this so it's not a mess (and the lying down tree trunk things too). And just have a couple of clumps of moss in the middle, not all the way along.",
-   "owner_save": "open session",
-   "rows": [
-    "outpost-m11-m63.01M89E6HGQNK4F008P29ENKFJZ",
-    "outpost-m11-m63.01M89E747ZWVJZ2ETXK0JP7T7W",
-    "outpost-m11-m63.01M89E8GFY1F6SMV8MHG0X3HVM"
-   ]
-  },
-  {
-   "save": "agent-20261130T174914",
-   "stroke": 1,
-   "answers": "g1",
-   "note": "I cannot see where the young crocodile is or how to move it? May be some other changes bundled with this too",
-   "owner_save": "open session",
-   "rows": [
-    "outpost-m11-m63.A18ZNRSB82MNW5N5XNFHP8324T"
-   ]
-  },
-  {
-   "save": "agent-20261130T174935",
-   "stroke": 1,
-   "answers": "g1",
-   "note": "I cannot see where the young crocodile is or how to move it? May be some other changes bundled with this too",
-   "owner_save": "open session",
-   "rows": [
-    "outpost-m11-m63.A18ZNRSB82MNW5N5XNFHP8324T"
-   ]
-  },
-  {
-   "save": "agent-20261130T184356",
-   "stroke": 1,
-   "answers": "g1",
-   "note": "I cannot see where the young crocodile is or how to move it? May be some other changes bundled with this too",
-   "owner_save": "open session",
-   "rows": [
-    "outpost-m11-m63.A18ZNRSB82MNW5N5XNFHP8324T"
-   ]
-  },
-  {
-   "save": "agent-20261130T184844",
-   "stroke": 1,
-   "answers": "g1",
-   "note": "I cannot see where the young crocodile is or how to move it? May be some other changes bundled with this too",
-   "owner_save": "open session",
-   "rows": [
-    "outpost-m11-m63.A18ZNRSB82MNW5N5XNFHP8324T"
-   ]
-  },
-  {
-   "save": "agent-20261130T190658",
-   "stroke": 1,
-   "answers": "g3",
-   "note": "ok i have been trying to move the whole weir thing and hanging moss and crocodiles further from the camp but it's been a pain and I've left them in a bad place. Basically the whole lot should be further along the water away from the camp, so that the crocodiles don't get into contact with the NPCs (or with the player just when they arrive at the camp). Sort out the positioning of all of this so it's not a mess (and the lying down tree trunk things too). And just have a couple of clumps of moss in the middle, not all the way along.",
-   "owner_save": "open session",
-   "rows": [
-    "outpost-m11-m63.LOOK016PLACE",
-    "outpost-m11-m63.LOOK019PLACE"
-   ]
-  },
-  {
-   "save": "agent-20261130T190702",
-   "stroke": 1,
-   "answers": "g1",
-   "note": "I cannot see where the young crocodile is or how to move it? May be some other changes bundled with this too",
-   "owner_save": "open session",
-   "rows": [
-    "quest.main.mn02/thing.mn02.sithis-beard"
-   ]
-  }
- ],
- "saves_applied": [
-  "autosave-2026-12-02"
- ]
+ "sap": {
+  "none": [
+   {
+    "on": "outpost-m11-m63.HWSHOOT",
+    "why": "a cut shoot no thicker than a wrist, tied to the shrine's post: it has no root in the ground, so no sap comes up at its foot; the blessing is at the post"
+   }
+  ]
+ }
 }

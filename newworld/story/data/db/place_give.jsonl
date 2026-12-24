@@ -618,7 +618,7 @@
 {"place_id":"jal-veesa","seq":7,"give_kind_id":"tanning-rack","detail":"on the deck by Kuxan-Deel's house, south of the Hist","count":1}
 {"place_id":"jal-veesa","seq":8,"give_kind_id":"shrine-blessing","detail":"the tree-minder's blessing of waterbreathing at the Hist's sap pool, or for an Argonian, who already breathes water, a blessing of resist poison","count":1}
 {"place_id":"jal-veesa","seq":9,"give_kind_id":"trader-spells","detail":"the weir-warden: Water and Cure spells to Apprentice","count":1}
-{"place_id":"jal-veesa","seq":10,"give_kind_id":"communion","detail":"the Hist's communion of Cleanse (for 60 seconds poison and disease have no effect, and the magic on the bearer is dispelled), given once by Weeltul for a deed. Once the tree is healed in the main quest, the deed is to take Sithis' beard from Highwater over the crocodile's shallows, from under its nose or by killing it","count":1}
+{"place_id":"jal-veesa","seq":10,"give_kind_id":"communion","detail":"the Hist's communion of Cleanse (for 60 seconds poison and disease have no effect, and the magic on the bearer is dispelled), given once by Weeltul for a deed. Once the tree is healed in the main quest, the deed is to take a new hank of Sithis' beard from the far stalk in the lake in the cave under Highwater, past the blind slaughterfish or by killing them","count":1}
 {"place_id":"jarecai","seq":0,"give_kind_id":"boat-stop","detail":"a raft-master at the river landing","count":1}
 {"place_id":"jarecai","seq":1,"give_kind_id":"trader-blacksmith","detail":"a Mine-Burner smith selling salvaged mine iron, steel and hide armour","count":1}
 {"place_id":"jarecai","seq":2,"give_kind_id":"forge","detail":"the smith's forge and anvil","count":1}
@@ -1213,13 +1213,12 @@
 {"place_id":"outpost-m11-m102","seq":4,"give_kind_id":"combat-boss","detail":"a great fire-spider in the burning galleries past the last lamp","count":1,"reward_kind_id":"boss-chest","setting":"interior"}
 {"place_id":"outpost-m11-m102","seq":5,"give_kind_id":"boss-chest","detail":"the mine company's strongbox, on the hot side of the last lamp","count":1}
 {"place_id":"outpost-m11-m102","seq":6,"give_kind_id":"treasure","detail":"the smuggler's crate on the bed of the channel, with glass arrows, skooma and a pilot's gold","count":1}
-{"place_id":"outpost-m11-m63","seq":0,"give_kind_id":"player-home","detail":"the boat on the third leaf, with a dry bunk, a chest and a lantern, for any player who wants it","count":1}
-{"place_id":"outpost-m11-m63","seq":1,"give_kind_id":"harvest-rare","detail":"Grey Sithis' Beard, a warm grey moss, hanging along the low rim of the ninth leaf","count":1}
-{"place_id":"outpost-m11-m63","seq":2,"give_kind_id":"fishing","detail":"long lines and spears at the edge of the first leaf, over the deep part of the pool","count":1}
-{"place_id":"outpost-m11-m63","seq":3,"give_kind_id":"cooking-pot","detail":"the eel pot by the smoke rack on the first leaf","count":1}
-{"place_id":"outpost-m11-m63","seq":4,"give_kind_id":"combat-creature","detail":"two young crocodiles in the end of the pool below the ninth leaf and two mudcrabs on its bank, far from the flower","count":4,"reward_kind_id":"treasure","setting":"nearby","spot":"the end of the pool under the ninth leaf","bearing_deg":95.0,"distance_m":177.0}
-{"place_id":"outpost-m11-m63","seq":5,"give_kind_id":"combat-creature","detail":"two blind slaughterfish in the lake below, small ones, by the sunken strongbox","count":2,"reward_kind_id":"treasure","setting":"interior"}
-{"place_id":"outpost-m11-m63","seq":6,"give_kind_id":"treasure","detail":"a strongbox on the bottom of the lake below with a silver ring, coin, two healing potions and a good steel dagger","count":1}
+{"place_id":"outpost-m11-m63","seq":0,"give_kind_id":"player-home","detail":"the boat on the third leaf, where the wardens slept before they had the flower, with a dry bunk, a chest and a lantern, for any player who wants it","count":1}
+{"place_id":"outpost-m11-m63","seq":1,"give_kind_id":"fishing","detail":"long lines and spears at the edge of the first leaf, over the deep part of the pool","count":1}
+{"place_id":"outpost-m11-m63","seq":2,"give_kind_id":"cooking-pot","detail":"the eel pot by the smoke rack on the first leaf","count":1}
+{"place_id":"outpost-m11-m63","seq":3,"give_kind_id":"combat-creature","detail":"two young crocodiles in the end of the pool below the ninth leaf and two mudcrabs on its bank, far from the flower","count":4,"reward_kind_id":"treasure","setting":"nearby","spot":"the end of the pool under the ninth leaf","bearing_deg":95.0,"distance_m":177.0}
+{"place_id":"outpost-m11-m63","seq":4,"give_kind_id":"combat-creature","detail":"two small blind slaughterfish by the sunken strongbox in the lake in the cave","count":2,"reward_kind_id":"treasure","setting":"interior"}
+{"place_id":"outpost-m11-m63","seq":5,"give_kind_id":"treasure","detail":"a strongbox on the bottom of the lake in the cave, carried in by some old flood, with a silver ring, coin, two healing potions and a good steel dagger","count":1}
 {"place_id":"outpost-m13-m65","seq":0,"give_kind_id":"trader-general","detail":"the cook's stall in the barge's hold: cooked fish and stew that restore health, dried fish and salted meat for the road, a few healing potions bought in Jal-Veesa, and cooking herbs that are alchemy ingredients","count":1}
 {"place_id":"outpost-m13-m65","seq":1,"give_kind_id":"free-bed","detail":"a bench in the hut","count":1}
 {"place_id":"outpost-m13-m65","seq":2,"give_kind_id":"cooking-pot","detail":"the cook's fire among the tents","count":1}

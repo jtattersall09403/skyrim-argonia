@@ -22,6 +22,8 @@ from tools.places.stock import split
 from tools.places.stock.plan import load_stock, plugins_of
 from tools.places.stock.records import GOLD, ITEM_SIGS, Records
 
+LOOT = {"boss-chest", "treasure", "gold-hoard"}     # the gives whose chest is anyone's who finds it (as newworld.consistency reads them)
+
 
 def _stock_ref(r: dict) -> str:
     return r["src"] if r["space"] != "exterior" and r.get("src") else r["id"]
@@ -237,7 +239,7 @@ def check_stock(ctx) -> list[str]:
     bad: list[str] = []
     B, R = X["built"], X["tier_rank"]
     rows = {(c["space"], c["ref"]): c for c in X["containers"]}
-    loot = {d["ref"] for d in X.get("deliveries", []) if d.get("kind") == "boss-chest" and d.get("by") == "container"}
+    loot = {d["ref"] for d in X.get("deliveries", []) if d.get("kind") in LOOT and d.get("by") == "container"}
     unique_items = {u["item"] for u in X["unique"] if u["place"] == X["pid"]}
     top = R[X["ceiling"]]
 

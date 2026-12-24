@@ -1157,7 +1157,7 @@ stages:
 - id: 90
   place: outpost-m13-m65
   journal: text.journal.mn01.90
-  journalText: "Dralin Uveran, the Dunmer gang-master of Ashgate Landing, met me on the landing. This morning Vosh-Leera, the root-herald of Jal-Veesa, brought him an order. On that order he struck my name from his roll, so my sentence is ended. She will have work for me if I bring her some Sithis' beard, a grey moss that grows at Highwater. I need to gather it there first. I take the road north-east out of the landing and go on past the first signpost. I should look for a pink flower over the trees. Dralin says there was a lake at Highwater once. The lake is gone, but its giant water lilies still stand up in the air. The moss hangs from the last leaf, at the east end, and crocodiles lie in the pool under it. Then I must take the moss to Vosh-Leera's house in Jal-Veesa. I go back to the road and on to the signpost for Jal-Veesa. Dralin says I will see the town's Hist rising above the walkways before any house comes into sight. Jal-Veesa is built round that tree."
+  journalText: "Dralin Uveran, the Dunmer gang-master of Ashgate Landing, met me on the landing. This morning Vosh-Leera, the root-herald of Jal-Veesa, brought him an order. On that order he struck my name from his roll, so my sentence is ended. She will have work for me if I bring her some Sithis' beard, a grey moss that grows at Highwater. I need to gather it there first. I take the road north-east out of the landing and go on past the first signpost. I should look for a pink flower over the trees. Dralin says that the river floods a hollow there every season, and that the leaves of a giant lotus stand clear of it on their stalks. The flood is down now. The moss hangs from the last leaf, at the east end, and crocodiles lie in the pool under it. Then I must take the moss to Vosh-Leera's house in Jal-Veesa. I go back to the road and on to the signpost for Jal-Veesa. Dralin says I will see the town's Hist rising above the walkways before any house comes into sight. Jal-Veesa is built round that tree."
   learns:
   - fact.mn01.struck
   - fact.mn01.go-to-vosh
@@ -2090,7 +2090,7 @@ topics:
   stages:
   - 90
   essential: false
-  intent: "Okeeh. Tells: the town of the Veesa-Teeleel, the Sedge-Wardens, east up the road: Highwater, where a pink flower as big as a house shows over the trees, comes first (a lake went down a hole there in one night and its lilies stayed up), and the town lies on beyond it; stilt houses on mud banks round its Hist, a lane down to the jetty on the creek, nets and fish drying on racks. She buys the gang's dried fish there. Checks: nothing. Does: nothing."
+  intent: "Okeeh. Tells: the town of the Veesa-Teeleel, the Sedge-Wardens, east up the road: Highwater, where a pink flower as big as a house shows over the trees, comes first (a hollow that floods every season, with the leaves of a great lotus standing clear of it), and the town lies on beyond it; stilt houses on mud banks round its Hist, a lane down to the jetty on the creek, nets and fish drying on racks. She buys the gang's dried fish there. Checks: nothing. Does: nothing."
   uses: []
   new: true
 - id: topic.mn-jal-veesa
@@ -2099,7 +2099,7 @@ topics:
   stages:
   - 90
   essential: false
-  intent: "Dralin. Tells: the Sedge-Wardens' town, east up the road past Highwater, the lilies first, and the town beyond them, where the signpost points: stilt houses with their Hist at the heart of them. Its elders answer to nobody in Stormhold, and its root-herald, Vosh-Leera, speaks for them to outsiders. Her house is in the town; any warden will point to it. Checks: nothing. Does: nothing."
+  intent: "Dralin. Tells: the Sedge-Wardens' town, east up the road past Highwater, the great leaves first, and the town beyond them, where the signpost points: stilt houses with their Hist at the heart of them. Its elders answer to nobody in Stormhold, and its root-herald, Vosh-Leera, speaks for them to outsiders. Her house is in the town; any warden will point to it. Checks: nothing. Does: nothing."
   uses:
   - fact.mn01.go-to-vosh
   new: true
@@ -2159,7 +2159,7 @@ topics:
   - topic.mn01-pick-tome
   - topic.mn01-pick-none
   essential: true
-  intent: "Dralin Uveran, a step from the hold's door as the player comes out. Tells: he is Dralin Uveran, gang-master. He struck the player from his roll this morning, on the order of Vosh-Leera, root-herald of Jal-Veesa. She will have work for the player if they bring her Sithis' beard, a grey moss that grows at Highwater, north-east along the road, on the last of a row of giant lily leaves that stand in the air where a lake used to be. Her house is in Jal-Veesa, on east past it. She speaks for the town's elders and its Hist, the great tree it is built round, so he could not refuse. Then he offers one piece of what dead cutters left: a flint warhammer for two hands, a flint sword for one, a bow and knife, or a tome of Sparks, a lightning spell; or none. His lost days are told in his topic.mn-owing, the crocodiles in topic.mn01-moss, that she never said why in topic.mn01-root-herald, and the Naga make of the pieces in the pick lines. Does: sets stage 50. Checks: nothing."
+  intent: "Dralin Uveran, a step from the hold's door as the player comes out. Tells: he is Dralin Uveran, gang-master. He struck the player from his roll this morning, on the order of Vosh-Leera, root-herald of Jal-Veesa. She will have work for the player if they bring her Sithis' beard, a grey moss that grows at Highwater, north-east along the road, on the last of a row of giant lily leaves that stand in the air over a hollow, where the flood is down. Her house is in Jal-Veesa, on east past it. She speaks for the town's elders and its Hist, the great tree it is built round, so he could not refuse. Then he offers one piece of what dead cutters left: a flint warhammer for two hands, a flint sword for one, a bow and knife, or a tome of Sparks, a lightning spell; or none. His lost days are told in his topic.mn-owing, the crocodiles in topic.mn01-moss, that she never said why in topic.mn01-root-herald, and the Naga make of the pieces in the pick lines. Does: sets stage 50. Checks: nothing."
   uses:
   - fact.mn01.struck
   - fact.mn01.go-to-vosh
@@ -2279,7 +2279,7 @@ topics:
   stages:
   - 90
   essential: false
-  intent: "Dralin. Tells: a long grey moss, warm in the hand, that grew in the lake at Highwater on the undersides of the lilies; the lake went down a hole one night twenty years ago and the lilies stayed up with the moss on them. Tree-minders use it for something; why Vosh-Leera wants it he does not know. It hangs from the last leaf, the drooping one, over a pool with crocodiles in it; kill them, shoot them from the leaf before it, or walk softly down the drooping leaf and pick it over their backs. Checks: nothing. Does: nothing."
+  intent: "Dralin. Tells: a long grey moss that hangs from the great leaves at Highwater; it hangs so thick there this year that it rots inside and is warm, as damp hay is. Tree-minders use it for something; why Vosh-Leera wants it he does not know. It hangs from the last leaf, the drooping one, over a pool with crocodiles in it; kill them, shoot them from the leaf before it, or walk softly down the drooping leaf and pick it over their backs. Checks: nothing. Does: nothing."
   uses:
   - fact.mn01.moss
   new: true

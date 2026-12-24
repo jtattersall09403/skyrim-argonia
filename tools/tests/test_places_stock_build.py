@@ -372,3 +372,13 @@ def test_a_locked_chest_is_owned_unless_a_loot_promise_names_it():
     X["deliveries"].append({"give_seq": 0, "kind": "boss-chest", "detail": "", "status": "delivered", "by": "container",
                             "person": None, "ref": "X.esm:000009", "why": "the gaoler's chest"})
     assert not [b for b in verify.check_stock({"stock": X, "plan": {"refs": []}}) if "but nobody's" in b]
+
+
+def test_a_find_nobody_owns_may_be_locked():
+    """Highwater's strongbox: a flood carried it in, and the record gives it as `treasure` to whoever finds it."""
+    X = copy.deepcopy(SF.stock())
+    X["containers"][0].update(owner_household=None, security="S2")
+    X["built"]["containers"][("house", "X.esm:000009")].update(owner=None)
+    X["deliveries"].append({"give_seq": 0, "kind": "treasure", "detail": "", "status": "delivered", "by": "container",
+                            "person": None, "ref": "X.esm:000009", "why": "a flood's strongbox"})
+    assert not [b for b in verify.check_stock({"stock": X, "plan": {"refs": []}}) if "but nobody's" in b]

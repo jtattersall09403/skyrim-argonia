@@ -1,0 +1,39 @@
+{
+ "copy_of": "Skyrim.esm/StonyCreekCave01",
+ "cut": {
+  "empty": true
+ },
+ "name": "Under Highwater",
+ "kit": {
+  "room": "Cavern"
+ },
+ "light": {
+  "ambients": {
+   "up": [
+    27,
+    41,
+    45
+   ],
+   "down": [
+    11,
+    12,
+    13
+   ],
+   "sides": [
+    18,
+    26,
+    29
+   ]
+  },
+  "directional": [
+   0,
+   0,
+   0
+  ]
+ },
+ "music": "place",
+ "water": {
+  "height": 0,
+  "type": "Skyrim.esm:0CC7B4"
+ }
+}

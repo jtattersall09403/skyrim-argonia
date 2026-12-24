@@ -437,7 +437,7 @@
     "lines": [
      "Jal-Veesa is the town of the Veesa-Teeleel, the Sedge-Wardens, who guard the old ruins in the marsh. Stilt houses stand on mud banks round the town's Hist. A lane runs down from them to the jetty on the creek.",
      "Nets hang everywhere in the town, and fish dry on racks. That is where I buy the gang's dried fish.",
-     "Walk north-east from the camp until you see a pink flower over the trees, as big as a house. That is Highwater, not the town. There was a lake there once. It went down a hole in one night, and the water lilies stayed where they were.",
+     "Walk north-east from the camp until you see a pink flower over the trees, as big as a house. That is Highwater, not the town. The river floods the hollow there every season. The leaves of a great lotus stand up out of it, higher than a house.",
      "Go on past it. A little further along the road there is a signpost. Take its arm for Jal-Veesa."
     ],
     "facts": []
@@ -499,7 +499,7 @@
     "variant": "main",
     "prompt": "What is Jal-Veesa?",
     "lines": [
-     "Jal-Veesa lies north-east of this landing, on the same road as Highwater and a little beyond it. Its signpost is the next one after the lilies.",
+     "Jal-Veesa lies north-east of this landing, on the same road as Highwater and a little beyond it. Its signpost is the next one after the great leaves.",
      "Its houses are up on stilts, with their Hist at the heart of them.",
      "The elders there answer to nobody in Stormhold. When outsiders come, Vosh-Leera does the talking for them. Her house is in the town.",
      "Anyone there will point you to it."
@@ -518,7 +518,7 @@
     "prompt": null,
     "lines": [
      "You, off the barge. I am Dralin Uveran, gang-master. This morning I struck you from my roll, because Vosh-Leera of Jal-Veesa ordered it. She is the town's root-herald, the one who speaks to outsiders for its elders.",
-     "She will have work for you if you bring her Sithis' beard, a grey moss that grows at Highwater. Take the road north-east out of the landing. Nothing branches off at the first signpost, so go on past it. You will see a pink flower over the trees, and then a row of lily leaves standing in the air, each as wide as a barn. The lake that they grew in is gone. The moss hangs from the last leaf, at the east end. There are crocodiles in the pool under it, so watch yourself.",
+     "She will have work for you if you bring her Sithis' beard, a grey moss that grows at Highwater. Take the road north-east out of the landing. Nothing branches off at the first signpost, so go on past it. You will see a pink flower over the trees, and then a row of lily leaves standing in the air, each as wide as a barn. The flood that they stand in is down now, so you can walk under them. The moss hangs from the last leaf, at the east end. There are crocodiles in the pool under it, so watch yourself.",
      "Her house is in Jal-Veesa. From Highwater, go back to the road and carry on to the next signpost. Take its arm marked Jal-Veesa. Before you see a single house, you will see their sacred tree standing over the walkways at the town's heart. They call it the Hist. Her orders come from the town's elders and from that tree, so I could not refuse her.",
      "Cutters of mine who died left their weapons with me. There is a flint warhammer that takes both hands. There is a flint sword for one hand. There is a bow that comes with a knife. The last is a spell tome that teaches Sparks, which throws lightning. Take one of them, or none."
     ],
@@ -650,7 +650,7 @@
     "variant": "main",
     "prompt": "What is Sithis' beard?",
     "lines": [
-     "It is a long grey moss that feels warm in your hand. It grew in the lake at Highwater, on the undersides of the lilies. The lake went down a hole twenty years ago, all in one night. The lilies stayed up, and the moss stayed on them.",
+     "It is a long grey moss that hangs from the great leaves at Highwater. This year it hangs so thick that it has begun to rot inside. It feels warm in your hand. Damp hay does the same.",
      "The tree-minders have some use for it. As far as I understand them, they are priests of the Hist, the tree that the people here worship. I never asked them what the use is. I do not know why Vosh-Leera wants it either.",
      "It hangs from the last leaf, the one that droops. Crocodiles live in the pool under it. Kill them if you like, or shoot them from the leaf before it. Otherwise walk softly down the drooping leaf and pick the moss over their backs."
     ],

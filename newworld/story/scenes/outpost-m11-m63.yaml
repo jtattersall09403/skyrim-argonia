@@ -1,12 +1,12 @@
 place: outpost-m11-m63
 scenes:
 - id: arrival
-  heard: 'd13d2753ded7'
+  heard: '9e10ad331c2e'
   kind: arrival
   near: ref:outpost-m11-m63.LOOK013PLACE
   cites: place_note:outpost-m11-m63/arrival
   lines:
-  - [outpost-m11-m63.Q8M0WVXC047WMHKQ1Q44E775VD, "Dee-kai, I count nine traps on our weir. At dawn there were twelve. Every trap that we lose is eels and gar that we cannot carry to the market in Jal-Veesa."]
-  - [outpost-m11-m63.A18ZNRSB82MNW5N5XNFHP8324T, "Count them again slowly, Nur-daro. Last week you lost two traps. Then you found them both in the reeds."]
-  - [outpost-m11-m63.Q8M0WVXC047WMHKQ1Q44E775VD, "I found one of them in the reeds. The other had been cut loose. Somebody cut its rope with a knife."]
-  - [outpost-m11-m63.A18ZNRSB82MNW5N5XNFHP8324T, "Then it was somebody from downstream. Counting again will not catch them. Help me carry this bucket of offal to the weir. The young crocodiles below it are waiting to be fed."]
+  - [outpost-m11-m63.Q8M0WVXC047WMHKQ1Q44E775VD, "Your two crocodiles are under the last leaf again. Bury those eel guts, Dee-kai. Don't throw them in the pool. You are teaching them to come to us for their dinner."]
+  - [outpost-m11-m63.A18ZNRSB82MNW5N5XNFHP8324T, "I'm teaching them to stay at the far end. They have not come any nearer since I began."]
+  - [outpost-m11-m63.Q8M0WVXC047WMHKQ1Q44E775VD, "They will when the next flood comes. They'll be at the foot of the ramp, and you'll be standing there with a bucket."]
+  - [outpost-m11-m63.A18ZNRSB82MNW5N5XNFHP8324T, "Then I'll throw it further. Is that line in the water, Nur-daro? I've nearly finished these eels."]

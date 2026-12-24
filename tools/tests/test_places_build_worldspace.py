@@ -92,7 +92,8 @@ def test_a_rooms_light_in_its_space_reaches_the_built_cell():
     assert r.returncode == 0, r.stdout + r.stderr
     got = json.loads(r.stdout.strip().splitlines()[-1])
     assert got["template"] == "Skyrim.esm:0A1B2C"
-    assert got["inherits"] == 0x7FF & ~0x2 & ~0x40          # all but directional colour and directional fade
+    assert got["inherits"] == 0x7FF & ~0x1 & ~0x2 & ~0x40   # all but the ambient, directional colour and directional fade
+    assert got["above"] == 40                               # a kit cave's six-sided ambient: what comes from above on Z-
     assert got["directional"] == [40, 36, 30] and abs(got["fade"] - 0.2) < 1e-6
 
 

@@ -1,0 +1,346 @@
+{
+ "schema": "argonia-place-programme-v1",
+ "place": "outpost-m11-m63",
+ "title": "Highwater",
+ "read_at": {
+  "exterior": "452a6312",
+  "interior": "452a6312"
+ },
+ "who": [
+  "Three wardens of the Veesa-Teeleel live in a dried flower on the first of nine giant lotus leaves, over a hollow that floods every season. An old woman, the mother of the one who leads them, lives in a floating house in the cave under it, where the eels are.",
+  "All four are Argonians."
+ ],
+ "rule": [
+  "Nobody rules here. Zee-nassa leads the other two because she has done it longest.",
+  "The law is the Argonian one: no jail and no cell."
+ ],
+ "soft": [
+  "The number of people.",
+  "The radius."
+ ],
+ "day": [
+  [
+   "Morning, 6 to 12",
+   "the watch, the line and the gutting stone"
+  ],
+  [
+   "Midday, 12 to 1",
+   "a meal at the pot on the first leaf"
+  ],
+  [
+   "Afternoon, 1 to 7",
+   "the same work"
+  ],
+  [
+   "Dusk, 7 to 8",
+   "Zee-nassa draws up the basket from the hole"
+  ],
+  [
+   "Night, 9 to 6",
+   "asleep in the flower; the lamp burns"
+  ]
+ ],
+ "forbidden": [
+  "A weir.",
+  "A toll, a tally, a record or an office.",
+  "A banner or a sign.",
+  "Anything that attacks within 100 metres of the flower or the boat.",
+  "Anything Nordic."
+ ],
+ "needs": [
+  {
+   "id": "moss",
+   "kind": "quest",
+   "what": "Main quest 2: the player gets one hank of Sithis' beard out of the moss-cutter's satchel, by talk, by stealth or by a fight",
+   "must": [
+    "a level floating leaf against the stalk behind the old woman's house, six metres across, with room for two people to fight",
+    "the satchel out of the cutter's sight behind the stalk, three metres or more from him",
+    "a dry way that people can walk, from the beach to the porch and on to that leaf",
+    "living moss on the stalk above head height, and a dead curtain on the ninth leaf"
+   ],
+   "firm": "firm",
+   "where": [
+    "Cavern"
+   ],
+   "state": "missing",
+   "todo": "",
+   "by": "both",
+   "source": "newworld/story/quests/main/mn02.yaml placements",
+   "gives": [],
+   "story": [
+    "85c8a7cfe9"
+   ]
+  },
+  {
+   "id": "beasts",
+   "kind": "quest",
+   "what": "Two young crocodiles and two mudcrabs at the pool's far end, the pool's own beasts",
+   "must": [
+    "the crocodiles in water that hides them, one facing away from the rim",
+    "the mudcrabs on the north-east bank",
+    "100 metres or more from the flower and the boat",
+    "a clear shot down from the eighth leaf",
+    "a quiet way down the ninth"
+   ],
+   "firm": "firm",
+   "where": [
+    "exterior"
+   ],
+   "state": "missing",
+   "todo": "",
+   "by": "both",
+   "source": "newworld/story/quests/main/mn02.yaml placements",
+   "gives": [
+    "outpost-m11-m63/3"
+   ]
+  },
+  {
+   "id": "arrival",
+   "kind": "travel",
+   "what": "Where the road comes round the bank and the leaves are seen",
+   "must": [
+    "flower, boat and the line of leaves in one view",
+    "nothing on the road"
+   ],
+   "firm": "firm",
+   "where": [
+    "exterior"
+   ],
+   "state": "missing",
+   "todo": "",
+   "by": "both",
+   "source": "newworld/sources/research/places/northwest.json (outpost-m11-m63)"
+  },
+  {
+   "id": "home",
+   "kind": "service",
+   "what": "A first home for the player in the boat",
+   "must": [
+    "a dry bunk, a chest and a lantern, all usable",
+    "no beast can reach it"
+   ],
+   "firm": "firm",
+   "where": [
+    "exterior"
+   ],
+   "state": "missing",
+   "todo": "",
+   "by": "both",
+   "source": "newworld/sources/research/places/northwest.json (outpost-m11-m63)",
+   "gives": [
+    "outpost-m11-m63/0"
+   ]
+  },
+  {
+   "id": "meal",
+   "kind": "service",
+   "what": "A cooking pot over its own fire on the first leaf",
+   "must": [
+    "the one hanging pot",
+    "room for the player at it"
+   ],
+   "firm": "firm",
+   "where": [
+    "exterior"
+   ],
+   "state": "missing",
+   "todo": "",
+   "by": "both",
+   "source": "newworld/sources/research/places/northwest.json (outpost-m11-m63)",
+   "gives": [
+    "outpost-m11-m63/2"
+   ]
+  },
+  {
+   "id": "fishing",
+   "kind": "trade",
+   "what": "The long lines at the rim of the first leaf",
+   "must": [
+    "a seat with the feet over",
+    "spears and lines in reach",
+    "fish in the pool below"
+   ],
+   "firm": "firm",
+   "where": [
+    "exterior"
+   ],
+   "state": "missing",
+   "todo": "",
+   "by": "both",
+   "source": "newworld/sources/research/places/northwest.json (outpost-m11-m63)",
+   "gives": [
+    "outpost-m11-m63/1"
+   ]
+  },
+  {
+   "id": "flower",
+   "kind": "people",
+   "what": "The wardens' room in the dried flower",
+   "must": [
+    "three sleeping mats",
+    "a chest and a low table",
+    "a lamp that lights the petals from inside"
+   ],
+   "firm": "firm",
+   "where": [
+    "exterior"
+   ],
+   "state": "missing",
+   "todo": "",
+   "by": "both",
+   "source": "newworld/sources/research/places/northwest.json (outpost-m11-m63)"
+  },
+  {
+   "id": "shoot",
+   "kind": "faith",
+   "what": "The cut Hist-shoot tied to a post at the foot of the ramp",
+   "must": [
+    "the held Hist, not made"
+   ],
+   "firm": "firm",
+   "where": [
+    "exterior"
+   ],
+   "state": "missing",
+   "todo": "",
+   "by": "both",
+   "source": "newworld/sources/research/places/northwest.json (outpost-m11-m63)"
+  },
+  {
+   "id": "lake-below",
+   "kind": "colour",
+   "what": "The lake in the cave that the flood drains into, with the old woman's house afloat on it",
+   "must": [
+    "the house seen from the foot of the throat before anything else",
+    "a short swim and a way over the leaves to it",
+    "a bed, a stove, a shelf and a rail with a line",
+    "the basket on its line over the beach"
+   ],
+   "firm": "firm",
+   "where": [
+    "Cavern"
+   ],
+   "state": "missing",
+   "todo": "",
+   "by": "both",
+   "source": "newworld/sources/research/places/northwest.json (outpost-m11-m63)"
+  },
+  {
+   "id": "strongbox",
+   "kind": "colour",
+   "what": "The things that the floods have carried in, with a strongbox to open",
+   "must": [
+    "on the floor of the lake, 4 metres down",
+    "two small fish of prey near it"
+   ],
+   "firm": "firm",
+   "where": [
+    "Cavern"
+   ],
+   "state": "missing",
+   "todo": "",
+   "by": "both",
+   "source": "newworld/sources/research/places/northwest.json (outpost-m11-m63)",
+   "gives": [
+    "outpost-m11-m63/4",
+    "outpost-m11-m63/5"
+   ]
+  }
+ ],
+ "people": [
+  {
+   "id": "zee-nassa",
+   "name": "Zee-nassa",
+   "role": "leads the wardens",
+   "race": "Argonian",
+   "sleeps": [
+    "exterior"
+   ],
+   "works": [
+    "exterior"
+   ],
+   "day": "the watch on the first leaf by day, the hole at dusk",
+   "firm": "firm",
+   "state": "missing",
+   "todo": "",
+   "source": "newworld/sources/people/outpost-m11-m63.json",
+   "count": 1
+  },
+  {
+   "id": "nur-daro",
+   "name": "Nur-daro",
+   "role": "fishes from the rim",
+   "race": "Argonian",
+   "sleeps": [
+    "exterior"
+   ],
+   "works": [
+    "exterior"
+   ],
+   "day": "the southern rim of the first leaf",
+   "firm": "firm",
+   "state": "missing",
+   "todo": "",
+   "source": "newworld/sources/people/outpost-m11-m63.json",
+   "count": 1
+  },
+  {
+   "id": "dee-kai",
+   "name": "Dee-kai",
+   "role": "guts the catch on the ground",
+   "race": "Argonian",
+   "sleeps": [
+    "exterior"
+   ],
+   "works": [
+    "exterior"
+   ],
+   "day": "the gutting stone at the foot of the ramp",
+   "firm": "firm",
+   "state": "missing",
+   "todo": "",
+   "source": "newworld/sources/people/outpost-m11-m63.json",
+   "count": 1
+  },
+  {
+   "id": "sinks-slowly",
+   "name": "Sinks-Slowly",
+   "role": "fishes the lake in the cave below",
+   "race": "Argonian",
+   "sleeps": [
+    "Cavern"
+   ],
+   "works": [
+    "Cavern"
+   ],
+   "day": "her porch, with a line",
+   "firm": "firm",
+   "state": "missing",
+   "todo": "",
+   "source": "newworld/sources/people/outpost-m11-m63.json",
+   "count": 1
+  }
+ ],
+ "sites": [
+  "outpost-m11-m63"
+ ],
+ "rooms": [
+  {
+   "room": "Cavern",
+   "use": "home",
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "a strongbox on the floor of the lake, four metres down, guarded by two small blind slaughterfish",
+     "seq": 6
+    },
+    {
+     "kind": "knowledge",
+     "what": "where the flood goes when it goes down, and where the wardens' eels come from"
+    }
+   ],
+   "errand": "Sinks-Slowly thinks that there is a second hole in the floor of the lake",
+   "beds": 1
+  }
+ ]
+}

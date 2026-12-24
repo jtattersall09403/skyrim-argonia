@@ -1,30 +1,21 @@
 {
- "idea": "A wardens' camp at a weir: the landing deck and its fire by the creek first, the trap line's lanterns running out into the water, and the weir itself heard beyond the bend before it is seen.",
+ "idea": "The road comes round the end of a bank and passes under a row of giant lily leaves standing in the air, with a glowing flower at one end and a boat moored on the third.",
  "heart": [
-  -115127,
-  166036
+  -115500,
+  165065
  ],
- "landmarks": [
-  {
-   "id": "trapline",
-   "name": "the trap line's lantern posts",
-   "refs": [
-    "outpost-m11-m63.LOOK068PLACE",
-    "outpost-m11-m63.LOOK083PLACE"
-   ]
-  }
- ],
+ "landmarks": [],
  "ways": [
   {
    "id": "road",
-   "name": "the lane from the north road hub",
+   "name": "the road round the end of the north bank",
    "kind": "road",
    "threshold": [
-    -114930,
-    167200
+    -115780,
+    168285
    ],
-   "why": "the roads from Ashgate Landing and Jal-Veesa meet north of the camp; the travel power and the map marker land on its lane",
-   "landmark": "trapline"
+   "why": "the only road; it comes from Ashgate Landing in the south-west and goes on to Jal-Veesa",
+   "landmark": "flower"
   }
  ]
 }

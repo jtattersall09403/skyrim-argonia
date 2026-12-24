@@ -17,7 +17,7 @@ whoever is needed first, plain householders last into the beds still free. So th
   mark of the rooms it was made from (each room, its use and its beds), written by `settle`.
 
 A built bed is a ref the source or the kit placed (a ref key of a source plugin, a row with `src`, `source` or `kit`,
-or one laid at a spot the kit reserved), and in a kit's room every bed up to the room's `beds`. Every other bed is an
+or one laid at a spot the kit reserved, or an open shelter's bed its builder furnished it with), and in a kit's room every bed up to the room's `beds`. Every other bed is an
 added one. A bed a room gives the player (GUEST) is nobody's to live in, so it is never counted free.
 A place drafted before this check is a row of OWED until its cast is settled; the row goes with that change.
 """
@@ -77,6 +77,8 @@ def _built(ref: str, refs: dict[str, dict]) -> bool:
     r = refs.get(ref)
     if r is None:
         return ".esp:" in ref or ".esm:" in ref     # a source's own ref, carried by its key
+    if r.get("layout") and r.get("space") == "exterior":
+        return True                                 # an open shelter's bed, placed as the shelter's own builder furnished it
     return bool(r.get("kit") or r.get("src") or r.get("source") or SPOT.search(r.get("why") or ""))
 
 

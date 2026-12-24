@@ -186,7 +186,7 @@ his strongbox. Okeeh tells the player so. The player lifts the key from his belt
 Speech check is 20, so a new character who chose any of the three skills, as a profession's skill or one of their
 own five, passes. The main quest does not wait for it.
 
-**2. The Dry Tree** (Highwater, where three lake-wardens live up on giant lily leaves that the lake left standing in the air; Jal-Veesa, a town of the Sedge-Wardens). The journal
+**2. The Dry Tree** (Highwater, where three wardens live up on the leaves of a great lotus, clear of the floods; Jal-Veesa, a town of the Sedge-Wardens). The journal
 sends the player to the moss first. Two young crocodiles lie in the pool under the ninth leaf, where the moss hangs. The player kills them,
 shoots them from the eighth leaf or walks softly down the sloping ninth leaf to pick the moss (Here There Be Monsters' hanging moss, as an
 ingredient under our name); crocodiles that see the player attack. The journal then sends the player on to

@@ -200,7 +200,7 @@
 {"id":"cite-place-give-jal-veesa-8","kind":"reasoning","title":"place_give:jal-veesa/8","locator":"place_give:jal-veesa/8"}
 {"id":"cite-place-give-jal-veesa-9","kind":"reasoning","title":"place_give:jal-veesa/9","locator":"place_give:jal-veesa/9"}
 {"id":"cite-place-give-outpost-m11-m63-0","kind":"reasoning","title":"place_give:outpost-m11-m63/0","locator":"place_give:outpost-m11-m63/0"}
-{"id":"cite-place-give-outpost-m11-m63-3","kind":"reasoning","title":"place_give:outpost-m11-m63/3","locator":"place_give:outpost-m11-m63/3"}
+{"id":"cite-place-give-outpost-m11-m63-5","kind":"reasoning","title":"place_give:outpost-m11-m63/5","locator":"place_give:outpost-m11-m63/5"}
 {"id":"cite-place-give-outpost-m13-m65-0","kind":"reasoning","title":"place_give:outpost-m13-m65/0","locator":"place_give:outpost-m13-m65/0"}
 {"id":"cite-place-give-outpost-m13-m65-2","kind":"reasoning","title":"place_give:outpost-m13-m65/2","locator":"place_give:outpost-m13-m65/2"}
 {"id":"cite-place-give-outpost-m13-m65-5","kind":"reasoning","title":"place_give:outpost-m13-m65/5","locator":"place_give:outpost-m13-m65/5"}
@@ -318,7 +318,11 @@
 {"id":"cite-place-note-mine-28-m65-economy","kind":"reasoning","title":"place_note:mine-28-m65/economy","locator":"place_note:mine-28-m65/economy"}
 {"id":"cite-place-note-nenria-present","kind":"reasoning","title":"place_note:nenria/present","locator":"place_note:nenria/present"}
 {"id":"cite-place-note-outpost-23-m64-present","kind":"reasoning","title":"place_note:outpost-23-m64/present","locator":"place_note:outpost-23-m64/present"}
+{"id":"cite-place-note-outpost-m11-m63-conflict","kind":"reasoning","title":"place_note:outpost-m11-m63/conflict","locator":"place_note:outpost-m11-m63/conflict"}
+{"id":"cite-place-note-outpost-m11-m63-dangers","kind":"reasoning","title":"place_note:outpost-m11-m63/dangers","locator":"place_note:outpost-m11-m63/dangers"}
 {"id":"cite-place-note-outpost-m11-m63-economy","kind":"reasoning","title":"place_note:outpost-m11-m63/economy","locator":"place_note:outpost-m11-m63/economy"}
+{"id":"cite-place-note-outpost-m11-m63-history","kind":"reasoning","title":"place_note:outpost-m11-m63/history","locator":"place_note:outpost-m11-m63/history"}
+{"id":"cite-place-note-outpost-m11-m63-hooks","kind":"reasoning","title":"place_note:outpost-m11-m63/hooks","locator":"place_note:outpost-m11-m63/hooks"}
 {"id":"cite-place-note-outpost-m11-m63-people","kind":"reasoning","title":"place_note:outpost-m11-m63/people","locator":"place_note:outpost-m11-m63/people"}
 {"id":"cite-place-note-outpost-m11-m63-present","kind":"reasoning","title":"place_note:outpost-m11-m63/present","locator":"place_note:outpost-m11-m63/present"}
 {"id":"cite-place-note-outpost-m13-m65-arrival","kind":"reasoning","title":"place_note:outpost-m13-m65/arrival","locator":"place_note:outpost-m13-m65/arrival"}
@@ -577,13 +581,16 @@
 {"id":"reasoning-uesp-search-of-the-lore-namespace-for-nha-enasa-found-no-page-2026-11-","kind":"reasoning","title":"UESP search of the Lore namespace for 'Nha Enasa' found no page (2026-11-08): a Project Tamriel name"}
 {"id":"uesp-lore-alten-corimont","kind":"uesp","title":"Lore:Alten Corimont","locator":"Lore:Alten Corimont","url":"https://en.uesp.net/wiki/Lore:Alten_Corimont"}
 {"id":"uesp-lore-archon","kind":"uesp","title":"Lore:Archon","locator":"Lore:Archon","url":"https://en.uesp.net/wiki/Lore:Archon"}
+{"id":"uesp-lore-argonian","kind":"uesp","title":"Lore:Argonian","locator":"Lore:Argonian","url":"https://en.uesp.net/wiki/Lore:Argonian"}
 {"id":"uesp-lore-arnesia","kind":"uesp","title":"Lore:Arnesia","locator":"Lore:Arnesia","url":"https://en.uesp.net/wiki/Lore:Arnesia"}
 {"id":"uesp-lore-black-marsh","kind":"uesp","title":"Lore:Black Marsh","locator":"Lore:Black Marsh","url":"https://en.uesp.net/wiki/Lore:Black_Marsh"}
 {"id":"uesp-lore-blackrose","kind":"uesp","title":"Lore:Blackrose","locator":"Lore:Blackrose","url":"https://en.uesp.net/wiki/Lore:Blackrose"}
 {"id":"uesp-lore-blackrose-prison","kind":"uesp","title":"Lore:Blackrose Prison","locator":"Lore:Blackrose Prison","url":"https://en.uesp.net/wiki/Lore:Blackrose_Prison"}
+{"id":"uesp-lore-blackwood","kind":"uesp","title":"Lore:Blackwood","locator":"Lore:Blackwood","url":"https://en.uesp.net/wiki/Lore:Blackwood"}
 {"id":"uesp-lore-bosmer","kind":"uesp","title":"Lore:Bosmer","locator":"Lore:Bosmer","url":"https://en.uesp.net/wiki/Lore:Bosmer"}
 {"id":"uesp-lore-cantemiric-velothi","kind":"uesp","title":"Lore:Cantemiric Velothi","locator":"Lore:Cantemiric Velothi","url":"https://en.uesp.net/wiki/Lore:Cantemiric_Velothi"}
 {"id":"uesp-lore-elsweyr","kind":"uesp","title":"Lore:Elsweyr","locator":"Lore:Elsweyr","url":"https://en.uesp.net/wiki/Lore:Elsweyr"}
+{"id":"uesp-lore-flora-s","kind":"uesp","title":"Lore:Flora S","locator":"Lore:Flora S","url":"https://en.uesp.net/wiki/Lore:Flora_S"}
 {"id":"uesp-lore-fourth-era","kind":"uesp","title":"Lore:Fourth Era","locator":"Lore:Fourth Era","url":"https://en.uesp.net/wiki/Lore:Fourth_Era"}
 {"id":"uesp-lore-gideon","kind":"uesp","title":"Lore:Gideon","locator":"Lore:Gideon","url":"https://en.uesp.net/wiki/Lore:Gideon"}
 {"id":"uesp-lore-helstrom","kind":"uesp","title":"Lore:Helstrom","locator":"Lore:Helstrom","url":"https://en.uesp.net/wiki/Lore:Helstrom"}

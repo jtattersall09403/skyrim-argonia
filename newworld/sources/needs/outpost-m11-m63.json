@@ -6,25 +6,25 @@
    "from": [
     "85c8a7cfe9"
    ],
-   "thing": "Sithis' beard, warm to the hand, hanging from the low rim of the ninth lily leaf, over the end of the pool where two young crocodiles lie",
+   "thing": "Sithis' beard, warm to the hand, in the satchel of the moss-cutter Wades-in-Late, on a floating leaf behind the old woman's house in the cave",
    "line": "main",
    "rests": {
-    "space": "exterior",
+    "space": "Cavern",
     "ref": "outpost-m11-m63.LOOK023PLACE"
    },
    "signs": [
     {
      "sign": "look",
-     "detail": "nine giant lily leaves level in the air on their stalks, the last of them sloping down over the pool with a curtain of long grey moss on its low rim"
+     "detail": "moss growing on the stalk over the leaf where the moss-cutter camps, green-grey and cut short all round, and a dry brown curtain of the same moss on the ninth leaf outside"
     },
     {
      "sign": "label",
-     "detail": "looking at the quest's hank, the game shows it as Sithis' beard and lets it be picked"
+     "detail": "looking at the satchel, the game shows whose it is, and the moss is inside"
     }
    ],
    "met": false,
-   "why": "Not met until the place is built again to its new record of 24 December 2026: the draft that stands is the old weir. The moss is to hang along the low eastern rim of the ninth leaf, one hank to pick and the rest as dressing, with the two young crocodiles in the water below it and the eighth leaf above to shoot from.",
-   "fit": "The low rim of the ninth leaf, reached along the leaves or from the pool's edge.",
+   "why": "The cave, the leaf behind the house and the curtain stand. The man and his satchel are the quest's.",
+   "fit": "The floating leaf against the stalk behind the floating house, walked to from the beach by the porch.",
    "tier": "AGENT_INVENTED"
   }
  ]

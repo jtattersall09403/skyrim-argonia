@@ -55,7 +55,7 @@ def test_a_hands_row_stands_and_a_gone_containers_row_goes(tmp_path):
                                                 {"space": "Other", "ref": "B", "cites": [fill.MARK]}]}),
                  db / "person.jsonl": "", db / "place_wealth.jsonl": json.dumps({"place_id": "p", "ceiling_tier_id": "T3"}),
                  tmp_path / "newworld/places/p/people.jsonl": "",
-                 tmp_path / "run/R/taken.json": json.dumps({"room": "R", "containers": {
+                 tmp_path / "run/R/taken.json": json.dumps({"room": "R", "containers": {"left-out": {"why": "a chest no spot was found for"}, 
                      "a": {"ref": "A", "piece": "chest"}, "n": {"ref": "N", "piece": "store barrel", "contents": "food", "why": "rice"}}})}.items():
         f.parent.mkdir(parents=True, exist_ok=True)
         f.write_text(t)

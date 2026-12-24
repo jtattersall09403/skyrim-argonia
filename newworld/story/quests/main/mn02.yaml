@@ -421,7 +421,7 @@ shapeData:
   lair: "the end of the pool under the ninth leaf, where Dee-kai throws the guts"
   hunt: "fight them on the grass, shoot them from the eighth leaf or pick the moss quietly over their backs"
   habit: "they lie in the end of the pool where Dee-kai throws the guts, and go for anyone who comes down to the water in their sight"
-  whyUnsolved: "the ground is the bottom of the lake to the two older wardens, who hold their breath on it, and neither can do that for as long as the crocodiles would take"
+  whyUnsolved: "the crocodiles came in with the last flood and will leave with the next, so the three wardens, who have eel spears and no wish to lose an arm, have told the tree-minder to wait for it"
   twist: "none; they are young crocodiles fed fat on fish guts"
   clueChoices: "the rumour and the journal say that they lie under the last leaf and that the leaf slopes down behind them"
   nonCombat: "walk softly down the ninth leaf and pick the moss over their backs"
@@ -431,7 +431,7 @@ stages:
   place: outpost-m11-m63
   journal: text.journal.mn02.10
   sends: {"from": "outpost-m13-m65", "to": "outpost-m11-m63", "lines": ["mn01:topic.mn01-dralin-free"], "routes": [[{"by": "foot", "way": "road", "heading": "east", "past": ["way:outpost-m13-m65:road", "sign:signs0001"]}]]}
-  journalText: "Dralin Uveran told me that Vosh-Leera, the root-herald of Jal-Veesa, who had me freed, will have work for me if I bring her some Sithis' beard. It is a grey moss that grows at Highwater. I take the road north-east out of the landing and go on past the first signpost. I should look for a pink flower over the trees, and then for a row of giant lily leaves standing in the air where a lake used to be. The moss hangs from the last leaf, at the east end. Crocodiles lie in the pool under it. I should stay out of their sight, or they will come for me. First I need to pick the moss."
+  journalText: "Dralin Uveran told me that Vosh-Leera, the root-herald of Jal-Veesa, who had me freed, will have work for me if I bring her some Sithis' beard. It is a grey moss that grows at Highwater. I take the road north-east out of the landing and go on past the first signpost. I should look for a pink flower over the trees, and then for a row of giant lily leaves standing in the air on their stalks. The moss hangs from the last leaf, at the east end. Crocodiles lie in the pool under it. I should stay out of their sight, or they will come for me. First I need to pick the moss."
   objectives:
   - id: moss
     text: text.objective.mn02.moss
@@ -527,7 +527,7 @@ stages:
     when:
       not:
         npcAlive: npc.mn.vosh-leera
-  directions: "Back from the lilies to the north road, then east past the signpost for Jal-Veesa; the town's Hist shows above the walks first. Vosh-Leera's House is the elders' hut, a short way east of the town's Hist; its door bears her name."
+  directions: "Back from the great leaves to the north road, then east past the signpost for Jal-Veesa; the town's Hist shows above the walks first. Vosh-Leera's House is the elders' hut, a short way east of the town's Hist; its door bears her name."
   information:
     going: I have the moss Vosh-Leera asked for; she will have work for me when I bring it.
     next: Bring the moss to Vosh-Leera's House in Jal-Veesa.

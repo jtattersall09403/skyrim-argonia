@@ -659,7 +659,8 @@ def test_a_small_places_room_hangs_its_doors_as_its_own_rows_say(tmp_path, monke
     (ext / "refs.jsonl").write_text(json.dumps({"id": "p.A", "base": "o:1", "kind": "door", "pos": [100.0, 0.0, 5.0], "rot": [0, 0, 0],
                                                 "kit": {"id": "p/hash"}}) + "\n")
     (exp / "interactions.json").write_text(json.dumps([{"id": "p/lid", "slot": "Hall", "key": "LidOut", "partner": "p/in", "pos": [100.0, 0.0, 5.0],
-                                                        "middle": [100.0, 0.0, 5.0], "arrival": [100.0, 84.0, 5.0]}]))
+                                                        "middle": [100.0, 0.0, 5.0], "arrival": [100.0, 84.0, 5.0]},
+                                                       {"id": "p/in", "slot": "p/in", "key": "LidIn", "room": "rooms/Hall", "partner": "p/lid", "pos": [0, 0, 0]}]))
     (room / "room.json").write_text(json.dumps({"shell": "Hall", "title": "Hall", "doors": [
         {"slot": "p/in", "base": "LidIn", "position": [0, 0, 1, 3.1416], "arrival": [0, -1, 1, 3.1416]}],
         "refs": [{"mesh": "LidIn", "type": "DOOR", "slot": "p/in", "position": [-42.0, 9.0, 70.0], "yaw": 0.0, "scale": 1}]}))

@@ -795,7 +795,7 @@ static class Write
 
     /// A room's lighting as its space.json "light" sets it, the way Skyrim's rooms take theirs: a lighting template
     /// (a form key string, or "template" in an object) that the cell inherits every field from, and in an object any
-    /// of "ambient" and "directional" ([r, g, b], 0-255) and "directional_fade" (0-1, how much of the directional light
+    /// of "ambient", "ambients" and "directional" ([r, g, b], 0-255) and "directional_fade" (0-1, how much of the directional light
     /// reaches what it falls on: low is a soft room with faint shadows), written on the cell and no longer inherited.
     public static void Light(Cell cell, JsonElement light, Func<string, FormKey> link)
     {
@@ -811,6 +811,16 @@ static class Write
         static System.Drawing.Color Rgb(JsonElement e) =>
             System.Drawing.Color.FromArgb(e[0].GetInt32(), e[1].GetInt32(), e[2].GetInt32());
         if (light.TryGetProperty("ambient", out var a)) { lt.AmbientColor = Rgb(a); lt.Inherits &= ~CellLighting.Inherit.AmbientColor; }
+        // "ambients": {up, down, sides}: what lights a face that looks up, down and to a side (a kit cave's own dim blue)
+        if (light.TryGetProperty("ambients", out var six))
+        {
+            var (up, down, side) = (Rgb(six.GetProperty("up")), Rgb(six.GetProperty("down")), Rgb(six.GetProperty("sides")));
+            var c = lt.AmbientColors;
+            (c.DirectionalZMinus, c.DirectionalZPlus) = (up, down);   // Z- is what comes down, Z+ what comes up (docs/research/world/nw-02-walk5-atmosphere.md)
+            c.DirectionalXPlus = c.DirectionalXMinus = c.DirectionalYPlus = c.DirectionalYMinus = side;
+            lt.AmbientColor = side;
+            lt.Inherits &= ~CellLighting.Inherit.AmbientColor;
+        }
         if (light.TryGetProperty("directional", out var d)) { lt.DirectionalColor = Rgb(d); lt.Inherits &= ~CellLighting.Inherit.DirectionalColor; }
         if (light.TryGetProperty("directional_fade", out var f)) { lt.DirectionalFade = f.GetSingle(); lt.Inherits &= ~CellLighting.Inherit.DirectionalFade; }
     }
@@ -819,11 +829,11 @@ static class Write
     public static int LightTest()
     {
         var c = new Cell(new FormKey(ModKey.FromFileName("Places.esp"), 0x801), C.Rel) { Flags = Cell.Flag.IsInteriorCell };
-        var j = JsonDocument.Parse("{\"template\": \"Skyrim.esm:0A1B2C\", \"directional\": [40, 36, 30], \"directional_fade\": 0.2}").RootElement;
+        var j = JsonDocument.Parse("{\"template\": \"Skyrim.esm:0A1B2C\", \"ambients\": {\"up\": [26, 40, 44], \"down\": [10, 12, 13], \"sides\": [18, 26, 29]}, \"directional\": [40, 36, 30], \"directional_fade\": 0.2}").RootElement;
         Light(c, j, C.Fk);
         Console.WriteLine(JsonSerializer.Serialize(new { template = C.Key(c.LightingTemplate.FormKey), inherits = (int)c.Lighting!.Inherits,
             directional = new[] { (int)c.Lighting.DirectionalColor.R, c.Lighting.DirectionalColor.G, c.Lighting.DirectionalColor.B },
-            fade = c.Lighting.DirectionalFade }));
+            fade = c.Lighting.DirectionalFade, above = (int)c.Lighting.AmbientColors.DirectionalZMinus.G }));
         return 0;
     }
 

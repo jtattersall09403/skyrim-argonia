@@ -37,7 +37,7 @@ KIT_BASE = 0x0E0000          # the kit block of ArgoniaOwn.esp's pseudo keys (pa
 KIT_END = 0x0EFFFF
 # a kit made beside the towns', and each light-kit city, has its own, so two lanes never give one key
 OWN_BLOCK = {"townware": (0x0F0000, 0x0F0FFF), "tsonac": (0x0F1000, 0x0F1FFF), "thorn": (0x0F2000, 0x0F2FFF),
-             "teelfen": (0x0F3400, 0x0F35FF), "bodies": (0x0F3600, 0x0F363F),
+             "highwater": (0x0F3200, 0x0F33FF), "teelfen": (0x0F3400, 0x0F35FF), "bodies": (0x0F3600, 0x0F363F),
              "thornmoth": (0x0F6000, 0x0F6FFF)}
 # a small place that shares a city's namespace: the block of its own pieces, by the prefix of their names. Its lane and
 # the city's give keys at the same time, and one block for both gives one key to two pieces
@@ -1052,7 +1052,7 @@ def ensure_bundle(bundle_id: str, root: Path) -> bool:
             return False
     bdir = root / bundle_id
     table = load()
-    stamp = {"kit_statics": kit_table.digest(),
+    stamp = {"kit_statics": kit_table.digest(), "rows": 2,
              "ground": json.loads((ground / "bundle.json").read_text()).get("stamp")}
     bj = bdir / "bundle.json"
     if bj.exists() and json.loads(bj.read_text()).get("stamp") == stamp:
@@ -1067,8 +1067,10 @@ def ensure_bundle(bundle_id: str, root: Path) -> bool:
             "cells": gmeta.get("cells", []), "stamp": stamp}
     bj_tmp = tmp / "bundle.json"
     bj_tmp.write_text(json.dumps(meta, indent=1))
-    rows = [{"key": k, "edid": v["edid"], "type": "Door" if v["sig"] == "DOOR" else "Static",
-             "kind": "door" if v["sig"] == "DOOR" else "static", "name": None, "model": v["model"],
+    # a made bed or chest is what its row says, by its own name: read as a nameless static, no check knows a bed for one
+    kinds = {"DOOR": "Door", "FURN": "Furniture", "CONT": "Container"}
+    rows = [{"key": k, "edid": v["edid"], "type": kinds.get(v["sig"], "Static"),
+             "kind": kinds.get(v["sig"], "Static").lower(), "name": v.get("name"), "model": v["model"],
              "plugin": PLUGIN, "bounds": v["bounds"], "nordic": False} for k, v in sorted(table.items())]
     (tmp / "bases.jsonl").write_text("".join(json.dumps(r, separators=(",", ":")) + "\n" for r in rows))
     (tmp / "npcs.jsonl").write_text("")

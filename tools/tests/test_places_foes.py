@@ -33,3 +33,12 @@ def test_the_read_back_says_what_is_not_as_its_row():
     assert foes.problems(got, {"npcs": [base], "actors": [{"fk": a["fk"], "pos": [1, 2, 3]}]}) == []
     assert len(foes.problems(got, {"npcs": [dict(base, level=-1, template="X:1", aggression="Aggressive")], "actors": []})) == 4
     assert foes.problems({}, {}) == []
+
+
+def test_a_calm_beast_keeps_its_nature():
+    got, bad = made([dict(ROW, id="frog", face=None, calm=True)])
+    n, a = got["npcs"][0], got["actors"][0]
+    base = {"fk": n["fk"], "level": 28, "template": "", "faction_keys": ["Skyrim.esm:000013"], "aggression": "Unaggressive"}
+    there = [{"fk": a["fk"], "pos": [1, 2, 3]}]
+    assert not bad and foes.problems(got, {"npcs": [base], "actors": there}) == []
+    assert len(foes.problems(got, {"npcs": [dict(base, aggression="Aggressive")], "actors": there})) == 1

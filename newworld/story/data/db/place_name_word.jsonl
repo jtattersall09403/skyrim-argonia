@@ -2,3 +2,5 @@
 {"place_id":"mine-28-m65","seq":1,"word":"Mine","means":"the shafts","source":"plain English"}
 {"place_id":"outpost-29-m66","seq":0,"word":"Marshgate","means":"the gate to the marsh","source":"plain English"}
 {"place_id":"outpost-29-m66","seq":1,"word":"Watch","means":"a guard post","source":"plain English"}
+{"place_id":"outpost-m11-m63","seq":0,"word":"High","means":"standing above the rest","source":"plain English"}
+{"place_id":"outpost-m11-m63","seq":1,"word":"water","means":"the seasonal flood of the hollow","source":"story/lore/topics/loading-facts.md, fact.seasonal-floods"}

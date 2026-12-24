@@ -1,18 +1,14 @@
-talk.greet-stranger	You walk about down there and breathe. Good. So do I.
 talk.greet-stranger	I have eels to gut. Say what you want, and quickly.
-talk.greet-stranger	Did you come up the ramp? Most people stand under us and shout.
+talk.greet-stranger	You came by the road? Then you've seen the flower. Everyone sees the flower.
+talk.greet-stranger	Watch where you put your feet. It's all guts here.
 talk.greet-friend	Good. You are back.
-talk.greet-friend	Sit down, if you like. I will finish this eel first.
-talk.greet-friend	Zee-nassa will be glad you came. So am I.
-talk.self	My name is Dee-kai. I am a warden of the lake. I hatched the spring after it went, so I have only ever seen the hole.
-talk.place	The others say that the ground is the bottom of the lake. They take a breath before they climb down. They don't speak until they are up again. I talk the whole time. I think it is grass.
-talk.place	The grey moss on the last leaf is Sithis' beard. It has been warm since the night that the lake went. The tree-minders come here for it. They are the ones who care for the Hist, a town's sacred tree.
-talk.work	I gut the eels. Then I take the guts along to the far end of the pool and throw them in, well away from where we sleep.
-talk.work	Two young crocodiles wait for them there, under the last leaf. Zee-nassa could drive them off, but she would have to do it on one breath.
-talk.news	I asked Zee-nassa what is down the hole. She said that it is wet. Nur-daro said the same thing in the same words.
-talk.news	A basket of smoked eel goes down that hole every evening. In the morning it comes up empty. I have seen what our frogs eat. It isn't eel.
-talk.directions	For the moss, go east along the leaves until you come to the last one, which droops. To go down to the ground, take the second leaf. It leans.
+talk.greet-friend	Sit down, if you like. I'll finish this eel first.
+talk.self	My name is Dee-kai. I'm a warden here. I came from Jal-Veesa three floods ago. I came last, so the gutting falls to me.
+talk.place	The grey moss is Sithis' beard. The tree-minders come to us for it. They are the ones who care for the Hist, a town's sacred tree. What hangs from the last leaf is dead. The living moss is down in the cave.
+talk.work	I gut the catch on the ground so that the smell stays off the beds. The guts go into the far end of the pool. Two young crocodiles wait for them there, under the last leaf.
+talk.work	When there's enough smoked eel, I carry it up the road to Jal-Veesa. Frogs' legs and moss go with it.
+talk.news	The crocodiles came in with the last flood. A fed crocodile stays where its dinner is. They have not come any nearer to the ramp since I began. Nur-daro still says I'm wrong.
+talk.directions	To get up on the leaves, take the second one. It leans down to the grass. The hole that goes down to the cave is in the north bank.
 talk.name:outpost-m11-m63.A18ZNRSB82MNW5N5XNFHP8324T	That is me. I am down on the grass for most of the day, gutting the catch.
 talk.name:outpost-m11-m63.A18ZNRSB82MNW5N5XNFHP8324T	From midnight until dawn I sleep in the flower with the others.
-talk.name:outpost-m11-m63.Q8M0WVXC047WMHKQ1Q44E775VD	Nur-daro fishes from the edge of the first leaf. He leans out too far.
-talk.name:outpost-m11-m63.Q8M0WVXC047WMHKQ1Q44E775VD	When he falls in, it is I who go down for him. He will not even shout.
+talk.name:outpost-m11-m63.Q8M0WVXC047WMHKQ1Q44E775VD	Nur-daro fishes from the edge of the first leaf. He can see the crocodiles from there. Every evening he tells me how long they are.

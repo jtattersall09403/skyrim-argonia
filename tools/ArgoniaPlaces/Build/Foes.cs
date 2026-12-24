@@ -115,9 +115,14 @@ static class Foes
         o.Configuration.Flags &= ~(NpcConfiguration.Flag.Unique | NpcConfiguration.Flag.Essential | NpcConfiguration.Flag.Protected | NpcConfiguration.Flag.IsCharGenFacePreset);
         o.Configuration.Level = new NpcLevel { Level = (short)n.GetProperty("level").GetInt32() };
         if (n.TryGetProperty("height", out var h) && h.ValueKind == JsonValueKind.Number) o.Height = (float)h.GetDouble();
-        o.AIData.Aggression = Aggression.VeryAggressive; o.AIData.Confidence = Confidence.Foolhardy; o.AIData.Assistance = Assistance.HelpsAllies;
-        o.AIData.AggroRadiusBehavior = false;
-        o.Factions.Clear(); o.Factions.Add(new RankPlacement { Faction = new FormLink<IFactionGetter>(faction), Rank = 0 });
+        var calm = n.TryGetProperty("calm", out var cm) && cm.ValueKind == JsonValueKind.True;     // a frog: its own nature, in its own factions
+        if (calm) { var fc = Holder(src, NpcConfiguration.TemplateFlag.Factions, cache).DeepCopy(); o.Factions.Clear(); o.Factions.AddRange(fc.Factions); }
+        else
+        {
+            o.AIData.Aggression = Aggression.VeryAggressive; o.AIData.Confidence = Confidence.Foolhardy; o.AIData.Assistance = Assistance.HelpsAllies;
+            o.AIData.AggroRadiusBehavior = false;
+            o.Factions.Clear(); o.Factions.Add(new RankPlacement { Faction = new FormLink<IFactionGetter>(faction), Rank = 0 });
+        }
         o.CrimeFaction.Clear();
         // its idle life is the source's, but for an ambush's, which waits on a script and markers it does not have here
         var ambush = src.VirtualMachineAdapter?.Scripts.Any(s => s.Name.Equals("masterambushscript", StringComparison.OrdinalIgnoreCase)) == true;

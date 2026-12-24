@@ -85,3 +85,10 @@ def test_a_street_door_behind_its_own_wall_is_listed():
         assert len(got) == 1 and "House reed" in got[0]
         T[2:] += turn @ [0, 2., 0]                             # the wall stands behind the leaf
         assert B.shut(T, own, names, {"d": turn}) == []
+
+
+def test_the_leaves_people_walk_on_are_paving():
+    """Highwater has no street: its people walk on its leaves and the planks between them."""
+    from tools.places import kit_land as L
+    assert L.is_paving({"namespace": "highwater", "kit": "ARGHigLeaf4"}) and L.is_paving({"namespace": "highwater", "kit": "ARGHigPlanks45"})
+    assert not L.is_paving({"namespace": "highwater", "kit": "ARGHigStalk4"})

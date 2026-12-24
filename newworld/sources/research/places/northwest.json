@@ -3609,7 +3609,7 @@
   {
    "id": "outpost-m11-m63",
    "name": "Highwater",
-   "what": "water lilies left in the air",
+   "what": "village on giant lotus leaves",
    "place_kind_id": "hamlet",
    "culture_id": "jade",
    "status": "inhabited",
@@ -3620,42 +3620,57 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "A line of green tables stands in the air east of Ashgate, each as wide as a barn and all of them exactly level. They are water lilies. Twenty years ago there was a lake under them, and one night it went down a hole. The leaves stayed up on their stalks. A boat is still moored on one of them. The three wardens of the lake live up there in a dried flower, and they hold their breath when they have to climb down to the ground.",
+   "summary": "East of Ashgate a row of lotus leaves stands in the air on bent stalks, each leaf as wide as a barn, and people live on them. The river floods the ground below every season. The last of it runs down a hole, where somebody has a lamp burning.",
    "under": "small",
    "notes": [
     {
      "aspect": "look",
-     "text": "A dead flat line drawn across the sky on thin bent legs, with one ragged flower standing at its western end, a small boat in the middle and the last leaf drooping at the east. Nine leaves stand in a curve over a long crooked pool. The north bank rises to their level at the middle, and a step goes across from the grass to the fourth leaf. West of it are the boat and then the flower. The second leaf has lost its footing and leans with its rim on the ground, and it is the wardens' ramp. East of the fourth, planks go from leaf to leaf as far as the eighth. The ninth has a broken stalk. It slopes down to the end of the pool, and its rim trails a curtain of grey moss a little above the water. Frogs overhead, warm moss, eel smoke and red light on the grass.",
+     "text": "A dead flat line across the sky on thin bent legs, with a ragged pink flower at its western end and the last leaf drooping at the east. The second leaf leans on the grass and is the ramp. Dead grey moss trails from the ninth over a brown pool. Frogs call overhead, and the air smells of eel smoke.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "under",
-     "text": "The hole that the lake went down is in the foot of the north bank, a smooth throat of stone wound like a snail shell. At the bottom of it is the lake. It lies in a cavern as wide as itself, black and quite calm. The stalks of the lilies come down through the roof and go on into the water, and new leaves are floating there, still red and rolled. A house is floating among them with a lamp in its window. It was moored to the lake and went down with it. An old woman lives in it. Two blind slaughterfish live under it, and the things that the lake swallowed that night are on the bottom: an anchor, a cradle, a strongbox and forty clay floats. Zee-nassa lets a basket of smoked eel down into the hole on a line every evening and draws it up empty in the morning. She says that the frogs have it. The old woman is her mother.",
+     "text": "A smooth throat of stone wound like a snail shell leads down to a cavern with a black lake. The stalks of the lotus come down through the roof. A house of drift timber floats among new red leaves, and what the floods have carried in lies on the bottom.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "people",
-     "text": "Zee-nassa leads the three and lets down the basket. Nur-daro fishes from the edge with a long line, and has fallen off twice. Dee-kai guts the catch and runs the errands on the ground. Sinks-Slowly, who is Zee-nassa's mother, lives in the house below. The ground is the bottom of the lake. A warden takes a breath before climbing down and does not speak until he is up again. Dee-kai was hatched the spring after the lake went and walks about down there talking, and the other two cannot bear to watch. They belong to Jal-Veesa's Hist and touch her tied shoot at the foot of the ramp, with their mouths shut.",
+     "text": "Zee-nassa, Nur-daro and Dee-kai are wardens from Jal-Veesa. Zee-nassa's mother, Sinks-Slowly, fishes in the cave. The wardens lay a hand on the cut Hist-shoot at the ramp before they climb. Nothing is gutted up on the leaves.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "Smoked eels, frogs' legs and moss go up the road to Jal-Veesa.",
+     "text": "They smoke the eels that every flood leaves behind, and Dee-kai carries them up the road to Jal-Veesa's market.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "present",
-     "text": "Jal-Veesa has asked for moss, and there are two young crocodiles under the ninth leaf. The wardens could go down and drive them off if either of them could hold his breath for so long. Dee-kai wants to know what is down the hole. The other two have told him that it is only wet. Sinks-Slowly has counted the new leaves on the lake below and thinks that there is a second hole.",
+     "text": "Jal-Veesa needs Sithis' beard. Zee-nassa knows only that living moss grows in the cave. Her mother has not said that Wades-in-Late, a cutter camped behind her house, has it all in his satchel, because Zee-nassa would bring a spear.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "Sinks-Slowly was warden of the lake before her daughter. On the night it went she was in the house and the other two were asleep on the leaves. She has been told that she can come up. She has answered that a warden stays with her lake. The lilies grew as tall as the lake was deep. When the water went, their stalks had already set as hard as horn.",
+     "text": "The first wardens slept in boats. When a flower fell that was big enough for a house, they dragged it up on the first leaf and dried it over smoke.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "dangers",
-     "text": "The crocodiles are young and stay at the eastern end, where Dee-kai throws the guts. There is water under some of the leaves and hard grass under the others.",
+     "text": "Two young crocodiles lie at the pool's eastern end, where Dee-kai throws the guts. Blind slaughterfish swim in the cave.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "idea",
+     "text": "A lotus with leaves as wide as barns stands over a hollow that floods every season, and four people live on it and under it for the eels that the flood leaves behind.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "conflict",
+     "text": "Dee-kai feeds the guts to the crocodiles, because a fed crocodile stays where its dinner is. Nur-daro says that he is only teaching them to come to the wardens for it, and that at the next flood they will be under the ramp. Zee-nassa has let it go on, because for now they have not come near the hole and her mother.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "arrival",
+     "text": "In the day, where the road comes round the north bank: Dee-kai is on the grass at the foot of the leaning leaf, gutting eels at his stone, and Nur-daro sits high above him on the rim of the first leaf with his feet over the edge and a very long line.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -3663,10 +3678,38 @@
     {
      "source": {
       "kind": "dossier",
-      "title": "story/lore/regions/middle-argonia.md",
-      "locator": "story/lore/regions/middle-argonia.md"
+      "title": "story/lore/topics/loading-facts.md",
+      "locator": "story/lore/topics/loading-facts.md"
      },
-     "rests": "\"Most villages in Argonia don't stay put for very long\"; these wardens did"
+     "section": "fact.seasonal-floods",
+     "rests": "the flood that fills the hollow every season: \"Rivers in Black Marsh flood several feet each season\""
+    },
+    {
+     "source": {
+      "kind": "uesp",
+      "title": "Lore:Blackwood",
+      "locator": "Lore:Blackwood",
+      "url": "https://en.uesp.net/wiki/Lore:Blackwood"
+     },
+     "rests": "the sacred lotus, which is native to the region"
+    },
+    {
+     "source": {
+      "kind": "uesp",
+      "title": "Lore:Flora S",
+      "locator": "Lore:Flora S",
+      "url": "https://en.uesp.net/wiki/Lore:Flora_S"
+     },
+     "rests": "the sacred lotus as a water plant with wide floating leaves and a showy flower: the leaves, the stalks and the flower that the wardens sleep in"
+    },
+    {
+     "source": {
+      "kind": "uesp",
+      "title": "Lore:Argonian",
+      "locator": "Lore:Argonian",
+      "url": "https://en.uesp.net/wiki/Lore:Argonian"
+     },
+     "rests": "Argonians breathe water: why an old woman can live and fish in a cave that floods"
     },
     {
      "source": {
@@ -3674,26 +3717,18 @@
       "title": "story/lore/topics/fauna-hazards.md",
       "locator": "story/lore/topics/fauna-hazards.md"
      },
-     "rests": "crocodiles and mudcrabs among the animals of the marsh"
+     "rests": "crocodiles, mudcrabs and slaughterfish among what lives in the marsh"
     },
     {
-     "rests": "a lily with leaves as wide as a barn, and a lake that went down a hole into a cavern"
-    },
-    {
-     "rests": "the Veesa-Teeleel, sedge-wardens of the west, are a tribe of ours"
+     "rests": "one stand of the lotus has grown leaves as wide as a barn, because it is rooted in a wet cave and has never dried out"
     }
    ],
    "gives": [
     {
      "kind": "player-home",
-     "detail": "the boat on the third leaf, with a dry bunk, a chest and a lantern, for any player who wants it",
+     "detail": "the boat on the third leaf, where the wardens slept before they had the flower, with a dry bunk, a chest and a lantern, for any player who wants it",
      "count": 1,
      "sharp": true
-    },
-    {
-     "kind": "harvest-rare",
-     "detail": "Grey Sithis' Beard, a warm grey moss, hanging along the low rim of the ninth leaf",
-     "count": 1
     },
     {
      "kind": "fishing",
@@ -3717,14 +3752,14 @@
     },
     {
      "kind": "combat-creature",
-     "detail": "two blind slaughterfish in the lake below, small ones, by the sunken strongbox",
+     "detail": "two small blind slaughterfish by the sunken strongbox in the lake in the cave",
      "count": 2,
      "setting": "interior",
      "reward": "treasure"
     },
     {
      "kind": "treasure",
-     "detail": "a strongbox on the bottom of the lake below with a silver ring, coin, two healing potions and a good steel dagger",
+     "detail": "a strongbox on the bottom of the lake in the cave, carried in by some old flood, with a silver ring, coin, two healing potions and a good steel dagger",
      "count": 1
     }
    ],
@@ -3734,31 +3769,31 @@
       "mn01",
       "mn02"
      ],
-     "needs": "the first stop on the road from Ashgate Landing to Jal-Veesa, seen from far off by the paper flower and passed on foot; signposts both ways; Zee-nassa, Nur-daro and Dee-kai, none hostile; the road clear"
+     "needs": "the first stop on the road from Ashgate Landing to Jal-Veesa, seen from far off by the pink flower; signposts both ways; Zee-nassa by day on the first leaf, Nur-daro and Dee-kai, none hostile; the road clear"
     },
     {
      "asked_by": [
       "mn02"
      ],
-     "needs": "Grey Sithis' Beard, one hank to pick and more as dressing, on the low eastern rim of the ninth leaf, open day and night with no lock; reached on foot from the leaves, or up out of the pool's edge from the lake bed"
+     "needs": "Sinks-Slowly at her house in the cave, to be spoken to; a dry way from the beach to her porch and on to the leaf behind the house"
     },
     {
      "asked_by": [
       "mn02"
      ],
-     "needs": "two young crocodiles (level 3) in the end of the pool under the ninth leaf, one with its back to the rim, and two mudcrabs on the north bank there, 100 m or more from the flower. Three ways past them: fight them on the grass; shoot down from the eighth leaf; or walk softly down the sloping leaf and pick the moss over their backs"
+     "needs": "on that leaf the moss-cutter Wades-in-Late with his mat, facing the open water, and his satchel with Sithis' beard in it behind the stalk from him, three metres off or more; the moss got by talk, by stealth or by a fight, on a leaf wide enough for two people to fight on"
     },
     {
      "asked_by": [
       "mn02"
      ],
-     "needs": "the moss is warm in the hand, and that is why it can warm the cooling egg-pool at Jal-Veesa"
+     "needs": "the dead curtain of moss on the ninth leaf, the first sign that the living moss is somewhere else; and living moss, warm to the hand, on the stalk over the cutter's leaf, cut short"
     },
     {
      "asked_by": [
       "the communion of Jal-Veesa, once its tree is healed"
      ],
-     "needs": "the same moss over the same crocodiles"
+     "needs": "a new hank of the moss on the low rim of the ninth leaf, over the crocodiles' end of the pool, grown from living moss that the wardens have brought up from the cave and tied there"
     }
    ],
    "made": {
@@ -3767,7 +3802,7 @@
     "shape": "crown-deck",
     "crown": "a paper flower lit pink from inside",
     "outline": "q-46,.9,8;b-46,17,1,8;V-46,9,6,9;b-28,17,1,8;q-28,.9,8;U-28,6,2.2,9;p-28,5,11;b-10,17,1,8;q-10,.9,8;b8,17,1,8;q8,.9,8;b26,17,1,8;q26,.9,8;q41,.9,6;L42,3,5,3.4,-8",
-    "materials": "Living lily, dried petal, plank, reed mat, rope.",
+    "materials": "Living lotus, dried petal, plank, reed mat, rope.",
     "kits": [
      {
       "kit": "root-and-sap"
@@ -3779,23 +3814,23 @@
       "kit": "floating"
      }
     ],
-    "interiors": "The cave of the lake, one large flooded cavern with a winding stone throat, and in it the floating house, one small room with a lamp, a stove and a bed.",
+    "interiors": "The cave under the hollow, one large flooded cavern with a winding stone throat, and in it the floating house, one small room with a lamp, a stove and a bed.",
     "pieces": [
-     "giant lily leaf, flat, in three sizes",
+     "giant lotus leaf, flat, in three sizes",
      "stalk in four bends",
      "the leaning leaf that is a ramp",
-     "the drooping leaf with a curtain of moss",
-     "dried lily flower with a room inside",
+     "the drooping leaf with a curtain of dead moss",
+     "dried lotus flower with a room inside",
      "a rolled young leaf, floating",
      "snail-wound stone throat"
     ],
-    "brief": "Stance: On the bed of a lake that has gone. Tradition: Veesa-Teeleel, the Sedge-Wardens."
+    "brief": "Stance: On tall stalks over a hollow that floods every season. Tradition: Veesa-Teeleel, the Sedge-Wardens."
    },
    "demographics": {
     "basis": "as-built",
-    "reasoning": "Highwater's three people are Veesa-Teeleel Argonians, of the reed-wardens. The owner ruled the places drafted before this plan fine as they stand.",
+    "reasoning": "The three wardens and the old woman in the cave below are Veesa-Teeleel Argonians, sent out from Jal-Veesa to work the flood hollow; nobody of another people has a reason to live here.",
     "counts": {
-     "ArgonianRace": 3
+     "ArgonianRace": 4
     },
     "why": {}
    },
@@ -3803,20 +3838,20 @@
     {
      "faction": "The Veesa-Teeleel elders",
      "role": "governs",
-     "what": "Jal-Veesa's elders send Veesa-Teeleel families in turn to work the weir and its traps, which feed Jal-Veesa's market",
+     "what": "Jal-Veesa's elders send wardens out to work the flood hollow for the town, and buy their eels and moss",
      "tier": "EXTRAPOLATED",
-     "source": "newworld/sources/research/places/northwest.json, the record's present and people notes"
+     "source": "newworld/sources/research/places/northwest.json, the record's economy and people notes; newworld/sources/ties/ties.jsonl"
     }
    ],
    "the_state": {
     "xeech-leel": {
-     "text": "None here, because Teel-Fen is Jal-Veesa's and its three wardens are sent from the town. The party has no interest in a tree so young, and the wardens would rather it stayed so.",
+     "text": "None here. The hollow is Jal-Veesa's eel-ground and its wardens are that town's own people. The party has never asked for a share of the eels, and the wardens have never asked it for anything.",
      "people": [],
      "tier": "EXTRAPOLATED",
-     "source": "story/lore/extrapolation/argonia-4e201-state.md §1, §10.2; the record's present and people notes"
+     "source": "story/lore/extrapolation/argonia-4e201-state.md §1, §10.2; the record's economy and people notes"
     },
     "toh-reel-ka": {
-     "text": "None here, because the order watches the trees through its dreamers and its handlers in the towns, and a home of three people gives it nobody worth placing.",
+     "text": "None here. The order watches the trees through its dreamers and its handlers in the towns, and the only Hist at Highwater is a cut shoot tied to a post.",
      "people": [],
      "tier": "EXTRAPOLATED",
      "source": "story/lore/extrapolation/argonia-4e201-state.md §2.5"
@@ -3826,9 +3861,28 @@
     {
      "id": "shore-access",
      "radius_m": 40,
-     "why": "weir and landing"
+     "why": "the pool that the flood leaves in the hollow"
     }
-   ]
+   ],
+   "name_from": {
+    "from": "built",
+    "by": "the travellers of the Jal-Veesa road, who have to go round the hollow when it is flooded",
+    "language": "english",
+    "words": [
+     {
+      "word": "High",
+      "means": "standing above the rest",
+      "source": "plain English"
+     },
+     {
+      "word": "water",
+      "means": "the seasonal flood of the hollow",
+      "source": "story/lore/topics/loading-facts.md, fact.seasonal-floods"
+     }
+    ],
+    "means": "the place of the high water, where the river comes up every season",
+    "like": "Tidewater Cave, a cave named in English for its water (UESP Online:Tidewater Cave)"
+   }
   },
   {
    "id": "outpost-m13-m65",

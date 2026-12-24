@@ -1,13 +1,15 @@
-talk.greet-stranger	Come up out of the water, traveller. You can breathe here.
-talk.greet-stranger	You are standing on a leaf. It has carried us for twenty years, so it will carry you.
-talk.greet-stranger	Welcome to the lake, traveller. Mind the edge.
+talk.greet-stranger	Welcome, traveller. Mind the edge.
+talk.greet-stranger	Come up out of the wet, traveller. We have a fire.
+talk.greet-stranger	You are standing on a leaf. It holds up our house, so it will hold you.
 talk.greet-friend	Welcome back. Sit by the pot.
-talk.greet-friend	Sun on you. I am glad that you have come up to us again.
-talk.self	I am Zee-nassa of the Veesa-Teeleel, the Sedge-Wardens. My mother was warden of this lake, and now I am. Dee-kai and Nur-daro are wardens under me.
-talk.self	You are looking for the water. It went down a hole in the north bank one night while we slept. A lake may go where it likes. We are still its wardens.
-talk.place	The boat on the third leaf belonged to somebody who has no use for it now. It has a dry bunk and a chest. If you have nowhere to sleep, you may have it.
-talk.place	Once the lilies were level with the water. The water has gone, but we still walk where we always walked.
-talk.work	I smoke the eels. Dee-kai takes them up the road to Jal-Veesa. In the evening I let a basket of them down the hole on a line. The frogs down there are fond of eel.
-talk.directions	The low place at the second leaf is the way down to the lake bed. Take a breath first. For the moss, go east as far as the last leaf. Walk softly on it.
+talk.greet-friend	Sun on you. I'm glad to see you here again.
+talk.self	I am Zee-nassa of the Veesa-Teeleel, the Sedge-Wardens. My mother was one of the first wardens here. I lead them now. Dee-kai and Nur-daro are under me.
+talk.place	The boat on the third leaf is where we slept before we had the flower. It has a dry bunk and a chest. If you have nowhere to sleep, you may have it.
+talk.place	The lotus grows out of the mud in the cave under us, where the ground is wet all year. The floods come and go. It always has water.
+talk.work	I smoke the eels. Dee-kai takes them up the road to Jal-Veesa. My mother catches most of them, down in the cave. At dusk I draw up her basket. Then I send it down again with bread and lamp oil.
+talk.news	Weeltul has asked us for moss. She cares for the Hist, the sacred tree at Jal-Veesa. The stalk of our last leaf broke, and the moss on it died. It's cold and dry, and she can't use it. There are two crocodiles in the pool under that leaf. They will leave when the next flood comes up.
+talk.news	Dee-kai throws the guts to the crocodiles. Nur-daro says that he is teaching them to come to us for their dinner. I haven't stopped it. For now they stay at the far end, well away from my mother's door.
+talk.directions	The second leaf is our ramp down to the ground. For my mother's cave, go in by the hole in the north bank.
 talk.name:outpost-m11-m63.PF9DWPC1Z8Q6BZZQGDCJPX7A7W	You have found me. By day I am here at the pot, on the first leaf.
-talk.name:outpost-m11-m63.PF9DWPC1Z8Q6BZZQGDCJPX7A7W	After nine I eat, and then I sleep in the flower. Before that I have the basket to see to.
+talk.name:outpost-m11-m63.PF9DWPC1Z8Q6BZZQGDCJPX7A7W	After nine I eat. Then I sleep in the flower. Before that I have the basket to draw up.
+talk.name:outpost-m11-m63.MJRXAYG82RBZK5KDN35979C2A5	Sinks-Slowly is my mother. She lives in the cave, because that's where the eels go. She would be glad of a visitor.
