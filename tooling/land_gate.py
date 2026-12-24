@@ -240,6 +240,63 @@ def places_of(paths: list[str]) -> list[str]:
     return sorted(out)
 
 
+CELL = 4096.0   # units a side
+
+
+def carried_cells(pid: str, rev: str | None) -> set[tuple[int, int]] | None:
+    """The world cells a place's own rows stand in or patch, at a commit (None: the working tree); None when the place
+    has no outdoor rows there, so was never drafted."""
+    def text(name: str) -> str:
+        p = f"newworld/places/{pid}/{name}"
+        if rev is None:
+            return (REPO / p).read_text() if (REPO / p).is_file() else ""
+        return subprocess.run(["git", "-C", str(REPO), "show", f"{rev}:{p}"], capture_output=True, text=True).stdout
+    refs = [json.loads(x) for x in text("spaces/exterior/refs.jsonl").splitlines() if x.strip()]
+    if not refs:
+        return None
+    out = {(int(r["pos"][0] // CELL), int(r["pos"][1] // CELL)) for r in refs if len(r.get("pos") or []) >= 2}
+    return out | {tuple(r["cell"]) for r in map(json.loads, filter(str.strip, text("land.jsonl").splitlines())) if r.get("cell")}
+
+
+def owes_whole_check(paths: list[str], base: str) -> dict[str, str]:
+    """The changed places whose WHOLE draft check runs before they land, on trial or not, each with why: a place's first
+    landing, and one that takes in a cell it did not carry. Only that check writes the place beside its neighbours, so only it
+    finds a cell two places both change, which stops every place's write once on main (Nenria, 2026-12-24)."""
+    mb = _git("merge-base", "HEAD", base)
+    out = {}
+    for pid in places_of(paths):
+        now = carried_cells(pid, None)
+        if not now:
+            continue
+        was = carried_cells(pid, mb)
+        if was is None:
+            out[pid] = "its first landing"
+        elif new := sorted(now - was):
+            out[pid] = f"takes in {len(new)} cell(s) it did not carry: {', '.join(f'{x},{y}' for x, y in new[:4])}"
+    return out
+
+
+def whole_checks(paths: list[str], base: str) -> bool:
+    """Each place owes_whole_check names, checked whole. A pass is kept for the place's files as they are, so the same
+    files are not checked twice (a landing tried again, or one more commit elsewhere in the lane)."""
+    kept_f = Path(_git("rev-parse", "--absolute-git-dir")) / "whole-draft.json"
+    kept = json.loads(kept_f.read_text()) if kept_f.exists() else {}
+    ok = True
+    for pid, why in owes_whole_check(paths, base).items():
+        tree = _git("rev-parse", f"HEAD:newworld/places/{pid}")
+        if kept.get(pid) == tree:
+            print(f"land gate: whole draft check {pid}: these files passed it already")
+            continue
+        print(f"land gate: {pid}: {why}: its whole draft check, every neighbour written with it", flush=True)
+        if step(f"whole draft check {pid}", [_py(), "-m", "tools.places", "draft", "check", pid],
+                f"python -m tools.places draft check {pid}, and cure what it names (skill place-check, step 1)"):
+            kept[pid] = tree
+            kept_f.write_text(json.dumps(kept))
+        else:
+            ok = False
+    return ok
+
+
 STOCK_RULES = ("tools/places/stock/rules.py", "tools/places/stock/useful.py", "tools/places/stock/spread.py", "tools/places/stock/dress.py",
                "tools/places/stock/reach.py", "newworld/sources/stock/reach.json", "newworld/sources/stock/items.json",
                "newworld/sources/stock/item_material.json", "newworld/sources/stock/materials.json")
@@ -892,6 +949,8 @@ def blackout_gate(a, paths: list[str]) -> int:
         good, why = blackout.build(REPO)
         print(f"land gate: build {'ok' if good else 'RED'}: {why}", flush=True)
         ok = good
+    if ok and a.base and not a.paths:
+        ok = whole_checks(paths, a.base)
     head = _git("rev-parse", "HEAD")
     whole = [_py(), "tooling/land_gate.py", *(["--base", a.base] if a.base else []), *([] if not a.paths else a.paths)]
     skipped = [(n, None) for n in PREFLIGHT if n != "no-assets guard"] + [
@@ -1096,6 +1155,8 @@ def _main(argv=None) -> int:
             ok = step("papyrus compiled", ["env", "PAPYRUS_CHECK_ONLY=1", "bash", "infra/gpu-box/records_jobs.sh", "papyrus"],
                       "infra/gpu-box/records_jobs.sh papyrus (it starts the play machine when off and stops it after; "
                       "refused while the owner streams or a walk is live), then make land again")
+    if ok and a.base and not a.paths:
+        ok = whole_checks(paths, a.base)
     own = bool(a.base and not a.paths)   # a lane's check commits what its own steps write; a main-tree commit is told
     ok = ok and makers(paths + (gone(a.base) if own else []), own)
     if ok and any(p.startswith(ROAD_SOURCES) for p in paths):

@@ -62,6 +62,40 @@ def test_with_the_switch_the_lane_check_runs_only_the_kept_steps_and_logs_the_re
     assert G.main(["--holds", "base"]) == 0           # land.sh's step after the rebase reruns nothing
 
 
+def test_a_first_landing_or_a_new_cell_runs_the_whole_draft_check_even_under_the_trial(tmp_path, monkeypatch):
+    """2026-12-24: Nenria's first landing passed the trial's lane check with 52 faults, one of them a cell two places both
+    changed, which stopped every place's write from main for six hours."""
+    monkeypatch.setenv("ARGONIA_STATE", str(tmp_path / "state"))
+    monkeypatch.delenv("ARGONIA_BLACKOUT_AUDIT", raising=False)
+    r = tmp_path / "r"; r.mkdir(); lane(r)
+    monkeypatch.setattr(G, "REPO", r)
+    monkeypatch.setattr(G, "makers", lambda paths, own: True)
+    ran, green = [], [False]
+    monkeypatch.setattr(G, "step", lambda name, cmd, cure, **k: name == "no-assets guard" or (ran.append(cmd[-3:]), green[0])[1])
+    monkeypatch.setattr(B, "build", lambda repo=None: (True, "built"))
+    B.main(["on"])
+    refs = r / "newworld/places/mound/spaces/exterior/refs.jsonl"
+    refs.parent.mkdir(parents=True); (r / "newworld/places/mound/place.json").write_text("{}")
+
+    def lay(*xs, land=()):
+        refs.write_text("".join(json.dumps({"id": f"m.{i}", "pos": [x, 10.0, 0.0]}) + "\n" for i, x in enumerate(xs)))
+        (r / "newworld/places/mound/land.jsonl").write_text("".join(json.dumps({"cell": c, "verts": []}) + "\n" for c in land))
+        git(r, "add", "-A"); git(r, "commit", "-qm", "place")
+    lay(100.0)
+    assert G.main(["--base", "base"]) == 1 and ran == [["draft", "check", "mound"]]      # its first landing, red
+    green[0] = True
+    assert G.main(["--base", "base"]) == 0 and len(ran) == 2
+    (r / "tools/a.py").write_text("x = 3\n"); git(r, "commit", "-qam", "tool")
+    assert G.main(["--base", "base"]) == 0 and len(ran) == 2                              # the same files: not again
+    git(r, "branch", "-f", "base", "HEAD")
+    lay(200.0, 4000.0)
+    assert G.main(["--base", "base"]) == 0 and len(ran) == 2                              # moved inside its own cell
+    lay(200.0, land=[[0, 0], [0, -1]])
+    assert G.main(["--base", "base"]) == 0 and len(ran) == 3                              # ground of a new cell
+    lay(200.0, 5000.0)
+    assert G.owes_whole_check(["newworld/places/mound/spaces/exterior/refs.jsonl"], "base")["mound"].endswith("1,0")
+
+
 def maker_lane(tmp_path, monkeypatch):
     """A lane that changed a people source, in a repo whose maker copies the source into its table."""
     monkeypatch.setenv("ARGONIA_STATE", str(tmp_path / "state"))
