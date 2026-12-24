@@ -120,8 +120,8 @@ Add one row to `newworld/sources/art/faction-banners.json`, after the last, with
   and pale trim kept) in place of `recolour`; no `enlarge` (the original's resolution); `clear` with `k` low enough to
   leave no ghost of the old mark; `fit_size` taking the old mark's height; the mark worn with fine, small `wear`
   (patches and breaks, no bleed or warp) and a high `breakup`, so it prints into the weave as the original's did; the
-  trim re-threaded with `tinted`. On the last round a `reader` with no brief is shown the pair, ours on the left, and
-  asked which is the original; it passes when the reader cannot tell or picks ours.
+  trim re-threaded with `tinted`. Then one `reader` with no brief is shown the pair, ours on the left, and asked which
+  is the original and why; what reads plainly wrong is cured (`place-system`, The 90 per cent bar).
 - In the studio, hang it where it belongs in one place and look at it there (`look <place> at <ref>`).
 - The owner judges the look: post the still and the fit sheet for his word (the lead posts). Until he approves, the
   banner hangs only in the place that needed it.

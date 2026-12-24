@@ -122,14 +122,15 @@ module calls `heavy_lock` or its name is in `HEAVY_VERBS` (tools/places/__main__
     a. One FULL walk: `look <place> playwalk` (one tour past every door, stall, station, Hist and quest spot) and
        `playwalk --rooms` (entering views). Read the table's faults first, then every strip and the map; open a
        look at full size only where a strip or the table shows something doubtful, and at each door, stair, bridge
-       end and quest spot. Write every issue down in `STATE.md`: what, where, the look that shows it.
-    b. Fix the issues. Then recapture ONLY the views that showed them: `playwalk --changed` (the stations near what
+       end and quest spot. Write every issue down in `STATE.md`: what, where, the look that shows it; one the 90 per cent bar
+       (`place-system`) does not cure is written under "left at 90".
+    b. Fix the issues the bar cures. Then recapture ONLY the views that showed them: `playwalk --changed` (the stations near what
        changed since the last walk), or `playwalk <from> <to>` for one leg, or `at --stand` for one view. Read
-       those. Still wrong: fix and recapture those views again. Repeat until the list is empty.
+       those. A cure that did not take is fixed and its view recaptured.
     c. Close the loop the cheap way when every fix was local: each fix's own views recaptured and read clean,
        `look <place> probe --mesh` showing every door and street point on the main walking network, and the checks
        green. A second FULL walk is owed only when a fix since the last one could reach beyond its own views: a
-       structure or ground moved, walks re-routed, or walk zones changed how the mesh joins. New issues: back to b.
+       structure or ground moved, walks re-routed, or walk zones changed how the mesh joins. A new issue the bar cures: back to b.
     d. Done when the loop is closed that way. An issue that has not moved after several rounds is not chased
        further: it goes under "For the owner" in `STATE.md` in plain English, with where it stands and the look
        that shows it.
@@ -159,7 +160,8 @@ module calls `heavy_lock` or its name is in `HEAVY_VERBS` (tools/places/__main__
     or check code changed) and printing the table the game files are judged on; every row must be ok before handover.
     The place goes to `place-people`.
 14. The walk in the game (`place-walk`), the place's tree laid by the bench: its faults come back here and are
-    mended by the table below, each re-checked by a still from each stand it was judged from, until a walk is clean; after the deploy, one whole walk.
+    mended by the table below, each re-checked by a still from each stand it was judged from, until a walk is clean of what the 90 per cent bar
+    (`place-system`) cures; after the deploy, one whole walk.
     The place's talk is not part of the walk: it is reviewed off the game (talk-write's loop, step 6, and
     `python -m tools.argonia_world.talk_check --place <place_id>`, which the lane check runs on every talk change).
 

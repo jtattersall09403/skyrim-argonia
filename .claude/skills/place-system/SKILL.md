@@ -97,7 +97,7 @@ check reads), never prose: what a ruling means in words goes in `means`.
 | 8 | Quest things and persons placed where a player finds and recognises them, hostiles and hidden things far from the place's people and out of their sight; the sight test; each quest state built and checkable | `place-story` |
 | 9 | The rules then a look: light and fire (lights with fixtures, lanterns, the camp fire) | `place-light` |
 | 9a | The grounds: bare ground and every seam where a built piece meets the land dressed along its length, each living Hist's sap pool, stations and a promised shrine, things outdoors | `place-grounds` |
-| 9b | Every interior furnished and dressed, of any kind (the whole place planned first, studies as inspiration, authored room by room, placed by code in one run, inspected tile by tile, looped), no wall one plain colour, where people spend the day, point sounds, collision boxes | `place-interiors` |
+| 9b | Every interior furnished and dressed, of any kind (the whole place planned first, studies as inspiration, authored room by room, placed by code in one run, inspected tile by tile), no wall one plain colour, where people spend the day, point sounds, collision boxes | `place-interiors` |
 | 9c | The signs and banners that say whose the place, its locales and its single things are, chosen from the palette (`search palette`) as the place needs | `place-signs` |
 | 10 | Look, probe and act in the studio's 3D scene; the hand-over look | `place-look` (the inner loop of every step) |
 | 10a | The place's map (Map, minimap, Services, Ways in in the studio): made by itself from the place files whenever its draft bundle changes; read it as a check that every building, service and way in is what the record says | `place-check` (step 6) |
@@ -205,6 +205,23 @@ holds 400 KB the next row closes it as `timelog-0001.jsonl`, `timelog-0002.jsonl
 order). A log already over the size is split by `python -m tools.places timelog <place> roll` (`all` for every place):
 run it in your worktree before you commit the place's files; it is safe to run again.
 
+## The 90 per cent bar
+
+Every piece of work (a place's outside, a batch of rooms, a kit's cost pass) is taken to 90 per cent and handed over.
+This is the one bar for every sitting and loop of the place and kit skills.
+
+- **One reader sitting** with no brief (an `inspector` or a `reader`), which returns every finding.
+- **Cured from it:** what is plainly broken (a thing floating, sunk, through a wall, on the floor when it is made to
+  hang, a hole, a door walled over), what stops a player, what breaks a ruling of the owner's, and what makes a room or
+  place not read as what it is. Each is cured once, at the tool or kit that made it, for every place.
+- **Every other finding** (taste, small variety, a mark a few points under Skyrim's, slivers, one more prop) is one
+  line in the work's log under "left at 90".
+- **One check** of the views that showed the cured faults, that each cure took. Then hand over and start the next owed
+  item.
+
+A reader's mark is a guide, never a gate. The tool checks pass as each skill says, and every still is still read tile
+by tile.
+
 ## The hand-over bar
 
 A place is drafted to this bar; the owner may open and edit it in the studio as soon as its files are committed,
@@ -216,14 +233,14 @@ with builds and checks run beside his editing:
 3. `look survey` of the place and of every structure read; the playwalk tour walked and read (its strips and map
    whole, full size where a strip is doubtful and at every door, stair, bridge end and quest spot) and every room's
    entering view read; no PLACE tile and no "cannot be walked to" left. A place that passes its checks but has not
-   been walked is not done: a full walk, the issues fixed and only their views recaptured until none is left, then
-   a full walk again, until one is clean (`place-check`).
+   been walked is not done: one full walk, the faults the 90 per cent bar cures fixed and their views recaptured
+   (`place-check`).
 4. Every sentence of the record's `look` matched to an image that shows it; a line not yet met named.
 5. Every named person with a role has a bed, a work spot and a sleep package; every quest thing and person at the
    place has a spot a player finds and recognises (`place-story`).
 6. A place sharing its source with a place laid earlier passes `look <place> versus <other>` read whole (the same
    views of both on one sheet), confirming what its plan's `differs` fixed.
-7. The place walked in the game and a walk clean (`place-walk`), its sheet and the inspector's tables kept.
+7. The place walked in the game and a walk clean of what the 90 per cent bar cures (`place-walk`), its sheet and the inspector's tables kept.
 8. The owner captures taken (each side at eye level, each structure the record names, each room a story needs).
 9. The final build and check come after the LAST edit of any kind to the place's files; `python3 -m tools.places
    handover <place_id>` says "built check current" (the consistency stage's rule, `edits/` aside).

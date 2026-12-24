@@ -108,8 +108,10 @@ common room, a smith's shop, a temple) and say how it solves the same thing (the
 bed in the floor, the pot on an iron arm), then do the same with the pieces held.
 
 A second pair of eyes that has not seen the brief finds what the maker cannot: before a room or a view is handed
-over, a `reader` agent is given only the stills and asked what is odd, wrong or unfinished in each, as a player.
-Its list is answered item by item: cured, or shown to be the viewer and not the place.
+over, the work's one sitting (`place-system`, The 90 per cent bar) is run: a `reader` agent, or the `inspector` of The
+hand-over look, is given only the stills and asked what is odd, wrong or unfinished in each, as a player.
+Its list is answered item by item: cured where the bar cures it, written "left at 90", or shown to be the viewer and
+not the place.
 
 After the cold look, the [reviewer's sheet](../../../docs/design/reviewers-sheet.md) is read over the same stills:
 its questions are what Project Tamriel's reviewers and Bethesda's own rooms and towns teach to look for. Its first
@@ -383,7 +385,7 @@ Before a place goes to the owner (the bar in `place-system`):
    walked to" is a fault for `place-streets`. Grass on a street or at a door is judged on the `strip` sheets, which
    draw it, and in the game (`place-walk`).
    Read the tour at full size.
-4. Read every image. A room's or a place's stills go to an `inspector` agent first (the stills, one line naming the
+4. Read every image. A room's or a place's stills go to an `inspector` agent first, the work's one sitting (the stills, one line naming the
    kind of place, a path for its reading): it cuts each into tiles with `look tiles <image>` and writes a table per
    tile of every thing, what it rests on and its fault. Its tables go with the hand-over; a room without them is
    not handed over. Match each sentence of the record's `look` to an image that shows it; name each line not yet

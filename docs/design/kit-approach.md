@@ -58,17 +58,18 @@ from 20 metres never gets the work of a thing passed at arm's length.
 Three questions for each row before anything is made. Does the core already have a method or a recipe for it? Is there a
 held piece that looks right? Is it what gives this place its character? Methods are shared between kits. Shapes are not.
 
-## Step 3: a round
+## Step 3: the pass
 
 1. Draw the twelve stands: streets, ways in, water side, main square, the high view. Always the same eyes.
-2. A reader with no brief marks each subject and says what looks wrong first. The whole scene is judged, never a part
-   alone. A picture of a part on a bench helps its maker and is never evidence.
-3. Take the worst few that share a level, mend them at that level, remake only what they touch.
-4. Draw the same stands and look for what got worse. Measure the cost again. A round that breaks the budget is not
+2. One reader sitting with no brief says what looks wrong first. The whole scene is judged, never a part alone. A
+   picture of a part on a bench helps its maker and is never evidence.
+3. Mend what the 90 per cent bar cures ([place-system](../../.claude/skills/place-system/SKILL.md), The 90 per cent
+   bar), at the level those faults share, and remake only what they touch. The rest is listed "left at 90".
+4. Draw the same stands once and look for what got worse. Measure the cost again. A pass that breaks the budget is not
    finished.
 5. Commit, and put the pictures in the gallery.
 
-When one subject comes back three times, the method is wrong and not the setting. Change the method.
+A cure that does not take means the method is wrong and not the setting. Change the method.
 
 ## Speed
 

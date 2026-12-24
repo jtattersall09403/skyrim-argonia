@@ -500,6 +500,10 @@ own context only the stills a verdict needs, at the size the verdict needs, and 
 question a finding before it is recorded: a fault the table missed or invented is named. The walk sheet
 (agent-walks.md, The walk sheet) holds one row per item with its stills and tables.
 
+A walk's fault rows are what the 90 per cent bar cures (`place-system`, The 90 per cent bar), with every fault of the
+card under check; any other finding is one line on the walk sheet under "left at 90". A walk is clean when no such row
+is open.
+
 ## The state note
 
 The walker keeps its state in the walk's ledger as it goes, never only in its context: after each card's verdict the state goes in the session record by `walklist seen|reopen|skip` plus one line in the walk sheet (cards judged, the card under way and its next stand, faults open,

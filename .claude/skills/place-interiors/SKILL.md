@@ -181,24 +181,24 @@ Each step's output is a file in the lane's scratch, so an interrupted loop resum
    maker's piece counted as standing and as something to be placed by (starting point). The rules of
    [setting things](references/setting-things.md) hold throughout.
 7. **Inspect.** Same views as the studies, drawn lit (`--lit`) so every thing's shape and seat read, plus one still
-   per view in the room's own light to show how it is truly lit. First cold: an `inspector` agent, given only the room's kind of place in
+   per view in the room's own light to show how it is truly lit. First cold, the batch's one sitting (`place-system`, The 90 per cent bar): an `inspector` agent, given only the room's kind of place in
    one line, opens every still cut into enlarged tiles (a dark room's darkness is judged in the game) and lists what is placed badly (clipping, hovering, sunk,
    floating, nonsensical, alone, blocking a way), ranked by how fast a player sees it. Then beside the studies, by the
    placing agent: composition, grouping, fullness for the family, the walls; a carried room also before against after
    (starting point). Then
    `python -m tools.places interiors <place> check --space <room> --session`. In a room with pieces a kit made, also
    `kit_backs <place> --rooms <room>` (`place-kit-intake`, section 4) once the session is committed: a made piece that shows its back goes to its kit's agent.
-8. **Loop** steps 5 to 7 until the inspector, the check and the study comparison are all clean. Each round's fault
-   list is written down, each fault against the level that made it, and cured there: a piece that faces the wrong
-   way or sits off its wall everywhere is the furniture kit's measure of that piece; chairs too far from every
-   table, or a member that never fits, is the arrangement or how the tool lays it; this table in the wrong corner
-   is this room's layout. A fault of the first two kinds goes to the agent that owns the tool, with the layout
-   line and the output line, and its cure is checked in a second, different room before it counts. A round that
-   does not shrink the list changes the method (another arrangement, another face, another part of the plan),
+8. **Cure** what the 90 per cent bar cures (`place-system`); the rest goes in the log under "left at 90". The check is
+   clean and each cured view is looked at once more. Each fault is written down against the level that made it, and
+   cured there: a piece that faces the wrong way or sits off its wall everywhere is the furniture kit's measure of that
+   piece; chairs too far from every table, or a member that never fits, is the arrangement or how the tool lays it;
+   this table in the wrong corner is this room's layout. A fault of the first two kinds goes to the agent that owns the
+   tool, with the layout line and the output line, and its cure is checked in a second, different room before it
+   counts. A cure that does not take changes the method (another arrangement, another face, another part of the plan),
    never the same line again; a composition that reads poorly is laid out again from the plan, not mended thing by
    thing.
-9. **Pictures to the lead** at the end of every round: a batch of the round's stills, each beside the study of its
-   view, captioned (place, room, view, round, what changed), by absolute path, as many as the lead can read in one
+9. **Pictures to the lead** at hand-over: a batch of stills, each beside the study of its
+   view, captioned (place, room, view, what changed), by absolute path, as many as the lead can read in one
    look; the lead shows them to the owner.
 10. **Commit** the session room by room (`look commit`), then the hand-over look for a room (`place-look`).
 

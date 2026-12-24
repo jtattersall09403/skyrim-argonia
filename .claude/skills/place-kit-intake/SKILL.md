@@ -383,7 +383,7 @@ Giovesse, South Watch) read one grid, so one formula gives every place the same 
       kind of thing on the list everywhere (hung cloth, thatch, panes, hanging moss) is a fault of the cutting code,
       cured there once for every city (`CLOTH`, `FIBRE`, `LEAFY` in `blocks.py`), never by mending each.
    d. `tools.kits.shot` compares both from the same stands: an outline change under 0.2 in 100, nothing seen from
-      behind, and a reader who cannot tell which is which. The stands include a banner, a lit lantern, a thatched roof
+      behind, and one `reader` sitting that finds nothing plainly broken by the cut. The stands include a banner, a lit lantern, a thatched roof
       and a tree's moss close to, since those are what a cut spoils.
    e. `blocks` with the same `--mend` and `--write` makes the game models and each place's `kit_blocks.json`, all the
       kit's places in one run. It is the last step of any change to a kit place's fixed pieces or their models, the
@@ -458,8 +458,8 @@ no bed or patrol, a place with no source of its own) is settled once by a rule i
 case, with its test, never accepted row by row; the kit place's source bundle (`src.kit.<place>`) is made from the
 kit table and the place's ground on demand, so every tool reads a kit place as it reads a carried one.
 
-A model shaped or clad wrong is cured in the kit's own code, never on our side. Before a hand-over is taken, a reader
-with no brief looks at its streets drawn at eye height (`tools.kits.shot`), and is shown at least one stand in each
+A model shaped or clad wrong is cured in the kit's own code, never on our side. Before a hand-over is taken, one reader
+sitting with no brief (`place-system`, The 90 per cent bar) looks at its streets drawn at eye height (`tools.kits.shot`), and is shown at least one stand in each
 street, at each gate and at the foot of each stair and terrace. What such a fault looks like: a face of one plain colour
 with no joints; one mark or bay repeated along a wall; a pier or a post that ends in the air; stones that stand up
 through the paving, or a paving edge that ends in points; a kerb that stops at nothing; courses that do not meet at a

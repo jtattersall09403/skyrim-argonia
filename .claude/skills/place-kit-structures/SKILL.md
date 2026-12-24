@@ -149,7 +149,7 @@ Mix the mossy and clean variants of a piece where both exist. A house shows that
 pots and baskets by its door and in its room (`place-interiors` owns the room). No piece flagged Nordic in
 the bases (`TreeReachFern`, the farmhouse ivy, Windhelm's loose blocks).
 
-## 6. Look, part by part, until nothing is wrong
+## 6. Look, part by part
 
 Take a still after each course from one fixed three-quarter camera (`look <place> at <x,y,z> --stand <x,y,z> --plain
 --clear`). Stills shown to people are lit `--clear` (a clear midday: blue sky, high sun), never stretched; it is the
@@ -176,14 +176,14 @@ A still that goes to anyone is shot `--clean` (`place-look`, Stills for the owne
    trunk stands outside the frame reads as floating. Frame the still so such a tree is wholly in or out; a world
    piece that floats in its own still is a fault of the ground, sent to `world-build`.
 5. Fix each fault by rewriting the step of this skill that made it, rebuild that part, and take its stills again.
-6. Done is an empty list, one structure at a time, smallest first: a fresh `inspector` with no brief but the kind of
-   structure and the bar "faults a player walking past or up to it would see" reads every still and lists them;
-   your own cold read agrees. Sort each row: stage or camera (cure once, in the stage or the shot), a piece seated
-   wrong (cure by hand, by section and measurement), a shape the owned kit cannot make (redesign so the structure
-   does not need it; record it in the missing-shapes list). Re-shoot only the stills whose rows changed. Keep the
-   count per structure per round in the ledger; when it does not fall two rounds running, change the design, not its
-   details. A structure whose list is empty is frozen and its stills filed; it is never shown with a fault.
-7. A row that names the maker's own mesh (a ruin wall's jutting quoins, its mirrored block pattern, a door panel's
+6. One structure at a time, smallest first: a fresh `inspector` with no brief but the kind of structure and the bar
+   "faults a player walking past or up to it would see" reads every still and lists them, the structure's one sitting
+   (`place-system`, The 90 per cent bar); your own cold read agrees. Sort each row the bar cures: stage or camera (cure
+   once, in the stage or the shot), a piece seated wrong (cure by hand, by section and measurement), a shape the owned
+   kit cannot make (redesign so the structure does not need it; record it in the missing-shapes list). The rest go in
+   the ledger under "left at 90". Re-shoot only the stills whose rows were cured, once; a cure that did not take
+   changes the design, not its details. The structure is then frozen and its stills filed.
+7. A row the bar cures that names the maker's own mesh (a ruin wall's jutting quoins, its mirrored block pattern, a door panel's
    rock infill) is cured by choosing another owned piece; when none serves, it is a missing shape, and the
    structure is not shown until the made kit holds it.
 

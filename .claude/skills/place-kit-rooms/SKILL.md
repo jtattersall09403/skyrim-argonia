@@ -11,8 +11,8 @@ order of work in `docs/design/kit-approach.md`, and come in through `place-kit-i
 carried (`place-rooms`).
 
 A ruin here is made in the same order as a kit-built place: every hall, chamber and way of the whole run set out
-coarse and walked first, then the worst thing seen from the entrances mended, round after round, until each chamber
-stands as it should. The agent chooses each piece, sets it and looks; the kit tool measures and checks openings, it
+coarse and walked first, then the worst thing seen from the entrances mended until each chamber
+stands to the 90 per cent bar (`place-system`). The agent chooses each piece, sets it and looks; the kit tool measures and checks openings, it
 never designs the room.
 
 Every thing is put in position by the one recipe, `place-look`, Placing a thing, as the owner's city kit places: the hand says what and roughly where, and the verb finds the free pose from the real triangles of everything there, or refuses.

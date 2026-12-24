@@ -2,7 +2,7 @@
 
 Quoted text is the exact recorded text. Rows marked "recorded as:" are records not in his own first person (sorted by a word test, so check the source before quoting one to him). The index "words" field sometimes mixes his words with the recorder's. Where a later ruling replaced an earlier one, only the current rule is listed. Words ending in [...] go on at the file and line under them.
 
-## 1. Every agent (83)
+## 1. Every agent (84)
 
 - **S-terse-messages-override** "2026-12-09: "Now go back to the ultra terse message style for every single message apart from direct responses to a question I've asked. For you and all subagents." / Literally just put one or two tokens as a placeholder. I'm not reading these. Apply this rule to all subagents as well. It should override all other rules about message styles. / 2026-11-22: Unattended means terse: no status prose, a few-letter code per turn; keep tool output small."
   - 2026-12-09; docs/rulings-index.jsonl:316; owner, chat, 2026-12-07; docs/owner-rulings.md
@@ -159,7 +159,7 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
   - holds the agent to: his text and notes rank above agent text; never overwritten.
 - **B-no-worth-a-look-no-timing** recorded as: "No "worth a look" list: the fault is fixed instead. No timing or frame-rate measurements on the build machine."
   - 2026-11-10; docs/rulings-index.jsonl:101; docs/owner-rulings.md:685
-  - holds the agent to: fix faults, no worth-a-look list; no timing tests; no retest of proven.
+  - holds the agent to: no worth-a-look list to him (below the 90 per cent bar: work log only); no timing tests; no retest of proven.
 - **A-every-record-consistent** recorded as: "Every data record ends 100% consistent with every other: the Atlas, each place record in all its parts, the sources and their notes, the story overviews, the quests and the drafts"
   - 2026-11-19; docs/rulings-index.jsonl:49; docs/owner-rulings.md:273
   - holds the agent to: all data records end consistent with each other, settled as work goes.
@@ -253,6 +253,9 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
 - **pages-overwritten-not-patched** "Overwrite the relevant sections of what is in the homepage/UI artifact, don't patch onto it."
   - 2026-12-15; issue comments:1226; owner, #128
   - holds the agent to: a page he reads has its sections rewritten, never new text patched on.
+- **P-places-to-ninety-percent** "with all of these agents making places, double check they know they are aiming for the 90% level not perfection. When they're at 90%, they can stop there and you can focus on getting them in the game and getting everything else about them built too. / (2026-12-24) Remember everything needs to meet the 90% level not absolute perfection. I'm a bit nervous that the blind reader approach as currently running will keep turning up little things to perfect forever. I'm not saying completely stop it, I'm saying get us to 90% so we can move on"
+  - 2026-12-24; docs/rulings-index.jsonl; owner, chat, 2026-12-23 and 2026-12-24
+  - holds the agent to: one no-brief reader sitting per piece of work; cure only the plainly broken, what stops a player, ruling breaks, what makes it not read as itself; the rest 'left at 90'; a mark is never a gate (lead's rule).
 
 ## 2. Kit exteriors (82)
 
@@ -353,9 +356,9 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
 - **G-size-figures-rough** recorded as: "300m across was only ever a very rough estimate"
   - 2026-12-14; docs/rulings-index.jsonl:392; owner, #125 comment 7702509208, 2026-12-14
   - holds the agent to: record size figures are never targets.
-- **P-places-to-ninety-percent** "with all of these agents making places, double check they know they are aiming for the 90% level not perfection. When they're at 90%, they can stop there and you can focus on getting them in the game and getting everything else about them built too."
-  - 2026-12-23; docs/rulings-index.jsonl:484; owner, chat, 2026-12-23
-  - holds the agent to: stop at 90 per cent and hand over; the mark is a no-brief reader's against a released game (lead, handover.md:514,522).
+- **P-places-to-ninety-percent** "with all of these agents making places, double check they know they are aiming for the 90% level not perfection. When they're at 90%, they can stop there and you can focus on getting them in the game and getting everything else about them built too. / (2026-12-24) Remember everything needs to meet the 90% level not absolute perfection. I'm a bit nervous that the blind reader approach as currently running will keep turning up little things to perfect forever. I'm not saying completely stop it, I'm saying get us to 90% so we can move on"
+  - 2026-12-24; docs/rulings-index.jsonl; owner, chat, 2026-12-23 and 2026-12-24
+  - holds the agent to: one no-brief reader sitting per piece of work; cure only the plainly broken, what stops a player, ruling breaks, what makes it not read as itself; the rest 'left at 90'; a mark is never a gate (lead's rule).
 - **P-builders-dress-own-spaces-no-outdoor-agent** "do we _need_ an outdoor agent here too? I've told the exterior and interior lanes to own their dressing and furnishing"
   - 2026-12-23; docs/rulings-index.jsonl:486; owner, chat, 2026-12-23
   - holds the agent to: exterior builder dresses its own spaces.
@@ -2332,9 +2335,9 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
 - **P-kit-fault-generalised** "Whenever you find and fix a kit fault: consider if there is a general case to fix across other kits or reusable codebases, and/or a general principle to add to/update in the relevant skills."
   - 2026-12-23; docs/rulings-index.jsonl:482; owner, chat, 2026-12-23
   - holds the agent to: briefs ask: this kit, other kits, skill.
-- **P-places-to-ninety-percent** "with all of these agents making places, double check they know they are aiming for the 90% level not perfection. When they're at 90%, they can stop there and you can focus on getting them in the game and getting everything else about them built too."
-  - 2026-12-23; docs/rulings-index.jsonl:484; owner, chat, 2026-12-23
-  - holds the agent to: 90 per cent in every place brief.
+- **P-places-to-ninety-percent** "with all of these agents making places, double check they know they are aiming for the 90% level not perfection. When they're at 90%, they can stop there and you can focus on getting them in the game and getting everything else about them built too. / (2026-12-24) Remember everything needs to meet the 90% level not absolute perfection. I'm a bit nervous that the blind reader approach as currently running will keep turning up little things to perfect forever. I'm not saying completely stop it, I'm saying get us to 90% so we can move on"
+  - 2026-12-24; docs/rulings-index.jsonl; owner, chat, 2026-12-23 and 2026-12-24
+  - holds the agent to: no lane loops on reader marks; at each tick ask what was left at 90 and whether a second sitting is running (lead's rule).
 - **L-rulings-reread-and-passed-on** "have it read all of them again in full (all!) and return anything that is relevant to the current work ... Pass relevant ones verbatim on to relevant agents. Keep a list of them for yourself so you can keep holding all agents to account against them. / Relevant skills for this type of work clearly need to have something about getting a sonnet subagent to scour the rulings as well, and something on keeping track of them so they survive auto compactions etc. for planners and for interior and exterior deliverers."
   - 2026-12-24; docs/rulings-index.jsonl:489; owner, chat, 2026-12-24; docs/owner-rulings.md
   - holds the agent to: the scout before each stretch of work; every brief says its sections; every agent's ledger settled before it lands.
