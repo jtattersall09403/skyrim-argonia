@@ -49,7 +49,7 @@
     },
     {
      "aspect": "people",
-     "text": "Nobody lives here.",
+     "text": "None. The quarrymen of the mesa leave meat at the foot of the path so that the birds will not follow them home.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -735,7 +735,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "There is a patch of treetops on the bare western shoulder of the mesa, no higher than a man. They belong to a wood that stands in a hole. The Sedge-Wardens of Sunken Grove have hung their houses round its wall, on one ledge that winds down from the crowns to the roots.",
+   "summary": "Treetops stand no higher than a man on the bare western shoulder of the mesa. They belong to a wood that grows in a hole. The Sedge-Wardens of Sunken Grove have hung their houses round its wall, on one ledge that winds down from the crowns to the roots.",
    "name_from": {
     "from": "built",
     "by": "carters on the Tenmal road, after the first families moved down into it",
@@ -759,12 +759,12 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "It looks like a thicket with a thread of smoke in it. The grass ends in a kerb of rock among the leaves. Lamps show a long way down. Eight round houses of woven reed hang against the wall beside the winding ledge. Bridges cross to the biggest trees. The wind is heard far above.",
+     "text": "It looks like a thicket with a thread of smoke in it. The grass ends in a kerb of rock among the leaves. There are lamps a long way down. Eight round houses of woven reed hang against the wall beside the winding ledge. Bridges cross to the biggest trees. The wind is heard far above.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "under",
-     "text": "A door behind the pool, with square-cut reptile heads over it, leads into a round stone room. Its floor is a carved plan of the mesa with a basin at each spring. Hands have worn the basins smooth.",
+     "text": "Behind the pool is a door under square-cut reptile heads. It leads into a round stone room. Its floor is a carved plan of the mesa with a basin at each spring. Hands have worn the basins smooth.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -996,7 +996,7 @@
      "rests": "The Stone-Sleepers are a tribe that never gave up stone, so they may mend it."
     },
     {
-     "rests": "The gates have failed and the spring comes out at the top, because nobody can cast new ones."
+     "rests": "The gates have failed and the spring comes out at the top, because the craft of casting new ones is lost."
     }
    ],
    "gives": [
@@ -1636,7 +1636,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "From the lake the glass is a black road shining straight uphill to a leaning spear with a whole tree for its shaft. Low domed clay houses face each other across it inside a fence of burned spears. Little bridges join them. The Hist stands halfway up, charred on one side and green on the other. Hammers ring at the top.",
+     "text": "From the lake the glass is a black road shining straight uphill to a leaning spear with a whole tree for its shaft. Low domed clay houses face each other across it inside a fence of burned spears. Little bridges join them. Halfway up is the Hist. One side of it is charred and the other is green. Hammers ring at the top.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1875,7 +1875,7 @@
     },
     {
      "aspect": "people",
-     "text": "The elder, a widow who sells hides and two young men from Helstrom who are learning the cables. The elder asks Helstrom's Hist before she names a hatchling. Whoever is named here sets a new pole, because the old ones rot.",
+     "text": "The elder, a widow who sells hides and two young men from Helstrom who are learning the cables. The elder asks Helstrom's Hist before she gives a hatchling its name. Each grown child sets a new pole, because the old ones rot.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2223,6 +2223,11 @@
      "tier": "EXTRAPOLATED"
     },
     {
+     "aspect": "under",
+     "text": "The gorge under the bridge is open to the sky. The Sarpa never went down to look for the fallen.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
      "aspect": "people",
      "text": "A Naga leader and six robbers. The leader sleeps in the Sarpa's shrine for its view of the road. They leave the dead guards on the poles because the sight turns people back.",
      "tier": "EXTRAPOLATED"
@@ -2374,7 +2379,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "A red light shows through the trees with no fire under it. Then there is a pattering on a day without rain. Five round stone houses stand in a ring under the bed. The yard between them is bare and scorched. One roofed way leads in from the landing to a table, a copper hood and the jar.",
+     "text": "From the channel there is a red light in the trees with no fire under it. Then there is a pattering on a day without rain. Five round stone houses stand in a ring under the bed. The yard between them is bare and scorched. One roofed way leads in from the landing to a table, a copper hood and the jar.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2399,7 +2404,7 @@
     },
     {
      "aspect": "history",
-     "text": "Kothringi healers built the houses and died in the Knahaten Flu of 2E 560. The Chime-Keepers beat their copper pans into gutters. A line on the walls shows how high the floods come.",
+     "text": "Kothringi healers built the houses and died in the Knahaten Flu of 2E 560. The Chime-Keepers beat their copper pans into gutters. The floods have left a line on the walls as high as a man.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2800,7 +2805,7 @@
     },
     {
      "aspect": "history",
-     "text": "They had been driven out of four camps. In their first year here they found a hackwing under the racks, picked clean, and have fed the flies since.",
+     "text": "They had been driven out of four camps. In their first year here they found a hackwing under the racks with its bones picked clean. They have fed the flies since.",
      "tier": "EXTRAPOLATED"
     },
     {
