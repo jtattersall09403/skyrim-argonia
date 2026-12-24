@@ -10,7 +10,7 @@
    "siting": "inland",
    "danger_band_id": "D3",
    "importance": 1,
-   "summary": "A white house stands on the salt flat behind Seafalls, slumped at every corner, with a stack that leans toward the sea. It is built of salt. Each rain takes some of it away, and the family saw new blocks from the pans to mend it. What washes off runs into the cellar and sets again, and last month it slumped away from a pair of boots.",
+   "summary": "A white house stands on the salt flat behind Seafalls, slumped at every corner, with a stack that leans toward the sea. It is built of salt. Some of it washes away in every rain, and the family saw new blocks from the pans to mend it. What washes off runs into the cellar and sets again, and last month it slumped away from a pair of boots.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -155,7 +155,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "The family wants the raider cut out of the wall and carried to the shore before the next rain brings the rest of it down.",
+     "text": "The family wants the raider cut out of the wall and carried to the shore before the rest of the wall comes down in the next rain.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -233,14 +233,14 @@
    "lore": {
     "has": "Modern Argonians build structures meant to be temporary.",
     "source": "story/lore/topics/loading-facts.md fact.temporary-building",
-    "changed": "the material: the flat gives salt and nothing else to build with"
+    "changed": "the material, because salt is all that there is to build with on the flat"
    },
    "design": {
     "what": "house built of salt",
     "landmark": "A house of salt blocks, two rooms and a leaning stack, melts in every rain and is mended from its own pans.",
     "met": "from afar",
     "silhouette": "One thick white house with rounded corners, and a tall stack that leans out over it.",
-    "approach": "The road crosses a grey flat. The pans lie level with the ground and are not seen until the player is beside them; the house is seen from Redclay Watch.",
+    "approach": "The road crosses a grey flat. The pans lie level with the ground and are not seen until the player is beside them. The house is seen from Redclay Watch.",
     "form": "The walls are a metre thick and let a dim light through. A hatch beside the fire opens on a stair to the cellar.",
     "under": {
      "scale": "small",
@@ -280,7 +280,7 @@
    "siting": "inland",
    "danger_band_id": "D1",
    "importance": 1,
-   "summary": "From dusk a long green hill west of Seafalls smokes all along its back. It is a barn. The guar of the salt meadow are shut inside it each evening, because the fleshflies that rise from the ditches after sunset give them sloughskin. The fire is outside, in the bank, and the smoke goes in under the floor.",
+   "summary": "From dusk a long green hill west of Seafalls smokes all along its back. It is a barn. The guar of the salt meadow are shut inside it each evening, because the fleshflies that rise from the ditches after sunset give them sloughskin. The fire burns in a pit in the bank outside. Its smoke goes in under the floor.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -499,18 +499,18 @@
    "lore": {
     "has": "Fleshflies give mounts sloughskin, and people wear a salve against them.",
     "source": "story/lore/topics/fauna-hazards.md (Everyday hazards)",
-    "changed": "the remedy: a herd cannot be salved, so it is smoked"
+    "changed": "the remedy, because a whole herd cannot be salved"
    },
    "design": {
     "what": "barn that smokes like a hill",
-    "landmark": "A turf barn thirty metres long smokes from a row of vents along its ridge, to keep fleshflies off the guar inside.",
+    "landmark": "A long turf barn smokes from a row of vents along its ridge, to keep fleshflies off the guar inside.",
     "met": "from afar",
     "silhouette": "One long low green back with a line of smoke standing from it.",
     "approach": "The smoke is seen from the lighthouse. Nearer, the hill has a door in its end and guar standing about it.",
     "form": "The turf comes down to the ground on both sides. Inside, clay grates in the floor let the smoke through between the stalls. One outer door serves family and herd.",
     "under": {
      "scale": "small",
-     "text": "The flue is a clay tunnel two metres high. It runs from the fire-mouth in the bank to the grates, with four side ovens where hides and fish are smoked."
+     "text": "The flue is a clay tunnel high enough to walk in. It runs from the fire-mouth in the bank to the grates, with four side ovens where hides and fish are smoked."
     },
     "now": "The flue is blocked, and the herd is sickening.",
     "sense": "Sweet peat smoke, and guar shifting in the dark.",
@@ -546,7 +546,7 @@
    "siting": "lakeshore",
    "danger_band_id": "D3",
    "importance": 3,
-   "summary": "The lake floods Gaweja every year and leaves its mud in the bottom rooms. The people take the mud and build upstairs with it. The village has become one wall, five storeys high and curved round the shore, with the flood lines showing on it like rings in a tree. The street where it began is still there, underneath.",
+   "summary": "The lake floods Gaweja every year and leaves its mud in the bottom rooms. The people take the mud and build upstairs with it. By now the whole of it is one wall, five storeys high and curved round the shore, with the flood lines showing on it like rings in a tree. The street where it began is still there, underneath.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -770,7 +770,7 @@
    "lore": {
     "has": "Rivers in Black Marsh flood several feet each season.",
     "source": "story/lore/topics/loading-facts.md fact.seasonal-floods",
-    "changed": "what the people do about it: they build up on the same spot"
+    "changed": "what the people do about it, which is to build upward on the same spot"
    },
    "design": {
     "what": "village stacked into one clay wall",
@@ -1039,9 +1039,9 @@
     "why": {}
    },
    "lore": {
-    "has": "Most Argonian villages don't stay put for very long; some drift.",
+    "has": "Most Argonian villages don't stay put for very long.",
     "source": "story/lore/topics/material-culture.md (Building: Villages move)",
-    "changed": "how it moves: on runners, because no channel reaches it"
+    "changed": "how it is moved, because no channel reaches it"
    },
    "design": {
     "what": "house wound up a beach on runners",
@@ -1052,7 +1052,7 @@
     "form": "The cabin has a round stern window on the sea side. The rope still runs from the capstan to the nearest anchor. The house does not move in play.",
     "under": {
      "scale": "small",
-     "text": "The hole is six metres across, with a slope of fallen shingle on one side to walk down. The first house lies on its side on the floor of the cave with its furniture on the wall. Beyond it are the net racks and a low arch to the sea."
+     "text": "The hole is as wide as the house, with a slope of fallen shingle on one side to walk down. The first house lies on its side on the floor of the cave with its furniture on the wall. Beyond it are the net racks and a low arch to the sea."
     },
     "now": "Crabs are cutting up the winter's nets.",
     "sense": "Surf in the arch, louder under the ground than on it.",
@@ -1088,7 +1088,7 @@
    "siting": "swamp",
    "danger_band_id": "D2",
    "importance": 2,
-   "summary": "A root as thick as a house comes up out of black water, goes under and comes up again, four times. It belongs to the Hist at Aroxhu, half a mile away. The swamp has washed the soil from it here, and Root-Folk have hung their lodges in the arches. They came for the place where it goes back into the bank, because eggs left there hatch.",
+   "summary": "A root as thick as a house comes up out of black water, goes under and comes up again, four times. It belongs to the Hist at Aroxhu, half a mile away. The soil has washed off it here, and Root-Folk have hung their lodges in the arches. They came for the place where it goes back into the bank, because eggs left there hatch.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -1319,7 +1319,7 @@
    "lore": {
     "has": "Hist roots stretch very far, deep into the heart of Nirn and out into distant lands.",
     "source": "story/lore/topics/loading-facts.md fact.hist-roots-reach",
-    "changed": "where one runs: in the open, because the swamp has washed the soil away"
+    "changed": "where one runs: in the open, where the soil has washed off it"
    },
    "design": {
     "what": "egg station on a bare Hist root",
@@ -1330,7 +1330,7 @@
     "form": "The lodges are woven between the root and the mud and touch the root without cutting it. A notched log goes up on to its back, which is broad enough to walk from hump to hump.",
     "under": {
      "scale": "large",
-     "text": "Where the root enters the bank a tunnel opens beside it, walled with rootlets. Drops of sap give it a low red light. The nest is at the end, a round room of moss with the clutch in it."
+     "text": "A tunnel opens in the bank beside the root and follows it in. Rootlets wall it on both sides. Drops of sap give it a low red light. The nest is at the end, a round room of moss with the clutch in it."
     },
     "now": "Two eggs have dulled.",
     "sense": "Herons on the root, and in the gallery the slow drip of sap.",
@@ -1617,7 +1617,7 @@
    "place_kind_id": "tribal-camp",
    "demographics": {
     "basis": "planned",
-    "reasoning": "Naga are Argonians of the inner swamps; these have no tribe.",
+    "reasoning": "Naga are Argonians of the inner swamps. This band has no tribe.",
     "counts": {
      "ArgonianRace": 6
     },
@@ -1744,7 +1744,7 @@
     },
     {
      "aspect": "present",
-     "text": "The door in the hall has been shut from the far side. The weight of the river shakes the vault, and the door shakes with it, loudest at night when the river is high.",
+     "text": "The door in the hall has been shut from the far side. The river going over it shakes the vault, and the door shakes with it, loudest at night when the river is high.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1931,7 +1931,7 @@
    ],
    "place_kind_id": "velothi-ruin",
    "lore": {
-    "has": "Dunmer build heavy curved vaults that they find comfortable: 'If you consider disaster inevitable, then survivability is a key virtue.'",
+    "has": "Dunmer build heavy curved vaults meant to outlast disaster.",
     "source": "story/lore/topics/loading-facts.md fact.skin-stealer-vaults",
     "changed": "where the vault is: under a river, to join two towers"
    },
@@ -2051,7 +2051,7 @@
     },
     {
      "aspect": "present",
-     "text": "The smugglers burn bog willow oil in the bowl to bring their boats to the cave. Khiar believes that the dead have lit it.",
+     "text": "The smugglers burn bog willow oil in the bowl to bring their boats to the cave. The people of Khiar believe that the dead have lit it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2161,7 +2161,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "Khiar wants its fisherman back. Two of its children swam into the cave and were shot there.",
+     "text": "The people of Khiar want their fisherman back. The smugglers shot two children of the village, who had swum into the cave.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2245,7 +2245,7 @@
     "form": "Each row is a ledge with doors, and behind the doors a passage with graves on both sides. Stairs inside the rock join the rows. A door in the landward slope opens on the top row.",
     "under": {
      "scale": "large",
-     "text": "Four tiers of low halls lie behind the doors. At sea level is a cave with a landing of planks. A swimmer comes up in it after six metres under an arch."
+     "text": "Four tiers of low halls lie behind the doors. At sea level is a cave with a landing of planks. A swimmer reaches it by a short dive under an arch."
     },
     "now": "Smugglers have lit the dead beacon.",
     "sense": "The sea below, and wind across forty open doors.",
@@ -2401,7 +2401,7 @@
     },
     {
      "aspect": "faith",
-     "text": "A raft is painted when its rider is grown, in colours of the rider's own choosing. Nobody else ever rides it.",
+     "text": "A raft is painted when its rider is grown, in colours of the rider's own choosing. No other rider ever takes it out.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2545,7 +2545,7 @@
     "landmark": "The one-person rafts of the living and the dead stand on end and make five painted towers.",
     "met": "from afar",
     "silhouette": "Five tall narrow sheaves of upright blades, each leaning together at the top.",
-    "approach": "Colour shows through grey trees, red and yellow and violet, and then its reflection.",
+    "approach": "The trees are grey. Red, yellow and violet come through between them, and then the same colours upside down in the water.",
     "form": "The rafts are lashed two and three high round a frame of poles. A ramp winds up inside, and light comes in stripes between the blades. Planks join the decks.",
     "under": {
      "scale": "small",
@@ -2878,7 +2878,7 @@
    "siting": "riverbank",
    "danger_band_id": "D3",
    "importance": 3,
-   "summary": "Joxhi has been sold, as pots, down to the depth of ten metres. One plot was never dug, because the family on it would not sell. Their cottage stands on a red pillar in the middle of the flooded pit. Last year a piece of the pillar fell off, and there was a white wall behind it with a door in it.",
+   "summary": "Most of the ground at Joxhi has been dug up, fired and sold as pots. One plot was never dug, because the family on it would not sell. Their cottage stands on a red pillar in the middle of the flooded pit. Last year a piece of the pillar fell off, and there was a white wall behind it with a door in it.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -3037,7 +3037,7 @@
     {
      "id": "seabed",
      "radius_m": 30,
-     "why": "the flooded pit, a bowl sixty metres across and ten deep at most, a patch inside the place"
+     "why": "the flooded pit, a dug bowl inside the place"
     }
    ],
    "gives": [
@@ -3061,7 +3061,7 @@
     },
     {
      "kind": "trader-general",
-     "detail": "the diggers' stall on the top ledge, with picks, iron tools, clay potion jars, and hides and feathers from Yuvexa",
+     "detail": "the diggers' stall on the top ledge, with picks, iron tools and clay potion jars, and with hides and feathers from Yuvexa",
      "count": 1
     },
     {
@@ -3107,7 +3107,7 @@
    "lore": {
     "has": "Gideon stands on the flooded ruin of the Ayleid city Twyllbek.",
     "source": "story/lore/topics/loading-facts.md fact.gideon-twyllbek",
-    "changed": "how it came to stand bare: the diggers took the ground from round it"
+    "changed": "how it came to stand bare, since diggers took the ground from round it"
    },
    "design": {
     "what": "cottage on a pillar in a flooded pit",
@@ -3118,7 +3118,7 @@
     "form": "House fronts look out from the pit wall all the way round the top ledge. A neck of clay runs across the pool to the pillar, and a stair is cut round the pillar to the cottage.",
     "under": {
      "scale": "large",
-     "text": "The door at the end of the neck opens on a round white hall. Seven round rooms go down below it, one under another, dry behind walls that have the pool on the other side. Outside, old diggings go down under water for ten metres, for whoever can swim."
+     "text": "The door at the end of the neck opens on a round white hall. Seven round rooms go down below it, one under another, dry behind walls that have the pool on the other side. Outside, old diggings go down under the water, for whoever can swim."
     },
     "now": "The pillar has opened and shown a door.",
     "sense": "Frogs in the pool, and the ring of a pick in the wall.",
@@ -3155,7 +3155,7 @@
    "siting": "coast",
    "danger_band_id": "D1",
    "importance": 3,
-   "summary": "There are no trees on the cape at Khiar, and the potters needed boats. The first was a jar large enough to sit in. The last is a ship, thirty metres long, with a prow, a deck and the stump of a mast, all one red pot. She stands on the sand in the broken half of the kiln that fired her.",
+   "summary": "There are no trees on the cape at Khiar, and the potters needed boats. The first was a jar large enough to sit in. The last is a full-sized ship, with a prow, a deck and the stump of a mast, all one red pot. She stands on the sand in the broken half of the kiln that fired her.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -3182,7 +3182,7 @@
     },
     {
      "aspect": "history",
-     "text": "The village has made clay boats for four generations. They lie in a row on the beach in order of age, and each is longer than the one before.",
+     "text": "The potters have made clay boats for four generations. They lie in a row on the beach in order of age, and each is longer than the one before.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3367,7 +3367,7 @@
    "lore": {
     "has": "Ceramic is commonplace among Argonians.",
     "source": "story/lore/topics/material-culture.md (Craft and materials)",
-    "changed": "the size: a whole hull, because the cape has no wood"
+    "changed": "the size, because the cape has no wood for a hull"
    },
    "design": {
     "what": "a ship that is one fired pot",
@@ -3412,7 +3412,7 @@
    "siting": "inland",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "Five spears cannot guard the road between Renhu and Seafalls. They can call for help. The mound they stand on is hollow, and a wamasu's hide is stretched across the top of it. When they beat it the sound goes out through four mouths in the sides, and Renhu, Khiar and the mine all hear.",
+   "summary": "Five people with spears cannot guard the road between Renhu and Seafalls. They can call for help. Their mound is hollow, and a wamasu's hide is stretched across the top of it. When they beat it the sound goes out through four mouths in the sides, and it is heard at Renhu, at Khiar and in the mine.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -3562,7 +3562,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "The leader wants the prisoner taken to Aroxhu by someone with no kin in the matter, before his crew arrives. The drum sounds dull, and the centipedes in it have to go first.",
+     "text": "The leader wants the prisoner taken to Aroxhu by a stranger with no kin in the matter, before his crew arrives. The drum sounds dull, and the centipedes in it have to go first.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3647,7 +3647,7 @@
    "lore": {
     "has": "The Kothringi made hollow logs into wamasu-sized drums.",
     "source": "story/lore/topics/lost-peoples.md (Kothringi)",
-    "changed": "what is hollowed: a mound of clay, where there is no such log"
+    "changed": "what is hollowed, because there is no such log in clay country"
    },
    "design": {
     "what": "watch post that is one drum",
@@ -3694,7 +3694,7 @@
    "siting": "coast",
    "danger_band_id": "D3",
    "importance": 3,
-   "summary": "A clay road runs from the third island of Renhu straight down into the sea. The village built it to carry baskets of fish to the dreugh who live in the cave across the inlet. While the dreugh are fed, they leave the nets whole. The last three baskets have come back up on the tide with the fish still in them.",
+   "summary": "A clay road runs from the third island of Renhu straight down into the sea. The villagers built it to carry baskets of fish to the dreugh that live in the cave across the inlet. Dreugh that are fed do not tear the nets. The last three baskets have come back up on the tide with the fish still in them.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -3721,7 +3721,7 @@
     },
     {
      "aspect": "history",
-     "text": "The village learnt the feeding from a traveller who had seen the ruins of Bogmother, where Argonians and dreugh once lived side by side. The nets have been whole for sixty years.",
+     "text": "The elders of that time learnt the feeding from a traveller who had seen the ruins of Bogmother, where Argonians and dreugh once lived side by side. The nets have been whole for sixty years.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3755,7 +3755,7 @@
     },
     {
      "aspect": "people",
-     "text": "Two elders, a cook, six netters and carriers, a guesthouse keeper and two pilots from Seafalls who lodge there. Some of the villagers' kin are away at Redclay Watch.",
+     "text": "Two elders, a cook, six netters and carriers, a woman who runs the guesthouse and two pilots from Seafalls who lodge there. Some of the villagers' kin are away at Redclay Watch.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3823,7 +3823,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "Someone has to take a basket the whole way and see what is wrong in the cave. A bull shark's hook-scarred carcass is wedged behind the feeding stone, and the water round it is foul.",
+     "text": "The elders want a basket taken the whole way, and to know what is wrong in the cave. A dead shark is wedged behind the feeding stone, and the water round it is foul.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3902,24 +3902,24 @@
    "lore": {
     "has": "At Bogmother dreugh lived peacefully beside the Argonians, who kept the dreugh queen pacified.",
     "source": "story/lore/topics/loading-facts.md fact.bogmother-dreugh",
-    "changed": "how: food is carried to them along a road under the water"
+    "changed": "how it is done, by a road under the water"
    },
    "design": {
     "what": "village with a road into the sea",
-    "landmark": "A clay causeway runs down under the water to a cave where the village feeds dreugh.",
+    "landmark": "A clay causeway runs down under the water to a cave where the villagers feed dreugh.",
     "met": "from afar",
     "silhouette": "Three round clay mounds, large, middling and small, on one level line that slopes at the end into the sea.",
     "approach": "The line of the causeway is seen first, and then that it does not stop at the shore.",
     "form": "The largest mound is the guesthouse. The causeway goes through the foot of all three and is broad enough for two people with a basket.",
     "under": {
      "scale": "small",
-     "text": "The causeway goes on across the bed of the inlet, four metres down. The last eight metres to the cave are swum. The cave has a ledge above the water and a flat stone with sixty years of fish-scale on it."
+     "text": "The causeway goes on across the bed of the inlet, deep enough to cover a tall man. The last short stretch to the cave is swum. The cave has a ledge above the water and a flat stone with sixty years of fish-scale on it."
     },
     "now": "The dreugh have stopped eating.",
     "sense": "Baskets knocking on the causeway at slack water.",
     "trick": {
      "mass": "three clay mounds on a line that enters the sea",
-     "odd": "a village feeds dreugh by a sunk road",
+     "odd": "villagers feed dreugh by a sunk road",
      "under": "a dreugh cave with a feeding stone",
      "does": "walks a road down into the sea and swims its end",
      "takes": "a dreugh-shell dagger that paralyses"
@@ -3948,7 +3948,7 @@
    "siting": "coast",
    "danger_band_id": "D1",
    "importance": 4,
-   "summary": "Two ragged stacks of ships and shells stand either side of a waterfall, joined by planks through the spray. The reef off Seafalls breaks other people's ships, and the village lives in the pieces: half a stern, a captain's cabin, the shell of a giant clam with a door in it. The noise of the water is so great that everybody signs.",
+   "summary": "Two ragged stacks of ships and shells stand either side of a waterfall, joined by planks through the spray. Other people's ships break on the reef off Seafalls, and the villagers live in the pieces: half a stern, a captain's cabin, the shell of a giant clam with a door in it. The noise of the water is so great that they talk by signs.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -4024,7 +4024,7 @@
     },
     {
      "aspect": "people",
-     "text": "The pilot-elder, an old woman. Three pilots, a store-keeper, a lodging-house keeper, a trader and seven who dive and mend.",
+     "text": "The pilot-elder, an old woman. Three pilots, a woman with a store, another with a lodging house, a trader and seven who dive and mend.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4046,7 +4046,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Piloting, pearls and salvage. The village buys salt, nets and hides from the farms behind it. Ships put in to wait for a pilot, and one at the landing has a cargo that does not match her master's story.",
+     "text": "Piloting, pearls and salvage. Salt, nets and hides come from the farms behind the village. Ships put in to wait for a pilot, and one at the landing has a cargo that does not match her master's story.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4169,7 +4169,7 @@
     },
     {
      "kind": "trader-innkeeper",
-     "detail": "the lodging-house keeper, who sells fish stew, clams, kelp beer and salvaged spirits",
+     "detail": "the landlady of the lodging house, who sells fish stew, clams, kelp beer and salvaged spirits",
      "count": 1
     },
     {
@@ -4216,7 +4216,7 @@
    "lore": {
     "has": "The Argonians of Xal Ithix put to use whatever flowed downstream and let nothing go to waste.",
     "source": "story/lore/topics/loading-facts.md fact.xal-ithix-scavengers",
-    "changed": "what comes to them: ships and giant clams, because of the reef"
+    "changed": "what comes to them, which on this reef is ships and giant clams"
    },
    "design": {
     "what": "village stacked from wrecks and clams",
@@ -4233,7 +4233,7 @@
     "sense": "The fall, and behind it the small sound of shells touching.",
     "trick": {
      "mass": "two stacks of hulls and clams beside a fall",
-     "odd": "a village lives in the wrecks of its reef",
+     "odd": "people live in the wrecks off their reef",
      "under": "a cave of ear-shells and a drowned chart room",
      "does": "walks behind a waterfall and dives to the charts",
      "takes": "a tome of Waterbreathing"
@@ -4507,7 +4507,7 @@
    "lore": {
     "has": "Wamasu hide is made into tarps and its organs into lanterns.",
     "source": "story/lore/topics/ecology-encounters-loot.md (P3)",
-    "changed": "the lantern's use: it is a lighthouse's, because spray puts out oil"
+    "changed": "the lantern's use, in a lighthouse where spray puts out oil"
    },
    "design": {
     "what": "lighthouse lit by a beast's organs",
@@ -4524,7 +4524,7 @@
     "sense": "The hide hums in the wind, and the light has a smell of storms.",
     "trick": {
      "mass": "a stump of a tower in a black hide hood",
-     "odd": "the beast that wrecked boats now guides them",
+     "odd": "a light that drew boats to wreck now guides them",
      "under": "a cellar with a dead beast's nest",
      "does": "climbs to a lamp cut from a beast and down to its nest",
      "takes": "a shield against shock"
@@ -4599,7 +4599,7 @@
     },
     {
      "aspect": "history",
-     "text": "The Andalas family took this for a ridge of rock. It was peat with a crust on it. The house sank in 2E 559, a year before the Knahaten Flu would have emptied it.",
+     "text": "The Andalas family took this for a ridge of rock. It was peat with a crust on it. The house sank in 2E 559, the year before the Knahaten Flu came to this coast.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4882,7 +4882,7 @@
     },
     {
      "aspect": "people",
-     "text": "The eldest, a spell-seller, a trader and eight who fish and dive. Some of them read by day on the roof gallery of Ald Sethan.",
+     "text": "The eldest, a spell-seller, a trader and eight who fish and dive. Some of them spend the day reading at Ald Sethan, on the roof gallery.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5029,14 +5029,14 @@
    "lore": {
     "has": "Some border tribes dwell in sunken xanmeers or old Ayleid settlements, though such ruins lie underwater for significant periods of the year.",
     "source": "story/lore/topics/loading-facts.md fact.pf-border-ruin-housing",
-    "changed": "how much of it is drowned: the lower half, all year, because the river moved"
+    "changed": "how much of it is drowned, which is the lower half all year, because the river moved"
    },
    "design": {
     "what": "drowned house used on every floor",
     "landmark": "One tall house stands in the river, dry at the top and full at the bottom, and is lived in all the way down.",
     "met": "from afar",
     "silhouette": "A crowd of thin black chimneys of all heights standing out of a river, with low screened rafts among them.",
-    "approach": "The chimneys are seen first, with no house. From the rafts the slates can be made out, just under the surface.",
+    "approach": "At first there are chimneys and no house. From the rafts the slates can be made out, just under the surface.",
     "form": "The rafts are moored to the stacks. A skylight above the water opens on the attic, and the main stair goes down from there. The house is open to the river, and the water stands in it at the river's own height.",
     "under": {
      "scale": "large",
