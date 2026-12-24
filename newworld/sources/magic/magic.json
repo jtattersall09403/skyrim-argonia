@@ -550,7 +550,7 @@
    "people": "Sedge-Wardens",
    "minder": "Heem-Jasa",
    "kind": "main quest",
-   "deed": "given once the grey paste is cleared from the young tree's scar and its sap runs (main quest 3)",
+   "deed": "given once the player has answered Heem-Jasa, who asks whether her tree will live (the end of main quest 3)",
    "blocks": "the main quest's stages, learn_power",
    "power": "Wall of Trees",
    "effect": "trees rise where you point and block the way for 30 seconds",

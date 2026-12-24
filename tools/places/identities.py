@@ -86,7 +86,7 @@ TOWN_KINDS = ("city", "town")   # a hold's guards are its town's ("Whiterun Guar
 def guard_name(place_id: str, places: Path = PLACES) -> str | None:
     """A place's guards' shown name, as Skyrim shows them: in a town or city the place's name and "Guard" ("Whiterun
     Guard"), unless its people source gives the watch a name of its own (`guard_name`); at a camp, an outpost or
-    anything smaller, who they are, from the people source's `guard_name` ("Unbound Guard", "Weir-Watcher"), as Skyrim
+    anything smaller, who they are, from the people source's `guard_name` ("Unbound Guard", "Sedge-Warden"), as Skyrim
     shows "Bandit" or "Forsworn". None where a small place's source gives none (identities check reports it)."""
     src = source(place_id, places)
     g = json.loads(src.read_text()).get("guard_name") if src.exists() else None

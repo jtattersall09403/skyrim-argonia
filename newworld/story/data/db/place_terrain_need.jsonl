@@ -248,7 +248,7 @@
 {"place_id":"outpost-m3-m60","terrain_need_id":"flat-pad","radius_m":40.0,"why":"the camp's huts"}
 {"place_id":"outpost-m3-m83","terrain_need_id":"entrance-in-slope","radius_m":20.0,"facing_deg":180.0,"why":"the fallen side of the mound"}
 {"place_id":"outpost-m3-m83","terrain_need_id":"rise","radius_m":40.0,"why":"the burial mound"}
-{"place_id":"outpost-m6-m66","terrain_need_id":"shore-access","radius_m":40.0,"why":"weir and landing"}
+{"place_id":"outpost-m6-m66","terrain_need_id":"shore-access","radius_m":40.0,"why":"the creek whose head the young Hist stands at"}
 {"place_id":"outpost-m7-m77","terrain_need_id":"entrance-in-slope","radius_m":20.0,"facing_deg":90.0,"why":"the pen's mouth in the bank"}
 {"place_id":"outpost-m7-m77","terrain_need_id":"flat-pad","radius_m":40.0,"why":"the post's ground"}
 {"place_id":"outpost-m7-m77","terrain_need_id":"shore-access","radius_m":30.0,"why":"the landing"}

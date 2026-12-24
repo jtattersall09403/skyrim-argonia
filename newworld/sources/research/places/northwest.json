@@ -5663,13 +5663,13 @@
    },
    "the_state": {
     "xeech-leel": {
-     "text": "None here, because the weir camp is Jal-Veesa's and its wardens are sent from the town in turns; the party is a distant thing to them, felt only in the tolls on the Stormhold road.",
+     "text": "None here, because Teel-Fen is Jal-Veesa's and its three wardens are sent from the town. The party has no interest in a tree so young, and the wardens would rather it stayed so.",
      "people": [],
      "tier": "EXTRAPOLATED",
      "source": "story/lore/extrapolation/argonia-4e201-state.md §1, §10.2; the record's present and people notes"
     },
     "toh-reel-ka": {
-     "text": "None here, because the order watches the trees through its dreamers and its handlers in the towns, and a weir camp of three gives it nobody worth placing.",
+     "text": "None here, because the order watches the trees through its dreamers and its handlers in the towns, and a home of three people gives it nobody worth placing.",
      "people": [],
      "tier": "EXTRAPOLATED",
      "source": "story/lore/extrapolation/argonia-4e201-state.md §2.5"
@@ -6235,7 +6235,7 @@
     {
      "faction": "The Veesa-Teeleel elders",
      "role": "governs",
-     "what": "the camp of Jal-Veesa's weir-wardens, round a young Hist grown from the roots of Jal-Veesa's tree; Jal-Veesa's elders send its wardens",
+     "what": "the home of three of Jal-Veesa's wardens, beside a young Hist grown from the roots of Jal-Veesa's tree; Jal-Veesa's elders send its wardens",
      "tier": "EXTRAPOLATED",
      "source": "newworld/sources/research/places/northwest.json, the record's present and people notes"
     }
@@ -6450,7 +6450,7 @@
     {
      "id": "shore-access",
      "radius_m": 40,
-     "why": "weir and landing"
+     "why": "the creek whose head the young Hist stands at"
     }
    ],
    "gives": [
@@ -6508,7 +6508,7 @@
    ],
    "demographics": {
     "basis": "as-built",
-    "reasoning": "Teel-Fen's three people are Veesa-Teeleel Argonians, of the reed-wardens. The owner ruled the places drafted before this plan fine as they stand.",
+    "reasoning": "Teel-Fen's three wardens are Veesa-Teeleel Argonians, sent from Jal-Veesa to mind its young Hist. The owner ruled the places drafted before this plan fine as they stand.",
     "counts": {
      "ArgonianRace": 3
     },
@@ -6516,13 +6516,13 @@
    },
    "the_state": {
     "xeech-leel": {
-     "text": "None here, because the weir camp is Jal-Veesa's and its wardens are sent from the town in turns; the party is a distant thing to them, felt only in the tolls on the Stormhold road.",
+     "text": "None here, because Teel-Fen is Jal-Veesa's and its three wardens are sent from the town. The party has no interest in a tree so young, and the wardens would rather it stayed so.",
      "people": [],
      "tier": "EXTRAPOLATED",
      "source": "story/lore/extrapolation/argonia-4e201-state.md §1, §10.2; the record's present and people notes"
     },
     "toh-reel-ka": {
-     "text": "None here, because the order watches the trees through its dreamers and its handlers in the towns, and a weir camp of three gives it nobody worth placing.",
+     "text": "None here, because the order watches the trees through its dreamers and its handlers in the towns, and a home of three people gives it nobody worth placing.",
      "people": [],
      "tier": "EXTRAPOLATED",
      "source": "story/lore/extrapolation/argonia-4e201-state.md §2.5"
@@ -6569,7 +6569,7 @@
     },
     {
      "aspect": "history",
-     "text": "The Urvyns' forebears came out of Stormhold's Dunmer minority and raised the mound beside the road. The present farmer married an Argonian woman of the weir-wardens' kin at Teel-Fen.",
+     "text": "The Urvyns' forebears came out of Stormhold's Dunmer minority and raised the mound beside the road. The present farmer married an Argonian woman, a kinswoman of the wardens at Teel-Fen.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6635,7 +6635,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The Urvyns cart their saltrice and the eels of Teel-Fen east to Stormhold. At home the wife cooks for travellers and sells them food for the road. She also buys fresh fish from travellers who bring it.",
+     "text": "The Urvyns cart their saltrice and the gar speared at Teel-Fen east to Stormhold. At home the wife cooks for travellers and sells them food for the road. She also buys fresh fish from travellers who bring it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
