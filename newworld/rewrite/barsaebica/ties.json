@@ -12,7 +12,7 @@
    "other_owed": "Give Truowa the owner of the quay-mark, who can say whose the cask is.",
    "open": null,
    "said": [
-    "place_note:outpost-14-m85/hooks"
+    "place_note:outpost-14-m85/present"
    ]
   },
   {
@@ -27,8 +27,8 @@
    "other_owed": "The white arch and the mound that the stone came from.",
    "open": null,
    "said": [
-    "place_note:outpost-m16-m68/hooks",
-    "place_note:ayleid-ruin-m15-m69/hooks",
+    "place_note:outpost-m16-m68/present",
+    "place_note:ayleid-ruin-m15-m69/present",
     "place_note:ayleid-ruin-m15-m69/people"
    ]
   },
@@ -46,7 +46,7 @@
    "other_owed": "Give Helstrom Root-Folk who receive the word; Taleeka-Ma is the tree-minder.",
    "open": null,
    "said": [
-    "place_note:outpost-m16-m68/hooks"
+    "place_note:outpost-m16-m68/present"
    ]
   },
   {
@@ -62,6 +62,170 @@
    "open": null,
    "said": [
     "place_note:outpost-14-m85/economy"
+   ]
+  },
+  {
+   "id": "fort-rustmoth.ward-stake-sergeant",
+   "who": "A Fort Rustmoth sergeant",
+   "home": "fort-rustmoth",
+   "other": "ayleid-ruin-m15-m69",
+   "kind": "wanted",
+   "people": [],
+   "tie": "A Fort Rustmoth sergeant wants to know who keeps re-setting the ward-stakes on the mound.",
+   "home_owed": "A sergeant who asks who is re-setting the ward-stakes.",
+   "other_owed": "The ward-stakes on the mound, which someone keeps re-setting.",
+   "open": null,
+   "said": [
+    "place_note:ayleid-ruin-m15-m69/present",
+    "place_note:ayleid-ruin-m15-m69/economy"
+   ]
+  },
+  {
+   "id": "gideon.gideon-trader-held",
+   "who": "the Gideon trader",
+   "home": "gideon",
+   "other": "slough-point",
+   "kind": "hook",
+   "people": [
+    "gideon.37JW3FXFASNX469PKCVWXRMFDV"
+   ],
+   "tie": "A Gideon trader, the brother of Titus Faenius, has been locked up in the third pier of the bridge at Slough Point since a fight at the inn, and Titus sends him food with the carters.",
+   "home_owed": "Give Gideon the trader's people.",
+   "other_owed": "Place the held trader in the pier.",
+   "open": null,
+   "said": [
+    "place_note:slough-point/present"
+   ]
+  },
+  {
+   "id": "jal-veesa.ruin-wardens.loriasel",
+   "who": "Azhuuk-Ma and Keeshu-Ra, ruin-wardens of the Veesa-Teeleel",
+   "home": "jal-veesa",
+   "other": "loriasel",
+   "kind": "guards",
+   "people": [
+    "jal-veesa.7W40EGBARBV6S6HWTT0D8284JX",
+    "jal-veesa.4MC5QNQFYMTG1YV6VQE7Y2002Q"
+   ],
+   "tie": "The two wardens take turns watching the ruin at Loriasel against looters, and come home to Jal-Veesa between turns. The tribe's warriors guard the ruin, and the traders of Stormhold pay them in kind. Azhuuk-Ma was among those who took a looter with Ayleid goods there.",
+   "home_owed": "On a day one warden is on turn, she is gone from Jal-Veesa, her bed empty and her work stop unused, and the other is home. Each talks of the watch, of the looter the elders took and would not hand to Stormhold, and of the looter band that went into Loriasel's caverns. Keeshu-Ra's archery training is open only on her days at home. The turns need a real rota between Jal-Veesa and the post, set by place-routines at both ends. Move them as Bethesda moves a person between two places on a schedule. A Travel package takes each warden out on the first day of a turn and back on the last, and a Sandbox package at each end between. The package's own schedule picks which, so the engine walks them even while the player is elsewhere. Measure the exact packages from Skyrim.esm when it is built (decision 0034).",
+   "other_owed": "When Loriasel is drafted, build a warden's post outside the walls by the Hist-shoot, never inside, because the Veesa-Teeleel believe the ruins are sick ground. The post has a sleeping place (a bedroll and a small fire, or a lean-to) and room to watch the track from Jal-Veesa. The warden on turn stands there, talks of the ruin, its dangers and the looter band in the caverns, and warns a player off the way in.",
+   "open": "Does one of the two wardens tend the Hist-shoot (Loriasel's hooks), or a third warden, or someone else? Do the turns run in days or weeks? Does the warden on turn take part in a quest about the looter band?",
+   "said": [
+    "place_note:jal-veesa/economy",
+    "place_note:loriasel/people",
+    "place_note:loriasel/present",
+    "person:jal-veesa.7W40EGBARBV6S6HWTT0D8284JX",
+    "person:jal-veesa.4MC5QNQFYMTG1YV6VQE7Y2002Q"
+   ]
+  },
+  {
+   "id": "jal-veesa.welkynd-buyer",
+   "who": "A Jal-Veesa relic-seller",
+   "home": "jal-veesa",
+   "other": "ayleid-ruin-m8-m65",
+   "kind": "trades",
+   "people": [],
+   "tie": "Scavengers and relic-hunters come from Jal-Veesa, and a relic-seller there will pay for the altar's Welkynd stone.",
+   "home_owed": "A relic-seller who buys.",
+   "other_owed": "The Welkynd stone at the altar.",
+   "open": null,
+   "said": [
+    "place_note:ayleid-ruin-m8-m65/economy",
+    "place_note:ayleid-ruin-m8-m65/present"
+   ]
+  },
+  {
+   "id": "outpost-m6-m66.pulled-ward-stake",
+   "who": "A Teel-Fen warden",
+   "home": "outpost-m6-m66",
+   "other": "ayleid-ruin-m8-m65",
+   "kind": "knows",
+   "people": [],
+   "tie": "Hulzeeth of Teel-Fen says that a ward-stake on the west side of Mirasel has been pulled up. He can see the ruin's columns from the end of the line of figures.",
+   "home_owed": "Hulzeeth, who reports it.",
+   "other_owed": "The pulled ward-stake on the west side.",
+   "open": null,
+   "said": [
+    "place_note:ayleid-ruin-m8-m65/present",
+    "place_note:ayleid-ruin-m8-m65/people"
+   ]
+  },
+  {
+   "id": "slough-point.relic-hunters",
+   "who": "Slough Point relic-hunters",
+   "home": "slough-point",
+   "other": "ayleid-ruin-m15-m69",
+   "kind": "works",
+   "people": [],
+   "tie": "Relic-hunters from Slough Point come to the mound, and Fort Rustmoth soldiers look for white stone.",
+   "home_owed": "Relic-hunters who talk of the mound.",
+   "other_owed": "Relic-hunters and soldier visits.",
+   "open": null,
+   "said": [
+    "place_note:ayleid-ruin-m15-m69/economy",
+    "place_note:ayleid-ruin-m15-m69/present"
+   ]
+  },
+  {
+   "id": "stormhold.scholar-swim",
+   "who": "A Stormhold scholar",
+   "home": "stormhold",
+   "other": "gemin",
+   "kind": "hook",
+   "people": [],
+   "tie": "A scholar of Stormhold waits for news of the colleague who went into Gemin for tablet fragments and has not come back, and the flooded level has to be swum to reach the vault below.",
+   "home_owed": "The scholar who asks and pays, and collectors who buy fragments.",
+   "other_owed": "The flooded level to swim and tablet fragments in the vault.",
+   "open": null,
+   "said": [
+    "place_note:gemin/present",
+    "place_note:gemin/economy"
+   ]
+  },
+  {
+   "id": "tribal-camp-9-m83.reed-camp-cut-net",
+   "who": "Headwoman of the Ribcage",
+   "home": "tribal-camp-9-m83",
+   "other": "marzai",
+   "kind": "hook",
+   "people": [],
+   "tie": "A net-line has been cut and the camp blames Marzai folk. The camp's headwoman wants a go-between who speaks for neither side.",
+   "home_owed": "Place the cut net-line, and give the camp a headwoman who asks.",
+   "other_owed": "Give Marzai folk whom the camp blames for the cut, and talk of the quarrel.",
+   "open": null,
+   "said": [
+    "place_note:tribal-camp-9-m83/present"
+   ]
+  },
+  {
+   "id": "truowa.council-wants-new-garrison",
+   "who": "Truowa's council",
+   "home": "truowa",
+   "other": "fort-gysilla",
+   "kind": "wanted",
+   "people": [],
+   "tie": "Truowa's council would pay to see the garrison replaced. The garrison is cool toward the council.",
+   "home_owed": "Give Truowa council members who would pay to see the garrison at Fort Gysilla replaced.",
+   "other_owed": "Give Fort Gysilla a garrison of about ten that is cool toward Truowa's council.",
+   "open": null,
+   "said": [
+    "place_note:fort-gysilla/present"
+   ]
+  },
+  {
+   "id": "yalugo.yalugo-refuse-grain",
+   "who": "Yalugo farmers",
+   "home": "yalugo",
+   "other": "fort-gysilla",
+   "kind": "hook",
+   "people": [],
+   "tie": "The farmers of Yalugo are close to refusing the garrison their grain.",
+   "home_owed": "Give Yalugo farmers with a grievance.",
+   "other_owed": "Give Fort Gysilla a garrison who react to the refusal.",
+   "open": null,
+   "said": [
+    "place_note:yalugo/present"
    ]
   }
  ],

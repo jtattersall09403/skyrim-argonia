@@ -370,3 +370,16 @@ what the spring did: one has a well built up through a tower, the other has ore 
 ## The ideas as passed
 
 All seventeen passed the independent reader on 2026-12-24, after six readings; the last ones were of Luntoc and Aransel alone.
+
+## The records
+
+- They are in the one form of `docs/design/place-record.md`, which came on to main while they were being written.
+- `held_by` stands where no influence governs. Population is the sum of the demographics, or 0 in a ruin.
+- The rows of `ties.json` that change only in `said` point at sections which the new form no longer has (hooks, faith, overview).
+- Outlines new for the new masses: Luntoc, Kaj-Uxith, Leaning Willow, Agia Nero and the simplified roots of Tum-Deek. They were compared with the
+  whole province and with the records already on the other regions' branches: none above 0.80, no near neighbour above 0.70.
+- Two passages of the magic table agree with the records as they stand: the great snake in the reeds west of Tum-Deek for Call Vipers, and the wisp on the
+  lake for Marzai's Blinding Light. The old draft's stolen lantern contradicted that table and is gone.
+- The echo of the main quest's opening in a book at Gandranen is gone with the book, as the review orders. No quest record uses it.
+- For the lane of the minor places, since these are shared files: the old rows of `place_designs.jsonl` and `place_checks.jsonl` for these places are
+  overtaken by each record's `made` and `quest_needs`; the tie `jal-veesa.ruin-wardens.gemin` still asks a question about a quest that no longer goes to Gemin.
