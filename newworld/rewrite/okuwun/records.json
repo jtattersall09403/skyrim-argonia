@@ -414,7 +414,7 @@
     },
     {
      "aspect": "history",
-     "text": "The first families built low houses on the shore. When those silted up they roofed them and began again on top.",
+     "text": "The first families built low houses along one street on the shore, out of the lake's own red clay.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1007,7 +1007,7 @@
     },
     {
      "aspect": "present",
-     "text": "The Naga have robbed the nest of its eggs. The birds have killed two of the eight, but the other six will not go without a full load of hides. Dead travellers' packs lie on the road, still tied.",
+     "text": "The Naga have robbed the nest of its eggs. The birds have killed two of the eight Naga, but the other six will not go without a full load of hides. Dead travellers' packs lie on the road, still tied.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1369,7 +1369,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Swimmers bring sealed moon sugar in from boats off the arch. The crew pay Khiar in grave bronze.",
+     "text": "Swimmers bring sealed moon sugar in from boats off the arch. The crew spend grave bronze at Khiar as strangers.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1859,7 +1859,7 @@
     },
     {
      "aspect": "people",
-     "text": "An elder, eight diggers and potters and the last woman of the family on the pillar. Their eggs go to Aroxhu's Hist. A clay figure marks where each digger died. Strangers may not touch it.",
+     "text": "An elder, eight diggers and potters and an old woman on the pillar, the last of her family. Their eggs go to Aroxhu's Hist. A clay figure marks where each digger died. Strangers may not touch it.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1874,7 +1874,7 @@
     },
     {
      "aspect": "history",
-     "text": "Ayleids exiled from Cyrodiil built the tower. The river buried it in clay. The village dug round it for two centuries, but one family would not sell.",
+     "text": "Ayleids exiled from Cyrodiil built the tower. River clay buried it. The village dug round it for two centuries, but one family would not sell its plot.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2072,12 +2072,12 @@
     },
     {
      "aspect": "economy",
-     "text": "Salted fish buys pearls at Seafalls. The Redclay spears send fish and clay. Strangers have paid in old bronze.",
+     "text": "They trade salted fish for Seafalls pearls. The Redclay spears pay them in clay. Strangers have paid in old bronze.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "present",
-     "text": "A Dunmer of Tear wants a hull that cannot rot. The boat-wright has heard a flaw in her side but cannot find it. Khiar believes that the dead lit Maren Tomb's fire. A fisherman went up and is missing.",
+     "text": "A Dunmer of Tear wants a hull that cannot rot. The boat-wright has heard a flaw in her side but cannot find it. The villagers believe that the dead lit Maren Tomb's fire. A fisherman went up and is missing.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2445,7 +2445,7 @@
     },
     {
      "aspect": "under",
-     "text": "The causeway runs on along the bed of the inlet, under water that would cover a tall man. The last stretch is a short swim. In the cave a ledge stands above the water, beside a flat stone thick with fish-scale.",
+     "text": "The causeway runs on into the inlet and slopes down until the water would cover a tall man. A short swim then reaches the cave, where a ledge stands above the water beside a flat stone thick with fish-scale.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2465,7 +2465,7 @@
     },
     {
      "aspect": "history",
-     "text": "Sixty years ago the elders learnt the feeding from a traveller who knew of old Bogmother, where Argonians and dreugh lived side by side. Islet clay built the road.",
+     "text": "Sixty years ago the elders learnt the feeding from a traveller who knew of old Bogmother, where Argonians and dreugh lived side by side. They built the road of clay.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2609,7 +2609,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Pilots run boats to Archon and Thorn. Divers sell pearls and salvage. Salt, nets and hides come from farms inland.",
+     "text": "Pilots run boats to Archon and Thorn. Divers sell pearls and salvage. Salt, nets and hides come from farms nearby.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -3161,7 +3161,7 @@
     },
     {
      "aspect": "present",
-     "text": "Ripper eels broke the rotten garden door and have eaten a third of the penned eels. The eldest wants them killed. At night she hears the humming door under Ald Sethan and will pay to have it opened quietly.",
+     "text": "Ripper eels broke the rotten garden door and ate a third of the penned eels. The eldest wants the rippers killed. At night she hears the humming door under Ald Sethan and will pay to have it opened quietly.",
      "tier": "EXTRAPOLATED"
     },
     {
