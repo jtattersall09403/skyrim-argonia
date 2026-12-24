@@ -86,7 +86,7 @@ It promises the player: Free bed: a stone shelf behind the third fall, with dry 
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. Stone guardians wake in the waterworks when a bar is pulled out of order. <!-- place_note:ayiin/dangers --> <!-- place_law:ayiin; place_danger:ayiin -->
 
-The nearest stop is the boat stop at Noota Nara, 870 m away across the marsh on foot. Roads run from it to Marshgate Watch (track, 610 m north-east), Balormaak (track, 730 m south-east), Ysan (track, 790 m east), Yuva-Goli (track, 1.2 km south-east), The Weapon Mat (track, 2.0 km south) and Arorha (track, 2.0 km south-east). <!-- travel_approach:ayiin; road_node:place=ayiin -->
+The nearest stop is the boat stop at Noota Nara, 870 m away across the marsh on foot. Roads run from it to Daystone Cut (track, 170 m north-west), Marshgate Watch (track, 610 m north-east), Balormaak (track, 730 m south-east), Ysan (track, 790 m east), Yuva-Goli (track, 1.2 km south-east) and The Weapon Mat (track, 2.0 km south). <!-- travel_approach:ayiin; road_node:place=ayiin -->
 
 
 ### Hanaxi Roost
@@ -256,7 +256,7 @@ It promises the player: Ore or mineral vein: quarried stone and iron in the ring
 
 Law: native law. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Fights here are dangerous (band 3 of 5, foes about level 20), as its record sets them; the calmest way in crosses wild ground; its loot is of the dangerous band. None in the pit. White centipedes as long as a cart live in the cavern. <!-- place_note:mine-25-m68/dangers --> <!-- place_law:mine-25-m68; place_danger:mine-25-m68 -->
 
-The nearest stop is the boat stop at Tsonac, 740 m away across the marsh on foot. Roads run from it to Ovezza (track, 280 m north-west), Guxal (track, 420 m north), Yuvexa (track, 480 m south), Skull Kiln (track, 1.2 km south-west), Joxhi (track, 1.4 km south) and Fort Chalkmoth (track, 1.4 km south-west). <!-- travel_approach:mine-25-m68; road_node:place=mine-25-m68 -->
+The nearest stop is the boat stop at Tsonac, 740 m away across the marsh on foot. Roads run from it to Ayiin (track, 170 m south-east), Ovezza (track, 280 m north-west), Guxal (track, 420 m north), Yuvexa (track, 480 m south), Skull Kiln (track, 1.2 km south-west) and Joxhi (track, 1.4 km south). <!-- travel_approach:mine-25-m68; road_node:place=mine-25-m68 -->
 
 
 ### Nuxhal

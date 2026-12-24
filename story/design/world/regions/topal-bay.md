@@ -50,7 +50,7 @@ It promises the player: Blacksmith trader: the garrison quartermaster: arrows, s
 
 Law: foreign law, with cells at Fort Shellmoth. It meets a visitor as friendly (its people live there and welcome a peaceable visitor). Its record sets no fight here; the calmest way in crosses settled ground; its loot is of the wild band. Bay pirates test the fort's landing at night, and slaughterfish crowd the rocks below its sea wall. <!-- place_note:fort-shellmoth/dangers --> <!-- place_law:fort-shellmoth; place_danger:fort-shellmoth -->
 
-The nearest stop is the boat stop at Soulrest, 210 m away across the marsh on foot. Roads run from it to Acra-Tiin (cart road, 840 m south-east), The Red Chimney (cart road, 1.6 km east), Chasepoint (cart road, 1.7 km east), The Giant's Chair (cart road, 1.7 km east), Blackdrift (cart road, 1.9 km east) and Mistwatch (track, 2.0 km south-east). <!-- travel_approach:fort-shellmoth; road_node:place=fort-shellmoth -->
+The nearest stop is the boat stop at Soulrest, 210 m away by road. Roads run from it to Soulrest (track, 210 m north-east), Acra-Tiin (cart road, 840 m south-east), The Red Chimney (cart road, 1.6 km east), Chasepoint (cart road, 1.7 km east), The Giant's Chair (cart road, 1.7 km east) and Blackdrift (cart road, 1.9 km east). <!-- travel_approach:fort-shellmoth; road_node:place=fort-shellmoth -->
 
 
 ### The Grey Heron
@@ -74,7 +74,7 @@ The nearest stop is the boat stop at Olvani, 210 m away by diving. <!-- travel_a
 
 Pirates, reefs and old wrecks threaten boats on the eastern coast of the bay and slaughterfish crowd the reef water. <!-- region_note:topal-bay/dangers -->
 
-Away from roads and towns its baseline is wild (band 2 of 5, foes about level 10). Its ground, cell by cell: 2% settled, 96% wild and 2% dangerous. <!-- region:topal-bay; cell:region=topal-bay -->
+Away from roads and towns its baseline is wild (band 2 of 5, foes about level 10). Its ground, cell by cell: 2% settled, 95% wild and 2% dangerous. <!-- region:topal-bay; cell:region=topal-bay -->
 
 Places that fight a visitor: The Grey Heron (abandoned, wild: sunken; what moved in: slaughterfish in the hold). <!-- place_danger:shipwreck-m30-m91 -->
 
