@@ -1367,3 +1367,4 @@
 {"item": "ask:quest:MN18:landed", "state": "done", "evidence": "354791c5e", "at": "2026-12-24T19:55:41Z"}
 {"item": "ask:quest:MN19:landed", "state": "done", "evidence": "354791c5e", "at": "2026-12-24T19:57:46Z"}
 {"item": "ask:chat-1224-frame-rates", "state": "start", "by": "fog-shader", "lane": "fog-shader", "evidence": "named in a commit of fog-shader", "at": "2026-12-24T20:45:06Z"}
+{"item": "ask:i131-kit-seams-and-stalls:landed", "state": "done", "evidence": "7a2318b25: Gideon's two market stalls stocked from their sellers' lists; a room's walking proof given only what lies by its lines", "at": "2026-12-24T21:24:44Z"}
