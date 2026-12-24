@@ -8,7 +8,7 @@ PLACE = {i: {"id": i, "name": n, "place_kind_id": "outpost", "map_label": "", "w
 
 
 def rec(name, what, summary, kind="unique-item", detail="a silver ring from the drowned chapel"):
-    return {"name": name, "summary": summary, "gives": [{"kind": kind, "detail": detail, "sharp": True}], "discovery": {"what": what, "only": f"A thing to be seen at {name} and nowhere else."}}
+    return {"name": name, "summary": summary, "gives": [{"kind": kind, "detail": detail, "sharp": True}], "what": what}
 
 
 GOOD = {
@@ -50,7 +50,7 @@ def test_the_same_trainer_next_door_is_caught_and_another_skill_is_not():
 
 
 def test_a_type_said_twice_is_caught():
-    assert any("also said of" in f for f in faults("c", discovery={"what": "House with bees in its crown"}))
+    assert any("also said of" in f for f in faults("c", what="House with bees in its crown"))
 
 
 def test_a_type_word_shared_by_too_many_is_caught_and_a_name_on_the_map_is_not():
@@ -76,24 +76,10 @@ def test_a_follower_is_refused():
     assert any("no companions" in f for f in faults("a", gives=[{"kind": "follower", "detail": "the elder's grandson", "sharp": True}]))
 
 
-def test_a_riddle_for_what_is_only_there_is_caught():
-    for said in ("The sky, twice.", "The only fort with curtains in the whole of the marsh.", ""):
-        assert any("odd thing" in f or "landmark" in f for f in faults("a", discovery={"what": "boat hung in a tree", "only": said}))
-
-
-def whole(name, **edit):
-    d = {k: f"{name}{k} {name}{k}x" for k in D.SAID} | {"what": f"{name} heap of {name}x", "landmark": f"The {name}one {name}two {name}three {name}four {name}five.", "under": {"scale": "none", "text": "Solid clay."},
-         "trick": {k: f"{name}{k} {name}{k}x" for k in ("mass", "odd", "under", "does", "takes")}} | edit
-    return {"what": d["what"], "only": d["landmark"], "design": d}
-
-
-def test_a_place_authored_whole_passes_and_its_faults_are_caught():
-    def got(**edit):
-        recs = copy.deepcopy(GOOD)
-        for i in recs:
-            recs[i]["discovery"] = whole({"a": "amber", "b": "basalt", "c": "coral"}[i], **(edit if i == "a" else {}))
-        return D.faults(recs, PLACE, NAMES, {"a"})
-    assert got() == []
-    assert any("office work" in f for f in got(custom="Carters pay a toll at the gate."))
-    assert any("moves" in f for f in got(now="The village drifts with the tide."))
-    assert any("trick" in f for f in got(trick={"mass": "basaltmass basaltmassx", "odd": "x", "under": "y", "does": "z", "takes": "w"}))
+def test_office_work_a_moving_place_and_a_look_told_twice_are_caught():
+    look = lambda t: [{"aspect": "look", "text": t}]
+    assert any("office work" in f for f in faults("a", notes=look("Carters pay a toll at the gate.")))
+    assert any("moves" in f for f in faults("a", notes=look("The village drifts with the tide.")))
+    recs = copy.deepcopy(GOOD)
+    recs["a"]["notes"], recs["b"]["notes"] = look("A square tower leans over green water."), look("A square tower leans over the green water.")
+    assert any("its look is" in f for f in D.faults(recs, PLACE, NAMES, {"a"}))

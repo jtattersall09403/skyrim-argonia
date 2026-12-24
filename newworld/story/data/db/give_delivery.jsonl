@@ -1930,11 +1930,11 @@
 {"place_id":"xi-inou","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (cooking-pot: the soup-pot on the kitchen fire, under the lamp stand)"}
 {"place_id":"xi-inou","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (treasure: smugglers' silver and moon sugar, sewn inside the leviathan figure in the store below)"}
 {"place_id":"xi-inou","give_seq":6,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (fishing: river fish and slaughterfish off the end of the plank landing)"}
-{"place_id":"xibcan","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: the Blank, a mask that makes persuasion and lies succeed more often, given by the eldest when the player names the killer)"}
+{"place_id":"xibcan","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (unique-item: the Blank, a mask that makes persuasion and lies succeed more often, given by the eldest once the killer is identified)"}
 {"place_id":"xibcan","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (skill-book: an old lesson in Illusion, bound in painted reed, among the books in the last tent)"}
 {"place_id":"xibcan","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-spells: a villager who sells Illusion tomes and scrolls)"}
 {"place_id":"xibcan","give_seq":3,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-bookseller: another villager, in the last tent, who sells books)"}
-{"place_id":"xibcan","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: the killer, if she is named or struck)"}
+{"place_id":"xibcan","give_seq":4,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-foes: the killer, if she is accused or struck)"}
 {"place_id":"xibcan","give_seq":5,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (combat-creature: slaughterfish and a crocodile in the water before the rafts)"}
 {"place_id":"xibcan","give_seq":6,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (fishing: fishing from the raft in front of the tents)"}
 {"place_id":"xibcan","give_seq":7,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (harvest-common: reeds, swamp-root and fungal pod behind the tents)"}

@@ -617,8 +617,8 @@ def place_features() -> tuple[list[dict], dict]:
     """Our places that are made from a source place (a kit-built one, place_designs.py, takes none), each with `population` set to the research's own estimate (newworld/sources/research/places),
     never the table's, which this match overwrites: a rerun on unchanged inputs writes the same numbers."""
     from tools.newworld.build_db import RESEARCH, load_json_dir
-    est = {r["id"]: r.get("population") for r in load_json_dir(str(RESEARCH / "places" / "*.json"))}
-    from tools.newworld import place_designs
+    from tools.newworld import place_designs, place_record
+    est = {r["id"]: place_record.population(r) for r in load_json_dir(str(RESEARCH / "places" / "*.json"))}
     kit = {d["place_id"] for d in place_designs.rows() if d["method"] == "kit"}
     places = [p for p in map(json.loads, filter(str.strip, (DB / "place.jsonl").open())) if p["id"] not in kit]
     for p in places:

@@ -139,7 +139,7 @@ The place's `the_state` entries carry the Xeech-Leel's and the Toh-Reel-Ka's hoo
 here). Where the design's call shows hooks (place-design, Who runs it), a few of the place's hooks come from the people of
 the bodies that run it: an errand an officer cannot be seen to run, a warden's trouble at the hall, a rival body's scheme against
 it, a critic's grievance. They are written now as hooks, for when the place's minor quests are written: one or two
-sentences each in the record's `hooks` note (place-research, Change a record narrowly), naming the office and the
+sentences each in the record's `present` note (place-research, Change a record narrowly), naming the office and the
 hall, never a quest, a stage or a new tie to the main quest. Nothing is built for them now; `quest-write` takes a
 minor quest's premise from them later (A new premise). A place whose stories the owner has parked keeps its hooks
 as parked drafts, never a promise.

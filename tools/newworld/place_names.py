@@ -22,7 +22,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-from tools.newworld import discovery
+from tools.newworld import discovery, place_record
 
 TABLES = Path(__file__).resolve().parents[2] / "docs/research/place-names.md"
 LANGUAGES = {"jel", "ayleid", "dunmer", "imperial", "english", "person"}
@@ -114,12 +114,12 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     minor, place, _ = discovery.load()
     only = None
+    stand = place_record.kept()         # signed-off places keep their names, whatever gave them
     if not a.base:
-        stand = discovery.kept()    # signed-off places keep their names, whatever gave them
         minor = {i: r for i, r in minor.items() if i not in stand}
     else:
-        old = discovery.records(a.base)
-        only = {i for i, r in minor.items() if any(r.get(k) != old.get(i, {}).get(k) for k in ("name", "name_from"))} - discovery.kept()
+        old = place_record.records(a.base)
+        only = {i for i, r in minor.items() if any(r.get(k) != old.get(i, {}).get(k) for k in ("name", "name_from"))} - stand
     bad = check(minor, place, only)
     print("\n".join(bad))
     print(f"place names: {len(minor) if only is None else len(only)} read, {len(bad)} fault(s)")

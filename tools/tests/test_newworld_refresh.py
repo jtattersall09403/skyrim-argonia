@@ -127,5 +127,4 @@ def test_a_lanes_changed_paths_choose_the_reload(tmp_path, monkeypatch):
     R.refresh_tables(tmp_path, False, ["newworld/sources/ties/ties.jsonl", "newworld/sources/needs/gideon.json"])
     assert ran == ["tools.newworld.needsdb", "tools.newworld.tiesdb"]
     assert R.loaders(["newworld/sources/styles/building_styles.jsonl"]) == ["tools.newworld.stylesdb"]
-    assert R.loaders(["newworld/sources/styles/place_designs.jsonl"]) is None
     assert R.loaders(["newworld/sources/ties/ties.jsonl", "newworld/sources/research/places/west.json"]) is None

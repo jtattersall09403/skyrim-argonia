@@ -46,16 +46,16 @@
 {"place_id":"fort-shellmoth","law_id":"foreign","jail_place_id":"fort-shellmoth","why":"kept by an office inherited from the Empire ('Archwarden'): A small garrison of the Archwardens, Archein-descended; its own cell (fort)"}
 {"place_id":"fort-silvermoth","law_id":"native","why":"Argonian law, no cell: Captain Hareel Tullan and his company"}
 {"place_id":"fort-swiftmoth","law_id":"none","why":"no one keeps law: hostile, occupied"}
-{"place_id":"fort-thornmoth","law_id":"foreign","jail_place_id":"fort-thornmoth","why":"kept by an office inherited from the Empire ('Archwarden'): The Archwardens' garrison of ex-Archein families; its own cell (fort)"}
+{"place_id":"fort-thornmoth","law_id":"foreign","jail_place_id":"fort-thornmoth","why":"kept by an office inherited from the Empire ('Archwarden'): The Archwardens: the garrison of old land-managing families mans the fort, its cells and its toll in the Archwardens' name; its own cell (fort)"}
 {"place_id":"fort-willowmoth","law_id":"foreign","jail_place_id":"fort-willowmoth","why":"kept by an office inherited from the Empire ('Archwarden'): a captain of the Archwardens; its own cell (fort)"}
 {"place_id":"gandranen","law_id":"none","why":"no one keeps law: abandoned, ruined"}
 {"place_id":"gaweja","law_id":"native","why":"Argonian law, no cell: the elders of Gaweja, under the Aroxhu council"}
 {"place_id":"gemin","law_id":"none","why":"no one keeps law: abandoned, ruined"}
-{"place_id":"gideon","law_id":"foreign","jail_place_id":"gideon","why":"kept by an office inherited from the Empire ('Governor's Mansion'): The Gideon civic council in the old Governor's Mansion, over a Lukiul Argonian majority with Nibenese-descended families; its own cell (city)"}
+{"place_id":"gideon","law_id":"foreign","jail_place_id":"gideon","why":"kept by an office inherited from the Empire ('Governor's Mansion'): The Gideon civic council: a civic council of Lukiul and Nibenese merchants and elders sits in the old Governor's Mansion and decides the city's business; it denies the Xeech-Leel's claim and deals with the Archwardens only at the toll gate of Fort Silvermoth; its own cell (city)"}
 {"place_id":"giovesse","law_id":"native","why":"Argonian law, no cell: Gideon's poorer families and ghost-hunters, who squat below the ruined Castle Giovesse"}
 {"place_id":"gul-tej","law_id":"native","why":"Argonian law, no cell: A council of Lukiul and Naka-Desh trader families"}
 {"place_id":"guxal","law_id":"native","why":"Argonian law, no cell: a clan of the Root-Folk of Helstrom"}
-{"place_id":"helstrom","law_id":"native","why":"Argonian law, no cell: The Helstrom assembly of interior naheesh and tree-minders; a tribal levy serves as the guard"}
+{"place_id":"helstrom","law_id":"native","why":"Argonian law, no cell: The Helstrom assembly: the standing assembly of interior naheesh and tree-minders decides the city's business by consensus; the party's seat is lodged in the city and tolerated by it"}
 {"place_id":"hirecan","law_id":"native","why":"Argonian law, no cell: seven Agaceph, by habit led by the teacher"}
 {"place_id":"hixinoag","law_id":"native","why":"Argonian law, no cell: five households, each from a different place"}
 {"place_id":"homestead-29-m88","law_id":"native","why":"Argonian law, no cell: a net-maker of Seafalls and her niece"}
@@ -73,7 +73,7 @@
 {"place_id":"imperial-ruin-m7-m61","law_id":"none","why":"no one keeps law: hostile, ruined"}
 {"place_id":"inoio","law_id":"native","why":"Argonian law, no cell: the ferry families of the Three Waters"}
 {"place_id":"inoja","law_id":"native","why":"Argonian law, no cell: Inoja elders, under the Aroxhu council"}
-{"place_id":"jal-veesa","law_id":"native","why":"Argonian law, no cell: The Veesa-Teeleel elders; their own, not the Vicecanons"}
+{"place_id":"jal-veesa","law_id":"native","why":"Argonian law, no cell: The Veesa-Teeleel elders: the town's own elders, not the Vicecanons"}
 {"place_id":"jarecai","law_id":"native","why":"Argonian law, no cell: The Mine-Burner tribes' council of elders"}
 {"place_id":"joxhi","law_id":"native","why":"Argonian law, no cell: the elders of Joxhi, under the Aroxhu council"}
 {"place_id":"julo","law_id":"native","why":"Argonian law, no cell: House Ulvarys, the Dunmer house of Thorn that buys Owings, as its saltrice estate"}
@@ -155,8 +155,8 @@
 {"place_id":"outpost-9-m85","law_id":"native","why":"Argonian law, no cell: an eel-trapping family of the Root-Folk"}
 {"place_id":"outpost-m1-m61","law_id":"native","why":"Argonian law, no cell: the eldest warden"}
 {"place_id":"outpost-m11-m102","law_id":"native","why":"Argonian law, no cell: a Mine-Burner family above; the last Imperial shift below"}
-{"place_id":"outpost-m11-m63","law_id":"native","why":"Argonian law, no cell: Three lake-wardens of the Veesa-Teeleel"}
-{"place_id":"outpost-m13-m65","law_id":"native","why":"Argonian law, no cell: A Dunmer gang-master and his Owing reed-cutters"}
+{"place_id":"outpost-m11-m63","law_id":"native","why":"Argonian law, no cell: The Veesa-Teeleel elders: Jal-Veesa's elders send Veesa-Teeleel families in turn to work the weir and its traps, which feed Jal-Veesa's market"}
+{"place_id":"outpost-m13-m65","law_id":"native","why":"Argonian law, no cell: The gang-master: a Dunmer gang-master, Dralin Uveran, runs the camp and works its reed-cutters, who serve days of the Owing"}
 {"place_id":"outpost-m13-m79","law_id":"native","why":"Argonian law, no cell: the Hutan-Tzel, under their naheesh"}
 {"place_id":"outpost-m13-m96","law_id":"native","why":"Argonian law, no cell: a Mine-Burner family of hide-workers"}
 {"place_id":"outpost-m14-m89","law_id":"native","why":"Argonian law, no cell: a Naka-Desh family and its three gars"}
@@ -175,7 +175,7 @@
 {"place_id":"outpost-m25-m90","law_id":"native","why":"Argonian law, no cell: four Naka-Desh rope-makers"}
 {"place_id":"outpost-m3-m60","law_id":"none","why":"no one keeps law: friendly, seasonal"}
 {"place_id":"outpost-m3-m83","law_id":"none","why":"no one keeps law: hostile, abandoned"}
-{"place_id":"outpost-m6-m66","law_id":"native","why":"Argonian law, no cell: Heem-Jasa, minder of the tree"}
+{"place_id":"outpost-m6-m66","law_id":"native","why":"Argonian law, no cell: The Veesa-Teeleel elders: the home of three of Jal-Veesa's wardens, beside a young Hist grown from the roots of Jal-Veesa's tree; Jal-Veesa's elders send its wardens"}
 {"place_id":"outpost-m7-m77","law_id":"none","why":"no one keeps law: abandoned, abandoned"}
 {"place_id":"outpost-m9-m99","law_id":"native","why":"Argonian law, no cell: four Root-Folk, and whoever is asleep"}
 {"place_id":"ovezza","law_id":"none","why":"no one keeps law: abandoned, ruined"}
@@ -222,7 +222,7 @@
 {"place_id":"tarak-shan","law_id":"none","why":"no one keeps law: abandoned, ruined"}
 {"place_id":"tei-kur","law_id":"native","why":"Argonian law, no cell: An elder of the council of delta villages, which its people call the reed-lords"}
 {"place_id":"tenmal","law_id":"native","why":"Argonian law, no cell: the wayhouse family and the pit-boss"}
-{"place_id":"thorn","law_id":"native","why":"Argonian law, no cell: Vicecanons and the saltrice field-owners"}
+{"place_id":"thorn","law_id":"native","why":"Argonian law, no cell: The Vicecanons of Thorn: two Vicecanons settle the disputes over land, water and debt, with the field-owning families behind them"}
 {"place_id":"toklea","law_id":"native","why":"Argonian law, no cell: A council of craft-masters; no Archwarden garrison"}
 {"place_id":"tribal-camp-12-m71","law_id":"none","why":"no one keeps law: hostile, occupied"}
 {"place_id":"tribal-camp-19-m79","law_id":"none","why":"no one keeps law: hostile, inhabited"}
@@ -240,7 +240,7 @@
 {"place_id":"tribal-camp-m9-m70","law_id":"none","why":"no one keeps law: hostile, occupied"}
 {"place_id":"truowa","law_id":"native","why":"Argonian law, no cell: A merchant council allied to Lilmoth's"}
 {"place_id":"tselan","law_id":"native","why":"Argonian law, no cell: its elder, for the Stone-Sleepers of Tsonac"}
-{"place_id":"tsonac","law_id":"native","why":"Argonian law, no cell: The Stone-Sleepers of Tsonac, whose council of elders and tree-minder rule the city"}
+{"place_id":"tsonac","law_id":"native","why":"Argonian law, no cell: The Tsonac elders: the council of elders and the tree-minder decide the city's business; the elders sit in the Xanmeer"}
 {"place_id":"tydeos","law_id":"native","why":"Argonian law, no cell: one family of Chime-Keepers"}
 {"place_id":"uluo","law_id":"native","why":"Argonian law, no cell: The elder of the Three Waters Tribe and the tribe's council of raft-masters, who know the channel routes"}
 {"place_id":"umpholo","law_id":"native","why":"Argonian law, no cell: river families, with no ruler"}

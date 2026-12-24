@@ -13,7 +13,7 @@ def test_every_place_resolves_and_kits_are_held():
 def test_table_is_its_source():
     w = db.open(f.ROOT)
     table = {r["id"]: r for r in stylesdb.world_rows(w, stylesdb.TABLE)}
-    src = {r["id"]: r for r in stylesdb.rows()}
+    src = {r["id"]: r for r in stylesdb.stored()}
     assert set(table) == set(src)
     for i, r in src.items():
         for c in stylesdb.COLUMNS:

@@ -143,7 +143,7 @@
      "text": "She has read the sleeping Hist's dreams for Tsonac since her own teacher was buried under the square. Years ago she sold a few Velothi grave-goods from under the hamlets to a buyer in Thorn without asking what he wanted them for.",
      "tier": "AGENT_INVENTED",
      "cites": [
-      "place_note:tsonac/faith",
+      "place_note:tsonac/people",
       "place_note:tsonac/people",
       "story/design/quests/lines/house-cardruhn.md"
      ]
@@ -153,8 +153,8 @@
      "text": "The tree dreams of water running over stone in the dark. It has dreamed that every night since the mason cut under the mound.",
      "tier": "AGENT_INVENTED",
      "cites": [
-      "place_note:tsonac/hooks",
-      "place_note:tsonac/faith"
+      "place_note:tsonac/present",
+      "place_note:tsonac/people"
      ]
     }
    ],
@@ -205,7 +205,7 @@
      "cites": [
       "place_note:tsonac/people",
       "place_give:tsonac/10",
-      "place_note:tselan/faith"
+      "place_note:tselan/people"
      ]
     }
    ],
@@ -367,7 +367,7 @@
      "text": "The two mason families are both to bring me their marks for the north seam. I will go up and look at the stone myself before I rule.",
      "tier": "AGENT_INVENTED",
      "cites": [
-      "place_note:tsonac/hooks"
+      "place_note:tsonac/present"
      ]
     }
    ],
@@ -414,7 +414,7 @@
      "text": "She lives with her grandmother because her parents work the stone at Ysan and come home between loads. She tells the tree-minder her dreams every morning and has started making some of them up.",
      "tier": "AGENT_INVENTED",
      "cites": [
-      "place_note:tsonac/faith",
+      "place_note:tsonac/people",
       "place_note:ysan/people"
      ]
     }
@@ -457,9 +457,9 @@
      "text": "He laid the top course of the quay stair when he was twenty and still inspects it every morning. His grandfather's chisel hung over his bench until his grandson lost it, and nobody has yet told him that.",
      "tier": "AGENT_INVENTED",
      "cites": [
-      "place_note:tsonac/hooks",
+      "place_note:tsonac/present",
       "place_note:tsonac/look",
-      "place_note:kaochalit/hooks"
+      "place_note:kaochalit/present"
      ]
     }
    ],
@@ -506,8 +506,8 @@
      "text": "He took his great-great-grandfather's chisel to Kaochalit to try it on Velothi stone and left it in the cellars when something moved down there. He has told his grandfather that it is being sharpened.",
      "tier": "AGENT_INVENTED",
      "cites": [
-      "place_note:tsonac/hooks",
-      "place_note:kaochalit/hooks"
+      "place_note:tsonac/present",
+      "place_note:kaochalit/present"
      ]
     }
    ],
@@ -553,8 +553,8 @@
      "text": "She cut the new footings under the mound and went a course deeper than she was told to, because the stone there was the best she had ever seen. The whole city says her cut gave the Hist bad dreams.",
      "tier": "AGENT_INVENTED",
      "cites": [
-      "place_note:tsonac/hooks",
-      "place_note:tsonac/faith",
+      "place_note:tsonac/present",
+      "place_note:tsonac/people",
       "newworld/sources/magic/magic.json"
      ]
     },
@@ -563,7 +563,7 @@
      "text": "I cut one course too deep under the mound and broke through into an old foundation. Something down there was moving about, so I put a slab over the hole.",
      "tier": "AGENT_INVENTED",
      "cites": [
-      "place_note:tsonac/hooks",
+      "place_note:tsonac/present",
       "newworld/sources/magic/magic.json"
      ]
     }
@@ -607,7 +607,7 @@
      "text": "He sells his sister's dressed blocks from the front room and sets the prices, which the buyers from Thorn call robbery. He found the north seam first and scratched his mark on it, but rain washed the mark off.",
      "tier": "AGENT_INVENTED",
      "cites": [
-      "place_note:tsonac/hooks",
+      "place_note:tsonac/present",
       "place_note:tsonac/economy",
       "place_note:ysan/economy"
      ]
@@ -761,9 +761,9 @@
      "text": "She taps the resin trees on the lower slopes and never the Hist itself, which she says to every buyer from outside before they can ask. Her cough syrup is known in every hamlet between here and Ayiin.",
      "tier": "AGENT_INVENTED",
      "cites": [
-      "place_note:tsonac/faith",
+      "place_note:tsonac/people",
       "place_give:tsonac/8",
-      "place_note:ayiin/faith"
+      "place_note:ayiin/people"
      ]
     }
    ],
@@ -904,7 +904,7 @@
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:tsonac/look",
-      "place_note:ysan/hooks"
+      "place_note:ysan/present"
      ]
     }
    ],
@@ -946,7 +946,7 @@
      "text": "He was taking a load of carved lamps to Thorn when a giant snake killed his ox a mile up the track from the Watch. He ran, and the cart is still standing there.",
      "tier": "AGENT_INVENTED",
      "cites": [
-      "place_note:outpost-23-m64/hooks",
+      "place_note:outpost-23-m64/present",
       "place_note:tsonac/economy"
      ]
     },
@@ -955,7 +955,7 @@
      "text": "My cart is still on the Thorn track with the ox dead in front of it. The snake that killed it was as long as this lane.",
      "tier": "AGENT_INVENTED",
      "cites": [
-      "place_note:outpost-23-m64/hooks"
+      "place_note:outpost-23-m64/present"
      ]
     }
    ],
@@ -1197,7 +1197,7 @@
      "text": "She and her partner run the only caravan that takes Tsonac's stone out by road. The Sarpa of Hanaxi Roost killed three of her guards in the spring and hung the bodies from feathered poles.",
      "tier": "AGENT_INVENTED",
      "cites": [
-      "place_note:tribal-camp-12-m71/hooks",
+      "place_note:tribal-camp-12-m71/present",
       "place_note:tsonac/economy"
      ]
     },
@@ -1206,7 +1206,7 @@
      "text": "Three of my guards are still hanging from the Sarpa's poles below Hanaxi Roost. I will pay whoever cuts them down and brings them back.",
      "tier": "AGENT_INVENTED",
      "cites": [
-      "place_note:tribal-camp-12-m71/hooks"
+      "place_note:tribal-camp-12-m71/present"
      ]
     }
    ],
@@ -1253,7 +1253,7 @@
      "text": "He drove the lead cart on the day of the raid and got the oxen away while the guards fought. He has not been able to sleep since then.",
      "tier": "AGENT_INVENTED",
      "cites": [
-      "place_note:tribal-camp-12-m71/hooks",
+      "place_note:tribal-camp-12-m71/present",
       "place_note:tsonac/people"
      ]
     }
@@ -1300,7 +1300,7 @@
      "text": "Her partner was one of the three caravan guards the Sarpa killed. The caravan owners gave her a room, and she cooks the midday meal at Cook Row for people who used to buy from him.",
      "tier": "AGENT_INVENTED",
      "cites": [
-      "place_note:tribal-camp-12-m71/hooks",
+      "place_note:tribal-camp-12-m71/present",
       "place_note:tsonac/people"
      ]
     }
@@ -1347,7 +1347,7 @@
      "text": "She was told that her father was away with the caravan until a boy at the market told her the truth. She waits by the cart pass in the evenings anyway.",
      "tier": "AGENT_INVENTED",
      "cites": [
-      "place_note:tribal-camp-12-m71/hooks"
+      "place_note:tribal-camp-12-m71/present"
      ]
     }
    ],
@@ -1395,7 +1395,7 @@
      "cites": [
       "place_note:tsonac/economy",
       "place_note:tsonac/people",
-      "place_note:tribal-camp-12-m71/hooks"
+      "place_note:tribal-camp-12-m71/present"
      ]
     }
    ],
@@ -1437,7 +1437,7 @@
      "text": "She hunts the uplands for hides and meat, and it was she who found the feather poles while tracking a boar. She came back without the bodies because there were Sarpa all round them and only one of her.",
      "tier": "AGENT_INVENTED",
      "cites": [
-      "place_note:tribal-camp-12-m71/hooks",
+      "place_note:tribal-camp-12-m71/present",
       "place_note:tsonac/economy",
       "region:arnesian-jungle"
      ]
@@ -2054,7 +2054,7 @@
      "text": "The rootworm took three calls to come up this morning. It never used to need more than one.",
      "tier": "AGENT_INVENTED",
      "cites": [
-      "place_note:tsonac/hooks",
+      "place_note:tsonac/present",
       "place_give:tsonac/18"
      ]
     }
@@ -2190,7 +2190,7 @@
      "text": "She buys amulets from the carvers' yard and lets it be known that she would pay a great deal for a welkynd stone from the old foundations. She will not say who in Thorn wants it.",
      "tier": "AGENT_INVENTED",
      "cites": [
-      "place_note:tsonac/hooks",
+      "place_note:tsonac/present",
       "place_note:tsonac/people",
       "place_note:tsonac/history"
      ]
@@ -2327,7 +2327,7 @@
      "cites": [
       "place_note:tsonac/dangers",
       "place_note:tsonac/present",
-      "place_note:tsonac/hooks"
+      "place_note:tsonac/present"
      ]
     }
    ],
@@ -2371,7 +2371,7 @@
      "cites": [
       "place_note:tsonac/dangers",
       "place_note:tsonac/present",
-      "place_note:tribal-camp-12-m71/hooks"
+      "place_note:tribal-camp-12-m71/present"
      ]
     }
    ],
@@ -2413,8 +2413,8 @@
      "text": "She walked from Oxayo with her son because he has dreamed of the sleeping tree every night for a month. The tree-minder has asked them to stay until the dreams stop or make sense.",
      "tier": "AGENT_INVENTED",
      "cites": [
-      "place_note:tsonac/faith",
-      "place_note:oxayo/faith"
+      "place_note:tsonac/people",
+      "place_note:oxayo/people"
      ]
     }
    ],
@@ -2456,9 +2456,9 @@
      "text": "He has dreamed for a month that he is under the square in the dark with water up to his neck. He is not frightened of the dream and wishes that people would stop asking if he is.",
      "tier": "AGENT_INVENTED",
      "cites": [
-      "place_note:tsonac/faith",
-      "place_note:tsonac/hooks",
-      "place_note:oxayo/faith"
+      "place_note:tsonac/people",
+      "place_note:tsonac/present",
+      "place_note:oxayo/people"
      ]
     }
    ],

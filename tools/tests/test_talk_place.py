@@ -32,9 +32,9 @@ def test_each_place_fact_has_one_holder_and_is_spread():
     assert set(hold) == {a for a in talk_place.TOLD_ASPECTS}
     assert max(list(hold.values()).count(p["id"]) for p in pl.people) <= -(-len(hold) // len(pl.people)) + 1
     heem = next(p for p in pl.people if p["name"] == "Heem-Jasa")
-    other = next(p for p in pl.people if p["name"] != "Heem-Jasa" and p["id"] != hold["overview"])
-    assert "place.overview: ask" in talk_place.brief(pl, other) or hold["overview"] == other["id"]
-    assert hold["overview"] in {p["id"] for p in pl.people} and heem
+    other = next(p for p in pl.people if p["name"] != "Heem-Jasa" and p["id"] != hold["present"])
+    assert "place.present: ask" in talk_place.brief(pl, other) or hold["present"] == other["id"]
+    assert hold["present"] in {p["id"] for p in pl.people} and heem
 
 
 def test_quest_cast_and_quest_people():

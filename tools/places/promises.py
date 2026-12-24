@@ -137,6 +137,9 @@ def gather(place_id: str, db: Path = DB, quests: Path = QUESTS) -> list[dict]:
     for n in jsonl(db / "place_note.jsonl"):
         if n.get("place_id") == rec and n.get("aspect_id") not in NOTE_SKIP:
             _cand(out, seen, f"place note {n['aspect_id']}", n.get("text"))
+    for d in jsonl(db / "place_design.jsonl"):
+        if d.get("place_id") == rec:
+            _cand(out, seen, "place note source", d.get("source_note"))
     for g in jsonl(db / "place_give.jsonl"):
         if g.get("place_id") == rec:
             _cand(out, seen, f"place give {g.get('seq')}", f"{g.get('give_kind_id')}: {g.get('detail') or ''}", always=True,

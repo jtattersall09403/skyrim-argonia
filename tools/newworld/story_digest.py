@@ -30,13 +30,14 @@ from pathlib import Path
 
 from tools.argonia_world import db
 from tools.newworld import frame as f
+from tools.newworld import place_designs
 
 REPO = f.REPO
 OUT = REPO / "story" / "design" / "world"
 PLACES_DIR = f.ROOT / "places"
 SILENT = "the data does not say"
 
-# Words that mark a sentence of a note (other than the hooks note) as a tension, shortage, rivalry, mystery or loss.
+# Words that mark a sentence of a note (other than a place's "present") as a tension, shortage, rivalry, mystery or loss.
 TENSION = re.compile(
     r"\b(feud\w*|rival\w*|raid(?:s|ed|ers?|ing)?|smuggl\w*|sour\w*|sicken\w*|sick|blight\w*|lost|missing|vanish\w*|"
     r"disput\w*|debt\w*|quarrel\w*|stolen|steal\w*|fled|flee\w*|haunt\w*|curse\w*|"
@@ -45,7 +46,7 @@ TENSION = re.compile(
     r"hungry|famine|exile\w*|contested|schism|heres\w*|extort\w*|hostage\w*|unpaid|"
     r"betray\w*|unstaked|walk(?:s|ing)? again|restless|cut off|withdrew|emptied|overrun|burned|burnt)\b",
     re.I)
-HOOK_ASPECTS = ("overview", "present", "people", "history", "economy", "faith")
+HOOK_ASPECTS = ("people", "history", "economy")
 REGION_HOOK_ASPECTS = ("overview", "present", "people", "history", "economy", "faith")
 
 COMPASS = ["north", "north-east", "east", "south-east", "south", "south-west", "west", "north-west"]
@@ -148,6 +149,10 @@ class World:
         self.operators = {r["id"]: r for r in q("SELECT * FROM travel_operator")}
         self.atmos_class = {r["id"]: r for r in q("SELECT * FROM atmosphere_class")}
         self.atmos = {r["region_id"]: r for r in q("SELECT * FROM region_atmosphere")}
+        self.designs = {r["place_id"]: r for r in q("SELECT * FROM place_design")}
+        self.kits_of = defaultdict(list)
+        for r in q("SELECT * FROM place_kit ORDER BY place_id, seq"):
+            self.kits_of[r["place_id"]].append({"kit": r["kit_id"], "part": r["part"]})
         self.pnotes = defaultdict(dict)
         for r in q("SELECT * FROM place_note"):
             self.pnotes[r["place_id"]][r["aspect_id"]] = r["text"]
@@ -333,6 +338,11 @@ class World:
                 if b["foe_level"] else f"{b['label'].lower()} (band {b['rank']} of 5)"
         return b["label"]
 
+    def source_note(self, pid: str) -> str | None:
+        """What a place is built from, in words."""
+        d = self.designs.get(pid)
+        return place_designs.source_note({"source_note": d["source_note"], "kits": self.kits_of[pid]}, place_designs.kit_names()) if d else None
+
     def give_text(self, g: dict) -> str:
         name = self.give_kinds[g["give_kind_id"]]["name"]
         detail = g["detail"]
@@ -436,11 +446,11 @@ class World:
 # ---------------------------------------------------------------------------------------------------------------
 
 def place_hooks(W: World, pid: str) -> list[tuple[str, str]]:
-    """(sentence, row id): the place's hooks note whole, then each tension its other notes state."""
+    """(sentence, row id): what is going on at the place, whole, then each tension its other notes state."""
     out, seen = [], set()
     notes = W.pnotes.get(pid, {})
-    for s in sentences(notes.get("hooks", "")):
-        out.append((s, f"place_note:{pid}/hooks"))
+    for s in sentences(notes.get("present", "")):
+        out.append((s, f"place_note:{pid}/present"))
         seen.add(s)
     for a in HOOK_ASPECTS:
         for s in sentences(notes.get(a, "")):
@@ -759,10 +769,10 @@ def place_section(W: World, pid: str) -> list[str]:
                   "designed and built.")
     facts.append(built)
     L += [head, "", " ".join(facts) + cite(f"place:{pid}"), ""]
-    L += [quote(W, n, ("overview", "present", "people", "history"), f"place_note:{pid}"), ""]
-    L += [quote(W, n, ("look", "economy", "faith"), f"place_note:{pid}"), ""]
-    if n.get("source"):
-        L += [("" if n["source"].startswith("Built custom") else "Built from: ") + quote(W, n, ("source",), f"place_note:{pid}"), ""]
+    L += [quote(W, n, ("present", "people", "history"), f"place_note:{pid}"), ""]
+    L += [quote(W, n, ("look", "under", "economy"), f"place_note:{pid}"), ""]
+    if built_from := W.source_note(pid):
+        L += [("" if built_from.startswith("Built custom") else "Built from: ") + built_from + cite(f"place_design:{pid}"), ""]
     # promises
     gs = W.gives[pid]
     if gs:

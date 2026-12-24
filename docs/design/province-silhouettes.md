@@ -7,10 +7,9 @@ all the records and data correctly." On what may be written: "we need to only pr
 our new kit-based approach".
 
 What makes a minor place worth finding is [places of wonder](places-of-wonder.md). This page says what makes a place recognisable, what each people builds, what a settlement in the water can be, how the
-difference between places is measured, and which kits the designs need. The design of each place is one row of
-[place_designs.jsonl](../../newworld/sources/styles/place_designs.jsonl), and nothing about how a place is built is
-written anywhere else: the database takes its building style, its "look" and its "built from" from that row. The row's
-`interiors` says about how many interiors the place has and of what kinds, and what sets them apart, as a set, from other
+difference between places is measured, and which kits the designs need. How each place is made is the
+`made` part of its [record](place-record.md), beside its `look` and `under` notes, and is written nowhere else: its building style
+and its "built from" are read from there. `made.interiors` says about how many interiors the place has and of what kinds, and what sets them apart, as a set, from other
 places'. They are laid out when the place is built, and the count is then what the place needs.
 
 ## 1. The rule
@@ -24,17 +23,10 @@ Each design gives, in this order:
 
 1. **Shape**: one word for the whole mass (a drum, a crescent, a stair, a hull, a cleft).
 2. **Crown**: the one thing highest against the sky.
-3. **Stance**: what the place stands on.
-4. **Outline**: the masses drawn to scale in metres, in the short notation of `tools/newworld/outlines.py`.
-5. **What a player finds**, field by field in [FORMAT](../../newworld/sources/research/FORMAT.md): the headline, the one odd
-   thing, how large it is above ground and how large under it, how it is come upon, how it is built, its water, plants and
-   ground, why these people built it so, their custom, what has gone wrong now, the surprise, the sense, what is
-   carried away, and the trick that no other place shares.
-6. **Story needs**, where a quest uses something the form does not already say: the rooms, cellars and landings that have to be
-   there when the place is built. What the main quest and the lines need of a minor place is `quest_needs`. The trick and the needs are in
-   `place_checks.jsonl` beside the designs.
-7. **Grounding**: the lore page or place record that the design rests on, or the word "extrapolation" with the fact it extends.
-8. **Kit**: the kits it is built from, each a row of [kits.jsonl](../../newworld/places/kits.jsonl).
+3. **Outline**: the masses drawn to scale in metres, in the short notation of `tools/newworld/outlines.py`.
+4. **Materials**, and the **pieces and blocks** that have to be made for it.
+5. **Interiors**: how many and of what kinds.
+6. **Kits**: the kits it is built from, each a row of [kits.jsonl](../../newworld/places/kits.jsonl).
 
 A minor place's kind is only a rough word for how large it is above ground. It is changed where the design wants another, among
 the kinds the database has, and what is under a place may be of any size.
@@ -195,7 +187,7 @@ only, and nothing comes near them.
 ## 7. Changing a design
 
 1. Settle what the place is first ([places of wonder](places-of-wonder.md)): the design leads, and the outline
-   and any picture made for it are a start that changes with it. Then edit the place's row in `place_designs.jsonl`, the mass
+   and any picture made for it are a start that changes with it. Then edit the `made` of the place's record, the mass
    before the words.
 2. Run `python3 -m tools.newworld.place_designs check`. A pair that is too alike is cured by changing the mass, height or
    roof line of one of them; ornament does not cure it.

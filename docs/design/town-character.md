@@ -25,8 +25,8 @@ Everything else a design of the place needs already has a home, and is read ther
 | Part of a living place | Its home |
 |---|---|
 | who rules | `held_by`, the `present` note |
-| the secret | the `hooks` note and the place's quests |
-| the source's own character | the `source` note |
+| the secret | the `present` note and the place's quests |
+| the source's own character | `made.source_note` |
 | the society, the trades, the odd ones | the people source: households, trades, `backstory` notes |
 | ties across households | the people source's `relations` (friend, rival, owes, works for), each with a `relationships` note |
 | a day and a night, opening hours | the people's routines (`people.jsonl`: stations, hours, beds) |
@@ -47,7 +47,7 @@ In the order of the place path; a layer that cannot say the idea says why in its
 
 1. **place-plan** writes `idea`, then `conflict` and `arrival`, and chooses the source with the idea in view: a source
    whose centre is the idea's centre (a Hist, a fire, a hall) is worth more.
-2. **place-adapt** reads the `source` note and the idea, and swaps, keeps and adds by them.
+2. **place-adapt** reads `made.source_note` and the idea, and swaps, keeps and adds by them.
 3. **place-people** gives each person a place in the society: a household, a trade from the economy, ties across
    households in a town or city (friend, rival, owes, works for), each with a note saying why, and `news` to at least
    two people of a place of eight or more; then `place-plan` rewrites the conflict and the arrival to name them.

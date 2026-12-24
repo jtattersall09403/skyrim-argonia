@@ -27,7 +27,7 @@ What each show asks:
   talk     at least `speakers` people with lines of their own speak of the body;
   hall     each space is one of the place's rooms;
   banner   judged by the owners check (`python -m tools.places owners <place>`);
-  hooks    the record's `hooks` note, or its `the_state` hooks, names the body.
+  hooks    the record's `present` note, or its `the_state` hooks, names the body.
 """
 from __future__ import annotations
 
@@ -141,7 +141,7 @@ def faults(place_id: str, places: Path = PLACES, db: Path = DB, people_dir: Path
                 bad.append(f"{place_id}: hall of {body}: no such room {miss or '(none named)'}")
         elif way == "hooks":
             hooks = " ".join([r["text"] for r in jsonl(db / "place_note.jsonl")
-                              if r["place_id"] == rid and r["aspect_id"] == "hooks"]
+                              if r["place_id"] == rid and r["aspect_id"] == "present"]
                              + [r.get("hooks") or "" for r in jsonl(db / "place_state.jsonl") if r["place_id"] == rid])
             shown.append(f"hooks name {body}: {'yes' if names(hooks, ws) else 'no'}")
             if not names(hooks, ws):

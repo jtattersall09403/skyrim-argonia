@@ -19,7 +19,7 @@ piece is worth making). Never write mod record content into a source: ids, count
 - The place's facts: `db.open("newworld")`. You need `place` (kind, status, importance, culture, siting),
   `place_danger` (its disposition, strength inside and reward band, each with its reason:
   `python3 -m tools.newworld.place_danger show <place>`),
-  `place_note` (above all `economy`, `hooks`, `people`, `present`), `place_give` (its promises), `place_wealth` (band, ceiling: the highest tier the place holds, open tier: the tier of what lies unlocked, reason), `place_good`, `person` and `household` (its people), and the roads.
+  `place_note` (above all `economy`, `people`, `present`), `place_give` (its promises), `place_wealth` (band, ceiling: the highest tier the place holds, open tier: the tier of what lies unlocked, reason), `place_good`, `person` and `household` (its people), and the roads.
 - The scale, `newworld/sources/stock/scale.json`: tiers and their materials, gold, locks and value limits; the
   wealth bands; security, effort, owner and provenance rules; budgets; traders' gold and list values; the split.
 - The drafted place as a bundle, `out/places/bundles/draft.<place_id>` (`python3 -m tools.places draft-bundle

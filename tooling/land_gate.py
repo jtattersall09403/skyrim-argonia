@@ -1113,8 +1113,12 @@ def main(argv=None) -> int:
         ok = step("goods on show at every trader's stand", [_py(), "-m", "tools.places.displays"],
                   "python -m tools.places.displays names each piece: take out what the trader does not sell, or lay "
                   "what they do (place-stock, Goods on show)")
-    if ok and any(p.startswith(("newworld/sources/research/", "newworld/sources/styles/place_designs")) for p in paths):
-        # the record prose this change wrote: the linter's mechanical bans on new and changed fields only (rows not
+    if ok and any(p.startswith("newworld/sources/research/") or p == "tools/newworld/place_record.py" for p in paths):
+        ok = step("each changed place in the one form", [_py(), "-m", "tools.newworld.place_record", "check", "--base", a.base or "HEAD"],
+                  "python -m tools.newworld.place_record check --base <base> lists each fault: a field that is not of the form, a fact "
+                  "stored twice, a section over its words (docs/design/place-record.md; place-research)")
+    if ok and any(p.startswith("newworld/sources/research/") for p in paths):
+        # the record prose this change wrote: the linter's mechanical bans on new and changed sentences only (those not
         # yet rewritten are listed by --all, never blocking); every other writing rule is a reader agent's
         ok = step("record prose (new and changed fields)", [_py(), "-m", "tools.newworld.prose_lint", "--base", a.base or "HEAD"],
                   "python -m tools.newworld.prose_lint --base <base> lists each field and ban: rewrite that field whole "
@@ -1132,9 +1136,9 @@ def main(argv=None) -> int:
         ok = step("every new place name grounded", [_py(), "-m", "tools.newworld.place_names", "check", "--base", a.base or "HEAD"],
                   "python -m tools.newworld.place_names check --base <base> lists each name: build it from attested words and write "
                   "`name_from` (docs/design/places-of-wonder.md, Names)")
-    if ok and any(p in ("newworld/sources/styles/place_designs.jsonl", "newworld/sources/styles/place_checks.jsonl", "tools/newworld/place_designs.py", "tools/newworld/outlines.py",
-                        "newworld/places/kits.jsonl", "newworld/story/data/db/place.jsonl")
-                  or p.startswith("newworld/sources/own/kit_statics/") for p in paths):
+    if ok and any(p.startswith(("newworld/sources/research/places/", "newworld/sources/own/kit_statics/")) or p in (
+            "tools/newworld/place_designs.py", "tools/newworld/outlines.py", "newworld/places/kits.jsonl",
+            "newworld/story/data/db/place.jsonl") for p in paths):
         ok = step("every place designed, no two outlines alike", [_py(), "-m", "tools.newworld.place_designs", "check"],
                   "python -m tools.newworld.place_designs check lists each pair: change the mass, height or roof line of "
                   "one (docs/design/province-silhouettes.md, section 7)")

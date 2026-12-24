@@ -131,7 +131,9 @@ NOT_READ = {("place", "tools/newworld/verify.py"): "place calls verify.assets() 
 # a table a stage's tool module names in a function the stage does not run
 TABLE_NOT_READ = {("atmosphere", "cell"): "atmosphere.py's database rows, which build_db calls",
                   ("atmosphere", "note_aspect"): "atmosphere.py's database rows, which build_db calls"}
-NO_LAZY = {("relief", "tools/newworld/verify.py"): "the relief group alone runs: terrain_character and terrain_held, which the stage reads",
+NO_LAZY = {("db", "tools/newworld/stylesdb.py"): "build_db calls load alone, which reads the stored rows",
+           ("db", "tools/newworld/place_record.py"): "build_db calls records, held_by and population; the lint is `owed`'s",
+           ("relief", "tools/newworld/verify.py"): "the relief group alone runs: terrain_character and terrain_held, which the stage reads",
            ("place", "tools/newworld/place/__main__.py"): "one import for each of its commands: `run` reaches place.py, `check` checks.py"}
 
 

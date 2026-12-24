@@ -58,7 +58,7 @@ to 8 run far enough to grade one).
      place will meet writes it in the city's `lessons.md`, from where it joins the shared page.
 4. Write the place's programme first ([place-programme](../../../docs/design/place-programme.md)): what its people,
    stories, services and law need of each building, room and street, exported to the kit repository's main before
-   anything is designed. Then write the brief from the place's design (its row of `newworld/sources/styles/place_designs.jsonl`: its
+   anything is designed. Then write the brief from the place's design (the `made` part of its record: its
    **silhouette**, outline, form, landmark and kits). Where the ground or the story asks for another form, change the row
    first, the mass before the words, until `python3 -m tools.newworld.place_designs check` is clean
    (`docs/design/province-silhouettes.md`, section 7). When the kit has laid the place out, compare it with its design:
@@ -95,7 +95,7 @@ candidates were seen.
    record are rough; a source is never ruled in or out by a size alone.
 2. **Culture and look.** What the place's people build: `python -m tools.places style <place_id>` prints its
    building style (what they build, materials, form, reference, the held mods that carry it, and its grounding),
-   read from the place's design (`place_designs.jsonl`), else its kind's (a ruin's builders), its culture's, else its
+   read from the place's design (its record's `made` and look), else its kind's (a ruin's builders), its culture's, else its
    region's row (`newworld/sources/styles/building_styles.jsonl`). Then what the region reads like: `region_note` (aspect look),
    `region_material.jsonl`, `region_atmosphere.jsonl`, and the owner's rulings on the place or region
    (`tooling/rulings_recall.py "<place> <region> look architecture"`, the place's `rulings.jsonl`). Write the look in

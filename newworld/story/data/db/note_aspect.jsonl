@@ -5,17 +5,16 @@
 {"id":"dangers","applies_to":"both","about":"What threatens it and what threatens a visitor there."}
 {"id":"ecology","applies_to":"region","about":"Plants and animals, and how they vary within the region."}
 {"id":"economy","applies_to":"both","about":"What it makes, trades and needs."}
-{"id":"faith","applies_to":"both","about":"Its belief: Hist, Sithis, the Nine, Daedra; shrines and rites."}
-{"id":"history","applies_to":"both","about":"Its past, to 4E 201."}
-{"id":"hooks","applies_to":"place","about":"What a player could find or do there: quest seeds, secrets, loot."}
+{"id":"faith","applies_to":"region","about":"Its belief: Hist, Sithis, the Nine, Daedra; shrines and rites."}
+{"id":"history","applies_to":"both","about":"Its past, to 4E 201; for a place, who built it and why it stands there in that form."}
 {"id":"idea","applies_to":"place","about":"The one idea the place is built on: a sentence the player could say after five minutes there, which every layer of it says or plays against."}
 {"id":"landscape","applies_to":"region","about":"The lie of the land: relief, water, ground."}
-{"id":"look","applies_to":"both","about":"How it looks: building, materials, layout, plants, light, sound, smell."}
+{"id":"look","applies_to":"both","about":"How it looks: its outline from afar, how it is built, what grows and stands round it, its light, sound and smell."}
 {"id":"news","applies_to":"person","about":"What this person tells as the place's local news, theirs alone there: about a neighbour, the ruler, the quarrel or outsiders, one item a sentence."}
-{"id":"overview","applies_to":"both","about":"What it is and why it matters, for a reader who knows nothing."}
-{"id":"people","applies_to":"both","about":"Its people: race, tribe, faction, numbers, notable roles."}
+{"id":"overview","applies_to":"region","about":"What it is and why it matters, for a reader who knows nothing."}
+{"id":"people","applies_to":"both","about":"Its people: race, tribe and faction; for a place, also what they believe and the custom that a stranger gets wrong."}
 {"id":"personality","applies_to":"person","about":"How they meet the world: temper, manner, what they care about."}
-{"id":"present","applies_to":"both","about":"What it is like in 4E 201: who lives there, who holds it, how it is doing."}
+{"id":"present","applies_to":"both","about":"What is going on in 4E 201: what has happened and what is about to, with the story that a player can walk into."}
 {"id":"relationships","applies_to":"person","about":"Their ties beyond the household tables: debts, grudges, loves."}
 {"id":"secrets","applies_to":"person","about":"What they hide, and from whom."}
-{"id":"source","applies_to":"place","about":"What the place is built from: its source place, what that holds, how it is adapted and what it still needs."}
+{"id":"under","applies_to":"place","about":"What is under it and inside it, and what the outside does not tell."}

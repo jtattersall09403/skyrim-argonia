@@ -45,7 +45,7 @@ stay free. A brief that names a number, or gives no order, is answered with this
 - The place record's `idea`, `conflict` and `arrival` notes (`place-plan`). A person is made to fit them, and the
   conflict and arrival are rewritten to name the people once they exist.
 - The place record: `db.open("newworld")`, tables `place` (kind, culture, population, held by), `place_note` (read
-  `people`, `economy`, `present`, `faith`, `look`, `dangers`, `hooks`) and `place_give` (its promises, by `seq`).
+  `people`, `economy`, `present`, `history`, `look`, `under`, `dangers`) and `place_give` (its promises, by `seq`).
 - The place's wealth: `python3 -m tools.newworld.wealth show <place_id>` (band P1 to P5).
 - The person bands W1 to W5: `person_wealth_bands` in `newworld/sources/stock/scale.json`; each band's `about` says
   what a person of it owns.
@@ -200,7 +200,7 @@ Copy `role` from `people.jsonl` unchanged. The `trade` is what the person does, 
   the resident whose trade says the most of the promise's kind and detail. Choose who keeps it by writing their
   trade in the promise's words ("rootworm handler at the root landing").
 - **Every other resident**: a trade the place's record supports. Start from the `economy` note (what the place
-  makes, trades and needs), then `people`, `present`, `faith` and `look`, then the culture and the region's lore.
+  makes, trades and needs), then `people`, `present` and `look`, then the culture and the region's lore.
   The goods named in the economy note take the most hands. A household's trades hang together, as kin work
   together: a smith's partner tans, their child is the apprentice. An elder keeps the lighter work of an old
   trade. No trade is held by more than two people of the place unless the economy note makes it the place's
@@ -224,7 +224,7 @@ Read the band's `about` in the scale and choose the one that describes the perso
 - W3: a skilled trade, the head and partner of an ordinary household, the guard's leader.
 - A trader or other service person reaches the place's number where their trade is the place's wealth (a P4
   city's market trader, smith and apothecary are W4). Those who serve travellers for a fare or a bed stay W3.
-- W5 only for a person the record's `people` or `hooks` note names as rich or ruling.
+- W5 only for a person the record's `people` or `present` note names as rich or ruling.
 - W1 only with the reason in the backstory (a debtor working off what is owed).
 - Within a household no member's band is above its head's.
 

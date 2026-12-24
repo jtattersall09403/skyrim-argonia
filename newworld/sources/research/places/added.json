@@ -3,42 +3,6 @@
   {
    "id": "proving-ground",
    "name": "Proving Ground",
-   "status": "abandoned",
-   "held_by": "Unclaimed",
-   "population": 0,
-   "footprint_radius_m": 40.0,
-   "siting": "inland",
-   "danger_band_id": "D1",
-   "importance": 0,
-   "summary": "A clearing with one domed mud hut on dry ground north of Stormhold, set aside as the quest proving ground. Agents walk and record each building block of our quests at its stations (docs/design/block-test.md).",
-   "lore_page": null,
-   "statement_tier_id": "EXTRAPOLATED",
-   "aliases": [],
-   "influences": [
-    {
-     "faction": "none",
-     "role": "governs",
-     "what": "a clearing set aside for the quest proving ground; nobody lives or rules here",
-     "tier": "EXTRAPOLATED",
-     "source": "docs/design/block-test.md"
-    }
-   ],
-   "notes": [
-    {
-     "aspect": "source",
-     "text": "Its one hall is Teiba's Hut from Keeba Hollow (King of the Murkmire), carried alone. Lujei and Arorha use Keeba Hollow's stilt village, but the Proving Ground has none of the village round the hut. The rest is our own clearing, with a path of ten posts, a young Hist and its dead twin, and the stations' people and things. Any Nordic piece of the hut gives way to King of the Murkmire's reed and plank. Still to add: the people who run the stations and their things, which come with the stations themselves.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "extrapolation",
-       "title": "The block test: the proving ground",
-       "locator": "docs/design/block-test.md"
-      }
-     ]
-    }
-   ],
-   "terrain_needs": [],
-   "gives": [],
    "at": {
     "px": 1675.2,
     "py": 373.5,
@@ -49,11 +13,50 @@
     "symbol_id": "icon.landmark",
     "place_kind_id": "landmark",
     "why": "ours, not on the map: flat dry ground in game cell (1, -115), about 585 m from Stormhold and 369 m from the nearest place, outside the margin band, measured on the world's heights (the proving ground, docs/design/block-test.md)"
-   }
+   },
+   "status": "abandoned",
+   "held_by": "Unclaimed",
+   "population": 0,
+   "footprint_radius_m": 40.0,
+   "siting": "inland",
+   "danger_band_id": "D1",
+   "importance": 0,
+   "statement_tier_id": "EXTRAPOLATED",
+   "lore_page": null,
+   "aliases": [],
+   "summary": "A clearing with one domed mud hut on dry ground north of Stormhold, set aside as the quest proving ground. Agents walk and record each building block of our quests at its stations (docs/design/block-test.md).",
+   "notes": [],
+   "lore": [],
+   "gives": [],
+   "made": {
+    "source_note": "Its one hall is Teiba's Hut from Keeba Hollow (King of the Murkmire), carried alone. Lujei and Arorha use Keeba Hollow's stilt village, but the Proving Ground has none of the village round the hut. The rest is our own clearing, with a path of ten posts, a young Hist and its dead twin, and the stations' people and things. Any Nordic piece of the hut gives way to King of the Murkmire's reed and plank. Still to add: the people who run the stations and their things, which come with the stations themselves."
+   },
+   "influences": [
+    {
+     "faction": "none",
+     "role": "governs",
+     "what": "a clearing set aside for the quest proving ground; nobody lives or rules here",
+     "tier": "EXTRAPOLATED",
+     "source": "docs/design/block-test.md"
+    }
+   ],
+   "terrain_needs": []
   },
   {
    "id": "orestheia",
    "name": "Orestheia",
+   "culture_id": "forest-green",
+   "at": {
+    "px": 1660.0,
+    "py": 1420.0,
+    "cell_x": -4,
+    "cell_y": -1,
+    "world_x": -28672.0,
+    "world_y": -4096.0,
+    "symbol_id": "icon.kothringi-ruin",
+    "place_kind_id": "kothringi-ruin",
+    "why": "ours, not on the map: the Kothringi capital of the main quest (owner #128, option B), on lethal ground in the heart of Murkwood; cell (-4,-1), 1,231 m in a straight line from Helstrom's centre, 347 m from Gaxu-Reet and 615 m from Ixu-Maan, measured from the database's world positions"
+   },
    "status": "ruined",
    "held_by": "The restless dead of the Kothringi knights; an Unbound rearguard in the royal hall",
    "population": 0,
@@ -61,29 +64,73 @@
    "siting": "swamp",
    "danger_band_id": "D5",
    "importance": 4,
-   "summary": "Orestheia is one of the vast ruins of the Kothringi capitals, in the heart of Murkwood south-east of Helstrom. It was the seat of the knights who served the Kothringi kings, and it has stood empty since the Knahaten Flu. Its dead knights still walk the streets above, and below the royal hall, behind a door that opens only to their music, lie the deep halls and the kings' vault.",
-   "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
+   "lore_page": null,
    "aliases": [],
-   "influences": [
+   "summary": "Orestheia is one of the vast ruins of the Kothringi capitals, in the heart of Murkwood south-east of Helstrom. It was the seat of the knights who served the Kothringi kings, and it has stood empty since the Knahaten Flu. Its dead knights still walk the streets above, and below the royal hall, behind a door that opens only to their music, lie the deep halls and the kings' vault.",
+   "notes": [
     {
-     "faction": "none",
-     "role": "governs",
-     "what": "a dead city; nobody rules it",
-     "tier": "EXTRAPOLATED",
-     "source": "story/lore/topics/kothringi.md"
-    }
-   ],
-   "terrain_needs": [
-    {
-     "id": "rise",
-     "radius_m": 150,
-     "why": "the city stands on firm ground above the drowned marsh"
+     "aspect": "look",
+     "text": "Orestheia is a round hill of fallen domes, street above street of them, climbing to one enormous broken dome at the top, with the red glow of the great Hist forest behind it. A broken stone causeway runs through drowned trees to a gate carved all over with the three-legged triskelion. Behind it lies the lower town of round stone houses, then the square with its long barracks hall, then a stepped terrace to the royal hall's doors. Below the round Kothringi work the stone changes, and the halls under the terrace are pale, arched Ayleid stone. The great door at the end of the royal hall opens only to the knights' tune. In the heart of Murkwood, with the forest of full-grown Hist round it. The largest dead city in the marsh, and it answers to music.",
+     "tier": "EXTRAPOLATED"
     },
     {
-     "id": "flat-pad",
-     "radius_m": 120,
-     "why": "the lower town and the square"
+     "aspect": "people",
+     "text": "The city is dead. Five Unbound camp in the royal hall. The knights' dead are many. The Kothringi worshipped Z'en with Dibella, Mara and Kynareth, the mothers of the Around-us. Their knights' door opens to four chimes, one for each of those gods, struck in the order of the knights' hymn.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "economy",
+     "text": "It was the seat of the knights and a city of music and craft. Now nothing comes out of it, and the Root-Folk do not go in.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "present",
+     "text": "Orestheia is a dead Kothringi city on a rise of firm ground among drowned marsh, about 1.2 km south-east of Helstrom in a straight line, past the warden post of Ixu-Maan and the old egg station of Gaxu-Reet. No road reaches it, and the nearest boat stop is at Julo, about 560 m away across the marsh. The one way in that a traveller can follow is a broken stone causeway, a path of fallen slabs and no road, which runs to it through the drowned ground from the river junction at Gaxu-Reet. Orestheia has stood empty of the living since the flu. The knights' dead walk its streets and lie on their biers below. A rearguard of the Unbound has camped in the royal hall, in front of the great door they cannot open. A knight's journal page lies in one of the round houses and tells of the last days of the flu. One of the Unbound's packs holds their note about the door. The kings' tablet stands beside the second seal-stone in the vault. A Kothringi knight's enchanted arms lie in the kings' hoard. The main quest's great ruin: streets of knights, chime locks and a kings' vault.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "history",
+     "text": "The Kothringi built Orestheia on the stone of an older Ayleid town, as they built Zuuk. Their knights, who also served in Gideon's Imperial garrison, made it their seat and played their music in its galleries. When the Knahaten Flu came in 2E 560 the knights carried a seal-stone of the last Argonian king home and sealed it in the kings' vault behind a door of chimes. Then the flu killed them in their halls. The Kothringi set each house a step above the last, so that every roof was in the king's sight.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "dangers",
+     "text": "The knights' restless dead walk the streets in twos and threes and attack on sight. The Unbound rearguard guards the royal hall. A wrong chime at the great door wakes the dead who lie on biers in the side hall. Below, the chime galleries hold more of the dead, the undercroft is half flooded with slaughterfish in its deep water, and the knight-captain's wraith stands in the kings' vault.",
+     "tier": "EXTRAPOLATED"
+    }
+   ],
+   "lore": [
+    {
+     "rests": "kothringi.md section 5: \"Where a Kothringi place stands on Ayleid stone (Zuuk in canon; the capital in our story), the player first sees the round Kothringi roofs and chimes above, then finds the pale arches only on going down.\""
+    },
+    {
+     "source": {
+      "kind": "map",
+      "title": "PT3-map-Black_Marsh.png",
+      "locator": "cell -4,-1 (not marked on the map: ours)"
+     }
+    },
+    {
+     "source": {
+      "kind": "reasoning",
+      "title": "the story lane's needs for the capital and Kyrenos",
+      "locator": "~/.argonia/state/story-128b.md, For the places lane; story/design/quests/lines/main-plot.md q15"
+     }
+    },
+    {
+     "source": {
+      "kind": "extrapolation",
+      "title": "the Kothringi dossier",
+      "locator": "story/lore/topics/kothringi.md"
+     }
+    },
+    {
+     "source": {
+      "kind": "dossier",
+      "title": "The Argonian Account, Book IV: the vast complicated ruins of the Kothringi capitals",
+      "locator": "story/lore/topics/lost-peoples.md"
+     }
     }
    ],
    "gives": [
@@ -139,236 +186,56 @@
      "count": 1
     }
    ],
-   "at": {
-    "px": 1660.0,
-    "py": 1420.0,
-    "cell_x": -4,
-    "cell_y": -1,
-    "world_x": -28672.0,
-    "world_y": -4096.0,
-    "symbol_id": "icon.kothringi-ruin",
-    "place_kind_id": "kothringi-ruin",
-    "why": "ours, not on the map: the Kothringi capital of the main quest (owner #128, option B), on lethal ground in the heart of Murkwood; cell (-4,-1), 1,231 m in a straight line from Helstrom's centre, 347 m from Gaxu-Reet and 615 m from Ixu-Maan, measured from the database's world positions"
-   },
-   "notes": [
+   "quest_needs": [
     {
-     "aspect": "overview",
-     "text": "Orestheia is a dead Kothringi city on a rise of firm ground among drowned marsh, about 1.2 km south-east of Helstrom in a straight line, past the warden post of Ixu-Maan and the old egg station of Gaxu-Reet. No road reaches it, and the nearest boat stop is at Julo, about 560 m away across the marsh. The one way in that a traveller can follow is a broken stone causeway, a path of fallen slabs and no road, which runs to it through the drowned ground from the river junction at Gaxu-Reet.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "map",
-       "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -4,-1 (not marked on the map: ours)"
-      },
-      {
-       "kind": "reasoning",
-       "title": "the story lane's needs for the capital and Kyrenos",
-       "locator": "~/.argonia/state/story-128b.md, For the places lane; story/design/quests/lines/main-plot.md q15"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "the Kothringi dossier",
-       "locator": "story/lore/topics/kothringi.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "The Argonian Account, Book IV: the vast complicated ruins of the Kothringi capitals",
-       "locator": "story/lore/topics/lost-peoples.md"
-      }
-     ]
-    },
-    {
-     "aspect": "history",
-     "text": "The Kothringi built Orestheia on the stone of an older Ayleid town, as they built Zuuk. Their knights, who also served in Gideon's Imperial garrison, made it their seat and played their music in its galleries. When the Knahaten Flu came in 2E 560 the knights carried a seal-stone of the last Argonian king home and sealed it in the kings' vault behind a door of chimes. Then the flu killed them in their halls.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "map",
-       "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -4,-1 (not marked on the map: ours)"
-      },
-      {
-       "kind": "reasoning",
-       "title": "the story lane's needs for the capital and Kyrenos",
-       "locator": "~/.argonia/state/story-128b.md, For the places lane; story/design/quests/lines/main-plot.md q15"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "the Kothringi dossier",
-       "locator": "story/lore/topics/kothringi.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "The Argonian Account, Book IV: the vast complicated ruins of the Kothringi capitals",
-       "locator": "story/lore/topics/lost-peoples.md"
-      }
-     ]
-    },
-    {
-     "aspect": "present",
-     "text": "Orestheia has stood empty of the living since the flu. The knights' dead walk its streets and lie on their biers below. A rearguard of the Unbound has camped in the royal hall, in front of the great door they cannot open.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "map",
-       "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -4,-1 (not marked on the map: ours)"
-      },
-      {
-       "kind": "reasoning",
-       "title": "the story lane's needs for the capital and Kyrenos",
-       "locator": "~/.argonia/state/story-128b.md, For the places lane; story/design/quests/lines/main-plot.md q15"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "the Kothringi dossier",
-       "locator": "story/lore/topics/kothringi.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "The Argonian Account, Book IV: the vast complicated ruins of the Kothringi capitals",
-       "locator": "story/lore/topics/lost-peoples.md"
-      }
-     ]
-    },
-    {
-     "aspect": "people",
-     "text": "The city is dead. Five Unbound camp in the royal hall. The knights' dead are many.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "map",
-       "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -4,-1 (not marked on the map: ours)"
-      },
-      {
-       "kind": "reasoning",
-       "title": "the story lane's needs for the capital and Kyrenos",
-       "locator": "~/.argonia/state/story-128b.md, For the places lane; story/design/quests/lines/main-plot.md q15"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "the Kothringi dossier",
-       "locator": "story/lore/topics/kothringi.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "The Argonian Account, Book IV: the vast complicated ruins of the Kothringi capitals",
-       "locator": "story/lore/topics/lost-peoples.md"
-      }
-     ]
-    },
-    {
-     "aspect": "economy",
-     "text": "It was the seat of the knights and a city of music and craft. Now nothing comes out of it, and the Root-Folk do not go in.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "map",
-       "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -4,-1 (not marked on the map: ours)"
-      },
-      {
-       "kind": "reasoning",
-       "title": "the story lane's needs for the capital and Kyrenos",
-       "locator": "~/.argonia/state/story-128b.md, For the places lane; story/design/quests/lines/main-plot.md q15"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "the Kothringi dossier",
-       "locator": "story/lore/topics/kothringi.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "The Argonian Account, Book IV: the vast complicated ruins of the Kothringi capitals",
-       "locator": "story/lore/topics/lost-peoples.md"
-      }
-     ]
-    },
-    {
-     "aspect": "faith",
-     "text": "The Kothringi worshipped Z'en with Dibella, Mara and Kynareth, the mothers of the Around-us. Their knights' door opens to four chimes, one for each of those gods, struck in the order of the knights' hymn.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "map",
-       "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -4,-1 (not marked on the map: ours)"
-      },
-      {
-       "kind": "reasoning",
-       "title": "the story lane's needs for the capital and Kyrenos",
-       "locator": "~/.argonia/state/story-128b.md, For the places lane; story/design/quests/lines/main-plot.md q15"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "the Kothringi dossier",
-       "locator": "story/lore/topics/kothringi.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "The Argonian Account, Book IV: the vast complicated ruins of the Kothringi capitals",
-       "locator": "story/lore/topics/lost-peoples.md"
-      }
-     ]
-    },
-    {
-     "aspect": "dangers",
-     "text": "The knights' restless dead walk the streets in twos and threes and attack on sight. The Unbound rearguard guards the royal hall. A wrong chime at the great door wakes the dead who lie on biers in the side hall. Below, the chime galleries hold more of the dead, the undercroft is half flooded with slaughterfish in its deep water, and the knight-captain's wraith stands in the kings' vault.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "map",
-       "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -4,-1 (not marked on the map: ours)"
-      },
-      {
-       "kind": "reasoning",
-       "title": "the story lane's needs for the capital and Kyrenos",
-       "locator": "~/.argonia/state/story-128b.md, For the places lane; story/design/quests/lines/main-plot.md q15"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "the Kothringi dossier",
-       "locator": "story/lore/topics/kothringi.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "The Argonian Account, Book IV: the vast complicated ruins of the Kothringi capitals",
-       "locator": "story/lore/topics/lost-peoples.md"
-      }
-     ]
-    },
-    {
-     "aspect": "hooks",
-     "text": "A knight's journal page lies in one of the round houses and tells of the last days of the flu. One of the Unbound's packs holds their note about the door. The kings' tablet stands beside the second seal-stone in the vault. A Kothringi knight's enchanted arms lie in the kings' hoard.",
-     "tier": "EXTRAPOLATED",
-     "sources": [
-      {
-       "kind": "map",
-       "title": "PT3-map-Black_Marsh.png",
-       "locator": "cell -4,-1 (not marked on the map: ours)"
-      },
-      {
-       "kind": "reasoning",
-       "title": "the story lane's needs for the capital and Kyrenos",
-       "locator": "~/.argonia/state/story-128b.md, For the places lane; story/design/quests/lines/main-plot.md q15"
-      },
-      {
-       "kind": "extrapolation",
-       "title": "the Kothringi dossier",
-       "locator": "story/lore/topics/kothringi.md"
-      },
-      {
-       "kind": "dossier",
-       "title": "The Argonian Account, Book IV: the vast complicated ruins of the Kothringi capitals",
-       "locator": "story/lore/topics/lost-peoples.md"
-      }
-     ]
+     "asked_by": [
+      "its stories"
+     ],
+     "needs": "A door from the kings' vault to the lower town that opens from the vault side only."
     }
    ],
-   "culture_id": "forest-green"
+   "made": {
+    "method": "kit",
+    "family": "Kothringi ruin",
+    "shape": "pyramid",
+    "crown": "the royal hall's broken dome over all",
+    "outline": "M0,150,6;d-60,9,6,0;d-48,10,6,2;d-36,11,7,3;d36,11,7,3;d48,10,6,2;d60,9,6,0;b0,48,9,4;d0,30,17,13;-c5,8,11,20",
+    "materials": "Streets of round domed stone houses climbing to a royal hall on a terrace. Carved Kothringi stone, bronze and tin chimes, Ayleid stone below.",
+    "kits": [
+     {
+      "kit": "kothringi-stone"
+     },
+     {
+      "kit": "kothringi-deep"
+     },
+     {
+      "kit": "ayleid-white"
+     }
+    ],
+    "interiors": "About seven interiors. They are three or four round houses of the lower town, the knights' barracks hall, the royal hall and the vault below it. They go from cottage to palace, and under the palace the stone turns from Kothringi to Ayleid.",
+    "brief": "Stance: Drowned forest. Tradition: The Kothringi kings and their knights, over an Ayleid city."
+   },
+   "influences": [
+    {
+     "faction": "none",
+     "role": "governs",
+     "what": "a dead city; nobody rules it",
+     "tier": "EXTRAPOLATED",
+     "source": "story/lore/topics/kothringi.md"
+    }
+   ],
+   "terrain_needs": [
+    {
+     "id": "rise",
+     "radius_m": 150,
+     "why": "the city stands on firm ground above the drowned marsh"
+    },
+    {
+     "id": "flat-pad",
+     "radius_m": 120,
+     "why": "the lower town and the square"
+    }
+   ]
   }
  ]
 }

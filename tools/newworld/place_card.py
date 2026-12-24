@@ -58,7 +58,7 @@ def card(place: dict, danger: dict, gives: list[dict], notes: list[dict], source
     for g in gives:
         out.append(f"  gives: {g['give_kind_id']} x{g.get('count')}: {g.get('detail')}")
     for n in notes:
-        if mine is not None or n["aspect_id"] in ("hooks", "look", "dangers", "source"):
+        if mine is not None or n["aspect_id"] in ("present", "look", "dangers"):
             out.append(f"  {n['aspect_id']}: {n['text']}")
     for s in sorted(sources, key=lambda r: r["rank"]):
         sp = src.get(s["source_place_id"], {})

@@ -7,8 +7,7 @@ from tools.newworld import outlines, place_designs as pd
 
 
 def design(pid, outline, **kw):
-    return {"place_id": pid, "method": "drafted", "family": "f", "shape": "dome", "crown": pid, "stance": "s", "silhouette": "s",
-            "outline": outline, **kw}
+    return {"place_id": pid, "method": "drafted", "family": "f", "shape": "dome", "crown": pid, "look": "s", "outline": outline, **kw}
 
 
 def at(*ids):
@@ -42,18 +41,19 @@ def test_a_place_without_a_design_is_caught():
 def test_our_copy_of_the_register_takes_its_rows_and_our_places(tmp_path):
     kits = [{"id": "x", "name": "Ex", "kind": "family", "places": ["gone", "drawn"], "owed": [1], "state": "planned"},
             {"id": "town", "name": "Town", "kind": "city", "places": ["new"]}]
-    d = [design("new", "d0,20,9", method="kit", kit="x (the z set)"), design("gone", "d0,20,9", method="kit", kit="y")]
+    d = [design("new", "d0,20,9", method="kit", kits=[{"kit": "x", "part": "the z set"}]), design("gone", "d0,20,9", method="kit", kits=[{"kit": "y"}])]
     out = tmp_path / "kits.jsonl"
     assert pd.sync_kits(d, kits, out) == 2 and pd.sync_kits(d, kits, out) == 0
-    x, town = pd.rows(out)
+    x, town = pd.lines(out)
     assert x == {"id": "x", "name": "Ex", "kind": "family", "places": ["drawn", "new"], "state": "planned"}
     assert town["places"] == ["new"]                             # a city's row says its own places
 
 
-def test_a_kit_places_notes_come_from_its_design():
-    d = design("a", "d0,20,9", form="F.", landmark="L.", kit="x, y (z set)")
-    assert pd.look(d) == "s F. L."
-    assert pd.source_note(d, {"x": "Ex", "y": "Why"}).startswith("Built custom from the kits Ex and Why with its z set")
+def test_what_a_place_is_built_from_is_its_note_or_else_its_kits():
+    kits = [{"kit": "x"}, {"kit": "y", "part": "z set"}]
+    assert pd.source_note({"kits": kits}, {"x": "Ex", "y": "Why"}) == "Built custom from the kits Ex and Why with its z set."
+    assert pd.source_note({"kits": kits, "source_note": "From a wreck."}, {}) == "From a wreck."
+    assert pd.source_note({}, {}) is None
 
 
 @pytest.mark.parametrize("up", ["z", "y"])
@@ -73,7 +73,7 @@ def test_a_built_place_is_compared_with_its_design(tmp_path, up):
 
 
 def test_a_kit_place_says_what_its_interiors_are():
-    d = design("a", "d0,20,9", method="kit", kit="k")
+    d = design("a", "d0,20,9", method="kit", kits=[{"kit": "k"}])
     assert any("interiors is empty" in e for e in pd.check([d], at("a"), {"k"}))
     assert not any("interiors" in e for e in pd.check([d | {"interiors": "Three interiors, a hall and two homes. A boat hangs in each."}], at("a"), {"k"}))
 

@@ -1,7 +1,7 @@
 """Outlines: every place of the province as the black shape a player sees against the sky, drawn from its
 masses at one scale and compared pair by pair.
 
-A place's `outline` in newworld/sources/styles/place_designs.jsonl is a short text of masses, `;` between them:
+A place's `outline` (its record's `made`, docs/design/place-record.md) is a short text of masses, `;` between them:
 a letter for the form, then x, width, height and what the form needs, in metres (x is the middle; the last base
 height `z` is what the mass stands on; `-` in front cuts the form out). The forms are in FORMS below.
 

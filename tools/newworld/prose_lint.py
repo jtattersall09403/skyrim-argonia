@@ -147,12 +147,16 @@ def main(argv=None) -> int:
         print(f"{len(now)} prose fields to {a.dump}")
         return 0
     old = base_sentences(a.base) if a.base else set()
+    from tools.newworld import place_record
+    stands = place_record.kept()        # signed off by the owner, word for word: its hits are only listed
     todo = {k: t for k, t in now.items() if not a.base or any(x not in old for x in sentences(t))}
     lint = _lint()
     rows, hard_n = [], 0
     for k, t in todo.items():
-        path, _, field = k.split("|", 2)
+        path, who, field = k.split("|", 2)
         hard, warn = hits(lint, field, t, path.startswith(PLACES))
+        if a.base and who in stands:
+            hard, warn = [], hard + warn
         hard_n += bool(hard)
         if hard or warn:
             rows.append({"key": k, "hard": hard, "warn": warn, "text": t})

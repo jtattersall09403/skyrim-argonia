@@ -28,18 +28,16 @@ from tools.places.stock import split
 STOCK = split.STOCK
 
 
-NOT_WORLD = {"source"}      # a note on the source place a draft is carried from, not a fact of the world
 NEG = re.compile(r"\b(no|not|never|without|nor|none|least|refused)\b", re.I)
 
 
 def record_text(w, pid: str) -> list[tuple[str, str]]:
     """(where, sentence) of everything the place record says of the world in words: its name, map label, summary,
-    holder, aliases and notes (the source note aside), one sentence at a time."""
+    holder, aliases and notes, one sentence at a time."""
     p = w.get("place", pid)
     out = [(f"place.{c}", getattr(p, c)) for c in ("name", "map_label", "summary", "held_by") if getattr(p, c, None)]
     out += [("place_alias", a.alias) for a in w.rows("place_alias", place_id=pid)]
-    out += [(f"place_note.{n.aspect_id}", n.text) for n in w.rows("place_note", place_id=pid)
-            if n.aspect_id not in NOT_WORLD]
+    out += [(f"place_note.{n.aspect_id}", n.text) for n in w.rows("place_note", place_id=pid)]
     return [(where, s.strip()) for where, t in out for s in re.split(r"(?<=[.;!?])\s+", t) if s.strip()]
 
 

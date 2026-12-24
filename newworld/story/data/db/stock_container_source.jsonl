@@ -392,7 +392,7 @@
 {"place_id":"gideon","space_id":"exterior","ref_id":"LAYFF731E8ACAPLACE","source_id":"cite-person-gideon-jtetgsppcabyxbf660a51d1fhx"}
 {"place_id":"giovesse","space_id":"Gaol","ref_id":"giovesse.342J0SYVE1DH3HAF8EGCZWM242","source_id":"cite-place-give-giovesse-0"}
 {"place_id":"giovesse","space_id":"Gaol","ref_id":"giovesse.342J0SYVE1DH3HAF8EGCZWM242","source_id":"cite-place-note-giovesse-economy"}
-{"place_id":"giovesse","space_id":"Gaol","ref_id":"giovesse.342J0SYVE1DH3HAF8EGCZWM242","source_id":"cite-place-note-giovesse-hooks"}
+{"place_id":"giovesse","space_id":"Gaol","ref_id":"giovesse.342J0SYVE1DH3HAF8EGCZWM242","source_id":"cite-place-note-giovesse-present"}
 {"place_id":"giovesse","space_id":"Gaol","ref_id":"giovesse.342J0SYVE1DH3HAF8EGCZWM242","source_id":"cite-place-wealth-giovesse"}
 {"place_id":"giovesse","space_id":"Outshut2","ref_id":"giovesse.9J81BB0SG3XXV5PGZ7H30E755K","source_id":"cite-person-giovesse-bvsnyt4hnpg6asexpre99wpqec"}
 {"place_id":"giovesse","space_id":"Outshut2","ref_id":"giovesse.9J81BB0SG3XXV5PGZ7H30E755K","source_id":"cite-place-wealth-giovesse"}
@@ -550,7 +550,7 @@
 {"place_id":"imperial-ruin-m7-m61","space_id":"exterior","ref_id":"LAY5AF7FECF6CPLACE","source_id":"cite-place-note-imperial-ruin-m7-m61-conflict"}
 {"place_id":"imperial-ruin-m7-m61","space_id":"exterior","ref_id":"LAY9713AD0874PLACE","source_id":"cite-place-note-imperial-ruin-m7-m61-economy"}
 {"place_id":"imperial-ruin-m7-m61","space_id":"exterior","ref_id":"imperial-ruin-m7-m61.8G1FYS2JHRKEDV01R1WDKPBS5C","source_id":"cite-place-give-imperial-ruin-m7-m61-2"}
-{"place_id":"imperial-ruin-m7-m61","space_id":"exterior","ref_id":"imperial-ruin-m7-m61.8G1FYS2JHRKEDV01R1WDKPBS5C","source_id":"cite-place-note-imperial-ruin-m7-m61-hooks"}
+{"place_id":"imperial-ruin-m7-m61","space_id":"exterior","ref_id":"imperial-ruin-m7-m61.8G1FYS2JHRKEDV01R1WDKPBS5C","source_id":"cite-place-note-imperial-ruin-m7-m61-present"}
 {"place_id":"jal-veesa","space_id":"AltenBunkhouse","ref_id":"King of the Murkmire.esp:0F278B","source_id":"cite-place-wealth-jal-veesa"}
 {"place_id":"jal-veesa","space_id":"AltenBunkhouse","ref_id":"King of the Murkmire.esp:0F7B07","source_id":"cite-person-jal-veesa-1zd5fp21nh5g9gmn9pejnwe58e"}
 {"place_id":"jal-veesa","space_id":"AltenBunkhouse","ref_id":"King of the Murkmire.esp:0F7B07","source_id":"cite-place-wealth-jal-veesa"}
@@ -586,7 +586,7 @@
 {"place_id":"nenria","space_id":"exterior","ref_id":"nenria.CASK","source_id":"cite-place-note-nenria-present"}
 {"place_id":"nenria","space_id":"exterior","ref_id":"nenria.PACK","source_id":"cite-place-note-nenria-present"}
 {"place_id":"outpost-m11-m63","space_id":"exterior","ref_id":"outpost-m11-m63.LOOK028PLACE","source_id":"cite-place-give-outpost-m11-m63-3"}
-{"place_id":"outpost-m11-m63","space_id":"exterior","ref_id":"outpost-m11-m63.LOOK028PLACE","source_id":"cite-place-note-outpost-m11-m63-hooks"}
+{"place_id":"outpost-m11-m63","space_id":"exterior","ref_id":"outpost-m11-m63.LOOK028PLACE","source_id":"cite-place-note-outpost-m11-m63-present"}
 {"place_id":"outpost-m11-m63","space_id":"exterior","ref_id":"outpost-m11-m63.LOOK030PLACE","source_id":"cite-place-give-outpost-m11-m63-0"}
 {"place_id":"outpost-m11-m63","space_id":"exterior","ref_id":"outpost-m11-m63.LOOK030PLACE","source_id":"cite-place-note-outpost-m11-m63-economy"}
 {"place_id":"outpost-m13-m65","space_id":"01dock3to4","ref_id":"Black Marsh.esm:1BEAF9","source_id":"cite-place-note-outpost-m13-m65-present"}
@@ -594,7 +594,7 @@
 {"place_id":"outpost-m13-m65","space_id":"01dock3to4","ref_id":"Black Marsh.esm:1BEB52","source_id":"cite-place-wealth-outpost-m13-m65"}
 {"place_id":"outpost-m13-m65","space_id":"AshgateHut","ref_id":"outpost-m13-m65.LOOK034PLACE","source_id":"cite-person-outpost-m13-m65-vd51zd4gp90n4wygpgw43d7ppc"}
 {"place_id":"outpost-m13-m65","space_id":"AshgateHut","ref_id":"outpost-m13-m65.LOOK034PLACE","source_id":"cite-place-give-outpost-m13-m65-5"}
-{"place_id":"outpost-m13-m65","space_id":"AshgateHut","ref_id":"outpost-m13-m65.LOOK034PLACE","source_id":"cite-place-note-outpost-m13-m65-hooks"}
+{"place_id":"outpost-m13-m65","space_id":"AshgateHut","ref_id":"outpost-m13-m65.LOOK034PLACE","source_id":"cite-place-note-outpost-m13-m65-present"}
 {"place_id":"outpost-m13-m65","space_id":"AshgateHut","ref_id":"outpost-m13-m65.LOOK034PLACE","source_id":"cite-place-wealth-outpost-m13-m65"}
 {"place_id":"outpost-m13-m65","space_id":"AshgateHut","ref_id":"outpost-m13-m65.LOOK034PLACE","source_id":"cite-story-design-quests-lines-main-plot-md"}
 {"place_id":"outpost-m6-m66","space_id":"RoomOfHands","ref_id":"outpost-m6-m66.DEADMANPLACE","source_id":"cite-place-note-outpost-m6-m66-look"}

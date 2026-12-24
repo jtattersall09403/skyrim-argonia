@@ -59,7 +59,7 @@
      "text": "I need a word taken into Thorn by somebody who does not wear my colours. It would have to go round by the fields and not through this gate.",
      "tier": "AGENT_INVENTED",
      "cites": [
-      "place_note:fort-thornmoth/hooks"
+      "place_note:fort-thornmoth/present"
      ]
     }
    ],
@@ -110,7 +110,7 @@
      "cites": [
       "place_note:fort-thornmoth/people",
       "place_give:fort-thornmoth/0",
-      "place_note:fort-thornmoth/hooks"
+      "place_note:fort-thornmoth/present"
      ]
     },
     {
@@ -118,7 +118,7 @@
      "text": "Somebody has been into my locked store. The lock is whole, so whoever it was had a key.",
      "tier": "AGENT_INVENTED",
      "cites": [
-      "place_note:fort-thornmoth/hooks"
+      "place_note:fort-thornmoth/present"
      ]
     }
    ],

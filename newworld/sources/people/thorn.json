@@ -368,7 +368,7 @@
      "text": "There is a wreck down the coast whose log names families of this city. I will pay for that log, and I will pay more if it is still sealed.",
      "tier": "AGENT_INVENTED",
      "cites": [
-      "place_note:shipwreck-32-m62/hooks"
+      "place_note:shipwreck-32-m62/present"
      ]
     }
    ],
@@ -431,7 +431,7 @@
      "text": "I am hearing the case of the Threeth and Vaxeel families this week. Each of them says that a grandmother of theirs was standing in the same field when the Dres fell.",
      "tier": "AGENT_INVENTED",
      "cites": [
-      "place_note:thorn/hooks"
+      "place_note:thorn/present"
      ]
     }
    ],
@@ -620,9 +620,9 @@
      "text": "His grandmother was cutting saltrice for the Dres on the day they fell and stayed on the field she stood in. He owns it still, and four more besides.",
      "tier": "AGENT_INVENTED",
      "cites": [
-      "place_note:thorn/hooks",
       "place_note:thorn/present",
-      "place_note:ysan/hooks"
+      "place_note:thorn/present",
+      "place_note:ysan/present"
      ]
     },
     {
@@ -630,7 +630,7 @@
      "text": "I paid for carved lintels from Ysan in the spring and have not seen one of them. Somewhere between Tsonac and my gate there is a thief with very good stone.",
      "tier": "AGENT_INVENTED",
      "cites": [
-      "place_note:ysan/hooks"
+      "place_note:ysan/present"
      ]
     }
    ],
@@ -720,7 +720,7 @@
      "text": "Her grandmother stood in the same field as the Threeths' grandmother on the same day, and she has found a man of a hundred and nine who heard both of them tell it. The Vaxeels own the smaller half of what they claim.",
      "tier": "AGENT_INVENTED",
      "cites": [
-      "place_note:thorn/hooks",
+      "place_note:thorn/present",
       "place_note:thorn/present"
      ]
     }
@@ -769,7 +769,7 @@
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:thorn/economy",
-      "place_note:thorn/hooks"
+      "place_note:thorn/present"
      ]
     }
    ],
@@ -811,7 +811,7 @@
      "text": "She has been taught to recite her great-grandmother's story by heart in case the Vicecanons ask her for it. She thinks that Threeth's grandson is funny and is not allowed to speak to him.",
      "tier": "AGENT_INVENTED",
      "cites": [
-      "place_note:thorn/hooks"
+      "place_note:thorn/present"
      ]
     }
    ],
@@ -1002,7 +1002,7 @@
      "tier": "AGENT_INVENTED",
      "cites": [
       "story/design/quests/lines/chainbreakers-newworld.md",
-      "place_note:thorn/hooks"
+      "place_note:thorn/present"
      ]
     }
    ],
@@ -1288,7 +1288,7 @@
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_give:thorn/2",
-      "place_note:balormaak/hooks"
+      "place_note:balormaak/present"
      ]
     },
     {
@@ -1296,7 +1296,7 @@
      "text": "There is a chest of old Velothi bronze hanging in one of the cabins under Balormaak. Bring it to me and I will pay you better than any of the relic sellers.",
      "tier": "AGENT_INVENTED",
      "cites": [
-      "place_note:balormaak/hooks"
+      "place_note:balormaak/present"
      ]
     }
    ],
@@ -1515,7 +1515,7 @@
      "text": "He came from Tear with one crate of moon sugar and has never been short of friends at a gate since. He sleeps over the hide store because the smell keeps the guards from calling.",
      "tier": "AGENT_INVENTED",
      "cites": [
-      "place_note:thorn/hooks",
+      "place_note:thorn/present",
       "place_give:thorn/16"
      ]
     }
@@ -1617,10 +1617,10 @@
      "text": "He sells ancestral bronze and ash-glass to the people whose ancestors made it. He was a priest of the Temple for one year and still says a prayer over each urn before he prices it.",
      "tier": "AGENT_INVENTED",
      "cites": [
-      "place_note:thorn/hooks",
-      "place_note:bala-karag/hooks",
-      "place_note:virtluush/hooks",
-      "place_note:kharraluhl/hooks"
+      "place_note:thorn/present",
+      "place_note:bala-karag/present",
+      "place_note:virtluush/present",
+      "place_note:kharraluhl/present"
      ]
     },
     {
@@ -1628,7 +1628,7 @@
      "text": "A crew went down at Kharraluhl a fortnight ago with my lamps and my rope. None of them has come up, and nobody else will go in after them.",
      "tier": "AGENT_INVENTED",
      "cites": [
-      "place_note:kharraluhl/hooks"
+      "place_note:kharraluhl/present"
      ]
     }
    ],
@@ -1674,8 +1674,8 @@
      "text": "She missed the last trip to Kharraluhl because she broke her arm, and her brother went in her place. He has not come up.",
      "tier": "AGENT_INVENTED",
      "cites": [
-      "place_note:kharraluhl/hooks",
-      "place_note:thorn/hooks"
+      "place_note:kharraluhl/present",
+      "place_note:thorn/present"
      ]
     }
    ],
@@ -1717,8 +1717,8 @@
      "text": "She has outlived two husbands, a daughter and the Tribunal. Her family's ancestor mask was hidden in the shrine under Kharraluhl during the Arnesian War, and she wants it on her wall before she dies.",
      "tier": "AGENT_INVENTED",
      "cites": [
-      "place_note:thorn/faith",
-      "place_note:kharraluhl/hooks",
+      "place_note:thorn/people",
+      "place_note:kharraluhl/present",
       "place_note:thorn/history"
      ]
     }
@@ -1761,7 +1761,7 @@
      "text": "He tends the shrine of Saint Roris, a trader whose killing started a war, in a city descended from both sides of it. Argonians leave offerings there as well, and he has never asked them why.",
      "tier": "AGENT_INVENTED",
      "cites": [
-      "place_note:thorn/faith",
+      "place_note:thorn/people",
       "place_give:thorn/19",
       "place_note:thorn/history"
      ]
@@ -1809,7 +1809,7 @@
      "text": "She stitches cut feet and saltrice rash for anyone who climbs the steps, whether they pray or not. She was a battle healer once and will not say for whom.",
      "tier": "AGENT_INVENTED",
      "cites": [
-      "place_note:thorn/faith",
+      "place_note:thorn/people",
       "place_note:thorn/people"
      ]
     }
@@ -1852,8 +1852,8 @@
      "text": "His parents in Tear gave him to the Temple when they could not feed him. He sweeps the shrine court and is learning to read from the inscriptions in it.",
      "tier": "AGENT_INVENTED",
      "cites": [
-      "place_note:thorn/faith",
-      "place_note:thorn/overview"
+      "place_note:thorn/people",
+      "place_note:thorn/present"
      ]
     }
    ],
@@ -1895,7 +1895,7 @@
      "text": "He came out from Cyrodiil to a chapel with forty worshippers and now has six. He lets the rooms next door to pay for candles.",
      "tier": "AGENT_INVENTED",
      "cites": [
-      "place_note:thorn/faith",
+      "place_note:thorn/people",
       "place_note:thorn/people"
      ]
     }
@@ -1938,7 +1938,7 @@
      "text": "She sells incense to the Temple, candles to the Nine and lamp oil to the Argonians for the Hist, and says that the gods have never once complained of sharing a shop.",
      "tier": "AGENT_INVENTED",
      "cites": [
-      "place_note:thorn/faith",
+      "place_note:thorn/people",
       "place_note:thorn/economy"
      ]
     }
@@ -1981,8 +1981,8 @@
      "text": "She paid for a whole barge of pots at Inoja and it never came down the river. She is said to have bought the secret of a certain red dye, and she changes the subject when anyone brings it up.",
      "tier": "AGENT_INVENTED",
      "cites": [
-      "place_note:inoja/hooks",
-      "place_note:aroxhu/hooks",
+      "place_note:inoja/present",
+      "place_note:aroxhu/present",
       "place_note:badal/economy"
      ]
     },
@@ -1991,7 +1991,7 @@
      "text": "I paid for a barge of pots at Inoja and it never arrived. A barge does not get lost on a river with two banks.",
      "tier": "AGENT_INVENTED",
      "cites": [
-      "place_note:inoja/hooks"
+      "place_note:inoja/present"
      ]
     }
    ],
@@ -2039,7 +2039,7 @@
      "cites": [
       "place_note:ysan/economy",
       "place_note:ayiin/economy",
-      "place_note:mine-25-m68/hooks",
+      "place_note:mine-25-m68/present",
       "place_note:thorn/economy"
      ]
     },
@@ -2048,7 +2048,7 @@
      "text": "One of my carts was found smashed at the foot of the quarry track. The blocks were all there and the driver was not.",
      "tier": "AGENT_INVENTED",
      "cites": [
-      "place_note:mine-25-m68/hooks"
+      "place_note:mine-25-m68/present"
      ]
     }
    ],
@@ -2419,7 +2419,7 @@
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:thorn/people",
-      "place_note:thorn/faith"
+      "place_note:thorn/people"
      ]
     }
    ],
@@ -2461,8 +2461,8 @@
      "text": "Her great-grandfather bought captives in Thorn, and she lets rooms to the descendants of some of them. She is looking for the family of a runaway he never caught and says that it is to make amends.",
      "tier": "AGENT_INVENTED",
      "cites": [
-      "place_note:thorn/hooks",
-      "place_note:shipwreck-32-m62/hooks",
+      "place_note:thorn/present",
+      "place_note:shipwreck-32-m62/present",
       "place_note:thorn/history"
      ]
     }
@@ -2509,7 +2509,7 @@
      "text": "He married into the Dravel name and has read every paper it left behind, which is more than his partner has done. He knows what she is afraid of finding because he found it years ago.",
      "tier": "AGENT_INVENTED",
      "cites": [
-      "place_note:thorn/hooks",
+      "place_note:thorn/present",
       "place_note:thorn/history"
      ]
     }
@@ -2561,7 +2561,7 @@
      "text": "The survey of the old Dres fields is gone from my shelf. Two families and a Vicecanon asked for it this month, and each of them was alone with it.",
      "tier": "AGENT_INVENTED",
      "cites": [
-      "place_note:thorn/hooks",
+      "place_note:thorn/present",
       "place_note:thorn/present"
      ]
     }
@@ -2698,7 +2698,7 @@
      "cites": [
       "place_note:thorn/economy",
       "place_note:thorn/history",
-      "place_note:thorn/overview"
+      "place_note:thorn/present"
      ]
     }
    ],
@@ -2744,7 +2744,7 @@
       "place_give:thorn/0",
       "place_note:thorn/people",
       "story/design/quests/lines/main-plot.md",
-      "place_note:ovezza/hooks"
+      "place_note:ovezza/present"
      ]
     },
     {
@@ -2755,7 +2755,7 @@
       "place_give:thorn/0",
       "place_note:thorn/people",
       "story/design/quests/lines/main-plot.md",
-      "place_note:ovezza/hooks"
+      "place_note:ovezza/present"
      ]
     }
    ],
@@ -2846,7 +2846,7 @@
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:thorn/economy",
-      "place_note:thorn/hooks"
+      "place_note:thorn/present"
      ]
     }
    ],
@@ -2936,7 +2936,7 @@
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:shipwreck-32-m62/economy",
-      "place_note:shipwreck-32-m62/hooks"
+      "place_note:shipwreck-32-m62/present"
      ]
     }
    ],
@@ -3328,7 +3328,7 @@
      "text": "He is a hundred and nine by his own count, and as a boy he heard both the Threeth and the Vaxeel grandmothers tell how the field was shared out. His account changes with who is buying the drink.",
      "tier": "AGENT_INVENTED",
      "cites": [
-      "place_note:thorn/hooks",
+      "place_note:thorn/present",
       "place_note:thorn/history"
      ]
     }
@@ -3375,7 +3375,7 @@
      "text": "She has been listening to her partner's story of the field for sixty years and knows which parts are true. Nobody has asked her.",
      "tier": "AGENT_INVENTED",
      "cites": [
-      "place_note:thorn/hooks"
+      "place_note:thorn/present"
      ]
     }
    ],
@@ -4008,7 +4008,7 @@
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:thorn/dangers",
-      "place_note:thorn/overview",
+      "place_note:thorn/present",
       "place_note:thorn/people"
      ]
     },
@@ -4072,7 +4072,7 @@
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:thorn/dangers",
-      "place_note:thorn/overview",
+      "place_note:thorn/present",
       "place_note:thorn/people"
      ]
     }
@@ -4111,7 +4111,7 @@
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:thorn/dangers",
-      "place_note:thorn/overview",
+      "place_note:thorn/present",
       "place_note:thorn/people"
      ]
     }
@@ -4150,7 +4150,7 @@
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:thorn/dangers",
-      "place_note:thorn/overview",
+      "place_note:thorn/present",
       "place_note:thorn/people"
      ]
     }
@@ -4194,7 +4194,7 @@
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:thorn/dangers",
-      "place_note:thorn/overview",
+      "place_note:thorn/present",
       "place_note:thorn/people"
      ]
     }
@@ -4238,7 +4238,7 @@
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:thorn/dangers",
-      "place_note:thorn/overview",
+      "place_note:thorn/present",
       "place_note:thorn/people"
      ]
     }
@@ -4277,7 +4277,7 @@
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:thorn/dangers",
-      "place_note:thorn/overview",
+      "place_note:thorn/present",
       "place_note:thorn/people"
      ]
     }
@@ -4321,7 +4321,7 @@
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:thorn/dangers",
-      "place_note:thorn/overview",
+      "place_note:thorn/present",
       "place_note:thorn/people"
      ]
     }
@@ -4408,7 +4408,7 @@
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:thorn/dangers",
-      "place_note:thorn/overview",
+      "place_note:thorn/present",
       "place_note:thorn/people"
      ]
     }

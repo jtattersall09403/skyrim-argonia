@@ -20,7 +20,7 @@ Lore is cited by its file under `story/lore/`; **OURS** marks our own extrapolat
 How large a place is above the ground says nothing of how large it is below: a hut, a stump or a flag on a pole may stand
 over the biggest hall of its region (owner, chat, 2026-12-24: "somewhere with a small above ground presence can still have
 any size of underground presence as we desire, designed place by place"). What is under each minor place is written in
-one spot, the field `under` of its row in [place_designs.jsonl](../../newworld/sources/styles/place_designs.jsonl), with
+one spot, the field `under` of its [record](place-record.md), with
 its size and what the player walks through. Counted there on 2026-12-24, for the 232 places that have it:
 
 | Size | Rooms | Ways in | Places |

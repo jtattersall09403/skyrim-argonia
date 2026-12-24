@@ -62,7 +62,7 @@ def sources(root: Path = ROOT) -> list[Path]:
     out += [root / WORLD / f for f in WORLD_FILES if (root / WORLD / f).exists()]
     out += sorted((root / WORLD / "regions").glob("*.md"))
     if (root / STYLES).exists():   # each region page's "How they build" section is read from it
-        out += [root / STYLES, *(q for q in [root / STYLES.with_name("place_designs.jsonl")] if q.exists())]
+        out.append(root / STYLES)
     if (root / SPELLS).exists():
         out.append(root / SPELLS)
     out += record_files(root)

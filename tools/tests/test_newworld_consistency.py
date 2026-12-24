@@ -27,10 +27,9 @@ def place(pid, name, sym="s.village", pop=8, kind="village", **kw):
 def ctx(**over):
     P = {"a": place("a", "Alpha"), "b": place("b", "Beta", sym="s.town", pop=13, kind="town")}
     c = {"places": P, "place_ev": {k: f"place.jsonl:{i}" for i, k in enumerate(P, 1)},
-         "notes": {"a": {"look": ("Huts on posts. A Hist stands at the centre.", "place_note.jsonl:1"),
-                         "source": ("Its main source, Keeba (KotM), is a hamlet. Still to add: the pool of Hist sap.",
-                                    "place_note.jsonl:2")},
-                   "b": {"source": ("Its main source, Teeba (KotM), is a town, judged the closest match.", "place_note.jsonl:3")}},
+         "notes": {"a": {"look": ("Huts on posts. A Hist stands at the centre in its pool of sap.", "place_note.jsonl:1")}, "b": {}},
+         "source_note": {"a": "Its main source, Keeba (KotM), is a hamlet. Still to add: the reed boats.",
+                         "b": "Its main source, Teeba (KotM), is a town, judged the closest match."},
          "gives": {"a": [{"place_id": "a", "seq": 0, "give_kind_id": "trader-general", "detail": "a stall", "_ev": "place_give.jsonl:1"}]},
          "danger": {"a": {"disposition_id": "friendly", "_ev": "d:1"}, "b": {"disposition_id": "friendly", "_ev": "d:2"}},
          "place_source": {"a": [{"rank": 0, "source_place_id": "s1", "why": "kind", "score": 0.8, "_ev": "ps:1"}],
@@ -104,8 +103,7 @@ def test_ground_water_words_and_hist_sap():
             "a Hist pool worded as water, not sap"} <= got
     c = ctx(ground={"a": far, "b": far})
     c["places"]["a"]["summary"] = "A town built over the Ayleid ruin of Silyanorn."
-    c["notes"]["a"]["source"] = ("The marsh comes from the pool: Hist roots and bog beacons.", "n:2")
-    assert causes(c, "ground")[0] == set()  # "built over" a ruin; the source note's asset pool
+    assert causes(c, "ground")[0] == set()  # "built over" a ruin
     c["places"]["a"]["summary"] = "A port built over shallow water."
     c["notes"]["a"]["look"] = ("A Hist stands in the square's pond.", "n:1")
     got, _ = causes(c, "ground")
@@ -115,7 +113,7 @@ def test_ground_water_words_and_hist_sap():
 def test_source_note_against_source():
     assert causes(ctx(), "source")[0] == set()
     c = ctx()
-    c["notes"]["a"]["source"] = ("Its main source, Gagroth Farm (JtBM), is a farm with four buildings.", "n:2")
+    c["source_note"]["a"] = "Its main source, Gagroth Farm (JtBM), is a farm with four buildings."
     c["source_place"]["s1"]["culture_tags"] = "nordic"
     c["main"] = {"a", "b"}
     got, _ = causes(c, "source")
@@ -123,7 +121,7 @@ def test_source_note_against_source():
             "a main-quest place whose source is not judged"} <= got
     c = ctx()
     c["place_source"]["b"][0]["source_place_id"] = "s1"
-    c["notes"]["b"]["source"] = ("Its main source, Keeba (KotM), is a hamlet, judged the closest match.", "n:3")
+    c["source_note"]["b"] = "Its main source, Keeba (KotM), is a hamlet, judged the closest match."
     assert "a shared source whose note does not say how this adaptation differs" in causes(c, "source")[0]
 
 

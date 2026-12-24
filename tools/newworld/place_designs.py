@@ -1,11 +1,11 @@
 """How each place of the province is built and what its outline is: one design a place, and the proof that no two
 outlines are alike.
 
-Source (committed, the single truth): `newworld/sources/styles/place_designs.jsonl`, one row a place, written by hand
-to docs/design/province-silhouettes.md. A row's `method` says how the place is made: `kit` (custom from the kits in
-`kit`), `source` (a source place the owner allows), `drafted` (it stands already; its row describes it as it is) or
-`owner` (the owner's own concept art). Everything else that says how a place is built reads it from here: the place's
-building style (stylesdb), its look and source notes (build_db) and the kits' lists of places (`kits`, below).
+Source (committed, the single truth): the `made` part of the place's record (tools/newworld/place_record.py;
+docs/design/place-record.md). Its `method` says how the place is made: `kit` (custom from its `kits`), `source` (a source
+place the owner allows), `drafted` (it stands already) or `owner` (the owner's own concept art). Everything else that says
+how a place is built reads it from here: its building style (stylesdb), "Built from" (source_note) and the kits' lists of
+places (`kits`, below).
 
     python3 -m tools.newworld.place_designs check               every place designed, every row whole, outlines apart
     python3 -m tools.newworld.place_designs closest [-n 20]     the closest pairs, and the closest among neighbours
@@ -32,29 +32,17 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from tools.newworld import frame as f
-from tools.newworld import outlines
+from tools.newworld import outlines, place_record
 from tools.places import kit_table
 
-DESIGNS = f.ROOT / "sources" / "styles" / "place_designs.jsonl"
-# What a design is checked by, a row a place in a file of its own beside the designs: the trick no other place shares,
-# what the quests and stories need of it, and the building blocks it waits for. `rows` gives them joined.
-CHECKS, CHECKED = "place_checks.jsonl", ("trick", "quest_needs", "story_needs", "blocks_owed")
 KITS = f.ROOT / "places" / "kits.jsonl"
 STATICS = f.ROOT / "sources" / "own" / "kit_statics"
 KIT_REPO = Path.home() / "codex-city-kit-builder"
 PLACES = f.ROOT / "story" / "data" / "db" / "place.jsonl"
 METHODS = ("kit", "source", "drafted", "owner")
 OURS = ("kit", "source")                                       # the rows that carry a whole design
-SHORT = ("place_id", "method", "family", "shape", "crown", "stance", "silhouette", "outline")
-WHOLE = (*SHORT, "tradition", "form", "landmark", "environment", "reason", "offers", "role", "builds", "materials",
-         "kit", "grounding")
-# What a minor place authored whole says besides (docs/design/province-silhouettes.md, "What a place is authored to").
-# Its `landmark` is the one odd thing found only there, its `builds` what the place is made of, its `reason` why, and
-# its `offers` what a player carries away or learns.
-AUTHORED = ("what", "overworld", "approach", "water", "plants", "ground", "custom", "now", "surprise", "sense", "apart")
-UNDER = ("none", "small", "large", "sprawling")
-# The five things no other place of the province may share, each in a few words ("no sibling shares the trick").
-TRICK = ("mass", "odd", "under", "does", "takes")
+SHORT = ("place_id", "method", "family", "shape", "crown", "outline")
+WHOLE = (*SHORT, "materials", "kits", "look")
 SHAPES = {
     "arch": "a mass with an opening through it", "bell": "a bell standing on its mouth", "block": "a square mass, flat on top",
     "bridge": "a mass carried over a gap", "bulb": "a round mass wider than its foot", "canopy": "a broad crown over thin legs",
@@ -80,59 +68,34 @@ NEAR_ALIKE = 0.70     # nor two places that a player can see on one journey
 NEAR = 8              # each place's nearest neighbours that count as seen on one journey
 
 
-def rows(path: Path = DESIGNS) -> list[dict]:
-    out = [json.loads(ln) for ln in path.read_text(encoding="utf-8").splitlines() if ln.strip()] if path.exists() else []
-    more = path.with_name(CHECKS)
-    out = joined(out, more.read_text(encoding="utf-8") if more.exists() else "")
-    for d in out:
-        if authored(d):                                        # its setting is said thing by thing
-            d.setdefault("environment", " ".join(d.get(k, "") for k in ("water", "plants", "ground")).strip())
-    return out
+def rows() -> list[dict]:
+    """Each place's design: the `made` part of its record, with its look."""
+    return [{"place_id": i, "look": place_record.note(r, "look"), **r["made"]} for i, r in place_record.records().items() if (r.get("made") or {}).get("outline")]
 
 
-def joined(designs: list[dict], checks: str) -> list[dict]:
-    own = {c["place_id"]: c for c in (json.loads(ln) for ln in checks.splitlines() if ln.strip())}
-    return [d | own.get(d.get("place_id"), {}) for d in designs]
-
-
-def write(designs: list[dict], path: Path = DESIGNS) -> None:
-    """The designs and what they are checked by, each into its file."""
-    def text(rs):
-        return "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rs)
-    path.write_text(text({k: v for k, v in d.items() if k not in CHECKED} for d in designs), encoding="utf-8")
-    path.with_name(CHECKS).write_text(text(r for d in designs if len(r := {k: d[k] for k in ("place_id", *CHECKED) if d.get(k)}) > 1), encoding="utf-8")
-
-
-def authored(d: dict) -> bool:
-    """A minor place authored whole: it says what is under it."""
-    return "under" in d
+def lines(path: Path) -> list[dict]:
+    return [json.loads(ln) for ln in path.read_text(encoding="utf-8").splitlines() if ln.strip()] if path.exists() else []
 
 
 def places(path: Path = PLACES) -> dict[str, dict]:
     return {p["id"]: p for p in (json.loads(ln) for ln in path.read_text(encoding="utf-8").splitlines() if ln.strip())}
 
 
-def look(d: dict) -> str:
-    """The record's look note of a place with a whole design."""
-    return " ".join(d[k] for k in ("silhouette", "form", "landmark"))
-
-
 def _kits(d: dict) -> list[str]:
-    return [k.strip() for k in re.split(r",(?![^(]*\))", d.get("kit", "")) if k.strip()]      # a comma in brackets is no break
+    return [k["kit"] for k in d.get("kits") or []]
 
 
 def kit_names(path: Path = KITS) -> dict[str, str]:
     return {k["id"]: k["name"] for k in (json.loads(x) for x in path.read_text(encoding="utf-8").splitlines() if x.strip())}
 
 
-def source_note(d: dict, kit_names: dict[str, str]) -> str:
-    """The record's source note ("Built from") of a place with a whole design."""
-    if d["method"] == "source":
-        return d["source_note"]
-    named = [kit_names.get(re.sub(r" \(.*", "", k), re.sub(r" \(.*", "", k)) + (f" with its {m.group(1)}" if (m := re.search(r"\((.*)\)", k)) else "")
-             for k in _kits(d)]
+def source_note(made: dict, kit_names: dict[str, str]) -> str | None:
+    """What a place is built from, in words: its record's own note, else its kits."""
+    if made.get("source_note") or not made.get("kits"):
+        return made.get("source_note")
+    named = [kit_names.get(k["kit"], k["kit"]) + (f" with its {k['part']}" if k.get("part") else "") for k in made["kits"]]
     said = named[0] if len(named) == 1 else ", ".join(named[:-1]) + " and " + named[-1]
-    return f"Built custom from the kit{'s' if len(named) > 1 else ''} {said}, to an outline of its own."
+    return f"Built custom from the kit{'s' if len(named) > 1 else ''} {said}."
 
 
 def kit_places(designs: list[dict], kits: list[dict]) -> dict[str, list[str]]:
@@ -141,7 +104,7 @@ def kit_places(designs: list[dict], kits: list[dict]) -> dict[str, list[str]]:
     built = {d["place_id"] for d in designs if d["method"] == "kit"}
     uses = {k["id"]: {p for p in k["places"] if p not in built or k.get("kind", "family") != "family"} for k in kits}
     for d in designs:
-        for k in {re.sub(r" \(.*", "", k) for k in _kits(d)} & set(uses):
+        for k in set(_kits(d)) & set(uses):
             uses[k].add(d["place_id"])
     return {k: sorted(v) for k, v in uses.items()}
 
@@ -155,7 +118,7 @@ def register(file: Path | None = None) -> list[dict]:
 
 def sync_kits(designs: list[dict], kits: list[dict], path: Path = KITS) -> int:
     """Write our copy of the register. The count of rows that changed."""
-    was = {k["id"]: k for k in rows(path)}
+    was = {k["id"]: k for k in lines(path)}
     want = kit_places(designs, kits)
     new = [{f: v for f, v in k.items() if f not in ("owed", "borrows")} | {"places": want[k["id"]]} for k in kits]
     path.write_text("".join(json.dumps(k, ensure_ascii=False) + "\n" for k in new), encoding="utf-8")
@@ -184,7 +147,7 @@ def unregistered(place: str | None = None, kits: list[dict] | None = None, place
     """A place may stand only on kits the register has (skill place-source, rule 7)."""
     names = {i: r["kit"] for i, r in kit_table.read(STATICS).items()}
     lost = defaultdict(Counter)
-    for (p, base), n in used(rows(KITS) if kits is None else kits, place, places).get(None, {}).items():
+    for (p, base), n in used(lines(KITS) if kits is None else kits, place, places).get(None, {}).items():
         lost[p][names[base]] += n
     return [f"{p}: {sum(c.values())} pieces of a kit the register of kits lacks ({', '.join(sorted(c)[:3])}): give the kit its row in "
             "kits/register.json of the kit repository, then `python3 -m tools.newworld.place_designs kits`" for p, c in sorted(lost.items())]
@@ -213,10 +176,9 @@ def reading(kits: list[dict], what: str | None) -> list[str]:
 
 
 def style_row(d: dict) -> dict:
-    """The place's building style, as stylesdb's rows are written."""
-    return {"id": f"place.{d['place_id']}", "place_id": d["place_id"], "builds": d["builds"], "materials": d["materials"],
-            "form": d["form"], "grounding": "EXTRAPOLATED",
-            "source": "newworld/sources/styles/place_designs.jsonl (docs/design/province-silhouettes.md)"}
+    """The place's building style, as stylesdb's rows are written; made from its record and stored nowhere else."""
+    return {"id": f"place.{d['place_id']}", "place_id": d["place_id"], "builds": ", ".join(_kits(d)) or d["family"],
+            "materials": d["materials"], "form": d["look"], "grounding": "EXTRAPOLATED", "source": f"{place_record.RECORDS} (its made)"}
 
 
 def neighbours(where: dict[str, dict], n: int = NEAR) -> set[tuple[str, str]]:
@@ -243,20 +205,14 @@ def check(designs: list[dict] | None = None, where: dict[str, dict] | None = Non
         i = d["place_id"]
         if d["method"] not in METHODS:
             errs.append(f"{i}: method {d['method']!r}, want one of {', '.join(METHODS)}")
-        errs += [f"{i}: {k} is empty" for k in (WHOLE if d["method"] in OURS else SHORT) if (k != "kit" or d["method"] == "kit") and not str(d.get(k) or "").strip()]
-        if authored(d):
-            errs += [f"{i}: {k} is empty" for k in AUTHORED if not str(d.get(k) or "").strip()]
-            u = d["under"]
-            if u.get("scale") not in UNDER or not u.get("text"):
-                errs.append(f"{i}: under wants a scale ({', '.join(UNDER)}) and a text")
-            errs += [f"{i}: trick wants {k}, in a few words" for k in TRICK if not (d.get("trick") or {}).get(k)]
+        errs += [f"{i}: {k} is empty" for k in (WHOLE if d["method"] in OURS else SHORT) if (k != "kits" or d["method"] == "kit") and not str(d.get(k) or "").strip()]
         if d.get("shape") not in SHAPES:
             errs.append(f"{i}: shape {d.get('shape')!r} is not one of place_designs.SHAPES")
         if d["method"] == "source" and not d.get("source_note"):
             errs.append(f"{i}: a source place needs its source_note")
         if d["method"] == "kit":
             errs += [] if d.get("interiors") else [f"{i}: interiors is empty (how many it has and of what kinds, and what sets them apart from other places')"]
-            errs += [f"{i}: kit {k!r} is not in newworld/places/kits.jsonl" for k in {re.sub(r" \(.*", "", k) for k in _kits(d)} - kits]
+            errs += [f"{i}: kit {k!r} is not in newworld/places/kits.jsonl" for k in set(_kits(d)) - kits]
         try:
             hung = outlines.floating(d["outline"])
         except (ValueError, TypeError) as e:
@@ -304,10 +260,10 @@ def table(designs: list[dict], where: dict[str, dict]) -> str:
     for a, b, like, _ in closest(designs, set()):
         best.setdefault(a, (like, b))
         best.setdefault(b, (like, a))
-    out = ["| Place | Family | Shape | Its crown | It stands on | Most like (1.00 is the same) |", "| --- | --- | --- | --- | --- | --- |"]
+    out = ["| Place | Family | Shape | Its crown | Most like (1.00 is the same) |", "| --- | --- | --- | --- | --- |"]
     for d in sorted(designs, key=lambda d: (d["family"], where[d["place_id"]]["name"])):
         like, b = best[d["place_id"]]
-        out.append(f"| {where[d['place_id']]['name']} | {d['family']} | {d['shape']} | {d['crown']} | {d['stance']} | {where[b]['name']}, {like:.2f} |")
+        out.append(f"| {where[d['place_id']]['name']} | {d['family']} | {d['shape']} | {d['crown']} | {where[b]['name']}, {like:.2f} |")
     return ("# Every place's outline, and the place it is most like\n\nWritten by `python3 -m tools.newworld.place_designs table "
             "--out docs/design/province-silhouettes-table.md` from the\ndesigns; never edited by hand. The measure and the pass "
             "marks are in [province-silhouettes](province-silhouettes.md).\n\n") + "\n".join(out) + "\n"
@@ -350,7 +306,7 @@ def main(argv: list[str]) -> int:
         print("\n".join(said + errs))
         return 1 if errs else 0
     if a.do == "register":
-        print("\n".join(reading(rows(KITS), a.place)))
+        print("\n".join(reading(lines(KITS), a.place)))
         return 0
     if a.do == "kits":
         print(f"{sync_kits(designs, register(a.register))} kit rows changed")

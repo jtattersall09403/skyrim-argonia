@@ -11,6 +11,7 @@ words: ids and codes are turned into names.
 from __future__ import annotations
 
 import json
+import re
 import time
 from pathlib import Path
 from collections import defaultdict
@@ -19,11 +20,11 @@ import numpy as np
 from PIL import Image
 
 from tools.argonia_world import db
-from tools.newworld import atlas_state, frame as f, outlines
+from tools.newworld import atlas_state, frame as f, outlines, place_record
 
 OUT = f.OUT / "map"
 TEMPLATE = f.REPO / "tools" / "newworld" / "map_page.html"
-HEADING = {"source": "Built from"}  # a note's heading in a place's panel where it is not its aspect's name
+STATE_BODY = {"xeech-leel": "The Xeech-Leel here", "toh-reel-ka": "The Toh-Reel-Ka here"}
 SCALE = 0.5         # image layers at half the map's resolution (1760 x 1420 px): 5.9 m a pixel
 
 
@@ -218,16 +219,46 @@ def data(w: db.World) -> dict:
     needs = {n.id: n.about for n in w.rows("terrain_need")}
     give_kinds = {g.id: g for g in w.rows("give_kind")}
 
-    def notes(table: str, key: str, rid: str) -> list:
-        out = []
+    def notes(rid: str) -> list:                # a region's notes, each with its sources
         srcs = defaultdict(list)
-        for s in w.rows(f"{table}_note_source", **{key: rid}):
+        for s in w.rows("region_note_source", region_id=rid):
             src = sources[s.source_id]
             srcs[s.aspect_id].append({"t": src.title, "u": src.url, "k": src.kind, "s": s.locator})
         order = list(aspects)
-        for n in sorted(w.rows(f"{table}_note", **{key: rid}), key=lambda n: order.index(n.aspect_id)):
-            out.append({"a": HEADING.get(n.aspect_id, n.aspect_id.capitalize()), "t": n.text, "tier": n.statement_tier_id,
-                        "src": srcs.get(n.aspect_id, [])})
+        return [{"a": n.aspect_id.capitalize(), "t": n.text, "tier": n.statement_tier_id, "src": srcs.get(n.aspect_id, [])}
+                for n in sorted(w.rows("region_note", region_id=rid), key=lambda n: order.index(n.aspect_id))]
+
+    said = defaultdict(dict)
+    for n in w.rows("place_note"):
+        said[n.place_id][n.aspect_id] = n.text
+    kit_names = {k["id"]: k["name"] for k in map(json.loads, filter(str.strip, place_record.KITS.read_text(encoding="utf-8").splitlines()))}
+    titles = quest_titles()
+    design = {r.place_id: r for r in w.rows("place_design")}
+    role = {r.place_id: r for r in w.rows("place_role")}
+    asked = defaultdict(list)
+    for r in w.rows("place_quest_asker"):
+        asked[r.place_id, r.seq].append(titles.get(r.asked_by, r.asked_by))
+
+    def record(pid: str) -> dict:
+        """The place's record as the page shows it (docs/design/place-record.md): each fact from its one table."""
+        d, n = design.get(pid), said[pid]
+        by_seq = lambda t: sorted(w.rows(t, place_id=pid), key=lambda r: r.seq)
+        out = {"what": d.what if d else None, "best": d.give_seq if d else None,
+               "role": [role[pid].role, role[pid].role_why] if pid in role else None,
+               "secs": [[a, head, n.get(a)] for a, (head, _) in place_record.SECTIONS.items() if n.get(a)],
+               **{a: n.get(a) for a in place_record.CHARACTER}, "under": d.under_scale if d else None,
+               "asks": [[asked[pid, q.seq], q.needs] for q in by_seq("place_quest_need")],
+               "rests": [{"t": sources[r.source_id].title, "u": sources[r.source_id].url, "s": r.locator, "r": r.rests} if r.source_id
+                         else {"r": r.rests} for r in by_seq("place_lore")],
+               "hands": [[i.faction, i.what] for i in sorted(w.rows("place_influence", place_id=pid), key=lambda i: i.ord)
+                         if i.faction != "none"],
+               "state": [[STATE_BODY[x.body], " ".join(filter(None, (x.text, x.hooks)))] for x in w.rows("place_state", place_id=pid)],
+               "named": named(w.get("place_name", pid), by_seq("place_name_word"))}
+        if d:
+            out |= drawn(d.outline)
+            out["made"] = {"kits": [kit_names.get(k.kit_id, k.kit_id) + (f" ({k.part})" if k.part else "") for k in by_seq("place_kit")],
+                           "materials": d.materials, "rooms": d.interiors, "brief": d.brief, "from": d.source_note,
+                           "new": [x.piece + (f" (as {x.example})" if x.example else "") for x in by_seq("place_piece")]}
         return out
 
     def band(b):
@@ -240,7 +271,6 @@ def data(w: db.World) -> dict:
     names = {p.id: p.name for p in w.rows("place")}
     src_place = {s.id: s for s in w.rows("source_place")}
     src_of = {r.place_id: src_place[r.source_place_id] for r in w.rows("place_source") if r.rank == 0}
-    disc = {r.place_id: r for r in w.rows("place_discovery")}
     enc = defaultdict(list)
     for e in w.rows("place_encounter"):
         enc[e.place_id].append(e)
@@ -250,15 +280,12 @@ def data(w: db.World) -> dict:
         pd, c = danger[p.id], ground[(p.cell_x, p.cell_y)]
         places.append({
             "id": p.id, "n": p.name, "label": p.map_label, "x": round(p.px * SCALE, 1), "y": round(p.py * SCALE, 1),
-            "kind": disc[p.id].what.capitalize() if p.id in disc else kinds[p.place_kind_id].label,
-            "type": kinds[p.place_kind_id].label,
-            "disc": ({"only": disc[p.id].only_here, "seq": disc[p.id].give_seq, "role": disc[p.id].role,
-                      "why": disc[p.id].role_why, **authored(disc[p.id])} if p.id in disc else None), "fam": kinds[p.place_kind_id].family, "kid": p.place_kind_id,
+            "type": kinds[p.place_kind_id].label, **record(p.id), "fam": kinds[p.place_kind_id].family, "kid": p.place_kind_id,
             "sym": symbols[p.symbol_id].label, "symid": p.symbol_id,
             "cul": p.culture_id, "reg": p.region_id, "cell": [p.cell_x, p.cell_y],
             "skyrim_cell": [int(p.world_x // f.SKYRIM_CELL_UNITS), int(p.world_y // f.SKYRIM_CELL_UNITS)],
             "world": [round(p.world_x), round(p.world_y)], "water": p.on_water, "sure": p.read_sure,
-            "status": p.status, "held": p.held_by, "pop": p.population, "radius": p.footprint_radius_m,
+            "status": p.status, "held": None if any(i.role == "governs" and i.faction != "none" for i in w.rows("place_influence", place_id=p.id)) else p.held_by, "pop": p.population, "radius": p.footprint_radius_m,
             "siting": p.siting, "band": band(p.danger_band_id),
             "src": (f"{src_of[p.id].name} ({src_of[p.id].kind}, {src_of[p.id].plugin}; source {src_of[p.id].id})"
                     if p.id in src_of else None), "bandid": p.danger_band_id, "imp": p.importance,
@@ -284,9 +311,8 @@ def data(w: db.World) -> dict:
                       for t in w.rows("place_terrain_need", place_id=p.id)],
             "gives": [{"k": give_kinds[g.give_kind_id].name, "g": give_kinds[g.give_kind_id].group, "d": g.detail,
                        "c": g.count, "r": give_kinds[g.reward_kind_id].name if g.reward_kind_id else None,
-                       "near": g.setting == "nearby"}
+                       "seq": g.seq, "near": g.setting == "nearby"}
                       for g in sorted(w.rows("place_give", place_id=p.id), key=lambda g: g.seq)],
-            "notes": notes("place", "place_id", p.id),
         })
     regs = []
     for r in w.rows("region"):
@@ -294,7 +320,7 @@ def data(w: db.World) -> dict:
                      "y": r.label_py * SCALE, "sum": r.summary, "landform": r.landform,
                      "elev": [r.elevation_floor_m, r.elevation_summit_m], "biome": r.biome, "climate": r.climate,
                      "cul": r.culture_id, "band": band(r.danger_band_id), "tier": r.statement_tier_id,
-                     "notes": notes("region", "region_id", r.id)})
+                     "notes": notes(r.id)})
     cells = [[c.x, c.y, c.region_id, c.danger_band_id, round(c.land_share, 2), c.danger_why]
              for c in w.rows("cell")]
     roads = []
@@ -526,21 +552,35 @@ def design_html(md: str) -> str:
     return "".join(out)
 
 
-AUTHORED = (("Seen from afar", "silhouette"), ("Coming to it", "approach"), ("Made of", "made_of"), ("How it is built", "form"),
-            ("Above ground", "overworld"), ("Water", "water"), ("What grows", "plants"), ("The ground", "ground"),
-            ("Why it is so", "reason"), ("A custom", "custom"), ("Going on now", "now"), ("Under it", "under"),
-            ("What waits", "surprise"), ("What is heard, smelt or lit", "sense"), ("Carried away", "take"))
+def quest_titles() -> dict[str, str]:
+    """{quest id: "Main quest 7, The Pale Harvest"} for each quest written, by its file's name."""
+    out = {}
+    for p in sorted(place_record.QUESTS.glob("*/*.yaml")):
+        t = re.search(r"^title: *(.+)$", p.read_text(encoding="utf-8"), re.M)
+        n = re.fullmatch(r"mn(\d\d)", p.stem)
+        out[p.stem] = (f"Main quest {int(n[1])}, " if n else "") + (t[1].strip("\"' ") if t else p.stem)
+    return out
 
 
-def authored(r) -> dict:
-    """What the Atlas shows of a place that is authored whole: its design thing by thing, and its outline drawn."""
-    if not r.under_scale:
+def named(r, words: list) -> str | None:
+    """Where a place's name comes from, in a sentence."""
+    if r is None:
+        return None
+    if r.origin == "map":
+        return "It stands on Project Tamriel's map" + (f", changed a little: {r.tweak}" if r.tweak else "") + "."
+    if r.origin == "lore":
+        return f"The lore has it ({r.source})."
+    return (f"{r.given_by}: \"{r.means}\". " + "; ".join(f"{x.word}, {x.means} ({x.source})" for x in words)
+            + (f". Like {r.pattern}" if r.pattern else "") + ".")
+
+
+def drawn(outline: str | None) -> dict:
+    """A place's outline as the page draws it."""
+    if not outline:
         return {}
-    polys = [(cut, [(round(x, 1), round(-y, 1)) for x, y in p]) for cut, p in outlines.polygons(r.outline)]
+    polys = [(cut, [(round(x, 1), round(-y, 1)) for x, y in p]) for cut, p in outlines.polygons(outline)]
     xs, ys = zip(*(q for cut, p in polys if not cut for q in p))
-    return {"fam": r.family, "sil": r.silhouette, "under": r.under_scale, "takes": r.take,
-            "say": [[k, getattr(r, c)] for k, c in AUTHORED if getattr(r, c)],
-            "box": [round(min(xs) - 1, 1), round(min(ys) - 1, 1), round(max(xs) - min(xs) + 2, 1), round(max(ys) - min(ys) + 1, 1)],
+    return {"box": [round(min(xs) - 1, 1), round(min(ys) - 1, 1), round(max(xs) - min(xs) + 2, 1), round(max(ys) - min(ys) + 1, 1)],
             "shape": [[int(cut), " ".join(f"{x:g},{y:g}" for x, y in p)] for cut, p in polys]}
 
 

@@ -174,9 +174,9 @@
      "text": "He has set the giant's knees, its back and one of its hands, and he is working on the other arm. He sleeps in its lap when the weather is dry so that he can start early.",
      "tier": "AGENT_INVENTED",
      "cites": [
-      "place_note:ysan/overview",
       "place_note:ysan/present",
-      "place_note:ysan/hooks"
+      "place_note:ysan/present",
+      "place_note:ysan/present"
      ]
     },
     {
@@ -184,9 +184,9 @@
      "text": "If anybody has our lintels it is that crew on Skeith. They pass here at night with no lamp lit.",
      "tier": "AGENT_INVENTED",
      "cites": [
-      "place_note:ysan/overview",
       "place_note:ysan/present",
-      "place_note:ysan/hooks"
+      "place_note:ysan/present",
+      "place_note:ysan/present"
      ]
     }
    ],
@@ -232,7 +232,7 @@
      "text": "He took over the kiln when the last burner's chest went bad, and he ties a wet cloth over his snout to work it. He gives his spare bed to anyone who comes in off the road.",
      "tier": "AGENT_INVENTED",
      "cites": [
-      "place_note:ysan/overview",
+      "place_note:ysan/present",
       "place_note:ysan/look",
       "place_give:ysan/2"
      ]
@@ -278,7 +278,7 @@
      "cites": [
       "place_note:ysan/people",
       "place_note:ysan/present",
-      "place_note:ysan/hooks",
+      "place_note:ysan/present",
       "newworld/story/quests/main/mn07.yaml"
      ]
     }

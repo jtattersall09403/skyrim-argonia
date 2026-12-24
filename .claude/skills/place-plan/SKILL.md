@@ -44,7 +44,7 @@ place and who stands on each side; `arrival`, the moment that meets the player a
 spot). Write them from the record and the lore, read the candidate sources (`place-source`) with the idea in view, and
 once place-people has named the people, rewrite the conflict and the arrival to name them. Run
 `python3 -m tools.newworld.refresh` to load them. Nothing else about the place's life is written down twice: who
-rules is `held_by` and its `influences` (place-research), the secret is `hooks`, the source's character is
+rules is `held_by` and its `influences` (place-research), the secret is in `present`, the source's character is
 `source`, the day is the people's routines.
 `python -m tools.places character <place_id>` checks the notes, news, services by size and ties.
 

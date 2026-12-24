@@ -19,12 +19,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 DB = Path("newworld/story/data/db")
 TABLES = (
-    "place", "place_alias", "place_danger", "place_discovery", "place_encounter", "place_give", "place_kind", "place_law",
-    "place_note", "place_note_source", "place_source", "place_terrain_need", "source_place", "region",
+    "place", "place_alias", "place_danger", "place_design", "place_encounter", "place_influence", "place_kit", "place_lore",
+    "place_name", "place_name_word", "place_piece", "place_quest_asker", "place_quest_need", "place_role", "place_state", "place_give", "place_kind", "place_law",
+    "place_note", "place_source", "source", "place_terrain_need", "source_place", "region",
     "region_note", "region_note_source", "culture", "symbol", "cell", "road", "road_vertex", "border_vertex",
     "travel_mode", "travel_operator", "travel_stop", "travel_route",
 )
 TEMPLATE = Path("tools/newworld/map_page.html")
+KITS = Path("newworld/places/kits.jsonl")     # each kit's name, on a place's page
 NETWORK = Path("newworld/sources/travel/network.json")  # the fast travel layer's source (tools/newworld/travel.py)
 RECORD = Path(__file__).with_name("atlas.json")
 BUILD = Path("out/newworld/map")   # the built page and its files, as tools/newworld/map_page.py writes them
@@ -42,7 +44,7 @@ BUILT = Path("out/newworld/map.build.json")   # the sources' hash the page in ou
 
 def sources_hash(root: Path = ROOT, skip=()) -> str:
     h = hashlib.sha256()
-    for rel in [*(DB / f"{t}.jsonl" for t in TABLES), TEMPLATE, NETWORK, *(Path(x) for x in WORLD_INPUTS)]:
+    for rel in [*(DB / f"{t}.jsonl" for t in TABLES), TEMPLATE, NETWORK, KITS, *(Path(x) for x in WORLD_INPUTS)]:
         p = root / rel
         h.update(str(rel).encode() + b"\0" + (p.read_bytes() if p.exists() else b"") + b"\0")
     h.update(committed_maps(root, skip).encode())

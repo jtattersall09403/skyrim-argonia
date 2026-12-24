@@ -5,10 +5,15 @@ description: Research places and regions of the new world (Project Tamriel's Bla
 
 # Research places and regions of the new world
 
-The records are JSON under `newworld/sources/research/` and are built into the database by
-`python3 -m tools.newworld.refresh` (each record fills the row its `id` names). The exact record formats, the
-grounding sources and the tiers are in `newworld/sources/research/FORMAT.md`; read it first. The record is the
-first step of the work on a place: the order is in the skill `place-system`.
+A place has one record, in one form, whatever its size: [place-record](../../../docs/design/place-record.md) says what each
+section tells the reader, its limit in words and where each fact is stored. The fields, the grounding sources and the tiers are in
+`newworld/sources/research/FORMAT.md`. Read both first. The record is the first step of the work on a place: the order is in
+the skill `place-system`. The owner reads it on the Atlas, a minor place in about a minute, so it is short, says each thing once
+and leaves out what no player would meet.
+
+A place that the owner has signed off is not written again (`newworld/places/rulings.jsonl`, `kept-destinations`: the main quest's
+destinations and the factions' chief places). Its name, summary, sections, lore and gives stay word for word, its writing faults
+included, until a later word of the owner's takes it off that list.
 
 ## Batch
 
@@ -19,30 +24,28 @@ One researcher per batch of about 30 places, grouped by neighbouring regions, ea
 ## For each place
 
 1. Look its name up on UESP (FORMAT.md's API recipe) and in the lore dossiers; a canon page is cited, no page is
-   cited as a finding in the overview's sources.
+   said in `lore` as what the place is reasoned from.
 2. Look at its spot on the map (`newworld/sources/maps/PT3-map-Black_Marsh.png`, 40 px a cell; cell (x, y) spans
    px left = 1640 + 40x, top = -1920 - 40(y + 1)): the river or coast, the roads, the neighbours.
 3. Read how it is made before writing a word ([place-source](../place-source/SKILL.md), section 0). Custom from kits:
-   what the kits build and can be given (`newworld/places/kits.jsonl`, `docs/design/kits-audit.md`), so the record
-   describes what a kit can make and an outline no other place has. The place's design is its row of
-   `newworld/sources/styles/place_designs.jsonl` (`docs/design/province-silhouettes.md`: its fields, what each people
-   builds, what a place in the water can promise, how a design is changed): how it is built, its look and what it is
-   built from are written there and nowhere in the record. A source place the owner allows: what it and its
-   alternates hold (`python3 -m tools.newworld.place_card --mined <place>`: buildings, each interior by what it is,
-   doors, water, containers) and their rough layout, so the record describes what they can become.
+   what the kits build and can be given (`newworld/places/kits.jsonl`, `docs/design/kits-audit.md`), so the record describes
+   what a kit can make, with an outline that no other place has. How it is made is the `made` part of the record
+   (`docs/design/province-silhouettes.md`: its fields, what each people builds, what a place in the water can promise, how a
+   design is changed). A source place the owner allows: what it and its alternates hold
+   (`python3 -m tools.newworld.place_card --mined <place>`: buildings, each interior by what it is, doors, water, containers)
+   and their rough layout, so the record describes what they can become.
 4. Read its culture (`research/cultures.json`), its region and its kind (`key.json`), and reason from all of them
    to what it is in 4E 201: who holds it, how many live there, what they live on, what they believe, how it looks,
    what threatens it, what a player finds there. No place is invented from nothing: where canon is silent, the
    place follows by extrapolation from the lore, its kind, its culture, its region and its neighbours on the map.
    A neighbouring province may be drawn on with the reason (a wreck out of Morrowind, Cyrodiil, Elsweyr or
    Valenwood). Every extrapolation agrees with the one story and timeline in `story/lore/extrapolation/`.
-   How it builds is read through `python -m tools.places style <place>`: from its design, else its kind's, its
-   culture's or its region's row in `newworld/sources/styles/building_styles.jsonl`. The notes of the record say what is
-   true of the place (its people, trade, dangers, what is under it) and agree with the design. A new
+   How it builds is read through `python -m tools.places style <place>`: from its `made` and its look, else its kind's, its
+   culture's or its region's row in `newworld/sources/styles/building_styles.jsonl`. A new
    culture, region or ruin kind gets its row, grounded as LORE (file and line), OWNER (his words) or EXTRAPOLATED
    (what it rests on: the region's look, its local materials, its neighbours), with the held mods that carry it.
-   Who holds it is written twice over: `held_by` in plain words, and `influences` (FORMAT.md, Influences), one row
-   per body with a hand in the place, each with its source. Read for them the lore's who-holds-what
+   Who has a hand in it is its `influences` (FORMAT.md, Influences), one row
+   per body, each with its source; `held_by` is written only for a place that nobody governs. Read for them the lore's who-holds-what
    (`story/lore/extrapolation/argonia-4e201-state.md` §1, §2.5, §10.2: the Xeech-Leel's seat, its working offices,
    the Archwardens' forts and tolls, each city's government), the province plan's seats and branches
    (`story/design/quests/lines/province-plan.md`) and every line's page that puts a hall here. The body that
@@ -52,39 +55,37 @@ One researcher per batch of about 30 places, grouped by neighbouring regions, ea
    present without running anything is `presence`. A camp, an outpost, a ruin or a wreck needs its `governs` row
    alone. What the Xeech-Leel and the Toh-Reel-Ka are at the place (`the_state`) is written by its drafter when the
    place is drafted (place-design, The state here).
-5. Write the record: every field, every aspect FORMAT.md requires (`look` and `source` only for a place without a design), and its terrain
-   needs. Every sentence is written to the writing rules (the "Writing" section of `story/design/owner-bar.md` and
-   `story/design/text/style-core.md`, read whole first) and passes the linter before it is saved: a town, hall, fort,
-   source or place by name never does a person's act or is the doer of a passive (its elders, merchants or wardens
-   do; a source place has pieces, it does not give or lend them); keep and hold only literally ("believe", not "hold
-   to be"; "still bears its name", not "kept its name"); no one, someone and "rather than" are not used. The place's character notes (`idea`, `conflict`, `arrival`) are not research: `place-plan` writes them when
-   the place is drafted, because the conflict and the arrival name its people. Every sentence of the summary, notes and gives passes the deliverability test (FORMAT.md, Deliverable in
-   Skyrim): Skyrim and our mods can show or do it with at most a small addition (a thing placed, a person, a lock);
-   every structure it names is one its kit builds, or is in the sources or named in the `source` note as added, from which mod's pieces; it
-   agrees with the record's `siting` and with the ground: a water word (river, creek, lake, sea, docks, boats,
-   fishing) names water the ground has within a few hundred metres of the place, and the `siting` names the water
-   nearest it. A Hist pool is always a pool of Hist sap, never of water. The population and the
-   footprint radius are early estimates that bind nobody: the place as designed and built sets both, and the record is
-   then rewritten to it (`place-design`, The cast; `place-check`). Estimate the people from what Skyrim puts in a
-   place of the same kind (`tools/places/populations.py`, RULES), spend no time on either figure, and leave both out
-   of the prose. Settle the kind with care, since the design does rest on it: a place the lore makes a port or a city
-   of note is a small city, not a town. A source holds a structure when its placed pieces or interiors show it, not
-   when its style tags suggest it, and the `source` note says so as a plain sentence naming the source and the
-   evidence ("Bonestrewn Grove, from King of the Murkmire, has cypress walkways on posts and two hide tents"),
-   never a command or an id. A summary, note or give never butts a noun against a noun with the joining word left out, with any verb ("the temple people pray at", "built around a Hist its people say is asleep": lint B25): choose the form the sentence needs and vary it from place to place: the doer leads ("Cats climb that tree"); the fact on the noun ("a sleeping Hist", "sacred ground"); who says it leads ("According to the people who live there, the Hist around which the town is built is asleep"); a passive where the doer does not matter ("ground that is left untouched"); two sentences for two facts; who says it as the verb ("Each crew swears by its ship's figurehead"); a full relative with "that", "which", "where" or "through which", sparingly. "That" every time is one way, not the way. The `source` note is a first-idea build plan. For a place custom from kits it says "built custom from the
-   <kit> kit", what the kit makes there and what is made new for it. For an allowed source it agrees with that source
-   (rank 0 of the place card): it names that source and what it gives (layout, which interior serves as what),
-   what is dropped, what is replaced with which pieces (a Nordic piece where an easy swap exists), and ends "Still to add: ...". When
-   the allocated source gives little, the note says the place is built "from the pool", what the source still
-   gives, and which pieces of the pool make the rest. It never says the source does not fit or that another
-   source fits better; a better source is taken by `python -m tools.places sources-match --pin` (its `JUDGED`
-   table) or its pieces are named as pool pieces. A source may serve several places; each is adapted
-   differently, and the note says how this place differs from the others built from the same source. Sharing
-   a source is never counted against it; each place on it is adapted to feel its own (place-plan, "Choose the
-   source by looking"), and the cheapest change that makes a place fit is made first. Check: `pytest tools/tests/test_newworld_source_note.py`. Each note is about this
-   place alone, drawn from what is particular to it; no sentence is shared with another place, with only the
-   names changed. The overview adds what the summary does not. A place that is not a city or a town is written by "A
-   minor place is a discovery" below: its name, what it is, its summary and the give to go there for. Importance: 5 shapes the province, 4 major, 3 regional, 2 local, 1 local colour.
+5. Write the record as a sheet, one JSON file of the place's changed fields: `python3 -m tools.newworld.place_sheets check <file>`
+   says what is wrong with it, `page` draws it as the Atlas shows it, and `apply` puts it into the records. It is right when:
+   - **Each section says its own thing and no other's.** The summary opens on the one thing. `look` says what is seen, heard and
+     smelt, and does not repeat the summary. `under` says what is below and within. `people` has their belief and the custom a
+     stranger gets wrong. `present` has what has happened and the story a player can walk into. `history` says who built it and
+     why it stands in this form. The reason to go there is the marked give, never a second sentence about it. A fact that has a
+     field of its own (the population, the danger band, the travel stops, the ties, the kits) is not told again in prose.
+   - **It is inside the limits** of place-record: cut the fact that a player would not miss, never the verb.
+   - **It obeys the writing rules** (the "Writing" section of `story/design/owner-bar.md` and
+     `story/design/text/style-core.md`, read whole first), written so from the first draft: a town, hall, fort or source
+     never does a person's act (its elders, merchants or wardens do); keep and hold are only for storing and gripping ("believe",
+     "still bears its name", "look after the shrine"); no one, someone and "rather than" are not used; a clause on a noun has
+     its joining word ("a tree that cats climb") or, better, a form of its own: the doer leads ("Cats climb that tree"), the
+     fact stands on the noun ("a sleeping Hist"), or two facts take two sentences. The form varies from place to place.
+   - **It can be delivered** (FORMAT.md, Deliverable in Skyrim): every structure is one that its kits build or its source has;
+     it agrees with the `siting` and the ground; a water word names water within a few hundred metres. A Hist pool is always a
+     pool of Hist sap.
+   - **It is about this place alone.** No sentence is shared with another place with only the names changed.
+   - **Its sources are its `lore`**, each with what of the place rests on it.
+   - **Its estimates bind nobody.** The people and the radius come from what Skyrim puts in a place of the same kind
+     (`tools/places/populations.py`, RULES); no time is spent on them and the prose leaves them out. The place as built sets
+     both (`place-design`, The cast; `place-check`). Settle the kind with care, since the design does rest on it: a place the
+     lore makes a port or a city of note is a small city, not a town.
+   - **What it is built from** is `made.kits`. Only an allowed source has `made.source_note`, a first-idea plan that agrees with that
+     source (rank 0 of the place card): what it gives (layout, which interior serves as what), what is dropped or replaced
+     and with which pieces, ending "Still to add: ...". Where the source gives little it says "from the pool" and which pieces
+     make the rest. A better source is taken by `python -m tools.places sources-match --pin`, never argued in the note.
+
+   The character notes (`idea`, `conflict`, `arrival`) are not research: `place-plan` writes them when the place is drafted,
+   because they name its people. A minor place is written by "A minor place is a discovery" below. Importance: 5 shapes the
+   province, 4 major, 3 regional, 2 local, 1 local colour.
 6. Design who lives there, by race: the record's `demographics` (FORMAT.md, Demographics; the method is
    `story/design/world/92-demographics.md`). Start from `python -m tools.places demographics suggest <place>`: its
    region's shares of the ten races (`newworld/sources/demographics/regions.json`, each share with why and the lore
@@ -93,7 +94,8 @@ One researcher per batch of about 30 places, grouped by neighbouring regions, ea
    heirs, a fort's quartermaster, a tribe's closed camp), and set the counts, summing to the population. The shares are the
    approximate target the place's cast is designed near; the counts are replaced by the cast as built. Write the
    `reasoning` (how its people differ from its region's, and why) and, for every race but the Argonians, `why`: who
-   they are and why they live here, in words the place's `people` note agrees with. A race appears wherever the
+   they are and why they live here, in words the place's `people` note agrees with. The counts are the population, which is
+   then not written. A race appears wherever the
    place gives it a reason and nowhere for a count; a small place of the region's own people is wholly Argonian. A
    region whose people the research changes has its row in `regions.json` changed by the same reasoning, every share
    with why and cites, the ten summing to one.
@@ -149,7 +151,7 @@ One researcher per batch of about 30 places, grouped by neighbouring regions, ea
    `trainer` give for each seller and trainer its `sellers` and `trainers` rows name for the place, whose detail
    names the schools and the highest tier; a `communion` give at a tree its `communion` rows name; nothing of magic
    the table does not hold. A new seller or tree is a row of that table first.
-13. Tier and source every note honestly: canon only where a source states it.
+13. Tier every note and give each `lore` row honestly: canon only where a source states it.
 
 ## A minor place is a discovery
 
@@ -163,7 +165,7 @@ field each answer below is written in. The order is:
    player"), the records and designs of its neighbours, and its people's and region's lore. Where the main quest comes here
    (the `placements` rows of `newworld/story/quests/main/` anchored at the place, and the line pages in
    `story/design/quests/lines/`), list what it needs of the place: the people, rooms, things and ways in, and what has to be
-   true there at each stage. The design is built to deliver that list, and the record says each thing on it.
+   true there at each stage. The design is built to deliver that list, and `quest_needs` says each thing on it.
 2. **The one thing.** Start from the ground and from whose place it is: the tribe's or people's own row in `story/lore/tribes.md` or
    its topic file, the region's page, and what the water, the beasts and the plants do there. Pick one documented thing, open its
    source, and write the sentence of rule 2: the lore has X; here, because of Y, it is X with one thing changed. The change makes a
@@ -192,13 +194,11 @@ field each answer below is written in. The order is:
     yours. A record that fails one is designed again from step 2. Authoring has no 90 per cent stop: it is finished when every
     answer is right and every sentence can be built.
 
-A change to one part is carried through all of them: record, design row, gives, dangers, travel, quests that send a player there
+A change to one part is carried through all of them: sections, `made`, gives, dangers, travel, quests that send a player there
 ([consistency](../../../docs/design/consistency.md)).
 
-`python3 -m tools.newworld.discovery check --base origin/main` fails a changed place whose summary, name, type or
-marked give repeats another's; `python3 -m tools.newworld.discovery tricks` lists each place's
-five tricks (mass, odd thing, what is under, what the player does, what is taken) and any two that are alike, and is read
-before the one thing is settled; `python3 -m tools.newworld.discovery measure` counts how alike the minor places are.
+`python3 -m tools.newworld.discovery check --base origin/main` fails a changed place whose `what`, look, summary, type or
+marked give repeats another's; `python3 -m tools.newworld.discovery measure` counts how alike the minor places are.
 `python3 -m tools.newworld.place_names check --base origin/main` fails a name with no derivation or with a word that nobody has
 attested. Every promise is worded as [what the engine does](../../../docs/research/skyrim/minor-place-promises.md) allows.
 
@@ -208,6 +208,7 @@ attested. Every promise is worded as [what the engine does](../../../docs/resear
 2. Build (`python3 -m tools.newworld.refresh`: the tables, each place's wealth and the story digest, seconds for one
    changed record; commit what it says changed with the record) and check: no note text appears twice across all research files,
    nor the same sentence with only names swapped; the build runs with no place left unresearched;
+   `python3 -m tools.newworld.place_record check --base origin/main` (the one form, every fact stored once),
    `python3 -m tools.newworld.place_danger check`, `python3 -m tools.newworld.travel check`,
    `python3 -m tools.newworld.place_designs check` (every place designed, no two outlines alike),
    `python3 -m tools.newworld.stylesdb check` (every place resolves to a building style, every town-like look
@@ -216,8 +217,7 @@ attested. Every promise is worded as [what the engine does](../../../docs/resear
    ground, Hist pools as sap, and the gives against the disposition: no fight against people at a friendly lived
    place, no service at a hostile or abandoned one, a second loot store only as a fight's reward, a trade only
    with people, an ore vein only with a mine) show 0 problems. `python3 -m pytest -q tools/tests/test_places_demographics.py` passes: every region's
-   ten shares sum to one with their reasons, and every place's `demographics` sums to its population with a reason for
-   each race but the Argonians. A water fault is fixed in the record's words, never by moving the place.
+   ten shares sum to one with their reasons, and every place's `demographics` has a reason for each race but the Argonians. A water fault is fixed in the record's words, never by moving the place.
 3. Text review (the `text-review` skill): cheap `reader` agents, never the writer, read every sentence of the new
    or changed prose (`python3 -m tools.newworld.prose_lint --dump FILE` lists the fields) against the writing rules;
    the writer rewrites each flagged field whole, facts unchanged; then `python3 -m tools.newworld.prose_lint --base

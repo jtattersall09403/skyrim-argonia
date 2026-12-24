@@ -722,11 +722,11 @@
    "disposition_id": "friendly",
    "reward_band_id": "D0",
    "danger_tier": "T1",
-   "wealth_score": 73,
+   "wealth_score": 70,
    "band": "P4",
    "open_tier": "T1",
    "ceiling_tier": "T4",
-   "why": "score 73 = town 18 + importance 3 15 + population 13 11 + trade 26 (4 roads, major, boat stop, 5 traders) + economy +3 (+caravan) -> P4 Prosperous; ceiling T4 (friendly: its people's own goods, its wealth's T4; reward band D0 T1)",
+   "why": "score 70 = town 18 + importance 3 15 + population 13 11 + trade 26 (4 roads, major, boat stop, 5 traders) + economy +0 (no telling words) -> P4 Prosperous; ceiling T4 (friendly: its people's own goods, its wealth's T4; reward band D0 T1)",
    "owner": null
   },
   {
@@ -992,14 +992,14 @@
   {
    "id": "jarecai",
    "name": "Jarecai",
-   "disposition_id": "wary",
+   "disposition_id": "friendly",
    "reward_band_id": "D0",
    "danger_tier": "T1",
    "wealth_score": 67,
    "band": "P3",
    "open_tier": "T1",
    "ceiling_tier": "T3",
-   "why": "score 67 = town 18 + importance 4 20 + population 13 11 + trade 12 (1 roads, boat stop, 3 traders) + economy +6 (+trade +toll) -> P3 Comfortable; ceiling T3 (wary: its people's own goods, its wealth's T3; reward band D0 T1)",
+   "why": "score 67 = town 18 + importance 4 20 + population 13 11 + trade 12 (1 roads, boat stop, 3 traders) + economy +6 (+trade +toll) -> P3 Comfortable; ceiling T3 (friendly: its people's own goods, its wealth's T3; reward band D0 T1)",
    "owner": null
   },
   {
@@ -1073,11 +1073,11 @@
    "disposition_id": "friendly",
    "reward_band_id": "D0",
    "danger_tier": "T1",
-   "wealth_score": 60,
+   "wealth_score": 57,
    "band": "P3",
    "open_tier": "T1",
    "ceiling_tier": "T3",
-   "why": "score 60 = town 18 + importance 3 15 + population 13 11 + trade 10 (1 roads, boat stop, 2 traders) + economy +6 (+trade +market) -> P3 Comfortable; ceiling T3 (friendly: its people's own goods, its wealth's T3; reward band D0 T1)",
+   "why": "score 57 = town 18 + importance 3 15 + population 13 11 + trade 10 (1 roads, boat stop, 2 traders) + economy +3 (+market) -> P3 Comfortable; ceiling T3 (friendly: its people's own goods, its wealth's T3; reward band D0 T1)",
    "owner": null
   },
   {
@@ -1138,11 +1138,11 @@
    "disposition_id": "friendly",
    "reward_band_id": "D0",
    "danger_tier": "T1",
-   "wealth_score": 63,
+   "wealth_score": 60,
    "band": "P3",
    "open_tier": "T1",
    "ceiling_tier": "T3",
-   "why": "score 63 = town 18 + importance 3 15 + population 13 11 + trade 16 (1 roads, boat stop, 5 traders) + economy +3 (+trade) -> P3 Comfortable; ceiling T3 (friendly: its people's own goods, its wealth's T3; reward band D0 T1)",
+   "why": "score 60 = town 18 + importance 3 15 + population 13 11 + trade 16 (1 roads, boat stop, 5 traders) + economy +0 (no telling words) -> P3 Comfortable; ceiling T3 (friendly: its people's own goods, its wealth's T3; reward band D0 T1)",
    "owner": null
   },
   {
@@ -1918,11 +1918,11 @@
    "disposition_id": "friendly",
    "reward_band_id": "D3",
    "danger_tier": "T3",
-   "wealth_score": 27,
+   "wealth_score": 26,
    "band": "P1",
    "open_tier": "T1",
    "ceiling_tier": "T1",
-   "why": "score 27 = minor 3 + importance 2 10 + population 5 8 + trade 6 (2 roads, 1 traders) + economy +0 (no telling words) -> P1 Poor; ceiling T1 (friendly: its people's own goods, its wealth's T1; reward band D3 T3)",
+   "why": "score 26 = minor 3 + importance 2 10 + population 4 7 + trade 6 (2 roads, 1 traders) + economy +0 (no telling words) -> P1 Poor; ceiling T1 (friendly: its people's own goods, its wealth's T1; reward band D3 T3)",
    "owner": null
   },
   {
@@ -2048,11 +2048,11 @@
    "disposition_id": "friendly",
    "reward_band_id": "D1",
    "danger_tier": "T1",
-   "wealth_score": 36,
+   "wealth_score": 35,
    "band": "P2",
    "open_tier": "T1",
    "ceiling_tier": "T2",
-   "why": "score 36 = outpost 6 + importance 3 15 + population 4 7 + trade 8 (2 roads, major, 0 traders) + economy +0 (no telling words) -> P2 Modest; ceiling T2 (friendly: its people's own goods, its wealth's T2; reward band D1 T1)",
+   "why": "score 35 = outpost 6 + importance 3 15 + population 3 6 + trade 8 (2 roads, major, 0 traders) + economy +0 (no telling words) -> P2 Modest; ceiling T2 (friendly: its people's own goods, its wealth's T2; reward band D1 T1)",
    "owner": null
   },
   {

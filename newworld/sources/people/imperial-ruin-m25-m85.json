@@ -35,7 +35,7 @@
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:imperial-ruin-m25-m85/present",
-      "place_note:imperial-ruin-m25-m85/hooks",
+      "place_note:imperial-ruin-m25-m85/present",
       "newworld/story/quests/main/mn06.yaml"
      ]
     }
@@ -68,7 +68,7 @@
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:imperial-ruin-m25-m85/present",
-      "place_note:imperial-ruin-m25-m85/hooks",
+      "place_note:imperial-ruin-m25-m85/present",
       "newworld/story/quests/main/mn06.yaml"
      ]
     }
@@ -143,7 +143,7 @@
      "cites": [
       "place_note:imperial-ruin-m25-m85/dangers",
       "place_note:imperial-ruin-m25-m85/present",
-      "place_note:imperial-ruin-m25-m85/hooks"
+      "place_note:imperial-ruin-m25-m85/present"
      ]
     }
    ],

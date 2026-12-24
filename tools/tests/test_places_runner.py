@@ -19,7 +19,7 @@ def world(tmp_path):
     _w(db / "place_influence.jsonl", [
         {"place_id": "town", "ord": 0, "faction": "The Reedtown elders", "role": "governs"},
         {"place_id": "town", "ord": 1, "faction": "The Xeech-Leel", "role": "state"}])
-    _w(db / "place_note.jsonl", [{"place_id": "town", "aspect_id": "hooks", "text": "An envoy of the Xeech-Leel is missing."}])
+    _w(db / "place_note.jsonl", [{"place_id": "town", "aspect_id": "present", "text": "An envoy of the Xeech-Leel is missing."}])
     (places / "town" / "spaces" / "Hall").mkdir(parents=True)
     people.mkdir()
     (people / "town.json").write_text(json.dumps({"people": [

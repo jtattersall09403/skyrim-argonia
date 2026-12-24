@@ -75,12 +75,11 @@ LEGS = tr.MAX_LEGS        # Morrowind gives two to four legs; a told route never
 HOLDER = {
     "economy": ("trader", "trap", "fisher", "farmer", "cook", "head"),
     "dangers": ("guard", "warden", "hunter"),
-    "faith": ("priest", "apothecary", "elder"),
     "history": ("elder", "head", "apothecary"),
-    "people": ("head", "elder"),
+    "people": ("priest", "head", "elder", "apothecary"),
     "present": ("head", "guard", "warden"),
 }
-TOLD_ASPECTS = ("overview", "look", "economy", "dangers", "faith", "history", "people", "present", "hooks")
+TOLD_ASPECTS = ("present", "look", "under", "economy", "dangers", "history", "people")
 TOPICS = ["talk.greet-stranger", "talk.greet-friend", "talk.self", "talk.place", "talk.work", "talk.directions"]
 
 
@@ -788,7 +787,7 @@ def place_brief(pl: Place) -> str:
     reg = pl.region()
     L += talk_knows.section(" ".join(notes.values()), rec["name"], reg.get("name"))
     L += ["## The place", f"- {rec['name']}: {rec['summary']}"]
-    L += [f"- {a}: {tr.in_words(t)}" for a, t in notes.items() if a in ("idea", "conflict", "overview", "look")]
+    L += [f"- {a}: {tr.in_words(t)}" for a, t in notes.items() if a in ("idea", "conflict", "present", "look")]
     L.append("")
     ways = pl.ways()
     L += ["## Ways in and out"] + [f"- {w['name']} ({w['kind']})" + (f", to {pl.way_to(w)}" if pl.way_to(w) else "")

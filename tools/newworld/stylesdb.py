@@ -1,8 +1,8 @@
 """How the new world builds, into its database (table building_style; schema.sql) and read back for one place.
 
 Source (committed, the single truth): `newworld/sources/styles/building_styles.jsonl`, one row a line, keyed by
-exactly one of culture_id, region_id, place_kind_id or place_id, and, for each place with a whole design of its own,
-`newworld/sources/styles/place_designs.jsonl` (tools/newworld/place_designs.py). A place's style is resolved, first to
+exactly one of culture_id, region_id, place_kind_id or place_id. The table holds those rows alone; a designed place's
+style is made from its record when it is read (place_designs.style_row) and stored nowhere. A place's style is resolved, first to
 last, from: its own row (its design, or a row of its own where a ruling says so), its kind's (ruins, wrecks, caves: the builders are long gone),
 its culture's, then its region's. Every region and every culture has a row, so every place resolves.
 
@@ -11,8 +11,7 @@ its culture's, then its region's. Every region and every culture has a row, so e
     python3 -m tools.newworld.stylesdb show <place>    # a place's style, where it comes from, its grounding
     python3 -m tools.newworld.stylesdb page --out P    # the per-region data the kit trials page reads, to a file
 
-This file is the only place a building style is stored. Everything else reads it through resolve() (show, page_data,
-region_markdown, wfcdb's "built as"); a place record's "look" note is the research text a row cites, and check() fails
+Everything reads a style through resolve() (show, page_data, region_markdown, wfcdb's "built as"); check() fails
 when a town-like place's look names a way of building its resolved row does not carry, or when any other file under
 newworld/sources carries a style's structured columns.
 """
@@ -25,7 +24,6 @@ from pathlib import Path
 
 from tools.argonia_world import db
 from tools.newworld import frame as f
-from tools.newworld import place_designs
 
 STYLES = f.ROOT / "sources" / "styles" / "building_styles.jsonl"
 DEPENDENCIES = f.ROOT.parent / "mods" / "dependencies.json"
@@ -56,16 +54,17 @@ STRUCTURED = {"builds", "materials", "form", "kits"}
 
 
 def rows(path: Path = STYLES) -> list[dict]:
-    """The style rows, each designed place's among them (from the place_designs.jsonl beside the table)."""
-    if not path.exists():
-        return []
-    own = [json.loads(ln) for ln in path.read_text(encoding="utf-8").splitlines() if ln.strip()]
-    designs = place_designs.rows(path.with_name(place_designs.DESIGNS.name))
-    return own + [place_designs.style_row(d) for d in designs if d["method"] in place_designs.OURS]
+    """The style rows, each designed place's among them (made from its record)."""
+    from tools.newworld import place_designs                    # here alone: the tables read what is stored, never the designs
+    return stored(path) + [place_designs.style_row(d) for d in place_designs.rows() if d["method"] in place_designs.OURS]
+
+
+def stored(path: Path = STYLES) -> list[dict]:
+    return [json.loads(ln) for ln in path.read_text(encoding="utf-8").splitlines() if ln.strip()] if path.exists() else []
 
 
 def load(w, path: Path = STYLES) -> None:
-    for r in rows(path):
+    for r in stored(path):
         w.insert(TABLE, id=r["id"], **{k: r.get(k) for k in KEYS}, **{c: r.get(c) for c in COLUMNS})
 
 
@@ -160,8 +159,6 @@ def looks(path: Path = RECORDS) -> dict[str, str]:
             for n in r.get("notes", []):
                 if n.get("aspect") == "look":
                     out[r["id"]] = n["text"]
-    if path == RECORDS:
-        out |= {d["place_id"]: place_designs.look(d) for d in place_designs.rows() if d["method"] in place_designs.OURS}
     return out
 
 
@@ -174,15 +171,16 @@ def look_disagrees(look: str, row: dict) -> list[str]:
 
 
 def second_copies(root: Path = SOURCES) -> list[str]:
-    """Files under newworld/sources, other than the style table, that carry two or more of a style's columns."""
+    """Files under newworld/sources that carry two or more of a style's columns, other than the style table and a place
+    record's `made`."""
     hits = []
 
     def has(o) -> bool:
         if isinstance(o, dict):
-            return len(STRUCTURED & set(o)) >= 2 or any(has(v) for v in o.values())
+            return len(STRUCTURED & set(o)) >= 2 or any(has(v) for k, v in o.items() if k != "made")
         return isinstance(o, list) and any(has(v) for v in o)
     for fp in sorted(list(root.rglob("*.json")) + list(root.rglob("*.jsonl"))):
-        if fp.resolve() in (STYLES.resolve(), place_designs.DESIGNS.resolve()):
+        if fp.resolve() == STYLES.resolve():
             continue
         try:
             txt = fp.read_text(encoding="utf-8")
@@ -256,7 +254,7 @@ def region_markdown(region_id: str, root: Path | None = None) -> str:
     """The region's building styles as a markdown section (its own row, then each culture of its places), for the
     story explorer's region page; read straight from the source rows, so the page shows them with no database."""
     base = (root / "newworld") if root else f.ROOT
-    styles = rows(base / "sources" / "styles" / "building_styles.jsonl")
+    styles = stored(base / "sources" / "styles" / "building_styles.jsonl")
     idx = index(styles)
     dbdir = base / "story" / "data" / "db"
 

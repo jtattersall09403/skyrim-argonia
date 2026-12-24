@@ -26,8 +26,8 @@ A minor place is read in about a minute. The limits are in words for a minor pla
 | Dangers | note `dangers`, the computed bands | 20 | what can hurt a visitor, then how hard it is and why |
 | What you find and do | `gives` | | the reason to go first, then the rest |
 | What the quests need of it | `quest_needs` | | the people, rooms, things and ways that a quest uses here |
-| What it rests on | `lore`, `name_from` | | each lore source and what of the place rests on it; where the name comes from |
-| How it is made | `made` | | the kits, the materials, the pieces to be made for it |
+| What it rests on (folded) | `lore`, `name_from` | | each lore source and what of the place rests on it; where the name comes from |
+| How it is made (folded) | `made` | | the kits, the materials, the pieces to be made for it, and `made.brief`: what its builder needs that the sections do not say (silhouette, stance, tradition) |
 | Where it stands (folded) | the facts of the map and the network | | region, people, siting, cells, travel, law, ground |
 
 A drafted place also has the three notes of its character ([town-character](town-character.md)): `idea` is shown under the
@@ -45,7 +45,7 @@ them hold what the build works out (`computed` below); those are never authored,
 | Table | Key | Holds | From |
 |---|---|---|---|
 | `place` | `id` | where it stands on the map, its name, status, siting, size, importance, `summary` | the map, the record |
-| `place_design` | `place_id` → `place` | `what`, `under_scale`, the marked give (`give_seq` → `place_give`), `method`, `family`, `shape`, `crown`, `outline`, `materials`, `interiors`, `source_note` | `what`, `under`, `made` |
+| `place_design` | `place_id` → `place` | `what`, `under_scale`, the marked give (`give_seq` → `place_give`), `method`, `family`, `shape`, `crown`, `outline`, `materials`, `interiors`, `source_note`, `brief` | `what`, `under`, `made` |
 | `place_kit` | `place_id`, `seq` | each kit it is built from (`kit_id`, a row of `newworld/places/kits.jsonl`) and the part of that kit | `made.kits` |
 | `place_piece` | `place_id`, `seq` | each piece or building block that has to be made for it, with Skyrim's own example of a block | `made.pieces`, `made.blocks` |
 | `place_name`, `place_name_word` | `place_id`; `place_id`, `seq` | where the name comes from; each word it is built of | `name_from` |

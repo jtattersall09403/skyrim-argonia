@@ -47,7 +47,7 @@ placement read before Black Marsh & Valenwood's), or is swapped or left out. The
 ## Who decides what
 
 - **The place record is the brief.** `python3 -m tools.newworld.place_card <place_id>`: summary, `look`, people,
-  promises (`gives`), dangers, hooks and the `source` note. What the record does not support is pruned; what it
+  promises (`gives`), dangers, its `present` note and what it is made of (`made`). What the record does not support is pruned; what it
   needs and the source lacks is added.
 - **Every builder works from the whole of what the world says of the place**: its story, quests, people by race,
   services, law and rulings. Those who model a kit's outside and its rooms are given it before they model anything

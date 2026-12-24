@@ -45,7 +45,7 @@ part in a playthrough", before its source is chosen or its rooms planned. The ev
    its distance from the early main quest places (the places main quests 1 to 6 send the player to, read from
    `newworld/story/quests/main/mn0[1-6].yaml`), measured from the records' world positions (70 units to the metre),
    and any main quest that routes past it (`sends` and `past` in the quests).
-2. **Its role**, derived from the two in `place_discovery.jsonl` and shown on the Atlas: low band and near is **early help**; low band and far a **waypost**; high band and near
+2. **Its role**, derived from the two in `place_role.jsonl` and shown on the Atlas: low band and near is **early help**; low band and far a **waypost**; high band and near
    an **early warning** (heard of or seen early, entered later, its danger plain from outside); high band and far a
    **later goal**. Write where the player is in the main quest on arrival, what they carry and lack.
 3. **What it holds and gives**, chosen for that role: one sharp give the player needs then (a bed that is theirs, food,
@@ -326,7 +326,7 @@ on without asking, members who wear no mark, the dreamers in the forts' cellars)
 **Delivered from the entries.** Each person an entry names is cast in the people source with the trade and the
 household the entry gives (`place-people`, Members of who runs it), works and sleeps where the entry says
 (`place-npcs`), carries their stance into their lines (`talk-write`, rule 10) and enters the promise list
-through their row (`place-plan`); the hooks go into the record's `hooks` note (`place-story`).
+through their row (`place-plan`); the hooks go into the record's `present` note (`place-story`).
 `python -m tools.places state --check <place>` fails a drafted place that is not hostile without both entries, or
 with a person the people source does not give the trade and household it names.
 

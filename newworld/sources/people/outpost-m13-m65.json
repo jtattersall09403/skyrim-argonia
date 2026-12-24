@@ -50,7 +50,7 @@
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:outpost-m13-m65/people",
-      "place_note:outpost-m13-m65/hooks",
+      "place_note:outpost-m13-m65/present",
       "place_note:outpost-m13-m65/present",
       "newworld/story/quests/main/mn01.yaml"
      ]
@@ -117,7 +117,7 @@
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:outpost-m13-m65/arrival",
-      "place_note:outpost-m13-m65/hooks"
+      "place_note:outpost-m13-m65/present"
      ]
     }
    ],
@@ -169,7 +169,7 @@
      "tier": "AGENT_INVENTED",
      "text": "He came in with the new gang and sleeps in the barge's hold with the others until the gang-master frees them each morning. He counts the days he still owes on his fingers.",
      "cites": [
-      "place_note:outpost-m13-m65/hooks",
+      "place_note:outpost-m13-m65/present",
       "place_note:outpost-m13-m65/people",
       "newworld/story/quests/main/mn01.yaml"
      ]

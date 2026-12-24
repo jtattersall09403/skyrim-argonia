@@ -273,7 +273,7 @@ CREATE TABLE "place_state_person" (
   PRIMARY KEY ("place_id", "body", "name")
 );
 
--- Researched prose about a place, one row per aspect.
+-- The prose of a place's record, one row per section (docs/design/place-record.md).
 CREATE TABLE "place_note" (
   "place_id" TEXT NOT NULL REFERENCES "place"("id"),
   "aspect_id" TEXT NOT NULL REFERENCES "note_aspect"("id"),
@@ -282,13 +282,37 @@ CREATE TABLE "place_note" (
   PRIMARY KEY ("place_id", "aspect_id")
 );
 
-CREATE TABLE "place_note_source" (
-  "place_id" TEXT NOT NULL,
-  "aspect_id" TEXT NOT NULL,
-  "source_id" TEXT NOT NULL REFERENCES "source"("id"),
+-- What a place rests on: each source and what of the place rests on it; a row with no source is the extrapolation.
+CREATE TABLE "place_lore" (
+  "place_id" TEXT NOT NULL REFERENCES "place"("id"),
+  "seq" INTEGER NOT NULL,
+  "source_id" TEXT REFERENCES "source"("id"),
   "locator" TEXT,                        -- the section or line within the source
-  PRIMARY KEY ("place_id", "aspect_id", "source_id"),
-  FOREIGN KEY ("place_id", "aspect_id") REFERENCES "place_note"("place_id", "aspect_id")
+  "rests" TEXT,                          -- what of the place rests on it
+  PRIMARY KEY ("place_id", "seq"),
+  CHECK ("source_id" IS NOT NULL OR "rests" IS NOT NULL)
+);
+
+-- Where a place's name comes from (docs/design/places-of-wonder.md, "Names").
+CREATE TABLE "place_name" (
+  "place_id" TEXT NOT NULL PRIMARY KEY REFERENCES "place"("id"),
+  "origin" TEXT NOT NULL CHECK ("origin" IN ('map', 'lore', 'built')),
+  "tweak" TEXT,                          -- map: what was changed
+  "source" TEXT,                         -- lore: the page
+  "given_by" TEXT,                       -- built: who gave it and when
+  "language" TEXT,
+  "means" TEXT,                          -- what the whole means
+  "pattern" TEXT                         -- a lore name of the same pattern, and its page
+);
+
+CREATE TABLE "place_name_word" (
+  "place_id" TEXT NOT NULL REFERENCES "place_name"("place_id"),
+  "seq" INTEGER NOT NULL,
+  "word" TEXT NOT NULL,
+  "means" TEXT NOT NULL,
+  "source" TEXT NOT NULL,
+  "language" TEXT,                       -- where it is not the name's own
+  PRIMARY KEY ("place_id", "seq")
 );
 
 -- How a place's people meet a visitor (tools/newworld/place_danger.py; docs/design/danger.md).
@@ -359,36 +383,65 @@ CREATE TABLE "place_give" (
   PRIMARY KEY ("place_id", "seq")
 );
 
--- What makes a minor place (every place but a city, a town and the proving ground) a discovery of its own: what the
--- Atlas shows first (tools/newworld/discovery.py; place-research, "A minor place is a discovery"). The columns from
--- `family` on are the place's design (newworld/sources/styles/place_designs.jsonl), null until it is authored whole.
-CREATE TABLE "place_discovery" (
+-- What a place is and how it is made (docs/design/place-record.md; the record's `what`, `under` and `made`).
+CREATE TABLE "place_design" (
   "place_id" TEXT NOT NULL PRIMARY KEY REFERENCES "place"("id"),
-  "what" TEXT NOT NULL UNIQUE,           -- what it is in two to seven plain words, unlike any other place
-  "only_here" TEXT NOT NULL,             -- what is found only there
-  "give_seq" INTEGER NOT NULL,           -- the one give a player would cross the map for
-  "role" TEXT NOT NULL CHECK ("role" IN ('early help', 'waypost', 'early warning', 'later goal')),  -- derived from the
-                                         -- ground's danger and the distance to the main quest's first places
-  "role_why" TEXT NOT NULL,
-  "family" TEXT,                         -- the way of building it belongs to
-  "overworld" TEXT,                      -- how large it is above the ground, and of what
+  "what" TEXT UNIQUE,                    -- what it is in two to seven plain words, unlike any other place
+  "give_seq" INTEGER,                    -- the one give a player would cross the map for
   "under_scale" TEXT CHECK ("under_scale" IN ('none', 'small', 'large', 'sprawling')),
-  "under" TEXT,                          -- what is under it
-  "silhouette" TEXT,                     -- its outline against the sky, in words
-  "outline" TEXT,                        -- the same drawn, in the notation of tools/newworld/outlines.py
-  "approach" TEXT,                       -- what a player sees on the way in
-  "made_of" TEXT,
-  "form" TEXT,
-  "water" TEXT,
-  "plants" TEXT,
-  "ground" TEXT,
-  "reason" TEXT,                         -- why these people built it so
-  "custom" TEXT,
-  "now" TEXT,                            -- what is going on there
-  "surprise" TEXT,
-  "sense" TEXT,                          -- its sound, light or smell
-  "take" TEXT,                           -- what a player carries away or learns
+  "method" TEXT CHECK ("method" IN ('kit', 'source', 'drafted', 'owner')),
+  "family" TEXT,                         -- the way of building it belongs to
+  "shape" TEXT,                          -- the class of its largest mass (place_designs.SHAPES)
+  "crown" TEXT,                          -- what stands highest
+  "outline" TEXT,                        -- its outline against the sky, in the notation of tools/newworld/outlines.py
+  "materials" TEXT,
+  "interiors" TEXT,                      -- its rooms, in words
+  "source_note" TEXT,                    -- where it is not made from kits alone: what it is built from
+  "brief" TEXT,                          -- for its builder: silhouette, stance, tradition and what else the sections do not say
   FOREIGN KEY ("place_id", "give_seq") REFERENCES "place_give"("place_id", "seq")
+);
+
+-- The kits it is built from (newworld/places/kits.jsonl), the first the most of it.
+CREATE TABLE "place_kit" (
+  "place_id" TEXT NOT NULL REFERENCES "place_design"("place_id"),
+  "seq" INTEGER NOT NULL,
+  "kit_id" TEXT NOT NULL,
+  "part" TEXT,                           -- which part of the kit
+  PRIMARY KEY ("place_id", "seq")
+);
+
+-- What has to be made for it: a piece of a kit, or a building block of a quest or a spell.
+CREATE TABLE "place_piece" (
+  "place_id" TEXT NOT NULL REFERENCES "place_design"("place_id"),
+  "seq" INTEGER NOT NULL,
+  "kind" TEXT NOT NULL CHECK ("kind" IN ('piece', 'block')),
+  "piece" TEXT NOT NULL,
+  "example" TEXT,                        -- a block: where Skyrim does the same
+  PRIMARY KEY ("place_id", "seq")
+);
+
+-- What the quests need of it, and which ask.
+CREATE TABLE "place_quest_need" (
+  "place_id" TEXT NOT NULL REFERENCES "place"("id"),
+  "seq" INTEGER NOT NULL,
+  "needs" TEXT NOT NULL,
+  PRIMARY KEY ("place_id", "seq")
+);
+
+CREATE TABLE "place_quest_asker" (
+  "place_id" TEXT NOT NULL,
+  "seq" INTEGER NOT NULL,
+  "asked_by" TEXT NOT NULL,              -- a quest's id, or a line's quest in words where it is not written yet
+  PRIMARY KEY ("place_id", "seq", "asked_by"),
+  FOREIGN KEY ("place_id", "seq") REFERENCES "place_quest_need"("place_id", "seq")
+);
+
+-- When a player meets a minor place, from the danger of its ground and how near the main quest begins
+-- (tools/newworld/discovery.py).
+CREATE TABLE "place_role" (
+  "place_id" TEXT NOT NULL PRIMARY KEY REFERENCES "place"("id"),
+  "role" TEXT NOT NULL CHECK ("role" IN ('early help', 'waypost', 'early warning', 'later goal')),
+  "role_why" TEXT NOT NULL
 );
 
 -- Each encounter near a settlement (a place_give with setting 'nearby'), derived with its reasons

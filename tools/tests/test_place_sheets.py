@@ -21,7 +21,15 @@ def test_an_outline_that_cannot_be_drawn_stops_nobody(tmp_path, monkeypatch, cap
 def test_the_check_says_what_the_database_would_refuse_of_a_give(tmp_path, capsys):
     give = {"kind": "combat-foes", "detail": "three thieves over the rise", "setting": "nearby", "reward": "treasure"}
     f = tmp_path / "a.json"
-    f.write_text(json.dumps({"places": [{"id": "outpost-m7-m77", "name": "X", "population": 0, "residents": "None.", "gives": [
+    f.write_text(json.dumps({"places": [{"id": "outpost-m7-m77", "name": "X", "gives": [
         give, {"kind": "treasure", "detail": "their sack", "sharp": True}]}]}))
     assert S.check([str(f)])
     assert "bearing_deg" in capsys.readouterr().out
+
+
+def test_a_sheet_changes_only_the_fields_it_has_and_stores_nothing_twice():
+    rec = {"id": "p", "name": "P", "held_by": "the elders", "population": 9, "summary": "Old.", "lore_page": None}
+    got = S.stand(rec, {"id": "p", "summary": "New.", "demographics": {"counts": {"ArgonianRace": 4}},
+                        "influences": [{"role": "governs", "faction": "none", "what": "x"}]})
+    assert got["summary"] == "New." and "population" not in got and got["held_by"] == "the elders"
+    assert "held_by" not in S.stand(rec, {"influences": [{"role": "governs", "faction": "archwardens", "what": "its captain"}]})

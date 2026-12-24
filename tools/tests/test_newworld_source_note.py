@@ -1,4 +1,4 @@
-"""Every place record says what it is built from: a `source` note (FORMAT.md), shown in the atlas as "Built from"."""
+"""Every place record says what it is built from: its `made` (FORMAT.md), its own note or else its kits."""
 import json
 from pathlib import Path
 
@@ -13,7 +13,7 @@ def rows(name: str) -> list[dict]:
 
 def test_every_place_has_a_source_note():
     places = {r["id"] for r in rows("place")}
-    noted = {r["place_id"] for r in rows("place_note") if r["aspect_id"] == "source"}
+    noted = {r["place_id"] for r in rows("place_design") if r.get("source_note")} | {r["place_id"] for r in rows("place_kit")}
     assert places - noted == set()
 
 
@@ -39,11 +39,11 @@ def test_source_note_agrees_with_the_allocated_source():
         return re.sub(r"[^a-z0-9]+", " ", s.lower()).strip()
 
     bad = []
-    for r in rows("place_note"):
-        if r["aspect_id"] != "source" or r["place_id"] not in r0:
+    for r in rows("place_design"):
+        if not r.get("source_note") or r["place_id"] not in r0:
             continue
-        t = r["text"]
-        if re.search(r"built (custom )?from the .{0,60}\bkits?\b|placed by hand from", t):
+        t = r["source_note"]
+        if re.search(r"built (custom )?from the .{0,60}\bkits?\b|placed by hand from|as the owner allows", t):
             continue
         if (re.search(r"(does|do) not (fit|suit)|fits? better|suits? better|not fit well", t)
                 or (norm(names.get(r0[r["place_id"]], "")) not in norm(t) and "from the pool" not in t)

@@ -410,7 +410,7 @@ uses another kit's own piece or has no whole row; `uptake` lists what it still m
 does; `show <kit>` prints a row with what the kit takes; `page` writes the page.
 
 **Who updates it**: whoever changes a kit writes its row there, in the same push. After a change of our designs,
-`python tools/register.py places <our place_designs.jsonl>` writes each family's places. On our side
+`python tools/register.py places <our place records>` writes each family's places. On our side
 `python3 -m tools.newworld.place_designs kits` writes our copy again, at each intake and after each change of the
 designs; nobody edits the copy. The intake sets `taken in`, and the first place's passed walk sets `in game`.
 
@@ -466,4 +466,4 @@ loop has no long bake or batch run (owner, chat, 2026-12-23).
 
 Each kit's places are in its row of `newworld/places/kits.jsonl`, written from the designs by
 `python3 -m tools.newworld.place_designs kits`; each place's kits are in its row of
-`newworld/sources/styles/place_designs.jsonl`.
+the `made` part of each record in `newworld/sources/research/places/`.

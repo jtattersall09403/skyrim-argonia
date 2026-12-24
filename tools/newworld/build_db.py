@@ -46,7 +46,7 @@ from tools.newworld import frame as f
 from tools.newworld import place_danger
 from tools.newworld import place_law
 from tools.newworld import stockdb
-from tools.newworld import place_designs, stylesdb
+from tools.newworld import place_record, stylesdb
 from tools.newworld import tiesdb
 from tools.newworld import wealth
 from tools.newworld import wfcdb
@@ -320,7 +320,6 @@ def build(derive_wealth: bool = False) -> db.World:
     cultures_r = {r["id"]: r for r in load_json_dir(RESEARCH / "cultures.json")}
     regions_r = {r["id"]: r for r in load_json_dir(RESEARCH / "regions" / "*.json")}
     places_r = {r["id"]: r for r in load_json_dir(RESEARCH / "places" / "*.json")}
-    designs = {d["place_id"]: d for d in place_designs.rows()}
 
     for cid, fill, tint in CULTURE_COLOURS:
         r = cultures_r.get(cid, {})
@@ -358,7 +357,7 @@ def build(derive_wealth: bool = False) -> db.World:
     place_cols = ("status", "held_by", "population", "footprint_radius_m", "siting", "danger_band_id", "importance",
                   "summary", "lore_page", "statement_tier_id")
     astray: list[str] = []
-    for p in rows:  # population is the record's researched estimate; a source's people never replace it (0040)
+    for p in rows:  # population is the record's own; a source's people never replace it (0040)
         s, r = p["s"], places_r.get(p["id"], {})
         cx, cy = p["cell"]
         region = cell_region.get((cx, cy)) or nearest_region(cell_region, cx, cy)
@@ -369,12 +368,12 @@ def build(derive_wealth: bool = False) -> db.World:
                  place_kind_id=r.get("place_kind_id", p["kind"]), culture_id=r.get("culture_id", p["culture"]),
                  region_id=region, cell_x=cx, cell_y=cy, px=s["px"], py=s["py"], world_x=round(p["world"][0], 1),
                  world_y=round(p["world"][1], 1), on_water=bool(water[y, x]), read_sure=bool(s.get("sure", True)),
-                 **{k: r.get(k) for k in place_cols})
+                 **{k: r.get(k) for k in place_cols} | {"held_by": place_record.held_by(r), "population": place_record.population(r)})
         for al in r.get("aliases", []):
             src = al.get("source")
             w.insert("place_alias", place_id=p["id"], alias=al["alias"],
                      source_id=source(src["kind"], src["title"], src.get("locator"), src.get("url")) if src else None)
-        write_notes(w, "place", p["id"], designed_notes(p["id"], r, designs), source)
+        write_notes(w, "place", p["id"], r, source)
         w.insert_many("place_influence", place_influences(p["id"], r))
         st, stp = place_state(p["id"], r)
         w.insert_many("place_state", st)
@@ -387,8 +386,9 @@ def build(derive_wealth: bool = False) -> db.World:
         for need in r.get("terrain_needs", []):
             w.insert("place_terrain_need", place_id=p["id"], terrain_need_id=need["id"], radius_m=need["radius_m"],
                      facing_deg=need.get("facing_deg"), why=need["why"])
+        write_record(w, p["id"], r, source)
 
-    w.insert_many("place_discovery", discovery.rows(places_r, list(w.rows("place")), designs))
+    w.insert_many("place_role", discovery.rows(places_r, list(w.rows("place"))))
 
     if astray:
         raise SystemExit("a record's gives and its people disagree\n" + "\n".join(astray))
@@ -538,21 +538,28 @@ def place_state(pid: str, r: dict) -> tuple[list[dict], list[dict]]:
     return rows, people
 
 
-def designed_notes(pid: str, r: dict, designs: dict[str, dict]) -> dict:
-    """The record with the look and source notes its design gives it. A place with a whole design
-    (place_designs.jsonl) says how it is built there and nowhere else."""
-    d = designs.get(pid)
-    if d is None or d["method"] not in place_designs.OURS:
-        return r
-    twice = [n["aspect"] for n in r.get("notes", []) if n["aspect"] in ("look", "source")]
-    if twice:
-        raise ValueError(f"{pid}: its research record has a {' and a '.join(twice)} note, and its design is their one home "
-                         f"({place_designs.DESIGNS.name})")
-    cite = [{"kind": "reasoning", "title": "the place's design", "locator": "newworld/sources/styles/place_designs.jsonl"},
-            {"kind": "extrapolation", "title": "How every place of the province is told apart", "locator": "docs/design/province-silhouettes.md"}]
-    made = [{"aspect": a, "text": t, "tier": "EXTRAPOLATED", "sources": cite}
-            for a, t in (("look", place_designs.look(d)), ("source", place_designs.source_note(d, place_designs.kit_names())))]
-    return r | {"notes": [*r.get("notes", []), *made]}
+def write_record(w: db.World, pid: str, r: dict, source) -> None:
+    """The place's lore, its name's origin, its design and what the quests need of it (docs/design/place-record.md)."""
+    for i, e in enumerate(r.get("lore") or []):
+        s = e.get("source")
+        w.insert("place_lore", place_id=pid, seq=i, locator=e.get("section"), rests=e.get("rests"),
+                 source_id=source(s["kind"], s["title"], s.get("locator"), s.get("url")) if s else None)
+    if nf := r.get("name_from"):
+        w.insert("place_name", place_id=pid, origin=nf["from"], given_by=nf.get("by"), pattern=nf.get("like"),
+                 **{k: nf.get(k) for k in ("tweak", "source", "language", "means")})
+        w.insert_many("place_name_word", [{"place_id": pid, "seq": i, "language": x.get("language"), **{k: x[k] for k in ("word", "means", "source")}}
+                                          for i, x in enumerate(nf.get("words") or [])])
+    m = r.get("made") or {}
+    if m or r.get("what"):
+        w.insert("place_design", place_id=pid, what=r.get("what"), under_scale=r.get("under"),
+                 give_seq=next((i for i, g in enumerate(r.get("gives") or []) if g.get("sharp")), None),
+                 **{k: m.get(k) for k in ("method", "family", "shape", "crown", "outline", "materials", "interiors", "source_note", "brief")})
+    w.insert_many("place_kit", [{"place_id": pid, "seq": i, "kit_id": k["kit"], "part": k.get("part")} for i, k in enumerate(m.get("kits") or [])])
+    made = [("piece", x, None) for x in m.get("pieces") or []] + [("block", b["what"], b.get("example")) for b in m.get("blocks") or []]
+    w.insert_many("place_piece", [{"place_id": pid, "seq": i, "kind": k, "piece": x, "example": e} for i, (k, x, e) in enumerate(made)])
+    for i, q in enumerate(r.get("quest_needs") or []):
+        w.insert("place_quest_need", place_id=pid, seq=i, needs=q["needs"])
+        w.insert_many("place_quest_asker", [{"place_id": pid, "seq": i, "asked_by": a} for a in dict.fromkeys(q["asked_by"])])
 
 
 def write_notes(w: db.World, kind: str, rid: str, r: dict, source) -> None:

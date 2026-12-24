@@ -107,8 +107,7 @@ def record_words(place_id: str) -> str:
     from tools.newworld.place_card import rows
     from tools.places.draft.run import place_record
     rec, gives = place_record(place_id)
-    # the source note says what the source is, not what the place is: it is the source choice's, never a support
-    notes = [n for n in rows("place_note") if n.get("place_id") == place_id and n.get("aspect_id") != "source"]
+    notes = [n for n in rows("place_note") if n.get("place_id") == place_id]
     try:
         from tools.places import needs as needs_mod
         asks = [n.get("thing") for n in needs_mod.read(place_id).get("needs") or []]

@@ -530,22 +530,23 @@ Names in the places' researched notes that are not a place, a region or a people
 
 | Name | Where | The sentence |
 |---|---|---|
+| Beast-Handler | Thornway Watch | The Beast-Handler's Goad hangs at the back of it, over a drift of cast scales as big as plates. | <!-- place_note:outpost-23-m64/under -->
 | Captain Dravos Indrelo | Wreck of the Stormwidow | In 4E 181 Gaius Cassena of the Topal Bay Company told the Archwardens where she would sail, and their chartered privateers under Captain Dravos Indrelo of the Black Kestrel ran her onto this beach and killed her crew. | <!-- place_note:shipwreck-36-m82/history -->
 | Captain Hareel Tullan | Fort Silvermoth | Captain Hareel Tullan, a sergeant who carries the stockade key, a smith, a cook who also cuts mulberry and four soldiers. | <!-- place_note:fort-silvermoth/people -->
-| Captain One-Eye | Alten Corimont | In the Second Era it was little more than a tavern, docks and a beached ship, run by the pirate Captain One-Eye. | <!-- place_note:yulca/history -->
+| Captain One-Eye | Alten Corimont | In the Second Era the pirate Captain One-Eye ran a tavern, docks and a beached ship here, later a town under a lord. | <!-- place_note:yulca/history -->
 | Captain Severus Arrius | Gideon South Watch | Captain Severus Arrius of the Gideon watch wants the pier cleared and rows down himself when the smugglers grow bold. | <!-- place_note:imperial-ruin-m25-m85/conflict -->
 | Captain Tullan | Fort Silvermoth | A road-chain on two posts crosses the Gideon road at the foot of the rise, where Captain Tullan stands by day. | <!-- place_note:fort-silvermoth/look -->
 | Captain Tullus Xoth-Mar | Fort Thornmoth | The quartermaster Dulvas Raviel and Captain Tullus Xoth-Mar have the only keys, and each of them suspects the other. | <!-- place_note:fort-thornmoth/conflict -->
-| Elder Nuetepa | Uluo | People in Archon still remember the tribe's Elder Nuetepa from long ago. | <!-- place_note:uluo/history -->
+| Elder Nuetepa | Uluo | Archon still remembers Elder Nuetepa. | <!-- place_note:uluo/history -->
 | High-Flower | The Bed Nest | They were turned out of High-Flower's shade for some offence about a roost and came down here. | <!-- place_note:tribal-camp-19-m79/history -->
-| Jeen-Wei | The Thirsty Jugs | Jeen-Wei's debt is written on a roll in the chest beside the householder's bed. | <!-- place_note:farm-28-m89/hooks -->
+| Jeen-Wei | The Thirsty Jugs | Jeen-Wei's debt is written on a roll in the chest beside the householder's bed. | <!-- place_note:farm-28-m89/present -->
 | King Tibus | Thorn | In the Third Era it was a city-state under King Tibus and a rival to Archon. | <!-- place_note:thorn/history -->
 | Meesh-Ralai | Tsonac | At the quay Meesh-Ralai's raft lies loaded with cut stone while the rigger Neem-Ota checks every knot, and beside them Uta-Xeel drums on the clay to call the rootworm. | <!-- place_note:tsonac/arrival -->
 | Skeel-Ixta | Tsonac | Skeel-Ixta's family also claims the north seam against the family of Tzalak-Ru, who is himself one of the three elders, so his fellow elder Oxu-Meela has to rule on it without him. | <!-- place_note:tsonac/conflict -->
 | Teel-Kaa | The Standing Skins | Old Teel-Kaa's pole has a new skin on it, larger than the last. | <!-- place_note:outpost-m16-m87/present -->
 | Vicecanon Cuts-Her-Own-Row | Thorn | Galyn Threeth and Sarayn Vaxeel each say that a grandmother of theirs stood in the same field on the day the Dres fell, and the Vicecanon Cuts-Her-Own-Row is hearing the case. | <!-- place_note:thorn/conflict -->
 | Vicecanon Nevena Xal-Tuun | Thorn | Her fellow Vicecanon Nevena Xal-Tuun dines with the field-owners and will not hear a word against the sale of Owings, while the foreman Stands-To-Noon wants it forbidden. | <!-- place_note:thorn/conflict -->
-| Vosh-Leera | Jal-Veesa | The elders' hut is Vosh-Leera's, and she heads the elders' household. | <!-- place_note:jal-veesa/hooks -->
+| Vosh-Leera | Jal-Veesa | The elders' hut is Vosh-Leera's, and she heads the elders' household. | <!-- place_note:jal-veesa/present -->
 | Warden Quintus Varus | Stormhold | In the late 3E it had a prison under Warden Quintus Varus. | <!-- place_note:stormhold/history -->
 | Warden Varus | Tenmal Pits | Warden Varus's prisoners dug the crystals under Stormhold in the late Third Era. | <!-- place_note:mine-5-m64/history -->
 | Xit-Xaht | Tsonac | The name Tsonac sounds like Tsono-Xuhil, the mad Hist of the Xit-Xaht, which the Xit-Xaht's neighbours put to sleep. | <!-- place_note:tsonac/history -->

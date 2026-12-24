@@ -265,18 +265,17 @@
 {"id":"cite-place-give-ysan-2","kind":"reasoning","title":"place_give:ysan/2","locator":"place_give:ysan/2"}
 {"id":"cite-place-give-ysan-5","kind":"reasoning","title":"place_give:ysan/5","locator":"place_give:ysan/5"}
 {"id":"cite-place-note-aroxhu-economy","kind":"reasoning","title":"place_note:aroxhu/economy","locator":"place_note:aroxhu/economy"}
-{"id":"cite-place-note-aroxhu-hooks","kind":"reasoning","title":"place_note:aroxhu/hooks","locator":"place_note:aroxhu/hooks"}
+{"id":"cite-place-note-aroxhu-present","kind":"reasoning","title":"place_note:aroxhu/present","locator":"place_note:aroxhu/present"}
 {"id":"cite-place-note-ayiin-economy","kind":"reasoning","title":"place_note:ayiin/economy","locator":"place_note:ayiin/economy"}
-{"id":"cite-place-note-ayiin-faith","kind":"reasoning","title":"place_note:ayiin/faith","locator":"place_note:ayiin/faith"}
+{"id":"cite-place-note-ayiin-people","kind":"reasoning","title":"place_note:ayiin/people","locator":"place_note:ayiin/people"}
 {"id":"cite-place-note-badal-economy","kind":"reasoning","title":"place_note:badal/economy","locator":"place_note:badal/economy"}
-{"id":"cite-place-note-bala-karag-hooks","kind":"reasoning","title":"place_note:bala-karag/hooks","locator":"place_note:bala-karag/hooks"}
-{"id":"cite-place-note-balormaak-hooks","kind":"reasoning","title":"place_note:balormaak/hooks","locator":"place_note:balormaak/hooks"}
+{"id":"cite-place-note-bala-karag-present","kind":"reasoning","title":"place_note:bala-karag/present","locator":"place_note:bala-karag/present"}
+{"id":"cite-place-note-balormaak-present","kind":"reasoning","title":"place_note:balormaak/present","locator":"place_note:balormaak/present"}
 {"id":"cite-place-note-farm-m6-m64-dangers","kind":"reasoning","title":"place_note:farm-m6-m64/dangers","locator":"place_note:farm-m6-m64/dangers"}
 {"id":"cite-place-note-farm-m6-m64-economy","kind":"reasoning","title":"place_note:farm-m6-m64/economy","locator":"place_note:farm-m6-m64/economy"}
 {"id":"cite-place-note-farm-m6-m64-people","kind":"reasoning","title":"place_note:farm-m6-m64/people","locator":"place_note:farm-m6-m64/people"}
 {"id":"cite-place-note-fort-thornmoth-economy","kind":"reasoning","title":"place_note:fort-thornmoth/economy","locator":"place_note:fort-thornmoth/economy"}
 {"id":"cite-place-note-fort-thornmoth-history","kind":"reasoning","title":"place_note:fort-thornmoth/history","locator":"place_note:fort-thornmoth/history"}
-{"id":"cite-place-note-fort-thornmoth-hooks","kind":"reasoning","title":"place_note:fort-thornmoth/hooks","locator":"place_note:fort-thornmoth/hooks"}
 {"id":"cite-place-note-fort-thornmoth-people","kind":"reasoning","title":"place_note:fort-thornmoth/people","locator":"place_note:fort-thornmoth/people"}
 {"id":"cite-place-note-fort-thornmoth-present","kind":"reasoning","title":"place_note:fort-thornmoth/present","locator":"place_note:fort-thornmoth/present"}
 {"id":"cite-place-note-gideon-conflict","kind":"reasoning","title":"place_note:gideon/conflict","locator":"place_note:gideon/conflict"}
@@ -285,7 +284,6 @@
 {"id":"cite-place-note-gideon-present","kind":"reasoning","title":"place_note:gideon/present","locator":"place_note:gideon/present"}
 {"id":"cite-place-note-giovesse-dangers","kind":"reasoning","title":"place_note:giovesse/dangers","locator":"place_note:giovesse/dangers"}
 {"id":"cite-place-note-giovesse-economy","kind":"reasoning","title":"place_note:giovesse/economy","locator":"place_note:giovesse/economy"}
-{"id":"cite-place-note-giovesse-hooks","kind":"reasoning","title":"place_note:giovesse/hooks","locator":"place_note:giovesse/hooks"}
 {"id":"cite-place-note-giovesse-people","kind":"reasoning","title":"place_note:giovesse/people","locator":"place_note:giovesse/people"}
 {"id":"cite-place-note-giovesse-present","kind":"reasoning","title":"place_note:giovesse/present","locator":"place_note:giovesse/present"}
 {"id":"cite-place-note-guxal-economy","kind":"reasoning","title":"place_note:guxal/economy","locator":"place_note:guxal/economy"}
@@ -293,90 +291,75 @@
 {"id":"cite-place-note-helstrom-conflict","kind":"reasoning","title":"place_note:helstrom/conflict","locator":"place_note:helstrom/conflict"}
 {"id":"cite-place-note-helstrom-dangers","kind":"reasoning","title":"place_note:helstrom/dangers","locator":"place_note:helstrom/dangers"}
 {"id":"cite-place-note-helstrom-economy","kind":"reasoning","title":"place_note:helstrom/economy","locator":"place_note:helstrom/economy"}
-{"id":"cite-place-note-helstrom-faith","kind":"reasoning","title":"place_note:helstrom/faith","locator":"place_note:helstrom/faith"}
-{"id":"cite-place-note-helstrom-hooks","kind":"reasoning","title":"place_note:helstrom/hooks","locator":"place_note:helstrom/hooks"}
 {"id":"cite-place-note-helstrom-idea","kind":"reasoning","title":"place_note:helstrom/idea","locator":"place_note:helstrom/idea"}
 {"id":"cite-place-note-helstrom-look","kind":"reasoning","title":"place_note:helstrom/look","locator":"place_note:helstrom/look"}
 {"id":"cite-place-note-helstrom-people","kind":"reasoning","title":"place_note:helstrom/people","locator":"place_note:helstrom/people"}
 {"id":"cite-place-note-helstrom-present","kind":"reasoning","title":"place_note:helstrom/present","locator":"place_note:helstrom/present"}
 {"id":"cite-place-note-imperial-ruin-m25-m85-dangers","kind":"reasoning","title":"place_note:imperial-ruin-m25-m85/dangers","locator":"place_note:imperial-ruin-m25-m85/dangers"}
-{"id":"cite-place-note-imperial-ruin-m25-m85-hooks","kind":"reasoning","title":"place_note:imperial-ruin-m25-m85/hooks","locator":"place_note:imperial-ruin-m25-m85/hooks"}
 {"id":"cite-place-note-imperial-ruin-m25-m85-present","kind":"reasoning","title":"place_note:imperial-ruin-m25-m85/present","locator":"place_note:imperial-ruin-m25-m85/present"}
 {"id":"cite-place-note-imperial-ruin-m7-m61-conflict","kind":"reasoning","title":"place_note:imperial-ruin-m7-m61/conflict","locator":"place_note:imperial-ruin-m7-m61/conflict"}
 {"id":"cite-place-note-imperial-ruin-m7-m61-economy","kind":"reasoning","title":"place_note:imperial-ruin-m7-m61/economy","locator":"place_note:imperial-ruin-m7-m61/economy"}
-{"id":"cite-place-note-imperial-ruin-m7-m61-hooks","kind":"reasoning","title":"place_note:imperial-ruin-m7-m61/hooks","locator":"place_note:imperial-ruin-m7-m61/hooks"}
 {"id":"cite-place-note-imperial-ruin-m7-m61-people","kind":"reasoning","title":"place_note:imperial-ruin-m7-m61/people","locator":"place_note:imperial-ruin-m7-m61/people"}
-{"id":"cite-place-note-inoja-hooks","kind":"reasoning","title":"place_note:inoja/hooks","locator":"place_note:inoja/hooks"}
+{"id":"cite-place-note-imperial-ruin-m7-m61-present","kind":"reasoning","title":"place_note:imperial-ruin-m7-m61/present","locator":"place_note:imperial-ruin-m7-m61/present"}
+{"id":"cite-place-note-inoja-present","kind":"reasoning","title":"place_note:inoja/present","locator":"place_note:inoja/present"}
 {"id":"cite-place-note-jal-veesa-conflict","kind":"reasoning","title":"place_note:jal-veesa/conflict","locator":"place_note:jal-veesa/conflict"}
 {"id":"cite-place-note-jal-veesa-dangers","kind":"reasoning","title":"place_note:jal-veesa/dangers","locator":"place_note:jal-veesa/dangers"}
 {"id":"cite-place-note-jal-veesa-economy","kind":"reasoning","title":"place_note:jal-veesa/economy","locator":"place_note:jal-veesa/economy"}
-{"id":"cite-place-note-jal-veesa-faith","kind":"reasoning","title":"place_note:jal-veesa/faith","locator":"place_note:jal-veesa/faith"}
-{"id":"cite-place-note-jal-veesa-hooks","kind":"reasoning","title":"place_note:jal-veesa/hooks","locator":"place_note:jal-veesa/hooks"}
 {"id":"cite-place-note-jal-veesa-look","kind":"reasoning","title":"place_note:jal-veesa/look","locator":"place_note:jal-veesa/look"}
 {"id":"cite-place-note-jal-veesa-people","kind":"reasoning","title":"place_note:jal-veesa/people","locator":"place_note:jal-veesa/people"}
 {"id":"cite-place-note-jal-veesa-present","kind":"reasoning","title":"place_note:jal-veesa/present","locator":"place_note:jal-veesa/present"}
 {"id":"cite-place-note-joxhi-present","kind":"reasoning","title":"place_note:joxhi/present","locator":"place_note:joxhi/present"}
 {"id":"cite-place-note-kaochalit-economy","kind":"reasoning","title":"place_note:kaochalit/economy","locator":"place_note:kaochalit/economy"}
-{"id":"cite-place-note-kaochalit-hooks","kind":"reasoning","title":"place_note:kaochalit/hooks","locator":"place_note:kaochalit/hooks"}
 {"id":"cite-place-note-kaochalit-people","kind":"reasoning","title":"place_note:kaochalit/people","locator":"place_note:kaochalit/people"}
 {"id":"cite-place-note-kaochalit-present","kind":"reasoning","title":"place_note:kaochalit/present","locator":"place_note:kaochalit/present"}
-{"id":"cite-place-note-kharraluhl-hooks","kind":"reasoning","title":"place_note:kharraluhl/hooks","locator":"place_note:kharraluhl/hooks"}
+{"id":"cite-place-note-kharraluhl-present","kind":"reasoning","title":"place_note:kharraluhl/present","locator":"place_note:kharraluhl/present"}
 {"id":"cite-place-note-mine-16-m69-economy","kind":"reasoning","title":"place_note:mine-16-m69/economy","locator":"place_note:mine-16-m69/economy"}
-{"id":"cite-place-note-mine-25-m68-hooks","kind":"reasoning","title":"place_note:mine-25-m68/hooks","locator":"place_note:mine-25-m68/hooks"}
+{"id":"cite-place-note-mine-25-m68-present","kind":"reasoning","title":"place_note:mine-25-m68/present","locator":"place_note:mine-25-m68/present"}
 {"id":"cite-place-note-mine-28-m65-economy","kind":"reasoning","title":"place_note:mine-28-m65/economy","locator":"place_note:mine-28-m65/economy"}
 {"id":"cite-place-note-nenria-present","kind":"reasoning","title":"place_note:nenria/present","locator":"place_note:nenria/present"}
-{"id":"cite-place-note-outpost-23-m64-hooks","kind":"reasoning","title":"place_note:outpost-23-m64/hooks","locator":"place_note:outpost-23-m64/hooks"}
+{"id":"cite-place-note-outpost-23-m64-present","kind":"reasoning","title":"place_note:outpost-23-m64/present","locator":"place_note:outpost-23-m64/present"}
 {"id":"cite-place-note-outpost-m11-m63-economy","kind":"reasoning","title":"place_note:outpost-m11-m63/economy","locator":"place_note:outpost-m11-m63/economy"}
-{"id":"cite-place-note-outpost-m11-m63-hooks","kind":"reasoning","title":"place_note:outpost-m11-m63/hooks","locator":"place_note:outpost-m11-m63/hooks"}
 {"id":"cite-place-note-outpost-m11-m63-people","kind":"reasoning","title":"place_note:outpost-m11-m63/people","locator":"place_note:outpost-m11-m63/people"}
+{"id":"cite-place-note-outpost-m11-m63-present","kind":"reasoning","title":"place_note:outpost-m11-m63/present","locator":"place_note:outpost-m11-m63/present"}
 {"id":"cite-place-note-outpost-m13-m65-arrival","kind":"reasoning","title":"place_note:outpost-m13-m65/arrival","locator":"place_note:outpost-m13-m65/arrival"}
 {"id":"cite-place-note-outpost-m13-m65-conflict","kind":"reasoning","title":"place_note:outpost-m13-m65/conflict","locator":"place_note:outpost-m13-m65/conflict"}
 {"id":"cite-place-note-outpost-m13-m65-economy","kind":"reasoning","title":"place_note:outpost-m13-m65/economy","locator":"place_note:outpost-m13-m65/economy"}
-{"id":"cite-place-note-outpost-m13-m65-hooks","kind":"reasoning","title":"place_note:outpost-m13-m65/hooks","locator":"place_note:outpost-m13-m65/hooks"}
 {"id":"cite-place-note-outpost-m13-m65-people","kind":"reasoning","title":"place_note:outpost-m13-m65/people","locator":"place_note:outpost-m13-m65/people"}
 {"id":"cite-place-note-outpost-m13-m65-present","kind":"reasoning","title":"place_note:outpost-m13-m65/present","locator":"place_note:outpost-m13-m65/present"}
 {"id":"cite-place-note-outpost-m6-m66-look","kind":"reasoning","title":"place_note:outpost-m6-m66/look","locator":"place_note:outpost-m6-m66/look"}
 {"id":"cite-place-note-outpost-m6-m66-people","kind":"reasoning","title":"place_note:outpost-m6-m66/people","locator":"place_note:outpost-m6-m66/people"}
-{"id":"cite-place-note-ovezza-hooks","kind":"reasoning","title":"place_note:ovezza/hooks","locator":"place_note:ovezza/hooks"}
 {"id":"cite-place-note-ovezza-people","kind":"reasoning","title":"place_note:ovezza/people","locator":"place_note:ovezza/people"}
+{"id":"cite-place-note-ovezza-present","kind":"reasoning","title":"place_note:ovezza/present","locator":"place_note:ovezza/present"}
 {"id":"cite-place-note-oxayo-economy","kind":"reasoning","title":"place_note:oxayo/economy","locator":"place_note:oxayo/economy"}
-{"id":"cite-place-note-oxayo-faith","kind":"reasoning","title":"place_note:oxayo/faith","locator":"place_note:oxayo/faith"}
+{"id":"cite-place-note-oxayo-people","kind":"reasoning","title":"place_note:oxayo/people","locator":"place_note:oxayo/people"}
 {"id":"cite-place-note-shipwreck-32-m62-economy","kind":"reasoning","title":"place_note:shipwreck-32-m62/economy","locator":"place_note:shipwreck-32-m62/economy"}
-{"id":"cite-place-note-shipwreck-32-m62-hooks","kind":"reasoning","title":"place_note:shipwreck-32-m62/hooks","locator":"place_note:shipwreck-32-m62/hooks"}
+{"id":"cite-place-note-shipwreck-32-m62-present","kind":"reasoning","title":"place_note:shipwreck-32-m62/present","locator":"place_note:shipwreck-32-m62/present"}
 {"id":"cite-place-note-shipwreck-33-m67-history","kind":"reasoning","title":"place_note:shipwreck-33-m67/history","locator":"place_note:shipwreck-33-m67/history"}
 {"id":"cite-place-note-thorn-dangers","kind":"reasoning","title":"place_note:thorn/dangers","locator":"place_note:thorn/dangers"}
 {"id":"cite-place-note-thorn-economy","kind":"reasoning","title":"place_note:thorn/economy","locator":"place_note:thorn/economy"}
-{"id":"cite-place-note-thorn-faith","kind":"reasoning","title":"place_note:thorn/faith","locator":"place_note:thorn/faith"}
 {"id":"cite-place-note-thorn-history","kind":"reasoning","title":"place_note:thorn/history","locator":"place_note:thorn/history"}
-{"id":"cite-place-note-thorn-hooks","kind":"reasoning","title":"place_note:thorn/hooks","locator":"place_note:thorn/hooks"}
 {"id":"cite-place-note-thorn-look","kind":"reasoning","title":"place_note:thorn/look","locator":"place_note:thorn/look"}
-{"id":"cite-place-note-thorn-overview","kind":"reasoning","title":"place_note:thorn/overview","locator":"place_note:thorn/overview"}
 {"id":"cite-place-note-thorn-people","kind":"reasoning","title":"place_note:thorn/people","locator":"place_note:thorn/people"}
 {"id":"cite-place-note-thorn-present","kind":"reasoning","title":"place_note:thorn/present","locator":"place_note:thorn/present"}
-{"id":"cite-place-note-tribal-camp-12-m71-hooks","kind":"reasoning","title":"place_note:tribal-camp-12-m71/hooks","locator":"place_note:tribal-camp-12-m71/hooks"}
+{"id":"cite-place-note-tribal-camp-12-m71-present","kind":"reasoning","title":"place_note:tribal-camp-12-m71/present","locator":"place_note:tribal-camp-12-m71/present"}
 {"id":"cite-place-note-tribal-camp-m2-m68-conflict","kind":"reasoning","title":"place_note:tribal-camp-m2-m68/conflict","locator":"place_note:tribal-camp-m2-m68/conflict"}
 {"id":"cite-place-note-tribal-camp-m2-m68-economy","kind":"reasoning","title":"place_note:tribal-camp-m2-m68/economy","locator":"place_note:tribal-camp-m2-m68/economy"}
-{"id":"cite-place-note-tribal-camp-m2-m68-faith","kind":"reasoning","title":"place_note:tribal-camp-m2-m68/faith","locator":"place_note:tribal-camp-m2-m68/faith"}
 {"id":"cite-place-note-tribal-camp-m2-m68-history","kind":"reasoning","title":"place_note:tribal-camp-m2-m68/history","locator":"place_note:tribal-camp-m2-m68/history"}
 {"id":"cite-place-note-tribal-camp-m2-m68-people","kind":"reasoning","title":"place_note:tribal-camp-m2-m68/people","locator":"place_note:tribal-camp-m2-m68/people"}
 {"id":"cite-place-note-tribal-camp-m2-m68-present","kind":"reasoning","title":"place_note:tribal-camp-m2-m68/present","locator":"place_note:tribal-camp-m2-m68/present"}
 {"id":"cite-place-note-tselan-economy","kind":"reasoning","title":"place_note:tselan/economy","locator":"place_note:tselan/economy"}
-{"id":"cite-place-note-tselan-faith","kind":"reasoning","title":"place_note:tselan/faith","locator":"place_note:tselan/faith"}
+{"id":"cite-place-note-tselan-people","kind":"reasoning","title":"place_note:tselan/people","locator":"place_note:tselan/people"}
 {"id":"cite-place-note-tsonac-dangers","kind":"reasoning","title":"place_note:tsonac/dangers","locator":"place_note:tsonac/dangers"}
 {"id":"cite-place-note-tsonac-economy","kind":"reasoning","title":"place_note:tsonac/economy","locator":"place_note:tsonac/economy"}
-{"id":"cite-place-note-tsonac-faith","kind":"reasoning","title":"place_note:tsonac/faith","locator":"place_note:tsonac/faith"}
 {"id":"cite-place-note-tsonac-history","kind":"reasoning","title":"place_note:tsonac/history","locator":"place_note:tsonac/history"}
-{"id":"cite-place-note-tsonac-hooks","kind":"reasoning","title":"place_note:tsonac/hooks","locator":"place_note:tsonac/hooks"}
 {"id":"cite-place-note-tsonac-look","kind":"reasoning","title":"place_note:tsonac/look","locator":"place_note:tsonac/look"}
 {"id":"cite-place-note-tsonac-people","kind":"reasoning","title":"place_note:tsonac/people","locator":"place_note:tsonac/people"}
 {"id":"cite-place-note-tsonac-present","kind":"reasoning","title":"place_note:tsonac/present","locator":"place_note:tsonac/present"}
-{"id":"cite-place-note-virtluush-hooks","kind":"reasoning","title":"place_note:virtluush/hooks","locator":"place_note:virtluush/hooks"}
+{"id":"cite-place-note-virtluush-present","kind":"reasoning","title":"place_note:virtluush/present","locator":"place_note:virtluush/present"}
 {"id":"cite-place-note-ysan-conflict","kind":"reasoning","title":"place_note:ysan/conflict","locator":"place_note:ysan/conflict"}
 {"id":"cite-place-note-ysan-dangers","kind":"reasoning","title":"place_note:ysan/dangers","locator":"place_note:ysan/dangers"}
 {"id":"cite-place-note-ysan-economy","kind":"reasoning","title":"place_note:ysan/economy","locator":"place_note:ysan/economy"}
-{"id":"cite-place-note-ysan-hooks","kind":"reasoning","title":"place_note:ysan/hooks","locator":"place_note:ysan/hooks"}
 {"id":"cite-place-note-ysan-look","kind":"reasoning","title":"place_note:ysan/look","locator":"place_note:ysan/look"}
-{"id":"cite-place-note-ysan-overview","kind":"reasoning","title":"place_note:ysan/overview","locator":"place_note:ysan/overview"}
 {"id":"cite-place-note-ysan-people","kind":"reasoning","title":"place_note:ysan/people","locator":"place_note:ysan/people"}
 {"id":"cite-place-note-ysan-present","kind":"reasoning","title":"place_note:ysan/present","locator":"place_note:ysan/present"}
 {"id":"cite-place-wealth-farm-m6-m64","kind":"dossier","title":"place_wealth:farm-m6-m64","locator":"place_wealth:farm-m6-m64"}
@@ -464,199 +447,8 @@
 {"id":"dossier-topics-lost-peoples-md","kind":"dossier","title":"story/lore/topics/lost-peoples.md","locator":"topics/lost-peoples.md"}
 {"id":"dossier-tribes-md","kind":"dossier","title":"story/lore/tribes.md","locator":"tribes.md"}
 {"id":"extrapolation-argonia-4e201-state-md","kind":"extrapolation","title":"story/lore/extrapolation/argonia-4e201-state.md","locator":"argonia-4e201-state.md"}
-{"id":"extrapolation-docs-design-block-test-md","kind":"extrapolation","title":"The block test: the proving ground","locator":"docs/design/block-test.md"}
-{"id":"extrapolation-docs-design-province-silhouettes-md","kind":"extrapolation","title":"How every place of the province is told apart","locator":"docs/design/province-silhouettes.md"}
 {"id":"extrapolation-docs-design-town-character-md","kind":"extrapolation","title":"the place's character, from its record and the living-towns study","locator":"docs/design/town-character.md"}
-{"id":"extrapolation-extrapolation-a-bargain-between-a-giant-and-a-camp-and-the-chairs","kind":"extrapolation","title":"Extrapolation: a bargain between a giant and a camp, and the chairs"}
-{"id":"extrapolation-extrapolation-a-barn-dressed-in-a-village-s-clothes-and-one-skin-s","kind":"extrapolation","title":"Extrapolation: a barn dressed in a village's clothes, and one skin-stealer that lived on"}
-{"id":"extrapolation-extrapolation-a-bramble-bred-to-draw-iron-and-grow-it-into-blades","kind":"extrapolation","title":"Extrapolation: a bramble bred to draw iron and grow it into blades"}
-{"id":"extrapolation-extrapolation-a-bridge-that-lost-half-its-length-on-the-day-that-i","kind":"extrapolation","title":"Extrapolation: a bridge that lost half its length on the day that it was opened"}
-{"id":"extrapolation-extrapolation-a-bubble-of-sap-with-the-first-country-s-air-in-it","kind":"extrapolation","title":"Extrapolation: a bubble of sap with the first country's air in it"}
-{"id":"extrapolation-extrapolation-a-buried-street-with-its-lamplighter-s-beast-still-o","kind":"extrapolation","title":"Extrapolation: a buried street with its lamplighter's beast still on its round"}
-{"id":"extrapolation-extrapolation-a-calling-spell-that-has-filled-the-library-until-it","kind":"extrapolation","title":"Extrapolation: a calling spell that has filled the library until it split"}
-{"id":"extrapolation-extrapolation-a-camp-cut-out-of-a-standing-sedge-bed","kind":"extrapolation","title":"Extrapolation: a camp cut out of a standing sedge bed"}
-{"id":"extrapolation-extrapolation-a-camp-of-the-struck-and-the-chair","kind":"extrapolation","title":"Extrapolation: a camp of the struck, and the chair"}
-{"id":"extrapolation-extrapolation-a-cavern-under-the-bog-and-a-herd-that-outlived-its-","kind":"extrapolation","title":"Extrapolation: a cavern under the bog, and a herd that outlived its riders in it"}
-{"id":"extrapolation-extrapolation-a-clay-pit-dug-below-the-sea-and-used-as-a-harbour","kind":"extrapolation","title":"Extrapolation: a clay pit dug below the sea and used as a harbour"}
-{"id":"extrapolation-extrapolation-a-common-bed-of-such-stone-that-keeps-one-day-s-ligh","kind":"extrapolation","title":"Extrapolation: a common bed of such stone that keeps one day's light"}
-{"id":"extrapolation-extrapolation-a-common-gum-tree-whose-resin-set-in-one-drop-large-","kind":"extrapolation","title":"Extrapolation: a common gum tree whose resin set in one drop large enough to live in"}
-{"id":"extrapolation-extrapolation-a-den-built-in-the-likeness-of-its-people-and-panes-","kind":"extrapolation","title":"Extrapolation: a den built in the likeness of its people, and panes that point to the others"}
-{"id":"extrapolation-extrapolation-a-drowned-crew-who-will-not-lie-inland-and-have-rowe","kind":"extrapolation","title":"Extrapolation: a drowned crew who will not lie inland and have rowed their tomb toward the sea"}
-{"id":"extrapolation-extrapolation-a-drowned-volcano-in-the-strait-and-a-fort-built-to-","kind":"extrapolation","title":"Extrapolation: a drowned volcano in the strait, and a fort built to stop it"}
-{"id":"extrapolation-extrapolation-a-family-that-feeds-them","kind":"extrapolation","title":"Extrapolation: a family that feeds them"}
-{"id":"extrapolation-extrapolation-a-family-that-grew-one-as-large-as-a-farm","kind":"extrapolation","title":"Extrapolation: a family that grew one as large as a farm"}
-{"id":"extrapolation-extrapolation-a-family-that-has-quarried-itself-a-house","kind":"extrapolation","title":"Extrapolation: a family that has quarried itself a house"}
-{"id":"extrapolation-extrapolation-a-fire-stone-that-overflows-and-a-cold-fire-used-for","kind":"extrapolation","title":"Extrapolation: a fire-stone that overflows, and a cold fire used for washing"}
-{"id":"extrapolation-extrapolation-a-fish-trap-grown-into-a-village","kind":"extrapolation","title":"Extrapolation: a fish trap grown into a village"}
-{"id":"extrapolation-extrapolation-a-flock-that-shares-the-wardens-knot","kind":"extrapolation","title":"Extrapolation: a flock that shares the wardens' knot"}
-{"id":"extrapolation-extrapolation-a-flower-of-that-size-and-the-row-of-cups","kind":"extrapolation","title":"Extrapolation: a flower of that size, and the row of cups"}
-{"id":"extrapolation-extrapolation-a-garrison-that-means-to-be-ready-the-next-time","kind":"extrapolation","title":"Extrapolation: a garrison that means to be ready the next time"}
-{"id":"extrapolation-extrapolation-a-garrison-that-would-not-leave-its-sweet-spring-and","kind":"extrapolation","title":"Extrapolation: a garrison that would not leave its sweet spring and built a storey for each one that went down"}
-{"id":"extrapolation-extrapolation-a-haj-mota-of-that-size-and-that-it-can-leave-its-sh","kind":"extrapolation","title":"Extrapolation: a haj mota of that size, and that it can leave its shell and grow another"}
-{"id":"extrapolation-extrapolation-a-haj-mota-that-let-turf-grow-on-its-shell-beside-a-","kind":"extrapolation","title":"Extrapolation: a haj mota that let turf grow on its shell beside a hunters' false bank"}
-{"id":"extrapolation-extrapolation-a-hall-built-as-the-lost-valley-with-a-snowfall-that","kind":"extrapolation","title":"Extrapolation: a hall built as the lost valley, with a snowfall that has never been ended"}
-{"id":"extrapolation-extrapolation-a-hall-large-enough-to-rain-in","kind":"extrapolation","title":"Extrapolation: a hall large enough to rain in"}
-{"id":"extrapolation-extrapolation-a-herd-south-of-the-border","kind":"extrapolation","title":"Extrapolation: a herd south of the border"}
-{"id":"extrapolation-extrapolation-a-hidden-choir-s-shaft-and-lamias-who-have-learnt-th","kind":"extrapolation","title":"Extrapolation: a hidden choir's shaft, and lamias who have learnt the song"}
-{"id":"extrapolation-extrapolation-a-hill-quarried-out-from-beneath-twice","kind":"extrapolation","title":"Extrapolation: a hill quarried out from beneath, twice"}
-{"id":"extrapolation-extrapolation-a-hist-whose-heart-beats-on-after-its-trunk-has-rott","kind":"extrapolation","title":"Extrapolation: a Hist whose heart beats on after its trunk has rotted, and a healer who sewed its sickness in"}
-{"id":"extrapolation-extrapolation-a-house-hidden-from-the-plague-by-magic","kind":"extrapolation","title":"Extrapolation: a house hidden from the plague by magic"}
-{"id":"extrapolation-extrapolation-a-house-in-a-well-with-a-herd-at-its-windows-and-gua","kind":"extrapolation","title":"Extrapolation: a house in a well with a herd at its windows, and guar that go dark when frightened"}
-{"id":"extrapolation-extrapolation-a-house-lifted-by-the-trees-that-it-was-built-on-and","kind":"extrapolation","title":"Extrapolation: a house lifted by the trees that it was built on, and wine that knows what its roots have hold of"}
-{"id":"extrapolation-extrapolation-a-house-plaited-from-living-trees","kind":"extrapolation","title":"Extrapolation: a house plaited from living trees"}
-{"id":"extrapolation-extrapolation-a-keep-that-holds-its-dead-as-notes","kind":"extrapolation","title":"Extrapolation: a keep that holds its dead as notes"}
-{"id":"extrapolation-extrapolation-a-kothringi-town-that-walled-itself-off-and-has-gone","kind":"extrapolation","title":"Extrapolation: a Kothringi town that walled itself off and has gone on being courteous"}
-{"id":"extrapolation-extrapolation-a-lantern-of-oiled-skins-lived-in-as-an-inn-with-sha","kind":"extrapolation","title":"Extrapolation: a lantern of oiled skins lived in as an inn, with shadow plays acted on its walls"}
-{"id":"extrapolation-extrapolation-a-legion-cage-for-arena-beasts-and-a-garrison-that-m","kind":"extrapolation","title":"Extrapolation: a Legion cage for arena beasts, and a garrison that moved into it"}
-{"id":"extrapolation-extrapolation-a-library-hung-in-air-under-water","kind":"extrapolation","title":"Extrapolation: a library hung in air under water"}
-{"id":"extrapolation-extrapolation-a-lily-with-leaves-as-wide-as-a-barn-and-a-lake-that","kind":"extrapolation","title":"Extrapolation: a lily with leaves as wide as a barn, and a lake that went down a hole into a cavern"}
-{"id":"extrapolation-extrapolation-a-mage-s-lamp-that-a-tower-fell-with-and-ships-that-","kind":"extrapolation","title":"Extrapolation: a mage's lamp that a tower fell with, and ships that steered by it"}
-{"id":"extrapolation-extrapolation-a-mangrove-whose-gum-closes-on-what-is-left-against-","kind":"extrapolation","title":"Extrapolation: a mangrove whose gum closes on what is left against it"}
-{"id":"extrapolation-extrapolation-a-meadow-woven-while-it-grew-and-lifted-for-a-roof","kind":"extrapolation","title":"Extrapolation: a meadow woven while it grew and lifted for a roof"}
-{"id":"extrapolation-extrapolation-a-medusa-who-sets-a-table-and-her-garden","kind":"extrapolation","title":"Extrapolation: a medusa who sets a table, and her garden"}
-{"id":"extrapolation-extrapolation-a-moonstone-figure-of-that-size-and-that-it-glows-as","kind":"extrapolation","title":"Extrapolation: a moonstone figure of that size, and that it glows as moonstone lamps do in the crypts"}
-{"id":"extrapolation-extrapolation-a-piece-of-morrowind-made-indoors-by-homesick-settle","kind":"extrapolation","title":"Extrapolation: a piece of Morrowind made indoors by homesick settlers, and the marsh growing into it"}
-{"id":"extrapolation-extrapolation-a-pod-of-an-unknown-tree-which-is-no-hist-and-speaks","kind":"extrapolation","title":"Extrapolation: a pod of an unknown tree, which is no Hist and speaks to none of them"}
-{"id":"extrapolation-extrapolation-a-reed-lord-a-farmer-s-daughter-and-a-letter-as-larg","kind":"extrapolation","title":"Extrapolation: a reed-lord, a farmer's daughter and a letter as large as a field"}
-{"id":"extrapolation-extrapolation-a-road-built-home-from-the-exile-s-side-and-the-ghos","kind":"extrapolation","title":"Extrapolation: a road built home from the exile's side, and the ghost of its missing spans"}
-{"id":"extrapolation-extrapolation-a-root-killed-by-tapping-and-the-reared-root-end","kind":"extrapolation","title":"Extrapolation: a root killed by tapping, and the reared root-end"}
-{"id":"extrapolation-extrapolation-a-sapling-that-called-builders-by-a-dream-and-a-levi","kind":"extrapolation","title":"Extrapolation: a sapling that called builders by a dream, and a leviathan that guards what they built"}
-{"id":"extrapolation-extrapolation-a-sea-beast-of-that-size-and-a-lighthouse-on-it","kind":"extrapolation","title":"Extrapolation: a sea beast of that size and a lighthouse on it"}
-{"id":"extrapolation-extrapolation-a-sea-beast-turned-to-chalk-and-lime-burnt-in-its-he","kind":"extrapolation","title":"Extrapolation: a sea-beast turned to chalk, and lime burnt in its head"}
-{"id":"extrapolation-extrapolation-a-sea-priest-who-led-his-people-down-and-the-drowned","kind":"extrapolation","title":"Extrapolation: a sea-priest who led his people down, and the drowned of later ages who joined them"}
-{"id":"extrapolation-extrapolation-a-second-ship","kind":"extrapolation","title":"Extrapolation: a second ship"}
-{"id":"extrapolation-extrapolation-a-seep-of-quicksilver-and-lords-who-bathed-in-it-to-","kind":"extrapolation","title":"Extrapolation: a seep of quicksilver, and lords who bathed in it to stop their skin from ageing"}
-{"id":"extrapolation-extrapolation-a-serpent-that-choked-on-a-barge-and-was-cured-as-a-","kind":"extrapolation","title":"Extrapolation: a serpent that choked on a barge and was cured as a bridge"}
-{"id":"extrapolation-extrapolation-a-shift-that-lived-and-the-tribe-that-feeds-it","kind":"extrapolation","title":"Extrapolation: a shift that lived, and the tribe that feeds it"}
-{"id":"extrapolation-extrapolation-a-speech-of-hands-and-throat-colour-and-the-silent-c","kind":"extrapolation","title":"Extrapolation: a speech of hands and throat-colour, and the silent cave"}
-{"id":"extrapolation-extrapolation-a-spring-that-turns-a-fort-s-walls-to-ore","kind":"extrapolation","title":"Extrapolation: a spring that turns a fort's walls to ore"}
-{"id":"extrapolation-extrapolation-a-street-that-is-one-loom-and-a-cloth-given-to-the-s","kind":"extrapolation","title":"Extrapolation: a street that is one loom, and a cloth given to the sea"}
-{"id":"extrapolation-extrapolation-a-sun-stone-that-still-burns-and-a-desert-at-the-bot","kind":"extrapolation","title":"Extrapolation: a sun-stone that still burns, and a desert at the bottom of the sea"}
-{"id":"extrapolation-extrapolation-a-swift-moth-grown-huge-on-hist-root-dead-on-the-for","kind":"extrapolation","title":"Extrapolation: a swift moth grown huge on Hist root, dead on the fort that was called after its kind"}
-{"id":"extrapolation-extrapolation-a-tower-spiked-against-winged-raiders","kind":"extrapolation","title":"Extrapolation: a tower spiked against winged raiders"}
-{"id":"extrapolation-extrapolation-a-town-that-carved-each-of-its-dead-above-a-pool","kind":"extrapolation","title":"Extrapolation: a town that carved each of its dead above a pool"}
-{"id":"extrapolation-extrapolation-a-tree-bred-to-bear-houses","kind":"extrapolation","title":"Extrapolation: a tree bred to bear houses"}
-{"id":"extrapolation-extrapolation-a-tree-kept-from-falling-by-one-pole-for-each-birth","kind":"extrapolation","title":"Extrapolation: a tree kept from falling by one pole for each birth"}
-{"id":"extrapolation-extrapolation-a-tree-that-grows-downward","kind":"extrapolation","title":"Extrapolation: a tree that grows downward"}
-{"id":"extrapolation-extrapolation-a-vaulted-harbour-that-sank-whole-with-its-air-in-it","kind":"extrapolation","title":"Extrapolation: a vaulted harbour that sank whole with its air in it"}
-{"id":"extrapolation-extrapolation-a-very-old-giant-spider-that-has-learned-to-read-and","kind":"extrapolation","title":"Extrapolation: a very old giant spider that has learned to read and tie knots"}
-{"id":"extrapolation-extrapolation-a-village-of-coopers-who-hide-things-for-pleasure","kind":"extrapolation","title":"Extrapolation: a village of coopers who hide things for pleasure"}
-{"id":"extrapolation-extrapolation-a-village-rewoven-each-spring-as-the-thing-its-peopl","kind":"extrapolation","title":"Extrapolation: a village rewoven each spring as the thing its people fear, as the fox-folk did before them"}
-{"id":"extrapolation-extrapolation-a-village-set-edge-on-to-a-mission-s-landing","kind":"extrapolation","title":"Extrapolation: a village set edge-on to a mission's landing"}
-{"id":"extrapolation-extrapolation-a-village-that-uses-the-stakes-as-house-posts","kind":"extrapolation","title":"Extrapolation: a village that uses the stakes as house posts"}
-{"id":"extrapolation-extrapolation-a-vine-trained-into-a-house-that-buds-as-a-houseleek","kind":"extrapolation","title":"Extrapolation: a vine trained into a house that buds as a houseleek does, and the diggers' tunnel"}
-{"id":"extrapolation-extrapolation-a-wamasu-of-that-size-and-lightning-that-stays-where","kind":"extrapolation","title":"Extrapolation: a wamasu of that size, and lightning that stays where it has struck"}
-{"id":"extrapolation-extrapolation-a-whole-barn-shaped-that-way-and-slugs-set-to-eat-lo","kind":"extrapolation","title":"Extrapolation: a whole barn shaped that way, and slugs set to eat locks"}
-{"id":"extrapolation-extrapolation-a-willow-that-takes-up-copper-from-the-founders-wast","kind":"extrapolation","title":"Extrapolation: a willow that takes up copper from the founders' waste and grows it as tubes. It is a common willow and no Hist"}
-{"id":"extrapolation-extrapolation-a-wind-that-was-prayed-for-and-has-not-stopped","kind":"extrapolation","title":"Extrapolation: a wind that was prayed for and has not stopped"}
-{"id":"extrapolation-extrapolation-a-xanmeer-built-as-a-waterworks","kind":"extrapolation","title":"Extrapolation: a xanmeer built as a waterworks"}
-{"id":"extrapolation-extrapolation-a-xanmeer-built-downward-and-what-the-band-believes-","kind":"extrapolation","title":"Extrapolation: a xanmeer built downward, and what the band believes about it"}
-{"id":"extrapolation-extrapolation-a-xanmeer-dug-downward-and-the-burial-of-the-old-ido","kind":"extrapolation","title":"Extrapolation: a xanmeer dug downward, and the burial of the old idols"}
-{"id":"extrapolation-extrapolation-an-army-grown-from-willow","kind":"extrapolation","title":"Extrapolation: an army grown from willow"}
-{"id":"extrapolation-extrapolation-an-icicle-taken-from-that-tree-and-its-people-living","kind":"extrapolation","title":"Extrapolation: an icicle taken from that tree, and its people living where it was taken"}
-{"id":"extrapolation-extrapolation-boats-left-in-the-treetops-by-high-water-and-a-dreug","kind":"extrapolation","title":"Extrapolation: boats left in the treetops by high water, and a dreugh who sets up house"}
-{"id":"extrapolation-extrapolation-boats-of-fired-clay","kind":"extrapolation","title":"Extrapolation: boats of fired clay"}
-{"id":"extrapolation-extrapolation-coral-on-the-cut-roots-through-which-the-marsh-can-b","kind":"extrapolation","title":"Extrapolation: coral on the cut roots, through which the marsh can be overheard"}
-{"id":"extrapolation-extrapolation-crocodiles-that-take-their-markings-from-the-mosaic-","kind":"extrapolation","title":"Extrapolation: crocodiles that take their markings from the mosaic on which their eggs are laid"}
-{"id":"extrapolation-extrapolation-dreugh-who-trade-and-a-beach-where-they-shed-their-s","kind":"extrapolation","title":"Extrapolation: dreugh who trade, and a beach where they shed their shells and learn to walk"}
-{"id":"extrapolation-extrapolation-fires-that-live-in-the-hill-which-are-flame-atronach","kind":"extrapolation","title":"Extrapolation: fires that live in the hill, which are flame atronachs that came by themselves"}
-{"id":"extrapolation-extrapolation-gars-that-bring-what-they-find-and-a-gar-of-that-siz","kind":"extrapolation","title":"Extrapolation: gars that bring what they find, and a gar of that size"}
-{"id":"extrapolation-extrapolation-giant-clams-for-houses-and-oysters-that-pearl-whatev","kind":"extrapolation","title":"Extrapolation: giant clams for houses, and oysters that pearl whatever they are given"}
-{"id":"extrapolation-extrapolation-houses-blown-of-foam-after-the-foam-nests-of-frogs","kind":"extrapolation","title":"Extrapolation: houses blown of foam, after the foam nests of frogs"}
-{"id":"extrapolation-extrapolation-houses-fired-whole-and-the-end-of-a-family-marked-by","kind":"extrapolation","title":"Extrapolation: houses fired whole, and the end of a family marked by a second firing"}
-{"id":"extrapolation-extrapolation-houses-made-of-upturned-boats-and-founders-hatched-i","kind":"extrapolation","title":"Extrapolation: houses made of upturned boats, and founders hatched in a wreck"}
-{"id":"extrapolation-extrapolation-how-far-one-of-them-walked","kind":"extrapolation","title":"Extrapolation: how far one of them walked"}
-{"id":"extrapolation-extrapolation-how-the-sarpa-raise-and-test-their-young","kind":"extrapolation","title":"Extrapolation: how the Sarpa raise and test their young"}
-{"id":"extrapolation-extrapolation-ink-caps-that-feed-on-charcoal-and-mushrooms-that-co","kind":"extrapolation","title":"Extrapolation: ink-caps that feed on charcoal, and mushrooms that come up in footprints"}
-{"id":"extrapolation-extrapolation-lungfish-that-sleep-out-dry-years-in-mud-and-a-peopl","kind":"extrapolation","title":"Extrapolation: lungfish that sleep out dry years in mud, and a people who learnt it from them"}
-{"id":"extrapolation-extrapolation-masks-from-a-court-of-the-old-stone-builders","kind":"extrapolation","title":"Extrapolation: masks from a court of the old stone-builders"}
-{"id":"extrapolation-extrapolation-masts-that-rooted-and-bore-ships","kind":"extrapolation","title":"Extrapolation: masts that rooted and bore ships"}
-{"id":"extrapolation-extrapolation-one-buried-whole-by-river-silt","kind":"extrapolation","title":"Extrapolation: one buried whole by river silt"}
-{"id":"extrapolation-extrapolation-one-of-those-flooded-slopes-is-worked-for-salt-becau","kind":"extrapolation","title":"Extrapolation: one of those flooded slopes is worked for salt, because the water in its well is brine. The colours are those of real salt pans, which turn from green to red to white as the water dries"}
-{"id":"extrapolation-extrapolation-one-such-tree-felled-for-sixty-years-with-a-house-of","kind":"extrapolation","title":"Extrapolation: one such tree, felled for sixty years, with a house of an unknown people grown into it"}
-{"id":"extrapolation-extrapolation-painted-posts-that-run-beside-a-runner","kind":"extrapolation","title":"Extrapolation: painted posts that run beside a runner"}
-{"id":"extrapolation-extrapolation-pictures-in-rice","kind":"extrapolation","title":"Extrapolation: pictures in rice"}
-{"id":"extrapolation-extrapolation-pitcher-plants-of-this-size-grown-on-poor-soil-by-ea","kind":"extrapolation","title":"Extrapolation: pitcher plants of this size, grown on poor soil by eating"}
-{"id":"extrapolation-extrapolation-reeds-of-the-marsh-that-grow-as-tall-as-a-tower-and-","kind":"extrapolation","title":"Extrapolation: reeds of the marsh that grow as tall as a tower, and horses that have bred small on top of them"}
-{"id":"extrapolation-extrapolation-salt-that-takes-in-weather-grown-from-that-belief-an","kind":"extrapolation","title":"Extrapolation: salt that takes in weather, grown from that belief and from the fire and frost salts that alchemists use"}
-{"id":"extrapolation-extrapolation-scent-that-recalls-one-person-and-the-dead-who-know-","kind":"extrapolation","title":"Extrapolation: scent that recalls one person, and the dead who know it"}
-{"id":"extrapolation-extrapolation-seed-dolls-reared-as-large-as-people-and-stood-as-a-","kind":"extrapolation","title":"Extrapolation: seed dolls reared as large as people and stood as a guard round a young Hist"}
 {"id":"extrapolation-extrapolation-seed-rice-that-sprouts-in-a-hull","kind":"extrapolation","title":"Extrapolation: seed rice that sprouts in a hull"}
-{"id":"extrapolation-extrapolation-storm-eels-and-their-use","kind":"extrapolation","title":"Extrapolation: storm-eels and their use"}
-{"id":"extrapolation-extrapolation-termites-that-copy-in-mud-what-they-have-eaten-and-w","kind":"extrapolation","title":"Extrapolation: termites that copy in mud what they have eaten, and what stays still beside them"}
-{"id":"extrapolation-extrapolation-that-a-dying-hist-would-wind-its-dead-as-eggs-the-tr","kind":"extrapolation","title":"Extrapolation: that a dying Hist would wind its dead as eggs. The tree is the village's own and long recorded; none is added"}
-{"id":"extrapolation-extrapolation-that-a-leviathan-may-weep-salt-and-lie-under-a-hill-","kind":"extrapolation","title":"Extrapolation: that a leviathan may weep salt, and lie under a hill of it"}
-{"id":"extrapolation-extrapolation-that-a-paatru-may-go-on-growing-all-his-life","kind":"extrapolation","title":"Extrapolation: that a Paatru may go on growing all his life"}
-{"id":"extrapolation-extrapolation-that-a-swarm-can-be-fixed-in-place-by-meat-and-a-not","kind":"extrapolation","title":"Extrapolation: that a swarm can be fixed in place by meat and a note"}
-{"id":"extrapolation-extrapolation-that-clay-round-burning-trees-fused-to-glass-and-tha","kind":"extrapolation","title":"Extrapolation: that clay round burning trees fused to glass, and that people live in them"}
-{"id":"extrapolation-extrapolation-that-ferrymen-are-stood-in-the-lake-to-mark-the-cros","kind":"extrapolation","title":"Extrapolation: that ferrymen are stood in the lake to mark the crossing, and the names"}
-{"id":"extrapolation-extrapolation-that-hollow-stones-give-back-what-they-hold-as-speec","kind":"extrapolation","title":"Extrapolation: that hollow stones give back what they hold as speech"}
-{"id":"extrapolation-extrapolation-that-its-trees-come-ashore-one-of-them-with-a-house-","kind":"extrapolation","title":"Extrapolation: that its trees come ashore, one of them with a house in it"}
-{"id":"extrapolation-extrapolation-that-leviathans-lay-eggs-and-come-back-for-them","kind":"extrapolation","title":"Extrapolation: that leviathans lay eggs and come back for them"}
-{"id":"extrapolation-extrapolation-that-one-could-lie-still-for-long-enough-to-be-farme","kind":"extrapolation","title":"Extrapolation: that one could lie still for long enough to be farmed"}
-{"id":"extrapolation-extrapolation-that-one-was-missed","kind":"extrapolation","title":"Extrapolation: that one was missed"}
-{"id":"extrapolation-extrapolation-that-one-was-never-taken-off","kind":"extrapolation","title":"Extrapolation: that one was never taken off"}
-{"id":"extrapolation-extrapolation-that-sap-stopped-the-fire-and-set-it","kind":"extrapolation","title":"Extrapolation: that sap stopped the fire and set it"}
-{"id":"extrapolation-extrapolation-that-shed-skins-are-saved-and-hung","kind":"extrapolation","title":"Extrapolation: that shed skins are saved and hung"}
-{"id":"extrapolation-extrapolation-that-sleepers-against-a-root-exchange-what-they-know","kind":"extrapolation","title":"Extrapolation: that sleepers against a root exchange what they know. The root belongs to a Hist already standing; none is added"}
-{"id":"extrapolation-extrapolation-that-some-went-underground-and-are-there-yet","kind":"extrapolation","title":"Extrapolation: that some went underground and are there yet"}
-{"id":"extrapolation-extrapolation-that-the-break-is-a-clean-section","kind":"extrapolation","title":"Extrapolation: that the break is a clean section"}
-{"id":"extrapolation-extrapolation-that-the-eel-is-real-and-that-its-skin-makes-a-house","kind":"extrapolation","title":"Extrapolation: that the eel is real, and that its skin makes a house"}
-{"id":"extrapolation-extrapolation-that-the-fox-folk-had-one-and-that-it-is-alive","kind":"extrapolation","title":"Extrapolation: that the fox-folk had one, and that it is alive"}
-{"id":"extrapolation-extrapolation-that-the-gas-takes-the-colour-of-the-ore-it-burns-th","kind":"extrapolation","title":"Extrapolation: that the gas takes the colour of the ore it burns through"}
-{"id":"extrapolation-extrapolation-that-the-kothringi-worked-metal-by-singing-to-it","kind":"extrapolation","title":"Extrapolation: that the Kothringi worked metal by singing to it"}
-{"id":"extrapolation-extrapolation-that-the-note-of-a-very-large-one-puts-crocodiles-to","kind":"extrapolation","title":"Extrapolation: that the note of a very large one puts crocodiles to sleep"}
-{"id":"extrapolation-extrapolation-that-the-risen-dead-feel-cold-and-the-wispmother-s-f","kind":"extrapolation","title":"Extrapolation: that the risen dead feel cold, and the wispmother's fire"}
-{"id":"extrapolation-extrapolation-that-the-vaults-were-an-orma-temple-first","kind":"extrapolation","title":"Extrapolation: that the vaults were an Orma temple first"}
-{"id":"extrapolation-extrapolation-that-these-three-are-lesser-spore-trees-and-no-hist-","kind":"extrapolation","title":"Extrapolation: that these three are lesser spore trees and no Hist, and that they open a door when asked"}
-{"id":"extrapolation-extrapolation-that-they-come-out-again-and-where","kind":"extrapolation","title":"Extrapolation: that they come out again, and where"}
-{"id":"extrapolation-extrapolation-that-they-hum-to-find-one-another-and-the-hatchery-x","kind":"extrapolation","title":"Extrapolation: that they hum to find one another, and the hatchery xanmeer"}
-{"id":"extrapolation-extrapolation-the-angler-and-its-lamp","kind":"extrapolation","title":"Extrapolation: the angler and its lamp"}
-{"id":"extrapolation-extrapolation-the-arms-the-weddings-and-the-faithful-dreugh","kind":"extrapolation","title":"Extrapolation: the arms, the weddings and the faithful dreugh"}
-{"id":"extrapolation-extrapolation-the-beds","kind":"extrapolation","title":"Extrapolation: the beds"}
-{"id":"extrapolation-extrapolation-the-breaking-of-bowls-and-the-glaze","kind":"extrapolation","title":"Extrapolation: the breaking of bowls, and the glaze"}
-{"id":"extrapolation-extrapolation-the-cold-fire","kind":"extrapolation","title":"Extrapolation: the cold fire"}
-{"id":"extrapolation-extrapolation-the-coloured-earths-and-the-signal-hearths","kind":"extrapolation","title":"Extrapolation: the coloured earths and the signal hearths"}
-{"id":"extrapolation-extrapolation-the-coral-tree-it-is-dead-and-speaks-to-no-one-so-no","kind":"extrapolation","title":"Extrapolation: the coral tree. It is dead and speaks to no one, so no Hist is added to the living ones"}
-{"id":"extrapolation-extrapolation-the-country-in-glass-and-the-map-in-light","kind":"extrapolation","title":"Extrapolation: the country in glass, and the map in light"}
-{"id":"extrapolation-extrapolation-the-cradle-house-and-what-it-did-for-the-sixth","kind":"extrapolation","title":"Extrapolation: the cradle-house, and what it did for the sixth"}
-{"id":"extrapolation-extrapolation-the-day-s-face","kind":"extrapolation","title":"Extrapolation: the day's face"}
-{"id":"extrapolation-extrapolation-the-debt-and-the-making-of-new-parts","kind":"extrapolation","title":"Extrapolation: the debt, and the making of new parts"}
-{"id":"extrapolation-extrapolation-the-drum","kind":"extrapolation","title":"Extrapolation: the drum"}
-{"id":"extrapolation-extrapolation-the-exiles-journey-painted-inside-the-wall","kind":"extrapolation","title":"Extrapolation: the exiles' journey painted inside the wall"}
-{"id":"extrapolation-extrapolation-the-fall-of-the-house-and-its-upright-vault","kind":"extrapolation","title":"Extrapolation: the fall of the house and its upright vault"}
-{"id":"extrapolation-extrapolation-the-flagship-her-hollow-mast-and-the-admiral-s-table","kind":"extrapolation","title":"Extrapolation: the flagship, her hollow mast and the admiral's table"}
-{"id":"extrapolation-extrapolation-the-forts-of-these-roads-are-called-after-moths-and-","kind":"extrapolation","title":"Extrapolation: the forts of these roads are called after moths, and this one after a giant silk moth whose worms spin towers"}
-{"id":"extrapolation-extrapolation-the-great-wings-sewn-from-the-warband-s-dead","kind":"extrapolation","title":"Extrapolation: the great wings sewn from the warband's dead"}
-{"id":"extrapolation-extrapolation-the-hall-and-the-kites-flown-indoors","kind":"extrapolation","title":"Extrapolation: the hall and the kites flown indoors"}
-{"id":"extrapolation-extrapolation-the-hands-and-their-giants","kind":"extrapolation","title":"Extrapolation: the hands and their giants"}
-{"id":"extrapolation-extrapolation-the-house-below-and-going-down-a-floor-with-age","kind":"extrapolation","title":"Extrapolation: the house below, and going down a floor with age"}
-{"id":"extrapolation-extrapolation-the-moths-and-sleep-that-comes-standing-up","kind":"extrapolation","title":"Extrapolation: the moths, and sleep that comes standing up"}
-{"id":"extrapolation-extrapolation-the-one-lamp-and-the-shadows-on-the-wall","kind":"extrapolation","title":"Extrapolation: the one lamp and the shadows on the wall"}
-{"id":"extrapolation-extrapolation-the-peace-of-the-mat","kind":"extrapolation","title":"Extrapolation: the peace of the mat"}
-{"id":"extrapolation-extrapolation-the-peoples-one-below-another-in-the-middens-and-the","kind":"extrapolation","title":"Extrapolation: the peoples one below another in the middens, and the sea-beast at the bottom"}
-{"id":"extrapolation-extrapolation-the-pillar-and-the-family-that-was-never-told-to-sto","kind":"extrapolation","title":"Extrapolation: the pillar, and the family that was never told to stop"}
-{"id":"extrapolation-extrapolation-the-ramp-and-what-it-is-made-of-and-the-two-mines","kind":"extrapolation","title":"Extrapolation: the ramp and what it is made of, and the two mines"}
-{"id":"extrapolation-extrapolation-the-refugees-and-their-doors-that-bog-oak-takes-root","kind":"extrapolation","title":"Extrapolation: the refugees and their doors, that bog-oak takes root again in the Blackwood, and the old woman's ghost"}
-{"id":"extrapolation-extrapolation-the-root-folk-of-helstrom-are-a-people-of-ours","kind":"extrapolation","title":"Extrapolation: the Root-Folk of Helstrom are a people of ours"}
-{"id":"extrapolation-extrapolation-the-scar-of-the-dragon-s-fire-and-its-last-flame-in-","kind":"extrapolation","title":"Extrapolation: the scar of the dragon's fire, and its last flame in a forge"}
-{"id":"extrapolation-extrapolation-the-seer-s-craft","kind":"extrapolation","title":"Extrapolation: the seer's craft"}
-{"id":"extrapolation-extrapolation-the-shared-table","kind":"extrapolation","title":"Extrapolation: the shared table"}
-{"id":"extrapolation-extrapolation-the-sliced-ship-and-the-salvagers-fear-of-the-sea-s-","kind":"extrapolation","title":"Extrapolation: the sliced ship, and the salvagers' fear of the sea's claim"}
-{"id":"extrapolation-extrapolation-the-stair-of-arrows-and-that-spiders-avoid-what-hums","kind":"extrapolation","title":"Extrapolation: the stair of arrows, and that spiders avoid what hums"}
-{"id":"extrapolation-extrapolation-the-stone-court-and-its-rites-are-older-than-the-tri","kind":"extrapolation","title":"Extrapolation: the stone court and its rites are older than the tribes that live round it"}
-{"id":"extrapolation-extrapolation-the-toy-town-and-that-the-jar-was-one-of-this-villag","kind":"extrapolation","title":"Extrapolation: the toy town, and that the jar was one of this village's"}
-{"id":"extrapolation-extrapolation-the-two-fishers-and-their-line","kind":"extrapolation","title":"Extrapolation: the two fishers and their line"}
-{"id":"extrapolation-extrapolation-the-unanswered-riddle-and-its-stones","kind":"extrapolation","title":"Extrapolation: the unanswered riddle and its stones"}
-{"id":"extrapolation-extrapolation-the-veesa-teeleel-sedge-wardens-of-the-west-are-a-tr","kind":"extrapolation","title":"Extrapolation: the Veesa-Teeleel, sedge-wardens of the west, are a tribe of ours"}
-{"id":"extrapolation-extrapolation-the-well-as-a-thing-to-be-confessed-to","kind":"extrapolation","title":"Extrapolation: the well as a thing to be confessed to"}
-{"id":"extrapolation-extrapolation-this-wall-was-planted-house-dres-set-a-double-row-of","kind":"extrapolation","title":"Extrapolation: this wall was planted: House Dres set a double row of mangroves in a ditch across the neck of land, as the fence of its fields"}
-{"id":"extrapolation-extrapolation-two-sisters-who-will-not-have-the-worse-bank","kind":"extrapolation","title":"Extrapolation: two sisters who will not have the worse bank"}
-{"id":"extrapolation-extrapolation-velothi-houses-built-to-a-silt-strider-s-height-as-t","kind":"extrapolation","title":"Extrapolation: Velothi houses built to a silt strider's height, as the ports of Vvardenfell were"}
-{"id":"extrapolation-extrapolation-wasps-that-store-honey-and-a-family-that-lives-among","kind":"extrapolation","title":"Extrapolation: wasps that store honey, and a family that lives among them by humming"}
-{"id":"extrapolation-extrapolation-wells-that-come-up-coloured-and-a-leech-that-feeds-o","kind":"extrapolation","title":"Extrapolation: wells that come up coloured, and a leech that feeds on colour"}
-{"id":"extrapolation-extrapolation-what-became-of-the-loot-and-a-drawer-made-by-some-go","kind":"extrapolation","title":"Extrapolation: what became of the loot, and a drawer made by some governor's conjurer"}
-{"id":"extrapolation-extrapolation-what-it-picked-up-on-the-way-and-that-it-is-stuck-in","kind":"extrapolation","title":"Extrapolation: what it picked up on the way, and that it is stuck in 4E 201"}
 {"id":"extrapolation-newworld-places-giovesse","kind":"extrapolation","title":"the place's character, from its record, the built huts (codex-city-kit-builder 94ea501, cities/gideon/reedrooms.json) and main quest 6","locator":"newworld/places/giovesse"}
 {"id":"extrapolation-newworld-places-imperial-ruin-m7-m61-design-md","kind":"extrapolation","title":"the place's character, from its record and what is built there","locator":"newworld/places/imperial-ruin-m7-m61/design.md"}
 {"id":"extrapolation-newworld-sources-research-cultures-json","kind":"extrapolation","title":"research/cultures.json: culture rust","locator":"newworld/sources/research/cultures.json"}
@@ -715,7 +507,6 @@
 {"id":"reasoning-argonia-state-story-128b-md-for-the-places-lane-story-design-quests-li","kind":"reasoning","title":"the story lane's needs for the capital and Kyrenos","locator":"~/.argonia/state/story-128b.md, For the places lane; story/design/quests/lines/main-plot.md q15"}
 {"id":"reasoning-argonians-give-the-drowned-to-sithis-divers-working-a-foreign-wreck-ap","kind":"reasoning","title":"Argonians give the drowned to Sithis; divers working a foreign wreck appease its dead"}
 {"id":"reasoning-arnesian-jungle-uesp-s-lore-arnesia-and-the-4e-201-state-document","kind":"reasoning","title":"Arnesian Jungle: UESP's Lore:Arnesia and the 4E 201 state document"}
-{"id":"reasoning-authored-in-the-overhaul-of-the-minor-places-owner-2026-12-24","kind":"reasoning","title":"authored in the overhaul of the minor places (owner, 2026-12-24)"}
 {"id":"reasoning-barge-measured-2026-11-17-tools-argonia-world-esm-py-obnd-of-imperials","kind":"reasoning","title":"barge measured 2026-11-17: tools/argonia_world/esm.py OBND of ImperialShip01Base; out/newworld/water_classified.png and terrain/heightmap.npy"}
 {"id":"reasoning-bosmer-dead-are-foreign-to-argonian-rites-a-fishing-village-gives-a-fo","kind":"reasoning","title":"Bosmer dead are foreign to Argonian rites; a fishing village gives a foreign wreck a wide berth"}
 {"id":"reasoning-canon-neutrality-with-a-price-list-2e-582-carried-into-the-post-imperi","kind":"reasoning","title":"canon neutrality with a price list (2E 582) carried into the post-Imperial province"}
@@ -740,7 +531,6 @@
 {"id":"reasoning-large-city-in-the-tulmek-washes-olive-culture-blackrose-4e-201-state","kind":"reasoning","title":"large city in the Tulmek Washes, olive culture, Blackrose 4E 201 state"}
 {"id":"reasoning-metropolis-on-cape-percar-umber-culture-soulrest-4e-201-state","kind":"reasoning","title":"metropolis on Cape Percar, umber culture, Soulrest 4E 201 state"}
 {"id":"reasoning-naga-highwaymen-lore-naga-tribal-camp-icon-s-of-stormhold-near-the-hel","kind":"reasoning","title":"Naga highwaymen (Lore:Naga); tribal-camp icon S of Stormhold near the Helstrom road (map)"}
-{"id":"reasoning-newworld-sources-styles-place-designs-jsonl","kind":"reasoning","title":"the place's design","locator":"newworld/sources/styles/place_designs.jsonl"}
 {"id":"reasoning-newworld-story-quests-main-mn06-yaml","kind":"reasoning","title":"main quest 6, which sends the player here","locator":"newworld/story/quests/main/mn06.yaml"}
 {"id":"reasoning-prison-in-the-tulmek-washes-warden-marches-culture-owner-ruling-q3","kind":"reasoning","title":"prison in the Tulmek Washes, Warden Marches culture, owner ruling Q3"}
 {"id":"reasoning-reasoning","kind":"reasoning","title":"inland Blackwood swamp","locator":"reasoning"}
@@ -751,9 +541,7 @@
 {"id":"reasoning-shipwreck-on-the-sea-of-mists","kind":"reasoning","title":"shipwreck on the Sea of Mists"}
 {"id":"reasoning-stormhold-s-dunmer-minority-farms-the-country-round-the-city-farm-icon","kind":"reasoning","title":"Stormhold's Dunmer minority farms the country round the city; farm icon W of Jal-Veesa (map)"}
 {"id":"reasoning-story-design-quests-lines-pirates-md","kind":"reasoning","title":"owner, story explorer notes 37, 42 and 43 (2026-11-17): Aphon Isle is the Brethren's seat, Skeith Isle their outpost; no captives; Brethren places let a member in; story/design/quests/lines/pirates.md","locator":"story/design/quests/lines/pirates.md"}
-{"id":"reasoning-story-lore-extrapolation-argonia-4e201-state-md","kind":"reasoning","title":"The Archwardens' formal seat at Helstrom is EXTRAPOLATED (state §1, §10.2); only 'capital' in the Simulacrum is canon (Lore:Kingdom of Black Marsh)","locator":"story/lore/extrapolation/argonia-4e201-state.md"}
-{"id":"reasoning-story-lore-extrapolation-argonia-4e201-state-md-10-1-10-2","kind":"reasoning","title":"Black Marsh was not party to the Great War; settled period after 4E 48; Tsonac stone-builders and Thorn's buyers (state 10.1, 10.2)","locator":"story/lore/extrapolation/argonia-4e201-state.md 10.1-10.2"}
-{"id":"reasoning-story-lore-extrapolation-argonia-4e201-state-md-section-10","kind":"reasoning","title":"Dres slaving from Thorn into the late Third Era (Lore:Thorn, Lore:Arnesia); slaver wrecks dated before the Red Year (state §10.3, Morrowind row)","locator":"story/lore/extrapolation/argonia-4e201-state.md section 10"}
+{"id":"reasoning-story-lore-extrapolation-argonia-4e201-state-md","kind":"reasoning","title":"Dres slaving from Thorn into the late Third Era (Lore:Thorn, Lore:Arnesia); slaver wrecks dated before the Red Year (state §10.3, Morrowind row)","locator":"story/lore/extrapolation/argonia-4e201-state.md"}
 {"id":"reasoning-the-interior-rivers-all-drain-to-middle-argonia-so-a-lake-is-where-the","kind":"reasoning","title":"The interior rivers all drain to Middle Argonia, so a lake is where they pool (Lore:Middle Argonia)","locator":"The interior rivers all drain to Middle Argonia, so a lake is where they pool (Lore:Middle Argonia)"}
 {"id":"reasoning-the-main-quest-s-plot-quests-1-to-4-story-design-quests-lines-main-plo","kind":"reasoning","title":"the main quest's plot, quests 1 to 4 (story/design/quests/lines/main-plot.md; owner's story explorer notes of 2026-11-17, notes 3 and 10)"}
 {"id":"reasoning-the-map-labels-it-downed-bathysphere-the-diving-bell-trade-at-bell-sta","kind":"reasoning","title":"The map labels it [Downed Bathysphere]; the diving-bell trade at Bell Station makes a salvage sphere a natural neighbour"}

@@ -242,8 +242,6 @@ def recount(pid: str, places_dir: Path = PLACES, research: Path = RESEARCH) -> d
                                                      "drafted before the demographics plan fine as they stand.",
                 "counts": counts,
                 "why": {k: v for k, v in (old.get("why") or {}).items() if k in counts}}
-            if r.get("population"):     # 0 is a place nobody lives at (a band works it): it stays 0
-                r["population"] = sum(counts.values())
             f.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
             return r["demographics"]
     raise SystemExit(f"{rid}: no research record")

@@ -65,6 +65,7 @@ canvas#map.drag { cursor: grabbing; }
 .body p { margin: 0 0 8px; }
 .lead { font-size: 1.06rem; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 10px; }
+.chip.band { white-space: nowrap; }
 .chip { font: 500 .8rem var(--f-label); letter-spacing: .04em; padding: 3px 9px; border-radius: 999px; background: var(--chip); color: var(--ink); border: 1px solid var(--line); }
 a.chip, button.chip { cursor: pointer; color: var(--link); }
 .band { color: #fff; border-color: transparent; }
@@ -103,6 +104,7 @@ table.dz th { font: 500 .78rem var(--f-label); letter-spacing: .04em; color: var
 .tip { position: absolute; pointer-events: none; background: rgba(20,28,24,.9); color: #f0f3ee; padding: 4px 9px; border-radius: 6px; font: .9rem var(--f-body); white-space: nowrap; transform: translate(12px, -50%); }
 .back { font: 500 .82rem var(--f-label); letter-spacing: .05em; color: var(--link); background: none; border: 0; padding: 0; cursor: pointer; margin-bottom: 8px; }
 .list { display: grid; gap: 2px; }
+.what { font-size: 1.1rem; margin: -4px 0 8px; } .best { border-left: 3px solid var(--accent); padding-left: 10px; } h3 small { font-weight: 400; color: var(--muted); }
 .sil { display: block; width: 100%; height: 120px; margin: 4px 0 10px; } .sil polygon { fill: var(--ink); } .sil polygon.cut { fill: var(--panel); }
 .list button.find { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 2px 12px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); }
 .find .sil { width: 76px; height: 50px; margin: 0; grid-row: span 3; } .find small { grid-column: 2; line-height: 1.35; font-size: .9rem; color: var(--ink); } .find small.dim { color: var(--muted); }
@@ -539,7 +541,7 @@ function hover(e) {
   const p = hit(e.offsetX, e.offsetY); const t = $("#tip"), th = travelFirst(p, e.offsetX, e.offsetY);
   if (th && (th.stop || !p)) { const l = th.link != null ? TR.links[th.link] : null; t.hidden = false; t.style.left = e.offsetX + "px"; t.style.top = e.offsetY + "px";
     t.textContent = l ? `${modeName(l.m)}: ${placeById[l.a].n} to ${placeById[l.b].n}` : `${placeById[th.stop.p].n} · ${modeName(th.stop.m).toLowerCase()} stop`; cv.style.cursor = "pointer"; }
-  else if (p) { t.hidden = false; t.style.left = e.offsetX + "px"; t.style.top = e.offsetY + "px"; t.textContent = `${p.n} · ${p.kind}`; cv.style.cursor = "pointer"; }
+  else if (p) { t.hidden = false; t.style.left = e.offsetX + "px"; t.style.top = e.offsetY + "px"; t.textContent = `${p.n} · ${isWhat(p)}`; cv.style.cursor = "pointer"; }
   else { t.hidden = true; cv.style.cursor = ""; }
 }
 function tap(sx, sy) {
@@ -639,48 +641,55 @@ function showStill(x) {
 function showKey() {
   setBody(`<button class="back" data-home>← Overview</button><h2>The map key</h2><p>What each symbol on Project Tamriel's Black Marsh map means in our world, and why.</p>${D.symbols.map(s => `<div class="note"><h3>${esc(s.label)}</h3><p><i>${esc(s.glyph)}</i>${s.pt ? ` · Project Tamriel's key: ${esc(s.pt)}` : " · not in Project Tamriel's key"}</p><p>${esc(s.meaning)}</p><p style="color:var(--muted)">${esc(s.why)}</p><div class="meta">${tierTag(s.tier)} · ${D.places.filter(p => p.symid === s.id).length} on the map</div></div>`).join("")}`, "key");
 }
-// A place authored whole: its outline drawn, and its row in a list with what is seen, what is under it and what is carried away
-const silSvg = d => d && d.shape ? `<svg class="sil" viewBox="${d.box.join(" ")}" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${d.shape.map(([cut, pts]) => `<polygon${cut ? ' class="cut"' : ""} points="${pts}"/>`).join("")}</svg>` : "";
+// A place's outline drawn, and its row in a list: what it is, its lead and the reason to go
+const cap = t => t ? t[0].toUpperCase() + t.slice(1) : t;
+const isWhat = p => p.what ? cap(p.what) : p.type;
+const silSvg = p => p.shape ? `<svg class="sil" viewBox="${p.box.join(" ")}" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${p.shape.map(([cut, pts]) => `<polygon${cut ? ' class="cut"' : ""} points="${pts}"/>`).join("")}</svg>` : "";
 function placeRow(p, extra) {
-  const d = p.disc;
-  if (!d || !d.shape) return `<button data-place="${p.id}">${esc(p.n)} <small style="color:var(--muted)">${esc(p.kind)}${extra ? " · " + esc(extra) : ""}</small></button>`;
-  return `<button class="find" data-place="${p.id}">${silSvg(d)}<span><b>${esc(p.n)}</b>: ${esc(p.kind)}</span><small>${esc(d.only)}</small><small class="dim">${esc(d.fam)}. Under it: ${esc(d.under)}. ${esc(p.gives[d.seq].k)}: ${esc(p.gives[d.seq].d)}${extra ? " · " + esc(extra) : ""}</small></button>`;
+  if (!p.shape) return `<button data-place="${p.id}">${esc(p.n)} <small style="color:var(--muted)">${esc(isWhat(p))}${extra ? " · " + esc(extra) : ""}</small></button>`;
+  const best = p.gives.find(g => g.seq === p.best);
+  return `<button class="find" data-place="${p.id}">${silSvg(p)}<span><b>${esc(p.n)}</b>: ${esc(isWhat(p))}</span>${best ? `<small>${esc(best.d)}</small>` : ""}<small class="dim">${esc(p.type)}${extra ? " · " + esc(extra) : ""}</small></button>`;
 }
+const UNDER = { none: "Nothing under it", small: "Small", large: "Large", sprawling: "Sprawling" };
+const dim = t => `<span style="color:var(--muted)">${esc(t)}</span>`;
+const giveHtml = g => `<b>${esc(g.k)}</b>${g.c > 1 ? ` ×${g.c}` : ""}: ${esc(g.d)}${g.near ? " " + dim("(near the place)") : ""}${g.r ? " " + dim(`(reward: ${g.r})`) : ""}`;
+const fold = (head, html) => html ? `<details class="design"><summary>${head}</summary>${html}</details>` : "";
+const factsHtml = fs => `<dl class="facts">${fs.filter(f => f[1] != null && f[1] !== "").map(([k, v]) => `<dt>${k}</dt><dd>${String(v).startsWith("<") ? v : esc(String(v))}</dd>`).join("")}</dl>`;
 function showPlace(id) {
   const p = placeById[id]; sel = { type: "place", id }; draw();
   const cul = D.cultures[p.cul], reg = regionById[p.reg];
-  const facts = [
-    ["Status", p.status], ["Held by", p.held], ["Population", p.pop != null ? p.pop : null],
-    ["Source place", p.src],
-    ["Built area", p.radius ? `about ${Math.round(p.radius)} m across its radius` : null], ["Ground", p.siting],
+  const at = [
+    ["Kind", p.type], ["Region", reg.n], ["Ground", p.siting],
+    ["Built area", p.radius ? `about ${Math.round(p.radius)} m across its radius` : null],
     ["Importance", p.imp ? ["", "local colour", "local", "regional", "major", "shapes the province"][p.imp] : null],
     ["On the map", (p.label ? `“${p.label}”, ` : "unlabelled, ") + p.sym + (p.sure ? "" : " (read with doubt)")],
     ["Morrowind cell", `<span class="mono">${p.cell[0]}, ${p.cell[1]}</span>`],
     ["Skyrim cell", `<span class="mono">${p.skyrim_cell[0]}, ${p.skyrim_cell[1]}</span>`],
     ["Game position", `<span class="mono">${p.world[0]}, ${p.world[1]}</span>`],
-    ["Worldspace", WSP.places[p.id] ? esc(WSP.places[p.id]) + (WSP.worlds[0] && WSP.places[p.id] !== WSP.worlds[0].name ? " (an isle of its own: by boat, a loading screen between)" : "") : null],
-    ["Also called", p.alias.length ? p.alias.map(esc).join(", ") : null],
-    ["Canon page", p.lore ? `<a href="https://en.uesp.net/wiki/${encodeURIComponent(p.lore.replace(/ /g, "_"))}" target="_blank" rel="noopener">${esc(p.lore)}</a>` : null],
-    ["Family of place", p.type],
-  ].filter(f => f[1] != null && f[1] !== "");
-  const best = p.disc && p.gives[p.disc.seq];
+    ["Worldspace", WSP.places[p.id] ? WSP.places[p.id] + (WSP.worlds[0] && WSP.places[p.id] !== WSP.worlds[0].name ? " (an isle of its own: by boat, a loading screen between)" : "") : null],
+    ["Law", p.law ? `<span><b>${esc(p.law[0])}</b>: ${esc(p.law[1])} ${dim(p.law[2])}</span>` : null],
+  ];
+  const m = p.made, made = m ? factsHtml([["Kits", m.kits.join(", ")], ["Built from", m.from], ["Materials", m.materials], ["Rooms", m.rooms], ["For its builder", m.brief], ["To be made", m.new.join(". ")]]) : "";
+  const best = p.gives.find(g => g.seq === p.best), rest = p.gives.filter(g => g !== best);
+  const extra = {
+    people: `<p class="sub">${dim([p.held ? "Held by: " + p.held : "", p.pop ? `${p.pop} live here` : "", p.status].filter(Boolean).join(" · "))}</p>${p.hands.map(([f, t]) => `<p><b>${esc(f)}</b>: ${esc(t)}</p>`).join("")}${p.state.map(([h, t]) => fold(h, `<p>${esc(t)}</p>`)).join("")}`,
+    present: [["The quarrel", p.conflict], ["On arrival", p.arrival]].filter(x => x[1]).map(([h, t]) => `<p><b>${h}.</b> ${esc(t)}</p>`).join(""),
+    dangers: `<p>${p.danger.filter(x => x[2]).map(([k, v, id]) => `${k} ${bandChip(id, v)}`).join(" ")}</p>${fold("How hard it is, and why", p.danger.map(([k, v, id, why]) => `<p><b>${k}</b> ${id ? bandChip(id, v) : esc(v)} ${dim(why)}</p>`).join(""))}${(p.enc || []).map(e => `<p><b>${esc(e.k)}</b> near it: ${esc(e.d)}, at ${esc(e.spot)} <span class="mono">(${esc(e.at)})</span> ${bandChip(e.s, e.sl)} ${dim(e.sw)} Reward ${bandChip(e.r, e.rl)} ${dim(e.rw)}</p>`).join("")}`,
+  };
   setBody(`<button class="back" data-home>← Overview</button>
-  <h2>${esc(p.n)}</h2>
-  <div class="chips"><span class="chip">${esc(p.kind)}</span><span class="chip" title="${esc(D.dispositions[p.disp].about)}">${dispSwatch(p.disp)} ${esc(D.dispositions[p.disp].label)}</span>${bandChip(p.rew, "Reward " + p.rew)}${cul ?`<button class="chip" data-culture="${p.cul}">${esc(cul.n)}</button>` : ""}<button class="chip" data-region="${p.reg}">${esc(reg.n)}</button>${tierTag(p.tier)}</div>
-  ${silSvg(p.disc)}
+  <h2>${esc(p.n)}</h2>${p.what ? `<p class="what">${esc(cap(p.what))}</p>` : ""}
+  <div class="chips"><span class="chip">${esc(p.type)}</span><span class="chip" title="${esc(D.dispositions[p.disp].about)}">${dispSwatch(p.disp)} ${esc(D.dispositions[p.disp].label)}</span>${bandChip(p.rew, "Reward " + p.rew)}${cul ?`<button class="chip" data-culture="${p.cul}">${esc(cul.n)}</button>` : ""}<button class="chip" data-region="${p.reg}">${esc(reg.n)}</button>${tierTag(p.tier)}</div>
+  ${silSvg(p)}
   ${p.sum ? `<p class="lead">${esc(p.sum)}</p>` : `<p class="lead" style="color:var(--muted)">Not researched yet.</p>`}
-  ${p.disc ? `<dl class="facts disc"><dt>Found only here</dt><dd>${esc(p.disc.only)}</dd><dt>Reason to go</dt><dd><b>${esc(best.k)}</b>: ${esc(best.d)}</dd><dt>Its role</dt><dd><b>${esc(p.disc.role[0].toUpperCase() + p.disc.role.slice(1))}</b> <span style="color:var(--muted)">(${esc(p.disc.why)})</span></dd></dl>` : ""}
-  ${p.disc && p.disc.say ? `<h3>The place</h3><dl class="facts disc">${p.disc.say.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>` : ""}
+  ${p.idea ? `<p>${esc(p.idea)}</p>` : ""}
   ${placeMapHtml(p.id)}
-  ${(D.designs || {})[p.id] ? `<details class="design"><summary>The design of the place</summary>${D.designs[p.id]}</details>` : ""}
-  <dl class="facts">${facts.map(([k, v]) => `<dt>${k}</dt><dd>${typeof v === "number" ? v : (String(v).startsWith("<") ? v : esc(v))}</dd>`).join("")}</dl>
-  <h3>Danger</h3>${p.danger.map(([k, v, id, why]) => `<p><b>${k}</b> ${id ? bandChip(id, v) : esc(v)} <span style="color:var(--muted)">${esc(why)}</span></p>`).join("")}
-  ${p.enc && p.enc.length ? `<h3>Encounters near it</h3>${p.enc.map(e => `<p><b>${esc(e.k)}</b>: ${esc(e.d)}, at ${esc(e.spot)} <span class="mono">(${esc(e.at)})</span><br>${bandChip(e.s, e.sl)} <span style="color:var(--muted)">${esc(e.sw)}</span><br>Reward ${bandChip(e.r, e.rl)} <span style="color:var(--muted)">${esc(e.rw)}</span></p>`).join("")}` : ""}
-  ${p.law ? `<h3>Law</h3><p><b>${esc(p.law[0])}</b>: ${esc(p.law[1])} <span style="color:var(--muted)">${esc(p.law[2])}</span></p>` : ""}
-  ${p.gives && p.gives.length ? `<h3>What it gives the player</h3>${p.gives.map(g => `<p><b>${esc(g.k)}</b>${g.c > 1 ? ` ×${g.c}` : ""}: ${esc(g.d)}${g.near ? ` <span style="color:var(--muted)">(near the place)</span>` : ""}${g.r ? ` <span style="color:var(--muted)">(reward: ${esc(g.r)})</span>` : ""}</p>`).join("")}` : ""}
-  ${travelHtml(p.id)}
-  ${p.needs.length ? `<h3>What it needs of the ground</h3>${p.needs.map(n => `<p>${esc(n.n)} <span class="mono">(${Math.round(n.r)} m)</span>: ${esc(n.why)}</p>`).join("")}` : ""}
-  ${notesHtml(p.notes)}`, "place");
+  ${p.secs.map(([a, h, t]) => `<h3>${h}${a === "under" && p.under ? ` <small>${UNDER[p.under]}</small>` : ""}</h3><p>${esc(t)}</p>${extra[a] || ""}`).join("")}
+  <h3>What you find and do</h3>${best ? `<p class="best">${giveHtml(best)}</p>` : ""}${p.role ? `<p class="sub">${dim(`${cap(p.role[0])}: ${p.role[1]}`)}</p>` : ""}${rest.map(g => `<p>${giveHtml(g)}</p>`).join("")}
+  ${p.asks.length ? `<h3>What the quests need of it</h3>${p.asks.map(([by, t]) => `<p><b>${esc(by.map(cap).join("; "))}</b>: ${esc(cap(t))}</p>`).join("")}` : ""}
+  ${fold("What it rests on", `${p.rests.map(r => `<p>${r.t ? (r.u ? `<a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.t)}</a>` : `<b>${esc(r.t)}</b>`) + (r.s ? " " + dim(r.s) : "") + (r.r ? ": " : "") : "<b>Our extrapolation</b>: "}${r.r ? esc(r.r) : ""}</p>`).join("")}
+  ${p.lore ? `<p>Canon page: <a href="https://en.uesp.net/wiki/${encodeURIComponent(p.lore.replace(/ /g, "_"))}" target="_blank" rel="noopener">${esc(p.lore)}</a></p>` : ""}${p.named ? `<p><b>Its name.</b> ${esc(p.named)}</p>` : ""}${p.alias.length ? `<p>Also called ${p.alias.map(esc).join(", ")}.</p>` : ""}`)}
+  ${fold("How it is made", made)}${fold("The design of the place", (D.designs || {})[p.id])}
+  ${fold("Where it stands", factsHtml(at) + travelHtml(p.id) + (p.needs.length ? `<h3>What it needs of the ground</h3>${p.needs.map(n => `<p>${esc(n.n)} <span class="mono">(${Math.round(n.r)} m)</span>: ${esc(n.why)}</p>`).join("")}` : ""))}`, "place");
 }
 function showRegion(id, cell) {
   const r = regionById[id]; sel = { type: "region", id }; draw();
@@ -1073,7 +1082,7 @@ function wireLimit() {
 
 // ---- search ----
 const idx = [
-  ...D.places.map(p => ({ t: p.n, s: `${p.kind} · ${D.regionNames[p.reg]}`, k: [p.n, p.label, p.type, ...p.alias].join(" ").toLowerCase(), go: () => { showPlace(p.id); goTo(p.x, p.y, 3); } })),
+  ...D.places.map(p => ({ t: p.n, s: `${isWhat(p)} · ${D.regionNames[p.reg]}`, k: [p.n, p.label, p.type, p.what, ...p.alias].join(" ").toLowerCase(), go: () => { showPlace(p.id); goTo(p.x, p.y, 3); } })),
   ...D.regions.map(r => ({ t: r.n, s: "Region", k: r.n.toLowerCase(), go: () => { showRegion(r.id); goTo(r.x, r.y, 1.2); } })),
   ...Object.entries(D.cultures).map(([id, c]) => ({ t: c.n, s: "Culture", k: (c.n + " " + c.people).toLowerCase(), go: () => showCulture(id) })),
 ];

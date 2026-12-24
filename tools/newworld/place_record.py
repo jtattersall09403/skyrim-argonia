@@ -32,7 +32,7 @@ NEED = ("id", "name", "status", "footprint_radius_m", "siting", "danger_band_id"
         "aliases", "summary", "notes", "lore", "gives", "terrain_needs")
 MAY = ("what", "name_from", "place_kind_id", "culture_id", "symbol_id", "at", "held_by", "population", "under", "quest_needs", "made",
        "demographics", "influences", "the_state")
-MADE = ("method", "family", "shape", "crown", "outline", "materials", "kits", "interiors", "pieces", "blocks", "source_note")
+MADE = ("method", "family", "shape", "crown", "outline", "materials", "kits", "interiors", "pieces", "blocks", "source_note", "brief")
 # what stays as it is of a place the owner has signed off (`kept`); how it is made and what a quest needs of it may still be
 # settled by its builder and the quests
 SIGNED = ("name", "what", "name_from", "summary", "under", "notes", "lore", "gives")
@@ -227,7 +227,7 @@ def show(rec: dict) -> str:
     if nf := rec.get("name_from"):
         L.append("Its name: " + "; ".join(str(v) for k, v in nf.items() if k not in ("from", "words")) + "".join(f"; {w['word']}, {w['means']} ({w['source']})" for w in nf.get("words") or []))
     m = rec.get("made") or {}
-    L += ["", f"**How it is made.** {', '.join(k['kit'] for k in m.get('kits') or []) or m.get('method')}. {m.get('materials', '')} {m.get('interiors', '')}"]
+    L += ["", f"**How it is made.** {', '.join(k['kit'] for k in m.get('kits') or []) or m.get('method')}. {m.get('materials', '')} {m.get('interiors', '')} {m.get('brief', '')}"]
     return "\n".join(L)
 
 

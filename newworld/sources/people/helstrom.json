@@ -316,7 +316,7 @@
      "tier": "AGENT_INVENTED",
      "cites": [
       "story/lore/topics/material-culture.md",
-      "place_note:helstrom/faith"
+      "place_note:helstrom/people"
      ]
     }
    ],
@@ -836,7 +836,7 @@
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:helstrom/economy",
-      "place_note:helstrom/hooks"
+      "place_note:helstrom/present"
      ]
     }
    ],
@@ -1062,7 +1062,7 @@
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:helstrom/economy",
-      "place_note:helstrom/faith"
+      "place_note:helstrom/people"
      ]
     },
     {
@@ -1731,7 +1731,7 @@
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:helstrom/people",
-      "place_note:helstrom/faith"
+      "place_note:helstrom/people"
      ]
     }
    ],
@@ -1888,7 +1888,7 @@
      "tier": "AGENT_INVENTED",
      "cites": [
       "story/lore/topics/hist-and-sap.md",
-      "place_note:helstrom/faith"
+      "place_note:helstrom/people"
      ]
     }
    ],
@@ -1963,7 +1963,7 @@
      "text": "She meets the pilgrims who come for the Root Talk in Hist-Tsoko and finds them floor space in the city. Out of season she hires out as a river guide. From eight until eleven she keeps an offering stand in the Lamp Walk of the Xanmeer, where she sells offerings for the Hist and shows pilgrims the hall.",
      "tier": "AGENT_INVENTED",
      "cites": [
-      "place_note:helstrom/faith",
+      "place_note:helstrom/people",
       "story/lore/topics/sky-moons-calendar.md"
      ]
     },
@@ -2732,7 +2732,7 @@
      "text": "He takes in pilgrims for the Root Talk through the month of Hist-Tsoko. The rest of the year he fishes the river.",
      "tier": "AGENT_INVENTED",
      "cites": [
-      "place_note:helstrom/faith",
+      "place_note:helstrom/people",
       "story/lore/topics/sky-moons-calendar.md"
      ]
     },
@@ -2839,7 +2839,7 @@
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:helstrom/dangers",
-      "place_note:helstrom/hooks",
+      "place_note:helstrom/present",
       "story/lore/helstrom.md"
      ]
     }
