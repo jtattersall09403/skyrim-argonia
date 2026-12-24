@@ -959,6 +959,15 @@
     {
      "kind": "knowledge",
      "what": "the listeners tell what the Hist has dreamed: water running over stone in the dark, since the cut was made under the mound"
+    },
+    {
+     "kind": "arcane-enchanter",
+     "what": "the students' enchanting table, free for a visitor to use"
+    },
+    {
+     "kind": "skill-book",
+     "what": "a book on Alteration on the teaching shelf",
+     "item": "Skyrim.esm:01AFCB"
     }
    ]
   },
@@ -988,7 +997,7 @@
   },
   {
    "room": "ElderWest",
-   "use": "office",
+   "use": "shop",
    "gives": [
     {
      "kind": "treasure",
@@ -997,6 +1006,11 @@
     {
      "kind": "knowledge",
      "what": "Nindu-Sei says what the wardens' toll is now and how a trader gets past it"
+    },
+    {
+     "kind": "trader-clothier",
+     "what": "clothes, robes and door mats Nindu-Sei weaves, sold in the front rooms",
+     "person": "Nindu-Sei"
     }
    ]
   },
@@ -1007,6 +1021,11 @@
     {
      "kind": "treasure",
      "what": "the watch's locked arms chest"
+    },
+    {
+     "kind": "trainer",
+     "what": "Captain Zeem-Kolai teaches Block to a visitor who pays",
+     "person": "Zeem-Kolai"
     }
    ]
   },
@@ -1031,6 +1050,10 @@
     {
      "kind": "knowledge",
      "what": "his drawings show where his cutters went in under the mound"
+    },
+    {
+     "kind": "grindstone",
+     "what": "the grindstone the chisels are sharpened on, free to use"
     }
    ]
   },
@@ -1050,7 +1073,7 @@
   },
   {
    "room": "QuarryHouse",
-   "use": "home",
+   "use": "lodging",
    "gives": [
     {
      "kind": "treasure",
@@ -1065,12 +1088,17 @@
     {
      "kind": "free-bed",
      "what": "a bunk left empty since a cutter went home"
+    },
+    {
+     "kind": "fence",
+     "what": "Rexu buys stolen goods in the evening, by his bunk",
+     "person": "Rexu"
     }
    ]
   },
   {
    "room": "HuntersHouse",
-   "use": "home",
+   "use": "workshop",
    "gives": [
     {
      "kind": "treasure",
@@ -1080,6 +1108,11 @@
      "kind": "skill-book",
      "what": "a book on archery among the bows",
      "item": "Skyrim.esm:01B26D"
+    },
+    {
+     "kind": "trainer",
+     "what": "Ajum-Wei, who leads the hunters, teaches Archery",
+     "person": "Ajum-Wei"
     }
    ]
   },
@@ -1120,7 +1153,7 @@
    "gives": [
     {
      "kind": "treasure",
-     "what": "a locked chest of goods waiting for the caravan"
+     "what": "a locked chest with the arms of the caravan's three dead guards"
     }
    ]
   },
@@ -1165,7 +1198,7 @@
    "use": "office",
    "gives": [
     {
-     "kind": "treasure",
+     "kind": "gold-hoard",
      "what": "the caravan's locked strongbox, the best chest on the quay"
     },
     {
@@ -1196,6 +1229,11 @@
     {
      "kind": "treasure",
      "what": "a locked chest of finished rings"
+    },
+    {
+     "kind": "trader-jeweller",
+     "what": "amulets Iskeel-Va has polished, sold at the counter",
+     "person": "Iskeel-Va"
     }
    ]
   },
@@ -1212,7 +1250,12 @@
   {
    "room": "MarketHomes",
    "use": "home",
-   "gives": []
+   "gives": [
+    {
+     "kind": "treasure",
+     "what": "Peexu-Rai's locked chest of takings from the cloth stall"
+    }
+   ]
   },
   {
    "room": "FruitReturn",
@@ -1237,6 +1280,10 @@
     {
      "kind": "cooking-pot",
      "what": "a pot anyone may cook at"
+    },
+    {
+     "kind": "oven",
+     "what": "an oven anyone may bake in"
     }
    ]
   },
@@ -1247,6 +1294,11 @@
     {
      "kind": "treasure",
      "what": "a locked chest of clear resin, the dearest in the store"
+    },
+    {
+     "kind": "skill-book",
+     "what": "a book on Alchemy among the finished potions",
+     "item": "Skyrim.esm:01AFC6"
     }
    ]
   },
