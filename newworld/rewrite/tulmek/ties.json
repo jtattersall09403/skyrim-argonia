@@ -159,9 +159,9 @@
    "other": "tei-kur",
    "kind": "trades",
    "people": [],
-   "tie": "The family sells the harvest at Tei-Kur.",
-   "home_owed": "A rice seller.",
-   "other_owed": "Buyers at Tei-Kur.",
+   "tie": "The family sends the harvest down on the boat of Tei-Kur's boatman, who sells it on at Blackrose and Delta Ferry.",
+   "home_owed": "Rice sacks at the boat landing.",
+   "other_owed": "The boatman of Tei-Kur, who talks of the trip.",
    "open": null,
    "said": [
     "place_note:farm-6-m97/economy"
@@ -176,7 +176,7 @@
    "people": [],
    "tie": "Farmers from the Open Hands dry their nets at the level corner of Hanging Paddies and are gone by dark, and their farmhands are stripping the huts there for planks.",
    "home_owed": "The family of the Open Hands, who talk of Hanging Paddies.",
-   "other_owed": "A level corner with nets on poles, a stripped lowest hut and a rope up to the second.",
+   "other_owed": "A level corner with nets on poles, a stripped lowest hut and a rope slung up to the second.",
    "open": "",
    "said": [
     "place_note:abandoned-village-9-m97/people",
@@ -191,8 +191,8 @@
    "other": "blackrose",
    "kind": "sent-from",
    "people": [],
-   "tie": "The minder sends each clutch by lake barge to the Blackrose Hist and ties a knot for each hatchling named there.",
-   "home_owed": "A barge and a knotted cord.",
+   "tie": "The tree-minder of Ka-Asei sends each clutch by lake barge to the Blackrose Hist.",
+   "home_owed": "The tree-minder, and a barge at the moorings.",
    "other_owed": "The Hist at Blackrose that receives clutches.",
    "open": null,
    "said": [
@@ -282,8 +282,8 @@
    "other": "abandoned-village-2-m104",
    "kind": "works",
    "people": [],
-   "tie": "Salvagers from Lujei used to work the yard of Broken Shell for nails and whole shells. Since haj mota nested in the burrow, two of them camp on the shoal outside the wall and wait.",
-   "home_owed": "Salvagers who go to the village.",
+   "tie": "Two salvagers who were born at Lujei used to work the yard of Broken Shell for nails and whole shells. Since haj mota nested in the burrow they camp on the shoal outside the wall and wait.",
+   "home_owed": "Kin of the two salvagers at Lujei, who talk of them.",
    "other_owed": "A salvagers' camp for two on the shoal outside the wall, and a heap of shells that they have got out.",
    "open": null,
    "said": [
@@ -314,7 +314,7 @@
    "other": "lilmothiit-ruin-m6-m104",
    "kind": "works",
    "people": [],
-   "tie": "A bee-keeper from Mir-Xal has six hives on the third floor of Tailhollow. She will not go down to the root-room. A sealed clay jar left by the family stands in a niche behind the third stair.",
+   "tie": "A bee-keeper from Mir-Xal has six hives on the third floor of Tailhollow. She will not go down to the root-room, where a voriplasm lives. A sealed clay jar left by the family stands in a niche behind the third stair.",
    "home_owed": "A bee-keeper who talks of the tower, the thing in the root-room and the jar, and goes home to Mir-Xal at night.",
    "other_owed": "Six hives on the third floor, one of them stripped, and the sealed jar in its niche.",
    "open": null,
@@ -477,7 +477,6 @@
    "other_owed": "Stripped huts, and nets at the level corner.",
    "open": null,
    "said": [
-    "place_note:abandoned-village-9-m97/economy",
     "place_note:abandoned-village-9-m97/people",
     "place_note:abandoned-village-9-m97/present"
    ]
@@ -536,7 +535,7 @@
    "other": "lilmoth",
    "kind": "travels",
    "people": [],
-   "tie": "Hatchlings go to the Lilmoth tree.",
+   "tie": "The family of the Open Hands take their eggs to the Hist at Lilmoth.",
    "home_owed": "Nothing beyond talk.",
    "other_owed": "Lilmoth's tree.",
    "open": null,

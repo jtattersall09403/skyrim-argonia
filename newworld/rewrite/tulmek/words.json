@@ -2,8 +2,8 @@
  {
   "file": "story/design/quests/lines/shadowscales.md",
   "old": "**7. The Watch Captain** (Khariton, a grove of trees grown from a stranded fleet in the washes). The Blackguards have a watch post of\ntents at Khariton (tall red-leaved trees rise out of a dozen ships' decks, and the tents stand on two of them),\n",
-  "new": "**7. The Watch Captain** (Khariton, a stranded fleet in the washes with a wood grown up through it). The Blackguards have a watch post of\ntents at Khariton (old cypresses rise out of the holds of a dozen hulls sunk in turf, and the tents stand on two of the decks),\n",
-  "why": "the trees are ordinary cypresses, not masts that rooted"
+  "new": "**7. The Watch Captain** (Khariton, a stranded fleet in the washes with a wood grown up through it). The Blackguards have a watch post of\ntents at Khariton (old cypresses rise out of the holds of a dozen hulls sunk in turf, and the tents stand on the two decks that are whole),\n",
+  "why": "the trees are ordinary cypresses, not masts that rooted, and two hulls have whole decks"
  },
  {
   "file": "story/design/quests/lines/shadowscales.md",
@@ -15,7 +15,7 @@
   "file": "story/design/quests/lines/shadowscales.md",
   "old": "or shoot the captain from a ship's rail.",
   "new": "or shoot the captain from between the ribs of the next hull.",
-  "why": "the hulls are sunk to the rail, with their ribs standing"
+  "why": "the other hulls are down to their ribs"
  },
  {
   "file": "story/design/quests/lines/shadowscales.md",

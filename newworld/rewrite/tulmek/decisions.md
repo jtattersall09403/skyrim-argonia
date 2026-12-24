@@ -135,7 +135,7 @@ that. The marks A, B and C are candidates; the first is the one chosen.
   (`topics/material-culture.md:114-117`); here, because the river moved away in the plague year and there were no hands left to follow
   it, a whole mining fleet stands in turf. *One change: where it stands.*
 - **Made by** the Kothringi of a tin and copper harbour, until 2E 560, and then by the river. Peat filled the harbour. What sank into it
-  has lasted: twelve hulls to the rail, with their black ribs showing. Ordinary cypresses have come up through the holds. The rigging was
+  has lasted: twelve hulls, two with whole decks and ten down to their black ribs. Ordinary cypresses have come up through the holds. The rigging was
   rope with metal strands in it (`topics/lost-peoples.md:29-30`), and the trees have carried it up with them, so that green wire hangs
   in the crowns. **Learnt from** the ore still in the ballast and from the quay underneath, with its mooring rings.
 - **Under.** The harbour: an arcade of round fieldstone arches along the old quay, silted to the waist and roofed over by the cypress
@@ -143,8 +143,8 @@ that. The marks A, B and C are candidates; the first is the one chosen.
   are in the dry bank on the north side.
 - **Prize.** The Kedge: a real boat's anchor that was given a haft for a weapon (paralysis).
 - **Now.** The Blackguards of Blackrose Prison have a watch there, with tents on two decks, their captain in the larger, and a horn on
-  a peg between him and his men. Two of them went down a hatch after copper and have not come
-  back. The captain has had that hatch roped shut.
+  a peg between him and his men. They have dug
+  the ore ballast out of the hulls to sell, and under one hull they broke through into the quay.
 - **Name.** The map's.
 - **Candidates.** A, the fleet in the lawn. B, the hulls turned over and lived in: Acra-Tiin is that. C, the fleet whole in a cave:
   Pelaxis has a ship under a hill. The chimes stay out, by the reviewer's ruling.
@@ -219,8 +219,8 @@ that. The marks A, B and C are candidates; the first is the one chosen.
 - **The form.** Sharp pale pleats, straw-coloured, going up the bank in one zigzag from the landing to a tall point. Each family paints
   its own fold with its own pattern. At night lamplight shows through.
 - **Under.** The rice pits: round clay cellars cut in the bank under the common house, one opening into the next all the way down to the landing. The
-  houses are entered from the bank, one by one, and the way through the hill is the pits. Mudcrabs have dug in
-  from the river side.
+  houses are entered from the bank, one by one, and the way through the hill is the pits. Two crocodiles have
+  broken in from the river.
 - **Prize.** A cuirass of the same weave (Fortify Light Armor), in the lowest pit with the first weaver's tools.
 - **Now.** Black mould has started in the oldest fold, at the bottom. It has to be cut out before the rains, and the
   folds above lean on that one.
@@ -388,8 +388,8 @@ Tailhollow's root-room, and a citation.
 
 ## What changed when the records were written
 
-- **Bucalos**: the amulet's effect is Fortify Magicka. Skyrim puts Regenerate Magicka on robes, hoods and circlets, but not on amulets that we can
-  be sure of, so the sure one was taken.
+- **Bucalos**: the amulet's effect is Fortify Magicka and no longer Regenerate Magicka. The game's records are not on this machine, so neither was read
+  from them. The builder reads the held amulets first and takes the effect from one of them.
 - **Lujei Ferry**: the oars are barge sweeps and stand three times the height of a man, with blades as wide as a door plank. At twice the height, with rowing
   blades, they would not show from the distance at which a place is told by its outline (1.25 metres, province-silhouettes, section 2).
 - **Khariton**: the dead crews walk the quay already armed. A dead man who rises at a light would be a new block.
@@ -405,6 +405,20 @@ Tailhollow's root-room, and a citation.
 **Needed on main, not ours to write.** `newworld/sources/styles/place_designs.jsonl` and `place_checks.jsonl` still have the old designs of these 18
 places, whose fields the records' `made`, `what` and `quest_needs` now replace. The checks of the design table therefore read the old rows until the
 lane of the minor places removes them. The brief's `git restore` is refused by the repository's shell guard, so the checks were run in a throwaway clone.
+
+## What the reading of the finished records changed
+
+- **Troubles that were twins.** Khariton and Mudmoth both had men lost below and the way down shut. At Khariton the Blackguards' own digging has now opened the
+  quay. Tailhollow's door is no longer shut again: fire would kill the voriplasm and the tree with it.
+- **Beasts that were twins.** Tei-Kur's mudcrabs were Natai's too, so Tei-Kur has crocodiles.
+- **Promises with no block.** Nothing falls from Brushmound's canes. Amalaja's poles do not stop a swimmer who turns back. A haj mota has no weak side.
+  Natai's bunk does not wait on a chore. Brushmound has a hole beside the trunk as the way into its hall.
+- **Dry ways.** Lujei has a plank walk from the shore.
+- **The Open Hands** has forty hands and thirty-nine bowls, and each bearer raises one arm. Its rice goes on by Tei-Kur's boat, since Tei-Kur grows its own.
+- **Not taken from the reader.** (1) The dead who fight in tombs are not marvels, by the review's ruling. (2) A tie's asks and things are not written into the
+  record: ties have their home in `ties.jsonl` (place-record, "Where each fact has its home"), and `said` points to the section where the person or
+  the thing is. (3) The line of the main quest that calls Bucalos an empty village stays: he ruled that the main quest's text stands, and the footings are that village.
+  (4) Ka-Asei's trees are dead and Natai's lie down: the region's page gives both the canopy form.
 
 ## Quests that give way or are served
 
