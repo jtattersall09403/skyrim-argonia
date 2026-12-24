@@ -203,7 +203,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "Seven rings of broken round houses stand on a low hill. Their doorways face down the slope, away from the stone dust. On the crown tall standing stones ring the open mouth of the shaft, with an altar beside it. A raw trench cuts into the south side beside a few hide tents. Thorn grows on the house floors.",
+     "text": "Seven rings of broken round houses stand on a low hill. Their doorways face down the slope, away from the stone dust. On the crown, tall standing stones ring the open mouth of the shaft, with an altar beside it. A raw trench cuts into the south side beside a few hide tents. Thorn bushes grow in the houses.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -223,12 +223,12 @@
     },
     {
      "aspect": "present",
-     "text": "The raiders want to lift whole statues out through the trench. It has reached the second gallery. They also rob the camp at Lightning Mast. Its naheesh, or elder, pays a stranger to stop the digging and fill the trench.",
+     "text": "Now the raiders want to lift statues out whole. Their trench has reached the second gallery. They also rob the camp at Lightning Mast. Its naheesh, or elder, pays a stranger to stop the digging and fill the trench.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "Kothringi carvers built their town and hilltop shrine over the only moonstone here. The Knahaten Flu killed them in 2E 560 with most of the statues unfinished.",
+     "text": "Kothringi carvers built their town and hilltop shrine over the only moonstone here. The Knahaten Flu killed them in 2E 560.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -383,7 +383,7 @@
     },
     {
      "aspect": "people",
-     "text": "Five Hutan-Tzel, who hunt wamasu, live here. Their naheesh, or elder, can say which beast each joint came from. In a storm they sit away from the mast and make a guest do the same.",
+     "text": "Five Hutan-Tzel, who hunt wamasu, live here. Their naheesh, or elder, can say which beast each joint came from. In a storm they lie flat on the ground, well away from the mast.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -537,12 +537,12 @@
     },
     {
      "aspect": "present",
-     "text": "A dreugh came in from the river through the crypt wall in the last floods. It robs the nets that hang under the houses. The potter wants it dead. Reed-cutters talk of a white light at night over Anutasil.",
+     "text": "A dreugh from the river broke through the crypt wall in the last floods. It robs the families' nets. The potter wants it dead. Reed-cutters see a white light at night in Anutasil, a sunken elven hall nearby.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "The Temple of Mara built its mission about 3E 378. The Agaceph, a learned tribe, later carried off its books. The river families came for the walls.",
+     "text": "The mission dates from about 3E 378. The Agaceph, a learned tribe, later carried off its books. The roof had fallen in before the river families came.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -698,7 +698,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "Five masts stand in line on a black channel at Nemeon. Wire ropes run down from the boats to the doorposts of drowned houses. One family lives aboard and works in the rooms below. A strand has parted in the last boat's rope.",
+   "summary": "Five masts stand in line on a black channel at Nemeon. Wire ropes run down from the boats to the doorposts of drowned houses. One family lives aboard. Its eel pens and stores are in the houses below. A strand has parted in the last boat's rope.",
    "name_from": {
     "from": "map"
    },
@@ -716,22 +716,22 @@
     },
     {
      "aspect": "people",
-     "text": "Six Chime-Keepers, Argonians who live in old Kothringi places, live here, led by the boat-wife. They swim into the houses by the open roofs. A stranger who pulls on a mooring rope is shouted at, because the wire is old.",
+     "text": "Six Chime-Keepers, Argonians of the old Kothringi places, live aboard under the boat-wife's rule. They swim down to their eels through the open roofs. A stranger who pulls on a mooring rope is shouted at, because the wire is old.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "economy",
-     "text": "The boat-wife's sons paddle eels, herbs and mended nets up to Korydon. The family's eggs go to Korydon's Hist.",
+     "text": "The boat-wife's sons paddle to Korydon with eels, herbs and mended nets. The family's eggs go to the Hist there.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "present",
-     "text": "If the last rope parts, the family will lose the boat. The boat-wife needs Kothringi wire rope and would give her collar for a coil. She has heard of a bridge of it under Shard Hills.",
+     "text": "If the last boat's rope parts, the family will lose that boat. The boat-wife needs Kothringi wire rope and would give her collar for a coil. She has heard of a bridge of it under Shard Hills.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "Kothringi boatmen tied up to their own doorposts when a flood covered the street for good. They died aboard of the Flu in 2E 560. Later families re-planked the boats.",
+     "text": "Kothringi boatmen tied up to their own doorposts when a flood covered the street for good. The Knahaten Flu killed them aboard in 2E 560. Later families mended the boats.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -912,7 +912,7 @@
     },
     {
      "aspect": "under",
-     "text": "Five galleries of red clay go down from the back of the mouth, the oldest deepest. Spade marks of one shape cover every wall. Water stands waist deep between dry ledges. In the last hall sits the band's old totem, a clay figure twice the height of a Naga.",
+     "text": "Five galleries of red clay go down from the back of the mouth, one below another. Spade marks of one shape cover every wall. Water stands waist deep between dry ledges. In the last hall sits the band's old totem, a clay figure twice the height of a Naga.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -927,12 +927,12 @@
     },
     {
      "aspect": "present",
-     "text": "The crack must be filled before the next flood. New clay comes from the deepest gallery, where death hoppers, the great frogs of the marsh, have bred. A drowned caravan's goods are heaped there in the old totem's lap.",
+     "text": "The crack must be filled before the next flood. New clay comes from the deepest gallery, where death hoppers, the great frogs of the marsh, have bred. A drowned caravan's goods are heaped beyond it in the old totem's lap.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "The band made the face when water reached its old totem. The only good clay on the mere was under it. Each new coat was dug from there.",
+     "text": "The band made the face when water reached the hall of its old totem. The best clay on the mere is round that hall. Each new coat is dug there.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1102,7 +1102,7 @@
     },
     {
      "aspect": "under",
-     "text": "In the first hall the silt comes up to the tops of the pillars, close under a carved ceiling. Farther in, the silt slopes down to the floor, where the lamps are still blue. Beyond are the guard-rooms of a Fenlord, an undead king of the marsh elves.",
+     "text": "In the first hall the silt comes up to the tops of the pillars, close under a carved ceiling. Farther in, the silt slopes down to the floor, where blue lamps still burn. Beyond are the guard-rooms of a Fenlord, an undead king of the marsh elves.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1187,7 +1187,7 @@
     },
     {
      "kind": "combat-creature",
-     "detail": "undead servants in elven arms, in the open hall and the guard-rooms",
+     "detail": "undead servants in elven arms, in the deeper hall and the guard-rooms",
      "count": 6,
      "reward": "boss-chest"
     },
@@ -1223,7 +1223,7 @@
       "part": "the hide shelters and the pen"
      }
     ],
-    "interiors": "The first hall, the open hall with its side chambers and nine guard-rooms on two levels are one interior.",
+    "interiors": "The first hall, the deeper hall with its side chambers and nine guard-rooms on two levels are one interior.",
     "pieces": [
      "broken pillar head with its shaft going down, seven heights",
      "silt floor in slopes, up to the pillar tops",
@@ -1267,7 +1267,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "Four smooth hills stand side by side on a stream bank at Shard Hills, red, blue, green and white. They are heaps of broken pots. Four families of potters threw spoilt ware there for four hundred years. Relic-hunters have broken into the red hill.",
+   "summary": "Four smooth hills, red, blue, green and white, stand side by side on a stream bank at Shard Hills. They are heaps of broken pots. Four families of potters threw spoilt ware there for four hundred years. Relic-hunters have broken into the red hill.",
    "name_from": {
     "from": "built",
     "by": "the woodcutters of Hixinoag, who pass the hills on their way to the woods",
@@ -1291,12 +1291,12 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "Each hill has one colour of glaze and a kiln door at its foot. After rain the colours shine. Many of the pieces are warped, cracked or stuck together. Little grows on them. Broken glaze crunches underfoot. Woodcutters' saws lie in the grass by the red hill, where the kiln door has been forced.",
+     "text": "Each hill has one colour of glaze and a kiln door at its foot. After rain the colours shine. Many of the pieces are warped, cracked or stuck together. Little grows on the hills. Broken glaze crunches underfoot. Woodcutters' saws lie in the grass by the red hill, where the kiln door has been forced.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "under",
-     "text": "Three kiln halls run end to end under the hills, with shards banked against the walls. A deep split crosses the ground beyond them. A bridge of wire rope hangs over it. On the far side is a white elven hall where the potters stored all their unbroken ware.",
+     "text": "Three kiln halls run end to end under the hills, with shards banked against the walls. A deep split crosses the ground beyond them. A bridge of wire rope hangs over it. On the far side is a white elven hall where the potters stored their best ware.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1316,7 +1316,7 @@
     },
     {
      "aspect": "history",
-     "text": "Four Kothringi families fired the red clay of this bank. Firewood grew on the slope and boats came up to the yard. The Knahaten Flu killed them in 2E 560.",
+     "text": "Four Kothringi families fired the red clay of this bank. Firewood grew on the slope and boats reached the yard. The Knahaten Flu killed the families in 2E 560.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1469,7 +1469,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "From the far bank they are giants with bushy heads and straight spears. From behind they are willows, with ropes, props and pruning cuts in plain sight. Steps go up the back of the tallest to a look-out behind its shoulder. Rotted stumps of older posts stand at their feet, cut with the same runes.",
+     "text": "From the far bank they are giants with bushy heads and straight spears. From behind they are willows, with ropes, props and pruning cuts in plain sight. Steps go up the back of the tallest to a look-out behind its shoulder. Runes are cut into the bark and into the rotted stumps of older posts.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1489,7 +1489,7 @@
     },
     {
      "aspect": "present",
-     "text": "The tallest willow leans so far that travellers at the ford can no longer see its runes. Two bands have waded over. Until the tree is propped up, the guards stand among the trunks at night with real spears.",
+     "text": "The tallest willow leans so far that travellers at the ford can no longer see its runes. Raiders have twice waded over. Until the tree is propped up, the guards stand among the trunks at night with real spears.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1532,7 +1532,15 @@
      "rests": "bog willow grows in the marsh"
     },
     {
-     "rests": "the totems are made of living willow in place of dead wood"
+     "source": {
+      "kind": "dossier",
+      "title": "story/lore/topics/material-culture.md",
+      "locator": "story/lore/topics/material-culture.md"
+     },
+     "rests": "seed dolls are grown figures whose roots are pared into shape"
+    },
+    {
+     "rests": "the totems are living willow, pared into shape, in place of carved dead wood"
     }
    ],
    "gives": [
@@ -1644,7 +1652,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "The root ends in a blunt grey head, high over the water. Worn old taps stand far apart on it. The newest are set so close that they touch. Clay cups hang beneath them. The river has cut the bank away where the root broke out. Hide shelters lean against the wood. The air smells of old resin.",
+     "text": "The root ends in a blunt grey head, high over the water. Worn old taps stand far apart on it. The newest are set so close that they touch. Clay cups hang beneath them. The dead root broke out here because the river had undercut the bank. Hide shelters lean against the wood. The air smells of old resin.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1664,12 +1672,12 @@
     },
     {
      "aspect": "present",
-     "text": "The leader meant to drink the last sap. A behemoth, the hulk that Hist sap can make of an Argonian, stands at the knot with the leader's collar on. Gatherers' kin at Helstrom want the last full sap-skin from there.",
+     "text": "The leader went to drink the dregs of the sap. A behemoth, the hulk that Hist sap can make of an Argonian, stands at the knot with the leader's collar on. Gatherers' kin at Helstrom want the last full sap-skin.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "Root-Folk gatherers tapped the root for three generations, because it lay near the surface where boats could load. When it died it broke out of the undercut bank.",
+     "text": "Root-Folk gatherers tapped the root for three generations, because it lay near the surface where boats could load.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1851,12 +1859,12 @@
     },
     {
      "aspect": "present",
-     "text": "The first of the stolen eggs have hatched. The last clutch is still whole. It is marked with a drop of sap, the Root-Folk's sign. An egg-tender who fled to Helstrom longs to have it back.",
+     "text": "The first of the stolen eggs have hatched. The last clutch lies whole in the lowest hall, marked with a drop of sap, the Root-Folk's sign. An egg-tender who fled to Helstrom longs to have it back.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "Egg-tenders trained the cups here because the mud is always warm. After the flying city Umbriel emptied Murkmire, one band of Ghost People followed a root of its Hist north.",
+     "text": "Egg-tenders trained the cups here because the mud is always warm. After the flying city Umbriel emptied Murkmire, one band of Ghost People followed a root of their Hist north.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -1936,7 +1944,7 @@
     },
     {
      "kind": "boss-chest",
-     "detail": "a locked chest in a niche behind the nest",
+     "detail": "a locked chest in a niche behind the nest, beside the marked clutch",
      "count": 1
     }
    ],
@@ -2011,7 +2019,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "White figures stand between the trunks of a wide fig tree on the river bend. They were people once. A medusa wedges her kills there. A lime spring runs down over them and coats them with stone. Four hunters who came last winter are among them.",
+   "summary": "White figures stand between the trunks of a wide fig tree on the river bend. They were people once. Medusas wedge their kills there. A lime spring runs down over the dead and coats them with stone. Four hunters who came last winter are among them.",
    "name_from": {
     "from": "built",
     "by": "the Root-Folk boatmen who pass the bend",
@@ -2028,7 +2036,7 @@
       "source": "plain English"
      }
     ],
-    "means": "the fig tree where the medusa lives",
+    "means": "the fig tree where medusas live",
     "like": "Toad-Tongue War Camp (Murkmire; docs/research/place-names.md)"
    },
    "under": "large",
@@ -2050,7 +2058,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Hunters came for the feathers of the fellrunner. A band of its down lets a hunter pass through Murkwood unseen.",
+     "text": "Hunters came for the down of the fellrunner, a flightless bird. An armband of it hides them in Murkwood.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2191,7 +2199,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "Collars of rubber as thick as a man's body hold five round huts in the air at Black-Bone Ferry, each halfway up a black post. The posts are the bones of wamasu, the lightning beasts of the marsh. Lightning runs down them without hurting the people in the huts.",
+   "summary": "Collars of rubber as thick as a man's body hold five round huts in the air at Black-Bone Ferry, each halfway up a black post. A post is many bones of wamasu, the marsh's lightning beasts, bound together. Lightning runs down it without hurting the people above.",
    "name_from": {
     "from": "built",
     "by": "the river traders who cross there",
@@ -2369,7 +2377,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "Ten carved stakes as tall as masts lean every way over a bare mound in the reeds. An Argonian grave-stake pins the dead in the mud. The village that buried its people here moved away long ago. The stakes have worked loose. Most of the graves are empty.",
+   "summary": "Ten carved stakes as tall as masts lean every way over a bare mound in the reeds. An Argonian grave-stake pins the dead in the mud. The village that buried its people here moved away two generations ago. The stakes have worked loose. Most of the graves are empty.",
    "name_from": {
     "from": "built",
     "by": "the Root-Folk boatmen who see it from the water",
@@ -2413,12 +2421,12 @@
     },
     {
      "aspect": "present",
-     "text": "A guide from Nacydes took the lights for a camp and led two travellers in. All three are dead. The guide's pouch has a letter in it for his daughter. More stakes come loose in every flood.",
+     "text": "A guide from Nacydes took the lights for a camp and led two travellers toward them. All three are dead. The guide's pouch has a letter in it for his daughter. More stakes come loose in every flood.",
      "tier": "EXTRAPOLATED"
     },
     {
      "aspect": "history",
-     "text": "A Root-Folk village heaped the mound against floods. The chiefs' stakes stood above high water, where kin could find them. The village left two generations ago.",
+     "text": "A Root-Folk village heaped the mound against floods. The chiefs' stakes stood above high water, where kin could find them.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2557,7 +2565,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "Light flickers at night out of a hole in the river bank at Wamasu-Uxith. Forty eggs of the wamasu, the marsh's lightning beast, lie in the flooded cave behind it. An egg gives off sparks until it is ready to hatch. Nine of them have gone dark.",
+   "summary": "Light flickers at night out of a hole in the river bank at Wamasu-Uxith. Forty eggs of the wamasu, the marsh's lightning beast, lie in the flooded cave behind it. An egg gives off sparks until it is ready to hatch. Nine of the eggs have gone dark.",
    "name_from": {
     "from": "built",
     "by": "the Hutan-Tzel who built the post",
@@ -2581,7 +2589,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "A black totem stands over the hole, split from top to foot, with its halves leaning apart. The split is scorched. No tool has marked it. Runes run across it. The stockade round the hole is charred and broken. Tracks lead in from every side. Shell and scale are stacked in a canoe shed.",
+     "text": "A black totem stands over the hole, split from top to foot, with its halves leaning apart. Lightning has scorched the split. Carved runes cover both halves. The stockade round the hole is charred and broken. Tracks lead in from every side. Shell and scale are stacked in a canoe shed.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2591,7 +2599,7 @@
     },
     {
      "aspect": "people",
-     "text": "All six Hutan-Tzel of the post are dead. They came for shed scale and never went near an egg that had gone dark. The last of them died on the high shelf of the dome.",
+     "text": "All six Hutan-Tzel of the post are dead, killed by the wamasu that the broken totem drew. They had always stayed clear of the dark eggs. The last of them died on the high shelf of the dome.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2751,7 +2759,7 @@
    "notes": [
     {
      "aspect": "look",
-     "text": "The arch is one mangrove root, as high as a tall house. Steps are cut into its back. The bones are corded upright. A ferryman still has his hook, a soldier his Legion belt and a trader his scales. Under the crown are a platform of planks and a landing where a boat ties up.",
+     "text": "The arch is one mangrove root, as high as a tall house. Steps are cut into its back. The bones are corded upright. A ferryman still has his hook, a soldier his Legion belt and a trader his silver armbands. Under the crown are a platform of planks and a landing where a boat ties up.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -2766,7 +2774,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The band robs river boats and the ferry at Black-Bone Ferry. House Cardruhn pays it to guard goods.",
+     "text": "The band robs river boats and Black-Bone Ferry. House Cardruhn pays it to guard goods.",
      "tier": "EXTRAPOLATED"
     },
     {
