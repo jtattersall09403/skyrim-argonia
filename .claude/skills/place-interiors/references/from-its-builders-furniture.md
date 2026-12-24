@@ -8,7 +8,9 @@ with goods, proves the whole and draws it. Nobody places a thing by hand, here o
 
 **What the builder is given** is in the kit's repository: `docs/furnish-while-building.md` (the words, the relations,
 what a room is sent back for) and `kits/core/furnish/table.json` (every held and made piece with its measured size,
-front, tops, seats and beds). A piece the table lacks is measured and added by us: its word in
+front, tops, seats and beds), and `kits/core/furnish/held.json` (every loose thing we can lay, by name, kind and size).
+The builder chooses the loose things as it chooses the furniture: each goods row says in `items` the ids of what lies
+there, and the run lays those first. A room comes with its loose things chosen or it does not come. A piece the table lacks is measured and added by us: its word in
 `tools/places/placing/words.json`, then `python -m tools.places.placing table <out.json>`, pushed to the kit's `main`.
 
 **The run.**

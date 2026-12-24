@@ -34,6 +34,10 @@ the machine's admission tool.
         the words of the city kit's dressing pieces, from its own table of them (dressing.py)
     python -m tools.places.placing stall <place> <ref id> --person <seller> [--write "<why>"]
         a stall its city built whole, stocked from its seller's own list on its own boards (stall.py)
+    python -m tools.places.placing stills <city> <place> --kit <kit checkout> [--rooms A,B] | --hang A,B
+        a kit's rooms drawn with their real pieces while the kit is still in the making, changing no place (kit_stills.py)
+    python -m tools.places.placing held <kit repository>
+        the loose things a kit's builder chooses from, by name and size, for the kit's repository (held.py)
 """
 from __future__ import annotations
 
@@ -54,12 +58,18 @@ def _opt(rest: list, name: str, many: bool = False):
 
 def main(argv: list[str]) -> int:
     if not argv or argv[0] not in ("place", "table", "furnish", "describe", "plan", "sizes", "fit", "check", "rooms", "batch", "space", "cell", "count",
-                                   "streets", "stall", "dressing", "loose", "hangs"):
+                                   "streets", "stall", "dressing", "loose", "hangs", "stills", "held"):
         print(__doc__)
         return 2
     if argv[0] == "rooms":           # its placing pass (`batch`) comes through admission once for all the rooms
         from . import rooms
         return rooms.main(argv[1:])
+    if argv[0] == "stills":
+        from . import kit_stills
+        return kit_stills.main(argv[1:])
+    if argv[0] == "held":
+        from . import held
+        return held.main(argv[1:])
     if argv[0] == "loose":
         from . import loose
         return loose.main(argv[1:])

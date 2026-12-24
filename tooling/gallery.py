@@ -6,7 +6,8 @@ prints the files as JSON rows {"as", "path"} for the lead's publish_files call: 
 build (and index.html) unless --all. A caption line that fails to parse or names a missing file is skipped and
 said on stderr, so stdout stays the JSON list. `gallery.py add <lane> <still> --title T --note N` drops one still in
 the lane (a PNG saved as JPEG) and writes its caption line; a still of the look's is taken only when it was shot
-`--clean` (nothing drawn on it), and `build` leaves out a stamped one. The owner asked to see the work unfolding (chat, 2026-12-23)."""
+`--clean` (nothing drawn on it), and `build` leaves out a stamped one. A picture from a kit's own checkout is refused: it has none of
+the game's pieces in it (`--piece` for one made piece alone); rooms and yards are drawn by `placing stills`. The owner asked to see the work unfolding (chat, 2026-12-23)."""
 import argparse
 import datetime
 import html
@@ -40,9 +41,25 @@ def look_refusal(path):
             f"Shoot it again with --clean and add that file: {CLEAN_HINT}")
 
 
-def add(lane, still, title, note, root=ROOT):
+# the day pictures of places stopped being taken from the modelling program; a row from before stands
+SINCE = "2026-12-25"
+
+
+def kit_refusal(path, piece=False):
+    """Why a picture from the modelling program (Blender writes its name into each file) may not be shown, or None. It has none
+    of the game's own pieces in it, so a room or a yard in it is bare: only a single made piece or a material is shown so."""
+    with open(path, "rb") as fh:
+        data = fh.read()
+    if piece or b"Blender:" not in data:
+        return None
+    return (f"refused: {path} was drawn in the kit's own checkout, where the game's furniture and loose things are not: nobody is shown a bare "
+            "room or yard. Draw it with its real pieces: python -m tools.places.placing stills <city> <place> --kit <checkout>. A picture "
+            "of one made piece or one material alone goes in with --piece")
+
+
+def add(lane, still, title, note, root=ROOT, piece=False):
     """Copy a still into the lane's folder (a PNG as JPEG, where PIL is at hand) and write its caption line."""
-    why = look_refusal(still)
+    why = look_refusal(still) or kit_refusal(still, piece)
     if why:
         raise ValueError(why)
     d = os.path.join(root, lane)
@@ -66,7 +83,7 @@ def add(lane, still, title, note, root=ROOT):
         image.save(dst, quality=90)
     at = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     with open(os.path.join(d, "captions.jsonl"), "a", encoding="utf-8") as fh:
-        fh.write(json.dumps({"file": name, "at": at, "title": title, "note": note}) + "\n")
+        fh.write(json.dumps({"file": name, "at": at, "title": title, "note": note, **({"piece": True} if piece else {})}) + "\n")
     return dst
 
 
@@ -108,6 +125,8 @@ def collect(root):
             src = os.path.join(root, lane, os.path.basename(str(row.get("file", ""))))
             if os.path.isfile(src) and look_refusal(src):
                 skip(cap, n, look_refusal(src))
+            elif os.path.isfile(src) and str(row.get("at", "")) >= SINCE and kit_refusal(src, row.get("piece")):
+                skip(cap, n, kit_refusal(src))
             elif os.path.isfile(src):
                 items.append({"lane": lane, "file": os.path.basename(src), "src": src, "at": str(row.get("at", "")),
                               "title": str(row.get("title", "")), "note": str(row.get("note", ""))})
@@ -183,10 +202,11 @@ def main(argv=None):
     c.add_argument("--title", required=True)
     c.add_argument("--note", required=True)
     c.add_argument("--root", default=ROOT)
+    c.add_argument("--piece", action="store_true", help="one made piece or material alone, no room or yard in it")
     a = ap.parse_args(argv)
     if a.cmd == "add":
         try:
-            print(add(a.lane, a.still, a.title, a.note, a.root))
+            print(add(a.lane, a.still, a.title, a.note, a.root, a.piece))
         except (ValueError, OSError) as err:
             print(err, file=sys.stderr)
             return 1

@@ -35,6 +35,8 @@ docs/furnish-while-building.md
 docs/handover.md
 docs/kits.md
 docs/light-kit.md
+docs/briefs/README.md
+docs/solved-materials.md
 docs/materials-and-methods.md
 docs/new-settlement.md
 docs/performance.md
@@ -49,6 +51,9 @@ targets/skyrim-se/writer.cpp
 tools/changed.py
 tools/city.py
 tools/handover.py
+tools/solved.py
+tools/furnished.py
+tools/export.py
 tools/register.py
 tools/terrain_delta.py
 # the folder a region's rewrite session writes on its own branch (docs/briefs/minor-places-rewrite.md), never on main

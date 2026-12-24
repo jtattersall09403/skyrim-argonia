@@ -31,6 +31,33 @@ programme's `rooms` (`place-design`, What each door gives) in the same sitting, 
 built. `python -m tools.places serves <place>` has no fault before the rooms are placed: a room with no use is
 settled while its shell is empty, never after it is furnished.
 
+## How a kit session works
+
+Two rules hold for every kit, and the kit's own tools stop whatever breaks them.
+
+- **Every surface is finished as it is laid.** The first step for a surface is a call to the kit's library of solved
+  materials (`docs/solved-materials.md` in the kit repository: thatch, reed walls, mats, wattle, boards, shingles, rope,
+  moss, stone, plaster, tile, rock, metal), with the place's own shapes and colours. A material the library lacks is made
+  once, with a line saying which library material was tried, and moved into the library the day it reads well. A better
+  way of laying one replaces the library's, so that every place has it.
+- **A space is finished before the next one is begun.** Its shell, furniture, dressing and loose things are made
+  together. The builder places furniture by relation and chooses each loose thing by its id from the kit's list of held
+  things. When what we can lay changes, write that list again: `python -m tools.places.placing held <kit repository>`.
+
+A brief for a kit says both in its order of work: the spaces are listed in the order they are built, and for each material
+of the place the library's call is given. It has no step that builds shells to be furnished later. The kit's exporter,
+room viewer, register check and hand-over refuse a covering laid by hand and a space that stands bare, and the intake
+runs the hand-over's check.
+
+**Pictures for people are drawn here.** A kit session has none of the game's pieces, so its own pictures are for itself and
+its reader. As soon as it has pushed a furnished space and its export:
+
+    python -m tools.places.placing stills <city> <place> --kit <checkout with the export> --rooms A,B
+    python -m tools.places.placing stills <city> <place> --hang A,B
+
+The first places and draws the rooms with their real pieces and changes no place; open each still. The second puts those
+that are right into the city's lane of the gallery. The gallery refuses a kit's own picture of a room or yard.
+
 ## A small site from pieces already exported
 
 A ruin, a camp or a post made only of kit pieces the game has already is composed, not rebuilt. In a worktree of the

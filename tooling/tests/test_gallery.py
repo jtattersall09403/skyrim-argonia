@@ -2,6 +2,8 @@ import json
 import os
 import sys
 
+import pytest
+
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 import gallery  # noqa: E402
 
@@ -88,3 +90,18 @@ def test_build_leaves_out_a_stamped_still_dropped_by_hand(tmp_path):
     with open(root / "kits" / "captions.jsonl", "a") as fh:
         fh.write(json.dumps({"file": "a.png"}) + "\n")
     assert [r["file"] for r in gallery.collect(str(root))] == ["a.jpg"]
+
+
+def test_a_kits_own_render_of_a_room_is_refused_and_one_piece_alone_is_not(tmp_path):
+    shot = tmp_path / "hut.jpg"
+    shot.write_bytes(b"\xff\xd8\xff\xe0 Blender:Date:2026/12/24 \xff\xd9")
+    root = tmp_path / "g"
+    with pytest.raises(ValueError, match="bare"):
+        gallery.add("coldbrine", str(shot), "The hut", "x", str(root))
+    gallery.add("coldbrine", str(shot), "The thatch", "x", str(root), piece=True)
+    dropped = root / "coldbrine" / "yard.jpg"
+    dropped.write_bytes(shot.read_bytes())
+    with open(root / "coldbrine" / "captions.jsonl", "a") as fh:      # put in by hand, past `add`
+        fh.write(json.dumps({"file": "yard.jpg", "at": "2026-12-26T00:00:00Z", "title": "t", "note": "n"}) + "\n")
+        fh.write(json.dumps({"file": "yard.jpg", "at": "2026-12-20T00:00:00Z", "title": "before", "note": "n"}) + "\n")
+    assert sorted(i["title"] for i in gallery.collect(str(root))) == ["The thatch", "before"]

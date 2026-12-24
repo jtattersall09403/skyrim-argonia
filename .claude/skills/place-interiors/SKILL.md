@@ -63,6 +63,9 @@ finished rooms are read against it too, before the landing.
 Light comes before furnishing: every fitting already in the room or the space is lit first, then new light only where
 the plan needs it (`place-light`, The fittings already there).
 
+One room is finished before the next is begun: shell, furniture, goods, dressing and light, then a look. Where a shell is
+ours to build, what stands in it is written while it is built. Nobody is shown a room before its real pieces are in it.
+
 Each step's output is a file in the lane's scratch, so an interrupted loop resumes at the step it reached.
 
 1. **The whole place.** `python -m tools.places programme room <place> <room>` prints everything the records say of a
