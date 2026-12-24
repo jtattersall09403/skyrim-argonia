@@ -1369,3 +1369,4 @@
 {"item": "ask:chat-1224-frame-rates", "state": "start", "by": "fog-shader", "lane": "fog-shader", "evidence": "named in a commit of fog-shader", "at": "2026-12-24T20:45:06Z"}
 {"item": "ask:i131-kit-seams-and-stalls:landed", "state": "done", "evidence": "7a2318b25: Gideon's two market stalls stocked from their sellers' lists; a room's walking proof given only what lies by its lines", "at": "2026-12-24T21:24:44Z"}
 {"item": "ask:i131-52:landed", "state": "done", "evidence": "4f4cf929b: Gideon's kit at 6b12924f, its road seams dressed, the walking mesh reads tilted solids whole, an export with an unpainte", "at": "2026-12-24T22:23:35Z"}
+{"item": "ask:mn02-moss-three-ways", "state": "start", "by": "main-quest", "lane": "main-quest", "evidence": "named in a commit of main-quest", "at": "2026-12-24T22:29:11Z"}
