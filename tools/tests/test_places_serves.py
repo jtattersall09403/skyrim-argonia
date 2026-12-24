@@ -119,6 +119,8 @@ def test_the_builders_page_says_what_each_room_gives():
 
 
 def test_a_tent_furnished_out_of_doors_is_a_room_of_the_place():
-    row = {"room": "Tent", "use": "home", "gives": []}
-    assert any("Tent is no room" in f for f in serves.judge(city([row], []), None))
-    assert not any("Tent is no room" in f for f in serves.judge(city([row], [], refs={"exterior": [{"layout": "Tent"}]}), None))
+    row = {"room": "Tent", "use": "home", "gives": [give("treasure", what="a locked chest")]}
+    P = {**city([row], [], stock={"containers": [{"space": "exterior", "ref": "C", "lock": "Novice"}]}), "spaces": {}, "outer": set()}
+    assert any("Tent is no room" in f for f in serves.judge(P, None)) and serves.owed(P)
+    P["refs"] = {"exterior": [{"id": "C", "layout": "Tent"}]}
+    assert not any("Tent is no room" in f for f in serves.judge(P, None)) and not serves.owed(P)

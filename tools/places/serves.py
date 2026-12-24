@@ -201,8 +201,9 @@ def owed(P: dict) -> list[str]:
     books = {i["id"] for i in _json(ROOT / "newworld/sources/stock/items.json").get("items") or []
              if i.get("item_kind_id") == "skill-book"}
     held: dict[str, list] = {}
+    yard = {r["id"]: r["layout"] for r in P["refs"].get("exterior", []) if r.get("id") and r.get("layout")}      # a tent's chest is an exterior row
     for c in P["stock"].get("containers") or []:
-        held.setdefault(c["space"], []).append(c)
+        held.setdefault(yard.get(c.get("ref"), c["space"]), []).append(c)
     lie = {(c["space"], c.get("item")) for c in P["stock"].get("loose") or []}
     does = {(p["name"], s.get("kind")) for p in P["folk"] for s in p.get("services") or []}
     for r in P["rows"] or []:

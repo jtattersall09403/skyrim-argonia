@@ -33,3 +33,7 @@
 {"place_id":"outpost-m13-m65","container_space_id":"AshgateHut","ref_id":"outpost-m13-m65.LOOK034PLACE","name":"Strongbox Key","holder_person_id":"outpost-m13-m65.RHYFYDYG75YNBGW69R8X9PZFBA","why":"Dralin Uveran keeps the hut and its strongbox, the key on his belt (people source, his backstory)"}
 {"place_id":"thorn","container_space_id":"DockTavern","ref_id":"LAYA858318CBDPLACE","name":"Strongbox Key","holder_person_id":"thorn.H62TAXPWKM64RVDGBKR2AEX3M8","why":"it is their own chest"}
 {"place_id":"tsonac","container_space_id":"Xanmeer","ref_id":"LAYC21EBFB521PLACE","name":"Elders' Strongbox Key","holder_person_id":"tsonac.ATNDYX78KSBM78EPBVYCDJD21X","why":"the judge of petitions keeps what the council holds"}
+{"place_id":"ysan","container_space_id":"exterior","ref_id":"LAY8060CA4041PLACE","name":"Chest Key","holder_person_id":"ysan.W3HE4PV1MJWMJ51R2BAZG1ZKQG","why":"the goods are left with her"}
+{"place_id":"ysan","container_space_id":"exterior","ref_id":"LAY808357DF57PLACE","name":"Chest Key","holder_person_id":"ysan.34TR4J22TQA3PAD9WEX8TXG23D","why":"it is her own chest"}
+{"place_id":"ysan","container_space_id":"exterior","ref_id":"LAYAC3748D10EPLACE","name":"Chest Key","holder_person_id":"ysan.SGB0PRQH1R828FKYCKVE2NVMZ6","why":"it is their own chest"}
+{"place_id":"ysan","container_space_id":"exterior","ref_id":"LAYFA4BD7D319PLACE","name":"Chest Key","holder_person_id":"ysan.3MKV8S2WV05J7R2DW4XAXKYSBR","why":"it is their own chest"}
