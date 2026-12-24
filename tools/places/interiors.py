@@ -359,11 +359,12 @@ def _skins_apart(a: dict, b: dict) -> bool:
     return not ((alo >= blo) & (ahi <= bhi)).all() and not ((blo >= alo) & (bhi <= ahi)).all() and not crossing(*T, tol=1.0)
 
 
-def bleeders(pieces: list[dict], margin: float = BLEED) -> list[dict]:
+def bleeders(pieces: list[dict], margin: float = BLEED, of: set | None = None) -> list[dict]:
     """Hard things another hard thing or a wall cuts into by more than margin, measured both ways (each one's surface
     inside the other's mesh): [{id, edid, into, into_edid, depth}], the smaller of the two named as the bleeder. A
     room's shell piece (look.capture.shell: a kit hall, a carried room's walls) is measured by its real floor and
-    walls (shell_cut_depth), never by its columns, and shell pieces are never measured against each other."""
+    walls (shell_cut_depth), never by its columns, and shell pieces are never measured against each other. `of`: only
+    the pairs one of these ids is in, for a caller that asks about its own things alone."""
     from tools.places import shape
     from tools.places.look import capture
     shells = [p for p in pieces if p.get("m") is not None and p.get("lo") is not None and capture.shell(p)
@@ -373,9 +374,12 @@ def bleeders(pieces: list[dict], margin: float = BLEED) -> list[dict]:
     walls = [p for p in pieces if p.get("model") and p.get("kind") in ("building", "door", "rock") and not soft(p)
              and p["id"] not in sid]
     out = []
+    asked = lambda a, b: of is None or a["id"] in of or b["id"] in of   # noqa: E731
     for a in hard:
         pa = shape.posed(a)
         for b in shells:
+            if not asked(a, b):
+                continue
             pb = shape.posed(b)
             depth = shell_cut_depth(pb, pa, margin)
             if depth > margin:
@@ -385,13 +389,11 @@ def bleeders(pieces: list[dict], margin: float = BLEED) -> list[dict]:
     for a in hard:
         pa = shape.posed(a)
         for b in hard + walls:
-            if b["id"] == a["id"] or frozenset((a["id"], b["id"])) in seen or in_its_frame(a, b):
+            if b["id"] == a["id"] or not asked(a, b) or frozenset((a["id"], b["id"])) in seen:
                 continue
             seen.add(frozenset((a["id"], b["id"])))
-            if tucks(a, b):
-                continue
             pb = shape.posed(b)
-            if shape.boxes_apart(pa, pb):
+            if shape.boxes_apart(pa, pb) or in_its_frame(a, b) or tucks(a, b):
                 continue
             depth = max(cut_depth(pa, pb, margin), cut_depth(pb, pa, margin) if b not in walls else 0.0)
             if depth <= margin or (depth <= shape.CELL and _skins_apart(a, b)):

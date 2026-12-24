@@ -213,14 +213,14 @@
    "cast": {
     "trade goods": [
      "ware:StoreJar",
-     "Skyrim.esm:0B9BDE",
+     "_ResourcePack.esl:000118",
      "_ResourcePack.esl:00011A",
      "Skyrim.esm:0B9BDC",
      "Skyrim.esm:03199A"
     ],
     "trade shelf goods": [
      "ware:StoreJar",
-     "Skyrim.esm:0B9BDE",
+     "_ResourcePack.esl:000118",
      "_ResourcePack.esl:00011A",
      "Skyrim.esm:0B9BDC",
      "Skyrim.esm:03199A"
@@ -380,14 +380,13 @@
    "cast": {
     "trade goods": [
      "Skyrim.esm:03199A",
-     "Skyrim.esm:0B9BDE",
+     "_ResourcePack.esl:000118",
      "Journey to Baan Malur.esp:1DF6F6",
      "Skyrim.esm:0B9BDC"
     ],
     "trade shelf goods": [
      "Skyrim.esm:03199A",
      "Skyrim.esm:0B9BDC",
-     "Skyrim.esm:0B9BDE",
      "_ResourcePack.esl:000118"
     ],
     "trade stock": [
@@ -642,14 +641,12 @@
    "cast": {
     "trade goods": [
      "_ResourcePack.esl:000118",
-     "Skyrim.esm:0B9BDE",
      "_ResourcePack.esl:000115"
     ],
     "trade shelf goods": [
      "_ResourcePack.esl:000118",
      "_ResourcePack.esl:000119",
      "Skyrim.esm:0F2012",
-     "Skyrim.esm:0B9BDE",
      "Skyrim.esm:03199A"
     ],
     "trade stock": [

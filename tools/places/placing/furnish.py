@@ -82,15 +82,19 @@ def real(words: list, table: dict) -> tuple[dict, list]:
     return out, stale
 
 
-def standing_as(rows: list, table: dict, back: dict) -> tuple[list, dict, list, dict]:
+def standing_as(rows: list, table: dict, back: dict, fine: dict | None = None) -> tuple[list, dict, list, dict]:
     """(the rows whose piece is at hand, their pieces of the table, those measured from another shape, {word: base}).
-    A piece the city's own session made is taken in here; one whose model did not come is told in `back`."""
+    A piece the city's own session made is taken in here; one whose model did not come is told in `back`.
+    `fine`: the words that stand as a finer make here (table.fine)."""
     from tools.places.ware import key_of, made
+
+    from . import table as shapes
     pieces, stale = real([r["piece"] for r in rows if r.get("piece")], table)
     ours = {w: table[w] for r in rows if (w := r.get("piece")) in table and made.of(table[w]["form"])}
     own, lost = made.take_in(ours) if ours else ({}, {})
     back.update({r["id"]: lost[r["piece"]] for r in rows if r.get("piece") in lost})
     pieces.update({w: ours[w] for w in own})
+    pieces.update({w: shapes.row(w, dict(shapes.words()[w], base=b), exact=True) for w, b in (fine or {}).items() if w in pieces})
     key = {w: own.get(w) or (key_of(p["form"][5:]) if p["form"].startswith("ware:") else p["form"]) for w, p in pieces.items()}
     return [r for r in rows if r["id"] not in back], pieces, stale, key
 
@@ -126,6 +130,7 @@ def _along(row: dict, t) -> list | None:
     return [round(float(-v[1]), 4), round(float(v[0]), 4)]
 
 
+GREAT = ("temple", "hall", "guard", "office", "inn")      # a room about one thing, which its door looks at
 STANDS = 0.12         # m: a thing lower than this is put on a top, not stood on the floor along a wall
 OVER_FIRE = 0.45      # m: a pot, a spit or a grate this near a fire's middle is that fire's own
 EASE = sorted(((i * 0.03, j * 0.03) for i in range(-3, 4) for j in range(-3, 4) if i or j), key=lambda q: (round(q[0] ** 2 + q[1] ** 2, 6), q))
@@ -539,7 +544,7 @@ def varied(rows: list, room: str) -> None:
     for r in rows:
         said = shapes.words().get(r.get("word")) or {}
         of = [said.get("base"), *said.get("or", ())]
-        if len(of) > 1:
+        if len(of) > 1 and r["base"] in of:
             pick = [b for b in of if b != last.get(r["word"])]
             last[r["word"]] = b = pick[int(number(room, r["id"], "shape") * len(pick))]
             r["base"] = b
@@ -551,6 +556,7 @@ def take(place: str, room: str, folder: Path, out: Path, sheet: bool = True) -> 
     from tools.places.ware import key_of
 
     from . import compose, household, run, scene
+    from . import table as shapes
     from .space import Space
     t0 = time.time()
     put = kit_put(folder)
@@ -564,9 +570,9 @@ def take(place: str, room: str, folder: Path, out: Path, sheet: bool = True) -> 
     table = put.table()["pieces"]
     back = said_wrong(furnish["things"], table)
     rows = [r for r in furnish["things"] if r["id"] not in back]
-    rows, pieces, stale, key = standing_as(rows, table, back)
-    solids = [(r[:3], r[3:6], np.reshape(r[6:], (3, 3))) for r in json.loads((folder / "solids.json").read_text())]
     house = household.describe(place, room, json.loads((rd / "room.json").read_text()))
+    rows, pieces, stale, key = standing_as(rows, table, back, shapes.fine(house["palette"], furnish.get("kind") or ""))
+    solids = [(r[:3], r[3:6], np.reshape(r[6:], (3, 3))) for r in json.loads((folder / "solids.json").read_text())]
     sp = Space(scene.gather(place, room, layout.session_ops(place), without=set(house["replaces"]), his=True))
     laid, why = put.lay(record, rows, Drawn(sp.fab_rays, put.Boxes(solids)), pieces)
     back.update(why)
@@ -591,7 +597,7 @@ def take(place: str, room: str, folder: Path, out: Path, sheet: bool = True) -> 
 
     def after(space, refs, boxes, full):
         from . import picture
-        drawn["shots"] = picture.shots(space, refs, boxes)
+        drawn["shots"] = picture.shots(space, refs, boxes, great=(furnish.get("kind") or "home") in GREAT)
         if sheet:
             drawn.update(picture.draw(space, refs, boxes, f"{room}: furnished by its builder; {full['verdict']}, {full['counts']}", out / "sheet.jpg"))
     full = run.place_layout(place, room, asked, out, after=after)

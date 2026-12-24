@@ -175,7 +175,18 @@ class Picture:
         return (img.reshape(*shape, 3) * 255).astype("u1"), who.reshape(shape)
 
     def view(self, eye, to, lights, fov=78.0):
-        w, h = VIEW
+        d, shape = self.through(eye, to, fov)
+        return self.shoot(np.tile(np.asarray(eye, float), (len(d), 1)), d, lights, shape)
+
+    def frame(self, eye, to, fov=84.0, px=(96, 70)):
+        """What fills a view, cheaply: how far each of its rays goes and whose the thing it meets is."""
+        d, _shape = self.through(eye, to, fov, px)
+        far, _n, _c, who = self.look(np.tile(np.asarray(eye, float), (len(d), 1)), d)
+        return far, who
+
+    @staticmethod
+    def through(eye, to, fov, px=VIEW):
+        w, h = px
         f = np.asarray(to, float) - eye
         f /= np.linalg.norm(f)
         r = np.cross(f, [0, 0, 1.0])
@@ -184,8 +195,7 @@ class Picture:
         s = np.tan(np.radians(fov / 2))
         x, y = np.meshgrid((np.arange(w) + 0.5) / w * 2 - 1, 1 - (np.arange(h) + 0.5) / h * 2)
         d = f + x.reshape(-1, 1) * s * r + y.reshape(-1, 1) * s * h / w * u
-        d /= np.linalg.norm(d, axis=1)[:, None]
-        return self.shoot(np.tile(np.asarray(eye, float), (len(d), 1)), d, lights, (h, w))
+        return d / np.linalg.norm(d, axis=1)[:, None], (h, w)
 
     def plan(self, floor, lights, px=70):
         lo, hi = self.space.survey.centre(floor.ij.min(0)) - 0.5, self.space.survey.centre(floor.ij.max(0)) + 0.5
@@ -250,9 +260,48 @@ def fittings(sc) -> dict:
     return out
 
 
-def shots(space, refs: dict, boxes: dict, n: int = 2) -> list:
+CLOSE = 1.0          # m: a view with a surface nearer than this in it is of that surface
+MOST = 1 / 3         # one piece filling more of a view than this hides the room
+TRIED = 40           # the best eyes looked through before the least bad is taken
+
+
+def open_view(far, who) -> bool:
+    """Whether a view shows a room, and is not pressed against one thing of it: a hundredth of its rays may meet something near."""
+    met = who[who >= 0]
+    return float(np.quantile(far, 0.01)) >= CLOSE and (not len(met) or np.bincount(met).max() <= MOST * len(who))
+
+
+def of_a_great_room(pic: Picture, said: dict, worth: dict, n: int = 2) -> list:
+    """The builder's own views of a great room that show it best: first the one into it from beside its way in, at what the
+    room is about (its altar, bench or dais), then those that show the most of what the ones before missed. [(eye, to)];
+    `worth`: {a thing's name: what seeing it counts for}. A view that is blocked is left out."""
+    views = [(np.asarray(v[0], float), np.asarray(v[1], float)) for v in (said.get("views") or {}).values()]
+    seen = [(q, who) for q in views for far, who in [pic.frame(*q)] if open_view(far, who)]
+    if not seen or not said.get("arrival"):
+        return []
+    at = np.asarray(said["arrival"][:3], float)
+    into = [q for q, _w in seen if np.linalg.norm(q[0][:2] - at[:2]) < 3 and abs(q[0][2] - at[2]) < 2.2
+            and np.linalg.norm(q[1][:2] - at[:2]) > np.linalg.norm(q[0][:2] - at[:2])]
+    out, left = into[:1], dict(worth)
+
+    def shows(who):
+        ids, px = np.unique(who[who >= 0], return_counts=True)
+        return {pic.names[i] for i, q in zip(ids, px) if q >= 4}
+    while len(out) < n:
+        for q, who in seen:
+            if any(q is p for p in out):
+                left = {k: v * (0.05 if k in shows(who) else 1) for k, v in left.items()}
+        rest = [(sum(left.get(k, 0) for k in shows(who)), i) for i, (q, who) in enumerate(seen) if not any(q is p for p in out)]
+        if not rest or max(rest)[0] <= 0:
+            break
+        out.append(seen[max(rest, key=lambda r: (r[0], -r[1]))[1]][0])
+    return out
+
+
+def shots(space, refs: dict, boxes: dict, n: int = 2, great: bool = False) -> list:
     """The views that show a furnished room best, the most of what stands in it first and then what those missed, each
-    with what it shows: every thing with enough of the picture to be made out. The studio takes its stills from them."""
+    with what it shows: every thing with enough of the picture to be made out. The studio takes its stills from them.
+    A `great` room (a temple, a hall, a court) is seen first from its door, then from its midst."""
     pic = Picture(space, refs)
     boxes = {**boxes, **fittings(space.scene)}
     names = [k for k, b in boxes.items() if not k.endswith(".cord")]
@@ -287,14 +336,23 @@ def shots(space, refs: dict, boxes: dict, n: int = 2) -> list:
                 if (worth * k).sum() > 0:
                     best.append((worth * k * near, eye, c))
     out, left, ways = [], np.ones(len(mid)), []
-    for _ in range(n):
-        if not best:
+    his = of_a_great_room(pic, space.scene.programme, dict(zip(names, np.minimum(size, 1.2))), n) if great else []
+    for turn in range(n):
+        if turn < len(his):
+            eye, to = his[turn]
+            worth = np.zeros(len(mid))
+            ways.append(float(np.arctan2(*(to - eye)[1::-1])))
+        elif not best:
             break
-        worth, eye, c = max(best, key=lambda q: float((q[0] * left).sum()) * (0.4 if any(np.cos(q[2] - w) > 0.3 for w in ways) else 1))
-        ways.append(c)
-        at = (mid * (worth * left)[:, None]).sum(0) / max(float((worth * left).sum()), 1e-6)
-        far = max(1.5, float(np.linalg.norm(at[:2] - eye[:2])))
-        to = np.array([*(eye[:2] + far * np.array([np.cos(c), np.sin(c)])), max(at[2], eye[2] - 0.42 * far)])
+        else:
+            best.sort(key=lambda q: -float((q[0] * left).sum()) * (0.4 if any(np.cos(q[2] - w) > 0.3 for w in ways) else 1))
+            for worth, eye, c in [*best[:TRIED], best[0]]:
+                at = (mid * (worth * left)[:, None]).sum(0) / max(float((worth * left).sum()), 1e-6)
+                far = max(1.5, float(np.linalg.norm(at[:2] - eye[:2])))
+                to = np.array([*(eye[:2] + far * np.array([np.cos(c), np.sin(c)])), max(at[2], eye[2] - 0.42 * far)])
+                if open_view(*pic.frame(eye, to)):
+                    break
+            ways.append(c)
         _img, who = pic.view(eye, to, [], fov=84.0)
         ids, px = np.unique(who[who >= 0], return_counts=True)
         shown = sorted(pic.names[i] for i, q in zip(ids, px) if q >= 60 and pic.names[i] in names)

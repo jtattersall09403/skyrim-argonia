@@ -1,5 +1,34 @@
 {
  "about": "The pieces a room's builder may furnish with, each by our own plain word. `base` is a held piece or one of the town ware (ware:Name). `kind` is what it is to a person: bed, seat, table, station, container, shelf, store, hearth, hung (on a wall), over (from a beam or roof), rug, small (stands on a table or ledge). `front` is the side it is used from, where the piece's own markers do not say. `for` is who it suits.",
+ "fine": {
+   "why": "In a temple, a hall or a house of means a plain word stands as its finer make, the same size: his `chair` is the one Skyrim's well-off houses have. A Saxhleel room keeps its own.",
+   "kinds": [
+     "temple",
+     "hall"
+   ],
+   "palettes": [
+     "well-off town"
+   ],
+   "never": [
+     "hill stone",
+     "reed lodge",
+     "reed lodge poor"
+   ],
+   "pieces": {
+     "chair": "Skyrim.esm:021375",
+     "long bench": "Skyrim.esm:021374",
+     "end table": "Skyrim.esm:021366",
+     "dresser": "Skyrim.esm:021365",
+     "bookcase": "Skyrim.esm:02136E",
+     "low shelf": "Skyrim.esm:0FB41C",
+     "cupboard": "Skyrim.esm:021364",
+     "wardrobe": "Skyrim.esm:021362",
+     "square table": "Skyrim.esm:02136C",
+     "round table": "Skyrim.esm:02136B",
+     "bed": "Skyrim.esm:021377",
+     "wide bed": "Skyrim.esm:021376"
+   }
+ },
  "pieces": {
   "sleeping pallet": {"base": "ware:ReedPallet", "or": ["ware:ReedPalletBlue", "ware:ReedPalletPlain"], "kind": "bed", "for": "anyone in Black Marsh; the household's own bed", "bedding": "a stuffed mattress in a linen tick, a pillow, a woollen blanket thrown over the foot and hanging at both sides, in red, blue or undyed brown"},
   "work table": {"base": "King of the Murkmire.esp:08EAC7", "kind": "table", "front": "-y", "for": "Saxhleel"},

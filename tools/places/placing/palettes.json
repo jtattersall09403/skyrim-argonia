@@ -13,7 +13,7 @@
    "rolling pin": "ware:RollingPin",
    "flour bowl": "Skyrim.esm:03199A",
    "bowl": "Skyrim.esm:03199A",
-   "jug": "Skyrim.esm:0B9BDE",
+   "jug": "_ResourcePack.esl:000118",
    "jar": "_ResourcePack.esl:00011A",
    "lidded jar": "_ResourcePack.esl:000119",
    "tin": "ware:LoafTin",
@@ -87,7 +87,6 @@
    "shelf goods": [
     "_ResourcePack.esl:000119",
     "_ResourcePack.esl:000118",
-    "Skyrim.esm:0B9BDE",
     "_ResourcePack.esl:000118",
     "Skyrim.esm:0F2012",
     "Skyrim.esm:0B9BDC",
@@ -243,7 +242,6 @@
    "shelf jar": [
     "_ResourcePack.esl:000119",
     "_ResourcePack.esl:000118",
-    "Skyrim.esm:0B9BDE",
     "Skyrim.esm:0F2012"
    ],
    "still": "King of the Murkmire.esp:080C70",

@@ -30,6 +30,12 @@ def words() -> dict:
     return json.loads((Path(__file__).parent / "words.json").read_text())["pieces"]
 
 
+def fine(palette: str, kind: str = "") -> dict:
+    """{word: the base it stands as} in a room of this palette and kind (words.json `fine`): none in most rooms."""
+    f = json.loads((Path(__file__).parent / "words.json").read_text())["fine"]
+    return f["pieces"] if palette not in f["never"] and (palette in f["palettes"] or kind in f["kinds"]) else {}
+
+
 def reach(tris: np.ndarray, lo: float, hi: float) -> list:
     """The corners of what lies between two heights: how far it truly reaches any way, for put.py alone."""
     from shapely import MultiPoint, convex_hull

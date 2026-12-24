@@ -111,3 +111,12 @@ def test_a_desk_clear_of_a_walls_skirting_by_its_triangles_is_no_cut_and_one_thr
               {**piece("t_wall", "static", "KitWall"), "lo": [-120, 0, 0], "hi": [120, 42, 240]}]
         return interiors.bleeders(ps)
     assert not cut(44.0) and cut(24.0)
+
+
+def test_a_caller_that_asks_of_its_own_things_is_not_answered_for_others():
+    from tools.places import shape
+    t = box((-20, -20, 0), (20, 20, 40))
+    shape.register("t_cube", t.reshape(-1, 3), np.arange(len(t) * 3).reshape(-1, 3))
+    ps = [{**piece("t_cube", "clutter", "Cube", x), "id": n, "lo": [x - 20, -20, 0], "hi": [x + 20, 20, 40]} for n, x in (("a", 0), ("b", 15), ("c", 500), ("d", 515))]
+    pairs = lambda got: {frozenset((b["id"], b["into"])) for b in got}   # noqa: E731
+    assert pairs(interiors.bleeders(ps)) == {frozenset("ab"), frozenset("cd")} and pairs(interiors.bleeders(ps, of={"d"})) == {frozenset("cd")}

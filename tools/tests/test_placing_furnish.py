@@ -192,3 +192,32 @@ def test_a_bed_a_hand_stood_before_the_room_was_furnished_gives_way():
     from tools.places.placing.household import stand_ins
     rows = [{"id": "gideon.LOOK001BQPLACE"}, {"id": "gideon.LAY0", "layout": "BathInn"}, {"id": "LAY9"}, {"id": "gideon.7S48", "kit": {}}, {"id": "gideon.QST1"}]
     assert stand_ins("gideon", "BathInn", rows) == ["gideon.LOOK001BQPLACE", "LAY9"]
+
+
+def test_a_view_pressed_against_a_shelf_or_filled_by_one_piece_is_no_view_of_the_room():
+    from tools.places.placing.picture import open_view
+    far, who = np.full(900, 4.0), np.full(900, -1)
+    assert open_view(far, who)
+    near, one = far.copy(), who.copy()
+    near[:40], one[:400] = 0.6, 3
+    assert not open_view(near, who) and not open_view(far, one)
+
+
+def test_a_great_room_is_seen_from_its_door_and_then_where_most_of_the_rest_shows():
+    from types import SimpleNamespace
+
+    from tools.places.placing.picture import of_a_great_room
+    far = np.full(90, 4.0)
+    sees = {4.0: (far, np.full(90, -1)), 0.8: (far, np.repeat([0, -1], [20, 70])), 3.0: (far, np.repeat([0, 1, -1], [20, 20, 50])), 2.0: (np.full(90, .4), np.repeat([1, -1], [9, 81]))}
+    pic = SimpleNamespace(names=["shelf", "case"], frame=lambda eye, to: sees[abs(float(eye[1]))])
+    said = {"arrival": [0, -3.5, 0, 0], "views": {"Back": [[-1, .8, 1.6], [0, -4.5, 1.7], 19], "Pressed": [[4, 2, 1.6], [6, 2, 1.7], 19],
+                                                 "Nave": [[0, -4, 1.6], [0, 2.7, 1.9], 17], "Study": [[-6, 3, 1.6], [-6, 0, 1.6], 19]}}
+    got = of_a_great_room(pic, said, {"shelf": 1.0, "case": 1.0})
+    assert [float(e[1]) for e, _t in got] == [-4.0, 3.0]
+    assert of_a_great_room(pic, {"views": {}}, {}) == []
+
+
+def test_a_temples_chair_is_the_fine_one_and_a_poor_homes_is_not():
+    from tools.places.placing import table as shapes
+    assert shapes.fine("imperial poor", "temple")["chair"] == "Skyrim.esm:021375" == shapes.fine("well-off town")["chair"]
+    assert not shapes.fine("imperial poor", "home") and not shapes.fine("reed lodge", "hall")

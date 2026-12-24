@@ -347,7 +347,7 @@
  },
  "roles": {
   "candle": "ware:CandleDish",
-  "jug": "Skyrim.esm:0B9BDE",
+  "jug": "_ResourcePack.esl:000118",
   "round basket": "_ResourcePack.esl:000115",
   "hamper": "ware:LiddedHamper",
   "crate": "ware:OpenCrate",

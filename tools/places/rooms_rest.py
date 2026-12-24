@@ -39,7 +39,7 @@ def judge(sc, also: set | None = None, only: set | None = None) -> list[dict]:
     out += [{"id": b["id"], "rule": "cuts", "into": b["into"],
              "text": f"{b['id']} ({b.get('edid')}) cuts {b['depth']:.0f} units into {b['into']} ({b.get('into_edid')}) "
                      f"in room {space}: settle it " + fix.format(b["id"])}
-            for b in interiors.bleeders(sc.pieces) if b["id"] in mine or b["into"] in mine]
+            for b in interiors.bleeders(sc.pieces, of=mine) if b["id"] in mine or b["into"] in mine]
     out += [{"id": p["id"], "rule": "use", "into": u,
              "text": f"{p['id']} ({p.get('edid')}) in room {space} cannot be used: {u}: place it again " + fix.format(p["id"])}
             for p in sc.pieces if p["id"] in mine and p.get("kind") in ("furniture", "container")
