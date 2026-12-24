@@ -617,3 +617,5 @@
 {"t": "cmd", "place": "outpost-m6-m66", "verb": "built_first", "sub": "", "kind": "other", "start": 1798151568.91, "end": 1798151569.19, "secs": 0.3, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1798120404", "args": "beds outpost-m6-m66 /home/ubuntu/argonia-wt/teel-fen-kit/cities/teel-fen", "counts": {}}
 {"t": "cmd", "place": "outpost-m6-m66", "verb": "built_first", "sub": "", "kind": "other", "start": 1798151579.87, "end": 1798151580.07, "secs": 0.2, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1798120404", "args": "settle outpost-m6-m66", "counts": {}}
 {"t": "pass", "at": 1798152651.96, "edge": "end", "what": "Teel-Fen overhauled: from its record to its hand-over, kit build/teel-fen taken in", "pass": "p1798120404"}
+{"t": "pass", "at": 1798153686.87, "edge": "start", "what": "kit push b2ecad3e: level the records, then intake when the export is up", "id": "p1798153686", "tree": "/home/ubuntu/argonia-wt/teel-fen", "branch": "teel-fen"}
+{"t": "phase", "at": 1798153789.53, "name": "kit intake", "note": "", "pass": "p1798153686"}
