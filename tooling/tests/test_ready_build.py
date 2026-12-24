@@ -182,7 +182,8 @@ def test_a_quest_change_touching_one_place_builds_over_every_place(tmp_path):
                    "git init -q --bare ../o.git && git remote add origin ../o.git && git push -q origin main && "
                    "echo b >> newworld/places/p1/people.jsonl")
     r = subprocess.run(["bash", str(SH.parent / "check_my_quests.sh")], cwd=repo, env=env, capture_output=True, text=True)
-    assert "SHARDS ['helstrom'] False" in r.stdout, r.stdout + r.stderr
+    # the newest plan of every place is taken, the touched one's too: refresh plans it again where it does not stand
+    assert "SHARDS ['helstrom', 'p1'] \"p1 ready\"" in r.stdout, r.stdout + r.stderr
 
 
 def test_an_agent_check_on_inputs_already_judged_gives_that_result_again(tmp_path):
