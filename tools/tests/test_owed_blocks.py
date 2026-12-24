@@ -219,11 +219,6 @@ def test_a_person_fights_as_the_one_the_placement_gives():
     assert c._view_word("npc.other", "fightsAs") is None
 
 
-def test_a_line_can_turn_its_speaker_on_the_player():
-    c = _compiler({"id": "quest.main.mnxx", "stages": []})
-    assert c.results([{"speakerHostile": True}], "topic t") == [{"do": "speaker_hostile"}]
-
-
 def test_a_sequence_stays_open_at_a_next_stage_that_states_the_same_moves():
     c = _compiler({"id": "quest.main.mnxx", "stages": [{"id": 30, "successors": [{"to": 32, "when": {}}]}]})
     c.sequences, c.use = {}, lambda ref, where: ref

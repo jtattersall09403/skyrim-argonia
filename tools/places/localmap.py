@@ -505,7 +505,6 @@ def render(place: str, style: str = "ink", size=(1920, 1080), fog: bool = False,
     Wd, Hd = W * SS, H * SS
     # the key's panel, right of the map; none when every home is named on the map itself
     key_frac = 0.0 if homes_named else 0.27 if W > H * 1.2 else 0.30
-    portrait = False
     mw, mh = int(Wd * (1 - key_frac)), Hd
     # the map's box: every footprint and named thing, padded
     if box is None:
