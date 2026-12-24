@@ -150,7 +150,7 @@ Candidates:
 ### 4. Shellcutters' Landing (`outpost-m18-m84`), was The Hatch. New idea
 
 Candidates:
-- **A. A dreugh-shell shop with a second front on the river bed.** *Chosen*: cutters and buyers who breathe water have a use for both
+- **A. A dreugh-shell shop with its workroom on the river bed.** *Chosen*: cutters and buyers who breathe water have a use for both
   halves of the house, and the shell comes from a cave a short swim off.
 - B. Pens of bridled osheeja gar in the drowned half. The Naka-Desh do fish so (loading-facts.md:317), but no gar is held, and the
   Fetching Pool's row has that fishery.
@@ -159,9 +159,8 @@ Candidates:
 
 - **Form**: half in the water, "living above, work below". Met on arriving: a long roof that runs down under the river.
 - **Sentence**: The lore has dreugh shell worked at Bogmother; here, because its cutters and most of their buyers breathe water, the shop
-  has its workroom and a second front on the river bed.
-- **X**: `story/lore/topics/loading-facts.md:243`: "spoons of Bogmother dreugh-shell". The one change is where the shell is worked and
-  sold.
+  has its workroom on the river bed, open to anyone who swims.
+- **X**: `story/lore/topics/loading-facts.md:243`: "spoons of Bogmother dreugh-shell". The one change is where the shell is worked.
 - **Made by**: the present shellcutter's mother, a Naka-Desh, who built over the deep pool nearest to a cave where land dreugh nest.
 - **Does**: swims in under the eave at the drowned shopfront, among benches and racks of red shell, and goes on along the river bed to
   the cave.
@@ -427,7 +426,7 @@ Candidates:
   painted the cavern's roof as a sky, since they prayed under the open one (`story/lore/topics/kothringi.md`, section 2). The people of the
   country bricked the gate up in 2E 560, with bricks of every kind that was near.
 - **Does**: wades up the drain beside the gate, goes through the dark town and lifts the bars from a wicket door in the gate.
-  The Paatru took the bricks down from the wicket years ago, and it opens on their camp.
+  The Paatru took the bricks out of the wicket years ago for their hearths, and it opens on their camp.
 - **Takes**: a round bronze shield from the inner side of the gate, better at blocking than it looks (the held Fortify Block effect).
 - **Under it**: large. A ring street of round houses under a painted sky, tables laid, doors marked. The guard who shut the people in
   still stand in the last stretch before the gate, and they fight.
@@ -444,7 +443,7 @@ Candidates:
 |---|---|---|---|---|
 | Snakeskin Hollow | broken hollow trunk hung with skins | goes down through a hatch into a snake's den | boots against poison | loading-facts 787 |
 | Canebrake Waystation | plume of cane with a tower in it | enters a sunken house by its upper door | sword, drains stamina | material-culture 28 |
-| Ship Cairn | stone prow out of a hillside | climbs a prow and drops through its breach | arm-ring, stamina | lost-peoples 37 |
+| Ship Cairn | stone prow out of a hillside | goes down into a ship of closed graves | arm-ring, stamina | lost-peoples 37 |
 | Shellcutters' Landing | thatch running down into a river | swims in at a drowned shopfront | helm, breath under water | loading-facts 243 |
 | Hide Masts | one huge patched sail on masts | dives through a hole in the river bank | cuirass, health | ecology-encounters 125 |
 | Xal-Jum | banded woven tower round a tree | climbs between two woven walls | necklace against lightning | material-culture 39 |

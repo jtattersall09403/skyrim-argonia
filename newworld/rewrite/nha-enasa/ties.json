@@ -1,0 +1,128 @@
+{
+ "rows": [
+  {
+   "id": "gideon.boatwrights-study-hull",
+   "who": "boatwrights and diggers of Gideon",
+   "home": "gideon",
+   "other": "kothringi-ruin-m17-m86",
+   "kind": "travels",
+   "people": [
+    "gideon.ZW43GDBJCWZH4V57HPXQH7AJXN",
+    "gideon.BD6K01D3J37ETE5C6CPAFWWGKB"
+   ],
+   "tie": "Boatwrights from Gideon draw the half-planked Kothringi hull in the boat-house at Boatbuilders' Slip, and diggers from Gideon come to see the slip. One boatwright has begun to shift the fallen stones at the back of the boat-house.",
+   "home_owed": "A boatwright and a digger at Gideon who talk of the hull design and the slip at the ruin.",
+   "other_owed": "The slip and the half-planked hull in the boat-house, with a fall of stone behind it; on some days a boatwright stands there.",
+   "open": null,
+   "said": [
+    "place_note:kothringi-ruin-m17-m86/economy",
+    "place_note:kothringi-ruin-m17-m86/people",
+    "place_note:kothringi-ruin-m17-m86/present",
+    "person:gideon.ZW43GDBJCWZH4V57HPXQH7AJXN/backstory",
+    "person:gideon.BD6K01D3J37ETE5C6CPAFWWGKB/backstory"
+   ]
+  },
+  {
+   "id": "gideon.scholar-copies-lintel",
+   "who": "Lucan Severinus, a scholar of Gideon",
+   "home": "gideon",
+   "other": "kothringi-ruin-m19-m79",
+   "kind": "travels",
+   "people": [
+    "gideon.KS1R8HH0ZFT652AQKRDQBFWNK8"
+   ],
+   "tie": "Lucan Severinus, a scholar of Gideon, walks out on fine days to copy the carved lintel that lies below the stone prow of Ship Cairn.",
+   "home_owed": "A scholar at Gideon who copies lintel carvings and talks of the stone ship.",
+   "other_owed": "The carved lintel must lie below the prow, and the scholar can be met before it on fine days.",
+   "open": null,
+   "said": [
+    "place_note:kothringi-ruin-m19-m79/people",
+    "place_note:kothringi-ruin-m19-m79/present",
+    "place_note:kothringi-ruin-m19-m79/hooks"
+   ]
+  },
+  {
+   "id": "guxal.guxal-hunters-at-ovezza",
+   "who": "Guxal's hunters",
+   "home": "guxal",
+   "other": "ovezza",
+   "kind": "travels",
+   "people": [],
+   "tie": "The hunters of Guxal hunt as far as the broken town at Ovezza by day. They leave its square before dark, when the ghosts walk there.",
+   "home_owed": "Give Guxal hunters who hunt toward Ovezza.",
+   "other_owed": "Give Ovezza the hunters, seen passing and hunting by day.",
+   "open": null,
+   "said": [
+    "place_note:guxal/faith",
+    "place_note:ovezza/dangers"
+   ]
+  },
+  {
+   "id": "guxal.unhatched-clutch",
+   "who": "The Guxal headwoman",
+   "home": "guxal",
+   "other": "tsonac",
+   "kind": "hook",
+   "people": [
+    "tsonac.YN13YE4XQZPFV0C9637ZYPYPCW"
+   ],
+   "tie": "Guxal's clutch lies against a root of Helstrom's Hist behind the gum tree. Since the last storm fresh gum has run over the root, and the clutch is late. The headwoman wants Tsonac's tree-minder to see it.",
+   "home_owed": "The clutch at the root, the gum that has run over it and the headwoman's request.",
+   "other_owed": "A tree-minder at Tsonac who is asked.",
+   "open": null,
+   "said": [
+    "place_note:guxal/hooks",
+    "person:tsonac.YN13YE4XQZPFV0C9637ZYPYPCW/backstory"
+   ]
+  },
+  {
+   "id": "outpost-12-m63.pelts-to-tselan",
+   "who": "the hunters of Snakeskin Hollow",
+   "home": "outpost-12-m63",
+   "other": "tselan",
+   "kind": "trades",
+   "people": [],
+   "tie": "The Root-Folk hunters of Snakeskin Hollow hunt the jungle edge and sell pelts and snakeskin at Tselan.",
+   "home_owed": "Give the hollow hunters who carry pelts and skins out.",
+   "other_owed": "Give Tselan a buyer of pelts.",
+   "open": null,
+   "said": [
+    "place_note:outpost-12-m63/present"
+   ]
+  },
+  {
+   "id": "outpost-m18-m84.landing-for-gul-tej-boats",
+   "who": "the Naka-Desh of Shellcutters' Landing",
+   "home": "outpost-m18-m84",
+   "other": "gul-tej",
+   "kind": "trades",
+   "people": [],
+   "tie": "Four Naka-Desh cut dreugh shell at Shellcutters' Landing and sell part of it to buyers at Gul-Tej, whose boats tie up at the landing.",
+   "home_owed": "Give the landing its shellcutter and her ferryman husband, who deals with Gul-Tej's boats.",
+   "other_owed": "Give Gul-Tej buyers of cut dreugh shell.",
+   "open": null,
+   "said": [
+    "place_note:outpost-m18-m84/economy",
+    "place_note:outpost-m18-m84/people"
+   ]
+  },
+  {
+   "id": "outpost-m23-m80.sap-and-egg-gifts-sarth-hul",
+   "who": "the Root-Folk of Xal-Jum",
+   "home": "outpost-m23-m80",
+   "other": "helstrom",
+   "kind": "owes",
+   "people": [
+    "helstrom.V7CK5843EKQS34ZEHS9HJ39CHN"
+   ],
+   "tie": "The Root-Folk of Xal-Jum send resin and the first shells of eggs to Helstrom as gifts, and rice and arrows come back.",
+   "home_owed": "Give Xal-Jum people who send resin and shells.",
+   "other_owed": "Give Helstrom tree-minders who receive the gifts; Taleeka-Ma is the tree-minder.",
+   "open": null,
+   "said": [
+    "place_note:outpost-m23-m80/economy"
+   ]
+  }
+ ],
+ "drop": []
+}

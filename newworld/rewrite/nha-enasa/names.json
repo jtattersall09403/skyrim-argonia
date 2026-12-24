@@ -1,0 +1,52 @@
+[
+ {
+  "id": "outpost-12-m63",
+  "old": "The Warm Seed",
+  "new": "Snakeskin Hollow"
+ },
+ {
+  "id": "imperial-ruin-m19-m82",
+  "old": "Nine Reeds Waystation",
+  "new": "Canebrake Waystation"
+ },
+ {
+  "id": "kothringi-ruin-m19-m79",
+  "old": "Dorianth",
+  "new": "Ship Cairn"
+ },
+ {
+  "id": "outpost-m18-m84",
+  "old": "The Hatch",
+  "new": "Shellcutters' Landing"
+ },
+ {
+  "id": "outpost-m20-m77",
+  "old": "The Hide Masts",
+  "new": "Hide Masts"
+ },
+ {
+  "id": "outpost-m23-m80",
+  "old": "Sarth-Hul Station",
+  "new": "Xal-Jum"
+ },
+ {
+  "id": "kothringi-ruin-m17-m86",
+  "old": "Pelaxis",
+  "new": "Boatbuilders' Slip"
+ },
+ {
+  "id": "kothringi-ruin-m21-m84",
+  "old": "Mnemosa",
+  "new": "Quarry of Faces"
+ },
+ {
+  "id": "tribal-camp-m16-m82",
+  "old": "The Long Blind",
+  "new": "Long Blind"
+ },
+ {
+  "id": "tribal-camp-m22-m83",
+  "old": "Nul-Sakeesh Camp",
+  "new": "Knocking Gate"
+ }
+]

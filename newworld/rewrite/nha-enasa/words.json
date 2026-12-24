@@ -1,0 +1,38 @@
+[
+ {
+  "file": "story/design/quests/lines/shadowscales.md",
+  "old": "**8. The Signal Tower** (Nine Reeds Waystation, a ruined Imperial tower on the road north of Gideon). The bandit\nleader of Nine Reeds takes Argonian carters off the road and holds them in the tower until their kin pay. Those whose\nkin cannot pay, he sells as Owings to the first buyer. Archers watch the road from the tower top, and his men camp in\nthe granary (the design has a roofless square signal tower with a granary block at its foot, the granary's roof the\nbandits' yard; the hearth platform on the tower top is added). Hulee-Tah teaches Invisibility. At dusk the leader\ncomes down to the tower door to see the road, under the old portcullis (Skyrim's portcullis and lever, placed at the\ndoor), whose lever is on the stair. The journal says: \"Kill the bandit leader at the tower of Nine Reeds.\" The bonus\nway is to drop the portcullis on him. The player can slip past the granary and the stair with Invisibility and\nMuffle, fight up to him, or shoot him from the reeds. ",
+  "new": "**8. The Signal Tower** (Canebrake Waystation, a ruined Imperial tower in a stand of bamboo on the road north of Gideon). The bandit\nleader of Canebrake takes Argonian carters off the road and holds them in the tower until their kin pay. Those whose\nkin cannot pay, he sells as Owings to the first buyer. Archers watch the road from the tower top, and his men camp on\nthe granary (the design has a roofless square tower that has sunk by a storey, so that its upper door stands at the level of\nthe road, and a granary block at its foot, sunk to the eaves, whose flat roof is the bandits' yard). Hulee-Tah teaches Invisibility. At dusk the leader\ncomes down to the tower door to see the road, under the old portcullis (Skyrim's portcullis and lever, placed at the\ndoor), whose lever is on the stair. The journal says: \"Kill the bandit leader at the tower of Canebrake.\" The bonus\nway is to drop the portcullis on him. The player can slip past the granary and the stair with Invisibility and\nMuffle, fight up to him, or shoot him from the cane. ",
+  "why": "the waystation is Canebrake now, and the reeds are bamboo at its true size"
+ },
+ {
+  "file": "newworld/sources/people/gideon.json",
+  "old": "\"text\": \"He copies the deeds the court files and, now and then, walks out to Dorianth to copy the carved lintel of its tomb door.\"",
+  "new": "\"text\": \"He copies the deeds the court files and, now and then, walks out to Ship Cairn to copy the carved lintel that lies below its prow.\"",
+  "why": "the slip took the door away and left the lintel"
+ },
+ {
+  "file": "newworld/sources/people/gideon.json",
+  "old": "\"situation\": \"He copies the deeds the court files and, now and then, walks out to Dorianth to copy the carved lintel of its tomb door\"",
+  "new": "\"situation\": \"He copies the deeds the court files and, now and then, walks out to Ship Cairn to copy the carved lintel that lies below its prow\"",
+  "why": "the same"
+ },
+ {
+  "file": "newworld/sources/programmes/gideon.json",
+  "old": "\"about\": \"He copies the deeds the court files and, now and then, walks out to Dorianth to copy the carved lintel of its tomb door.\"",
+  "new": "\"about\": \"He copies the deeds the court files and, now and then, walks out to Ship Cairn to copy the carved lintel that lies below its prow.\"",
+  "why": "the same"
+ },
+ {
+  "file": "newworld/sources/programmes/gideon.json",
+  "old": "his plan of Dorianth marks the ship's hold, where the chieftain's sea-chest is",
+  "new": "his plan of Ship Cairn marks the stern of the lowest deck, where the captain's cairn is",
+  "why": "the chieftain and his sea-chest are gone, and the captain lies in a cairn in the stern"
+ },
+ {
+  "file": "newworld/sources/caches.jsonl",
+  "old": "wedged in the rocks up the bank across from their great seed pod",
+  "new": "wedged in the rocks up the bank across from their hollow tree",
+  "why": "the seed pod is gone"
+ }
+]
