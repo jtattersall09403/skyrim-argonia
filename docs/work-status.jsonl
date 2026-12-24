@@ -1327,3 +1327,4 @@
 {"item": "ask:i131-49:landed", "state": "done", "evidence": "2bfee1246: Tsonac's last rooms furnished; a chest with no place no longer keeps a whole room out of the place files", "at": "2026-12-24T06:35:43Z"}
 {"item": "ask:i131-52:landed", "state": "done", "evidence": "db39f6a6b: Kit intake: an export's models are deleted once ours hold them all", "at": "2026-12-24T06:41:16Z"}
 {"item": "ask:i131-50:landed", "state": "done", "evidence": "430557e03: Gideon at the kit's bb8c20d, with its streets joined and cut again", "at": "2026-12-24T06:41:16Z"}
+{"item": "ask:i131-50:landed", "state": "done", "evidence": "bc7dbc4fc: Kit backs: the rooms are looked at too, shell and made furniture, from every floor a person can reach", "at": "2026-12-24T07:10:16Z"}
