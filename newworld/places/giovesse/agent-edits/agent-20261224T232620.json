@@ -1,0 +1,505 @@
+{
+ "save_id": "agent-20261224T232620",
+ "place_id": "giovesse",
+ "name": "Giovesse's outshuts dressed to Skyrim's own fullness",
+ "at": "2026-12-24T23:26:20Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "Outshut1",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD831AA1DDEPLACE",
+    "base": "Skyrim.esm:1010B3",
+    "kind": "furniture",
+    "pos": [
+     -102.34,
+     30.57,
+     -26.12
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Outshut1",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the squatters' one pot, eel and yam, in the kit's fire ring",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-24T23:26:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Outshut1",
+   "call": "fault",
+   "ref": {
+    "id": "LAY49DED17F1DPLACE",
+    "base": "King of the Murkmire.esp:1AD5D3",
+    "kind": "clutter",
+    "pos": [
+     109.36,
+     -109.64,
+     1.46
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Outshut1",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a bundle of cypress sticks",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-24T23:26:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Outshut1",
+   "call": "fault",
+   "ref": {
+    "id": "LAY7BCC7201FBPLACE",
+    "base": "Skyrim.esm:034D30",
+    "kind": "plant",
+    "pos": [
+     -156.35,
+     32.16,
+     158.67
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Outshut1",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the cook's garlic hung over the wood",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-24T23:26:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Outshut1",
+   "call": "fault",
+   "ref": {
+    "id": "LAY15FB554F76PLACE",
+    "base": "King of the Murkmire.esp:08EACB",
+    "kind": "furniture",
+    "pos": [
+     -78.61,
+     -64.75,
+     -0.27
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Outshut1",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the meal bench's one seat",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-24T23:26:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Outshut1",
+   "call": "fault",
+   "ref": {
+    "id": "LAY430E6BDD4BPLACE",
+    "base": "King of the Murkmire.esp:0A3262",
+    "kind": "clutter",
+    "pos": [
+     -126.7,
+     -76.16,
+     54.94
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Outshut1",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a second pot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-24T23:26:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Outshut1",
+   "call": "fault",
+   "ref": {
+    "id": "LAY2FA4368BB5PLACE",
+    "base": "Journey to Baan Malur.esp:086891",
+    "kind": "clutter",
+    "pos": [
+     -129.74,
+     -33.28,
+     69.14
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Outshut1",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "gourds kept on the meal bench (study)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-24T23:26:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Outshut1",
+   "call": "fault",
+   "ref": {
+    "id": "LAYDF4A429723PLACE",
+    "base": "Skyrim.esm:034D30",
+    "kind": "plant",
+    "pos": [
+     -156.35,
+     0.66,
+     158.67
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Outshut1",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a braid hung by the ring (study)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-24T23:26:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Outshut1",
+   "call": "fault",
+   "ref": {
+    "id": "LAY8117F59C7FPLACE",
+    "base": "King of the Murkmire.esp:AC1B11",
+    "kind": "container",
+    "pos": [
+     109.9,
+     90.03,
+     35.62
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Outshut1",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the eel and fish the squatters catch, in a Murkmire basket by the wood (BasketFish01Murkmire_NoRespawn)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-24T23:26:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Outshut1",
+   "call": "fault",
+   "ref": {
+    "id": "LAY524DF5C088PLACE",
+    "base": "King of the Murkmire.esp:0259F7",
+    "kind": "static",
+    "pos": [
+     139.37,
+     -28.5,
+     0.34
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Outshut1",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a guest's bread and light by the bedroll's foot",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-12-24T23:26:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Outshut1",
+   "call": "fault",
+   "ref": {
+    "id": "LAY0D9BA39871PLACE",
+    "base": "King of the Murkmire.esp:0A3261",
+    "kind": "clutter",
+    "pos": [
+     -79.1,
+     -114.81,
+     0.46
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Outshut1",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "rain water, by the door",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 1,
+   "at": "2026-12-24T23:26:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Outshut2",
+   "call": "fault",
+   "ref": {
+    "id": "LAY821C1C84C0PLACE",
+    "base": "Skyrim.esm:033761",
+    "kind": "clutter",
+    "pos": [
+     30.24,
+     66.71,
+     65.26
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Outshut2",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the marsh walks she guides visitors round",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 2,
+   "at": "2026-12-24T23:26:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Outshut3",
+   "call": "fault",
+   "ref": {
+    "id": "LAY1A55B2F624PLACE",
+    "base": "Skyrim.esm:012FE9",
+    "kind": "clutter",
+    "pos": [
+     119.0,
+     67.95,
+     0.04
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Outshut3",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a small basket of her own things",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 3,
+   "at": "2026-12-24T23:26:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Outshut3",
+   "call": "fault",
+   "ref": {
+    "id": "LAYAF7F1BCAD6PLACE",
+    "base": "Skyrim.esm:034D30",
+    "kind": "plant",
+    "pos": [
+     -119.04,
+     85.02,
+     151.67
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Outshut3",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "hung over the platform",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 13,
+   "stroke": 3,
+   "at": "2026-12-24T23:26:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Outshut3",
+   "call": "fault",
+   "ref": {
+    "id": "LAY165128CB3DPLACE",
+    "base": "Skyrim.esm:034D30",
+    "kind": "plant",
+    "pos": [
+     -84.04,
+     85.02,
+     151.67
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Outshut3",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a run of braids drying over the platform (study)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 14,
+   "stroke": 3,
+   "at": "2026-12-24T23:26:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Outshut3",
+   "call": "fault",
+   "ref": {
+    "id": "LAYACE6E7C95BPLACE",
+    "base": "Skyrim.esm:034D30",
+    "kind": "plant",
+    "pos": [
+     -49.04,
+     85.02,
+     151.67
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Outshut3",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a run of braids drying over the platform (study)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 15,
+   "stroke": 3,
+   "at": "2026-12-24T23:26:20Z"
+  }
+ ]
+}

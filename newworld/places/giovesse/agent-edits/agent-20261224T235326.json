@@ -1,0 +1,78 @@
+{
+ "save_id": "agent-20261224T235326",
+ "place_id": "giovesse",
+ "name": "Giovesse: an urn and a pot nobody could reach taken out",
+ "at": "2026-12-24T23:53:26Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "Gaol",
+   "id": "LAY39CBB56169PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY39CBB56169PLACE",
+    "base": "Skyrim.esm:01CD65",
+    "kind": "container",
+    "pos": [
+     1335.35,
+     469.61,
+     -200.94
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "study GaolCell: a small urn beside the crate",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-24T23:53:26Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Outshut1",
+   "id": "LAYD831AA1DDEPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYD831AA1DDEPLACE",
+    "base": "Skyrim.esm:1010B3",
+    "kind": "furniture",
+    "pos": [
+     -102.34,
+     30.57,
+     -26.12
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Outshut1",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the squatters' one pot, eel and yam, in the kit's fire ring",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-24T23:53:26Z"
+  }
+ ]
+}

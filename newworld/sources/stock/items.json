@@ -9650,6 +9650,24 @@
    "never": false
   },
   {
+   "id": "Journey to Baan Malur.esp:086891",
+   "form_key": "086891:Journey to Baan Malur.esp",
+   "plugin": "Journey to Baan Malur.esp",
+   "edid": "PaintedGourd01",
+   "name": null,
+   "record": "MISC",
+   "item_kind_id": "jewellery",
+   "value": 21,
+   "material": null,
+   "material_id": null,
+   "power_kind": null,
+   "power": null,
+   "stock_tier_id": "T1",
+   "enchanted": false,
+   "significant": true,
+   "never": false
+  },
+  {
    "id": "Journey to Baan Malur.esp:0A9185",
    "form_key": "0A9185:Journey to Baan Malur.esp",
    "plugin": "Journey to Baan Malur.esp",

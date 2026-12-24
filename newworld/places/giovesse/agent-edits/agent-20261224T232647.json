@@ -1,0 +1,868 @@
+{
+ "save_id": "agent-20261224T232647",
+ "place_id": "giovesse",
+ "name": "Giovesse's gaol dressed as a jail long out of use",
+ "at": "2026-12-24T23:26:47Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAYE4547A45F5PLACE",
+    "base": "Journey to Baan Malur.esp:1CF254",
+    "kind": "clutter",
+    "pos": [
+     714.0,
+     -132.85,
+     -176.69
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "an empty crate in the post's corner (by the wall's west end: the corner stands by a step)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-24T23:26:47Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAYF538BB3033PLACE",
+    "base": "Skyrim.esm:01C4AC",
+    "kind": "container",
+    "pos": [
+     782.52,
+     -130.88,
+     -201.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a cracked urn nobody carried off",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-24T23:26:47Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAY2419D91212PLACE",
+    "base": "Journey to Baan Malur.esp:1CF254",
+    "kind": "clutter",
+    "pos": [
+     1252.23,
+     -132.85,
+     -176.73
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the vault's records, rotted in their crate",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-24T23:26:47Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAYEFEFBBEE8DPLACE",
+    "base": "King of the Murkmire.esp:672FE6",
+    "kind": "plant",
+    "pos": [
+     1198.65,
+     -129.32,
+     -179.61
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a second, mossed over",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-24T23:26:47Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAY1B47E19C8FPLACE",
+    "base": "Skyrim.esm:0E4897",
+    "kind": "clutter",
+    "pos": [
+     1252.5,
+     -133.56,
+     -150.32
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a ruined register on the crate",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-24T23:26:47Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAYB06BA9D34EPLACE",
+    "base": "Skyrim.esm:0E4897",
+    "kind": "clutter",
+    "pos": [
+     1198.91,
+     -130.06,
+     -156.23
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a register fallen to the floor",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-24T23:26:47Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAY33072D249APLACE",
+    "base": "Skyrim.esm:01CD65",
+    "kind": "container",
+    "pos": [
+     1262.73,
+     160.01,
+     -201.17
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a small urn against the vault's north wall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-24T23:26:47Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAY1437AE7D7FPLACE",
+    "base": "Skyrim.esm:019B15",
+    "kind": "clutter",
+    "pos": [
+     1293.95,
+     430.64,
+     -200.95
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.1416
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "old straw where prisoners lay in the remand cell",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-24T23:26:47Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAYE502F79F73PLACE",
+    "base": "Skyrim.esm:019B15",
+    "kind": "clutter",
+    "pos": [
+     1293.95,
+     337.26,
+     -200.91
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.1416
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "more straw along the cell's east wall (HayScatter01: HayScatter03 is 4 m across, it carpeted the cell)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-12-24T23:26:47Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAY1A2DECDD26PLACE",
+    "base": "Journey to Baan Malur.esp:2E4CDE",
+    "kind": "static",
+    "pos": [
+     1163.24,
+     557.0,
+     -201.14
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "MorrClutterSkeletonShackled: the shackles on the wall with the one chained there still in them, against the cell's back wall (a maker's single piece: remains and shackles together); at the wall's middle, clear of the kit's hanging roots and wall plate by the corner (round 2: by the corner the roots hung through it)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 1,
+   "at": "2026-12-24T23:26:47Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAYBD2975A559PLACE",
+    "base": "Journey to Baan Malur.esp:1CF254",
+    "kind": "clutter",
+    "pos": [
+     1308.72,
+     509.91,
+     -176.62
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "study GaolCell: an empty crate in the cell's back corner",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 1,
+   "at": "2026-12-24T23:26:47Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAY39CBB56169PLACE",
+    "base": "Skyrim.esm:01CD65",
+    "kind": "container",
+    "pos": [
+     1335.35,
+     469.61,
+     -200.94
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "study GaolCell: a small urn beside the crate",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 1,
+   "at": "2026-12-24T23:26:47Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAY75500C11A0PLACE",
+    "base": "Skyrim.esm:0E4897",
+    "kind": "clutter",
+    "pos": [
+     1302.11,
+     510.03,
+     -150.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "study GaolCell: an open ruined book on the floor by the straw heap",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 13,
+   "stroke": 1,
+   "at": "2026-12-24T23:26:47Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAYCA628C4C8BPLACE",
+    "base": "HearthFires.esm:005A68",
+    "kind": "clutter",
+    "pos": [
+     1211.96,
+     924.15,
+     -154.56
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "old straw bundled on the stone bed place against the north wall (the slab is 2.2 x 0.8 m; every hay scatter is wider)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 14,
+   "stroke": 1,
+   "at": "2026-12-24T23:26:47Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD66DD61DCEPLACE",
+    "base": "HearthFires.esm:005A68",
+    "kind": "clutter",
+    "pos": [
+     1246.96,
+     924.15,
+     -154.62
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a second bundle beside it on the slab",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 15,
+   "stroke": 1,
+   "at": "2026-12-24T23:26:47Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAY0E3A614600PLACE",
+    "base": "Skyrim.esm:0E4897",
+    "kind": "clutter",
+    "pos": [
+     1148.27,
+     885.62,
+     -199.01
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "study TaviaCell: the ruined book lies on the floor before the bed place, dropped there",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 16,
+   "stroke": 1,
+   "at": "2026-12-24T23:26:47Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAY1C30514B76PLACE",
+    "base": "Skyrim.esm:01CD63",
+    "kind": "container",
+    "pos": [
+     1299.71,
+     868.0,
+     -200.96
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a small urn at the bed place's east end",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 17,
+   "stroke": 1,
+   "at": "2026-12-24T23:26:47Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAYF916D465ABPLACE",
+    "base": "King of the Murkmire.esp:672FE6",
+    "kind": "plant",
+    "pos": [
+     -330.19,
+     654.57,
+     -179.52
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a crate rotted where the sluice water came in",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 18,
+   "stroke": 1,
+   "at": "2026-12-24T23:26:47Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAYB5D35C6F81PLACE",
+    "base": "Skyrim.esm:03F7EC",
+    "kind": "static",
+    "pos": [
+     639.35,
+     375.9,
+     -191.38
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a bench broken where it stood against the gallery wall (off the descent stair's foot)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 19,
+   "stroke": 1,
+   "at": "2026-12-24T23:26:47Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAY1F365D7108PLACE",
+    "base": "Skyrim.esm:03F7E4",
+    "kind": "static",
+    "pos": [
+     1298.13,
+     139.26,
+     -163.97
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the records shelf, fallen apart",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 20,
+   "stroke": 1,
+   "at": "2026-12-24T23:26:47Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD26DED6BE7PLACE",
+    "base": "Skyrim.esm:03F7E4",
+    "kind": "static",
+    "pos": [
+     1309.4,
+     139.26,
+     -163.97
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the second run of the records shelf",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 21,
+   "stroke": 1,
+   "at": "2026-12-24T23:26:47Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAY0D0E9F09BDPLACE",
+    "base": "Skyrim.esm:03F7E4",
+    "kind": "static",
+    "pos": [
+     1308.6,
+     -139.26,
+     -164.22
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a records shelf that went over with its ledgers",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 22,
+   "stroke": 1,
+   "at": "2026-12-24T23:26:47Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD82647D258PLACE",
+    "base": "Journey to Baan Malur.esp:1CF254",
+    "kind": "clutter",
+    "pos": [
+     -114.8,
+     911.95,
+     -176.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a crate of a freed prisoner's things, never claimed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 23,
+   "stroke": 1,
+   "at": "2026-12-24T23:26:47Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAYEF5F1D537CPLACE",
+    "base": "King of the Murkmire.esp:672FE6",
+    "kind": "plant",
+    "pos": [
+     -395.5,
+     913.43,
+     -179.55
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "another, where the flood left it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 24,
+   "stroke": 1,
+   "at": "2026-12-24T23:26:47Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAYBAC3C77E38PLACE",
+    "base": "Skyrim.esm:019B15",
+    "kind": "clutter",
+    "pos": [
+     -388.5,
+     666.05,
+     -200.94
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "straw the water carried out of the cells",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 25,
+   "stroke": 1,
+   "at": "2026-12-24T23:26:47Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Gaol",
+   "call": "fault",
+   "ref": {
+    "id": "LAYF55A4F01E4PLACE",
+    "base": "Journey to Baan Malur.esp:1CF254",
+    "kind": "clutter",
+    "pos": [
+     -59.5,
+     -132.85,
+     24.74
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Gaol",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "empty, under the hatch",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 26,
+   "stroke": 1,
+   "at": "2026-12-24T23:26:47Z"
+  }
+ ]
+}

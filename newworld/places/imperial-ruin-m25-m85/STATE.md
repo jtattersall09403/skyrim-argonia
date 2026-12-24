@@ -43,6 +43,6 @@ Records (2026-12-23): record, promises, stock and MN06's text level with what is
   arrival and approaches.json (one way in, the Watch Track) written; doubles removed (the trial chest under MN06's own,
   a bird, a grass clump, a reed). p09 says the tally on the lowest tread and points at the goods as they stand.
   Plants measured: none deeper than 53 units (0.8 m) under water, reeds in the shallows. LOD: the tower flagged. Hostile: no talk.
-Waiting (starts when the lead says the furnishing lane's Gideon room is proved): rooms (plans, held list, studies and
-  layouts in ~/.argonia/state/southwatch-room-plans/; the ArrowRack is 2 m tall, judge by picture), containers'
+Furnishing: 40 per cent. The terrace, the pier, the lookout and the seams are dressed; the WatchCellar holds its 20 things and
+  is not furnished to its use, which is what stops 90. Owed there: rooms (plans, held list, studies and layouts in ~/.argonia/state/southwatch-room-plans/; the ArrowRack is 2 m tall, judge by picture), containers'
   contents and p09's refs to the re-laid goods, the outdoor plan's dressing, seam dressing.

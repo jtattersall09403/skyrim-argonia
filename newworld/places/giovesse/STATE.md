@@ -35,13 +35,11 @@ Nordic), ImpBrazier01, a satchel and the Murkmire fish basket.
 - Stock rows flagged 0, promises PASS. LOD: every kit model placed here that has a LOD mesh is in lod_models.json;
   the five creeper and ivy models have none.
 
-**Waits until the lead says the furnishing method is proved in Gideon's room.**
-1. Gaol furnished (Gaol.layout.json, 31 things). The round 1-2 strokes are fixtures, never committed: a copy is in
-   ~/.argonia/state/giovesse-room-plans/session/Gaol-r1r2.session.json.
-2. Outshut1-3 furnished (layouts there; re-point their old face names): each hut's lamp and light, the keykeeper's
-   key rail, the yam-grower's tools, Gratian's things, the guest hut's seat; seats (0, fault under 4), idle markers
-   (0, fault under 2) and three point sounds.
-3. Contents of any container the furnishing adds.
+**Furnishing: 70 per cent.** The Gaol and the three outshuts are dressed by their layouts (26, 9, 1 and 4 things added), every
+station reached on foot, their containers with stock rows. What stops 90:
+1. The Gaol's guard post and court have no desk or bench: no wall there is free at the length one needs.
+2. Seats, idle markers and three point sounds in the outshuts.
+3. No still of the four rooms has been read since they were dressed.
 4. The stair, the ward and the ducal gate dressed; the seams looked at again.
 5. Small life: a day insect or bird spawner within 20.5 m of the arrival and of the road's threshold (-235308,3278),
    and along 15 of 96 walk points; set by hand or laid by the world's next ecology patch. No calm animals.
