@@ -141,11 +141,17 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "Skyrim.esm:0E3C16",
+     "count": 1,
+     "why": "the pick for the castle's breach, put away here with the digging tools"
+    }
+   ],
    "owner_faction": "giovesse.town",
-   "why": "an empty barrel stood on end for the tools: best tier T1, owned and unlocked (S1)",
+   "why": "an old barrel stood on end for the tools beside the dressed stone: the squatters dig stone and iron out of the castle, so their pick is in it; best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words"
+    "place_note:giovesse/economy"
    ]
   },
   {
@@ -212,9 +218,10 @@
    "gold": 0,
    "items": [],
    "owner_faction": "giovesse.town",
-   "why": "a small urn at the bed place's east end: best tier T1, owned and unlocked (S1)",
+   "why": "a small urn at the bed place's east end, empty on purpose: the castle is a ruin, and Neetra-Lai, who has its keys, wants this undercroft left shut",
    "cites": [
-    "fill:words"
+    "place_note:giovesse/history",
+    "place_note:giovesse/conflict"
    ]
   },
   {
@@ -226,9 +233,9 @@
    "gold": 0,
    "items": [],
    "owner_faction": "giovesse.town",
-   "why": "a small urn against the vault's north wall: best tier T1, owned and unlocked (S1)",
+   "why": "a small urn against the vault's north wall, empty on purpose: it stood by the records shelf, and the vault has only rotted records left in it",
    "cites": [
-    "fill:words"
+    "place_note:giovesse/history"
    ]
   },
   {
@@ -240,9 +247,9 @@
    "gold": 0,
    "items": [],
    "owner_faction": "giovesse.town",
-   "why": "a cracked urn nobody carried off: best tier T1, owned and unlocked (S1)",
+   "why": "a cracked urn that was never carried off, empty on purpose: it is broken, and the castle has long been a ruin",
    "cites": [
-    "fill:words"
+    "place_note:giovesse/history"
    ]
   }
  ],
