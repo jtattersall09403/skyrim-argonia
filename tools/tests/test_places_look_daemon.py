@@ -246,8 +246,10 @@ def test_a_daemon_gives_its_memory_back_after_its_call_when_a_first_class_job_as
     d = D(); d.t_start = now - 100
     assert daemon.why_leave(d, now - 5, now, ROOT) is None              # nothing asked
     heavy_lock.ask_release("seed-forms ArgoniaQuests")
-    d.in_room = False    # a whole place's page: given back after its call
-    assert "memory asked for by seed-forms ArgoniaQuests" in daemon.why_leave(d, now - 1, now, ROOT)
+    d.in_room = False    # a whole place's page: given back once its lane is not between two calls
+    assert daemon.why_leave(d, now - 1, now, ROOT) is None
+    assert daemon.why_leave(d, now - daemon.RELEASE_IDLE_S + 1, now, ROOT) is None
+    assert "memory asked for by seed-forms ArgoniaQuests" in daemon.why_leave(d, now - daemon.RELEASE_IDLE_S - 1, now, ROOT)
     d.in_room = True     # an agent working in a room: given back once it has stopped calling
     assert daemon.why_leave(d, now - 1, now, ROOT) is None
     assert daemon.why_leave(d, now - daemon.RELEASE_IDLE_S - 1, now, ROOT) is None   # an agent's pause, not its end
@@ -488,3 +490,33 @@ def test_a_change_of_the_pages_own_script_is_a_change_of_code(tmp_path):
     was = daemon.code_stamp(tmp_path)
     (js / "agent.js").write_text("ab")
     assert daemon.code_stamp(tmp_path) != was
+
+
+def test_a_call_says_its_steps_each_by_its_own_time(monkeypatch):
+    clock = [0.0]
+    monkeypatch.setattr(daemon.time, "time", lambda: clock[0])
+
+    class D:
+        @daemon.step("scene")
+        def scene(self):
+            clock[0] += 3
+
+        @daemon.step("draw")
+        def shot(self):
+            clock[0] += 1
+            self.scene()
+            self.scene()
+    d = D()
+    d.shot()
+    assert d.steps == {"scene": 6.0, "draw": 1.0}
+    out = []
+
+    @daemon.contextlib.contextmanager
+    def turn():
+        clock[0] += 5
+        out.append("in")
+        yield
+        out.append("out")
+    with daemon.let_in(d, turn(), turn()):
+        assert out == ["in", "in"]
+    assert out[2:] == ["out", "out"] and d.steps["waiting"] == 10.0

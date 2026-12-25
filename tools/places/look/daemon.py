@@ -1,12 +1,14 @@
 """The look daemon: one studio server of its own and one headless browser on the agent view, kept warm and serving
 the look verbs over a unix socket (LOOK_OUT/daemon.sock), one request at a time. Started by the first `look` call,
-gone after IDLE seconds with no call (browser and server with it), after SHORT_IDLE when the machine is short of
-memory, when the agent session that started it ends, or before loading a place larger than it was admitted for (the
-caller starts it again for that place). It takes no arguments: `python -m tools.places.look.daemon --help` starts
+gone after IDLE seconds with no call (browser and server with it), after RELEASE_IDLE_S when a waiting job asks for its
+memory (heavy_lock.ask_release), after SHORT_IDLE when the machine is short of memory, when the agent session that
+started it ends, or before loading a place larger than it was admitted for (the caller starts it again for that place). It takes no arguments: `python -m tools.places.look.daemon --help` starts
 nothing; `python -m tools.places look stop` ends it. A restart picks up where it was: the session's
 edits live in LOOK_OUT/<place>/session.json and are pushed into the page when it loads."""
 from __future__ import annotations
 
+import contextlib
+import functools
 import json
 import os
 import signal
@@ -27,9 +29,9 @@ IDLE = float(os.environ.get("LOOK_IDLE", "300"))   # seconds with no request: th
 SHORT_IDLE = float(os.environ.get("LOOK_SHORT_IDLE", "120"))
 SHORT_GB = 2.0
 RELEASE_WINDOW_S = 300.0   # an ask for memory older than this is spent
-# an ask for memory is honoured only after this long with no request: an agent working a room calls every few seconds
-# (Helstrom 2026-12-15: median 2 s between calls, nine in ten under 41 s), and a daemon that leaves mid-room costs a
-# fresh admission (311 s mean wait over 15 restarts) and a scene load
+# an ask for memory is honoured only after this long with no request: a lane calls again within it nine times in ten (301
+# gaps of 25 December 2026: 86% within 30 s, 88% within 60, 92% within 300), and of 249 daemons in six hours 200 had left
+# on an ask between two calls, 177 of them opened again within a quarter of an hour after 126 s in the queue
 RELEASE_IDLE_S = float(os.environ.get("LOOK_RELEASE_IDLE", "60"))
 # a daemon whose agent works inside a room stays this long after its last call, a release ask included: the Helstrom
 # agent's gaps between look calls (timelogs 0007-0008, 1,115 gaps) are p90 17 s, p95 102 s, and 23 over 900 s (the
@@ -184,6 +186,42 @@ def wait_until_up(answer, alive, limit_s: float = 1800.0, step_s: float = 0.2, c
     return False
 
 
+def step(name: str):
+    """A part of a call by its own time: what a still costs is told by its steps (the log's `steps`, seconds), a part inside
+    another taken off it."""
+    def of(f):
+        @functools.wraps(f)
+        def timed(self, *a, **k):
+            with stepped(self, name):
+                return f(self, *a, **k)
+        return timed
+    return of
+
+
+@contextlib.contextmanager
+def stepped(d, name: str):
+    took, inner = d.__dict__.setdefault("steps", {}), d.__dict__.setdefault("inner", [])
+    t0 = time.time()
+    inner.append(0.0)
+    try:
+        yield
+    finally:
+        s = time.time() - t0
+        took[name] = took.get(name, 0.0) + s - inner.pop()
+        if inner:
+            inner[-1] += s
+
+
+@contextlib.contextmanager
+def let_in(d, *turns):
+    """The turns a render waits for, held while it is made; the waiting is a step of its own."""
+    with contextlib.ExitStack() as held:
+        with stepped(d, "waiting"):
+            for t in turns:
+                held.enter_context(t)
+        yield
+
+
 class Daemon:
     def __init__(self):
         self.server = None
@@ -271,6 +309,7 @@ class Daemon:
                 pass
 
     # ---------- the page ----------
+    @step("page")
     def open(self, place: str, space: str = "exterior"):
         """The page on the place as its files stand now: reloaded whenever the place files, the commit or a bundle
         changed since it was loaded (a redraft, a stage rerun, a commit, an edit by another hand). A call inside a room
@@ -315,6 +354,7 @@ class Daemon:
         self.timing["load_s"] = round(time.time() - t0, 1)
         self.timing["load_page_ms"] = info.get("ms")
 
+    @step("bundle")
     def draw_ready(self, place: str):
         """The place's draft bundle made here before the page asks its studio for it: this process holds the catalogue for
         its own scene, and the studio, which then finds the bundle as it should be, never loads a second."""
@@ -327,6 +367,7 @@ class Daemon:
         except Exception as e:  # noqa: BLE001 - the studio makes it again and the page says why it could not
             print(f"look daemon: the draft bundle of {place}: {e!r}", flush=True)
 
+    @step("strokes")
     def sync(self, strokes: list[list[dict]]):
         """Bring the page's edit log to these strokes: undo what differs, push what is new."""
         k = 0
@@ -351,6 +392,7 @@ class Daemon:
         cat = draft_bundle.catalogue()
         return [cat[k] for k in keys if k in cat]
 
+    @step("into")
     def go(self, space: str) -> dict:
         """The page into a space (the exterior or a room), lit as the studio lights it."""
         if getattr(self, "space", None) != space:
@@ -363,6 +405,7 @@ class Daemon:
         want = getattr(self, "qstate", None)
         return self.page.evaluate("(s) => agent.questState(s)", want)
 
+    @step("scene")
     def scene(self, place: str, strokes, space: str = "exterior") -> Scene:
         qs = getattr(self, "qstate", None)
         key = (place, space, json.dumps(flat(strokes), sort_keys=True), json.dumps(self.drew, sort_keys=True), qs)
@@ -385,6 +428,7 @@ class Daemon:
                 verbs.units_aware(self.scenes[key], place)
         return self.scenes[key]
 
+    @step("draw")
     def shot(self, cam: dict):
         # people (the place's and the quests') are drawn as named stand-in figures in a quest state or when asked:
         # a state that only switches people is judged by them
@@ -408,6 +452,7 @@ class Daemon:
             self.in_room = False
         sess = load_session(place)
         t0 = time.time()
+        self.steps, self.inner = {}, []
         stamp = files_stamp(place)
         if getattr(self, "stamps", {}).get(place) != stamp:   # the place files changed under a warm daemon: reload
             self.scenes = {k: v for k, v in self.scenes.items() if k[0] != place}
@@ -438,8 +483,7 @@ class Daemon:
             limit = watchdog.deadline(key, watchdog.history(LOG))
             note_busy(verb, place, limit + watchdog.GRACE_S)
             from tools.places import heavy_lock
-            with browser_slot(f"look {place} {verb}", interactive=True), heavy_lock.drawing(), \
-                    watchdog.Watch(key, limit, threading.get_ident(), getattr(self, "page_errors", None),
+            with let_in(self, browser_slot(f"look {place} {verb}", interactive=True), heavy_lock.drawing()), watchdog.Watch(key, limit, threading.get_ident(), getattr(self, "page_errors", None),
                                    log=lambda m: print(m, flush=True), wedged=lambda: end_wedged(self)) as w:
                 try:
                     out = verbs.run(self, place, sess, verb, args)
@@ -451,6 +495,8 @@ class Daemon:
                     self.page, self.place, self.scenes = None, None, {}
                     raise RuntimeError(w.report)
         out["ms"] = round((time.time() - t0) * 1000)
+        steps = {k: round(v, 1) for k, v in self.steps.items()}
+        steps["the verb"] = round(out["ms"] / 1000 - sum(self.steps.values()), 1)      # its own aiming, scoring and marking
         out["drew"] = drew_of(self, place)
         out["drew_from"] = drew_from(out["drew"], uncommitted(place))
         if getattr(self, "clean", False):
@@ -460,7 +506,7 @@ class Daemon:
         LOG.parent.mkdir(parents=True, exist_ok=True)
         with LOG.open("a") as f:
             f.write(json.dumps({"at": time.strftime("%Y-%m-%dT%H:%M:%S"), "place": place, "verb": verb, "args": args,
-                                "png": out.get("png"), "ms": out["ms"], "rss_mb": _rss_mb(),
+                                "png": out.get("png"), "ms": out["ms"], "steps": steps, "rss_mb": _rss_mb(),
                                 "posed": len(__import__("tools.places.shape", fromlist=["_POSED"])._POSED)}) + "\n")
         return out
 
@@ -579,13 +625,13 @@ def why_leave(d, last: float, now: float, root: Path = ROOT) -> str | None:
         return f"its caller's session {owner} ended"
     if not room and now - last >= SHORT_IDLE and (short := machine_short()):
         return f"idle {now - last:.0f} s while {short}"
-    # a job the play machine waits on is short of memory (tools/places/heavy_lock.py): the daemon finishes the call in
-    # hand and gives its memory back (its session is on disk; the next call reopens it in about 35 s); a daemon
-    # started after the ask is left alone
+    # a job is short of memory (tools/places/heavy_lock.py): the daemon gives its own back once its lane has stopped
+    # calling (its session is on disk), never between two calls of one sitting: a start costs 39 processor seconds before
+    # any picture. A daemon started after the ask is left alone
     from tools.places import heavy_lock
     asked = heavy_lock.release_asked()
     if asked and asked > getattr(d, "t_start", 0.0) and now - asked < RELEASE_WINDOW_S and \
-            (now - last >= WORKING_IDLE_S or not room):
+            now - last >= (WORKING_IDLE_S if room else RELEASE_IDLE_S):
         return f"memory asked for by {heavy_lock.release_by()}"
     if not (root / "tools" / "places").is_dir():
         return f"its checkout {root} is gone"
