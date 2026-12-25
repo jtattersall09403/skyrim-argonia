@@ -1,6 +1,6 @@
 {
  "place": "tsonac",
- "at": "2026-12-25T00:28:14Z",
+ "at": "2026-12-25T00:51:27Z",
  "by": "furnishing, Tsonac",
  "items": {
   "outside": {
@@ -64,9 +64,9 @@
    "at": "2026-12-24T09:12:49Z"
   },
   "furnishing": {
-   "pct": 86,
-   "why": "both kit takes landing; furnishing run at room 9 of 27, slowed by the shared processors; CookRow and ElderWest need a pot that hangs from a spit",
-   "at": "2026-12-25T00:28:14Z"
+   "pct": 88,
+   "why": "22 of 27 rooms at Skyrim's middle; the last five wait for the play machine's update to finish, then the market stalls",
+   "at": "2026-12-25T00:51:27Z"
   }
  }
 }

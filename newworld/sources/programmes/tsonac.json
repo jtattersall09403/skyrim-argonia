@@ -1028,7 +1028,6 @@
    "room": "HighWatch",
    "use": "watch",
    "whose": "tsonac-elders",
-   "whose_owed": "Argonian lanterns on the wall by the watch table, with the next furnishing of the room",
    "gives": [
     {
      "kind": "treasure",
@@ -1046,7 +1045,6 @@
    "room": "LowWatch",
    "use": "watch",
    "whose": "tsonac-elders",
-   "whose_owed": "Argonian lanterns on the wall by the watch table, with the next furnishing of the room",
    "gives": [
     {
      "kind": "treasure",
