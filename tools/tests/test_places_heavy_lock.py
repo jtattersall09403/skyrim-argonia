@@ -198,7 +198,7 @@ def test_admission_is_memory_alone_swap_traffic_never_holds_work(tmp_path, monke
         (d / s).mkdir()
     (d / "estimates.json").write_text(json.dumps({"build_db": [1.0], "place build": [2.0]}))
     monkeypatch.setattr(HL, "_alive", lambda pid: True)
-    monkeypatch.setattr(HL, "tree_rss", lambda pid: 1.0 * HL.GB)
+    monkeypatch.setattr(HL, "tree_rss", lambda pid: 1.0 * HL.GB if pid == 7 else 0.0)
     monkeypatch.setattr(HL, "mem_available", lambda: 4.0 * HL.GB)
     monkeypatch.setattr(HL, "RESERVE", 1.0 * HL.GB)
     (d / "running" / "1-0-1").write_text(json.dumps({"kind": "place build", "pid": 1, "cwd": "/x", "est": 2.0 * HL.GB}))
@@ -1731,6 +1731,8 @@ def test_a_lane_check_and_a_job_of_no_measure_wait_for_memory_alone(tmp_path, mo
     assert turn("script b new.py")                                         # no run of it anywhere: charged as it runs
     HL.record(d, "places kit_intake planes tsonac", HL.GB, cores=1.0, run_s=300.0)
     assert turn("places kit_intake data tsonac")                           # a sub-command its verb's long runs say nothing of
+    HL.record(d, "git push origin HEAD:main", HL.GB, cores=1.0, run_s=387.0)
+    assert turn("git push origin HEAD:main")
     assert not turn("places kit_intake planes gideon")
     late = {"kind": "script b long.py thorn", "pid": 5, "cwd": "/w"}
     assert HL.cpu_turn(d, late, [], HL.CPU_WAIT_S, "1")[0]                 # 5 of 4 cores charged: its wait still ends
@@ -1747,3 +1749,45 @@ def test_an_update_held_by_a_reader_says_so_out_loud(tmp_path, monkeypatch):
     (tmp_path / "play-machine-updating").write_text("")
     assert ask() == "heavy: LOUD: the play machine is up and idle: mod stage has waited 10 minutes, the world is read by rooms tsonac pid 7"
     assert ask(s=60) == ask(t="1-1") == ask(why="memory pressure") == ""
+
+
+def _short(tmp_path, monkeypatch, head, kind, need, others):
+    """A head of `need` GB with 4 GB to spare beside a job of 2.5 GB that has long to run, and who of `others` starts."""
+    HL, d = _pool(tmp_path, monkeypatch, 5.0)
+    monkeypatch.setattr(HL, "_alive", lambda pid: True)
+    monkeypatch.setattr(HL, "tree_rss", lambda pid: 1.0 * HL.GB if pid == 7 else 0.0)
+    HL.record(d, "script a long.py", 2.5 * HL.GB, cores=1.0, run_s=9000.0)
+    (d / "running" / "1-0001-7").write_text(json.dumps(
+        {"kind": "script a long.py", "pid": 7, "cwd": ".", "world": "read", "est": 2.5 * HL.GB, "t0": time.time()}))
+    now = time.time()
+    _waiting(d, f"{head}-{int((now - 1) * 1e9):020d}-11", kind, "read", need)
+    out = []
+    for i, (cls, k, gb) in enumerate(others):
+        t, _ = _waiting(d, f"{cls}-{int((now - 60) * 1e9) + i:020d}-{20 + i}", k, "read", gb)
+        out.append(HL.may_run(d, t, k, HL._entries(d, "queue"), True, now))
+        t.unlink()
+    return out
+
+
+def test_no_later_job_takes_the_room_an_update_of_the_play_machine_lacks(tmp_path, monkeypatch):
+    """2026-12-25 01:48: the update's 1.9 GB plan waited 837 s while jobs under 1.5 GB took the room as it came free."""
+    waits = [("1", "script b small.py", 1.0), ("1", "places lanecheck thorn", 0.7), ("0", "place build write", 1.0)]
+    assert _short(tmp_path, monkeypatch, "0", "tools.places build gideon --plan", 3.0, waits) == [False, False, True]
+
+
+def test_a_landing_goes_ahead_of_ordinary_work_and_a_large_one_waits_its_turn(tmp_path, monkeypatch):
+    waits = [("1", "script b small.py", 1.0), ("1", "places lanecheck thorn", 0.7), ("0", "place build write", 1.0)]
+    assert _short(tmp_path / "a", monkeypatch, "1", "places lanecheck gideon", 1.4, waits) == [True, True, True]   # it fits
+    HL, d = _pool(tmp_path / "b", monkeypatch, 5.0)
+    monkeypatch.setattr(HL, "_admissible", lambda d, f, e, q: False)
+    assert _short(tmp_path / "b", monkeypatch, "1", "places lanecheck gideon", 1.4, waits) == [False, True, True]
+    assert _short(tmp_path / "c", monkeypatch, "1", "places lanecheck gideon", 3.0, waits) == [True, True, True]
+    assert HL.landing({"kind": "git push origin HEAD:main"}) and not HL.landing({"kind": "git log"})
+
+
+def test_the_update_goes_before_a_first_lane_even_from_that_lanes_folder(tmp_path, monkeypatch):
+    HL, d = _first(tmp_path, monkeypatch)
+    lane = HL.first_lanes()[0]["match"]
+    q = [(d / "queue" / "0-01-1", {"kind": "k", "cwd": f"/w/{lane}"}),
+         (d / "queue" / "0-02-2", {"kind": "k", "cwd": f"/w/{lane}", "play": True})]
+    assert [e.get("play") for _, e in HL.in_order(q)] == [True, None]

@@ -69,6 +69,8 @@ launch() {
   local lowc=(nice -n 10 ionice -c2 -n7)
   case "$name" in update-play*|upm*) JOB_FIRST=1 ;; esac
   if [ "$name" = ready-build ] && [ -n "${READY_FINAL:-}" ]; then JOB_FIRST=1; fi
+  # every heavy step the job starts is of the admission's first class, those before update_play_machine.sh among them
+  if [ -n "${JOB_FIRST:-}" ]; then export ARGONIA_HEAVY_PRIORITY=1; fi
   # what the play machine waits on goes ahead of every other process on the processors too, with all it starts: its
   # control group's share is heavy_lock's PLAY_WEIGHT, over a first lane's 1000 and everything else's 100 (a nice level
   # counts only inside one group: the update at nice -5 and weight 100 had a tenth of what a first lane's step had) (it

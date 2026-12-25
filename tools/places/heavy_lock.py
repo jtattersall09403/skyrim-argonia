@@ -6,7 +6,8 @@ what its process tree holds, swap included), less RESERVE; and nothing starts wh
 job is charged its expected peak; a settled long-lived one (a look daemon, its scene loaded) its largest resident size
 of the last ten minutes and the margin. Waiters go by class (what the play machine waits on first), then arrival;
 when the head cannot fit, a job behind it that fits runs, the smallest first, until the head has been passed
-PASS_HEAD_S (two minutes for what the play machine waits on), after which freed memory is kept for it. A first-class
+PASS_HEAD_S, after which freed memory is kept for it; for what the play machine waits on, and for a landing (a lane
+check or a push of SMALL_GB at most), it is kept from the first second. A first-class
 job that waits asks every look daemon to finish its call and quit (tools/places/look/daemon.py). Each run's peak
 memory (its whole process tree, what of it is in swap included, sampled every two seconds) is written to the kind's record when it ends.
 
@@ -26,7 +27,7 @@ as many workers as cores were free when it started (worker_room); a job
 starts when its kind's cores fit beside them within the machine's. Never the load or the runnable tasks of the moment:
 those count disk waits and passing work, and a gate on them held every job for an hour (2026-12-15). A job that has
 waited CPU_WAIT_S starts when memory holds it, so a long one is never passed for ever by those that wait for no core. Six wait for no
-core: a lane check (a landing waits on it), a job nothing measured says anything of (memory admits it, and it is
+core: a lane check or a push (a landing waits on it), a job nothing measured says anything of (memory admits it, and it is
 charged what it uses as it runs), what the play machine waits on and the first lanes' jobs (class 0), a step of a running holder, a look
 daemon (an agent waits on its every answer), which is charged the cores of a draw while it draws (drawing), and a
 brief job (a measured core-minute at most). A light one (brief, and 0.5 GB at most: `light`) waits for memory neither:
@@ -678,6 +679,11 @@ def may_run(d: Path, ticket: Path, kind: str, q: list, fits: bool, now: float) -
     # job lacks (2026-12-23: 1.4 GB placing runs passed the 3.6 GB build the update waited on, one after another)
     mine = first_rank(me)
     after = ranked is not None and mine is not None and mine > ranked
+    # nor does any later job, small or not, take the room that a step the play machine waits on lacks, from its first
+    # second (2026-12-25: the update's 1.9 GB plan waited 837 s with 1.0 to 1.9 GB free while jobs under 1.5 GB passed
+    # it), or that a landing lacks, where the landing is small itself: a large one waits its turn as other work does
+    if ranked is None and not ticket.name.startswith("0-"):
+        after = hp == "0" or hp == "1" and landing(head) and not landing(me) and _need(d, head) <= SMALL_GB * GB
     if not long_lived(head.get("kind")) and (after or (_need(d, me) > SMALL_GB * GB
                                                        and now - int(ht) / 1e9 > PASS_HEAD_S.get(hp, 600.0))) and world_free(d, q[0][0], head, q)[0] \
             and not _admissible(d, q[0][0], head, q):
@@ -1047,20 +1053,29 @@ def is_first(e: dict) -> bool:
 
 def first_rank(e: dict, rows: list[dict] | None = None) -> int | None:
     """The place of a job's lane among the first lanes (0 goes first), None for any other job."""
+    if e.get("play"):
+        return None      # what the play machine waits on goes ahead of the first lanes, whatever folder it runs in
     where = f"{e.get('cwd') or ''} {e.get('kind') or ''}"
     return next((i for i, r in enumerate(first_lanes() if rows is None else rows) if r["match"] in where), None)
 
 
+def landing(e: dict) -> bool:
+    """A lane's step that lands its work, its lane check or its push: a minute or so, and the lane is free."""
+    w = (e.get("kind") or "").split()
+    return w[1:2] == ["lanecheck"] or w[:2] == ["git", "push"]
+
+
 def in_order(q: list) -> list:
     """The queue as it is served: what the play machine waits on, the first lanes' jobs in their rows' order (a job that
-    asked before its lane was made first among them; a daemon keeps its place), then by class and arrival."""
+    asked before its lane was made first among them; a daemon keeps its place), then by class, landings first in theirs,
+    and arrival."""
     rows = first_lanes()
 
     def key(fe):
         f, e = fe
         cls, rest = f.name.split("-", 1)
         rank = None if long_lived(e.get("kind")) else first_rank(e, rows)
-        return ("0", rank, rest) if rank is not None else (cls, -1, rest)
+        return ("0", rank, rest) if rank is not None else (cls, -2 if cls == "1" and landing(e) else -1, rest)
     return sorted(q, key=key)
 
 
@@ -1155,10 +1170,10 @@ def share_call(pid: int, unit: str, weight: int | None = None) -> list[str]:
 
 def cpu_turn(d: Path, me: dict, q: list, waited: float, cls: str = "") -> tuple[bool, str]:
     """Whether the processors have room for this waiter now (cpu_fits); always for class 0, a first lane's job, a step
-    of a running holder, a look daemon, a lane check, a brief job and one nothing measured says anything of."""
+    of a running holder, a look daemon, a landing's step, a brief job and one nothing measured says anything of."""
     cls = cls or next((f.name[0] for f, e in q if e.get("pid") == me.get("pid")), "1")
     if cls == "0" or is_first(me) or long_lived(me["kind"]) or holds_children(me) or holder_of(d, me) \
-            or me["kind"].split()[1:2] == ["lanecheck"] or brief(d, me["kind"]) \
+            or landing(me) or brief(d, me["kind"]) \
             or not ((estimates(d).get("_cpu") or {}).get(me["kind"]) or _measured_like(estimates(d), me["kind"])):
         return True, ""
     ok, why = cpu_fits(d, me["kind"], waited)
@@ -1572,7 +1587,7 @@ def acquire(kind: str, wait: bool = True, world: str = "read", fixed: float | No
     me = {"kind": kind, "pid": os.getpid(), "cwd": os.getcwd(), "world": world, "admission": VERSION,
           "ancestors": ancestors(os.getpid()), **({"holds_children": True} if os.environ.get(CHILDREN) == "1" else {}),
           **({"fixed": fixed} if fixed is not None else {}), **({"call": call} if call else {}),
-          **({"stray": True} if stray else {})}
+          **({"stray": True} if stray else {}), **({"play": True} if prio == "0" else {})}
     ticket = d / "queue" / name
     ticket.write_text(json.dumps(me))
     t0, said, cycled, waited_for, loud_at = time.time(), "", False, "", 0.0

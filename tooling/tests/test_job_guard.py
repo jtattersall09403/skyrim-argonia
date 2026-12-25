@@ -244,3 +244,11 @@ def test_waiting_on_a_name_it_never_started_is_refused_at_once(tmp_path):
     r = guard(tmp_path, "wait", "bxyz12345")
     assert r.returncode == 2 and "no job named bxyz12345" in r.stdout
     assert not (tmp_path / ".argonia" / "jobs" / "bxyz12345.waited").exists()
+
+
+def test_every_step_of_an_update_job_is_of_the_admissions_first_class(tmp_path):
+    """2026-12-25: update-play-fps7 ran a plan before the update's own script, as ordinary work, and it waited 837 s."""
+    for name, want in (("update-play-x", "[1]"), ("lane-x", "[]")):
+        guard(tmp_path, "run", name, "--", "bash", "-c", 'echo "[$ARGONIA_HEAVY_PRIORITY]"', env={"ARGONIA_HEAVY_PRIORITY": ""})
+        assert guard(tmp_path, "wait", name).returncode == 0
+        assert want in (tmp_path / ".argonia" / "jobs" / f"{name}.log").read_text()

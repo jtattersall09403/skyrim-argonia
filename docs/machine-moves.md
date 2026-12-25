@@ -317,6 +317,9 @@ anything else a lane runs that may pass 0.5 GB (a scratch script, a render, a ca
    (`tooling/worker_cap.py`). A head short of memory past
    its pass time drains the machine (no new start above 1.5 GB) only when every job that must end has a measured
    duration due within that time; a look daemon at the head never drains. A job alone always starts.
+   What the play machine waits on (every step an `update-play*` job starts) keeps the memory it lacks from its first
+   second: only light jobs and steps of running jobs start until it has. A lane check or a push of 1.5 GB at most has
+   the same over ordinary work. Neither waits for cores.
 3. A lane's studio and a look daemon are admitted, charged what they hold, and leave after five minutes with no
    request; the owner's studio (port 8765) is never queued or closed.
 4. What escapes it is charged and seen: every running and waiting job looks for programs over 0.5 GB that never asked,
