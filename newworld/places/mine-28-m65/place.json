@@ -124,8 +124,9 @@
    "kind": "crime",
    "name": "Coldbrine Mine",
    "jail": null,
-   "law": "native",
-   "law_why": "Argonian law, no cell: a wrong done here is worked off in the pans"
+   "law": "none",
+   "law_why": "no one keeps law: no guards here (Argonian law, no cell: the overseer of House Ulvarys)",
+   "owing": null
   },
   {
    "id": "mine-28-m65.guard",
@@ -142,6 +143,15 @@
   "agent-20261225T062713",
   "agent-20261225T065257",
   "agent-20261225T070839",
-  "agent-20261225T072954"
- ]
+  "agent-20261225T072954",
+  "agent-20261225T075821",
+  "agent-20261225T112952",
+  "agent-20261225T113011"
+ ],
+ "lights": {
+  "added": []
+ },
+ "ground": {
+  "sha": "972a1bcd7100d1727de1f01cfde98f06d0d9146442f67d9ebf37bbc930cebe61"
+ }
 }

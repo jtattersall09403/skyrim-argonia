@@ -1,0 +1,93 @@
+{
+ "place_id": "mine-28-m65",
+ "needs": [
+  {
+   "seq": 0,
+   "from": [
+    "065d2e78b5"
+   ],
+   "thing": "the six diggers behind a Novice lock, the overseer's key, and the bones in the old crab's burrow",
+   "line": "chainbreakers",
+   "rests": {
+    "space": "exterior",
+    "ref": "mine-28-m65.SHACKLESPLACE"
+   },
+   "signs": [
+    {
+     "sign": "look",
+     "detail": "a long reed shed with a bar and a lock on the outside of its door, and shackles hung on its post"
+    },
+    {
+     "sign": "person",
+     "detail": "Geemal, the hired hand, stands by its door"
+    }
+   ],
+   "met": true,
+   "why": "The shed's door has a Novice lock and the six sleep behind it. The overseer is by the headframe by day and asleep in his hut at night. The crab lies in its burrow off the older shaft.",
+   "tier": "AGENT_INVENTED"
+  },
+  {
+   "seq": 1,
+   "from": [
+    "8480ece075"
+   ],
+   "thing": "Neeja's spot in the hollow under the last pan, and the crab's hole at its back into the far end of the mine",
+   "line": "sisei-xul",
+   "rests": {
+    "space": "exterior",
+    "ref": "mine-28-m65.SHELLPLACE"
+   },
+   "signs": [
+    {
+     "sign": "look",
+     "detail": "a rock hollow with a white-rimmed pool, the thick shell of a mudcrab lying in it, and a line of deep pointed marks that comes down to it over the wall of the white pan"
+    }
+   ],
+   "met": true,
+   "why": "The hollow stands open, 3 metres of clear floor by the pool, and the hole at its back is a way into the burrow.",
+   "tier": "AGENT_INVENTED"
+  },
+  {
+   "seq": 2,
+   "from": [
+    "223f2fa457"
+   ],
+   "thing": "the walled gallery at the end of the older shaft, behind an easy lock, with room for the risen dead",
+   "line": "sisei-xul",
+   "rests": {
+    "space": "Mine",
+    "ref": "LAYC0C35B13C5PLACE"
+   },
+   "signs": [
+    {
+     "sign": "look",
+     "detail": "a wall of new stone with a low door in it, at the end of a gallery whose props are all bent"
+    }
+   ],
+   "met": true,
+   "why": "The gallery's door has a Novice lock and the overseer has its key. Eight metres by eight of its floor are clear, and the sealed chest stands at its end.",
+   "tier": "AGENT_INVENTED"
+  },
+  {
+   "seq": 3,
+   "from": [
+    "444050a98b"
+   ],
+   "thing": "the dead digger's satchel by the sixth of the nine",
+   "line": "house-cardruhn",
+   "rests": {
+    "space": "Mine",
+    "ref": "mine-28-m65.SATCHELPLACE"
+   },
+   "signs": [
+    {
+     "sign": "look",
+     "detail": "a leather satchel beside the bones, the one thing in the gallery that is not white with salt"
+    }
+   ],
+   "met": true,
+   "why": "The satchel lies in the walled gallery. House Cardruhn 1 puts its soul gem and its token there when that quest is built.",
+   "tier": "AGENT_INVENTED"
+  }
+ ]
+}

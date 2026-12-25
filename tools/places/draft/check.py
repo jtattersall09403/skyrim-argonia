@@ -327,7 +327,9 @@ def _check(place_id: str, bundles: Path, places: Path, gives: list | None, mode:
     G0.apply_patches([p for p in land if p.get("by") == "kit"])      # a row of ours is laid on the ground the kit's own rows made
     points = 0
     from tools.places import kit_ends, kit_land
-    paved = (kit_ends.WHY, kit_land.WHY) if place.get("kit") else ()          # the ground brought to the kit's own paving
+    from tools.places.draft.landshare import MOVED
+    # the ground brought to the kit's own paving, and a kit neighbour's own moved over with its cell
+    paved = (kit_ends.WHY, kit_land.WHY, MOVED) if place.get("kit") else ()
     for p in land:
         cx, cy = p["cell"]
         bound = land_bound(p, place)
@@ -837,8 +839,9 @@ def land_bound(row: dict, place: dict) -> float:
         from tools.places.draft.ground import CAP
         return float((place.get("draft") or {}).get("ground_cap") or CAP)
     from tools.places import kit_banks, kit_ends, kit_land, kit_spikes
-    # the owner's city kit's terrain (kit_ground.py) and what lowers it to its paving and banks: the kit's own cap
-    if row.get("by") == "kit" or (place.get("kit") and row.get("why") in (kit_banks.WHY, kit_banks.HILL, kit_ends.WHY, kit_land.WHY, kit_land.LEVEL, kit_spikes.WHY)):
+    from tools.places.draft.landshare import MOVED
+    # the owner's city kit's terrain (kit_ground.py), a neighbour's moved over with its cell, and what lowers it to its paving and banks: the kit's own cap
+    if row.get("by") == "kit" or (place.get("kit") and row.get("why") in (kit_banks.WHY, kit_banks.HILL, kit_ends.WHY, kit_land.WHY, kit_land.LEVEL, kit_spikes.WHY, MOVED)):
         return float((place.get("kit") or {}).get("ground_cap") or KIT_CAP)
     return float((place.get("fit") or {}).get("patch_max", 105.0))
 

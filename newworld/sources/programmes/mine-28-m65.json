@@ -319,9 +319,8 @@
    "use": "home",
    "gives": [
     {
-     "kind": "quest",
-     "what": "the overseer's bed and his key to the shed",
-     "quest": "chainbreakers-1"
+     "kind": "knowledge",
+     "what": "where the overseer sleeps, and that the key to the shed's lock is on him"
     },
     {
      "kind": "treasure",
@@ -333,14 +332,14 @@
   },
   {
    "room": "PanHouse",
-   "use": "works",
+   "use": "workshop",
    "gives": [
     {
      "kind": "treasure",
      "what": "the second hand's locked chest in the loft"
     },
     {
-     "kind": "harvest",
+     "kind": "harvest-common",
      "what": "fine salt in the casks by the door"
     },
     {
@@ -356,9 +355,8 @@
    "use": "home",
    "gives": [
     {
-     "kind": "quest",
-     "what": "six people who can be let out",
-     "quest": "chainbreakers-1"
+     "kind": "knowledge",
+     "what": "who the six people behind the lock are and why they are kept there"
     },
     {
      "kind": "knowledge",
@@ -370,7 +368,7 @@
   },
   {
    "room": "Mine",
-   "use": "works",
+   "use": "workshop",
    "gives": [
     {
      "kind": "boss-chest",
@@ -378,17 +376,17 @@
      "seq": 0
     },
     {
-     "kind": "combat",
+     "kind": "combat-boss",
      "what": "the old giant mudcrab in its burrow",
      "seq": 1
     },
     {
-     "kind": "ore",
+     "kind": "ore-vein",
      "what": "iron in two places in the older shaft",
      "seq": 3
     },
     {
-     "kind": "harvest",
+     "kind": "harvest-common",
      "what": "salt at the working face",
      "seq": 2
     }

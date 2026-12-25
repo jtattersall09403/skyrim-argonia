@@ -1,0 +1,1041 @@
+{
+ "save_id": "agent-20261225T112952",
+ "place_id": "mine-28-m65",
+ "name": "the salt works' rooms furnished by relation from the kit's own authoring",
+ "at": "2026-12-25T11:29:52Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "Mine",
+   "id": "LAY018DDFA990PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY018DDFA990PLACE",
+    "base": "HearthFires.esm:00300F",
+    "kind": "clutter",
+    "pos": [
+     -1556.08,
+     994.4,
+     116.75
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.22912
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Mine",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a saw, a nail or two and a burnt-out candle",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-25T11:29:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Mine",
+   "id": "LAY54AF786FF1PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY54AF786FF1PLACE",
+    "base": "Skyrim.esm:03199A",
+    "kind": "clutter",
+    "pos": [
+     -1599.5,
+     250.6,
+     94.97
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.87412
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Mine",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a bowl, a cup and a flute: they were not yet done with the evening",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-25T11:29:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Mine",
+   "id": "LAY6664A837B4PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY6664A837B4PLACE",
+    "base": "Skyrim.esm:0319E3",
+    "kind": "clutter",
+    "pos": [
+     -559.09,
+     -36.8,
+     98.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.27053
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Mine",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lantern, a hammer and a cup, left where the next one down will find them",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-25T11:29:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Mine",
+   "id": "LAY6A6D13D9EFPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY6A6D13D9EFPLACE",
+    "base": "HearthFires.esm:00300F",
+    "kind": "clutter",
+    "pos": [
+     -1552.2,
+     995.36,
+     116.69
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.72238
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Mine",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a saw, a nail or two and a burnt-out candle",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-25T11:29:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Mine",
+   "id": "LAY8DD3AD867FPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY8DD3AD867FPLACE",
+    "base": "Journey to Baan Malur.esp:04EF1F",
+    "kind": "clutter",
+    "pos": [
+     -1221.5,
+     1495.2,
+     110.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.16205
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Mine",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a chisel, a hammer, half a loaf",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-25T11:29:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Mine",
+   "id": "LAYAB24CEFA43PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYAB24CEFA43PLACE",
+    "base": "Skyrim.esm:0B9BE0",
+    "kind": "clutter",
+    "pos": [
+     -1546.3,
+     1003.8,
+     116.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.95683
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Mine",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a saw, a nail or two and a burnt-out candle",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-25T11:29:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Mine",
+   "id": "LAYAB24CEFA43PLACEL",
+   "call": "fault",
+   "before": {
+    "id": "LAYAB24CEFA43PLACEL",
+    "base": "Dawnguard.esm:00D260",
+    "kind": "light",
+    "pos": [
+     -1545.57,
+     997.64,
+     174.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light Skyrim.esm:0B9BE0 carries where the game places it",
+    "layout": "Mine",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-25T11:29:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Mine",
+   "id": "LAYB163BB2270PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYB163BB2270PLACE",
+    "base": "Skyrim.esm:074A19",
+    "kind": "clutter",
+    "pos": [
+     -1219.4,
+     1487.5,
+     111.94
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.69536
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Mine",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a chisel, a hammer, half a loaf",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-25T11:29:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Mine",
+   "id": "LAYE62CC7AACDPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYE62CC7AACDPLACE",
+    "base": "Journey to Baan Malur.esp:04EF1F",
+    "kind": "clutter",
+    "pos": [
+     -1226.4,
+     1504.3,
+     110.09
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.89204
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Mine",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a chisel, a hammer, half a loaf",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-12-25T11:29:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Mine",
+   "id": "LAYF133384B35PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYF133384B35PLACE",
+    "base": "Skyrim.esm:05CAE1",
+    "kind": "clutter",
+    "pos": [
+     -1214.29,
+     1506.1,
+     110.38
+    ],
+    "rot": [
+     1.52236,
+     5.31805,
+     3.20901
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Mine",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a chisel, a hammer, half a loaf",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 1,
+   "at": "2026-12-25T11:29:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Mine",
+   "id": "LAYF1BF7C6BA7PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYF1BF7C6BA7PLACE",
+    "base": "Skyrim.esm:0318EC",
+    "kind": "clutter",
+    "pos": [
+     -546.98,
+     -26.49,
+     98.31
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.09504
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Mine",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lantern, a hammer and a cup, left where the next one down will find them",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 1,
+   "at": "2026-12-25T11:29:52Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Mine",
+   "id": "LAYF1BF7C6BA7PLACEL",
+   "call": "fault",
+   "before": {
+    "id": "LAYF1BF7C6BA7PLACEL",
+    "base": "Skyrim.esm:088241",
+    "kind": "light",
+    "pos": [
+     -499.88,
+     -5.89,
+     95.61
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light Skyrim.esm:0318EC carries where the game places it",
+    "layout": "Mine",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 1,
+   "at": "2026-12-25T11:29:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Mine",
+   "call": "fault",
+   "ref": {
+    "id": "LAYACA78E1318PLACE",
+    "base": "Skyrim.esm:034D22",
+    "kind": "clutter",
+    "pos": [
+     -1148.25,
+     1419.67,
+     46.35
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.98772
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Mine",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 13,
+   "stroke": 1,
+   "at": "2026-12-25T11:29:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Mine",
+   "call": "fault",
+   "ref": {
+    "id": "LAYF5E6849DE0PLACE",
+    "base": "Skyrim.esm:034D22",
+    "kind": "clutter",
+    "pos": [
+     -1155.46,
+     1413.18,
+     46.35
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.47631
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Mine",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 14,
+   "stroke": 1,
+   "at": "2026-12-25T11:29:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Mine",
+   "call": "fault",
+   "ref": {
+    "id": "LAY05A4BA5DA2PLACE",
+    "base": "Skyrim.esm:106E1A",
+    "kind": "clutter",
+    "pos": [
+     -1144.22,
+     1416.18,
+     79.42
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.59395
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Mine",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 15,
+   "stroke": 1,
+   "at": "2026-12-25T11:29:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Mine",
+   "call": "fault",
+   "ref": {
+    "id": "LAYF1BF7C6BA7PLACE",
+    "base": "Skyrim.esm:0318EC",
+    "kind": "clutter",
+    "pos": [
+     -550.41,
+     -29.78,
+     98.35
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.02851
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Mine",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a lantern, a hammer and a cup, left where the next one down will find them",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 16,
+   "stroke": 1,
+   "at": "2026-12-25T11:29:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Mine",
+   "call": "fault",
+   "ref": {
+    "id": "LAYF1BF7C6BA7PLACEL",
+    "base": "Skyrim.esm:088241",
+    "kind": "light",
+    "pos": [
+     -504.78,
+     -6.09,
+     95.65
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light Skyrim.esm:0318EC carries where the game places it",
+    "layout": "Mine",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 17,
+   "stroke": 1,
+   "at": "2026-12-25T11:29:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Mine",
+   "call": "fault",
+   "ref": {
+    "id": "LAYB163BB2270PLACE",
+    "base": "Skyrim.esm:074A19",
+    "kind": "clutter",
+    "pos": [
+     -1220.8,
+     1485.4,
+     111.96
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.6447
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Mine",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a chisel, a hammer, half a loaf",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 18,
+   "stroke": 1,
+   "at": "2026-12-25T11:29:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Mine",
+   "call": "fault",
+   "ref": {
+    "id": "LAY8DD3AD867FPLACE",
+    "base": "Journey to Baan Malur.esp:04EF1F",
+    "kind": "clutter",
+    "pos": [
+     -1225.7,
+     1492.4,
+     110.22
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.5821
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Mine",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a chisel, a hammer, half a loaf",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 19,
+   "stroke": 1,
+   "at": "2026-12-25T11:29:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Mine",
+   "call": "fault",
+   "ref": {
+    "id": "LAYF133384B35PLACE",
+    "base": "Skyrim.esm:065C98",
+    "kind": "clutter",
+    "pos": [
+     -1211.7,
+     1497.3,
+     108.89
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.25869
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Mine",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a chisel, a hammer, half a loaf",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 20,
+   "stroke": 1,
+   "at": "2026-12-25T11:29:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Mine",
+   "call": "fault",
+   "ref": {
+    "id": "LAYE62CC7AACDPLACE",
+    "base": "Journey to Baan Malur.esp:04EF1F",
+    "kind": "clutter",
+    "pos": [
+     -1228.5,
+     1499.4,
+     110.27
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.98997
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Mine",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a chisel, a hammer, half a loaf",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 21,
+   "stroke": 1,
+   "at": "2026-12-25T11:29:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Mine",
+   "call": "fault",
+   "ref": {
+    "id": "LAY6A6D13D9EFPLACE",
+    "base": "HearthFires.esm:00300F",
+    "kind": "clutter",
+    "pos": [
+     -1559.9,
+     1017.1,
+     118.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.88583
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Mine",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a saw, a nail or two and a burnt-out candle",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 22,
+   "stroke": 1,
+   "at": "2026-12-25T11:29:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Mine",
+   "call": "fault",
+   "ref": {
+    "id": "LAYAB24CEFA43PLACE",
+    "base": "Skyrim.esm:0B9BE0",
+    "kind": "clutter",
+    "pos": [
+     -1561.0,
+     1005.2,
+     116.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.79837
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Mine",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a saw, a nail or two and a burnt-out candle",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 23,
+   "stroke": 1,
+   "at": "2026-12-25T11:29:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Mine",
+   "call": "fault",
+   "ref": {
+    "id": "LAYAB24CEFA43PLACEL",
+    "base": "Dawnguard.esm:00D260",
+    "kind": "light",
+    "pos": [
+     -1565.11,
+     1000.55,
+     174.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light Skyrim.esm:0B9BE0 carries where the game places it",
+    "layout": "Mine",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 24,
+   "stroke": 1,
+   "at": "2026-12-25T11:29:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Mine",
+   "call": "fault",
+   "ref": {
+    "id": "LAY018DDFA990PLACE",
+    "base": "HearthFires.esm:00300F",
+    "kind": "clutter",
+    "pos": [
+     -1553.13,
+     1014.54,
+     116.74
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.76943
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Mine",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a saw, a nail or two and a burnt-out candle",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 25,
+   "stroke": 1,
+   "at": "2026-12-25T11:29:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Mine",
+   "call": "fault",
+   "ref": {
+    "id": "LAY912427E2ABPLACE",
+    "base": "Skyrim.esm:106E18",
+    "kind": "clutter",
+    "pos": [
+     -928.94,
+     574.4,
+     44.38
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.72402
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Mine",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 26,
+   "stroke": 1,
+   "at": "2026-12-25T11:29:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Mine",
+   "call": "fault",
+   "ref": {
+    "id": "LAY7F119D280EPLACE",
+    "base": "Skyrim.esm:034D22",
+    "kind": "clutter",
+    "pos": [
+     -930.82,
+     569.38,
+     48.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.02235
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Mine",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 27,
+   "stroke": 1,
+   "at": "2026-12-25T11:29:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Mine",
+   "call": "fault",
+   "ref": {
+    "id": "LAY6CFA60DEE4PLACE",
+    "base": "Skyrim.esm:106E18",
+    "kind": "clutter",
+    "pos": [
+     -923.91,
+     575.65,
+     45.87
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.64814
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Mine",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 28,
+   "stroke": 1,
+   "at": "2026-12-25T11:29:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Mine",
+   "call": "fault",
+   "ref": {
+    "id": "LAY54AF786FF1PLACE",
+    "base": "Skyrim.esm:0319E3",
+    "kind": "clutter",
+    "pos": [
+     -1601.09,
+     260.27,
+     94.86
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.53063
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Mine",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a bowl, a cup and a flute: they were not yet done with the evening",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 29,
+   "stroke": 1,
+   "at": "2026-12-25T11:29:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Mine",
+   "call": "fault",
+   "ref": {
+    "id": "LAYA6EDB992EBPLACE",
+    "base": "Skyrim.esm:0319E3",
+    "kind": "clutter",
+    "pos": [
+     -1589.99,
+     260.2,
+     94.84
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.45162
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Mine",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a bowl, a cup and a flute: they were not yet done with the evening",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 30,
+   "stroke": 1,
+   "at": "2026-12-25T11:29:52Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Mine",
+   "call": "fault",
+   "ref": {
+    "id": "LAYC0E1FDB670PLACE",
+    "base": "Skyrim.esm:0319E3",
+    "kind": "clutter",
+    "pos": [
+     -1606.02,
+     250.44,
+     95.02
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.50254
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Mine",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a bowl, a cup and a flute: they were not yet done with the evening",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 31,
+   "stroke": 1,
+   "at": "2026-12-25T11:29:52Z"
+  }
+ ]
+}

@@ -8,12 +8,18 @@
   {
    "id": "pans",
    "name": "the seven coloured pans",
-   "refs": []
+   "refs": [
+    "mine-28-m65.0SVSXHWB89V2MVFTCJRXX2TE68",
+    "mine-28-m65.B58CH1JAZVR8WGRGDTS4ER2AQT",
+    "mine-28-m65.C8C9WR0BJRSZYPTMEEZK6G2ENP"
+   ]
   },
   {
    "id": "headframe",
    "name": "the headframe over the shaft",
-   "refs": []
+   "refs": [
+    "mine-28-m65.Q4JZFBBAW9FFHKDWD45TECNW11"
+   ]
   }
  ],
  "ways": [

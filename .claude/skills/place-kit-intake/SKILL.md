@@ -446,8 +446,9 @@ Giovesse, South Watch) read one grid, so one formula gives every place the same 
    whose vertices change (rewritten where they stand, a new cell appended, a cell gone dropped): every other line
    stays byte for byte, and it prints the count per place. A vertex on the edge of two cells is written in both with
    its one value; no other place writes in a cell it does not hold. A cell that a kit place outside the run holds is left to
-   it, our edge takes its heights there, and the run prints each such cell: a piece of ours that stands in one is settled
-   with that place before anything is furnished. The province's base is never touched. Then
+   it, our edge takes its heights there, and the run prints each such cell: where a piece of ours stands in one,
+   the cell becomes ours before anything is furnished: its holder's rows there leave its `land.jsonl` and enter ours as they
+   are, `by: agent` with `why` `landshare.MOVED`, in one commit, and our own change is laid over them. The province's base is never touched. Then
    `python -m tools.places seat <place>` for each place whose rows changed, so what stands on the moved ground keeps
    its seat rule, and `tooling/check_my_place.sh <place>` for each; a thing that dropped far was dressing ground
    that is gone, and is looked at and moved or deleted by the place's agent.

@@ -1,7 +1,7 @@
 {
  "place_id": "mine-28-m65",
  "about": "Coldbrine Mine's people as world facts (person, household, person_note tables; tools/newworld/stockdb.py). Placement (bed, work, routine) stays in newworld/places/mine-28-m65/people.jsonl under the same ids. Huzei is the Chainbreakers' 1; the overseer is asked for by that quest and by the Sisei-Xul's 3.",
- "cast_from": "",
+ "cast_from": "9f3eefeee73a",
  "households": [
   {
    "id": "mine-28-m65.household.Hut",
