@@ -2940,7 +2940,7 @@ def group_navmesh(pid: str, members: list[str], mine_in: dict, places: Path, out
     U = navgroup.union(parts, navgroup.owners(land_cells, members, places))
     gdir = navgroup.store_dir(out, members)
     arrivals = sorted([float(x) for x in d["at"][:3]] for d in U["doors"])
-    args = [sorted(U["touched"]), U["objects"], sorted(U["patched"].items()), U["polylines"], str(out), U["cleared"],
+    args = [sorted(U["touched"]), U["objects"], sorted(U["patched"].items()), U["polylines"], U["cleared"],
             U["walk"], file_sha(WORLD_ESM), arrivals]
 
     def make():
@@ -2951,7 +2951,7 @@ def group_navmesh(pid: str, members: list[str], mine_in: dict, places: Path, out
                                     None, U["walk"], arrivals)
         finally:
             edits.PEOPLE_LAZY = False
-    ext, info = rowcache.cached(f"build-navmesh/group.{'+'.join(members)}", make, args=args, pickled=True)
+    ext, info = rowcache.cached(f"build-navmesh/group.{'+'.join(members)}", make, args=args, pickled=True, work=gdir)
     refs = []
     for d in U["doors"]:   # each exterior door and the point one arrives at by it (finish_navmesh's lookup)
         refs.append({"id": d["id"], "fk": d["fk"], "space": "exterior", "teleport": {"to": d["to"]}})
@@ -3508,8 +3508,8 @@ def _plan_place(pid: str, pdir: Path, out: Path, no_navmesh: bool, plan_only: bo
             else:
                 ext, nav_info = rowcache.cached(
                     f"build-navmesh/{pid}", ext_mesh,
-                    args=[sorted(touched), objects, sorted(patched.items()), polylines, str(out), cleared_at, carry is not None,
-                          ways, walk_ext, file_sha(WORLD_ESM), *([shut] if shut is not None else [])], pickled=True)
+                    args=[sorted(touched), objects, sorted(patched.items()), polylines, cleared_at, carry is not None,
+                          ways, walk_ext, file_sha(WORLD_ESM), *([shut] if shut is not None else [])], pickled=True, work=out / "navmesh" / pid)
             STEP_TIMES['exterior navmesh'] = round(time.time() - t0, 1)
             nav_info["collision"] = tally
             notes += [f"walking zone: {w}" for w in (nav_info.get("seam", {}).get("walk") or {}).get("refused", [])]

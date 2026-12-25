@@ -670,9 +670,10 @@ def _apart(fn, *args):
         _own.on = was
 
 
-def cached(name: str, fn, args=None, pickled: bool = False):
+def cached(name: str, fn, args=None, pickled: bool = False, work: Path | None = None):
     """`fn()`'s result, kept by the stamps of what it read (the module's words) and by `args`, the values it was
-    given (hashed by their pickle): JSON, or any picklable value when `pickled`."""
+    given (hashed by their pickle): JSON, or any picklable value when `pickled`. `work`: the folder `fn` keeps its own
+    part results in, which is no input: where it lies and what is left in it never decide whether the result stands."""
     if os.environ.get("ARGONIA_DRAFT_NOCACHE"):
         return fn()
     import base64
@@ -713,6 +714,9 @@ def cached(name: str, fn, args=None, pickled: bool = False):
             red.parent.mkdir(parents=True, exist_ok=True)
             with red.open("a") as h:
                 h.write(f"{name}: a kept result differs from the one made afresh (dropped)\n")
+    if work:
+        own = f"{_norm(str(work))}/"
+        reads = {(k, p) for k, p in reads if k == "w" or not f"{_norm(p)}/".startswith(own)}
     _apart(_keep, d, given, pickled, result, reads, ran)
     return result
 

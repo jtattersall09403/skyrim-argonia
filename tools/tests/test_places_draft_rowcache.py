@@ -129,3 +129,27 @@ def test_a_nested_run_equal_to_its_outer_run_takes_itself_out():
     assert len(stack) == 1 and stack[0] is outer
     rowcache._drop(stack, outer)
     assert stack == []
+
+
+def test_the_folder_a_row_works_in_is_no_input(tmp_path, monkeypatch):
+    """The outdoor walking mesh keeps its cells in the output folder of the build that ran it: a lane's own folder, or its
+    deletion, never makes the mesh again (2026-12-25)."""
+    monkeypatch.setenv("ARGONIA_DRAFT_ROWS", str(tmp_path / "rows"))
+    monkeypatch.delenv("ARGONIA_DRAFT_NOCACHE", raising=False)
+    monkeypatch.setattr(rowcache, "REPO", tmp_path)
+    monkeypatch.setattr(rowcache, "_volatile", lambda p: "rows" in p or "site-packages" in p)
+    runs = []
+
+    def row(work):
+        work.mkdir(exist_ok=True)
+        (work / "cell").write_text("1")
+        code.read_text()
+        runs.append(sorted(p.name for p in work.iterdir()))
+        return 1
+    code = tmp_path / "row.py"
+    code.write_text("")
+    a, b = tmp_path / "a", tmp_path / "b"
+    assert rowcache.cached("t", lambda: row(a), work=a) == 1
+    (a / "cell").unlink()
+    a.rmdir()
+    assert rowcache.cached("t", lambda: row(b), work=b) == 1 and len(runs) == 1
