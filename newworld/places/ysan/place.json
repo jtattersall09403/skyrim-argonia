@@ -10,7 +10,12 @@
   "sections": [
    "Ysan"
   ],
-  "why": "built custom for the place (owner, #131, 2026-12-23, and chat, 2026-12-24), in cities/ysan of the kit repository, and taken in by place-kit-intake"
+  "why": "built custom for the place (owner, #131, 2026-12-23, and chat, 2026-12-24), in cities/ysan of the kit repository, and taken in by place-kit-intake",
+  "provisional": {
+   "commit": "6ba55e21",
+   "reading": "broken",
+   "says": "three solids of the kit's stand wrong, asked of the kits lane 2026-12-25: the tongue up to the giant's mouth has none under its steps and a player falls through (rig.py); the roof of the mouth hangs lower than drawn (stone.py); so does the ceiling at the foot of the stair to the lid (inside/hall.py). Until they are taken in, the head and the drowned hall are cut off the walking mesh and nobody of the place reaches them"
+  }
  },
  "similar": [],
  "draft": {
