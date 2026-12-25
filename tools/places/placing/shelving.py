@@ -14,6 +14,7 @@ TOP = 0.7, 1.25             # m over the floor: a counter's top
 BROAD = 0.33, 0.35          # m the narrow way, m2: less is a sill, a kerb or a stair's tread
 SMALL = 0.012               # m2: less is a moulding
 DEEP = 0.6                  # m: how far in the back of a shelf may be
+RACK = 0.8              # m: the same behind a stall, whose open rack stands off the wall
 OPEN = 0.9                  # m of clear air before it
 STAIR = 0.7                 # m: a body on a stair, and the arm's length of rail beside it
 REACH = 1.0                 # m from its front to where a person stands
@@ -93,7 +94,7 @@ def boards(tris: np.ndarray, cast, floors: list, ways=(), steps: float = 0.0, so
             mid = xy.mean(0) + np.array([f[1], -f[0]]) * (u.min() + u.max()) / 2 + f * (w.min() + w.max()) / 2
             eye = [*mid, z + min(head / 2, 0.15)]
             back, front = cast([eye], [*-f, 0.0], 3.0)[0], cast([eye], [*f, 0.0], 3.0)[0]
-            if back > DEEP or front < OPEN:
+            if back > (RACK if steps else DEEP) or front < OPEN:
                 continue
             if best is None or front - back > best[0]:
                 best = (front - back, mid, f, float(np.ptp(u)) + STEP, float(np.ptp(w)) + STEP)

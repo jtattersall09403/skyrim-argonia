@@ -27,9 +27,9 @@ def wares_of(place: str, person: str) -> list:
     return [i["item"] for t in json.loads(f.read_text())["traders"] if t["person"] == person for i in t["items"]]
 
 
-def stocked(stall, near, sold: list, vessels: list, tag: str, body) -> list:
+def stocked(stall, near, sold: list, vessels: list, tag: str, body, solid=None) -> list:
     """[(base, [x, y, z, turn])] in metres of the wares on the stall's boards. `stall`, `near`: triangles in one frame, the
-    floor of who sells and buys at z 0."""
+    floor of who sells and buys at z 0. `solid`: what the game holds of the stall, in the same frame: a ware lies on nothing else."""
     from . import shelving
     from .geom import Rays
     rays = Rays(np.concatenate((stall, near)))
@@ -37,11 +37,17 @@ def stocked(stall, near, sold: list, vessels: list, tag: str, body) -> list:
     def cast(o, d, most=30.0):
         t = rays.cast(np.asarray(o, float).reshape(-1, 3), np.asarray(d, float), most)[0]
         return np.where(np.isfinite(t), t, most)
+    under = Rays(solid) if solid is not None else None
+
+    def firm(o, d, most):
+        t = under.cast(np.asarray(o, float).reshape(-1, 3), np.asarray(d, float), most)[0]
+        return np.where(np.isfinite(t), t, most)
+    firm = firm if under is not None else None
     lo, hi = stall.min((0, 1)) - 1.2, stall.max((0, 1)) + 1.2
     x, y = np.meshgrid(np.arange(lo[0], hi[0], 0.2), np.arange(lo[1], hi[1], 0.2))
     at = np.column_stack((x.ravel(), y.ravel()))
     stood = at[np.abs(cast(np.column_stack((at, np.ones(len(at)))), (0.0, 0.0, -1.0), 3.0) - 1.0) < 0.2]
-    tops = shelving.boards(stall, cast, [(0.0, stood)], steps=TOP)
+    tops = shelving.boards(stall, cast, [(0.0, stood)], steps=TOP, solid=firm)
     much = json.loads((HERE / "goods.json").read_text())["amounts"]["full"]
     shapes = {b: q for b in (*sold, *vessels) if (q := body(b)) is not None}
     of = {k: [b for b in v if b in shapes] for k, v in dict(boards=sold, counter=sold, vessels=vessels).items()}
@@ -60,6 +66,7 @@ def main(argv: list[str]) -> int:
     from tools.places.draft import io
     from tools.places.look import outline, verbs
     from tools.places.look.scene import Scene
+    from tools.places.seat import _collision_tris
 
     from .furnish import _body
     place, ref = argv[:2]
@@ -70,11 +77,14 @@ def main(argv: list[str]) -> int:
     clears += [i for i, r in sc.refs.items() if r.get("layout") == f"stall {ref}"]          # what an earlier run laid here
     o = np.asarray(here["pos"], float)
 
-    def tris(p):
-        t = np.asarray(outline.model_tris(p["model"]), float).reshape(-1, 3)
+    def tris(p, of=outline.model_tris):
+        t = np.asarray(of(p["model"]), float).reshape(-1, 3)
         m = np.asarray(p["m"], float)
         return ((t @ m[:3, :3].T + m[:3, 3] - o) / UNITS).reshape(-1, 3, 3)
-    own = next(tris(p) for p in sc.pieces if p["id"] == ref)
+    own = next(p for p in sc.pieces if p["id"] == ref)
+    if _collision_tris(own["model"]) is None:
+        raise SystemExit(f"stall: nothing of {own['model']} is solid: a ware on it would fall. Its kit gives it a body first")
+    own, solid = tris(own), tris(own, _collision_tris)
     near = []
     for p in [*sc.pieces, *sc.world]:
         if p["id"] == ref or p["id"] in clears or np.linalg.norm(np.asarray(p["m"], float)[:2, 3] - o[:2]) > 60 * UNITS or outline.model_tris(p.get("model")) is None:
@@ -84,7 +94,7 @@ def main(argv: list[str]) -> int:
     vessels = json.loads((HERE / "goods.json").read_text())["roles"]["show bowl"]
     sold = [*wares_of(place, opt["--person"]), *filter(None, opt.get("--also", "").split(","))]
     sold = [b for b in sold if b not in opt.get("--not", "").split(",")]
-    got = stocked(own, np.concatenate(near), sold, vessels, ref, _body)
+    got = stocked(own, np.concatenate(near), sold, vessels, ref, _body, solid)
     if not got:
         raise SystemExit(f"stall: no board of {ref} takes anything {opt['--person']} sells")
     from tools.places.ware import key_of

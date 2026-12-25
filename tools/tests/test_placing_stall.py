@@ -24,3 +24,13 @@ def test_the_steps_are_filled_and_the_roof_beam_is_not():
     got = stall.stocked(np.concatenate((steps, beam)), ground, ["pot"], [], "t", _pot)
     high = {round(p[2], 1) for _b, p in got}
     assert high == {0.4, 0.6, 0.9}, high
+
+
+def test_an_open_rack_off_the_wall_is_a_shelf_and_a_top_with_nothing_solid_under_it_is_none():
+    # Gideon's relic stall, 2026-12-25: the rack stands 0.7 m off the wall by its middle; its counter was solid 20 cm lower
+    rack = _box((-1.1, -0.32, 1.38), (1.1, 0.32, 1.41))
+    wall = _box((-3.0, 0.7, 0.0), (3.0, 0.9, 3.0))
+    ground = np.array([[(-6, -6, 0), (6, -6, 0), (6, 6, 0)], [(-6, -6, 0), (6, 6, 0), (-6, 6, 0)]], float)
+    near = np.concatenate((wall, ground))
+    assert stall.stocked(rack, near, ["pot"], [], "t", _pot, rack)
+    assert stall.stocked(rack, near, ["pot"], [], "t", _pot, rack - [0.0, 0.0, 0.2]) == []
