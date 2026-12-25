@@ -424,8 +424,8 @@ def _is_part(r: dict, base: dict) -> bool:
 
 def _gap(A: np.ndarray, B: np.ndarray, step: float = 2.0) -> float:
     """The least distance between two meshes' surfaces (world triangles), each sampled `step` apart, read where their
-    reaches overlap (TOUCH + FLOAT): inf when they are farther apart than that. Each mesh's cloud and k-d tree are made
-    once a run (a sign is measured against every wall near it, and a wall against every sign near it)."""
+    reaches overlap (TOUCH + FLOAT): inf when they are farther apart than that. A, the sign's own mesh, is sampled once a
+    run; of B, a wall or a hull, only the faces near the overlap are."""
     (amin, amax), (bmin, bmax) = _tri_box(A), _tri_box(B)
     lo = np.maximum(amin.min(0), bmin.min(0)) - FLOAT
     hi = np.minimum(amax.max(0), bmax.max(0)) + FLOAT
@@ -435,8 +435,14 @@ def _gap(A: np.ndarray, B: np.ndarray, step: float = 2.0) -> float:
     pa = pa[((pa >= lo) & (pa <= hi)).all(axis=1)]
     if not len(pa):
         return math.inf
-    # a nearest point farther than the reach is never needed (the overlap box is cut by FLOAT): the search stops there
-    return float(_tree(B, step).query(pa, distance_upper_bound=2 * FLOAT)[0].min())
+    # a nearest point farther than the reach is never needed: the search stops there, and only the faces of B that near
+    # the overlap are sampled (a whole wall's or hull's cloud each held 3 GB at one outpost, 2026-12-25)
+    reach = 2 * FLOAT
+    near = B[((bmax >= lo - reach) & (bmin <= hi + reach)).all(axis=1)]
+    if not len(near):
+        return math.inf
+    from scipy.spatial import cKDTree
+    return float(cKDTree(_cloud(near, step)).query(pa, distance_upper_bound=reach)[0].min())
 
 
 _CLOUD: dict[tuple, tuple] = {}
@@ -445,17 +451,8 @@ _CLOUD: dict[tuple, tuple] = {}
 def _pts(T: np.ndarray, step: float) -> np.ndarray:
     k = (id(T), step)
     if k not in _CLOUD:
-        _CLOUD[k] = (T, _cloud(T, step), None)
+        _CLOUD[k] = (T, _cloud(T, step))
     return _CLOUD[k][1]
-
-
-def _tree(T: np.ndarray, step: float):
-    from scipy.spatial import cKDTree
-    P = _pts(T, step)
-    k = (id(T), step)
-    if _CLOUD[k][2] is None:
-        _CLOUD[k] = (T, P, cKDTree(P))
-    return _CLOUD[k][2]
 
 
 _BOX: dict[int, tuple] = {}

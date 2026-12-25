@@ -50,7 +50,7 @@
  },
  "places draft": {
   "date": "2026-12-25",
-  "what": "a check that also builds runs its rows in a process of its own, gone before the build starts (2026-12-25: farm-m6-m64 3.37 GB with both held, 1.76 GB apart, 273 s). Earlier: gideon --no-build with every row run: the hatch rule composes a room without its floor and reads only the models over a hatch; a model's triangles let go once its cloud is kept; the 571 findings the same line for line. Earlier (2026-12-16): door caches released after the door check, source spaces held at most 8, 3.30 GB, 4:10 (helstrom --no-build) to 2.88 GB, 3:32, stdout identical",
+  "what": "a sign is measured at the faces near it, not on whole walls (2026-12-25: outpost-m13-m65 3.2 GB to 1.2, giovesse 3.3 to 1.2, with nothing kept). Earlier: a check that also builds runs its rows in a process of its own, gone before the build starts (2026-12-25: farm-m6-m64 3.37 GB with both held, 1.76 GB apart, 273 s). Earlier: gideon --no-build with every row run: the hatch rule composes a room without its floor and reads only the models over a hatch; a model's triangles let go once its cloud is kept; the 571 findings the same line for line. Earlier (2026-12-16): door caches released after the door check, source spaces held at most 8, 3.30 GB, 4:10 (helstrom --no-build) to 2.88 GB, 3:32, stdout identical",
   "before": "5.7 GB Pss (347 s)",
   "after": "1.1 GB resident with no shape kept from before (293 s; the same start 4.2 GB, 574 s before)",
   "source": "tools/tests/test_places_doors.py, test_places_shape.py"
