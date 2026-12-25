@@ -41,3 +41,11 @@ def test_a_read_model_keeps_no_file_open(monkeypatch, tmp_path):
     before = len(os.listdir(fd))
     _read(monkeypatch, tmp_path, _fence_tris())                 # read back from its kept file, the cloud too
     assert len(os.listdir(fd)) == before
+
+
+def test_a_kept_file_tidied_away_under_a_run_is_made_again(monkeypatch, tmp_path):
+    want = _read(monkeypatch, tmp_path, _fence_tris())
+    shape._MODEL.clear()
+    m = shape.model("fence.nif")
+    (tmp_path / "shapes" / f"v{shape.VERSION}" / "fencekey.npz").unlink()
+    assert np.array_equal(m.P, want[1])
