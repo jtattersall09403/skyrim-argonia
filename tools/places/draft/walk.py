@@ -45,16 +45,25 @@ def scratch_out(place_id: str, places: Path) -> tuple[Path | None, dict]:
 
 
 def build(place_id: str, places: Path = io.PLACES, out: Path | None = None) -> list[str]:
-    """`build <place_id> --keep-going` into `out` (`check_out`; a copy of the places: `scratch_out`): the build's
-    problems, or the failure."""
+    """`build <place_id> --keep-going --alone` into `out` (`check_out`; a copy of the places: `scratch_out`): the build's
+    problems, or the failure. A neighbour whose own build fails as it does on main is said apart, set aside, and the
+    place built again without it (tools/places/set_aside.py)."""
     import os
     own, env = scratch_out(place_id, places)
     out = out or own or check_out(place_id)
     Path(out).mkdir(parents=True, exist_ok=True)
-    p = subprocess.run([sys.executable, "-m", "tools.places", "build", place_id, "--keep-going", "--places-dir", str(places),
-                        "--out", str(out)], cwd=io.ROOT, capture_output=True, text=True, env={**os.environ, **env})
+    from tools.places import set_aside
+
+    def run(aside_env: dict) -> subprocess.CompletedProcess:
+        return subprocess.run([sys.executable, "-m", "tools.places", "build", place_id, "--keep-going", "--alone", "--places-dir",
+                               str(places), "--out", str(out)], cwd=io.ROOT, capture_output=True, text=True,
+                              env={**os.environ, **env, **aside_env})
+    p, theirs = set_aside.build_beside_main(place_id, run, own is None)
     lines = [x.strip() for x in (p.stdout + p.stderr).splitlines() if x.strip()]
-    bad = [f"build: {x}" for x in lines if x.startswith(f"{place_id}: ")]
+    bad = [f"build: {x}" for x in lines if x.startswith(f"{place_id}: ")] + theirs
+    for x in lines:
+        if x.startswith("main's: "):
+            print(x, flush=True)
     if p.returncode != 0:
         bad += [f"build failed ({p.returncode}): {x}" for x in lines[-10:]]
     return bad

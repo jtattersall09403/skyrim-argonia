@@ -282,12 +282,13 @@ def whole_checks(paths: list[str], base: str) -> bool:
     kept_f = Path(_git("rev-parse", "--absolute-git-dir")) / "whole-draft.json"
     kept = json.loads(kept_f.read_text()) if kept_f.exists() else {}
     ok = True
+    os.environ["ARGONIA_LANE_BASE"] = base   # a neighbour's failure is main's when it fails there too (tools/places/set_aside.py)
     for pid, why in owes_whole_check(paths, base).items():
         tree = _git("rev-parse", f"HEAD:newworld/places/{pid}")
         if kept.get(pid) == tree:
             print(f"land gate: whole draft check {pid}: these files passed it already")
             continue
-        print(f"land gate: {pid}: {why}: its whole draft check, every neighbour written with it", flush=True)
+        print(f"land gate: {pid}: {why}: its whole draft check, the places that share its cells or its walking mesh with it", flush=True)
         if step(f"whole draft check {pid}", [_py(), "-m", "tools.places", "draft", "check", pid],
                 f"python -m tools.places draft check {pid}, and cure what it names (skill place-check, step 1)"):
             kept[pid] = tree

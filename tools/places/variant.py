@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import shutil
 import sys
 from pathlib import Path
@@ -27,6 +28,15 @@ ROOT = Path(__file__).resolve().parents[2]
 PLACES = ROOT / "newworld" / "places"
 AUTOSAVES = ROOT / "out" / "places" / "autosave"
 PREVIOUS = "previous"
+
+
+# places left out of this process's world, comma separated: a neighbour whose own build fails on main is set aside, so a
+# place beside it is still built and checked (tools/places/set_aside.py)
+SET_ASIDE_ENV = "ARGONIA_PLACES_SET_ASIDE"
+
+
+def set_aside() -> set[str]:
+    return {x for x in os.environ.get(SET_ASIDE_ENV, "").split(",") if x}
 
 
 def is_variant(place_id: str) -> bool:
@@ -53,10 +63,11 @@ def variant_id(place_id: str, name: str) -> str:
 
 
 def game_places(places: Path | None = None) -> list[str]:
-    """Every drafted place the game and the gate know: each folder with a place.json, never a variant."""
-    root = Path(places or PLACES)
+    """Every drafted place the game and the gate know: each folder with a place.json, never a variant, nor a place set
+    aside in this process."""
+    root, aside = Path(places or PLACES), set_aside()
     return sorted(d.name for d in root.iterdir()
-                  if (d / "place.json").exists() and not is_variant(d.name)) if root.is_dir() else []
+                  if (d / "place.json").exists() and not is_variant(d.name) and d.name not in aside) if root.is_dir() else []
 
 
 def place_folders(places: Path | None = None) -> list[Path]:

@@ -357,7 +357,7 @@ def cure_mains(pid: str, judged: set[str], ids: set[str], found: list[str], stat
             open_.pop(norm(r["finding"]), None)
         else:
             open_[norm(r["finding"])] = r
-    gone = [r for k, r in open_.items() if k not in now and (ids & set(named.findall(r["finding"])) or r.get("rule") == "stock")
+    gone = [r for k, r in open_.items() if k not in now and (ids & set(named.findall(r["finding"])) or r.get("rule") in ("stock", "build"))
             and r.get("rule", rule_of(r["finding"])) in judged]
     with led.open("a") as fh:
         for r in gone:

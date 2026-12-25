@@ -36,6 +36,7 @@ import re
 import subprocess
 import sys
 import time
+import traceback
 from pathlib import Path
 
 import numpy as np
@@ -481,6 +482,47 @@ def held_code(shard: Path | None) -> str | None:
         return json.loads(((shard or Path("/nonexistent")) / "keyparts.json").read_text()).get("code")
     except (OSError, ValueError, AttributeError):
         return None
+
+
+def key_suffix(pid: str, root: Path, no_navmesh: bool) -> str:
+    """What a plan's key ends with: made without a navmesh, or without a neighbour of its walking mesh or its ground that
+    was set aside, so such a plan never stands for a whole one, nor a whole one for it."""
+    from tools.places import navgroup, neighbour_land, variant
+    end = ":nonav" if no_navmesh else ""
+    aside = variant.set_aside() - {pid}
+    if not aside:
+        return end
+    held = os.environ.pop(variant.SET_ASIDE_ENV)
+    try:
+        gone = aside & {*navgroup.group(pid, root, NAV_RING), *neighbour_land.ground_group(pid, root)}
+    finally:
+        os.environ[variant.SET_ASIDE_ENV] = held
+    return end + (f":without.{'+'.join(sorted(gone))}" if gone else "")
+
+
+def membership_moved(pid: str, root: Path, shard: Path) -> bool:
+    """Whether a plan was made with other neighbours set aside than are now (key_suffix)."""
+    try:
+        held = (shard / "key.txt").read_text()
+    except OSError:
+        return False
+    return (held.partition(":without.")[2] or "") != key_suffix(pid, root, False).partition(":without.")[2]
+
+
+class NeighbourFailed(RuntimeError):
+    """The build of a place this run did not name failed: which place, and its own error in one line."""
+
+    def __init__(self, pid: str, why: str):
+        super().__init__(f"{pid}: {why}")
+        self.pid, self.why = pid, why
+
+
+PLAN_FAILED = "PLAN FAILED "     # `PLAN FAILED <place>: <its error>`: the line a failed plan ends with (set_aside reads it)
+NEIGHBOUR_RC = 3                 # the build's exit when the place that failed is one it did not name
+
+
+def error_line(e: BaseException) -> str:
+    return " ".join(f"{type(e).__name__}: {e}".split())
 
 
 def key_stands(held: str | None, pdir: Path, world_key: str, suffix: str = "", shard: Path | None = None,
@@ -2819,10 +2861,13 @@ def neighbour_inputs(q: str, places: Path, out: Path) -> dict:
         import subprocess
         r = subprocess.run([sys.executable, "-c", "import sys; from pathlib import Path; from tools.places import build as B; "
                             "B.neighbour_inputs(sys.argv[1], Path(sys.argv[2]), Path(sys.argv[3]))", q, str(places), str(out)],
-                           env={**os.environ, "ARGONIA_NAV_INPUTS_CHILD": "1"}, cwd=str(ROOT))
+                           env={**os.environ, "ARGONIA_NAV_INPUTS_CHILD": "1"}, cwd=str(ROOT), stderr=subprocess.PIPE, text=True)
+        print(r.stderr or "", end="", file=sys.stderr, flush=True)
         got, where = navgroup.find_inputs(q, files, [out])
         if r.returncode == 0 and got is not None:
             return got
+        if r.returncode == 1 and (r.stderr or "").strip():   # its own error, which a second plan would only meet again
+            raise NeighbourFailed(q, r.stderr.strip().splitlines()[-1].strip())
         log(f"navmesh group: {q}'s inputs child failed (rc {r.returncode}): planning them in this process")
     was = list(PROBLEMS), dict(STEP_TIMES), INPUTS_ONLY[0], NAV_INPUTS[0]
     INPUTS_ONLY[0] = True
@@ -3527,7 +3572,7 @@ def shared_shard(pid: str, pdir: Path, out: Path, no_navmesh: bool, code_free: b
         try:
             held = (src / "key.txt").read_text()
             was = json.loads((src / "world.json").read_text())
-            if key_stands(held, pdir, world_stamp(pid, was["cells"])["key"], ":nonav" if no_navmesh else "", src,
+            if key_stands(held, pdir, world_stamp(pid, was["cells"])["key"], key_suffix(pid, pdir.parent, no_navmesh), src,
                           code_free) is None:
                 continue
             if not ids_stand(pdir, src):   # planned on other form ids than the place's now
@@ -3602,6 +3647,8 @@ def alone_here(a) -> bool:
     (the main tree, the shared test's tree, the play machine's update) writes the merged plugin. 2026-12-19: South Watch alone wrote at 1.41 GB, inside the merged plugin at 3.87 to 4.67 GB."""
     if getattr(a, "whole_plugin", False) or os.environ.get("ARGONIA_PLACES_WHOLE") == "1":
         return False
+    if getattr(a, "alone", False):   # a draft check's, whatever tree it runs in
+        return True
     return os.environ.get("ARGONIA_PLACES_ALONE") == "1" or "/.claude/worktrees/" in str(ROOT.resolve())
 
 
@@ -3610,6 +3657,8 @@ def plan_elsewhere(q: str, out: Path, root: Path) -> Path | None:
     out dir does not see), main's or the shared test's."""
     from tools.places import navgroup
     files = built_files(root / q)
+    if ":without." in key_suffix(q, root, False):   # those plans hold the neighbour this run set aside
+        return None
     return next((o / "shards" / q for o in (OUT, navgroup.MAIN_OUT, navgroup.READY_OUT)
                  if o.resolve() != out.resolve() and (o / "shards" / q / "plan.json").exists()
                  and _read_json(o / "shards" / q / "files.json") == files), None)
@@ -3675,7 +3724,10 @@ def with_stale_members(out: Path, root: Path, ids: list[str]) -> list[str]:
     for pid in ids:
         for q in navgroup.group(pid, root, NAV_RING):
             sh = out / "shards" / q
-            if q not in got and (sh / "plan.json").exists() and not world_stands(q, sh):
+            if q not in got and (sh / "plan.json").exists() and membership_moved(q, root, sh):
+                log(f"build: {q} is in {pid}'s navmesh group and its plan was made with other neighbours set aside: planned here too")
+                got.append(q)
+            elif q not in got and (sh / "plan.json").exists() and not world_stands(q, sh):
                 log(f"build: {q} is in {pid}'s navmesh group and its plan reads world records a rebuild moved: planned here too")
                 got.append(q)
             elif q not in got and not (sh / "plan.json").exists() and (root / q / "place.json").exists() \
@@ -3689,6 +3741,42 @@ def with_stale_members(out: Path, root: Path, ids: list[str]) -> list[str]:
                 log(f"build: {q}'s ground meets {pid}'s and its plan was made on other paths or paint than are there now: planned here too")
                 got.append(q)
     return got
+
+
+def beside(out: Path, root: Path, ids: list[str]) -> list[str]:
+    """The named places and each other place that writes a cell one of them writes, when no plan of its present files
+    stands here or in another tree: the write compares the two in that cell, so it is planned here. The plans that do
+    stand of the places within reach (the checks' own ring, with_neighbours) are brought into `out`; a place farther off
+    is neither read nor planned."""
+    from tools.places import navgroup, neighbour_land, variant
+    cells = {p: navgroup.place_cells(root / p) | neighbour_land.ground_cells(root / p) for p in {*variant.game_places(root), *ids}}
+    got, r = list(ids), NAV_RING + 4
+    mine = set().union(*(cells[p] for p in ids))
+    for q in sorted(set(cells) - set(ids)):
+        if not any(abs(x - a) <= r and abs(y - b) <= r for x, y in cells[q] for a, b in mine):
+            continue
+        sh = out / "shards" / q
+        if (sh / "plan.json").exists() and _read_json(sh / "files.json") != built_files(root / q):
+            (sh / "plan.json").unlink()   # of other files: its ground would be compared as it no longer is
+        unnamed_from_elsewhere(q, root, out, ids)
+        if (sh / "plan.json").exists() and world_stands(q, sh) and not membership_moved(q, root, sh):
+            continue
+        if cells[q] & mine:
+            log(f"build: {q} writes {len(cells[q] & mine)} of the same cells and no plan of its present files stands: planned here too")
+            got.append(q)
+        else:
+            log(f"build: {q} is within reach, shares no cell and has no standing plan: left out")
+    return got
+
+
+def torn_for(shards: list[str], root: Path, named) -> tuple[list[str], list[str]]:
+    """(the torn cells a named place writes, those between two others): a lane's write answers for the first alone."""
+    every = torn_ground(shards, root)
+    if not every:
+        return [], []
+    by = {Path(s).parent.name: s for s in shards}
+    mine = [t for p in named if p in by for q in by if q != p for t in torn_ground([by[p], by[q]], root)]
+    return list(dict.fromkeys(mine)), [t for t in every if not any(re.search(rf"(: | and ){re.escape(p)} ", t) for p in named)]
 
 
 def with_neighbours(out: Path, named, places) -> list[str]:
@@ -3801,6 +3889,8 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--no-navmesh", action="store_true")
     ap.add_argument("--whole-plugin", action="store_true", help="in a lane, write every place (a lane writes its named "
                     "places and their neighbours alone)")
+    ap.add_argument("--alone", action="store_true", help="write the named places and those whose cells reach theirs, "
+                    "whatever tree this is (a draft check's build)")
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--keep-going", action="store_true", help="build despite problems (they are still listed): to see what else fails")
     ap.add_argument("--plan", action="store_true", help="plan only (no navmesh, no plugin): list every problem, exit 1 if any")
@@ -3824,7 +3914,9 @@ def main(argv: list[str]) -> int:
         print("a place on an isle cannot be built into the layer plugin yet: " + ", ".join(isle), file=sys.stderr)
         return 2
     if a.places:
-        ids = with_stale_members(Path(a.out), root, list(ids))
+        ids = with_stale_members(out, root, list(ids))
+        if a.alone and alone_here(a):
+            ids = beside(out, root, ids)
     build_tool()
     world_sha = sha256(WORLD_ESM)
     report = {"remade_this_run": {}, "world_sha256": world_sha}
@@ -3837,7 +3929,7 @@ def main(argv: list[str]) -> int:
         was = None if a.force or a.plan or not (shard / "world.json").exists() else json.loads((shard / "world.json").read_text())
         kp = shard / "key.txt"
         key = was and kp.exists() and key_stands(kp.read_text(), pdir, world_stamp(pid, was["cells"])["key"],
-                                                 ":nonav" if a.no_navmesh else "", shard)
+                                                 key_suffix(pid, root, a.no_navmesh), shard)
         if key and (shard / "plan.json").exists() and not ids_stand(pdir, shard):
             log(f"build {pid}: its form ids changed since its plan (another hand renumbered one): planned again")
             key = None
@@ -3858,7 +3950,15 @@ def main(argv: list[str]) -> int:
             continue
         t1 = time.time()
         PROBLEMS.clear()
-        plan = plan_place(pid, pdir, out, a.no_navmesh or a.plan, plan_only=a.plan)
+        try:
+            plan = plan_place(pid, pdir, out, a.no_navmesh or a.plan, plan_only=a.plan)
+        except (Exception, SystemExit) as e:
+            who, why = (e.pid, e.why) if isinstance(e, NeighbourFailed) else (pid, error_line(e))
+            print(f"{PLAN_FAILED}{who}: {why}", flush=True)
+            if not a.places or who in a.places:
+                raise
+            traceback.print_exc()
+            return NEIGHBOUR_RC
         if PROBLEMS or a.plan:
             for m in PROBLEMS:
                 print(f"{pid}: {m}")
@@ -3880,7 +3980,7 @@ def main(argv: list[str]) -> int:
         (shard / IDS_FILE).write_text(ids_digest(pdir))         # the form ids it was made with (ids_stand)
         atomic_json(shard / "keyparts.json", key_parts(pdir, world["key"]))   # what its key was made of (plan_why)
         atomic_json(shard / "code.json", code_files())
-        kp.write_text(place_key(pdir, world["key"]) + (":nonav" if a.no_navmesh else ""))
+        kp.write_text(place_key(pdir, world["key"]) + key_suffix(pid, root, a.no_navmesh))
         report["remade_this_run"][pid] = {"rebuilt": True, "plan_s": round(time.time() - t1, 1), "notes": plan["notes"]}
         log(f"build {pid}: planned in {time.time() - t1:.1f} s; {len(plan['refs'])} refs, {len(plan['interiors'])} interiors, "
             f"{len(plan['land'])} land cells, {len(plan['clear'])} cleared, {len(plan['navmesh']['navm'])} navmeshes")
@@ -3903,7 +4003,12 @@ def main(argv: list[str]) -> int:
         from tools.places import navgroup
         members = set().union(*(navgroup.group(pid, root, NAV_RING) for pid in ids)) - set(ids)
         shards = [navmesh_only_shard(out, Path(s)) if Path(s).parent.name in members else s for s in shards]
-    if bad := torn_ground(shards, root):   # one LAND a cell: the last plan written would put its own ground there
+    bad = torn_ground(shards, root) if not a.alone else []
+    if a.alone:
+        bad, others = torn_for(shards, root, a.places or ids)
+        for t in others:
+            print(f"main's: {t}", flush=True)
+    if bad:   # one LAND a cell: the last plan written would put its own ground there
         raise SystemExit(f"write: {len(bad)} land cells two places write differently, e.g. {'; '.join(bad[:3])}: build "
                          "those places again (their plans were made on other place files), then write")
     esp = out / "plugin" / PLUGIN
@@ -3919,7 +4024,8 @@ def main(argv: list[str]) -> int:
     # quests name it by that id, in plugins built at other times (2026-12-23: a fast update of Gideon renumbered 1,240 and
     # every new game crashed on a Helstrom wardrobe whose base had become a keyword). A lane's plugin adds none
     copy_ids = root / COPY_IDS
-    kept = ["--ids-kept"] if alone_here(a) else []
+    # (a draft check's write gives them, as the lane commits them: only a tree that writes alone by itself does not)
+    kept = ["--ids-kept"] if alone_here(argparse.Namespace(whole_plugin=a.whole_plugin)) else []
     wk = write_key(esp, shards, world_sha, copy_ids)
     wkp = esp.parent / "write.key"
     if not a.force and esp.exists() and wkp.exists() and wkp.read_text() == wk:
