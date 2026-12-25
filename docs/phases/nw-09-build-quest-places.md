@@ -27,4 +27,4 @@ Include some between-place NPC encounters relevant to these places (research Mor
 
 - Teku-Sul Spire's draft makes the Root's chamber and the Eye of Argonia with its plinth, and returns the owner's checks (A9, A14) to the lead to post on #94, with the overgrown Xanmeer trial if no earlier Xanmeer has had it (A13): `place-plan` step 3 lists them from the record; the banners of Rainbreaker Keep, Bramman's Watch, Marque Landing and Blackrose Prison (A6); signs and the room kit as in nw-08 (A7, A15). The rows are in [nw-art](nw-art.md).
 
-What the main quest waits on, place by place: [quests 8 to 19](mq8-to-end-handover.md); quest 7: [its own page](mq7-to-thorn-handover.md).
+What the main quest waits on, place by place: [quests 8 to 19](mq8-to-end-handover.md), not current work (owner, 2026-12-25: up to the end of main quest 7); quest 7: [its own page](mq7-to-thorn-handover.md).

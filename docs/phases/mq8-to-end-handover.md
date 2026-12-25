@@ -1,5 +1,7 @@
 # Main quests 8 to 19: what waits on the places
 
+**Not current work.** The work in hand ends with main quest 7 (owner, chat, 2026-12-25: "Your responsibility is to deliver up to the end of main quest 7 (the one that goes to the pale harvest), not the whole game!"). Nothing on this page is begun until he asks; it stays for when he does.
+
 The records, reviews, paper runs and lines of quests 8 to 19 are done (`newworld/story/quests/main/mn08.yaml` to `mn19.yaml`). Their game files
 wait on the places below. What each place must have, as a player would see it, is in one table: "What each quest needs of its places" in
 [main-plot](../../story/design/quests/lines/main-plot.md); the place studio and the place's brief show each place its rows. Each spot's own
