@@ -449,6 +449,19 @@ def test_what_may_be_left_out_gives_way_to_a_work_place():
     assert furnish.stood_in_the_way({"chest": "nobody has the 0.91 m to stand at it (-y: late)"}, seated) == {}      # its chair would go with it
 
 
+def test_a_jar_that_shuts_a_bed_in_is_left_out_with_what_stands_by_it():
+    """Thorn's TearFactors_1: two jars stood in the only way in to the second bed, the kit's check said "no way" and no more, and the whole room was held back."""
+    from tools.places.placing import furnish
+    rows = [{"id": "bed-b", "role": "bed", "put": {"against": "w1"}}, {"id": "jar-a", "role": "store", "put": {"against": "w3"}}, {"id": "jar-b", "role": "store", "put": {"at": "jar-a", "side": "left"}},
+            {"id": "rack", "role": "store", "put": {"against": "w3"}}, {"id": "stool", "role": "seat", "put": {"at": "rack"}}, {"id": "far", "role": "store", "put": {"against": "w4"}}]
+    posed = {"bed-b": [2, 1.5, 0], "jar-a": [1.1, 0, 0], "jar-b": [1.6, 0.2, 0], "rack": [2, 0, 0], "far": [9, 0, 0]}
+    said = {"bed-b": "nobody can lie down in it (+x: no way; -x: the building)"}
+    ask = lambda less: {} if "jar-a" in less else said
+    assert furnish.shuts_in(said, rows, posed, ask) == {"jar-a": "bed-b", "jar-b": "bed-b"}        # the rack has a seat at it and stays
+    assert furnish.shuts_in(said, rows, posed, lambda less: said) == {}                               # nothing goes where nothing opens the way
+    assert furnish.shuts_in({"jar-a": "nobody has the 0.91 m to stand at it (-y: no way)"}, rows, posed, ask) == {}
+
+
 def test_a_shelf_of_pots_stays_one_of_pots_and_no_bottle_is_sold_off_the_floor(monkeypatch):
     from tools.places.placing import furnish
     monkeypatch.setattr(furnish, "size", lambda b: (0.2, 0.2, 0.8 if b == "tall" else 0.1))

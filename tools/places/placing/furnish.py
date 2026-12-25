@@ -33,6 +33,7 @@ GROWN = 0.4          # m: a selling top is dressed to its slab's own edge, which
 SLAB = 0.16          # m: less than this over a level is no shelf
 STEPPED = 1.0        # m: a stand of shelves lower than this is seen from over it and set out as a counter is
 OPEN = ("King of the Murkmire.esp:08EADD", "ware:DeepBasket", "ware:OpenCrate")      # what is seen into from above
+SHUT_IN = 2.2      # m: how near a bed or a work place a jar stands that shuts it in (a bed's half length and a body's way past)
 MUST = ("bed", "station")      # what a room is not written without where its builder said `must`, and any bed; another `must` is owed, and the rest stands
 
 
@@ -47,9 +48,9 @@ def kit_put(folder: Path):
     return quicker.quicken(m)
 
 
-def out_of_reach(folder: Path, record: dict, furnish: dict, solids: list, pieces: dict, drawn=None) -> dict:
+def out_of_reach(folder: Path, record: dict, furnish: dict, solids: list, pieces: dict, drawn=None, posed: dict | None = None) -> dict:
     """{id: words} of the beds, seats and work places nobody can come to and use, by the kit's own check run here again:
-    a builder who hands over past his check is told the same thing by the intake."""
+    a builder who hands over past his check is told the same thing by the intake. `posed` is told where each thing stood."""
     import copy
     f = next(p / "kits/core/furnish/check.py" for p in folder.resolve().parents if (p / "kits/core/furnish/check.py").exists())
     sys.path.insert(0, str(f.parents[1]))
@@ -58,9 +59,12 @@ def out_of_reach(folder: Path, record: dict, furnish: dict, solids: list, pieces
         m = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(m)
         quicker.quicken(sys.modules[m.Boxes.__module__])
-        faults = m.check(copy.deepcopy(record), copy.deepcopy(furnish), solids, dict(pieces=pieces, digest=furnish.get("table")), **({} if drawn is None or "drawn" not in m.check.__code__.co_varnames else {"drawn": drawn}))[0]
+        his = copy.deepcopy(furnish)
+        faults = m.check(copy.deepcopy(record), his, solids, dict(pieces=pieces, digest=furnish.get("table")), **({} if drawn is None or "drawn" not in m.check.__code__.co_varnames else {"drawn": drawn}))[0]
     finally:
         sys.path.remove(str(f.parents[1]))
+    if posed is not None:
+        posed.update({r["id"]: r["pose"] for r in his["things"] if r.get("pose")})
     return {i: w for i, w in faults if w.startswith("nobody ")}
 
 
@@ -626,6 +630,38 @@ def stood_in_the_way(faults: dict, rows: list) -> dict:
     return {i: at for at, w in faults.items() for i in re.findall(r": ([\w-]+)", w) if i in free and (at not in late or i in late)}
 
 
+def shuts_in(faults: dict, rows: list, posed: dict, ask) -> dict:
+    """{a thing: what of} for the jars, baskets and hangings that shut a bed or a work place in: the kit's check says only "no way"
+    and names nothing. `ask` is the check run again without some of them; the nearest one that alone opens the way is left out, or
+    else all that stand near. What stands by a thing left out goes with it."""
+    out: dict = {}
+    small = {r["id"] for r in rows if not needed(r) and not r.get("must") and r.get("role") in ("goods", "dressing", "store")}
+    by: dict = {}
+    for r in rows:
+        for v in (r.get("put") or {}).values():
+            for n in v if isinstance(v, list) else [v]:
+                if isinstance(n, str) and n != r["id"]:
+                    by.setdefault(n, set()).add(r["id"])
+
+    def whole(i):          # it and all that stands by it or lies on it, or nothing where a bed or a seat would go too
+        got, todo = set(), [i]
+        while todo:
+            if (n := todo.pop()) not in got:
+                got.add(n)
+                todo += by.get(n, ())
+        return got if got <= small else set()
+    for at, w in faults.items():
+        if "no way" not in w or at not in posed or not any(r["id"] == at and needed(r) for r in rows):
+            continue
+        far = {i: float(np.hypot(*np.subtract(posed[i][:2], posed[at][:2]))) for i in small if i in posed and abs(posed[i][2] - posed[at][2]) < 0.5}
+        near = [g for i in sorted(far, key=far.get) if far[i] < SHUT_IN and (g := whole(i))]
+        every = set().union(*near) if near else set()
+        if not every or at in ask(every | set(out)):
+            continue
+        out.update(dict.fromkeys(next((g for g in near if at not in ask(g | set(out))), every), at))
+    return out
+
+
 def looked_down_on(base: str) -> bool:
     """Whether the top of a stand of shelves is itself a counter: open above, low enough to see over and deep enough for two rows."""
     from . import lay as goods_
@@ -940,12 +976,19 @@ def take(place: str, room: str, folder: Path, out: Path, sheet: bool = True, eye
     sp = had.get("sp") or Space(scene.gather(place, room, layout.session_ops(place), without=set(house["replaces"]), his=True))
     part('the room read')
     walls = np.asarray(sp.scene.fabric, "f")          # the drawn walls, as his own check reads them: a box round a carved wall is thicker than the wall
-    unused = dict(had["unused"]) if not first else out_of_reach(folder, record, furnish, solids, table, walls)
+    posed: dict = {}
+    unused = dict(had["unused"]) if not first else out_of_reach(folder, record, furnish, solids, table, walls, posed)
     unused_first = dict(unused)
     if clear := stood_in_the_way(unused, rows):
         rows = [r for r in rows if r["id"] not in clear]
         back.update({i: f"left out: it stood where people use {at}" for i, at in clear.items()})
         unused = {} if not first else out_of_reach(folder, record, dict(furnish, things=[r for r in furnish["things"] if r["id"] not in clear]), solids, table, walls)
+    ask = lambda less: out_of_reach(folder, record, dict(furnish, things=[r for r in furnish["things"] if r["id"] not in {*clear, *less}]), solids, table, walls)
+    shut = had["shut"] if not first else shuts_in(unused, rows, posed, ask)
+    if shut:
+        rows = [r for r in rows if r["id"] not in shut]
+        back.update({i: f"left out: it shut {at} in" for i, at in shut.items()})
+        unused = {i: w for i, w in unused.items() if i not in shut and i not in shut.values()}
     world = had.get("world") or Drawn(sp.fab_rays, put.Boxes(solids))
     if first and sp.scene.fabric_solid is not None:
         from .geom import Rays
@@ -1020,7 +1063,7 @@ def take(place: str, room: str, folder: Path, out: Path, sheet: bool = True, eye
     full = run.place_layout(place, room, asked, out, after=after, read=(sp, set(house["replaces"])))
     part("eyes")
     if not every and any(r["result"] != "PLACED" and gives.may_move(q) for q in rows for r in full["things"] if r["id"] == q["id"]):
-        return take(place, room, folder, out, sheet, eyes, every=True, had=dict(sp=sp, unused=unused_first, put=put, world=world, tops=found))
+        return take(place, room, folder, out, sheet, eyes, every=True, had=dict(sp=sp, unused=unused_first, shut=shut, put=put, world=world, tops=found))
     by, was = {r["id"]: r for r in full["things"]}, {r["id"]: r for r in rows if not r.get("more")}
     odd += [f"give-book: {b} found no place on '{at}'" for at, b in books.items()
             if by.get(f"{at}~0.0.0", {}).get("result") != "PLACED"]
