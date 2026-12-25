@@ -131,6 +131,20 @@ def test_a_desk_clear_of_a_walls_skirting_by_its_triangles_is_no_cut_and_one_thr
     assert not cut(44.0) and cut(24.0)
 
 
+def test_a_walls_board_let_into_its_post_is_no_cut_and_a_shelf_or_a_bed_in_it_is():
+    """Helstrom's boarded rooms, 2026-12-25: 2,679 findings were a board, a post and a rail of one wall built through one another."""
+    from tools.places import shape
+    t = box((-20, -20, 0), (20, 20, 40))
+    shape.register("t_cube", t.reshape(-1, 3), np.arange(len(t) * 3).reshape(-1, 3))
+
+    def cut(kind, edid):
+        ps = [{**piece("t_cube", k, e, x), "id": n, "lo": [x - 20, -20, 0], "hi": [x + 20, 20, 40]}
+              for n, k, e, x in (("a", "static", "PlatformPillar01", 0), ("b", kind, edid, 15))]
+        return bool(interiors.bleeders(ps))
+    assert not cut("static", "PlankWall03B") and not cut("building", "PlankWall03B") and not cut("static", "Woodbeam01")
+    assert cut("static", "WallShelf01") and cut("furniture", "PlankBed") and cut("static", "Barrel01")
+
+
 def test_a_caller_that_asks_of_its_own_things_is_not_answered_for_others():
     from tools.places import shape
     t = box((-20, -20, 0), (20, 20, 40))

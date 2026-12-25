@@ -87,6 +87,17 @@ def soft(p: dict) -> bool:
 FRAME = re.compile(r"doorway|doorframe|door_?frame|frame", re.I)
 
 
+STANDS_IN = re.compile(r"shel(f|ves)|candle|lantern|lamp|sconce|rack|table|bench|stool|sign|banner|key", re.I)
+
+
+def joined(a: dict, b: dict) -> bool:
+    """Two pieces of the room's own making let into each other: a wall's boards, posts, rails and beams (the names
+    furniture_kit reads a maker's shell by) are built through one another. A thing standing in the room is neither."""
+    from tools.places import furniture_kit
+    return all(p.get("kind") in ("static", "building") and furniture_kit.SHELL.search(p.get("edid") or "")
+               and not STANDS_IN.search(p.get("edid") or "") for p in (a, b))
+
+
 def in_its_frame(a: dict, b: dict) -> bool:
     """A door set in a doorway or door frame: the door sits inside its frame by design, as Skyrim sets every door."""
     return any(x.get("kind") == "door" and FRAME.search(_edid(y)) for x, y in ((a, b), (b, a)))
@@ -396,7 +407,7 @@ def bleeders(pieces: list[dict], margin: float = BLEED, of: set | None = None, f
                 continue
             seen.add(frozenset((a["id"], b["id"])))
             pb = shape.posed(b)
-            if shape.boxes_apart(pa, pb) or in_its_frame(a, b) or tucks(a, b):
+            if shape.boxes_apart(pa, pb) or in_its_frame(a, b) or joined(a, b) or tucks(a, b):
                 continue
             depth = max(cut_depth(pa, pb, margin), cut_depth(pb, pa, margin) if b not in walls else 0.0)
             if depth <= margin or (depth <= shape.CELL and _skins_apart(a, b)):
