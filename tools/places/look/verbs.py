@@ -1762,6 +1762,14 @@ def owner_note_text(place: str, note_id: str, pdir) -> str:
     return ""
 
 
+def save_text(save: dict) -> str:
+    """The save's file: its heads, then one operation to a line, so a great room's furnishing is half a megabyte and a
+    change of one thing is one line of a diff."""
+    ops = ",\n".join("  " + json.dumps(op, ensure_ascii=False, separators=(",", ":")) for op in save["ops"])
+    head = json.dumps({k: v for k, v in save.items() if k != "ops"}, indent=1, ensure_ascii=False)
+    return f'{head[:-2]},\n "ops": [\n{ops}\n ]\n}}\n'
+
+
 def write_agent_save(place: str, strokes: list[list[dict]], why: str, places=None, bundles=None,
                      answers: str | None = None, lead: str | None = None) -> dict:
     """Strokes of ref ops written into the committed place files as one agent's draft-edit save (the path of `look
@@ -1795,7 +1803,7 @@ def write_agent_save(place: str, strokes: list[list[dict]], why: str, places=Non
                                        edits.bundle_source(bundles or (data_out() / "bundles")), owner_touches(pdir))
     edits.write_place(pdir, out, keep_same=True)
     ad.mkdir(exist_ok=True)
-    (ad / f"{sid}.json").write_text(json.dumps(save, indent=1) + "\n")
+    (ad / f"{sid}.json").write_text(save_text(save))
     got = {"save": str(ad / f"{sid}.json"), "ops": n, "strokes": len({op["stroke"] for op in ops}),
            "left_for_owner": left,
            "answered": [a for a in (out["place"].get("agent_answers") or []) if a["save"] == sid]}
