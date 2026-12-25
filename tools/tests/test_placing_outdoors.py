@@ -303,3 +303,22 @@ def test_a_spaces_survey_is_kept_small_and_an_older_plain_one_still_read(tmp_pat
     assert st.read("survey").shape == (1_000_000,)
     st.key = "k2"
     assert st.read("survey") is None
+
+
+def test_a_kits_own_flame_is_no_body_for_the_pot_that_hangs_in_it():
+    """2026-12-25: a stew pot was refused over its hearth, since the flame's two crossed cards were read as the kit's stone."""
+    from types import SimpleNamespace
+
+    import pytest
+    import shapely as sh
+    from tools.places import assets
+    from tools.places.placing import outdoors
+    if not hasattr(assets, "mesh_info"):
+        pytest.skip("no meshes on this machine")
+    m = [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
+
+    def key(edids):
+        P = [dict(id=f"p.{i}", kind="other", edid=e, model="x/none.nif", kit={}, m=m) for i, e in enumerate(edids)]
+        sc = SimpleNamespace(pieces=P, world=[], refs={p["id"]: dict(kit=dict(id="k")) for p in P}, ground=SimpleNamespace(height=lambda x, y: 0.0))
+        return outdoors.Stored("p", dict(space="s"), sc, np.zeros(3), np.full(3, -5.0), np.full(3, 5.0), sh.box(-1, -1, 1, 1)).key
+    assert key(["ARGHearth", "FXfireWithEmbersLight"]) == key(["ARGHearth"]) != key([])
