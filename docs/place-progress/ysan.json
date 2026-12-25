@@ -1,61 +1,62 @@
 {
  "place": "ysan",
- "at": "2026-12-24T20:30:13Z",
- "by": "read from the ledgers of 24 December",
+ "at": "2026-12-25T00:48:41Z",
+ "by": "people ad6072d2f627321f0",
  "items": {
   "outside": {
-   "pct": 85,
-   "why": "taken in; nine yards furnished",
-   "from": "~/.argonia/state/ysan-dec24.md:7",
-   "at": "2026-12-24T20:30:13Z"
+   "pct": 90,
+   "why": "the reshaped giant, turned head, awning, haulways and 64 plants taken in at kit 4bf7a23c",
+   "at": "2026-12-25T00:22:42Z"
   },
   "rooms": {
-   "pct": 80,
-   "why": "the drowned hall and the head room, doors paired",
-   "from": "~/.argonia/state/ysan-dec24.md:8",
-   "at": "2026-12-24T20:30:13Z"
+   "pct": 90,
+   "why": "head's room and drowned hall in, doors paired",
+   "at": "2026-12-24T23:23:11Z"
   },
   "furnishing": {
-   "pct": 90,
-   "why": "stated as done: all furnishing placed",
-   "from": "newworld/places/ysan/STATE.md:5",
-   "at": "2026-12-24T20:30:00Z"
+   "pct": 88,
+   "why": "all rooms and yards furnished; the drowned hall, a flooded ruin, is barer than a hall",
+   "at": "2026-12-24T23:23:11Z"
   },
   "people": {
-   "pct": 80,
-   "why": "seven people with beds and days",
-   "from": "~/.argonia/state/ysan-dec24.md:10",
-   "at": "2026-12-24T20:30:13Z"
+   "pct": 90,
+   "why": "seven with beds and days",
+   "at": "2026-12-24T23:23:11Z"
   },
   "stock": {
-   "pct": 80,
-   "why": "the stock list is written",
-   "from": "~/.argonia/state/ysan-dec24.md:11",
-   "at": "2026-12-24T20:30:13Z"
+   "pct": 90,
+   "why": "stock rules 0 breaks",
+   "at": "2026-12-24T23:23:11Z"
   },
   "quests": {
-   "pct": 95,
-   "why": "marker and diver placed",
-   "from": "~/.argonia/state/ysan-dec24.md:9",
-   "at": "2026-12-24T20:30:13Z"
+   "pct": 90,
+   "why": "main quest 7's three spots on main",
+   "at": "2026-12-24T23:23:11Z"
   },
   "ground": {
-   "pct": 90,
-   "why": "stated as done: the land",
-   "from": "newworld/places/ysan/STATE.md:5",
-   "at": "2026-12-24T20:30:00Z"
+   "pct": 85,
+   "why": "laid again round the turned giant; walking mesh not yet built",
+   "at": "2026-12-24T23:23:11Z"
   },
   "records": {
-   "pct": 100,
-   "why": "16 of 16 promises met",
-   "from": "newworld/places/ysan/STATE.md:6",
-   "at": "2026-12-24T20:30:00Z"
+   "pct": 90,
+   "why": "promises pass",
+   "at": "2026-12-24T23:23:11Z"
   },
   "build": {
    "pct": 40,
-   "why": "its second round of checks was running",
-   "from": "~/.argonia/state/ysan-dec24.md:12",
-   "at": "2026-12-24T20:30:13Z"
+   "why": "waits on the kit's models; then walking mesh and four reaches",
+   "at": "2026-12-24T23:23:11Z"
+  },
+  "talk": {
+   "pct": 90,
+   "why": "seven people's lines and the shared answers written and linted, talk check 0; not yet in the scenes game file",
+   "at": "2026-12-25T00:48:41Z"
+  },
+  "law": {
+   "none": true,
+   "why": "no guard, no jail: a quarrel goes to Tsonac's elders",
+   "at": "2026-12-24T23:23:11Z"
   }
  }
 }

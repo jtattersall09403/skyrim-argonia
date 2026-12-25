@@ -1,7 +1,7 @@
 {
  "place": "imperial-ruin-m7-m61",
- "at": "2026-12-25T00:43:15Z",
- "by": "main-quest agent",
+ "at": "2026-12-25T00:49:12Z",
+ "by": "people ad6072d2f627321f0",
  "items": {
   "outside": {
    "pct": 95,
@@ -50,6 +50,11 @@
    "why": "built check 26 of 26",
    "from": "newworld/places/imperial-ruin-m7-m61/STATE.md:9",
    "at": "2026-12-24T11:00:00Z"
+  },
+  "talk": {
+   "none": true,
+   "why": "its five scavengers are always hostile, so nobody there talks",
+   "at": "2026-12-25T00:49:12Z"
   }
  }
 }
