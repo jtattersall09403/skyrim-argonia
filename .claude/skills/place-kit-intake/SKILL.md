@@ -190,11 +190,13 @@ steps of sections 2 to 7 that read them; a kit change never waits on a long run.
    "Wooden Door" (`own_bases.KIT_DOOR_COPY`, as the load order's winner has it).
 3. Everything a person walks on is solid, the paving with the rest: the game stands a person on what is solid, so over
    paving without collision they wade to the shins in it, and the walking mesh is cut on the land beneath. Once the
-   pieces are placed and the walking mesh is built, `python -m tools.kits.economy.walked <place[,place]>` (two minutes)
-   lists each piece under a walked point that has none, and `--write` gives it the shape people see, as flat stone
-   prisms, so the walking mesh is then cut on the paving. It also lists each bank steeper than a stair that rises from
-   where people walk: a town's ground meets a height with a wall or a stair, so a bank goes back to the kit agents, who
-   change the city's own code and export that change alone (`tools/changed.py` in the kit repository), taken in by
+   pieces are placed and the walking mesh is built, `python -m tools.kits.economy.walked <place[,place]>`
+   finds three things. A piece under a walked point that has no collision: `--write` gives it the shape people see, as
+   flat stone prisms, so the walking mesh is then cut on the paving. A floor nobody can see, where the walking mesh runs
+   over a kit solid with nothing drawn on it and no land of ours there (a doorway whose sill was never drawn): the piece
+   goes back to the kit agents with its spot, to draw the floor or take the solid back to its stone. A bank steeper than a
+   stair that rises from where people walk: a town's ground meets a height with a wall or a stair, so it goes back too. The
+   kit agents change the city's own code and export that change alone (`tools/changed.py` in the kit repository), taken in by
    `python -m tools.places.kit_intake changed <the folder it ran in> <place> [<place>=<Section>,...] --origin X Y
    --registration <the first ProjectDraft>/registration.json` (where the first transfer set each place off the city's plan) with
    every other row as it is: all the places the city was taken into in one run, each with the beginnings of its kit
@@ -574,9 +576,11 @@ Giovesse, South Watch) read one grid, so one formula gives every place the same 
    `lite.faces.backs(triangles, eyes)`, and its previews draw one side), and only its model is taken again.
    The same run looks at each street door's leaf from the step before it and lists a door that stands behind its own
    wall (`lite.leaves.hidden` is the kit's check, before it exports): the house is refused the same way.
-   In the kit's checkout `python kits/core/lite/walked.py <city>` walks a light kit's export: a drawn step with nothing
-   solid under it, or a solid that hangs in clear air over a walk, breaks our walking mesh there and goes back with its
-   spot; only that model's solids are made again, its look untouched.
+   In the kit's checkout `python kits/core/lite/walked.py <city>` walks a light kit's export, its outside and each room whose
+   models are in it. A drawn step with nothing solid under it, or a solid that hangs in clear air over a walk, breaks our
+   walking mesh there and goes back with its spot; only that model's solids are made again, its look untouched. A floor
+   nobody can see (a solid to stand on with nothing drawn) goes back with its spot too: a missing sill is drawn, and a
+   solid that stands out from its stone is made again.
 2. `python -m tools.places.kit_lights <place> --outside --write` gives every pane of lantern glass the glow Skyrim gives
    a lit window and sets Solitude's street light, brighter by night, at the glass of as many lanterns as can have one
    8.4 m or more from the next. The glass is the kit's texture for it (`--glass`, Gideon's `amber`). It fails on a

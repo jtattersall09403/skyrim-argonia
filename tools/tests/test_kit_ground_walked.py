@@ -1,4 +1,4 @@
-"""What people walk on in a kit city: it is solid, no bank rises from it, no land stands over it, its lanterns are lit."""
+"""What people walk on in a kit city: it is solid, it is drawn, no bank rises from it, no land stands over it, its lanterns are lit."""
 import numpy as np
 
 from tools.kits.economy import walked as W
@@ -28,6 +28,34 @@ def test_a_bank_where_people_walk_is_found_and_a_ramp_or_a_wall_is_not():
     found = lambda k: W.banks([({}, Path("a.nif"))], [_sheet(lambda x, y: k * x)], foot)   # noqa: E731
     assert len(found(1.2)) == 1 and not found(.5) and not found(6.)
     assert not W.banks([({}, Path("ARGTsoRockSplitA.nif"))], [_sheet(lambda x, y: 1.2 * x)], foot)      # a boulder's side
+
+
+def _slab(x0, x1, y0=0., y1=4.):
+    """A solid floor, its top at nought, .3 thick."""
+    a, b, c, d = (x0, y0), (x1, y0), (x1, y1), (x0, y1)
+    top = np.array([[[*a, 0], [*b, 0], [*c, 0]], [[*a, 0], [*c, 0], [*d, 0]]], float)
+    return np.concatenate([top, top[:, ::-1] - [0, 0, .3]])
+
+
+def _doorway(sill, solid):
+    """Two rooms and the sill between them, .6 deep and 1.4 wide: the drawn and the solid of each, and the way cut on it all."""
+    none, door = np.zeros((0, 3, 3)), _slab(4, 4.6, 1.3, 2.7)
+    ways = [np.concatenate([_slab(.3, 3.7, .3, 3.7)[:2], _slab(3.7, 4.9, 1.6, 2.4)[:2], _slab(4.9, 8.3, .3, 3.7)[:2]])]
+    return ways, [_slab(0, 4), _slab(4.6, 8.6), door if sill else none], [_slab(0, 4), _slab(4.6, 8.6), door if solid else none]
+
+
+def test_a_sill_that_is_solid_and_not_drawn_is_a_floor_nobody_can_see():
+    """The walking mesh runs over it, and the check once called such points open land."""
+    (area, piece, at), = W.blind(*_doorway(False, True))
+    assert piece == 2 and .35 < area < .6 and 4 < at[0] < 4.6 and 1.6 < at[1] < 2.4
+    assert not W.blind(*_doorway(True, True)) and not W.blind(*_doorway(True, False))
+
+
+def test_land_mats_and_a_joint_are_no_unseen_floor():
+    ways, drawn, solids = _doorway(False, True)
+    assert not W.blind(ways, drawn, solids, lambda P: np.full(len(P), -.1))          # our land shows there
+    assert W.blind(ways, drawn, solids, lambda P: np.full(len(P), -2.))              # and there it lies far below
+    assert not W.blind(ways, [*drawn[:2], _slab(4, 4.45, 1.3, 2.7)], solids)         # a joint a foot steps over
 
 
 def test_land_goes_under_the_paving_and_no_deeper():
