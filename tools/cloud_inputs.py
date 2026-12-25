@@ -112,6 +112,8 @@ def goods() -> Path:
     refs that hold goods, names. Asked of the rules' own reader, so the table holds what they read and no more."""
     from tools.places.draft import io
     from tools.places.stock import rules
+    if not io.CATALOGUE.exists():
+        raise SystemExit(f"this machine has no {io.CATALOGUE}: the table would be written almost empty. Run it on the build machine")
     want: set[str] = set()
     for f in sorted((ROOT / "newworld/sources/stock/places").glob("*.json")):
         if (ROOT / "newworld/places" / f.stem).is_dir():
