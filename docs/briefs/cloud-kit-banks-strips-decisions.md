@@ -5,18 +5,20 @@
 1. **"Dry" is judged from the province's own ground.** A vertex that the province has dry never goes under, whichever run
    lowered it. A vertex that the province has under water and our rows raised still goes back under when it is a thin
    strip. `kit_banks.slivers` now asks for the province's heights, no longer for "was this changed by us".
-2. **A strip of the province's own is worn to 48 units over the water, no lower.** Ground one vertex wide with water on both
-   sides is a crest above 48 (`CREST`) and a low strip below it, so 48 is the one height that is neither. The run finds
-   those strips, wears the shore, and does the whole shore again if the wearing itself left a new one.
+2. **A strip of the province's own is worn to 48 units over the water, no lower.** Above 48 (`CREST`) ground one vertex wide
+   with water on both sides counts as a crest, and a step or more below 48 it counts as worn low, so the tool stops at 48. It
+   is still one vertex wide: the tool may neither raise the ground beside it nor sink it, so this is the best it can do. A kit
+   height between the land's 8-unit steps ends up to 7 units lower. If wearing leaves a new strip low, the round starts again with that strip held at 48.
 3. **The water stands at 0, and `kit_banks` had it at -14.** The small files give 0 for all ten places, and so does
    `WATER_LEVEL` in `tools/newworld/terrain_shape.py`. With -14 the tool read ground 8 units under the water as dry. It now stops if the land's water is not at 0.
 4. **One rule, `kit_land.crossings`,** is used by the draft check and by every write (`kit_banks`, and `kit_land.record`
-   for the other three tools). At a kit place it adds up all rows on a vertex: two rows can cross together where
-   neither does alone. At every other place each row is still judged by itself, as before, because there is no land here to
-   try a wider rule on. A write is refused only for a vertex it takes across itself, never for one that crossed already.
+   for the other three tools). At a kit place it adds up all rows on a vertex: two rows can cross together where neither does
+   alone. Elsewhere each row is judged alone, as before; no small land file of those places was here to try a combined rule on.
+   A write is refused only if that write moves a vertex across the water. A vertex that had already crossed does not stop it.
 5. **The exception in the draft check.** It came with commit b46bd2a (Tsonac, "a shard taken under the water is no fault").
-   - `kit_banks` and `kit_land` rows are now excused only where the province's own ground is under water.
-   - `kit_ends` rows are still excused where they raise ground. The tool no longer needs it, but Gideon, Thorn and Fort
+   - `kit_banks` and `kit_land` rows are now excused only where they put back under water ground that was raised out of the
+     province's own water, and only where those rows themselves make the crossing.
+   - `kit_ends` rows are still excused where they raise water dry. The tool no longer needs it, but Gideon, Thorn and Fort
      Thornmoth stand on such rows (section 6), and a check that refused them would ask for those roads' ends to be taken away.
 6. **The three other tools.** Each crossed the waterline, and each has a test that shows it and its cure.
    - `kit_land.lowered` took dry land under low paving to -8. It now stops at the water's height. Paving that lies under the
@@ -26,9 +28,12 @@
      nothing: where the near side is under water, a climb to that height never shows above it.
    - `kit_spikes.graded` raised water dry beside a very high step. It now brings the high side down instead.
    - `kit_ends` raised water dry. The land it raises now ends at the water's edge, and paving over water counts as a landing or a bridge.
-7. **`kit_banks` also reports the province's own strips that our rows wore low in an earlier run,** and exits 1 for them. It
-   cannot raise land, so the rows that wore them have to be taken out and the tool run again.
-8. **No step version is raised.** No step of the shared test writes ground with these tools; they run by hand.
+7. **`kit_banks` also reports a strip of dry ground that its own rows wore low in an earlier run,** by cell and vertex, and
+   exits 1. It cannot raise land, so those entries have to be taken out and the tool run again. A strip that the kit's rows or
+   another ground tool lowered is not reported: taking bank rows out would not mend it.
+8. **One run now does all the grading.** Main's tool graded a stubborn cliff a little more at each run. The new one repeats a round while
+   it leaves fewer cliff squares, then stops, so a second run finds nothing to do. A cliff that does not give way is still reported.
+9. **No version in `tools/output_versions.json` is raised.** The shared test never runs these tools; they are run by hand.
 
 ## What was run here
 
@@ -46,8 +51,14 @@
 | Ysan | 1 | 0 | 2, 0 |
 | Thorn | not run | 0 | 10, 0 |
 
-- A second run changed nothing at Ysan. Where a cliff was still left after the first run (Gideon, Giovesse, Thorn, Tsonac in this trial)
-  a second run graded it further. Main's tool grades in the same way, and that part was not changed.
+- A second run changed nothing at any of the five places. In this trial some cliffs did not give way at Gideon, Giovesse and
+  Thorn; the real shapes of the pieces decide that on the build machine.
+
+## What the lanes will see when this is merged
+
+The draft check (`--only land`) will report the vertices of section 5. The ones lowered by `kit_banks` at Gideon, Giovesse, the
+ruin m25-m85 and Tsonac were excused until now. No place file was changed and no owed list was written, because the brief
+leaves the place files to their own lanes. The cure is to take the entry out of the row that made it, then run the ground tools again.
 
 ## 5. Vertices already written that cross the waterline
 
@@ -56,8 +67,8 @@ as the province and the kit's rows leave it, to the ground with all our rows. A 
 both. No crossing: Ysan (its vertex 3,2 of cell 54,32 was already put right by hand), Thorn and Fort Thornmoth but for road
 ends, and the outposts 29-m66, m11-m63 and m6-m66.
 
-The brief counts 15 at Gideon without saying which. More are listed here, by the tool that wrote them; 15 entries are from
-`kit_spikes` alone.
+Gideon has 304 entries in all. Exactly 15 of them are on vertices that only `kit_spikes` rows touch; those may be the brief's
+15. The row "the kit's natural bank" cuts the end of a harbour and may be meant; its lane decides.
 
 ### gideon: 304 entries, 282 vertices
 
@@ -102,12 +113,12 @@ Older rows alone (the moat bank, the land under paving) (4 entries, 4 vertices):
 - cell -60,0: 24,1: 16 to -24
 
 
-### giovesse: 88 entries, 78 vertices
+### giovesse: 89 entries, 79 vertices
 
-Lowered by `kit_banks` (81 entries, 71 vertices):
+Lowered by `kit_banks` (82 entries, 72 vertices):
 
 - cell -59,1: 13,12: 392 to -40
-- cell -58,-2: 21,20: 160 to -40; 22,20: 192 to -40; 30,10: 88 to -112; 31,9: 8 to -104; 31,10: 56 to -104; 32,10: 8 to -136; 32,11: 8 to -144
+- cell -58,-2: 21,20: 160 to -40; 22,20: 192 to -40; 26,32: 0 to -48; 30,10: 88 to -112; 31,9: 8 to -104; 31,10: 56 to -104; 32,10: 8 to -136; 32,11: 8 to -144
 - cell -58,-1: 0,10: 8 to -136; 0,11: 8 to -144; 3,30: 64 to -96; 11,15: 96 to -160; 11,30: 64 to -88; 12,15: 240 to -152; 12,29: 144 to -104; 12,30: 64 to -88; 12,31: 40 to -88; 13,15: 384 to -128; 13,30: 120 to -88; 13,31: 48 to -88; 13,32: 56 to -72; 14,30: 152 to -112; 14,31: 80 to -88; 14,32: 8 to -72; 15,30: 160 to -128; 15,31: 88 to -120; 15,32: 16 to -72; 16,30: 208 to -144; 16,31: 136 to -128; 16,32: 88 to -72; 17,31: 200 to -136; 17,32: 128 to -120; 18,32: 152 to -144; 23,18: 936 to -40; 27,6: 0 to -72; 27,7: 112 to -80; 27,8: 200 to -80; 28,6: 0 to -72; 28,7: 136 to -80; 28,8: 192 to -80; 29,6: 8 to -72; 29,7: 144 to -80; 30,6: 16 to -80; 32,5: 16 to -72
 - cell -58,0: 0,5: 16 to -72; 1,5: 88 to -40; 2,4: 56 to -40; 2,5: 200 to -40; 3,4: 24 to -40; 3,5: 216 to -40; 4,6: 336 to -40
 - cell -57,-1: 13,0: 56 to -72; 14,0: 8 to -72; 15,0: 16 to -72; 16,0: 88 to -72; 16,1: 16 to -64; 16,2: 0 to -64; 17,0: 128 to -120; 17,1: 56 to -64; 18,0: 152 to -144; 18,1: 56 to -136; 19,1: 96 to -152; 19,2: 48 to -136; 20,2: 112 to -152; 20,3: 64 to -144; 21,4: 32 to -152; 22,7: 0 to -96; 23,7: 8 to -136; 25,10: 0 to -88; 32,12: 136 to -128
@@ -127,13 +138,13 @@ Lowered by `kit_spikes`, some with older rows that lowered land under paving (3 
 - cell -56,0: 1,11: 184 to -88; 2,10: 184 to -88
 
 
-### imperial-ruin-m25-m85: 5 entries, 4 vertices
+### imperial-ruin-m25-m85: 6 entries, 5 vertices
 
-Lowered by `kit_banks` (4 entries, 3 vertices):
+Lowered by `kit_banks` (5 entries, 4 vertices):
 
 - cell -57,-4: 22,1: 248 to -144
 - cell -57,-3: 30,14: 56 to -88; 32,18: 0 to -40
-- cell -57,-2: 0,18: 0 to -40
+- cell -57,-2: 0,18: 0 to -40; 26,0: 0 to -48
 
 Lowered by `kit_spikes`, some with older rows that lowered land under paving (1 entries, 1 vertices):
 

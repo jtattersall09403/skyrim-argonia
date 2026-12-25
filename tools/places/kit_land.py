@@ -109,14 +109,14 @@ def lowered(P: np.ndarray, height, clear: float = CLEAR, floor=None) -> tuple[di
     return {tuple(map(int, k)): float(x) for k, x in zip(keys, d) if x < 0}, int(over.sum())
 
 
-def patched(places: list[str], root: Path | None = None, by: str | None = None) -> tuple[dict, dict]:
+def patched(places: list[str], root: Path | None = None, by: str | None = None, why: str | None = None) -> tuple[dict, dict]:
     """({vertex: every place's change there, the first place named speaking first}, {cell: (the place that writes it, its
-    rows' changes)}): a cell's ground is written by one place alone (draft check, landshare). `by`: only the rows that say so."""
+    rows' changes)}): a cell's ground is written by one place alone (draft check, landshare). `by`, `why`: only the rows that say so."""
     from tools.places.build import jsonl, summed_land
     total, cells, root = {}, {}, root or ROOT / "newworld" / "places"
     names = [d.name for d in sorted(root.iterdir())]
     for p in [*places, *(n for n in names if n not in places)]:
-        for (cx, cy), verts in summed_land([r for r in jsonl(root / p / "land.jsonl") if by in (None, r.get("by"))]).items():
+        for (cx, cy), verts in summed_land([r for r in jsonl(root / p / "land.jsonl") if by in (None, r.get("by")) and why in (None, r.get("why"))]).items():
             cells.setdefault((cx, cy), (p, verts))
             for (row, col), dz in verts.items():
                 total.setdefault((cx * 32 + col, cy * 32 + row), dz)
@@ -198,19 +198,20 @@ def dry_floor(province, height, sea: float):
     return lambda x, y: sea if province(x, y) >= sea and height(x, y) >= sea else -np.inf
 
 
-def crossings(rows: list[dict], province, water) -> list[tuple]:
+def crossings(rows: list[dict], province, water, kit_place: bool = True) -> list[tuple]:
     """[(cell, (row, column), from, to)] of the vertices that these rows of one land.jsonl take across the waterline: the one
     rule of the draft check (section 8) and of every tool that writes a kit place's ground. The kit's own rows (`by: "kit"`)
     lay land and water by design, so a vertex is judged from the ground they leave to the ground with all the rows on it.
-    Two crossings are right: ground the kit raised out of the province's own water, taken back under it by kit_banks or
-    kit_land; and the land that a kit road's end was given (kit_ends). `province(x, y)`: the height of a vertex with no row
+    At a kit place two crossings are right, where that tool's own rows make them: ground raised out of the province's own
+    water, taken back under it by kit_banks or kit_land; and water raised dry at a kit road's end (kit_ends). `province(x, y)`: the height of a vertex with no row
     on it, None where there is no land; `water(x, y)`: the water's height there, None where there is none."""
     from tools.places import kit_banks, kit_ends
     from tools.places.build import summed_land
-    kit, ours, whys, out = summed_land([r for r in rows if r.get("by") == "kit"]), [r for r in rows if r.get("by") != "kit"], defaultdict(set), []
+    kit, ours, whys, out = summed_land([r for r in rows if r.get("by") == "kit"]), [r for r in rows if r.get("by") != "kit"], defaultdict(dict), []
     for r in ours:
-        for row, col, _ in r["verts"]:
-            whys[tuple(r["cell"]), (row, col)].add(r.get("why"))
+        for row, col, dz in r["verts"]:
+            v = whys[tuple(r["cell"]), (row, col)]
+            v[r.get("why")] = v.get(r.get("why"), 0.0) + dz
     for (cx, cy), verts in summed_land(ours).items():
         for (row, col), dz in sorted(verts.items()):
             x, y = cx * 32 + col, cy * 32 + row
@@ -220,8 +221,9 @@ def crossings(rows: list[dict], province, water) -> list[tuple]:
             was = own + kit.get((cx, cy), {}).get((row, col), 0.0)
             if (was < w) == (was + dz < w):
                 continue
-            why = whys[(cx, cy), (row, col)]
-            if (own < w and why & {kit_banks.WHY, WHY}) if was >= w else kit_ends.WHY in why:
+            right = ({kit_banks.WHY, WHY} if own < w else set()) if was >= w else {kit_ends.WHY}
+            others = was + sum(d for why, d in whys[(cx, cy), (row, col)].items() if why not in right)
+            if kit_place and (others < w) == (was < w):         # without that tool's rows it would not cross
                 continue
             out.append(((cx, cy), (row, col), was, was + dz))
     return out
@@ -326,9 +328,10 @@ def main(argv: list[str] | None = None) -> int:
     at, sea = ground(total, places), water()
     floor = dry_floor(ground({}, places), at, sea)
     change, n = lowered(P, at, floor=floor)
-    held_up = sum(at(*v) + d == floor(*v) for v, d in change.items())
+    over = lowered(P, lambda x, y: at(x, y) + change.get((x, y), 0.0), floor=floor)[1] if n else 0
     print(f"{len(P)} points of paving; the land over it at {n}; {len(change)} vertices to lower, by up to {-min(change.values(), default=0):.0f} units"
-          + f"; {held_up} of them stop at the water's height, where the kit's own ground must go under if paving lies lower" * bool(held_up))
+          + f"; the land stays over the paving at {over} points, for it goes no lower than the water where the province is dry: the kit's "
+          f"own ground has to be dug there" * bool(over))
     if a.write and change:
         record(places, change, total, held, WHY)
     return bool(n)
