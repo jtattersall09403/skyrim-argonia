@@ -4038,32 +4038,6 @@
    ]
   },
   {
-   "ref": "LAY2FF6FC6723PLACE",
-   "space": "Home21",
-   "kind": "barrel",
-   "security": "S1",
-   "tier": "T1",
-   "gold": 0,
-   "items": [
-    {
-     "item": "Skyrim.esm:064B40",
-     "count": 3,
-     "why": "vegetables for the pot"
-    },
-    {
-     "item": "King of the Murkmire.esp:0FD88B",
-     "count": 2,
-     "why": "dried fish"
-    }
-   ],
-   "owner_household": "gideon.household.Home21",
-   "why": "trays and tins: best tier T1, owned and unlocked (S1)",
-   "cites": [
-    "fill:words",
-    "person:gideon.H0SZAYEXPN1TB6PCTY7S3F6CJF"
-   ]
-  },
-  {
    "ref": "LAY0C6B901084PLACE",
    "space": "HomeCompany",
    "kind": "chest",
@@ -4791,9 +4765,363 @@
     "fill:words",
     "person:gideon.RWM7460DRZB3KHGBQR7Q168N89"
    ]
+  },
+  {
+   "ref": "LAY5BD79B9035PLACE",
+   "space": "Retreat",
+   "kind": "chest",
+   "security": "S2",
+   "tier": "T2",
+   "gold": 55,
+   "items": [
+    {
+     "item": "Skyrim.esm:01B014",
+     "count": 1,
+     "why": "a skill book, Restoration: among her eleven"
+    }
+   ],
+   "lock": "Apprentice",
+   "owner_household": "gideon.household.Retreat",
+   "why": "Dibella's own corner; her robes and her letters from Leyawiin locked under it: best tier T2, behind an Apprentice lock (S2)",
+   "cites": [
+    "fill:words",
+    "person:gideon.NEYG65TF7A2V17NN1P76N6YTYZ"
+   ],
+   "key": {
+    "name": "Chest Key",
+    "person": "gideon.NEYG65TF7A2V17NN1P76N6YTYZ",
+    "why": "it is their own chest"
+   }
+  },
+  {
+   "ref": "LAY621F00D032PLACE",
+   "space": "CouncilSeat",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "gideon.household.Home36",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.PMABDQYAXZ7MBRHEXKQ7EZEY61"
+   ]
+  },
+  {
+   "ref": "LAY8B6B45F6C0PLACE",
+   "space": "CouncilSeat",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "gideon.household.Home36",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.PMABDQYAXZ7MBRHEXKQ7EZEY61"
+   ]
+  },
+  {
+   "ref": "LAYC2AF543324PLACE",
+   "space": "CouncilSeat",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "gideon.household.Home36",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.PMABDQYAXZ7MBRHEXKQ7EZEY61"
+   ]
+  },
+  {
+   "ref": "LAYC6B8161C99PLACE",
+   "space": "CouncilSeat",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "gideon.household.Home36",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.PMABDQYAXZ7MBRHEXKQ7EZEY61"
+   ]
+  },
+  {
+   "ref": "LAY25B897CFDEPLACE",
+   "space": "Home14",
+   "kind": "sack",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B40",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "King of the Murkmire.esp:0FD88B",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_household": "gideon.household.Home14",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.GX4BJ43XNGV3XQ75AB346G7ZHP"
+   ]
+  },
+  {
+   "ref": "LAY4840CEC343PLACE",
+   "space": "Home14",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:03EADD",
+     "count": 1,
+     "why": "a draught against the road"
+    },
+    {
+     "item": "King of the Murkmire.esp:005C43",
+     "count": 1,
+     "why": "bread for the way"
+    }
+   ],
+   "owner_household": "gideon.household.Home14",
+   "why": "a hammer, a chisel, rivets: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.GX4BJ43XNGV3XQ75AB346G7ZHP"
+   ]
+  },
+  {
+   "ref": "LAYDE67EDB1D7PLACE",
+   "space": "Home14",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:03EADD",
+     "count": 1,
+     "why": "a draught against the road"
+    },
+    {
+     "item": "King of the Murkmire.esp:005C43",
+     "count": 1,
+     "why": "bread for the way"
+    }
+   ],
+   "owner_household": "gideon.household.Home14",
+   "why": "a hammer, a chisel, rivets: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.GX4BJ43XNGV3XQ75AB346G7ZHP"
+   ]
+  },
+  {
+   "ref": "LAY03A5B7C307PLACE",
+   "space": "Home17",
+   "kind": "sack",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B40",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "King of the Murkmire.esp:0FD88B",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_household": "gideon.household.Home17",
+   "why": "bark in the rough: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.NFCES3HME4NFMQQ06M4FY0AQ7Y"
+   ]
+  },
+  {
+   "ref": "LAY5D8AAAB4A3PLACE",
+   "space": "Home17",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "gideon.household.Home17",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.NFCES3HME4NFMQQ06M4FY0AQ7Y"
+   ]
+  },
+  {
+   "ref": "LAYB1EE6DAB39PLACE",
+   "space": "Home17",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:85C5A9",
+     "count": 3,
+     "why": "the catch"
+    }
+   ],
+   "owner_household": "gideon.household.Home17",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.NFCES3HME4NFMQQ06M4FY0AQ7Y"
+   ]
+  },
+  {
+   "ref": "LAYF7EA711C7FPLACE",
+   "space": "Home17",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "gideon.household.Home17",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.NFCES3HME4NFMQQ06M4FY0AQ7Y"
+   ]
+  },
+  {
+   "ref": "LAY4BA822F130PLACE",
+   "space": "Home19",
+   "kind": "sack",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B3F",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_household": "gideon.household.Home19",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.F2N7KF7AYTQGY0099MNYCVPZ9V"
+   ]
+  },
+  {
+   "ref": "LAYC834242C94PLACE",
+   "space": "Home21",
+   "kind": "sack",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:065C97",
+     "count": 3,
+     "why": "today's bread"
+    },
+    {
+     "item": "Skyrim.esm:04B0BA",
+     "count": 2,
+     "why": "grain"
+    }
+   ],
+   "owner_household": "gideon.household.Home21",
+   "why": "flour, off the floor: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.H0SZAYEXPN1TB6PCTY7S3F6CJF"
+   ]
+  },
+  {
+   "ref": "LAY13846E7836PLACE",
+   "space": "HomeUpperGateEelSeller",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:065C9F",
+     "count": 2,
+     "why": "the catch"
+    }
+   ],
+   "owner_household": "gideon.household.HomeUpperGateEelSeller",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.JTETGSPPCABYXBF660A51D1FHX"
+   ]
+  },
+  {
+   "ref": "LAY22FE5CC6D9PLACE",
+   "space": "Lodge6",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "gideon.household.Lodge6",
+   "why": "reed, standing: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.RWZAQ9MRQ4WGV5PMN46Y9022RM"
+   ]
   }
  ],
  "loose": [
+  {
+   "id": "LAY76EB6A3059PLACE",
+   "space": "SaltHold",
+   "item": "Skyrim.esm:05ACE4",
+   "count": 1,
+   "owner_faction": "gideon.town",
+   "why": "iron bars by the ladder, light enough to steal"
+  },
+  {
+   "id": "LAY8360571828PLACE",
+   "space": "SaltHold",
+   "item": "Skyrim.esm:05ACE4",
+   "count": 1,
+   "owner_faction": "gideon.town",
+   "why": "iron bars by the ladder, light enough to steal"
+  },
+  {
+   "id": "LAYD9301C1B40PLACE",
+   "space": "SaltHold",
+   "item": "Skyrim.esm:05ACE4",
+   "count": 1,
+   "owner_faction": "gideon.town",
+   "why": "iron bars by the ladder, light enough to steal"
+  },
   {
    "id": "LAY0CFB9D30A7PLACE",
    "space": "Archive",

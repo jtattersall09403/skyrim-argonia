@@ -1,0 +1,43 @@
+{
+ "save_id": "agent-20261225T050941",
+ "place_id": "gideon",
+ "name": "Gideon's rooms furnished to Skyrim's own fullness",
+ "at": "2026-12-25T05:09:41Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "Retreat",
+   "call": "fault",
+   "ref": {
+    "id": "LAYEB550DC35APLACE",
+    "base": "ArgoniaOwn.esp:0F0032",
+    "kind": "static",
+    "pos": [
+     -162.75,
+     -52.8,
+     1.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Retreat",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-25T05:09:41Z"
+  }
+ ]
+}

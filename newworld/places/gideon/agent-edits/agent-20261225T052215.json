@@ -1,0 +1,346 @@
+{
+ "save_id": "agent-20261225T052215",
+ "place_id": "gideon",
+ "name": "Gideon's rooms furnished to Skyrim's own fullness",
+ "at": "2026-12-25T05:22:15Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "Retreat",
+   "id": "LAY0E74176AE9PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY0E74176AE9PLACE",
+    "base": "ArgoniaOwn.esp:0F70D1",
+    "kind": "static",
+    "pos": [
+     24.98,
+     -79.25,
+     1.56
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14299
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Retreat",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-25T05:22:15Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Retreat",
+   "id": "LAY7F069B0F23PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY7F069B0F23PLACE",
+    "base": "ArgoniaOwn.esp:0F70D0",
+    "kind": "static",
+    "pos": [
+     195.68,
+     -48.92,
+     1.54
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57139
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Retreat",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-25T05:22:15Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Retreat",
+   "id": "LAYA7EE8BA49APLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYA7EE8BA49APLACE",
+    "base": "Skyrim.esm:0C56C4",
+    "kind": "clutter",
+    "pos": [
+     172.62,
+     7.84,
+     63.78
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Retreat",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "lit when she wakes",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-25T05:22:15Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Retreat",
+   "id": "LAYA7EE8BA49APLACEL",
+   "call": "fault",
+   "before": {
+    "id": "LAYA7EE8BA49APLACEL",
+    "base": "Skyrim.esm:03611F",
+    "kind": "light",
+    "pos": [
+     166.22,
+     -12.76,
+     74.48
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light Skyrim.esm:0C56C4 carries where the game places it",
+    "layout": "Retreat",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-25T05:22:15Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Retreat",
+   "id": "LAYBE555928C9PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYBE555928C9PLACE",
+    "base": "King of the Murkmire.esp:0F26C7",
+    "kind": "clutter",
+    "pos": [
+     179.21,
+     45.44,
+     1.91
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57139
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Retreat",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-25T05:22:15Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Retreat",
+   "id": "LAYC16EEDD77FPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYC16EEDD77FPLACE",
+    "base": "ArgoniaOwn.esp:0F004B",
+    "kind": "static",
+    "pos": [
+     35.39,
+     60.75,
+     1.87
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.28219
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Retreat",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-25T05:22:15Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Retreat",
+   "id": "LAYEB550DC35APLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYEB550DC35APLACE",
+    "base": "ArgoniaOwn.esp:0F0032",
+    "kind": "static",
+    "pos": [
+     -162.75,
+     -52.8,
+     1.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Retreat",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-25T05:22:15Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Retreat",
+   "call": "fault",
+   "ref": {
+    "id": "LAY7F069B0F23PLACE",
+    "base": "ArgoniaOwn.esp:0F70D0",
+    "kind": "static",
+    "pos": [
+     29.18,
+     83.72,
+     1.28
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.28219
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Retreat",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-25T05:22:15Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Retreat",
+   "call": "fault",
+   "ref": {
+    "id": "LAYC16EEDD77FPLACE",
+    "base": "ArgoniaOwn.esp:0F004B",
+    "kind": "static",
+    "pos": [
+     -158.65,
+     -51.26,
+     1.76
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Retreat",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-12-25T05:22:15Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Retreat",
+   "call": "fault",
+   "ref": {
+    "id": "LAY61DBB7777APLACE",
+    "base": "Skyrim.esm:01B014",
+    "kind": "clutter",
+    "pos": [
+     170.77,
+     3.02,
+     65.56
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.7643
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Retreat",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the book this room gives whoever reads it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 1,
+   "at": "2026-12-25T05:22:15Z"
+  }
+ ]
+}
