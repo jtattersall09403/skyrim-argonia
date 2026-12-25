@@ -12,7 +12,8 @@ as a bank's does: nothing under the water, nothing within APRON of a piece, and 
 with its paint drawn out in streaks: with `--write` it is worn down with the shore about it, to 128 units from a piece.
 A strip of low land no wider than two vertices between two waters, left by our own ground changes, is taken under them:
 its edge is a zigzag. Where the province has such a strip itself it is left: no water line of the province moves.
-Each cell goes to the place that writes it already, else to the first place named. Exit 1 while a group of LEFT or more
+Each cell goes to the place that writes it already, else to the first place named. A clone with no world reads the land as
+tools.places.kit_land does. Exit 1 while a group of LEFT or more
 or a crest stands."""
 from __future__ import annotations
 
@@ -25,7 +26,7 @@ import numpy as np
 
 from tools.kits.economy import blocks as K
 from tools.places.kit_intake import ROOT, UNITS, load
-from tools.places.kit_land import patched
+from tools.places.kit_land import Window, own_land, patched
 
 STEP, WATER = 128.0, -14.0
 ROUNDS = 12
@@ -129,8 +130,6 @@ def ground(places: list[str]) -> tuple[np.ndarray, np.ndarray, int, int, dict]:
     """(heights, units to the nearest kit piece, first column, first row, cell -> its place) round the places."""
     from scipy import ndimage as nd
 
-    from tools.navmesh import world
-    from tools.places.build import WORLD_DIR
     table, geo, pts = load(), {}, []
     for r in (r for p in places for r in K.rows_of(p)):
         f = K.model_file(r, table)
@@ -140,10 +139,13 @@ def ground(places: list[str]) -> tuple[np.ndarray, np.ndarray, int, int, dict]:
         pts.append(np.unique(np.round(q / STEP).astype(int), axis=0))
     P = np.concatenate(pts)
     lo, hi = P.min(0) - 60, P.max(0) + 60
-    L = world.Land.load(WORLD_DIR)
-    H, g = L.heights(), L.grid
-    r0, c0 = g.cy_top * 32 + 32 - lo[1], lo[0] - g.cx0 * 32
-    A = np.array(H[r0 - (hi[1] - lo[1]):r0 + 1, c0:c0 + hi[0] - lo[0] + 1], float)[::-1]
+    if L := own_land():
+        H, g = L.heights(), L.grid
+        r0, c0 = g.cy_top * 32 + 32 - lo[1], lo[0] - g.cx0 * 32
+        H = H[r0 - (hi[1] - lo[1]):r0 + 1, c0:c0 + hi[0] - lo[0] + 1]
+    else:
+        H = Window(places).block(lo, hi)
+    A = np.array(H, float)[::-1]
     total, held = patched(places)
     for (x, y), d in total.items():
         if lo[0] <= x <= hi[0] and lo[1] <= y <= hi[1]:
