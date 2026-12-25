@@ -168,6 +168,7 @@ def shadow(a, b, most: int = 240) -> float:
     return out
 
 
+SUNK = 0.2           # a sack or a heap may lean on what stands by it: this much of either under or over the other, and it is in it
 HEADROOM = 1.7        # m from the floor: a thing whose lowest part over another is higher is a roof to it, not its legs
 
 
