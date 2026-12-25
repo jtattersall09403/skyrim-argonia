@@ -1419,3 +1419,4 @@
 {"item": "ask:i131-7:landed", "state": "start", "by": "lead 062e8110: walk steps, waits on a walk session he asks for", "evidence": "lead 062e8110: walk steps, waits on a walk session he asks for", "at": "2026-12-25T15:30:43Z"}
 {"item": "ask:i131-24:landed", "state": "start", "by": "lead 062e8110: in-game grass trial, waits on a walk session he asks for", "evidence": "lead 062e8110: in-game grass trial, waits on a walk session he asks for", "at": "2026-12-25T15:30:59Z"}
 {"item": "ask:i131-gideon-walk-film:landed", "state": "start", "by": "lead 062e8110: waits on a walk session he asks for", "evidence": "lead 062e8110: waits on a walk session he asks for", "at": "2026-12-25T15:31:13Z"}
+{"item": "ask:i131-47:landed", "state": "start", "by": "lead 062e8110: this session's whole pile", "evidence": "lead 062e8110: this session's whole pile", "at": "2026-12-25T15:31:31Z"}
