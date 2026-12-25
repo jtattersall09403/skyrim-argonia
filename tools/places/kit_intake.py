@@ -1312,6 +1312,7 @@ def _main(argv: list[str]) -> int:
             relit(a.beside, name := d.name.removeprefix("argonia-"))
             got, off = kit_baked.solids(d / "meshes", KIT_REPO / "work" / name.title() / "atlas" / "rooms")
             print(f"{name}: the solids of {len(got)} rooms the kit baked taken again" + (f"; not in the piece's own frame: {', '.join(off)}" if off else ""))
+        print(f"{kit_baked.bare(a.beside, DERIVED)} collision-only copies made again")
         print(swap(a.beside), "files set over the made models: land the rows that go with them now")
         return 0
     if a.cmd == "data" and a.namespace != "gideon" and (bad := unseen_by_a_stranger(a.draft)):

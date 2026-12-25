@@ -53,10 +53,23 @@ def on_disk(model: str) -> bool:
     return (DERIVED / f"argonia-{ns}" / "meshes" / model.removeprefix("meshes/")).is_file()
 
 
-def drawn(models) -> str | None:
-    """The key of some models' content; None where this machine lacks one, and nothing can be said. A file's sha is
+def looks(raw: bytes) -> str:
+    """The sha of what a model shows: its shapes, their pictures and how each is shaded, never its solids."""
+    from tools.places.assets import nifglb
+    h = hashlib.sha1()
+    for s in nifglb.dump(raw)["shapes"]:
+        for k, v in sorted(s.items()):
+            if hasattr(v, "tobytes"):
+                h.update(k.encode() + str(v.shape).encode() + v.tobytes())
+            elif k not in ("pos", "idx", "nrm", "uv", "col"):       # where they stand in the file
+                h.update(f"{k}={v}".encode())
+    return h.hexdigest()
+
+
+def of_models(models, sha, kept: str) -> str | None:
+    """The key of some models by `sha`; None where this machine lacks one, and nothing can be said. A file's sha is
     kept by its size and time, so a city's thousand models are read once."""
-    kept = Path.home() / ".argonia" / "cache" / "kit-blocks-sha.json"
+    kept = Path.home() / ".argonia" / "cache" / kept
     try:
         known = json.loads(kept.read_text())
     except (OSError, ValueError):
@@ -69,7 +82,7 @@ def drawn(models) -> str | None:
         st = f.stat()
         was = known.get(str(f))
         if not was or was[:2] != [st.st_size, st.st_mtime_ns]:
-            was = known[str(f)] = [st.st_size, st.st_mtime_ns, hashlib.sha1(f.read_bytes()).hexdigest()]
+            was = known[str(f)] = [st.st_size, st.st_mtime_ns, sha(f.read_bytes())]
             new = True
         h.update(f"{m} {was[2]}\n".encode())
     if new:
@@ -80,6 +93,17 @@ def drawn(models) -> str | None:
     return h.hexdigest()[:12]
 
 
+def drawn(models) -> str | None:
+    """The key of what some models show. A model given other solids shows the same, so its block stands."""
+    k = of_models(models, looks, "kit-blocks-looks.json")
+    return k and "look:" + k
+
+
+def whole(models) -> str | None:
+    """The key of the models' whole files, which a block made before `drawn` read their looks alone was given."""
+    return of_models(models, lambda raw: hashlib.sha1(raw).hexdigest(), "kit-blocks-sha.json")
+
+
 def why_not(block: dict, by_id: dict, table: dict) -> str | None:
     """Why a block no longer shows what stands in its square, or None."""
     rows = [by_id.get(i) for i in block["members"]]
@@ -88,7 +112,8 @@ def why_not(block: dict, by_id: dict, table: dict) -> str | None:
             return f"{i} is gone"
         if not member(r) or pose_key(r) != key:
             return f"{i} has moved or changed"
-    now = drawn(table[r["base"]]["model"] for r in rows)
+    key = drawn if str(block.get("drawn")).startswith("look:") else whole
+    now = key(table[r["base"]]["model"] for r in rows)
     return "a model in it was made again after it" if now and now != block.get("drawn") else None
 
 

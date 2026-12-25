@@ -56,6 +56,17 @@ def solids(models: Path, rooms: Path) -> tuple[list[str], list[str]]:
     return changed, sorted(left)
 
 
+def bare(beside: Path, live: Path) -> int:
+    """The collision-only copy of each model beside that has one in the live folder: in a street block's square the copy is what
+    stands, so a piece made solid is solid there too. The count written beside."""
+    from tools.kits.economy import nifs
+    todo = [(f, f.parent / "solids" / f.name) for f in beside.rglob("*.nif") if f.parent.name != "solids"
+            and (live / f.relative_to(beside)).parent.joinpath("solids", f.name).is_file()]
+    if todo:
+        nifs.write_solids(todo, 1)
+    return len(todo)
+
+
 def spots(place: str) -> tuple[dict[str, list], int]:
     """({model: [[x, y, z], ...] in its own metres}, the falling things that lie on nothing drawn within half a metre)."""
     from tools.places import kit_table, xform

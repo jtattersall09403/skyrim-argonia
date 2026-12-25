@@ -84,6 +84,7 @@ def test_street_blocks_that_no_longer_show_what_stands_there_fail_the_place(tmp_
     _plan(tmp_path, monkeypatch, files=("Wall.nif", "blocks/a.nif", "solids/Wall.nif"))
     monkeypatch.setattr(B.Path, "home", lambda: tmp_path)
     monkeypatch.setattr(B, "FEW", 5)
+    monkeypatch.setattr(B, "looks", lambda raw: raw.partition(b"|")[0].decode())          # what is drawn, then what is solid
     d = tmp_path / "p"
     rows = [{"id": f"p.{i}", "base": "W", "kind": "static", "pos": [i, 0, 0], "rot": [0, 0, 0], "scale": 1, "kit": {"id": str(i)}} for i in range(2)]
     plan = json.loads((d / B.FILE).read_text())
@@ -92,12 +93,24 @@ def test_street_blocks_that_no_longer_show_what_stands_there_fail_the_place(tmp_
     assert B.stale(d, rows) == []
     assert "p.1 has moved" in B.stale(d, [rows[0], {**rows[1], "pos": [9, 0, 0]}])[0]
     assert "leave out 1 kit pieces, p.7" in B.stale(d, [*rows, {**rows[0], "id": "p.7"}])[0]
+    (tmp_path / "derived/argonia-x/meshes/Argonia/X/Wall.nif").write_bytes(b"x|a shelf made solid")
+    assert B.stale(d, rows) == []                     # other solids and the same look: the drawing stands
     (tmp_path / "derived/argonia-x/meshes/Argonia/X/Wall.nif").write_bytes(b"glowing")
     assert "made again" in B.stale(d, rows)[0]
     (tmp_path / "derived/argonia-x/meshes/Argonia/X/Wall.nif").unlink()
     assert B.stale(d, rows) == []                     # a machine without the kit's models judges the placements alone
     (d / B.FILE).unlink()
     assert B.stale(d, rows) == [] and "leave out 6" in B.stale(d, [{**rows[0], "id": f"q{i}"} for i in range(6)])[0]
+
+
+def test_the_key_reads_what_a_model_shows(monkeypatch):
+    import numpy as np
+
+    from tools.places.assets import nifglb
+    shape = {"P": np.zeros((3, 3)), "tex": ["wall.dds"], "pos": 10, "col": -1}
+    monkeypatch.setattr(nifglb, "dump", lambda raw: {"shapes": [raw]})
+    assert B.looks(shape) == B.looks(shape | {"pos": 99}) != B.looks(shape | {"tex": ["glow.dds"]})
+    assert B.looks(shape) != B.looks(shape | {"P": np.ones((3, 3))})
 
 
 def test_a_few_shaded_pieces_do_not_make_a_kit_light(monkeypatch):
