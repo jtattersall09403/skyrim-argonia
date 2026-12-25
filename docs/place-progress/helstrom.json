@@ -2,11 +2,76 @@
  "place": "helstrom",
  "items": {
   "furnishing": {
-   "pct": 31,
-   "why": "19 of 54 rooms at Skyrim's figure for their kind, measured 21:30Z; 150 unusable pieces being put right first, then the 35 rooms are filled",
-   "at": "2026-12-25T21:32:46Z"
+   "pct": 45,
+   "why": "27 of 54 rooms at the figure, 27 left",
+   "at": "2026-12-25T22:34:11Z"
+  },
+  "people": {
+   "pct": 100,
+   "why": "left as it is on the owner's word of 2026-12-25; his asked items are cards of their own",
+   "at": "2026-12-25T22:34:18Z"
+  },
+  "routines": {
+   "pct": 100,
+   "why": "left as it is on the owner's word of 2026-12-25; his asked items are cards of their own",
+   "at": "2026-12-25T22:34:18Z"
+  },
+  "talk": {
+   "pct": 100,
+   "why": "left as it is on the owner's word of 2026-12-25; his asked items are cards of their own",
+   "at": "2026-12-25T22:34:18Z"
+  },
+  "services": {
+   "pct": 100,
+   "why": "left as it is on the owner's word of 2026-12-25; his asked items are cards of their own",
+   "at": "2026-12-25T22:34:18Z"
+  },
+  "stock": {
+   "pct": 100,
+   "why": "left as it is on the owner's word of 2026-12-25; his asked items are cards of their own",
+   "at": "2026-12-25T22:34:18Z"
+  },
+  "law": {
+   "pct": 100,
+   "why": "left as it is on the owner's word of 2026-12-25; his asked items are cards of their own",
+   "at": "2026-12-25T22:34:18Z"
+  },
+  "quests": {
+   "pct": 100,
+   "why": "left as it is on the owner's word of 2026-12-25; his asked items are cards of their own",
+   "at": "2026-12-25T22:34:18Z"
+  },
+  "ground": {
+   "pct": 100,
+   "why": "left as it is on the owner's word of 2026-12-25; his asked items are cards of their own",
+   "at": "2026-12-25T22:34:18Z"
+  },
+  "build": {
+   "pct": 100,
+   "why": "left as it is on the owner's word of 2026-12-25; his asked items are cards of their own",
+   "at": "2026-12-25T22:34:18Z"
+  },
+  "doors": {
+   "pct": 100,
+   "why": "left as it is on the owner's word of 2026-12-25; his asked items are cards of their own",
+   "at": "2026-12-25T22:34:18Z"
+  },
+  "lights": {
+   "pct": 100,
+   "why": "left as it is on the owner's word of 2026-12-25; his asked items are cards of their own",
+   "at": "2026-12-25T22:34:18Z"
+  },
+  "life": {
+   "pct": 100,
+   "why": "left as it is on the owner's word of 2026-12-25; his asked items are cards of their own",
+   "at": "2026-12-25T22:34:18Z"
+  },
+  "records": {
+   "pct": 100,
+   "why": "left as it is on the owner's word of 2026-12-25; his asked items are cards of their own",
+   "at": "2026-12-25T22:34:18Z"
   }
  },
- "at": "2026-12-25T21:32:46Z",
- "by": "the furnishing owner"
+ "at": "2026-12-25T22:34:18Z",
+ "by": "helstrom-rest (deliver ab222b7374d7ab240)"
 }
