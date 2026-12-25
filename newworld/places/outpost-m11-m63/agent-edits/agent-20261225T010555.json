@@ -1,0 +1,2119 @@
+{
+ "save_id": "agent-20261225T010555",
+ "place_id": "outpost-m11-m63",
+ "name": "Highwater's leaves furnished as their builder said",
+ "at": "2026-12-25T01:05:55Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY6976EC132CPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY6976EC132CPLACE",
+    "base": "ArgoniaOwn.esp:0F002A",
+    "kind": "static",
+    "pos": [
+     -113439.16,
+     165227.24,
+     449.37
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.93219
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "BoatLeaf",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the rest of the mooring line, as if the water might come back",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-25T01:05:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY6976EC132CPLACE",
+    "base": "ArgoniaOwn.esp:0F002A",
+    "kind": "static",
+    "pos": [
+     -113439.16,
+     165227.24,
+     451.38
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.93219
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "BoatLeaf",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the rest of the mooring line, as if the water might come back",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-25T01:05:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY147D8C07C9PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY147D8C07C9PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     -115421.88,
+     164764.49,
+     466.73
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.04744
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Flower",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with bed-1-box",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 2,
+   "at": "2026-12-25T01:05:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY178A9D619FPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY178A9D619FPLACE",
+    "base": "ArgoniaOwn.esp:0F004E",
+    "kind": "static",
+    "pos": [
+     -115415.07,
+     164933.23,
+     457.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.84349
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Flower",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "rain, off the leaves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 2,
+   "at": "2026-12-25T01:05:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY3337E5122FPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY3337E5122FPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0B8A8F",
+    "kind": "clutter",
+    "pos": [
+     -115675.18,
+     164847.23,
+     475.52
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.69016
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Flower",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with bed-2-box",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 2,
+   "at": "2026-12-25T01:05:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY3431C30F4DPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY3431C30F4DPLACE",
+    "base": "King of the Murkmire.esp:000A14",
+    "kind": "clutter",
+    "pos": [
+     -115652.91,
+     164950.63,
+     475.54
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.42164
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Flower",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with hooks",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 2,
+   "at": "2026-12-25T01:05:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY435E7EE6F7PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY435E7EE6F7PLACE",
+    "base": "King of the Murkmire.esp:08EADD",
+    "kind": "clutter",
+    "pos": [
+     -115678.86,
+     164851.75,
+     474.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.56349
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Flower",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what its sleeper keeps by the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 2,
+   "at": "2026-12-25T01:05:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY483C734EF2PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY483C734EF2PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:440029",
+    "kind": "clutter",
+    "pos": [
+     -115684.04,
+     164854.08,
+     461.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.52605
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Flower",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with bed-2-box",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 2,
+   "at": "2026-12-25T01:05:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY5089AE2FB7PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY5089AE2FB7PLACE",
+    "base": "King of the Murkmire.esp:08EADC",
+    "kind": "clutter",
+    "pos": [
+     -115414.6,
+     164881.53,
+     475.88
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.14349
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Flower",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "hooks, floats and line",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 2,
+   "at": "2026-12-25T01:05:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY5678003884PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY5678003884PLACE",
+    "base": "King of the Murkmire.esp:08EADD",
+    "kind": "clutter",
+    "pos": [
+     -115420.79,
+     164762.31,
+     474.83
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.90564
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Flower",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what its sleeper keeps by the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 2,
+   "at": "2026-12-25T01:05:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY6516C4CEBDPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY6516C4CEBDPLACE",
+    "base": "King of the Murkmire.esp:0FD88F",
+    "kind": "clutter",
+    "pos": [
+     -115655.19,
+     164942.35,
+     477.85
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.56401
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Flower",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with hooks",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 2,
+   "at": "2026-12-25T01:05:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY653CC56CE4PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY653CC56CE4PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     -115690.35,
+     164854.51,
+     475.93
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.5977
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Flower",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with bed-2-box",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 2,
+   "at": "2026-12-25T01:05:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY6DEB123306PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY6DEB123306PLACE",
+    "base": "King of the Murkmire.esp:0FD88F",
+    "kind": "clutter",
+    "pos": [
+     -115668.05,
+     164936.68,
+     475.72
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.69977
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Flower",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with hooks",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 13,
+   "stroke": 2,
+   "at": "2026-12-25T01:05:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY6E549A2822PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY6E549A2822PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     -115420.23,
+     164766.35,
+     464.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.50192
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Flower",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with bed-1-box",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 14,
+   "stroke": 2,
+   "at": "2026-12-25T01:05:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY6FCD61BE95PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY6FCD61BE95PLACE",
+    "base": "King of the Murkmire.esp:08EADD",
+    "kind": "clutter",
+    "pos": [
+     -115660.09,
+     164944.32,
+     475.23
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.01429
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Flower",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what is still to be mended",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 15,
+   "stroke": 2,
+   "at": "2026-12-25T01:05:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY817FA0CC95PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY817FA0CC95PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:440029",
+    "kind": "clutter",
+    "pos": [
+     -115424.37,
+     164766.64,
+     469.62
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.04349
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Flower",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with bed-1-box",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 16,
+   "stroke": 2,
+   "at": "2026-12-25T01:05:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY872F0726A7PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY872F0726A7PLACE",
+    "base": "Skyrim.esm:106E18",
+    "kind": "clutter",
+    "pos": [
+     -115663.71,
+     164947.51,
+     477.16
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.9384
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Flower",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with hooks",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 17,
+   "stroke": 2,
+   "at": "2026-12-25T01:05:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY8C92F35754PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY8C92F35754PLACE",
+    "base": "King of the Murkmire.esp:0A3261",
+    "kind": "clutter",
+    "pos": [
+     -115506.21,
+     164766.64,
+     456.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.01429
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Flower",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "oil for the lamp, and for a dry skin",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 18,
+   "stroke": 2,
+   "at": "2026-12-25T01:05:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAYA3B1662029PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYA3B1662029PLACE",
+    "base": "King of the Murkmire.esp:08EADD",
+    "kind": "clutter",
+    "pos": [
+     -115708.15,
+     164985.08,
+     474.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.7671
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Flower",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what its sleeper keeps by the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 19,
+   "stroke": 2,
+   "at": "2026-12-25T01:05:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAYA8CB664C91PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYA8CB664C91PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     -115675.7,
+     164862.61,
+     475.91
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.49759
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Flower",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with bed-2-box",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 20,
+   "stroke": 2,
+   "at": "2026-12-25T01:05:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAYC9535A44D4PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYC9535A44D4PLACE",
+    "base": "ArgoniaOwn.esp:0F0028",
+    "kind": "furniture",
+    "pos": [
+     -115509.68,
+     164817.53,
+     458.41
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.87269
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Flower",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "she sleeps nearest the way in, and wakes first",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 21,
+   "stroke": 2,
+   "at": "2026-12-25T01:05:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAYCC9D50CEC4PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYCC9D50CEC4PLACE",
+    "base": "King of the Murkmire.esp:0FD88D",
+    "kind": "clutter",
+    "pos": [
+     -115665.78,
+     164942.31,
+     479.09
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.78812
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Flower",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with hooks",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 22,
+   "stroke": 2,
+   "at": "2026-12-25T01:05:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAYD7307887E9PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYD7307887E9PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:440029",
+    "kind": "clutter",
+    "pos": [
+     -115700.2,
+     164978.06,
+     476.62
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.62508
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Flower",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with bed-3-box",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 23,
+   "stroke": 2,
+   "at": "2026-12-25T01:05:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAYD7949F5E7EPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYD7949F5E7EPLACE",
+    "base": "ArgoniaOwn.esp:0F0028",
+    "kind": "furniture",
+    "pos": [
+     -115618.35,
+     165046.96,
+     457.07
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.01429
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Flower",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the coolest side",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 24,
+   "stroke": 2,
+   "at": "2026-12-25T01:05:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAYD90F6DBE2BPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYD90F6DBE2BPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:440029",
+    "kind": "clutter",
+    "pos": [
+     -115423.28,
+     164767.5,
+     460.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.7179
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Flower",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with bed-1-box",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 25,
+   "stroke": 2,
+   "at": "2026-12-25T01:05:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYC9535A44D4PLACE",
+    "base": "ArgoniaOwn.esp:0F0028",
+    "kind": "furniture",
+    "pos": [
+     -115425.68,
+     164859.53,
+     457.83
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.87269
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Flower",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "she sleeps nearest the way in, and wakes first",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 26,
+   "stroke": 2,
+   "at": "2026-12-25T01:05:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD7949F5E7EPLACE",
+    "base": "ArgoniaOwn.esp:0F0028",
+    "kind": "furniture",
+    "pos": [
+     -115603.5,
+     165032.12,
+     457.76
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.01429
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Flower",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the coolest side",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 27,
+   "stroke": 2,
+   "at": "2026-12-25T01:05:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY178A9D619FPLACE",
+    "base": "ArgoniaOwn.esp:0F004E",
+    "kind": "static",
+    "pos": [
+     -115337.22,
+     164948.08,
+     456.34
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.84349
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Flower",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "rain, off the leaves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 28,
+   "stroke": 2,
+   "at": "2026-12-25T01:05:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY5089AE2FB7PLACE",
+    "base": "King of the Murkmire.esp:08EADC",
+    "kind": "clutter",
+    "pos": [
+     -115351.6,
+     164902.53,
+     473.96
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.14349
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Flower",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "hooks, floats and line",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 29,
+   "stroke": 2,
+   "at": "2026-12-25T01:05:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY8C92F35754PLACE",
+    "base": "King of the Murkmire.esp:0A3261",
+    "kind": "clutter",
+    "pos": [
+     -115521.06,
+     164811.19,
+     458.57
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.01429
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Flower",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "oil for the lamp, and for a dry skin",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 30,
+   "stroke": 2,
+   "at": "2026-12-25T01:05:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY6FCD61BE95PLACE",
+    "base": "King of the Murkmire.esp:08EADD",
+    "kind": "clutter",
+    "pos": [
+     -115639.09,
+     164944.32,
+     476.63
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.01429
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Flower",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what is still to be mended",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 31,
+   "stroke": 2,
+   "at": "2026-12-25T01:05:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYBE398EECAEPLACE",
+    "base": "Skyrim.esm:106E18",
+    "kind": "clutter",
+    "pos": [
+     -115547.68,
+     164933.98,
+     489.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.82408
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Flower",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with supper",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 32,
+   "stroke": 2,
+   "at": "2026-12-25T01:05:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY5678003884PLACE",
+    "base": "King of the Murkmire.esp:08EADD",
+    "kind": "clutter",
+    "pos": [
+     -115435.64,
+     164789.47,
+     474.79
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.90564
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Flower",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what its sleeper keeps by the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 33,
+   "stroke": 2,
+   "at": "2026-12-25T01:05:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYA3B1662029PLACE",
+    "base": "King of the Murkmire.esp:08EADD",
+    "kind": "clutter",
+    "pos": [
+     -115593.54,
+     165102.18,
+     474.11
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.7671
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Flower",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what its sleeper keeps by the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 34,
+   "stroke": 2,
+   "at": "2026-12-25T01:05:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY3431C30F4DPLACE",
+    "base": "King of the Murkmire.esp:000A14",
+    "kind": "clutter",
+    "pos": [
+     -115631.91,
+     164950.63,
+     476.94
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.42164
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Flower",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with hooks",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 35,
+   "stroke": 2,
+   "at": "2026-12-25T01:05:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY872F0726A7PLACE",
+    "base": "Skyrim.esm:106E18",
+    "kind": "clutter",
+    "pos": [
+     -115642.71,
+     164947.51,
+     478.56
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.9384
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Flower",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with hooks",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 36,
+   "stroke": 2,
+   "at": "2026-12-25T01:05:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY6516C4CEBDPLACE",
+    "base": "King of the Murkmire.esp:0FD88F",
+    "kind": "clutter",
+    "pos": [
+     -115634.19,
+     164942.35,
+     479.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.56401
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Flower",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with hooks",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 37,
+   "stroke": 2,
+   "at": "2026-12-25T01:05:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY6DEB123306PLACE",
+    "base": "King of the Murkmire.esp:0FD88F",
+    "kind": "clutter",
+    "pos": [
+     -115647.05,
+     164936.68,
+     477.12
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.69977
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Flower",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with hooks",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 38,
+   "stroke": 2,
+   "at": "2026-12-25T01:05:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYCC9D50CEC4PLACE",
+    "base": "King of the Murkmire.esp:0FD88D",
+    "kind": "clutter",
+    "pos": [
+     -115644.78,
+     164942.31,
+     480.49
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.78812
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Flower",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with hooks",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 39,
+   "stroke": 2,
+   "at": "2026-12-25T01:05:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD90F6DBE2BPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:440029",
+    "kind": "clutter",
+    "pos": [
+     -115438.13,
+     164794.65,
+     460.75
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.7179
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Flower",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with bed-1-box",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 40,
+   "stroke": 2,
+   "at": "2026-12-25T01:05:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY6E549A2822PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     -115435.08,
+     164793.5,
+     464.36
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.50192
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Flower",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with bed-1-box",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 41,
+   "stroke": 2,
+   "at": "2026-12-25T01:05:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY147D8C07C9PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     -115436.72,
+     164791.64,
+     466.68
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.04744
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Flower",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with bed-1-box",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 42,
+   "stroke": 2,
+   "at": "2026-12-25T01:05:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY817FA0CC95PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:440029",
+    "kind": "clutter",
+    "pos": [
+     -115439.22,
+     164793.79,
+     469.57
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.04349
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Flower",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with bed-1-box",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 43,
+   "stroke": 2,
+   "at": "2026-12-25T01:05:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYE32C3B0CB3PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0B8A8F",
+    "kind": "clutter",
+    "pos": [
+     -115596.26,
+     165101.99,
+     475.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.99453
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Flower",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with bed-3-box",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 44,
+   "stroke": 2,
+   "at": "2026-12-25T01:05:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD7307887E9PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:440029",
+    "kind": "clutter",
+    "pos": [
+     -115585.59,
+     165095.15,
+     476.58
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.62508
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Flower",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with bed-3-box",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 45,
+   "stroke": 2,
+   "at": "2026-12-25T01:05:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY2925A45C60PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY2925A45C60PLACE",
+    "base": "ArgoniaOwn.esp:0F002A",
+    "kind": "static",
+    "pos": [
+     -109081.29,
+     165841.53,
+     447.58
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.63029
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "NetLeaf",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "cord for the mending",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 46,
+   "stroke": 3,
+   "at": "2026-12-25T01:05:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY75207E1FB1PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY75207E1FB1PLACE",
+    "base": "ArgoniaOwn.esp:0F0032",
+    "kind": "static",
+    "pos": [
+     -109302.28,
+     165914.35,
+     448.57
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.63029
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "NetLeaf",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "net bark, for the dye",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 47,
+   "stroke": 3,
+   "at": "2026-12-25T01:05:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAYCE0E27A883PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYCE0E27A883PLACE",
+    "base": "King of the Murkmire.esp:08EAD4",
+    "kind": "furniture",
+    "pos": [
+     -109178.77,
+     165893.36,
+     447.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.48869
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "NetLeaf",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "he mends it here, over the frogs",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 48,
+   "stroke": 3,
+   "at": "2026-12-25T01:05:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAYF26311B31BPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYF26311B31BPLACE",
+    "base": "ArgoniaOwn.esp:0F004E",
+    "kind": "static",
+    "pos": [
+     -109321.47,
+     165880.0,
+     449.02
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.63029
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "NetLeaf",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "it stands full: rain",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 49,
+   "stroke": 3,
+   "at": "2026-12-25T01:05:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYCE0E27A883PLACE",
+    "base": "King of the Murkmire.esp:08EAD4",
+    "kind": "furniture",
+    "pos": [
+     -109171.35,
+     165889.41,
+     449.19
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.48869
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "NetLeaf",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "he mends it here, over the frogs",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 50,
+   "stroke": 3,
+   "at": "2026-12-25T01:05:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY2925A45C60PLACE",
+    "base": "ArgoniaOwn.esp:0F002A",
+    "kind": "static",
+    "pos": [
+     -109081.29,
+     165841.53,
+     448.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.63029
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "NetLeaf",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "cord for the mending",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 51,
+   "stroke": 3,
+   "at": "2026-12-25T01:05:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYF26311B31BPLACE",
+    "base": "ArgoniaOwn.esp:0F004E",
+    "kind": "static",
+    "pos": [
+     -109325.18,
+     165881.97,
+     451.12
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.63029
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "NetLeaf",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "it stands full: rain",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 52,
+   "stroke": 3,
+   "at": "2026-12-25T01:05:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY75207E1FB1PLACE",
+    "base": "ArgoniaOwn.esp:0F0032",
+    "kind": "static",
+    "pos": [
+     -109302.28,
+     165914.35,
+     451.92
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.63029
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "NetLeaf",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "net bark, for the dye",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 53,
+   "stroke": 3,
+   "at": "2026-12-25T01:05:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY89BD902472PLACE",
+    "base": "ArgoniaOwn.esp:0F000C",
+    "kind": "static",
+    "pos": [
+     -109341.2,
+     165842.93,
+     450.72
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.63029
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "NetLeaf",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "corks and gourds that still want a cord",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 54,
+   "stroke": 3,
+   "at": "2026-12-25T01:05:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY241FC2AE3CPLACE",
+    "base": "King of the Murkmire.esp:0FD88F",
+    "kind": "clutter",
+    "pos": [
+     -109355.12,
+     165844.36,
+     488.02
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.37598
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "NetLeaf",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with floats",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 55,
+   "stroke": 3,
+   "at": "2026-12-25T01:05:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY6EE39E2288PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:800BD9",
+    "kind": "clutter",
+    "pos": [
+     -109336.19,
+     165832.6,
+     489.24
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.16247
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "NetLeaf",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with floats",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 56,
+   "stroke": 3,
+   "at": "2026-12-25T01:05:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYA0C2E64952PLACE",
+    "base": "King of the Murkmire.esp:0FD88F",
+    "kind": "clutter",
+    "pos": [
+     -109332.67,
+     165851.17,
+     487.98
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.26742
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "NetLeaf",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with floats",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 57,
+   "stroke": 3,
+   "at": "2026-12-25T01:05:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY3C7ECB9A33PLACE",
+    "base": "ccBGSSSE037-Curios.esl:00081D",
+    "kind": "clutter",
+    "pos": [
+     -109351.1,
+     165851.49,
+     489.67
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.67437
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "NetLeaf",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with floats",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 58,
+   "stroke": 3,
+   "at": "2026-12-25T01:05:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD5B284B0C5PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:800BD9",
+    "kind": "clutter",
+    "pos": [
+     -109335.07,
+     165841.59,
+     491.36
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.37708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "NetLeaf",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with floats",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 59,
+   "stroke": 3,
+   "at": "2026-12-25T01:05:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY19203955A7PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY19203955A7PLACE",
+    "base": "ArgoniaOwn.esp:0F002A",
+    "kind": "static",
+    "pos": [
+     -108318.48,
+     164813.52,
+     448.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.95989
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "ReedLeaf",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for tying",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 60,
+   "stroke": 4,
+   "at": "2026-12-25T01:05:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAYAD172176E1PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYAD172176E1PLACE",
+    "base": "ArgoniaOwn.esp:0F004E",
+    "kind": "static",
+    "pos": [
+     -108364.14,
+     164818.89,
+     448.05
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.95989
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "ReedLeaf",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "water, to keep the reed soft",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 61,
+   "stroke": 4,
+   "at": "2026-12-25T01:05:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY19203955A7PLACE",
+    "base": "ArgoniaOwn.esp:0F002A",
+    "kind": "static",
+    "pos": [
+     -108288.78,
+     164843.22,
+     448.95
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.95989
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "ReedLeaf",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for tying",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 62,
+   "stroke": 4,
+   "at": "2026-12-25T01:05:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYAD172176E1PLACE",
+    "base": "ArgoniaOwn.esp:0F004E",
+    "kind": "static",
+    "pos": [
+     -108322.14,
+     164818.89,
+     449.98
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.95989
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "ReedLeaf",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "water, to keep the reed soft",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 63,
+   "stroke": 4,
+   "at": "2026-12-25T01:05:55Z"
+  }
+ ]
+}

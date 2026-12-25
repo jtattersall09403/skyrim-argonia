@@ -175,6 +175,13 @@ def as_a_buyer(furnish: dict, record: dict) -> list:
     return out
 
 
+def people_of(record: dict) -> list[dict]:
+    """Who is in the space, as its builder wrote it: each at a thing of the room (`at`) or at a spot of the kit's `spots.json` (`spot`)."""
+    if bare := [q.get("who", "?") for q in record.get("people") or [] if not (q.get("at") or q.get("spot"))]:
+        raise SystemExit(f"no place is said for {', '.join(bare)}: give `at` or `spot` in room.json")
+    return [dict(q) for q in record.get("people") or []]
+
+
 def take(place: str, space: str, folder: Path, draft: Path, out: Path, look=None, eyes: bool = True) -> dict:
     from tools.places.ware import key_of
 
@@ -262,7 +269,7 @@ def take(place: str, space: str, folder: Path, draft: Path, out: Path, look=None
     got = dict(place=place, space=space, verdict="to mend" if must else "clear" if still else full["verdict"], back=back, owed=owed, moved=slid, stale=stale, goods_said=odd + lost + full["stood_up"] + [f"{i}: it stands on the free side of a narrow way: {w}"[:200] for i, w in on_the_way(place, asked["lanes"])],
                counts=full["counts"], walking=full["walking"].get("own") or [], seconds=round(time.time() - t0, 1), solve=full["seconds"], peak_gb=full["peak_gb"],
                containers=holds(asked["name"], rows, {r["id"] for r in full["things"] if r["result"] == "PLACED"}),
-               people=[dict(q, at=q["at"]) for q in record.get("people") or []], shots=drawn.get("shots") or [],
+               people=people_of(record), shots=drawn.get("shots") or [],
                loose=sorted(r["id"] for r in full["things"] if r["result"] == "PLACED" and r["id"] not in was and not r["id"].endswith((".cord", ".frame"))))
     if must:
         (out / "ops.json").unlink(missing_ok=True)

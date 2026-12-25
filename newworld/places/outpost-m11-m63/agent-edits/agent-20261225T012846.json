@@ -1,0 +1,1143 @@
+{
+ "save_id": "agent-20261225T012846",
+ "place_id": "outpost-m11-m63",
+ "name": "Sinks-Slowly's house furnished as its builder said",
+ "at": "2026-12-25T01:28:46Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "Cavern",
+   "id": "LAY10BF2D5861PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY10BF2D5861PLACE",
+    "base": "ArgoniaOwn.esp:0F004D",
+    "kind": "static",
+    "pos": [
+     143.48,
+     360.4,
+     31.43
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Cavern",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "drift, dried by the stove",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-25T01:28:46Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Cavern",
+   "id": "LAY16E06A9282PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY16E06A9282PLACE",
+    "base": "_ResourcePack.esl:000115",
+    "kind": "clutter",
+    "pos": [
+     0.5,
+     140.96,
+     31.05
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.44283
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Cavern",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what its sleeper keeps by the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-25T01:28:46Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Cavern",
+   "id": "LAY5801C464E4PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY5801C464E4PLACE",
+    "base": "Skyrim.esm:065C97",
+    "kind": "clutter",
+    "pos": [
+     -184.11,
+     128.62,
+     68.31
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.63968
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Cavern",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-25T01:28:46Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Cavern",
+   "id": "LAY80CE0C447BPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY80CE0C447BPLACE",
+    "base": "Skyrim.esm:0CD823",
+    "kind": "static",
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.3,
+    "pos": [
+     135.1,
+     308.0,
+     71.96
+    ],
+    "layer": "place",
+    "flags": [],
+    "layout": "Cavern",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the fire in stove",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-25T01:28:46Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Cavern",
+   "id": "LAY80CE0C447BPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "LAY80CE0C447BPLACEL",
+    "base": "Skyrim.esm:02EDF5",
+    "kind": "light",
+    "pos": [
+     131.98,
+     302.9,
+     80.72
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light Skyrim.esm:0CD823 carries where the game places it",
+    "layout": "Cavern",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-25T01:28:46Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Cavern",
+   "id": "LAY8376E412FDPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY8376E412FDPLACE",
+    "base": "Skyrim.esm:064B3B",
+    "kind": "clutter",
+    "pos": [
+     -188.87,
+     126.62,
+     74.53
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.0498
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Cavern",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-25T01:28:46Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Cavern",
+   "id": "LAY8A2239CDFCPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY8A2239CDFCPLACE",
+    "base": "King of the Murkmire.esp:1AD5CF",
+    "kind": "clutter",
+    "pos": [
+     135.15,
+     308.5,
+     30.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Cavern",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "it dries the bed as much as it cooks",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-25T01:28:46Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Cavern",
+   "id": "LAY9A283A533FPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY9A283A533FPLACE",
+    "base": "King of the Murkmire.esp:0A3266",
+    "kind": "clutter",
+    "pos": [
+     -66.43,
+     365.4,
+     30.99
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Cavern",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "salve for the hands",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-25T01:28:46Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Cavern",
+   "id": "LAYB6B44D648BPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYB6B44D648BPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:800BD9",
+    "kind": "clutter",
+    "pos": [
+     -185.7,
+     110.45,
+     69.42
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.79849
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Cavern",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-12-25T01:28:46Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Cavern",
+   "id": "LAYB92292C2D6PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYB92292C2D6PLACE",
+    "base": "Skyrim.esm:064B3B",
+    "kind": "clutter",
+    "pos": [
+     -169.87,
+     114.29,
+     69.49
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.0009
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Cavern",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 1,
+   "at": "2026-12-25T01:28:46Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Cavern",
+   "id": "LAYCA50EAF797PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYCA50EAF797PLACE",
+    "base": "ArgoniaOwn.esp:0F004E",
+    "kind": "static",
+    "pos": [
+     -97.95,
+     365.36,
+     31.01
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Cavern",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "lamp oil, let down in the basket",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 1,
+   "at": "2026-12-25T01:28:46Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Cavern",
+   "id": "LAYD4E3309535PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYD4E3309535PLACE",
+    "base": "ArgoniaOwn.esp:0F000B",
+    "kind": "static",
+    "pos": [
+     161.32,
+     323.78,
+     99.88
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Cavern",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "two cloaks, and the smaller is not hers",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 1,
+   "at": "2026-12-25T01:28:46Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Cavern",
+   "id": "LAYD9FB9EE8BEPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYD9FB9EE8BEPLACE",
+    "base": "Skyrim.esm:065C97",
+    "kind": "clutter",
+    "pos": [
+     -175.54,
+     115.07,
+     70.62
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.05302
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Cavern",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 13,
+   "stroke": 1,
+   "at": "2026-12-25T01:28:46Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Cavern",
+   "call": "fault",
+   "ref": {
+    "id": "LAY8A2239CDFCPLACE",
+    "base": "King of the Murkmire.esp:1AD5CF",
+    "kind": "clutter",
+    "pos": [
+     133.05,
+     308.5,
+     30.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Cavern",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "it dries the bed as much as it cooks",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 14,
+   "stroke": 1,
+   "at": "2026-12-25T01:28:46Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Cavern",
+   "call": "fault",
+   "ref": {
+    "id": "LAY443EA5FA6EPLACE",
+    "base": "ArgoniaOwn.esp:0F0028",
+    "kind": "furniture",
+    "pos": [
+     318.54,
+     808.55,
+     4.97
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.67079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Cavern",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "his mat, on the leaf, three nights now",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 15,
+   "stroke": 1,
+   "at": "2026-12-25T01:28:46Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Cavern",
+   "call": "fault",
+   "ref": {
+    "id": "LAYDF14D39642PLACE",
+    "base": "ArgoniaOwn.esp:0F0032",
+    "kind": "static",
+    "pos": [
+     235.0,
+     753.11,
+     3.78
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.24159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Cavern",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "all he brought down with him",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 16,
+   "stroke": 1,
+   "at": "2026-12-25T01:28:46Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Cavern",
+   "call": "fault",
+   "ref": {
+    "id": "LAYCA50EAF797PLACE",
+    "base": "ArgoniaOwn.esp:0F004E",
+    "kind": "static",
+    "pos": [
+     -97.95,
+     363.96,
+     31.01
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Cavern",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "lamp oil, let down in the basket",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 17,
+   "stroke": 1,
+   "at": "2026-12-25T01:28:46Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Cavern",
+   "call": "fault",
+   "ref": {
+    "id": "LAY10BF2D5861PLACE",
+    "base": "ArgoniaOwn.esp:0F004D",
+    "kind": "static",
+    "pos": [
+     143.48,
+     361.1,
+     31.43
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Cavern",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "drift, dried by the stove",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 18,
+   "stroke": 1,
+   "at": "2026-12-25T01:28:46Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Cavern",
+   "call": "fault",
+   "ref": {
+    "id": "LAY23C32A14ADPLACE",
+    "base": "King of the Murkmire.esp:08EAC9",
+    "kind": "furniture",
+    "pos": [
+     -46.9,
+     141.4,
+     29.88
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Cavern",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "where she mends her net when the water is too cold to look at",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 19,
+   "stroke": 1,
+   "at": "2026-12-25T01:28:46Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Cavern",
+   "call": "fault",
+   "ref": {
+    "id": "LAY78A69ADD5CPLACE",
+    "base": "King of the Murkmire.esp:08EAC5",
+    "kind": "static",
+    "pos": [
+     78.4,
+     362.65,
+     87.64
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Cavern",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "everything the basket brought down, in the order it came",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 20,
+   "stroke": 1,
+   "at": "2026-12-25T01:28:46Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Cavern",
+   "call": "fault",
+   "ref": {
+    "id": "LAY46BB66C249PLACE",
+    "base": "ArgoniaOwn.esp:0F0056",
+    "kind": "static",
+    "pos": [
+     0.71,
+     122.46,
+     100.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Cavern",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a square of old net with floats, her daughter's first",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 21,
+   "stroke": 1,
+   "at": "2026-12-25T01:28:46Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Cavern",
+   "call": "fault",
+   "ref": {
+    "id": "LAY49EF15AFCDPLACE",
+    "base": "Valenwood.esp:091DC9",
+    "kind": "clutter",
+    "pos": [
+     150.84,
+     185.31,
+     118.35
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Cavern",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "drying by the stove",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 22,
+   "stroke": 1,
+   "at": "2026-12-25T01:28:46Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Cavern",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD4E3309535PLACE",
+    "base": "ArgoniaOwn.esp:0F000B",
+    "kind": "static",
+    "pos": [
+     157.47,
+     323.29,
+     99.88
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Cavern",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "two cloaks, and the smaller is not hers",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 23,
+   "stroke": 1,
+   "at": "2026-12-25T01:28:46Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Cavern",
+   "call": "fault",
+   "ref": {
+    "id": "LAY9A283A533FPLACE",
+    "base": "King of the Murkmire.esp:0A3266",
+    "kind": "clutter",
+    "pos": [
+     -66.43,
+     364.0,
+     30.99
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Cavern",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "salve for the hands",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 24,
+   "stroke": 1,
+   "at": "2026-12-25T01:28:46Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Cavern",
+   "call": "fault",
+   "ref": {
+    "id": "LAYB69160B88APLACE",
+    "base": "ArgoniaOwn.esp:0F0016",
+    "kind": "static",
+    "pos": [
+     6.57,
+     363.65,
+     197.29
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Cavern",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "dried and stored overhead",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 25,
+   "stroke": 1,
+   "at": "2026-12-25T01:28:46Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Cavern",
+   "call": "fault",
+   "ref": {
+    "id": "LAY16E06A9282PLACE",
+    "base": "_ResourcePack.esl:000115",
+    "kind": "clutter",
+    "pos": [
+     140.81,
+     199.84,
+     31.05
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.44283
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Cavern",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what its sleeper keeps by the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 26,
+   "stroke": 1,
+   "at": "2026-12-25T01:28:46Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Cavern",
+   "call": "fault",
+   "ref": {
+    "id": "LAY558756C63FPLACE",
+    "base": "_ResourcePack.esl:000115",
+    "kind": "clutter",
+    "pos": [
+     254.69,
+     745.4,
+     3.75
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.47878
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Cavern",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what its sleeper keeps by the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 27,
+   "stroke": 1,
+   "at": "2026-12-25T01:28:46Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Cavern",
+   "call": "fault",
+   "ref": {
+    "id": "LAY5801C464E4PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:800BD9",
+    "kind": "clutter",
+    "pos": [
+     -179.34,
+     118.31,
+     33.63
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.28731
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Cavern",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 28,
+   "stroke": 1,
+   "at": "2026-12-25T01:28:46Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Cavern",
+   "call": "fault",
+   "ref": {
+    "id": "LAYB6B44D648BPLACE",
+    "base": "Skyrim.esm:034D22",
+    "kind": "clutter",
+    "pos": [
+     -183.61,
+     122.8,
+     37.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.73294
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Cavern",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 29,
+   "stroke": 1,
+   "at": "2026-12-25T01:28:46Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Cavern",
+   "call": "fault",
+   "ref": {
+    "id": "LAYB92292C2D6PLACE",
+    "base": "Skyrim.esm:065C97",
+    "kind": "clutter",
+    "pos": [
+     -181.85,
+     115.09,
+     68.19
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.36815
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Cavern",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 30,
+   "stroke": 1,
+   "at": "2026-12-25T01:28:46Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Cavern",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD9FB9EE8BEPLACE",
+    "base": "Skyrim.esm:106E1A",
+    "kind": "clutter",
+    "pos": [
+     -185.42,
+     112.8,
+     72.83
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.57175
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Cavern",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 31,
+   "stroke": 1,
+   "at": "2026-12-25T01:28:46Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Cavern",
+   "call": "fault",
+   "ref": {
+    "id": "LAY8376E412FDPLACE",
+    "base": "Skyrim.esm:065C97",
+    "kind": "clutter",
+    "pos": [
+     -178.44,
+     130.07,
+     68.33
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.12711
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Cavern",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 32,
+   "stroke": 1,
+   "at": "2026-12-25T01:28:46Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Cavern",
+   "call": "fault",
+   "ref": {
+    "id": "LAY80CE0C447BPLACE",
+    "base": "Skyrim.esm:0CD823",
+    "kind": "static",
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.3,
+    "pos": [
+     133.0,
+     308.0,
+     71.96
+    ],
+    "layer": "place",
+    "flags": [],
+    "layout": "Cavern",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the fire in stove",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 33,
+   "stroke": 1,
+   "at": "2026-12-25T01:28:46Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Cavern",
+   "call": "fault",
+   "ref": {
+    "id": "LAY80CE0C447BPLACEL",
+    "base": "Skyrim.esm:02EDF5",
+    "kind": "light",
+    "pos": [
+     129.88,
+     302.9,
+     80.72
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light Skyrim.esm:0CD823 carries where the game places it",
+    "layout": "Cavern",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 34,
+   "stroke": 1,
+   "at": "2026-12-25T01:28:46Z"
+  }
+ ]
+}
