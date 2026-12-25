@@ -1,17 +1,17 @@
 {
  "place": "outpost-m11-m63",
- "at": "2026-12-24T23:23:18Z",
+ "at": "2026-12-25T00:11:48Z",
  "by": "place-drafter Highwater",
  "items": {
   "outside": {
-   "pct": 85,
-   "why": "the kit's nine cured views await their reading, then the intake",
-   "at": "2026-12-24T23:23:18Z"
+   "pct": 90,
+   "why": "kit handed over at c1a4b18d, every picture read, none broken; intake running",
+   "at": "2026-12-25T00:11:48Z"
   },
   "rooms": {
-   "pct": 85,
-   "why": "cavern and floating house cured, awaiting the same reading",
-   "at": "2026-12-24T23:23:18Z"
+   "pct": 90,
+   "why": "the cavern and its house, same hand-over",
+   "at": "2026-12-25T00:11:48Z"
   },
   "furnishing": {
    "pct": 85,

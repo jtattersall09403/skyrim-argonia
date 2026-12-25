@@ -20,6 +20,12 @@ def test_a_room_is_stopped_by_its_files_cost_collision_and_doors_alone(tmp_path,
     got = P.unsound({"Whole": room("Floor"), "File": room("Floor", "Gone"), "Cost": room("Floor", "Dear"), "Air": room("Floor", at=(10, 0, 3, 0)),
                      "Shut": room("Floor", slot=""), "Lost": room("Floor", slot="z")}, tmp_path, {"a"}, lambda fs: {"Floor": 2, "Dear": 6001})
     assert [g.split(":")[0].split()[1] + g.split(":")[1] for g in got] == ["File files", "Cost cost", "Air collision", "Shut doors", "Lost doors"]
+    # what the kit's cost record marks big (a cave's walls) may take GREAT, never more
+    (tmp_path / "cost.json").write_text(json.dumps({"Dear": {"triangles": 6001, "big": True}, "Floor": {"triangles": 2}}))
+    big, one = P.great(tmp_path), {"Cost": room("Floor", "Dear")}
+    assert big == {"Dear"} and P.great(None) == P.great(tmp_path / "none") == set()
+    assert "cost" not in str(P.unsound(one, tmp_path, {"a"}, lambda fs: {"Dear": P.GREAT}, big))
+    assert "cost" in str(P.unsound(one, tmp_path, {"a"}, lambda fs: {"Dear": P.GREAT + 1}, big))
 
 
 def test_the_mark_goes_when_the_reading_passes_and_only_a_broken_reading_stops_an_update(tmp_path, monkeypatch, capsys):

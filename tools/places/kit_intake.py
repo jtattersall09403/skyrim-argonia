@@ -146,10 +146,11 @@ def unseen_by_a_stranger(export: Path) -> list[str]:
 def rooms_unsound(export: Path, draft: Path | None, names: list[str], namespace: str) -> list[str]:
     """What stops rooms from being taken in, read or unread (`kit_provisional.unsound`)."""
     from tools.kits import budgets
-    from tools.places.kit_provisional import unsound
+    from tools.places.kit_provisional import great, unsound
     slots = None if draft is None else {s for d in json.loads((draft / "interactions.json").read_text()) for s in (d["slot"], d.get("partner")) if s}
     return unsound({n: room_files(export / "rooms" / n) for n in names}, models_folder(export, namespace), slots,
-                   lambda files: {Path(r["k"]).stem: r["tris"] for r in budgets.pooled(budgets._file, [str(f) for f in files])})
+                   lambda files: {Path(r["k"]).stem: r["tris"] for r in budgets.pooled(budgets._file, [str(f) for f in files])},
+                   great(draft or export))
 
 
 def provisional(export: Path, place: str, names: list[str]) -> None:

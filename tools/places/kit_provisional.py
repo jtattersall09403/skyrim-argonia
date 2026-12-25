@@ -21,6 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 UNITS = 70.0
 PIECE = 6000                    # triangles, `kit_intake.PIECE`
+GREAT = 40000                   # triangles: a place's few great things (a cave's walls, a house), as the kit's docs/cost.md has it
 UNDER, OVER = 25.0, 10.0        # units: how far under a standing point its floor may lie, and how far over it
 
 
@@ -57,19 +58,25 @@ def solids(placed: list[dict], meshes: Path, kept: dict):
     return np.concatenate(out)
 
 
-def unsound(rooms: dict[str, list], meshes: Path, slots: set[str] | None, measure) -> list[str]:
+def great(draft: Path | None) -> set[str]:
+    """The models a kit's own cost record marks `big`: they may take GREAT triangles, any other PIECE."""
+    f = None if draft is None else draft / "cost.json"
+    return {k for k, r in json.loads(f.read_text()).items() if r.get("big")} if f and f.exists() else set()
+
+
+def unsound(rooms: dict[str, list], meshes: Path, slots: set[str] | None, measure, big=frozenset()) -> list[str]:
     """What stops a room whatever its reading: a piece with no model (files), a piece over the most triangles (cost), a
     standing point with nothing solid under it (collision), no door or one the outside does not have (doors).
     `rooms`: {name: [record, placements]}; `slots`: the outside's door slots, None before it is taken in; `measure`:
-    {model: triangles} of a list of model files."""
+    {model: triangles} of a list of model files; `big`: `great` of the hand-over."""
     out, kept = [], {}
     tris = measure(sorted({meshes / f"{p['mesh']}.nif" for _, ps in rooms.values() for p in ps if (meshes / f"{p['mesh']}.nif").exists()}))
     for name, (rec, placed) in rooms.items():
         here = {p["mesh"] for p in placed if p["type"] != "DOOR"}
         if gone := sorted(m for m in here if not (meshes / f"{m}.nif").exists()):
             out.append(f"room {name}: files: no model for {', '.join(gone[:6])}")
-        if dear := sorted(m for m in here if tris.get(m, 0) > PIECE):
-            out.append(f"room {name}: cost: over {PIECE:,} triangles: {', '.join(dear[:6])}")
+        if dear := sorted(m for m in here if tris.get(m, 0) > (GREAT if m in big else PIECE)):
+            out.append(f"room {name}: cost: over {PIECE:,} triangles ({GREAT:,} for one its cost.json marks big): {', '.join(dear[:6])}")
         if not rec["doors"]:
             out.append(f"room {name}: doors: none")
         if slots is not None and (lost := sorted(d["slot"] for d in rec["doors"] if d["slot"] not in slots)):
