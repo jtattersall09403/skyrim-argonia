@@ -81,7 +81,7 @@ def dyke():
 
 
 def low(A, own):
-    return B.strips(A) & (A < np.minimum(own, B.CREST))
+    return B.strips(A) & (A <= B.CREST - 8) & (A < own)            # a step of the land or more under CREST
 
 
 def test_a_crest_of_the_provinces_own_is_worn_and_none_of_it_goes_under():
@@ -114,7 +114,8 @@ def test_a_strip_an_earlier_run_wore_low_is_told_and_left_dry():
     own, near = dyke()
     A = own.copy()
     A[10:30, 12] = 8.0
-    assert B.worn_low(A, near, own)[12:28, 12].all() and (A + B.shore(A, near, own))[10:30, 12].min() == 8.0
+    assert B.worn_low(A, near, own)[12:28, 12].all()
+    assert (A + B.shore(A, near, own))[10:30, 12].min() == 8.0
 
 
 @pytest.fixture
@@ -156,8 +157,8 @@ def test_the_run_writes_what_the_draft_check_passes_and_a_second_run_writes_noth
 
 def test_the_run_writes_nothing_where_a_vertex_would_cross(place, monkeypatch):
     f, own = place
-    before, shore = f.read_text(), B.shore
-    monkeypatch.setattr(B, "shore", lambda *a: np.where(own == 80.0, -120.0, shore(*a)))        # main's tool: the dyke sunk
+    before, settled = f.read_text(), B.settled
+    monkeypatch.setattr(B, "settled", lambda *a: np.where(own == 80.0, -120.0, settled(*a)))        # main's tool: the dyke sunk
     with pytest.raises(SystemExit, match="cross the waterline"):
         B.main(["p", "--write"])
     assert f.read_text() == before
@@ -177,6 +178,10 @@ def test_the_one_rule_of_the_waterline():
     assert judged(-40.0, ("kit", "k", 56.0), ("agent", "by hand", -56.0))
     assert not judged(-40.0, ("agent", E.WHY, 80.0)) and judged(-40.0, ("agent", "by hand", 80.0))
     assert not judged(-40.0, ("agent", E.WHY, 56.0), ("agent", B.WHY, -56.0))
+    assert judged(-40.0, ("kit", "k", 56.0), ("agent", "by hand", -56.0), ("agent", B.WHY, 0.0))         # the hand row's crossing
+    assert judged(-40.0, ("agent", "by hand", 200.0), ("agent", E.WHY, 8.0))
+    row = {"cell": [0, 0], "verts": [[3, 2, 80.0]], "by": "agent", "why": E.WHY}
+    assert L.crossings([row], lambda x, y: -40.0, lambda x, y: 0.0, kit_place=False)
     assert not L.crossings([{"cell": [0, 0], "verts": [[3, 2, -90.0]]}], lambda x, y: None, lambda x, y: 0.0)
 
 
@@ -196,3 +201,43 @@ def test_a_yards_ground_is_raised_but_water_in_it_is_not_raised_dry():
     at = lambda x, y: -40.0 if x else 8.0  # noqa: E731
     up = L.levelled((-10, -10, 200, 200), X, Y, np.full((2, 2), 80.0), np.ones((2, 2)), at, 0.0)
     assert up == {(0, 0): 72.0, (0, 1): 72.0}
+
+
+def test_a_strip_at_a_height_between_the_lands_steps_settles_too():
+    """Giovesse's kit rows leave heights that are no multiple of 8: a dyke at 93 was worn to 45, and every later run failed on it."""
+    own, near = dyke()
+    A = own + np.where(own == 80.0, 13.0, 0.0)
+    now = A + B.settled(A, near, own)
+    assert not B.crests(now, near)[1].any() and not B.worn_low(now, near, own).any() and not B.settled(now, near, own).any()
+
+
+def test_a_second_run_does_nothing_where_a_cliff_gives_way_and_where_it_cannot():
+    for high in (900.0, 2400.0):
+        A, near = cliff()
+        A[:, 20:] = high
+        near[25:35] = np.minimum(near[25:35], 300.0)             # a piece close by, whose ground cannot be graded whole
+        now = A + B.settled(A, near, A)
+        assert not B.settled(now, near, A).any() and ((now >= 0) == (A >= 0)).all()
+    A, near = cliff()
+    assert B.settled(A, near, A).any()
+
+
+def test_a_strip_that_this_tools_rows_wore_low_fails_the_check_until_they_are_out(place, capsys):
+    f, own = place
+    B.main(["p", "--write"])
+    good = f.read_text()
+    f.write_text(good + json.dumps({"cell": [0, 0], "verts": [[20, 12, -40.0]], "by": "agent", "why": B.WHY}) + "\n")
+    assert B.main(["p"]) == 1 and "cell 0,0 vertex 20,12" in capsys.readouterr().out
+    f.write_text(good + json.dumps({"cell": [0, 0], "verts": [[20, 12, -40.0]], "by": "agent", "why": "another tool"}) + "\n")
+    B.main(["p"])
+    assert "wore low" not in capsys.readouterr().out
+
+
+def test_the_paving_check_says_why_land_stays_over_low_paving(monkeypatch, capsys):
+    P = np.array([[x, y, 2.0] for x in range(0, 257, 32) for y in range(0, 257, 32)], float)
+    monkeypatch.setattr(L, "patched", lambda places: ({}, {}))
+    monkeypatch.setattr(L, "paving", lambda places: P)
+    monkeypatch.setattr(L, "water", lambda: 0.0)
+    for h in (40.0, 0.0):                                        # before its rows are written, and after
+        monkeypatch.setattr(L, "ground", lambda total, places, h=h: lambda x, y: h)
+        assert L.main(["p"]) == 1 and "has to be dug" in capsys.readouterr().out

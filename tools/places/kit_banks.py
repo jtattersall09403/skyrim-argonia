@@ -17,8 +17,8 @@ low strip. Before it writes, the run judges its rows by the draft check's rule (
 where one breaks it.
 Each cell goes to the place that writes it already, else to the first place named. A clone with no world reads the land as
 tools.places.kit_land does. Exit 1 while a group of LEFT or more
-or a crest stands, or a strip of either kind: ours, or the province's own that rows of ours wore low (take those rows out,
-then run again)."""
+or a crest stands, or a strip of either kind: ours, or the province's own that rows of this tool wore low (take those entries
+out of `land.jsonl`, then run again)."""
 from __future__ import annotations
 
 import argparse
@@ -108,7 +108,7 @@ def worn(A: np.ndarray, near: np.ndarray, least: np.ndarray | float = DRY) -> np
             if not (hit := (over > CREST / 2) & zone & (C > least)).any():
                 break
             C = np.where(hit, np.maximum(C - np.clip(over - CREST / 3, 8, 40), least), C)
-    return np.minimum(np.round((C - A) / 8) * 8, 0)
+    return np.minimum(np.floor((C - A) / 8) * 8, 0)           # down, so that a strip at CREST is no crest: under a step below `least`
 
 
 def strips(A: np.ndarray) -> np.ndarray:
@@ -135,13 +135,30 @@ def slivers(A: np.ndarray, near: np.ndarray, own: np.ndarray) -> np.ndarray:
     return np.minimum(np.round((C - A) / 8) * 8, 0)
 
 
-def worn_low(A: np.ndarray, near: np.ndarray, own: np.ndarray) -> np.ndarray:
-    """The low strips of the province's own dry ground that our changes lowered: never to be taken under the water."""
-    return strips(A) & (own >= WATER) & (A < np.minimum(own, CREST)) & (near >= STEP) & (near < REACH)
+def worn_low(A: np.ndarray, near: np.ndarray, was: np.ndarray) -> np.ndarray:
+    """The strips of ground that was dry (`was`) and that now stand a step or more under CREST and lower than they did."""
+    return strips(A) & (was >= WATER) & (A <= CREST - 8) & (A < was) & (near >= STEP) & (near < REACH)
+
+
+def settled(A: np.ndarray, near: np.ndarray, own: np.ndarray) -> np.ndarray:
+    """The change of `shore`, done again for as long as each round leaves fewer squares in cliffs; then the crests and strips
+    alone. Each choice is made from the ground as it stands, so a second run finds nothing to do."""
+    def cliffs(Z):
+        pick, found = groups(Z, near)
+        return pick, sum(len(q) for q in found if len(q) >= LEFT)
+    D = np.zeros(A.shape)
+    while True:
+        pick, n = cliffs(A + D)
+        step = shore(A + D, near, own, pick) if n else D * 0
+        if not step.any() or cliffs(A + D + step)[1] >= n:
+            step = shore(A + D, near, own)
+        if not step.any():
+            return D
+        D += step
 
 
 def shore(A: np.ndarray, near: np.ndarray, own: np.ndarray, pick: np.ndarray | None = None) -> np.ndarray:
-    """The whole change (0 or less, in steps of 8): the picked cliffs graded, the crests worn, our strips taken under. Where a
+    """One round's change (0 or less, in steps of 8): the picked cliffs graded, the crests worn, our strips taken under. Where a
     strip of the province's own dry ground came out worn low, all is done again with that strip left at CREST."""
     least = np.where(strips(A) & (own >= WATER), CREST, DRY)
     while True:
@@ -152,7 +169,7 @@ def shore(A: np.ndarray, near: np.ndarray, own: np.ndarray, pick: np.ndarray | N
             if not step.any():
                 break
             D += step
-        low = worn_low(A + D, near, own) & (D < 0) & (least < CREST)
+        low = worn_low(A + D, near, np.where(own < WATER, own, A)) & (least < CREST)
         if not low.any():
             return D
         least = np.where(low, CREST, least)
@@ -213,7 +230,7 @@ def main(argv: list[str] | None = None) -> int:
     a = ap.parse_args(argv)
     places = a.places.split(",")
     A, near, x0, y0, held = ground(places)
-    pick, found = groups(A, near)
+    found = groups(A, near)[1]
     s = slopes(A)
     for q in sorted(found, key=len, reverse=True):
         y, x = q.mean(0)
@@ -228,18 +245,22 @@ def main(argv: list[str] | None = None) -> int:
     for (x, y), d in patched(places)[0].items():
         if 0 <= y - y0 < A.shape[0] and 0 <= x - x0 < A.shape[1]:
             own[y - y0, x - x0] -= d
-    laid = own.copy()                       # and as the kit lays it: what the kit itself drew low is its design
-    for (x, y), d in patched(places, by="kit")[0].items():
-        if 0 <= y - y0 < A.shape[0] and 0 <= x - x0 < A.shape[1] and own[y - y0, x - x0] >= WATER:
-            laid[y - y0, x - x0] += d
-    thin, low = np.argwhere(slivers(A, near, own)), np.argwhere(worn_low(A, near, laid))
-    print(f"{len(thin)} vertices of thin low strips between two waters" + "".join(f"; {(x + x0) * STEP:.0f},{(y + y0) * STEP:.0f}" for y, x in thin[:6]))
+    laid, took = own.copy(), np.zeros(A.shape)     # the ground the kit laid, and what this tool's rows took from the ground
+    for Z, only in ((laid, {"by": "kit"}), (took, {"why": WHY})):
+        for (x, y), d in patched(places, **only)[0].items():
+            if 0 <= y - y0 < A.shape[0] and 0 <= x - x0 < A.shape[1]:
+                Z[y - y0, x - x0] += d
+    # a strip is this tool's to undo where it is low now and this tool's rows alone would have made it so
+    mine = worn_low(A, near, np.where(own < WATER, own, A - took)) & (laid + took <= CREST - 8)
+    thin, low = np.argwhere(slivers(A, near, own)), np.argwhere(mine)
     if len(low):
-        print(f"{len(low)} vertices of the province's own dry strips that rows of ours wore low: take those rows out and run again"
-              + "".join(f"; {(x + x0) * STEP:.0f},{(y + y0) * STEP:.0f}" for y, x in low[:6]))
+        at = [divmod(int(i) + o, 32) for y, x in low for i, o in ((y, y0), (x, x0))]
+        print(f"{len(low)} vertices of the province's own dry strips that this tool's rows wore low. Take their entries out of the rows of "
+              "land.jsonl that say `the hill's cliff at the water's edge`, in each cell that holds them, and run again: "
+              + "; ".join(f"cell {c[0]},{r[0]} vertex {r[1]},{c[1]}" for r, c in zip(at[::2], at[1::2])))
     if not a.write or not (found or len(sharp) or len(thin)):
         return int(bool(len(sharp)) or bool(len(thin)) or bool(len(low)) or any(len(q) >= LEFT for q in found))
-    D = shore(A, near, own, pick if any(len(q) >= LEFT for q in found) else None)
+    D = settled(A, near, own)
     after = groups(A + D, near)[1]
     print(f"{int((D < 0).sum())} vertices lowered, by up to {-D.min():.0f}; {len(after)} steep groups left, the largest "
           f"{max(map(len, after), default=0)} squares, and {int((left := crests(A + D, near)[1]).sum())} crests")
