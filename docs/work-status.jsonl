@@ -1404,3 +1404,4 @@
 {"item": "ask:i131-62", "state": "start", "by": "people deliver aa9cd845ff0727ab7 with the places' agents", "evidence": "people deliver aa9cd845ff0727ab7 with the places' agents", "at": "2026-12-25T11:52:04Z"}
 {"item": "ask:chat-1224-hanging-pot", "state": "start", "by": "furnishing placing-tool a5d2c59012bd934c6", "evidence": "furnishing placing-tool a5d2c59012bd934c6", "at": "2026-12-25T11:52:33Z"}
 {"item": "ask:mn02-moss-three-ways:landed", "state": "done", "evidence": "0001c5afb; built, read back 0 differences, placement 0, reach 0 (mq-build13, mq-reach1)", "at": "2026-12-25T12:00:40Z"}
+{"item": "ask:chat-1224-coldbrine-marshgate", "state": "start", "by": "Marshgate and Coldbrine drafter abea3420ab2637093", "evidence": "Marshgate and Coldbrine drafter abea3420ab2637093", "at": "2026-12-25T12:15:45Z"}
