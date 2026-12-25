@@ -63,8 +63,17 @@ static class Talk
     }
 
     /// The place has never been built, so it has no form ids and nobody in the places plugin: its talk, written ahead
-    /// of it, waits in the store. A place once built has its ids for life, and a person missing from them is an error.
+    /// of it, waits in the store. A place once built has its ids for life, and nobody it has built may be missing from them.
     static bool Unbuilt(string placesDir, string place) => !File.Exists(Path.Combine(placesDir, place, "formids.json"));
+
+    /// A person among the place's people who has no form id yet joined it after its last build: only their own talk waits
+    /// for the next one. A talk file of nobody the place has is an error (the caller's).
+    static bool Joined(string placesDir, string place, string person)
+    {
+        var f = Path.Combine(placesDir, place, "people.jsonl");
+        return !person.StartsWith('_') && File.Exists(f) && File.ReadLines(f).Where(l => l.Trim().Length > 0)
+            .Any(l => JsonDocument.Parse(l).RootElement.TryGetProperty("id", out var id) && id.GetString() == person);
+    }
 
     /// A place's form ids, each key looked up written to ARGONIA_IDS_LOG (`<place>\t<key>`) when it is set: the scenes'
     /// and quests' keys hold the values of the keys their last build looked up, never every id of every place
@@ -152,7 +161,12 @@ static class Talk
                 var person = Path.GetFileNameWithoutExtension(f);
                 // _place.tsv holds the place's shared answers: told by anyone of the town faction who has none of their own
                 var key = KeyIn(fids, person);
-                if (!fids.TryGetValue(key, out var local)) throw new InvalidOperationException($"talk: {person} has no form ({key}) in {place}/formids.json");
+                if (!fids.TryGetValue(key, out var local) && Joined(placesDir, place, person))
+                {
+                    Console.WriteLine($"talk: {person} waits: they joined {place} after its last build, which gives them their form id");
+                    continue;
+                }
+                if (local == 0) throw new InvalidOperationException($"talk: {person} has no form ({key}) in {place}/formids.json");
                 var who = new FormKey(ModKey.FromFileName(PlacesEsp), local);
                 foreach (var ln in File.ReadAllLines(f).Where(l => l.Trim().Length > 0))
                 {
@@ -448,6 +462,8 @@ static class Talk
                 Check(KeyIn(PlaceFormIds(lp), Shared) == "fact:town", "the shared answer is the town's where there is one");
                 File.WriteAllText(Path.Combine(lp, "formids.json"), "{\"fact:guard\":65540}");
                 Check(KeyIn(PlaceFormIds(lp), Shared) == "fact:guard", "a place of guards alone: the shared answer is its guards'");
+                Check(Joined(lone, "fxplace", "fxplace.ana") && !Joined(lone, "fxplace", "fxplace.nobody") && !Joined(lone, "fxplace", Shared),
+                      "the talk of one of the place's people who joined after its last build waits; a talk file of nobody there is an error");
             }
             finally { Directory.Delete(lone, true); }
             var rum = back.DialogTopics.Where(t => t.EditorID == "ARG_Talk_Rumours").SelectMany(t => t.Responses).ToList();
@@ -568,7 +584,9 @@ static class Talk
             foreach (var f in Directory.GetFiles(dir, "*.tsv"))
             {
                 var name = Path.GetFileNameWithoutExtension(f);
-                var who = new FormKey(ModKey.FromFileName(PlacesEsp), fids[KeyIn(fids, name)]).ToString();
+                if (!fids.TryGetValue(KeyIn(fids, name), out var mine) && Joined(placesDir, Path.GetFileName(dir), name)) continue;
+                if (mine == 0) throw new InvalidOperationException($"talk: {name} has no form in {Path.GetFileName(dir)}/formids.json");
+                var who = new FormKey(ModKey.FromFileName(PlacesEsp), mine).ToString();
                 if (name == Shared && KeyIn(fids, name) == FormKeyOf(Shared) && fids.TryGetValue(FormKeyOf("_guard"), out var gl)) who += "+" + new FormKey(ModKey.FromFileName(PlacesEsp), gl);
                 foreach (var g in File.ReadAllLines(f).Where(l => l.Trim().Length > 0).Select(Row).GroupBy(r => (r.topic, r.gate)))
                     if (g.Key.topic.StartsWith("talk.greet-")) foreach (var r in g) want.Add($"hello|{who}||{r.text}"); // a greeting a row
