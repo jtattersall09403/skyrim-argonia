@@ -1,6 +1,6 @@
 {
  "place": "thorn",
- "at": "2026-12-25T03:30:12Z",
+ "at": "2026-12-25T03:59:57Z",
  "by": "furnishing, Thorn",
  "items": {
   "outside": {
@@ -15,8 +15,8 @@
   },
   "furnishing": {
    "pct": 40,
-   "why": "37 of 87 rooms furnished; 50 running or queued in two lanes",
-   "at": "2026-12-25T03:30:12Z"
+   "why": "37 of 87 rooms furnished; the other 50 are written and wait for the kit's new shells to be taken in",
+   "at": "2026-12-25T03:59:57Z"
   },
   "people": {
    "pct": 95,
