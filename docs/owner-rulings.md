@@ -2447,12 +2447,16 @@ Owner, #131, 2026-12-19. Each is also a row in `docs/rulings-index.jsonl`.
 - (chat, 2026-12-25) "Also check what is currently running on the build machine and move to cloud sessions anything that can be. That is the standing rule going forward as well, so things don't queue for the build machine unless they absolutely have to"
 - Nothing queues for the build machine unless it has to: each running or queued job is asked at every tick whether a cloud session can run it, and one that can is moved. Whether it can is measured from the files it reads (~/.argonia/state/cloud-movable-jobs.md), never guessed.
 
-## 2026-12-24: every room is full, and its walls are designed (chat)
+## 2026-12-24 and 2026-12-25: every room and street is full, whatever its use, and walls are designed (chat)
 
 - "The wall dressing in those images looks kind of just like bad interior design? Could do with some research on interior design for wall dressing and factor in! For interiors that you would expect should have interior design that is, obviously not like wild caves and dungeons and whatever. Use your common sense. And yeah overall a bit sparse."
 - "Bookshop looks sparse too. Lots of these furnished interiors do tbh."
 - "Furnishing only working on Gideon's rooms?? Every room everywhere was looking too sparse. All lanes owning rooms should be upping this against skyrim's measured figures. Doesn't have to all be done by one furnishing agent! Parallelize per place."
-- Every room in every place is as full as Skyrim's rooms of its kind, by measured figures: every lane that owns rooms raises its own, per place and in parallel, with the one furnishing method. Walls in a lived-in or designed interior are dressed by researched interior design; wild caves, dungeons and the like are not held to it.
+- (chat, 2026-12-25) on rooms left "bare by their use" (a fighting ring, a ship's hold): This is a terrible excuse. Do not allow this except in very rare circumstances. Does Skyrim, Morrowind, oblivion leave totally empty undressed arenas or ships hold (or anything else for that matter)? I very much doubt it
+- (chat, 2026-12-25) of nine rooms under the mark at two places over 90: Yeah exactly because really what you've found is that those places *aren't* at 90 because those 9 rooms fault
+- (chat, 2026-12-25, with the gallery's still of Gideon's street by the quay) "Gideon's streets also looking very bare to me (un-dressed) e.g. attached"
+- Every room and every outdoor space (a street, a quay, a square, a yard) in every place is as full as Skyrim's of its kind, by measured figures: every lane that owns rooms or streets raises its own, per place and in parallel, with the one furnishing method. Nothing is passed as bare, empty or outside the density table by its use: a ship's hold, a fighting ring, a cellar, a jail, a mine, a cave, a ruin, a tomb and a street are each read against Bethesda's own of that kind, measured, and dressed to it; an exception is very rare and has that measurement beside it. Interior design of the walls is for lived-in and designed interiors: wild caves and dungeons are dressed as Skyrim's own are, not as a home.
+- A place whose rooms carry a known fault, or whose streets are bare, is not at 90, whatever its average says: curing a known fault is never extra polish, and the figure reads under 90 while any room is under its kind, empty, of an unmeasured kind or has an open walk fault.
 
 ## 2026-12-24: generated studies of a kit-built place (chat)
 
