@@ -34,6 +34,9 @@ checked against the checks themselves (tools/tests/test_what_your_change_is_test
 - One landing command at a time in a worktree: `make land` and `tooling/land.sh` hold one lock, and a second one there is
   refused at once, saying which is at work. No `git rebase`, commit or checkout of yours runs in the worktree while either
   does: `make land` commits and stamps nothing once HEAD moved under it, and says which files to put back.
+- Commit every file a check reads before `make land`: it refuses a changed one that is not committed in its first second,
+  by its name. A place's stated figures, its time log and its notes (`UNREAD` in `tooling/land_gate.py`) are read by no
+  check: changed, committed or not, they void neither the green stamp nor the place's kept whole draft check.
 
 - What `make land`'s own steps write from your files (form ids, the time log, place files put in canonical order, the
   world tables, the story digest, the block-shape tally) it commits by path itself, the blackout trial on or off; it

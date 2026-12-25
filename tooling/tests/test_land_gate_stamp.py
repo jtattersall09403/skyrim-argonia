@@ -221,3 +221,32 @@ def test_a_rebase_that_changes_the_lane_checks_own_rules_checks_the_lanes_change
                    capture_output=True, env={"PATH": "/usr/bin:/bin", "HOME": str(tmp_path)})
     files, why = G.carry("base")
     assert files == ["tools/places/draft/doors.py"] and "own rules" in why
+
+
+def test_a_places_figures_and_notes_void_no_green_check_and_a_dirty_file_is_refused_at_the_start(tmp_path, monkeypatch, capsys):
+    """2026-12-25: Fort Thornmoth's 47 minute lane check, green, wrote no stamp: the place's own figures' file stood
+    uncommitted. The whole check ran again, as its own time log had changed the folder its kept pass was keyed by."""
+    monkeypatch.setattr(G, "REPO", tmp_path)
+    monkeypatch.setattr(G, "blackout_on", lambda: False)
+    place, figures = tmp_path / "newworld/places/p", tmp_path / "docs/place-progress"
+    place.mkdir(parents=True); figures.mkdir(parents=True)
+    (place / "place.json").write_text("{}\n"); (place / "timelog.jsonl").write_text("{}\n"); (figures / "p.json").write_text("{}\n")
+    git(tmp_path, "init", "-q", "-b", "main"); git(tmp_path, "add", "-A"); git(tmp_path, "commit", "-qm", "b")
+    git(tmp_path, "branch", "base"); git(tmp_path, "checkout", "-qb", "lane")
+    (place / "place.json").write_text('{"a": 1}\n')
+    assert G.main(["--base", "base"]) == 2                      # in its first second, by the file's name
+    assert "place.json" in capsys.readouterr().out
+    git(tmp_path, "commit", "-qam", "lane")
+    G.stamp_path().write_text(json.dumps({"patch": G.patch_id("base"), "main": git(tmp_path, "rev-parse", "base").strip(),
+                                          "inputs": G.inputs_of(["newworld/places/p/place.json"], []), "at": "now"}))
+    was = git(tmp_path, "rev-parse", "HEAD:newworld/places/p").strip()
+    (figures / "p.json").write_text('{"n": 90}\n')
+    (place / "timelog.jsonl").write_text("{}\n{}\n"); (place / "STATE.md").write_text("done\n")
+    assert G.dirty_reads() == [] and G.committed()              # uncommitted, they stop no stamp
+    git(tmp_path, "add", "-A"); git(tmp_path, "commit", "-qm", "figures and notes")
+    assert G.main(["--base", "base"]) == 0                      # committed, the green check stands
+    now = git(tmp_path, "rev-parse", "HEAD:newworld/places/p").strip()
+    assert was != now and G.same_place("p", was, now)           # and so does the place's whole draft check
+    (place / "place.json").write_text('{"a": 2}\n'); git(tmp_path, "commit", "-qam", "a row")
+    assert not G.same_place("p", was, git(tmp_path, "rev-parse", "HEAD:newworld/places/p").strip())
+    assert G.holds("base") is None

@@ -26,23 +26,23 @@ flock -n 9 || die "$(cat "$lock" 2>/dev/null) is at work in this worktree: wait 
 printf 'land.sh (pid %s, since %s)' "$$" "$(date +%H:%M:%S)" > "$lock"
 export LAND_LOCK_HELD="$lock"
 # what a check's own runs wrote (form ids, time-log rows) is committed here, never a reason to refuse a green landing
-tool_re='^newworld/places/(formid_blocks\.json|[^/]+/(formids(\.[0-9]+)?\.json|timelog\.jsonl))$|^newworld/story/(quests|scenes)/formids\.json$'
+unread() { (cd "$wt" && "$PY" "$wt/tooling/land_gate.py" --unread "$1" 2>/dev/null); }   # the file names on its input (land_gate.py, UNREAD)
 dirty=$(git -C "$wt" status --porcelain --untracked-files=no | cut -c4-)
-if [ -n "$dirty" ] && ! grep -qvE "$tool_re" <<<"$dirty"; then
+if [ -n "$dirty" ] && unread lands <<<"$dirty"; then
   # shellcheck disable=SC2086
-  git -C "$wt" commit -q -m "The files the lane check's own runs wrote (form ids, time log)
+  git -C "$wt" commit -q -m "What the lane check's own runs wrote (form ids, time log) and the places' stated figures
 
 Cards: none - written by the check, no card of the board" -- $dirty || die "the files the check wrote could not be committed"
-  echo "land: committed what the check's own runs wrote: $(tr '\n' ' ' <<<"$dirty")"
+  echo "land: committed what the check's own runs wrote and the places' stated figures: $(tr '\n' ' ' <<<"$dirty")"
 fi
-[ -z "$(git -C "$wt" status --porcelain --untracked-files=no)" ] || die "the worktree has uncommitted changes: commit them by path, run make land, land again"
+[ -z "$(git -C "$wt" status --porcelain --untracked-files=no)" ] || die "the worktree has uncommitted changes ($(tr '\n' ' ' <<<"$dirty")): commit them by path and land again; a green check stands when no check reads them"
 stamp="$(git -C "$wt" rev-parse --absolute-git-dir)/land-gate.json"
 tree=$(git -C "$wt" rev-parse 'HEAD^{tree}')
 judged=$("$PY" -c 'import json,sys;print(json.load(open(sys.argv[1])).get("tree",""))' "$stamp" 2>/dev/null)
-# a tree that differs from the one the gate judged only by what the check's runs wrote is the tree it judged
+# a tree that differs from the one the gate judged only by files no check reads is the tree it judged
 if [ "$judged" != "$tree" ] && [ -n "$judged" ]; then
   moved=$(git -C "$wt" diff --name-only "$judged" "$tree" 2>/dev/null)
-  [ -n "$moved" ] && ! grep -qvE "$tool_re" <<<"$moved" && judged=$tree
+  [ -n "$moved" ] && unread voids <<<"$moved" && judged=$tree
 fi
 [ "$judged" = "$tree" ] \
   || die "no green lane check for this commit: (cd $wt && make land GATE_BASE=origin/main), then land again"

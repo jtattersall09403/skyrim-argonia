@@ -319,11 +319,13 @@ with builds and checks run beside his editing:
   run it again. A built check is judged by content against the tree that asks: one built from identical files by
   another tree counts, and a build from a tree with other files never makes yours stale. A check stale only because
   code or shared records changed is owed, not failed: the consistency stage lists it with its command.
-- **Land with two commands, one after the other, with nothing else of git's running in the worktree** (rebase first, then the check, then the landing): `make land GATE_BASE=origin/main` in the worktree (the lane check: the guard, ruff, the
+- **Land with two commands, one after the other, with nothing else of git's running in the worktree** (rebase first, commit every file a check reads by path, then the check, then the landing): `make land GATE_BASE=origin/main` in the worktree (the lane check: the guard, ruff, the
   tests beside changed code, the changed place's draft check, data parses; what its own steps write from your files,
   the form ids, the time log, the place files put in canonical order, the world tables, the story digest and the tally,
   it commits by path itself, also while checks are switched off, and a reorder keeps the place's own check standing; it
-  stamps the tree green), then
+  stamps the tree green). It refuses in its first second a changed file not yet committed, by its name. The place's
+  stated figures (`docs/place-progress/<place>.json`), its time log and its notes are read by no check: write them while
+  it runs or after it, and the green stands; `land.sh` commits the figures itself. Then
   `tooling/land.sh <worktree>` (seconds: rebase on `origin/main`, push, the studio's tree levelled, the worktree
   removed). A conflict is the only refusal; it names the files. Main is judged after, by the shared test's table (`tooling/ready_build.sh`).
 - **Two lanes may work one place side by side.** Each takes the next free form id from the map it started from, so

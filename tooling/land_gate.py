@@ -280,6 +280,12 @@ def owes_whole_check(paths: list[str], base: str) -> dict[str, str]:
     return out
 
 
+def same_place(pid: str, was: str, now: str) -> bool:
+    """Whether two trees of a place's folder differ in nothing a check reads."""
+    r = subprocess.run(["git", "-C", str(REPO), "diff", "--name-only", was, now], capture_output=True, text=True)
+    return r.returncode == 0 and unread([f"newworld/places/{pid}/{f}" for f in r.stdout.split()])
+
+
 def whole_checks(paths: list[str], base: str) -> bool:
     """Each place owes_whole_check names, checked whole. A pass is kept for the place's files as they are, so the same
     files are not checked twice (a landing tried again, or one more commit elsewhere in the lane)."""
@@ -289,14 +295,16 @@ def whole_checks(paths: list[str], base: str) -> bool:
     os.environ["ARGONIA_LANE_BASE"] = base   # a neighbour's failure is main's when it fails there too (tools/places/set_aside.py)
     for pid, why in owes_whole_check(paths, base).items():
         tree = _git("rev-parse", f"HEAD:newworld/places/{pid}")
-        if kept.get(pid) == tree:
+        # the check writes its time log into the folder it judged: the folder as a whole is never the same twice
+        if kept.get(pid) and same_place(pid, kept[pid], tree):
             print(f"land gate: whole draft check {pid}: these files passed it already")
             continue
         print(f"land gate: {pid}: {why}: its whole draft check, the places that share its cells or its walking mesh with it", flush=True)
         if step(f"whole draft check {pid}", [_py(), "-m", "tools.places.draft.whole", pid, "--base", base],
                 f"python -m tools.places draft check {pid}, and cure what it names (skill place-check, step 1)"):
-            kept[pid] = tree
-            kept_f.write_text(json.dumps(kept))
+            if not [f for f in dirty_reads() if f.startswith(f"newworld/places/{pid}/")]:   # else it judged no commit
+                kept[pid] = tree
+                kept_f.write_text(json.dumps(kept))
         else:
             ok = False
     return ok
@@ -408,6 +416,23 @@ TOOL_WRITTEN = re.compile(r"^newworld/places/(formid_blocks\.json|[^/]+/(formids
                           r"|^newworld/story/(quests|scenes)/formids\.json$")
 
 
+# a place's figures and notes: no build and no check reads them, so one that changes, or stands uncommitted, voids no green
+# check (their data is parsed when they land). Fort Thornmoth's 47 minute check was lost to its own figures' file (2026-12-25)
+UNREAD = re.compile(r"^docs/place-progress/[^/]+\.json$|^newworld/places/[^/]+/(timelog|STATE|walk-trials-|walk-faults\.jsonl$|walks\.jsonl$|.*\.md$)")
+# what a landing commits itself when an agent left it uncommitted: a check's own output and a place's stated figures
+LANDS_ITSELF = re.compile(TOOL_WRITTEN.pattern + r"|^docs/place-progress/[^/]+\.json$")
+
+
+def unread(files: list[str]) -> bool:
+    """Whether no check's verdict stands on any of these files: what the checks write themselves, and the notes."""
+    return all(TOOL_WRITTEN.match(f) or UNREAD.match(f) for f in files)
+
+
+def dirty_reads() -> list[str]:
+    """The tracked files changed and not committed that a check reads: a verdict on them would be of no commit."""
+    return [f for f in _git("diff", "--name-only", "HEAD").split() if not unread([f])]
+
+
 # one lock a worktree over `make land` and `tooling/land.sh` (2026-12-24: a lane's `make land` read the place files while
 # the same lane's rebase had main's old ones checked out, and committed those over Thorn's rows: 1a65937ae). land.sh
 # takes the same file and calls this tool under it (LAND_LOCK_HELD).
@@ -463,9 +488,9 @@ def commit_tool_written() -> list[str]:
     # the names alone: a stripped porcelain line loses its first column (" M f" read as "ewworld/..."), which once
     # left a green check unstamped and its landing refused (hel-land42)
     dirty = _git("diff", "--name-only", "HEAD").split()
-    if not dirty or not all(TOOL_WRITTEN.match(f) for f in dirty):
+    if not dirty or not all(LANDS_ITSELF.match(f) for f in dirty):
         return []
-    own_commit("The files the lane check's own runs wrote (form ids, time log)\n\n"
+    own_commit("What the lane check's own runs wrote (form ids, time log) and the places' stated figures\n\n"
                "Cards: none - written by the check, no card of the board", dirty)
     return dirty
 
@@ -516,7 +541,8 @@ def patch_id(base: str) -> str:
     """The lane's own change, by content: the same after a rebase that moved nothing of its own. The ledgers are left
     out: a rebase merges other lanes' rows into them by line, which changes their diff but nothing the lane did
     (2026-12-08: lanes' green stamps voided this way, the whole lane check run again and timed out)."""
-    ex = [f":(exclude,glob){g}" for g in ledgers()]
+    own = _git("diff", "--name-only", f"{base}...HEAD").split()
+    ex = [f":(exclude,glob){g}" for g in ledgers()] + [f":(exclude,literal){f}" for f in own if UNREAD.match(f)]
     diff = subprocess.run(["git", "-C", str(REPO), "diff", f"{base}...HEAD", "--", ".", *ex], capture_output=True).stdout
     return subprocess.run(["git", "patch-id", "--stable"], input=diff, capture_output=True).stdout.decode().split(" ")[0]
 
@@ -965,6 +991,15 @@ def blackout_on() -> bool:
     return blackout.active()
 
 
+def committed() -> bool:
+    """Whether every file a check reads is in the commit, so the green stands for it; else said by name."""
+    left = dirty_reads()
+    if left:
+        print(f"land gate: NOT STAMPED: changed while the check ran and not committed: {' '.join(left)}. Commit them, then make "
+              "land again: what the change does not reach is kept")
+    return not left
+
+
 def blackout_gate(a, paths: list[str]) -> int:
     """The lane check under the blackout trial (tooling/blackout.py): the no-assets guard, the changed data parses, the
     makers run for the changed sources and the records plugin is built and read back; every check else is logged to the
@@ -997,7 +1032,7 @@ def blackout_gate(a, paths: list[str]) -> int:
         wrote = commit_tool_written()
         if wrote:
             print(f"land gate: committed what its own runs wrote: {' '.join(wrote)}")
-    if ok and a.base and not a.paths and not _git("status", "--porcelain", "--untracked-files=no"):
+    if ok and a.base and not a.paths and committed():
         stamp_path().write_text(json.dumps({"tree": _git("rev-parse", "HEAD^{tree}"), "patch": patch_id(a.base),
                                             "main": _git("rev-parse", a.base), "inputs": sorted(paths + gone(a.base)), "makers": True, "blackout": True,
                                             "at": time.strftime("%H:%M:%S")}))
@@ -1046,9 +1081,15 @@ def _main(argv=None) -> int:
                     "red when last judged: run only if the changes reach it or changed it, else said red again with no run")
     ap.add_argument("--tests-also", metavar="TEST", action="append", default=[], help="with --tests-since: a test file to "
                     "run as well (one still red when the tests were last judged)")
+    ap.add_argument("--unread", choices=["voids", "lands"], help="land.sh's question over the file names on its input: exit 0 "
+                    "when none voids a green check (voids), or when the landing commits them all itself (lands)")
     ap.add_argument("--tooling-behind", metavar="BASE", help="exit 1, said why, when main changed a file the checks run "
                     "since this lane began (check_my_place asks it in its first second)")
     a = ap.parse_args(argv)
+    if a.unread:
+        files = sys.stdin.read().split()
+        ok = unread(files) if a.unread == "voids" else all(LANDS_ITSELF.match(f) for f in files)
+        return 0 if ok and not parse_faults([f for f in files if f.endswith((".json", ".jsonl"))]) else 1
     if (a.tooling_behind or a.preflight is not None) and blackout_on():
         import blackout
         blackout.log("land_gate", "preflight" if a.preflight is not None else "rebase first (checks' code behind main)",
@@ -1069,11 +1110,18 @@ def _main(argv=None) -> int:
         _HEAD = None
         head_stands()
         _HEAD = _git("rev-parse", "HEAD")
+        if not a.holds and (left := dirty_reads()):
+            print(f"LAND GATE REFUSED: not committed: {' '.join(left)}. A green check would stand for no commit: commit them by "
+                  "path, then make land")
+            return 2
     if a.holds and blackout_on():
         return blackout_holds(a.holds)
     if a.holds:
         return after_rebase(a.holds)
     if a.base and not a.paths and (why := holds(a.base)):
+        if bad := parse_faults([f for f in changed(a.base) if UNREAD.match(f) and f.endswith((".json", ".jsonl"))]):
+            print("LAND GATE RED: data files do not parse:\n  " + "\n  ".join(bad))
+            return 1
         restamp(json.loads(stamp_path().read_text()), a.base)   # the stamp names this tree, so land.sh lands it
         print(f"LAND GATE GREEN (stands: {why})")
         return 0
@@ -1344,7 +1392,7 @@ def _main(argv=None) -> int:
         wrote = commit_tool_written()
         if wrote:
             print(f"land gate: committed what its own runs wrote: {' '.join(wrote)}")
-    if ok and a.base and not a.paths and not _git("status", "--porcelain", "--untracked-files=no"):
+    if ok and a.base and not a.paths and committed():
         stamp_path().write_text(json.dumps({"tree": _git("rev-parse", "HEAD^{tree}"), "patch": patch_id(a.base), "main": _git("rev-parse", a.base),
                                             "inputs": inputs_of(paths, tests), "at": time.strftime("%H:%M:%S")}))
     return 0 if ok else 1
