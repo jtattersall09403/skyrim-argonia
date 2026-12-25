@@ -128,8 +128,8 @@ of it in the open, and a still from the low side.
 - **No land stands in teeth before a wall.** `python -m tools.places.kit_spikes <places> --write`, after every change of the pieces
   or of the ground. Land behind a wall that is higher than the land before it climbs through the wall between two vertices 128 units
   apart, and what is on the near side shows as a row of brown spikes. The run lowers the vertex behind it wherever the kit's own floor or
-  road covers it, and lists the rest, where the high ground is open: look at each over 60 units, and bring it down with the yard's own
-  ground (`kit_land --level`) or a bank.
+  road covers it and no plant or stone of ours is seated beside it, and lists the rest, where the high ground is open or dressed: look
+  at each over 60 units, and bring it down with the yard's own ground (`kit_land --level`) or a bank.
 
 ## Banks
 

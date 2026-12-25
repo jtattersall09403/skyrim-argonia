@@ -7,7 +7,7 @@ from the one vertex to the other through the wall, and the part of the climb on 
 against the stone. Every step between two neighbouring vertices that a kit model stops is measured: how high the land
 has climbed where it meets the model. Over LIMIT it is a spike. --write lowers the vertex behind the wall, by the least
 that brings the climb under LIMIT, where the ground round it is all covered by the kit (a road's bed, a floor) and nobody
-can see it go; where it is open ground it is left and listed, for the wall's own ground to be drawn right. No step is made
+can see it go, and nothing of ours is seated beside it; where it is open ground it is left and listed, for the wall's own ground to be drawn right. No step is made
 steeper than the game's land record holds, 1,016 units between two vertices, and one that is steeper is graded. No dry
 ground goes under the water, where a climb does not show, and no water is raised dry. Exit 1 while a spike is left."""
 from __future__ import annotations
@@ -154,6 +154,15 @@ def lowered(Z: np.ndarray, x0: int, y0: int, solid, water: float = -1e9) -> tupl
 
 
 @__import__("tools.places.heavy_lock", fromlist=["heavy_main"]).heavy_main("kit_spikes")
+def dressed(places: list[str], change: dict) -> list[tuple[int, int]]:
+    """The vertices to lower that a plant or stone of ours is seated beside: open ground dressed by hand, whose things would
+    be left in the air. They stay as they are, listed."""
+    from tools.places.draft import io
+    at = np.array([r["pos"][:2] for p in places for r in io.read_jsonl(io.PLACES / p / "spaces" / "exterior" / "refs.jsonl")
+                   if r.get("pos") and not r.get("removed") and (r.get("seat") or {}).get("mode") == "above"] or [[np.inf, np.inf]], float)
+    return [v for v, d in change.items() if d < 0 and (np.abs(at - np.array(v[:2]) * STEP).max(1) < STEP).any()]
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="python -m tools.places.kit_spikes", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -166,6 +175,8 @@ def main(argv: list[str] | None = None) -> int:
     (x0, y0), (x1, y1) = ((np.floor(b[:2] / STEP).astype(int) + d).tolist() for b, d in zip(solid.box, (-1, 2)))
     Z = np.array([[at(x, y) for x in range(x0, x1 + 1)] for y in range(y0, y1 + 1)])
     change, left, n = lowered(Z, x0, y0, solid, L.water())
+    for v in dressed(places, change):
+        print(f"  {change.pop(v):.0f} units at {v[0] * STEP}, {v[1] * STEP}: left, things of ours are seated beside it")
     up = [d for d in change.values() if d > 0]
     print(f"{n} steps of land stand in spikes before a wall; {len(change) - len(up)} vertices under the kit to lower, by up to "
           f"{-min([*change.values(), 0]):.0f} units; {len(up)} to raise, by up to {max([*up, 0]):.0f}, where the step down was "

@@ -116,3 +116,13 @@ def test_nothing_that_crosses_the_waterline_is_recorded(tmp_path, monkeypatch):
     with pytest.raises(SystemExit, match="cell 0,0 vertex 4,4 from 80 to -40"):
         S.L.record(["p"], {(4, 4): -120.0}, {}, {}, S.WHY, height=lambda x, y: 80.0, sea=0.0)
     assert not (tmp_path / "newworld/places/p/land.jsonl").exists()
+
+
+def test_ground_a_plant_of_ours_is_seated_beside_is_left(tmp_path, monkeypatch):
+    import json
+    from tools.places.draft import io
+    d = tmp_path / "p" / "spaces" / "exterior"
+    d.mkdir(parents=True)
+    (d / "refs.jsonl").write_text(json.dumps({"id": "p.G", "pos": [600.0, 40.0, 0.0], "seat": {"mode": "above"}}) + "\n")
+    monkeypatch.setattr(io, "PLACES", tmp_path)
+    assert S.dressed(["p"], {(5, 0): -300.0, (9, 0): -300.0, (4, 0): 20.0}) == [(5, 0)]
