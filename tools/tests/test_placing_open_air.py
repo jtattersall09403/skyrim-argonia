@@ -112,6 +112,17 @@ class Few(unittest.TestCase):
             keys = [k for k, _ in got]
             self.assertTrue(0 < keys.count("knife") <= 3 and 0 < keys.count("jug") <= 3, keys)
 
+    def test_a_shallow_shelf_with_a_rail_along_its_back_is_filled_with_what_fits_it(self):
+        from tools.places.placing import lay
+        from tools.places.placing.body import Body
+        board, rail, roof = block(1.2, 0.3, 0.02), block(1.2, 0.04, 0.35), block(1.2, 0.3, 0.02)
+        rail[..., 1] += -0.13
+        roof[..., 2] += 0.35
+        shelf = Body.measure("shelf", np.concatenate([board, rail, roof]))
+        items = [("cup", Body.measure("c", block(0.14, 0.14, 0.12))), ("urn", Body.measure("u", block(0.25, 0.28, 0.5)))]
+        got = lay.row(lay.boards(shelf)[0], items, ["t"], fill=0.5)
+        self.assertGreaterEqual([k for k, _ in got].count("cup"), 3)       # the tall urn takes no cup's place, nor the rail
+
 
 
 def test_a_piece_taken_in_by_itself_is_known_by_where_it_stands(tmp_path, monkeypatch):

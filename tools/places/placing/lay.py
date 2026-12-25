@@ -397,6 +397,9 @@ def one(g: Ground, body: Body, at, yaw: float, flat: bool = True):
     return [float(at[0]), float(at[1]), got[0] + 0.001, yaw]
 
 
+PUSH = 0.0, 0.02, 0.04, 0.07        # m: how far off the back of a board a thing is moved to where it stands clear
+
+
 def row(g: Ground, items: list, tag, zone=None, fill: float = 1.0, turn: float = 0.0, untidy: float = 0.3,
         deep: int | None = None, layers: int = 1, most: int | None = None):
     """Things side by side along the surface's long way, in as many rows as its depth takes, each at its own real
@@ -418,28 +421,35 @@ def row(g: Ground, items: list, tag, zone=None, fill: float = 1.0, turn: float =
                 left = [q for q in items if not most or sum(o[0] == q[0] for o in out) < most]
                 if not left:
                     return out
-                pick = [q for q in left if q[0] != last] or left       # no thing beside its twin where there is another
-                key, b = pick[int(number(tag, layer, lane, k, "which") * len(pick)) % len(pick)]
-                yaw = turn + (90.0 if ax else 0.0) + (number(tag, layer, lane, k, "turn") - 0.5) * 50 * untidy
-                f = Form(b, yaw)
+                pick = [q for q in left if q[0] != last] or left       # no thing beside its twin where there is another that fits
+                first, got = int(number(tag, layer, lane, k, "which") * len(pick)) % len(pick), None
                 k += 1
-                c = np.zeros(2)
-                c[ax] = along - f.lo[ax] * CELL
-                c[1 - ax] = side - f.lo[1 - ax] * CELL + number(tag, layer, lane, k, "in") * 0.02 * untidy
-                if c[ax] + (f.lo[ax] + f.mask.shape[ax]) * CELL > hi[ax] - RIM or \
-                        c[1 - ax] + (f.lo[1 - ax] + f.mask.shape[1 - ax]) * CELL > hi[1 - ax] + 0.004:
-                    miss += 4       # too long for what is left, or too deep: another of the goods may do
-                    continue
-                got = g.drop(f, c)
-                flat = layer == 0
-                if got is None or not got[2] or (flat and (got[1] < 0.6 or (g.z is not None and got[0] + b.lo[2] > g.z + 0.03))):
+                for key, b in [*pick[first:], *pick[:first], *(q for q in left if q not in pick)]:        # another where this one is too tall, too deep or too long
+                    yaw = turn + (90.0 if ax else 0.0) + (number(tag, layer, lane, k, "turn") - 0.5) * 50 * untidy
+                    f = Form(b, yaw)
+                    c = np.zeros(2)
+                    c[ax] = along - f.lo[ax] * CELL
+                    if c[ax] + (f.lo[ax] + f.mask.shape[ax]) * CELL > hi[ax] - RIM:
+                        continue
+                    back = side - f.lo[1 - ax] * CELL + number(tag, layer, lane, k, "in") * 0.02 * untidy
+                    for on in PUSH:                  # off whatever stands along the back: a panel's rail, a string of beads
+                        c[1 - ax] = back + on
+                        if c[1 - ax] + (f.lo[1 - ax] + f.mask.shape[1 - ax]) * CELL > hi[1 - ax] + 0.004:
+                            break
+                        q = g.drop(f, c)
+                        if q is not None and q[2] and (layer or (q[1] >= 0.6 and (g.z is None or q[0] + b.lo[2] <= g.z + 0.03))):
+                            got = q
+                            break
+                    if got is not None:
+                        break
+                if got is None:
                     along += 0.02
                     miss += 1
                     continue
                 g.put(f, c, got[0])
                 out.append((key, [float(c[0]), float(c[1]), got[0] + 0.001, yaw]))
                 last = key
-                wide = max(wide, float(f.size[1 - ax]))
+                wide = max(wide, on + float(f.size[1 - ax]))
                 along += float(f.size[ax]) + 0.004 + number(tag, layer, lane, k, "gap") * 0.05 * untidy
             if not wide:
                 break

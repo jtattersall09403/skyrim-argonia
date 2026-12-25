@@ -66,6 +66,8 @@ def tops(room, rows: list, kind: str, empty: set) -> list:
         what = said()["goods"][kind]
         if what == "for sale" and not r.get("more"):
             what = "for sale" if t.piece["kind"] == "shelf" else "household"
+        if what == "household" and re.search(r"\b(book|scroll|map)", str(r.get("piece"))):       # made for books: they stand in it
+            what = "papers"
         out.append(dict(id=f"{i}-holds", goods=what, role="goods", put={"on": i}, why="", more=True))
     return out
 
