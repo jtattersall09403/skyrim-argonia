@@ -2345,7 +2345,7 @@
    "statement_tier_id": "EXTRAPOLATED",
    "lore_page": null,
    "aliases": [],
-   "summary": "On a mound south of Jal-Veesa, white Barsaebic columns that once carried a ramp now carry nothing. The tallest is hollow. Daylight goes down it to a welkynd stone in the flooded undercroft and comes back blue after dark. Northern-road travellers have camped there and left in the night.",
+   "summary": "On a mound south of Jal-Veesa, white Barsaebic columns that once carried a ramp now carry nothing. They wind in to a roofless round hall, whose stair leads down to a chapel and a flooded crypt. Northern-road travellers have camped there and left in the night.",
    "under": "small",
    "notes": [
     {
@@ -2452,6 +2452,7 @@
     "crown": "a stair of columns with no floor between them",
     "outline": "m0,50,5;q-20,2.2,7;q-14,2.2,10;q-8,2.2,13;q-2,2.2,16;q4,2.2,19;q10,2.2,22;q16,2.2,25;b-12,12,1.4,3",
     "materials": "White Ayleid stone, vine.",
+    "interiors": "One interior below the stair: a hall, a chapel and a flooded crypt.",
     "source_note": "Its hall and undercroft come from a source place, as the owner allows for Nenria (#131, 2026-12-23): Ranmora (Nyhus), a small Ayleid ruin. Its round roofless hall, stair and broken arches stand on the mound, and its Lower Sanctum serves as the hall, the chapel and the flooded undercroft. The spiral of rising columns is made of Ranmora's own round white drums. A ring of Veesa-Teeleel ward-stakes stands round the mound.",
     "brief": "Stance: Reed-ringed mound. The mound top is open ground."
    },
