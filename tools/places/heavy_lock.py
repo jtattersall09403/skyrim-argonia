@@ -26,7 +26,7 @@ outside the admission is charged as the machine's busy cores less the admitted j
 as many workers as cores were free when it started (worker_room); a job
 starts when its kind's cores fit beside them within the machine's. Never the load or the runnable tasks of the moment:
 those count disk waits and passing work, and a gate on them held every job for an hour (2026-12-15). A job that has
-waited CPU_WAIT_S starts when memory holds it, so a long one is never passed for ever by those that wait for no core. Six wait for no
+waited its own bound (cpu_wait: ten minutes, or four times its own measured work where that is more) starts when memory holds it, so a long one is never passed for ever by those that wait for no core, and a short one goes first. Six wait for no
 core: a lane check or a push (a landing waits on it), a job nothing measured says anything of (memory admits it, and it is
 charged what it uses as it runs), what the play machine waits on and the first lanes' jobs (class 0), a step of a running holder, a look
 daemon (an agent waits on its every answer), which is charged the cores of a draw while it draws (drawing), and a
@@ -1026,11 +1026,11 @@ def stopped(pid: int) -> bool:
 
 def cpu_fits(d: Path, kind: str, waited: float = 0.0) -> tuple[bool, str]:
     """Processor room by charges, as memory: the cores the running jobs are charged and this kind's own are within the
-    machine's. With nothing charged it runs, whatever it needs, and past CPU_WAIT_S whatever is charged: jobs that wait for no
+    machine's. With nothing charged it runs, whatever it needs, and past its bound (cpu_wait) whatever is charged: jobs that wait for no
     core can hold the charge over the cores without end (2026-12-24: 6.9 of 4, a build waiting)."""
     cores = _cores()
     (held, who), need = cpu_charged(d), cpu_need(d, kind)
-    ok = not held or held + need <= cores + 0.05 or waited >= CPU_WAIT_S
+    ok = not held or held + need <= cores + 0.05 or waited >= cpu_wait(d, kind)
     return ok, ("" if ok else f"the processors are spoken for: {held:.1f} of {cores:.0f} cores ({'; '.join(who)}), "
                 f"{kind} keeps {need:.1f} busy")
 
@@ -1043,7 +1043,17 @@ def worker_room(d: Path, first: bool) -> int:
 
 PLAY_WEIGHT = 5000    # what the play machine waits on, ahead of the first lanes too (job_guard starts the update with it)
 FIRST_WEIGHT = 1000   # a first lane's job against 100 for the group every other process of ours is in (cpu.weight's default)
-CPU_WAIT_S = BG_AGE_S   # past this wait a job waits for memory alone
+CPU_WAIT_S = BG_AGE_S   # past this wait, or CPU_WAIT_WORKS times its own work, a job waits for memory alone
+# With ten minutes for every job, 372 of a day's 596 waits for the cores ended by the bound and not by room, and 9.5 of 4 cores
+# were charged. The day's 3,506 admissions replayed (25 December 2026): a job over a core-minute ended after 26.7 minutes on
+# average by that rule and 17.4 by this (the middle one 15.9 and 8.4, the slowest twentieth 94 and 79); eight works 16.1, none 16.5.
+CPU_WAIT_WORKS = 4.0
+
+
+def cpu_wait(d: Path, kind: str) -> float:
+    """How long a job waits for the cores before it starts whatever they are charged: long work waits longer than short."""
+    import statistics
+    return max(CPU_WAIT_S, CPU_WAIT_WORKS * statistics.median(_core_s(estimates(d), kind) or [0.0]))
 
 
 def first_lanes() -> list[dict]:
@@ -1199,14 +1209,14 @@ def cpu_turn(d: Path, me: dict, q: list, waited: float, cls: str = "") -> tuple[
             or not ((estimates(d).get("_cpu") or {}).get(me["kind"]) or _measured_like(estimates(d), me["kind"])):
         return True, ""
     ok, why = cpu_fits(d, me["kind"], waited)
-    if ok and waited < CPU_WAIT_S and (o := shorter(d, me, q)):
+    if ok and waited < cpu_wait(d, me["kind"]) and (o := shorter(d, me, q)):
         return False, f"the cores free now go first to the shorter {o['kind']} pid {o['pid']}"
     return ok, why
 
 
 def shorter(d: Path, me: dict, q: list) -> dict | None:
     """The waiter that starts before this one though both fit alone: its kind's measured work is less, the cores free
-    now do not hold both, and it could start now (memory, the world, its turn). None once this one has waited CPU_WAIT_S."""
+    now do not hold both, and it could start now (memory, the world, its turn). None once this one has waited its bound (cpu_wait)."""
     raw, held = estimates(d), cpu_charged(d)[0]
     cores = _cores() + 0.05
     work = lambda k: max(_core_s(raw, k), default=float("inf"))   # noqa: E731

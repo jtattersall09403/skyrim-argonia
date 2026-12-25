@@ -1633,7 +1633,7 @@ def test_of_two_waiters_the_shorter_takes_the_cores_that_hold_one(tmp_path, monk
     ok, why = HL.cpu_turn(d, q[0][1], q, 0, "1")
     assert not ok and "shorter short pid 6" in why
     assert HL.cpu_turn(d, q[1][1], q, 0, "1")[0]
-    assert HL.cpu_turn(d, q[0][1], q, HL.CPU_WAIT_S, "1")[0]               # passed for its wait, never for ever
+    assert HL.cpu_turn(d, q[0][1], q, HL.cpu_wait(d, "long"), "1")[0]               # passed for its wait, never for ever
     f = d / "running" / "1-2-12"
     f.write_text(json.dumps({**json.loads(f.read_text()), "call": "c"}))
     q[1][1]["call"] = "c"
@@ -1814,3 +1814,12 @@ def test_a_script_is_foretold_by_its_runs_asked_the_same_thing():
            "_dur": {"pages.py mark atlas --version 1-a": [30.0], "pages.py owed": [400.0]}}
     assert HL._measured_like(raw, "pages.py mark explorer --version 2-b") == ["pages.py mark atlas --version 1-a"]
     assert len(HL._measured_like(raw, "pages.py open")) == 2
+
+
+def test_a_long_job_waits_for_the_cores_longer_than_a_short_one(tmp_path, monkeypatch):
+    from tools.places import heavy_lock as HL
+    monkeypatch.setattr(HL, "estimates", lambda d: {"_cpu": {"long": [1.0], "short": [1.0]}, "_dur": {"long": [1000.0], "short": [100.0]}})
+    monkeypatch.setattr(HL, "_cores", lambda: 4.0)
+    monkeypatch.setattr(HL, "cpu_charged", lambda d: (4.0, ["x"]))
+    monkeypatch.setattr(HL, "cpu_need", lambda d, k: 1.0)
+    assert HL.cpu_fits(tmp_path, "short", 700)[0] and not HL.cpu_fits(tmp_path, "long", 700)[0] and HL.cpu_fits(tmp_path, "long", 4001)[0]
