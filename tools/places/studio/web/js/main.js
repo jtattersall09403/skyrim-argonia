@@ -177,7 +177,7 @@ class Studio {
     if (!this.lightPairs) getJSON('/light_pairs', { optional: true }).then((t) => { this.lightPairs = t || {}; }).catch(() => { this.lightPairs = {}; });
     this.terrain = ground.spaces.exterior?.terrain;
     // the neighbouring places' land, as the game will have it (bundle.js applyNeighbourLand); a clash is said
-    const nclash = applyNeighbourLand(this.terrain, this.draft.files?.neighbour_land);
+    const nclash = applyNeighbourLand(this.terrain, this.draft.files?.neighbour_land, this.draft.files?.land);
     if (nclash.length) this.toast(`${nclash.length} ground point${nclash.length > 1 ? 's' : ''} where this place's neighbours' land disagree: the game's build refuses these (first at vertex ${nclash[0].vertex.join(', ')}).`, 12000);
     const spaces = {}; for (const [sid, s] of Object.entries(this.draft.spaces)) spaces[sid] = s.refs;
     this.model = modelFromFiles({ spaces, ...this.draft.files, ...this.stockFiles(), quests: questData?.spots || [] });
