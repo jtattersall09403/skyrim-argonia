@@ -2,7 +2,7 @@
 
 A digest of the new world's database (Project Tamriel's Black Marsh, built as our own worldspace) for the people who write its story. It is generated, never edited by hand: change the database or the generator and regenerate. The other files in this folder (the numbered lore-system notes) are written by hand and are not part of the digest.
 
-Made 2026-12-24 from database revision `59bfce86ae48c30d` (the first 16 hex digits of a SHA-256 over `newworld/story/data/schema.sql` and every `newworld/story/data/db/*.jsonl`, in name order).
+Made 2026-12-25 from database revision `0eebb246d837c8ff` (the first 16 hex digits of a SHA-256 over `newworld/story/data/schema.sql` and every `newworld/story/data/db/*.jsonl`, in name order).
 
     python3 -m tools.newworld.story_digest [--out story/design/world]
 
@@ -21,11 +21,11 @@ Made 2026-12-24 from database revision `59bfce86ae48c30d` (the first 16 hex digi
 | [regions/chixathe-mesa.md](regions/chixathe-mesa.md) | 462 | Chixathe Mesa: its nature, peoples, places in full (what each promises, what it will be built from, whether it is built), what ranges it, and its hooks. |
 | [regions/hatandros-bight.md](regions/hatandros-bight.md) | 347 | Hatandros Bight: its nature, peoples, places in full (what each promises, what it will be built from, whether it is built), what ranges it, and its hooks. |
 | [regions/kotherra-mangroves.md](regions/kotherra-mangroves.md) | 289 | Kotherra Mangroves: its nature, peoples, places in full (what each promises, what it will be built from, whether it is built), what ranges it, and its hooks. |
-| [regions/lake-ulaish.md](regions/lake-ulaish.md) | 277 | Lake Ulaish: its nature, peoples, places in full (what each promises, what it will be built from, whether it is built), what ranges it, and its hooks. |
+| [regions/lake-ulaish.md](regions/lake-ulaish.md) | 275 | Lake Ulaish: its nature, peoples, places in full (what each promises, what it will be built from, whether it is built), what ranges it, and its hooks. |
 | [regions/murkwood.md](regions/murkwood.md) | 424 | Murkwood: its nature, peoples, places in full (what each promises, what it will be built from, whether it is built), what ranges it, and its hooks. |
 | [regions/nha-enasa.md](regions/nha-enasa.md) | 313 | Nha Enasa: its nature, peoples, places in full (what each promises, what it will be built from, whether it is built), what ranges it, and its hooks. |
 | [regions/nushara-bayou.md](regions/nushara-bayou.md) | 328 | Nushara Bayou: its nature, peoples, places in full (what each promises, what it will be built from, whether it is built), what ranges it, and its hooks. |
-| [regions/okuwun-rahei.md](regions/okuwun-rahei.md) | 584 | Okuwun Rahei: its nature, peoples, places in full (what each promises, what it will be built from, whether it is built), what ranges it, and its hooks. |
+| [regions/okuwun-rahei.md](regions/okuwun-rahei.md) | 580 | Okuwun Rahei: its nature, peoples, places in full (what each promises, what it will be built from, whether it is built), what ranges it, and its hooks. |
 | [regions/padomaic-ocean.md](regions/padomaic-ocean.md) | 117 | Padomaic Ocean: its nature, peoples, places in full (what each promises, what it will be built from, whether it is built), what ranges it, and its hooks. |
 | [regions/sea-of-mists.md](regions/sea-of-mists.md) | 106 | Sea of Mists: its nature, peoples, places in full (what each promises, what it will be built from, whether it is built), what ranges it, and its hooks. |
 | [regions/skeith-isle.md](regions/skeith-isle.md) | 201 | Skeith Isle: its nature, peoples, places in full (what each promises, what it will be built from, whether it is built), what ranges it, and its hooks. |
@@ -37,4 +37,4 @@ Made 2026-12-24 from database revision `59bfce86ae48c30d` (the first 16 hex digi
 
 How it is made: every sentence is either a note quoted as the database holds it or composed from rows; the HTML comment after each paragraph names the rows (`place:<id>`, `place_note:<place>/<aspect>`, `region_note:<region>/<aspect>`, `culture:<id>`, `place_give:<place>/<seq>`, `place_source:<place>/<rank>`, `travel_route:<from>/<to>/<mode>`, and so on). Hooks are each place's hooks note, then every sentence of its other notes (and its region's) that names a tension, shortage, rivalry, mystery or loss. Roads are read from the road graph, place to place through junctions. A place is built when its draft has written newworld/places/<id>/ledger.jsonl.
 
-Counts: 260 places, 24 regions, 18 cultures, 1392 hooks, 448 named people.
+Counts: 260 places, 24 regions, 18 cultures, 1386 hooks, 448 named people.
