@@ -11,7 +11,8 @@ owes: said, never failed, its row deleted with its cure. An item row's `exceptio
 {ruling, why} are a rule's only ways round, each with its reason in words.
 
 A machine with no asset catalogue (a cloud session's clone) reads the kept table of goods instead (useful.KEPT). A base
-that is not in it is a row of its own, NOT JUDGED: neither a break nor a pass, and counted in the place's last line.
+that is not in it is a row of its own, NOT JUDGED: neither a break nor a pass, and counted in the place's last line. So is
+a rule that needs what the machine lacks (a piece's model, the plugins' records).
 """
 from __future__ import annotations
 
@@ -100,6 +101,7 @@ class Place:
         p = self.sources / "stock" / "places" / f"{pid}.json"
         self.doc = doc if doc is not None else (json.loads(p.read_text(encoding="utf-8")) if p.exists() else {})
         self._w, self._bases = w, bases
+        self.unread: dict[str, str] = {}      # a rule this machine could not judge whole: what it lacks (set as the rule runs)
 
     @cached_property
     def w(self):
@@ -156,6 +158,11 @@ class Place:
             if (self.bases.get(base) or {}).get("unjudged"):
                 first.setdefault(base, h)
         return [(h, base, f"{self.name(base)} is {self.bases[base]['unjudged']}") for base, h in first.items()]
+
+    @property
+    def not_judged(self) -> list[tuple[str, str]]:
+        """(what, why) for each base and each rule left to the build machine; asked after the rules have run."""
+        return [(h, why) for h, _, why in self.unjudged] + [(f"rule {n}", f"{why}: judged on the build machine") for n, why in self.unread.items()]
 
     @cached_property
     def items(self) -> dict[str, dict]:
@@ -314,6 +321,9 @@ def show(P: Place) -> list[Found]:
     traders = [(p.get("name") or p["id"], (p.get("work") or {}).get("space") or "exterior", p["work"]["pos"], lists[p["id"]])
                for p in P.folk.values() if p["id"] in lists and (p.get("work") or {}).get("pos")]
     out = []
+    from tools.places.draft import io
+    if traders and P._bases is None and not io.CATALOGUE.exists():
+        P.unread["show"] = "a display model on a stand is told by its model, which the kept table does not have"
     for f in displays.faults(spaces, P.bases, traders):
         space, rest = f.split(": ", 1)
         out.append((f"show {rest.split(' ', 1)[0]} in {space}", "", rest))
@@ -513,6 +523,7 @@ def laid(P: Place) -> list[Found]:
     try:
         worth_it = loose.judge({r["base"] for _, r in lie})
     except FileNotFoundError:      # a machine without the game's files: the built stock check still says it
+        P.unread["laid"] = f"{len(lie)} thing(s) with no row lie there, and what is worth taking is read from the plugins"
         return []
     return [(f"laid {r['id']} in {space}", r["base"], f"{P.name(r['base'])} ({r.get('why')}) has no `loose` row, so the build takes it out of the game: "
              f"python -m tools.places.placing loose {P.pid} --every --write, or a row with its owner and reason") for space, r in lie if worth_it(r["base"])]
@@ -539,6 +550,7 @@ def script(P: Place) -> list[Found]:
     try:
         rec = Records.load(plugins_of(keys))
     except FileNotFoundError:      # a machine without the game's files: the plan's own split still takes it out
+        P.unread["script"] = f"the scripts on its {len(keys)} book(s), note(s) and wares are read from the plugins"
         return []
     fine = split.rules().get("harmless_scripts", ())
     return [(h, i["item"], f"{P.name(i['item'])} carries its maker's story script {s[0]}") for h, i in P.held if i["item"] in keys
@@ -573,14 +585,14 @@ def split_owed(found: list, rows: list[dict]) -> tuple[list, list, list[dict]]:
 
 
 def settled(P: Place) -> tuple[list, list, list[dict], list[dict]]:
-    """split_owed of the place as it stands, and apart the owed rows that wait for the build machine's catalogue."""
+    """split_owed of the place as it stands, and apart the owed rows that wait for the build machine."""
     bad, owed, gone = split_owed(judge(P), owed_rows(P.dir))
-    waits = [r for r in gone if P.unjudged and r["rule"] in BY_BASE]
+    waits = [r for r in gone if r["rule"] in P.unread or P.unjudged and r["rule"] in BY_BASE]
     return bad, owed, [r for r in gone if r not in waits], waits
 
 
 def left(P: Place) -> str:
-    return f"stock: {len(P.unjudged)} base(s) of {P.pid} not in the kept table: judged on the build machine (each: python -m tools.places.stock.rules {P.pid})"
+    return f"stock: {len(P.not_judged)} thing(s) of {P.pid} left to the build machine to judge (each: python -m tools.places.stock.rules {P.pid})"
 
 
 def say(f: tuple) -> str:
@@ -598,7 +610,7 @@ def faults(pid: str, places: Path = PLACES, w=None, notes: list[str] | None = No
     from tools.places import owedlist
     P = Place(pid, places, w)
     bad, owed, gone, _ = settled(P)
-    if P.unjudged:
+    if P.not_judged:
         print(left(P), file=sys.stderr)
     if notes is not None:
         notes += [f"stock owed ({OWED}): {say(f)}" for f in owed]
@@ -634,7 +646,7 @@ def stops(pid: str, base: str, w=None) -> list[str]:
     from tools.places import lanecheck
     P = Place(pid, PLACES, w)
     now = judge(P, STOPS)
-    if P.unjudged:
+    if P.not_judged:
         print(left(P), file=sys.stderr)
     if not now:
         return []
@@ -672,10 +684,10 @@ def main(argv: list[str]) -> int:
             print(f"FAIL {pid}: {say(f)}")
         for r in gone:
             print(f"FAIL {pid}: its break is cured: python -m tools.places.owedlist drop {pid} {OWED} {json.dumps(owed_key(r))}")
-        for h, _, why in P.unjudged:
+        for h, why in P.not_judged:
             print(f"NOT JUDGED {pid}: {h}: {why}")
         print(f"{pid}: {len(bad)} break(s){' (' + ', '.join(f'{k} {n}' for k, n in Counter(f[0] for f in bad).items()) + ')' if bad else ''}"
-              + (f", {len(owed)} owed" if owed else "") + (f", {len(P.unjudged)} not judged here" if P.unjudged else ""))
+              + (f", {len(owed)} owed" if owed else "") + (f", {len(P.not_judged)} not judged here" if P.not_judged else ""))
         rc |= bool(bad or gone)
     return rc
 

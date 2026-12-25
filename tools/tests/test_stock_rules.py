@@ -288,3 +288,30 @@ def test_the_command_says_what_it_could_not_judge_and_does_not_fail_on_it(tmp_pa
     assert not rules.main(["p"])
     out = capsys.readouterr().out.splitlines()
     assert out[0].startswith("NOT JUDGED p: trader p.a: ") and out[-1] == "p: 0 break(s), 1 not judged here"
+
+
+def test_a_rule_this_machine_cannot_judge_is_said_and_never_passed(tmp_path, machine, monkeypatch):
+    """The table has no models and a clone has no plugins: a display model on a stand, a book's script, a thing worth taking."""
+    from tools.places.placing import loose
+    from tools.places.stock.records import Records
+
+    def absent(*a):
+        raise FileNotFoundError("Skyrim.esm")
+    monkeypatch.setattr(loose, "judge", absent)
+    monkeypatch.setattr(Records, "load", absent)
+    book = next(i["id"] for i in ITEMS.values() if i.get("item_kind_id") == "book")
+    P, bases = read_here(tmp_path, [BONE, book])
+    P.folk["p.a"]["work"] = {"space": "exterior", "pos": [0, 0, 0]}
+    (P.dir / "place.json").write_text("{}")
+    (P.dir / "spaces/exterior/refs.jsonl").write_text(json.dumps({"id": "NEW", "base": BONE, "layer": "place", "kind": "clutter"}) + "\n")
+    machine.table({**bases, book: {"type": "BOOK"}})
+    only = {"show", "laid", "script"}
+    assert rules.judge(P, only) == [] and set(P.unread) == only and len(P.not_judged) == 3
+    monkeypatch.setattr(rules, "judge", lambda P, only=None: [])
+    (P.dir / rules.OWED).write_text(json.dumps({"rule": "script", "holder": "trader p.a", "item": book, "why": "w"}) + "\n")
+    assert [len(x) for x in rules.settled(P)] == [0, 0, 0, 1]
+    machine.catalogue(bases)
+    Q = rules.Place("p", P.dir.parent, W(), P.doc)
+    Q.folk["p.a"]["work"] = {"space": "exterior", "pos": [0, 0, 0]}
+    rules.show(Q)
+    assert "show" not in Q.unread
