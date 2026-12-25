@@ -4,7 +4,8 @@
  "title": "Thorn, with Fort Thornmoth",
  "read_at": {
   "exterior": "2b81a4c",
-  "interior": "6022e00"
+  "interior": "6022e00",
+  "fort-thornmoth": "7a2c6ab3"
  },
  "who": [
   "Thorn is the richest city of the north-east. Its wealth is saltrice, the Tear road, tolls and smuggling. It is beautiful and dangerous: purses are cut in the market and the guards look away.",
@@ -636,9 +637,9 @@
    "where": [
     "FortRoad"
    ],
-   "state": "part",
-   "todo": "About 160 metres between the fort and the city still has no road in our world. Finish yours to the edge of your ground and record its end point. We join it.",
-   "by": "exterior",
+   "state": "met",
+   "todo": "",
+   "by": "",
    "source": "origin/story/mq7-to-thorn:docs/phases/mq7-to-thorn-handover.md"
   },
   {
@@ -689,9 +690,9 @@
    "where": [
     "fort-thornmoth"
    ],
-   "state": "part",
-   "todo": "Record the toll guard's spots.",
-   "by": "exterior",
+   "state": "met",
+   "todo": "",
+   "by": "",
    "source": "newworld/sources/research/places/northeast.json (fort-thornmoth)",
    "story": [
     "953b2b6307"
@@ -700,7 +701,7 @@
   {
    "id": "fort-jetty",
    "kind": "travel",
-   "what": "Fort Thornmoth: the watch boat's jetty and the north door",
+   "what": "Fort Thornmoth: the watch boat's jetty and the river gate",
    "must": [
     "a jetty for one boat, reached from the yard without passing the toll gates"
    ],
@@ -708,9 +709,9 @@
    "where": [
     "fort-thornmoth"
    ],
-   "state": "part",
-   "todo": "Record the jetty and its mooring as an outdoor space of the fort.",
-   "by": "exterior",
+   "state": "met",
+   "todo": "",
+   "by": "",
    "source": "newworld/sources/ties/ties.jsonl (fort-thornmoth.word-past-gate)"
   },
   {
@@ -739,7 +740,7 @@
    "what": "Fort Thornmoth: the quartermaster sells arms and armour",
    "must": [
     "a counter",
-    "a grindstone and an armour workbench in the yard",
+    "a grindstone and an armour workbench in the yard, in the smith's shelter",
     "a small Imperial shrine in the yard",
     "one bed lent to a visitor in the barracks",
     "the captain, who teaches Block, has a room"
@@ -750,9 +751,9 @@
     "MothBarracks",
     "MothCaptain"
    ],
-   "state": "part",
-   "todo": "The grindstone is indoors, which is fine. No armour workbench or shrine is marked.",
-   "by": "both",
+   "state": "met",
+   "todo": "",
+   "by": "",
    "source": "newworld/sources/research/places/northeast.json (fort-thornmoth gives)",
    "gives": [
     "fort-thornmoth/0",
@@ -1175,8 +1176,8 @@
    ],
    "day": "by day and by night in turn; the captain is away some evenings",
    "firm": "firm",
-   "state": "met",
-   "todo": "",
+   "state": "part",
+   "todo": "The captain is at the fort every evening. A day of the week set in a routine does not reach the game files, so he cannot yet be sent to Thorn on some evenings only.",
    "source": "newworld/sources/research/places/northeast.json; newworld/sources/ties/ties.jsonl",
    "count": 10
   }
@@ -2124,8 +2125,7 @@
     },
     {
      "kind": "grindstone",
-     "what": "a grindstone to use, upstairs",
-     "seq": 1
+     "what": "a grindstone to use, upstairs"
     }
    ],
    "beds": 1
@@ -2138,7 +2138,7 @@
    "gives": [
     {
      "kind": "free-bed",
-     "what": "a free bed: one guest's bed, for a traveller who has paid the toll",
+     "what": "a free bed: one guest's bed, for a traveller whom the captain trusts",
      "seq": 4
     }
    ],
@@ -2179,7 +2179,7 @@
      "seq": 3
     }
    ],
-   "errand": "moon sugar goes through the gate, and the captain's papers show who signs for it",
+   "errand": "he wants a word taken into Thorn by a stranger who goes round by the fields and not through his gate",
    "beds": 1
   },
   {

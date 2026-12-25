@@ -1,7 +1,8 @@
 # Fort Thornmoth: the fort's design
 
-**How it is made.** Custom from the city kit, on one plan with Thorn. The owner ruled on 23 December 2026 that places
-are built from kits of our own, so no source fort is carried. The kit's fort is the small Imperial one he asked for.
+**How it is made.** Custom, from a kit of its own (`build/fort-thornmoth` in the city kit's repository). The owner ruled on
+23 December 2026 that places are built from kits of our own, so no source fort is carried. It is a small Imperial fort, the kind
+he asked for on 14 December.
 
 **What it is for.** The needs `fort-toll`, `fort-jetty`, `fort-cells` and `fort-services` of
 `newworld/sources/programmes/thorn.json`.
@@ -18,9 +19,9 @@ it in the Archwardens' name and still drill as the Legion did.
 |---|---|
 | The barracks | the soldiers' beds and a bunk for a guest |
 | The captain's quarters | Captain Tullus Xoth-Mar's bed and papers |
-| The arms store | Dulvas Raviel's counter |
+| The arms store | Dulvas Raviel's counter and bed, and a grindstone upstairs |
 | The bond house | the cells and the locked store of taken moon sugar |
-| The court | the drill ground, a small Imperial shrine, a grindstone and an armour workbench |
+| The court | the drill ground, a small Imperial shrine, and the smith's shelter with a grindstone and an armour workbench |
 | The jetty | the watch boat, down the steep way on the channel |
 
 ## Decisions

@@ -531,7 +531,7 @@
     },
     {
      "aspect": "arrival",
-     "text": "The road climbs to a gate in the fort's wall and crosses the yard inside. At the gate on Thorn's side Gaius-Tee shouts a price from a board that he will not turn round. The captain is shouting the drill, and ducks walk about between the soldiers.",
+     "text": "The road climbs to a gate in the fort's wall and crosses the yard inside. At the gate on Thorn's side Gaius-Tee reads out the toll from a board that the carters have never been shown. The captain is shouting the drill in the middle of the yard.",
      "tier": "AGENT_INVENTED"
     }
    ],
@@ -590,12 +590,12 @@
     },
     {
      "kind": "grindstone",
-     "detail": "in the yard",
+     "detail": "in the smith's shelter in the yard",
      "count": 1
     },
     {
      "kind": "armour-workbench",
-     "detail": "in the yard",
+     "detail": "in the smith's shelter in the yard",
      "count": 1
     },
     {
@@ -619,16 +619,12 @@
     "method": "kit",
     "family": "foreign fort",
     "shape": "tower-group",
-    "crown": "four tiled corner towers over a battlemented wall",
+    "crown": "four unlike tiled towers at the corners of a battlemented wall",
     "outline": "m0,90,9;b0,42,9.7,7;b-20,6,16,7;b20,6,16,7;c-20,8,2.5,23;c20,8,2.5,23",
     "materials": "A walled court on a hill with a gate at each end of the road, and four blocks against the walls. Grey rough stone, red-brown roof tiles, plank doors.",
     "kits": [
      {
-      "kit": "imperial-frontier",
-      "part": "fort set"
-     },
-     {
-      "kit": "imperial-workings"
+      "kit": "fort-thornmoth"
      }
     ],
     "interiors": "Four interiors: the barracks, the captain's quarters, the arms store and the bond house with its cells.",
@@ -651,12 +647,12 @@
      "role": "governs",
      "what": "the garrison of old land-managing families mans the fort, its cells and its toll in the Archwardens' name",
      "tier": "EXTRAPOLATED",
-     "source": "the place record's held_by and history note (newworld/sources/research/places/northeast.json, fort-thornmoth)"
+     "source": "the place record's people and history notes (newworld/sources/research/places/northeast.json, fort-thornmoth)"
     }
    ],
    "the_state": {
     "xeech-leel": {
-     "text": "The fort belongs to the party. Its garrison are Archwardens, from families who once collected for the Empire and now collect for Helstrom. The toll that they take at the two gates is the party's money. Captain Tullus Xoth-Mar stays on good terms with Thorn. He takes the toll on carts and leaves the city's law to the city.",
+     "text": "The fort belongs to the party. Its garrison are Archwardens, from families who once collected for the Empire and now collect for Helstrom. The toll that they take at the gate on Thorn's side is the party's money. Captain Tullus Xoth-Mar stays on good terms with Thorn. He takes the toll on carts and leaves the city's law to the city.",
      "people": [
       {
        "name": "Captain Tullus Xoth-Mar",
@@ -666,12 +662,12 @@
       },
       {
        "name": "Ozrik-Jei",
-       "job": "collects the saltrice toll at the gate",
+       "job": "collects the toll on the salt carts from Coldbrine",
        "trade": "soldier of the garrison, collector of the salt toll",
        "household": "fort-thornmoth.household.MothBarracks"
       }
      ],
-     "hooks": "The saltrice toll and the saltrice that goes past do not add up, and the captain would like to know which of his soldiers can count.",
+     "hooks": "The salt carts have been coming in short. The captain thinks that Ozrik-Jei has been selling the salt, but Ozrik-Jei says that they were short before he touched them.",
      "tier": "EXTRAPOLATED",
      "source": "story/lore/extrapolation/argonia-4e201-state.md §1 (the party, the Archwardens and their tolls), City institutions (the ex-Archein families); the place record"
     },

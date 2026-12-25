@@ -21,7 +21,7 @@
   {
    "good": "saltrice",
    "relation": "needs",
-   "why": "Fort Thornmoth sends rice and lamp oil to its wardens at Marshgate (Marshgate Watch's place note: economy) and grows none of its own",
+   "why": "The garrison sends rice and lamp oil to its wardens at Marshgate, so it needs more rice than it eats (Marshgate Watch's place note: economy)",
    "tier": "EXTRAPOLATED",
    "cites": [
     "place_note:outpost-29-m66/economy"
