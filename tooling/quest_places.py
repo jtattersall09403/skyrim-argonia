@@ -93,7 +93,12 @@ def had_ids(q: str, built: str) -> bool:
 
 
 def used(built: str, places: Path = PLACES) -> list[str]:
-    return quest_places((str(r) for r in RECORDS.glob("*/*.yaml") if had_ids(quest_of(str(r)) or "-", built)), places)
+    """The places of every quest that is in the game files: one that has form ids, or one not built yet whose every
+    place is drafted (the next build takes it in)."""
+    def goes_in(record: str) -> bool:
+        at = placed_in(record)
+        return had_ids(quest_of(record) or "-", built) or bool(at) and all((places / pid / "place.json").exists() for pid in at)
+    return quest_places((str(r) for r in RECORDS.glob("*/*.yaml") if goes_in(str(r))), places)
 
 
 def unfit(log: str) -> dict[str, tuple[set[str], list[str]]]:

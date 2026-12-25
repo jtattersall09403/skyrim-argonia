@@ -78,11 +78,10 @@ export ARGONIA_REFRESH_NO_CHECKS=1
 if [ -n "${changed// }" ]; then
   "${HEAVY:-$HOME/.argonia/bin/heavy}" "$py" -m tools.places refresh --no-level $changed || { echo "check_my_quests: the places your change touches could not be made (above)"; exit 1; }
 else
-  # no place touched: the plugin is written over main's built plans, planning again only a place with no current plan
-  # (refresh: a standing plan returns at once), through the admission like every build (2026-12-20: a plain build of
-  # every place planned four at once outside it)
+  # no place touched: the plugin is written over main's built plans of the places the quests stand in, planning again only
+  # one with no current plan (refresh: a standing plan returns at once); a place no quest stands in is never planned here
   # shellcheck disable=SC2046
-  "${HEAVY:-$HOME/.argonia/bin/heavy}" "$py" -m tools.places refresh --no-level $("$py" -c 'from pathlib import Path; from tools.places import variant; print(" ".join(variant.game_places(Path("newworld/places"))))') \
+  "${HEAVY:-$HOME/.argonia/bin/heavy}" "$py" -m tools.places refresh --no-level $("$py" tooling/quest_places.py --used) \
     >/dev/null || { echo "check_my_quests: the places game file could not be written for this commit (python -m tools.places refresh)"; exit 1; }
 fi
 places=out/places/plugin
