@@ -116,3 +116,23 @@ def test_a_table_the_builder_keeps_things_in_gets_no_row():
     ran = [{"room": "R", "containers": {"t": {"ref": "T"}, "c": {"ref": "C"}, "out": {"why": "left out"}}}]
     fill.only_what_opens("p", ran, lambda keys: {"k:table": {"type": "STAT"}, "k:chest": {"type": "CONT"}}, {("R", "T"): "k:table", ("R", "C"): "k:chest"})
     assert set(ran[0]["containers"]) == {"c"}
+
+
+def test_a_rooms_promised_lock_and_book_go_into_its_own_chest():
+    book = next(k for k, i in ITEMS.items() if i.get("item_kind_id") == "skill-book" and i["value"] < 60)
+    chest = row("spare bedding", band="W1") | {"space": "Room"}
+    hand = {"space": "Hand", "ref": "H", "kind": "chest", "gold": 0, "items": [], "cites": ["person:x"]}
+    def again(r, words, lock):
+        return row(words, lock, band="W1", give=True) | {"space": r["space"]}
+    def budget(r):
+        return next(t["value_max"] for t in SCALE["tiers"] if t["id"] == r["tier"]) * SCALE["budget"]["owner_share"]["W1"]
+    gives = [{"kind": "skill-book", "item": book, "what": "a book under the bed"}, {"kind": "treasure", "what": "her purse, a Novice lock"}]
+    doc = {"containers": [dict(chest), dict(hand)]}
+    fill.promised(doc, [{"room": "Room", "gives": gives}, {"room": "Hand", "gives": gives}, {"room": "Bare", "gives": gives}], again, budget, ITEMS)
+    got = doc["containers"][0]
+    assert got["lock"] and doc["containers"][1] == hand
+    held = [i["item"] for i in got["items"]]
+    if book in held:
+        assert sum(ITEMS[i["item"]]["value"] * i["count"] for i in got["items"]) <= budget(got)
+    assert fill.lock_said("the grain money, an Adept lock") == 3 and fill.lock_said("her letters, in a locked chest") == 2
+    assert fill.lock_said("spare bedding") == 0

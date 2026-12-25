@@ -2,7 +2,8 @@
 record of it (`<room>/taken.json`: the ref, whose it is, what its builder said is in it, its lock) and fill.json's
 words. A row that is already in the source is left as it is, so a hand's row stands; the tool's own row of a container
 that is gone goes with it, and `--again` writes the tool's own rows afresh. A written furnishing run does this itself
-(placing/rooms.py). A locked chest whose words say who has the key gets the key, held by that person.
+(placing/rooms.py). A locked chest whose words say who has the key gets the key, held by that person. Last, what the room's
+programme gives the player (`promised`): its locked chest, and a skill book that lies nowhere in the room.
 
     python -m tools.places.stock.fill <place> --rooms <folder of <room>/taken.json> [--again]
     python -m tools.places.stock.fill <place> --placed     every container that stands in the place's own files with no
@@ -25,6 +26,13 @@ DB = ROOT / "newworld" / "story" / "data" / "db"
 LOCKS = [None, "Novice", "Apprentice", "Adept", "Expert", "Master"]
 SECURE = ["S1", "S2", "S2", "S3", "S4", "S5"]
 MARK = "fill:words"      # the cite every row of this tool carries
+NAMED_LOCK = re.compile(r"\b(Novice|Apprentice|Adept|Expert|Master) lock", re.I)
+
+
+def lock_said(words: str) -> int:
+    """The lock a container's words give it: the level they say, an Apprentice's for one they only call locked, else none."""
+    m = NAMED_LOCK.search(words or "")
+    return LOCKS.index(m[1].capitalize()) if m else 2 if re.search(r"\blocked\b|\bstrongbox\b|, locked$", words or "", re.I) else 0
 
 
 def rows(path: Path) -> list[dict]:
@@ -112,7 +120,7 @@ def things(why: str, contents: str, table: dict) -> tuple[list, bool]:
 
 
 def row(room: str, cid: str, c: dict, who: dict, band: dict, race: str, ceiling: int, scale: dict, items: dict, table: dict) -> dict:
-    seed, why, lock = f"{room}/{cid}", c.get("why") or "", int(c.get("lock") or 0)
+    seed, why, lock = f"{room}/{cid}", c.get("why") or "", int(c.get("lock") or 0) or lock_said(c.get("why") or "")
     tiers = [t["id"] for t in scale["tiers"]]
     top = ceiling if who.get("owner_faction") or band["top_tier"] == "ceiling" else min(ceiling, tiers.index(band["top_tier"]) + 1)
     store = bool(re.search(table["store"], why, re.I)) and lock == 5
@@ -205,7 +213,57 @@ def fill(place: str, taken: Path | None, again: bool = False, root: Path = ROOT,
             n["written"] += 1
             n["empty"] += not r["items"] and not r["gold"]
     doc["containers"] = kept
+    f = root / "newworld/sources/programmes" / f"{place}.json"
+    if f.exists():
+        def again(r: dict, words: str, lock: int) -> dict:
+            person = next((x.split(":", 1)[1] for x in r["cites"] if x.startswith("person:")), None)
+            who = {k: r[k] for k in ("owner_household", "owner_faction", "owner_person") if k in r} | ({"person": person} if person else {})
+            band = bands[(who_is.get(person) or {}).get("person_wealth_band_id") or "W3"]
+            return row(r["space"], r["ref"], {"ref": r["ref"], "piece": "chest", "why": words, "lock": lock, "give": True}, who, band, "",
+                       ceiling, scale, items, table)
+        def budget(r: dict) -> float:
+            person = next((x.split(":", 1)[1] for x in r["cites"] if x.startswith("person:")), None)
+            of = "faction" if "owner_faction" in r else (who_is.get(person) or {}).get("person_wealth_band_id") or "W3"
+            return next(t["value_max"] for t in scale["tiers"] if t["id"] == r["tier"]) * scale["budget"]["owner_share"][of]
+        n["gives"] = promised(doc, json.loads(f.read_text())["rooms"], again, budget, items)
     return doc, n
+
+
+def promised(doc: dict, gives: list[dict], again, budget, items: dict) -> int:
+    """The things a room's programme gives the player, put in this tool's own chests of that room: a `treasure` locks the
+    best of them and says what is in it, a `skill-book` that lies nowhere in the room goes into the best one, in place of
+    its ordinary goods and behind a better lock where it is worth more than they may be. A hand's row is never changed, and
+    a room with no chest its book may lie in owes its gives still (tools/places/serves.py). `again(row, words, lock)`: the
+    row written afresh; `budget(row)`: what its goods may be worth. How many gives this put in."""
+    n = 0
+    for room in gives:
+        s, held = room["room"], [c for c in doc.get("containers") or [] if c["space"] == room["room"]]
+        lie = {x.get("item") for x in doc.get("loose") or [] if x["space"] == s}
+        for g in sorted(room.get("gives") or [], key=lambda g: g["kind"] != "treasure"):       # the lock first, then the book
+            mine = sorted((c for c in held if MARK in (c.get("cites") or []) and c["kind"] == "chest"),
+                          key=lambda c: (-LOCKS.index(c.get("lock")), -c["gold"], c["ref"]))
+            if not mine:
+                break
+            best = mine[0]
+            if g["kind"] == "treasure" and not g.get("open") and not any(c.get("lock") for c in held):
+                new = again(best, g["what"], lock_said(g["what"]) or 2)
+            elif g["kind"] == "skill-book" and g.get("item") in items and g["item"] not in lie | {i["item"] for c in held for i in c.get("items") or []}:
+                worth, words = items[g["item"]]["value"], best["why"].split(": best tier")[0]
+                lock, new = LOCKS.index(best.get("lock")), dict(best)
+                while worth > budget(new) and lock < 4:
+                    lock += 1
+                    new = again(best, words, lock)
+                if worth > budget(new):
+                    continue
+                goods = list(new["items"])
+                while goods and worth + sum(items[i["item"]]["value"] * i["count"] for i in goods) > budget(new):
+                    goods.pop()
+                new["items"] = [*goods, {"item": g["item"], "count": 1, "why": g["what"]}]
+            else:
+                continue
+            best |= new
+            n += 1
+    return n
 
 
 def level(place: str, taken: Path | None, again: bool = False, root: Path = ROOT, bases=None) -> dict:
@@ -231,7 +289,7 @@ def main() -> None:
         n = level(a.place, None, bases=io.catalogue_bases)
     else:
         n = level(a.place, a.rooms, a.again)
-    print(f"{a.place}: {n['written']} container rows written, {n['empty']} of them with nothing to take, {n['kept']} left as they were")
+    print(f"{a.place}: {n.get('gives', 0)} gives put in, {n['written']} container rows written, {n['empty']} of them with nothing to take, {n['kept']} left as they were")
 
 
 if __name__ == "__main__":
