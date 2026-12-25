@@ -8,15 +8,39 @@ description: Verify a drafted place once at the end - draft check, the seat chec
 Step 11 of the place path ([place-system](../place-system/SKILL.md)). The inner loop is the look tool
 (`place-look`); these steps run once, when the adaptation is done, and again only for what a mend touched.
 
-## Heavy steps
+## Finishing a place: one command
 
-`draft check`, the game files and `check` take minutes each and wait for the machine-wide admission by measured
-memory (`tools/places/heavy_lock.py`):
+Once steps 1 to 3 below are done, and again after the last edit (step 13), one command makes the world tables, runs the
+whole `draft check`, makes the game files and runs `check`, in that order. It skips a step that has passed when nothing
+the step reads has changed since. It waits once for the machine-wide admission by measured memory
+(`tools/places/heavy_lock.py`), so it is never put behind `heavy`. It is for one place: several places, or every place
+after a change of code, go through `refresh` (step 4), never `finish` one after another.
 
 1. Commit the place files by path, in the lane's own worktree.
-2. Run it under `tooling/job_guard.sh run <name> -- <cmd>` in the background, then `tooling/job_guard.sh wait
-   <name>`.
-3. Touch nothing of the place until it ends.
+2. Run it in the background, then `tooling/job_guard.sh wait fin-<place_id>` (exit 3: still running, wait again):
+
+   ```
+   tooling/job_guard.sh run fin-<place_id> -- python3 -m tools.places finish <place_id>
+       [--rooms-from <folder of room folders> --write "<why>" [--rooms A,B]]    rooms a builder handed over, placed first
+       [--stills <target> ...]    what `look <place_id> stills` is to take, last (`place-look`, Many stills and one sheet)
+   ```
+   The stills' sheet is `out/places/stills/<place_id>/finish.jpg`.
+3. Touch nothing of the place until it ends. When a file changes while a step that reads it runs, the table says
+   `ran, not kept`: give the command again.
+4. Read the table it ends with: what ran, what was skipped (`kept`), the seconds of each. Commit by path the files the `tables`
+   step says it changed.
+5. A step that fails stops it, its last lines printed above the table and its whole log beside the results in
+   `out/places/finish/<place_id>/`. Mend the cause (A failure, below), commit, and give the same command: it goes on
+   from that step, and runs an earlier one again only where the mend changed what that one reads.
+
+The steps are `placing`, `tables`, `draft`, `build`, `check` and `stills`. `--only <step>` runs that step alone, even one
+that would be skipped. `--from <step>` runs that step so, then the later ones as usual; the earlier ones are neither run
+nor looked at, so the place is finished only by a call with neither. `placing` needs `--rooms-from` and `--write`,
+`stills` needs `--stills`. Never write a chain of these commands in a script of your own.
+
+Any other heavy command of this page: commit first, start it in the background with `tooling/job_guard.sh run <name> --
+<cmd>` (behind `heavy` only where its step shows it), wait with `tooling/job_guard.sh wait <name>`, and touch nothing of
+the place until it ends.
 
 A verb of `tools.places` that opens a place's scene (`Scene(`) or runs our dotnet tools takes the same admission: its
 module calls `heavy_lock` or its name is in `HEAVY_VERBS` (tools/places/__main__.py), as
@@ -25,9 +49,9 @@ module calls `heavy_lock` or its name is in `HEAVY_VERBS` (tools/places/__main__
 ## The steps, in order
 
 1. `python3 -m tools.places draft check <place_id> --no-build` after every group of edits: every rule that needs no
-   build (ledger, promises, plan, seats, lights, sap, paths, people, the files' canonical text) in seconds. Then
-   `draft check <place_id>` PASS: the same fast phase, and only when it is clean the draft built and every build
-   check run. A
+   build (ledger, promises, plan, seats, lights, sap, paths, people, the files' canonical text) in seconds. `finish` runs
+   the whole `draft check <place_id>`: the same fast phase, and only when it is clean the draft built and every
+   build check run; it must say PASS. A
    draft check that stops on a stale ground bundle is answered by running the `extract --ground` command its line
    gives, then the check again.
 2. `python3 -m tools.places seat <place_id>`: 0 refs moved. `python -m tools.places character <place_id>`: ok (the
@@ -38,8 +62,8 @@ module calls `heavy_lock` or its name is in `HEAVY_VERBS` (tools/places/__main__
    banners by `python -m tools.places owners <place_id>` (`place-interiors`).
 3. Rewrite the record to what was built, its number of people first (`python -m tools.places demographics recount
    <place_id>`), then its radius: `place.json` `radius_m` into the research record's
-   `footprint_radius_m`, then `python3 -m tools.newworld.refresh`: the tables, the story digest and the story explorer, in order; it says
-   what changed (commit it by path); the story explorer and the Atlas are published after the landing (`owner-pages`), never here.
+   `footprint_radius_m`. `finish` then makes the tables, the story digest and the story explorer again from it, in order
+   (`python3 -m tools.newworld.refresh`); the story explorer and the Atlas are published after the landing (`owner-pages`), never here.
 4. Build and check more than one place, or every place after a change of code, in one pass:
    `tooling/job_guard.sh run <name> -- ~/.argonia/bin/heavy python3 -m tools.places refresh [<place_id> ...]` (default
    every place; the admission `heavy` measures memory before it starts, as every job over 0.5 GB must) builds them
@@ -70,7 +94,7 @@ module calls `heavy_lock` or its name is in `HEAVY_VERBS` (tools/places/__main__
    earlier places' checks then read an older one, and the places deploy refuses them. A built check stale only
    because code or shared records changed (the place's own files as checked) is listed by the consistency stage as
    owed, not failed; `refresh` clears it before a deploy. For one place:
-   `python3 -m tools.places build <place_id> --plan` (lists every problem), then the game files: the place layer plugin
+   `python3 -m tools.places build <place_id> --plan` (lists every problem), then `finish` makes the game files: the place layer plugin
    and its navmesh, the source's own mesh carried where `wholesale.navmesh` is `"source"`. It stamps the world records
    it stands on; a stale place is refused by the deploy's game files check (`infra/gpu-box/places_deploy.sh --preflight`), which keeps only a green build as the checked game files to copy onto the play machine with `tooling/update_play_machine.sh`. A `plugin` failure naming records of
    our own plugin means it was written by an older build: build again with this tree's tool. Then
@@ -83,7 +107,7 @@ module calls `heavy_lock` or its name is in `HEAVY_VERBS` (tools/places/__main__
    (`--list` prints the names) runs just those checks on the place's current build and prints the rows a full check prints;
    it stamps nothing, so the full check below is still the one that counts. A stale build is said so and built for that
    place only.
-5. `python3 -m tools.places check <place_id> [<place_id> ...] [--keep-going]` (several places share one read of the plugin; exit 1 if any fails): the build's checks green (`plugin`, `seat`, `footing`, `overlap`,
+5. `check`, the step of `finish` after the build (by hand `python3 -m tools.places check <place_id> [<place_id> ...] [--keep-going]`: several places share one read of the plugin; exit 1 if any fails): the build's checks green (`plugin`, `seat`, `footing`, `overlap`,
    `doors`, `people`, `navmesh`, `streets`, `land`, `clear`, `services`, `nordic`, `rooms`, `levelled`, `jail`,
    `primitives`, `stock`, `promises`, `parity`). `doors` holds each carried building's leaf to its maker's leaf at the
    maker's pose in its own frame, and our pair both ways, in and back out ([place-doors](../place-doors/SKILL.md)). `footing` measures every structure leg by leg and every outside
@@ -146,7 +170,7 @@ module calls `heavy_lock` or its name is in `HEAVY_VERBS` (tools/places/__main__
 12. A place on a source an earlier place uses: `look <place> versus <other>`, the sheet read whole; say what tells
     the two apart.
 13. Commit `newworld/places/<place_id>/` and the record change by path. The final build and check come after the
-    LAST edit of any kind to the place's files: `check` ends with whether the built check is current against them,
+    LAST edit of any kind to the place's files, by `finish` once more: `check` ends with whether the built check is current against them,
     and `python3 -m tools.places handover <place_id>` says it again before returning (exit 1 when not, and the
     consistency stage would refuse the landing). For a stocked place, `handover` also needs `python -m tools.places
     stock reach <place_id>` to flag no row (material reach, region, place class, trade kit; `place-stock`, section 4).
