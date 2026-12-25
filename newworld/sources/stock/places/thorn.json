@@ -3243,6 +3243,14 @@
    "why": "laid out by the furnishing run: household"
   },
   {
+   "id": "LAYAE2C28907EPLACE",
+   "space": "Canal17",
+   "item": "Skyrim.esm:01AFDD",
+   "count": 1,
+   "owner_faction": "thorn.household.Canal17",
+   "why": "laid out by the furnishing run: a skill book, Block: it props the shutter when the wind is up"
+  },
+  {
    "id": "LAY09BFDC1E55PLACE",
    "space": "Canal23Stilt",
    "item": "King of the Murkmire.esp:0B7A9B",
@@ -3273,6 +3281,14 @@
    "count": 1,
    "owner_faction": "thorn.household.Canal23Stilt",
    "why": "laid out by the furnishing run: on the room's own shelves"
+  },
+  {
+   "id": "LAY460C689921PLACE",
+   "space": "Canal23Stilt",
+   "item": "Skyrim.esm:01B022",
+   "count": 1,
+   "owner_faction": "thorn.household.Canal23Stilt",
+   "why": "laid out by the furnishing run: a skill book, Pickpocket: under the bed"
   },
   {
    "id": "LAY093FD834DDPLACE",
@@ -4027,6 +4043,14 @@
    "why": "laid out by the furnishing run: orders, one board to each customer. Here: a rag stiff with wax, twine and gloves"
   },
   {
+   "id": "LAY72A0CA85FFPLACE",
+   "space": "Riana",
+   "item": "Skyrim.esm:01B236",
+   "count": 1,
+   "owner_person": "thorn.W8X536EFRXQQT2C34JBW5ZBNMT",
+   "why": "laid out by the furnishing run: a skill book, Alteration: on the shelf the keeper lends from"
+  },
+  {
    "id": "LAYE4BC69823BPLACE",
    "space": "SaintRoris",
    "item": "Skyrim.esm:05ACE3",
@@ -4651,6 +4675,14 @@
    "why": "laid out by the furnishing run: small things in daily use. Here: a ball of twine, soap in a dish and an amber drop"
   },
   {
+   "id": "LAY2E22BB635APLACE",
+   "space": "TwoLanternsReturn1",
+   "item": "Skyrim.esm:01B021",
+   "count": 1,
+   "owner_faction": "thorn.household.TwoLanternsReturn1",
+   "why": "laid out by the furnishing run: a skill book, Sneak: read to the people who wait here"
+  },
+  {
    "id": "LAY3695BAE55BPLACE",
    "space": "TwoLanternsReturn1",
    "item": "King of the Murkmire.esp:0B7A9B",
@@ -4705,6 +4737,14 @@
    "count": 1,
    "owner_faction": "thorn.town",
    "why": "laid out by the furnishing run: both claimants see each other and the factor. Here: a dagger with a ticket on it, a petition for a ditch and a letter half written"
+  },
+  {
+   "id": "LAY45C5F84326PLACE",
+   "space": "Vicecanons_1",
+   "item": "Skyrim.esm:01B00A",
+   "count": 1,
+   "owner_faction": "thorn.town",
+   "why": "laid out by the furnishing run: a skill book, Speech: a book of pleadings on the clerk's desk"
   },
   {
    "id": "LAYCC6FF1D5AEPLACE",

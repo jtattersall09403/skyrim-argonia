@@ -17858,10 +17858,10 @@
    "never": false
   },
   {
-   "id": "Skyrim.esm:01B020",
-   "form_key": "01B020:Skyrim.esm",
+   "id": "Skyrim.esm:01B021",
+   "form_key": "01B021:Skyrim.esm",
    "plugin": "Skyrim.esm",
-   "edid": "SkillSneak3",
+   "edid": "SkillSneak4",
    "name": null,
    "record": "BOOK",
    "item_kind_id": "skill-book",
