@@ -1,0 +1,2829 @@
+{
+ "save_id": "agent-20261225T063950",
+ "place_id": "gideon",
+ "name": "Gideon's rooms furnished to Skyrim's own fullness",
+ "at": "2026-12-25T06:39:50Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "Home36",
+   "id": "LAY020EE078CCPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY020EE078CCPLACE",
+    "base": "ArgoniaOwn.esp:0E0594",
+    "kind": "static",
+    "pos": [
+     115.57,
+     91.7,
+     34.44
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a gift from a marsh neighbour",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home36",
+   "id": "LAY07F8B32D59PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY07F8B32D59PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     182.59,
+     104.09,
+     74.03
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.36978
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home36",
+   "id": "LAY1AFA209E48PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY1AFA209E48PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     230.9,
+     107.66,
+     313.62
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.7746
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home36",
+   "id": "LAY1C95A18AEBPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY1C95A18AEBPLACE",
+    "base": "Skyrim.esm:064B3B",
+    "kind": "clutter",
+    "pos": [
+     149.8,
+     90.02,
+     342.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.49408
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "histories, two of them by her",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home36",
+   "id": "LAY1C993D95D4PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY1C993D95D4PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:800BD9",
+    "kind": "clutter",
+    "pos": [
+     -301.27,
+     87.41,
+     345.39
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.70948
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "papers",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home36",
+   "id": "LAY1D8E2655BBPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY1D8E2655BBPLACE",
+    "base": "Skyrim.esm:07E8C8",
+    "kind": "clutter",
+    "pos": [
+     242.08,
+     -100.13,
+     315.69
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.89532
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home36",
+   "id": "LAY1F22EF129CPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY1F22EF129CPLACE",
+    "base": "Journey to Baan Malur.esp:2E4CBE",
+    "kind": "clutter",
+    "pos": [
+     322.17,
+     -0.01,
+     314.91
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "old glass",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home36",
+   "id": "LAY285BF9F8DEPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY285BF9F8DEPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     202.18,
+     -100.98,
+     313.97
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.74247
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home36",
+   "id": "LAY2BFCBD840FPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY2BFCBD840FPLACE",
+    "base": "Skyrim.esm:033761",
+    "kind": "clutter",
+    "pos": [
+     305.03,
+     24.22,
+     303.09
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.78921
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "council papers, tied by month",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home36",
+   "id": "LAY2F2FD1B117PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY2F2FD1B117PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     -5.63,
+     108.27,
+     74.13
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.19839
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home36",
+   "id": "LAY330B3FC396PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY330B3FC396PLACE",
+    "base": "Skyrim.esm:07E8C8",
+    "kind": "clutter",
+    "pos": [
+     214.78,
+     -100.23,
+     315.76
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.17123
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home36",
+   "id": "LAY358A3383ECPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY358A3383ECPLACE",
+    "base": "Skyrim.esm:07E8C8",
+    "kind": "clutter",
+    "pos": [
+     254.0,
+     100.02,
+     77.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.05334
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home36",
+   "id": "LAY3DD5B83F76PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY3DD5B83F76PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     260.3,
+     109.0,
+     312.01
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.13869
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 13,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home36",
+   "id": "LAY40524E602APLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY40524E602APLACE",
+    "base": "Skyrim.esm:033761",
+    "kind": "clutter",
+    "pos": [
+     302.05,
+     33.15,
+     251.59
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.48279
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "council papers, tied by month",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 14,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home36",
+   "id": "LAY51A9420FF7PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY51A9420FF7PLACE",
+    "base": "Skyrim.esm:01ACB9",
+    "kind": "clutter",
+    "pos": [
+     284.91,
+     52.09,
+     250.96
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.62946
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "council papers, tied by month",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 15,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home36",
+   "id": "LAY5AB3E95F55PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY5AB3E95F55PLACE",
+    "base": "Skyrim.esm:07E8C8",
+    "kind": "clutter",
+    "pos": [
+     -271.88,
+     82.11,
+     349.36
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.90999
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "papers",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 16,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home36",
+   "id": "LAY5C102379FDPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY5C102379FDPLACE",
+    "base": "Skyrim.esm:098620",
+    "kind": "clutter",
+    "pos": [
+     280.38,
+     33.44,
+     248.95
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.7139
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "council papers, tied by month",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 17,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home36",
+   "id": "LAY6E886DA80APLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY6E886DA80APLACE",
+    "base": "ArgoniaOwn.esp:0E0589",
+    "kind": "rock",
+    "pos": [
+     -118.72,
+     88.55,
+     282.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the good ware, where it can be seen",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 18,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home36",
+   "id": "LAY70C5554E0FPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY70C5554E0FPLACE",
+    "base": "Skyrim.esm:098620",
+    "kind": "clutter",
+    "pos": [
+     280.37,
+     -37.91,
+     248.95
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.58469
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "council papers, tied by month",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 19,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home36",
+   "id": "LAY728329E4DAPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY728329E4DAPLACE",
+    "base": "Skyrim.esm:034D22",
+    "kind": "clutter",
+    "pos": [
+     91.01,
+     85.79,
+     344.26
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.98727
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "histories, two of them by her",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 20,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home36",
+   "id": "LAY74CA8F68F4PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY74CA8F68F4PLACE",
+    "base": "Skyrim.esm:07E8C8",
+    "kind": "clutter",
+    "pos": [
+     101.5,
+     87.92,
+     346.71
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.11501
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "histories, two of them by her",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 21,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home36",
+   "id": "LAY7E681F2E42PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY7E681F2E42PLACE",
+    "base": "Skyrim.esm:064B3B",
+    "kind": "clutter",
+    "pos": [
+     -259.28,
+     83.51,
+     345.46
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.45171
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "papers",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 22,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home36",
+   "id": "LAY7F60D75ED9PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY7F60D75ED9PLACE",
+    "base": "_ResourcePack.esl:000115",
+    "kind": "clutter",
+    "pos": [
+     -302.8,
+     66.84,
+     238.31
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.05094
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what its sleeper keeps by the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 23,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home36",
+   "id": "LAY86606702B0PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY86606702B0PLACE",
+    "base": "Skyrim.esm:07E8C8",
+    "kind": "clutter",
+    "pos": [
+     231.58,
+     -100.87,
+     315.55
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.03816
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 24,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home36",
+   "id": "LAY94DB45AED2PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY94DB45AED2PLACE",
+    "base": "Skyrim.esm:033761",
+    "kind": "clutter",
+    "pos": [
+     275.42,
+     16.7,
+     303.09
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.45888
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "council papers, tied by month",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 25,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home36",
+   "id": "LAY96DE535605PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY96DE535605PLACE",
+    "base": "Skyrim.esm:098620",
+    "kind": "clutter",
+    "pos": [
+     304.22,
+     61.85,
+     300.45
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.75184
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "council papers, tied by month",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 26,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home36",
+   "id": "LAYA9B8914373PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYA9B8914373PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     189.58,
+     109.0,
+     74.08
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.95326
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 27,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home36",
+   "id": "LAYAAACAE3C47PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYAAACAE3C47PLACE",
+    "base": "Skyrim.esm:01ACB9",
+    "kind": "clutter",
+    "pos": [
+     283.08,
+     57.69,
+     302.46
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.37366
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "council papers, tied by month",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 28,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home36",
+   "id": "LAYB2930F61ECPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYB2930F61ECPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     195.21,
+     -108.71,
+     311.88
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.30251
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 29,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home36",
+   "id": "LAYB65495AC18PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYB65495AC18PLACE",
+    "base": "Skyrim.esm:033761",
+    "kind": "clutter",
+    "pos": [
+     281.06,
+     -1.71,
+     251.59
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.79492
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "council papers, tied by month",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 30,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home36",
+   "id": "LAYBA41B289A6PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYBA41B289A6PLACE",
+    "base": "Skyrim.esm:098620",
+    "kind": "clutter",
+    "pos": [
+     277.61,
+     -20.17,
+     300.45
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.37992
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "council papers, tied by month",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 31,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home36",
+   "id": "LAYBDE02A53C8PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYBDE02A53C8PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     112.7,
+     91.42,
+     342.92
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.13631
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "histories, two of them by her",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 32,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home36",
+   "id": "LAYC5657DE4DBPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYC5657DE4DBPLACE",
+    "base": "Skyrim.esm:07E8C8",
+    "kind": "clutter",
+    "pos": [
+     236.48,
+     101.35,
+     315.67
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.41543
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 33,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home36",
+   "id": "LAYC59C9A4508PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYC59C9A4508PLACE",
+    "base": "ArgoniaOwn.esp:0E0584",
+    "kind": "furniture",
+    "pos": [
+     159.64,
+     64.61,
+     1.42
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "hers",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 34,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home36",
+   "id": "LAYC815E473A5PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYC815E473A5PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     85.01,
+     91.59,
+     65.64
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.29421
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "small inlaid boxes",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 35,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home36",
+   "id": "LAYD94809CF3APLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYD94809CF3APLACE",
+    "base": "Skyrim.esm:01ACB9",
+    "kind": "clutter",
+    "pos": [
+     282.01,
+     -39.04,
+     302.46
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.68044
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "council papers, tied by month",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 36,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home36",
+   "id": "LAYE0D87366DEPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYE0D87366DEPLACE",
+    "base": "ArgoniaOwn.esp:0F0056",
+    "kind": "static",
+    "pos": [
+     295.06,
+     -92.86,
+     73.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a family crest",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 37,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home36",
+   "id": "LAYE63EE72ADCPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYE63EE72ADCPLACE",
+    "base": "Skyrim.esm:065C97",
+    "kind": "clutter",
+    "pos": [
+     129.5,
+     87.92,
+     341.67
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.27873
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "histories, two of them by her",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 38,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home36",
+   "id": "LAYE7826825F6PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYE7826825F6PLACE",
+    "base": "Wyrmstooth.esp:5A6C70",
+    "kind": "static",
+    "pos": [
+     -113.12,
+     95.64,
+     112.04
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "her mother, young",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 39,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home36",
+   "id": "LAYEA84FDAD61PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYEA84FDAD61PLACE",
+    "base": "Skyrim.esm:07E8C8",
+    "kind": "clutter",
+    "pos": [
+     253.28,
+     100.61,
+     315.75
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.2477
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 40,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home36",
+   "id": "LAYED3C1E4687PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYED3C1E4687PLACE",
+    "base": "Skyrim.esm:021375",
+    "kind": "furniture",
+    "pos": [
+     211.4,
+     17.22,
+     1.24
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "it is her mother's place and it is still laid",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 41,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home36",
+   "id": "LAYEED99AEF36PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYEED99AEF36PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     237.21,
+     -108.55,
+     311.82
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.05341
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 42,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home36",
+   "id": "LAYF0FA481798PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYF0FA481798PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     31.34,
+     108.73,
+     74.16
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.28749
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 43,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home36",
+   "id": "LAYF1B803BECBPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYF1B803BECBPLACE",
+    "base": "Skyrim.esm:07E8C8",
+    "kind": "clutter",
+    "pos": [
+     215.5,
+     100.65,
+     77.65
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.98359
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 44,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home36",
+   "id": "LAYF1C13B74DBPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYF1C13B74DBPLACE",
+    "base": "Skyrim.esm:07E8C8",
+    "kind": "clutter",
+    "pos": [
+     231.6,
+     101.38,
+     77.86
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.29818
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the room's own shelves",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 45,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home36",
+   "id": "LAYF2E76FBE52PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYF2E76FBE52PLACE",
+    "base": "ArgoniaOwn.esp:0E058E",
+    "kind": "furniture",
+    "pos": [
+     -237.65,
+     -87.58,
+     238.33
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with the river under the window",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 46,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home36",
+   "id": "LAYF5E41A1EE2PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYF5E41A1EE2PLACE",
+    "base": "Skyrim.esm:098620",
+    "kind": "clutter",
+    "pos": [
+     304.88,
+     -12.68,
+     300.45
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.42945
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "council papers, tied by month",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 47,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home36",
+   "id": "LAYFB809200D0PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYFB809200D0PLACE",
+    "base": "Skyrim.esm:064B3B",
+    "kind": "clutter",
+    "pos": [
+     -285.18,
+     85.61,
+     345.46
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.11946
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "papers",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 48,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home36",
+   "call": "fault",
+   "ref": {
+    "id": "LAY29CC9D59D9PLACE",
+    "base": "Skyrim.esm:074EC6",
+    "kind": "furniture",
+    "pos": [
+     121.59,
+     -81.48,
+     1.17
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.22059
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on hard cushions",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 49,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home36",
+   "call": "fault",
+   "ref": {
+    "id": "LAYC59C9A4508PLACE",
+    "base": "ArgoniaOwn.esp:0E0584",
+    "kind": "furniture",
+    "pos": [
+     157.26,
+     64.61,
+     1.42
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "hers",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 50,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home36",
+   "call": "fault",
+   "ref": {
+    "id": "LAYED3C1E4687PLACE",
+    "base": "Skyrim.esm:021375",
+    "kind": "furniture",
+    "pos": [
+     212.24,
+     13.51,
+     1.24
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "it is her mother's place and it is still laid",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 51,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home36",
+   "call": "fault",
+   "ref": {
+    "id": "LAYE0D87366DEPLACE",
+    "base": "ArgoniaOwn.esp:0F0056",
+    "kind": "static",
+    "pos": [
+     -63.34,
+     -93.42,
+     73.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a family crest",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 52,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home36",
+   "call": "fault",
+   "ref": {
+    "id": "LAYF2E76FBE52PLACE",
+    "base": "ArgoniaOwn.esp:0E058E",
+    "kind": "furniture",
+    "pos": [
+     -237.65,
+     -86.11,
+     238.33
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with the river under the window",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 53,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home36",
+   "call": "fault",
+   "ref": {
+    "id": "LAY1F22EF129CPLACE",
+    "base": "Journey to Baan Malur.esp:2E4CBE",
+    "kind": "clutter",
+    "pos": [
+     322.19,
+     6.93,
+     334.65
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57059
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "old glass",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 54,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home36",
+   "call": "fault",
+   "ref": {
+    "id": "LAYE7826825F6PLACE",
+    "base": "Wyrmstooth.esp:5A6C70",
+    "kind": "static",
+    "pos": [
+     -242.09,
+     100.73,
+     116.38
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.28289
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "her mother, young",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 55,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home36",
+   "call": "fault",
+   "ref": {
+    "id": "LAY020EE078CCPLACE",
+    "base": "ArgoniaOwn.esp:0E0594",
+    "kind": "static",
+    "pos": [
+     115.57,
+     92.75,
+     34.44
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a gift from a marsh neighbour",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 56,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home36",
+   "call": "fault",
+   "ref": {
+    "id": "LAY6E886DA80APLACE",
+    "base": "ArgoniaOwn.esp:0E0589",
+    "kind": "rock",
+    "pos": [
+     -37.73,
+     93.45,
+     282.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the good ware, where it can be seen",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 57,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home36",
+   "call": "fault",
+   "ref": {
+    "id": "LAYA35F5C3188PLACE",
+    "base": "Skyrim.esm:0D70EC",
+    "kind": "static",
+    "pos": [
+     2.08,
+     -79.25,
+     238.39
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the council will hear tomorrow",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 58,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home36",
+   "call": "fault",
+   "ref": {
+    "id": "LAY7F60D75ED9PLACE",
+    "base": "King of the Murkmire.esp:08EADD",
+    "kind": "clutter",
+    "pos": [
+     -305.06,
+     65.46,
+     256.66
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.05094
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what its sleeper keeps by the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 59,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home36",
+   "call": "fault",
+   "ref": {
+    "id": "LAY51A9420FF7PLACE",
+    "base": "Skyrim.esm:033761",
+    "kind": "clutter",
+    "pos": [
+     276.51,
+     34.54,
+     251.59
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.62946
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "council papers, tied by month",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 60,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home36",
+   "call": "fault",
+   "ref": {
+    "id": "LAY5C102379FDPLACE",
+    "base": "King of the Murkmire.esp:0F26C3",
+    "kind": "clutter",
+    "pos": [
+     290.84,
+     -12.07,
+     248.89
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.7139
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "council papers, tied by month",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 61,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home36",
+   "call": "fault",
+   "ref": {
+    "id": "LAY94DB45AED2PLACE",
+    "base": "Skyrim.esm:033761",
+    "kind": "clutter",
+    "pos": [
+     275.42,
+     6.9,
+     303.09
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.45888
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "council papers, tied by month",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 62,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home36",
+   "call": "fault",
+   "ref": {
+    "id": "LAYBA41B289A6PLACE",
+    "base": "Skyrim.esm:01ACB9",
+    "kind": "clutter",
+    "pos": [
+     283.2,
+     -34.12,
+     302.46
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.37992
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "council papers, tied by month",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 63,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home36",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD94809CF3APLACE",
+    "base": "Skyrim.esm:033761",
+    "kind": "clutter",
+    "pos": [
+     300.43,
+     38.75,
+     303.09
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5338
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "council papers, tied by month",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 64,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home36",
+   "call": "fault",
+   "ref": {
+    "id": "LAY96DE535605PLACE",
+    "base": "King of the Murkmire.esp:0F26BF",
+    "kind": "clutter",
+    "pos": [
+     308.38,
+     -9.03,
+     300.95
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.46248
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "council papers, tied by month",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 65,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home36",
+   "call": "fault",
+   "ref": {
+    "id": "LAYFB809200D0PLACE",
+    "base": "Skyrim.esm:033761",
+    "kind": "clutter",
+    "pos": [
+     -284.48,
+     88.76,
+     346.96
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.12459
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "papers",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 66,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home36",
+   "call": "fault",
+   "ref": {
+    "id": "LAY8E08BA8B28PLACE",
+    "base": "King of the Murkmire.esp:03611A",
+    "kind": "clutter",
+    "pos": [
+     27.06,
+     -63.03,
+     301.78
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.73787
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "papers, a ledger, ink, a candle",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 67,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home36",
+   "call": "fault",
+   "ref": {
+    "id": "LAY7959303477PLACE",
+    "base": "Skyrim.esm:01ACB9",
+    "kind": "clutter",
+    "pos": [
+     7.67,
+     -74.93,
+     303.79
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.70334
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "papers, a ledger, ink, a candle",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 68,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home36",
+   "call": "fault",
+   "ref": {
+    "id": "LAY0302AC0879PLACE",
+    "base": "Skyrim.esm:04C3C6",
+    "kind": "clutter",
+    "pos": [
+     -7.77,
+     -53.9,
+     301.78
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.32
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "papers, a ledger, ink, a candle",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 69,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home36",
+   "call": "fault",
+   "ref": {
+    "id": "LAY2B106A9B92PLACE",
+    "base": "Skyrim.esm:033761",
+    "kind": "clutter",
+    "pos": [
+     4.13,
+     -55.3,
+     304.41
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.20288
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "papers, a ledger, ink, a candle",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 70,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home36",
+   "call": "fault",
+   "ref": {
+    "id": "LAY38CAC15D31PLACE",
+    "base": "King of the Murkmire.esp:03611A",
+    "kind": "clutter",
+    "pos": [
+     -25.61,
+     -44.3,
+     301.78
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.61325
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "papers, a ledger, ink, a candle",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 71,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home36",
+   "call": "fault",
+   "ref": {
+    "id": "LAYBC1237E5EBPLACE",
+    "base": "Skyrim.esm:04C3C6",
+    "kind": "clutter",
+    "pos": [
+     27.23,
+     -41.3,
+     301.78
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.31917
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "papers, a ledger, ink, a candle",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 72,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home36",
+   "call": "fault",
+   "ref": {
+    "id": "LAY8DC8D40545PLACE",
+    "base": "Skyrim.esm:04C3C6",
+    "kind": "clutter",
+    "pos": [
+     -11.97,
+     -84.0,
+     301.78
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.91779
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "papers, a ledger, ink, a candle",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 73,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home36",
+   "call": "fault",
+   "ref": {
+    "id": "LAY8C0917174EPLACE",
+    "base": "Skyrim.esm:0B9BE0",
+    "kind": "clutter",
+    "pos": [
+     -31.57,
+     -84.0,
+     301.78
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.45351
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "papers, a ledger, ink, a candle",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 74,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home36",
+   "call": "fault",
+   "ref": {
+    "id": "LAY8C0917174EPLACEL",
+    "base": "Dawnguard.esm:00D260",
+    "kind": "light",
+    "pos": [
+     -34.43,
+     -78.5,
+     359.78
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light Skyrim.esm:0B9BE0 carries where the game places it",
+    "layout": "Home36",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 75,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home36",
+   "call": "fault",
+   "ref": {
+    "id": "LAY41988BF799PLACE",
+    "base": "Skyrim.esm:04C3C6",
+    "kind": "clutter",
+    "pos": [
+     42.63,
+     -45.5,
+     301.78
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.69016
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "papers, a ledger, ink, a candle",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 76,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home36",
+   "call": "fault",
+   "ref": {
+    "id": "LAYEBDC5FB730PLACE",
+    "base": "Journey to Baan Malur.esp:0D0B68",
+    "kind": "clutter",
+    "pos": [
+     -18.27,
+     -47.6,
+     301.78
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.41137
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "papers, a ledger, ink, a candle",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 77,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home36",
+   "call": "fault",
+   "ref": {
+    "id": "LAY36033C5E44PLACE",
+    "base": "Journey to Baan Malur.esp:0D0B68",
+    "kind": "clutter",
+    "pos": [
+     -1.47,
+     -88.2,
+     301.78
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.83483
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "papers, a ledger, ink, a candle",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 78,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home36",
+   "call": "fault",
+   "ref": {
+    "id": "LAY3ED108D3FAPLACE",
+    "base": "Journey to Baan Malur.esp:0D0B68",
+    "kind": "clutter",
+    "pos": [
+     -12.67,
+     -72.1,
+     301.78
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.91848
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "papers, a ledger, ink, a candle",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 79,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home36",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD6E9B71817PLACE",
+    "base": "Journey to Baan Malur.esp:0D0B68",
+    "kind": "clutter",
+    "pos": [
+     -35.77,
+     -41.3,
+     301.78
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.03779
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "papers, a ledger, ink, a candle",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 80,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home36",
+   "call": "fault",
+   "ref": {
+    "id": "LAYBDD9075DFEPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     -296.73,
+     72.41,
+     258.12
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.57598
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what its sleeper keeps by the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 81,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home36",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD643299BA8PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0AE83D",
+    "kind": "clutter",
+    "pos": [
+     -308.43,
+     76.19,
+     258.05
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.36963
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what its sleeper keeps by the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 82,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home36",
+   "call": "fault",
+   "ref": {
+    "id": "LAYACD79F4EF5PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     -312.86,
+     54.42,
+     258.22
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.58663
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what its sleeper keeps by the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 83,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Home36",
+   "call": "fault",
+   "ref": {
+    "id": "LAYEB772EEC92PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     -305.7,
+     64.29,
+     241.16
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.67244
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what its sleeper keeps by the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 84,
+   "stroke": 1,
+   "at": "2026-12-25T06:39:50Z"
+  }
+ ]
+}

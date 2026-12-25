@@ -1,0 +1,680 @@
+{
+ "save_id": "agent-20261225T070455",
+ "place_id": "gideon",
+ "name": "No spot has more lamps on it than Skyrim's rooms",
+ "at": "2026-12-25T07:04:55Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "Home15",
+   "id": "LAYC00E6D0684PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYC00E6D0684PLACE",
+    "base": "Skyrim.esm:0318EC",
+    "kind": "clutter",
+    "pos": [
+     35.69,
+     -66.12,
+     67.75
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.55296
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home15",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "candles in bundles and a lamp",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-25T07:04:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home15",
+   "id": "LAYC00E6D0684PLACEL",
+   "call": "fault",
+   "before": {
+    "id": "LAYC00E6D0684PLACEL",
+    "base": "Skyrim.esm:088241",
+    "kind": "light",
+    "pos": [
+     16.45,
+     -18.45,
+     65.05
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light Skyrim.esm:0318EC carries where the game places it",
+    "layout": "Home15",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-25T07:04:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home15",
+   "id": "LAY4BB18C587CPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY4BB18C587CPLACE",
+    "base": "ArgoniaOwn.esp:0F0006",
+    "kind": "static",
+    "pos": [
+     -194.6,
+     -135.28,
+     301.67
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.65704
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home15",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a candle, a book, a cup",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-25T07:04:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home15",
+   "id": "LAY4BB18C587CPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "LAY4BB18C587CPLACEL",
+    "base": "Skyrim.esm:088238",
+    "kind": "light",
+    "pos": [
+     -194.6,
+     -135.28,
+     311.67
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light ArgoniaOwn.esp:0F0006 carries where the game places it",
+    "layout": "Home15",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-25T07:04:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home17",
+   "id": "LAY3CFA409655PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY3CFA409655PLACE",
+    "base": "Skyrim.esm:07EE01",
+    "kind": "clutter",
+    "pos": [
+     211.86,
+     178.5,
+     63.29
+    ],
+    "rot": [
+     1.23495,
+     0.35351,
+     0.27684
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home17",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "herbs, roots, flowers, mushrooms",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-25T07:04:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home17",
+   "id": "LAY3CFA409655PLACEL",
+   "call": "fault",
+   "before": {
+    "id": "LAY3CFA409655PLACEL",
+    "base": "HearthFires.esm:000BC6",
+    "kind": "light",
+    "pos": [
+     267.13,
+     218.61,
+     46.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light Skyrim.esm:07EE01 carries where the game places it",
+    "layout": "Home17",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-25T07:04:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home17",
+   "id": "LAY78C25B0A5BPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY78C25B0A5BPLACE",
+    "base": "Skyrim.esm:02D847",
+    "kind": "clutter",
+    "pos": [
+     -742.08,
+     -90.76,
+     409.27
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home17",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "so that this place can be used after dark",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-25T07:04:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home17",
+   "id": "LAY78C25B0A5BPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "LAY78C25B0A5BPLACEL",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -739.48,
+     -89.96,
+     392.67
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light Skyrim.esm:02D847 carries where the game places it",
+    "layout": "Home17",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-25T07:04:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home21",
+   "id": "LAY46CCFD543BPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY46CCFD543BPLACE",
+    "base": "ArgoniaOwn.esp:0F0006",
+    "kind": "static",
+    "pos": [
+     -300.07,
+     126.37,
+     301.55
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.39176
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home21",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a candle, a cup",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-12-25T07:04:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home21",
+   "id": "LAY46CCFD543BPLACEL",
+   "call": "fault",
+   "before": {
+    "id": "LAY46CCFD543BPLACEL",
+    "base": "Skyrim.esm:088238",
+    "kind": "light",
+    "pos": [
+     -300.07,
+     126.37,
+     311.55
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light ArgoniaOwn.esp:0F0006 carries where the game places it",
+    "layout": "Home21",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 1,
+   "at": "2026-12-25T07:04:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home21",
+   "id": "LAY3D99027C18PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY3D99027C18PLACE",
+    "base": "Skyrim.esm:0C56C4",
+    "kind": "clutter",
+    "pos": [
+     298.34,
+     21.07,
+     63.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home21",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "he starts in the dark",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 1,
+   "at": "2026-12-25T07:04:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home21",
+   "id": "LAY3D99027C18PLACEL",
+   "call": "fault",
+   "before": {
+    "id": "LAY3D99027C18PLACEL",
+    "base": "Skyrim.esm:03611F",
+    "kind": "light",
+    "pos": [
+     291.94,
+     0.47,
+     74.17
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light Skyrim.esm:0C56C4 carries where the game places it",
+    "layout": "Home21",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 1,
+   "at": "2026-12-25T07:04:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home28",
+   "id": "LAY5E5A3E8496PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY5E5A3E8496PLACE",
+    "base": "Skyrim.esm:02D847",
+    "kind": "clutter",
+    "pos": [
+     41.92,
+     -34.76,
+     175.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home28",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "smoky",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 13,
+   "stroke": 1,
+   "at": "2026-12-25T07:04:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home28",
+   "id": "LAY5E5A3E8496PLACEL",
+   "call": "fault",
+   "before": {
+    "id": "LAY5E5A3E8496PLACEL",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     44.52,
+     -33.96,
+     158.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light Skyrim.esm:02D847 carries where the game places it",
+    "layout": "Home28",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 14,
+   "stroke": 1,
+   "at": "2026-12-25T07:04:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home30",
+   "id": "LAYB6E6595F34PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYB6E6595F34PLACE",
+    "base": "Skyrim.esm:05D6E4",
+    "kind": "static",
+    "pos": [
+     -207.83,
+     -191.85,
+     362.32
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home30",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "an old brass one",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 15,
+   "stroke": 1,
+   "at": "2026-12-25T07:04:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home30",
+   "id": "LAYB6E6595F34PLACEL",
+   "call": "fault",
+   "before": {
+    "id": "LAYB6E6595F34PLACEL",
+    "base": "Skyrim.esm:088241",
+    "kind": "light",
+    "pos": [
+     -215.23,
+     -258.65,
+     323.32
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light Skyrim.esm:05D6E4 carries where the game places it",
+    "layout": "Home30",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 16,
+   "stroke": 1,
+   "at": "2026-12-25T07:04:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home36",
+   "id": "LAY19B7931052PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY19B7931052PLACE",
+    "base": "Skyrim.esm:0C56C4",
+    "kind": "clutter",
+    "pos": [
+     234.64,
+     77.91,
+     63.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home36",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "silver",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 17,
+   "stroke": 1,
+   "at": "2026-12-25T07:04:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home36",
+   "id": "LAY19B7931052PLACEL",
+   "call": "fault",
+   "before": {
+    "id": "LAY19B7931052PLACEL",
+    "base": "Skyrim.esm:03611F",
+    "kind": "light",
+    "pos": [
+     255.24,
+     71.51,
+     74.17
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light Skyrim.esm:0C56C4 carries where the game places it",
+    "layout": "Home36",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 18,
+   "stroke": 1,
+   "at": "2026-12-25T07:04:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home37",
+   "id": "LAY3AE47B51C6PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY3AE47B51C6PLACE",
+    "base": "Skyrim.esm:0C56C4",
+    "kind": "clutter",
+    "pos": [
+     81.55,
+     65.38,
+     29.42
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Home37",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "smoky",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 19,
+   "stroke": 1,
+   "at": "2026-12-25T07:04:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Home37",
+   "id": "LAY3AE47B51C6PLACEL",
+   "call": "fault",
+   "before": {
+    "id": "LAY3AE47B51C6PLACEL",
+    "base": "Skyrim.esm:03611F",
+    "kind": "light",
+    "pos": [
+     87.95,
+     85.98,
+     40.12
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light Skyrim.esm:0C56C4 carries where the game places it",
+    "layout": "Home37",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 20,
+   "stroke": 1,
+   "at": "2026-12-25T07:04:55Z"
+  }
+ ]
+}

@@ -10,6 +10,8 @@ import json
 import sys
 from pathlib import Path
 
+from .hung import frames      # what is made to hang over a fire: a pot brings its fire's light and is no lamp
+
 HERE = Path(__file__).parent
 
 
@@ -35,7 +37,7 @@ def too_lit(refs: dict, by_raw: dict, stand: list) -> dict:
     from tools.places.light_pairs import light_row
     rows = {k: dict(v, id=k) for k, v in refs.items()}
     lit = {k: (v, x) for k, v in rows.items() if (x := light_row(v, k + " light", exterior=False))}
-    ours = {k for k in lit if (t := by_raw.get(k)) and t.get("optional") and (t.get("role") != "light" or k.startswith("more-"))}
+    ours = {k for k in lit if (t := by_raw.get(k)) and lit[k][0].get("base") not in frames() and t.get("optional") and (t.get("role") != "light" or k.startswith("more-"))}
     return {k: f"it would be one light too many on {n} things here, by Skyrim's own rooms"
             for k, n in too_many(lit, [*stand, *(v for k, v in rows.items() if k not in lit)], ours).items()}
 
@@ -44,7 +46,7 @@ def standing(rows: list) -> dict:
     """{a lamp a run laid down: why it goes} of a room's rows as they stand in the place's files."""
     by = {r["id"]: r for r in rows if not r.get("removed")}
     lit = {i: (r, by[i + "L"]) for i, r in by.items() if i + "L" in by}
-    ours = {i for i, (r, _x) in lit.items() if r.get("layout") and i.split(".")[-1].startswith("LAY")}
+    ours = {i for i, (r, _x) in lit.items() if r.get("base") not in frames() and r.get("layout") and i.split(".")[-1].startswith("LAY")}
     return too_many(lit, [r for i, r in by.items() if i not in lit and i.removesuffix("L") not in lit], ours)
 
 

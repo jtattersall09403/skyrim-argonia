@@ -56,6 +56,9 @@ def test_a_spot_has_no_more_lamps_on_it_than_skyrims_and_the_builders_stay(monke
     rows = [dict(v, id="p.LAY" + k.replace(".", ""), layout="R") for k, v in refs.items()]
     rows += [dict(id=r["id"] + "L", base="L", kind="light", pos=r["pos"]) for r in rows if r["base"] == "candle"]
     assert len(lamps.standing(rows)) == 9 - interiors.LIGHTS_MAX and not lamps.standing([dict(r, id=r["id"].replace("LAY", "HAND")) for r in rows])
+    # a pot over its fire brings the fire's light and is no lamp: Gideon lost six of its pots to this, 2026-12-25
+    pots = [dict(r, base="Skyrim.esm:1010B3") if r["base"] == "candle" else r for r in rows]
+    assert not lamps.standing(pots)
 
 
 def test_the_rows_that_stand_in_a_room_are_read_from_the_places_look(monkeypatch):

@@ -1,6 +1,6 @@
 {
  "place": "gideon",
- "at": "2026-12-25T01:48:15Z",
+ "at": "2026-12-25T07:06:56Z",
  "by": "furnishing, Gideon",
  "items": {
   "rooms": {
@@ -58,9 +58,9 @@
    "at": "2026-12-24T12:50:00Z"
   },
   "furnishing": {
-   "pct": 86,
-   "why": "lamps held to Skyrim's six to a spot; second batch of sixteen rooms placing, eighteen queued behind it",
-   "at": "2026-12-25T01:48:15Z"
+   "pct": 90,
+   "why": "28 of 60 rooms at nine tenths of Skyrim's middle; the rest are placed once the shelf models are solid",
+   "at": "2026-12-25T07:06:56Z"
   }
  }
 }

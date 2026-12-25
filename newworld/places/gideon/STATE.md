@@ -23,11 +23,12 @@ sounds.
 - The ground is never raised at the four causeway road pieces whose walls hang (9GEC1, TZ35X, XJSGS, FHV3F): every
   point that would rise is under water, and 25 of 48 would turn to dry land. The roads lane cures them by spans or piers.
 
-**Furnishing: 86 per cent.** Every room is furnished for its household and placed by the furnishing run. Fourteen more were
+**Furnishing: 90 per cent.** Every room is furnished for its household and placed by the furnishing run. Twenty-eight more were
 filled on 2026-12-25 to or near the middle of Skyrim's own rooms of their kind: the reed lodges 2 to 6, 8 and 9, the Plait Cabin, the
-Retreat, the Vesting Room, Custody, the Smithy, Homes 16 and 24. What stops 90:
-1. The other homes, the bank, the toll houses, the bath and the great halls are still under Skyrim's middle for floor
-   covered; their furniture is written and their runs are under way.
+Retreat, the Vesting Room, Custody, the Smithy, the council's hall, the herbalist, dyer, weaver and eel seller, the Company, and Homes 14 to 19, 21, 23 to 25. What is left:
+1. Of 60 rooms 28 stand at nine tenths of Skyrim's middle or over. Most of the rest are short on floor covered alone. Their furniture
+   is written; they are placed once, when the city's shelf models have solid boards (`placing borne gideon`: 503 small
+   things have nothing solid under them). The Salt Lighter's Hold stays short: its hull leaves no more floor.
 2. What the containers hold (the baker's loft chest: 15 gold, first tier, owned, unlocked), one shop store of the fifth security level among them (`spread` reads short until then).
 3. The sellers' pitches and goods: the fish court, the Castle Gate court, the Spice market, the arena.
 4. Seams where wall and paving meet the ground (688 bare), the banks by the gates, the streets' own things.
