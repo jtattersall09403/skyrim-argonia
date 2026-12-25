@@ -1,0 +1,43 @@
+{
+ "save_id": "agent-20261225T014552",
+ "place_id": "outpost-29-m66",
+ "name": "the furniture that Marshgate's builder set out as it was built",
+ "at": "2026-12-25T01:45:52Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYE6EB48D8F3PLACE",
+    "base": "King of the Murkmire.esp:08EAD4",
+    "kind": "furniture",
+    "pos": [
+     204159.75,
+     148402.98,
+     105.39
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.86359
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "BarFoot",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the bar's warden sits when nobody comes",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-25T01:45:52Z"
+  }
+ ]
+}
