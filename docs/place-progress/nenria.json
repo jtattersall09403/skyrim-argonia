@@ -1,7 +1,7 @@
 {
  "place": "nenria",
- "at": "2026-12-25T13:18:44Z",
- "by": "cloud session, docs/briefs/cloud-nenria-wreck.md",
+ "at": "2026-12-25T13:41:18Z",
+ "by": "place-drafter marshgate",
  "items": {
   "outside": {
    "pct": 90,
@@ -46,10 +46,9 @@
    "at": "2026-12-25T13:18:44Z"
   },
   "records": {
-   "pct": 95,
-   "why": "all 17 promises met; two sentences still false: design.md's jewelled necklace, the people note's shrine fragments on the mound (STATE.md)",
-   "from": "newworld/places/nenria/STATE.md",
-   "at": "2026-12-25T13:18:44Z"
+   "pct": 100,
+   "why": "every sentence true of the build, tables made again",
+   "at": "2026-12-25T13:41:18Z"
   },
   "law": {
    "none": true,

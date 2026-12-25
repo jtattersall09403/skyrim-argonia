@@ -248,7 +248,7 @@ The nearest stop is the boat stop at Stormhold, 990 m away by road. Roads run fr
 
 A Barsaebic Ayleid ruin, about 140 m across, sited on swamp, whose culture the data does not say. In 4E 201 it is ruined, held by Wild; the Veesa-Teeleel watch it from a distance; nobody lives there. It is drafted: its place files are in newworld/places/nenria. <!-- place:nenria -->
 
-Someone pulls up the ward-stakes one by one, and another has cut a fresh one for a gap. A Welkynd stone in the undercroft lights by itself and a Jal-Veesa youth has been seen near the mound at dusk. <!-- place_note:nenria/present --> The ruin has no residents; a hermit scavenger sometimes lives there. The Veesa-Teeleel call it sick ground. Their grandmothers set the ring of stakes, and none of them will step inside it. Ayleid shrine fragments lie on the mound. <!-- place_note:nenria/people --> Barsaebic Ayleids settled here after 1E 198. Legend says the Hist beat them. The Ayleids climbed the ramp to look at one star, and the star is still there. <!-- place_note:nenria/history -->
+The ward-stakes are being pulled up one by one, and a fresh one has been cut for a gap. A Welkynd stone in the undercroft lights by itself, and a Jal-Veesa youth has been seen near the mound at dusk. <!-- place_note:nenria/present --> The ruin has no residents. The Veesa-Teeleel call it sick ground. Their grandmothers set the ring of stakes, and none of them will step inside it. Ayleid shrine fragments lie in the chapel. <!-- place_note:nenria/people --> Barsaebic Ayleids settled here after 1E 198. Legend says the Hist beat them. The Ayleids climbed the ramp to look at one star, and the star is still there. <!-- place_note:nenria/history -->
 
 Nenria is a spiral of white columns on a green mound, each a little taller than the last, winding up to one with nothing on it. White stone arches and fallen drums lie half covered with vine below them. One blue stone lit at the top of a dark stair, and the sound of something long moving in shallow water. <!-- place_note:nenria/look --> One dead looter lies in a pale hall. In the chapel, a ghost-knight stands by his laid-out armour, between two lit blue stones. A stair goes down to a crypt flooded to the thigh. Two giant snakes lie among its stone coffins, and the reliquary sits by a self-lit stone. <!-- place_note:nenria/under --> Once an outlying hall of the Ayleid settlement; now a source of loot for scavengers. <!-- place_note:nenria/economy -->
 
@@ -411,8 +411,8 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 
 **Nenria.**
 
-- Someone pulls up the ward-stakes one by one, and another has cut a fresh one for a gap. <!-- place_note:nenria/present -->
-- A Welkynd stone in the undercroft lights by itself and a Jal-Veesa youth has been seen near the mound at dusk. <!-- place_note:nenria/present -->
+- The ward-stakes are being pulled up one by one, and a fresh one has been cut for a gap. <!-- place_note:nenria/present -->
+- A Welkynd stone in the undercroft lights by itself, and a Jal-Veesa youth has been seen near the mound at dusk. <!-- place_note:nenria/present -->
 - The Veesa-Teeleel call it sick ground. <!-- place_note:nenria/people -->
 - Once an outlying hall of the Ayleid settlement; now a source of loot for scavengers. <!-- place_note:nenria/economy -->
 

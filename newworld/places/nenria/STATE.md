@@ -31,13 +31,6 @@
   3. `python3 -m tools.places reach nenria --from=-58581,143424,790 --to=-55153,141108,918`, then with `--space NyhusAyleidRuin`
      `--from=108,-388,1 --to=1902,-560,-18` (the chapel) and `--to=1138,-2900,-676` (before the reliquary's niche). All three were a yes on 24 December.
   A follower on the spiral stair (the mesh is 59 to 70 degrees steep there) is seen only in the game, in the next walk the owner asks for.
-- **Records, 95: every promise is met; two sentences are still false.** Neither waits on the build:
-  1. `design.md`, step 4: take out "a jewelled necklace". The reliquary's goods are worth 1,335 of the 1,600 its tier allows, and the
-     cheapest jewelled necklace of that tier is 380. The last section, "Designed and not yet built", goes too: the page is built.
-  2. The record's `people` note says "Ayleid shrine fragments lie on the mound." They are in the chapel. Change it to "Ayleid shrine
-     fragments lie in the chapel.", run `python3 -m tools.newworld.refresh` (it needs the world's build), then give promise a2 its new key
-     (`python3 -m tools.places promises nenria --gather --new`, then `--fill`). The `present` note's "Someone" breaks a writing rule: cure it in the same pass.
-
 ## Building, left at 90, with why
 
 
