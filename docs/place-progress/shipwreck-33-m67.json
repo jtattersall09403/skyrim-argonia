@@ -1,7 +1,7 @@
 {
  "place": "shipwreck-33-m67",
- "at": "2026-12-25T11:42:35Z",
- "by": "the process role, #131 items 59 to 61: measured on main 2823fc99bd, 25 December",
+ "at": "2026-12-25T13:18:44Z",
+ "by": "cloud session, docs/briefs/cloud-nenria-wreck.md",
  "items": {
   "outside": {
    "pct": 95,
@@ -34,10 +34,10 @@
    "at": "2026-12-24T20:35:37Z"
   },
   "stock": {
-   "pct": 95,
-   "why": "with promises and records",
-   "from": "~/.argonia/state/wreck-dec24.md:10",
-   "at": "2026-12-24T20:35:37Z"
+   "pct": 100,
+   "why": "stock.rules 0 breaks, stock reach 0 flagged, all five gives have their delivery, the white saltrice's row added",
+   "from": "newworld/places/shipwreck-33-m67/STATE.md",
+   "at": "2026-12-25T13:18:44Z"
   },
   "quests": {
    "pct": 100,
@@ -46,9 +46,10 @@
    "at": "2026-12-24T20:35:37Z"
   },
   "records": {
-   "pct": 100,
-   "why": "every promise passes, 10 rows",
-   "at": "2026-12-25T11:42:35Z"
+   "pct": 95,
+   "why": "all 10 promises pass; two sentences of her signed record differ from quest 7: which way the captain faces, and one piece in the strongbox, not several (STATE.md)",
+   "from": "newworld/places/shipwreck-33-m67/STATE.md",
+   "at": "2026-12-25T13:18:44Z"
   },
   "law": {
    "none": true,
@@ -86,6 +87,12 @@
    "pct": 100,
    "why": "the lights check at 0 on 24 December",
    "at": "2026-12-25T11:42:35Z"
+  },
+  "ground": {
+   "pct": 100,
+   "why": "no road and no ground change: a player swims from the island where her arrival stands; the bed fits as it is (design.md, Measured)",
+   "from": "newworld/places/shipwreck-33-m67/STATE.md",
+   "at": "2026-12-25T13:18:44Z"
   }
  }
 }
