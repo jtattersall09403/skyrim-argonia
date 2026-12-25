@@ -38,3 +38,18 @@ def test_a_basket_in_a_shop_holds_what_the_shop_sells(monkeypatch):
     lay = lambda **of: furnish.goods(dict(things=[], **of), room, roles := {})[0]["b"][0]["of"] + [roles.get("shop basket")]  # noqa: E731
     assert lay(kind="shop", sold=["Skyrim.esm:02E4F4", "Skyrim.esm:0STAFF"]) == ["shop basket", ["Skyrim.esm:02E4F4"]]
     assert "raw fish" in lay(kind="home", sold=[])
+
+
+def test_a_spot_has_no_more_lamps_on_it_than_skyrims_and_the_builders_stay(monkeypatch):
+    from tools.places import interiors, light_pairs
+    from tools.places.placing import lamps
+    monkeypatch.setattr(interiors, "light_table", lambda: {"L": {"radius": 300, "flags": ""}})
+    monkeypatch.setattr(light_pairs, "light_row", lambda f, i, exterior: dict(id=i, base="L", kind="light", pos=f["pos"]) if f["base"] == "candle" else None)
+    refs = {"table": dict(base="table", kind="furniture", pos=[0, 0, 0])} | {k: dict(base="candle", kind="clutter", pos=[n, 0, 80]) for n, k in enumerate(["his", *(f"goods.{i}" for i in range(8))])}
+    raw = {k: dict(role="light" if k == "his" else "goods", optional=k != "his") for k in refs}
+    gone = lamps.too_lit(refs, raw, [])
+    assert len(gone) == 9 - interiors.LIGHTS_MAX and "his" not in gone
+    assert not lamps.too_lit({k: refs[k] for k in list(refs)[:interiors.LIGHTS_MAX]}, raw, [])
+    rows = [dict(v, id="p.LAY" + k.replace(".", ""), layout="R") for k, v in refs.items()]
+    rows += [dict(id=r["id"] + "L", base="L", kind="light", pos=r["pos"]) for r in rows if r["base"] == "candle"]
+    assert len(lamps.standing(rows)) == 9 - interiors.LIGHTS_MAX and not lamps.standing([dict(r, id=r["id"].replace("LAY", "HAND")) for r in rows])

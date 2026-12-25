@@ -100,6 +100,9 @@ and the people's beds are given again (`place-npcs`).
   book shelves that run on, barrel, herb and spice stands, tool boards, rails, chests of drawers), said by its word; the
   run stands it in the make of whose house it is (Argonian, marsh Imperial, Dunmer, patched), so no session makes one again;
 - how full the room is and how its walls are composed (below);
+- how many lamps burn: every candle and lantern laid down brings its light, and no spot has more on it than Skyrim's rooms let
+  reach one (six, four of them casting shadows). The run leaves out its own lamps past that and never the builder's;
+  `placing lamps <place> [--write "<why>"]` does the same for rooms already written;
 - which rows leave out, and why: a bed or a seat nobody could reach, a thing in a doorway or on a street's walk, a
   hanging with no wall behind part of it.
 

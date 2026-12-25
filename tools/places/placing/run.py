@@ -16,7 +16,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import compose, fullness, relations, resting, scene, solver, validate
+from . import compose, fullness, lamps, relations, resting, scene, solver, validate
 from .body import SIDES, Body, Posed
 from .space import Space
 
@@ -363,6 +363,15 @@ def place_layout(place: str, room: str, lay: dict, out: Path | None = None, proo
                        face=next((v for k, v in r["notes"] if k == "face"), None),
                        notes={k: v for k, v in r["notes"] if k in ("moved", "at_datum", "run")})
         rows.append(row)
+    if not out_:
+        up = {r["id"] for r in rows if r["result"] == PLACED}
+        gone = {str(i).split(".")[-1] for i in without}
+        stand = [r for r in (sc.refs.values() if isinstance(sc.refs, dict) else sc.refs) if r["id"].split(".")[-1] not in gone]
+        lit = {k: v for k, v in refs.items() if k in up or cord_of.get(k) in up}
+        dark = lamps.too_lit(lit, by_raw, stand)
+        for r in rows:
+            if r["id"] in dark:
+                r.update(result="OPTIONAL_OMITTED", reasons=[no("PROOF", dark[r["id"]]).to_json()])
     counts: dict = {}
     for r in rows:
         counts[r["result"]] = counts.get(r["result"], 0) + 1
