@@ -44,6 +44,7 @@ STEEP, GROUP, LEFT, REACH, APRON, PITCH = 45.0, 8, 16, 2600.0, 256.0, 31.0
 CREST, SHORE = 48.0, 384.0
 ROCK = re.compile(r"rock|cliff|boulder|reef", re.I)
 CLING, STAIR, SEEN = 0.8, 3, 1536.0  # a stair: the edge in the last fifth of its square, three corners in a run, so near a piece
+TOOTH, SAW, MOST = 20.0, 300.0, 40.0  # a saw, by eye on nine shores: 500 units of teeth in a run and more read as one, 250 and less do not
 LOW = 16.0                          # a laid shore's first dry vertices over the water: as far over it as the bed beside them is under
 WHY = "the hill's cliff at the water's edge graded back to a bank of Skyrim's own pitch"
 HILL = "the hill beside the fort cut back to a slope no steeper than its own"      # the country's hill where a kit's cut ends in it
@@ -152,10 +153,31 @@ def seen(q: tuple[float, float], places: list[str]) -> bool:
     return False
 
 
+def teeth(A: np.ndarray) -> np.ndarray:
+    """How far, in units, the water's edge is bent inside each square (its south-west vertex): the crossing of the square's
+    diagonal off the straight line between the crossings of its sides. The square is split from south-east to north-west, as the
+    studio draws it."""
+    B = np.where(A == WATER, 1e-3, A - WATER)
+    sw, se, nw, ne = B[:-1, :-1], B[:-1, 1:], B[1:, :-1], B[1:, 1:]
+    y, x = np.nonzero((se < 0) != (nw < 0))
+    a, b, c, d = (Q[y, x] for Q in (sw, se, nw, ne))
+    cut = lambda u, v: u / np.where(u == v, 1.0, u - v)
+    below = np.where(((a < 0) != (b < 0))[:, None], np.stack([cut(a, b), 0 * a], 1), np.stack([0 * a, cut(a, c)], 1))
+    above = np.where(((d < 0) != (b < 0))[:, None], np.stack([1 + 0 * d, 1 - cut(d, b)], 1), np.stack([1 - cut(d, c), 1 + 0 * d], 1))
+    t = cut(b, c)
+    mid, way = np.stack([1 - t, t], 1), above - below
+    long = np.hypot(*way.T)
+    out = np.zeros(A.shape)
+    out[y, x] = np.where(long > 0.2, np.abs(way[:, 0] * (mid - below)[:, 1] - way[:, 1] * (mid - below)[:, 0])
+                         / np.maximum(long, 0.2) * STEP, 0)
+    return out
+
+
 def stairs(A: np.ndarray, near: np.ndarray) -> list[np.ndarray]:
     """The groups of corners where the water's edge runs as a stair of square steps: a dry vertex with the water beside it both
     ways, over a lip so high that the edge clings to the wet vertices, STAIR or more of them in a run, within SEEN of a piece.
-    One with a piece or a rock on it (`near` counts them) is hidden."""
+    Or as a saw: a run of squares with a tooth (`teeth`) of TOOTH or more each, SAW units of teeth in all. One with a piece or a rock on it
+    (`near` counts them) is hidden."""
     from scipy import ndimage as nd
 
     def clings(axis: int) -> np.ndarray:
@@ -166,9 +188,12 @@ def stairs(A: np.ndarray, near: np.ndarray) -> list[np.ndarray]:
         return got
     corner = clings(0) & clings(1) & (near >= STEP) & (near <= SEEN)
     corner[[0, -1]] = corner[:, [0, -1]] = False
-    at, n = nd.label(nd.binary_dilation(corner, np.ones((3, 3), bool)), np.ones((3, 3), int))
-    runs = [np.argwhere(corner & (at == k)) for k in range(1, n + 1)]
-    return sorted((q for q in runs if len(q) >= STAIR), key=len, reverse=True)
+    saw = (teeth(A) >= TOOTH) & (near >= STEP) & (near <= SEEN)
+    runs, T = [], teeth(A)
+    for mark, enough in ((corner, lambda q: len(q) >= STAIR), (saw, lambda q: T[tuple(q.T)].sum() >= SAW)):
+        at, n = nd.label(nd.binary_dilation(mark, np.ones((3, 3), bool)), np.ones((3, 3), int))
+        runs += [q for k in range(1, n + 1) if enough(q := np.argwhere(mark & (at == k)))]
+    return sorted(runs, key=len, reverse=True)
 
 
 def laid_back(A: np.ndarray, near: np.ndarray, spot: np.ndarray) -> np.ndarray:
@@ -182,6 +207,29 @@ def laid_back(A: np.ndarray, near: np.ndarray, spot: np.ndarray) -> np.ndarray:
     top = np.maximum(WATER + LOW, WATER + LOW + math.tan(math.radians(PITCH)) * (d - STEP))
     top = np.where(strips(A), np.maximum(top, CREST), top)       # dry ground between two waters stays that high
     return np.where(~wet & spot & (near >= APRON) & (top < A), np.floor((top - A) / 8) * 8, 0.0)
+
+
+def smoothed(A: np.ndarray, near: np.ndarray, spot: np.ndarray) -> np.ndarray:
+    """The change (0 or less, in steps of 8, MOST at the most) that takes the teeth out of the water's edge within `spot`: one
+    vertex beside it lowered at a time, dry or wet, only where the teeth round it shrink, and none across the water."""
+    B, thin = A.copy(), strips(A)
+    size = lambda y, x: float((teeth(B[max(y - 2, 0):y + 3, max(x - 2, 0):x + 3]) ** 2).sum())
+    for _ in range(8):
+        moved = False
+        for y, x in np.argwhere((teeth(B) > 5) & spot):
+            for i, j in ((y, x), (y, x + 1), (y + 1, x), (y + 1, x + 1)):
+                if near[i, j] < APRON or thin[i, j]:
+                    continue
+                while A[i, j] - B[i, j] < MOST and not WATER <= B[i, j] < WATER + 16:
+                    was = size(i, j)
+                    B[i, j] -= 8
+                    if size(i, j) > was - 6:
+                        B[i, j] += 8
+                        break
+                    moved = True
+        if not moved:
+            break
+    return B - A
 
 
 def strips(A: np.ndarray) -> np.ndarray:
@@ -354,7 +402,9 @@ def main(argv: list[str] | None = None) -> int:
         for x, y in standing(places, spots) - (x0, y0):
             if 0 <= y < A.shape[0] and 0 <= x < A.shape[1]:
                 ours[y, x] = False
-        D = laid_back(A, np.minimum(near, nd.distance_transform_edt(ours) * STEP) if not ours.all() else near, spot)
+        clear = near if ours.all() else np.minimum(near, nd.distance_transform_edt(ours) * STEP)
+        D = laid_back(A, clear, spot)
+        D += smoothed(A + D, clear, spot)
         if not a.write or not D.any():
             print(f"{int((D < 0).sum())} vertices to lay back, by up to {-D.min():.0f}")
             return 0

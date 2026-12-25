@@ -282,3 +282,16 @@ def test_a_stair_at_the_waters_edge_is_found_and_a_laid_shore_is_none(tmp_path, 
     (tmp_path / "newworld/places/p/place.json").write_text(json.dumps(
         {"draft": {"accepted_checks": [{"check": "shore", "ids": ["1000,1000"], "why": "looked at"}]}}))
     assert B.seen((1100, 1000), ["p"]) and not B.seen((3000, 1000), ["p"])
+
+
+def test_a_saw_is_found_and_its_teeth_taken_out_with_no_vertex_across_the_water():
+    j, i = np.mgrid[0:30, 0:30]
+    d = j - i                                              # a slant the squares are not split along
+    A, near = np.where(d < 0, -16.0, np.where(d < 2, 40.0, 100.0)), np.full((30, 30), 1000.0)
+    assert B.teeth(A).max() >= B.TOOTH and B.stairs(A, near)
+    D = B.smoothed(A, near, np.ones(A.shape, bool))
+    assert ((A < 0) == (A + D < 0)).all() and (D <= 0).all() and D.min() >= -B.MOST and (D % 8 == 0).all()
+    assert B.teeth(A + D).sum() < B.teeth(A).sum() / 2 and not B.stairs(A + D, near)
+    assert not B.smoothed(A, near * 0, np.ones(A.shape, bool)).any()
+    flat = np.where(j < 9, -16.0, 40.0)
+    assert not B.teeth(flat).any()

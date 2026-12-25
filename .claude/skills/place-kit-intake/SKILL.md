@@ -491,9 +491,9 @@ Giovesse, South Watch) read one grid, so one formula gives every place the same 
    ground stays dry, worn no lower than 48 units over the water. Without `--write` it is the check (no group of 16
    squares over 45 degrees, no crest, no strip of ours, no strip of the province's that this tool's own rows wore low:
    take the entries it prints out of `land.jsonl` and run it again). The check also
-   finds each shore whose edge runs as a stair of square steps (a sheer lip aslant to the land's squares), and is red until
+   finds each shore whose edge runs as a stair of square steps or as a saw (a slant across the land's squares), and is red until
    each is cured or accepted. Look at each from where a player stands. Where the steps show, `--lay=X,Y,RADIUS --write` lays
-   the lip back round that spot, clear of walls and of our own pieces' feet, and the plain run after it settles the ends; a
+   the lip back round that spot and takes out its teeth, clear of walls and of our own pieces' feet, and the plain run after it settles the ends; a
    corner under a wall takes one of the place's own rocks over it. Where they do not show, accept it in `place.json`
    `draft.accepted_checks` (check `shore`, ids `["x,y"]`, why). Two places that share a bank go in one run. Run it before
    the walking mesh, then steps 9 and 10 again for the plants that stood on the lowered ground, and look at each bank a
