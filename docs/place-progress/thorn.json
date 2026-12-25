@@ -1,12 +1,12 @@
 {
  "place": "thorn",
- "at": "2026-12-25T21:54:07Z",
+ "at": "2026-12-25T22:22:15Z",
  "by": "the furnishing owner",
  "items": {
   "outside": {
-   "pct": 92,
-   "why": "the cured outside (kit 4939d1f4) with its water, shores and dressing on the branch; read at 92 before the last cures, not read again",
-   "at": "2026-12-25T21:19:50Z"
+   "pct": 53,
+   "why": "87 of 87 buildings stand whole; of its 58 streets, lanes and squares only 3 are as well dressed as Skyrim's own (measured 22:16Z); the other 55 are to be filled in one run",
+   "at": "2026-12-25T22:17:07Z"
   },
   "rooms": {
    "pct": 89,
@@ -14,9 +14,9 @@
    "at": "2026-12-25T21:19:50Z"
   },
   "furnishing": {
-   "pct": 83,
-   "why": "81 of 87 rooms at Skyrim's figure for their kind; TwoLanternsReturn1, Canal22, Canal23 and the granary to be filled; rooms not yet all read cold",
-   "at": "2026-12-25T21:54:07Z"
+   "pct": 85,
+   "why": "83 of 87 rooms at Skyrim's figure for their kind; 12 rooms in the queue, Canal23 waits for its new shell",
+   "at": "2026-12-25T22:22:15Z"
   },
   "people": {
    "pct": 100,
@@ -54,14 +54,14 @@
    "at": "2026-12-25T16:02:56Z"
   },
   "build": {
-   "pct": 85,
-   "why": "the game file with its walking mesh was written 19:22Z for Thorn and the fort; the shores and idle spots since need one more; its built checks not read",
-   "at": "2026-12-25T21:19:50Z"
+   "pct": 90,
+   "why": "ground and walking mesh built 22:05Z, 92 interiors; the game file refused one doubled number, cured, being written again",
+   "at": "2026-12-25T22:09:26Z"
   },
   "routines": {
    "pct": 95,
-   "why": "all 155 have day and bed; idle spots written: 131 of 131 out of doors, 271 of 302 in 76 rooms; 3 stilt rooms have no free floor for one",
-   "at": "2026-12-25T21:19:50Z"
+   "why": "all 155 have day and bed; idle spots 131 of 131 outside, 271 of 302 in 76 rooms, 3 stilt rooms with no free floor",
+   "at": "2026-12-25T22:09:26Z"
   },
   "services": {
    "pct": 99,

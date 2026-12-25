@@ -1,6 +1,6 @@
 {
  "place": "tsonac",
- "at": "2026-12-25T22:02:06Z",
+ "at": "2026-12-25T22:22:16Z",
  "by": "the furnishing owner",
  "items": {
   "outside": {
@@ -39,9 +39,9 @@
    "at": "2026-12-24T09:12:49Z"
   },
   "ground": {
-   "pct": 95,
-   "why": "a cold reading of the shore stills (25 December) found small square steps left at the rope bridge and a rock that hangs over the water under the terrace; being cured",
-   "at": "2026-12-25T21:46:25Z"
+   "pct": 71,
+   "why": "826 of 1,164 stretches of shore run as smoothly as Skyrim's own do; the cure is proved on paper (96 in 100) and is being built in",
+   "at": "2026-12-25T22:16:49Z"
   },
   "records": {
    "pct": 100,
@@ -62,8 +62,8 @@
   },
   "furnishing": {
    "pct": 86,
-   "why": "26 of 27 rooms at Skyrim's figure for their kind; the Xanmeer; then the cold read",
-   "at": "2026-12-25T22:02:06Z"
+   "why": "26 of 27 rooms at Skyrim's figure for their kind; the Xanmeer in the queue",
+   "at": "2026-12-25T22:22:16Z"
   },
   "routines": {
    "pct": 100,
