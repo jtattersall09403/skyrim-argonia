@@ -103,13 +103,14 @@ def test_a_stand_keeps_clear_of_a_fires_stones(monkeypatch):
              "mk": {"edid": "WarmHandsIdleMarker"}}
     refs = [row("H", "hearth", (0, 0, 0), kind="static"), row("M", "mk", (60, 0, 0), kind="marker")]
     folk = [{"name": "Watch", "patrol": {"points": [[0, 0], [300, 0]]},
-             "work": {"space": "exterior", "pos": [130, 0], "radius": 256}}]
+             "work": {"space": "exterior", "pos": [130, 0], "radius": 256}},
+            {"name": "Lookout", "work": {"space": "exterior", "pos": [0, 0, 502], "radius": 128}}]      # the tower's top, over the fire at its foot
     quests = [{"id": "q/npc.g", "ref": "npc.g", "space": "exterior", "pos": [0, 400, 0]}]
     bad = fires.stand_faults(refs, bases, fires.stands_of(refs, bases, folk, quests))
     assert any("marker M" in b and "inside its ring" in b for b in bad)
     assert any("patrol point 0" in b for b in bad) and not any("patrol point 1" in b for b in bad)
     assert any("work spot" in b and "from its stones" in b for b in bad)
-    assert not any("npc.g" in b for b in bad)
+    assert not any("npc.g" in b or "Lookout" in b for b in bad)
 
 
 def test_a_room_fails_a_pot_beside_a_fire_and_a_ship_fails_any_fire_or_pot():

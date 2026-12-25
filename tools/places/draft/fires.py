@@ -63,6 +63,7 @@ BED_GAP = 6.0         # a bed's middle gap over the hearth's triangles under it,
 BED_PAST = 0.085      # the share of a bed's points past its hearth's outline, at most: a few spark quads of the maker's
                       # own lie past it (1 to 5 in a hundred over nine of his burners and ovens), a disc too big for its
                       # bowl puts 12 to 20 in a hundred past the rim
+STOREY = 200.0         # a stand this far above or below a hearth is on another floor
 STAND_CLEAR = 56.0    # a person's stand (a marker, a patrol point, a work or quest spot) this far from a fire's stones
                       # at least (0.8 m): nearer, the game stands them in the logs (a cook in the spit, a watch at the fire)
 
@@ -403,10 +404,11 @@ def cook_fire(place_id: str, tag: str, at, ground_z: float, heading: float, base
     return rows + [pot]
 
 
-def stand_faults(refs: list[dict], bases: dict, stands: list[tuple[str, float, float]]) -> list[str]:
+def stand_faults(refs: list[dict], bases: dict, stands: list[tuple[str, float, float, float | None]]) -> list[str]:
     """Every stand a person takes (a marker of the place, each patrol point, work and routine spot of its people, each
-    quest person's spot), given as (what, x, y), at least STAND_CLEAR from every hearth's stones and logs, by the
-    hearth's real triangles: a stand inside the ring or at its stones puts the person's feet in the fire."""
+    quest person's spot), given as (what, x, y, z), at least STAND_CLEAR from every hearth's stones and logs, by the
+    hearth's real triangles: a stand inside the ring or at its stones puts the person's feet in the fire.
+    A stand on another floor, a tower's top over the fire at its foot, is no stand at it."""
     live = [r for r in refs if r.get("pos") and r.get("base") and not r.get("removed")]
     hearths = [r for r in live if HEARTH.search(_edid(r, bases)) and r.get("kind") != "light"]
     out = []
@@ -414,10 +416,10 @@ def stand_faults(refs: list[dict], bases: dict, stands: list[tuple[str, float, f
         W = _world(h, bases)
         if W is None:
             continue
-        P = W.reshape(-1, 3)[:, :2]
+        P, foot = W.reshape(-1, 3)[:, :2], float(W[..., 2].min())
         lo, hi = P.min(0) - STAND_CLEAR, P.max(0) + STAND_CLEAR
-        for what, x, y in stands:
-            if not (lo[0] <= x <= hi[0] and lo[1] <= y <= hi[1]):
+        for what, x, y, z in stands:
+            if (z is not None and abs(z - foot) > STOREY) or not (lo[0] <= x <= hi[0] and lo[1] <= y <= hi[1]):
                 continue
             d = float(np.min(np.hypot(P[:, 0] - x, P[:, 1] - y)))
             c = middle(h, bases)
@@ -428,25 +430,27 @@ def stand_faults(refs: list[dict], bases: dict, stands: list[tuple[str, float, f
     return out
 
 
-def stands_of(refs: list[dict], bases: dict, folk: list[dict], quests: list[dict]) -> list[tuple[str, float, float]]:
+def stands_of(refs: list[dict], bases: dict, folk: list[dict], quests: list[dict]) -> list[tuple[str, float, float, float | None]]:
     """The exterior stands people take: the place's markers, and each person's patrol points, work and routine spots,
     and each quest person's spot."""
+    def spot(p):             # a row written without a height is taken to be on the hearth's floor
+        return float(p[0]), float(p[1]), float(p[2]) if len(p) > 2 else None
     out = []
     for r in refs:
         if r.get("removed") or not r.get("pos") or r.get("kind") != "marker":
             continue
         e = _edid(r, bases)
         if re.search(r"idle|patrol|sit|lean|warm|stand", e, re.I):
-            out.append((f"marker {r['id']} ({e.split()[0] if e.strip() else r['base']})", r["pos"][0], r["pos"][1]))
+            out.append((f"marker {r['id']} ({e.split()[0] if e.strip() else r['base']})", *spot(r["pos"])))
     for p in folk:
         who = p.get("name") or p.get("id")
         for i, pt in enumerate((p.get("patrol") or {}).get("points") or []):
-            out.append((f"{who}'s patrol point {i}", float(pt[0]), float(pt[1])))
+            out.append((f"{who}'s patrol point {i}", *spot(pt)))
         spots = [("work", p.get("work"))] + [(f"routine {r.get('kind')} {r.get('start')}", r.get("at")) for r in p.get("routine") or []]
         for what, at in spots:
             if isinstance(at, dict) and at.get("space") == "exterior" and at.get("pos"):
-                out.append((f"{who}'s {what} spot", float(at["pos"][0]), float(at["pos"][1])))
+                out.append((f"{who}'s {what} spot", *spot(at["pos"])))
     for q in quests:
         if q.get("space") == "exterior" and q.get("pos") and "/npc." in str(q.get("id")):
-            out.append((f"quest person {q['ref']}", float(q["pos"][0]), float(q["pos"][1])))
+            out.append((f"quest person {q['ref']}", *spot(q["pos"])))
     return out

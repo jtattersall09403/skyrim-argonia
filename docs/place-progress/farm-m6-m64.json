@@ -1,6 +1,6 @@
 {
  "place": "farm-m6-m64",
- "at": "2026-12-25T15:45:54Z",
+ "at": "2026-12-25T19:58:46Z",
  "by": "people-and-talk",
  "items": {
   "outside": {
@@ -42,10 +42,10 @@
    "at": "2026-12-24T17:40:00Z"
   },
   "ground": {
-   "pct": 95,
-   "why": "the way in; the seams stand at 85",
-   "from": "~/.argonia/state/urvyn-farm-dec24.md:10",
-   "at": "2026-12-24T17:40:00Z"
+   "pct": 100,
+   "why": "the land, the way in and the road are right: built land, streets and footing checks green; the plants at the wall feet are dressing and stand under Outside, 95",
+   "from": "newworld/places/farm-m6-m64/walk-faults.jsonl",
+   "at": "2026-12-25T19:58:46Z"
   },
   "records": {
    "pct": 100,

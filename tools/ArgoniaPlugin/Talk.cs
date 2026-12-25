@@ -151,7 +151,7 @@ static class Talk
             {
                 var person = Path.GetFileNameWithoutExtension(f);
                 // _place.tsv holds the place's shared answers: told by anyone of the town faction who has none of their own
-                var key = FormKeyOf(person);
+                var key = KeyIn(fids, person);
                 if (!fids.TryGetValue(key, out var local)) throw new InvalidOperationException($"talk: {person} has no form ({key}) in {place}/formids.json");
                 var who = new FormKey(ModKey.FromFileName(PlacesEsp), local);
                 foreach (var ln in File.ReadAllLines(f).Where(l => l.Trim().Length > 0))
@@ -239,7 +239,7 @@ static class Talk
                     // the way, the services and the people of the place like anyone of it, after the guards' own pool)
                     var f = new GetInFactionConditionData(); f.Faction.Link.SetTo(r.who); var c = Cond(f, CompareOperator.EqualTo);
                     info.Conditions.Add(c);
-                    if (r.person.StartsWith(Shared + ":") && guards.TryGetValue(r.person[(Shared.Length + 1)..], out var gk))
+                    if (r.person.StartsWith(Shared + ":") && guards.TryGetValue(r.person[(Shared.Length + 1)..], out var gk) && gk != r.who)
                     {
                         c.Flags = Mutagen.Bethesda.Skyrim.Condition.Flag.OR;
                         var g2 = new GetInFactionConditionData(); g2.Faction.Link.SetTo(gk); info.Conditions.Add(Cond(g2, CompareOperator.EqualTo));
@@ -445,6 +445,9 @@ static class Talk
                 Check(!PlaceFormIds(lp).TryGetValue("fact:guard", out _) && PlaceFormIds(lp).TryGetValue("fact:town", out _), "a faction nobody of the place is in has no form to name");
                 File.AppendAllText(Path.Combine(lp, "people.jsonl"), "{\"id\":\"fxplace.bo\",\"faction_ranks\":[{\"faction\":\"fxplace.guard\",\"rank\":0}]}\n");
                 Check(PlaceFormIds(lp).TryGetValue("fact:guard", out _), "a faction somebody is in is named");
+                Check(KeyIn(PlaceFormIds(lp), Shared) == "fact:town", "the shared answer is the town's where there is one");
+                File.WriteAllText(Path.Combine(lp, "formids.json"), "{\"fact:guard\":65540}");
+                Check(KeyIn(PlaceFormIds(lp), Shared) == "fact:guard", "a place of guards alone: the shared answer is its guards'");
             }
             finally { Directory.Delete(lone, true); }
             var rum = back.DialogTopics.Where(t => t.EditorID == "ARG_Talk_Rumours").SelectMany(t => t.Responses).ToList();
@@ -541,6 +544,9 @@ static class Talk
     /// The formids key a talk file's lines are gated to: a person's placed ref; `_place` the town faction (the shared
     /// answer, said last); `_<faction>` a pool, said by everyone of that faction (`_guard`, `_household.<id>`) who
     /// has no line of their own, before the shared answer.
+    /// A place of guards alone (Marshgate Watch's four wardens) has no town faction: its shared answer is its guards'.
+    static string KeyIn(PlaceIds fids, string stem) => stem == Shared && !fids.TryGetValue(FormKeyOf(Shared), out _)
+        && fids.TryGetValue(FormKeyOf("_guard"), out _) ? FormKeyOf("_guard") : FormKeyOf(stem);
     static string FormKeyOf(string stem) => stem == Shared ? "fact:town"
         : stem.StartsWith('_') ? "fact:" + (stem.StartsWith("_household.") ? "household:" + stem["_household.".Length..] : stem[1..]) : "actor:" + stem;
 
@@ -562,8 +568,8 @@ static class Talk
             foreach (var f in Directory.GetFiles(dir, "*.tsv"))
             {
                 var name = Path.GetFileNameWithoutExtension(f);
-                var who = new FormKey(ModKey.FromFileName(PlacesEsp), fids[FormKeyOf(name)]).ToString();
-                if (name == Shared && fids.TryGetValue(FormKeyOf("_guard"), out var gl)) who += "+" + new FormKey(ModKey.FromFileName(PlacesEsp), gl);
+                var who = new FormKey(ModKey.FromFileName(PlacesEsp), fids[KeyIn(fids, name)]).ToString();
+                if (name == Shared && KeyIn(fids, name) == FormKeyOf(Shared) && fids.TryGetValue(FormKeyOf("_guard"), out var gl)) who += "+" + new FormKey(ModKey.FromFileName(PlacesEsp), gl);
                 foreach (var g in File.ReadAllLines(f).Where(l => l.Trim().Length > 0).Select(Row).GroupBy(r => (r.topic, r.gate)))
                     if (g.Key.topic.StartsWith("talk.greet-")) foreach (var r in g) want.Add($"hello|{who}||{r.text}"); // a greeting a row
                     else want.Add($"{g.Key.topic}|{who}|{Want(g.Key.gate)}|{string.Join(" ", g.Select(r => r.text))}");

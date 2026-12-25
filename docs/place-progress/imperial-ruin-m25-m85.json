@@ -1,6 +1,6 @@
 {
  "place": "imperial-ruin-m25-m85",
- "at": "2026-12-25T14:35:22Z",
+ "at": "2026-12-25T19:41:24Z",
  "by": "people-and-talk",
  "items": {
   "rooms": {
@@ -56,9 +56,10 @@
    "at": "2026-12-23T12:00:00Z"
   },
   "build": {
-   "pct": 90,
-   "why": "its checks found no problem on 23 December; not built since its cellar was furnished",
-   "at": "2026-12-25T11:42:33Z"
+   "pct": 100,
+   "why": "all 27 built checks green on build 12, the walking mesh with them",
+   "from": "~/.argonia/jobs/pd25-chk2.log",
+   "at": "2026-12-25T19:41:24Z"
   },
   "routines": {
    "pct": 100,
