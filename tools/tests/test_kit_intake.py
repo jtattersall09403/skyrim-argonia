@@ -209,6 +209,16 @@ def test_a_solid_comes_back_as_its_own_box_tilted_or_not():
         assert all(np.linalg.norm(corners - p, axis=1).min() < 2e-3 for p in want.reshape(-1, 3))
 
 
+def test_a_long_thin_floor_is_level():
+    """The diagonal of a floor's thin side is nearly square to its height: taken for an edge, it climbed a floor by its own thickness, and tables found no footing."""
+    import numpy as np
+
+    from tools.navmesh.nif import _box_tris
+    half = np.array([4.8, 3.2, .094])
+    (h,) = K.solid_boxes(_box_tris(-half, half) * K.UNITS)
+    assert np.allclose(np.sort(np.abs(h[6:]))[-3:], 1) and np.allclose(sorted(h[3:6]), [.188, 6.4, 9.6]) and np.abs(np.sort(np.abs(h[6:]))[:6]).max() < 1e-6
+
+
 def test_a_slab_with_more_corners_than_a_box_stands_square_not_on_its_diagonal():
     """Quay House's stair slab stood turned nineteen degrees over the floor beside it, and refused a bench and a table."""
     import numpy as np

@@ -618,16 +618,17 @@ def solid_boxes(tris, parts=()) -> list[list[float]]:
     out = []
     for k in np.unique(part):
         q = pts[part == k] / UNITS
-        axes = None
+        axes, off = None, .02
         if len(q) == 8:   # a box: three square edges from its first corner reach a neighbour each
             d = q[1:] - q[0]
             n = np.linalg.norm(d, axis=1)
             for i, j, m in itertools.combinations(range(7), 3):
                 e = np.array([d[i] / n[i], d[j] / n[j], d[m] / n[m]])
-                if abs(e @ e.T - np.eye(3)).max() < .02:
+                skew = abs(e @ e.T - np.eye(3)).max()       # a long slab's thin face has a diagonal that is nearly square as well: the squarest three are its edges
+                if skew < off:
                     w = (q - q[0]) @ e.T
                     if all(np.minimum(abs(w[:, c]), abs(w[:, c] - w[:, c].max())).max() < .01 for c in range(3)):
-                        axes = e
+                        axes, off = e, skew
         if axes is None:
             axes = np.eye(3)
             try:
