@@ -353,6 +353,14 @@
      "outpost-m11-m63.F4A0G7RZ100GQGD8ADCNR618WS"
     ],
     "why": "the way out sets the player down inside the mouth of the hole, on its own stone floor: the rule reads the hollow stone as solid, and reach walks from the road to this door"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "outpost-m11-m63.HWBOATLEAFBOAT",
+     "outpost-m11-m63.HWBOATLEAFCORD"
+    ],
+    "why": "the cord of the boat's lamp hangs from the ridge of the tilt over the boat's open stern, and touches no plank"
    }
   ],
   "owing": {

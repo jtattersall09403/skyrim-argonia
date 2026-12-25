@@ -35,7 +35,12 @@ and days 92; law 90; stock 95; talk 100; quest 2's spots 95; doors 90; walking m
 the door to the beach, the porch, the cutter's spot, seat and satchel. People: 42 spots of 42 on the mesh. View cost
 inside the budget. Backs: outside 0.06 in 100, the cavern 0.04.
 
-**Left at 90.** No free place for the flower's chest, the old woman's chest, the hole's rope and the shelf-top goods; the
-kit's own list: sharp flat rubble, square mussels close to, moss with an even lower edge, a step where some ribs join.
+**Left at 90.** No free place for the flower's chest, the old woman's chest, the hole's rope and the shelf-top goods. The
+kit's own list: sharp flat rubble, square mussels close to, moss with an even lower edge, a step where some ribs join. From
+the one reader sitting: the lake leaves' under side reads as meat from close below; the string of fish has no peg; hung
+cloaks are plain cones; thin rags of dead leaf in the hole's mouth; the flower's floor is laid in shards.
 
-**Next.** The one reader sitting and its cures.
+**The boat** is the held Rennen boat as our own base `PLAIN_BOAT`: its carved side band takes the hull's own plain planks,
+because nothing we add is Nordic. The pack's ferries and rowing boats were looked at first and do not fit the reed bed.
+
+**Next.** Nothing at this place; the lead's Atlas page and the play machine's update.
