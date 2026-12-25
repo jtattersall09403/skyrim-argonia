@@ -213,6 +213,13 @@ def gives_way(cut_by: dict, rows: dict) -> dict:
     return out
 
 
+def done_without(cut_by: dict, own: list, rows: dict) -> tuple[set, list]:
+    """(what the room goes without because it cuts a way at the end of the rounds, the ways still cut): each of these cuts its
+    ways alone, so with a thing nobody asked for gone its ways are open, and the room is not held back by an urn."""
+    out = {t for t in cut_by if rows.get(t, {}).get("optional")}
+    return out, [i for i in own if not any(i in cut_by[t] for t in out)]
+
+
 def place_layout(place: str, room: str, lay: dict, out: Path | None = None, proof: bool = True, *, after=None, beside=(), read=None) -> dict:
     """`read`: the room as the caller has read it already ((its Space, what it was read without)), taken where it is the same room, and its walls
     where only what stands in it differs."""
@@ -337,6 +344,9 @@ def place_layout(place: str, room: str, lay: dict, out: Path | None = None, proo
     back = {v: cord_of.get(k, k) for k, v in rid.items()}
     failed = {back[i]: fs for i, fs in proofs.items() if i in back}
     cut = walking.get("cut_by") or {}
+    spared, still = done_without(cut, walking.get("own") or [], by_raw)
+    if spared:
+        walking = dict(walking, own=still, went_without=sorted(spared))
     rows = []
     for t in things:
         tid = t.get("id")
@@ -344,7 +354,7 @@ def place_layout(place: str, room: str, lay: dict, out: Path | None = None, proo
                                 pose=None, on=None, notes=[])
         result, reasons = r["result"], [w.to_json() for w in r["reasons"]]
         if r["pose"] is not None and (tid in failed or tid in cut):   # placed, and its proof still fails
-            result = "OPTIONAL_OMITTED" if t.get("optional") and tid not in cut else UNSATISFIED
+            result = "OPTIONAL_OMITTED" if t.get("optional") else UNSATISFIED
             reasons = [dict(code="PROOF", kind="refused", rule=f["rule"],
                             text=use.plain(f["text"].split(": settle it")[0].split(": place it again")[0]))
                        for f in failed.get(tid, [])] \
