@@ -1,6 +1,6 @@
 {
  "place_id": "tsonac",
- "about": "tsonac's stock: the possessions derived by `python -m tools.places stock derive tsonac` from the cast, the sellers' lists authored by hand to their gives, their trades and where the goods come from; the containers' contents wait for the kit's intake.",
+ "about": "tsonac's stock: the possessions derived by `python -m tools.places stock derive tsonac` from the cast, the sellers' lists authored by hand to their gives, their trades and where the goods come from; the containers' contents and keys from each container's own words, its owner and their wealth.",
  "facts": {
   "wealth": "P4",
   "ceiling": "T4",
@@ -21,16 +21,21 @@
     {
      "item": "Skyrim.esm:063B42",
      "count": 1,
-     "why": "a ruby a Thorn buyer gave for a season of lintels, easier to hide on the road than coin"
+     "why": "a ruby a Thorn buyer gave for a season's haulage, easier to hide on the road than coin"
     }
    ],
    "lock": "Adept",
    "owner_household": "tsonac.household.CaravanHouse",
-   "why": "the caravan's money, two owners' savings between hauls of Drexal-Tei (W4): best tier T3, behind an Adept lock (S3)",
+   "why": "the caravan's money, two owners' savings between hauls (Drexal-Tei's, W4): best tier T3, behind an Adept lock (S3)",
    "cites": [
     "place_wealth:tsonac",
     "person:tsonac.3TRG2SYGEV16114WN2X99SBBMA"
-   ]
+   ],
+   "key": {
+    "name": "Caravan Strongbox Key",
+    "person": "tsonac.3TRG2SYGEV16114WN2X99SBBMA",
+    "why": "Drexal-Tei owns the caravan with her partner and does its accounts in this room"
+   }
   },
   {
    "ref": "LAYC5BFD15E58PLACE",
@@ -52,7 +57,7 @@
     }
    ],
    "owner_household": "tsonac.household.CaravanHouse2",
-   "why": "meal for the families under one roof of Seetha-Lu (W2): best tier T1, owned and unlocked",
+   "why": "meal for the families under one roof (Seetha-Lu's, W2): best tier T1, owned and unlocked",
    "cites": [
     "place_wealth:tsonac",
     "person:tsonac.GNB2AD1RETYEFKRBXD73J884PF"
@@ -73,7 +78,7 @@
     }
    ],
    "owner_household": "tsonac.household.CaravanHouse",
-   "why": "the owners' clothes, between their beds of Goh-Tzamei (W4): best tier T1, owned and unlocked",
+   "why": "the owners' clothes, between their beds (Goh-Tzamei's, W4): best tier T1, owned and unlocked",
    "cites": [
     "place_wealth:tsonac",
     "person:tsonac.MV8RVX63EAJZQK0E5QBN24KG4M"
@@ -94,17 +99,27 @@
     },
     {
      "item": "Skyrim.esm:0800E4",
-     "count": 4,
+     "count": 3,
      "why": "cut for traces and lashings"
+    },
+    {
+     "item": "PrvtI_ArgonianWeapons.esp:00082D",
+     "count": 3,
+     "why": "spare daggers of the three caravan guards the Sarpa killed, put away until their families ask for them"
     }
    ],
    "lock": "Novice",
    "owner_household": "tsonac.household.CaravanHouse",
-   "why": "the good harness, locked away from borrowers of Goh-Tzamei (W4): best tier T1, behind a Novice lock (S2)",
+   "why": "the good harness, locked away from borrowers, and the arms of the three dead guards: best tier T1, behind a Novice lock (S2)",
    "cites": [
     "place_wealth:tsonac",
     "person:tsonac.MV8RVX63EAJZQK0E5QBN24KG4M"
-   ]
+   ],
+   "key": {
+    "name": "Harness Chest Key",
+    "person": "tsonac.MV8RVX63EAJZQK0E5QBN24KG4M",
+    "why": "Goh-Tzamei drives the oxen and looks after their harness"
+   }
   },
   {
    "ref": "LAY4FD9B1A587PLACE",
@@ -121,7 +136,7 @@
     }
    ],
    "owner_household": "tsonac.household.CaravanHouse",
-   "why": "feed for the draught beasts of Goh-Tzamei (W4): best tier T1, owned and unlocked",
+   "why": "feed for the draught beasts (Goh-Tzamei's, W4): best tier T1, owned and unlocked",
    "cites": [
     "place_wealth:tsonac",
     "person:tsonac.MV8RVX63EAJZQK0E5QBN24KG4M"
@@ -142,7 +157,7 @@
     }
    ],
    "owner_household": "tsonac.household.CaravanHouse",
-   "why": "feed for the draught beasts of Goh-Tzamei (W4): best tier T1, owned and unlocked",
+   "why": "feed for the draught beasts (Goh-Tzamei's, W4): best tier T1, owned and unlocked",
    "cites": [
     "place_wealth:tsonac",
     "person:tsonac.MV8RVX63EAJZQK0E5QBN24KG4M"
@@ -168,7 +183,7 @@
     }
    ],
    "owner_household": "tsonac.household.CarversHomes",
-   "why": "meal and dried roots of Nodeex (W3): best tier T1, owned and unlocked",
+   "why": "meal and dried roots (Nodeex's, W3): best tier T1, owned and unlocked",
    "cites": [
     "place_wealth:tsonac",
     "person:tsonac.124CWKGV5XB1GBJ1SP6NVHVKRF"
@@ -186,10 +201,15 @@
      "item": "PrvtI_ArgonianWeapons.esp:000826",
      "count": 1,
      "why": "an old knife, its point worn round with scribing patterns"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F69",
+     "count": 1,
+     "why": "a clean set of the father's"
     }
    ],
    "owner_household": "tsonac.household.CarversHomes2",
-   "why": "clothes and the patterns a father and daughter carve from of Zalaan (W2): best tier T1, owned and unlocked",
+   "why": "clothes, and the knife a father and daughter mark out patterns with (Zalaan's, W2): best tier T1, owned and unlocked",
    "cites": [
     "place_wealth:tsonac",
     "person:tsonac.GW0RC6GTASP1932D9W0RJMHN46"
@@ -204,18 +224,28 @@
    "gold": 110,
    "items": [
     {
-     "item": "King of the Murkmire.esp:0C1E51",
+     "item": "Aves SkyAmulet.esp:00659F",
      "count": 1,
-     "why": "an amber ring taken in payment and never put on the stall"
+     "why": "their best amulet, bronze with a sapphire in it"
+    },
+    {
+     "item": "King of the Murkmire.esp:090C05",
+     "count": 1,
+     "why": "an amulet of the sleeping tree, too good for the counter"
     }
    ],
    "lock": "Adept",
    "owner_household": "tsonac.household.CarversHomes",
-   "why": "the good cloth and the money of a carver whose work sells in Thorn of Tuxa-Leel (W4): best tier T3, behind an Adept lock (S3)",
+   "why": "their best amulets, and the money of a carver whose work sells in Thorn (Tuxa-Leel's, W4): best tier T3, behind an Adept lock (S3)",
    "cites": [
     "place_wealth:tsonac",
     "person:tsonac.RY7PA4QF2DKPQC15BBECN877EN"
-   ]
+   ],
+   "key": {
+    "name": "Stone-Carver's Strongbox Key",
+    "person": "tsonac.RY7PA4QF2DKPQC15BBECN877EN",
+    "why": "Tuxa-Leel is the head of the household and the chest is her own"
+   }
   },
   {
    "ref": "LAY399A086369PLACE",
@@ -229,15 +259,25 @@
      "item": "Skyrim.esm:063B46",
      "count": 1,
      "why": "an amethyst for the eye of a door face, too good to leave on the bench overnight"
+    },
+    {
+     "item": "Skyrim.esm:03B97C",
+     "count": 2,
+     "why": "silver rings, finished and waiting for a buyer"
     }
    ],
    "lock": "Apprentice",
    "owner_household": "tsonac.household.CarversHomes",
-   "why": "the takings and the best pieces of Tuxa-Leel (W4): best tier T2, behind an Apprentice lock (S2)",
+   "why": "the takings and the best pieces (Tuxa-Leel's, W4): best tier T2, behind an Apprentice lock (S2)",
    "cites": [
     "place_wealth:tsonac",
     "person:tsonac.RY7PA4QF2DKPQC15BBECN877EN"
-   ]
+   ],
+   "key": {
+    "name": "Carvers' Yard Chest Key",
+    "person": "tsonac.RY7PA4QF2DKPQC15BBECN877EN",
+    "why": "Tuxa-Leel sells at this counter and locks up the takings herself"
+   }
   },
   {
    "ref": "LAYABA82AB031PLACE",
@@ -254,7 +294,7 @@
     }
    ],
    "owner_household": "tsonac.household.CaravanHouse2",
-   "why": "grain for the cook row of Seetha-Lu (W2): best tier T1, owned and unlocked",
+   "why": "grain for the cook row (Seetha-Lu's, W2): best tier T1, owned and unlocked",
    "cites": [
     "place_wealth:tsonac",
     "person:tsonac.GNB2AD1RETYEFKRBXD73J884PF"
@@ -277,15 +317,25 @@
      "item": "Skyrim.esm:034D22",
      "count": 3,
      "why": "for the stew"
+    },
+    {
+     "item": "Skyrim.esm:04B0BA",
+     "count": 1,
+     "why": "grain for the next flatbread"
     }
    ],
    "lock": "Novice",
    "owner_household": "tsonac.household.CaravanHouse2",
-   "why": "flour, locked since the spring when a sack went missing of Seetha-Lu (W2): best tier T1, behind a Novice lock (S2)",
+   "why": "flour, locked since the spring when a sack went missing (Seetha-Lu's, W2): best tier T1, behind a Novice lock (S2)",
    "cites": [
     "place_wealth:tsonac",
     "person:tsonac.GNB2AD1RETYEFKRBXD73J884PF"
-   ]
+   ],
+   "key": {
+    "name": "Cook Row Flour Key",
+    "person": "tsonac.GNB2AD1RETYEFKRBXD73J884PF",
+    "why": "Seetha-Lu cooks here and put the lock on after a sack was stolen"
+   }
   },
   {
    "ref": "LAY2641C31870PLACE",
@@ -299,6 +349,11 @@
      "item": "Skyrim.esm:03EADD",
      "count": 1,
      "why": "left by the tree-minder for a guest who wakes badly"
+    },
+    {
+     "item": "Skyrim.esm:034CD6",
+     "count": 3,
+     "why": "clean bed linen"
     }
    ],
    "owner_faction": "tsonac.town",
@@ -344,15 +399,25 @@
      "item": "Skyrim.esm:063B42",
      "count": 1,
      "why": "an elder's savings, put by for her granddaughter"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6F",
+     "count": 1,
+     "why": "her everyday clothes"
     }
    ],
    "lock": "Adept",
    "owner_household": "tsonac.household.ElderEast",
-   "why": "clothes and savings of the judge of petitions of Oxu-Meela (W4): best tier T3, behind an Adept lock (S3)",
+   "why": "clothes and savings of the judge of petitions (Oxu-Meela's, W4): best tier T3, behind an Adept lock (S3)",
    "cites": [
     "place_wealth:tsonac",
     "person:tsonac.ATNDYX78KSBM78EPBVYCDJD21X"
-   ]
+   ],
+   "key": {
+    "name": "Petition Judge's Strongbox Key",
+    "person": "tsonac.ATNDYX78KSBM78EPBVYCDJD21X",
+    "why": "the chest is in Oxu-Meela's own house and the savings are hers"
+   }
   },
   {
    "ref": "LAYF8CD8ADE24PLACE",
@@ -378,7 +443,12 @@
    "why": "what was stolen and waits for its owner, in the judge's own house: best tier T2, behind an Apprentice lock (S2)",
    "cites": [
     "place_wealth:tsonac"
-   ]
+   ],
+   "key": {
+    "name": "Stolen Goods Chest Key",
+    "person": "tsonac.ATNDYX78KSBM78EPBVYCDJD21X",
+    "why": "stolen goods are locked in Oxu-Meela's house until their owner comes for them"
+   }
   },
   {
    "ref": "LAYB2349B6155PLACE",
@@ -391,16 +461,21 @@
     {
      "item": "Here There Be Monsters - Curse of Cipactli.esp:440021",
      "count": 1,
-     "why": "a crocodile hide, his share of the last timber raft he worked"
+     "why": "a crocodile hide, put by for a year when the toll money runs short"
     }
    ],
    "lock": "Adept",
    "owner_household": "tsonac.household.ElderWest",
-   "why": "clothes, money and the good cloth of Xaleeth-Kur (W4): best tier T3, behind an Adept lock (S3)",
+   "why": "the toll money for the Archwardens, with his own savings (Xaleeth-Kur's, W4): best tier T3, behind an Adept lock (S3)",
    "cites": [
     "place_wealth:tsonac",
     "person:tsonac.AX7NQQ67SQ5D6T8SAMFR8WWCWF"
-   ]
+   ],
+   "key": {
+    "name": "Elder Xaleeth-Kur's Chest Key",
+    "person": "tsonac.AX7NQQ67SQ5D6T8SAMFR8WWCWF",
+    "why": "the chest is in his own house and the money in it is his to answer for"
+   }
   },
   {
    "ref": "LAYF0C11BAEE4PLACE",
@@ -422,7 +497,7 @@
     }
    ],
    "owner_household": "tsonac.household.ElderWest",
-   "why": "grain and dried fish that callers bring of Xaleeth-Kur (W4): best tier T1, owned and unlocked",
+   "why": "grain and dried fish that callers bring (Xaleeth-Kur's, W4): best tier T1, owned and unlocked",
    "cites": [
     "place_wealth:tsonac",
     "person:tsonac.AX7NQQ67SQ5D6T8SAMFR8WWCWF"
@@ -448,7 +523,7 @@
     }
    ],
    "owner_household": "tsonac.household.MarketHomes",
-   "why": "juice laid down to turn of Veelah-Mai (W3): best tier T1, owned and unlocked",
+   "why": "juice laid down to turn (Veelah-Mai's, W3): best tier T1, owned and unlocked",
    "cites": [
     "place_wealth:tsonac",
     "person:tsonac.55YSKDJKXHVT4WBRBQH70N0MJ3"
@@ -461,9 +536,15 @@
    "security": "S1",
    "tier": "T1",
    "gold": 15,
-   "items": [],
+   "items": [
+    {
+     "item": "Skyrim.esm:034CD6",
+     "count": 2,
+     "why": "cloths for wiping the fruit"
+    }
+   ],
    "owner_household": "tsonac.household.MarketHomes",
-   "why": "scales, cloths and the day's money of Veelah-Mai (W3): best tier T1, owned and unlocked",
+   "why": "the day's money and cloths for the fruit (Veelah-Mai's, W3): best tier T1, owned and unlocked",
    "cites": [
     "place_wealth:tsonac",
     "person:tsonac.55YSKDJKXHVT4WBRBQH70N0MJ3"
@@ -486,15 +567,25 @@
      "item": "Skyrim.esm:05ACE3",
      "count": 1,
      "why": "kept from the inlay work"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6B",
+     "count": 1,
+     "why": "a clean set for the inn"
     }
    ],
    "lock": "Apprentice",
    "owner_household": "tsonac.household.GamMeeshHouse",
-   "why": "clothes and the forge's money of Gam-Meesh (W4): best tier T2, behind an Apprentice lock (S2)",
+   "why": "clothes and the forge's money (Gam-Meesh's, W4): best tier T2, behind an Apprentice lock (S2)",
    "cites": [
     "place_wealth:tsonac",
     "person:tsonac.B5W8KE1TR6C74P340C05VKYAD1"
-   ]
+   ],
+   "key": {
+    "name": "Smith's Chest Key",
+    "person": "tsonac.B5W8KE1TR6C74P340C05VKYAD1",
+    "why": "it is Gam-Meesh's own chest, with the forge's money in it"
+   }
   },
   {
    "ref": "LAYFCA75C12A5PLACE",
@@ -516,7 +607,7 @@
     }
    ],
    "owner_household": "tsonac.household.GamMeeshHouse",
-   "why": "meal and dried fish of Gam-Meesh (W4): best tier T1, owned and unlocked",
+   "why": "meal and dried fish (Gam-Meesh's, W4): best tier T1, owned and unlocked",
    "cites": [
     "place_wealth:tsonac",
     "person:tsonac.B5W8KE1TR6C74P340C05VKYAD1"
@@ -573,20 +664,30 @@
     {
      "item": "King of the Murkmire.esp:57AA3E",
      "count": 1,
-     "why": "a spare iron knife of the watch, T2"
+     "why": "a spare iron knife of the watch"
     },
     {
      "item": "Skyrim.esm:03EAF6",
      "count": 1,
-     "why": "a draught that a fighter pays well for, kept for the watch captain, T3"
+     "why": "a draught that a fighter pays well for, kept for the watch captain"
+    },
+    {
+     "item": "Skyrim.esm:034CD6",
+     "count": 2,
+     "why": "clean linen for a bandage"
     }
    ],
    "owner_faction": "tsonac.guard",
-   "why": "oil, bandage and the watch's stores: the tower's arms chest, best tier T3, behind an Adept lock (S3)",
+   "why": "torches, bandage and the watch's stores: the tower's arms chest: best tier T3, behind an Adept lock (S3)",
    "cites": [
     "place_wealth:tsonac"
    ],
-   "lock": "Adept"
+   "lock": "Adept",
+   "key": {
+    "name": "High Watch Arms Chest Key",
+    "person": "tsonac.GAXWR5V0RK6F8FCNSMS3S3J4F3",
+    "why": "Zeem-Kolai is captain of the watch and gives out its arms"
+   }
   },
   {
    "ref": "LAY427116BFFEPLACE",
@@ -603,7 +704,7 @@
     }
    ],
    "owner_household": "tsonac.household.HuntersHouse",
-   "why": "salt, and what is laid down in it of Ajum-Wei (W3): best tier T1, owned and unlocked",
+   "why": "salt, and what is laid down in it (Ajum-Wei's, W3): best tier T1, owned and unlocked",
    "cites": [
     "place_wealth:tsonac",
     "person:tsonac.FDQ1GD32SDQSGJXS55YN5SVMFQ"
@@ -615,26 +716,26 @@
    "kind": "chest",
    "security": "S2",
    "tier": "T2",
-   "gold": 0,
+   "gold": 40,
    "items": [
     {
      "item": "Skyrim.esm:0DB5D2",
      "count": 5,
      "why": "dressed skins, the best of the season"
-    },
-    {
-     "item": "Skyrim.esm:01B26D",
-     "count": 1,
-     "why": "the hunters' book on the bow, locked up with the good skins (programme: HuntersHouse, skill-book)"
     }
    ],
    "lock": "Apprentice",
    "owner_household": "tsonac.household.HuntersHouse",
-   "why": "dressed skins of Ajum-Wei (W3): best tier T2, behind an Apprentice lock (S2)",
+   "why": "dressed skins and the hunters' money (Ajum-Wei's, W3): best tier T2, behind an Apprentice lock (S2)",
    "cites": [
     "place_wealth:tsonac",
     "person:tsonac.FDQ1GD32SDQSGJXS55YN5SVMFQ"
-   ]
+   ],
+   "key": {
+    "name": "Hunters' Skin Chest Key",
+    "person": "tsonac.FDQ1GD32SDQSGJXS55YN5SVMFQ",
+    "why": "Ajum-Wei leads the hunters and brings in the skins that are locked in it"
+   }
   },
   {
    "ref": "LAYD3355224D0PLACE",
@@ -642,7 +743,7 @@
    "kind": "chest",
    "security": "S1",
    "tier": "T1",
-   "gold": 35,
+   "gold": 0,
    "items": [
     {
      "item": "PrvtI_ArgonianWeapons.esp:00082B",
@@ -656,7 +757,7 @@
     }
    ],
    "owner_household": "tsonac.household.HuntersHouse",
-   "why": "snares, spare strings and the hunters' coin of Ajum-Wei (W3): best tier T1, owned and unlocked",
+   "why": "snares and spare strings (Ajum-Wei's, W3): best tier T1, owned and unlocked",
    "cites": [
     "place_wealth:tsonac",
     "person:tsonac.FDQ1GD32SDQSGJXS55YN5SVMFQ"
@@ -683,49 +784,70 @@
     {
      "item": "Skyrim.esm:03B97C",
      "count": 1,
-     "why": "taken at the gate from a hand it did not fit"
+     "why": "taken at the causeway from a hand it did not fit"
     },
     {
      "item": "Skyrim.esm:0877B1",
      "count": 1,
-     "why": "a silver ring set with a ruby, taken off a thief, T3"
+     "why": "a silver ring set with a ruby, taken off a thief"
     }
    ],
    "owner_faction": "tsonac.guard",
-   "why": "what was taken at the gate: best tier T3, behind an Adept lock (S3)",
+   "why": "what the watch took off the rafts and at the causeway: best tier T3, behind an Adept lock (S3)",
    "cites": [
     "place_wealth:tsonac"
    ],
-   "lock": "Adept"
+   "lock": "Adept",
+   "key": {
+    "name": "Low Watch Chest Key",
+    "person": "tsonac.E0Z1RPZX9XTC39V55CD3S4F2F0",
+    "why": "Teela-Zuhl heads the Low Watch and watches the causeway and the quay by day"
+   }
   },
   {
    "ref": "LAY1E20910B1APLACE",
    "space": "MarketHomes",
    "kind": "chest",
-   "security": "S1",
-   "tier": "T1",
-   "gold": 25,
+   "security": "S2",
+   "tier": "T2",
+   "gold": 60,
    "items": [
     {
      "item": "King of the Murkmire.esp:27A2BB",
      "count": 1,
      "why": "a pair held back from the stall"
+    },
+    {
+     "item": "Skyrim.esm:034CD6",
+     "count": 3,
+     "why": "cloth for the stall"
+    },
+    {
+     "item": "Skyrim.esm:09171B",
+     "count": 1,
+     "why": "a silver necklace a customer gave in place of coin"
     }
    ],
    "owner_household": "tsonac.household.MarketHomes2",
-   "why": "cloth for the stall and a cloth seller's savings of Peexu-Rai (W3): best tier T1, owned and unlocked",
+   "why": "takings from the cloth stall, and cloth for it (Peexu-Rai's, W3): best tier T2, behind an Apprentice lock (S2)",
    "cites": [
     "place_wealth:tsonac",
     "person:tsonac.X23N13JSSCWTJBXFF69MF81ZJC"
-   ]
+   ],
+   "lock": "Apprentice",
+   "key": {
+    "name": "Cloth Seller's Chest Key",
+    "person": "tsonac.X23N13JSSCWTJBXFF69MF81ZJC",
+    "why": "it is Peexu-Rai's own chest, with the takings of his stall in it"
+   }
   },
   {
    "ref": "LAYA5A267FC6FPLACE",
    "space": "MarketHomes",
    "kind": "chest",
-   "security": "S2",
-   "tier": "T2",
-   "gold": 45,
+   "security": "S1",
+   "tier": "T1",
+   "gold": 15,
    "items": [
     {
      "item": "Skyrim.esm:03B97C",
@@ -733,18 +855,17 @@
      "why": "her one silver ring, put away on market days"
     },
     {
-     "item": "Skyrim.esm:09171B",
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6B",
      "count": 1,
-     "why": "a silver necklace, the innkeeper's own, T2"
+     "why": "her other clothes"
     }
    ],
    "owner_household": "tsonac.household.MarketHomes",
-   "why": "clothes and coin of Veelah-Mai (W3): best tier T2, behind an Apprentice lock (S2)",
+   "why": "clothes and coin (Veelah-Mai's, W3): best tier T1, owned and unlocked",
    "cites": [
     "place_wealth:tsonac",
     "person:tsonac.55YSKDJKXHVT4WBRBQH70N0MJ3"
-   ],
-   "lock": "Apprentice"
+   ]
   },
   {
    "ref": "LAYF40B8EFCF0PLACE",
@@ -766,7 +887,7 @@
     }
    ],
    "owner_household": "tsonac.household.MarketHomes",
-   "why": "meal, for the stall and the pot of Veelah-Mai (W3): best tier T1, owned and unlocked",
+   "why": "meal, for the stall and the pot (Veelah-Mai's, W3): best tier T1, owned and unlocked",
    "cites": [
     "place_wealth:tsonac",
     "person:tsonac.55YSKDJKXHVT4WBRBQH70N0MJ3"
@@ -788,11 +909,16 @@
    ],
    "lock": "Apprentice",
    "owner_household": "tsonac.household.MasonEast",
-   "why": "contracts and deposits for cut stone of Skeel-Ixta (W3): best tier T2, behind an Apprentice lock (S2)",
+   "why": "contracts and deposits for cut stone (Skeel-Ixta's, W3): best tier T2, behind an Apprentice lock (S2)",
    "cites": [
     "place_wealth:tsonac",
     "person:tsonac.9AA0SPF7DH3PEX9EBK3AD0HM7N"
-   ]
+   ],
+   "key": {
+    "name": "Stone Seller's Chest Key",
+    "person": "tsonac.X2EAHP635K6YF2C6YE2JKB38JW",
+    "why": "Ruxan-Tel sells his sister's blocks and takes the deposits on them"
+   }
   },
   {
    "ref": "LAY04BC324690PLACE",
@@ -814,7 +940,7 @@
     }
    ],
    "owner_household": "tsonac.household.MasonEast",
-   "why": "meal and oil of Ruxan-Tel (W3): best tier T1, owned and unlocked",
+   "why": "bread and fish (Ruxan-Tel's, W3): best tier T1, owned and unlocked",
    "cites": [
     "place_wealth:tsonac",
     "person:tsonac.X2EAHP635K6YF2C6YE2JKB38JW"
@@ -829,7 +955,7 @@
    "gold": 0,
    "items": [],
    "owner_household": "tsonac.household.MasonWest",
-   "why": "lime for the next course, and nothing else of Hleetz (W3): best tier T1, owned and unlocked",
+   "why": "lime for the next course, and nothing else but the spare key pushed down into it: best tier T1, owned and unlocked",
    "cites": [
     "place_wealth:tsonac",
     "person:tsonac.GZY2NFJK3852S7S59MMNSPTYGR"
@@ -846,16 +972,26 @@
     {
      "item": "Skyrim.esm:063B45",
      "count": 1,
-     "why": "one stone of the set his partner wore"
+     "why": "a garnet he has never sold"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F69",
+     "count": 1,
+     "why": "clothes without stone dust on them"
     }
    ],
    "lock": "Apprentice",
    "owner_household": "tsonac.household.MasonWest",
-   "why": "clothes and money of an elder and master mason of Tzalak-Ru (W4): best tier T2, behind an Apprentice lock (S2)",
+   "why": "clothes and money of an elder and master mason (Tzalak-Ru's, W4): best tier T2, behind an Apprentice lock (S2)",
    "cites": [
     "place_wealth:tsonac",
     "person:tsonac.AYM5B4WC7T30M3Y2Q3P15G8X8B"
-   ]
+   ],
+   "key": {
+    "name": "Master Mason's Chest Key",
+    "person": "tsonac.AYM5B4WC7T30M3Y2Q3P15G8X8B",
+    "why": "it is Tzalak-Ru's own chest"
+   }
   },
   {
    "ref": "LAY7640A2DF5FPLACE",
@@ -877,7 +1013,7 @@
     }
    ],
    "owner_household": "tsonac.household.MasonWest",
-   "why": "meal of Hleetz (W3): best tier T1, owned and unlocked",
+   "why": "meal (Hleetz's, W3): best tier T1, owned and unlocked",
    "cites": [
     "place_wealth:tsonac",
     "person:tsonac.GZY2NFJK3852S7S59MMNSPTYGR"
@@ -898,7 +1034,7 @@
     }
    ],
    "owner_household": "tsonac.household.MasonWest",
-   "why": "the family's claim to the seam of Tzalak-Ru (W4): best tier T1, owned and unlocked",
+   "why": "the family's claim to the seam (Tzalak-Ru's, W4): best tier T1, owned and unlocked",
    "cites": [
     "place_wealth:tsonac",
     "person:tsonac.AYM5B4WC7T30M3Y2Q3P15G8X8B"
@@ -924,7 +1060,7 @@
     }
    ],
    "owner_household": "tsonac.household.QuarryBunks",
-   "why": "hard bread and fish of Rexu (W2): best tier T1, owned and unlocked",
+   "why": "hard bread and fish (Rexu's, W2): best tier T1, owned and unlocked",
    "cites": [
     "place_wealth:tsonac",
     "person:tsonac.9AAAF05JP02BAF8SKNX52H16WJ"
@@ -945,7 +1081,7 @@
     }
    ],
    "owner_household": "tsonac.household.QuarryBunks",
-   "why": "gloves, lamps and hooks lent to porters of Rexu (W2): best tier T1, owned and unlocked",
+   "why": "torches lent to porters (Rexu's, W2): best tier T1, owned and unlocked",
    "cites": [
     "place_wealth:tsonac",
     "person:tsonac.9AAAF05JP02BAF8SKNX52H16WJ"
@@ -962,16 +1098,21 @@
     {
      "item": "Skyrim.esm:063B45",
      "count": 1,
-     "why": "found in the seam; the crew will share its price"
+     "why": "found in the wall at Kaochalit; the crew will share its price"
     }
    ],
    "lock": "Apprentice",
    "owner_household": "tsonac.household.QuarryHouse",
-   "why": "wages, held in common by the quarry crew of Kosh-Ameel (W3): best tier T2, behind an Apprentice lock (S2)",
+   "why": "wages, held in common by the quarry crew (Kosh-Ameel's, W3): best tier T2, behind an Apprentice lock (S2)",
    "cites": [
     "place_wealth:tsonac",
     "person:tsonac.PFCNJG3T8WWS4BHEMRTR3HFN89"
-   ]
+   ],
+   "key": {
+    "name": "Quarry Wages Key",
+    "person": "tsonac.PFCNJG3T8WWS4BHEMRTR3HFN89",
+    "why": "Kosh-Ameel is foreman and pays the crew their wages"
+   }
   },
   {
    "ref": "LAY5390A0A757PLACE",
@@ -993,7 +1134,7 @@
     }
    ],
    "owner_household": "tsonac.household.QuarryHouse",
-   "why": "the crew's meal of Kosh-Ameel (W3): best tier T1, owned and unlocked",
+   "why": "the crew's meal (Kosh-Ameel's, W3): best tier T1, owned and unlocked",
    "cites": [
     "place_wealth:tsonac",
     "person:tsonac.PFCNJG3T8WWS4BHEMRTR3HFN89"
@@ -1015,11 +1156,16 @@
    ],
    "lock": "Adept",
    "owner_person": "tsonac.871Z6ERJKT3Q2MGT8KYR8EX5CK",
-   "why": "samples to carry back to Thorn, with the buyer's own money of Dralas Venothi (W4): best tier T3, behind an Adept lock (S3)",
+   "why": "samples to carry back to Thorn, with the buyer's own money (Dralas Venothi's, W4): best tier T3, behind an Adept lock (S3)",
    "cites": [
     "place_wealth:tsonac",
     "person:tsonac.871Z6ERJKT3Q2MGT8KYR8EX5CK"
-   ]
+   ],
+   "key": {
+    "name": "Stone Buyer's Chest Key",
+    "person": "tsonac.871Z6ERJKT3Q2MGT8KYR8EX5CK",
+    "why": "the chest is Dralas Venothi's own and goes home to Thorn with him"
+   }
   },
   {
    "ref": "LAY7F08AAB2C1PLACE",
@@ -1041,7 +1187,7 @@
     }
    ],
    "owner_household": "tsonac.household.QuayHouse",
-   "why": "ale and fish of Haj-Tulei (W3): best tier T1, owned and unlocked",
+   "why": "ale and fish (Haj-Tulei's, W3): best tier T1, owned and unlocked",
    "cites": [
     "place_wealth:tsonac",
     "person:tsonac.BBE3JKDWGR6E0PSA5Q0XXT021M"
@@ -1061,7 +1207,7 @@
      "why": "left for whoever takes the bed"
     }
    ],
-   "why": "the chest that comes with the rented room: anyone's who pays for it: best tier T1, open to anyone",
+   "why": "the chest that comes with the rented room, for whoever rents it: best tier T1, open to anyone",
    "cites": [
     "place_wealth:tsonac"
    ]
@@ -1082,11 +1228,16 @@
    ],
    "lock": "Apprentice",
    "owner_household": "tsonac.household.RaftStore",
-   "why": "fares of the Thorn run of Meesh-Ralai (W3): best tier T2, behind an Apprentice lock (S2)",
+   "why": "fares of the Thorn run (Meesh-Ralai's, W3): best tier T2, behind an Apprentice lock (S2)",
    "cites": [
     "place_wealth:tsonac",
     "person:tsonac.PXZYMDXM6BRRWCRS99K19QCJ5Y"
-   ]
+   ],
+   "key": {
+    "name": "Raft Fares Key",
+    "person": "tsonac.PXZYMDXM6BRRWCRS99K19QCJ5Y",
+    "why": "Meesh-Ralai takes the fares on the Thorn raft"
+   }
   },
   {
    "ref": "LAY6B792BF2C6PLACE",
@@ -1108,7 +1259,7 @@
     }
    ],
    "owner_household": "tsonac.household.SapSeller",
-   "why": "dried fruit and fish, taken in trade for sap of Huzt-Nakal (W3): best tier T1, owned and unlocked",
+   "why": "dried fruit and fish, taken in trade for sap (Huzt-Nakal's, W3): best tier T1, owned and unlocked",
    "cites": [
     "place_wealth:tsonac",
     "person:tsonac.HVTQPF69PJ5YEX7DP9ZSW7PE8Y"
@@ -1126,15 +1277,25 @@
      "item": "Skyrim.esm:063B46",
      "count": 2,
      "why": "a pair, bought with the profit of a fever year"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6F",
+     "count": 1,
+     "why": "clothes for the shop"
     }
    ],
    "lock": "Adept",
    "owner_household": "tsonac.household.SapSeller",
-   "why": "clothes and money, at the foot of the beds of Meekta-Xol (W4): best tier T3, behind an Adept lock (S3)",
+   "why": "clothes and money, at the foot of the beds (Meekta-Xol's, W4): best tier T3, behind an Adept lock (S3)",
    "cites": [
     "place_wealth:tsonac",
     "person:tsonac.8VW6RY8JP04HHA294374GGPDRK"
-   ]
+   ],
+   "key": {
+    "name": "Sap-Seller's Strongbox Key",
+    "person": "tsonac.8VW6RY8JP04HHA294374GGPDRK",
+    "why": "the chest is at the foot of Meekta-Xol's own bed"
+   }
   },
   {
    "ref": "LAYC98645DA34PLACE",
@@ -1156,7 +1317,7 @@
     }
    ],
    "owner_household": "tsonac.household.SapSeller",
-   "why": "behind the counter, where a buyer cannot reach of Meekta-Xol (W4): best tier T1, owned and unlocked",
+   "why": "behind the counter, where a buyer cannot reach (Meekta-Xol's, W4): best tier T1, owned and unlocked",
    "cites": [
     "place_wealth:tsonac",
     "person:tsonac.8VW6RY8JP04HHA294374GGPDRK"
@@ -1177,7 +1338,7 @@
     }
    ],
    "owner_household": "tsonac.household.HuntersHouse",
-   "why": "salt, dry in the west corner of Tee-Zahkul (W2): best tier T1, owned and unlocked",
+   "why": "salt, dry in the west corner (Tee-Zahkul's, W2): best tier T1, owned and unlocked",
    "cites": [
     "place_wealth:tsonac",
     "person:tsonac.K46QHX3HH2KB3P46H91BPPM0BA"
@@ -1203,7 +1364,7 @@
     }
    ],
    "owner_household": "tsonac.household.HuntersHouse",
-   "why": "the second salt barrel of Tee-Zahkul (W2): best tier T1, owned and unlocked",
+   "why": "the second salt barrel (Tee-Zahkul's, W2): best tier T1, owned and unlocked",
    "cites": [
     "place_wealth:tsonac",
     "person:tsonac.K46QHX3HH2KB3P46H91BPPM0BA"
@@ -1230,11 +1391,16 @@
    ],
    "lock": "Novice",
    "owner_household": "tsonac.household.HuntersHouse",
-   "why": "cured skins, folded and locked of Tee-Zahkul (W2): best tier T1, behind a Novice lock (S2)",
+   "why": "cured skins, folded and locked (Tee-Zahkul's, W2): best tier T1, behind a Novice lock (S2)",
    "cites": [
     "place_wealth:tsonac",
     "person:tsonac.K46QHX3HH2KB3P46H91BPPM0BA"
-   ]
+   ],
+   "key": {
+    "name": "Smokehouse Chest Key",
+    "person": "tsonac.K46QHX3HH2KB3P46H91BPPM0BA",
+    "why": "Tee-Zahkul works in the smokehouse all day and sells the skins"
+   }
   },
   {
    "ref": "LAY0E8F3E65ACPLACE",
@@ -1251,7 +1417,7 @@
     }
    ],
    "owner_household": "tsonac.household.TreeMindersHall",
-   "why": "the takings, in reach of the seller of Tsixa-Neel (W3): best tier T1, owned and unlocked",
+   "why": "the takings, in reach of the seller (Tsixa-Neel's, W3): best tier T1, owned and unlocked",
    "cites": [
     "place_wealth:tsonac",
     "person:tsonac.EXEYEJMNA5NJ8Q4PJG95E8SF2Y"
@@ -1277,7 +1443,7 @@
     }
    ],
    "owner_household": "tsonac.household.TreeMindersHall",
-   "why": "meal for two of Akeeta-Sul (W4): best tier T1, owned and unlocked",
+   "why": "meal for two (Akeeta-Sul's, W4): best tier T1, owned and unlocked",
    "cites": [
     "place_wealth:tsonac",
     "person:tsonac.ZHTH9MTZNNPP9V1372VHBE413T"
@@ -1299,11 +1465,16 @@
    ],
    "lock": "Apprentice",
    "owner_household": "tsonac.household.TreeMindersHall",
-   "why": "the tree-minder's dues and offerings of Akeeta-Sul (W4): best tier T2, behind an Apprentice lock (S2)",
+   "why": "the tree-minder's dues and offerings (Akeeta-Sul's, W4): best tier T2, behind an Apprentice lock (S2)",
    "cites": [
     "place_wealth:tsonac",
     "person:tsonac.ZHTH9MTZNNPP9V1372VHBE413T"
-   ]
+   ],
+   "key": {
+    "name": "Tree-Minder's Chest Key",
+    "person": "tsonac.ZHTH9MTZNNPP9V1372VHBE413T",
+    "why": "the dues and offerings are given to Akeeta-Sul"
+   }
   },
   {
    "ref": "LAY12896832CCPLACE",
@@ -1317,10 +1488,15 @@
      "item": "Skyrim.esm:0800E4",
      "count": 4,
      "why": "for binding a split felloe"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6B",
+     "count": 1,
+     "why": "a clean set"
     }
    ],
    "owner_household": "tsonac.household.Wheelwright",
-   "why": "clothes and coin of Bol-Teeth (W3): best tier T1, owned and unlocked",
+   "why": "clothes and coin (Bol-Teeth's, W3): best tier T1, owned and unlocked",
    "cites": [
     "place_wealth:tsonac",
     "person:tsonac.43FFC932HENKVMTST38GER96P0"
@@ -1350,7 +1526,12 @@
    "why": "what the masons found and have not reported: best tier T2, behind an Apprentice lock (S2)",
    "cites": [
     "place_wealth:tsonac"
-   ]
+   ],
+   "key": {
+    "name": "Masons' Find Chest Key",
+    "person": "tsonac.9AA0SPF7DH3PEX9EBK3AD0HM7N",
+    "why": "Skeel-Ixta made the cut under the Xanmeer and locked away what she found in it"
+   }
   },
   {
    "ref": "LAYC21EBFB521PLACE",
@@ -1380,7 +1561,7 @@
    "key": {
     "name": "Elders' Strongbox Key",
     "person": "tsonac.ATNDYX78KSBM78EPBVYCDJD21X",
-    "why": "the judge of petitions keeps what the council holds"
+    "why": "Oxu-Meela is an elder and has charge of the council's store"
    }
   },
   {
@@ -1404,10 +1585,11 @@
    "tier": "T1",
    "gold": 0,
    "items": [],
-   "owner_faction": "tsonac.town",
-   "why": "the smith's household water: best tier T1, owned and unlocked (S1)",
+   "owner_household": "tsonac.household.GamMeeshHouse",
+   "why": "the smith's household water, and nothing in it but the spare key to the house: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words"
+    "place_wealth:tsonac",
+    "person:tsonac.B5W8KE1TR6C74P340C05VKYAD1"
    ]
   },
   {
@@ -1424,11 +1606,11 @@
      "why": "a blade nobody bought today"
     }
    ],
-   "owner_household": "tsonac.household.CarversHomes2",
+   "owner_household": "tsonac.household.GamMeeshHouse",
    "why": "unsold blades overnight: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
-    "person:tsonac.GW0RC6GTASP1932D9W0RJMHN46"
+    "place_wealth:tsonac",
+    "person:tsonac.B5W8KE1TR6C74P340C05VKYAD1"
    ]
   },
   {
@@ -1440,9 +1622,9 @@
    "gold": 0,
    "items": [],
    "owner_faction": "tsonac.town",
-   "why": "a household's water: best tier T1, owned and unlocked (S1)",
+   "why": "a household's water, and nothing in it to take: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words"
+    "place_wealth:tsonac"
    ]
   },
   {
@@ -1460,9 +1642,9 @@
     }
    ],
    "owner_household": "tsonac.household.CarversHomes",
-   "why": "charcoal: best tier T1, owned and unlocked (S1)",
+   "why": "wood for the next charcoal burning: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
+    "place_wealth:tsonac",
     "person:tsonac.124CWKGV5XB1GBJ1SP6NVHVKRF"
    ]
   },
@@ -1475,9 +1657,9 @@
    "gold": 0,
    "items": [],
    "owner_faction": "tsonac.town",
-   "why": "water for the grinding: best tier T1, owned and unlocked (S1)",
+   "why": "water for the grinding, and nothing in it to take: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words"
+    "place_wealth:tsonac"
    ]
   },
   {
@@ -1487,11 +1669,17 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:02A2E3",
+     "count": 3,
+     "why": "swamp pads, put to steep in the morning"
+    }
+   ],
    "owner_faction": "tsonac.town",
-   "why": "water with something in it: best tier T1, owned and unlocked (S1)",
+   "why": "water with swamp pads steeping in it, for people who come to sleep near the Hist: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words"
+    "place_wealth:tsonac"
    ]
   },
   {
@@ -1523,9 +1711,9 @@
    "gold": 0,
    "items": [],
    "owner_household": "tsonac.household.CaravanHouse",
-   "why": "caravan water: best tier T1, owned and unlocked (S1)",
+   "why": "caravan water, and nothing in it to take: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
+    "place_wealth:tsonac",
     "person:tsonac.MV8RVX63EAJZQK0E5QBN24KG4M"
    ]
   },
@@ -1538,9 +1726,9 @@
    "gold": 0,
    "items": [
     {
-     "item": "Skyrim.esm:106E1A",
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:85C5A9",
      "count": 3,
-     "why": "fish, salted down"
+     "why": "eels, landed this morning"
     },
     {
      "item": "King of the Murkmire.esp:0FD88B",
@@ -1549,9 +1737,9 @@
     }
    ],
    "owner_household": "tsonac.household.QuayHouse",
-   "why": "eels, still wet: best tier T1, owned and unlocked (S1)",
+   "why": "eels, still wet, and fish for the inn: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
+    "place_wealth:tsonac",
     "person:tsonac.871Z6ERJKT3Q2MGT8KYR8EX5CK"
    ]
   },
@@ -1564,9 +1752,9 @@
    "gold": 0,
    "items": [],
    "owner_faction": "tsonac.town",
-   "why": "too tall for the counter: best tier T1, owned and unlocked (S1)",
+   "why": "a tall urn for sale, too tall for the counter: it stands empty: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words"
+    "place_wealth:tsonac"
    ]
   },
   {
@@ -1578,9 +1766,9 @@
    "gold": 0,
    "items": [],
    "owner_faction": "tsonac.town",
-   "why": "drinking water: best tier T1, owned and unlocked (S1)",
+   "why": "drinking water, and nothing in it to take: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words"
+    "place_wealth:tsonac"
    ]
   },
   {
@@ -1663,9 +1851,9 @@
    "gold": 0,
    "items": [],
    "owner_faction": "tsonac.town",
-   "why": "oak bark in water: best tier T1, owned and unlocked (S1)",
+   "why": "spent oak bark in tanning water: there is nothing in it to take: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words"
+    "place_wealth:tsonac"
    ]
   },
   {
@@ -1676,11 +1864,11 @@
    "tier": "T1",
    "gold": 0,
    "items": [],
-   "owner_household": "tsonac.household.QuayHouse",
-   "why": "the caller wets the mud from it: best tier T1, owned and unlocked (S1)",
+   "owner_household": "tsonac.household.RaftStore",
+   "why": "water the worm-caller wets the mud with, and nothing in it but the raft-master's spare key: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
-    "person:tsonac.871Z6ERJKT3Q2MGT8KYR8EX5CK"
+    "place_wealth:tsonac",
+    "person:tsonac.5KRPZWSTS23JQ59M0418DAFGXY"
    ]
   },
   {
@@ -1691,11 +1879,10 @@
    "tier": "T1",
    "gold": 0,
    "items": [],
-   "owner_household": "tsonac.household.MarketHomes",
-   "why": "brine: best tier T1, owned and unlocked (S1)",
+   "owner_faction": "tsonac.town",
+   "why": "brine, mixed and waiting for the next catch: nothing in it yet to take: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
-    "person:tsonac.WNX1GBYXT093KF3JK72HTQPYD5"
+    "place_wealth:tsonac"
    ]
   },
   {
@@ -1707,23 +1894,33 @@
    "gold": 0,
    "items": [
     {
+     "item": "Skyrim.esm:063B5F",
+     "count": 3,
+     "why": "clear resin, the dearest in the store"
+    },
+    {
      "item": "Skyrim.esm:034CD6",
      "count": 2,
-     "why": "linen to wrap goods in"
+     "why": "linen the resin is strained through"
     },
     {
      "item": "Skyrim.esm:0800E4",
-     "count": 4,
-     "why": "cord to tie them"
+     "count": 3,
+     "why": "cord to tie down the lids"
     }
    ],
    "lock": "Novice",
-   "owner_household": "tsonac.household.QuarryBunks",
+   "owner_household": "tsonac.household.SapSeller",
    "why": "the costly gums, locked: best tier T1, behind a Novice lock (S2)",
    "cites": [
-    "fill:words",
-    "person:tsonac.B5HC6DKJQKDZEFJX1F5PH6J13J"
-   ]
+    "place_wealth:tsonac",
+    "person:tsonac.HVTQPF69PJ5YEX7DP9ZSW7PE8Y"
+   ],
+   "key": {
+    "name": "Resin Store Chest Key",
+    "person": "tsonac.HVTQPF69PJ5YEX7DP9ZSW7PE8Y",
+    "why": "Huzt-Nakal boils the resin and works in this store"
+   }
   },
   {
    "ref": "LAY60EC44CEA0PLACE",
@@ -1731,15 +1928,36 @@
    "kind": "chest",
    "security": "S2",
    "tier": "T1",
-   "gold": 0,
-   "items": [],
+   "gold": 20,
+   "items": [
+    {
+     "item": "Skyrim.esm:09659C",
+     "count": 1,
+     "why": "the first stone-spell she copied without a mistake"
+    },
+    {
+     "item": "Skyrim.esm:03EAE0",
+     "count": 1,
+     "why": "for a long night of copying"
+    },
+    {
+     "item": "King of the Murkmire.esp:0AD638",
+     "count": 1,
+     "why": "her other pair of sandals"
+    }
+   ],
    "lock": "Novice",
    "owner_household": "tsonac.household.TreeMindersHall",
    "why": "all the pupil owns: best tier T1, behind a Novice lock (S2)",
    "cites": [
-    "fill:words",
+    "place_wealth:tsonac",
     "person:tsonac.EXEYEJMNA5NJ8Q4PJG95E8SF2Y"
-   ]
+   ],
+   "key": {
+    "name": "Pupil's Chest Key",
+    "person": "tsonac.EXEYEJMNA5NJ8Q4PJG95E8SF2Y",
+    "why": "everything Tsixa-Neel owns is in it"
+   }
   },
   {
    "ref": "LAY9157FF94F4PLACE",
@@ -1750,23 +1968,23 @@
    "gold": 0,
    "items": [
     {
-     "item": "Skyrim.esm:063B46",
-     "count": 1,
-     "why": "an amethyst"
-    },
-    {
-     "item": "King of the Murkmire.esp:0AD638",
-     "count": 1,
-     "why": "clean, and folded away"
+     "item": "King of the Murkmire.esp:27F427",
+     "count": 3,
+     "why": "a robe for each of the three elders"
     }
    ],
    "lock": "Apprentice",
-   "owner_household": "tsonac.household.MasonEast",
+   "owner_faction": "tsonac.town",
    "why": "the elders' robes for an oath day: best tier T2, behind an Apprentice lock (S2)",
    "cites": [
-    "fill:words",
-    "person:tsonac.9AA0SPF7DH3PEX9EBK3AD0HM7N"
-   ]
+    "place_wealth:tsonac",
+    "person:tsonac.AX7NQQ67SQ5D6T8SAMFR8WWCWF"
+   ],
+   "key": {
+    "name": "Oath Robes Chest Key",
+    "person": "tsonac.AX7NQQ67SQ5D6T8SAMFR8WWCWF",
+    "why": "Xaleeth-Kur is an elder of the council and takes the robes out for the other two"
+   }
   },
   {
    "ref": "LAY36674B57B9PLACE",
@@ -1777,28 +1995,38 @@
    "gold": 0,
    "items": [
     {
+     "item": "Skyrim.esm:03B97C",
+     "count": 1,
+     "why": "a silver ring, left by a mother from the hamlets"
+    },
+    {
      "item": "Skyrim.esm:0F5CAF",
      "count": 1,
-     "why": "a recipe worth having"
+     "why": "a recipe, left by a healer"
     },
     {
      "item": "Skyrim.esm:034CD6",
      "count": 2,
-     "why": "linen to wrap goods in"
+     "why": "white linen, given to wrap the roots"
     },
     {
      "item": "Skyrim.esm:0800E4",
      "count": 2,
-     "why": "cord to tie them"
+     "why": "dream cords, a knot for each dream"
     }
    ],
    "lock": "Apprentice",
-   "owner_household": "tsonac.household.DreamLodgings",
+   "owner_faction": "tsonac.town",
    "why": "gifts left for the tree, more than the plinths can carry: best tier T1, behind an Apprentice lock (S2)",
    "cites": [
-    "fill:words",
-    "person:tsonac.4MDJGQHEPG6KSBKM9PZQ8KY7Y3"
-   ]
+    "place_wealth:tsonac",
+    "person:tsonac.ZHTH9MTZNNPP9V1372VHBE413T"
+   ],
+   "key": {
+    "name": "Gift Chest Key",
+    "person": "tsonac.ZHTH9MTZNNPP9V1372VHBE413T",
+    "why": "the gifts are for the Hist, and Akeeta-Sul minds the Hist"
+   }
   },
   {
    "ref": "LAYC760A5420APLACE",
@@ -1819,11 +2047,11 @@
      "why": "dried fish"
     }
    ],
-   "owner_household": "tsonac.household.QuarryBunks",
-   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "owner_household": "tsonac.household.SapSeller",
+   "why": "vegetables and fish for the two who work here: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
-    "person:tsonac.B5HC6DKJQKDZEFJX1F5PH6J13J"
+    "place_wealth:tsonac",
+    "person:tsonac.HVTQPF69PJ5YEX7DP9ZSW7PE8Y"
    ]
   },
   {
@@ -1833,12 +2061,18 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
-   "owner_household": "tsonac.household.DreamLodgings",
-   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "items": [
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:04A97B",
+     "count": 4,
+     "why": "dried somnalius fronds, the leaf that brings sleep"
+    }
+   ],
+   "owner_faction": "tsonac.town",
+   "why": "the leaf that brings sleep, for dreamers who lie awake: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
-    "person:tsonac.4MDJGQHEPG6KSBKM9PZQ8KY7Y3"
+    "place_wealth:tsonac",
+    "person:tsonac.ZHTH9MTZNNPP9V1372VHBE413T"
    ]
   },
   {
@@ -1848,11 +2082,22 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "Journey to Baan Malur.esp:19D459",
+     "count": 2,
+     "why": "baked roots"
+    },
+    {
+     "item": "King of the Murkmire.esp:0FD88B",
+     "count": 1,
+     "why": "fried fish"
+    }
+   ],
    "owner_household": "tsonac.household.MasonWest",
-   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "why": "the cutters' midday meal, put where the stone dust cannot reach it: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
+    "place_wealth:tsonac",
     "person:tsonac.AYM5B4WC7T30M3Y2Q3P15G8X8B"
    ]
   },
@@ -1863,11 +2108,17 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "Skyrim.esm:0800E4",
+     "count": 4,
+     "why": "cut to length for mallet heads"
+    }
+   ],
    "owner_household": "tsonac.household.MasonWest",
-   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "why": "strips for binding the heads of mallets: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
+    "place_wealth:tsonac",
     "person:tsonac.AYM5B4WC7T30M3Y2Q3P15G8X8B"
    ]
   },
@@ -1878,11 +2129,17 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:213FC0",
+     "count": 5,
+     "why": "old coins the masons washed out of the rubble"
+    }
+   ],
    "owner_household": "tsonac.household.MasonEast",
-   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "why": "old coins from the cut, washed and counted: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
+    "place_wealth:tsonac",
     "person:tsonac.9AA0SPF7DH3PEX9EBK3AD0HM7N"
    ]
   },
@@ -1893,11 +2150,22 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:005C43",
+     "count": 2,
+     "why": "bread for the two who are cutting"
+    },
+    {
+     "item": "King of the Murkmire.esp:0FD88B",
+     "count": 1,
+     "why": "fried fish"
+    }
+   ],
    "owner_household": "tsonac.household.MasonEast",
-   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "why": "the masons' meal, carried down in the morning: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
+    "place_wealth:tsonac",
     "person:tsonac.9AA0SPF7DH3PEX9EBK3AD0HM7N"
    ]
   },
@@ -1908,11 +2176,27 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "Skyrim.esm:0E3C16",
+     "count": 1,
+     "why": "a pick for the hard course"
+    },
+    {
+     "item": "Skyrim.esm:0800E4",
+     "count": 3,
+     "why": "for lashing a split handle"
+    },
+    {
+     "item": "Skyrim.esm:03EADD",
+     "count": 1,
+     "why": "for a crushed hand"
+    }
+   ],
    "owner_household": "tsonac.household.MasonEast",
-   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "why": "the masons' tools and what they need when one of them is hurt, with a spare key under the tools: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
+    "place_wealth:tsonac",
     "person:tsonac.9AA0SPF7DH3PEX9EBK3AD0HM7N"
    ]
   },
@@ -1923,11 +2207,17 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 3,
+     "why": "dry torches for the walk back up"
+    }
+   ],
    "owner_household": "tsonac.household.MasonEast",
-   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "why": "torches for the stair, away from the damp: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
+    "place_wealth:tsonac",
     "person:tsonac.9AA0SPF7DH3PEX9EBK3AD0HM7N"
    ]
   },
@@ -1938,11 +2228,17 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
+   "items": [
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E1",
+     "count": 1,
+     "why": "black glass the Velothi builders set in the wall, broken by the cut"
+    }
+   ],
    "owner_household": "tsonac.household.MasonEast",
-   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "why": "chips of black glass from the old stonework: best tier T1, owned and unlocked (S1)",
    "cites": [
-    "fill:words",
+    "place_wealth:tsonac",
     "person:tsonac.9AA0SPF7DH3PEX9EBK3AD0HM7N"
    ]
   }
