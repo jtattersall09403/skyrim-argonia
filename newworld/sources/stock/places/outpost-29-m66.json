@@ -80,7 +80,11 @@
    "cites": [
     "place_give:outpost-29-m66/4",
     "place_encounter:outpost-29-m66/3"
-   ]
+   ],
+   "owner_exception": {
+    "ruling": "Combat is always paired with a reward in proportion to its difficulty (owner-bar)",
+    "why": "nobody of the watch owns it: it lies outside, beside the crocodile that killed the man, so it takes the reward band of that fight (D3, T3) and not the poor post's own ceiling"
+   }
   },
   {
    "ref": "LAY321D8F78E5PLACE",
