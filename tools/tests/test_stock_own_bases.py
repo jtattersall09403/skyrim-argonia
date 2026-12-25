@@ -47,7 +47,7 @@ def test_pack_statics_are_unique_own_keys_and_planned_as_model_statics():
                                                 "morrowind-hlaalu-architecture", "gkb-green-trees", "harvestables",
                                                     "strotis-stilt-house", "argonian-war-tails", "ama-argonian-mercenary-armor",
                                                     "histbone-bonewood-argonian-armors", "ayleid-ruins-building-kit",
-                                                    "jokerine-misc-resources", "king-of-the-murkmire", "mud-mother-grove"}
+                                                    "jokerine-misc-resources", "king-of-the-murkmire", "mud-mother-grove", "skyrim"}
     k = next(k for k in ps if k not in ob.KIT_STATICS)
     refs = [{"base": k}]
     rows = ob.plan_own(refs, lambda n: f"Argonia.esp:{abs(hash(n)) % 0xFFFFFF:06X}", "test-place")
@@ -83,3 +83,19 @@ def test_a_kits_own_chest_is_read_as_a_container_and_its_stock_copy_is_made_from
     rows = ob.plan_own(refs, lambda n: f"Argonia.esp:{n}", "test-place")
     assert [(r["kind"], r["fk"]) for r in rows] == [("container", f"Argonia.esp:{ob.own_copy(k)}")]
     assert refs[0]["base"] == "Argonia.esp:000001"
+
+
+def test_a_tool_that_leans_outdoors_is_a_static():
+    import json
+    from pathlib import Path
+    from tools.places import own_bases as ob
+    said = json.loads((Path(ob.__file__).parent / "placing" / "palettes_outdoors.json").read_text())
+
+    def tipped(n):
+        if isinstance(n, dict):
+            yield from ([n["base"]] if n.get("tip") and n.get("base") else [])
+            n = list(n.values())
+        for q in n if isinstance(n, list) else []:
+            yield from tipped(q)
+    got = set(tipped(said))
+    assert got and all(b in ob.PACK_STATICS and ob.PACK_STATICS[b]["model"].startswith("argonia/still/") for b in got)

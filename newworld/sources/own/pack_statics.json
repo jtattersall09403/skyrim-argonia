@@ -16707,5 +16707,39 @@
    ]
   ],
   "name": null
+ },
+ "ArgoniaOwn.esp:00C3E4": {
+  "edid": "ArgoniaStillShovel02",
+  "model": "clutter/common/shovel02.nif",
+  "pack": "skyrim",
+  "bounds": [
+   [
+    -12,
+    -5,
+    -52
+   ],
+   [
+    12,
+    5,
+    52
+   ]
+  ]
+ },
+ "ArgoniaOwn.esp:00C3E5": {
+  "edid": "ArgoniaStillPitchfork02",
+  "model": "clutter/common/pitchfork02.nif",
+  "pack": "skyrim",
+  "bounds": [
+   [
+    -11,
+    -2,
+    -52
+   ],
+   [
+    11,
+    2,
+    52
+   ]
+  ]
  }
 }

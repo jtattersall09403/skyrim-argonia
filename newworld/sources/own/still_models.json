@@ -27,7 +27,9 @@
   "Stroti/Stilthouse/Bratwurst.nif",
   "Stroti/Stilthouse/Meatloaf.nif",
   "Stroti/Stilthouse/PorkFillet.nif",
-  "Stroti/Stilthouse/Steak.nif"
+  "Stroti/Stilthouse/Steak.nif",
+  "clutter/common/shovel02.nif",
+  "clutter/common/pitchfork02.nif"
  ],
  "replaces": {
   "King of the Murkmire.esp:1655EB": "ArgoniaOwn.esp:00C3DE",

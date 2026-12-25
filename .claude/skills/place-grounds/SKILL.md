@@ -23,7 +23,8 @@ the city's own models is known to the run and never placed again. What follows i
 
 In a kit-built place what is fixed costs nothing to add: the build joins every plain static of a 20 m square into one model
 (`tools/places/joined.py`). So fill a space first with held statics (crates, racks, baskets, benches, tied goods), and
-choose a static over a movable or taken twin where no player would pick it up. Each fire, fern, shrub and loose good is drawn by
+choose a static over a movable or taken twin where no player would pick it up, and always for a tool that leans (a loose shovel slides as
+its cell loads and ends inside the sill it leant by). Each fire, fern, shrub and loose good is drawn by
 itself: set those where they are seen, and count the space with
 `python -m tools.kits.view_cost <place>` before it is handed over ([its whole cost](../place-kit-intake/SKILL.md)).
 

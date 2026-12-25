@@ -140,7 +140,7 @@
    "satchel": "Skyrim.esm:0FF20A",
    "anvil": "Skyrim.esm:01BCC2",
    "shovel": {
-    "base": "Skyrim.esm:0F5D06",
+    "base": "ArgoniaOwn.esp:00C3E4",
     "tip": [
      -10,
      0,
@@ -148,7 +148,7 @@
     ]
    },
    "pitchfork": {
-    "base": "Skyrim.esm:0F5D08",
+    "base": "ArgoniaOwn.esp:00C3E5",
     "tip": [
      -10,
      0,
