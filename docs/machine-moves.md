@@ -110,6 +110,12 @@ free; `TIDY_BUDGET_S=600` before it gives a hand run longer. Nobody has to ask f
 | A lane lands | `tooling/land.sh <worktree>` (every lane, a place lane too) | that lane's worktree and branch |
 | Free disk under a tenth of the disk (DISK_FLOOR_GB) | `tooling/job_guard.sh run`, before the job starts | worktrees and disk, never the bucket; at most every 20 minutes (`TIDY_AGAIN_MIN`), sooner once 1.5 GB more is gone or under 5 GB is free |
 
+Git's own clean-up is off (`gc.auto 0`, set by `tooling/worktree.sh` and by every tidy, so a new clone has it): it started
+inside whatever git command came next, and a landing waited on it. A tidy, above the disk floor or under it, that finds over
+6,700 loose objects starts `tooling/tidy.py gc` through the machine's admission and does not wait for it (89 s and 0.5 GB,
+2026-12-25). It lets an update of the play machine, a landing or a level end first, and prunes nothing younger than two
+weeks, since another worktree may be mid-commit. Its result is a line in `tidy.log`.
+
 Every deletion writes its line, with its time, to `~/.argonia/state/tidy.log`, however quietly the tidy ran.
 
 **The main tree is kept level by itself.** The main tree is the one the studio serves; `tooling/level_main.sh`

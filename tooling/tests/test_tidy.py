@@ -644,15 +644,44 @@ def test_transcripts_over_a_week_go_never_a_live_sessions(tmp_path):
     assert tidy.empty_dirs(pr) == [pr / "p/old/subagents", pr / "p/old"]
 
 
-def test_git_housekeeping_clears_the_gc_log_and_waits_for_a_rebase(repo):
+def test_gits_clean_up_runs_beside_the_tidy_never_inside_a_landing_or_an_update(repo):
+    """2026-12-25: git's automatic clean-up started inside a landing's level, which waited ten minutes on it."""
+    import fcntl
+    said, started = [], []
+    go = lambda: tidy.git_housekeeping(repo, False, said.append, start=lambda cmd, **k: started.append((cmd, k)))  # noqa: E731
+    go()
+    assert g(repo, "config", "gc.auto") == "0" and not started                 # few loose objects: only the setting
     (repo / ".git/gc.log").write_text("warning: There are too many unreachable loose objects")
-    (repo / ".git/rebase-merge").mkdir()
+    (repo / ".git/worktrees/x/rebase-merge").mkdir(parents=True)
+    go()
+    assert "mid-rebase" in said[-1]
+    (repo / ".git/worktrees/x/rebase-merge").rmdir()
+    with (repo / ".git/worktrees/x/land.lock").open("w") as held:
+        fcntl.flock(held, fcntl.LOCK_EX)
+        held.write("make land (pid 1"); held.flush()
+        assert tidy.git_waits(repo) is None                                    # a lane check is no landing
+        held.seek(0); held.write("land.sh (pid 1, "); held.flush()
+        go()
+        assert "land.lock is held" in said[-1]
+    write(tidy.STATE / "play-machine-updating", "")
+    go()
+    assert "update" in said[-1] and tidy.git_gc(repo, said.append, patience=-1) == 0   # asked again when its turn comes
+    assert (repo / ".git/gc.log").exists() and not started
+    (tidy.STATE / "play-machine-updating").unlink()
+    go()
+    assert started[0][0][-1] == "gc" and started[0][1]["start_new_session"]
+
+
+def test_gits_clean_up_leaves_a_young_object_no_commit_holds(repo):
+    (repo / ".git/gc.log").write_text("x")
+    sha = subprocess.run(["git", "-C", str(repo), "hash-object", "-w", "--stdin"], input="a lane is mid-commit", capture_output=True, text=True).stdout.strip()
     said = []
-    tidy.git_housekeeping(repo, False, said.append)
-    assert (repo / ".git/gc.log").exists() and "mid-rebase" in said[0]
-    (repo / ".git/rebase-merge").rmdir()
-    tidy.git_housekeeping(repo, False, said.append)
-    assert not (repo / ".git/gc.log").exists() and "done" in said[-1]
+    assert tidy.git_gc(repo, said.append) == 0 and "done in" in said[-1]
+    assert not (repo / ".git/gc.log").exists() and g(repo, "cat-file", "-p", sha) == "a lane is mid-commit"
+
+
+def test_the_worktree_tool_turns_gits_own_clean_up_off():
+    assert "config gc.auto 0" in (Path(tidy.__file__).parent / "worktree.sh").read_text()
 
 
 def test_nothing_but_stack_py_deletes_under_the_staged_mods(tmp_path, monkeypatch):

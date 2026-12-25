@@ -1136,29 +1136,81 @@ def _lanes(main: Path) -> list[dict]:
         return []
 
 
-def git_housekeeping(main: Path, dry: bool, log) -> None:
-    """The repository's own housekeeping, which `git gc --auto` gave up on (it leaves .git/gc.log and warns "too many
-    unreachable loose objects" until the log goes): the log removed and `git gc --prune=2.weeks.ago` run, when loose
-    objects pass git's own threshold or the log is there, and no tree is mid-rebase (safe with worktrees: every
-    worktree's HEAD, index and reflog count as reachable)."""
+def git_waits(main: Path) -> str | None:
+    """Why the repository's clean-up does not start now: an update of the play machine, a landing or a level at work, or a
+    tree mid-rebase. None: nothing is."""
+    import fcntl
     gd = main / ".git"
-    log_f = gd / "gc.log"
-    loose = 0
+    if (STATE / "play-machine-updating").exists():
+        return "an update of the play machine is under way"
+    for f in (gd / "land.lock", *sorted(gd.glob("worktrees/*/land.lock")), gd / "argonia-level.lock"):
+        # a lane check (`make land`) holds its worktree's lock too, for minutes, in one lane or another at most hours: it
+        # is no landing, and waited for the clean-up would never come
+        if f.exists() and (f.name != "land.lock" or f.read_text(errors="replace").startswith("land.sh")):
+            with f.open("a") as fh:
+                try:
+                    fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                except OSError:
+                    return f"{f.relative_to(gd)} is held"
+    mid = [d for d in (gd, *gd.glob("worktrees/*")) if (d / "rebase-merge").exists() or (d / "rebase-apply").exists()]
+    return f"{len(mid)} tree(s) mid-rebase" if mid else None
+
+
+def git_loose(main: Path) -> int:
     for ln in git(main, "count-objects", "-v", check=False).stdout.splitlines():
         if ln.startswith("count:"):
-            loose = int(ln.split()[1])
+            return int(ln.split()[1])
+    return 0
+
+
+def git_gc(main: Path, log, patience: float = 600) -> int:
+    """`git gc --prune=2.weeks.ago`, timed: no object younger than two weeks is deleted, since other worktrees may be
+    mid-commit; every worktree's HEAD, index and reflog count as reachable. Asked again here whether anything stands in the
+    way, as the machine's admission may have held it back since the tidy started it; a landing's seconds are waited out, up
+    to `patience` seconds, then the next tidy tries again. One at a time."""
+    import fcntl
+    STATE.mkdir(parents=True, exist_ok=True)
+    with (STATE / "git-gc.lock").open("a") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError:
+            return 0
+        till = time.monotonic() + patience
+        while why := git_waits(main):
+            if time.monotonic() > till:
+                log(f"git housekeeping waits: {why}")
+                return 0
+            time.sleep(2)
+        before, t = git_loose(main), time.monotonic()
+        (main / ".git/gc.log").unlink(missing_ok=True)
+        r = git(main, "gc", "--quiet", "--prune=2.weeks.ago", check=False)
+        log(f"git gc --prune=2.weeks.ago: {'done' if r.returncode == 0 else 'failed: ' + r.stderr.strip()[:200]} in "
+            f"{time.monotonic() - t:.0f} s ({before} loose objects before, {git_loose(main)} after)")
+        return r.returncode
+
+
+def git_housekeeping(main: Path, dry: bool, log, start=subprocess.Popen) -> None:
+    """The repository's own clean-up, done on purpose: git's automatic one is off (gc.auto 0), as it started inside
+    whatever git command came next and a landing waited on it. When the loose objects pass the number git's own would
+    start at (6,700, its default) or an earlier one left gc.log, `tidy.py gc` starts through the machine's admission in a
+    session of its own, so no tidy waits on it and no budget cuts it short."""
+    if not dry and git(main, "config", "gc.auto", check=False).stdout.strip() != "0":
+        git(main, "config", "gc.auto", "0")
+    loose, log_f = git_loose(main), main / ".git/gc.log"
     if loose < 6700 and not log_f.exists():
         return
-    mid = [d for d in (gd, *gd.glob("worktrees/*")) if (d / "rebase-merge").exists() or (d / "rebase-apply").exists()]
-    if mid:
-        log(f"git housekeeping waits: {len(mid)} tree(s) mid-rebase")
+    if why := git_waits(main):
+        log(f"git housekeeping waits: {why}")
         return
     if dry:
         log(f"would run git gc --prune=2.weeks.ago ({loose} loose objects{', and remove .git/gc.log' if log_f.exists() else ''})")
         return
-    log_f.unlink(missing_ok=True)
-    r = git(main, "gc", "--quiet", "--prune=2.weeks.ago", check=False)
-    log(f"git gc --prune=2.weeks.ago: {'done' if r.returncode == 0 else 'failed: ' + r.stderr.strip()[:200]} ({loose} loose objects before)")
+    heavy = HOME / ".argonia/bin/heavy"
+    STATE.mkdir(parents=True, exist_ok=True)
+    with (STATE / "git-gc.log").open("w") as out:
+        start([*([str(heavy)] if heavy.exists() else []), sys.executable, str(Path(__file__).resolve()), "gc"], cwd=main,
+              stdin=subprocess.DEVNULL, stdout=out, stderr=out, start_new_session=True)
+    log(f"git gc started beside this tidy ({loose} loose objects; its end is said in tidy.log)")
 
 
 def unnamed_sets(state: Path, now: float, days: float = 1) -> list[tuple[Path, str]]:
@@ -1633,8 +1685,11 @@ def main(argv=None) -> int:
     for name in ("landed", "remove"):
         p = sub.add_parser(name)
         p.add_argument("worktree")
+    sub.add_parser("gc", help="git's clean-up of the repository now, unless an update, a landing or a level is at work")
     a = ap.parse_args(argv)
     root = main_tree()
+    if a.cmd == "gc":
+        return git_gc(root, lambda s: (note(s), print(f"tidy: {s}", flush=True)))
     if a.cmd in ("landed", "remove"):
         wt = Path(a.worktree).resolve()
         w = next((w for w in worktrees(root) if w["path"] == wt), None)
@@ -1705,6 +1760,10 @@ def tidy(dry: bool, quiet: bool, disk_only: bool, bucket: bool, root: Path, budg
                 n += _size(p)
                 _rm(p)
                 note(f"deleted {p} ({what} over a week old)")
+        try:
+            git_housekeeping(root, False, note)   # not for room: too many loose objects slow every git command
+        except (RuntimeError, OSError) as e:
+            note(f"git housekeeping: not done ({e})")
         print(f"tidy: {before:.1f} GB free, above the floor of {FLOOR_GB:g} GB; "
               f"{n / 2**20:.0f} MB of week-old transcripts deleted ({time.monotonic() - t0:.1f} s)", flush=True)
         return 0
