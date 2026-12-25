@@ -4898,24 +4898,6 @@
    "never": false
   },
   {
-   "id": "HearthFires.esm:000B57",
-   "form_key": "000B57:HearthFires.esm",
-   "plugin": "HearthFires.esm",
-   "edid": "BYOHHouseInteriorPart206ShrineDibella",
-   "name": null,
-   "record": "MISC",
-   "item_kind_id": "clutter",
-   "value": 0,
-   "material": null,
-   "material_id": null,
-   "power_kind": null,
-   "power": null,
-   "stock_tier_id": "T1",
-   "enchanted": false,
-   "significant": true,
-   "never": false
-  },
-  {
    "id": "Here There Be Monsters - Curse of Cipactli.esp:0123BD",
    "form_key": "0123BD:Here There Be Monsters - Curse of Cipactli.esp",
    "plugin": "Here There Be Monsters - Curse of Cipactli.esp",

@@ -2664,14 +2664,6 @@
    "why": "laid out by the furnishing run: cards and dice, after the lamp should be out. Here: a cushion, a carved horn and a glove"
   },
   {
-   "id": "LAYE750347FB2PLACE",
-   "space": "Nine_1",
-   "item": "Skyrim.esm:1091DA",
-   "count": 1,
-   "owner_faction": "thorn.household.Nine",
-   "why": "laid out by the furnishing run: it shows whose room this is"
-  },
-  {
    "id": "LAY173D581437PLACE",
    "space": "OldKeep",
    "item": "Skyrim.esm:0CF8B1",
