@@ -58,7 +58,6 @@ def world(tmp_path, monkeypatch):
     monkeypatch.setattr(placemap, "DB", db)
     monkeypatch.setattr(placemap, "PLACES", places)
     monkeypatch.setattr(placemap, "MAPS", tmp_path / "maps")
-    monkeypatch.setattr(placemap, "stock_hash", lambda pid: "-")
     return tmp_path
 
 
@@ -89,10 +88,12 @@ def test_key_rebuilds_only_when_an_input_moves(world):
     assert placemap.ensure("tp", b, m)["rebuilt"]
     assert not placemap.ensure("tp", b, m)["rebuilt"]
     bj = b / "draft.tp" / "bundle.json"
-    bj.write_text(json.dumps({"stamp": {"key": "k2"}, "anchor": [0, 0, 0]}))   # the place's files changed
+    bj.write_text(json.dumps({"stamp": {"key": "k2"}, "anchor": [0, 0, 0]}))   # made again, the same in all a map shows
+    assert not placemap.ensure("tp", b, m)["rebuilt"]
+    _w(b / "draft.tp" / "paths.jsonl", [])   # the place's files changed
     assert placemap.ensure("tp", b, m)["rebuilt"]
     assert not placemap.ensure("tp", b, m)["rebuilt"]
-    _w(placemap.DB / "travel_stop.jsonl", [{"place_id": "x", "travel_mode_id": "boat"}])   # the database changed
+    (m / "seen" / "tp.json").unlink()   # nothing says what the map was drawn from
     assert placemap.ensure("tp", b, m)["rebuilt"]
 
 
@@ -134,3 +135,171 @@ def test_a_jail_row_is_read_by_its_room():
     from tools.places import placemap
     assert placemap.jail_space({"kind": "crime", "jail": {"space": "Custody", "bed": "t.bed"}}) == "Custody"
     assert placemap.jail_space({"kind": "crime", "jail": None}) is None
+
+
+# ---------- the Atlas page draws only the places that changed (map_page.place_maps) ----------
+
+def _rows(p):
+    return [json.loads(x) for x in p.read_text().splitlines()]
+
+
+@pytest.fixture()
+def atlas(world, monkeypatch):
+    """Two drafted places on made-up ground, `tp` by the road from Far Town and `tq` far off by a road from Near Town;
+    `run()` makes the page's maps and gives the places drawn and each served file's bytes."""
+    import shutil
+
+    from tools.ingame import walkfilm
+    from tools.newworld import map_page, stills
+    from tools.places import draft_bundle
+    from tools.places.studio import held
+    b, db, places = world / "bundles", placemap.DB, placemap.PLACES
+    words = {"tp": "a stall", "tq": "a cart"}   # of each place's gives
+    shape.register("t/shed.nif", _box(0, 0, 400, 400).reshape(-1, 3), np.arange(36).reshape(-1, 3))
+    shutil.copytree(b / "draft.tp", b / "draft.tq")
+    for f in (b / "draft.tq").rglob("*.jsonl"):
+        f.write_text(f.read_text().replace("tp.", "tq.").replace("10000, 10000", "90000, 10000").replace("lhouse", "shed"))
+    _w(db / "place.jsonl", _rows(db / "place.jsonl") + [{"id": "tq", "name": "Second", "world_x": 90000, "world_y": 10000, "summary": "s"},
+                                                        {"id": "near", "name": "Near Town", "world_x": 90400, "world_y": -20000}])
+    _w(db / "road_node.jsonl", _rows(db / "road_node.jsonl") + [{"id": "c", "kind": "place", "place_id": "near"}, {"id": "d", "kind": "end"}])
+    _w(db / "road.jsonl", _rows(db / "road.jsonl") + [{"id": "r2", "road_class_id": "minor", "from_node_id": "c", "to_node_id": "d"}])
+    _w(db / "road_vertex.jsonl", _rows(db / "road_vertex.jsonl")
+       + [{"road_id": "r2", "seq": i, "world_x": 90400, "world_y": y} for i, y in enumerate(range(-2000, 9800, 400))])
+    (places / "tq").mkdir()
+    for pid in ("tp", "tq"):
+        (places / pid / "place.json").write_text(json.dumps({"place_id": pid}))
+        (places / pid / "ledger.jsonl").write_text("")
+        ground = b / f"ground.{pid}"
+        (ground / "spaces" / "exterior").mkdir(parents=True)
+        (ground / "bundle.json").write_text(json.dumps({"bundle_id": f"ground.{pid}"}))
+        (ground / "spaces" / "exterior" / "terrain.json").write_text(json.dumps({"cells": [
+            {"cell": [x, y], "water": {"height": 5}} for x in range(-2, 28) for y in range(-2, 8)]}))
+    monkeypatch.setattr(placemap, "BUNDLES", b)
+    monkeypatch.setattr(map_page, "OUT", world / "page")
+    monkeypatch.setattr(map_page.f, "REPO", world / "repo")
+    (world / "repo" / "newworld").mkdir(parents=True)
+    (world / "repo" / "newworld" / "places").symlink_to(places)
+    web = world / "repo" / "tools" / "places" / "studio" / "web"
+    for f in ("js/placemap.js", "css/placemap.css"):
+        (web / f).parent.mkdir(parents=True)
+        (web / f).write_text("")
+    monkeypatch.setattr(map_page, "committed_at", lambda *a: "2026-12-25T00:00:00Z")
+    monkeypatch.setattr(stills, "build", lambda *a: {"places": []})
+    monkeypatch.setattr(walkfilm, "copy_latest", lambda *a: {})
+    monkeypatch.setattr(held, "unfinalised", lambda *a: None)
+    monkeypatch.setattr(draft_bundle, "build", lambda pid: None)
+    monkeypatch.setattr(placemap, "service_words", lambda pid, people: {None: words[pid]})
+    drawn, build = [], placemap.build
+    monkeypatch.setattr(placemap, "build", lambda pid, *a: (drawn.append(pid), build(pid, *a))[1])
+
+    def run():
+        drawn.clear()
+        got = map_page.place_maps()
+        assert sorted(got) == ["tp", "tq"]
+        return list(drawn), {p: (world / "page" / "places" / f"{p}.json").read_bytes() for p in got}
+    run.words = words
+    return run
+
+
+def test_the_page_draws_nothing_when_nothing_changed_and_serves_the_same_bytes(atlas, monkeypatch):
+    drawn, first = atlas()
+    assert drawn == ["tp", "tq"]
+    kept = atlas()
+    assert kept == ([], first)
+    ensure = placemap.ensure
+    monkeypatch.setattr(placemap, "ensure", lambda pid: ensure(pid, force=True))
+    assert atlas() == (["tp", "tq"], first)   # drawn again whole, each file is byte for byte the kept one
+
+
+def test_the_page_draws_the_one_place_that_changed(atlas, world):
+    first = atlas()[1]
+    f = world / "bundles" / "draft.tq" / "spaces" / "exterior" / "refs.jsonl"
+    f.write_text(f.read_text().replace("90000, 10000", "90000, 10100"))
+    drawn, now = atlas()
+    assert drawn == ["tq"] and now["tp"] == first["tp"] and now["tq"] != first["tq"]
+    assert atlas() == ([], now)
+
+
+def test_the_page_draws_every_place_when_the_drawing_code_changed(atlas, monkeypatch):
+    atlas()
+    code = dict(placemap._CODE)
+    f = "tools/places/placemap.py"
+    monkeypatch.setattr(placemap, "_CODE", {**code, f: code[f] + b"\n# a remark\n"})
+    assert atlas()[0] == []
+    monkeypatch.setattr(placemap, "_CODE", {**code, f: code[f] + b"\nNEW = 1\n"})
+    assert atlas()[0] == ["tp", "tq"]
+
+
+def test_a_map_drawn_from_files_since_put_back_is_drawn_again(atlas):
+    """What `force=True` was for: out/ holds a map drawn from edits that were never committed."""
+    first = atlas()[1]
+    f = placemap.PLACES / "tp" / "place.json"
+    was = f.read_text()
+    f.write_text(json.dumps({"place_id": "tp", "draft": {"squares": [{"name": "Market", "at": [1, 2], "r": 3}]}}))
+    placemap.ensure("tp")   # the studio draws the working tree
+    f.write_text(was)
+    assert atlas() == (["tp"], first)
+
+
+def _change(table, where, **new):
+    p = placemap.DB / f"{table}.jsonl"
+    _w(p, [{**r, **new} if all(r.get(k) == v for k, v in where.items()) else r for r in _rows(p)])
+
+
+def test_of_the_worlds_tables_only_the_rows_a_map_shows_draw_it(atlas):
+    atlas()
+    _change("place", {"id": "tq"}, summary="written again")          # no map shows a summary
+    assert atlas()[0] == []
+    _change("place", {"id": "tq"}, name="Renamed")                   # its own name
+    assert atlas()[0] == ["tq"]
+    _change("place", {"id": "far"}, name="Farther Town")             # the town the road by tp comes from
+    assert atlas()[0] == ["tp"]
+    _change("road_vertex", {"road_id": "r2", "seq": 3}, world_x=90450)
+    assert atlas()[0] == ["tq"]
+    _w(placemap.DB / "road.jsonl", _rows(placemap.DB / "road.jsonl") + [{"id": "r9", "from_node_id": "x", "to_node_id": "y"}])
+    _w(placemap.DB / "road_vertex.jsonl", _rows(placemap.DB / "road_vertex.jsonl")
+       + [{"road_id": "r9", "seq": i, "world_x": 500000 + i, "world_y": 0} for i in range(3)])   # a road near neither
+    assert atlas()[0] == []
+
+
+def test_a_new_road_into_reach_draws_the_place(atlas):
+    atlas()
+    _w(placemap.DB / "road_vertex.jsonl", _rows(placemap.DB / "road_vertex.jsonl")
+       + [{"road_id": "r9", "seq": i, "world_x": 12000 + i * 100, "world_y": 9000} for i in range(3)])
+    assert atlas()[0] == ["tp"]
+
+
+def test_a_mesh_the_ground_and_the_words_draw_the_places_that_show_them(atlas, world, monkeypatch):
+    ids = {"t/lhouse.nif": "a", "t/shed.nif": "b"}
+    monkeypatch.setattr(shape, "_made_from", lambda m: ids.get(m))
+    atlas()
+    ids["t/shed.nif"] = "c"                                          # another mesh under the same name
+    assert atlas()[0] == ["tq"]
+    g = world / "bundles" / "ground.tp" / "spaces" / "exterior" / "terrain.json"
+    g.write_text(g.read_text().replace('"height": 5', '"height": 90'))
+    assert atlas()[0] == ["tp"]
+    atlas.words["tq"] = "a barrow"                                   # the record's give, said another way
+    assert atlas()[0] == ["tq"]
+    monkeypatch.setattr(placemap, "quest_words", lambda pid: {"q/x": {"name": pid}} if pid == "tp" else {})
+    assert atlas()[0] == ["tp"]
+    monkeypatch.setattr(placemap, "thresholds", lambda pid: [[90400, 9000]] if pid == "tq" else [])
+    assert atlas()[0] == ["tq"]
+    assert atlas()[0] == []
+
+
+def test_a_mesh_changed_under_its_name_is_traced_afresh(world):
+    """A studio left running holds the shapes it has read: a structure whose file changed is read again."""
+    before = placemap.footprint("t/lhouse.nif")["area"]
+    shape.register("t/lhouse.nif", _box(0, 0, 200, 200).reshape(-1, 3), np.arange(36).reshape(-1, 3))
+    assert placemap.footprint("t/lhouse.nif")["area"] < before / 3
+
+
+def test_a_stops_destinations_are_its_routes_then_the_places_its_service_names(world):
+    _w(placemap.DB / "travel_stop.jsonl", [{"place_id": "tp", "travel_mode_id": "boat", "travel_operator_id": "raft-master"}])
+    _w(placemap.DB / "travel_route.jsonl", [
+        {"from_place_id": "far", "to_place_id": "tp", "travel_mode_id": "boat", "fare": 15, "hours": 1, "distance_m": 2450},
+        {"from_place_id": "tp", "to_place_id": "far", "travel_mode_id": "coach", "fare": 9}])
+    who, dests = placemap.stop_of("tp", "boat", ["far", "nowhere"])
+    assert who == "raft-master"
+    assert dests == [{"to": "far", "name": "Far Town", "fare": 15, "hours": 1, "km": 2.5, "at": [10400.0, -20000.0]},
+                     {"to": "nowhere", "name": "nowhere", "fare": None, "hours": None, "km": None, "at": None}]
