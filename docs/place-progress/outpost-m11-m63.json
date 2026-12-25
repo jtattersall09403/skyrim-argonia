@@ -1,7 +1,7 @@
 {
  "place": "outpost-m11-m63",
- "at": "2026-12-25T04:25:42Z",
- "by": "a367b2599458e6546",
+ "at": "2026-12-25T11:38:54Z",
+ "by": "Highwater place-drafter",
  "items": {
   "outside": {
    "pct": 92,
@@ -39,24 +39,28 @@
    "at": "2026-12-25T04:25:42Z"
   },
   "ground": {
-   "pct": 85,
-   "why": "patched; laid again from the new hand-over",
-   "at": "2026-12-24T23:23:18Z"
+   "pct": 100,
+   "why": "reach yes from the road to every leaf, the hole and the basket line; streets, clear, land and footing rules 0",
+   "from": "~/.argonia/jobs/hw-f4.log:1",
+   "at": "2026-12-25T11:38:54Z"
   },
   "records": {
    "pct": 100,
-   "why": "record form check: no fault",
-   "at": "2026-12-24T23:23:18Z"
+   "why": "record form check no fault, promises pass, serves 0 faults",
+   "from": "~/.argonia/jobs/hw-f4.log:1",
+   "at": "2026-12-25T11:38:54Z"
   },
   "law": {
-   "pct": 30,
-   "why": "the Owing's spots are written; its chest and the jail step come next",
-   "at": "2026-12-25T04:25:42Z"
+   "pct": 100,
+   "why": "the Owing: work, return, sleeping spot and stolen goods chest built; no jail; jail rule 0",
+   "from": "~/.argonia/jobs/hw-f4.log:1",
+   "at": "2026-12-25T11:38:54Z"
   },
   "build": {
-   "pct": 80,
-   "why": "records=100",
-   "at": "2026-12-25T04:25:42Z"
+   "pct": 100,
+   "why": "game files built from this tree, build check every rule 0, 42 spots of 42 on the walking mesh (job hw-f4)",
+   "from": "~/.argonia/jobs/hw-f4.log:1",
+   "at": "2026-12-25T11:38:54Z"
   }
  }
 }

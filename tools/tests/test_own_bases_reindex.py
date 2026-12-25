@@ -75,3 +75,24 @@ def test_a_base_of_ours_with_no_row_is_refused_at_the_plan():
     from tools.places import own_bases
     with pytest.raises(ValueError, match="no row of ours makes ArgoniaOwn.esp:0FFFFF"):
         own_bases.plan_own([{"base": "ArgoniaOwn.esp:0FFFFF"}], lambda n: "P:" + n, "camp")
+
+
+def test_a_static_of_ours_copies_a_record_of_the_model_its_row_shows():
+    """The studio draws the row's own model and the game the copied record's: a wrong copy key stood a 24 m mud tower
+    where the studio showed Highwater's boat."""
+    from tools.places.draft import io
+    if not io.CATALOGUE.exists():
+        pytest.skip("no asset catalogue on this machine")
+    rel = lambda m: m.lower().replace("\\", "/").removeprefix("meshes/")
+    rows = io.catalogue_bases({s["copy"] for s in O.STATICS.values() if s.get("copy")})
+    wrong = [(k, s["copy"]) for k, s in O.STATICS.items() if s.get("copy") and s.get("model") and s["copy"] in rows
+             and rel(rows[s["copy"]]["model"]) != rel(s["model"])]
+    assert wrong == []
+
+
+def test_a_static_over_a_model_only_pack_is_made_from_its_model_with_its_swaps():
+    refs = [{"id": "p.BOAT", "base": O.PLAIN_BOAT}]
+    rows = O.plan_own(refs, lambda n: f"ArgoniaNWPlaces.esp:{abs(hash(n)) % 0xFFFFFF:06X}", "p")
+    boat = next(r for r in rows if r["edid"].startswith("ArgoniaPlainBoat"))
+    assert boat["kind"] == "modelstatic" and boat["model"] == O.STATICS[O.PLAIN_BOAT]["model"] and "copy" not in boat
+    assert boat["swaps"][0][:2] == ["Shipwoodside-carved", 0] and refs[0]["base"] == boat["fk"]

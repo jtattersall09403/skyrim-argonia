@@ -28,8 +28,9 @@ frogs and slaughterfish; spaces furnished by code (density: none under); talk; t
 - The law is the native Owing: cleaning the night lines' catch at the gutting stone; its chest stands outside the flower.
 - The map marker is Settlement's, not Camp's: no tent stands here now.
 
-**Per cent, 25 Dec 05:00** (the bar is 90): record 100; outside 92; cave and house 90; ground 90; furnishing 90; people
-and days 92; law 90; stock 95; talk 100; quest 2's spots 95; doors 90; walking mesh 95. On main since 36ca028e04.
+**Per cent, 25 Dec 12:00.** Ground, build and walking mesh, records, law: 100 (whole draft check PASS, every rule 0; the law
+is the Owing: work, return, sleeping spot, chest). Outside 92; cave and house 90; furnishing 90: no further built work, by
+his word of 25 December. People, talk, stock and quest 2's spots are stated by the people role.
 
 **Checks, 25 Dec.** Reach: yes from the road to the shoot, each leaf's end, the hole, the basket line; in the cavern from
 the door to the beach, the porch, the cutter's spot, seat and satchel. People: 42 spots of 42 on the mesh. View cost

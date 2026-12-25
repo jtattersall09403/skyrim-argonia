@@ -288,7 +288,7 @@ BOAT_SIDE, PLAIN_BOAT = f"{PLUGIN}:000C20", f"{PLUGIN}:000C21"
 TEXTURE_SETS[BOAT_SIDE] = {"edid": "ArgoniaBoatSidePlain",
                            "diffuse": "textures/bstamriel/dungeons/ships/breticships/shipbreticwoodside01.dds",
                            "normal": "textures/bstamriel/dungeons/ships/breticships/shipbreticwoodside01_n.dds"}
-STATICS[PLAIN_BOAT] = {"edid": "ArgoniaPlainBoat", "copy": "Black Marsh.esm:1CE8D8", "own": True,
+STATICS[PLAIN_BOAT] = {"edid": "ArgoniaPlainBoat", "own": True,   # no "copy": a model-only pack has no record
                        "model": "BSTamriel/dungeons/ships/Breticships/shipbreticRennenboat01.nif",
                        "bounds": [[-127, -351, -45], [175, 351, 523]],
                        "swaps": [["Shipwoodside-carved", 0, BOAT_SIDE]]}
@@ -777,7 +777,10 @@ def plan_own(refs: list[dict], ids, place_id: str) -> list[dict]:
                 out.append({"kind": "txst", "fk": fk[tk], "edid": f"{t['edid']}_{tag}", "diffuse": t["diffuse"]}
                            | ({"normal": t["normal"]} if t.get("normal") else {}))
         fk[k] = ids(f"stat:own:{k}")
-        out.append({"kind": "static", "fk": fk[k], "edid": f"{s['edid']}_{tag}", "copy": s["copy"]}
+        # a static over a model-only pack's mesh has no record to copy: a plain static of that model, its swaps on it
+        head = ({"kind": "static", "copy": s["copy"]} if s.get("copy")
+                else {"kind": "modelstatic", "model": s["model"], "bounds": s["bounds"]})
+        out.append({**head, "fk": fk[k], "edid": f"{s['edid']}_{tag}"}
                    | ({"clear": fk[s["clear"]]} if s.get("clear") else {})
                    | ({"reindex": s["reindex"]} if s.get("reindex") else {})
                    | ({"swaps": [[sh, ix, fk[t]] for sh, ix, t in s["swaps"]]} if s.get("swaps") else {}))
