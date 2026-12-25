@@ -122,12 +122,14 @@ def worn(A: np.ndarray, near: np.ndarray, least: np.ndarray | float = DRY) -> np
 def standing(places: list[str], spots: list[tuple]) -> np.ndarray:
     """The places' own outdoor pieces round the spots (a rope bridge's end, a tent, a hearth), by their triangles, in vertices:
     the ground at their feet stands as it is. Plants and rocks are not counted; they are seated again."""
+    from tools.newworld.place.openpad import BANKS
     from tools.places import xform
     from tools.places.build import jsonl
     from tools.places.draft.io import catalogue_bases
     from tools.places.look.outline import model_tris
     rows = [r for p in places for r in jsonl(ROOT / "newworld" / "places" / p / "spaces" / "exterior" / "refs.jsonl")
-            if r.get("pos") and not r.get("removed") and not r.get("kit") and r.get("kind") not in ("plant", "tree", "marker", "light")]
+            if r.get("pos") and not r.get("removed") and not r.get("kit") and r.get("kind") not in ("plant", "tree", "marker", "light")
+            and r.get("layout") != BANKS]
     rows = [r for r in rows if any(math.dist(r["pos"][:2], s[:2]) < s[2] + 2048 for s in spots)]
     bases, pts = catalogue_bases({r["base"] for r in rows}), [np.zeros((0, 2), int)]
     for r in rows:
@@ -178,6 +180,7 @@ def laid_back(A: np.ndarray, near: np.ndarray, spot: np.ndarray) -> np.ndarray:
         return np.zeros(A.shape)
     d = nd.distance_transform_edt(~wet) * STEP
     top = np.maximum(WATER + LOW, WATER + LOW + math.tan(math.radians(PITCH)) * (d - STEP))
+    top = np.where(strips(A), np.maximum(top, CREST), top)       # dry ground between two waters stays that high
     return np.where(~wet & spot & (near >= APRON) & (top < A), np.floor((top - A) / 8) * 8, 0.0)
 
 
