@@ -66,7 +66,6 @@ plan's reason is written in the plan, none unaccounted.
   with no opening (a mud dome, a root cave) is lit by its fixtures alone.
 - The mud hut's amber panes (`MudHutWindow01`, `MudHutWindow02`) carry a back-light map and glow by day as by night:
   use them small and sparingly, in a wall, never as a roof dome.
-- A guard's torch is stock (`place-stock`).
 
 ## A fork by night
 
@@ -157,15 +156,14 @@ A fire is one set, laid and checked whole (`tools/places/draft/fires.py`):
 - **Stands clear of it.** Every spot a person takes by a fire (a warm-hands or sitting marker, a watch's patrol
   point, a work or routine spot, a quest person's spot) stands 56 units (0.8 m) clear of the hearth's stones and
   logs, measured from its real triangles, never inside the ring; nearer, the game stands them in the fire
-  (`fires.stand_faults`, in `draft check`).
+  (`fires.stand_faults`, in `draft check`). The cook at her pot stands at its own marker (below).
 - **The light and the embers.** The light at the flame's measured pair offset (`light_pairs.json`), the embers'
   sound at the flame. A fire pit's light or embers with nothing burning is no fire.
 - **What cooks, the Skyrim way.** A cooking pot is made to hang (`SpitPotOpen01` is hinged to its hook), so it hangs over its own
   fire, indoors and out, never beside one and never on a floor or a table, a great pot too; a room with no fire has a bin or a jar in
   its place. Skyrim hangs it on its spit over a
   small fire on a flat stone under the pot's bowl (CookingSpitSm01 over CookingStone01, `FXfireWithEmbersLight` at
-  0.6, 24 over the stones, under the bowl of 37 of its pots), often beside the camp's big fire or a
-  hall's fireplace; a fire spit stands over its camp fire. Ours is the same with the narrow Argonian stand over the same CookingStone01, at
+  0.6, 24 over the stones, under the bowl of 37 of its pots), and that cook fire often stands near the camp's big fire or a hall's fireplace; a fire spit stands over its camp fire. Ours is the same with the narrow Argonian stand over the same CookingStone01, at
   0.68 so that the stone lies between the stand's legs (the stand is iron alone, whatever its editor id says): `fires.cook_fire` lays the stand and the pot on one origin, the spot where the cook stands (the pot's
   furniture marker is its origin, facing the bowl 46 ahead, entered from behind), and the small flame on the stone
   under the bowl with its light and embers. A cook's work stop is the pot itself (`at.ref`), so she stands at its
@@ -191,5 +189,5 @@ beside it, and a standing lamp (a brazier) with a foot on nothing, by its real t
 tested by the lamp's feet, not as a fire. A kit's fire is tested by what lies under its bed, whatever model that is
 part of: the bed within 6 units of the surface, and its rim held all round or hidden by the wall or rim it meets,
 and nothing over it lower than its flame. A place's `cooks_owed.jsonl` lists the pots and fires its own agent
-still owes to the Skyrim way: relay each with `fires.cook_fire` and strike its row; the check says a row whose pot is
-relaid.
+still owes to the Skyrim way: lay each again (`cook_fire` in
+`tools/places/draft/fires.py`) and strike its row; the check names a row whose pot is laid right.

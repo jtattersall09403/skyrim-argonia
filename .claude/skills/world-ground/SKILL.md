@@ -17,8 +17,9 @@ in a place's `land.jsonl` form with an id and a reason:
     {"id": "patch.0001", "by": "agent", "why": "...", "cell": [cx, cy], "verts": [[row, col, dz], ...]}
 
 `row` counts from the cell's south edge and `col` from its west edge (0 to 32); `dz` is in game units added to the base's
-height. The `ground-patch` stage lays every row over the base's land each time, never over another patch's output, and only
-in the cells the row reaches, so removing a row returns its cells to the base. It runs, then `esm`, and nothing before them.
+height with the relief layer's. The `ground-patch` stage lays every row afresh each time, never over an earlier run's output, and only in the
+cells the row reaches, so removing a row returns its cells to what they were. No base stage runs; `rebuild.sh plan` names the stages that
+follow (the road bed, the relief's paint and the walking mesh read the patched land, then `esm`).
 
 ## The relief layer
 
@@ -41,8 +42,8 @@ its rows, only in the cells it lifts.
      degrees is dark rock alone (`rock`, `rock2`): the base's own rock mix carries `rock_grass`, a red-brown clay that reads
      as dirt on a steep face, so a rock count names only the bare rocks.
   4. `ecology-patch` places the creatures again on the new heights.
-- **Trying it on a copy.** A copy of `out/newworld` has `heightmap` in its `plugin/land/manifest.json` rewritten to the
-  copy, or the readers read the real world.
+- **Trying it on a copy.** In a copy of `out/newworld`, rewrite `heightmap` in `plugin/land/manifest.json` to the copy, or the
+  readers read the real world.
 - **Measuring the paint.** Read the final rows (`plugin/patch/tex/`, the base's `plugin/tex/` only where no patch row
   exists), decoded with the quadrant rows flipped to north-up; the base's rows show the base's ground.
 - **What its cover must show:** the rock share on relief vertices over 45 degrees is at least the unchanged ground's own;
@@ -60,4 +61,4 @@ shrubs, a bare top dressed as its neighbours) is a row of `newworld/sources/cach
   the stack lacks is not laid.
 - A container is a record of ours made by the writer from a marsh container's model, with the row's fixed goods, worth
   within the cell band's tier, nothing Nordic.
-- `python -m tools.newworld.caches check` reads them back from the world file.
+- `python -m tools.newworld.caches check` judges the laid rows; `caches readback` reads them back from the world file.

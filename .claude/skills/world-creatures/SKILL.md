@@ -24,19 +24,19 @@ Every row names `why` and `by`; a `swap` or `remove` may name `cells` to act the
 | `replace` | `cells` | those cells placed again by the placer's rules (the cells a place change touched); every earlier row is then applied again inside them, and outside them may only add what was not there | `patch.py` |
 | `relabel` | `kind`, `hostile`, optional `base` | every creature of that kind (of that one record only, with `base`) counted hostile or calm (How a creature behaves, below) | `patch.py` |
 | `thicken` | | the countryside's calm animals at the province's own density: each cell short of Skyrim's calm animals per cell of its like class, times its habitat's ratio, is given groups of its region's own calm kinds; every creature is kept, clear of roads and places; every calm kind a region's plan gives is placed there at least once | `thicken.py` |
-| `unhide` | | every calm walking kind stands where a walker sees it, on open ground of its habitat lower than itself, by its bindings row's measured `stands`; `thicken` keeps the same rule. It reads the grass's median blade, since the tall blades of our grass would empty the grass country onto bald patches | `seen.py` |
+| `unhide` | | every calm walking kind stands where a walker sees it, on open ground of its habitat lower than itself, by its bindings row's measured `stands`; `thicken` keeps the same rule. Both measure cover by the grass's median blade, never its tallest | `seen.py` |
 | `approach` | `places: "built"` | a built place's own wild life round its ways in and along the roads near it, at the surrounding country's density, Skyrim's village counts the floor: insects and birds as critter spawners only, a bird critter at every way in; no actor its people would fight, no wild animal inside a town, and no hostile near a way in or on any held cell of a place held since the creatures were laid | `approach.py`, `foes.own_ground` |
 | `swarm` | `per: 4, hist: 5, ring: [3, 14], cap: 12` | every torchbug spot of the wilds grown to a swarm within the night spawner's leash | `swarm.py` |
-| `landing` | `marker`, `spawners`, `per` | that many landing markers round every critter of those spawner records, each its `lift` above the ground at its own spot (over water, above the surface), in `ecology/landing`: flying insects die at once with no plant of Skyrim's list or landing marker in reach | `patch.py` |
+| `landing` | `marker`, `spawners`, `per`, optional `ring` [near, far], `lift` (units) | that many landing markers round every critter of those spawner records, each its `lift` above the ground at its own spot (over water, above the surface), in `ecology/landing`: flying insects die at once with no plant of Skyrim's list or landing marker in reach | `patch.py` |
 | `relook` | | every placed hostile person drawn from a look whose winning record (the load order's last override) is Unaggressive, or is a test actor of Skyrim's, redrawn from its group's looks in place | `looks.py` |
 | `foes` | | the main quest's ways through D1 and D2 given D1 encounters of animals and minor monsters (a ford, a nest; people or the dead only from a lore group whose `npc_encounters.json` row gives `on_ways` with its local reason), within reach of the way at Skyrim's number a km along its roads, 69 m from anything a place built | `foes.py` |
 | `foes` | `mode: "spacing"` | every road, path and stretch of open land of bands D1 to D5 given encounters of the same kinds at the cell's band, so a traveller meets one at the band's spacing (`newworld/sources/encounter_spacing.json`) | `foes.py` |
 
-**The order of the rows.**
+**The order of the rows**, from the top of the file down:
 
 1. An `approach` row stands before the `landing` row, so its insects get their landing markers.
-2. A `remove` row stands just before the first `foes` row, below every row that shares animals out: above one it moves the
-   animals of cells far off, and the lane fails it. One that takes nothing out is named wrong and fails too.
+2. A new `remove` row stands after every row that shares animals out and just before the first `foes` row: earlier than a sharing row it moves
+   the animals of cells far off, and the lane fails it. One that takes nothing out is named wrong and fails too.
 3. A `foes` row stands last, and its laying stays in `tools/newworld/ecology/waylay.py`, never in a module an earlier row reads, so the
    stage's prefix cache serves every row before it and a change of the foes reruns their rows alone.
 

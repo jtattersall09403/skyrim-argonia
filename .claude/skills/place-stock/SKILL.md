@@ -186,6 +186,8 @@ a trader sells first what the place itself makes, and each household keeps the t
   Last it puts in what the room's programme gives the player: a `treasure` locks the best of the tool's chests in the
   room with the lock the give's words say (an Apprentice's where they say none), and a `skill-book` that lies nowhere in
   the room goes into the best one. A book a poor household may not own by its band is laid by hand as a loose thing.
+- Only a chest nothing in play opens by hand stands under the floor, out of sight, at Skyrim's depth (60 to 320 units); its row
+  carries `unseen: true`, which the studio labels "hidden stock chest (not seen in game)" and the place map leaves out.
 - A container is keyed by its space and its ref: houses copied from one source share ref ids, so each row names its `space` and one row is written per space.
 - A household has one store, its best-kept container, at the head's band. Its other containers keep their set
   dressing only.

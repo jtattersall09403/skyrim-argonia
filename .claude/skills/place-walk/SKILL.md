@@ -369,7 +369,6 @@ mesh and the collision floor under it:
   exists is left as it stands, and the walker is shown it.
 - `hand.sh --help` prints the rule.
 
-
 ## Doing the act
 
 A walker never fights by hand: an agent cannot fight properly. Every fight, every killing and every fight branch of a

@@ -45,8 +45,8 @@ the base's dressing in the cells it names:
 - `road-fence-turn`: every road fence laid along its road. The check fails while under 90% of road fences lie end to end with
   their nearest piece. Before a turn rule is written, the piece's long axis is read from its bounds and the turn from the
   convention (Skyrim turns z clockwise from above: +x goes to (cos rz, -sin rz); `place.fence_rz`).
-- `road-verge`: the verge's shrubs and flowers, from the bases each cell grows, clear of fences and signposts, each then seated by
-  step 7 from its own mesh as its base's natural class, an understorey shrub by its trunk's foot ring, as the read-back judges it. The
+- `road-verge` (this row's op, not the stage of that name): the verge's shrubs and flowers, from the bases each cell grows, clear of fences and signposts, each then seated by step 7 of the placer (the docstring of
+  `tools/newworld/place/place.py`) from its own mesh as its base's natural class, an understorey shrub by its trunk's foot ring, as the read-back judges it. The
   check fails on any verge plant the seat audit faults (`patch.verge_seat_faults`).
 
 The edges of the Imperial roads are `world-roads`' (The verge).

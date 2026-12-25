@@ -21,15 +21,15 @@ its own over the file.
 - **The borders in the cells.** Each worldspace's border region is listed in every cell that meets the border's
   inside, as Bethesda's files do. Without that list the game holds the player outside the border wherever he stands,
   and the map is clouded over. The esm stage's worldspaces step writes the lists, the blank map cloud and the pan
-  boxes while it holds the world (`--boxes`), so the `border` stage after it reads the file through the overlay, finds
+  boxes while it holds the world, so the `border` stage after it reads the file through the overlay, finds
   nothing to do and loads nothing whole; a new border rule goes into `NewWorldBorders.ApplyTo`, which both share. The
   `border` stage is the patch for a file written before a rule (`run --patch border`), and a place
   build after it carries the lists on the cells the place layer overrides.
   `places_deploy.sh` runs `nwborders check` over the world file, the place layer and the proving ground's
   plugin before it sends anything, and refuses when a cell override or a marker misses its border.
 - **A pan box** is its border's box with `worldspaces.SOUTH_MARGIN` cells more on the south, as Tamriel's is
-  (`worldspaces.pan_box`). A change to one is made there and reaches the world file by the `border` patch, never by a rebuild;
-  the stage's check fails while a worldspace's MNAM differs.
+  (`worldspaces.pan_box`). A change to one is made there and reaches the world file by `rebuild.sh run --patch border`,
+  without the whole file written again; the stage's check fails while a worldspace's map pan box (its MNAM) differs.
 - **The step's proof** is `out/newworld/plugin/worldspaces-check.txt`. Every moved record is the original moved by
   exactly the offset, every other record is the same byte for byte, and the province's navmesh has no link across a
   border. A step that does not prove puts the file back as it was.

@@ -19,7 +19,7 @@ generic scripts, written once and proven once, carry out every result.
 
 **The ceiling** is Morrowind's level of scripting: a journal number moved by talk and a few simple happenings, and
 talk that depends on that number ([morrowind-level-scripting](../../../docs/research/writing/morrowind-level-scripting.md)).
-It is a closed list, and the form has no field for anything outside it:
+It is a closed list, with the added blocks named below it, and the form has no field for anything outside them:
 
 | Kind | A quest may use |
 |---|---|
@@ -31,7 +31,8 @@ It is a closed list, and the form has no field for anything outside it:
 | The world per quest | people placed standing where they are needed, at fixed levels; things on a measured surface or in a container (with a lock, a key and an owner where the play needs them); doors locked or unlocked |
 
 In a quest's record a line moves a stage, and its `grants` and the stage it moves to do everything else
-([buildable.md](../story-line/buildable.md) §2). Nothing else exists: no stage moved by walking into an area other than an arrival zone, the clock, waiting or being seen; no scene; nobody who
+([buildable.md](../story-line/buildable.md) §2). Beyond this table and the added blocks, nothing else exists: no stage is moved by the
+clock, by waiting, by being seen, or by walking into any area but an arrival zone; no scene; nobody who
 walks, follows, leads or works to a timetable for a quest; nothing appearing, vanishing or moving where the player can
 see it; no music or weather; nothing built or moved in the world; no script of a quest's own. A step that seems to
 need one is rewritten: [principles/general.md](../quest-write/principles/general.md) "What a quest may use" gives
@@ -43,7 +44,7 @@ when a quest walk has passed using it (`python3 -m tools.questform proven --ques
 explain; a station that has passed proves its shapes too. Nothing refuses a quest for a shape no station has walked:
 `python3 -m tools.questform proven` reports them.
 
-**The added blocks, all built and open to any quest** once each is proven by a walk
+**The added blocks, all built and open to any quest**; each counts as proven once a quest walk has passed using it
 ([blocks](../../../docs/design/blocks.md), "Blocks approved, all built"):
 
 - a choice on a message box's buttons, each button setting a stage;
@@ -108,7 +109,7 @@ every landing.
 | 5 | The quest's dialogue and journal text, written once from the briefs | [dialogue-write](../dialogue-write/SKILL.md), one `dialogue-writer` per person | lines in `story/data/quest_lines/`; the writer's own checks (section 6: a row per topic, intent delivered yes) and the code checks at zero |
 | 6 | Records into the game | [quest-build](../quest-build/SKILL.md) | the plugin seeded, read back, compared to zero, checked |
 | 7 | The built quest played on paper | quest-playtest, moment 2 | runs recorded |
-| 8 | Deploy, the agent's walk, then the owner's walk check | quest-build sections 6 to 8 | deployed when no stream is live; a walk sheet; an owner check posted |
+| 8 | Deploy; the agent's walk, in a walk session the owner has asked for; to the owner only what an agent cannot judge | quest-build sections 6 to 8 | deployed when no stream is live; a walk sheet; an owner check posted |
 
 - **A minor quest** (one place's people, no line) starts at step 2 from a premise; steps 3 to 8 are the same.
 - **A whole line** runs step 1 once, then steps 2 to 7 per quest in the line's order, so each later quest is played
@@ -122,7 +123,7 @@ every landing.
 
 ## Who writes what
 
-- **The lead, on Fable, writes the overall story** of the main quest and of each major faction (step 1), knowing the ceiling, so
+- **The lead writes the overall story** of the main quest and of each major faction (step 1), knowing the ceiling, so
   nothing undeliverable is written.
 - **Lanes build quests from it** (steps 2 to 7), one quest or one line per lane, each in its own worktree. A quest
   writer turns an outline into a record without inventing; a gap in the outline goes back to the story's author.
@@ -175,7 +176,7 @@ as quest-build "The agent's walk" says. A quest fault the walker opens trials on
 place-change "Walk faults" says for a place: the quest agent reads the built quest and the code that made it into the
 same trials file and sends the walker predictions to test live.
 
-Each walk's lessons go the same way, into the skill that owns the step. When a skill has grown past one job, it is split into sub-skills this map routes to, and the lesson goes into the sub-skill that owns the step; a skill is never lengthened by appending.
+Each walk's lessons go the same way, into the skill that owns the step. A skill grown past one job is split (the [skills README](../README.md)).
 
 ## Working as lanes
 
@@ -188,13 +189,13 @@ Each walk's lessons go the same way, into the skill that owns the step. When a s
 
 ## Recording progress
 
-Each step of a main quest is marked in the work pile the time-left dashboard reads, `start` as it begins and `done`
-as it finishes, so its real duration times the next like step: `python3 tooling/work_status.py done <item> --evidence "<commit, job or walk sheet>"`, committed with the step's own
+Each step of a main quest is marked in the work pile the dashboard reads, `start` as it begins and `done`
+as it finishes: `python3 tooling/work_status.py done <item> --evidence "<commit, job or walk sheet>"`, committed with the step's own
 change. The items are `quest:<MN0N>:<step>`, the steps in order `fit` (the record fitted to the built places),
 `dialogue` (written by dialogue-write, its writers' own checks passed), `built` (quest-build's
 read-back at zero), `deployed`, `walked` (an agent's hand walk in the deployed game, judged by eye with captures on a
 walk sheet) and `confirmed` (the owner's word on his issue); and `quest:plumbing`, the builder's own run on the
-new world. A station of the block proof is done when `proven --hand` records it. A step found broken again is marked
+new world. A station of the block proof is done when `python3 -m tools.questform proven --hand` records it. A step found broken again is marked
 `open` the same way. `python3 tooling/work_status.py list quest` shows where each stands.
 
 ## Tested on

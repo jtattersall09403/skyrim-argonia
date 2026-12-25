@@ -6,17 +6,17 @@ description: Design a settlement as a place in a game before its rooms are made 
 # The design of a settlement
 
 Step 3a of the place path ([place-system](../place-system/SKILL.md)). Before: the baseline laid on our ground
-(`place-site`), so every building of the source can be looked at where it stands. After: the adaptation carries the
-design out (`place-adapt`), then rooms, streets, people and dressing build to it.
+(`place-site`), so every building of the source can be looked at where it stands; for a kit-built place, its pieces in and the table
+of its services made (`place-kit-intake`, The order). After: a carried place's adaptation carries the design out (`place-adapt`), then rooms, streets, people and dressing build to it.
 
 A place of ours is a place in a game, not a model of a real town: a player needs a reason to go everywhere it lets
 them go. The design says, for every building, what it is to the player. A city's design is made by the lead
-itself; a town's or a village's by the place's agent, read by the lead before rooms are made. Agents gather the
+itself; a town's or a village's by the place's agent, sent to the lead when written while the agent carries on. Agents gather the
 numbers and build to it.
 
 ## How much design
 
-The plan's grade of the source (`place-source`, Graded on look, site and buildings, apart) and the kind of place size the work:
+The plan's grade of the source (`place-source`, Graded on look, site and buildings, apart) and the kind of place size the work (a kit-built place has no grade: its kind alone sizes it):
 
 | Kind | Design |
 |---|---|

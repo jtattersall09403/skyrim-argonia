@@ -34,7 +34,7 @@ source's display pieces.
    ring, a cord or a pole along its top mean it was made to hang. It hangs from what such a thing hangs from (a cooking pot
    over its own fire: `place-light`, A camp fire; a lantern, herbs, a basket or a net from a
    beam, a roof or a bracket; a hide from a frame, a rail or a wall), touching it by its own top, or the room goes without
-   it. It never stands or lies on a floor or a table. Every other thing rests as it lies under gravity, on a clear stretch
+   it. It never stands or lies on a floor or a table (the candle lantern alone may). Every other thing rests as it lies under gravity, on a clear stretch
    of the real surface (`place-look`, Placing a thing, Laying a thing on a surface), the way Skyrim's own cells lay that
    base (`resting.json`): nothing long and thin stands on end unless a rack or a basket holds it, and one surface holds a
    few of one thing, never a row of copies.
@@ -79,7 +79,8 @@ source's display pieces.
    is no copy of another. Then the hand-over look for a room (`place-look`, The hand-over look: a room); commit the
    session (`look commit`) room by room.
 
-Never copy a whole arrangement from another room or source (take single pieces, never a set laid out); clutter
+Never copy another room's layout whole: a maker's arrangement round one piece, from `furniture_kit` (`place-interiors`, step 6), is what is
+used; clutter
 only as the household needs, judged by eye against Skyrim's comparable rooms, never to a count. Never build a piece
 we lack out of others (chairs bled through a wall to make a shelf, a heap of small rocks for a stair): take another
 held piece that does the job, or name the gap to the lead.

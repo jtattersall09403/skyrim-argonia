@@ -59,12 +59,12 @@ new world file.
 
 ## The pieces
 
-`road-pieces` (`tools/newworld/roadpieces.py`) lays them into `refs/roads`. A skin is put on its own copy of a base, so two
-skins never share one; its skirt is the ground its stones are set in, the pair read from a mod's own record of the piece, or the
-model's stone-by-stone cut shows as steps.
+`road-pieces` (`tools/newworld/roadpieces.py`) lays them into `refs/roads`. A skin (other textures on
+a held piece) is put on its own copy of the piece's record, so two skins never share one. Its skirt is the ground its stones are set in: stones
+and skirt take the pair of textures a mod's own record of the piece names, or the model's stone-by-stone cut shows as steps.
 
-**The line.** Main roads take Skyrim's road bodies centre to centre at the line the kit's own `roadway.settle` gives the route
-(`roadpieces.kit_level`, our measured stock in `roadway.STOCK`, the kit's 8% grade held station to station).
+**The line.** Main roads take Skyrim's road bodies centre to centre at the line the city kit's own `kits/core/roadway.py` (`settle`) gives the route
+(`roadpieces.kit_level`, our measured stock in its `STOCK`, the kit's 8% grade held station to station).
 
 **Bodies.** The run's length is shared out among them: the lap (or gap) nearest none at which the closing body lies no
 further over its neighbour than the others, within what Skyrim's own neighbours show (`LAP_MAX`, `GAP_MAX`). A body in a run too
@@ -139,10 +139,10 @@ then the bed cut to them, then the pieces laid on the finished ground.
    committed; a route's rows go stale only with its line, and `ground-patch` lays the layer beside the hand rows (`world-ground`).
 6. **Its ends.** Each end that meets a road of the other stages runs 3 m on into it (`run_on`, only onto dry land within 0.15 m
    of the end's level, never into another kit route, which the kit already joins), so the paving overlaps the meeting road's pieces.
-7. **Its wear** takes earth for mud: the kit's silt tiles at 600 m and draws one flat colour on a road.
+7. **Its wear.** Mud on the road is the kit's `earth`, never its `silt`, which tiles at 600 m and draws one flat colour on a road.
 
-A new route or a moved spine: build, `levels`, commit the line, then the world run. A route's markers hold the shim's key, so a
-change of the shim rebuilds every route and nothing else. To look at roads before the world run, point `NW_ROADS_LAID` at a copy
+A new route or a moved spine: build, `levels`, commit the line, then the world run. A route's done files hold a key of the code its build
+runs (`tools/newworld/roadkit_kit.py`), so a change there rebuilds only the routes that run the changed code. To look at roads before the world run, point `NW_ROADS_LAID` at a copy
 of the layer the world file holds: `look --world` draws the difference. Run `roadkit check` before `navmesh`: it fails a stretch
 whose top stands over a step (32 units, the walking mesh's climb) above the higher land just past either edge, outside spans,
 water and a joining end, and any wall on dry land.

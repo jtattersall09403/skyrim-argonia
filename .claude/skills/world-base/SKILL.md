@@ -29,7 +29,7 @@ No finding, check, review or agent's judgement is that word. Then, and only then
    never typed ([changes.md](../world-build/changes.md)).
 4. **The whole run** with the same override. When it is green, it pins the new base itself
    (`newworld/sources/ground_base.json`): commit it by path with the run's other tracked files. Every built place
-   is then brought level (world-build, section 7, step 4, with `seating` for the moved relief).
+   is then brought level (world-build, section 7, step 4, and `python -m tools.places draft seating <place_id>` where the relief moved).
 
 Without the override, `run --force` of a base stage, a second `rebuild.sh pin-base` and a run over a broken base
 all refuse, naming the owner as the only one who can ask.
@@ -57,7 +57,7 @@ changes with the origin. The offset is the owner's call.
    patches, the places and the studio's files. It proves each moved file against the old one, keeping a hard-linked
    copy of the old in `<dir>` for the proof. It pins the base again (`pin-base --moved-by`). It re-records every
    stage whose outputs it moved, on that proof, with the offset and the old key in the record. A failed proof stops
-   the run before any record is written. The old stores are in `<dir>`, and `apply -DX -DY` moves the world back.
+   the run before any record is written. The old stores are in `<dir>`, and `python -m tools.newworld.origin apply -DX -DY` moves the world back.
 4. **Commit** by path in one commit: the origin, the moved sources, the places, the database tables and the pin.
 5. **The navmesh and the world file** (world-build, section 5): `plan` shows only `navmesh`, `esm`, `readback` and `upload`
    stale. The navmesh is remade at the new origin, never moved: a place's build joins its own mesh to the world's
@@ -72,8 +72,7 @@ changes with the origin. The offset is the owner's call.
 7. **Saves**: a save made before the move cannot be loaded into the moved world, and no tool converts one. The owner
    starts a new game.
 
-**The rehearsal.** On the small world, build the block, then `python -m tools.newworld.origin move DX DY --small
+**The rehearsal.** On the small world, build the block and copy `out/newworld-small` to `<before>`; then `python -m tools.newworld.origin move DX DY --small
 --out out/newworld-small --db out/newworld-small/db --repo <a scratch copy of the tree> --scratch <dir>`, then
-`rebuild.sh small run` (only `navmesh`, `esm` and `readback` run). Then `python -m tools.newworld.origin compare <the block as
-it was> out/newworld-small DX DY`. Every file and every record of the world file must be the same or differ only by
+`rebuild.sh small run` (only `navmesh`, `esm` and `readback` run). Then `python -m tools.newworld.origin compare <before> out/newworld-small DX DY`. Every file and every record of the world file must be the same or differ only by
 the offset.

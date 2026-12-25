@@ -41,7 +41,7 @@ Before anything is taken in:
 
 ## A hand-over is judged by its pictures
 
-Never by its counts, and its own session has judged them (the kit repository's `docs/handover.md`). The session draws one clean picture from
+Never by its counts, and by its own session, never by us (the kit repository's `docs/handover.md`). What we read is that the hand-over is complete. The session draws one clean picture from
 eye height, with no stand-in trees, of every district, outwork, outlying building and room, starts a reader subagent of its own
 with the message `python tools/handover.py reader <city>` prints, records the rows in `draft/seen.json`, cures what is broken or
 basic and goes on to its next item. It waits for no verdict of ours, and we ask for none.
@@ -54,9 +54,9 @@ basic and goes on to its next item. It waits for no verdict of ours, and we ask 
   hand-over against that list first; a thing that is missing goes back to the kit agents, never made up here.
 - **An outside with pictures owed.** Where a session has passed its date and only pictures are owed, the lead may order the outside
   in: `kit_intake data ... --owed "lead, <date>: <why>"` prints each owed picture and goes on; cost, collision, doors and sheets stop it
-  still. `refs` writes what is owed into `place.json`, `kit.provisional`, and it stands to the rules of a provisional room: not
-  counted as at 90, never sent to the game while a picture is broken, renewed or cleared when `refs` runs on the cured hand-over. A hole, a
-  missing side or a floating piece is owed, never written as `left`.
+  still. `refs` writes what is owed into `place.json`, `kit.provisional`, and it stands to the rules of a provisional room (`place-kit-interiors`, Rooms before their reading): not counted as at the 90 per cent bar,
+  never sent to the game while a picture is broken, renewed or cleared when `refs` runs on the cured hand-over. A hole, a missing side
+  or a floating piece is owed, never written off as `left` (a finding accepted in the kit's `seen.json`).
 - A session that has ended with only pictures or readings missing is succeeded in the cloud; the drawing never moves to this machine.
 
 ## Its rooms drawn with the real pieces
@@ -87,6 +87,9 @@ right into the city's lane of the gallery.
 - **The cure comes back** as a change of the city's own code, exported alone (`tools/changed.py` in the kit repository) and taken in by
   `place-kit-intake`, After the kit changes. A finding on a room's models holds nothing else up: the rooms' records, doors and homes stay, the
   outdoors goes on, and only the models whose names changed are taken again.
-- **A check's finding that comes from the kit as it was built** (a hatch named in camel case, a hostile band's sentry with no bed or
+
+## A finding that is no fault
+
+A check's finding that comes from the kit as it was built (a hatch named in camel case, a hostile band's sentry with no bed or
   patrol, a place with no source of its own) is settled once by a rule in the check that knows the kit's case, with its test, never
   accepted row by row.

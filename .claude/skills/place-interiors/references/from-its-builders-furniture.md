@@ -4,7 +4,7 @@ A room or an outdoor space of a kit-built place, whose builder said while buildi
 beside its `room.json`, in the kit's repository. The builder says each thing by its relation to the room; the kit's
 `put.py` finds its place in the free space, on the room's own triangles; our run swaps in the held pieces, fills them
 with goods, proves the whole and draws it. Nobody places a thing by hand, here or there. This replaces steps 2 to 6 of
-[place-interiors](../SKILL.md); steps 1, 7 and 8 stand.
+[place-interiors](../SKILL.md); steps 1 and 7 to 10 stand.
 
 **What the builder is given** is in the kit's repository: `docs/furnish-while-building.md` (the words, the relations,
 what a room is sent back for) and `kits/core/furnish/table.json` (every held and made piece with its measured size,
@@ -36,9 +36,10 @@ second each list too thin for its room, with how much to write. `rooms` asks the
     python -m tools.places.placing rooms <place> --from <folder of room folders> --write "<why>"
     python -m tools.places.placing rooms <place> --from <folder of room folders> --draw A,B --held
     python -m tools.places.placing rooms <place> --hang A,B
-    python -m tools.places.placing rooms <place> --from <outdoors folder> --draft <ProjectDraft> [the same words]
+    python -m tools.places.placing rooms <place> --from <outdoors folder> --draft <ProjectDraft> [the same options]
 
-The rooms' shells are taken in first (`place-kit-interiors`). **Place first, then draw.** The first line places and
+The rooms' shells are taken in first (`place-kit-interiors`); `<ProjectDraft>` is the kit's output (`place-kit-intake`, 1), and the last
+line does an outdoor space as the others do a room. **Place first, then draw.** The first line places and
 proves every room of the city in one process and puts the clear ones into the place files as one save, so the beds and work spots its people wait on are there at once; a model used in forty rooms is read once.
 The second draws the rooms a reader will look at (`all`, or the ones listed) with their real pieces from their best eyes, each with a
 caption that counts what the picture shows; the third hangs those a reader has passed (Stills, below). A room whose files and code are as they
@@ -172,7 +173,8 @@ gets its goods before its clerk's shelves, and a shelf stands only where a perso
 stair's foot counts for nothing, since the proof leaves it out; once the walls are lined and the floor is still bare, what
 covers most floor comes first. The figures are read after the first two rooms of a batch, before the rest run: several of one
 kind short together are the run's own fault, cured there and never room by room.
-A place's rooms are held to the figures by one table; its first line is the place's per cent, written into its STATE.md:
+A place's rooms are held to the figures by one table, which this writes; copy the table's first line, the place's per cent, into the place's
+STATE.md:
 
     ~/.argonia/bin/heavy python -m tools.places.placing.density <place> [--rooms A,B] [--kinds Room=inn,Other=home]
 
@@ -208,8 +210,8 @@ passed them for how the walls are composed and how full the room is.
 **Reading it.** `clear` is done; `clear, owed <ids>` stands in the place files without those, which its builder said a room
 must have and which found no place: they go back to him like any fault. A log line `whose: nothing that shows <owner> lies on a table`
 is an owner whose things are all too large for a top, so the room shows nothing of them: write a stand, a rack or a hanging of theirs into its
-`furnish.json` and run the room again. `whose: the room has no top for what shows <owner>` wants a table or a shelf the same way. `to mend` wants a bed or a work place,
-and nothing of that room is written: its rows are listed by id with the reason. `not drawn` means a still showed a stand-in
+`furnish.json` and run the room again. `whose: the room has no top for what shows <owner>` wants a table or a shelf the same way. `to mend` means a bed or a work place found no spot, so nothing
+of that room is written: its rows are listed by id with the reason. `not drawn` means a still showed a stand-in
 or none was made: run it again. Look at each still cold, then give an `inspector` a sample (step 7).
 
 **A fault goes to whoever made it.** A row in the wrong place or missing, a thin room, a made piece that looks plain: to

@@ -12,25 +12,34 @@ furnished with is `place-interiors`'; a room made from a modular kit of the game
 
 1. Take the rooms in (below), then `kit_beds` where the kit built bunks into its rooms, then `clear-ways`.
 2. The fires, lights and plants come with the rooms; the checks of The room is whole are run.
-3. The rooms are furnished, the inn first (the plugin is refused while an inn has no bed to rent: its guest bed is the
-   innkeeper's `room_bed`; until then `build --keep-going` gives the walking mesh the people's spots need).
-4. Before any build, `python -m tools.places.kit walk <place> <room>` says which beds and seats the room's ways in do not reach. A
+3. The rooms are furnished, the inn first: the plugin is refused while an inn has no bed to rent, which the innkeeper's service names as
+   `room_bed` in `people.jsonl`. Until it stands, `build --keep-going` gives the walking mesh the people's spots need.
+4. As soon as a room is furnished, `python -m tools.places.kit walk <place> <room>` says which beds and seats the room's ways in do not reach. A
    table, rack, shelf or basket at a doorway, or at the foot or head of a stair, shuts what lies past it: move it along its wall and
    run it again until every bed and seat is reached.
 
 ## Take the rooms in
 
-**A light kit's city** (`docs/light-kit.md` in the kit repository) exports its rooms in one run of its own
+### A light kit
+
+Its city (`docs/light-kit.md` in the kit repository) exports its rooms in one run of its own
 `cities/<city>/interior/export.py`. Then, in seconds:
 
-    python -m tools.places.kit_intake rooms <export> <place> --namespace <ns> --rooms <Room>...
+    python -m tools.places.kit_intake rooms <export> <place> --namespace <ns> --rooms <Room>... [--draft <ProjectDraft>] [--copy-of <header cell>]
 
 It copies the models, makes each room's folder under the kit's `work/<City>/atlas/rooms/` from the exported models' own triangles
-and solids, writes the room's place files, and pairs every door of a room, the second and the third with the first. Before the city's
-outside is taken in, it writes them without the street door, which is the exterior's model: those place files stay on the furnishing
-lane's branch, since a `place.json` on main joins the place to every build, and go there with the city's own intake.
+and solids, and writes the room's place files. `<export>` is `<out>/rooms` of the stage (`place-kit-intake`, 1).
 
-**The first kit's rooms** are not in `ProjectDraft`: each is exported as a game folder from `work/<City>`, one or two at a time (one
+- **The outside is in**: with `--draft`, every street door is written and paired both ways, a room's second and third doors too.
+- **The outside is not in yet**: without it, the rooms are written with no street door, which is the exterior's model. Those place files
+  stay on the furnishing lane's branch, since a `place.json` on main joins the place to every build; they reach main with the city's
+  own intake.
+- Each room's header cell and name are place.json `kit.rooms.heads` (`{<Room>: {copy_of, name}}`, `*` for the rest), else `--copy-of`
+  (The header cell, below).
+
+### The first kit
+
+Its rooms are not in `ProjectDraft`: each is exported as a game folder from `work/<City>`, one or two at a time (one
 export of a whole city holds the machine), `python src/roomset.py RoomBuild-<tag> --export $PWD/RoomDraft-<tag> --only
 <Shell>...` (both folders new). Then
 
@@ -41,6 +50,8 @@ writes the room as an empty copy of the header cell (its lighting template, soun
 piece a row in the room's frame, and the room's door paired with the exterior door both ways, the arrival where the kit set it. The
 exterior door is the one whose kit slot (`interactions.json` `slot`) the room's `room.json` names. A place's rooms are taken in by
 one loop over `work/<City>/atlas/rooms/*/room.json`, each room's door found by its slot's kit id among the places' exterior rows.
+
+### Both
 
 **The header cell** is chosen by what the room is, from a Skyrim.esm cell whose editor id is read from the plugin first (a name that is
 not there fails the plan; a flooded room says its `water` in `space.json`):
@@ -89,14 +100,14 @@ metre of its floor a person can reach, and lists each model of a kit that shows 
 furniture whoever placed it. The game does not draw a back, so a listed table has no top. Run it when the rooms are taken in and again when they are
 furnished; a listed model goes back to its kit (`place-kit-session`, A fault goes back to the kit).
 
-**Fires.** The kit models each hearth, fire bowl, forge, candle and lamp with its bed bare, and says in one row where it burns
+**Fires.** The kit models each hearth, fire bowl and forge with its bed bare, and each candle and lamp with no flame, and says in one row where it burns
 (`docs/fire-kit.md` in the kit repository: `fires.json` for the outside, `fires` in a `room.json`). `refs`, `room` and `rooms` turn each row into
 Skyrim's own flame for that kind of fire, sized to the bed, and Skyrim's light for it; the flame brings its crackle, so no sound is
 placed. After the kit changes a row, lay a place's fires again, alone:
 
     python -m tools.places.kit_fires <place> [--draft <the kit's draft folder>] [--rooms A,B] --write
 
-Before a kit's fires are taken in, read each row's kind and `width` against the cases Skyrim has a flame for, in metres:
+(the outside's fires only with `--draft`). Before a kit's fires are taken in, read each row's kind and `width` against the cases Skyrim has a flame for, in metres:
 
 | `kind` | least bed | widest bed |
 |---|---|---|
@@ -123,8 +134,7 @@ only: each role, where the thing's underside stands (the kit's reserve height is
 extent. Each is filled from what is authored for its room, placed by code: by `place-interiors` (beds, chests, seats), `place-stock` (what
 is in them), `place-light` and `place-story`.
 
-**Doors.** Every door, hatch and gate leaf the kit built (its DOOR rows and their slots) is the kit's, never placed, moved, swapped or
-fitted by us, and an opening it left without a leaf stays as built (`place-doors`, rule 3). A leaf whose slot says `.gate-` (a cell, a
+**Doors.** The kit's leaves stand as it set them (`place-doors`, rule 3). A leaf whose slot says `.gate-` (a cell, a
 store's cage) is hung by `room` and `rooms`, shut under an Adept lock. Inside, a room wears the leaf its kit made for that side: a street
 leaf's back is left out, and its opening may be wider. The way in front of each is `place-kit-intake`'s (Placements, `clear-ways`).
 
