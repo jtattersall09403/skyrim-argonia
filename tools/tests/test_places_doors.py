@@ -207,9 +207,11 @@ def test_a_door_on_a_mound_of_the_land_brush_is_read_on_the_mound(tmp_path):
     refs = [r for r in place(dz=100) if r["id"] != "f1"]           # no porch: the door is entered from the ground
     bare = Ground({k: list(v) for k, v in flat.items()}, {})
     assert doors.measure(refs[0], refs, BASES, bare)["sill"] > 90  # the bundle's ground alone: a step of 100
-    (tmp_path / "land.jsonl").write_text(json.dumps(
+    here = tmp_path / "places" / "here"        # among no other place: pytest links tmp_path beside itself, a neighbour's twin
+    here.mkdir(parents=True)
+    (here / "land.jsonl").write_text(json.dumps(
         {"cell": [0, -1], "verts": [[row, col, 100.0] for row in (30, 31, 32) for col in (0, 1, 2)]}) + "\n")
-    built = doors.with_land(Ground({k: list(v) for k, v in flat.items()}, {}), tmp_path)
+    built = doors.with_land(Ground({k: list(v) for k, v in flat.items()}, {}), here)
     assert abs(doors.measure(refs[0], refs, BASES, built)["sill"]) <= 8
 
 

@@ -37,6 +37,7 @@ OF_KIT = {"tsonac": re.compile(r"^ARGTsoGround\d"),
           # Highwater has no street: its people walk on the tops of its leaves and on the planks between them
           "highwater": re.compile(r"^ARGHig(Leaf|Planks)\d")}
 CLEAR, STEP, WHY = 4.0, 128, ("the land lowered to lie under the kit's paving (python -m tools.places.kit_land)")
+OWED = "waterline_owed.jsonl"
 MOST = 1016.0          # units: the land record keeps a step between two points in a signed byte of 8 units
 LEVEL = "a walled yard's ground raised to the kit's own between its pieces' feet (python -m tools.places.kit_land --level)"
 SMALL = ROOT / "tools" / "cloud_data" / "land"      # the land round one place, for a clone that has no world (tools/cloud_inputs.py)
@@ -229,6 +230,20 @@ def crossings(rows: list[dict], province, water, kit_place: bool = True) -> list
     return out
 
 
+def owed(place: str, pdir: Path, crossed: list[tuple]) -> tuple[list[str], int]:
+    """(what fails, how many are owed) of `crossings`. A row of OWED ({"key": "cx,cy", "verts": [[row, column]], "why"}) holds the
+    vertices of one cell that already crossed when the rule came to see them: said, never failed, till its lane cures the land.
+    A vertex on no row fails; so does a row none of whose vertices crosses any more, with the command that deletes it."""
+    from tools.places import owedlist
+    from tools.places.build import jsonl
+    rows = {r["key"]: {tuple(v) for v in r["verts"]} for r in jsonl(pdir / OWED)}
+    held = [f for f in crossed if f[1] in rows.get("{},{}".format(*f[0]), ())]
+    live = {"{},{}".format(*f[0]) for f in held}
+    return [f"land patch at cell {list(c)} ({row},{col}) moves the ground across the waterline, from {was:.0f} to {now:.0f}"
+            for c, (row, col), was, now in crossed if (c, (row, col)) not in {f[:2] for f in held}] \
+        + owedlist.stale(place, OWED, [k for k in rows if k not in live]), len(held)
+
+
 def refuse_crossings(before: list[dict], new: list[dict], province, sea: float) -> None:
     """Stop, with nothing written, where the new rows take a vertex across the waterline that the rows before did not."""
     old = {(c, v) for c, v, _, _ in crossings(before, province, lambda x, y: sea)}
@@ -261,10 +276,15 @@ def too_steep(height, vertices) -> list[tuple]:
 
 
 def place_faults(place: str, root: Path | None = None) -> list[str]:
-    """The steps at this place's own ground changes that the land record cannot hold: they stop the build of every place there."""
+    """The steps at this place's own ground changes that the land record cannot hold: they stop the build of every place there;
+    and at a place built from a kit each vertex taken across the waterline (`crossings`), as the whole draft check says it."""
+    from tools.places.build import jsonl
     total, _ = patched([place], root)
-    mine = patched_alone(place, root)
-    return [f"land step of {d:.0f} units from {a[0] * STEP}, {a[1] * STEP} to {b[0] * STEP}, {b[1] * STEP}: the land record holds "
+    mine, pdir = patched_alone(place, root), (root or ROOT / "newworld" / "places") / place
+    rec = pdir / "place.json"
+    over = owed(place, pdir, crossings(jsonl(pdir / "land.jsonl"), ground({}), lambda x, y, sea=water(): sea))[0] \
+        if mine and rec.exists() and json.loads(rec.read_text()).get("kit") else []
+    return over + [f"land step of {d:.0f} units from {a[0] * STEP}, {a[1] * STEP} to {b[0] * STEP}, {b[1] * STEP}: the land record holds "
             f"{MOST:.0f}: grade it over more points (tools.places.kit_spikes --write)" for d, a, b in too_steep(ground(total), mine)]
 
 

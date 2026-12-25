@@ -177,3 +177,11 @@ Written by `kit_ends` before it stopped at the water. The check still passes the
 - cell 48,40: 28,30: -88 to 232; 29,29: -88 to 176; 29,30: -88 to 216; 30,28: -72 to 128; 30,29: -72 to 168; 30,30: -88 to 176; 30,31: -48 to 192; 31,28: -88 to 96; 31,29: -88 to 128; 31,30: -88 to 144; 32,28: -8 to 56; 32,29: -88 to 96
 - cell 49,40: 32,5: -8 to 48; 32,6: -8 to 16
 - cell 49,41: 0,5: -8 to 48; 0,6: -8 to 16; 1,2: -8 to 104; 1,3: -16 to 88; 1,4: -16 to 72; 1,5: -24 to 40; 1,6: -24 to 0; 2,0: -8 to 64; 2,1: -16 to 80; 2,2: -24 to 64; 2,3: -24 to 48; 2,4: -32 to 40; 2,5: -32 to 24; 3,0: -24 to 32; 3,1: -32 to 48; 3,2: -32 to 32; 3,3: -40 to 16; 3,4: -40 to 0; 4,1: -40 to 8
+
+## At the merge, on the build machine (2026-12-25)
+
+- With the kit's real shapes: `kit_banks ysan --write` lowered 3 vertices, a second run none, and the land check passed. That trial was
+  not kept. It names what the lanes have to take out: 5 vertices at Gideon, 2 at Ysan, 1 at Tsonac.
+- The vertices of section 5 are now in `waterline_owed.jsonl` of Gideon, Giovesse, Tsonac and the ruin m25-m85, a row to a cell. They are
+  said and not failed. A vertex on no row fails, and a row whose vertices are all cured fails until it is deleted.
+- `draft check <place> --only land` asks the same rule in a second.

@@ -334,9 +334,13 @@ def _check(place_id: str, bundles: Path, places: Path, gives: list | None, mode:
             if abs(dz) > bound + 0.5:
                 bad.append(f"land patch at cell {p['cell']} ({row},{col}) changes the ground by {dz:.0f} (bound {bound:.0f})")
     # at a kit place each vertex with all its rows, which are written over one another; elsewhere each row on its own
+    crossed = []
     for rows in [land] if place.get("kit") else [[p] for p in land]:
-        bad += [f"land patch at cell {list(c)} ({row},{col}) moves the ground across the waterline, from {was:.0f} to {now:.0f}"
-                for c, (row, col), was, now in kit_land.crossings(rows, G0.vertex, lambda x, y: G0.water(x * 128.0, y * 128.0), bool(place.get("kit")))]
+        crossed += kit_land.crossings(rows, G0.vertex, lambda x, y: G0.water(x * 128.0, y * 128.0), bool(place.get("kit")))
+    said, owes = kit_land.owed(place_id, pdir, crossed)
+    bad += said
+    if owes:
+        print(f"  land (8): {owes} vertices taken across the waterline are owed ({kit_land.OWED})")
     from tools.places.draft import landshare                # one value per vertex across places; the kit edge's feather
     others = landshare.neighbours(place_id, places, land)
     mine, intake = landshare.clashes(place_id, land, others)

@@ -241,3 +241,14 @@ def test_the_paving_check_says_why_land_stays_over_low_paving(monkeypatch, capsy
     for h in (40.0, 0.0):                                        # before its rows are written, and after
         monkeypatch.setattr(L, "ground", lambda total, places, h=h: lambda x, y: h)
         assert L.main(["p"]) == 1 and "has to be dug" in capsys.readouterr().out
+
+
+def test_a_crossing_written_before_the_rule_is_owed_and_a_new_one_fails(tmp_path):
+    f = [((0, 1), (3, 2), 24.0, -40.0), ((0, 1), (3, 3), 24.0, -40.0)]
+    row = lambda *v: json.dumps({"key": "0,1", "verts": v, "why": "its lane's to cure"}) + "\n"
+    assert len(L.owed("p", tmp_path, f)[0]) == 2
+    (tmp_path / L.OWED).write_text(row([3, 2]))
+    bad, n = L.owed("p", tmp_path, f)
+    assert n == 1 and len(bad) == 1 and "(3,3)" in bad[0]
+    bad, n = L.owed("p", tmp_path, [])                           # cured: the row goes, by the command the line gives
+    assert n == 0 and "owedlist drop p" in bad[0]
