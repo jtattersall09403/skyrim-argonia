@@ -453,3 +453,53 @@ def test_a_buildings_further_room_is_found_in_the_kits_index():
     from tools.places.placing import scene
     index = {"Nine.0.door": dict(shell="Nine"), "Nine.1.door": dict(shell="Nine.1")}
     assert scene.kit_row(index, "Nine_1")["shell"] == "Nine.1" and scene.kit_row(index, "Nine")["shell"] == "Nine"
+
+
+def test_a_piece_modelled_off_its_middle_is_placed_by_its_middle():
+    from types import SimpleNamespace
+    # a rail whose model hangs 37 mm in front of its origin, turned a quarter: the kit's pose is the origin's
+    t = SimpleNamespace(pose=[0.577, -0.9, 4.01, np.pi / 2], middle=lambda: np.array([0.577 + 0.037, -0.92]))
+    assert np.allclose(furnish.stands_at(t), [0.614, -0.92, 4.01, 90.0])
+
+
+def test_what_lies_on_a_shelf_may_be_where_its_shelf_may():
+    """A shelf that takes the spot its builder kept for it: the jar on it, and what is in the jar, are no intruders there;
+    a stool drawn up to it is."""
+    from types import SimpleNamespace as N
+    from tools.places.placing.proposal import Placer
+    spot = N(id="kit:spot", key="spot", kind="access", yaw=0.0, centre=np.zeros(3), half=np.ones(3))
+    space = N(kept=[spot], reserves=[dict(role="spot", kept=spot)])
+    t = {i: N(id=i, raw=raw, takes=takes, parent=None) for i, raw, takes in (
+        ("shelf", {}, ["spot"]), ("jar", {"on": "shelf"}, []), ("pip", {"on": "jar"}, []), ("stool", {"at": "shelf"}, []), ("crumb", {"on": "room"}, []))}
+    me = N(space=space, things=t)
+    assert [i for i in t if "kit:spot" in Placer._allow(me, t[i], N(on={}))] == ["shelf", "jar", "pip"]
+
+
+def test_goods_are_asked_with_what_their_shelf_may_share():
+    from types import SimpleNamespace as N
+    from tools.places.placing import run
+    asked = {}
+
+    class P:
+        things = {}
+
+        def _allow(self, t, ctx):
+            return {"kit:spot"}
+
+        def check(self, t, p, ctx, on=None, floor=True, against=(), allow=()):
+            asked[t.id] = set(allow)
+    pose = N(world=lambda q: q, yaw=0.0)
+    res = dict(things=[dict(id="shelf", pose=pose)], ctx=N(on={}, placed={}), placer=P())
+    body = Body.box("jar", 0.1, 0.1, 0.1)
+    run.lay_on(res, [dict(id="jar", on="shelf", laid=[0, 0, 1, 0])], {"jar": body}, {})
+    assert asked == {"jar": {"kit:spot"}} and res["things"][1]["result"] == "PLACED"
+
+
+def test_a_given_book_lies_on_a_desks_writing_board_not_on_its_pigeonholes():
+    from types import SimpleNamespace as N
+    from tools.places.placing import compose, gives
+    boards = [N(name="writing", zone=np.array([[-0.7, -0.35], [0.7, 0.1]])), N(name="pigeonholes", zone=np.array([[-0.7, 0.1], [0.7, 0.34]]))]
+    said = gives.laid(N(piece=dict(kind="table", tops=[{}])), "book")
+    cls = next(c for c in vars(compose).values() if hasattr(c, "_ground"))
+    me = N(out=[dict(id="desk", base="x")], said=[], _g={"desk": dict(boards=boards, vessel=None)})
+    assert cls._ground(me, "desk", said["on"]) == [boards[0]]

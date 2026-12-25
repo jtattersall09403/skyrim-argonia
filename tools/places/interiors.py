@@ -360,16 +360,18 @@ def _skins_apart(a: dict, b: dict) -> bool:
     return not ((alo >= blo) & (ahi <= bhi)).all() and not ((blo >= alo) & (bhi <= ahi)).all() and not crossing(*T, tol=1.0)
 
 
-def bleeders(pieces: list[dict], margin: float = BLEED, of: set | None = None) -> list[dict]:
+def bleeders(pieces: list[dict], margin: float = BLEED, of: set | None = None, fabric: set | None = None) -> list[dict]:
     """Hard things another hard thing or a wall cuts into by more than margin, measured both ways (each one's surface
     inside the other's mesh): [{id, edid, into, into_edid, depth}], the smaller of the two named as the bleeder. A
     room's shell piece (look.capture.shell: a kit hall, a carried room's walls) is measured by its real floor and
     walls (shell_cut_depth), never by its columns, and shell pieces are never measured against each other. `of`: only
-    the pairs one of these ids is in, for a caller that asks about its own things alone."""
+    the pairs one of these ids is in, for a caller that asks about its own things alone. `fabric`: the ids a kit built
+    the room of; one wide in plan is shell however low it is (a vault's piers in one model, whose outline round all
+    six holds the room's air)."""
     from tools.places import shape
     from tools.places.look import capture
-    shells = [p for p in pieces if p.get("m") is not None and p.get("lo") is not None and capture.shell(p)
-              and not soft(p)]
+    shells = [p for p in pieces if p.get("m") is not None and p.get("lo") is not None and not soft(p)
+              and (capture.shell(p) or p["id"] in (fabric or ()) and p.get("model") and capture._plan(p) >= capture.KIT_PLAN)]
     sid = {p["id"] for p in shells}
     hard = [p for p in pieces if p.get("model") and p.get("kind") in HARD_KINDS and not soft(p) and p["id"] not in sid]
     walls = [p for p in pieces if p.get("model") and p.get("kind") in ("building", "door", "rock") and not soft(p)
@@ -1341,7 +1343,7 @@ def check_space(sc, mine: set | None = None) -> dict:
     and rows are of the hand's own pieces: a source's own arrangement (Bethesda hooks a chandelier into its beam and
     sets a counter into a wall) is read, not mended."""
     floats = floaters(sc)
-    bl, ln, rw = bleeders(sc.pieces), lone(sc.pieces), ruled(sc.pieces)
+    bl, ln, rw = bleeders(sc.pieces, fabric={r["id"] for r in sc.refs.values() if r.get("kit")}), lone(sc.pieces), ruled(sc.pieces)
     types = {k: (b or {}).get("type") or "" for k, b in (getattr(sc, "bases", None) or {}).items()}
     name = ((getattr(sc, "info", None) or {}).get("name") or "") if sc.space != "exterior" else ""
     sz, st = scaled(sc.pieces, types), straddles(sc.pieces)

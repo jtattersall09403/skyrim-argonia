@@ -52,7 +52,7 @@ def use_of(row: dict) -> dict:
     h = math.atan2(fx, fy)
     bits, n = _bits(sides, h), len(said["at"])
     if (n, bits) not in SEATS:      # a bench got onto from its front, or from before and behind it: the game's have no other
-        bits = 3 if n == 2 and bits & 3 == 3 else 1
+        bits = 3 if n == 2 and bits & 3 == 3 else 13 if n == 1 and bits & 13 == 13 else 1      # a stool open all round: before and both sides
     if (n, bits) not in SEATS:
         raise ValueError(f"{row.get('form')}: no held seat takes {n} persons")
     z = SEAT_Z + max(0.0, round((said["z"] - 0.46) * UNITS, 4))

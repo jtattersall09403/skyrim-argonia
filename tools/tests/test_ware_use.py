@@ -27,7 +27,8 @@ def test_a_mat_is_a_bedroll():
 
 @pytest.mark.parametrize("at,sides,copy,bits", [
     ([[0, 0]], ["-y", "+x", "-x"], "02EC1C", 13), ([[0, 0]], ["-y"], "06B691", 1),
-    ([[-.36, 0], [.36, 0]], ["-y"], "0C2A00", 1), ([[-.36, 0], [.36, 0]], ["-y", "+y"], "0A4AD6", 3)])
+    ([[-.36, 0], [.36, 0]], ["-y"], "0C2A00", 1), ([[-.36, 0], [.36, 0]], ["-y", "+y"], "0A4AD6", 3),
+                                                   ([[0, 0]], ["-y", "+y", "+x", "-x"], "02EC1C", 13)])
 def test_a_seat_takes_the_record_marked_as_it_is(at, sides, copy, bits):
     u = use_of(dict(kind="seat", form="x", enter=[dict(side=s) for s in sides], sit=dict(z=.45, at=at, faces="-y")))
     assert u["copy"].endswith(copy) and len(u["markers"]) == len(at) and {m[5] for m in u["markers"]} == {bits}

@@ -141,9 +141,12 @@ class Placer:
 
     def _allow(self, t: Thing, ctx: Ctx, parent_id=None) -> set:
         """The kept boxes a thing may share space with: its own users', the reserve it stands for and what the
-        kit drew over that reserve."""
-        ok = set()
-        roles = ([t.raw["fills"]] if t.raw.get("fills") else []) + list(t.takes)
+        kit drew over that reserve. What lies on a thing, and on what lies on it, shares what the thing under it does."""
+        ok, roles, under, seen = set(), [], t, set()
+        while under is not None and under.id not in seen:
+            seen.add(under.id)
+            roles += [r for r in ([under.raw["fills"]] if under.raw.get("fills") else []) + list(under.takes) if r not in roles]
+            under = self.things.get(str(ctx.on.get(under.id) or under.raw.get("on")))
         if roles:   # a check point by a reserve: whether a person still stands there is the walk's test to make
             ok |= {k.id for k in self.space.kept if k.id.startswith("kit: check ")}
         for role in roles:

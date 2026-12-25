@@ -361,3 +361,24 @@ def test_a_kit_hall_is_the_rooms_shell_and_never_a_blocker():
     jar = {"kind": "static", "model": "y.nif", "m": m, "lo": [-20, -20, 0], "hi": [20, 20, 60]}
     plinth = {"kind": "static", "model": "z.nif", "m": m, "lo": [-150, -150, 0], "hi": [150, 150, 40]}
     assert capture.shell(hall) and not capture.shell(jar) and not capture.shell(plinth)
+
+
+def test_a_low_shell_piece_of_the_kits_is_judged_by_its_own_faces_not_the_room_between():
+    """A vault's piers are one model, too low to read as a hall: named as the kit's fabric, what stands between them is
+    free, and what stands in one is cut."""
+    import numpy as np
+    from tools.places import interiors, shape
+    one, t = _solid(20, 20, 100)
+    spots = [(x, y, 0) for x in (-180, 180) for y in (-180, 180)]
+    shape.register("test/kpiers.nif", np.concatenate([one + np.array(q) for q in spots]),
+                   np.concatenate([t + i * len(one) for i in range(4)]))
+    shape.register("test/kcounter.nif", *_solid(20, 20, 60))
+
+    def piece(i, model, kind, x, y, lo, hi):
+        m = np.eye(4)
+        m[:2, 3] = x, y
+        return {"id": i, "model": model, "kind": kind, "m": m.tolist(), "lo": lo, "hi": hi, "edid": i}
+    piers = piece("piers", "test/kpiers.nif", "static", 0, 0, [-200, -200, 0], [200, 200, 100])
+    at = lambda x, y: [piers, piece("counter", "test/kcounter.nif", "furniture", x, y, [-20, -20, 0], [20, 20, 60])]   # noqa: E731
+    assert interiors.bleeders(at(0, 0), fabric={"piers"}) == []
+    assert [b["into"] for b in interiors.bleeders(at(160, 160), fabric={"piers"})] == ["piers"]

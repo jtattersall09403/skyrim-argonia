@@ -62,7 +62,7 @@ def take_in(pieces: dict, derived: Path | None = None, statics: Path | None = No
                                                   "obnd": [*map(math.floor, b["lo"]), *map(math.ceil, b["hi"])], **{k: use[k] for k in ("sig", "copy", "name") if k in use}}
     for city, rows in bases.items():
         have = {v["kit"]: v for v in kit_intake.load(statics).values() if v["namespace"] == city}
-        if any((have.get(k) or {}).get("sig") != r["sig"] or [*have[k]["bounds"][0], *have[k]["bounds"][1]] != r["obnd"] for k, r in rows.items()):
+        if any(any((have.get(k) or {}).get(q) != r.get(q) for q in ("sig", "copy")) or [*have[k]["bounds"][0], *have[k]["bounds"][1]] != r["obnd"] for k, r in rows.items()):
             tmp = derived / f"argonia-{city}" / "made.json"
             tmp.write_text(json.dumps(rows))
             kit_intake.statics(derived, city, statics, bases_file=tmp)

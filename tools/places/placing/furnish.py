@@ -219,9 +219,10 @@ def as_he_stood_them(put, record: dict, rows: list, world, pieces: dict) -> tupl
         near = []
         if r["id"] in his:
             f = b.way(b.piece["front"])
-            near = [[b.pose[0] + d * f[0], b.pose[1] + d * f[1], b.pose[2], float(np.degrees(b.pose[3]))] for d in OUT]
+            at = stands_at(b)
+            near = [[at[0] + d * f[0], at[1] + d * f[1], *at[2:]] for d in OUT]
         if a is not None and b is not None and np.linalg.norm(np.subtract(a.pose[:3], b.pose[:3])) > MOVED:
-            near.append([*a.pose[:3], float(np.degrees(a.pose[3]))])
+            near.append(stands_at(a))
         out.append(dict(r, places=[*near, *r.get("places", ())]) if near else r)
     return again, why, out
 
@@ -304,6 +305,12 @@ def needed(row: dict) -> bool:
     return row.get("role") == "bed" or bool(row.get("must")) and row.get("role") in MUST
 
 
+def stands_at(t) -> list:
+    """[x, y, z, degrees] of a thing as our side places it: by its footprint's middle and its underside. The kit's pose is
+    the model's own origin, off the middle of a piece modelled so (a rail about its wall, a bench about its board)."""
+    return [*map(float, t.middle()), float(t.pose[2]), float(np.degrees(t.pose[3]))]
+
+
 def things(record: dict, furnish: dict, room, laid_out: dict) -> list:
     """The layout's things: each piece where its relation put it, with who stands at it."""
     from . import hung
@@ -320,10 +327,11 @@ def things(record: dict, furnish: dict, room, laid_out: dict) -> list:
         if t is None or t.piece.get("run"):      # what a run of goods is made of is laid out by `goods`
             continue
         w, k = r["put"], t.piece["kind"]
-        x, y, z, a = t.pose
+        a = t.pose[3]
+        x, y, z, deg = stands_at(t)
         on = t.on if t.on in room.things else None
         row = dict(id=r["id"], base=laid_out[r["piece"]], word=r["piece"], role=r.get("role"), front=t.piece["front"], why=r["why"],
-                   put_at=dict(pose=[x, y, z, float(np.degrees(a))], on=on, air=k in ("hung", "over"), along=_along(r, t)))
+                   put_at=dict(pose=[x, y, z, deg], on=on, air=k in ("hung", "over"), along=_along(r, t)))
         if near := [*_eased(r, row["put_at"]["pose"]), *r.get("places", ())]:
             row["put_at"]["or"] = near
         if (lean := shapes.words().get(r["piece"], {}).get("tip")):      # a flat thing hung up: a map, a tapestry

@@ -126,7 +126,7 @@ without a word.
 Where one kit draft holds two of our places (Thorn and Fort Thornmoth), or its rooms are on a branch of their own, stage
 it first: `python -m tools.places.kit_stage <draft> <Data> <Interiors> <out> --place <City> --part <Name> x0 y0 x1 y1
 --own <Name> <section words>` writes one `ProjectDraft` whose sections begin with the place's name, the Hist as a piece,
-and each room beside it; every step below reads that folder with `--sections <Name>/`. A kit that paints its interior
+and each room beside it; every step below reads that folder with `--sections <Name>/`. A small place is staged the same way: its rooms' models come up beside the others. A kit that paints its interior
 sheets itself paints them before the rooms' export (its `palette.py`). When the kit moves to a new commit, take its export again and run the stage again.
 
 A city's occlusion planes (`occlusion.json`, or a light kit's `occluders.json`) go in once its pieces and ground stand:
@@ -388,6 +388,9 @@ A bunk the kit built into a room's own model is a bed people sleep in: say each 
 after the rooms are taken in. It gives the model its place to lie down, makes its rows furniture and leaves every room's
 rows in the canonical text.
 
+Where a kit takes the place of an older one, each room's old rows go first (its `refs.jsonl` emptied), so its doors are paired
+with the new leaves and nothing of the old shell stays; its people lose their beds until the furnishing has laid the new ones.
+
 A new outside is taken by `refs`, then `clear-ways`; a new set of rooms by `rooms`, then `kit_beds`, then `clear-ways`. Rows are only ever
 written by the tools or through `hands.write_rows`; after any change run the rules it reaches alone (`draft check <place> --only ...`), the whole check once
 before the place is built.
@@ -456,7 +459,10 @@ Giovesse, South Watch) read one grid, so one formula gives every place the same 
    taller than the city: `python -m tools.places.kit_banks <place[,place]> --write`, the same places in one run, lowers
    such a hill to a bank rising from the shore at Skyrim's pitch, never under water, within 256 units of a piece, or
    upwards; without `--write` it is the check (no group of 16 squares over 45 degrees). Run it before the walking mesh.
-6. Test the ground before writing it: at the feet of every kit piece the ground meets the foot or stands over it. A
+6. Compare LAND.npz with our live ground before the run, corner to corner: a kit drawn on an older ground lacks a hill or a
+   bank of ours, and its road can end in one. The patch falls from the kit's feet to our ground (`--band` widens the fall where
+   it would be steep), and a road that ends short is carried on by `--feet` rows along a line the heights show is easy.
+   Test the ground before writing it: at the feet of every kit piece the ground meets the foot or stands over it. A
    foot that stands clear of a bed under the water is met by stone, never by raised ground, which would turn the water's
    edge dry: a course of the kit's own long blocks (Gideon's `ARGGidProcessionSeat`, 406 by 84 by 47 units) along the
    wall's outer foot, its top 3 units into the foot, course under course until the lowest lies in the bed, every top

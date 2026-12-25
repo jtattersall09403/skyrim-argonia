@@ -435,7 +435,7 @@ def lay_on(res: dict, laid: list, bodies: dict, banned: dict) -> None:
         th = placer.things[t["id"]] = Thing(t["id"], t, "on", parent=t["on"], optional=True, body=bodies[t["id"]])
         kin = {k for k, q in ctx.on.items() if q == t["on"] and placer.things[k].raw.get("laid")}
         hold = {k: ctx.placed.pop(k) for k in kin}      # laid together: each was let down onto the others
-        why = placer.check(th, p, ctx, on=t["on"], floor=True)
+        why = placer.check(th, p, ctx, on=t["on"], floor=True, allow=placer._allow(th, ctx))
         ctx.placed.update(hold)
         if why is not None:
             row["reasons"] = [why]

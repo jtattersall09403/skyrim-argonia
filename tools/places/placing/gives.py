@@ -188,9 +188,9 @@ def wanted(place: str, name: str, folder: Path, rows: list, pieces: dict) -> str
 
 
 def laid(top, role: str) -> dict:
-    """The one copy, lying a little aside on the top, or on the board under a shelf's highest."""
+    """The one copy, lying a little aside on its broadest board, or on the one under a shelf's highest."""
     shelf = top.piece["kind"] == "shelf" and len(top.piece["tops"]) > 1
-    return dict(of=[role], how="one", on=-2 if shelf else "top", where=[0.3, 0.45], turn=-12, untidy=0.4, why="the book this room gives whoever reads it")
+    return dict(of=[role], how="one", on=-2 if shelf else "broad", where=[0.3, 0.45], turn=-12, untidy=0.4, why="the book this room gives whoever reads it")
 
 
 LIES = (0.6, 0.95, 0.75)        # m, its narrow way, its long way and its height: what shows an owner and lies on a table; greater is furniture
