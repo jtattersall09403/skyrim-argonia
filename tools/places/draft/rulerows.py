@@ -76,6 +76,9 @@ def watch() -> None:
     """Begin remembering who read what; from here on, for the process."""
     if not _watched[0]:
         _watched[0] = True
+        # the row cache tries once a process whether the bytecode shows that a function has run; tried first while a row
+        # is recorded it can answer yes wrongly, and code that ran would then count as never run: tried here, before any row
+        rowcache._tells()
         sys.addaudithook(_hook)
 
 

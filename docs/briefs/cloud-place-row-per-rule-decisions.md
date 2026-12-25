@@ -27,6 +27,8 @@ tests are `tools/tests/test_places_draft_rules.py` and `tools/tests/test_srcnav.
 9. **What a tool keeps by size and time is named by hand** in two rules: every source's rows (`scales`) and the kits' models
    (the street blocks, the kit's lights).
 10. **What the machine's admission reads is no input** (`heavy_lock`), as `rowcache.py` already says of its code.
+    `rowcache` also tries once a process whether the bytecode shows that a function has run. Tried first inside a row it
+    could answer wrongly and leave code that ran out of a key, so the rules make it try before any row.
 11. **The measures line is filled from kept rows.** It was printed empty whenever the old row stood.
 12. **`--only` asks the same rows**, except where the lane check gives it single rows or rooms: those still read just those
     pieces, and seats are picked out of the kept row.

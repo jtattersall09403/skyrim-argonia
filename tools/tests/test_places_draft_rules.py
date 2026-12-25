@@ -254,3 +254,14 @@ def test_where_a_plant_counts_for_a_door(monkeypatch, tmp_path):
     none = key([])
     assert key([("fern", (0, 0))]) == key([("fern", (1300, 20))]) == none
     assert len({none, key([("fern", (1201, 20))]), key([("fern", (5100, 90))]), key([("ivy", (0, 0))])}) == 4
+
+
+def test_the_row_cache_tries_the_interpreter_before_any_row_is_recorded(monkeypatch):
+    """Tried first inside a row, it could say that code which ran never had, and leave that code out of the row's key."""
+    tried = []
+    monkeypatch.setattr(rulerows, "_watched", [False])
+    monkeypatch.setattr(rulerows.sys, "addaudithook", lambda _h: None)
+    monkeypatch.setattr(rowcache, "_tells", lambda: tried.append(len(rowcache._runs)))
+    rulerows.watch()
+    rulerows.watch()
+    assert tried == [0]
