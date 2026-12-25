@@ -9,6 +9,8 @@ room's).
 """
 from __future__ import annotations
 
+import hashlib
+import json
 import math
 
 COMPANION = 100.0      # two source pieces this near, turned alike, are one thing in two models
@@ -87,14 +89,27 @@ def partners(src_refs: list[dict], known: dict | None = None) -> dict:
     return out
 
 
+def of_source(src_refs: list[dict]) -> tuple[dict, dict]:
+    """A source's `pairs` and `partners`, kept by the pieces they are worked out from: a source stays as it is while a
+    place built from it changes."""
+    from tools.places.draft import rowcache
+    rows = [[r["id"], r["base"], r["kind"], r["pos"], r.get("rot")] for r in _rows(src_refs)]
+    key = hashlib.sha256(json.dumps(rows).encode()).hexdigest()[:24]
+
+    def make():
+        got = pairs(src_refs)
+        return got, partners(src_refs, got)
+    return rowcache.cached(f"companions/{key[:2]}", make, args=key, pickled=True)
+
+
 def faults(refs: list[dict], src_ref_lists: list[list[dict]]) -> list[str]:
     known: dict = {}
     mate: dict = {}
     for rows in src_ref_lists:
-        got = pairs(rows)
+        got, mates = of_source(rows)
         for k, v in got.items():
             known.setdefault(k, v)
-        mate.update(partners(rows, got))
+        mate.update(mates)
     if not known:
         return []
     by_base: dict = {}

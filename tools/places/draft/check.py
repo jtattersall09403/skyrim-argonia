@@ -561,7 +561,8 @@ def _check(place_id: str, bundles: Path, places: Path, gives: list | None, mode:
     bad += signhang.faults(refs, bases)
     # 15a. every sign and banner fixed to a wall, post or the ground by its real triangles, a blade sign clear of a
     # walker's head, a banner's cloth through its sway clear of the ground and of what it does not hang by
-    bad += signhang.ratchet(signhang.sign_faults(refs, bases, G), pdir)
+    bad += signhang.ratchet(signhang.kept_faults(place_id, refs, bases, G) if cacheable(places, bundles) else
+                            signhang.sign_faults(refs, bases, G), pdir)
     # 15c. every loose thing we lay rests as its shape rests (a fish on its side, a jar on its base), from its mesh
     from tools.places import rest
     bad += rest.place_faults(place_id, places)
@@ -609,7 +610,10 @@ def _check(place_id: str, bundles: Path, places: Path, gives: list | None, mode:
             room = [{**r, **over.pop(r["id"], {})} for r in (copied.refs if copied else [])] + list(over.values())
             room = [r for r in room if not r.get("removed") and r.get("pos")]
             known = {**io.catalogue_bases({r["base"] for r in room if r.get("base")} - set(known)), **known}
-            bad += signhang.ratchet([f"{f} (in {sdir.name})" for f in signhang.sign_faults(room, known, None, {r["id"] for r in own})], pdir)
+            mine = {r["id"] for r in own}
+            found = signhang.kept_faults(f"{place_id}.{sdir.name}", room, known, None, mine) if cacheable(places, bundles) \
+                else signhang.sign_faults(room, known, None, mine)
+            bad += signhang.ratchet([f"{f} (in {sdir.name})" for f in found], pdir)
         for r in own:   # a bed added in the room by hand (a bedroll in a ship's hold)
             if r.get("kind") == "furniture" and interiors.is_bed(known.get(r.get("base")) or {}):
                 n_ = interiors.sleeps(known.get(r["base"]) or {})
@@ -877,7 +881,8 @@ def unknown_paint(pdir: Path, known: set | None = None) -> list[str]:
         return []
     if known is None:
         from tools.places.assets import land
-        known = set(land.gather())
+        from tools.places.draft import rowcache
+        known = set(rowcache.cached("land-textures", lambda: sorted(land.gather())))
     out = []
     for ln in f.read_text(encoding="utf-8").splitlines():
         r = json.loads(ln) if ln.strip() else {}

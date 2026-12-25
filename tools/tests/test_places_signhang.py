@@ -141,3 +141,27 @@ def test_a_hanging_in_a_room_is_kept_to_its_own_wall():
     other = wall + [0, 150, 0]
     got = near_wall(np.concatenate([wall, other]), (0, 0, 5), 0.0)
     assert len(got) == 1 and got[0][0][1] == 0
+
+
+def test_the_signs_are_read_again_only_for_what_they_read(tmp_path, monkeypatch):
+    from tools.places.look import piecekeep
+    monkeypatch.setenv("ARGONIA_DRAFT_ROWS", str(tmp_path))
+    monkeypatch.delenv("ARGONIA_DRAFT_NOCACHE", raising=False)
+    mesh = {"sign.nif": "s1", "wall.nif": "w1"}
+    monkeypatch.setattr(piecekeep, "mesh_key", lambda p: mesh.get(p.get("model")))
+    ran = []
+    monkeypatch.setattr(sh, "sign_faults", lambda refs, bases, ground, only=None: ran.append([r["id"] for r in refs]) or ["x"])
+    bases = {"S": {"edid": "InnSign", "model": "sign.nif"}, "W": {"edid": "Wall", "model": "wall.nif", "type": "STAT"},
+             "P": {"edid": "Reed", "model": "reed.nif"}}
+    assert sh._is_part({"id": "a.SIGN1BOARD"}, bases["S"])
+    refs = [{"id": "a.SIGN1BOARD", "base": "S", "kind": "static", "pos": [0, 0, 0]}, {"id": "w", "base": "W", "kind": "building", "pos": [9, 0, 0]},
+            {"id": "p", "base": "P", "kind": "plant", "pos": [50, 0, 0]}]
+    ask = lambda rs: sh.kept_faults("a", rs, bases, None)  # noqa: E731
+    assert ask(refs) == ["x"] and ran == [["a.SIGN1BOARD", "w"]]
+    ask([*refs[:2], {**refs[2], "pos": [60, 0, 0]}])                                # a plant moved: nothing a sign reads
+    assert len(ran) == 1
+    ask([refs[0], {**refs[1], "pos": [10, 0, 0]}, refs[2]])                         # the wall moved
+    mesh["wall.nif"] = "w2"
+    ask(refs)                                                                      # the wall's model changed
+    assert len(ran) == 3
+    assert sh.kept_faults("a", refs[1:], bases, None) == [] and len(ran) == 3    # no sign at all

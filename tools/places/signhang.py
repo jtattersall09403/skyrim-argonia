@@ -477,6 +477,37 @@ def _mesh(r: dict, bases: dict) -> np.ndarray | None:
     return None if T is None or not len(T) else _world(r, T).reshape(-1, 3, 3)
 
 
+def read_rows(refs: list[dict], bases: dict) -> list[dict]:
+    """The rows `sign_faults` reads: the hangings, what they may hang from (WALL_KINDS and the static clutter) and the
+    pieces they are seated on. A plant, a light or a loose thing is none of them."""
+    from tools.places import kit_intake
+    live = [r for r in refs if not r.get("removed") and r.get("pos")]
+    part = [r for r in live if _is_part(r, bases.get(r.get("base")) or {}) and not kit_intake.untouched(r)]
+    if not part:
+        return []
+    ids = {r["id"] for r in part} | {(r.get("seat") or {}).get("carrier") for r in part}
+    return [r for r in live if r["id"] in ids or r.get("kind") in WALL_KINDS
+            or r.get("kind") == "clutter" and (bases.get(r.get("base")) or {}).get("type") in ("Static", "STAT")]
+
+
+def kept_faults(name: str, refs: list[dict], bases: dict, ground, only: set[str] | None = None) -> list[str]:
+    """`sign_faults`, kept (draft/rowcache.py) by what it reads: `read_rows`, their bases and meshes, and the ground
+    round the hangings, so a change of anything else in the place does not read every sign again."""
+    from tools.places.draft import rowcache
+    from tools.places.look import piecekeep
+    rows = read_rows(refs, bases)
+    if not rows:
+        return []
+    known = {b: bases.get(b) or {} for b in sorted({r["base"] for r in rows if r.get("base")})}
+    part = [r["pos"] for r in rows if _is_part(r, known.get(r.get("base")) or {})]
+    lo, hi = ([f(p[k] for p in part) for k in (0, 1)] for f in (min, max))
+    ids = {r["id"] for r in rows}
+    args = [piecekeep.row(rows), piecekeep.row(known), [piecekeep.mesh_key(b) for b in known.values()],
+            None if only is None else sorted(only & ids),
+            None if ground is None else piecekeep.ground_key(ground, [v - 4096 for v in lo], [v + 4096 for v in hi])]
+    return rowcache.cached(f"draft-signs/{name}", lambda: sign_faults(rows, known, ground, only), args=args)
+
+
 def sign_faults(refs: list[dict], bases: dict, ground, only: set[str] | None = None) -> list[str]:
     """Every sign and banner fixed to something, read from the real triangles (never a box), outside (`ground` the
     place's ground as built) or in a room (`ground` None: its floor is one of its solids):
