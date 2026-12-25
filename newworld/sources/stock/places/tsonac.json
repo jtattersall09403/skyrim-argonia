@@ -1772,53 +1772,104 @@
     "fill:words",
     "person:tsonac.EXEYEJMNA5NJ8Q4PJG95E8SF2Y"
    ]
+  },
+  {
+   "ref": "LAY9157FF94F4PLACE",
+   "space": "Xanmeer",
+   "kind": "chest",
+   "security": "S2",
+   "tier": "T2",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:063B46",
+     "count": 1,
+     "why": "an amethyst"
+    },
+    {
+     "item": "King of the Murkmire.esp:0AD638",
+     "count": 1,
+     "why": "clean, and folded away"
+    }
+   ],
+   "lock": "Apprentice",
+   "owner_household": "tsonac.household.MasonEast",
+   "why": "the elders' robes for an oath day: best tier T2, behind an Apprentice lock (S2)",
+   "cites": [
+    "fill:words",
+    "person:tsonac.9AA0SPF7DH3PEX9EBK3AD0HM7N"
+   ]
   }
  ],
  "loose": [
   {
-   "id": "LAY01C0BC8FBAPLACE",
+   "id": "LAY063F5CB0E3PLACE",
    "space": "ApothecaryStores",
-   "item": "Skyrim.esm:03EADE",
+   "item": "King of the Murkmire.esp:5D8195",
+   "count": 1,
+   "owner_faction": "tsonac.town",
+   "why": "laid out by the furnishing run: a mortar, bark and a scoop"
+  },
+  {
+   "id": "LAY0A5309008FPLACE",
+   "space": "ApothecaryStores",
+   "item": "King of the Murkmire.esp:19DFC9",
+   "count": 1,
+   "owner_faction": "tsonac.town",
+   "why": "laid out by the furnishing run: stores"
+  },
+  {
+   "id": "LAY28C2FC7DE3PLACE",
+   "space": "ApothecaryStores",
+   "item": "Skyrim.esm:03EAE7",
    "count": 1,
    "owner_faction": "tsonac.town",
    "why": "laid out by the furnishing run: filled jars waiting to go up to the shop"
   },
   {
-   "id": "LAY1BE1690FC4PLACE",
+   "id": "LAY4EF9EBCBF6PLACE",
    "space": "ApothecaryStores",
-   "item": "Skyrim.esm:03EADD",
+   "item": "Skyrim.esm:01AFC6",
+   "count": 1,
+   "owner_faction": "tsonac.town",
+   "why": "laid out by the furnishing run: the book this room gives whoever reads it"
+  },
+  {
+   "id": "LAY56DC32A8BCPLACE",
+   "space": "ApothecaryStores",
+   "item": "King of the Murkmire.esp:19DFC9",
+   "count": 1,
+   "owner_faction": "tsonac.town",
+   "why": "laid out by the furnishing run: stores"
+  },
+  {
+   "id": "LAY5D538A0E65PLACE",
+   "space": "ApothecaryStores",
+   "item": "King of the Murkmire.esp:5D8195",
+   "count": 1,
+   "owner_faction": "tsonac.town",
+   "why": "laid out by the furnishing run: ladles, bowls, knives and bark"
+  },
+  {
+   "id": "LAY639BA2B43FPLACE",
+   "space": "ApothecaryStores",
+   "item": "Skyrim.esm:03EAE7",
    "count": 1,
    "owner_faction": "tsonac.town",
    "why": "laid out by the furnishing run: filled jars waiting to go up to the shop"
   },
   {
-   "id": "LAY417B69F408PLACE",
+   "id": "LAY77CFE46978PLACE",
    "space": "ApothecaryStores",
-   "item": "Skyrim.esm:065A64",
+   "item": "King of the Murkmire.esp:5D8195",
    "count": 1,
    "owner_faction": "tsonac.town",
-   "why": "laid out by the furnishing run: filled jars waiting to go up to the shop"
+   "why": "laid out by the furnishing run: ladles, bowls, knives and bark"
   },
   {
-   "id": "LAY614C578539PLACE",
+   "id": "LAY7C7FE249B4PLACE",
    "space": "ApothecaryStores",
-   "item": "Skyrim.esm:065A64",
-   "count": 1,
-   "owner_faction": "tsonac.town",
-   "why": "laid out by the furnishing run: filled jars waiting to go up to the shop"
-  },
-  {
-   "id": "LAY7E9FA39FFCPLACE",
-   "space": "ApothecaryStores",
-   "item": "Skyrim.esm:03EADE",
-   "count": 1,
-   "owner_faction": "tsonac.town",
-   "why": "laid out by the furnishing run: filled jars waiting to go up to the shop"
-  },
-  {
-   "id": "LAY82A7580E93PLACE",
-   "space": "ApothecaryStores",
-   "item": "Skyrim.esm:03EADE",
+   "item": "Skyrim.esm:03EAE7",
    "count": 1,
    "owner_faction": "tsonac.town",
    "why": "laid out by the furnishing run: filled jars waiting to go up to the shop"
@@ -1826,10 +1877,26 @@
   {
    "id": "LAY87E16EE9E8PLACE",
    "space": "ApothecaryStores",
-   "item": "Skyrim.esm:065A64",
+   "item": "Skyrim.esm:03EADD",
    "count": 1,
    "owner_faction": "tsonac.town",
    "why": "laid out by the furnishing run: filled jars waiting to go up to the shop"
+  },
+  {
+   "id": "LAY8DCD4A9EB3PLACE",
+   "space": "ApothecaryStores",
+   "item": "Skyrim.esm:03EADD",
+   "count": 1,
+   "owner_faction": "tsonac.town",
+   "why": "laid out by the furnishing run: filled jars waiting to go up to the shop"
+  },
+  {
+   "id": "LAY94459ACBE3PLACE",
+   "space": "ApothecaryStores",
+   "item": "King of the Murkmire.esp:5D8195",
+   "count": 1,
+   "owner_faction": "tsonac.town",
+   "why": "laid out by the furnishing run: a mortar, bark and a scoop"
   },
   {
    "id": "LAYA6873E8945PLACE",
@@ -1840,41 +1907,9 @@
    "why": "laid out by the furnishing run: filled jars waiting to go up to the shop"
   },
   {
-   "id": "LAYC01A2AD323PLACE",
-   "space": "ApothecaryStores",
-   "item": "Skyrim.esm:03EADD",
-   "count": 1,
-   "owner_faction": "tsonac.town",
-   "why": "laid out by the furnishing run: filled jars waiting to go up to the shop"
-  },
-  {
-   "id": "LAYE7870FC241PLACE",
-   "space": "ApothecaryStores",
-   "item": "Skyrim.esm:03EAE7",
-   "count": 1,
-   "owner_faction": "tsonac.town",
-   "why": "laid out by the furnishing run: filled jars waiting to go up to the shop"
-  },
-  {
    "id": "LAYEBD6BCB526PLACE",
    "space": "ApothecaryStores",
-   "item": "Skyrim.esm:03EADD",
-   "count": 1,
-   "owner_faction": "tsonac.town",
-   "why": "laid out by the furnishing run: filled jars waiting to go up to the shop"
-  },
-  {
-   "id": "LAYFA62C8E1BDPLACE",
-   "space": "ApothecaryStores",
-   "item": "Skyrim.esm:065A64",
-   "count": 1,
-   "owner_faction": "tsonac.town",
-   "why": "laid out by the furnishing run: filled jars waiting to go up to the shop"
-  },
-  {
-   "id": "LAYFADC159FEDPLACE",
-   "space": "ApothecaryStores",
-   "item": "Skyrim.esm:065A64",
+   "item": "Skyrim.esm:03EADE",
    "count": 1,
    "owner_faction": "tsonac.town",
    "why": "laid out by the furnishing run: filled jars waiting to go up to the shop"
@@ -2086,6 +2121,30 @@
    "count": 1,
    "owner_person": "tsonac.9E0FQW84AYYB33MVS32X7GA59B",
    "why": "laid out by the furnishing run: what is wanted at night"
+  },
+  {
+   "id": "LAY30380285FFPLACE",
+   "space": "ElderWest",
+   "item": "ccBGSSSE025-AdvDSGS.esm:000BC6",
+   "count": 1,
+   "owner_person": "tsonac.9E0FQW84AYYB33MVS32X7GA59B",
+   "why": "laid out by the furnishing run: what callers leave: fruit, honey, an amber drop"
+  },
+  {
+   "id": "LAY3F3ED4993DPLACE",
+   "space": "ElderWest",
+   "item": "ccBGSSSE025-AdvDSGS.esm:000BC6",
+   "count": 1,
+   "owner_person": "tsonac.9E0FQW84AYYB33MVS32X7GA59B",
+   "why": "laid out by the furnishing run: what callers leave: fruit, honey, an amber drop"
+  },
+  {
+   "id": "LAY75E1DED793PLACE",
+   "space": "ElderWest",
+   "item": "ccBGSSSE025-AdvDSGS.esm:000BC6",
+   "count": 1,
+   "owner_person": "tsonac.9E0FQW84AYYB33MVS32X7GA59B",
+   "why": "laid out by the furnishing run: what callers leave: fruit, honey, an amber drop"
   },
   {
    "id": "LAYF163EF9467PLACE",
@@ -2976,20 +3035,20 @@
    "why": "laid out by the furnishing run: a scroll unrolled for a buyer"
   },
   {
-   "id": "LAY3775E0318APLACE",
+   "id": "LAY10F92FEC38PLACE",
    "space": "Xanmeer",
-   "item": "King of the Murkmire.esp:0B7A9B",
+   "item": "King of the Murkmire.esp:19DFC9",
    "count": 1,
    "owner_faction": "tsonac.town",
-   "why": "laid out by the furnishing run: beads"
+   "why": "laid out by the furnishing run: on the room's own shelves"
   },
   {
-   "id": "LAY633BADFCB2PLACE",
+   "id": "LAY3775E0318APLACE",
    "space": "Xanmeer",
-   "item": "King of the Murkmire.esp:0B7A9B",
+   "item": "Skyrim.esm:063B45",
    "count": 1,
    "owner_faction": "tsonac.town",
-   "why": "laid out by the furnishing run: beads"
+   "why": "laid out by the furnishing run: a gem in a cup"
   },
   {
    "id": "LAY7172F3C6E2PLACE",
@@ -3006,6 +3065,14 @@
    "count": 1,
    "owner_faction": "tsonac.town",
    "why": "laid out by the furnishing run: the day's business"
+  },
+  {
+   "id": "LAYF28D19A88APLACE",
+   "space": "Xanmeer",
+   "item": "King of the Murkmire.esp:0B7A9B",
+   "count": 1,
+   "owner_faction": "tsonac.town",
+   "why": "laid out by the furnishing run: on the room's own shelves"
   },
   {
    "id": "LAY07784B076DPLACE",

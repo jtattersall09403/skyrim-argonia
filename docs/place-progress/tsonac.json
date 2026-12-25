@@ -1,6 +1,6 @@
 {
  "place": "tsonac",
- "at": "2026-12-25T00:51:27Z",
+ "at": "2026-12-25T01:22:08Z",
  "by": "furnishing, Tsonac",
  "items": {
   "outside": {
@@ -64,9 +64,9 @@
    "at": "2026-12-24T09:12:49Z"
   },
   "furnishing": {
-   "pct": 88,
-   "why": "22 of 27 rooms at Skyrim's middle; the last five wait for the play machine's update to finish, then the market stalls",
-   "at": "2026-12-25T00:51:27Z"
+   "pct": 90,
+   "why": "25 of 27 rooms at Skyrim's middle; CookRow and the Listening Room, then the market stalls",
+   "at": "2026-12-25T01:22:08Z"
   }
  }
 }
