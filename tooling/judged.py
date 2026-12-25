@@ -5,10 +5,12 @@ commit before it, green or red, in seconds, with no pass (tooling/ready_build.sh
     judged.py digest [COMMIT] [--world FILE]   the digest of every tracked file a pass can read at COMMIT (default
                                                HEAD), with the world file's size and time
     judged.py reads PATH...                    exit 0 when a pass reads any of the paths, 1 when none
-    judged.py selects OLD NEW --keys DIR [--places]
+    judged.py selects OLD NEW --keys DIR [--places] [--verdict FILE]
                                                the steps that read what changed from OLD to NEW, each with the files:
                                                exit 0 when no step does, 1 when one does, 2 when the records in DIR (the
-                                               pass's step keys) cannot say. --places: the places asked too
+                                               pass's step keys) cannot say. --places: the places asked too.
+                                               --verdict: OLD's verdict; a record written after it is of another commit
+                                               (a pass stopped half-way), and then the records cannot say
     judged.py stale PASSFILE COMMIT [--world FILE] [--keys DIR]
                                                exit 0 when the pass at work is not judging what COMMIT holds
 
@@ -141,6 +143,14 @@ def records(keys: Path, tree: Path) -> dict[str, tuple[set[str], set[str]]] | No
     return out
 
 
+def newer(keys: Path, tree: Path, verdict: Path) -> bool:
+    """Whether a step or a place's check left its record after the verdict was written: it ran in a pass that reached
+    none, so what it read then says nothing of the commit judged."""
+    at = verdict.stat().st_mtime_ns
+    files = [f for g in ("*.step.json", "*.inputs", "*.reads") for f in keys.glob(g)]
+    return any(f.stat().st_mtime_ns > at for f in [*files, *(tree / "out/places/shards").glob("*/check.json")])
+
+
 def _holds(path: str, files: set[str], names: set[str], folder: str | None) -> bool:
     """Whether a step's record holds a changed file. `folder` is given for one added or gone: the deepest folder that
     was there before. It is read when the step listed that folder or read anything under it, since a declared folder is
@@ -196,17 +206,18 @@ def main(argv=None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
     if argv[:1] == ["reads"]:
         return 0 if any(reads(p) for p in argv[1:]) else 1
-    world, keys, here = _opt(argv, "--world"), _opt(argv, "--keys"), Path.cwd()
+    world, keys, verdict, here = _opt(argv, "--world"), _opt(argv, "--keys"), _opt(argv, "--verdict"), Path.cwd()
     if argv[:1] == ["digest"]:
         print(digest(argv[1] if len(argv) > 1 else "HEAD", world, cwd=str(here)))
         return 0
     if argv[:1] == ["selects"] and keys and len(argv) >= 3:
         try:
-            got = selects(argv[1], argv[2], Path(keys), here)
-        except subprocess.CalledProcessError:
+            old = bool(verdict) and newer(Path(keys), here, Path(verdict))
+            got = None if old else selects(argv[1], argv[2], Path(keys), here)
+        except (subprocess.CalledProcessError, OSError):
             got = None
         if got is None:
-            print("selects: a step left no record of what it reads: a pass")
+            print("selects: a step's record of what it reads is missing or newer than the verdict: a pass")
             return 2
         if not got and "--places" in argv:
             stale = places_stale(here)

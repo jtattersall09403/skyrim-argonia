@@ -216,7 +216,7 @@ while :; do
     if [ -z "$carried" ] && [ -n "$digest" ] && [ "$(jget "$jd" game)" = green ]; then
       jc=$(jget "$jd" commit); key=$(jget "$jd" build)
       if [ -n "$jc" ] && [ "$(python3 tooling/judged.py digest "$jc" --world "$world" 2>/dev/null)" = "$(jget "$jd" digest)" ] && seal_ok "$key"; then
-        sel=$("$upy" tooling/judged.py selects "$jc" HEAD --keys "$DEPLOY_KEY_DIR" --places 2>/dev/null); src=$?
+        sel=$("$upy" tooling/judged.py selects "$jc" HEAD --keys "$DEPLOY_KEY_DIR" --places --verdict "$jd" 2>/dev/null); src=$?
         [ -z "$sel" ] || echo "$sel" | sed 's/^/ready-build: /'
         if [ $src = 0 ]; then
           carried=$jc; jgame=green; narrow=1
