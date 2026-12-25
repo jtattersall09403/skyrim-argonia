@@ -94,7 +94,7 @@ def test_a_part_behind_a_shut_door_is_floor_from_the_spot_inside_that_door():
     from tools.places.placing.space import Space
     shell = np.concatenate([room(8.0, 5.0, h=3.0), box(-0.2, -2.5, 0.0, 0.2, 2.5, 3.0), box(1.4, -2.5, 0.0, 2.6, 2.5, 0.2), box(2.6, -2.5, 0.0, 4.0, 2.5, 0.35)])
     kinds = []
-    for doors in ([], [dict(slot="works/gallery", arrival=[1.0, 0.0, 0.0, 0.0])]):
-        sv = Space(synthetic(shell, marks={"arrival": [-3.0, 0.0, 0.0]}, programme={"doors": doors})).survey
+    for said in ({}, {"doors": [dict(slot="works/gallery", arrival=[1.0, 0.0, 0.0, 0.0])]}, {"spots": [dict(id="works.6", kind="work", at=[1.0, 0.0, 0.0])]}):
+        sv = Space(synthetic(shell, marks={"arrival": [-3.0, 0.0, 0.0]}, programme=said)).survey
         kinds.append([s.reached for s in sv.surfaces if s.z < 1.0 and sv.centre(s.ij)[:, 0].min() > 0.0 and s.area > 2.0])
-    assert not any(kinds[0]) and kinds[1] and all(kinds[1]), kinds
+    assert not any(kinds[0]) and all(k and all(k) for k in kinds[1:]), kinds
