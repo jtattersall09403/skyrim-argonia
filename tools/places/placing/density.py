@@ -317,7 +317,7 @@ def ours(place: str, only=None) -> dict:
 
 GUESS = (("inn", r"inn|tavern|eating|cookrow"), ("smith", r"smith|forge|wheelwright"), ("general store", r"shop|store$|market|seller|trader"), ("apothecary", r"herbal|apothec|physic"), ("temple", r"temple|shrine|chapel|sanct"),
          ("guard room", r"guard|barrack|watch|custody|jail|gaol|levy"), ("hall", r"hall|council|court|keep|xanmeer"), ("store or works", r"store|warehouse|yard|works|mill|quay|bank"), ("bunkhouse", r"bunk|lodging"), ("books and learning", r"archive|librar|book|school"))
-WILD = re.compile(r"cave|mine|ruin|dungeon|lair|wreck|hold$|hull|cellar|sump|tunnel|crypt|tomb", re.I)
+WILD = re.compile(r"cave|mine|ruin|dungeon|lair|wreck|hold$|hull|cellar|sump|tunnel|crypt|tomb|drowned|flooded", re.I)
 
 
 NEAR_MIDDLE = 0.9       # the owner's 90 per cent: a room this near the middle of its kind is done

@@ -330,6 +330,18 @@
     [
      "shelf goods"
     ]
+   ],
+   "top": [
+    [
+     "shelf jar",
+     "shelf goods"
+    ]
+   ],
+   "counter": [
+    [
+     "shelf jar",
+     "shelf goods"
+    ]
    ]
   },
   "fuel": {
