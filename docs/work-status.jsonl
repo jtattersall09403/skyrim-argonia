@@ -1392,3 +1392,4 @@
 {"item": "ask:i131-51:landed", "state": "done", "evidence": "a9d957984: A filled room has no more lights on a spot than Skyrim's rooms", "at": "2026-12-25T01:40:08Z"}
 {"item": "ask:i131-51:landed", "state": "done", "evidence": "66ca8e27b: A room run reads what stands in the room from the place's look", "at": "2026-12-25T02:00:08Z"}
 {"item": "ask:chat-1224-place-names:landed", "state": "done", "evidence": "a6ccda761 (89 names, derivations), 3bb692387 (rules, check); python -m tools.newworld.place_names check: 189 read, 0 faults", "at": "2026-12-25T03:03:18Z"}
+{"item": "ask:chat-1224-wonder-rules:landed", "state": "done", "evidence": "e8eef46c5: Fort Thornmoth and Giovesse: no tolls or purses in the place's idea (discovery check at 0)", "at": "2026-12-25T03:12:11Z"}
