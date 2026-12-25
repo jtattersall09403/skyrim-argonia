@@ -57,6 +57,7 @@ code changes.
 | The built town in a forest | any view with `--no-plants` (trees, plants and ground cover left out, as the studio's hide-plants switch); the hand-over looks with plants on, by day |
 | A town's plan from above | `python -m tools.places planview <place> [--working]` (footprints, walks by level, porch fronts, ways in, squares) |
 | How a player meets the place, walking it | `playwalk` (the tour), `playwalk <from> <to>`, `playwalk --rooms`; after every change to a stair, bridge, door or street, `playwalk` across it |
+| Several rooms' views or stands at once, on one sheet | `stills` (Many stills and one sheet, below) |
 | Where to look next | `overview` |
 | What is at a pixel | `pick <png> <px> <py>`: what is drawn there, then what lies behind it |
 | A piece drawn black or plain | `look materials [<place>]`: every placed piece's shapes as the scene draws them (glass, effects, glow and alternate textures as the game does); each that would draw black or plain is listed with its cause (model unread, texture not held, no texture, a near-black opaque diffuse, an alternate texture not held, which keeps the model's own, a skinned shape drawn in its bind pose rather than hung by its bones as the game rests it: its lean in a still is not the game's); a texture on the wrong shape of a carried piece is a moved swap: `place-site` (Lay the baseline, step 6) |
@@ -398,6 +399,21 @@ Before a place goes to the owner (the bar in `place-system`):
 7. The owner captures: each side at eye level, each structure the record names, each room a story needs, saved in
    one folder the hand-over names. A view you compose yourself is `at <thing> --stand x,y,z --clean`: the eye where
    you put it, nothing drawn over the image; its verdict stays in the JSON, and you judge the picture.
+
+## Many stills and one sheet
+
+```
+python -m tools.places look <place> stills <target> ... [--sheet <out.jpg>] [--cols <n>] [--tag <word>]
+    [--rooms <folder of room folders>] [--taken <folder>] [--out <folder>]
+```
+
+A target is `Room` or `Room:View,View` (a kit room's own views by use, its first when none is named; with `--taken`,
+the placing run's own shots `taken0`, `taken1`, ...), `at:<thing>` or `at:<thing>@x,y,z` (outside, clean, at midday,
+from that stand), or an image or job log whose stills join the sheet. `--rooms` names the room folders when they are
+not the staged kit's own; `--tag before` and `--tag after` keep the two sets apart. Each still is its own file (under
+`out/places/stills/<place>/` for rooms); a still with a piece not drawn from its real model is refused. `--sheet`
+puts them all on one captioned contact sheet, in the order named: the sheet is the index, each still is read at its
+own size. It is for studio stills; a walk in the game is taken by hand (`place-walk`).
 
 ## Stills for the owner
 

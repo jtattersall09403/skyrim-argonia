@@ -19,6 +19,8 @@ Audit: truth [<place> --sample N]: the golden scene's known answers (or a real d
 Materials: materials [<place> ...]: every placed piece's shapes as the scene draws them; a shape that would draw black
 or plain (unread model, texture not held, no texture, a near-black opaque diffuse, an alternate texture not held) is
 listed with its cause, exit 1 (tools/places/look/materials.py).
+Stills: stills <Room[:View,...] | at:<thing>[@x,y,z] | image | job log> ... [--sheet out.jpg]: rooms and stands shot by
+name, and one contact sheet of them (stills.py).
 Tiles: tiles <image> [...]: each still (studio or in-game) cut into six enlarged tiles (nine more past 1600 px wide), read one by one (tiles.py).
 Compare: versus <other place>: two places on one source from above and at eye level from four sides, one sheet.\nNumbers: probe <thing> | probe --all | probe --mesh [<a> <b>]; measure; pick <png> <px> <py> (what is drawn
 there, then behind).
@@ -293,6 +295,9 @@ def main(argv: list[str]) -> int:
     if argv and argv[0] == "materials":   # every placed piece's materials: what would draw black or plain, and why
         from tools.places.look import materials
         return materials.main(argv[1:])
+    if len(argv) > 1 and argv[1] == "stills":   # many stills and one sheet of them (stills.py); each still is its own call
+        from tools.places.look import stills
+        return stills.main(argv[0], argv[2:])
     if argv and argv[0] == "undrawn":   # pieces the game draws and the studio draws as nothing (undrawn.py)
         from tools.places.look import undrawn
         got = undrawn.run(argv[1:] or undrawn.drafted())
