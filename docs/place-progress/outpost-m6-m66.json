@@ -1,6 +1,6 @@
 {
  "place": "outpost-m6-m66",
- "at": "2026-12-25T01:44:07Z",
+ "at": "2026-12-25T04:03:56Z",
  "by": "place-drafter, Teel-Fen",
  "items": {
   "furnishing": {
@@ -21,9 +21,9 @@
    "at": "2026-12-24T21:04:00Z"
   },
   "quests": {
-   "pct": 80,
-   "why": "seven spots stand; reach is owed on the final models",
-   "at": "2026-12-24T23:37:44Z"
+   "pct": 95,
+   "why": "reach yes to every spot; two last points asked on the last build",
+   "at": "2026-12-25T04:03:56Z"
   },
   "talk": {
    "pct": 90,
@@ -32,9 +32,9 @@
    "at": "2026-12-24T12:50:00Z"
   },
   "outside": {
-   "pct": 88,
-   "why": "final models in",
-   "at": "2026-12-25T01:44:07Z"
+   "pct": 92,
+   "why": "the pool lies in a bowl, its sap meeting the ground",
+   "at": "2026-12-25T04:03:56Z"
   },
   "rooms": {
    "pct": 90,
@@ -42,14 +42,14 @@
    "at": "2026-12-25T00:49:15Z"
   },
   "ground": {
-   "pct": 80,
-   "why": "our ground patched to the final models; the built check of roads and footing is owed",
-   "at": "2026-12-24T23:37:44Z"
+   "pct": 95,
+   "why": "bowl, worn track, bare floors",
+   "at": "2026-12-25T04:03:56Z"
   },
   "build": {
-   "pct": 80,
-   "why": "built; every quest spot reached on the final models; four check findings cured, second build running",
-   "at": "2026-12-25T01:44:07Z"
+   "pct": 92,
+   "why": "final models in; last build running",
+   "at": "2026-12-25T04:03:56Z"
   },
   "records": {
    "pct": 90,
@@ -57,9 +57,10 @@
    "at": "2026-12-25T00:49:15Z"
   },
   "law": {
-   "pct": 85,
-   "why": "the Owing and its chest are in the files; not built yet",
-   "at": "2026-12-24T23:37:44Z"
+   "pct": 95,
+   "why": "the Owing's work spot, mat, return and chest are laid and have their form ids; one guard, in the crime and guard factions",
+   "from": "newworld/places/outpost-m6-m66/place.json",
+   "at": "2026-12-25T03:24:50Z"
   }
  }
 }
