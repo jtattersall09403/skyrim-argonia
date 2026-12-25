@@ -187,7 +187,7 @@
    "id": "trainer",
    "group": "train",
    "name": "Skill trainer",
-   "delivers": "Raises a skill for gold up to the trainer's cap: Journeyman 50, Expert 75, Master 90 (the CLAS cap); five trainings per player level. Detail names the skill and tier.",
+   "delivers": "Raises a skill for gold up to the trainer's cap: Journeyman or Adept 50, Expert 75, Master 90 (the CLAS cap); five trainings per player level. Detail names the skill and tier.",
    "evidence": "54 JobTrainer<Skill>Faction members: Master 21, Expert 22, Journeyman 11; every one of the 18 skills has a Master and an Expert."
   },
   {

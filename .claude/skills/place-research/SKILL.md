@@ -149,7 +149,8 @@ One researcher per batch of about 30 places, grouped by neighbouring regions, ea
    promises no travel; the network says how one reaches it, or why it is remote.
 12. Magic is given as the province's magic table says (`newworld/sources/magic/magic.json`): a `trader-spells` or
    `trainer` give for each seller and trainer its `sellers` and `trainers` rows name for the place, whose detail
-   names the schools and the highest tier; a `communion` give at a tree its `communion` rows name; nothing of magic
+   names the schools and the highest tier (a trainer's is Journeyman or Adept, Expert or Master, the only levels the
+   game's trainers have: 50, 75, 90); a `communion` give at a tree its `communion` rows name; nothing of magic
    the table does not hold. A new seller or tree is a row of that table first.
 13. Tier every note and give each `lore` row honestly: canon only where a source states it.
 

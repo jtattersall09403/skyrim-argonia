@@ -77,7 +77,9 @@ TRAINER_SKILL = {  # skill -> JobTrainer<Skill>Faction (Skyrim.esm)
     "Alchemy": "0E3A56", "Sneak": "0E3A55", "Lockpicking": "0E3A54", "Pickpocket": "0E3A53", "LightArmor": "0E3A52",
     "HeavyArmor": "0E3A51", "Smithing": "0E3A50", "Block": "0E3A4F", "Archery": "0E3A4E", "TwoHanded": "0E3A4D",
     "OneHanded": "0E3A4C", "Alteration": "0E3A4B", "Destruction": "0E3A4A"}
-TRAINER_LEVEL = {"Journeyman": 50, "Expert": 75, "Master": 90}
+# a trainer class's highest level: Skyrim.esm's 46 trainer classes teach to 50 (Journeyman), 75 (Expert) or 90 (Master)
+# and to nothing else (classtest); 50 is where the game's own Adept rank of a skill begins, so a record's Adept is it
+TRAINER_LEVEL = {"Journeyman": 50, "Adept": 50, "Expert": 75, "Master": 90}
 TRADE = {  # give -> (Job faction, vendor list FLST, merchant chest CONT copied), all Skyrim.esm
     "trader-general": ("051596", "06CB48", "0C644F"),
     "trader-blacksmith": ("05091D", "066333", "0C644B"),
@@ -146,13 +148,14 @@ SLEEP_RADIUS = 256
 
 
 
-def trainer_of(detail: str) -> tuple[str, str | None]:
-    """A trainer give's level and skill from its words ("Journeyman One-handed (the levy's leader)"): the level its
-    first word or Journeyman; the skill as people write it, "One-handed" or "Light Armour" as well as "OneHanded"."""
+def trainer_of(detail: str) -> tuple[str | None, str | None]:
+    """A trainer give's level and skill from its words ("Journeyman One-handed (the levy's leader)", "Speech, Expert, a
+    factor", "the captain, an Adept trainer in Block"): the first word of a level the game's trainers have, wherever it
+    stands, else None, which the draft check and the build refuse; the skill as people write it, "One-handed" or "Light Armour" as well as "OneHanded"."""
     words = detail.split()
-    level = words[0] if words and words[0] in TRAINER_LEVEL else "Journeyman"
-    norm = {k.lower(): k for k in TRAINER_SKILL}
-    flat = [w.strip("(),.").replace("-", "").lower().replace("armour", "armor") for w in words]
+    norm = {k.lower(): k for k in TRAINER_SKILL} | {"marksman": "Archery"}   # the skill's name in Skyrim's own classes
+    flat = [w.strip("(),.;:").replace("-", "").lower().replace("armour", "armor") for w in words]
+    level = next((w.capitalize() for w in flat if w.capitalize() in TRAINER_LEVEL), None)
     return level, next((norm[w] for w in flat + [a + b for a, b in zip(flat, flat[1:])] if w in norm), None)
 
 def sk(local: str) -> str:
@@ -543,11 +546,12 @@ def plan(P: dict, S: dict, ids, facts: dict, notes: list[str]) -> dict:
                 skill, level = sv.get("skill"), sv.get("level")
                 if not skill:  # "Expert Restoration (a tree-minder)"
                     level, skill = trainer_of(sv.get("detail") or "")
-                level = level or "Journeyman"
+                if level not in TRAINER_LEVEL and not str(level).isdigit():
+                    raise Bad(f"people.jsonl: {who}: trainer level {level!r} (Skyrim's trainers: {sorted(TRAINER_LEVEL)})")
                 if skill not in TRAINER_SKILL:
                     raise Bad(f"people.jsonl: {who}: trainer skill {skill!r} (known: {sorted(TRAINER_SKILL)})")
                 cls = {"fk": ids(f"clas:{who}"), "edid": f"ANP_{pid}_{_edid(who)}_Class", "teaches": skill,
-                       "max_level": TRAINER_LEVEL.get(level, int(level) if str(level).isdigit() else 50)}
+                       "max_level": TRAINER_LEVEL.get(level) or int(level)}
                 out["classes"].append(cls)
                 # our own training line (ServiceTalk.cs): our trainer faction and the skill's faction, never
                 # JobTrainerFaction, so none of Skyrim's Random training lines passes for our people

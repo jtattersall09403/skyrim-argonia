@@ -289,7 +289,8 @@ Update.esm`; Belethor's and the Riverwood Trader are the plainest); the build ma
      general goods) and our barter faction, unless a quest number opens the trade (below).
    - A trainer is a class of ours with Teaches (the skill's place in the game's list, One-handed 0 to Enchanting 17,
      never its actor value), our trainer faction (unless a quest number opens the training) and the skill's
-     JobTrainer<Skill>Faction.
+     JobTrainer<Skill>Faction. The class teaches to the level the record's words give (Journeyman or Adept 50,
+     Expert 75, Master 90, Skyrim's only three), the same for every player; their Services line says that level.
    - A trade or training a story holds back until the player has done something (a person who trades only with those
      straight with her) is a row of `newworld/story/data/service_gates.json` (place, give seq, person, the quest
      number's id), never a line in the person's talk: the build then leaves that person out of our barter or trainer

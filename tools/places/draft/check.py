@@ -44,14 +44,19 @@ def door_end(d: dict, ends: dict):
     return ends.get(d.get("src")) if d.get("src") in ends else ends.get(d["id"])
 
 def trainer_faults(folk: list[dict]) -> list[str]:
-    """Each trainer give read as the build reads it (tools.places.people.trainer_of): a skill it cannot read stops the
-    place's plan in the deploy, so the draft check names it first."""
-    from tools.places.people import TRAINER_SKILL, trainer_of
+    """Each trainer give read as the build reads it (tools.places.people.trainer_of): a skill or a level it
+    cannot read stops the place's plan in the deploy, so the draft check names it first."""
+    from tools.places.people import TRAINER_LEVEL, TRAINER_SKILL, trainer_of
     return [f"{p['id']} ({p.get('name')}) trains at give {g.get('seq')}: the build reads no skill in it (known: "
             f"{sorted(TRAINER_SKILL)}): give the record's words a skill, then python -m tools.places.services_match --fix"
             for p in folk for g in p.get("services") or []
             if (g.get("give_kind_id") or g.get("kind")) == "trainer"
-            and (g.get("skill") or trainer_of(g.get("detail") or "")[1]) not in TRAINER_SKILL]
+            and (g.get("skill") or trainer_of(g.get("detail") or "")[1]) not in TRAINER_SKILL] + [
+            f"{p['id']} ({p.get('name')}) trains at give {g.get('seq')} to no level that a trainer of the game has (known: "
+            f"{sorted(TRAINER_LEVEL)}): give the record's words one, then python -m tools.places.services_match --fix"
+            for p in folk for g in p.get("services") or []
+            if (g.get("give_kind_id") or g.get("kind")) == "trainer"
+            and (g.get("level") or trainer_of(g.get("detail") or "")[0]) not in TRAINER_LEVEL]
 
 def patch_bound(row: dict, place: dict, pmax: float) -> float:
     """How far one land row may move the ground: the place's carried ground (`by` "ground", draft/ground.py) up to its
