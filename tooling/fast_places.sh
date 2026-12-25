@@ -90,6 +90,8 @@ if [ -n "$places" ]; then
   tick "carried places planned"
   [ -z "$bo" ] || { export ARGONIA_REFRESH_NO_CHECKS=1; bolog "place checks ($CHECKS) of $places" "python -m tools.places refresh $places --checks $CHECKS"; }
   "$py" -m tools.places refresh $places --checks "$CHECKS" || stop "a chosen check of $places is red, or the build failed (above)"
+  # a kit's models made again while the places were built: the plan left those street blocks out (tools/places/kit_blocks.py)
+  "$py" tooling/update_preflight.py --blocks $places || stop "a place's street blocks are not of the kit's models as they stand (above): nothing copied"
   tick "build and checks $CHECKS"
   # never skipped, whatever checks are: a plugin short of a place breaks the quests that name it
   lost=$("$py" -m tools.places.plugin_places missing "$SEAL_DIR/$base/places/plugin/build.json" out/places/plugin/build.json)
