@@ -245,6 +245,19 @@ def test_a_copied_rooms_nordic_check_follows_the_review(tmp_path, monkeypatch):
     assert check.nordic_in_copies(tmp_path, NS(meta={"source_id": "mine"}), {}) == ["Hut/S:2 keeps a Nordic base J:2"]
 
 
+def test_a_kit_made_rooms_added_nordic_base_is_reported_by_its_folder(tmp_path, monkeypatch):
+    """A room taken in from the kit has no space_id of its own: the finding says its folder, and never breaks."""
+    from types import SimpleNamespace as NS
+    from tools.places.draft import check, io as dio
+    room = tmp_path / "spaces" / "Hut"
+    room.mkdir(parents=True)
+    (room / "space.json").write_text('{"copy_of": "other/Hut", "cut": {"empty": true}, "kit": {"room": "Hut"}}')
+    (room / "refs.jsonl").write_text('{"id": "p.1", "base": "J:3"}\n')
+    monkeypatch.setattr(dio, "copied_space", lambda *a, **k: NS(refs=[]))
+    monkeypatch.setattr(dio, "nordic_review", lambda *a: {})
+    assert check.nordic_in_copies(tmp_path, NS(meta={"source_id": "mine"}), {"J:3": {"nordic": True}}) == ["Hut/p.1 adds a Nordic base J:3"]
+
+
 def test_the_place_s_own_source_room_keeps_its_pieces_and_only_a_swapped_base_is_judged(tmp_path, monkeypatch):
     """A room of the place's own source is carried as it comes (its Nordic-modelled load door is BM&V's own); a row
     that swaps in a Nordic base from elsewhere is still a fault."""

@@ -956,14 +956,14 @@ def nordic_in_copies(pdir: Path, src, bases: dict, bundles: Path = io.BUNDLES) -
                 continue   # a room's own door leaf, as its maker set it, Nordic or not (decision 0006)
             if not row.get("removed") and not io.is_door(row, bases.get(row.get("base"))) \
                     and io.is_nordic(row.get("base"), bases.get(row.get("base")) or {}, review):
-                bad.append(f"{sp['space_id']}/{r['id']} keeps a Nordic base {row['base']}")
+                bad.append(f"{sj.parent.name}/{r['id']} keeps a Nordic base {row['base']}")
         own = set() if outside else {r.get("base") for r in (src_sp.refs if src_sp else [])}
         for row in io.read_jsonl(sj.parent / "refs.jsonl"):
             if row.get("base") in own:
                 continue   # a piece the room itself already uses (a second of its own doors) is not from outside
             if not row.get("src") and not io.is_door(row, bases.get(row.get("base"))) \
                     and io.is_nordic(row.get("base"), bases.get(row.get("base")) or {}, review):
-                bad.append(f"{sp['space_id']}/{row['id']} adds a Nordic base {row['base']}")
+                bad.append(f"{sj.parent.name}/{row['id']} adds a Nordic base {row['base']}")
     return bad
 
 
