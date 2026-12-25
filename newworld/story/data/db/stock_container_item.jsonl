@@ -313,13 +313,108 @@
 {"place_id":"shipwreck-33-m67","space_id":"Katariah01","ref_id":"Skyrim.esm:0C44D0","item_id":"King of the Murkmire.esp:57AA3C","count":1,"why":"a fishing knife, bought on an Argonian quay"}
 {"place_id":"shipwreck-33-m67","space_id":"Katariah01","ref_id":"Skyrim.esm:0C462D","item_id":"Skyrim.esm:03EADD","count":1,"why":"a sailor kept his own"}
 {"place_id":"shipwreck-33-m67","space_id":"Katariah01","ref_id":"Skyrim.esm:0C468E","item_id":"Skyrim.esm:09171B","count":1,"why":"a silver necklace from the Gideon dealer's stock"}
-{"place_id":"thorn","space_id":"DockTavern","ref_id":"LAY4BD7C0ED15PLACE","item_id":"Skyrim.esm:064B3F","count":3,"why":"vegetables for the pot"}
-{"place_id":"thorn","space_id":"DockTavern","ref_id":"LAY4BD7C0ED15PLACE","item_id":"Skyrim.esm:106E18","count":2,"why":"dried fish"}
-{"place_id":"thorn","space_id":"DockTavern","ref_id":"LAY6C73FB8C95PLACE","item_id":"Skyrim.esm:064B40","count":3,"why":"vegetables for the pot"}
-{"place_id":"thorn","space_id":"DockTavern","ref_id":"LAY6C73FB8C95PLACE","item_id":"Skyrim.esm:106E18","count":2,"why":"dried fish"}
+{"place_id":"thorn","space_id":"Canal16","ref_id":"LAYE0AC2AF94APLACE","item_id":"Skyrim.esm:106E18","count":3,"why":"fish, salted down"}
+{"place_id":"thorn","space_id":"Canal17","ref_id":"LAY5A9C204C2BPLACE","item_id":"Skyrim.esm:034CD6","count":2,"why":"folded linen"}
+{"place_id":"thorn","space_id":"Canal17","ref_id":"LAY9A3742ADF5PLACE","item_id":"Skyrim.esm:034C5E","count":4,"why":"drawn off for the week"}
+{"place_id":"thorn","space_id":"Canal17","ref_id":"LAYFA0DED8CC7PLACE","item_id":"Skyrim.esm:034CD6","count":2,"why":"folded linen"}
+{"place_id":"thorn","space_id":"Canal17","ref_id":"LAYFA0DED8CC7PLACE","item_id":"Skyrim.esm:0F5CAD","count":1,"why":"among the papers"}
+{"place_id":"thorn","space_id":"Canal23Stilt","ref_id":"LAYAFE236B11EPLACE","item_id":"Skyrim.esm:0F5CAF","count":1,"why":"a recipe worth having"}
+{"place_id":"thorn","space_id":"Canal25","ref_id":"LAY02A84A90FDPLACE","item_id":"Skyrim.esm:034CD6","count":2,"why":"folded linen"}
+{"place_id":"thorn","space_id":"Canal25","ref_id":"LAY604BFC122BPLACE","item_id":"Skyrim.esm:06C1DA","count":1,"why":"clean, and folded away"}
+{"place_id":"thorn","space_id":"Canal25","ref_id":"LAYAFF068A6F7PLACE","item_id":"King of the Murkmire.esp:005C43","count":3,"why":"saltrice bread from the last sack"}
+{"place_id":"thorn","space_id":"Canal25","ref_id":"LAYAFF068A6F7PLACE","item_id":"Skyrim.esm:034C5E","count":5,"why":"drawn off for the week"}
+{"place_id":"thorn","space_id":"Canal25","ref_id":"LAYAFF068A6F7PLACE","item_id":"Skyrim.esm:04B0BA","count":3,"why":"grain"}
+{"place_id":"thorn","space_id":"Cardruhn","ref_id":"LAY9F87091DFDPLACE","item_id":"Skyrim.esm:01AFC6","count":1,"why":"an alchemist's book"}
+{"place_id":"thorn","space_id":"DockTavern","ref_id":"LAY2AA84B9B87PLACE","item_id":"Skyrim.esm:064B40","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"DockTavern","ref_id":"LAY2AA84B9B87PLACE","item_id":"Skyrim.esm:106E18","count":2,"why":"dried fish"}
 {"place_id":"thorn","space_id":"DockTavern","ref_id":"LAYA858318CBDPLACE","item_id":"Skyrim.esm:09171B","count":2,"why":"silver necklaces"}
 {"place_id":"thorn","space_id":"DockTavern","ref_id":"LAYCBED820AD6PLACE","item_id":"Skyrim.esm:034CD6","count":2,"why":"folded linen"}
 {"place_id":"thorn","space_id":"DockTavern","ref_id":"LAYCBED820AD6PLACE","item_id":"Skyrim.esm:0F5CB9","count":1,"why":"among the papers"}
+{"place_id":"thorn","space_id":"HideStore","ref_id":"LAY059C44CF38PLACE","item_id":"Skyrim.esm:0669A5","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"HideStore","ref_id":"LAY059C44CF38PLACE","item_id":"Skyrim.esm:106E18","count":2,"why":"dried fish"}
+{"place_id":"thorn","space_id":"HideStore","ref_id":"LAY632C0E2012PLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"dried fish"}
+{"place_id":"thorn","space_id":"HideStore","ref_id":"LAY632C0E2012PLACE","item_id":"Skyrim.esm:064B40","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"HideStore","ref_id":"LAY6C87EC1024PLACE","item_id":"Skyrim.esm:064B40","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"HideStore","ref_id":"LAY6C87EC1024PLACE","item_id":"Skyrim.esm:106E18","count":2,"why":"dried fish"}
+{"place_id":"thorn","space_id":"HideStore","ref_id":"LAY7CE81DD305PLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"dried fish"}
+{"place_id":"thorn","space_id":"HideStore","ref_id":"LAY7CE81DD305PLACE","item_id":"Skyrim.esm:0669A5","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"HideStore","ref_id":"LAY7CF986FF8EPLACE","item_id":"Skyrim.esm:0669A5","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"HideStore","ref_id":"LAY7CF986FF8EPLACE","item_id":"Skyrim.esm:106E18","count":2,"why":"dried fish"}
+{"place_id":"thorn","space_id":"HideStore","ref_id":"LAYC9FD85DC5FPLACE","item_id":"King of the Murkmire.esp:005C43","count":3,"why":"saltrice bread from the last sack"}
+{"place_id":"thorn","space_id":"HideStore","ref_id":"LAYC9FD85DC5FPLACE","item_id":"Skyrim.esm:04B0BA","count":3,"why":"grain"}
+{"place_id":"thorn","space_id":"HideStore","ref_id":"LAYD89E71EDF6PLACE","item_id":"Skyrim.esm:034CD6","count":2,"why":"folded linen"}
+{"place_id":"thorn","space_id":"HideStore","ref_id":"LAYD89E71EDF6PLACE","item_id":"Skyrim.esm:0F5CBB","count":1,"why":"among the papers"}
+{"place_id":"thorn","space_id":"HideStore","ref_id":"LAYF0526EBF82PLACE","item_id":"Skyrim.esm:0669A5","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"HideStore","ref_id":"LAYF0526EBF82PLACE","item_id":"Skyrim.esm:106E18","count":2,"why":"dried fish"}
+{"place_id":"thorn","space_id":"MerchantHall","ref_id":"LAY17B8634BB2PLACE","item_id":"Skyrim.esm:063B5F","count":2,"why":"resin, sealed"}
+{"place_id":"thorn","space_id":"MerchantHall","ref_id":"LAY2F1A7295F9PLACE","item_id":"King of the Murkmire.esp:005C43","count":3,"why":"saltrice bread from the last sack"}
+{"place_id":"thorn","space_id":"MerchantHall","ref_id":"LAY2F1A7295F9PLACE","item_id":"Skyrim.esm:04B0BA","count":3,"why":"grain"}
+{"place_id":"thorn","space_id":"MerchantHall","ref_id":"LAY7844E34658PLACE","item_id":"Skyrim.esm:034CD6","count":2,"why":"folded linen"}
+{"place_id":"thorn","space_id":"MerchantHall","ref_id":"LAYA275E4B369PLACE","item_id":"Skyrim.esm:034CD6","count":2,"why":"folded linen"}
+{"place_id":"thorn","space_id":"MerchantHall","ref_id":"LAYBBB3EF8307PLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"smoked michinitl"}
+{"place_id":"thorn","space_id":"MerchantHall","ref_id":"LAYBBB3EF8307PLACE","item_id":"Skyrim.esm:034D22","count":3,"why":"garlic, kept dry"}
+{"place_id":"thorn","space_id":"MerchantHall","ref_id":"LAYBBB3EF8307PLACE","item_id":"Skyrim.esm:106E18","count":3,"why":"fish, salted down"}
+{"place_id":"thorn","space_id":"MerchantHall","ref_id":"LAYC2BF7C4AB4PLACE","item_id":"Skyrim.esm:034CD6","count":2,"why":"folded linen"}
+{"place_id":"thorn","space_id":"MerchantHall","ref_id":"LAYD46C235E5BPLACE","item_id":"Skyrim.esm:034CD6","count":2,"why":"folded linen"}
+{"place_id":"thorn","space_id":"MerchantHall","ref_id":"LAYD46C235E5BPLACE","item_id":"Skyrim.esm:0F5CAD","count":1,"why":"among the papers"}
+{"place_id":"thorn","space_id":"OldKeep","ref_id":"LAY220578485CPLACE","item_id":"Skyrim.esm:01BE1A","count":1,"why":"clean, and folded away"}
+{"place_id":"thorn","space_id":"OldKeep","ref_id":"LAY63F290866EPLACE","item_id":"Skyrim.esm:01BE1A","count":1,"why":"clean, and folded away"}
+{"place_id":"thorn","space_id":"OldKeep","ref_id":"LAY63F290866EPLACE","item_id":"Skyrim.esm:01D4EC","count":2,"why":"for the night walk"}
+{"place_id":"thorn","space_id":"OldKeep","ref_id":"LAY63F290866EPLACE","item_id":"Skyrim.esm:034CD6","count":1,"why":"for a cut"}
+{"place_id":"thorn","space_id":"OldKeep","ref_id":"LAY9004856AEAPLACE","item_id":"Skyrim.esm:034CD6","count":2,"why":"folded linen"}
+{"place_id":"thorn","space_id":"OldKeep","ref_id":"LAY9004856AEAPLACE","item_id":"Skyrim.esm:0F5CB9","count":1,"why":"among the papers"}
+{"place_id":"thorn","space_id":"OldKeep","ref_id":"LAY91565D7980PLACE","item_id":"Skyrim.esm:00000A","count":4,"why":"taken off a thief"}
+{"place_id":"thorn","space_id":"OldKeep","ref_id":"LAY91565D7980PLACE","item_id":"Skyrim.esm:01397E","count":1,"why":"taken off somebody"}
+{"place_id":"thorn","space_id":"OldKeep","ref_id":"LAY91565D7980PLACE","item_id":"Skyrim.esm:03B97C","count":1,"why":"waiting for its owner to be found"}
+{"place_id":"thorn","space_id":"OldKeep","ref_id":"LAY91565D7980PLACE","item_id":"Skyrim.esm:0877B1","count":1,"why":"a silver ring set with a ruby"}
+{"place_id":"thorn","space_id":"OldKeep","ref_id":"LAYAB6D7B79CCPLACE","item_id":"Skyrim.esm:01D4EC","count":2,"why":"for the night walk"}
+{"place_id":"thorn","space_id":"OldKeep","ref_id":"LAYAB6D7B79CCPLACE","item_id":"Skyrim.esm:03452E","count":1,"why":"clean, and folded away"}
+{"place_id":"thorn","space_id":"OldKeep","ref_id":"LAYAB6D7B79CCPLACE","item_id":"Skyrim.esm:034CD6","count":1,"why":"for a cut"}
+{"place_id":"thorn","space_id":"ResinShop","ref_id":"LAY2D0EA2DC96PLACE","item_id":"Skyrim.esm:01AFD7","count":1,"why":"among the papers"}
+{"place_id":"thorn","space_id":"ResinShop","ref_id":"LAY2D0EA2DC96PLACE","item_id":"Skyrim.esm:034CD6","count":2,"why":"folded linen"}
+{"place_id":"thorn","space_id":"ResinShop","ref_id":"LAYAF8C3544C7PLACE","item_id":"Skyrim.esm:03452E","count":1,"why":"clean, and folded away"}
+{"place_id":"thorn","space_id":"ResinShop","ref_id":"LAYC409F57554PLACE","item_id":"Skyrim.esm:034CD6","count":2,"why":"folded linen"}
+{"place_id":"thorn","space_id":"ResinShopReturn1","ref_id":"LAY3016ACF54APLACE","item_id":"Skyrim.esm:034CD6","count":2,"why":"folded linen"}
+{"place_id":"thorn","space_id":"SaintRorisReturn1","ref_id":"LAY2FBF782129PLACE","item_id":"Skyrim.esm:034CD6","count":2,"why":"folded linen"}
+{"place_id":"thorn","space_id":"SaintRorisReturn1","ref_id":"LAY2FBF782129PLACE","item_id":"Skyrim.esm:0F5CAD","count":1,"why":"among the papers"}
+{"place_id":"thorn","space_id":"SaintRorisReturn1","ref_id":"LAY55B9BD177FPLACE","item_id":"Skyrim.esm:034CD6","count":2,"why":"folded linen"}
+{"place_id":"thorn","space_id":"SaintRorisReturn1","ref_id":"LAYA2C0DE00DAPLACE","item_id":"Skyrim.esm:03452E","count":1,"why":"clean, and folded away"}
+{"place_id":"thorn","space_id":"SaintRorisReturn1","ref_id":"LAYA3F5DFCDD6PLACE","item_id":"Skyrim.esm:0209A5","count":1,"why":"clean, and folded away"}
+{"place_id":"thorn","space_id":"SaintRorisReturn1","ref_id":"LAYCB33C8C7A3PLACE","item_id":"King of the Murkmire.esp:005C43","count":3,"why":"saltrice bread from the last sack"}
+{"place_id":"thorn","space_id":"SaintRorisReturn1","ref_id":"LAYCB33C8C7A3PLACE","item_id":"Skyrim.esm:04B0BA","count":3,"why":"grain"}
+{"place_id":"thorn","space_id":"StoneMarket","ref_id":"LAYDD4A1770B7PLACE","item_id":"Skyrim.esm:063B5F","count":2,"why":"resin, sealed"}
+{"place_id":"thorn","space_id":"ThornPalace","ref_id":"LAY17D29F537APLACE","item_id":"King of the Murkmire.esp:086670","count":1,"why":"clean, and folded away"}
+{"place_id":"thorn","space_id":"ThornPalace","ref_id":"LAY27E74D376BPLACE","item_id":"King of the Murkmire.esp:08666D","count":1,"why":"clean, and folded away"}
+{"place_id":"thorn","space_id":"ThornPalace","ref_id":"LAY463ACA68F7PLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"dried fish"}
+{"place_id":"thorn","space_id":"ThornPalace","ref_id":"LAY463ACA68F7PLACE","item_id":"Skyrim.esm:064B40","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"ThornPalace","ref_id":"LAY4D837DD526PLACE","item_id":"King of the Murkmire.esp:0AD638","count":1,"why":"clean, and folded away"}
+{"place_id":"thorn","space_id":"ThornPalace","ref_id":"LAY4D837DD526PLACE","item_id":"Skyrim.esm:01D4EC","count":2,"why":"for the night walk"}
+{"place_id":"thorn","space_id":"ThornPalace","ref_id":"LAY4D837DD526PLACE","item_id":"Skyrim.esm:034CD6","count":1,"why":"for a cut"}
+{"place_id":"thorn","space_id":"ThornPalace","ref_id":"LAY5AAF73082FPLACE","item_id":"King of the Murkmire.esp:1C6F52","count":3,"why":"for the table"}
+{"place_id":"thorn","space_id":"ThornPalace","ref_id":"LAY5AAF73082FPLACE","item_id":"Skyrim.esm:03133C","count":2,"why":"a bottle put by"}
+{"place_id":"thorn","space_id":"ThornPalace","ref_id":"LAY5C40BCD283PLACE","item_id":"King of the Murkmire.esp:08666C","count":1,"why":"clean, and folded away"}
+{"place_id":"thorn","space_id":"ThornPalace","ref_id":"LAYC4F193EFA6PLACE","item_id":"Skyrim.esm:034CD6","count":2,"why":"folded linen"}
+{"place_id":"thorn","space_id":"ThornPalace","ref_id":"LAYC4F193EFA6PLACE","item_id":"Skyrim.esm:0F5CB9","count":1,"why":"among the papers"}
+{"place_id":"thorn","space_id":"ThornPalace","ref_id":"LAYE113AD0DB5PLACE","item_id":"King of the Murkmire.esp:08666D","count":1,"why":"clean, and folded away"}
+{"place_id":"thorn","space_id":"TollClerk","ref_id":"LAY0C828D5598PLACE","item_id":"Skyrim.esm:0209A6","count":1,"why":"clean, and folded away"}
+{"place_id":"thorn","space_id":"TollClerk","ref_id":"LAY259440E901PLACE","item_id":"Skyrim.esm:0209A5","count":1,"why":"clean, and folded away"}
+{"place_id":"thorn","space_id":"TollClerk","ref_id":"LAY91D3A5C3CEPLACE","item_id":"Skyrim.esm:0F5CB9","count":1,"why":"among the papers"}
+{"place_id":"thorn","space_id":"TollClerkReturn1","ref_id":"LAYE038700276PLACE","item_id":"Skyrim.esm:0F5CAF","count":1,"why":"a recipe worth having"}
+{"place_id":"thorn","space_id":"TwoLanternsReturn1","ref_id":"LAY0FC67E919CPLACE","item_id":"Skyrim.esm:0261C0","count":1,"why":"clean, and folded away"}
+{"place_id":"thorn","space_id":"TwoLanternsReturn1","ref_id":"LAY20EC679068PLACE","item_id":"Skyrim.esm:06C1DA","count":1,"why":"clean, and folded away"}
+{"place_id":"thorn","space_id":"TwoLanternsReturn1","ref_id":"LAY76740279EAPLACE","item_id":"Skyrim.esm:03452E","count":1,"why":"clean, and folded away"}
+{"place_id":"thorn","space_id":"TwoLanternsReturn1","ref_id":"LAY94C8828C04PLACE","item_id":"Skyrim.esm:034CD6","count":2,"why":"folded linen"}
+{"place_id":"thorn","space_id":"TwoLanternsReturn1","ref_id":"LAYD8175E296BPLACE","item_id":"King of the Murkmire.esp:005C43","count":3,"why":"saltrice bread from the last sack"}
+{"place_id":"thorn","space_id":"TwoLanternsReturn1","ref_id":"LAYD8175E296BPLACE","item_id":"Skyrim.esm:04B0BA","count":2,"why":"grain"}
+{"place_id":"thorn","space_id":"TwoLanternsReturn1","ref_id":"LAYE6E9F7FB03PLACE","item_id":"Skyrim.esm:064B40","count":3,"why":"vegetables for the pot"}
+{"place_id":"thorn","space_id":"TwoLanternsReturn1","ref_id":"LAYE6E9F7FB03PLACE","item_id":"Skyrim.esm:106E18","count":2,"why":"dried fish"}
+{"place_id":"thorn","space_id":"TwoLanternsReturn1","ref_id":"LAYEF5E6A4A62PLACE","item_id":"Skyrim.esm:06C1D8","count":1,"why":"clean, and folded away"}
+{"place_id":"thorn","space_id":"WestForge","ref_id":"LAY21B8E0666EPLACE","item_id":"King of the Murkmire.esp:08666E","count":1,"why":"clean, and folded away"}
+{"place_id":"thorn","space_id":"WestForge","ref_id":"LAY42AB5789B8PLACE","item_id":"Skyrim.esm:034CD6","count":2,"why":"folded linen"}
+{"place_id":"thorn","space_id":"WestForge","ref_id":"LAY42AB5789B8PLACE","item_id":"Skyrim.esm:0F5CBB","count":1,"why":"among the papers"}
+{"place_id":"thorn","space_id":"WestForge","ref_id":"LAY54C06E739EPLACE","item_id":"Skyrim.esm:06F993","count":2,"why":"wood for the next burning"}
+{"place_id":"thorn","space_id":"WestForge","ref_id":"LAYC775FA5E49PLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"dried fish"}
+{"place_id":"thorn","space_id":"WestForge","ref_id":"LAYC775FA5E49PLACE","item_id":"Skyrim.esm:064B3F","count":3,"why":"vegetables for the pot"}
 {"place_id":"tribal-camp-m2-m68","space_id":"DushnikhYalCellar","ref_id":"Skyrim.esm:067899","item_id":"King of the Murkmire.esp:394B35","count":2,"why":"Hist sap from the Unbound's store (economy note: 'jars of Hist sap are stacked by the longhouse until the cult's crews carry them on'), T2, 200 of T2's 250"}
 {"place_id":"tribal-camp-m2-m68","space_id":"DushnikhYalLonghouse","ref_id":"Skyrim.esm:097E36","item_id":"King of the Murkmire.esp:086686","count":1,"why":"a Naga scale cuirass (scale, T3) the band keeps with its pay: the Naga's own make reaches a player only from Naga bands and their camps' chests at the camp's reward band (item_material dress; items.md), here T3 (D3); with the ring 510 of T3's 700"}
 {"place_id":"tribal-camp-m2-m68","space_id":"DushnikhYalLonghouse","ref_id":"Skyrim.esm:097E36","item_id":"Skyrim.esm:0877AB","count":1,"why":"stolen goods (record: the guards' pay and stolen goods in the longhouse): a silver garnet ring taken from a traveller on the Stormhold road (history: the Naga lived off that road), T3 at the chest's tier, inside its budget beside the pay"}
