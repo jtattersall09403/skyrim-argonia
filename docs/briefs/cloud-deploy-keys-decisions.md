@@ -61,9 +61,9 @@ most for want of the build machine's Python packages and tools.
 - The faces hold no input for the player's own files (the source faces in the mods, the base plugins), nor the seeds for
   the mods' plugins and models. A mod update that changes one of them runs neither. It was so before. The cure needs the
   mods' install record read by path, which only the build machine holds.
-- `faces.py` is part of each copied face's stamp (`stamp_of`), so the first pass after this lands makes every copy again.
-  The bakes stay. An update must ship game files checked after this lands: a bake during an update of an older set would
-  find every copy stale.
+- At the merge the copied face's stamp (`stamp_of`) lost the tool's whole source: it holds the source face, the person and
+  the tool's `VERSION`, raised when a copy would come out different. The first pass after this makes every copy once; an
+  edit of `faces.py` makes none after that.
 - The three keys have a new form, so each step runs once more on the first pass.
 
 ## What each step opens, and the line that reads it
