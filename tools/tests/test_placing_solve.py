@@ -78,6 +78,22 @@ def test_what_hangs_has_whole_wall_behind_it(tmp_path):
 
 
 @needs_kit
+def test_a_pots_handle_touches_the_hook_made_for_it_and_no_other_thing(tmp_path):
+    # Gideon's narrow homes: the frame stood 8 mm up on the hearth's stones, its hook met the handle, and seven pots were left out
+    frame = np.concatenate([box(-0.5, -0.03, 0.0, -0.44, 0.03, 1.0), box(0.44, -0.03, 0.0, 0.5, 0.03, 1.0), box(-0.5, -0.03, 0.94, 0.5, 0.03, 1.0),
+                            box(-0.02, -0.02, 0.6, 0.02, 0.02, 0.94)])
+    pot = np.concatenate([box(-0.2, -0.2, 0.0, 0.2, 0.2, 0.25), box(-0.04, -0.01, 0.25, 0.04, 0.01, 0.35)])
+    here = {"pose": [0.0, 0.0, 0.0, 0.0], "on": None, "air": False, "along": None}
+    hung = {"id": "pot", "put_at": {"pose": [0.0, 0.0, 0.3, 0.0], "or": [], "on": "frame", "air": True, "along": None, "fire": True}}
+    stand, crate = {"id": "frame", "put_at": here}, {"id": "crate", "put_at": {**here, "pose": [0.3, 0.0, 0.0, 0.0]}}
+    shapes = {"frame": frame, "pot": pot, "crate": box(-0.15, -0.2, 0.0, 0.13, 0.2, 0.5)}
+    _, by = run(tmp_path, [stand, hung], shapes={k: shapes[k] for k in ("frame", "pot")})
+    assert by["pot"]["result"] == "PLACED" and abs(by["pot"]["at"][2] - 0.3) < 0.005, by["pot"]
+    _, by = run(tmp_path, [crate, hung | {"put_at": {**hung["put_at"], "on": None}}], shapes={k: shapes[k] for k in ("crate", "pot")})
+    assert by["pot"]["result"] != "PLACED" and "crate" in by["pot"]["text"][0], by["pot"]      # over a fire, and still through nothing else
+
+
+@needs_kit
 def test_a_bench_moves_along_its_wall_so_the_urn_set_at_it_has_room(tmp_path):
     # the gaol's fault: the bench stood clear alone, at the end of its wall, and was refused once an urn was
     # placed beside it; one solve places both

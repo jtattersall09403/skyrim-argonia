@@ -82,6 +82,7 @@ def test_the_fire_meant_is_the_nearest_open_one():
 
 def test_a_pot_on_the_floor_is_said(monkeypatch):
     monkeypatch.setattr(hung, "_middle", lambda b: {POT: (5, 46, 42.4), SPIT: (0, 0, -14.0)}.get(b, (0, 0, 0)))
+    monkeypatch.setattr(hung, "measured", lambda b: {"tris": box(-15, -15, 0, 15, 15, 50)})      # the test's own shape: the suite has no catalogue
     pot = dict(id="p", base=POT, pos=[0, 0, 0], rot=[0, 0, 0])
     assert "made to hang" in hung.faults([pot], [])[0][1]
     spit = dict(id="s", base=SPIT, pos=[5, 46, 14.0], rot=[0, 0, 0])

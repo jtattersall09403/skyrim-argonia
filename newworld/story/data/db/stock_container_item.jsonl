@@ -161,7 +161,8 @@
 {"place_id":"gideon","space_id":"CouncilSeat","ref_id":"LAYFB0B3F5C01PLACE","item_id":"Skyrim.esm:01ACE7","count":1,"why":"a book on Black Marsh, with notes in the margins in a quick hand"}
 {"place_id":"gideon","space_id":"CouncilSeat","ref_id":"LAYFB0B3F5C01PLACE","item_id":"Skyrim.esm:03EAE5","count":1,"why":"a draught against late sittings"}
 {"place_id":"gideon","space_id":"Custody","ref_id":"LAY29AF67BB6EPLACE","item_id":"Skyrim.esm:00000A","count":4,"why":"taken off a thief"}
-{"place_id":"gideon","space_id":"Custody","ref_id":"LAY29AF67BB6EPLACE","item_id":"Skyrim.esm:013790","count":1,"why":"taken off somebody"}
+{"place_id":"gideon","space_id":"Custody","ref_id":"LAY29AF67BB6EPLACE","item_id":"Skyrim.esm:01397E","count":1,"why":"taken off somebody"}
+{"place_id":"gideon","space_id":"Custody","ref_id":"LAY29AF67BB6EPLACE","item_id":"Skyrim.esm:02E4F3","count":1,"why":"a filled soul gem"}
 {"place_id":"gideon","space_id":"Custody","ref_id":"LAY29AF67BB6EPLACE","item_id":"Skyrim.esm:03B97C","count":1,"why":"waiting for its owner to be found"}
 {"place_id":"gideon","space_id":"Custody","ref_id":"LAYDE52A1BD88PLACE","item_id":"Here There Be Monsters - Curse of Cipactli.esp:800BD9","count":2,"why":"supper for whoever has the night watch"}
 {"place_id":"gideon","space_id":"Custody","ref_id":"LAYDE52A1BD88PLACE","item_id":"Skyrim.esm:034C5E","count":2,"why":"each warder leaves the other a bottle at the change of watch"}
@@ -217,17 +218,16 @@
 {"place_id":"gideon","space_id":"Home16","ref_id":"LAYA72BEDEEE7PLACE","item_id":"Skyrim.esm:01AFFC","count":1,"why":"a book on Black Marsh the letter writer left behind"}
 {"place_id":"gideon","space_id":"Home17","ref_id":"LAY03A5B7C307PLACE","item_id":"Here There Be Monsters - Curse of Cipactli.esp:516174","count":2,"why":"the moss that grew on them"}
 {"place_id":"gideon","space_id":"Home17","ref_id":"LAY03A5B7C307PLACE","item_id":"Skyrim.esm:06F993","count":2,"why":"cut branches with the bark still on"}
-{"place_id":"gideon","space_id":"Home17","ref_id":"LAY05A66017E4PLACE","item_id":"Skyrim.esm:057F91","count":4,"why":"moss in a wet bundle"}
-{"place_id":"gideon","space_id":"Home17","ref_id":"LAY05A66017E4PLACE","item_id":"Skyrim.esm:07E8B7","count":2,"why":"swamp pods, not yet sorted"}
-{"place_id":"gideon","space_id":"Home17","ref_id":"LAYAFC334121FPLACE","item_id":"Skyrim.esm:06F993","count":2,"why":"wood for the next burning"}
+{"place_id":"gideon","space_id":"Home17","ref_id":"LAYAFC334121FPLACE","item_id":"Skyrim.esm:057F91","count":4,"why":"moss in a wet bundle"}
+{"place_id":"gideon","space_id":"Home17","ref_id":"LAYAFC334121FPLACE","item_id":"Skyrim.esm:07E8B7","count":2,"why":"swamp pods, not yet sorted"}
 {"place_id":"gideon","space_id":"Home17","ref_id":"LAYB1EE6DAB39PLACE","item_id":"Here There Be Monsters - Curse of Cipactli.esp:85C5A9","count":3,"why":"the catch"}
-{"place_id":"gideon","space_id":"Home17","ref_id":"LAYD6C67EB726PLACE","item_id":"Skyrim.esm:045C28","count":3,"why":"lavender"}
-{"place_id":"gideon","space_id":"Home17","ref_id":"LAYD6C67EB726PLACE","item_id":"Skyrim.esm:077E1C","count":3,"why":"dried flowers"}
+{"place_id":"gideon","space_id":"Home17","ref_id":"LAYB8FD7B17D3PLACE","item_id":"Here There Be Monsters - Curse of Cipactli.esp:85C5A9","count":3,"why":"the catch"}
+{"place_id":"gideon","space_id":"Home17","ref_id":"LAYD6C67EB726PLACE","item_id":"Here There Be Monsters - Curse of Cipactli.esp:02A2E3","count":1,"why":"the one swamp pad worth selling from yesterday's load"}
+{"place_id":"gideon","space_id":"Home17","ref_id":"LAYD6C67EB726PLACE","item_id":"Here There Be Monsters - Curse of Cipactli.esp:04A97B","count":3,"why":"somnalius fronds, all of one length"}
 {"place_id":"gideon","space_id":"Home17","ref_id":"LAYDB40221846PLACE","item_id":"King of the Murkmire.esp:0AD638","count":1,"why":"clean, and folded away"}
 {"place_id":"gideon","space_id":"Home17","ref_id":"LAYDB40221846PLACE","item_id":"Skyrim.esm:045C28","count":3,"why":"lavender"}
 {"place_id":"gideon","space_id":"Home17","ref_id":"LAYDB40221846PLACE","item_id":"Skyrim.esm:077E1C","count":3,"why":"dried flowers"}
-{"place_id":"gideon","space_id":"Home17","ref_id":"LAYF7EA711C7FPLACE","item_id":"Here There Be Monsters - Curse of Cipactli.esp:02A2E3","count":1,"why":"the one swamp pad worth selling from yesterday's load"}
-{"place_id":"gideon","space_id":"Home17","ref_id":"LAYF7EA711C7FPLACE","item_id":"Here There Be Monsters - Curse of Cipactli.esp:04A97B","count":3,"why":"somnalius fronds, all of one length"}
+{"place_id":"gideon","space_id":"Home17","ref_id":"LAYE617ECEB68PLACE","item_id":"Skyrim.esm:034CD6","count":2,"why":"folded linen"}
 {"place_id":"gideon","space_id":"Home18","ref_id":"LAY4AD6D51D46PLACE","item_id":"Skyrim.esm:0209A6","count":1,"why":"clean, and folded away"}
 {"place_id":"gideon","space_id":"Home18","ref_id":"LAY626812AF60PLACE","item_id":"Skyrim.esm:03133B","count":2,"why":"a bottle put by"}
 {"place_id":"gideon","space_id":"Home18","ref_id":"LAY8A348E3D8FPLACE","item_id":"Skyrim.esm:034D22","count":2,"why":"garlic"}
@@ -245,6 +245,7 @@
 {"place_id":"gideon","space_id":"Home20","ref_id":"LAY061C86FC60PLACE","item_id":"Skyrim.esm:0F5CAF","count":1,"why":"a recipe worth having"}
 {"place_id":"gideon","space_id":"Home20","ref_id":"LAY061C86FC60PLACE","item_id":"Skyrim.esm:0F5CBB","count":1,"why":"among the papers"}
 {"place_id":"gideon","space_id":"Home20","ref_id":"LAY46CB6A7AD7PLACE","item_id":"Skyrim.esm:0F5CAF","count":1,"why":"a recipe worth having"}
+{"place_id":"gideon","space_id":"Home20","ref_id":"LAYBFC9C71831PLACE","item_id":"Skyrim.esm:065C9F","count":3,"why":"the catch"}
 {"place_id":"gideon","space_id":"Home21","ref_id":"LAY2624E1398EPLACE","item_id":"Skyrim.esm:04B0BA","count":2,"why":"grain"}
 {"place_id":"gideon","space_id":"Home21","ref_id":"LAY2624E1398EPLACE","item_id":"Skyrim.esm:065C97","count":3,"why":"today's bread"}
 {"place_id":"gideon","space_id":"Home21","ref_id":"LAY355D29A563PLACE","item_id":"Skyrim.esm:034D22","count":3,"why":"garlic, kept dry"}
@@ -320,12 +321,8 @@
 {"place_id":"gideon","space_id":"Home30","ref_id":"LAYD991D06113PLACE","item_id":"Skyrim.esm:06F993","count":2,"why":"wood for the next burning"}
 {"place_id":"gideon","space_id":"Home31","ref_id":"LAYC93AC1EBB6PLACE","item_id":"Here There Be Monsters - Curse of Cipactli.esp:0FA8E1","count":1,"why":"a worked splinter from Ring Cairn, which he turns under the lamp"}
 {"place_id":"gideon","space_id":"Home31","ref_id":"LAYC93AC1EBB6PLACE","item_id":"Skyrim.esm:01AFD7","count":1,"why":"a book on Black Marsh; he disputes it in the margins"}
-{"place_id":"gideon","space_id":"Home32","ref_id":"LAY11BB7E5DA2PLACE","item_id":"Skyrim.esm:06C1DA","count":1,"why":"clean, and folded away"}
 {"place_id":"gideon","space_id":"Home32","ref_id":"LAY197BE55809PLACE","item_id":"Skyrim.esm:034D22","count":2,"why":"garlic"}
 {"place_id":"gideon","space_id":"Home32","ref_id":"LAY197BE55809PLACE","item_id":"Skyrim.esm:065C97","count":2,"why":"bread"}
-{"place_id":"gideon","space_id":"Home32","ref_id":"LAY85FA88ECD8PLACE","item_id":"Skyrim.esm:01BE1A","count":1,"why":"clean, and folded away"}
-{"place_id":"gideon","space_id":"Home32","ref_id":"LAY85FA88ECD8PLACE","item_id":"Skyrim.esm:01D4EC","count":2,"why":"for the night walk"}
-{"place_id":"gideon","space_id":"Home32","ref_id":"LAY85FA88ECD8PLACE","item_id":"Skyrim.esm:034CD6","count":1,"why":"for a cut"}
 {"place_id":"gideon","space_id":"Home33","ref_id":"LAY1A89714B7BPLACE","item_id":"Skyrim.esm:0B91D7","count":1,"why":"the last bottle drawn off the cask"}
 {"place_id":"gideon","space_id":"Home33","ref_id":"LAY772151DCB2PLACE","item_id":"Skyrim.esm:03133B","count":2,"why":"wine from Leyawiin, a glass when the court has risen"}
 {"place_id":"gideon","space_id":"Home33","ref_id":"LAY772151DCB2PLACE","item_id":"Skyrim.esm:03EADD","count":1,"why":"a draught for her chest in the wet months"}
@@ -340,6 +337,8 @@
 {"place_id":"gideon","space_id":"Home33","ref_id":"LAYEE325F9165PLACE","item_id":"Skyrim.esm:034CD6","count":4,"why":"summer linen"}
 {"place_id":"gideon","space_id":"Home33","ref_id":"LAYEE325F9165PLACE","item_id":"Skyrim.esm:045C28","count":3,"why":"lavender that has lost its smell"}
 {"place_id":"gideon","space_id":"Home33","ref_id":"LAYEE325F9165PLACE","item_id":"Skyrim.esm:06C1D9","count":1,"why":"a light dress for a warmer court"}
+{"place_id":"gideon","space_id":"Home34","ref_id":"LAY85843A1CE7PLACE","item_id":"Here There Be Monsters - Curse of Cipactli.esp:85C5A9","count":3,"why":"the catch"}
+{"place_id":"gideon","space_id":"Home34","ref_id":"LAY8EC7D0D090PLACE","item_id":"Skyrim.esm:065C9F","count":3,"why":"the catch"}
 {"place_id":"gideon","space_id":"Home34","ref_id":"LAYF10D46B135PLACE","item_id":"King of the Murkmire.esp:0AD638","count":1,"why":"clean, and folded away"}
 {"place_id":"gideon","space_id":"Home34","ref_id":"LAYFB99C25130PLACE","item_id":"Skyrim.esm:0F5CBB","count":1,"why":"among the papers"}
 {"place_id":"gideon","space_id":"Home35","ref_id":"LAY2D3BFC3B04PLACE","item_id":"Skyrim.esm:01D4EC","count":2,"why":"torches dipped in it"}

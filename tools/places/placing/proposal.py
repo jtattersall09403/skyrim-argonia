@@ -189,6 +189,9 @@ class Placer:
             either = p.body.soft or o.body.soft
             kin = rest or t.parent == oid or self.things[oid].parent == t.id
             got = clash.meets(p, o, resting=rest, soft=either)
+            put = t.raw.get("put_at") or {}
+            if got and put.get("fire") and put.get("air") and put.get("on") == oid:
+                continue   # a pot's handle is on the hook of the frame made for it: they touch there
             if got and got[0] == "inside" and kin:
                 continue   # under its table's top, in its basket: where its own relation puts it
             if got:
