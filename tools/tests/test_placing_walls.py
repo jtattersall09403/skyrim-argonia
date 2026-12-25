@@ -198,3 +198,10 @@ def test_a_shelf_is_stood_only_where_a_person_has_room_before_it():
     assert g.reached(lv, shelf, none)
     lv["taken"][:, :10] = True          # half a metre of floor before it, and a person wants 0.91
     assert not g.reached(lv, shelf, none)
+
+
+def test_a_room_with_nothing_in_it_counts_as_under_the_mark():
+    from tools.places.placing import density
+    rooms = {"Yard": {"empty": True}}
+    text, short = density.table("nowhere", rooms, {"Yard": "home"})
+    assert short == ["Yard"] and "| Yard | home | 0% |" in text and rooms["Yard"] == {"empty": True, "like": "home", "under": ["floor", "walls"]}

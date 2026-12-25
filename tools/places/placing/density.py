@@ -326,8 +326,7 @@ def ours(place: str, only=None) -> dict:
             got = measure(*carried(list(Scene(place, None, space=d.name).refs.values()), cat))
         else:
             got = of_rows(rows, cat)
-        if got:
-            out[d.name] = got
+        out[d.name] = got or {"empty": True}          # nothing stands in it: it counts as a room under every mark, never as no room
     return out
 
 
@@ -355,9 +354,10 @@ def table(place: str, rooms: dict, said: dict) -> tuple[str, list]:
     done = []
     for n, r in sorted(rooms.items()):
         k = like(place, n, said)
+        r = {"floor_bare": 1.0, "wall_used": 0.0, "furniture_10m2": 0, "small_10m2": 0} if r.get("empty") else r
         cov, want, used, wall = 1 - r["floor_bare"], 1 - aim[k]["floor_bare"][1], r["wall_used"], aim[k]["wall_used"][1]
         under = [w for w, a, b in (("floor", cov, want), ("walls", used, wall)) if a < NEAR_MIDDLE * b]
-        r.update(like=k, under=under)          # the place's own count reads these (tooling's place progress)
+        rooms[n].update(like=k, under=under)          # the place's own count reads these (tooling's place progress)
         if under:
             short.append(n)
         done.append((min(1, cov / want) + min(1, used / wall)) / 2)
