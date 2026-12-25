@@ -12,4 +12,10 @@
 - Record sentences this ship made false were rewritten at their sources (eastcoast.json, place_designs.jsonl, place_checks.jsonl); then build_db.
 - Checks, 2026-12-24: doors, ways, seat, rooms, lights, signs, life, serves, stock, promises, kits, links all 0; the place builds; `reach` yes to every
   spot (design.md). Landed e2c3073e4.
-- Next: nothing owed here. Left at 90: floors inside stand level; bare sand round the hull; the burst side is in shade from every stand.
+- Stock: every give has its delivery. The white saltrice (give 4) is 48 plants to pick in Katariah01, 22 of them in the rows.
+- Ground: no road comes to her and her bed is not changed; a player swims from the low island, where her arrival stands.
+- Records, 95: her record is a signed main quest destination, so two sentences wait on the lead (`eastcoast.json`): the `under`
+  note's "with his back to the door" (quests.jsonl faces the captain to the cabin door, his back to the strongbox), and give 3's "the best
+  pieces of a Gideon dealer's stock" (quest 7 puts 150 gold and one piece, the keystone, in the strongbox). After either:
+  `python3 -m tools.newworld.refresh`, then `python3 -m tools.places promises shipwreck-33-m67 --gather --new` and `--fill`.
+- Building, left at 90: floors inside stand level; bare sand round the hull; the burst side is in shade from every stand.

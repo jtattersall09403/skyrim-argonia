@@ -1,7 +1,7 @@
 {
  "place": "nenria",
- "at": "2026-12-25T11:42:35Z",
- "by": "the process role, #131 items 59 to 61: measured on main 2823fc99bd, 25 December",
+ "at": "2026-12-25T13:18:44Z",
+ "by": "cloud session, docs/briefs/cloud-nenria-wreck.md",
  "items": {
   "outside": {
    "pct": 90,
@@ -22,10 +22,10 @@
    "at": "2026-12-24T22:22:02Z"
   },
   "people": {
-   "pct": 90,
-   "why": "nobody lives there: its foes",
-   "from": "newworld/places/nenria/STATE.md (branch nenria):24",
-   "at": "2026-12-24T22:22:02Z"
+   "none": true,
+   "why": "nobody lives there: people.jsonl is empty and the record's population is 0; its seven foes are rows of foes.jsonl, read back by the built checks",
+   "from": "newworld/places/nenria/STATE.md",
+   "at": "2026-12-25T13:18:44Z"
   },
   "talk": {
    "none": true,
@@ -34,21 +34,22 @@
    "at": "2026-12-24T22:22:02Z"
   },
   "stock": {
-   "pct": 95,
-   "why": "stock and rewards",
-   "from": "newworld/places/nenria/STATE.md (branch nenria):25",
-   "at": "2026-12-24T22:22:02Z"
+   "pct": 100,
+   "why": "stock.rules 0 breaks, stock reach 0 flagged, all four gives delivered, every container and loose thing in its refs has its row",
+   "from": "newworld/places/nenria/STATE.md",
+   "at": "2026-12-25T13:18:44Z"
   },
   "ground": {
-   "pct": 90,
-   "why": "way in, marker and reach",
-   "from": "newworld/places/nenria/STATE.md (branch nenria):26",
-   "at": "2026-12-24T22:22:02Z"
+   "pct": 100,
+   "why": "reach from the arrival to the hall's door was a yes on the last build (24 December, 101 m); map marker and arrival stand",
+   "from": "newworld/places/nenria/STATE.md",
+   "at": "2026-12-25T13:18:44Z"
   },
   "records": {
-   "pct": 94,
-   "why": "one of 17 promises open: the dead looter in the pale hall has no body",
-   "at": "2026-12-25T11:42:35Z"
+   "pct": 95,
+   "why": "all 17 promises met; two sentences still false: design.md's jewelled necklace, the people note's shrine fragments on the mound (STATE.md)",
+   "from": "newworld/places/nenria/STATE.md",
+   "at": "2026-12-25T13:18:44Z"
   },
   "law": {
    "none": true,
@@ -58,9 +59,9 @@
   },
   "build": {
    "pct": 95,
-   "why": "the whole check passes",
-   "from": "newworld/places/nenria/STATE.md (branch nenria):27",
-   "at": "2026-12-24T22:22:02Z"
+   "why": "waits on the build: whole built check and look probe after the last row changes; commands in STATE.md",
+   "from": "newworld/places/nenria/STATE.md",
+   "at": "2026-12-25T13:18:44Z"
   },
   "routines": {
    "none": true,
@@ -86,6 +87,12 @@
    "pct": 100,
    "why": "the whole draft check passed on 24 December",
    "at": "2026-12-25T11:42:35Z"
+  },
+  "quests": {
+   "none": true,
+   "why": "no quest places anything there: main quest 4 only passes it (mn04.yaml 453, 454, 683, 684)",
+   "from": "newworld/places/nenria/STATE.md",
+   "at": "2026-12-25T13:18:44Z"
   }
  }
 }
