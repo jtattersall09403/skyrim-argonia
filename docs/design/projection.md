@@ -136,8 +136,8 @@ a hover, and the charts fit a screen 360 pixels wide.
 
 `tooling/place_progress.py` makes both; its head says what is read, the items of each figure, how a figure is worked out and
 what "not known" means, and the page says the same in plain words. The places are the rows of
-`docs/place-progress/places.json` (a new place is one row at the end; `built_done` is the owner's word that its building is
-finished), each agent's own figures are `docs/place-progress/<place>.json`, and the history is
+`docs/place-progress/places.json` (a new place is one row at the end; every place under 90 is worked to 90, none is marked
+finished by hand), each agent's own figures are `docs/place-progress/<place>.json`, and the history is
 `docs/place-progress-history.jsonl`, only ever added to: `collect` adds a row a place at each tick, with its items and both
 figures. A row from before 2026-12-25 holds one figure of all its items, and both figures are worked out from those items when
 it is read. A row with `stated` is one figure for a whole place from a dated note; it has no items, so no chart draws it. The

@@ -226,7 +226,6 @@ function pinPanel(g){const box=$('pl-'+g).querySelector('[data-r=pin]'),S=pinned
  const {p,i,Q}=S,q=Q[i],last=i===Q.length-1,un=unknown(q,g),o=g==='built'?'rest':'built',lab=k=>PL.groups.find(x=>x.key===k).label;
  const rs=itemRows(p,q,g,last),short=rs.filter(r=>r.v==null||typeof r.v==='number'&&r.v<bar(g)),full=rs.filter(r=>!short.includes(r));
  box.innerHTML=`<h3>${esc(p.name)}</h3><p class="two">${lab(g)}: ${fig2(q[g])} of ${bar(g)}</p><p class="when">${lab(o)}: ${fig2(q[o])} of ${bar(o)}. ${last?'Now':'As it stood on'} ${last?'('+fmtD(T(q.t),1)+')':fmtD(T(q.t),1)}.</p>
- ${g==='built'&&p.built_done?'<p class="when">You have said this place needs no more building.</p>':''}
  <div class="acts"><button type="button" data-step="-1"${i?'':' disabled'}>Earlier point</button><button type="button" data-step="1"${last?' disabled':''}>Later point</button><button type="button" data-only="1" aria-pressed="${VIEW[g].only}">${VIEW[g].only?'Show every line':'Show this line alone'}</button><button type="button" data-close="1">Close</button></div>
  ${un.length?`<p class="nk"><b>Not known:</b> ${esc(un.join(', '))}. Nobody has reported ${un.length>1?'these':'this'}, so ${un.length>1?'they add':'it adds'} nothing to the figure.</p>`:''}
  ${short.length?`<h4>Short of ${bar(g)}</h4>${itemList(short)}`:''}${full.length?`<h4>${g==='built'?'At '+bar(g)+' or over':'Done'}</h4>${itemList(full)}`:''}${last?'':'<p class="when">The reasons are kept for the newest point only.</p>'}`}
@@ -235,8 +234,8 @@ function keyPlaces(g){const V=VIEW[g],box=$('pl-'+g);
  box.querySelector('[data-r=bar]').innerHTML=[['All of it',0],['Last 24 hours',24],['Last 6 hours',6]].map(([l,h])=>`<button type="button" data-h="${h}" aria-pressed="${V.span===h}">${l}</button>`).join('');
  box.querySelector('[data-r=key]').innerHTML=PL.places.map((p,i)=>`<button type="button" data-p="${p.id}" aria-pressed="${V.p===p.id}"><svg viewBox="0 0 24 8"><path d="M0,4H24" ${plStroke(i,V.p===p.id)} stroke-width="3"/></svg>${esc(p.name)} <b>${p[g]==null?'not known':p[g]}</b></button>`).join('')}
 function placesText(){
- if(!PL||!PL.places.length)return;shellPlaces();const N=PL.places.length,said=PL.places.filter(p=>p.built_done&&(p.built||0)<bar('built')).length,n=g=>PL.places.filter(p=>p[g]!=null&&p[g]>=bar(g)).length,when=`As of ${fmtD(T(PL.as_of),1)}, with a new point about every 20 minutes.`;
- $('pl-built').querySelector('[data-r=lede]').textContent=`Buildings outside and inside, their furnishing and their dressing. ${n('built')} of ${N} places are at 90 or over, and building stops there.${said?` ${said} more ${said===1?'is':'are'} a little under it, and you have said ${said===1?'it needs':'they need'} no more building.`:''} ${when}`;
+ if(!PL||!PL.places.length)return;shellPlaces();const N=PL.places.length,n=g=>PL.places.filter(p=>p[g]!=null&&p[g]>=bar(g)).length,when=`As of ${fmtD(T(PL.as_of),1)}, with a new point about every 20 minutes.`;
+ $('pl-built').querySelector('[data-r=lede]').textContent=`Buildings outside and inside, their furnishing and their dressing. ${n('built')} of ${N} places are at 90 or over, and building stops there. A place under 90 is worked on until it gets there. ${when}`;
  $('pl-rest').querySelector('[data-r=lede]').textContent=`People, routines, dialogue, services, stock, quests, walking and all else a place needs. Every place has to reach 100. ${n('rest')} of ${N} ${n('rest')===1?'is':'are'} there. ${when}`;
  keyPlaces('built');keyPlaces('rest');
  const open=new Set([...$('pl-each').querySelectorAll('details[open]')].map(d=>d.dataset.p));

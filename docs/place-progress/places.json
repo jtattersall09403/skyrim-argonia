@@ -1,14 +1,14 @@
 [
- {"id": "gideon", "built_done": "owner, #131, 2026-12-25", "name": "Gideon", "owner": ["people", "furnishing"], "kit": [
+ {"id": "gideon", "name": "Gideon", "owner": ["people", "furnishing"], "kit": [
   {"branch": "build/gideon-kit", "log": "cities/gideon/progress/WORKLOG-kit.md", "item": "outside", "not": "Watch|Castle"}]},
- {"id": "giovesse", "built_done": "owner, #131, 2026-12-25", "name": "Castle Giovesse", "owner": ["people", "furnishing"], "kit": [
+ {"id": "giovesse", "name": "Castle Giovesse", "owner": ["people", "furnishing"], "kit": [
   {"branch": "build/gideon-kit", "log": "cities/gideon/progress/WORKLOG-kit.md", "item": "outside", "rows": "Castle"}]},
- {"id": "imperial-ruin-m25-m85", "built_done": "owner, #131, 2026-12-25", "name": "Gideon South Watch", "owner": ["people", "furnishing"], "kit": [
+ {"id": "imperial-ruin-m25-m85", "name": "Gideon South Watch", "owner": ["people", "furnishing"], "kit": [
   {"branch": "build/gideon-kit", "log": "cities/gideon/progress/WORKLOG-kit.md", "item": "outside", "rows": "Watch"}]},
- {"id": "tsonac", "built_done": "owner, #131, 2026-12-25", "name": "Tsonac", "owner": ["people", "furnishing"], "kit": [
+ {"id": "tsonac", "name": "Tsonac", "owner": ["people", "furnishing"], "kit": [
   {"branch": "build/tsonac-exterior", "log": "cities/tsonac/progress/WORKLOG.md", "item": "outside"},
   {"branch": "build/tsonac-interior", "log": "cities/tsonac/progress/WORKLOG.md", "item": "rooms"}]},
- {"id": "farm-m6-m64", "built_done": "owner, #131, 2026-12-25", "name": "Urvyn Farm", "owner": ["people", "furnishing"], "kit": []},
+ {"id": "farm-m6-m64", "name": "Urvyn Farm", "owner": ["people", "furnishing"], "kit": []},
  {"id": "thorn", "name": "Thorn", "owner": ["thorn", "furnishing"], "kit": [
   {"branch": "build/thorn-exterior", "log": "cities/thorn/progress/WORKLOG.md", "item": "outside"},
   {"branch": "build/thorn-interior", "log": "cities/thorn/progress/WORKLOG.md", "item": "rooms"}]},
@@ -18,10 +18,10 @@
  {"id": "ysan", "name": "Ysan", "owner": ["ysan", "furnishing"], "kit": [
   {"branch": "build/ysan", "log": "cities/ysan/progress/WORKLOG.md", "item": "outside"},
   {"branch": "build/ysan", "log": "cities/ysan/progress/WORKLOG-insides.md", "item": "rooms"}]},
- {"id": "outpost-m11-m63", "built_done": "owner, #131, 2026-12-25", "name": "Highwater", "owner": ["people", "furnishing"], "stands": "newworld/sources/own/kit_statics/highwater.json", "kit": [
+ {"id": "outpost-m11-m63", "name": "Highwater", "owner": ["people", "furnishing"], "stands": "newworld/sources/own/kit_statics/highwater.json", "kit": [
   {"branch": "build/highwater", "log": "cities/highwater/progress/WORKLOG.md", "item": "outside", "not": "cavern"},
   {"branch": "build/highwater", "log": "cities/highwater/progress/WORKLOG.md", "item": "rooms", "rows": "cavern"}]},
- {"id": "outpost-m6-m66", "built_done": "owner, #131, 2026-12-25", "name": "Hist-Deek Fen", "owner": ["people", "furnishing"], "stands": "newworld/sources/own/kit_statics/teelfen.json", "kit": [
+ {"id": "outpost-m6-m66", "name": "Hist-Deek Fen", "owner": ["people", "furnishing"], "stands": "newworld/sources/own/kit_statics/teelfen.json", "kit": [
   {"branch": "build/teel-fen", "log": "cities/teel-fen/progress/WORKLOG.md", "item": "outside", "not": "egg house|room of hands"},
   {"branch": "build/teel-fen", "log": "cities/teel-fen/progress/WORKLOG.md", "item": "rooms", "rows": "egg house|room of hands"}]},
  {"id": "nenria", "name": "Nenria", "owner": ["lead", "furnishing"], "kit": []},
@@ -31,5 +31,5 @@
   {"branch": "build/coldbrine-marshgate", "log": "cities/coldbrine/progress/WORKLOG.md", "item": "rooms", "rows": "The mine"}]},
  {"id": "outpost-29-m66", "name": "Marshgate Watch", "owner": ["marshgate-coldbrine", "furnishing"], "kit": [
   {"branch": "build/coldbrine-marshgate", "log": "cities/coldbrine/progress/WORKLOG.md", "item": "outside", "not": "The mine|pans|yard"}]},
- {"id": "imperial-ruin-m7-m61", "built_done": "owner, #131, 2026-12-25", "name": "Calvian Waystation", "owner": ["people", "furnishing"], "kit": []}
+ {"id": "imperial-ruin-m7-m61", "name": "Calvian Waystation", "owner": ["people", "furnishing"], "kit": []}
 ]

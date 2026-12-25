@@ -54,14 +54,16 @@ def test_a_work_log_gives_only_the_numbers_under_its_per_cent_column():
 
 def test_a_built_place_at_its_bar_is_left_alone_and_one_under_it_is_owed_once_it_stops_moving():
     known = [{"id": "a", "name": "Aa", "owner": ["agent x"]}, {"id": "b", "name": "Bb", "owner": ["y"]},
-             {"id": "c", "name": "Cc", "owner": ["z"], "built_done": "owner"}]
+             {"id": "c", "name": "Cc", "owner": ["z"]}]
     done = {k: 100 for k, g in P.GROUP.items() if g == "rest"}
     at90 = dict(outside=90, rooms=90, furnishing=90)
     rows = [_row(k, **{**at90, "furnishing": 60 + k, **done}) for k in range(3)]
     assert P.flat(rows, known, now=NOW) == []                                  # moving
     rows += [_row(k, **{**at90, "furnishing": 62, **done}) for k in (3, 4)]
     rows += [_row(k, "b", **at90, **done) for k in range(4)] + [_row(k, "c", outside=80, rooms=90, furnishing=90, **done) for k in range(4)]
-    line, = P.flat(rows, known, now=NOW)
+    line, under = P.flat(rows, known, now=NOW)
+    assert under.startswith("place Cc, the built place: 86.7 of 90")            # no place is finished under its bar
+    assert not any("built_done" in p for p in P.places())
     assert line.startswith("place Aa, the built place: 80.7 of 90, flat for 3 rows") and "Furnishing and dressing 62" in line
     assert "owner agent x" in line and "Buildings outside" not in line
 

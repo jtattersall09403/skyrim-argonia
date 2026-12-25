@@ -15,7 +15,7 @@ The two figures (GROUPS), each the plain mean of its items, every item counting 
         sounds, records, the main branch, the play machine. The bar is 100: no known gap.
 The places are docs/place-progress/places.json, one row a place (add new ones at the end: a place's colour is its
 position); `owner` in a row is the roles that own the place, and ~/.argonia/state/roles.json, which the lead edits when an
-agent is succeeded, says who holds each role now ({role: "<agent type> <agent id>"}); `built_done` in a row is the owner's word that its building is finished whatever its figure says. What is
+agent is succeeded, says who holds each role now ({role: "<agent type> <agent id>"}). What is
 read for each:
  1. docs/place-progress/<place>.json, each item from the newest copy in any worktree, so nothing waits to land. It lies in
     docs/ and not in the place's folder because every file there enters the keys that rebuild and recheck a place.
@@ -254,7 +254,7 @@ def reading(p: dict, roots: list[Path]) -> dict:
             if items[k].get("pct") is None and not items[k].get("none"):
                 items[k] = {"pct": 0, "why": "not begun: the place has no files of its own in any copy of the project"}
     pushed = max((v["pushed"] for v in kit.values()), default=None)
-    return {"id": p["id"], "name": p["name"], "owner": owner_words(p["owner"]), "built_done": p.get("built_done"), "items": items,
+    return {"id": p["id"], "name": p["name"], "owner": owner_words(p["owner"]), "items": items,
             **figures(plain(items)), "stated_at": own.get("at"), "kit_pushed": pushed}
 
 
@@ -316,7 +316,7 @@ def still_for(mine: list[dict], group: str) -> int:
 
 def flat(rows: list[dict], known: list[dict], details: dict | None = None, now: float | None = None) -> list[str]:
     """What the tick acts on. The built place: a line only where its figure is under 90 and the same in its last FLAT_ROWS
-    rows, or not known in them; at 90, or `built_done`, it is left alone. Everything else: a line for every place under 100,
+    rows, or not known in them; at 90 it is left alone, and one under 90 is worked to 90, whichever place it is. Everything else: a line for every place under 100,
     each item short of 100 by name, saying where the figure has not moved."""
     out, now = [], now or time.time()
     for p in known:
@@ -328,7 +328,7 @@ def flat(rows: list[dict], known: list[dict], details: dict | None = None, now: 
         who = (f"; owner {owner_words(p['owner'], now)}; its agent last stated its items {ago(d.get('stated_at'), now)}"
                + (f", its kit branch last moved {ago(d.get('kit_pushed'), now)}" if p.get("kit") else ""))
         for g, (name, bar) in GROUPS.items():
-            if (fig[g] or 0) >= bar or g == "built" and p.get("built_done"):
+            if (fig[g] or 0) >= bar:
                 continue
             n = still_for(mine, g)
             if g == "built" and n < FLAT_ROWS:
@@ -357,7 +357,7 @@ def board(got: list[dict], rows: list[dict], now: float) -> dict:
         pts = [{"t": x["at"], **figures(its), "items": [its.get(k, "-") for k in keys]}
                for x, its in ((x, row_items(x)) for x in [*mine, row_of(r, iso(now))])]
         out.append({"id": r["id"], "name": r["name"], "built": r["built"], "rest": r["rest"],
-                    "built_done": bool(r.get("built_done")), "points": thin(pts),
+                    "points": thin(pts),
                     "why": [r["items"][k].get("why", "") for k in keys]})
     return {"as_of": iso(now), "groups": [{"key": g, "label": n, "bar": b} for g, (n, b) in GROUPS.items()],
             "items": [{"key": k, "label": n, "group": g} for k, n, g in ITEMS], "places": out}

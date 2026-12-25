@@ -79,8 +79,8 @@ Then act on every owed line of the readings, that tick, each by giving it an own
   (confirmation is one comment per issue at the close); no status comments, ever.
 - places: the readings add a row for each place to the two charts of the work page: the built place (buildings outside and
   inside, furnishing, dressing) to 90, and everything else to 100. Send `place-progress.json` to the page (mode patch) and
-  look at both. A built place at 90, or one the owner has called finished, is left alone for building: no agent is put on
-  it for its look. One under 90 is printed when its figure is the same in three rows, about an hour. Everything else is
+  look at both. A built place at 90 or over is left alone for building: no agent is put on it for its
+  look. One under 90 is worked to 90, whichever place it is: it has an agent on its short items this tick, and it is printed when its figure is the same in three rows, about an hour. Everything else is
   printed for every place under 100, with each item short of 100 by name: that is work owed, so each named item is with
   an agent this tick (people, routines, dialogue, services, stock, law, quests, walking, doors, lights, sounds, records),
   and only the play machine waits for the update. A line marked flat is explained this tick by measurement: its agent's
