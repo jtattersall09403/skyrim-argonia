@@ -40,10 +40,22 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
-   "why": "the household's other satchel: its source's significant things are taken out and its store is Skyrim.esm:098B7E; set dressing stays",
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:005C43",
+     "count": 2,
+     "why": "Weelasha's flatbread, for the ride"
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 1,
+     "why": "for the road after dark"
+    }
+   ],
+   "why": "the bag that Meesu Urvyn takes on the cart to Stormhold: what he eats on the way and a torch; the household's money is in its store, Skyrim.esm:098B7E",
    "cites": [
-    "place_wealth:farm-m6-m64"
+    "place_wealth:farm-m6-m64",
+    "place_note:farm-m6-m64/economy"
    ]
   },
   {
@@ -54,10 +66,17 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
-   "why": "the household's other end-table: its source's significant things are taken out and its store is Skyrim.esm:098B7E; set dressing stays",
+   "items": [
+    {
+     "item": "ccBGSSSE037-Curios.esl:00082E",
+     "count": 1,
+     "why": "a leaf from the beds by the house, dried"
+    }
+   ],
+   "why": "an end table of the farmhouse with a leaf of the family's own hackle-lo in it; the household's money is in its store, Skyrim.esm:098B7E",
    "cites": [
-    "place_wealth:farm-m6-m64"
+    "place_wealth:farm-m6-m64",
+    "place_give:farm-m6-m64/2"
    ]
   },
   {
@@ -68,8 +87,14 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
-   "why": "the household's other end-table: its source's significant things are taken out and its store is Skyrim.esm:098B7E; set dressing stays",
+   "items": [
+    {
+     "item": "Skyrim.esm:0800E4",
+     "count": 3,
+     "why": "leather strips to bind a basket"
+    }
+   ],
+   "why": "an end table of the farmhouse with the strips that Meesu Urvyn mends his baskets with in the evening; the household's money is in its store, Skyrim.esm:098B7E",
    "cites": [
     "place_wealth:farm-m6-m64"
    ]
@@ -82,10 +107,17 @@
    "security": "S1",
    "tier": "T1",
    "gold": 0,
-   "items": [],
-   "why": "the household's other end-table: its source's significant things are taken out and its store is Skyrim.esm:09DA01; set dressing stays",
+   "items": [
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:85C5AB",
+     "count": 2,
+     "why": "eel off his own racks"
+    }
+   ],
+   "why": "the end table in the barn, Talzeel-Dal's: he smokes the farm's eels and puts a little by for himself; his money is in his chest, Skyrim.esm:09DA01",
    "cites": [
-    "place_wealth:farm-m6-m64"
+    "place_wealth:farm-m6-m64",
+    "place_note:farm-m6-m64/people"
    ]
   },
   {
