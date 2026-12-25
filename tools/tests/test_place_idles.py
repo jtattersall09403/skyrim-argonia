@@ -75,3 +75,9 @@ def test_write_takes_its_own_older_rows_out_and_leaves_the_hands(tmp_path):
     assert ids[0] == "p.HANDMARK" and len(ids) == 2 and ids[1].startswith("p.IDLE") and ids[1] != "p.IDLEOLD"
     idles.write(tmp_path, made)
     assert [json.loads(x)["id"] for x in (d / "refs.jsonl").read_text().splitlines()] == ids
+
+
+def test_a_swarm_never_hangs_inside_a_solid():
+    wall = {"id": "p.W", "kind": "static", "base": "X.esp:000001", "pos": [0.0, 0.0, 0.0], "rot": [0, 0, 0], "scale": 1.0}
+    clear = idles.clear_of([wall], {"X.esp:000001": {"kind": "static", "bounds": [[-500, -500, 0], [500, 500, 400]]}})
+    assert not clear(100.0, 100.0, 60.0) and clear(900.0, 100.0, 60.0)

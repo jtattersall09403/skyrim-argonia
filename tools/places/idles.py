@@ -439,6 +439,14 @@ DRAGONFLIES, BEES = "Skyrim.esm:0DBB2B", "Skyrim.esm:0A914E"   # Skyrim's day sp
 OFF_WALK = 224.0     # a swarm hangs this far off every walk and way in
 
 
+def clear_of(things: list[dict], bases: dict):
+    """at(x, y, z) -> whether no solid thing's box holds that point: the overlap rule's own test, so a swarm set where it
+    is true never reads as standing inside a wall, a roof or a kit's whole curtain."""
+    from tools.places.draft import overlap
+    grid = overlap.Grid([r for r in things if r.get("kind") in overlap.SOLID], bases)
+    return lambda x, y, z: not any(overlap.inside((x, y, z), b, bases) for b in grid.near((x, y)))
+
+
 def swarms(pid: str, ctx) -> list[dict]:
     """The day's insects: a spawner by each way in and each stretch of the walks that has no small life by day
     (tools/newworld/ecology/approach.py's own rule and distances), dragonflies by water and bees elsewhere, off the walk
@@ -449,9 +457,12 @@ def swarms(pid: str, ctx) -> list[dict]:
     walks = [tuple(p[:2]) for p in approach.walk_points(pid, life.PLACES)]
     refs = life.load(pid)["refs"]
     solid = [r for r in refs if r["space"] == "exterior" and r.get("kind") in ("building", "door")]
+    from tools.places.draft import io
+    out_of = [r for r in refs if r["space"] == "exterior" and not str(r["id"]).split(".")[-1].startswith("SWARM")]
+    clear = clear_of(out_of, io.catalogue_bases({r["base"] for r in out_of if r.get("base")}))
     # its own older rows stand: the bare spots are read with them counted
     m, out = approach.measures(), [{"kind": "swarm", "base": r["base"], "space": "exterior", "pos": r["pos"], "face": 0.0, "thing": "way",
-                                    "why": r["why"], "id": r["id"]} for r in refs if str(r["id"]).split(".")[-1].startswith("SWARM")]
+                                    "why": r["why"], "id": r["id"]} for r in refs if str(r["id"]).split(".")[-1].startswith("SWARM") and clear(*r["pos"])]
     want = [(p, m["nearest_critter_m"] * approach.U * .9) for p in approach.bare_ways(pid, life.PLACES, eco)]
     want += [(p, m["nearest_calm_m"] * approach.U * .8) for p in approach.bare_walks(pid, life.PLACES, eco)]
     for at, reach in want:
@@ -464,6 +475,8 @@ def swarms(pid: str, ctx) -> list[dict]:
                 h, w = ground.height(x, y), ground.water(x, y)
                 if h is None or min((math.dist((x, y), q) for q in walks), default=1e9) < OFF_WALK \
                         or any(math.dist((x, y), r["pos"][:2]) < 200 for r in solid):
+                    continue
+                if not clear(x, y, max(h, w if w is not None else h) + 60.0):
                     continue
                 spots.append((d, x, y, max(h, w if w is not None else h), ground.wet(x, y, 8.0)))
             if spots:
