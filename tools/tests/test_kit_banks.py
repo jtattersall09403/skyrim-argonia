@@ -126,7 +126,7 @@ def place(tmp_path, monkeypatch):
     f.parent.mkdir(parents=True)
     f.write_text(json.dumps({"cell": [0, 0], "verts": [[r, 16, 128.0] for r in range(10, 30)], "by": "kit", "why": "k"}) + "\n")
 
-    def ground(places):
+    def ground(places, rocks=True):
         A = own.copy()
         for (x, y), d in L.patched(places)[0].items():
             A[y, x] += d
