@@ -142,3 +142,16 @@ def test_a_small_table_with_a_drawer_is_opened_from_the_seat_at_it():
     assert use_space.container_faults(small, [room, chair]) == []
     said = use_space.container_faults(dict(small, edid="Chest01"), [room, chair])
     assert any("no side to open" in f for f in said)
+
+
+def test_a_flame_is_in_nobodys_way_and_a_hung_pot_needs_no_floor():
+    # Gideon's bath inn and smithy, 2026-12-25: the kit's own hearth flame read as a body before the pot and the bench
+    wall = _reg("test/use/room10.nif", [FLOOR, ([18, -400, 0], [30, 400, 300])])
+    fire = _reg("test/use/fire10.nif", [([-60, -30, 0], [-18, 30, 70])])
+    small = dict(_sack("test/use/night10.nif", 1.5708), edid="NightTable")
+    assert use_space.container_faults(small, [wall, dict(fire, edid="Oven")])
+    assert use_space.container_faults(small, [wall, dict(fire, edid="FXfireWithEmbersLogs01")]) == []
+    pot = dict(_reg("test/use/pot10.nif", [([-20, -20, 40], [20, 20, 70])]), kind="furniture", edid="CraftingCookingPotSm")
+    use_space.register("test/use/pot10.nif", [(0, 60, 0, 0, use_space.SIT, 1)])
+    assert any("floor under it" in f for f in use_space.faults(dict(pot, edid="Bench"), []))
+    assert not any("floor under it" in f for f in use_space.faults(pot, []))

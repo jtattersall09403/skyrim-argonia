@@ -1218,6 +1218,8 @@ def blocking(pieces: list[dict], arrivals=(), mine: set | None = None, tris=None
         for label, a, b, z in ways_:
             if label.endswith(tuple(f" {i}" for i in (f["id"], *over))):
                 continue
+            if label.endswith(KIT_HEARTH) and re.search("cookingpot|cookpot", name(f), re.I):      # the same, the hearth built into the shell
+                continue
             lo, hi = np.minimum(a, b) - BLOCK_NEAR, np.maximum(a, b) + BLOCK_NEAR
             keep = t[((t[:, :, :2].max(1) >= lo) & (t[:, :, :2].min(1) <= hi)).all(1) & (t[:, :, 2].max(1) > z - 24) & (t[:, :, 2].min(1) < z + 180)]
             if not len(keep):

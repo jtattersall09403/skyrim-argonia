@@ -23,6 +23,7 @@ The marker record (BSFurnitureMarkerNode): per marker x, y, z, heading (four flo
 from __future__ import annotations
 
 import math
+import re
 import struct
 
 import numpy as np
@@ -112,12 +113,18 @@ def _upright(p: dict):
     return (lambda pts: (pts - o) @ F), L.min(0), L.max(0)
 
 
+FLAME = re.compile(r"fxfire", re.I)
+POT = re.compile(r"cookingpot|cookpot", re.I)
+
+
 def _others(p: dict, pieces: list[dict]):
     from tools.places import shape
     S = shape.posed(p)
     mid, r = (S.lo + S.hi) / 2, float(np.linalg.norm(S.hi - S.lo)) / 2 + HEAD     # every box a person needs about it lies in this
     for q in pieces:
         if q["id"] == p["id"] or not q.get("model") or q.get("kind") in ("light", "marker", "actor", "sound"):
+            continue
+        if FLAME.match(q.get("edid") or ""):      # an effect with no body: the cook and the smith stand before it
             continue
         Q = shape.posed(q)
         if shape.boxes_apart(S, Q, 2 * STAND):
@@ -266,7 +273,6 @@ def container_faults(p: dict, pieces: list[dict]) -> list[str]:
     its top, within its own depth above it), or no long side has standing room (STAND deep, KNEE to HEAD) to open it
     from. Its front is not assumed: either long side will do, as either is where a person may kneel at it. A seat is in
     nobody's way at one with no lid (a night table used as a desk): it is opened from the seat."""
-    import re
     from tools.places import interiors, shape
     if p.get("kind") != "container" or not p.get("model") or interiors.soft(p):
         return []
@@ -326,7 +332,7 @@ def faults(p: dict, pieces: list[dict]) -> list[str]:
     es = entries(p, pieces)
     if es and not any(e["clear"] for e in es):
         out.append("no way in: every entry side is taken (" + ", ".join(f"{e['way']} by {e['by']}" for e in es) + ")")
-    h = held(p, pieces)
+    h = 1.0 if POT.search(p.get("edid") or "") else held(p, pieces)      # a pot hangs over its fire: placing/hung.py judges it
     if h < HELD:
         out.append(f"only {h:.0%} of its footprint has floor under it at its own height (it hangs off an edge or "
                    f"lies over a stair)")
