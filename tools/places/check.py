@@ -47,6 +47,9 @@ WATER = 0x200  # NVNM triangle flag: water (the triangle lies on the bed under i
 WADE = 64.0  # water up to the waist (half the CK's 128 agent height) is waded; deeper, one swims
 OVERLAP_SHRINK = 0.8  # a ref is inside another's collision when its origin is within this share of the other's box
 PLANT_DOOR_CLEAR = 128.0
+# the markers that are statics by their record (the plain one, the one with a heading, a critter's landing): points nobody
+# sees or bumps into, so a bench over a hall's middle marker stands in nothing
+POINTS = {"Skyrim.esm:00003B", "Skyrim.esm:000034", "Skyrim.esm:022201"}
 SOLID = {"building", "static", "furniture", "container", "door", "activator", "rock"}
 PLANT_TYPES = {"TREE", "FLOR"}
 # Nordic: a base whose model or editor id is of Skyrim's Nordic culture (decision 0006). Paths are Skyrim.esm's own
@@ -809,7 +812,7 @@ def overlap_pairs(things: list[dict], pad: float = 0.0, z: bool = True,
     Each thing: {id, kind, space, pos, rot, scale, bounds, src?, cluster?, seat?}. The one overlap rule: `check` runs it
     on the plugin's read-back, the drafter on its rows (bounds from its bundle) while fitting and in `draft check`."""
     grid: dict = defaultdict(list)
-    solid = [t for t in things if t.get("kind") in SOLID]
+    solid = [t for t in things if t.get("kind") in SOLID and t.get("base") not in POINTS]
     for b in solid:
         bb = b.get("bounds")
         if not bb:
