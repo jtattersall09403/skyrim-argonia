@@ -135,7 +135,7 @@ def ways(places: list[str], plugin: Path | None = None) -> list[np.ndarray]:
     where no built plugin stands (a cloud session), those kept of each place in WALKS."""
     out = walked(places, plugin)
     if isinstance(out, list):
-        return [t for f in out for t in kept(f)]
+        return list({t.tobytes(): t for f in out for t in kept(f)}.values())         # one that two neighbours hold, once
     from scipy.sparse import coo_matrix
     from scipy.sparse.csgraph import connected_components
 
