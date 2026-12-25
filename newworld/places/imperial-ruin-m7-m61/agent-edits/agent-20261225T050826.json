@@ -1,0 +1,76 @@
+{
+ "save_id": "agent-20261225T050826",
+ "place_id": "imperial-ruin-m7-m61",
+ "name": "Calvian Waystation: the leader's crate and the lookout's bolts and water",
+ "at": "2026-12-25T05:08:26Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY3CBD0D2BB0PLACE",
+    "base": "ArgoniaOwn.esp:0F0026",
+    "kind": "static",
+    "pos": [
+     -87517.15,
+     195052.78,
+     2006.03
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Tower",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "iron cramps and lead, packed for the dealer in Stormhold",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-25T05:08:26Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY93CEEA40D2PLACE",
+    "base": "ArgoniaOwn.esp:0F0026",
+    "kind": "static",
+    "pos": [
+     -85448.4,
+     193855.37,
+     1985.03
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Lookout",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "crossbow bolts, in reach of the seat",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-25T05:08:26Z"
+  }
+ ]
+}

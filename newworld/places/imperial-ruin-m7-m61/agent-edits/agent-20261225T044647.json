@@ -1,0 +1,1572 @@
+{
+ "save_id": "agent-20261225T044647",
+ "place_id": "imperial-ruin-m7-m61",
+ "name": "Calvian Waystation: what the five do at the camp, the tower and the lookout",
+ "at": "2026-12-25T04:46:47Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY21316F31DCPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY21316F31DCPLACE",
+    "base": "ArgoniaOwn.esp:0F0028",
+    "kind": "furniture",
+    "pos": [
+     -87308.81,
+     194167.77,
+     1934.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Camp",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the first of the band sleeps against the wall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-25T04:46:47Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY9530530478PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY9530530478PLACE",
+    "base": "ArgoniaOwn.esp:0F0026",
+    "kind": "static",
+    "pos": [
+     -87047.35,
+     194303.83,
+     1934.03
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Camp",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "scrap metal that has not been sorted",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-25T04:46:47Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAYC9005B0BABPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYC9005B0BABPLACE",
+    "base": "ArgoniaOwn.esp:0F0028",
+    "kind": "furniture",
+    "pos": [
+     -87308.81,
+     194309.87,
+     1934.43
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Camp",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the second sleeps beside the breach, away from the smoke",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-25T04:46:47Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY21316F31DCPLACE",
+    "base": "ArgoniaOwn.esp:0F0028",
+    "kind": "furniture",
+    "pos": [
+     -87308.74,
+     194201.37,
+     1934.49
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Camp",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the first of the band sleeps against the wall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-25T04:46:47Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYC9005B0BABPLACE",
+    "base": "ArgoniaOwn.esp:0F0028",
+    "kind": "furniture",
+    "pos": [
+     -87279.11,
+     194339.57,
+     1934.43
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Camp",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the second sleeps beside the breach, away from the smoke",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-25T04:46:47Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY92F81AACC5PLACE",
+    "base": "King of the Murkmire.esp:0259F7",
+    "kind": "static",
+    "pos": [
+     -86739.5,
+     194254.14,
+     1934.18
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Camp",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "picked up on the way, and the only table they have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-25T04:46:47Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY0B583B0043PLACE",
+    "base": "ArgoniaOwn.esp:0F0022",
+    "kind": "container",
+    "pos": [
+     -87047.43,
+     194243.34,
+     1934.34
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Camp",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the food they share",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-25T04:46:47Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY9530530478PLACE",
+    "base": "ArgoniaOwn.esp:0F0026",
+    "kind": "static",
+    "pos": [
+     -86984.35,
+     194303.83,
+     1934.03
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Camp",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "scrap metal that has not been sorted",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-25T04:46:47Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY44BF08EE4CPLACE",
+    "base": "ArgoniaOwn.esp:0F002A",
+    "kind": "static",
+    "pos": [
+     -87156.98,
+     194226.6,
+     1934.44
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Camp",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "for lowering what they prise loose",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-12-25T04:46:47Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY1D172E1187PLACE",
+    "base": "ArgoniaOwn.esp:0F004E",
+    "kind": "static",
+    "pos": [
+     -86925.54,
+     194245.3,
+     1934.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Camp",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the cook's water, carried up from the draw",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 1,
+   "at": "2026-12-25T04:46:47Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY92E5C1386DPLACE",
+    "base": "King of the Murkmire.esp:08EADD",
+    "kind": "clutter",
+    "pos": [
+     -87317.67,
+     194334.66,
+     1952.66
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.17617
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Camp",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what its sleeper keeps by the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 1,
+   "at": "2026-12-25T04:46:47Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY67173FC0F7PLACE",
+    "base": "Skyrim.esm:05CAE1",
+    "kind": "clutter",
+    "pos": [
+     -86740.86,
+     194270.18,
+     1971.2
+    ],
+    "rot": [
+     1.54216,
+     6.00856,
+     3.17695
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Camp",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with board",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 1,
+   "at": "2026-12-25T04:46:47Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY46693F9F67PLACE",
+    "base": "Skyrim.esm:05CAE0",
+    "kind": "clutter",
+    "pos": [
+     -86733.46,
+     194247.04,
+     1970.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.77251
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Camp",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with board",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 13,
+   "stroke": 1,
+   "at": "2026-12-25T04:46:47Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY2604D92CEEPLACE",
+    "base": "Skyrim.esm:05CAE0",
+    "kind": "clutter",
+    "pos": [
+     -86752.8,
+     194257.77,
+     1970.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57126
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Camp",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with board",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 14,
+   "stroke": 1,
+   "at": "2026-12-25T04:46:47Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYFCAB0F041BPLACE",
+    "base": "Skyrim.esm:05CAE1",
+    "kind": "clutter",
+    "pos": [
+     -86728.16,
+     194271.31,
+     1971.2
+    ],
+    "rot": [
+     1.5431,
+     0.09805,
+     3.16647
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Camp",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with board",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 15,
+   "stroke": 1,
+   "at": "2026-12-25T04:46:47Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY4535F50017PLACE",
+    "base": "Skyrim.esm:065C97",
+    "kind": "clutter",
+    "pos": [
+     -87043.23,
+     194248.97,
+     2000.98
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.75797
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Camp",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with barrel",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 16,
+   "stroke": 1,
+   "at": "2026-12-25T04:46:47Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY01636DC711PLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     -87054.43,
+     194242.67,
+     2000.84
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.77337
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Camp",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with barrel",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 17,
+   "stroke": 1,
+   "at": "2026-12-25T04:46:47Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY387753C913PLACE",
+    "base": "Skyrim.esm:0AEBF7",
+    "kind": "clutter",
+    "pos": [
+     -87041.83,
+     194234.27,
+     2001.57
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.92403
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Camp",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with barrel",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 18,
+   "stroke": 1,
+   "at": "2026-12-25T04:46:47Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY7E34161536PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     -87316.99,
+     194337.47,
+     1937.42
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.10515
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Camp",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with pallet-2-box",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 19,
+   "stroke": 1,
+   "at": "2026-12-25T04:46:47Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY462F39B0B0PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     -87328.01,
+     194333.44,
+     1954.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.60116
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Camp",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with pallet-2-box",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 20,
+   "stroke": 1,
+   "at": "2026-12-25T04:46:47Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY30BA18BB59PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     -87317.79,
+     194345.35,
+     1954.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.9476
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Camp",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with pallet-2-box",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 21,
+   "stroke": 1,
+   "at": "2026-12-25T04:46:47Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYD03555E0F7PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     -87319.17,
+     194340.7,
+     1955.79
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.08982
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Camp",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with pallet-2-box",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 22,
+   "stroke": 1,
+   "at": "2026-12-25T04:46:47Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY80A8E332C3PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY80A8E332C3PLACE",
+    "base": "ArgoniaOwn.esp:0F0032",
+    "kind": "static",
+    "pos": [
+     -85248.49,
+     194009.31,
+     1985.26
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Lookout",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "packed, in case the band has to run",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 23,
+   "stroke": 2,
+   "at": "2026-12-25T04:46:47Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY80A8E332C3PLACE",
+    "base": "ArgoniaOwn.esp:0F0032",
+    "kind": "static",
+    "pos": [
+     -85248.49,
+     193988.31,
+     1985.28
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Lookout",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "packed, in case the band has to run",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 24,
+   "stroke": 2,
+   "at": "2026-12-25T04:46:47Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY354981FF33PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY354981FF33PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     -87496.62,
+     195247.8,
+     2064.36
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.67763
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Tower",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with stand",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 25,
+   "stroke": 3,
+   "at": "2026-12-25T04:46:47Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY3FC99E8E11PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY3FC99E8E11PLACE",
+    "base": "ArgoniaOwn.esp:0F0032",
+    "kind": "static",
+    "pos": [
+     -87532.4,
+     195042.47,
+     2006.28
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Tower",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the best of the metal, which he sells himself",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 26,
+   "stroke": 3,
+   "at": "2026-12-25T04:46:47Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY4968137AEDPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY4968137AEDPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     -87500.12,
+     195226.1,
+     2064.36
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.87131
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Tower",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with stand",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 27,
+   "stroke": 3,
+   "at": "2026-12-25T04:46:47Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY60C8E318B3PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY60C8E318B3PLACE",
+    "base": "_ResourcePack.esl:000115",
+    "kind": "clutter",
+    "pos": [
+     -87420.71,
+     195279.65,
+     2006.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.58443
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Tower",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what its sleeper keeps by the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 28,
+   "stroke": 3,
+   "at": "2026-12-25T04:46:47Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY98EBD9AD69PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY98EBD9AD69PLACE",
+    "base": "Skyrim.esm:07E8C8",
+    "kind": "clutter",
+    "pos": [
+     -87490.32,
+     195214.9,
+     2068.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.33978
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Tower",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with stand",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 29,
+   "stroke": 3,
+   "at": "2026-12-25T04:46:47Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAY9DEED94468PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY9DEED94468PLACE",
+    "base": "ArgoniaOwn.esp:0F0026",
+    "kind": "static",
+    "pos": [
+     -87532.41,
+     195017.63,
+     2006.03
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Tower",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what he has taken as his share",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 30,
+   "stroke": 3,
+   "at": "2026-12-25T04:46:47Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "LAYB5D815297BPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYB5D815297BPLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     -87474.92,
+     195216.3,
+     2063.12
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.91678
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Tower",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with stand",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 31,
+   "stroke": 3,
+   "at": "2026-12-25T04:46:47Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY3FC99E8E11PLACE",
+    "base": "ArgoniaOwn.esp:0F0032",
+    "kind": "static",
+    "pos": [
+     -87532.4,
+     195040.37,
+     2006.28
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Tower",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the best of the metal, which he sells himself",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 32,
+   "stroke": 3,
+   "at": "2026-12-25T04:46:47Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY9DEED94468PLACE",
+    "base": "ArgoniaOwn.esp:0F0026",
+    "kind": "static",
+    "pos": [
+     -87517.57,
+     195005.18,
+     2006.03
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Tower",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what he has taken as his share",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 33,
+   "stroke": 3,
+   "at": "2026-12-25T04:46:47Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYB81A3639BDPLACE",
+    "base": "King of the Murkmire.esp:08EAD4",
+    "kind": "furniture",
+    "pos": [
+     -87540.9,
+     195245.76,
+     2005.79
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.57079
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Tower",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "he counts what each of them has brought in",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 34,
+   "stroke": 3,
+   "at": "2026-12-25T04:46:47Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY60C8E318B3PLACE",
+    "base": "King of the Murkmire.esp:08EADD",
+    "kind": "clutter",
+    "pos": [
+     -87422.1,
+     195278.26,
+     2024.66
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.58443
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Tower",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what its sleeper keeps by the bed",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 35,
+   "stroke": 3,
+   "at": "2026-12-25T04:46:47Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYE8B34802F1PLACE",
+    "base": "Skyrim.esm:0F431E",
+    "kind": "clutter",
+    "pos": [
+     -87512.02,
+     195231.0,
+     2066.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.00487
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Tower",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with stand",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 36,
+   "stroke": 3,
+   "at": "2026-12-25T04:46:47Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY4968137AEDPLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     -87506.42,
+     195217.7,
+     2063.12
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.52955
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Tower",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with stand",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 37,
+   "stroke": 3,
+   "at": "2026-12-25T04:46:47Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY98EBD9AD69PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:800BD9",
+    "kind": "clutter",
+    "pos": [
+     -87477.55,
+     195230.73,
+     2064.18
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.54531
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Tower",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with stand",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 38,
+   "stroke": 3,
+   "at": "2026-12-25T04:46:47Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY354981FF33PLACE",
+    "base": "Skyrim.esm:106E1A",
+    "kind": "clutter",
+    "pos": [
+     -87488.42,
+     195244.15,
+     2063.72
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.33434
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Tower",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with stand",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 39,
+   "stroke": 3,
+   "at": "2026-12-25T04:46:47Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYFFFCDBE099PLACE",
+    "base": "Skyrim.esm:064B3B",
+    "kind": "clutter",
+    "pos": [
+     -87483.32,
+     195217.0,
+     2064.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.87131
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Tower",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with stand",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 40,
+   "stroke": 3,
+   "at": "2026-12-25T04:46:47Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY9BC9CA481FPLACE",
+    "base": "Skyrim.esm:065C9F",
+    "kind": "clutter",
+    "pos": [
+     -87493.82,
+     195217.7,
+     2064.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.91678
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Tower",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with stand",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 41,
+   "stroke": 3,
+   "at": "2026-12-25T04:46:47Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY5E4E8C29A4PLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     -87503.62,
+     195241.5,
+     2063.12
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.33978
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Tower",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with stand",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 42,
+   "stroke": 3,
+   "at": "2026-12-25T04:46:47Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAYCBA5BB8740PLACE",
+    "base": "Skyrim.esm:065C9F",
+    "kind": "clutter",
+    "pos": [
+     -87502.22,
+     195252.7,
+     2065.46
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.89223
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Tower",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with stand",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 43,
+   "stroke": 3,
+   "at": "2026-12-25T04:46:47Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY49DB167961PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     -87424.86,
+     195276.72,
+     2009.16
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.22377
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Tower",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with bed-box",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 44,
+   "stroke": 3,
+   "at": "2026-12-25T04:46:47Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY081C81CB42PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     -87423.6,
+     195279.5,
+     2011.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.99978
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Tower",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with bed-box",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 45,
+   "stroke": 3,
+   "at": "2026-12-25T04:46:47Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY95692C460DPLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     -87423.75,
+     195279.62,
+     2013.55
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.44422
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Tower",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with bed-box",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 46,
+   "stroke": 3,
+   "at": "2026-12-25T04:46:47Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "LAY0FF2681196PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "kind": "clutter",
+    "pos": [
+     -87421.32,
+     195275.26,
+     2015.43
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.8081
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Tower",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "with bed-box",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 47,
+   "stroke": 3,
+   "at": "2026-12-25T04:46:47Z"
+  }
+ ]
+}

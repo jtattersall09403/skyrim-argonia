@@ -1,7 +1,7 @@
 {
  "place": "imperial-ruin-m7-m61",
- "at": "2026-12-25T03:24:49Z",
- "by": "people and talk",
+ "at": "2026-12-25T05:29:53Z",
+ "by": "furnishing, Tsonac",
  "items": {
   "outside": {
    "pct": 95,
@@ -16,10 +16,9 @@
    "at": "2026-12-24T11:00:00Z"
   },
   "furnishing": {
-   "pct": 85,
-   "why": "the camp, tower and lookout",
-   "from": "~/.argonia/state/calvian-dec24.md:13",
-   "at": "2026-12-24T11:00:00Z"
+   "pct": 90,
+   "why": "camp, tower and lookout say what the five do there; read by eye in four stills",
+   "at": "2026-12-25T05:29:53Z"
   },
   "people": {
    "pct": 95,

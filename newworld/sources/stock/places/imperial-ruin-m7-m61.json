@@ -111,6 +111,32 @@
    "cites": [
     "place_note:imperial-ruin-m7-m61/economy"
    ]
+  },
+  {
+   "ref": "LAY0B583B0043PLACE",
+   "space": "exterior",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 55,
+   "items": [
+    {
+     "item": "Skyrim.esm:0669A5",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "King of the Murkmire.esp:0FD88B",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_household": "imperial-ruin-m7-m61.household.band",
+   "why": "the food they share: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:imperial-ruin-m7-m61.MZTG8W20YS6KS1JQY2XBV365W7"
+   ]
   }
  ],
  "loose": [],
