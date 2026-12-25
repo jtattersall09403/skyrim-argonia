@@ -1,0 +1,11 @@
+{
+ "save_id": "agent-20261225T222206",
+ "place_id": "ysan",
+ "name": "the turtle doll among the drowned hall's offerings was worth more than anything its people had",
+ "at": "2026-12-25T22:22:06Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {"op":"ref.remove","space":"DrownedHall","id":"LAY30F60A5251PLACE","before":{"id":"LAY30F60A5251PLACE","base":"King of the Murkmire.esp:19DFC9","kind":"clutter","pos":[49.41,-189.58,-9.81],"rot":[0.0,0.0,1.6906],"scale":1.0,"layer":"place","flags":[],"layout":"DrownedHall","seat":{"mode":"free","dz":0.0},"why":"offerings","tier":"AGENT_INVENTED"},"n":1,"stroke":1,"at":"2026-12-25T22:22:06Z"}
+ ]
+}

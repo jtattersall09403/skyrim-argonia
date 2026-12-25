@@ -210,49 +210,6 @@
    ]
   },
   {
-   "ref": "LAY1C30514B76PLACE",
-   "space": "Gaol",
-   "kind": "urn",
-   "security": "S1",
-   "tier": "T1",
-   "gold": 0,
-   "items": [],
-   "owner_faction": "giovesse.town",
-   "why": "a small urn at the bed place's east end, empty on purpose: the castle is a ruin, and Neetra-Lai, who has its keys, wants this undercroft left shut",
-   "cites": [
-    "place_note:giovesse/history",
-    "place_note:giovesse/conflict"
-   ]
-  },
-  {
-   "ref": "LAY33072D249APLACE",
-   "space": "Gaol",
-   "kind": "urn",
-   "security": "S1",
-   "tier": "T1",
-   "gold": 0,
-   "items": [],
-   "owner_faction": "giovesse.town",
-   "why": "a small urn against the vault's north wall, empty on purpose: it stood by the records shelf, and the vault has only rotted records left in it",
-   "cites": [
-    "place_note:giovesse/history"
-   ]
-  },
-  {
-   "ref": "LAYF538BB3033PLACE",
-   "space": "Gaol",
-   "kind": "urn",
-   "security": "S1",
-   "tier": "T1",
-   "gold": 0,
-   "items": [],
-   "owner_faction": "giovesse.town",
-   "why": "a cracked urn that was never carried off, empty on purpose: it is broken, and the castle has long been a ruin",
-   "cites": [
-    "place_note:giovesse/history"
-   ]
-  },
-  {
    "ref": "LAYC0DBA7420CPLACE",
    "space": "Outshut1",
    "kind": "chest",
@@ -332,6 +289,31 @@
    "items": [],
    "owner_faction": "giovesse.town",
    "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY6044B7C9E2PLACE",
+   "space": "Gaol",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:064B40",
+     "count": 3,
+     "why": "vegetables for the pot"
+    },
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 2,
+     "why": "dried fish"
+    }
+   ],
+   "owner_faction": "giovesse.town",
+   "why": "and this: best tier T1, owned and unlocked (S1)",
    "cites": [
     "fill:words"
    ]

@@ -107,6 +107,73 @@
     "person:outpost-m6-m66.YD5KBEBAEJ872QV0FZ3X1W0D5V"
    ],
    "lock": null
+  },
+  {
+   "ref": "LAY422018928EPLACE",
+   "space": "RoomOfHands",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_faction": "outpost-m6-m66.town",
+   "why": "for the tree, that none of this is theirs without: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY5BBA4BECB4PLACE",
+   "space": "RoomOfHands",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:045C28",
+     "count": 3,
+     "why": "lavender"
+    },
+    {
+     "item": "Skyrim.esm:077E1E",
+     "count": 3,
+     "why": "dried flowers"
+    }
+   ],
+   "owner_faction": "outpost-m6-m66.town",
+   "why": "carried here from Jal-Veesa, with the first seed in it: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAYCEC893C388PLACE",
+   "space": "RoomOfHands",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_faction": "outpost-m6-m66.town",
+   "why": "fen water from the pool, to keep the roots drinking: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY2883F73E44PLACE",
+   "space": "exterior",
+   "kind": "urn",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_faction": "outpost-m6-m66.town",
+   "why": "low enough to reach from the mat: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
   }
  ],
  "loose": [

@@ -1,22 +1,22 @@
 {
  "place": "ysan",
- "at": "2026-12-25T21:18:28Z",
- "by": "the furnishing owner",
+ "at": "2026-12-25T22:34:11Z",
+ "by": "placing-tool a5636608ed3ae020b",
  "items": {
   "outside": {
-   "pct": 90,
-   "why": "one inspector sitting read and its broken things cured (cook fire's logs, the mason's mat); the giant, head and landing at kit b2235483",
-   "at": "2026-12-25T12:38:40Z"
+   "pct": 79,
+   "why": "41 of 52 counted cures done (29 seams, 2 floating edges, haulway and yard paint, seats, logs, crates); left: jaw's gap, a boulder, a notch in the bank, fish through a jar, a bare beach, no boat at the berth, and five small ones of the kit's head and haulway end",
+   "at": "2026-12-25T21:55:01Z"
   },
   "rooms": {
-   "pct": 90,
-   "why": "the drowned hall's doorway has its floor drawn; head's room and hall walked",
-   "at": "2026-12-25T12:38:40Z"
+   "pct": 75,
+   "why": "3 of 4 room pictures read as good by a stranger; left: the head's room looking out, to be drawn again furnished and read again",
+   "at": "2026-12-25T21:55:03Z"
   },
   "furnishing": {
    "pct": 89,
-   "why": "1 of 1 room at Skyrim's figure, placed and proven in the lane's worktree; left: its stills read cold, landing",
-   "at": "2026-12-25T21:18:28Z"
+   "why": "1 of 1 rooms at the figure, the closing sheet's read is left",
+   "at": "2026-12-25T22:34:11Z"
   },
   "people": {
    "pct": 100,
