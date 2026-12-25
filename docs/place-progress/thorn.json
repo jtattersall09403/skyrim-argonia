@@ -1,13 +1,12 @@
 {
  "place": "thorn",
- "at": "2026-12-25T02:05:31Z",
+ "at": "2026-12-25T03:30:12Z",
  "by": "furnishing, Thorn",
  "items": {
   "outside": {
-   "pct": 85,
-   "why": "some outworks are being made again by the kit",
-   "from": "~/.argonia/state/thorn-intake-dec24.md:14",
-   "at": "2026-12-24T21:01:58Z"
+   "pct": 88,
+   "why": "kit 3396abf1's outside taken in: 489 placements, 253 models, 23 pictures owed by the kit's session (14 cured there since); its ground, doors' ways and blocks follow",
+   "at": "2026-12-25T02:53:07Z"
   },
   "rooms": {
    "pct": 88,
@@ -15,9 +14,9 @@
    "at": "2026-12-25T01:23:53Z"
   },
   "furnishing": {
-   "pct": 35,
-   "why": "32 of 87 rooms furnished; the other 55 are staged and run in four batches from now",
-   "at": "2026-12-25T02:05:31Z"
+   "pct": 40,
+   "why": "37 of 87 rooms furnished; 50 running or queued in two lanes",
+   "at": "2026-12-25T03:30:12Z"
   },
   "people": {
    "pct": 95,
