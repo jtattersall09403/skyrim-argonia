@@ -576,7 +576,14 @@
     207.13
    ],
    "why": "the kit's custody house: the sentence cell behind its right gate, the evidence store upstairs (room.json custody, checks and reserves)"
-  }
+  },
+  "accepted_faults": [
+   {
+    "id": "gideon.Q7FMXBCRAVVD6YHDMA9RFZ9Z26",
+    "fault": "floats",
+    "why": "the kit's hanging banner on its bracket: the arm meets the arcade's end wall as its twin's does one bay on (measured and looked at, 2026-12-25)"
+   }
+  ]
  },
  "agent_saves_applied": [
   "agent-20261220T004728",
