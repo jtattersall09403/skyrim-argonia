@@ -154,3 +154,52 @@ def test_a_piece_whose_model_is_only_its_collision_is_a_fault_and_is_not_taken_i
     assert B.unseen(rows) == []
     (home / "Wall.nif").write_bytes(b"solid")
     assert "p.1 would not be seen" in B.unseen(rows)[0]
+
+
+def _walk(folder, place="a", empty=False):
+    """A made-up small file as `tools.cloud_inputs walk` writes one, and the two walking meshes it was made from, metres."""
+    import numpy as np
+    was = [np.array([[[0, 0, 0], [7, 0, 0], [0, 7, 1]], [[7, 0, 0], [7, 7, 1], [0, 7, 1]]]) * 10., np.array([[[9, 9, 2], [12, 9, 2], [9, 12, 2.5]]]) * 10.]
+    V, T, ends, n = [], [], [], 0
+    for tri in [] if empty else was:
+        v, at = np.unique((tri.reshape(-1, 3) * 70).astype("f4"), axis=0, return_inverse=True)
+        V.append(v)
+        T.append(at.reshape(-1, 3) + n)
+        n += len(v)
+        ends.append(sum(map(len, T)))
+    np.savez_compressed(folder / f"{place}.npz", V=np.concatenate(V or [np.zeros((0, 3), "f4")]), T=np.concatenate(T or [np.zeros((0, 3))]).astype("u4"),
+                        ends=np.array(ends, "u4"), built=np.array("2026-12-25T02:12"))
+    return was
+
+
+def test_with_no_built_plugin_the_walk_is_the_small_files(tmp_path, monkeypatch, capsys):
+    import numpy as np
+    import pytest
+
+    from tools.kits.economy import blocks as E
+    was = _walk(tmp_path)
+    monkeypatch.setattr(E, "WALKS", tmp_path)
+    monkeypatch.setattr(E, "built", lambda: tmp_path / "none.esp")
+    got = E.ways(["a"])
+    assert [t.shape for t in got] == [t.shape for t in was] and all(np.array_equal(a, b) for a, b in zip(got, was))
+    said = capsys.readouterr()
+    assert not said.out and said.err.count("\n") == 1 and str(tmp_path / "a.npz") in said.err and "2026-12-25T02:12" in said.err
+    E_ = E.eyes(["a"], np.zeros(3))
+    assert len(E_) and E_[:, 2].min() == 1.7 and "2026-12-25T02:12" in capsys.readouterr().err     # said on every run
+    with pytest.raises(SystemExit, match="b.npz"):              # one place of two has no file: never the other alone
+        E.ways(["a", "b"])
+    _walk(tmp_path, "c", empty=True)
+    with pytest.raises(SystemExit, match="holds no walking mesh"):
+        E.ways(["c"])
+
+
+def test_a_plugin_given_or_built_is_read_before_the_small_file(tmp_path, monkeypatch):
+    from tools.kits.economy import blocks as E
+    _walk(tmp_path)
+    monkeypatch.setattr(E, "WALKS", tmp_path)
+    (tmp_path / "built.esp").write_bytes(b"")
+    monkeypatch.setattr(E, "built", lambda: tmp_path / "built.esp")
+    assert E.walked(["a"]) == tmp_path / "built.esp"
+    monkeypatch.setattr(E, "built", lambda: tmp_path / "none.esp")
+    assert E.walked(["a"], tmp_path / "given.esp") == tmp_path / "given.esp"
+    assert E.walked(["a"]) == [tmp_path / "a.npz"]
