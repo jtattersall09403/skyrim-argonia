@@ -1363,6 +1363,7 @@ def _main(argv: list[str]) -> int:
         print(swap(a.beside), "files set over the made models: land the rows that go with them now")
         for d in sorted(a.beside.glob("argonia-*")):
             print(f"{d.name}: {len(atlases_again(d.name.removeprefix('argonia-')))} rooms' atlases made again")
+        return 0
     if a.cmd == "atlases":
         print(*atlases_again(a.namespace), "made again")
         return 0

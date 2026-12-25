@@ -1,7 +1,7 @@
 {
  "place": "giovesse",
- "at": "2026-12-25T22:48:07Z",
- "by": "placing-tool a5636608ed3ae020b",
+ "at": "2026-12-25T22:50:13Z",
+ "by": "people-and-talk",
  "items": {
   "rooms": {
    "pct": 90,
@@ -72,9 +72,10 @@
    "at": "2026-12-25T11:42:33Z"
   },
   "doors": {
-   "pct": 89,
-   "why": "8 doors, every door leads to a door that leads back to it (counted on its rows); the gate leaf of Tavia\u2019s cell has no model",
-   "at": "2026-12-25T11:42:33Z"
+   "pct": 100,
+   "why": "9 of 9 doors: Tavia's cell has its leaf; the whole place check has no door finding",
+   "from": "newworld/places/giovesse/spaces/Gaol/refs.jsonl:1",
+   "at": "2026-12-25T22:50:13Z"
   },
   "life": {
    "pct": 100,
