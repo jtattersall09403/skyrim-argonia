@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import json
 import math
+import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
@@ -24,6 +25,25 @@ BASE_MAP = MAPS / "PT3-map-Black_Marsh.png"
 REGION_MAP = MAPS / "PT3-map-Black_Marsh_Regions.png"
 KEY_IMAGE = MAPS / "PT3-key-Hammerfell-High-Rock.png"
 OUT = REPO / "out" / "newworld"
+SMALL = REPO / "tools" / "cloud_data" / "map"     # the small files a clone reads where OUT has none (tools/cloud_inputs.py map)
+_SAID: set[Path] = set()
+
+
+def made(name: str) -> Path:
+    """The file `name` (its path under out/newworld) that an earlier step made: this machine's own under OUT wherever
+    it is there, else the small committed copy, with one line on stderr that says so. With neither, the command stops
+    and says which file is missing."""
+    own, small = OUT / name, SMALL / name
+    if own.exists():
+        return own
+    if not small.exists():
+        raise SystemExit(f"{own} is missing, and there is no small copy of it at {small}: the step that makes it has "
+                         "not run here (`python -m tools.cloud_inputs map` writes the small copies on the build machine)")
+    if small not in _SAID:
+        _SAID.add(small)
+        print(f"{own} is not here: read the small copy {small}", file=sys.stderr)
+    return small
+
 
 WIDTH_PX, HEIGHT_PX = 3521, 2841
 FRAME_PX = 42                          # the ruler band (and its white rule) on every edge: no ground
