@@ -72,10 +72,12 @@ def test_a_fault_read_in_the_sample_is_answered_by_a_check_or_a_reason():
     assert N.read_wrong(rows) == ["Inn: a jug floats"]
 
 
-def test_the_figure_is_the_mean_of_the_rooms_and_the_ground(tmp_path):
-    assert N.figure("town", tmp_path, rooms=(9, 10))[0] == 90
-    share, said = N.figure("town", tmp_path, ground=(1, 2))
-    assert share == 70 and "9 of 10 rooms" in said and "1 of 2 streets" in said
+def test_rooms_and_streets_are_stated_apart_and_a_dry_run_states_nothing(tmp_path, monkeypatch):
+    said = []
+    monkeypatch.setattr(N, "run", lambda *w, **k: said.append(w) or 0)
+    N.state(asked(tmp_path), "furnishing", 9, 11, "rooms")
+    N.state(asked(tmp_path, dry=True), "dressing", 1, 2, "streets and spaces")
+    assert len(said) == 1 and "furnishing=81" in said[0] and "9 of 11 rooms at Skyrim's figure for their kind" in said[0]
 
 
 def test_a_bed_somebody_sleeps_in_that_is_gone_is_told(town):
@@ -106,6 +108,14 @@ def test_a_dry_run_writes_nothing_and_a_part_of_the_rooms_takes_no_sample(town, 
     assert steps(dry=True) == ["targets", "lists", "place", "count", "ground", "streets", "view"]
     assert steps(rooms="Home", part="rooms") == ["targets", "lists", "place", "follow", "count"]
     assert steps(rooms="Home")[-1] == "check"
+
+
+def test_a_place_the_owner_leaves_as_it_is_is_refused(town, tmp_path, capsys):
+    (town.parent / "helstrom").mkdir()
+    (town.parent / "helstrom/place.json").write_text("{}")
+    with pytest.raises(SystemExit):
+        N.main(["helstrom"])
+    assert "leaves it as it is" in capsys.readouterr().err
 
 
 def test_a_list_changed_while_the_rooms_were_placed_is_not_kept_as_placed(town, tmp_path):

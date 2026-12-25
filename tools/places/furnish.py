@@ -46,6 +46,8 @@ ROOMS, STREETS = STEPS[:5], STEPS[5:8]
 NEXT = "NEXT: "
 ALIKE = 0.8         # two rooms whose lists share so much of their words are one room twice
 ONE_IN, AT_LEAST = 8, 3
+VIEWS = 3           # of a room in the sample
+LEFT = {"helstrom": "the owner leaves it as it is, but for the things he asked for on its issue (25 December 2026)"}
 
 
 # ---- a place's rooms and where each one's list is ---------------------------------------------------------------------
@@ -366,21 +368,10 @@ def do_follow(a) -> int:
     return said("follow", f"cure {'; '.join(bad)}, each in its room's list or its record, never by hand in refs.jsonl, where the next run undoes it") if bad else 0
 
 
-def state(a, share: float, why: str) -> None:
-    """The place's figure on the owner's chart, as each count ends."""
-    if not a.dry:
-        run(sys.executable, "tooling/place_progress.py", "set", a.place, f"furnishing={round(share)}", why, "--by", a.by)
-
-
-def figure(place: str, home: Path, rooms: tuple | None = None, ground: tuple | None = None) -> tuple[float, str]:
-    """(the share of the place's rooms and streets at Skyrim's figure, in words): the mean of the two where it has both."""
-    f = home / "figure.json"
-    got = json.loads(f.read_text()) if f.exists() else {}
-    got.update({k: v for k, v in (("rooms", rooms), ("streets and spaces", ground)) if v and v[1]})
-    home.mkdir(parents=True, exist_ok=True)
-    f.write_text(json.dumps(got))
-    parts = {k: 100 * v[0] / v[1] for k, v in got.items()}
-    return sum(parts.values()) / max(len(parts), 1), ", ".join(f"{v[0]} of {v[1]} {k} at Skyrim's figure for their kind" for k, v in got.items())
+def state(a, item: str, ok: int, of: int, what: str) -> None:
+    """The place's figure on the owner's chart, as each count ends: `furnishing` for its rooms, `dressing` for its streets and spaces."""
+    if not a.dry and of:
+        run(sys.executable, "tooling/place_progress.py", "set", a.place, f"{item}={int(100 * ok / of)}", f"{ok} of {of} {what} at Skyrim's figure for their kind", "--by", a.by)
 
 
 def do_count(a) -> int:
@@ -397,7 +388,7 @@ def do_count(a) -> int:
         measure(a.place, rooms, a.src)
         every = targets_of(a.place)
         under, ok = [r for r in rooms if every[r]["under"]], sum(not d["under"] for d in every.values())
-        state(a, *figure(a.place, a.home, rooms=(ok, len(every))))
+        state(a, "furnishing", ok, len(every), "rooms")
     if under:
         tool("tools.places.placing", "why", a.place, *under)
     print(f"{a.place}: {ok} rooms at the figure, {len(under)} of those asked for under it")
@@ -454,7 +445,7 @@ def do_view(a) -> int:
     from tools.places.placing import street_life
     rows, bar = json.loads(out.read_text()), street_life.bar()
     under = [r["name"] for r in rows if r["dressed"] < bar[r["kind"]]["dressed"] or r["blank"] > bar[r["kind"]]["blank"]]
-    state(a, *figure(a.place, a.home, ground=(len(rows) - len(under), len(rows))))
+    state(a, "dressing", len(rows) - len(under), len(rows), "streets and spaces")
     return said("view", f"more growth, or another trade's set, in the rows of {', '.join(under[:12])}{' and more' if len(under) > 12 else ''}") if rc else 0
 
 
@@ -522,7 +513,7 @@ def do_sample(a) -> int:
     made, lost, opened = [], [], not look._alive()
     for r in got["rooms"]:
         rc = tool("tools.places.placing", "cell", a.place, r, "--out", at / r)
-        made += [f for f in [at / r / "view1.jpg"] if f.exists() and not rc]
+        made += [f for n in range(1, VIEWS + 1) if (f := at / r / f"view{n}.jpg").exists() and not rc]
         lost += [r] * bool(rc or not (at / r / "view1.jpg").exists())
     where = street_life.grounds(a.place) if got["spaces"] else {}
     for n in got["spaces"]:
@@ -620,6 +611,8 @@ def main(argv: list[str]) -> int:
     a = ap.parse_args(argv)
     if not (ROOT / "newworld/places" / a.place / "place.json").exists():
         ap.error(f"no place {a.place}")
+    if a.place in LEFT:
+        ap.error(f"{a.place} is not furnished again: {LEFT[a.place]}")
     a.home = HOME / a.place
     a.src = builders(a.place, a.given, a.home)
     if a.src and not a.src.is_dir():

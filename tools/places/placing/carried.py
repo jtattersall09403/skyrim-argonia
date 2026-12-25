@@ -9,10 +9,11 @@ A list is newworld/sources/furnish/<place>/<Room>.json:
      "things": [{"piece": "store barrel", "put": {"against": "hearth"}, "why": "the fish oil"},
                 {"piece": "woven table", "put": {"free": "middle"}, "goods": "household", "seats": 3},
                 {"piece": "narrow wall shelf", "put": {"hung": "one before"}, "goods": "papers"}],
-     "without": {"bed": "nobody sleeps here"}}
+     "without": {"bed": "nobody sleeps here"}, "left_free": ["grate"]}
 
 `kind` is one of Skyrim's (`placing contents`). `put` says the relation and what it is near: `against` a wall, in a `corner`, `free` on the floor,
 `hung` on a wall or `over` a thing from above; near a feature of the room (door, hearth, bed, table, window, stair, station, middle) or `one before`.
+`left_free` are words of its maker's pieces the room is known by (a sluice's grate, an altar): nothing of ours stands before them.
 `most` is how many of one word the room takes. The rows are gone through in order, and again where the room still wants more, so the first
 rows are the ones it is known by; where that is past Skyrim's middle, the last are left out. The verdict, the strokes and what is
 short come out as a builder's room does (rooms.py), and are written by the same hand.
@@ -266,6 +267,27 @@ def see(sp, room: str) -> None:
             f.setdefault(k, []).append([x, y, float(min(levels, key=lambda v: abs(v - z))) if levels else z])
 
 
+SEEN = 0.9          # m: how far round a piece the room is known by nothing of ours stands
+
+
+def leave_free(sp, words_: list) -> list:
+    """Each of the maker's pieces the list says the room is known by, with the ground round it, kept clear; the words no piece answers to."""
+    import re
+
+    import numpy as np
+
+    from .space import Kept
+    lost = []
+    for w in words_:
+        got = [p for p in sp.scene.pieces if re.search(re.escape(w).replace(r"\ ", ".?"), f"{p.name} {p.model or ''}", re.I)]
+        for p in got:
+            c = np.asarray(p.render, float).reshape(-1, 3)
+            lo, hi = c.min(0), c.max(0)
+            sp.kept.append(Kept(f"what the room is known by: {p.name}", "view", (lo + hi) / 2, (hi - lo) / 2 + [SEEN, SEEN, 0.0]))
+        lost += [w] * (not got)
+    return lost
+
+
 def base_of(word: str, culture: str = "") -> str:
     from tools.places.ware import key_of
     q = words()[word]
@@ -291,6 +313,8 @@ def take(place: str, room: str, d: dict, out: Path) -> dict:
         refs = {i: r for i, r in refs.items() if i not in mine}
     sp = Space(sc)
     see(sp, room)
+    if lost := leave_free(sp, d.get("left_free") or []):
+        raise SystemExit(f"{room}: left_free: no piece of the room is a {', '.join(lost)}; it has {', '.join(sorted({str(p.name) for p in sp.scene.pieces})[:60])}")
     cut = only_inside(sp, list(refs.values()), cat)
     stood = D.measure(*D.carried(list(refs.values()), cat), D.ways_in(list(refs.values()))) or was
     asked = layout(d, stood, household.facts(place, room, {}), words(), base_of, sp.survey.faces)

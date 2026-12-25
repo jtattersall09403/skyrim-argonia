@@ -61,3 +61,12 @@ def test_a_run_that_leaves_a_room_emptier_than_it_stands_is_not_written(tmp_path
         (tmp_path / "Hall/taken.json").write_text(json.dumps(dict(like="home", much=dict(floor_m2=60.0, wall_m=40.0, floor_bare=bare, wall_used=used))))
         assert bool(rooms.emptier("town", tmp_path, "Hall")) is lost
     assert rooms.emptier("town", tmp_path, "Unmeasured") == ""
+
+
+def test_nothing_stands_before_the_piece_a_room_is_known_by():
+    import numpy as np
+    grate = NS(name="DwarvenGrate01", model="grate.nif", render=np.array([[[2.0, 0, 0], [3.0, 0, 0], [3.0, 0.2, 2.0]]]))
+    sp = NS(scene=NS(pieces=[grate]), kept=[])
+    assert C.leave_free(sp, ["grate", "altar"]) == ["altar"]
+    heap = np.array([[[2.2, 0.6, 0], [2.8, 0.6, 0], [2.5, 1.0, 1.0]]])
+    assert len(sp.kept) == 1 and sp.kept[0].holds(heap) and not sp.kept[0].holds(heap + [0, 1.5, 0])
