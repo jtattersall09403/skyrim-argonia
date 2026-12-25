@@ -14,7 +14,7 @@ the path of the whole of it. Read that file from the first line to the last, in 
 ## 2. Send what is owed to the owner's pages
 
 The gallery's new pictures are each opened before they are sent; one with labels, boxes or a stamp on it, or that shows
-nothing, is left out and its lane told. The charts, the board and the two pages are our own tools' output from main: they
+nothing, is left out. No lane is asked for a picture: the gallery takes what the work made anyway. The charts, the board and the two pages are our own tools' output from main: they
 are sent as built, whatever their size, with no reading first. For each page: `get_artifact` for the version, then `publish_files` with that
 version as `base_version` and mode patch; a conflict means read the version again and send once more.
 

@@ -238,8 +238,12 @@ fullness of all rooms, people with their talk of all people), read at that momen
 
 | Figure | Items | Bar |
 |---|---|---|
-| The built place | `outside`, `rooms`, `furnishing` (dressing with it) | 90 |
+| The built place | `outside` (the buildings from outside alone), `rooms` (the built rooms alone: shell, plan, doors, light), `furnishing` (what is in the rooms, their dressing with it), `dressing` (streets, yards and open spaces) | 90 |
 | Everything else | `people`, `routines` (whole days, beds, idle markers), `talk`, `services`, `stock` (with who owns it), `law`, `quests`, `ground`, `build` (walking mesh and the built checks), `doors`, `lights`, `life` (sounds, small life), `records` (with promises) | 100 |
+
+Each of the four built items reaches 90 by itself. Furnishing and dressing are scored in their own items alone: a building or a
+room is never marked down for how full or how dressed it is. An item of the second figure is 100 when what the owner asked for
+is delivered, his rules and the checks pass and no gap is known, never when a reader finds nothing left to prefer.
 
 Whether it is on main and on the play machine is measured. An item of the second figure under 100 says its gap in its
 reason, so that whoever reads it knows what to do next. What is not known is not stated. The charts read the file from
@@ -286,12 +290,8 @@ with builds and checks run beside his editing:
   `place-plan`; the path of the place's STATE.md; what "done" is (the hand-over bar above: every check, the read
   survey, the captures); the owner's own words and its sections of the rulings list (`rulings-ledger`, The brief); and the rule,
   the check and the paths for each call it will meet (`tooling/lead-guidance.md`, In the brief). Never offer running short of room as a reason to stop.
-- **Every brief to a place, kit or furnishing agent, local or cloud, carries the gallery line**, so the owner sees the work
-  unfold: "Put plenty of your pictures in the owner's gallery as you make them, at least one every two hours: `python3
-  tooling/gallery.py add <place> <still> --title "<what it is>" --note "<what it shows>"`." (A cloud kit session commits them, with
-  `captions.jsonl`, to its city's `progress/gallery` folder.) A room, yard or street is shown with its real pieces, never stand-in
-  blocks; the still is clean, with no boxes or labels; a studio view is called one in its note. The tick prints each lane
-  that shows none, and the packet for a successor carries the line.
+- **A picture the work made anyway goes to the owner's gallery** (`python3 tooling/gallery.py add <place> <still> --title "<what it
+  is>" --note "<what it shows>"`), a clean still of the real pieces, with no boxes or labels. No picture is made for it, and no brief asks for one.
 - **Continue the drafter while it is warm, succeed it when cold.** Before more work on its place goes to it (the
   owner's notes, a walk's faults), `python3 tooling/agent_idle.py <id>`: exit 0, SendMessage to it; exit 3 (idle past
   the hour its stored context lasts), never wake it: start a new `place-drafter` briefed as above plus

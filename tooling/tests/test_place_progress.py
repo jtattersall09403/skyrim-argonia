@@ -18,17 +18,37 @@ def _row(k, place="a", **items):
 
 
 def test_the_built_place_is_buildings_furnishing_and_dressing_alone_and_everything_else_is_the_rest():
-    assert [k for k, g in P.GROUP.items() if g == "built"] == ["outside", "rooms", "furnishing"]
+    assert [k for k, g in P.GROUP.items() if g == "built"] == ["outside", "rooms", "furnishing", "dressing"]
     assert {k: b for k, (_, b) in P.GROUPS.items()} == {"built": 90, "rest": 100}
-    its = {**dict.fromkeys(P.GROUP, 100), "outside": 90, "rooms": 90, "furnishing": 60}
+    its = {**dict.fromkeys(P.GROUP, 100), "outside": 90, "rooms": 90, "furnishing": 60, "dressing": 80}
     assert P.figures(its) == {"built": 80, "rest": 100}                        # people and quests never lift a building
+    assert P.figures({**its, "furnishing": 100, "dressing": 86})["built"] == 89    # each of the four reaches 90 by itself
+    unsaid = {**its, "furnishing": 90, "dressing": None}
+    assert P.figures(unsaid)["built"] == 89 and P.under(unsaid, "built")[1] == ["Dressing of streets and open spaces"]
+    assert P.figures({**unsaid, "dressing": "none"})["built"] == 90            # a cave has no streets
+
+
+def test_an_old_rows_street_figure_is_read_as_dressing_and_its_buildings_get_their_own_back():
+    was = {"place": "gideon", "items": {"outside": 48, "rooms": 98, "furnishing": 63}}
+    assert P.row_items(was) == {"outside": 90, "rooms": 98, "furnishing": 63, "dressing": 48}
+    assert P.row_items({**was, "place": "a"})["outside"] == 48
+    assert P.row_items({**was, "items": {**was["items"], "dressing": 50}})["outside"] == 48
+
+
+def test_a_place_the_owner_leaves_as_it_is_owes_nothing_and_holds_no_update_up():
+    p = {"id": "a", "name": "Aa", "owner": ["x"], "as_is": "leave it"}
+    assert P.flat([_row(k, furnishing=10) for k in range(4)], [p], now=NOW) == []
+    r = {"id": "a", "name": "Aa", "as_is": True, "built": 10, "rest": 10, "items": {k: {"pct": 10} for k in P.GROUP}, "main_items": {}}
+    assert P.first_update([r], {"c"}, ["c"]).startswith("first update: GO")
+    b = P.board([r], [], NOW)["places"][0]
+    assert b["as_is"] and not b["quiet"] and b["built"] == 10                  # its line stays in the charts
 
 
 def test_an_unknown_item_adds_nothing_and_none_is_left_out():
     full = dict.fromkeys(P.GROUP, 100)
     assert P.figures({**full, "talk": "none"})["rest"] == 100
     assert P.figures({**full, "talk": None})["rest"] == round(1400 / 15, 1)
-    assert P.figures({**full, "rooms": None})["built"] == round(200 / 3, 1)
+    assert P.figures({**full, "rooms": None})["built"] == 75
     assert P.figures(dict.fromkeys(P.GROUP)) == {"built": None, "rest": None}
 
 
@@ -38,12 +58,12 @@ def test_an_old_rows_two_figures_come_from_the_items_it_holds_and_nothing_is_inv
         "build": 90, "records": 98, "game": 67, "law": "none"}}
     its = P.row_items(old)
     assert "game" not in its and (its["main"], its["machine"]) == (100, 50) and "routines" not in its
-    assert P.figures(its) == {"built": 92, "rest": round((95 + 100 + 95 + 100 + 90 + 90 + 98 + 100 + 50) / 9, 1)}
+    assert P.figures(its) == {"built": 89, "rest": round((95 + 100 + 95 + 100 + 90 + 90 + 98 + 100 + 50) / 9, 1)}
     r = {"id": "a", "name": "A", "built": 92, "rest": 50, "items": {k: {"pct": 50, "why": "w"} for k in P.GROUP}}
     b = P.board([r], [old, {"at": P.iso(NOW - 60), "place": "a", "pct": 95, "stated": "a note"}], NOW + 60)
     first, last = b["places"][0]["points"]                                     # the noted figure has no items: not drawn
     keys = [i["key"] for i in b["items"]]
-    assert first["built"] == 92 and first["items"][keys.index("routines")] == "-" and last["items"][keys.index("routines")] == 50
+    assert first["built"] == 89 and first["items"][keys.index("routines")] == "-" and last["items"][keys.index("routines")] == 50
 
 
 def test_a_work_log_gives_only_the_numbers_under_its_per_cent_column():
@@ -58,15 +78,15 @@ def test_a_built_place_at_its_bar_is_left_alone_and_one_under_it_is_owed_once_it
     known = [{"id": "a", "name": "Aa", "owner": ["agent x"]}, {"id": "b", "name": "Bb", "owner": ["y"]},
              {"id": "c", "name": "Cc", "owner": ["z"]}]
     done = {k: 100 for k, g in P.GROUP.items() if g == "rest"}
-    at90 = dict(outside=90, rooms=90, furnishing=90)
+    at90 = dict(outside=90, rooms=90, furnishing=90, dressing=90)
     rows = [_row(k, **{**at90, "furnishing": 60 + k, **done}) for k in range(3)]
     assert P.flat(rows, known, now=NOW) == []                                  # moving
     rows += [_row(k, **{**at90, "furnishing": 62, **done}) for k in (3, 4)]
-    rows += [_row(k, "b", **at90, **done) for k in range(4)] + [_row(k, "c", outside=80, rooms=90, furnishing=90, **done) for k in range(4)]
+    rows += [_row(k, "b", **at90, **done) for k in range(4)] + [_row(k, "c", **{**at90, "outside": 80}, **done) for k in range(4)]
     line, under = P.flat(rows, known, now=NOW)
-    assert under.startswith("place Cc, the built place: 86.7 of 90")            # no place is finished under its bar
+    assert under.startswith("place Cc, the built place: 87.5 of 90")            # no place is finished under its bar
     assert not any("built_done" in p for p in P.places())
-    assert line.startswith("place Aa, the built place: 80.7 of 90, flat for 3 rows") and "Furnishing and dressing 62" in line
+    assert line.startswith("place Aa, the built place: 83.0 of 90, flat for 3 rows") and "Furnishing and dressing of the rooms 62" in line
     assert "owner agent x" in line and "Buildings outside" not in line
 
 
@@ -165,7 +185,7 @@ def test_a_figure_stated_on_a_branch_stands_beside_main_s(tmp_path, monkeypatch)
         f = tmp_path / "docs" / "place-progress" / "a.json"
         f.parent.mkdir(parents=True, exist_ok=True)
         f.write_text(json.dumps({"place": "a", "at": P.iso(at), "by": "x", "items": {
-            k: {"pct": pct, "why": "w", "at": P.iso(at)} for k in ("outside", "rooms", "furnishing")}}))
+            k: {"pct": pct, "why": "w", "at": P.iso(at)} for k in ("outside", "rooms", "furnishing", "dressing")}}))
         git("add", "-A")
         git("commit", "-qm", "s")
     git("init", "-q", "-b", "main")
@@ -236,7 +256,7 @@ def test_a_place_with_a_room_at_fault_is_not_at_90_whatever_its_average_says(tmp
     (d / "walk-faults.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
     faults = P.rooms_at_fault("p", tmp_path, tmp_path)
     assert faults == {"Ring": "floor, walls", "Cellar": "empty", "Hall": "walk fault F1"}
-    own = {"items": {k: {"pct": 100, "why": "w"} for k in ("outside", "rooms", "furnishing")}}
+    own = {"items": {k: {"pct": 100, "why": "w"} for k in ("outside", "rooms", "furnishing", "dressing")}}
     held = {k: {"pct": 100, "why": ""} for k in P.MEASURED}
     its = P.items_of(own, {}, held, False, faults)
     assert its["furnishing"]["pct"] == P.HELD < 90 and "Ring (floor, walls)" in its["furnishing"]["why"]

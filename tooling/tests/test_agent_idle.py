@@ -54,7 +54,7 @@ def test_handover_file(tmp_path):
     assert r.returncode == 0
     h = out.read_text()
     assert "Haiku `find` agent" in h
-    assert "gallery.py add" in h and "work unfolding" in h                     # the standing order outlives the agent
+    assert "gallery.py" not in h                                               # no lane is asked for pictures
     assert h.index("BRIEF: fix the door") < h.index("## Later") < h.index("LATER: also the hatch")
     assert "done abc1234" in h and "abc1234" in h.split("## Commits")[1]
     assert "/home/x/.argonia/wt/door-lane" in h and "lane/door" in h

@@ -15,14 +15,24 @@ tick's reading.
                                                           each place's two figures and its items now
 
 The two figures (GROUPS), each the plain mean of its items, every item counting the same:
- built  the built place: its buildings outside and inside, furnishing and dressing. The bar is 90; at 90 building stops.
-        A place with a room at fault is not at 90, whatever its average says (rooms_at_fault, HELD): a room under Skyrim's of
-        its kind, empty or of a kind nobody has measured (the density table), or with an open fault of a walk.
+ built  the built place, four items, each scored on its own work alone. The bar is 90, for each; at 90 building stops.
+          outside     the buildings seen from outside: walls, roofs, doors, how they stand. Nothing of what is set about them.
+          rooms       the built rooms: shell, plan, doors, light. Nothing of how full or how dressed they are.
+          furnishing  what is in the rooms: furniture, dressing, loose things.
+          dressing    what is in the streets, yards and open spaces: dressing, containers, loose things.
+        A building or a room is never scored down for its furnishing or dressing (the owner, chat, 2026-12-25). A place with an
+        item under 90 is not at 90, whatever its average says (HELD), and a room at fault holds its furnishing under
+        90 (rooms_at_fault): one under Skyrim's of its kind, empty or of a kind nobody has measured (the density table), or
+        with an open fault of a walk.
  rest   everything else a place needs: people, routines, talk, services, stock, law, quests, ground, walking, doors, lights,
-        sounds, records, the main branch, the play machine. The bar is 100: no known gap.
+        sounds, records, the main branch, the play machine. The bar is 100: what the owner asked for is delivered, his rules
+        and the checks pass and no gap is known. It is never an agent's idea of perfection or a matter of taste (the owner, chat,
+        2026-12-25: "what I mean is 100% of what I asked for is delivered").
 The places are docs/place-progress/places.json, one row a place (add new ones at the end: a place's colour is its
 position); `owner` in a row is the roles that own the place, and ~/.argonia/state/roles.json, which the lead edits when an
-agent is succeeded, says who holds each role now ({role: "<agent type> <agent id>"}). What is
+agent is succeeded, says who holds each role now ({role: "<agent type> <agent id>"}); `as_is` in a row, the owner's words that
+the place stays as it is: its line stays in the charts, marked so and outside their counts; it owes nothing and holds nothing up, and
+what he asked for there is cards. What is
 read for each:
  1. docs/place-progress/<place>.json, each item from the newest copy in any worktree or on any branch, pushed ones too (a
     cloud session's), so nothing waits to land. A figure that differs from the one main's own copy gives is shown beside
@@ -35,11 +45,14 @@ read for each:
 Beside each figure stands what the files count by themselves (counts()): the rooms as full as Skyrim's of their kind, what
 the checks find on main, the walk's open faults. They move with the work, whoever states what.
 An item nobody has stated is not known: it is never guessed, it is said by name, and it adds nothing until it is stated,
-so a figure never says more than was reported. A figure with nothing known in it is not known (a gap in its line).
+so a figure never says more than was reported. A figure with nothing known in it is not known (a gap in its line). Outdoor
+dressing that nobody has stated yet is left out of the mean, and the place reads under 90 until it is stated.
 Conventions: an item called done with no number (`done`) counts as its group's bar, 90 or 100; one not begun counts as
 0; `none` is an item the place does not have, left out of the mean. An item of `rest` under 100 says its gap in its reason.
 A history row keeps the items and both figures. A row from before the two figures holds fewer items and one figure of all of
-them: its two figures are worked out from the items it holds (figures()), and an item it did not keep is left out of them.
+them: its two figures are worked out from the items it holds (figures()), and an item it did not keep is left out of them. In a row
+from before `dressing`, `furnishing` is as it was stated, and the streets' figure put in `outside` is read as the dressing
+it was (STREETS).
 """
 from __future__ import annotations
 
@@ -61,7 +74,7 @@ STATE = Path(os.environ.get("ARGONIA_STATE", Path.home() / ".argonia" / "state")
 KIT = Path(os.environ.get("ARGONIA_KIT_REPO", Path.home() / "codex-city-kit-builder"))
 GROUPS = {"built": ("The built place", 90), "rest": ("Everything else", 100)}
 ITEMS = [("outside", "Buildings outside", "built"), ("rooms", "Buildings inside", "built"),
-         ("furnishing", "Furnishing and dressing", "built"),
+         ("furnishing", "Furnishing and dressing of the rooms", "built"), ("dressing", "Dressing of streets and open spaces", "built"),
          ("people", "People", "rest"), ("routines", "Routines and beds", "rest"), ("talk", "Dialogue", "rest"),
          ("services", "Services", "rest"), ("stock", "Stock and who owns it", "rest"), ("law", "Law and guards", "rest"),
          ("quests", "Quest people, things and spots", "rest"), ("ground", "Ground and roads", "rest"),
@@ -73,6 +86,7 @@ GROUP = {k: g for k, _, g in ITEMS}
 BAR = {k: GROUPS[g][1] for k, g in GROUP.items()}
 MEASURED = ("main", "machine")               # read from main and the play machine's record, never stated
 OLD_GAME = {0: (0, 0), 33: (100, 0), 67: (100, 50), 100: (100, 100)}   # an old row's one item: main, machine
+STREETS = {("gideon", 48): 90, ("thorn", 53): 92}      # a row's `outside` that was its streets' dressing: its buildings' own figure
 OWN_FILES = tuple(k for k in GROUP if k not in ("outside", "rooms", "records", *MEASURED))
 LOG_BEHIND_H = 3
 FLAT_ROWS = 3
@@ -116,6 +130,11 @@ def ts(s: str) -> float:
 
 def places(root: Path = ROOT) -> list[dict]:
     return json.loads((root / "docs" / "place-progress" / "places.json").read_text())
+
+
+def worked(known: list[dict]) -> list[dict]:
+    """The places that owe their bars: all but those the owner leaves as they are (`as_is`)."""
+    return [p for p in known if not p.get("as_is")]
 
 
 def roles() -> dict:
@@ -225,7 +244,7 @@ def quiet(r: dict, now: float) -> bool:
 def silent(got: list[dict], known: list[dict], now: float) -> list[str]:
     """A line for each running agent that owns places (the first of a place's roles) and stated nothing of them in STATE_S."""
     by, held, late = {r["id"]: r for r in got}, roles(), {}
-    for p in known:
+    for p in worked(known):
         who = held.get(p["owner"][0], "")
         m = re.search(r"\ba[0-9a-f]{16}\b", who)
         if m and p["id"] in by and quiet(by[p["id"]], now) and now - (last_wrote(m.group()) or 0.0) < STATE_S:
@@ -238,9 +257,9 @@ def silent(got: list[dict], known: list[dict], now: float) -> list[str]:
 def unstated(got: list[dict], branches: dict[str, tuple[float, list[str]]], known: list[dict], now: float,
              homes: dict[str, str] | None = None) -> list[str]:
     """A line for each branch that changed places in the hour while no figure of theirs was stated in it."""
-    by, own, out = {r["id"]: r for r in got}, {p["id"]: p for p in known}, []
+    by, own, out = {r["id"]: r for r in got}, {p["id"]: p for p in worked(known)}, []
     for b, (t, ids) in sorted(branches.items()):
-        late = [i for i in ids if i in by and not (by[i].get("stated_at") and ts(by[i]["stated_at"]) >= now - MOVED_S)]
+        late = [i for i in ids if i in by and i in own and not (by[i].get("stated_at") and ts(by[i]["stated_at"]) >= now - MOVED_S)]
         if late:
             who = (homes or {}).get(b) or "; ".join(dict.fromkeys(owner_words(own[i]["owner"], now) for i in late))
             out.append(f"unstated: {b}: it changed {', '.join(by[i]['name'] for i in late)} in the last hour and no figure was stated: tell "
@@ -333,19 +352,21 @@ def row_items(row: dict) -> dict:
     if "game" in its:
         g = its.pop("game")
         its["main"], its["machine"] = OLD_GAME.get(g, (None, None))
+    if "dressing" not in its and (row.get("place"), its.get("outside")) in STREETS:
+        its["outside"], its["dressing"] = STREETS[row["place"], its["outside"]], its["outside"]
     return {k: its[k] for k in GROUP if k in its}
 
 
 def figures(its: dict) -> dict:
     """{built, rest} of a row's items ({item: per cent, "none" or None}): the mean over the items the place has, one not
-    known adding nothing; None where nothing of the group is known."""
+    known adding nothing; None where nothing of the group is known. Dressing not known is left out of the built mean."""
     out = {}
     for g in GROUPS:
-        has = [v for k, v in its.items() if GROUP[k] == g and v != "none"]
+        has = [v for k, v in its.items() if GROUP[k] == g and v != "none" and (k, v) != ("dressing", None)]
         known = [v for v in has if v is not None]
         out[g] = round(sum(known) / len(has), 1) if known else None
-    if isinstance(its.get("furnishing"), (int, float)) and its["furnishing"] < BAR["furnishing"] and out["built"] is not None:
-        out["built"] = min(out["built"], HELD)     # rooms short of the bar: the place is, whatever its buildings bring the mean to
+    if out["built"] is not None and any(GROUP[k] == "built" and v != "none" and (v or 0) < BAR[k] for k, v in its.items()):
+        out["built"] = min(out["built"], HELD)     # one item short of the bar, or not known: the place is, whatever the mean says
     return out
 
 
@@ -357,7 +378,7 @@ def reading(p: dict, roots: list[Path], branches: dict[str, dict] | None = None)
     faults = rooms_at_fault(p["id"])
     items = items_of(stated(p["id"], roots, list(branches.values())), kit, held, not_begun, faults)
     pushed = max((v["pushed"] for v in kit.values()), default=None)
-    got = {"id": p["id"], "name": p["name"], "owner": owner_words(p["owner"]), "items": items, **figures(plain(items)),
+    got = {"id": p["id"], "name": p["name"], "owner": owner_words(p["owner"]), "as_is": bool(p.get("as_is")), "items": items, **figures(plain(items)),
            "stated_at": max((v["at"] for v in items.values() if v.get("at")), default=None), "kit_pushed": pushed,
            "on_main": None, "ahead": {}}
     if MAIN in branches:
@@ -373,7 +394,7 @@ def reading(p: dict, roots: list[Path], branches: dict[str, dict] | None = None)
     return got
 
 
-HELD = 89                    # the most a place's furnishing, and with it the built place, reads while a room of it is at fault
+HELD = 89                    # the most the built place reads while an item of it is short, and its furnishing while a room is at fault
 
 
 def rooms_at_fault(place: str, root: Path = ROOT, state: Path | None = None) -> dict[str, str]:
@@ -445,7 +466,7 @@ def items_of(own: dict, kit: dict, held: dict, not_begun: bool, faults: dict[str
         elif k in kit:
             items[k] = {x: kit[k][x] for x in ("pct", "why", "at")}
         else:
-            items[k] = {"pct": None, "why": "nobody has stated it"}
+            items[k] = {"pct": None, "why": "not stated yet"}
     f = items["furnishing"]
     if faults and (f.get("pct") or 0) > HELD:
         some = ", ".join(f"{n} ({w})" for n, w in list(faults.items())[:4]) + (" ..." if len(faults) > 4 else "")
@@ -528,7 +549,7 @@ def flat(rows: list[dict], known: list[dict], details: dict | None = None, now: 
     rows, or not known in them; at 90 it is left alone, and one under 90 is worked to 90, whichever place it is. Everything else: a line for every place under 100,
     each item short of 100 by name, saying where the figure has not moved."""
     out, now = [], now or time.time()
-    for p in known:
+    for p in worked(known):
         mine = [r for r in rows if r["place"] == p["id"] and not r.get("stated")]
         if not mine:
             continue
@@ -575,7 +596,7 @@ def board(got: list[dict], rows: list[dict], now: float) -> dict:
                 q["s"] = 1
         was = next((x for x in reversed(mine) if x.get("n") and ts(x["at"]) <= now - COUNT_BACK_S), next((x for x in mine if x.get("n")), {}))
         out.append({"id": r["id"], "name": r["name"], "live": live_words(r.get("n") or {}, was), "built": r["built"], "rest": r["rest"], "ahead": r.get("ahead") or {},
-                    "said": r.get("stated_at"), "quiet": quiet(r, now),
+                    "said": r.get("stated_at"), "quiet": quiet(r, now) and not r.get("as_is"), "as_is": bool(r.get("as_is")),
                     "points": thin(pts),
                     "why": [r["items"][k].get("why", "") for k in keys]})
     return {"as_of": iso(now), "groups": [{"key": g, "label": n, "bar": b} for g, (n, b) in GROUPS.items()],
@@ -586,7 +607,7 @@ def first_update(got: list[dict], green: set[str], checks: list[str]) -> str:
     """One line: whether the first full update of the play machine may go, and what is left (the lead, 2026-12-25): every place
     has everything else at 100 on main, and the deploy check is green on main as it stands. The built figure does not count: a place
     under 90 follows in the next update. `green`: the checks green on main's files now; `checks`: all of them."""
-    left = []
+    left, got = [], [r for r in got if not r.get("as_is")]
     for r in got:
         its = r.get("main_items") or {}
         short = [f"{k} {'not known' if its.get(k) is None else its[k]}" for k in GROUP
@@ -653,7 +674,7 @@ def cards(root: Path = ROOT, state: Path | None = None) -> dict[str, tuple[str, 
     known = {p["id"]: p for p in places(root)}
     for ask, c in (json.loads(f.read_text()) if f.exists() else {}).items():
         said, lacks = [], []
-        for pid in known if c["places"] == "all" else c["places"]:
+        for pid in [p["id"] for p in worked(list(known.values()))] if c["places"] == "all" else c["places"]:
             on = {"pct": 100 if (root / (known[pid].get("stands") or f"newworld/places/{pid}/place.json")).exists() else 0}
             its = plain(items_of(stated(pid, [root]), {}, {"main": on, "machine": {"pct": None}}, False, rooms_at_fault(pid, root, state)))
             lacks += [f"{pid} {k} {'not known' if its[k] is None else its[k]} of {BAR[k]}" for k in c["items"]

@@ -4,8 +4,9 @@ The lead sets each lane its bar and leaves the lane to reach it. Its own time go
 on, the order of work across lanes, what several lanes share, the bottleneck, the owner's calls.
 
 **The bar.** Every brief, simple or complicated, a place's, a kit's, a quest's or a tool's, local or cloud, says three things:
-- the bar: 90 for a built place's buildings, rooms, furnishing and dressing (`place-system`, The 90 per cent bar), 100 with no
-  known gap for everything else, or the work's own end (a time, a size, a check green, the owner's words met one by one);
+- the bar: 90 for a built place's buildings, rooms, furnishing and dressing (`place-system`, The 90 per cent bar), 100 for
+  everything else, which means that what the owner asked for is delivered, his rules and the checks pass and no gap is known, never an
+  agent's idea of perfection or a matter of taste (owner, chat, 2026-12-25: "just deliver what I asked for, basically, against my usual requirements for those things"), or the work's own end (a time, a size, a check green, the owner's words met one by one);
 - how it is measured: the command, the count or the figure, and whose eyes: the lane's own `inspector` or `reader` for pictures
   and prose, never the lead's;
 - the order: "Iterate until the bar is met, judging your own evidence. Return only when it is, or when you are truly blocked by
@@ -101,4 +102,4 @@ comes from (`owner_inbox.py --post call --on N`) and the lane carries on with ev
 
 - The lead never orders a place changed on an in-game "unreachable / blocked / no way to" report. Walkers move by console and are poor route finders; the lead asks for the measurement first (`python -m tools.places reach <place> --from A --to B`, or probe --mesh and playwalk), and orders the change only when it shows no route.
 - Challenge every claim of a full recheck, full rerun or full rebuild, of anything, whoever makes it: ask why, what input truly changed, and for the measurement; send the agent back to run only that, or to show by measurement that nothing narrower can be correct. Never pass such a claim on unchallenged.
-- The owner sees the work unfolding (owner, chat, 2026-12-23: "I would like to see lots of images from the place/kit agents as they go along ... basically I just want to see the work unfolding"): every place and kit brief tells the lane to add plenty of its images, as it goes, with `python3 tooling/gallery.py add <lane> <still> --title "..." --note "..."` (a look still shot `--clean`: `place-look`, Stills for the owner); the tick clerk brings the page up to date every 20 minutes ([tick-clerk](tick-clerk.md)).
+- Pictures are never asked for (owner, chat, 2026-12-25: "Creating pictures is not important for me, only give me pictures of they are created as a side effect of some of the work"): a lane adds a still its own work made anyway with `python3 tooling/gallery.py add <lane> <still> --title "..." --note "..."`, and the tick clerk sends what is there ([tick-clerk](tick-clerk.md)).

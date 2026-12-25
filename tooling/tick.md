@@ -99,8 +99,8 @@ What is handed to you, by its duty:
   ended is marked done with its evidence or given to the agent whose set it belongs to.
 - inbox: each owner reply split into items and acknowledged on its issue; nothing is confirmed when it lands (one comment per
   issue at the close); no status comments, ever. A call only he can make is posted on its issue the hour it arises.
-- places: a built place (buildings outside and inside, furnishing, dressing) at 90 or over is left alone for building; one
-  under 90 is worked to 90, whichever it is, with an agent on its short items. Everything else goes to 100 for every place, each
+- places: a built place with its four items (buildings outside, buildings inside, the rooms' furnishing, the streets' dressing,
+  each scored alone) at 90 or over is left alone for building; one under 90 is worked to 90, whichever it is, with an agent on its short items. Everything else goes to 100 for every place, each
   named item with an agent, and only the play machine waits for the update (owner, #131, 2026-12-25: "just need to be delivered
   to my specifications with no known gaps or issues ... That needs to get to 100 for everywhere"). A flat line is explained by
   measurement (its agent's last output, its kit branch, its job, its landing, or items done and not stated), the cause acted
@@ -113,13 +113,15 @@ What is handed to you, by its duty:
   rebuild is asked for the measurement, and runs only what changed (owner, chat, 2026-12-19). Finished work waiting more than an
   hour, or one step refused twice for a cause that is not in the work, is a process fault: remove its cause at the root. A dead
   job (no processor time, its agent ended) is stopped by the agent or session that started it.
-- gallery: a lane that shows no pictures is asked for the last thing it drew. Every brief to a place, kit or furnishing agent,
-  local or cloud, carries the line of the skill place-system (Planner sessions).
+- gallery: the clerk sends the pictures that work made anyway. No lane is asked for one and no brief orders one.
 
 The play machine runs one loop and is off whenever it is not needed: everything fixed; then all of it put on the play machine
 (`tooling/update_play_machine.sh`); then, only when the owner has asked for a walk session, every new-shape card walked in one
 session, each kept open or marked done (a proven-shape card, `work_status.py proven`, is done once on the play machine, never
-walked: owner, #128); then again. Without his ask (`python3 -m tools.ingame.walklist asked`) no agent enters the game and no
+walked: owner, #128); then again. The first full update takes every place
+whatever its built figure (owner, chat, 2026-12-25: "you can put these places in even if those things are under 90, then also
+update their furnishing/street dressing at the next update"): it waits for everything else at 100 on main and the deploy check
+(`place_progress.py show`, its first line). Without his ask (`python3 -m tools.ingame.walklist asked`) no agent enters the game and no
 tick starts a walk (owner, chat, 2026-12-13: "Change the wake command, it shouldn't do that unless we're in a planner session
 where I've asked for it"); while his ask is recorded the lead is woken once, "a full update is ready: N cards", when nothing is
 being fixed and main is ready; where the only reds are tooling faults or miscounts, not genuine faults in the game files, the
