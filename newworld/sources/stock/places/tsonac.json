@@ -2343,14 +2343,6 @@
    "why": "laid out by the furnishing run: household"
   },
   {
-   "id": "LAY687A0F0687PLACE",
-   "space": "MarketHomes",
-   "item": "King of the Murkmire.esp:19DFC9",
-   "count": 1,
-   "owner_faction": "tsonac.household.MarketHomes2",
-   "why": "laid out by the furnishing run: on the room's own shelves"
-  },
-  {
    "id": "LAY702619A9F1PLACE",
    "space": "MarketHomes",
    "item": "King of the Murkmire.esp:0B7A9B",
