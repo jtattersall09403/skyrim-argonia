@@ -24,8 +24,8 @@ ROOT = Path(__file__).resolve().parents[2]
 # Jal-Veesa's heaviest view, 1,516 draws and 1.00 M triangles, at the 60 cap: its busiest thread 85 to 88 in 100 of a core,
 # the card 67 to 68. So draws take the thread's room (1,516 / .87) and triangles the card's (1.00 M / .68).
 # Helstrom under its great Hist, uncapped at 15.5 to 15.8 ms with the card full: 1,084 draws, 39 lamps, 80 layers of leaves; its heaviest
-# view, walked through but not stood at: 1,740 draws, 40 lamps, 89 layers.
-BUDGET = {"draws": 1750, "triangles": 1_450_000, "textures": 330, "lamps": 40, "shadow lamps": 0, "layers": 90}
+# view, walked through but not stood at: 1,740 draws, 40 lamps, 89 layers; the most lamps in one view of it, 61.
+BUDGET = {"draws": 1750, "triangles": 1_450_000, "textures": 330, "lamps": 60, "shadow lamps": 0, "layers": 90}
 SKYRIM = "Skyrim's five walled cities: 2,099 to 2,890 draws, 0.54 to 0.92 M triangles, 280 to 364 textures, 20 to 34 lamps, no shadow lamp"
 CELL, EYE, FAR = 4096.0, 120.0, 10240.0
 PICTURE = 1.885         # the picture's own area one unit from the eye, 85 by 54 degrees

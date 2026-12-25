@@ -86,12 +86,12 @@ Every place of ours runs as well as those two do: 60 frames a second at 1080p on
 Helstrom 15.4; 16.7 is 60 frames a second. At the cap, facing Jal-Veesa's heaviest view, the busiest thread of the
 processor was 85 to 88 in 100 busy and the graphics card 67 to 68; under Helstrom's great Hist the card was full. So the
 budget is Jal-Veesa's heaviest view with the room those readings leave (draws by the thread, triangles by the card), and
-Helstrom's lamps and leaves as they are. In its heaviest view, with dressing, lamps and the world's own plants counted
+Helstrom's lamps (61 in one of its views) and leaves as they are. In its heaviest view, with dressing, lamps and the world's own plants counted
 (`python -m tools.kits.view_cost <place>`), a place has at most:
 
 | Draws | Triangles | Textures | Lamps | Layers of leaves, cloth and other cut-out cards over the picture | Lamps that cast a shadow outdoors |
 |---|---|---|---|---|---|
-| **1,750, the kit's own 750** | 1.45 M, the kit's own 1.0 M | 330, the kit's own 90 | 40 | 90 | none |
+| **1,750, the kit's own 750** | 1.45 M, the kit's own 1.0 M | 330, the kit's own 90 | 60, the kit's own 40 | 90 | none |
 
 | Heaviest view, all in it, 2026-12-25 | Draws | Triangles | Lamps | Layers |
 |---|---|---|---|---|
@@ -101,9 +101,13 @@ Helstrom's lamps and leaves as they are. In its heaviest view, with dressing, la
 | Tsonac | 1,634 | 1.42 M | 29 | 33 |
 | Thorn's near side with Fort Thornmoth, before Thorn's outside | 833 | 0.90 M | 12 | 3 |
 | Ysan | 657 | 0.39 M | 10 | 1 |
-| Gideon, over it in two figures | 1,619 | 2.34 M | 58 | 3 |
+| Gideon, over it in triangles | 1,619 | 2.34 M | 58 | 3 |
 
-What a triangle or a lamp costs in milliseconds is not in these readings; the budget is a count, and a place inside it is
+Gideon's triangles are in its street blocks (1.59 M of that view), and 82 in 100 of them in parts over 35 cm across, so no
+cut that leaves the look alone brings it inside. At most 0.85 ms a million (the walk of 23 December) puts the excess
+under 0.8 ms; it stays as it is until the game is read again.
+
+What a lamp costs in milliseconds is not in these readings; the budget is a count, and a place inside it is
 no dearer than the two in any figure but by the room said above.
 
 ### A room's empty shell, before furniture
