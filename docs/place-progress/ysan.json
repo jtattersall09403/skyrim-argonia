@@ -1,6 +1,6 @@
 {
  "place": "ysan",
- "at": "2026-12-25T12:38:40Z",
+ "at": "2026-12-25T13:34:14Z",
  "by": "ysan-drafter",
  "items": {
   "outside": {
@@ -14,9 +14,9 @@
    "at": "2026-12-25T12:38:40Z"
   },
   "furnishing": {
-   "pct": 88,
-   "why": "all rooms and yards furnished; the drowned hall, a flooded ruin, is barer than a hall",
-   "at": "2026-12-24T23:23:11Z"
+   "pct": 90,
+   "why": "a flooded ruin: bare walls and water with nothing loose are right as authored; every room and yard furnished",
+   "at": "2026-12-25T13:34:14Z"
   },
   "people": {
    "pct": 90,
@@ -59,9 +59,9 @@
    "at": "2026-12-24T23:23:11Z"
   },
   "routines": {
-   "pct": 67,
-   "why": "7 of 7 have a whole day; 7 of 7 sleepers tied to a bed; idle markers 0 of 10; the three averaged",
-   "at": "2026-12-25T11:42:34Z"
+   "pct": 100,
+   "why": "7 of 7 with whole days and beds; 13 idle markers, 11 wanted",
+   "at": "2026-12-25T13:34:14Z"
   },
   "services": {
    "pct": 100,
@@ -74,9 +74,9 @@
    "at": "2026-12-25T11:42:34Z"
   },
   "life": {
-   "pct": 0,
-   "why": "no point sound placed; at least 3 wanted",
-   "at": "2026-12-25T11:42:34Z"
+   "pct": 100,
+   "why": "three point sounds: kiln embers, water at the jetty's steps and end",
+   "at": "2026-12-25T13:34:14Z"
   }
  }
 }
