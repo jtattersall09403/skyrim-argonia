@@ -18,7 +18,9 @@ def home(tmp_path):
     (lib / "heavy_lock.py").write_bytes((ROOT / "tools/places/heavy_lock.py").read_bytes())
     site = tmp_path / "site"
     site.mkdir()
-    (site / "sitecustomize.py").write_bytes((ROOT / "tooling/scratch_guard.py").read_bytes())
+    # under the installed guard's own name, found first: the machine's older copy never runs beside the one tested
+    (site / "argonia_scratch_guard.py").write_bytes((ROOT / "tooling/scratch_guard.py").read_bytes())
+    (site / "sitecustomize.py").write_text("import argonia_scratch_guard\n")
     for d in ("scratch/lane", "state/lane"):
         (tmp_path / ".argonia" / d).mkdir(parents=True)
     return tmp_path
