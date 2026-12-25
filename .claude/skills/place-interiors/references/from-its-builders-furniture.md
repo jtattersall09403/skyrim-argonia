@@ -89,7 +89,8 @@ and the people's beds are given again (`place-npcs`).
 - how a thing is held, by how it was made to be used. A piece modelled hanging goes only on what it hangs from: a
   lantern, herbs, a basket or a net from the beam or the roof, on a cord where that is high; a cooking pot from its spit
   or stand, the frame's feet on the hearth's stones, the bowl over the flame, its cook's feet on the floor before it
-  (`hung.json`, the frames Skyrim's own pots hang from). Where a room has nothing to hang it from it is not placed, and
+  (`hung.json`, the frames Skyrim's own pots hang from). A pot is only ever over a fire, a great one on the floor too: a
+  room with no fire has a bin or a jar in its place. Where a room has nothing to hang it from it is not placed, and
   its row says so. The candle lantern alone may also stand on a table or the floor, as it does in most of Skyrim's rooms.
   `python -m tools.places.placing hangs <place>` reads a place's rooms, a copied one with all its source left standing, for
   any that is not held (a loop put over a pole is);
@@ -155,7 +156,9 @@ never for a room. A room may stay under the figure only where Skyrim's own of it
 The builder stands the main
 furniture; the run adds what a wall still wants after him, by the trade of whoever lives or works there and by whose
 house it is (`fuller.json`: `trades`, `stand`, `hang`; a new kind of room or trade is a row there), never more than
-two of a word, three of a barrel, crate or sack in a shop, a store or an inn. What stands on a way, in a doorway or at a
+two of a word, three of a barrel, crate or sack where goods are kept, and more of each in a great room
+(`walls.most`). A store or a hold
+gets its goods before its clerk's shelves, and a shelf stands only where a person has room before it. What stands on a way, in a doorway or at a
 stair's foot counts for nothing, since the proof leaves it out; once the walls are lined and the floor is still bare, what
 covers most floor comes first. The figures are read after the first two rooms of a batch, before the rest run: several of one
 kind short together are the run's own fault, cured there and never room by room.

@@ -193,9 +193,9 @@ class Placer:
                 continue   # under its table's top, in its basket: where its own relation puts it
             if got:
                 return no("MEETS", f"it meets {oid}", by=oid, how=got[0])
-            if not kin and not either and not p.body.flat and not o.body.flat and on is None and t.kind not in AIR \
+            if not kin and not p.body.flat and not o.body.flat and on is None and t.kind not in AIR \
                     and ctx.on.get(oid) is None and self.things[oid].kind not in AIR and abs(olo[2] - lo[2]) < 0.15 \
-                    and not ((olo[:2] > hi[:2]).any() or (ohi[:2] < lo[:2]).any()) and clash.shadow(p, o) > UNDER and clash.overhead(p, o) < clash.HEADROOM:
+                    and not ((olo[:2] > hi[:2]).any() or (ohi[:2] < lo[:2]).any()) and clash.shadow(p, o) > (clash.SUNK if either else UNDER) and clash.overhead(p, o) < clash.HEADROOM:
                 return no("MEETS", f"it would stand under or over {oid}, in its leg room", by=oid, how="under")
         allow = set(allow) | {k.id for k in ctx.users if k.of == t.id} \
             | {q["kept"].id for q in sp.reserves if q.get("open") and q["id"] in ctx.filled}      # a pitch taken is no longer kept

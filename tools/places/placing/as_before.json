@@ -1,6 +1,6 @@
 {
  "furnish.py": [
-  "ef3f302bc31e1eb450e8cc2ed5be9525b3fd388d",
+  "89419d2b2b9c5e1cae80aecacbbbfd04b5111023",
   "8092af9293733484999c8de6a7fd170200f82e7e"
  ],
  "space.py": [
@@ -18,5 +18,13 @@
  "words.json": [
   "445ef51c8f34a14cc8af9414ca1656b1a0efa598",
   "92a4f508b38082fc160030528b3588c3e9fe1752"
+ ],
+ "gives.py": [
+  "9a04142024937540ff8900968cb1c749fe663b4c",
+  "9e510a8869d689f5a1aa4bbba83346618200c974"
+ ],
+ "proposal.py": [
+  "9a19b2a894693baa7f2075d1211a3d0ca7582bda",
+  "17366ac31d0cb271abfe49f7c5e02f4efc1b60f9"
  ]
 }

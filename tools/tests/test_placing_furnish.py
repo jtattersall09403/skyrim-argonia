@@ -525,3 +525,26 @@ def test_a_piers_cap_its_builder_left_free_is_no_shelf():
     from tools.places.placing.furnish import shelves_built
     assert shelves_built({}) and shelves_built({"left_free": [{"id": "open", "at": "zone:A"}]})
     assert not shelves_built({"left_free": [{"id": "caps", "at": "built", "why": "the piers' caps"}]})
+
+
+def test_a_great_pot_stands_over_a_fire_or_not_at_all():
+    from types import SimpleNamespace as N
+    from tools.places.placing import furnish as F
+    pot = N(piece=dict(kind="station", front="-y"), pose=[0.0, 0.0, 0.0, 0.0], on=None, id="pot", middle=lambda: np.array([0.0, 0.0]), way=lambda d: np.array([0.0, -1.0]))
+    room = N(things={"pot": pot}, parts={}, world=None)
+    said = dict(things=[dict(id="pot", piece="thorn great pot", role="store", put={"against": "n"}, why="the common pot")])
+    assert F.things(dict(fires=[dict(kind="hearth", at=[4.0, 0.0])]), said, room, {"thorn great pot": "X.esp:000001"}) == []
+    assert "no fire" in room.unhung["pot"]
+
+
+def test_an_owner_whose_things_lie_on_no_table_is_said_never_passed_over(monkeypatch):
+    from types import SimpleNamespace as N
+    from tools.places import serves, whose
+    from tools.places.placing import furnish as F, gives
+    monkeypatch.setattr(serves, "rows", lambda place: [dict(room="Shed", whose="smugglers")])
+    monkeypatch.setattr(whose, "owners", lambda: {"smugglers": {}})
+    monkeypatch.setattr(whose, "signature", lambda of, side: [dict(pieces={"a": "X.esp:000001"})])
+    monkeypatch.setattr(F, "_has_shape", lambda b: True)
+    monkeypatch.setattr(F, "size", lambda b: (3.0, 2.0, 2.0))
+    at, owed = gives.signed("p", "Shed", N(record={}, things={}), [])
+    assert at == {} and len(owed) == 1 and "smugglers" in owed[0]

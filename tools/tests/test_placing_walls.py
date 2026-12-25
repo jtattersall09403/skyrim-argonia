@@ -157,3 +157,44 @@ def test_no_kind_of_room_is_passed_as_bare_by_its_use():
     for name, kind in (("SaltHold", "ship's hold"), ("RuctionHall", "hall"), ("Gaol", "old prison"), ("WatchCellar", "cellar"), ("RoomOfHands", "cave shrine"),
                        ("DrownedHall", "flooded ruin"), ("Katariah01", "ship's hold")):
         assert next(k for k, w in density.GUESS if density.re.search(w, name, density.re.I)) == kind
+
+
+def test_a_great_room_may_have_more_of_a_word_than_a_small_one():
+    from tools.places.placing import walls
+    c = walls.Composer.__new__(walls.Composer)
+    c.kind, c.floor = "store", 20.0
+    small = c.most("store barrel"), c.most("stack of crates")
+    c.floor = 130.0
+    assert small == (3, 1) and (c.most("store barrel"), c.most("stack of crates")) == (6, 4)
+    c.kind = "hall"
+    assert c.most("candle stand") == 3
+
+
+def test_a_places_count_says_what_each_room_is_under():
+    aim = fuller.measured()["home"]
+    full = dict(floor_bare=aim["floor_bare"][1] - 0.02, wall_used=aim["wall_used"][1] + 0.02, furniture_10m2=3, small_10m2=5)
+    rooms = {"Mirrim": dict(full), "Hessa": dict(full, floor_bare=0.95)}
+    density.table("nowhere", rooms, {"Mirrim": "home", "Hessa": "home"})
+    assert rooms["Mirrim"]["under"] == [] and rooms["Hessa"]["under"] == ["floor"] and rooms["Hessa"]["like"] == "home"
+
+
+def test_a_store_is_filled_with_stores_before_its_clerks_shelves():
+    stand = fuller.words("store", "", 2, "a tally clerk")[0]
+    assert stand.index("stack of crates") < stand.index("scroll rack")
+    stand = fuller.words("works", "", 2, "a carver")[0]
+    assert stand[0] == "half-carved block"
+
+
+def test_a_shelf_is_stood_only_where_a_person_has_room_before_it():
+    from types import SimpleNamespace as N
+    import numpy as np
+    from tools.places.placing import walls
+    g = walls.Ground.__new__(walls.Ground)
+    g.sp = N(survey=N(lo=np.zeros(3)))
+    outline = np.array([[0.0, 1.0], [1.0, 1.0], [1.0, 1.4], [0.0, 1.4]])
+    shelf = N(layers=lambda: [(0.0, 1.0, [outline])], piece=dict(front="-y"), way=lambda f: np.array([0.0, -1.0]))
+    lv = dict(floor=np.ones((40, 40), bool), taken=np.zeros((40, 40), bool), org=np.zeros(2, int))
+    none = np.zeros((40, 40), bool)
+    assert g.reached(lv, shelf, none)
+    lv["taken"][:, :10] = True          # half a metre of floor before it, and a person wants 0.91
+    assert not g.reached(lv, shelf, none)

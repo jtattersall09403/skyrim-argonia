@@ -297,6 +297,9 @@ def _hit_up(tris: np.ndarray, at: np.ndarray) -> float | None:
     return got if np.isfinite(got) and got < 50 else None
 
 
+COOKS_IN = r"\b(cooking|great|stew|soup) pot\b"       # a pot of these words is over a fire of the room or is not placed (owner: no pot beside a fire or with none)
+
+
 def _over_fire(record: dict, x: float, y: float) -> dict | None:
     """The hearth or oven a thing stands over, never the candle a bed stands by."""
     return next((f for f in record.get("fires") or [] if f["kind"] not in LITTLE_FLAMES and np.hypot(f["at"][0] - x, f["at"][1] - y) < OVER_FIRE), None)
@@ -353,6 +356,9 @@ def things(record: dict, furnish: dict, room, laid_out: dict) -> list:
             fire = None
         else:
             fire = _over_fire(record, x, y)
+            if fire is None and re.search(COOKS_IN, r["piece"]):
+                room.unhung[r["id"]] = f"{r['piece']} is cooked in and stands over no fire: put it on a hearth's fire, or stand a bin or a jar there"
+                continue
         if (room.parts.get(t.on) or {}).get("role") == "light" or fire:      # a pot on the fire stands where the fire is
             row["put_at"]["fire"] = True
             if fire and t.on is None and k != "over":        # the same place with its cook on another side of the flame

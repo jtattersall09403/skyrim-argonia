@@ -39,14 +39,17 @@ KIN = re.compile(r"\b[\w-]+(?:'s|s')\s+(?=(?:widow(?:er)?|wife|husband|son|daugh
 
 def words(kind: str, culture: str, wealth: int, trade: str = "") -> tuple[list, list, list]:
     """(what may stand there, what may hang on the walls, what may hang from the roof over a table), the most fitting first: what
-    the work done there needs, by the trade of whoever lives or works there, before what any room of its kind has. A guard's
+    the work done there needs, by the trade of whoever lives or works there, before what any room of its kind has (in a store after it). A guard's
     widow is no guard: the trade of whoever a person is kin to is not theirs."""
     trade = KIN.sub("", trade)
     of, his = said()["stand"][kind], [t for t in said()["trades"] if trade and re.search(rf"\b({t['of']})", trade)][:2]
     stand = [w for t in his for w in t["stand"]]
     hangs = said()["hang"]
     hang = hangs[kind] if kind in hangs and kind != "rich" else hangs.get(culture) or hangs["rich" if wealth >= 3 else ""]
-    return (list(dict.fromkeys([*stand, *(of.get(culture) or of[""])])), list(dict.fromkeys([*(w for t in his for w in t.get("hang", ())), *hang])),
+    own = of.get(culture) or of[""]
+    if kind in ("store", "hold", "cellar"):        # full of what is stored there; its clerk's shelves come after
+        stand, own = own, stand
+    return (list(dict.fromkeys([*stand, *own])), list(dict.fromkeys([*(w for t in his for w in t.get("hang", ())), *hang])),
             [w for t in his for w in t.get("over", ())])
 
 

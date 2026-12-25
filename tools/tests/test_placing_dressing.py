@@ -37,7 +37,7 @@ def test_a_basket_in_a_shop_holds_what_the_shop_sells(monkeypatch):
     from tools.places.placing import furnish
     monkeypatch.setattr(furnish, "size", lambda b: (0.1, 0.1, 0.1) if b == "Skyrim.esm:02E4F4" else (0.5, 0.5, 1.2))
     monkeypatch.setattr(furnish, "bases_of", lambda roles, of: [])
-    room = N(record={}, things={"b": N(piece={"open": True, "kind": "store"})})
+    room = N(record={}, things={"b": N(piece={"open": True, "kind": "store"}, row={})})
     lay = lambda **of: furnish.goods(dict(things=[], **of), room, roles := {})[0]["b"][0]["of"] + [roles.get("shop basket")]  # noqa: E731
     assert lay(kind="shop", sold=["Skyrim.esm:02E4F4", "Skyrim.esm:0STAFF"]) == ["shop basket", ["Skyrim.esm:02E4F4"]]
     assert "raw fish" in lay(kind="home", sold=[])
