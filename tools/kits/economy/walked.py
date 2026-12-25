@@ -1,12 +1,13 @@
-"""Every kit surface a walker crosses carries collision, and the walker's feet are on what is drawn.
+"""Every kit surface a walker crosses carries collision, and everything solid a walker crosses is drawn.
 
     python -m tools.kits.economy.walked <place[,place]> [--navmesh <plugin>] [--write]
 
 A ray goes down at each half metre of the walking mesh. What it meets is the drawn ground: its piece must have collision,
 or lie as a skin (6 cm) on what does. `--write` gives each walked piece that has none a collision
 of its own upward faces, as convex prisms, in the kit's made models (~/.argonia/derived); the walking mesh is cut again by
-the next build. Exits 1 while a walked piece has no collision or a
-drawn bank steeper than a stair rises from where people walk."""
+the next build. The walking mesh is cut on what is solid, so where it runs over a solid of a kit's with nothing drawn at
+its height, and no land of ours there, the floor is one nobody can see: a doorway whose sill was never drawn. Exits 1
+while a walked piece has no collision, a floor is not drawn, or a drawn bank steeper than a stair rises from where people walk."""
 from __future__ import annotations
 
 import argparse
@@ -22,6 +23,8 @@ from tools.places.kit_intake import load
 
 NEAR, DEEP, MOST, FEW, SKIN, BANK = .6, .25, 220, 8, .06, 2.5          # metres a foot may be off, a prism's depth, prisms a piece, the points that
 # make it walked, and what may lie on a floor without a solid of its own (an inlay, a joint), the square metres of a bank
+
+FINE, LEAST = .1, .25          # metres between the looks for a floor nobody can see, the square metres of one worth a word
 
 ROCK = re.compile(r"rock|boulder|crag|cliff", re.I)
 
@@ -81,29 +84,96 @@ def banks(rows: list, T: list, P: np.ndarray) -> list:
     return sorted(out, key=lambda x: -x[0])
 
 
-def survey(places: list[str], plugin: Path | None = None):
-    """({model file: [how far each walked point's drawn ground stands over the walking mesh]}, points with none drawn)"""
+def _scene(T: list):
     from embreex.mesh_construction import TriangleMesh
     from embreex.rtcore_scene import EmbreeScene
+    sc = EmbreeScene()
+    TriangleMesh(sc, np.ascontiguousarray(np.concatenate(T), "f4"))
+    return sc
+
+
+def _under(sc, P: np.ndarray) -> np.ndarray:
+    """The triangle of the scene met within NEAR over or under each point, -1 where there is none."""
+    q = sc.run((P + [0, 0, NEAR]).astype("f4"), np.broadcast_to(np.array([0, 0, -1], "f4"), P.shape).copy(), output=1)
+    return np.where((q["geomID"] >= 0) & (q["tfar"] < 2 * NEAR), q["primID"].astype(int), -1)
+
+
+def blind(ways: list, drawn: list, solids: list, land=None) -> list:
+    """[(square metres, which piece, where in metres)] of the floors nobody can see. `ways`: the walking triangles, mesh by
+    mesh; `drawn` and `solids`: each placed piece's triangles, its leaves and mats with the rest; `land(points)`: the
+    height of our land under each."""
+    from scipy.spatial import cKDTree
+    if not sum(map(len, solids)):
+        return []
+    see, hold = _scene(drawn), _scene(solids)
+    first = np.cumsum([0] + [len(t) for t in solids])
+    got: dict[int, list] = defaultdict(list)
+    for T in ways:
+        T = np.asarray(T, "f8")
+        P, of = K.spread(T, NEAR / 2)
+        if not (on := np.unique(of[_under(hold, P) >= 0])).size:          # open land
+            continue
+        P = K.spread(T[on], FINE)[0]
+        P = P[np.unique(np.round(P / [FINE, FINE, NEAR]).astype(int), axis=0, return_index=True)[1]]
+        P = P[_under(see, P) < 0]
+        t = _under(hold, P)
+        P, t = P[t >= 0], t[t >= 0]
+        if land is not None and len(P):
+            k = np.abs(land(P) - P[:, 2]) > NEAR
+            P, t = P[k], t[k]
+        for i in np.unique(which := np.searchsorted(first, t, "right") - 1):
+            got[int(i)].append(P[which == i])
+    out = []
+    for i, v in got.items():
+        P = np.concatenate(v)
+        cell = np.unique(np.round(P / [FINE, FINE, NEAR]).astype(int), axis=0)
+        # a foot's breadth: three looks by three with nothing drawn
+        wide = cKDTree(cell).query_ball_point(cell, 1.01, p=np.inf, return_length=True) >= 9
+        if wide.any() and len(cell) * FINE ** 2 > LEAST:
+            at = cell[wide] * [FINE, FINE, NEAR]
+            out.append((len(cell) * FINE ** 2, i, P[np.argmin(np.linalg.norm(P - at[len(at) // 2], axis=1))]))
+    return sorted(out, key=lambda x: -x[0])
+
+
+def _land(places: list[str], org: np.ndarray):
+    """Our land's height, in metres, under points about `org`."""
+    from tools.places import kit_land as L
+    at = L.ground(L.patched(places)[0])
+    memo: dict = {}
+
+    def height(P: np.ndarray) -> np.ndarray:
+        (V, w), _ = L.weights((P + org) * K.UNITS)
+        z = np.array([memo[v] if v in memo else memo.setdefault(v, at(*v)) for v in map(tuple, V.reshape(-1, 2).tolist())])
+        return (z.reshape(-1, 3) * w).sum(1) / K.UNITS
+    return height
+
+
+def survey(places: list[str], plugin: Path | None = None):
+    """({model file: [how far each walked point's drawn ground stands over the walking mesh]}, points with none drawn, each model's faces, the banks, the floors nobody can see)"""
+    from tools.navmesh.nif import collision
     table, org = load(), K.origin(places[0])
     rows = [(r, K.model_file(r, table)) for p in places for r in K.rows_of(p)]
-    geo, T = {}, []
+    geo, every, stiff, T, D, S = {}, {}, {}, [], [], []
     for r, f in rows:
         if f not in geo:
-            t, leaf = K.faces(K.once(f)[1])
-            geo[f] = t[~leaf]
-        T.append(geo[f] @ (K.turn(*r["rot"]) * r["scale"]).T + (np.array(r["pos"]) / K.UNITS - org))
+            every[f], leaf = K.faces(K.once(f)[1])
+            geo[f] = every[f][~leaf]
+            stiff[f] = np.asarray(collision(f.read_bytes(), whole=True).tris).reshape(-1, 3, 3) / K.UNITS
+        M_, at = (K.turn(*r["rot"]) * r["scale"]).T, np.array(r["pos"]) / K.UNITS - org
+        for out_, g in ((T, geo), (D, every), (S, stiff)):
+            out_.append(g[f] @ M_ + at)
     first = np.cumsum([0] + [len(t) for t in T])
-    P = np.concatenate([K.spread(t.astype("f8"), .5)[0] for t in K.ways(places, plugin)]) - org
-    sc = EmbreeScene()
-    TriangleMesh(sc, np.concatenate(T).astype("f4"))
+    ways = [t.astype("f8") - org for t in K.ways(places, plugin)]
+    P = np.concatenate([K.spread(t, .5)[0] for t in ways])
+    sc = _scene(T)
     q = sc.run((P + [0, 0, NEAR]).astype("f4"), np.broadcast_to(np.array([0, 0, -1], "f4"), P.shape).copy(), output=1)
     ok = (q["geomID"] >= 0) & (q["tfar"] < 2 * NEAR)
     which, over = np.searchsorted(first, q["primID"][ok], "right") - 1, NEAR - q["tfar"][ok]
     out = defaultdict(list)
     for i in np.unique(which):
         out[rows[i][1]].append(over[which == i])
-    return {f: np.concatenate(v) for f, v in out.items()}, int((~ok).sum()), geo, banks(rows, T, P)
+    return {f: np.concatenate(v) for f, v in out.items()}, int((~ok).sum()), geo, banks(rows, T, P), [
+        (a, rows[i][1].stem, at) for a, i, at in blind(ways, D, S, _land(places, org))]
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -113,7 +183,7 @@ def main(argv: list[str] | None = None) -> int:
     a.add_argument("--navmesh", type=Path)
     a.add_argument("--write", action="store_true")
     q = a.parse_args(argv)
-    found, bare, geo, steep = survey(q.places.split(","), q.navmesh)
+    found, bare, geo, steep, lost = survey(q.places.split(","), q.navmesh)
     org = K.origin(q.places.split(",")[0])
     every = np.concatenate(list(found.values()))
     print(f"{len(every):,} walked points over kit pieces, {bare:,} over open land; the drawn ground stands more than 5 cm over the "
@@ -123,13 +193,15 @@ def main(argv: list[str] | None = None) -> int:
         print(f"no collision: {f.stem:34} {len(v):6} points, drawn {np.median(v) * 100:+.0f} cm (middle), {np.percentile(v, 95) * 100:+.0f} at most")
     for area, name, at in steep:
         print(f"a bank where people walk: {area:5.1f} m2 of {name} at {np.round((at + org) * K.UNITS).astype(int).tolist()}: a wall or a stair belongs there")
+    for area, name, at in lost:
+        print(f"a floor nobody can see: {area:5.2f} m2 of {name}'s solid with nothing drawn, one spot at {np.round((at + org) * K.UNITS).astype(int).tolist()}")
     if q.write and none:
         from tools.kits.economy.nifs import write_floors
         made = [(f, h) for f in none if (h := prisms(geo[f]))]
         write_floors(made)
         print(f"{len(made)} models given collision, {sum(len(h) for _, h in made)} prisms")
         none = {f: v for f, v in none.items() if not solid(f)}
-    return bool(none or steep)
+    return bool(none or steep or lost)
 
 
 if __name__ == "__main__":
