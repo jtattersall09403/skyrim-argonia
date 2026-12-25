@@ -162,14 +162,47 @@ with_reads() {   # <step> <command...>: the command with its Python processes' r
 # kept list yet, every one
 ids_of() { python3 -m tools.questform.ids_used of "$KEY_DIR/$1.ids" > "$KEY_DIR/$1-ids.txt"; echo "$KEY_DIR/$1-ids.txt"; }
 # what the C# seed and checks read beside the forms (Talk.cs, ServiceGate.cs, QuestForm.cs, QuestCheck.cs)
-QUEST_DATA=(newworld/story/talk newworld/sources/people newworld/sources/magic/patch.json
+QUEST_DATA=(newworld/story/talk newworld/sources/magic/patch.json
   newworld/story/data/service_gates.json newworld/story/data/db/place_give.jsonl tools/questform tools/ArgoniaPlugin papyrus)
+# never newworld/sources/people whole: people_of
+# of the people sources a seed takes each person's shown name, to find it in the lines it builds (Talk.cs PeopleNames,
+# Says; QuestForm.cs HeardRows) or, by the person's id, to head the topic about them: people_of <step> <texts...> writes
+# the id and name of each person whose name, or topic, is in those texts (a folder's files), and nobody else's. It errs
+# wide (a name counts when each of its words is anywhere in them); a source that cannot be read gives every source's bytes
+people_of() { local n=$1; shift
+  python3 - newworld/sources/people "$@" > "$KEY_DIR/$n-people.txt" 2>/dev/null <<'PY' || sha256sum newworld/sources/people/*.json > "$KEY_DIR/$n-people.txt"
+import json, sys
+from pathlib import Path
+said = []
+def strings(v):
+    if isinstance(v, str):
+        said.append(v)
+    elif isinstance(v, (dict, list)):
+        for x in v.values() if isinstance(v, dict) else v:
+            strings(x)
+for d in sys.argv[2:]:
+    for f in sorted(p for p in Path(d).rglob("*") if p.is_file()):
+        text = f.read_text(encoding="utf-8")
+        strings(json.loads(text)) if f.suffix == ".json" else said.append(text)
+said = "\n".join(said)
+for f in sorted(Path(sys.argv[1]).glob("*.json")):
+    doc = json.loads(f.read_text(encoding="utf-8"))
+    for p in doc.get("people", []) if isinstance(doc, dict) else []:
+        pid, name = p.get("id"), p.get("name")
+        if pid and name and name != "Guard" and (all(w in said for w in name.split()) or f"talk.name:{pid}" in said):
+            print(json.dumps([f.stem, pid, name]))
+PY
+  echo "$KEY_DIR/$n-people.txt"; }
+# the key on its way out, its listing given the people sources by their folder alone (`digested`, never a moved input): what
+# the seed reads of them is in the key by people_of, and tooling/judged.py, which asks the listing which files a step
+# reads, still finds each of them there, one added since the seed last ran among them
+people_listed() { local k; k=$(cat); echo "digested newworld/sources/people/" >> "$KEY_DIR/inputs/$k.txt"; echo "$k"; }
 ls "$forms_dir"/scenes/*.json >/dev/null 2>&1 || rm -f "$KEY_DIR/scenes-forms.step.json"   # the forms gone: compiled again
 scenes_forms_ok=1
 keyed scenes-forms --version scenes --names newworld/story --names newworld/places --reads -- \
   bash tools/ArgoniaPlugin/plugin.sh scenes-forms "$forms_dir/scenes" "$forms_dir/rumours" || scenes_forms_ok=""
-scenes_in() { input_key @scenes "$(view)" "$esm" "$(argonia_view)" out/questform-windows.json "$scenes" "$(forms_of "$forms_dir" scenes scenes rumours)" "$(reads_of scenes)" "$(ids_of scenes)" \
-  -- newworld/story/scenes/formids.json "${QUEST_DATA[@]}" "${KEY_BUILD_NOISE[@]}" "${PG_CHECK_ONLY[@]}"; }
+scenes_in() { input_key @scenes "$(view)" "$esm" "$(argonia_view)" out/questform-windows.json "$scenes" "$(forms_of "$forms_dir" scenes scenes rumours)" "$(reads_of scenes)" "$(ids_of scenes)" "$(people_of scenes "$forms_dir/scenes" newworld/story/talk)" \
+  -- newworld/story/scenes/formids.json "${QUEST_DATA[@]}" "${KEY_BUILD_NOISE[@]}" "${PG_CHECK_ONLY[@]}" | people_listed; }
 scenes_key=$(scenes_in)
 if [ -z "$scenes_forms_ok" ]; then red "scenes: their forms did not compile (above)$( [ -f "$scenes" ] && echo ": the quests below are built over the last scenes built")"
 elif key_fresh scenes "$scenes_key"; then echo "scenes: inputs unchanged, $scenes kept"; else
@@ -185,14 +218,14 @@ quests=out/ArgoniaQuests.esp; quests_seq=out/SEQ/ArgoniaQuests.seq; scenes_seq=o
 [ -f "$scenes_seq" ] || red "scenes: no $scenes_seq: plugin.sh scenes writes it (ARG_PlaceTalk is Start Game Enabled: no SEQ, no place talk)"
 # the quests' forms compiled first, as the scenes' (a deploy of named quests, DEPLOY_QUESTS, compiles its own)
 quests_forms_ok=1; quests_ready=(); quests_named=()
-[ -z "${DEPLOY_QUESTS:-}" ] || quests_named=(newworld/story newworld/places)   # its own compile reads the records
+[ -z "${DEPLOY_QUESTS:-}" ] || quests_named=(newworld/story newworld/places newworld/sources/people)   # its own compile reads the records, and makes the forms people_of would read
 if [ -z "${DEPLOY_QUESTS:-}" ]; then
   ls out/questform-nw/*.json >/dev/null 2>&1 || rm -f "$KEY_DIR/quests-forms.step.json"
   keyed quests-forms --version quests --names newworld/story --names newworld/places --reads -- \
     bash tools/ArgoniaPlugin/plugin.sh quests-forms || quests_forms_ok=""
   quests_ready=(QUESTS_FORMS_READY=1)
 fi
-quests_in() { input_key @quests "$(view)" "$esm" "$(argonia_view)" "$scenes" "$quests" "$(forms_of out/questform-nw quests)" "$(reads_of quests)" "$(ids_of quests)" -- newworld/story/quests/formids.json "${QUEST_DATA[@]}" "${KEY_BUILD_NOISE[@]}" "${PG_CHECK_ONLY[@]}" "${quests_named[@]}"; }
+quests_in() { input_key @quests "$(view)" "$esm" "$(argonia_view)" "$scenes" "$quests" "$(forms_of out/questform-nw quests)" "$(reads_of quests)" "$(ids_of quests)" "$(people_of quests out/questform-nw)" -- newworld/story/quests/formids.json "${QUEST_DATA[@]}" "${KEY_BUILD_NOISE[@]}" "${PG_CHECK_ONLY[@]}" "${quests_named[@]}" | people_listed; }
 quests_key=$(quests_in)
 if [ -z "$quests_forms_ok" ]; then red "quests: their forms did not compile (above)"
 elif key_fresh quests "$quests_key"; then echo "quests: inputs unchanged, $quests kept"
@@ -216,9 +249,12 @@ fi
 # they read: a story row that moves no form runs these checks alone, never the seed (2026-12-15)
 qw=out/questform-nw-verdicts-world.jsonl
 [ -s "$qw" ] || rm -f "$KEY_DIR/quests-world.step.json" "$KEY_DIR/quests-world.red.json"
+# the places plugin by its content alone: the early run reads it where it was built and the run in turn as its staged copy,
+# and `--in` of the file holds that path (2026-12-25: every pass that made a place ran this check twice on the same bytes)
+plugin_sum() { file_sum "$esp" > "$KEY_DIR/places-plugin.sum"; echo "$KEY_DIR/places-plugin.sum"; }
 if [ -n "$bonly" ]; then skip "quests against the built places (hostiles, reach, start states)" "bash tools/ArgoniaPlugin/plugin.sh quests-world"
 elif ls out/questform-nw/*.json >/dev/null 2>&1; then
-  ARGONIA_PLACES_DIR="$(cd "$(dirname "$esp")" && pwd)" keyed quests-world --version quests --in "$(forms_of out/questform-nw quests)" --in "$esp" \
+  ARGONIA_PLACES_DIR="$(cd "$(dirname "$esp")" && pwd)" keyed quests-world --version quests --in "$(forms_of out/questform-nw quests)" --in "$(plugin_sum)" \
     --names newworld/places --reads -- bash tools/ArgoniaPlugin/plugin.sh quests-world \
     || red "quests: hostiles at switch-on, reach or start states failed (above; each row in the table)"
   # the table's rows of these checks are this step's, whichever of the two steps ran
@@ -526,11 +562,12 @@ export MADE_FACES="faces faces-check faces-whole"
 # fault ledgers made every face stale)
 # the key that judges the step is the key that marks it: one function (2026-12-15: the mark was made without the
 # exclusions, so no key ever matched and the faces, with their dump of the plugin, ran every pass: 181 to 657 s)
-# reads only what the faces read (tools/places/faces.py inputs): the plugin, the world file, each place's people in its
-# plan and its people rows; never a place's other files (2026-12-18: any place's refs, owed lists or form ids remade
-# every face; ask:narrow-staleness, docs/design/staleness.md)
-faces_in() { "$hs_py" -m tools.places.faces inputs > "$KEY_DIR/faces-people.txt" 2>/dev/null || echo "unread $(date +%s%N)" > "$KEY_DIR/faces-people.txt"
-  MADE_TRACES=$MADE_FACES made_key faces "$fc_dir" "$esp" "$esm" "$KEY_DIR/faces-people.txt"; }
+# reads only what the faces read (tools/places/faces.py inputs): the plugin's records of people and faces, the world file,
+# each place's people in its plan and its people rows; never a place's other files (2026-12-18: any place's refs, owed
+# lists or form ids remade every face) nor the plugin's other records (2026-12-25: any piece of any place did;
+# docs/design/staleness.md)
+faces_in() { FACES_ESP="$esp" "$hs_py" -m tools.places.faces inputs > "$KEY_DIR/faces-people.txt" 2>/dev/null || echo "unread $(date +%s%N)" > "$KEY_DIR/faces-people.txt"
+  MADE_TRACES=$MADE_FACES made_key faces "$fc_dir" "$esm" "$KEY_DIR/faces-people.txt"; }
 faces_key=$(faces_in)
 if key_fresh faces "$faces_key" && [ -s "$KEY_DIR/faces.json" ]; then
   echo "faces: inputs unchanged, the faces kept"; cp "$KEY_DIR/faces.json" "$stg/faces.json"

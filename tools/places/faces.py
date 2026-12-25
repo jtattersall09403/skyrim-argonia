@@ -480,15 +480,65 @@ def built_findings(people: list[dict], resolver, root: Path | None = None) -> li
 KINDS = {"copy": "made from the source's face", "template": "drawn from a template", "bake": "baked by the Creation Kit"}
 
 
+# what the faces step takes of the places plugin, by record type: the dump's people (Dump.cs `npcs`: the race's editor
+# id, the end of the template chain, the outfit's items, the face signature) and what the bake's dry copy keeps and
+# follows (Faces.cs Copy). Of a levelled person only that the record is there (People.cs FaceFrom)
+FACE_RECORDS = {b"NPC_", b"RACE", b"HDPT", b"TXST", b"CLFM", b"FLST", b"CLAS", b"ARMO", b"ARMA", b"VTYP", b"OTFT", b"LVLN"}
+# the fields of a person neither reads: the ones Faces.cs clears before it looks at a link (scripts, factions, death
+# item, voice, spells, the package lists, perks, inventory, packages, keywords, combat style, gifts, sounds, sleep
+# outfit, crime faction, attacks), none of them in the dump's columns above. Any other field, one unknown here among
+# them, moves the key
+NOT_A_FACE = {b"VMAD", b"SNAM", b"INAM", b"VTCK", b"SPCT", b"SPLO", b"SPOR", b"OCOR", b"GWOR", b"ECOR", b"PRKZ", b"PRKR",
+              b"COCT", b"CNTO", b"COED", b"PKID", b"KSIZ", b"KWDA", b"ZNAM", b"GNAM", b"CSDT", b"CSDI", b"CSDC", b"CSCR",
+              b"SOFT", b"DPLT", b"CRIF", b"ATKR", b"ATKD", b"ATKE"}
+# what plan(), place_findings() and dress_findings() read of a person's row in the plan
+PERSON_READ = ("id", "fk", "from", "name", "role", "look")
+
+
+def face_records(esp: Path) -> str:
+    """A digest of what the faces take of the places plugin: its masters and the records of FACE_RECORDS, a person's
+    without NOT_A_FACE. A thing placed, a door, the ground, a package or a quest leaves it standing."""
+    import zlib
+
+    from tools.places.plugin_parts import _subs
+    if not esp.exists():
+        return "missing"       # as every key says it (deploy_keys.sh input_key)
+    blob = esp.read_bytes()
+    if blob[:4] != b"TES4":
+        raise ValueError(f"{esp}: not a plugin")
+    at = 24 + struct.unpack_from("<I", blob, 4)[0]
+    h = hashlib.sha256(b"\0".join(v for s, v in _subs(blob[24:at]) if s == b"MAST"))
+    while at < len(blob):      # the top groups, each of one record type: the ones no face reads are passed over whole
+        size, kind = struct.unpack_from("<I", blob, at + 4)[0], blob[at + 8:at + 12]
+        if blob[at:at + 4] != b"GRUP" or size < 24:
+            raise ValueError(f"{esp}: no group at {at:#x}")
+        i, at = at + 24, at + size
+        while kind in FACE_RECORDS and i < at:
+            sig, n, fl, fid = struct.unpack_from("<4sIII", blob, i)
+            body, i = blob[i + 24:i + 24 + n], i + 24 + n
+            h.update(sig + struct.pack("<II", fl, fid))
+            if sig == b"LVLN":
+                continue
+            body = zlib.decompress(body[4:]) if fl & 0x40000 else body
+            if sig == b"NPC_":
+                for s, v in _subs(body):
+                    if s not in NOT_A_FACE:
+                        h.update(s + struct.pack("<I", len(v)) + v)
+            else:
+                h.update(struct.pack("<I", len(body)) + body)
+    return h.hexdigest()[:16]
+
+
 def inputs(out: Path = OUT) -> list[str]:
-    """What gather() reads beside the plugin and the world file, one line each, for the faces step's key: the places
-    the plugin holds, each place's people as its plan has them, and each place's people rows. A place's other files
-    (its refs, ledgers, owed lists, form ids) never reach a face, so they are not here."""
+    """What the faces step reads beside the world file, one line each, for its key: the plugin's records of people and
+    faces, the places the plugin holds, each place's people as far as a face reads their plan rows, and each place's
+    people rows. A place's other files (its refs, ledgers, owed lists, form ids) and the plugin's other records never
+    reach a face, so they are not here."""
     b = json.loads((out / "plugin" / "build.json").read_text())
-    lines = []
+    lines = [f"plugin {face_records(plugin_of(out))}"]
     for pid in sorted(PP.all_places(b)):
         pl = json.loads((out / "shards" / pid / "plan.json").read_text())
-        npcs = json.dumps(with_faces(pl), sort_keys=True).encode()
+        npcs = json.dumps([{k: n.get(k) for k in PERSON_READ} for n in with_faces(pl)], sort_keys=True).encode()
         f = ROOT / "newworld" / "sources" / "people" / f"{pid}.json"
         own = sorted([r["id"], r.get("race"), r.get("sex")] for r in _rows(pid).values())   # all plan() reads of a row
         rows = hashlib.sha256(json.dumps(own).encode()).hexdigest()[:16] if f.exists() else "none"
