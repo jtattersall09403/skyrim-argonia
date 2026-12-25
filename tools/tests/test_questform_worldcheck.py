@@ -102,3 +102,21 @@ def test_a_place_with_no_way_in_is_said_never_a_crash(tmp_path, monkeypatch):
     monkeypatch.setattr(teleports, "arrival", lambda built, pid: None)
     found = W.reach_findings(forms, tmp_path / "out", places=places)
     assert len(found) == 1 and found[0].startswith("kit: no way in")
+
+
+def test_a_door_under_the_water_is_reached_by_swimming_and_a_swimmer_needs_no_mesh():
+    """Quest 7's wreck is entered by a deck door 10 m down: every thing in her hull read as unreached (2026-12-25)."""
+    level = lambda x, y: 0.0  # noqa: E731
+    assert W.swims("exterior", [0, 0, -500], level) and not W.swims("exterior", [0, 0, -20], level)
+    assert not W.swims("Hold", [0, 0, -500], level)
+
+    class N:
+        def __init__(self, fk, space):
+            self.fk, self.space = fk, space
+    navs = {"out": N("out", "exterior"), "in": N("in", "Hold")}
+    cen = {("out", 0): [0, 0, 0], ("in", 0): [10, 0, 850], ("in", 1): [900, 0, 850]}
+    refs = [{"fk": "d1", "space": "exterior", "pos": [400, 0, -750], "door": {"to_ref": "d2"}},
+            {"fk": "d2", "space": "Hold", "pos": [0, 0, 860], "door": {"to_ref": "d1"}}]
+    assert W.swum(("out", 0), {"dump": {"refs": refs}}, cen, navs, level) == [{("out", 0), ("in", 0)}]
+    refs[0]["pos"][2] = 5
+    assert W.swum(("out", 0), {"dump": {"refs": refs}}, cen, navs, level) == []

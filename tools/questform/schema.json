@@ -229,6 +229,8 @@
               "x": {"type": "number"},
               "y": {"type": "number"},
               "z": {"type": "number"},
+              "rx": {"type": "number"},
+              "ry": {"type": "number"},
               "rz": {"type": "number"}
             }
           }

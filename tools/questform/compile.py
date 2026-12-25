@@ -1357,12 +1357,22 @@ class Compiler:
             got = self.w.query("SELECT name FROM item WHERE id = ?", i)
             own = next((t for t in self.rec.get("things") or [] if t.get("id") == i and t.get("name")), None)
             n = ((th[0]["name"] if th else None) or (own["name"] if own else None) or (got[0]["name"] if got else None)
-                 or _load_order_name(i))
+                 or _load_order_name(i) or self._stock_name(i))
             if n:
                 names[i] = n
             if th and th[0]["text"]:
                 texts[i] = th[0]["text"]
         return names, texts
+
+    def _stock_name(self, key: str) -> str | None:
+        """A Bethesda item's name by its editor id in the item table, as the read-back takes it (its master's own names
+        lie in string tables neither reads)."""
+        from tools.questform import baseindex
+        if ":" not in str(key) or not (edid := (baseindex.new_world().get(form_key_of(key)) or {}).get("edid")):
+            return None
+        got = self.w.query("SELECT i.name FROM item_asset_record a JOIN item i ON i.id = a.item_id WHERE a.ord = 0 AND "
+                           "a.value = ? COLLATE NOCASE AND i.name IS NOT NULL ORDER BY a.item_id", edid)
+        return got[0]["name"] if got else None
 
     def _at(self, r):
         if r["place"] and (NW_PLACES / r["place"]).is_dir():
@@ -1581,7 +1591,9 @@ def spot_at(qid: str, ref: str, place: str, places: Path = NW_PLACES) -> dict | 
             return None
         cell, interior = f"{local:06X}:{NW_PLACES_PLUGIN}", True
     rot = row.get("rot") or [0, 0, 0]
-    return {"cell": cell, "interior": interior, "x": x, "y": y, "z": z, "rz": float(rot[2] if len(rot) > 2 else 0)}
+    # a thing fixed by hand on a wall or a trunk has a turn about x or y too, and stays exactly as set
+    tilt = {k: float(v) for k, v in zip(("rx", "ry"), rot) if abs(v) > 1e-6} if len(rot) > 2 else {}
+    return {"cell": cell, "interior": interior, "x": x, "y": y, "z": z, **tilt, "rz": float(rot[2] if len(rot) > 2 else 0)}
 
 
 def _merged(objectives) -> list[dict]:

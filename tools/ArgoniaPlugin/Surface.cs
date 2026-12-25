@@ -83,21 +83,23 @@ static class Surface
         }
         // A loose file under dir, each folder and the name matched without case (the game's paths ignore case; a
         // record's "Meshes\Architecture\..." names the folder "meshes/architecture" on this disk).
-        static string? Loose(string dir, string rel)
+        // Every folder that matches is tried, not the first: Journey to Baan Malur lays a "Meshes" and a "meshes".
+        public static string? Loose(string dir, string rel)
         {
-            var at = dir;
+            if (!Directory.Exists(dir)) return null;
             var parts = rel.Split('\\', StringSplitOptions.RemoveEmptyEntries);
-            for (var i = 0; i < parts.Length; i++)
+            string? Down(string at, int i)
             {
-                var exact = Path.Combine(at, parts[i]);
                 var last = i == parts.Length - 1;
-                if (last ? File.Exists(exact) : Directory.Exists(exact)) { at = exact; continue; }
-                if (!Directory.Exists(at)) return null;
-                var hit = (last ? Directory.GetFiles(at) : Directory.GetDirectories(at)).FirstOrDefault(f => string.Equals(Path.GetFileName(f), parts[i], StringComparison.OrdinalIgnoreCase));
-                if (hit == null) return null;
-                at = hit;
+                var exact = Path.Combine(at, parts[i]);
+                if (last && File.Exists(exact)) return exact;
+                if (!last && Directory.Exists(exact) && Down(exact, i + 1) is { } found) return found;
+                foreach (var f in (last ? Directory.GetFiles(at) : Directory.GetDirectories(at)).Where(f => string.Equals(Path.GetFileName(f), parts[i], StringComparison.OrdinalIgnoreCase)))
+                    if (last) return f;
+                    else if (f != exact && Down(f, i + 1) is { } hit) return hit;
+                return null;
             }
-            return at;
+            return parts.Length == 0 ? null : Down(dir, 0);
         }
     }
 

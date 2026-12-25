@@ -122,6 +122,8 @@ def reach_findings(forms: Path, out: Path, places: Path = PLACES, only: list[str
             found.append(f"{pid}: no way in to walk from (no arrival.json, landing or road end): its quest spots' reach "
                          "is not judged until the place's agent writes newworld/places/<place>/arrival.json")
             continue
+        level = C.water_level(ctx)
+        rows = [r for r in rows if not (r["kind"] == "person" and swims(r["space"], r["pos"], level))]
         ext = by_space.get("exterior") or []
         start = min(ext, key=lambda t: (t[1][0] - arr["x"]) ** 2 + (t[1][1] - arr["y"]) ** 2)[0] if ext else None
         scenes: dict = {}
@@ -135,9 +137,33 @@ def reach_findings(forms: Path, out: Path, places: Path = PLACES, only: list[str
                     scenes[sp] = str(e)
             S = scenes[sp]
             return None if isinstance(S, str) else S.blocker(eye, tgt)
-        reached = joined_from(start, R.neighbours(navs, pairs), joins(ctx, cen, navs)) if start is not None else set()
+        reached = joined_from(start, R.neighbours(navs, pairs), joins(ctx, cen, navs) + swum(start, ctx, cen, navs, level)) if start is not None else set()
         found += judge(rows, start, nearest, lambda a, b: b in reached, blocker)
     return found
+
+
+def swims(space: str, pos, level) -> bool:
+    """More than 50 under the open water: a creature there swims, and a player reaches a door there by swimming."""
+    w = level(pos[0], pos[1]) if space == "exterior" else None
+    return w is not None and pos[2] < w - 50
+
+
+def swum(start, ctx: dict, cen: dict, navs: dict, level) -> list[set]:
+    """The way in joined to the inside of every outdoor load door that stands under the water: the player swims to it,
+    over no mesh (the Pale Harvest's deck door, 10 m down)."""
+    out = []
+    for o in ctx["dump"]["refs"]:
+        d, p = o.get("door"), o.get("pos")
+        if not d or not p or o.get("space") != "exterior" or not swims("exterior", p, level):
+            continue
+        to = next((r for r in ctx["dump"]["refs"] if r.get("fk") == d.get("to_ref")), None)
+        if to is None or not to.get("pos") or to.get("space") == "exterior":
+            continue
+        g = {k for k, c in cen.items() if str(navs_space(navs, k[0])).endswith(str(to["space"]))
+             and sum((c[i] - to["pos"][i]) ** 2 for i in (0, 1)) ** 0.5 <= JOIN and abs(c[2] - to["pos"][2]) <= JOIN}
+        if g:
+            out.append(g | {start})
+    return out
 
 
 JOIN = 160.0      # a door, a ladder or trapdoor, or a room's arrival point joins every mesh triangle this near it

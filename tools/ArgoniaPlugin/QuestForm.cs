@@ -69,7 +69,7 @@ static class QuestForm
     public const int HeldReach = 260;    // a held person speaks first to a player this near: a long cage's half-diagonal and a step
     public const int GreetReach = 500;   // a speaks-first person greets a player within this many units   // a Papyrus array made by `new` holds 128; no vanilla property array exceeds 35
 
-    public static readonly FormKey XMarker = FormKey.Factory("00003B:Skyrim.esm"), MapMarker = FormKey.Factory("000010:Skyrim.esm"), Player = FormKey.Factory("000014:Skyrim.esm"),
+    public static readonly FormKey XMarker = FormKey.Factory("00003B:Skyrim.esm"), XMarkerHeading = FormKey.Factory("000034:Skyrim.esm"), MapMarker = FormKey.Factory("000010:Skyrim.esm"), Player = FormKey.Factory("000014:Skyrim.esm"),
         Gold = FormKey.Factory("00000F:Skyrim.esm"), Achievements = FormKey.Factory("0FC85D:Skyrim.esm"),
         ForceGreetTemplate = FormKey.Factory("03C1C4:Skyrim.esm"), ForceGreetCopy = FormKey.Factory("01703F:Skyrim.esm"); // MS05InductionForcegreet
     public const string StayPackage = "DefaultSandboxEditorLocation512";   // a new person's own package (Person)
@@ -281,6 +281,14 @@ static class QuestForm
     }
     static P3Float? Pos(IMajorRecordGetter r) => r switch { IPlacedObjectGetter o => o.Placement?.Position, IPlacedNpcGetter n => n.Placement?.Position, _ => null };
     /// The form's heading for a new ref (`at.rz`, radians, 0 faces +y), else 0.
+    /// A thing leaned or fixed by hand on a wall or a trunk: its spot gives a turn about x or y (`rx`, `ry`), and it stays
+    /// exactly as set, never sunk to the ground under it.
+    static (float x, float y) Tilt(Ref r)
+    {
+        if (!r.Json.TryGetProperty("at", out var at)) return (0, 0);
+        float G(string k) => at.TryGetProperty(k, out var v) ? (float)v.GetDouble() : 0f;
+        return (G("rx"), G("ry"));
+    }
     static float Heading(Ref r) =>
         r.Json.TryGetProperty("at", out var at) && at.TryGetProperty("rz", out var rz) ? (float)rz.GetDouble() : 0f;
 
@@ -1057,11 +1065,11 @@ static class QuestForm
             // a thing picked from a plant stands as our copy of the plant, exactly at its spot (a plant is placed by hand,
             // hanging or lying, and never moves)
             if (So(j0, "picked") is { } plant) r.Base = Picked(c, r, plant, r.Base);
-            else if (S(anchor, "rule") == "surface") at = Seat(c, b, r, cell, world, interior, at, r.Base);
+            else if (S(anchor, "rule") == "surface" && Tilt(r) == (0, 0)) at = Seat(c, b, r, cell, world, interior, at, r.Base);
             // a loose thing stays exactly where it is seated, as Bethesda's placed quest pieces do (DA01's broken Azura's
             // Star, C01's blade piece: the ref flag Don't Havok Settle); a thing meant to fall says `falls`
             if (r.Kind == "thing" && IsLoose(c, r.Base) && !B(j0, "falls")) flags |= DontHavokSettle;
-            var o = new PlacedObject(key, SkyrimRelease.SkyrimSE) { EditorID = edid, MajorRecordFlagsRaw = flags, Placement = new Placement { Position = at, Rotation = new P3Float(0, 0, Heading(r)) } };
+            var o = new PlacedObject(key, SkyrimRelease.SkyrimSE) { EditorID = edid, MajorRecordFlagsRaw = flags, Placement = new Placement { Position = at, Rotation = new P3Float(Tilt(r).x, Tilt(r).y, Heading(r)) } };
             o.Base.SetTo(r.Base); placed = o;
             if (j0.TryGetProperty("count", out var cnt)) o.ItemCount = cnt.GetInt32();
         }
@@ -1265,6 +1273,14 @@ static class QuestForm
         else throw c.No("not-placed", $"{r.Id}: not placed yet: a place anchor needs the form's `at` (its spot, set in the place studio's Quests layer)");
         if (rule == "navmesh")
         {
+            // a swimmer keeps the depth its spot gives, over a navmesh within 300 across and well below it
+            // (PlaceCheck.Swims): settled first, since the steps below take a height from the ground or the navmesh
+            if (r.Kind == "person" && !nearDoor && PlaceCheck.Swims(p.Z, WaterAt(c, cell, world, interior))
+                && NearestOn(c, Neighbours(c.Grid, cell, world, interior, p), p, float.MaxValue, take: false) is { dist: <= 300 } bed && p.Z - bed.at.Z > 40)
+            {
+                Console.WriteLine($"questform {c.Q}: {r.Id} swims at {p.X:F0},{p.Y:F0},{p.Z:F0}, over the navmesh at {bed.at.Z:F0}, {bed.dist:F0} across");
+                return (cell, world, interior, new P3Float(MathF.Round(p.X), MathF.Round(p.Y), MathF.Round(p.Z)));
+            }
             // the nearest point of a navmesh at the spot's level: by a load door, at the player's feet (within 100 up or
             // down, so never the water's navmesh under a pier); else within 200 of the form's height
             // outdoors the form's height is the ground's: the surface under the spot nearest it (a record gives no height)
@@ -1290,13 +1306,6 @@ static class QuestForm
                 // a unit over the navmesh, never under it
                 var at2 = new P3Float(MathF.Round(o.at.X), MathF.Round(o.at.Y), MathF.Ceiling(o.at.Z) + 1);
                 return (interior ? cell : CellAt(c, world, at2), world, interior, at2);
-            }
-            // a swimmer keeps its own depth: over a navmesh within 300 across, however far under it (PlaceCheck.Swims)
-            if (r.Kind == "person" && !nearDoor && PlaceCheck.Swims(p.Z, WaterAt(c, cell, world, interior))
-                && NearestOn(c, Neighbours(c.Grid, cell, world, interior, p), p, float.MaxValue, take: false) is { dist: <= 300 } bed)
-            {
-                Console.WriteLine($"questform {c.Q}: {r.Id} swims at {p.X:F0},{p.Y:F0},{p.Z:F0}, over the navmesh at {bed.at.Z:F0}, {bed.dist:F0} across");
-                return (cell, world, interior, new P3Float(MathF.Round(p.X), MathF.Round(p.Y), MathF.Round(p.Z)));
             }
             // no navmesh where the form puts a person: one who is not fought stands at the form's exact spot and will not
             // walk; a person the player fights, or one placed by a door, needs navmesh

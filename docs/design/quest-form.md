@@ -220,6 +220,8 @@ persistent placed reference (flagged disabled when it starts off) at the spot it
   will not walk (the build log says so); a person the player fights, or one with no `at`, is refused;
 - a creature whose `at` is more than 50 under the water swims at that depth, over a navmesh no more than 300 units
   across from it and any depth below: 92 of Skyrim's 98 outdoor slaughterfish are placed so (measured in Skyrim.esm);
+- a thing fixed on a wall or a trunk has a turn about x or y in its `at` (`rx`, `ry`, from its spot's `rot`), and stands
+  exactly as set, never seated on the ground under it;
 - a person placed by a load door faces where the player comes out of it.
 
 **The persons.** A new person is a base of ours (`ARG_R_<ref>_Base`) templated on the form's base with everything taken

@@ -111,6 +111,13 @@ static class PlaceCheck
         (float d, float t, bool bedded)[] cases = [(3, 14, true), (7, 53, true), (12, 14, false), (30, 120, false), (14, 14, false)];
         (float z, float? water, bool swims)[] wet = [(-500, 0, true), (-30, 0, false), (4, 0, false), (-500, null, false)];
         foreach (var w in wet.Where(w => Swims(w.z, w.water) != w.swims)) { Console.WriteLine($"FAIL at {w.z} in water {w.water}: expected {(w.swims ? "swimming" : "standing")}"); return 1; }
+        // a mod that lays both a "Meshes" and a "meshes" is read whole (Journey to Baan Malur's saltrice, 2026-12-25)
+        var tmp = Directory.CreateTempSubdirectory("loose").FullName;
+        Directory.CreateDirectory(Path.Combine(tmp, "Meshes", "clutter")); Directory.CreateDirectory(Path.Combine(tmp, "meshes", "Plants"));
+        File.WriteAllText(Path.Combine(tmp, "meshes", "Plants", "Rice.nif"), "x");
+        var rice = Surface.Assets.Loose(tmp, "Meshes\\plants\\rice.nif"); var none = Surface.Assets.Loose(tmp, "Meshes\\plants\\oats.nif");
+        Directory.Delete(tmp, true);
+        if (rice == null || none != null) { Console.WriteLine("FAIL a file under the second of two folders told apart by case is not found"); return 1; }
         var bad = cases.Where(c => Bedded(c.d, c.t) != c.bedded).ToList();
         foreach (var c in bad) Console.WriteLine($"FAIL depth {c.d} thinnest {c.t}: expected {(c.bedded ? "bedded" : "inside")}");
         Console.WriteLine($"placecheck selftest: {(bad.Count == 0 ? "PASS" : "FAIL")}");
@@ -567,6 +574,9 @@ static class PlaceCheck
             else if (r is IPlacedObjectGetter o)
             {
                 if (merchant.Contains(key) || o.Primitive != null || Skip(o.Base.FormKey)) continue;
+                // a thing turned by hand about x or y is fixed on a wall or a trunk (QuestForm.Tilt): it rests on no ground
+                static bool Turned(float a) => MathF.Abs(MathF.IEEERemainder(a, 2 * MathF.PI)) > 0.1f;
+                if (Turned(pl.Rotation.X) || Turned(pl.Rotation.Y)) { results.Add(new Result(key, where, r.EditorID, p, null, "fixed as its spot turns it", null, false)); continue; }
                 var ty = types[o.Base.FormKey];
                 var s = o.Scale ?? 1; var rot = Surface.RefRot(pl.Rotation); var bottom = p.Z;
                 var ob = bounds.GetValueOrDefault(o.Base.FormKey);
