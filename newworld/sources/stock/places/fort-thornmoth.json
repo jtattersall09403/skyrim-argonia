@@ -8,7 +8,35 @@
   "danger": "D1",
   "why": "score 46 = fort 14 + importance 3 15 + population 10 10 + trade 4 (1 roads, 1 traders) + economy +3 (+toll) -> P2 Modest; ceiling T2 (friendly: its people's own goods, its wealth's T2; reward band D2 T2)"
  },
- "goods": [],
+ "goods": [
+  {
+   "good": "salvage",
+   "relation": "trades",
+   "why": "The quartermaster sells leftover Legion steel to travellers (place note: economy)",
+   "tier": "EXTRAPOLATED",
+   "cites": [
+    "place_note:fort-thornmoth/economy"
+   ]
+  },
+  {
+   "good": "saltrice",
+   "relation": "needs",
+   "why": "Fort Thornmoth sends rice and lamp oil to its wardens at Marshgate (Marshgate Watch's place note: economy) and grows none of its own",
+   "tier": "EXTRAPOLATED",
+   "cites": [
+    "place_note:outpost-29-m66/economy"
+   ]
+  },
+  {
+   "good": "timber-and-stone",
+   "relation": "needs",
+   "why": "Boards go to Fort Thornmoth by raft (Cutbank Camp's place note: economy)",
+   "tier": "EXTRAPOLATED",
+   "cites": [
+    "place_note:logging-camp-25-m63/economy"
+   ]
+  }
+ ],
  "containers": [
   {
    "ref": "LAY3D5E54898DPLACE",
