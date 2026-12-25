@@ -39,3 +39,15 @@ def test_a_second_reading_and_a_world_without_the_cell_change_nothing():
     row = [{"open": {"1,0": [O.bits(np.ones((32, 32), bool)), bytes([150] * 16).hex()], "40,40": ["ff" * 128, "96" * 16]}}]
     assert O.lift(W, PAL, row) == 1024 and O.lift(W, PAL, row) == 0
     assert O.lift(world(np.ones((96, 96), bool)), PAL, [{"cells": [[0, 0]]}]) == 0
+
+
+def test_a_plant_a_hand_took_out_stays_out(tmp_path):
+    """Tsonac's tree over the road and the one before the Thorn Gate: the next run lays neither again."""
+    import json
+
+    from tools.newworld.place import openpad
+    rows = [{"id": "t.BANK01"}, {"id": "t.BANK02"}]
+    (tmp_path / "place.json").write_text(json.dumps({"kit": {"plants_out": ["t.BANK01"]}}))
+    assert openpad.kept(rows, tmp_path) == [{"id": "t.BANK02"}]
+    (tmp_path / "place.json").write_text("{}")
+    assert openpad.kept(rows, tmp_path) == rows

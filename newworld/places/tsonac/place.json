@@ -4,6 +4,8 @@
  "kind": "kit",
  "kit": {
   "plants_out": [
+   "tsonac.BANK6FA0C02C25",
+   "tsonac.BANK7DAF63CFBD",
    "tsonac/f1e5f62943046510"
   ],
   "repo": "jtattersall09403/codex-city-kit-builder",

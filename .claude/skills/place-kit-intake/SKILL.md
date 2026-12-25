@@ -557,7 +557,9 @@ Giovesse, South Watch) read one grid, so one formula gives every place the same 
    ground, laid by the next world run (add its line to what that run carries), and rows of the place itself (layout
    "the ground the place moved, outside its walls") on the ground it moved. Read the picture: green is country, grey
    the city, its roads and their foot. Run it again after any change of the city's outline or its ground; it replaces
-   its own rows.
+   its own rows. Then run `python -m tools.places.approach <place>`: a plant of the place's own that stands before a
+   gate, or on the world road (the build's `streets` check), is taken out by its id in place.json `kit.plants_out` and
+   its row deleted, and the next run leaves it out.
 11. The draft check bounds `by: "kit"` rows by the kit's own cap (`place.kit.ground_cap`, else 20 m) and lets them
    cross the waterline, since the kit lays its quays and canals by design; other rows may not, with two exceptions:
    `kit_banks` and `kit_land` rows may take ground raised out of the province's water back under it, and `kit_ends` rows

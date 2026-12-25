@@ -13,7 +13,8 @@ roads kept clear. The row holds all it needs, so no plant of the world waits on 
 Open country is a sample of the circle with no piece within CLEAR_U (seen from above, by the pieces' own triangles),
 outside every stroke of paint that grows no grass (the street ground, the paths to the gates), and not on ground the
 place's `land.jsonl` moved: there the world's height is not the ground's, so the plants are the place's own
-(`banks`): the same rules on the place's ground, rows of its exterior under the layout BANKS, made anew at each run."""
+(`banks`): the same rules on the place's ground, rows of its exterior under the layout BANKS, made anew at each run,
+less those the place's `kit.plants_out` names (`kept`)."""
 from __future__ import annotations
 
 import argparse
@@ -223,6 +224,12 @@ def banks(places: list[str], moved: dict) -> dict[str, list[dict]]:
     return out
 
 
+def kept(rows: list[dict], pdir: Path) -> list[dict]:
+    """The rows less those a hand took out for good (place.json `kit.plants_out`): one over the road, one before a gate."""
+    out = set((json.loads((pdir / "place.json").read_text()).get("kit") or {}).get("plants_out") or [])
+    return [r for r in rows if r["id"] not in out]
+
+
 def main(argv: list[str] | None = None) -> int:
     from tools.newworld.place import patch
     ap = argparse.ArgumentParser(prog="python -m tools.newworld.place.openpad", description=__doc__,
@@ -246,6 +253,7 @@ def main(argv: list[str] | None = None) -> int:
         old = [ln for ln in patch.PATCHES.read_text().splitlines() if ln.strip() and json.loads(ln).get("by") != by]
         patch.PATCHES.write_text("\n".join([*old, json.dumps(row, separators=(",", ":"))]) + "\n")
     for p, got in banks(places, moved).items():
+        got = kept(got, patch.P.REPO / "newworld/places" / p)
         print(f"{p}: {len(got)} plants of its own on the ground it moved")
         if a.write:
             f = patch.P.REPO / "newworld/places" / p / "spaces/exterior/refs.jsonl"
