@@ -267,3 +267,18 @@ def test_a_sheer_shore_is_laid_back_and_no_vertex_crosses_the_water():
     assert (C[(i + j > 24) & spot] == 112).all()          # the land behind stands
     assert not B.laid_back(C, near, spot).any()   # a second run finds nothing
     assert not B.laid_back(A, near * 0, spot).any()       # beside a wall nothing is taken
+
+
+def test_a_stair_at_the_waters_edge_is_found_and_a_laid_shore_is_none(tmp_path, monkeypatch):
+    j, i = np.mgrid[0:20, 0:20]
+    A, near = np.where(i + j < 18, -16.0, 112.0), np.full((20, 20), 1000.0)
+    q, = B.stairs(A, near)
+    assert len(q) == 17
+    assert not B.stairs(A + B.laid_back(A, near, np.ones(A.shape, bool)), near)
+    assert not B.stairs(np.where(i < 9, -16.0, 112.0), near)              # a shore along the squares has no corner
+    assert not B.stairs(A, near * 0) and not B.stairs(A, near + B.SEEN)   # a piece on it hides it; far off is the province's
+    (tmp_path / "newworld/places/p").mkdir(parents=True)
+    monkeypatch.setattr(B, "ROOT", tmp_path)
+    (tmp_path / "newworld/places/p/place.json").write_text(json.dumps(
+        {"draft": {"accepted_checks": [{"check": "shore", "ids": ["1000,1000"], "why": "looked at"}]}}))
+    assert B.seen((1100, 1000), ["p"]) and not B.seen((3000, 1000), ["p"])

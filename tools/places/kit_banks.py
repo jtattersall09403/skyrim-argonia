@@ -28,6 +28,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import re
 from collections import defaultdict
 
 import numpy as np
@@ -41,6 +42,8 @@ DRY = 8.0                          # the least a shore is worn to: a step over t
 ROUNDS = 12
 STEEP, GROUP, LEFT, REACH, APRON, PITCH = 45.0, 8, 16, 2600.0, 256.0, 31.0
 CREST, SHORE = 48.0, 384.0
+ROCK = re.compile(r"rock|cliff|boulder|reef", re.I)
+CLING, STAIR, SEEN = 0.8, 3, 1536.0  # a stair: the edge in the last fifth of its square, three corners in a run, so near a piece
 LOW = 16.0                          # a laid shore's first dry vertices over the water: as far over it as the bed beside them is under
 WHY = "the hill's cliff at the water's edge graded back to a bank of Skyrim's own pitch"
 HILL = "the hill beside the fort cut back to a slope no steeper than its own"      # the country's hill where a kit's cut ends in it
@@ -114,6 +117,56 @@ def worn(A: np.ndarray, near: np.ndarray, least: np.ndarray | float = DRY) -> np
                 break
             C = np.where(hit, np.maximum(C - np.clip(over - CREST / 3, 8, 40), least), C)
     return np.minimum(np.floor((C - A) / 8) * 8, 0)           # down, so that a strip at CREST is no crest: under a step below `least`
+
+
+def standing(places: list[str], spots: list[tuple]) -> np.ndarray:
+    """The places' own outdoor pieces round the spots (a rope bridge's end, a tent, a hearth), by their triangles, in vertices:
+    the ground at their feet stands as it is. Plants and rocks are not counted; they are seated again."""
+    from tools.places import xform
+    from tools.places.build import jsonl
+    from tools.places.draft.io import catalogue_bases
+    from tools.places.look.outline import model_tris
+    rows = [r for p in places for r in jsonl(ROOT / "newworld" / "places" / p / "spaces" / "exterior" / "refs.jsonl")
+            if r.get("pos") and not r.get("removed") and not r.get("kit") and r.get("kind") not in ("plant", "tree", "marker", "light")]
+    rows = [r for r in rows if any(math.dist(r["pos"][:2], s[:2]) < s[2] + 2048 for s in spots)]
+    bases, pts = catalogue_bases({r["base"] for r in rows}), [np.zeros((0, 2), int)]
+    for r in rows:
+        b = bases.get(r["base"]) or {}
+        if ROCK.search(f"{b.get('edid')} {b.get('model')}"):
+            continue
+        T, m = model_tris(b.get("model")), np.asarray(xform.matrix(r["pos"], r["rot"], r.get("scale") or 1))
+        q = np.array([r["pos"]], float) if T is None else K.spread(T, STEP / 2)[0] @ m[:3, :3].T + m[:3, 3]
+        pts.append(np.unique(np.round(q[:, :2] / STEP).astype(int), axis=0))
+    return np.concatenate(pts)
+
+
+def seen(q: tuple[float, float], places: list[str]) -> bool:
+    """Whether a place accepts the stair at q after a look: a `draft.accepted_checks` row {check: "shore", ids: ["x,y"], why}."""
+    for p in places:
+        f = ROOT / "newworld" / "places" / p / "place.json"
+        for r in ((json.loads(f.read_text()) if f.exists() else {}).get("draft") or {}).get("accepted_checks") or []:
+            if r.get("check") == "shore" and r.get("why") and any(math.dist(q, map(float, i.split(","))) < 4 * STEP for i in r["ids"]):
+                return True
+    return False
+
+
+def stairs(A: np.ndarray, near: np.ndarray) -> list[np.ndarray]:
+    """The groups of corners where the water's edge runs as a stair of square steps: a dry vertex with the water beside it both
+    ways, over a lip so high that the edge clings to the wet vertices, STAIR or more of them in a run, within SEEN of a piece.
+    One with a piece or a rock on it (`near` counts them) is hidden."""
+    from scipy import ndimage as nd
+
+    def clings(axis: int) -> np.ndarray:
+        got = np.zeros(A.shape, bool)
+        for step in (1, -1):
+            B = np.roll(A, step, axis)
+            got |= (A > WATER) & (B < WATER) & ((A - WATER) >= CLING * (A - B))
+        return got
+    corner = clings(0) & clings(1) & (near >= STEP) & (near <= SEEN)
+    corner[[0, -1]] = corner[:, [0, -1]] = False
+    at, n = nd.label(nd.binary_dilation(corner, np.ones((3, 3), bool)), np.ones((3, 3), int))
+    runs = [np.argwhere(corner & (at == k)) for k in range(1, n + 1)]
+    return sorted((q for q in runs if len(q) >= STAIR), key=len, reverse=True)
 
 
 def laid_back(A: np.ndarray, near: np.ndarray, spot: np.ndarray) -> np.ndarray:
@@ -247,7 +300,8 @@ def main(argv: list[str] | None = None) -> int:
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("places")
     ap.add_argument("--write", action="store_true")
-    ap.add_argument("--lay", metavar="X,Y,RADIUS", help="lay the sheer shore round this spot back, and do nothing else")
+    ap.add_argument("--lay", metavar="X,Y,RADIUS", action="append", help="lay the sheer shore round this spot back, and do nothing "
+                    "else; may be given more than once")
     a = ap.parse_args(argv)
     places = a.places.split(",")
     A, near, x0, y0, held = ground(places, rocks=False) if a.lay else ground(places)
@@ -260,6 +314,15 @@ def main(argv: list[str] | None = None) -> int:
     print(f"{len(found)} steep groups at the kit's foot, {sum(len(q) >= LEFT for q in found)} of them cliffs ({LEFT} squares or more)")
     sharp = np.argwhere(crests(A, near)[1])
     print(f"{len(sharp)} crests at the water's edge" + "".join(f"; {(x + x0) * STEP:.0f},{(y + y0) * STEP:.0f}" for y, x in sharp[:6]))
+    stair = 0
+    if not a.lay:
+        for q in stairs(A, near):
+            y, x = q.mean(0)
+            if seen(((x + x0) * STEP, (y + y0) * STEP), places):
+                continue
+            stair += 1
+            print(f"  the water's edge runs as a stair of {len(q)} square steps round {(x + x0) * STEP:.0f},{(y + y0) * STEP:.0f}: "
+                  "look at it, and lay it back (--lay) or accept it (draft.accepted_checks, check `shore`)")
     if (sea := water()) != WATER:
         raise SystemExit(f"stopped: this land's water stands at {sea:.0f} units, and the banks are drawn for {WATER:.0f}")
     own = A.copy()                          # the province's ground, with no row of ours on it
@@ -280,14 +343,20 @@ def main(argv: list[str] | None = None) -> int:
               "land.jsonl that say `the hill's cliff at the water's edge`, in each cell that holds them, and run again: "
               + "; ".join(f"cell {c[0]},{r[0]} vertex {r[1]},{c[1]}" for r, c in zip(at[::2], at[1::2])))
     if a.lay:
-        X, Y, reach = map(float, a.lay.split(","))
+        from scipy import ndimage as nd
+        spots = [tuple(map(float, x.split(","))) for x in a.lay]
         j, i = np.mgrid[0:A.shape[0], 0:A.shape[1]]
-        D = laid_back(A, near, np.hypot((i + x0) * STEP - X, (j + y0) * STEP - Y) <= reach)
+        spot = np.any([np.hypot((i + x0) * STEP - X, (j + y0) * STEP - Y) <= reach for X, Y, reach in spots], axis=0)
+        ours = np.ones(A.shape, bool)
+        for x, y in standing(places, spots) - (x0, y0):
+            if 0 <= y < A.shape[0] and 0 <= x < A.shape[1]:
+                ours[y, x] = False
+        D = laid_back(A, np.minimum(near, nd.distance_transform_edt(ours) * STEP) if not ours.all() else near, spot)
         if not a.write or not D.any():
             print(f"{int((D < 0).sum())} vertices to lay back, by up to {-D.min():.0f}")
             return 0
     elif not a.write or not (found or len(sharp) or len(thin)):
-        return int(bool(len(sharp)) or bool(len(thin)) or bool(len(low)) or any(len(q) >= LEFT for q in found))
+        return int(stair > 0 or bool(len(sharp)) or bool(len(thin)) or bool(len(low)) or any(len(q) >= LEFT for q in found))
     else:
         D = settled(A, near, own)
     after = groups(A + D, near)[1]
@@ -311,7 +380,7 @@ def main(argv: list[str] | None = None) -> int:
     other = sorted({p for c in cells if (p := held.get(c, places[0])) not in places})
     if other:
         print(f"not written: ground that {', '.join(other)} writes; name it in the run")
-    return int(left.any() or len(low) > 0 or any(len(q) >= LEFT for q in after))
+    return int(stair > 0 or left.any() or len(low) > 0 or any(len(q) >= LEFT for q in after))
 
 
 if __name__ == "__main__":
