@@ -6,7 +6,7 @@ what its process tree holds, swap included), less RESERVE; and nothing starts wh
 job is charged its expected peak; a settled long-lived one (a look daemon, its scene loaded) its largest resident size
 of the last ten minutes and the margin. Waiters go by class (what the play machine waits on first), then arrival;
 when the head cannot fit, a job behind it that fits runs, the smallest first, until the head has been passed
-PASS_HEAD_S, after which freed memory is kept for it; for what the play machine waits on, and for a landing (a lane
+PASS_HEAD_S, after which freed memory is kept for it (from any job that is not brief, while every core is in use); for what the play machine waits on, and for a landing (a lane
 check or a push of SMALL_GB at most), it is kept from the first second. A first-class
 job that waits asks every look daemon to finish its call and quit (tools/places/look/daemon.py). Each run's peak
 memory (its whole process tree, what of it is in swap included, sampled every two seconds) is written to the kind's record when it ends.
@@ -698,7 +698,11 @@ def may_run(d: Path, ticket: Path, kind: str, q: list, fits: bool, now: float) -
     # second (2026-12-25: the update's 1.9 GB plan waited 837 s with 1.0 to 1.9 GB free while jobs under 1.5 GB passed
     # it), or that a landing lacks, where the landing is small itself: a large one waits its turn as other work does
     if ranked is None and not ticket.name.startswith("0-"):
-        after = hp == "0" or hp == "1" and landing(head) and not landing(me) and _need(d, head) <= SMALL_GB * GB
+        # while the running jobs already use every core, a start kept back idles nothing: once the head has waited its time no
+        # job takes the memory it lacks, small or not, however long the running ones have still to run (25 December 2026: a
+        # 2.2 GB check stood 58 minutes at the head with 1.5 to 1.9 GB free while jobs under 1.5 GB went by it)
+        full = now - int(ht) / 1e9 > PASS_HEAD_S.get(hp, 600.0) and cpu_charged(d)[0] >= _cores()
+        after = full or hp == "0" or hp == "1" and landing(head) and not landing(me) and _need(d, head) <= SMALL_GB * GB
     if not long_lived(head.get("kind")) and (after or (_need(d, me) > SMALL_GB * GB
                                                        and now - int(ht) / 1e9 > PASS_HEAD_S.get(hp, 600.0))) and world_free(d, q[0][0], head, q)[0] \
             and not _admissible(d, q[0][0], head, q):

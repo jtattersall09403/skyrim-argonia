@@ -547,18 +547,20 @@ class Posed:
         return float(np.mean(got)) if got else 0.0
 
     # derived parts
-    def feet(self, band: float = 48.0, radius: int = 2) -> list[dict]:
+    def feet(self, band: float = 48.0, radius: int = 2, up_to: float | None = None) -> list[dict]:
         """Where the mesh comes lowest: connected cells that are local minima of the underside (within 2 cells), each
-        foot with its middle, height and size in cells, lowest first."""
+        foot with its middle, height and size in cells, lowest first; with `up_to`, only those no higher than it."""
         U = self.under
         if not U.size:
             return []
         V = np.where(np.isnan(U), np.inf, U)
         pad = np.pad(V, radius, constant_values=np.inf)
+        row = np.full((pad.shape[0], V.shape[1]), np.inf)        # the square's lowest: along each row, then down the columns
+        for dj in range(2 * radius + 1):
+            row = np.minimum(row, pad[:, dj:dj + V.shape[1]])
         mn = np.full_like(V, np.inf)
         for di in range(2 * radius + 1):
-            for dj in range(2 * radius + 1):
-                mn = np.minimum(mn, pad[di:di + V.shape[0], dj:dj + V.shape[1]])
+            mn = np.minimum(mn, row[di:di + V.shape[0]])
         m = np.isfinite(V) & (V <= mn + 2.0)
         lab = _label(m)
         out = []
@@ -573,9 +575,11 @@ class Posed:
             cut = np.flatnonzero(np.diff(labs)) + 1
             groups = zip(np.split(ia, cut), np.split(ja, cut))
         for ii, jj in groups:
+            low = round(float(V[ii, jj].min()), 1)
+            if up_to is not None and low > up_to:
+                continue
             x, y = self.cell_xy(ii, jj)
-            z = V[ii, jj]
-            out.append({"at": [round(float(x.mean()), 1), round(float(y.mean()), 1)], "z": round(float(z.min()), 1),
+            out.append({"at": [round(float(x.mean()), 1), round(float(y.mean()), 1)], "z": low,
                         "cells": int(len(ii))})
         out.sort(key=lambda f: f["z"])
         return out

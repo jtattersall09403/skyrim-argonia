@@ -967,6 +967,26 @@ def test_a_daemon_at_the_head_and_a_small_job_never_wait_for_a_drain(tmp_path, m
     assert HL.may_run(tmp_path, q["build_db"], "build_db", entries, True, time.time())
 
 
+def test_no_small_job_takes_the_memory_a_waited_head_lacks_while_every_core_is_in_use(tmp_path, monkeypatch):
+    """25 December 2026, 21:37: `draft check outpost-m13-m65` (2.2 GB) at the head for 58 minutes, 1.7 GB free, 8.2 of 4
+    cores in use; a 0.7 GB job had just been let in."""
+    HL, q = _queue_state(tmp_path, monkeypatch, 6.5)
+    monkeypatch.setattr(HL, "tree_rss", lambda pid: 2.5 * HL.GB if pid == 7 else 0.0)
+    HL.record(tmp_path, "long", 2.5 * HL.GB, run_s=7200.0)      # not due for two hours: no drain of the head's own is
+    (tmp_path / "running" / "1-0-7").write_text(json.dumps({"kind": "long", "pid": 7, "cwd": "/x", "est": 2.5 * HL.GB, "t0": time.time() - 60}))
+    f = tmp_path / "queue" / f"1-{time.time_ns() - 3500 * 10**9:020d}-200"
+    f.write_text(json.dumps({"kind": "places draft check x", "pid": 200, "cwd": "/x", "fixed": 7.0 * HL.GB}))
+    small, entries, now = q["build_db"], HL._entries(tmp_path, "queue"), time.time()
+    monkeypatch.setattr(HL, "cpu_charged", lambda d: (8.2, []))
+    assert not HL.may_run(tmp_path, small, "build_db", entries, True, now)
+    monkeypatch.setattr(HL, "cpu_charged", lambda d: (1.0, []))
+    assert HL.may_run(tmp_path, small, "build_db", entries, True, now)           # a core would stand idle: it passes
+    monkeypatch.setattr(HL, "cpu_charged", lambda d: (8.2, []))
+    monkeypatch.setattr(HL, "light", lambda d, k: False)
+    monkeypatch.setattr(HL, "brief", lambda d, k, raw=None: k == "build_db")
+    assert HL.may_run(tmp_path, small, "build_db", entries, True, now)           # a brief one is gone before room is made
+
+
 def test_a_never_measured_small_script_passes_a_draining_head(tmp_path, monkeypatch):
     """14:40: a 1.1 GB never-measured script waited 13 minutes behind a draining seed-forms head (its need read as
     infinite)."""

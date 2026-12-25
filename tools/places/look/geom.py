@@ -199,7 +199,7 @@ def legs(S) -> list[dict]:
     """The feet a mesh stands on: its lowest places (shape.feet) within FOOT_BAND of its lowest point. A deck's flat
     underside is a local low of the mesh too, high over its posts' feet: it is no foot."""
     low = S.low()
-    return [f for f in S.feet() if low is not None and f["z"] <= low + FOOT_BAND]
+    return S.feet(up_to=low + FOOT_BAND) if low is not None else []
 
 
 def feet_held(S, B: "Boxes", skip: str | None = None) -> set:

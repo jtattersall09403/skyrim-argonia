@@ -2918,12 +2918,20 @@ def _lowest_over(p: dict, height) -> float | None:
     return min(over) if over else None
 
 
-def _rests(p: dict, pieces: dict, skip: str) -> bool:
+def _boxes(pieces: dict) -> tuple[list, np.ndarray, np.ndarray]:
+    """(the pieces' keys, their boxes' low and high corners as posed), each piece posed once however many are asked of it."""
+    from tools.places import shape
+    got = [shape.posed(q) for q in pieces.values()]
+    return list(pieces), np.array([s.lo for s in got], float).reshape(-1, 3), np.array([s.hi for s in got], float).reshape(-1, 3)
+
+
+def _rests(p: dict, boxes: tuple, skip: str, gap: float = 8.0) -> bool:
     """Is the mesh held by another piece: its underside rests on it (a deck, a hearth stone), or it touches it (a Hist
     flower on its trunk, ivy on a wall, a wind chime under an eave)? Only a thing clear of every other is in the air."""
     from tools.places import shape
-    a = shape.posed(p)
-    return any(k != skip and not shape.boxes_apart(a, shape.posed(q), 8.0) for k, q in pieces.items())
+    a, (keys, lo, hi) = shape.posed(p), boxes
+    near = ~(((a.lo - gap) > hi).any(axis=1) | ((lo - gap) > a.hi).any(axis=1))      # shape.boxes_apart, of every piece at once
+    return any(keys[i] != skip for i in np.flatnonzero(near)[:2])
 
 
 def _parity_footing(ctx, built: dict, rows: dict) -> list[str]:
@@ -2937,12 +2945,15 @@ def _parity_footing(ctx, built: dict, rows: dict) -> list[str]:
         g = None
     bad = []
     pieces = {r["fk"]: _piece(r) for _row, r in ext if r.get("bounds") and not is_marker(r)}
+    boxes = None
     for row, r in ext:
         x, y, z = r["pos"]
         if g is not None and (row.get("seat") or {}).get("mode") == "free" and r["fk"] in pieces \
                 and r.get("base_type") not in ("LIGH",):
             over = _lowest_over(pieces[r["fk"]], g)
-            if over is not None and over > FREE_TOL and not _rests(pieces[r["fk"]], pieces, r["fk"]):
+            if over is not None and over > FREE_TOL:
+                boxes = boxes or _boxes(pieces)
+            if over is not None and over > FREE_TOL and not _rests(pieces[r["fk"]], boxes, r["fk"]):
                 bad.append(f"{row['id']}: seat free, its mesh's lowest foot {say(over, signed=True)} over the ground "
                            f"with nothing under it")
         if r.get("base_type") == "DOOR" and not row.get("src") and not is_marker(r) and (r.get("door") or is_load_door(r)):
