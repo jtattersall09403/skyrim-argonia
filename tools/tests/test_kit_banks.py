@@ -1,7 +1,12 @@
 """A cliff of land at a kit city's foot graded back to a bank (tools/places/kit_banks.py)."""
+import json
+
 import numpy as np
+import pytest
 
 from tools.places import kit_banks as B
+from tools.places import kit_ends as E
+from tools.places import kit_land as L
 
 
 def cliff():
@@ -58,9 +63,136 @@ def test_a_thin_low_strip_between_two_waters_goes_under_and_an_island_or_a_quay_
     A[30:38, 5] = 16.0
     near[30:38, 5] = 0.0                                 # a quay's own ground
     A[2, 30:38] = 8.0                                    # the province's own strip
-    ours = np.ones(A.shape, bool)
-    ours[:4] = False
-    D = B.slivers(A, near, ours)
+    own = np.full(A.shape, -100.0)                       # the province's ground: water, but for that strip
+    own[:4] = A[:4]
+    D = B.slivers(A, near, own)
     now = A + D
     assert D.max() <= 0 and (now[6:19, 10:12] < B.WATER).all() and all(now[25 + k, 20 + k] < B.WATER for k in range(10))
     assert (D[6:9, 26:30] == 0).all() and (D[30:38, 5] == 0).all() and (D[:4] == 0).all()
+
+
+def dyke():
+    """The province's own shore: a dyke one vertex wide and 80 high (Ysan's), one two wide, a spike; a mound with a crest on it."""
+    A = np.full((60, 60), -56.0)
+    A[10:30, 12], A[10:30, 24:26], A[45, 12] = 80.0, 120.0, 200.0
+    A[36:56, 36:56] = 24.0
+    A[38:54, 37] = 160.0
+    return A, np.full(A.shape, 900.0)
+
+
+def low(A, own):
+    return B.strips(A) & (A < np.minimum(own, B.CREST))
+
+
+def test_a_crest_of_the_provinces_own_is_worn_and_none_of_it_goes_under():
+    A, near = dyke()
+    assert B.crests(A, near)[1][10:30, 12].any()
+    now = A + B.shore(A, near, A)
+    assert ((now >= 0) == (A >= 0)).all() and (now <= A).all()
+    assert not B.crests(now, near)[1].any() and not low(now, A).any()
+    assert not B.shore(now, near, A).any()                       # a second run changes nothing
+
+
+def test_a_cliffs_foot_that_is_a_strip_is_graded_and_stays_dry():
+    A, near = cliff()
+    A[:, 40:] = -60.0
+    A[20:40, 45] = 900.0                                         # a wall of land one vertex wide off the hill
+    now = A + B.shore(A, near, A, B.groups(A, near)[0])
+    assert ((now >= 0) == (A >= 0)).all() and not low(now, A)[near < B.REACH].any()
+
+
+def test_a_strip_our_own_rows_raised_goes_back_under_and_the_ground_beside_it_stays():
+    own, near = dyke()
+    A = own.copy()
+    A[10:30, 16] = 72.0                                          # raised out of the province's water, and a crest too
+    now = A + B.shore(A, near, own)
+    assert (now[10:30, 16] < 0).all() and ((now >= 0) == (own >= 0)).all()
+    assert not B.shore(now, near, own).any()
+
+
+def test_a_strip_an_earlier_run_wore_low_is_told_and_left_dry():
+    own, near = dyke()
+    A = own.copy()
+    A[10:30, 12] = 8.0
+    assert B.worn_low(A, near, own)[12:28, 12].all() and (A + B.shore(A, near, own))[10:30, 12].min() == 8.0
+
+
+@pytest.fixture
+def place(tmp_path, monkeypatch):
+    """A place on the made-up shore, whose one row raised a strip out of the water; -> (its land.jsonl, the province)."""
+    own, near = dyke()
+    f = tmp_path / "newworld/places/p/land.jsonl"
+    f.parent.mkdir(parents=True)
+    f.write_text(json.dumps({"cell": [0, 0], "verts": [[r, 16, 128.0] for r in range(10, 30)], "by": "kit", "why": "k"}) + "\n")
+
+    def ground(places):
+        A = own.copy()
+        for (x, y), d in L.patched(places)[0].items():
+            A[y, x] += d
+        return A, near, 0, 0, {c: "p" for c in ((0, 0), (0, 1), (1, 0), (1, 1))}
+    for m in (B, L):
+        monkeypatch.setattr(m, "ROOT", tmp_path)
+    monkeypatch.setattr(B, "ground", ground)
+    monkeypatch.setattr(B, "water", lambda: 0.0)
+    monkeypatch.setattr(B.K, "rows_of", lambda p: [])
+    return f, own
+
+
+def rows(f):
+    return [json.loads(ln) for ln in f.read_text().splitlines()]
+
+
+def crossings(f, own):
+    return L.crossings(rows(f), lambda x, y: own[y, x], lambda x, y: 0.0)
+
+
+def test_the_run_writes_what_the_draft_check_passes_and_a_second_run_writes_nothing(place):
+    f, own = place
+    assert B.main(["p", "--write"]) == 0
+    first = f.read_text()
+    assert len(rows(f)) > 1 and not crossings(f, own)
+    assert B.main(["p", "--write"]) == 0 and f.read_text() == first
+
+
+def test_the_run_writes_nothing_where_a_vertex_would_cross(place, monkeypatch):
+    f, own = place
+    before, shore = f.read_text(), B.shore
+    monkeypatch.setattr(B, "shore", lambda *a: np.where(own == 80.0, -120.0, shore(*a)))        # main's tool: the dyke sunk
+    with pytest.raises(SystemExit, match="cross the waterline"):
+        B.main(["p", "--write"])
+    assert f.read_text() == before
+
+
+def test_the_one_rule_of_the_waterline():
+    """A vertex is judged from the kit's ground to the ground with every row on it."""
+    def judged(own, *rows):
+        got = L.crossings([{"cell": [0, 0], "verts": [[3, 2, d]], "by": by, "why": why} for by, why, d in rows],
+                          lambda x, y: own, lambda x, y: 0.0)
+        return [(a, b) for _, _, a, b in got]
+    assert judged(80.0, ("agent", B.WHY, -120.0)) == [(80.0, -40.0)]                      # Ysan's vertex
+    assert judged(80.0, ("agent", B.WHY, -64.0), ("agent", L.WHY, -56.0)) == [(80.0, -40.0)]     # two rows, neither alone
+    assert judged(80.0, ("agent", L.WHY, -120.0)) and judged(80.0, ("agent", "by hand", -120.0))
+    assert not judged(80.0, ("kit", "k", -120.0)) and not judged(80.0, ("agent", B.WHY, -72.0))  # a harbour the kit dug; a bank
+    assert not judged(-40.0, ("kit", "k", 56.0), ("agent", B.WHY, -56.0))                 # raised by the kit, taken back
+    assert judged(-40.0, ("kit", "k", 56.0), ("agent", "by hand", -56.0))
+    assert not judged(-40.0, ("agent", E.WHY, 80.0)) and judged(-40.0, ("agent", "by hand", 80.0))
+    assert not judged(-40.0, ("agent", E.WHY, 56.0), ("agent", B.WHY, -56.0))
+    assert not L.crossings([{"cell": [0, 0], "verts": [[3, 2, -90.0]]}], lambda x, y: None, lambda x, y: 0.0)
+
+
+def test_land_under_paving_stops_at_the_water_where_the_province_is_dry():
+    """The land under low paving at the shore went down to -8 beside the water."""
+    P = np.array([[x, y, 2.0] for x in range(0, 257, 32) for y in range(0, 257, 32)], float)
+    own = lambda x, y: 40.0  # noqa: E731
+    assert min(40.0 + d for d in L.lowered(P, own)[0].values()) < 0
+    change, over = L.lowered(P, own, floor=L.dry_floor(own, own, 0.0))
+    assert over and {40.0 + d for d in change.values()} == {0.0}
+    sea = lambda x, y: -40.0  # noqa: E731
+    assert min(40.0 + d for d in L.lowered(P, own, floor=L.dry_floor(sea, own, 0.0))[0].values()) < 0     # ground the kit raised
+
+
+def test_a_yards_ground_is_raised_but_water_in_it_is_not_raised_dry():
+    X = Y = np.array([0.0, 128.0])
+    at = lambda x, y: -40.0 if x else 8.0  # noqa: E731
+    up = L.levelled((-10, -10, 200, 200), X, Y, np.full((2, 2), 80.0), np.ones((2, 2)), at, 0.0)
+    assert up == {(0, 0): 72.0, (0, 1): 72.0}

@@ -8,7 +8,8 @@ against the stone. Every step between two neighbouring vertices that a kit model
 has climbed where it meets the model. Over LIMIT it is a spike. --write lowers the vertex behind the wall, by the least
 that brings the climb under LIMIT, where the ground round it is all covered by the kit (a road's bed, a floor) and nobody
 can see it go; where it is open ground it is left and listed, for the wall's own ground to be drawn right. No step is made
-steeper than the game's land record holds, 1,016 units between two vertices, and one that is steeper is graded. Exit 1 while a spike is left."""
+steeper than the game's land record holds, 1,016 units between two vertices, and one that is steeper is graded. No dry
+ground goes under the water, where a climb does not show, and no water is raised dry. Exit 1 while a spike is left."""
 from __future__ import annotations
 
 import argparse
@@ -110,8 +111,13 @@ def beside(Z: np.ndarray) -> np.ndarray:
     return np.max([P[:-2, 1:-1], P[2:, 1:-1], P[1:-1, :-2], P[1:-1, 2:]], 0)
 
 
-def graded(Z: np.ndarray) -> np.ndarray:
-    """The land with every vertex raised that stands lower under a neighbour than the land record holds (kit_land.MOST)."""
+def graded(Z: np.ndarray, water: float = -1e9) -> np.ndarray:
+    """The land with every vertex raised that stands lower under a neighbour than the land record holds (kit_land.MOST).
+    A vertex under the water stays there: what is too high beside it comes down instead."""
+    top = np.where(Z < water, water - 8, np.inf)              # the highest each may stand, a step of MOST more for each one away
+    while ((near := -beside(-top) + L.MOST) < top).any():
+        top = np.minimum(top, near)
+    Z = np.minimum(Z, top)
     while (low := np.ceil((beside(Z) - L.MOST) / 8) * 8 > Z).any():
         Z = np.where(low, np.ceil((beside(Z) - L.MOST) / 8) * 8, Z)
     return Z
@@ -120,7 +126,7 @@ def graded(Z: np.ndarray) -> np.ndarray:
 def lowered(Z: np.ndarray, x0: int, y0: int, solid, water: float = -1e9) -> tuple[dict, list, int]:
     """({vertex: units down, in the land's 8-unit steps}, the spikes that stay, how many there were)"""
     was, memo, first = Z, {}, 0
-    Z = graded(Z.copy())
+    Z = graded(Z.copy(), water)
     for turn in range(12):
         got = spikes(Z, x0, y0, solid, water)
         first = first or len(got)
@@ -132,6 +138,8 @@ def lowered(Z: np.ndarray, x0: int, y0: int, solid, water: float = -1e9) -> tupl
             y, x = v[1] - y0, v[0] - x0
             most = beside(Z[max(y - 1, 0):y + 2, max(x - 1, 0):x + 2])[min(y, 1), min(x, 1)] - L.MOST       # no lower than the land record holds
             new = float(max(np.floor((zu + LIMIT * .6 / t) / 8), np.ceil(most / 8)) * 8)
+            if zv >= water:
+                new = max(new, water)                          # from under the water a climb to its height never shows
             if new >= zv:
                 continue
             if (v, new) not in memo:

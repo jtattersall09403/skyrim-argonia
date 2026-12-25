@@ -6,7 +6,8 @@ Every upward face of the city's paving (its yards, lanes, squares and streets) i
 it read both ways its square may be split. Land less than 4 units under the paving, or over it, shows through as a patch
 of earth or is walked on in the paving's stead. --write lowers the vertices round each such spot by the least that puts
 the land under and never deeper than the paving there, on the land's own 8-unit step, as rows `by: "agent"` of the place that already writes the cell (the
-first place named where none does); it never raises. Exits 1 while a spot is left.
+first place named where none does); it never raises, and it takes no dry ground of the province's own under the water
+(`crossings`, the draft check's rule). Exits 1 while a spot is left.
 
 The heights are the world's own land. A clone that has none (a cloud session's) reads tools/cloud_data/land/<place>.npz, the
 same heights for the cells round the place, and stops at any vertex outside them.
@@ -78,12 +79,14 @@ def weights(P: np.ndarray) -> list[tuple[np.ndarray, np.ndarray]]:
     return [(g[:, None] + a, wa), (g[:, None] + b, wb)]
 
 
-def lowered(P: np.ndarray, height, clear: float = CLEAR) -> tuple[dict, int]:
-    """({(gx, gy): change in units, a multiple of 8}, points the land stood over) that puts `height(gx, gy)` under P."""
+def lowered(P: np.ndarray, height, clear: float = CLEAR, floor=None) -> tuple[dict, int]:
+    """({(gx, gy): change in units, a multiple of 8}, points the land stood over) that puts `height(gx, gy)` under P, no
+    vertex lower than `floor(gx, gy)`."""
     W = weights(P)
     V = np.concatenate([w[0].reshape(-1, 2) for w in W])
     keys, back = np.unique(V, axis=0, return_inverse=True)
     was = np.array([height(int(x), int(y)) for x, y in keys], float)
+    least = np.array([floor(int(x), int(y)) if floor else -np.inf for x, y in keys], float)
     n = len(P)
     I = [back.ravel()[i * 3 * n:(i + 1) * 3 * n].reshape(n, 3) for i in range(2)]   # noqa: E741
     z, over = was.copy(), np.zeros(n, bool)
@@ -95,25 +98,25 @@ def lowered(P: np.ndarray, height, clear: float = CLEAR) -> tuple[dict, int]:
             if not turn:
                 over |= k
             # no vertex goes deeper than the paving itself asks: a bed just under it, never a pit beside it
-            room = (z[i][k] - P[k, 2:] + clear).clip(0)
+            room = np.minimum(z[i][k] - P[k, 2:] + clear, z[i][k] - least[i][k]).clip(0)
             q = w[k] * (room > 0)
             step = np.minimum(e[k, None] * q / (q ** 2).sum(1, keepdims=True).clip(1e-12), room)
             np.maximum.at(worst, i[k].ravel(), step.ravel())
         if not worst.any():
             break
         z -= worst
-    d = np.floor((z - was + 1e-6) / 8) * 8
+    d = np.maximum(np.floor((z - was + 1e-6) / 8) * 8, np.ceil((least - was) / 8) * 8)
     return {tuple(map(int, k)): float(x) for k, x in zip(keys, d) if x < 0}, int(over.sum())
 
 
-def patched(places: list[str], root: Path | None = None) -> tuple[dict, dict]:
+def patched(places: list[str], root: Path | None = None, by: str | None = None) -> tuple[dict, dict]:
     """({vertex: every place's change there, the first place named speaking first}, {cell: (the place that writes it, its
-    rows' changes)}): a cell's ground is written by one place alone (draft check, landshare)"""
+    rows' changes)}): a cell's ground is written by one place alone (draft check, landshare). `by`: only the rows that say so."""
     from tools.places.build import jsonl, summed_land
     total, cells, root = {}, {}, root or ROOT / "newworld" / "places"
     names = [d.name for d in sorted(root.iterdir())]
     for p in [*places, *(n for n in names if n not in places)]:
-        for (cx, cy), verts in summed_land(jsonl(root / p / "land.jsonl")).items():
+        for (cx, cy), verts in summed_land([r for r in jsonl(root / p / "land.jsonl") if by in (None, r.get("by"))]).items():
             cells.setdefault((cx, cy), (p, verts))
             for (row, col), dz in verts.items():
                 total.setdefault((cx * 32 + col, cy * 32 + row), dz)
@@ -189,14 +192,58 @@ def water() -> float:
     return next(iter(at.values()))
 
 
-def levelled(box: tuple[float, float, float, float], X, Y, Z, W, height) -> dict:
-    """{vertex: units up} to the kit's ground (LAND.npz) inside the box, where the kit gives one whole and ours is lower."""
+def dry_floor(province, height, sea: float):
+    """`floor(x, y)`: the lowest a tool may take a vertex. The water's height where the province's own ground stands dry and
+    still does; no limit where the water is the province's own or the kit's (a harbour it dug)."""
+    return lambda x, y: sea if province(x, y) >= sea and height(x, y) >= sea else -np.inf
+
+
+def crossings(rows: list[dict], province, water) -> list[tuple]:
+    """[(cell, (row, column), from, to)] of the vertices that these rows of one land.jsonl take across the waterline: the one
+    rule of the draft check (section 8) and of every tool that writes a kit place's ground. The kit's own rows (`by: "kit"`)
+    lay land and water by design, so a vertex is judged from the ground they leave to the ground with all the rows on it.
+    Two crossings are right: ground the kit raised out of the province's own water, taken back under it by kit_banks or
+    kit_land; and the land that a kit road's end was given (kit_ends). `province(x, y)`: the height of a vertex with no row
+    on it, None where there is no land; `water(x, y)`: the water's height there, None where there is none."""
+    from tools.places import kit_banks, kit_ends
+    from tools.places.build import summed_land
+    kit, ours, whys, out = summed_land([r for r in rows if r.get("by") == "kit"]), [r for r in rows if r.get("by") != "kit"], defaultdict(set), []
+    for r in ours:
+        for row, col, _ in r["verts"]:
+            whys[tuple(r["cell"]), (row, col)].add(r.get("why"))
+    for (cx, cy), verts in summed_land(ours).items():
+        for (row, col), dz in sorted(verts.items()):
+            x, y = cx * 32 + col, cy * 32 + row
+            own, w = province(x, y), water(x, y)
+            if own is None or w is None:
+                continue
+            was = own + kit.get((cx, cy), {}).get((row, col), 0.0)
+            if (was < w) == (was + dz < w):
+                continue
+            why = whys[(cx, cy), (row, col)]
+            if (own < w and why & {kit_banks.WHY, WHY}) if was >= w else kit_ends.WHY in why:
+                continue
+            out.append(((cx, cy), (row, col), was, was + dz))
+    return out
+
+
+def refuse_crossings(before: list[dict], new: list[dict], province, sea: float) -> None:
+    """Stop, with nothing written, where the new rows take a vertex across the waterline that the rows before did not."""
+    old = {(c, v) for c, v, _, _ in crossings(before, province, lambda x, y: sea)}
+    if bad := [f for f in crossings([*before, *new], province, lambda x, y: sea) if f[:2] not in old]:
+        raise SystemExit(f"nothing written: {len(bad)} vertices would cross the waterline, which the draft check refuses: "
+                         + "; ".join(f"cell {c[0]},{c[1]} vertex {v[0]},{v[1]} from {a:.0f} to {b:.0f}" for c, v, a, b in bad[:10]))
+
+
+def levelled(box: tuple[float, float, float, float], X, Y, Z, W, height, sea: float = -np.inf) -> dict:
+    """{vertex: units up} to the kit's ground (LAND.npz) inside the box, where the kit gives one whole and ours is lower;
+    ground under the water (`sea`) is never raised dry."""
     (a, b), (c, d) = ((min(p), max(p)) for p in ((box[0], box[2]), (box[1], box[3])))
     out = {}
     for j, i in zip(*np.nonzero(np.outer((Y >= c) & (Y <= d), (X >= a) & (X <= b)) & (W >= .999))):
         v = int(X[i]) // STEP, int(Y[j]) // STEP
         up = round((float(Z[j, i]) - height(*v)) / 8) * 8.
-        if up > 0:
+        if up > 0 and not height(*v) < sea <= height(*v) + up:
             out[v] = up
     return out
 
@@ -226,9 +273,11 @@ def patched_alone(place: str, root: Path | None = None) -> set:
             summed_land(jsonl((root or ROOT / "newworld" / "places") / place / "land.jsonl")).items() for row, col in verts}
 
 
-def record(places: list[str], change: dict, total: dict, held: dict, why: str, height=None) -> None:
+def record(places: list[str], change: dict, total: dict, held: dict, why: str, height=None, sea: float | None = None) -> None:
     """`change` ({vertex: units}) added to land.jsonl, each cell in the file of the place that writes it already. Nothing
-    is written while a vertex it moves stands steeper to a neighbour than the land record holds: that stops every build."""
+    is written while a vertex it moves stands steeper to a neighbour than the land record holds: that stops every build;
+    nor while one crosses the waterline against the draft check's rule (`crossings`). `sea`: the water's height."""
+    from tools.places.build import jsonl
     at = height or ground(total, places)
     if bad := too_steep(lambda x, y: at(x, y) + change.get((x, y), 0.0), change):
         raise SystemExit(f"nothing written: {len(bad)} steps of land over the {MOST:.0f} units the land record holds, so no place "
@@ -243,11 +292,14 @@ def record(places: list[str], change: dict, total: dict, held: dict, why: str, h
                 more = total.get((x, y), 0.0) + d - own.get(v, 0.0)
                 if more:
                     cells[p][cx, cy].append([*v, more])
-    for p, by in cells.items():
+    rows = {p: [{"cell": list(c), "verts": sorted(v), "by": "agent", "why": why} for c, v in sorted(by.items())] for p, by in cells.items()}
+    sea = water() if sea is None else sea
+    for p, new in rows.items():
+        refuse_crossings(jsonl(ROOT / "newworld" / "places" / p / "land.jsonl"), new, lambda x, y: at(x, y) - total.get((x, y), 0.0), sea)
+    for p, by in rows.items():
         f = ROOT / "newworld" / "places" / p / "land.jsonl"
         text = f.read_text() if f.exists() else ""
-        f.write_text(text + "".join(json.dumps({"cell": list(c), "verts": sorted(v), "by": "agent", "why": why},
-                                               separators=(",", ":")) + "\n" for c, v in sorted(by.items())))
+        f.write_text(text + "".join(json.dumps(r, separators=(",", ":")) + "\n" for r in by))
         print(p, len(by), "cells")
 
 
@@ -265,14 +317,18 @@ def main(argv: list[str] | None = None) -> int:
         if not a.land:
             ap.error("--level needs --land")
         z = np.load(a.land)
-        up = levelled(a.level, z["x"], z["y"], z["z"], z["weight"], ground(total, places))
+        up = levelled(a.level, z["x"], z["y"], z["z"], z["weight"], ground(total, places), water())
         print(f"{len(up)} vertices to raise, by up to {max(up.values(), default=0):.0f} units")
         if a.write and up:
             record(places, up, total, held, LEVEL)
             total, held = patched(places)
     P = paving(places)
-    change, n = lowered(P, ground(total, places))
-    print(f"{len(P)} points of paving; the land over it at {n}; {len(change)} vertices to lower, by up to {-min(change.values(), default=0):.0f} units")
+    at, sea = ground(total, places), water()
+    floor = dry_floor(ground({}, places), at, sea)
+    change, n = lowered(P, at, floor=floor)
+    held_up = sum(at(*v) + d == floor(*v) for v, d in change.items())
+    print(f"{len(P)} points of paving; the land over it at {n}; {len(change)} vertices to lower, by up to {-min(change.values(), default=0):.0f} units"
+          + f"; {held_up} of them stop at the water's height, where the kit's own ground must go under if paving lies lower" * bool(held_up))
     if a.write and change:
         record(places, change, total, held, WHY)
     return bool(n)

@@ -323,25 +323,20 @@ def _check(place_id: str, bundles: Path, places: Path, gives: list | None, mode:
         if not (pdir / "spaces" / sid / "space.json").exists():
             bad.append(f"door {d['id']} leads to {sid}, which is not drafted")
 
-    # 8. land patches: small, bounded, never across the waterline (the kit's delta apart)
+    # 8. land patches: small, bounded, never across the waterline (kit_land.crossings, the rule the kit's ground tools write by)
     G0 = Ground.load(grd.path)
-    G0.apply_patches([p for p in land if p.get("by") == "kit"])      # a row of ours is laid on the ground the kit's own rows made
     points = 0
-    from tools.places import kit_banks, kit_ends, kit_land
-    paved = (kit_ends.WHY, kit_land.WHY, kit_banks.WHY) if place.get("kit") else ()   # brought to the kit's paving; a shard at the shore taken under
+    from tools.places import kit_land
     for p in land:
-        cx, cy = p["cell"]
         bound = land_bound(p, place)
         for row, col, dz in p["verts"]:
             points += 1
             if abs(dz) > bound + 0.5:
                 bad.append(f"land patch at cell {p['cell']} ({row},{col}) changes the ground by {dz:.0f} (bound {bound:.0f})")
-            gx, gy = cx * 32 + col, cy * 32 + row
-            h0 = G0.vertex(gx, gy)
-            w = G0.water(gx * 128.0, gy * 128.0)
-            if p.get("by") != "kit" and p.get("why") not in paved and h0 is not None and w is not None and (h0 < w) != (h0 + dz < w):
-                # the kit's delta lays land and water by design (its quays, canals and moats)
-                bad.append(f"land patch at cell {p['cell']} ({row},{col}) moves the ground across the waterline")
+    # at a kit place each vertex with all its rows, which are written over one another; elsewhere each row on its own
+    for rows in [land] if place.get("kit") else [[p] for p in land]:
+        bad += [f"land patch at cell {list(c)} ({row},{col}) moves the ground across the waterline, from {was:.0f} to {now:.0f}"
+                for c, (row, col), was, now in kit_land.crossings(rows, G0.vertex, lambda x, y: G0.water(x * 128.0, y * 128.0))]
     from tools.places.draft import landshare                # one value per vertex across places; the kit edge's feather
     others = landshare.neighbours(place_id, places, land)
     mine, intake = landshare.clashes(place_id, land, others)
