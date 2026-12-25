@@ -1,0 +1,270 @@
+{
+ "place_id": "outpost-29-m66",
+ "about": "Marshgate Watch's people as world facts (person, household, person_note tables; tools/newworld/stockdb.py). Placement (bed, work, routine) stays in newworld/places/outpost-29-m66/people.jsonl under the same ids. All four sleep in the reed house over the gap. The sergeant is House Cardruhn 2's and Jaxeel is the warden of Bramman's Brethren 8.",
+ "guard_body": "garrison",
+ "guard_name": "Warden",
+ "cast_from": "",
+ "households": [
+  {
+   "id": "outpost-29-m66.household.exterior",
+   "home_space": "exterior",
+   "name": null
+  }
+ ],
+ "people": [
+  {
+   "id": "outpost-29-m66.7TM2QXKD4N8VBR0HJ5WGE3SCYA",
+   "name": "Tarneeth",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "outpost-29-m66.household.exterior",
+    "role": "head"
+   },
+   "role": "guard",
+   "trade": "sergeant of the wardens at Marshgate Watch",
+   "wealth": "W3",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "His grandmother swam under this hedge with a shackle on one ankle and got to the other side. He asked for the post, and he has turned down two better ones since. He has written to the captain at Fort Thornmoth about one of his own wardens and a guard at the fort who takes pay for a covered cart, and the letter is still locked in the chest.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:outpost-29-m66/people",
+      "place_note:outpost-29-m66/present",
+      "place_note:outpost-29-m66/history"
+     ]
+    },
+    {
+     "aspect": "news",
+     "text": "Covered carts come down from the salt pans at Coldbrine a few times in a month, and the fort has waved them through before they reach him. The carters say that it is salt. Salt does not need four guards.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:outpost-29-m66/present"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "outpost-29-m66.K9R4ZHB6PYT1MVN3XQ7DWJ2F8C",
+     "kind": "rival-of"
+    }
+   ],
+   "factions": [
+    {
+     "faction": "The Archwardens",
+     "rank": 2
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a sergeant with years at the post",
+   "personality": {
+    "situation": "he knows which of his wardens is taking money and has not told him so, because he wants the guard at the fort caught as well",
+    "attitude": "civil",
+    "cares": "the letter in the chest; the hedge, which he will not have cut or cleaned; what is under the covers of the carts from Coldbrine",
+    "register": "plain",
+    "why": "an honest man who has put off a hard thing for a month and is ashamed of it",
+    "ties": [
+     {
+      "who": "Jaxeel",
+      "how": "his warden, whom he taught the work and now watches"
+     }
+    ]
+   }
+  },
+  {
+   "id": "outpost-29-m66.K9R4ZHB6PYT1MVN3XQ7DWJ2F8C",
+   "name": "Jaxeel",
+   "sex": "male",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "outpost-29-m66.household.exterior",
+    "role": "levy"
+   },
+   "role": "guard",
+   "trade": "warden at the bar of Marshgate Watch from noon to midnight",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "The smugglers pay him to be looking at the road when a boat goes under the bridge. He sinks the money in a box at the foot of the knotted rope and has spent none of it. He began after a bad season for his mother's eel traps, and that was three years ago.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:outpost-29-m66/present",
+      "place_note:outpost-29-m66/people"
+     ]
+    },
+    {
+     "aspect": "relationships",
+     "text": "The sergeant taught him to stand a watch, and has stopped joking with him.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:outpost-29-m66/present"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "outpost-29-m66.7TM2QXKD4N8VBR0HJ5WGE3SCYA",
+     "kind": "works-for"
+    }
+   ],
+   "factions": [
+    {
+     "faction": "The Archwardens",
+     "rank": 1
+    }
+   ],
+   "age_band": "grown",
+   "age_band_why": "a working adult",
+   "personality": {
+    "situation": "he takes the smugglers' money and has seen that the sergeant is watching him",
+    "attitude": "warm",
+    "cares": "keeping the sergeant's good opinion, and the box at the foot of the rope",
+    "register": "plain",
+    "why": "easy company, quick with a joke, and frightened underneath it",
+    "ties": [
+     {
+      "who": "Tarneeth",
+      "how": "the sergeant, who taught him the work and whom he is lying to"
+     }
+    ]
+   }
+  },
+  {
+   "id": "outpost-29-m66.C3WJ8NF5RAE0KXQ2TB6YHV9MGD",
+   "name": "Chuna-Lei",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "outpost-29-m66.household.exterior",
+    "role": "levy"
+   },
+   "role": "guard",
+   "trade": "warden at the bar of Marshgate Watch from midnight to noon",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She has the bar from midnight and has done two turns here in a row. A new warden is on his way from the fort to take her place, and she is going home to her village to lay her eggs by its tree.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:outpost-29-m66/people"
+     ]
+    },
+    {
+     "aspect": "news",
+     "text": "Pip-Tzar comes down from Fort Thornmoth next week for his first turn here. She has heard that he has packed already.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:outpost-29-m66/people"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "outpost-29-m66.D6VQ1YGS9HK4PTZ7NRC3BXM5WE",
+     "kind": "friend-of"
+    }
+   ],
+   "factions": [
+    {
+     "faction": "The Archwardens",
+     "rank": 1
+    }
+   ],
+   "age_band": "young",
+   "age_band_why": "she goes home to lay her first eggs",
+   "personality": {
+    "situation": "this is her last week at the post, and she goes home when Pip-Tzar comes",
+    "attitude": "curt",
+    "cares": "her own village's tree; a quiet last week; the knotted rope, which is wet on some mornings when nobody has been down it",
+    "register": "plain",
+    "why": "tired of the night watch and counting off her last days, but she sees more than she says",
+    "ties": [
+     {
+      "who": "Dezeem",
+      "how": "a friend, who saves her the first bowl at noon"
+     }
+    ]
+   }
+  },
+  {
+   "id": "outpost-29-m66.D6VQ1YGS9HK4PTZ7NRC3BXM5WE",
+   "name": "Dezeem",
+   "sex": "female",
+   "race": "ArgonianRace",
+   "culture_id": "crimson-red",
+   "household": {
+    "id": "outpost-29-m66.household.exterior",
+    "role": "levy"
+   },
+   "role": "guard",
+   "trade": "warden of Marshgate Watch, who cooks and catches the crabs",
+   "wealth": "W2",
+   "level": null,
+   "status": "alive",
+   "tier": "AGENT_INVENTED",
+   "notes": [
+    {
+     "aspect": "backstory",
+     "text": "She has been at the post longer than any of them and does the cooking. She feels for crabs among the roots in the channel, and hangs a wet cloth over any shackle that she has to work beside. The spare mat was her idea.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:outpost-29-m66/people",
+      "place_note:outpost-29-m66/economy",
+      "place_note:outpost-29-m66/history"
+     ]
+    },
+    {
+     "aspect": "news",
+     "text": "The bread from Arorha was two days late, because the boy who brings it saw a crocodile lying across the shore road by the lake and waited for it to go.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "place_note:outpost-29-m66/economy",
+      "place_note:outpost-29-m66/dangers"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "to": "outpost-29-m66.C3WJ8NF5RAE0KXQ2TB6YHV9MGD",
+     "kind": "friend-of"
+    }
+   ],
+   "factions": [
+    {
+     "faction": "The Archwardens",
+     "rank": 1
+    }
+   ],
+   "age_band": "elder",
+   "age_band_why": "longest at the post",
+   "personality": {
+    "situation": "she cooks for whoever comes up the stair and is short of bread this week",
+    "attitude": "warm",
+    "cares": "that nobody who climbs the stair goes down it hungry; the crabs; the dead who swam under the hedge",
+    "register": "plain",
+    "why": "kind, slow and hard to shock",
+    "ties": [
+     {
+      "who": "Chuna-Lei",
+      "how": "a friend, whom she will miss when she goes home"
+     }
+    ]
+   }
+  }
+ ]
+}
