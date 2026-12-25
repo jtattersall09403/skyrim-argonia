@@ -151,3 +151,4 @@
 {"t": "cmd", "place": "ysan", "verb": "draft", "sub": "", "kind": "editing", "start": 1798161618.05, "end": 1798162053.21, "secs": 435.2, "rc": 1, "queue": 0.0, "depth": 0, "job": "", "pass": "p1798115479", "args": "check ysan", "counts": {}}
 {"t": "cmd", "place": "ysan", "verb": "draft-bundle", "sub": "", "kind": "other", "start": 1798162147.8, "end": 1798162161.62, "secs": 13.8, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1798115479", "args": "ysan", "counts": {}}
 {"t": "cmd", "place": "ysan", "verb": "stock", "sub": "", "kind": "content", "start": 1798162164.98, "end": 1798162168.84, "secs": 3.9, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1798115479", "args": "classify ysan", "counts": {}}
+{"t": "cmd", "place": "ysan", "verb": "promises", "sub": "", "kind": "checking", "start": 1798162954.79, "end": 1798162969.43, "secs": 14.6, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1798115479", "args": "ysan --check", "counts": {}}
