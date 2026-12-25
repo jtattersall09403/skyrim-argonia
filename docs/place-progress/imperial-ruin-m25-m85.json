@@ -1,7 +1,7 @@
 {
  "place": "imperial-ruin-m25-m85",
- "at": "2026-12-25T19:41:24Z",
- "by": "people-and-talk",
+ "at": "2026-12-25T23:13:35Z",
+ "by": "the furnishing owner",
  "items": {
   "rooms": {
    "pct": 90,
@@ -11,9 +11,8 @@
   },
   "furnishing": {
    "pct": 90,
-   "why": "the WatchCellar furnished to its use, outdoors dressed",
-   "from": "newworld/places/imperial-ruin-m25-m85/STATE.md",
-   "at": "2026-12-25T02:29:44Z"
+   "why": "its one room, the watch cellar, covers 17 % of its floor and uses 63 % of its walls: over nine tenths of Skyrim's cellars (18 and 40)",
+   "at": "2026-12-25T23:13:35Z"
   },
   "people": {
    "pct": 100,
@@ -40,8 +39,9 @@
   },
   "ground": {
    "pct": 100,
-   "why": "ground, track and shore",
-   "at": "2026-12-25T11:42:33Z"
+   "why": "the road's ground taken in, one point lowered under it; the bank by the viaduct as it was",
+   "from": "newworld/places/imperial-ruin-m25-m85/land.jsonl:1",
+   "at": "2026-12-25T23:08:13Z"
   },
   "records": {
    "pct": 100,
@@ -57,9 +57,9 @@
   },
   "build": {
    "pct": 100,
-   "why": "all 27 built checks green on build 12, the walking mesh with them",
-   "from": "~/.argonia/jobs/pd25-chk2.log",
-   "at": "2026-12-25T19:41:24Z"
+   "why": "draft check 11 of 11 findings cured (the bank under its plants put back), 27 of 27 built checks on the last build; built again now on the new road",
+   "from": "newworld/places/imperial-ruin-m25-m85/land.jsonl:1",
+   "at": "2026-12-25T23:08:13Z"
   },
   "routines": {
    "pct": 100,

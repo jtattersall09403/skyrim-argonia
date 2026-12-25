@@ -1,6 +1,6 @@
 {
  "place": "tsonac",
- "at": "2026-12-25T22:44:47Z",
+ "at": "2026-12-25T23:13:49Z",
  "by": "the furnishing owner",
  "items": {
   "outside": {
@@ -39,9 +39,9 @@
    "at": "2026-12-24T09:12:49Z"
   },
   "ground": {
-   "pct": 71,
-   "why": "826 of 1,164 stretches of shore run as smoothly as Skyrim's own do; the cure is proved on paper (96 in 100) and is being built in",
-   "at": "2026-12-25T22:16:49Z"
+   "pct": 95,
+   "why": "the shore is drawn smooth and the seat, floating, land and way checks pass; left: landing it",
+   "at": "2026-12-25T22:45:57Z"
   },
   "records": {
    "pct": 100,
@@ -61,9 +61,9 @@
    "at": "2026-12-25T21:17:37Z"
   },
   "furnishing": {
-   "pct": 86,
-   "why": "26 of 27 rooms at Skyrim's figure for their kind; the Xanmeer's last run is queued",
-   "at": "2026-12-25T22:44:47Z"
+   "pct": 90,
+   "why": "27 of 27 rooms at Skyrim's figure for their kind; every room at the figure",
+   "at": "2026-12-25T23:13:49Z"
   },
   "routines": {
    "pct": 100,

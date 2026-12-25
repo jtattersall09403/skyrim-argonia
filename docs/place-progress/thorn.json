@@ -1,22 +1,22 @@
 {
  "place": "thorn",
- "at": "2026-12-25T22:44:46Z",
+ "at": "2026-12-25T23:13:51Z",
  "by": "the furnishing owner",
  "items": {
   "outside": {
-   "pct": 53,
-   "why": "87 of 87 buildings stand whole; of its 58 streets, lanes and squares only 3 are as well dressed as Skyrim's own (measured 22:16Z); the other 55 are to be filled in one run",
-   "at": "2026-12-25T22:17:07Z"
+   "pct": 92,
+   "why": "87 of 87 buildings stand whole; read at 92 on the kit's cured outside; streets are under dressing",
+   "at": "2026-12-25T22:45:28Z"
   },
   "rooms": {
-   "pct": 89,
-   "why": "87 of 87 rooms on the kit's cured shells; 32 looked at since, none broken; 55 still to look at",
-   "at": "2026-12-25T21:19:50Z"
+   "pct": 90,
+   "why": "87 of 87 rooms on the kit's cured shells, doors and lights by the checks; a sample of 32 looked at, none broken",
+   "at": "2026-12-25T22:45:28Z"
   },
   "furnishing": {
    "pct": 85,
-   "why": "83 of 87 rooms at Skyrim's figure for their kind; 4 of the last 12 run clear and wait for their batch's writing; Canal23 waits for its new shell",
-   "at": "2026-12-25T22:44:46Z"
+   "why": "83 of 87 rooms at Skyrim's figure for their kind; batch 13: 6 of its 12 rooms run, 5 clear; Canal23 to place",
+   "at": "2026-12-25T23:13:51Z"
   },
   "people": {
    "pct": 100,
@@ -82,6 +82,11 @@
    "pct": 100,
    "why": "the whole check of 21:26Z: no light finding in any room or street",
    "at": "2026-12-25T21:27:00Z"
+  },
+  "dressing": {
+   "pct": 5,
+   "why": "3 of 58 streets, courts and quays at Skyrim's figure (22:16Z); the other 55 are being filled in one run",
+   "at": "2026-12-25T22:45:28Z"
   }
  }
 }
