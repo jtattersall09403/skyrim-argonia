@@ -1,0 +1,45 @@
+{
+ "buildings": [
+  {
+   "section": "marshgate/gap",
+   "signs": [
+    "ARGMgSign"
+   ],
+   "banners": [],
+   "stations": {},
+   "roles": {},
+   "doors": 0
+  },
+  {
+   "section": "streets",
+   "signs": [],
+   "banners": [],
+   "stations": {},
+   "roles": {
+    "held": 1
+   },
+   "doors": 0
+  }
+ ],
+ "stations": [],
+ "signs": [
+  {
+   "id": "outpost-29-m66.WT68229GN8S4FAP1Y9F09CJJWN",
+   "kit": "marshgate/2b299e54fccb8009",
+   "base": "ArgoniaOwn.esp:0F3652",
+   "model": "ARGMgSign",
+   "pos": [
+    204674.1,
+    147586.1,
+    0.0
+   ],
+   "rot": [
+    0,
+    0,
+    -0.848805
+   ],
+   "scale": 1.0,
+   "section": "marshgate/gap"
+  }
+ ]
+}

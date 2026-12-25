@@ -107,7 +107,7 @@
    "name": "Marshgate Watch",
    "jail": null,
    "law": "foreign",
-   "law_why": "kept by an office inherited from the Empire: the Archwardens of Fort Thornmoth; it has no cell of its own, so its wardens take a fine",
+   "law_why": "kept by an office inherited from the Empire ('Archwarden'): The Archwardens: four wardens from Fort Thornmoth live at the post and watch the road for them; the cell at Fort Thornmoth, the same keeper's nearest fort",
    "owing": null
   },
   {
@@ -122,6 +122,13 @@
   }
  ],
  "agent_saves_applied": [
-  "agent-20261225T014552"
- ]
+  "agent-20261225T014552",
+  "agent-20261225T030433"
+ ],
+ "lights": {
+  "added": []
+ },
+ "ground": {
+  "sha": "ef698911576a10057ed9703802332a36bc92ed51ac1552f3043ade2096e4242a"
+ }
 }
