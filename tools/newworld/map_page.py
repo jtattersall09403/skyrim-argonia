@@ -38,34 +38,47 @@ def terrain_image(scale: float = SCALE) -> tuple[Image.Image, str]:
     foreign = np.asarray(Image.open(f.OUT / "raster" / "foreign.png").convert("L").resize((w, h))) > 127
     if tb.exists():
         b = json.loads(tb.read_text())
-        hm = np.load(f.OUT / "terrain" / "heightmap.npy").astype(np.float32)     # game units
-        z = hm / f.UNITS_PER_METRE
-        level = b["water_level_units"] / f.UNITS_PER_METRE
-        # map pixel centres -> world -> heightmap sample
-        ys, xs = np.mgrid[0:h, 0:w]
-        wx, wy = f.px_to_world((xs + 0.5) / SCALE, (ys + 0.5) / SCALE)
-        col = (wx - b["origin_world_x"]) / b["sample_units"]
-        row = (b["origin_world_y"] - wy) / b["sample_units"]
-        col, row = np.round(col).astype(int), np.round(row).astype(int)
-        built = (col >= 0) & (col < hm.shape[1]) & (row >= 0) & (row < hm.shape[0])
-        col = np.clip(col, 0, hm.shape[1] - 1)
-        row = np.clip(row, 0, hm.shape[0] - 1)
-        zz = z[row, col] - level
-        gy, gx = np.gradient(zz)
-        px_m = 1 / SCALE * f.UNITS_PER_PX / f.UNITS_PER_METRE
-        nx, ny = -gx / px_m, -gy / px_m
-        shade = np.clip((nx * -0.6 + ny * 0.6 + 1) / np.sqrt(nx * nx + ny * ny + 1), 0, 1.4)
-        hi = np.clip(zz / 120, 0, 1)
-        land = np.stack([110 + 100 * hi, 128 + 70 * hi, 84 + 90 * hi], -1)
-        deep = np.clip(-zz / 25, 0, 1)
-        sea = np.stack([92 - 50 * deep, 132 - 60 * deep, 140 - 40 * deep], -1)
-        rgb = np.where((zz > 0)[..., None], land * shade[..., None], sea)
-        rgb[foreign & (zz > 0)] = rgb[foreign & (zz > 0)] * 0.55 + 70
-        # beyond the built heightmap (the map's margins, the north past the terrain's scope) the ground is read
-        # from the map's own masks, never stretched from the heightmap's edge
-        rgb[~built] = masks_rgb(water, foreign)[~built]
-        return Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8)), "terrain"
+        hm = np.load(f.OUT / "terrain" / "heightmap.npy", mmap_mode="r")     # game units
+        out = np.empty((h, w, 3), np.uint8)
+        for y0 in range(0, h, BAND):      # a band of rows at a time: the whole map's arrays at once were 3.5 GB
+            out[y0:y0 + BAND] = terrain_band(hm, b, water, foreign, scale, y0, min(h, y0 + BAND))
+        return Image.fromarray(out), "terrain"
     return Image.fromarray(masks_rgb(water, foreign)), "masks"
+
+
+BAND = 256            # the rows of terrain drawn at once
+
+
+def terrain_band(hm: np.ndarray, b: dict, water: np.ndarray, foreign: np.ndarray, scale: float, y0: int, y1: int) -> np.ndarray:
+    """The terrain layer's rows y0 to y1. The slope at a row is read from the rows beside it, so one more is taken each
+    side and the bands meet as if drawn whole."""
+    top, end = max(0, y0 - 1), min(water.shape[0], y1 + 1)
+    level = b["water_level_units"] / f.UNITS_PER_METRE
+    # map pixel centres -> world -> heightmap sample
+    ys, xs = np.mgrid[top:end, 0:water.shape[1]]
+    wx, wy = f.px_to_world((xs + 0.5) / scale, (ys + 0.5) / scale)
+    col = np.round((wx - b["origin_world_x"]) / b["sample_units"]).astype(int)
+    row = np.round((b["origin_world_y"] - wy) / b["sample_units"]).astype(int)
+    built = (col >= 0) & (col < hm.shape[1]) & (row >= 0) & (row < hm.shape[0])
+    col = np.clip(col, 0, hm.shape[1] - 1)
+    row = np.clip(row, 0, hm.shape[0] - 1)
+    zz = hm[row, col].astype(np.float32) / f.UNITS_PER_METRE - level
+    gy, gx = np.gradient(zz)
+    mine = slice(y0 - top, y1 - top)
+    zz, gy, gx, built, water, foreign = zz[mine], gy[mine], gx[mine], built[mine], water[y0:y1], foreign[y0:y1]
+    px_m = 1 / scale * f.UNITS_PER_PX / f.UNITS_PER_METRE
+    nx, ny = -gx / px_m, -gy / px_m
+    shade = np.clip((nx * -0.6 + ny * 0.6 + 1) / np.sqrt(nx * nx + ny * ny + 1), 0, 1.4)
+    hi = np.clip(zz / 120, 0, 1)
+    land = np.stack([110 + 100 * hi, 128 + 70 * hi, 84 + 90 * hi], -1)
+    deep = np.clip(-zz / 25, 0, 1)
+    sea = np.stack([92 - 50 * deep, 132 - 60 * deep, 140 - 40 * deep], -1)
+    rgb = np.where((zz > 0)[..., None], land * shade[..., None], sea)
+    rgb[foreign & (zz > 0)] = rgb[foreign & (zz > 0)] * 0.55 + 70
+    # beyond the built heightmap (the map's margins, the north past the terrain's scope) the ground is read
+    # from the map's own masks, never stretched from the heightmap's edge
+    rgb[~built] = masks_rgb(water, foreign)[~built]
+    return np.clip(rgb, 0, 255).astype(np.uint8)
 
 
 RELIEF_STEP = 8      # the height read-out's grid: every 8th heightmap sample (1024 units, a quarter of a game cell)

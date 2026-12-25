@@ -198,5 +198,19 @@
   "before": "outpost-m11-m63: 1.59 GB, the planning process 403 MB beside the writer",
   "after": "1.44 GB, 285 MB beside it; the writer's own 1.19 GB is the world's cells it copies",
   "source": "measured 2026-12-25, build --force of the same place"
+ },
+ "pages.py": {
+  "date": "2026-12-25",
+  "what": "the Atlas's terrain picture is drawn 256 rows at a time, the heightmap read from disk as it is needed (map_page.terrain_band)",
+  "before": "3,638 MB, 7.5 s of processor",
+  "after": "473 MB, 4.6 s; the picture the same byte for byte",
+  "source": "measured 2026-12-25, terrain_image alone, both ways in one job"
+ },
+ "tools.newworld.map_page": {
+  "date": "2026-12-25",
+  "what": "the Atlas's terrain picture is drawn 256 rows at a time, the heightmap read from disk as it is needed (map_page.terrain_band)",
+  "before": "3,638 MB, 7.5 s of processor",
+  "after": "473 MB, 4.6 s; the picture the same byte for byte",
+  "source": "measured 2026-12-25, terrain_image alone, both ways in one job"
  }
 }
