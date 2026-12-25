@@ -25,7 +25,7 @@ import re
 import shutil
 import subprocess
 import sys
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 
 from tools.places import kit_table
@@ -148,20 +148,24 @@ def rooms_unsound(export: Path, draft: Path | None, names: list[str], namespace:
     from tools.kits import budgets
     from tools.places.kit_provisional import great, unsound
     slots = None if draft is None else {s for d in json.loads((draft / "interactions.json").read_text()) for s in (d["slot"], d.get("partner")) if s}
+    said = export / "cost.json"
+    great = frozenset(k for k, v in json.loads(said.read_text()).items() if v.get("big")) if said.is_file() else frozenset()
     return unsound({n: room_files(export / "rooms" / n) for n in names}, models_folder(export, namespace), slots,
-                   lambda files: {Path(r["k"]).stem: r["tris"] for r in budgets.pooled(budgets._file, [str(f) for f in files])},
-                   great(draft or export))
+                   lambda files: {Path(r["k"]).stem: r["tris"] for r in budgets.pooled(budgets._file, [str(f) for f in files])}, great)
 
 
 def provisional(export: Path, place: str, names: list[str]) -> None:
     """Marks each room just taken in whose picture has not passed its reading, with the kit's commit, and says which."""
-    from tools.places.kit_provisional import mark
+    from tools.places.kit_provisional import mark, worst
     root = checkout(export)
     if root is None:
         raise SystemExit(f"{export} is in no checkout of the kit: the rooms' commit cannot be written")
     commit = subprocess.run(["git", "-C", str(root), "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
-    rows = {re.sub(r"\W", "_", r["room"]): r for f in sorted(root.glob("cities/*/draft/seen.json")) for r in json.loads(f.read_text(encoding="utf-8")) if r.get("room")}
-    said = Counter(mark(place, n, commit, rows.get(re.sub(r"\W", "_", n))) for n in names)
+    rows = defaultdict(list)
+    for f in sorted(root.glob("cities/*/draft/seen.json")):
+        for r in json.loads(f.read_text(encoding="utf-8")):
+            rows[re.sub(r"\W", "_", r.get("room") or "")].append(r)
+    said = Counter(mark(place, n, commit, worst(rows.get(re.sub(r"\W", "_", n), []))) for n in names)
     print(f"kit {commit[:8]}: " + ", ".join(f"{v} {k}" for k, v in said.items()) + "; every one not passed is marked provisional")
 
 

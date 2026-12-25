@@ -21,7 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 UNITS = 70.0
 PIECE = 6000                    # triangles, `kit_intake.PIECE`
-GREAT = 40000                   # triangles: a place's few great things (a cave's walls, a house), as the kit's docs/cost.md has it
+GREAT = 40000                   # and of one of a small place's few great things (the kit's docs/cost.md: a cave's walls)
 UNDER, OVER = 25.0, 10.0        # units: how far under a standing point its floor may lie, and how far over it
 
 
@@ -58,25 +58,20 @@ def solids(placed: list[dict], meshes: Path, kept: dict):
     return np.concatenate(out)
 
 
-def great(draft: Path | None) -> set[str]:
-    """The models a kit's own cost record marks `big`: they may take GREAT triangles, any other PIECE."""
-    f = None if draft is None else draft / "cost.json"
-    return {k for k, r in json.loads(f.read_text()).items() if r.get("big")} if f and f.exists() else set()
-
-
-def unsound(rooms: dict[str, list], meshes: Path, slots: set[str] | None, measure, big=frozenset()) -> list[str]:
+def unsound(rooms: dict[str, list], meshes: Path, slots: set[str] | None, measure, great: frozenset = frozenset()) -> list[str]:
     """What stops a room whatever its reading: a piece with no model (files), a piece over the most triangles (cost), a
     standing point with nothing solid under it (collision), no door or one the outside does not have (doors).
     `rooms`: {name: [record, placements]}; `slots`: the outside's door slots, None before it is taken in; `measure`:
-    {model: triangles} of a list of model files; `big`: `great` of the hand-over."""
+    {model: triangles} of a list of model files; `great`: the models the kit's own cost.json marks `big`, GREAT the most."""
     out, kept = [], {}
     tris = measure(sorted({meshes / f"{p['mesh']}.nif" for _, ps in rooms.values() for p in ps if (meshes / f"{p['mesh']}.nif").exists()}))
     for name, (rec, placed) in rooms.items():
         here = {p["mesh"] for p in placed if p["type"] != "DOOR"}
         if gone := sorted(m for m in here if not (meshes / f"{m}.nif").exists()):
             out.append(f"room {name}: files: no model for {', '.join(gone[:6])}")
-        if dear := sorted(m for m in here if tris.get(m, 0) > (GREAT if m in big else PIECE)):
-            out.append(f"room {name}: cost: over {PIECE:,} triangles ({GREAT:,} for one its cost.json marks big): {', '.join(dear[:6])}")
+        for most, dear in ((PIECE, here - great), (GREAT, here & great)):
+            if dear := sorted(m for m in dear if tris.get(m, 0) > most):
+                out.append(f"room {name}: cost: over {most:,} triangles: {', '.join(dear[:6])}")
         if not rec["doors"]:
             out.append(f"room {name}: doors: none")
         if slots is not None and (lost := sorted(d["slot"] for d in rec["doors"] if d["slot"] not in slots)):
@@ -89,7 +84,8 @@ def unsound(rooms: dict[str, list], meshes: Path, slots: set[str] | None, measur
 
 
 def reading(row: dict | None) -> tuple[str, str]:
-    """(the reading of a room's picture, its words): unread, broken, basic, or passed by the kit's own rule."""
+    """(the reading of a room's picture, its words): unread, broken, basic, or passed by the kit's own rule
+    (`left`: a small mark that the lead ruled stays)."""
     if row is None or not row.get("read"):
         return "unread", ""
     if row["read"] == "good" or row.get("left") or row["read"] == "basic" and any(row.get(k) for k in ("cured", "was", "meant")):
@@ -97,17 +93,9 @@ def reading(row: dict | None) -> tuple[str, str]:
     return row["read"], row.get("says", "")
 
 
-OUTSIDE = "exterior"
-PICTURE = r"\S+\.(jpg|png): (broken|basic|no stranger has read it)|in no picture: "     # what the lead's order can take in as owed
-
-
-def owed(bad: list[str], order: str) -> tuple[list[str], list[str]]:
-    """(the pictures an outside may be taken in with, owed; what stops it still) under the lead's dated order. Its cost,
-    collision, doors, sheets and spaces are never owed: a picture alone is."""
-    import re
-    if not re.match(r"lead, \d{4}-\d\d-\d\d.*?: \S", order):
-        raise SystemExit('--owed "lead, <date>: <why>": an outside goes in with pictures owed by the lead\'s dated order alone')
-    return [b for b in bad if re.match(PICTURE, b)], [b for b in bad if not re.match(PICTURE, b)]
+def worst(rows: list[dict]) -> dict | None:
+    """The row that speaks for a room with several pictures: a broken one first, then an unread one, then a basic one."""
+    return min(rows, key=lambda r: ("broken", "unread", "basic", "passed").index(reading(r)[0]), default=None)
 
 
 def mark(place: str, name: str, commit: str, row: dict | None, root: Path = ROOT) -> str:

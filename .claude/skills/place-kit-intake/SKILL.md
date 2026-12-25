@@ -294,14 +294,16 @@ model. Those place files stay on the furnishing lane's branch: a `place.json` on
 so it goes there with the city's own intake.
 
 **Rooms before their reading.** Furnishing never waits for a picture. `rooms` takes each room whose files, cost, collision
-and doors pass, and prints what stops one that does not: a piece with no model, or over 6,000 triangles
-(40,000 for one the kit's `cost.json` marks `big`: a cave's walls, a house), a standing point with nothing solid under it, a door the outside has no leaf for. Leave out a room with a fault that would stop a player (a
-stair through a vault) until the kit's session has cured it. A room whose picture is unread, broken or basic and uncured is
+and doors pass, and prints what stops one that does not: a piece with no model or over 6,000 triangles (40,000 for the few
+great things that the kit's `cost.json` marks `big`, a cave's walls among them), a standing point
+with nothing solid under it, a door the outside has no leaf for. Leave out a room with a fault that would stop a player (a
+stair through a vault) until the kit's session has cured it. A room with any picture unread, broken or basic and uncured is
 marked by the run in its `space.json`, `kit.provisional` with the kit's commit and the reading. Then:
 
 1. Send whoever furnishes the landed commit; they author and place at once.
 2. Put what the reader found on the kit's pull request, room by room, in the reader's words. A reading is never changed or
-   marked cured by us.
+   marked cured by us. A mark that is real, small and stays is the lead's to rule: he is sent the picture, and his ruling is
+   the row's `left` in the kit's `seen.json`.
 3. A provisional room is not counted as at 90. `python -m tools.places.kit_provisional <place>` lists those left.
 4. When the session has cured or read a room, take that room again alone (`rooms ... --rooms <Room>`, then `clear-ways`),
    which renews or clears its mark, and run its placing again, that room's only.
