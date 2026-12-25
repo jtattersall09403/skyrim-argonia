@@ -25,6 +25,7 @@ the Archwardens' banner on the outer west rail of the house; the furniture of th
 
 **Last check (25 December).** `draft check` PASS whole, every build check at 0; borne 0, hangs 0, stock rules 0; seat moves
 nothing. The hearth's flame is 1 unit from the middle of the hearth's rim and the pot 9 units (0.13 m); the studio draws the
-flame's card beside it.
+flame's card beside it. Built again with its idle markers and point sounds: `places check` 27 of 27, `people_mesh` 29 spots and 0 off the
+mesh (Dezeem's among them), `life check` 0 faults and 0 warnings.
 
 **Left at 90.** The hedge's top is even from afar; some root arches bend hard; no wet band at the water.

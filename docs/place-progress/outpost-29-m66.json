@@ -2,9 +2,9 @@
  "place": "outpost-29-m66",
  "items": {
   "people": {
-   "pct": 95,
-   "why": "four wardens whole; Dezeem's two moved spots are read again on the build now running",
-   "at": "2026-12-25T16:10:44Z"
+   "pct": 100,
+   "why": "29 spots of the four read on the mesh of today's build, 0 off it",
+   "at": "2026-12-25T16:25:34Z"
   },
   "talk": {
    "pct": 100,
@@ -53,8 +53,8 @@
   },
   "build": {
    "pct": 100,
-   "why": "whole draft check PASS with the game files made",
-   "at": "2026-12-25T12:44:40Z"
+   "why": "places check 27 of 27 on today's build",
+   "at": "2026-12-25T16:25:34Z"
   },
   "services": {
    "none": true,
@@ -72,11 +72,16 @@
    "at": "2026-12-25T16:10:44Z"
   },
   "routines": {
-   "pct": 50,
-   "why": "four whole days with beds; idle markers wait on the build now running; the two averaged",
-   "at": "2026-12-25T16:10:44Z"
+   "pct": 100,
+   "why": "four whole days with beds, idle markers stood; the life check 0 faults, 0 warnings",
+   "at": "2026-12-25T16:25:34Z"
+  },
+  "life": {
+   "pct": 100,
+   "why": "point sounds stood by the idles tool; the life check at 0",
+   "at": "2026-12-25T16:25:34Z"
   }
  },
- "at": "2026-12-25T16:10:44Z",
+ "at": "2026-12-25T16:25:34Z",
  "by": "place-drafter-marshgate"
 }
