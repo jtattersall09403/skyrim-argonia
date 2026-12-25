@@ -1,6 +1,6 @@
 {
  "place": "ysan",
- "at": "2026-12-25T14:42:48Z",
+ "at": "2026-12-25T14:54:42Z",
  "by": "ysan-drafter",
  "items": {
   "outside": {
@@ -77,6 +77,11 @@
    "pct": 100,
    "why": "three point sounds: kiln embers, water at the jetty's steps and end",
    "at": "2026-12-25T13:34:14Z"
+  },
+  "lights": {
+   "pct": 100,
+   "why": "11 lights outside and 3 in the hall; the lights and fires rules pass in the whole check",
+   "at": "2026-12-25T14:54:42Z"
   }
  }
 }
