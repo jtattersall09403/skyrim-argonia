@@ -56,3 +56,11 @@ def test_a_thing_told_only_how_it_stands_finds_its_wall_and_a_free_thing_leaves_
     assert min(3 - b[1][0], 3 + b[0][0], 2.5 - b[1][1], 2.5 + b[0][1]) < 0.01, b     # flush to a wall
     t = by["table"]["box"]
     assert t[0][1] > -1.5 + 0.2 or t[1][1] < -1.5 - 0.2 or abs(by["table"]["at"][0]) > 0.7, t
+
+
+def test_a_furnished_room_keeps_what_its_place_promises(monkeypatch):
+    from tools.places.placing import household, open_air
+    monkeypatch.setattr(open_air, "promised", lambda place: {"p.LOOK015XCPLACE"})
+    rows = [dict(id="p.LOOK015XCPLACE"), dict(id="p.LOOK015XCPLACEL"), dict(id="p.LOOK001PNPLACE", why="the kit's iron fire basket, lit"), dict(id="p.LOOK001PNPLACEL"),
+            dict(id="p.LOOK007PLACE", why="a stool"), dict(id="p.HAND")]
+    assert household.stand_ins("p", "Room", rows, law={}) == ["p.LOOK007PLACE"]

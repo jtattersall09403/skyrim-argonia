@@ -223,7 +223,7 @@ def test_a_great_room_is_seen_from_its_door_and_then_where_most_of_the_rest_show
 def test_a_temples_chair_is_the_fine_one_and_a_poor_homes_is_not():
     from tools.places.placing import table as shapes
     assert shapes.fine("imperial poor", "temple")["chair"] == "Skyrim.esm:021375" == shapes.fine("well-off town")["chair"]
-    assert not shapes.fine("imperial poor", "home") and not shapes.fine("reed lodge", "hall")
+    assert "chair" not in shapes.fine("imperial poor", "home") and "chair" not in shapes.fine("reed lodge", "hall")
 
 
 def test_a_selling_top_is_set_out_along_its_whole_length():

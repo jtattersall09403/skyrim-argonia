@@ -16,6 +16,7 @@ set and what must be true for it, in the order things are given their places.
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 HERE = Path(__file__).parent
@@ -111,16 +112,23 @@ def holds(when: dict, f: dict) -> bool:
     return True
 
 
+FLAME = re.compile(r"\bthe kit's\b.*\bfire\b", re.S)       # what a hand of ours lit in the kit's own hearth or basket
+
+
 def stand_ins(place: str, room: str, rows=None, law=None) -> list:
     """What stands in the room for want of a furnisher: a bedroll put at a kit's spot when the place was taken in, and
-    what a hand of ours laid (LAY) or stood there in the look (LOOK) before the room was furnished. The kit's own pieces, the fire and anything of the owner's are never among them,
+    what a hand of ours laid (LAY) or stood there in the look (LOOK) before the room was furnished. The kit's own pieces, the flames lit in them, what a promise
+    of the place points at and anything of the owner's are never among them,
     nor the cell's bed the place's jail names (place.json `draft.jail`): a prisoner is put to bed in that very row."""
     f = ROOT / "newworld/places" / place / "spaces" / room / "refs.jsonl"
     rows = rows if rows is not None else [json.loads(x) for x in f.read_text().splitlines() if x.strip()] if f.exists() else []
     if law is None:
         p = ROOT / "newworld/places" / place / "place.json"
         law = (json.loads(p.read_text()).get("draft") or {}).get("jail") or {} if p.exists() else {}
-    return [r["id"] for r in rows if not r.get("kit") and r.get("layout") != room and r["id"] != law.get("bed")
+    from .open_air import promised
+    said = {i.split(".")[-1] for i in promised(place)} | {r["id"].split(".")[-1] for r in rows if FLAME.search(r.get("why") or "")}
+    said |= {i + "L" for i in said}        # and the light it carries
+    return [r["id"] for r in rows if not r.get("kit") and r.get("layout") != room and r["id"] != law.get("bed") and r["id"].split(".")[-1] not in said
             and ("(kit_intake spots)" in (r.get("why") or "") or r["id"].split(".")[-1].startswith(("LAY", "LOOK")))]
 
 
