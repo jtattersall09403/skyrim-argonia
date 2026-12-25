@@ -80,7 +80,7 @@ A fort, about 120 m across, sited on coast, of The Warden Marches. In 4E 201 it 
 
 A dozen at most guard the gate and watch the river, drilling in the Legion's way. The captain wants an outsider to carry word past the gate, a guard passes one cart unsearched and confiscated moon sugar sits unburned. <!-- place_note:fort-thornmoth/present --> Argonian families of old Archein lines, under a captain who answers to the Archwardens and dines with Thorn's Vicecanons. A Dunmer quartermaster runs the store. Having no Hist, they hatch and bury in their home village. <!-- place_note:fort-thornmoth/people --> Built by the Empire to protect Thorn's saltrice trade, it passed to an ex-Archein family when the Legion left (4E 5-10). Every cart from the jungle must cross its court. <!-- place_note:fort-thornmoth/history -->
 
-A small square fort on a hill west of Thorn, with battlemented walls and tiled towers that show over the trees. The road passes through two gates. Barracks, captain's quarters, arms store and bond house with cells surround a paved court, which has a shrine, grindstone and armour workbench. A steep way descends to the watch boat's jetty. <!-- place_note:fort-thornmoth/look --> The quartermaster sells the Legion's leftover steel to travellers, and the soldiers take bribes from smugglers who want a cart let through. <!-- place_note:fort-thornmoth/economy -->
+A small square fort on a hill west of Thorn, with battlemented walls and tiled towers that show over the trees. The road passes through two gates. Barracks, captain's quarters, arms store and bond house with cells surround a paved court, which has a shrine, grindstone and armour workbench. A steep way descends to the watch boat's jetty. <!-- place_note:fort-thornmoth/look --> The quartermaster sells leftover Legion steel to travellers, and soldiers take bribes to pass smugglers' carts. <!-- place_note:fort-thornmoth/economy -->
 
 Built custom from the kits Imperial frontier (the Gideon kit) with its fort set and Imperial Workings. <!-- place_design:fort-thornmoth -->
 
@@ -257,7 +257,7 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 
 - A dozen at most guard the gate and watch the river, drilling in the Legion's way. <!-- place_note:fort-thornmoth/present -->
 - The captain wants an outsider to carry word past the gate, a guard passes one cart unsearched and confiscated moon sugar sits unburned. <!-- place_note:fort-thornmoth/present -->
-- The quartermaster sells the Legion's leftover steel to travellers, and the soldiers take bribes from smugglers who want a cart let through. <!-- place_note:fort-thornmoth/economy -->
+- The quartermaster sells leftover Legion steel to travellers, and soldiers take bribes to pass smugglers' carts. <!-- place_note:fort-thornmoth/economy -->
 
 **Ovezza.**
 
