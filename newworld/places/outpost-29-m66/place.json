@@ -5,7 +5,7 @@
  "kit": {
   "repo": "jtattersall09403/codex-city-kit-builder",
   "branch": "build/coldbrine-marshgate",
-  "commit": "329c9337",
+  "commit": "ad51bcdc",
   "namespace": "marshgate",
   "sections": [
    "marshgate"
