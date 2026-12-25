@@ -160,32 +160,22 @@
    "kind": "chest",
    "security": "S3",
    "tier": "T2",
-   "gold": 90,
+   "gold": 40,
    "items": [
     {
      "item": "Skyrim.esm:0D8E3F",
-     "count": 4,
+     "count": 3,
      "why": "moon sugar taken from smugglers on the toll road"
-    },
-    {
-     "item": "King of the Murkmire.esp:090C07",
-     "count": 1,
-     "why": "a Saxhleel amulet"
     },
     {
      "item": "Skyrim.esm:013790",
      "count": 1,
      "why": "taken off somebody"
-    },
-    {
-     "item": "Skyrim.esm:00000A",
-     "count": 4,
-     "why": "taken off a thief"
     }
    ],
    "lock": "Adept",
    "owner_faction": "fort-thornmoth.town",
-   "why": "evidence: what was in whose boots: best tier T2, behind an Adept lock (S3)",
+   "why": "what was taken from smugglers on the toll road: moon sugar and silver: best tier T2, behind an Adept lock (S3)",
    "cites": [
     "fill:words"
    ]
