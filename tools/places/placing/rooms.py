@@ -139,9 +139,11 @@ def forget() -> int:
 def batch(argv: list) -> int:
     """The placing pass, one process for a whole city: a model's triangles are read once for all its rooms. Says `@@ <room>`
     as each is done; a room that breaks says why and the rest go on. `--eyes A,B`: rooms whose views are found too."""
+    import faulthandler
     import traceback
 
     from tools.places import cold
+    faulthandler.enable(sys.__stdout__, all_threads=False)      # a crash inside a library says the line it was called from, and the room's row says it on
     cold.using()
     place, src, base = argv[0], Path(_of(argv, "--from")), Path(_of(argv, "--base"))
     draft, eyes = _of(argv, "--draft"), set((_of(argv, "--eyes") or "").split(","))
@@ -166,6 +168,14 @@ def batch(argv: list) -> int:
     return 0
 
 
+GREAT = 600.0       # m2 of floor: a palace takes over twice the memory of a house, and is measured and let in as a kind of its own
+
+
+def great(folder: Path) -> bool:
+    f = folder / "room.json"
+    return f.exists() and sum(float(r.get("area") or 0) for r in json.loads(f.read_text()).get("rooms") or [] if isinstance(r, dict)) > GREAT
+
+
 def place_all(place: str, src: Path, base: Path, names: list, eyes: set, draft: str | None, at_once: int = 1):
     """(room, seconds, what was said) of each room as it is done, from `at_once` processes, each let in by the machine's one
     admission (heavy) and followed by another when it has read as many models as it may hold."""
@@ -174,10 +184,10 @@ def place_all(place: str, src: Path, base: Path, names: list, eyes: set, draft: 
     done: queue.Queue = queue.Queue()
     heavy = Path.home() / ".argonia/bin/heavy"
 
-    def share(left):
+    def share(left, *words):
         while left:
             went = len(left)
-            run = subprocess.Popen([*([str(heavy)] if heavy.exists() else []), sys.executable, "-m", "tools.places.placing", "batch", place, "--from", str(src), "--base", str(base), "--rooms", ",".join(left),
+            run = subprocess.Popen([*([str(heavy)] if heavy.exists() else []), sys.executable, "-m", "tools.places.placing", "batch", place, *words, "--from", str(src), "--base", str(base), "--rooms", ",".join(left),
                                     "--eyes", ",".join(eyes), *(["--draft", draft] if draft else [])], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
             said = []
             for line in run.stdout:
@@ -189,10 +199,14 @@ def place_all(place: str, src: Path, base: Path, names: list, eyes: set, draft: 
                         done.put((room, float(took), ""))
             run.wait()
             if len(left) == went:       # it did not start, or the first room took the whole process with it
-                done.put((left.pop(0), 0.0, "".join(said)[-600:]))
+                done.put((left.pop(0), 0.0, "".join(said)[-1500:]))
+    large = [n for n in names if great(src / n)]
+    small = [n for n in names if n not in large]
     for k in range(at_once):
-        if names[k::at_once]:
-            threading.Thread(target=share, args=(list(names[k::at_once]),), daemon=True).start()
+        if small[k::at_once]:
+            threading.Thread(target=share, args=(small[k::at_once],), daemon=True).start()
+    if large:
+        threading.Thread(target=share, args=(large, "--great"), daemon=True).start()
     for _ in names:
         yield done.get()
 

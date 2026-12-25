@@ -1,6 +1,6 @@
 {
  "place": "thorn",
- "at": "2026-12-25T15:49:30Z",
+ "at": "2026-12-25T17:29:42Z",
  "by": "the furnishing owner",
  "items": {
   "outside": {
@@ -15,8 +15,8 @@
   },
   "furnishing": {
    "pct": 83,
-   "why": "81 of 87 rooms furnished, 41 of them placed again on the closing shells; the rest are running",
-   "at": "2026-12-25T15:49:30Z"
+   "why": "81 of 87 rooms furnished, 65 of them placed again on the closing shells; the rest are running",
+   "at": "2026-12-25T17:29:42Z"
   },
   "people": {
    "pct": 100,
@@ -50,25 +50,24 @@
    "at": "2026-12-25T15:16:45Z"
   },
   "law": {
-   "pct": 90,
-   "why": "the Owing whole: judges, captain, work spot, mat, way out, locked chest; left: locks on the rooms meant for a household or a hall alone",
-   "at": "2026-12-25T15:16:45Z"
+   "pct": 100,
+   "why": "the Owing whole, homes locked by who lives there, the five hidden rooms and the resin store locked",
+   "at": "2026-12-25T16:02:56Z"
   },
   "build": {
    "pct": 80,
-   "why": "one stair joined by hand since the last build",
-   "from": "~/.argonia/state/thorn-intake-dec24.md:23",
-   "at": "2026-12-24T21:01:58Z"
+   "why": "the plan builds; the game file is not written until the fort's shared ground lands",
+   "at": "2026-12-25T16:17:24Z"
   },
   "routines": {
    "pct": 67,
-   "why": "151 of 151 have a whole day; 143 of 143 sleepers have their bed; idle markers 0 of 170; the three averaged; 56 lie down at 22:00, at most 36 wanted",
-   "at": "2026-12-25T12:37:55Z"
+   "why": "every day and bed whole, starts staggered; no idle spots yet",
+   "at": "2026-12-25T16:17:24Z"
   },
   "services": {
-   "pct": 98,
-   "why": "56 services stand; the sale of a house by Arvyn is not made",
-   "at": "2026-12-25T11:42:34Z"
+   "pct": 99,
+   "why": "all services stand; the Gallery House's sale is written and planned, not yet read back: the game file is not written until the fort's shared ground lands",
+   "at": "2026-12-25T16:17:12Z"
   },
   "doors": {
    "pct": 100,
@@ -77,8 +76,8 @@
   },
   "life": {
    "pct": 0,
-   "why": "no point sound placed; at least 3 wanted",
-   "at": "2026-12-25T11:42:34Z"
+   "why": "the idle spots and sounds are written after the first build that holds the fort's new ground; a trial run stood them on yesterday's mesh and was taken out",
+   "at": "2026-12-25T16:17:24Z"
   }
  }
 }

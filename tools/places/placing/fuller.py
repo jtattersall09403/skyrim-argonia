@@ -24,8 +24,10 @@ def measured() -> dict:
 
 def of_kind(kind: str, wealth: int, words: str = "") -> tuple[str, str]:
     """(the kind of our lists, the kind of Skyrim's rooms it is read against)."""
-    if any(w in words for w in ("book", "librar", "archive", "scriptor")) and kind in ("shop", "office", "books"):
+    if any(w in words for w in ("book", "librar", "archive", "scriptor", "copyist", "scribe")) and kind in ("shop", "office", "books"):
         return "books", said()["kinds"]["books"] if kind != "shop" else "general store"
+    if kind == "office" and re.search(r"\b(hearing|court|council|audience)", words):      # where people sit before somebody, not where goods are kept
+        kind = "hall"
     if kind in ("home", "lodge", "hold") and wealth >= 4:
         return "rich", said()["rich"]
     ours = {"lodge": "home", "hold": "home", "market": "shop", "court": "hall", "ring": "hall"}.get(kind, kind)

@@ -907,7 +907,8 @@ def take(place: str, room: str, folder: Path, out: Path, sheet: bool = True, eye
     chest = gives.wanted(place, room, folder, rows, table)          # the city's own chest, where the room gives one and its builder stood none
     people = "saxhleel" if who["race"] == "Argonian" else "dunmer" if who["race"] == "DarkElf" else ""
     trade = f"{who['trade']} {record.get('title') or ''}".lower()
-    like, theirs = fuller.of_kind(furnish.get("kind") or "home", who["wealth"], f"{record.get('title') or ''} {who['trade']}".lower())
+    says = str(furnish.get("about") or "").split(".")[0] if furnish.get("kind") == "office" else ""      # "The copyists' room.": which office it is
+    like, theirs = fuller.of_kind(furnish.get("kind") or "home", who["wealth"], f"{record.get('title') or ''} {who['trade']} {says}".lower())
     fits = [w for q in fuller.words(like, people, who["wealth"], trade) for w in q if w in shapes.words()]
     table = known(table, [dict(piece=w) for w in fits])
     rows, pieces, stale, key = standing_as([*rows, *([dict(id="give-chest", piece=chest)] if chest else []), *(dict(id=f"may {w}", piece=w) for w in fits)], table, back,

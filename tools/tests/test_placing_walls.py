@@ -130,3 +130,11 @@ def test_no_word_of_ours_is_a_piece_with_its_makers_script():
         pytest.skip("a machine without the game's files")
     fine = split.rules().get("harmless_scripts", ())
     assert not {k: s for k in keys if (s := [x for x in (rec.item(k) or {}).get("scripts") or [] if x not in fine])}
+
+
+def test_an_office_is_read_against_the_rooms_its_own_words_say_it_is():
+    from tools.places.placing import fuller
+    assert fuller.of_kind("office", 2, "the copyists' room")[1] == "books and learning"
+    assert fuller.of_kind("office", 2, "the hearing room") == ("hall", "hall")
+    assert fuller.of_kind("office", 2, "the shipping desk")[1] == "store or works"
+    assert fuller.of_kind("home", 2, "a court clerk")[1] == "home"

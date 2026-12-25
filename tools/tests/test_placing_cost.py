@@ -1,5 +1,7 @@
 """What makes a room cheap to place gives the same answers: the part of a shell near a thing, the proof of what moved alone,
 the shapes kept on disk."""
+import json
+
 import numpy as np
 
 from tools.places import interiors, shape, use_space
@@ -212,3 +214,27 @@ def test_a_free_bed_is_told_by_the_walls_that_come_near_it():
         return [(r["id"], r["dist"]) for r in interiors.blocking(ps) if r["rule"] == "free"]
     assert said(50) == [] and [i for i, _ in said(-400)] == ["bed0"] and [i for i, _ in said(50, -400)] == ["bed1"]
     assert said(-400)[0][1] == said(-400, 50)[0][1] == said(-400, -300)[0][1]
+
+
+def test_a_palace_is_placed_by_a_process_of_its_own_kind_and_a_crash_is_said(tmp_path, monkeypatch):
+    import io
+
+    from tools.places.placing import rooms
+    for n, area in (("Hut", 40), ("Inn", 350), ("Palace", 1088)):
+        (tmp_path / n).mkdir()
+        (tmp_path / n / "room.json").write_text(json.dumps({"rooms": [{"area": area / 2}, {"area": area / 2}]}))
+    ran = []
+
+    class Run:
+        def __init__(self, cmd, **_):
+            ran.append(cmd)
+            mine = cmd[cmd.index("--rooms") + 1].split(",")
+            self.stdout = io.StringIO("Fatal Python error: Segmentation fault\n" if "Palace" in mine else "".join(f"@@ {n} 1.0\n" for n in mine))
+
+        def wait(self):
+            return 0
+    monkeypatch.setattr(rooms.subprocess, "Popen", Run)
+    got = {n: (took, said) for n, took, said in rooms.place_all("thorn", tmp_path, tmp_path, ["Hut", "Palace", "Inn"], set(), None, 2)}
+    assert got["Hut"] == got["Inn"] == (1.0, "") and "Segmentation" in got["Palace"][1]
+    assert [("--great" in c, "Palace" in c[c.index("--rooms") + 1]) for c in ran].count((True, True)) == 1
+    assert not any(("--great" in c) != ("Palace" in c[c.index("--rooms") + 1]) for c in ran)
