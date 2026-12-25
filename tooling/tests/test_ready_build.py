@@ -807,6 +807,12 @@ def test_people_of_gives_whoever_the_texts_say_or_have_a_topic_about(tmp_path):
         r = subprocess.run(["bash", "-c", f'set -euo pipefail\n{fn}\ncat "$(people_of quests {" ".join(texts)})"'], cwd=tmp_path,
                            env={**os.environ, "KEY_DIR": str(tmp_path)}, capture_output=True, text=True, check=True)
         return r.stdout
+    # and the story's tables that the C# reads of itself (QuestKit.cs Rows) are in both seeds' key
+    import re
+    data = sh[sh.index("QUEST_DATA=("):sh.index("\n# never newworld/sources/people")]
+    cs = "".join((ROOT / f"tools/ArgoniaPlugin/{f}.cs").read_text() for f in ("QuestForm", "QuestFormRead"))
+    tables = set(re.findall(r'QuestKit\.Rows\("(\w+)"\)', cs))
+    assert tables and all(f"story/data/db/{t}.jsonl" in data.split() + data.replace(")", " ").split() for t in tables), tables
     names = {"P1": "Sesk", "P2": "Old Dralin", "P3": "Keel-Ra", "P4": "Okeeh", "P5": "R\u00eal", "P6": "Guard", "P7": ""}
     row = lambda *who: "".join(json.dumps(["fen", f"fen.{p}", names[p]]) + "\n" for p in who)
     assert of("forms", **names) == row("P1", "P5")
@@ -814,6 +820,7 @@ def test_people_of_gives_whoever_the_texts_say_or_have_a_topic_about(tmp_path):
     was = of("forms", **names)
     assert of("forms", **{**names, "P4": "Teeba", "P8": "Wuja"}) == was     # said by no line, and somebody new
     assert of("forms", **{**names, "P4": "Sesk"}) != was != of("forms", **{**names, "P1": "Seska"})
+    assert "lookups.json" in of("forms", **{**names, "P4": 0})              # a name the C# would stop on: every source's bytes
     (tmp_path / "forms/q.json").write_text("{not json")                     # not to be read: every source's bytes
     whole = of("forms", **names)
     assert "fen.json" in whole and "lookups.json" in whole and of("forms", **{**names, "P4": "Teeba"}) != whole

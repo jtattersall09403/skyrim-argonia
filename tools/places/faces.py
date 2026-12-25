@@ -486,7 +486,7 @@ KINDS = {"copy": "made from the source's face", "template": "drawn from a templa
 FACE_RECORDS = {b"NPC_", b"RACE", b"HDPT", b"TXST", b"CLFM", b"FLST", b"CLAS", b"ARMO", b"ARMA", b"VTYP", b"OTFT", b"LVLN"}
 # the fields of a person neither reads: the ones Faces.cs clears before it looks at a link (scripts, factions, death
 # item, voice, spells, the package lists, perks, inventory, packages, keywords, combat style, gifts, sounds, sleep
-# outfit, crime faction, attacks), none of them in the dump's columns above. Any other field, one unknown here among
+# outfit, crime faction, attacks). The dump holds some of them for the place checks, and faces.py reads none. Any other field, one unknown here among
 # them, moves the key
 NOT_A_FACE = {b"VMAD", b"SNAM", b"INAM", b"VTCK", b"SPCT", b"SPLO", b"SPOR", b"OCOR", b"GWOR", b"ECOR", b"PRKZ", b"PRKR",
               b"COCT", b"CNTO", b"COED", b"PKID", b"KSIZ", b"KWDA", b"ZNAM", b"GNAM", b"CSDT", b"CSDI", b"CSDC", b"CSCR",

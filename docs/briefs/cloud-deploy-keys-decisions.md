@@ -39,6 +39,32 @@ the head, the last rows and the headings, not every row.
 8. **A deploy of named quests (`DEPLOY_QUESTS`) keeps the people sources whole.** It compiles its own forms inside the
    step, after the key is made.
 9. **The digest of the people is written in `places_deploy.sh`.** A module of its own is not among the files given.
+10. **Three tables that the seeds read and no key held are now in it.** My reader found them. They are small, and one
+    commit has touched them.
+11. **My reader's findings.** Given the three keys and no reasons, it found no real input lost. Two things it named are
+    cured: the tables above, and a name that is no text, on which the C# stops and which the digest passed over. One
+    consequence stands: a red of the quests' check in the early run is said again in turn and not tried again, which is
+    the rule of `steps.py` for every step (a red is cured by a change).
+
+## Lane check here
+
+`make land GATE_BASE=origin/main` stops at `tools/tests/test_places_variant.py`, red on main: it names
+`tools/places/check.py:2814`, `kit_ground.py:75`, `kit_lights.py:187`, `placing/streets.py:82` and
+`tooling/rulings_ledger.py:54`, none changed here. `test_dead_paths.py` is red on main too, for files that other briefs name and that are not written yet. The other tests the change reaches (29 files) were run by hand. Every
+test of `test_ready_build.py` passes. 24 in other files fail, and the same 24 fail on the commit this branch began from,
+most for want of the build machine's Python packages and tools.
+
+## Handed back
+
+- The timing of three real commits: a piece at a place, a pass that makes a place again, a person's backstory.
+- Main's own red above, for the lanes that own those files.
+- The faces hold no input for the player's own files (the source faces in the mods, the base plugins), nor the seeds for
+  the mods' plugins and models. A mod update that changes one of them runs neither. It was so before. The cure needs the
+  mods' install record read by path, which only the build machine holds.
+- `faces.py` is part of each copied face's stamp (`stamp_of`), so the first pass after this lands makes every copy again.
+  The bakes stay. An update must ship game files checked after this lands: a bake during an update of an older set would
+  find every copy stale.
+- The three keys have a new form, so each step runs once more on the first pass.
 
 ## What each step opens, and the line that reads it
 
@@ -73,5 +99,7 @@ the head, the last rows and the headings, not every row.
 | the forms, the rumours' forms, the windows | `QuestForm.cs:125`; `SeedForms.cs` `Run`; `Talk.cs` `LoadWindows` | as before |
 | the places' form ids and factions | `Talk.cs` `PlaceFormIds`, `Factions` | `ids_of`, as before |
 | the service gates and `place_give.jsonl`; the magic patch; the scripts | `ServiceGate.cs` `Load`, `KindOf`; `QuestCheck.cs:742`, `:757`, `:801`; `QuestStarts.cs:110` | whole, as before |
+| the story's tables `faction`, `item`, `item_asset_record` | `QuestForm.cs:740`, `:784`; `QuestFormRead.cs:1064`, `:1067`, by `QuestKit.cs` `Rows` | whole; in no key before (decision 10) |
+| the game's and the mods' plugins of the load order, and their models | `SeedForms.cs` `Run`; `Surface.cs` | in no key, before or after: handed back |
 | the two plugins under it, the world file | the load order | `view`, `argonia_view`, the file, as before |
 | what the Python of the step opens | `tools/questform` `check`, `diff`, `proven` | `reads_of`, as before; a people source it opened would be there whole |
