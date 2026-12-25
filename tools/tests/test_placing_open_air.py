@@ -33,6 +33,21 @@ class Space(unittest.TestCase):
         got = ground_of(dict(world=[700.0, 0.0, 0.0], zones=[dict(lo=[0, 0, 0], hi=[2, 3, 3])]), [dict(pose=[5.0, 1.0, 0.0, 0.0]), dict(id="goods")])
         self.assertEqual(got, [[980.0, 0.0, 1120.0, 140.0], [700.0, 0.0, 840.0, 210.0]])
 
+    def test_a_turned_space_is_written_about_the_worlds_axes(self):
+        from math import pi
+
+        from tools.places.placing.open_air import squared
+        record = dict(shell="Bar", turn=-pi / 2, zones=[dict(zone="A", lo=[0, 0, 0], hi=[4, 2, 3])], doors=[dict(position=[1, 0, 0, 0.0], arrival=[1, 0.5, 0, 0.0])],
+                      reserves=[dict(role="seat", id="seat", position=[1.0, 0.0, 0.0, 0.5], extent=[1, 1, 1])])
+        furnish = dict(things=[dict(id="rug", put=dict(middle="zone:A", faces="n"), pose=[2.0, 1.0, 0.0, 0.0]), dict(id="stool", put=dict(fills="seat"))])
+        rec, fur, solids = squared(record, furnish, [[1, 0, 0, 2, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 1]])
+        np.testing.assert_allclose(rec["reserves"][0]["position"], [0, 1, 0, 0.5 + pi / 2], atol=1e-4)
+        np.testing.assert_allclose(rec["reserves"][1]["position"], [-1, 2, 0, pi / 2], atol=1e-4)
+        np.testing.assert_allclose([*rec["zones"][0]["lo"], *rec["zones"][0]["hi"]], [-2, 0, 0, 0, 4, 3], atol=1e-4)
+        self.assertEqual([r["put"] for r in fur["things"]], [dict(fills="rug.spot"), dict(fills="seat")])
+        np.testing.assert_allclose(solids[0], [0, 1, 0, 2, 1, 1, 0, -1, 0, 1, 0, 0, 0, 0, 1], atol=1e-4)
+        self.assertEqual((rec["turn"], record["turn"], furnish["things"][0]["put"]["middle"]), (0.0, -pi / 2, "zone:A"))
+
     def test_a_wall_cell_beside_good_ground_is_grazed_and_no_more(self):
         from tools.places.placing import outdoors
         g = outdoors.Ground((0, 0), (6, 6), 0.05)
