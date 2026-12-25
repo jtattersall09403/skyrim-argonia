@@ -1,43 +1,49 @@
 # Gideon: state
 
-**What it is.** The walled Imperial-Lukiul port city, built whole by the owner's city kit: 61 rooms, seven quarters,
-a harbour with a water district of nine reed lodges. 55 people live in 48 households, one to each bed place the kit
-built. The design is `design.md`.
+**What it is.** The walled Imperial-Lukiul port city, built whole by the owner's city kit: 61 rooms, seven quarters, a
+harbour with a water district of nine reed lodges. 74 people live here in 50 households, 22 of them guards of the
+council's watch (its captain, nineteen on the gates and rounds, two warders at the jail). The design is `design.md`.
 
 **Done.**
-- Taken in from the kit with its doors, signs and banners as built; ground, paint and the walking mesh laid.
-- People: names, households, days, bedtimes and work spots; the Company, the council, the Ring and the temple staffed.
-- Services: 18 the kit built, and seven sellers at its food, fish and herb pitches (gives 19 to 25), each with a short
-  fixed stock list. Ri'shana's pots go to the city's own people only; Titus Faenius sells them to a traveller.
-- Every tie of its people to another place is on a row of `newworld/sources/ties/`.
-- LOD: each kit model placed here that has a LOD mesh is in `lod_models.json`; the three land gates and the moored
-  coaster are marked to be seen from afar.
+- Built things: doors, signs and banners stand as the kit made them; ground, paint and the walking mesh are laid. The
+  buildings need no further work.
+- People: every person has a name, a household, a trade and a whole day. The council, the Topal Bay Company, the Ruction
+  Ring and the temple are staffed.
+- Services: 47, each matched to the record; 31 of them sell from a fixed list. Ties to other places are rows of
+  `newworld/sources/ties/`.
+- Law: the council's written law, with the jail in the custody house.
+- Promises: all 139 rows pass, the quests' among them.
+- Stock: all 262 containers have what their keeper puts in them, or say why they are empty. Every lock has its key with a
+  named person but two, whose words say why: the crate in the coaster's hold and the old chest in the net loft.
+- The best stores are fifth level, behind Master locks: the bank's, the Company's, Drusus Faleria's own, and his shop store
+  behind the counter of the Ruction Hall, which has goods and coin of the city's top tier.
 
-**Last checks, 2026-12-23.** ties PASS; services_match 0; identities 0; talk_check names 0, store 0; prose lint 0 hard.
-Promises: 2 open (p006, p008). `life check` 19 faults, all placing work: 17 bedrolls, seats 2, idle markers 0; and no point
-sounds.
+**Last checks, 2026-12-25, on a machine with no game files.** `services_match` 0; `promises --check` PASS;
+`stock.spread` best store S5, T5; `serves --owed` one line (Lodge6, below). `stock.rules` shows 38 breaks, all of the two
+kinds it can judge only with the game's files (useful 30, food 8).
 
 **Decisions.**
 - The kit's pieces stay where the kit built them. A built thing is staffed first; nobody is added to reach a count.
 - No Xeech-Leel inside the walls. Heem-Tolu is the Toh-Reel-Ka's eyes at the rootworm stop.
-- The ground is never raised at the four causeway road pieces whose walls hang (9GEC1, TZ35X, XJSGS, FHV3F): every
-  point that would rise is under water, and 25 of 48 would turn to dry land. The roads lane cures them by spans or piers.
+- The ground is never raised at the four causeway road pieces whose walls hang (9GEC1, TZ35X, XJSGS, FHV3F): every point
+  that would rise is under water, and 25 of 48 would turn to dry land. The roads lane cures them by spans or piers.
 
-**Furnishing: 90 per cent.** Every room is furnished for its household and placed by the furnishing run. Twenty-eight more were
-filled on 2026-12-25 to or near the middle of Skyrim's own rooms of their kind: the reed lodges 2 to 6, 8 and 9, the Plait Cabin, the
-Retreat, the Vesting Room, Custody, the Smithy, the council's hall, the herbalist, dyer, weaver and eel seller, the Company, and Homes 14 to 19, 21, 23 to 25. What is left:
-1. Of 60 rooms 28 stand at nine tenths of Skyrim's middle or over. Most of the rest are short on floor covered alone. Their furniture
-   is written; they are placed once, when the city's shelf models have solid boards (`placing borne gideon`: 503 small
-   things have nothing solid under them). The Salt Lighter's Hold stays short: its hull leaves no more floor.
-2. What the containers hold (the baker's loft chest: 15 gold, first tier, owned, unlocked), one shop store of the fifth security level among them (`spread` reads short until then).
-3. The sellers' pitches and goods: the fish court, the Castle Gate court, the Spice market, the arena.
-4. Seams where wall and paving meet the ground (688 bare), the banks by the gates, the streets' own things.
-5. Seats, idle markers, point sounds.
-7. Midday meals in the Water District Cookhouse: its floor narrows to 16 units by the seats, under a body's 41, so its
-   furnishing settles it first. Okeel-Wan's knives, tubs and baskets in the Fish Cutting Room.
+**Owed.**
+1. Stock: the database tables made again from the stock source (`python3 -m tools.newworld.refresh`), and `stock.rules` run
+   where the game's files are.
+2. Spare keys: seven, written in `docs/briefs/cloud-gideon-spares.jsonl`, to go on their containers' rows in `spaces/`;
+   an eighth stands already.
+3. Lodge6: the roper's locked chest of finished cord and money (the furnishing owner's).
+4. Ovinius Calo stands in a closed shell and not at his stall (F010).
+5. Three shops are locked in hours when their keepers are out of them: Earanwe's, Cassius Nerva's, Ovinius Calo's.
+6. Idle markers (0 of 78) and point sounds (at least three wanted): none is placed. The last count found none of the 62
+   sleepers tied to a bed in the build, though each has one on their row.
+7. The Governor's Mansion hall: yellow light at night and dark chandeliers (F021, F026).
+8. Furnishing: 28 of 60 rooms measure nine tenths of Skyrim's middle room or over; the rest are placed once the shelf
+   models have solid boards. The Salt Lighter's Hold stays short, because its hull leaves no more floor.
+9. Outdoors: 688 bare seams where wall and paving meet the ground, and the faults still open in `walk-faults.jsonl`.
+10. The build: not made since the rooms were filled.
 
-**Waits on the world's rebuild (the world lane; measured 2026-12-23).** The city has no row in `terrain_held.json`, so
-the `ecology-patch` stage does not know its ground. On its 27 land cells stand two frogs (one within the city, at
--243827,-552), two marsh turtles and two marsh birds, and four insect and mudskipper spawners. When the row is made, a
-`replace` row over those cells clears them, and the stage lays the day insects the arrival and the way in at
--236850,-3515 lack.
+**Waits on the world lane.** Two frogs, two marsh turtles, two marsh birds and four insect and mudskipper spawners were
+counted on the city's 27 land cells on 2026-12-23. The city now has its row in `terrain_held.json`. A `replace` row over those cells in the `ecology-patch` stage clears
+them and lays the day insects that the arrival and the way in at -236850,-3515 lack.
