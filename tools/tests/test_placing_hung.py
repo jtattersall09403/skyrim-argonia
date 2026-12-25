@@ -118,3 +118,16 @@ def test_a_lantern_skyrim_stands_on_tables_is_held_by_its_table_and_a_carried_on
     assert hung.untied([table, dict(id="a", base=lamp, pos=[0, 0, 56.0])]) == []
     assert [i for i, _ in hung.untied([table, dict(id="a", base=lamp, pos=[0, 0, 100.0]), dict(id="h", base="herbs", pos=[50.0, 0, 150.0])])] == ["a", "h"]
     assert hung.untied([table, dict(id="h", base="herbs", pos=[0, 0, 150.0], src="mod:1")]) == []
+
+
+def test_a_pot_on_the_bar_of_a_kits_own_hearth_is_held(monkeypatch):
+    from tools.places import layout
+    from tools.places.placing.geom import box
+    looks = {POT: np.asarray(box(-.2, -.2, 0, .2, .2, .7), float).reshape(-1, 3, 3), "hearth": np.asarray(box(-.6, -.05, 1.2, .6, .05, 1.3), float).reshape(-1, 3, 3)}
+    monkeypatch.setattr(hung, "measured", lambda base: {"tris": looks[base] * 70} if base == POT else {"tris": looks[base] * 70, "base": base})
+    monkeypatch.setattr(hung, "_reach", lambda base: 100.0)
+    monkeypatch.setattr(layout, "world_tris", lambda r, m: looks[r["base"]] + np.array(r["pos"]) / 70)
+    monkeypatch.setattr(hung, "_middle", lambda base: (0.0, 0.0, 0.0))
+    pot, bar = dict(id="p", base=POT, pos=[0, 0, 35.0]), dict(id="h", base="hearth", pos=[0, 0, 0])
+    assert hung.faults([pot, bar], [[0, 0, 5]]) == []
+    assert hung.faults([pot], [[0, 0, 5]]) == [("p", "it is made to hang and nothing it hangs from is over it")]

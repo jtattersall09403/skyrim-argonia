@@ -116,7 +116,7 @@ def over(cast, base: str, fire: dict, yaw: float) -> dict | None:
 
 def faults(rows: list, fires: list) -> list:
     """Every pot of these placed rows ({id, base, pos, rot}, in the game's units and frame) with no frame of its own in the
-    place it hangs by, or no flame under its bowl: [(id, why)]. fires: the flames' places, in the same units."""
+    place it hangs by, nor any other bar at its handle (a kit's hearth has its own), or no flame under its bowl: [(id, why)]. fires: the flames' places, in the same units."""
     out = []
     for r in rows:
         if r["base"] not in frames():
@@ -132,7 +132,7 @@ def faults(rows: list, fires: list) -> list:
                 g = _world([_middle(q["base"])], q["pos"], -float((q.get("rot") or [0, 0, 0])[2]))[0]
                 want = _world([np.asarray(f["at"]) * 70], bowl, a)[0]
                 held = held or float(np.abs(g - want).max()) < 5
-        if not held:
+        if not held and untied([r, *(q for q in rows if q is not r)], {r["base"]: "pot"}):
             out.append((r["id"], "it is made to hang and nothing it hangs from is over it"))
         elif not any(np.hypot(*(np.asarray(p[:2]) - bowl[:2])) < 20 and p[2] < bowl[2] for p in fires):
             out.append((r["id"], "no flame is under its bowl"))
@@ -164,7 +164,7 @@ def hanging() -> dict:
     return {(key_of(b[5:]) if b.startswith("ware:") else b): w for b, w in said.items()}
 
 
-def untied(rows: list) -> list:
+def untied(rows: list, over: dict | None = None) -> list:
     """Every thing of these placed rows made to hang with nothing over or about its highest point, by the real triangles; one
     Skyrim also stands down (STANDS) is held by what is under it too."""
     from scipy.spatial import cKDTree
@@ -172,7 +172,7 @@ def untied(rows: list) -> list:
     from tools.places import layout
 
     from .geom import Rays
-    over = hanging()
+    over = hanging() if over is None else over
     mine = [r for r in rows if r["base"] in over and not r.get("src")]       # a carried thing hangs where its maker hung it
     if not mine:
         return []
