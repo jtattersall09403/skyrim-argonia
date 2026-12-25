@@ -162,3 +162,6 @@ def test_a_loop_over_a_beam_is_held_and_one_with_no_beam_is_not(monkeypatch):
     fish, beam = dict(id="f", base="fish", pos=[0, 0, 0]), dict(id="b", base="beam", pos=[0, 0, 0])
     assert hung.untied([fish, beam]) == []
     assert hung.untied([fish, dict(beam, pos=[0, 0, -40])])
+    # a run leaves out what it hung on a hook that did not stand in the end
+    assert list(hung.let_down({"f": fish}, [dict(beam, pos=[0, 0, -40])])) == ["f"]
+    assert hung.let_down({"f": fish}, [beam]) == {}

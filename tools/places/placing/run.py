@@ -16,7 +16,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import borne, compose, fullness, lamps, relations, resting, scene, solver, validate
+from . import borne, compose, fullness, hung, lamps, relations, resting, scene, solver, validate
 from .body import SIDES, Body, Posed
 from .space import Space
 
@@ -384,6 +384,11 @@ def place_layout(place: str, room: str, lay: dict, out: Path | None = None, proo
         for r in rows:
             if r["id"] in dark:
                 r.update(result="OPTIONAL_OMITTED", reasons=[no("PROOF", dark[r["id"]]).to_json()])
+        up = {r["id"] for r in rows if r["result"] == PLACED}
+        for i, w in hung.let_down({k: v for k, v in refs.items() if k in up or cord_of.get(k) in up}, stand).items():
+            for r in rows:
+                if r["id"] == i:
+                    r.update(result="OPTIONAL_OMITTED", reasons=[no("PROOF", w).to_json()])
         up = {r["id"] for r in rows if r["result"] == PLACED}
         fell = borne.falling({k: v for k, v in refs.items() if k in up or cord_of.get(k) in up}, stand)
         for r in rows:

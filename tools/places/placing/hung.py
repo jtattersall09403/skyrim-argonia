@@ -2,7 +2,8 @@
 feet on the hearth's own floor and the bowl over the flame, with a side open for its cook. Where the room has no such place
 for it the pot is not placed, and its builder is told; it is never stood on a floor.
 
-    python -m tools.places.placing hangs <place>      every piece made to hang in the place's files with nothing it hangs from
+    python -m tools.places.placing hangs <place> [--take-up]      every piece made to hang in the place's files with nothing it hangs
+                                          from; --take-up takes out the small ones nobody is promised (as `borne --take-up`)
 
 The kit's put.py gives the pot's asked place; the fire it means, the frame and the side are worked out here on the drawn triangles.
 """
@@ -222,6 +223,13 @@ def untied(rows: list, over: dict | None = None) -> list:
     return out
 
 
+def let_down(refs: dict, stand: list, over: dict | None = None) -> dict:
+    """{id: why} of the things of a run ({id: ref}) made to hang that hang from nothing among what stands: the shelf's hook or the
+    cord they were given to is no longer there."""
+    rows = [*(dict(r, id=f"new:{k}") for k, r in refs.items()), *(r for r in stand if r.get("pos") and r.get("base") and not r.get("removed"))]
+    return {i[4:]: w for i, w in untied(rows, over) if i.startswith("new:")}
+
+
 @lru_cache(maxsize=None)
 def measured(base: str) -> dict:
     from tools.places import layout
@@ -241,12 +249,18 @@ def main(argv: list[str]) -> int:
     from tools.places.draft import fires
     from tools.places.draft_bundle import catalogue
 
-    from .borne import stood
+    from .borne import spoken_of, stood, take_up
     root, bases, hits = Path(__file__).resolve().parents[3] / "newworld/places" / argv[0] / "spaces", catalogue(), 0
+    said = spoken_of(root.parent, root.parents[2] / "sources/stock/places" / f"{argv[0]}.json") if "--take-up" in argv else ""
     for f in sorted(root.glob("*/refs.jsonl")):
         rows, ours = stood(f), {json.loads(x)["id"] for x in f.read_text().splitlines() if x.strip()}
         flames = [r["pos"] for r in rows if fires.is_flame(r, bases)]
-        for i, why in [q for q in (*faults(rows, flames), *untied(rows)) if q[0] in ours]:
+        loose = [q for q in untied(rows) if q[0] in ours]
+        if "--take-up" in argv and (gone := {i for i, _ in loose if i.split(".")[-1] not in said}):
+            take_up(f, gone)
+            print(f"{f.parent.name}: {len(gone)} taken up: {', '.join(sorted(gone))}", flush=True)
+            loose = [q for q in loose if q[0] not in gone]
+        for i, why in [*(q for q in faults(rows, flames) if q[0] in ours), *loose]:
             hits += 1
             print(f"{f.parent.name} {i}: {why}", flush=True)
     print(f"{argv[0]}: {hits} made to hang with nothing it hangs from")
