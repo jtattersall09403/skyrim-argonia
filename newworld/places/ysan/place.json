@@ -19,7 +19,7 @@
    "dragonborn.dlc2ravenrocklocation"
   ],
   "plan": {
-   "source": "Built custom for this place in the owner's city kit (codex-city-kit-builder, branch build/ysan, cities/ysan): a seated stone giant without its head, the head beside the jetty with a hall in it, a dry-stone jetty with a door in its last arch, square piles of blocks, a lime kiln, a loading shed and two timber platforms. The tents, furniture and goods are held pieces.",
+   "source": "Built custom for this place in the owner's city kit (codex-city-kit-builder, branch build/ysan, cities/ysan): a seated stone giant without its head, the head beside the jetty with a hall in it, a dry-stone jetty with a door in its last arch, square piles of blocks, a lime kiln, a loading shed and two timber platforms, with a reed awning in the hand. The tents, furniture and goods are held pieces.",
    "look": [
     {
      "line": "A giant of pale stone sits on the shore with its knees up and no head",
@@ -34,8 +34,8 @@
      "by": "the finished arm and its hand; the scaffold and the ramp at the stump on the road's side"
     },
     {
-     "line": "A tent stands in the hand, another in the lap",
-     "by": "the stone-seller's tent in the palm and the mason's tent in the lap"
+     "line": "A reed awning stands in the hand, a tent in the lap",
+     "by": "the stone-seller's awning in the palm and the mason's tent in the lap"
     },
     {
      "line": "Square piles of blocks sorted by size wait along the shore",
@@ -53,7 +53,7 @@
    "gives": [
     {
      "kind": "trader-general",
-     "by": "the stone-seller at her counter before the tent in the giant's hand"
+     "by": "the stone-seller at her counter under the awning in the giant's hand"
     },
     {
      "kind": "cooking-pot",
@@ -115,7 +115,7 @@
     },
     {
      "structure": "the tents",
-     "what": "four woven tents, open at the front",
+     "what": "three woven tents, open at the front, and an awning",
      "verdict": "kept",
      "why": "never designed for a door"
     }
@@ -170,22 +170,6 @@
    {
     "check": "overlap",
     "ids": [
-     "ysan.TENTTRADERPLACE",
-     "ysan.WW4FQ0YKWSYJ2MFN7DQNCXZ0V5"
-    ],
-    "why": "the store's tent stands in the giant's open stone hand, which lies under the whole of its floor"
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "ysan.HERBSPLACE",
-     "ysan.TENTTRADERPLACE"
-    ],
-    "why": "the bundles of elves ear hang to dry from the poles of the store's own tent, as their row says"
-   },
-   {
-    "check": "overlap",
-    "ids": [
      "ysan.4HQ8ZC1VWN5TBX9RDKPM6GJ2SC",
      "ysan.T4KDW13G92ZWJYXTF3QG5RESDV"
     ],
@@ -206,14 +190,6 @@
      "ysan.9JKCTJ2ERAJ46XHA4NGJAA3S5W"
     ],
     "why": "only their bounds meet: the chips lie at the feet of the block piles, and no corner of them is within 260 units of the tent's middle"
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "ysan.TENTTRADERPLACE",
-     "ysan.WYY91RNJFSB3TBE4XD39HC4F88"
-    ],
-    "why": "only their bounds meet: the fallen blocks lie in the sand 14 to 33 units under the tent's floor, below the giant's hand"
    }
   ]
  },
@@ -222,7 +198,9 @@
   "agent-20261224T133340",
   "agent-20261224T153837",
   "agent-20261224T154953",
-  "agent-20261224T160444"
+  "agent-20261224T160444",
+  "agent-20261225T001549",
+  "agent-20261225T005350"
  ],
  "lights": {
   "added": [

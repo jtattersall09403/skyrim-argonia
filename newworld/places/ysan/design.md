@@ -43,4 +43,4 @@ Each sleeps in a bed the kit's builder made; the eighth pallet is the traveller'
 - One dreugh, at the fixed level of the place's reward band (D2), in the channel of the hall. No beast in the dry
   chamber: the eye is reached with the fight behind the player.
 - The Giant's Eye is the held Saxhleel stone disc on its cord, under a name of the place's own.
-- No sign for the shop: seven people who own nothing here need none, and the shop is the open tent in a giant's hand.
+- No sign for the shop: seven people who own nothing here need none, and the shop is the awning in a giant's hand.
