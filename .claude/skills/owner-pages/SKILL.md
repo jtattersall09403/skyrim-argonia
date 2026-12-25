@@ -26,8 +26,8 @@ levelled main tree; the lead does it where the clerk hands the line over. `make 
 
 1. `python3 tooling/pages.py owed --out <a new folder in the scratchpad>` builds each owed page once and prints its url, the
    version to publish over and the changed files, frozen as copies so that a later build changes none of them.
-2. `publish_files` with exactly what it printed: the slug, the files, the `base_version`, and `remove` for what the build
-   no longer has. Leave `capabilities` and `icon` out, so the page keeps its database. The server refuses the publish when anyone
+2. `publish_files`, mode patch, with exactly what it printed: the slug, the files, the `base_version`, and `remove` for the files the build has
+   dropped. Leave `capabilities` and `icon` out, so the page keeps its database. The server refuses the publish when anyone
    published in between: then read what is live before anything else.
 3. `python3 tooling/pages.py mark atlas|explorer --version <the version the publish answered>` records that build as published and
    commits the page's record. Where main moved since the build, the page is owed again for what is newer.
@@ -45,9 +45,6 @@ what it shows is checked in the lane before it lands:
 2. **Test**: `pytest tools/tests/test_atlas_*.py tools/tests/test_newworld_atlas_state.py` (the page's script parses).
 3. **Look**: serve `out/newworld/map` with a static server and open it in the browser tools: no console error, the places and
    search work, the water layer on at several zooms. A lane that changed places reads those places' own pages.
-
-A row written of the Atlas's sources gives each path as it stands in the repository (the worldspaces plan is
-`out/newworld/plugin/worldspaces.json`): `tooling/tests/test_dead_paths.py` refuses one that does not exist.
 
 ## Change the story explorer
 

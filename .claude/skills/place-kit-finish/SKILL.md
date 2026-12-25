@@ -11,10 +11,10 @@ back is `place-kit-session`, A fault goes back to the kit.
 
 | # | Step | When |
 |---|---|---|
-| 1 | Backs and walked surfaces | as soon as the refs are in, before the ground and the build are fitted to them |
+| 1 | Backs and walked surfaces | as soon as the refs are in, before the ground and the build are fitted to them; the walked check again once the walking mesh is built |
 | 2 | Lanterns and windows | once the pieces stand, for every place of the kit |
-| 3 | The streets joined | last, once every piece, floor and light above is right |
-| 4 | The whole cost counted | when the kit is taken in, and again when its dressing is in |
+| 3 | The streets joined | once every piece, floor and light above is right |
+| 4 | The whole cost counted | after step 3, and again when the place's dressing is in |
 
 ## 1. Backs and walked surfaces
 
@@ -28,6 +28,13 @@ back is `place-kit-session`, A fault goes back to the kit.
   drawn step with nothing solid under it, or a solid that hangs in clear air over a walk, breaks our walking mesh there and goes back with
   its spot; only that model's solids are made again, its look untouched. A floor nobody can see (a solid to stand on with nothing
   drawn) goes back with its spot too: a missing sill is drawn, and a solid that stands out from its stone is made again.
+- Once the pieces are placed and the walking mesh is built, `python -m tools.kits.economy.walked <place[,place]>` reads our own mesh:
+
+  | It finds | Its cure |
+  |---|---|
+  | a piece under a walked point that has no collision | `--write` gives it the shape people see, as flat stone prisms, and the walking mesh is cut on the paving |
+  | the walking mesh over a kit solid with neither a drawn piece nor our land within 0.6 m (42 units) | a floor nobody can see: back to the kit, as above |
+  | a bank steeper than a stair that rises from where people walk | back to the kit: a town's ground meets a height with a wall or a stair |
 
 ## 2. Lanterns and windows
 
@@ -49,8 +56,8 @@ Run it for every place of the kit before the streets are joined: a street's join
 
 ## 3. The streets joined
 
-The streets are drawn as one model for each 40 m of ground. The join is the last step of any change to a kit place's fixed
-pieces or their models, the windows' glow included, and lands with that change: until it has run the changed pieces are drawn alone,
+The streets are drawn as one model for each 40 m of ground. The join is the last step of any change to a kit place's fixed pieces (one
+moved by hand too) or their models, the windows' glow included, and lands with that change: until it has run the changed pieces are drawn alone,
 right but dear, and the draft check and `tooling/check_my_place.sh` fail on each square that is behind.
 
 **A light kit** (its shade in its models' corners) is right-sized as made, so nothing of it is cut: one command of seconds,
@@ -82,8 +89,7 @@ things make the draws; `--at` counts one stand.
 
 **The budget**, which `--check` holds: 1,750 draws, 1.45 million triangles, 330 textures, 60 lamps, 90 layers of leaves and other cut-out cards, no
 lamp that casts a shadow outdoors. That is what Jal-Veesa and Helstrom cost, which run at 60 frames a second, with the room they leave
-([what stands in one view](../../../docs/design/skyrim-asset-methods.md)). Gideon alone is over it, in triangles, by a reading
-the asset methods give; a new place is made inside it.
+([what stands in one view](../../../docs/design/skyrim-asset-methods.md)). Every new place is made inside it.
 
 A view over it is brought down in this order:
 

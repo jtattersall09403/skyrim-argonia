@@ -26,8 +26,8 @@ In the lane, after the change (`ARGONIA_NW_ROOT=<main tree>` in a worktree):
    places give it".
 2. Commit `plugin/ArgoniaMapMarkers` and `plugin/ArgoniaMapMarkers.formids.json` with the change. A place's form id there is never
    changed or removed.
-3. `bash tooling/map_check.sh <the lane's tree>` exits 0 with no `owed:` line. A line `FAIL` left is a marker the world file already
-   holds that the change moved or dropped, a fault to mend in the change.
+3. `bash tooling/map_check.sh <the lane's tree>` exits 0 with no `owed:` line. Any `FAIL` line is a marker the world file
+   already holds that the change moved or dropped: mend it in the change.
 
 The rebuild's `markers` stage writes the plugin again over every new world file, so a rebuild that gives the file every marker
 leaves the plugin with no record.

@@ -22,15 +22,15 @@ lists the design pages with each one's slug. Each page keeps them in its own dat
    `data: {"status": "picked up", "pickedUpAt": <now>, "pickedUpBy": <your session>}`.
 3. Act on every note. Save the batch the read returned to a file and run `python3 -m tools.newworld.page_notes show
    <file>`: each Dialogue note prints with its speaker, topic, row, the whole answer, the file and line, and whether
-   that row has changed since. A Dialogue note is answered through `text-review` (a flagged line) or `dialogue-write`
-   (a person's talk), on the row its `rowId` names. The quote and `block` find the passage in its source file (the document id is the file's
+   that row has changed since. A Dialogue note is answered on the row its `rowId` names: `talk-write` for a place person's general talk,
+   `dialogue-write` for a quest's lines, journal and scenes, `text-review` where he asks for named lines to be reviewed. The quote and `block` find the passage in its source file (the document id is the file's
    name under `story/design/quests/lines/` or `story/design/world/`, and `spell-groups` is
    `story/design/quests/spell-groups.md`; each numbered item, each table and each paragraph is its own block). A
    note on a quest that has a record carries `item` = its code (`MN05`) and a block `mn05/<section>/<n>`; its source
    is the record, `newworld/story/quests/<line>/<code>.yaml`, changed only through `quest-write`. A note made on an older `version` may point
    at text that has since moved, so search for the quote. Story and quest changes go through the quest skills,
-   entered at `quest-system`, and the owner's bar; a ruling in a note goes to owner-rulings and owner-bar the same
-   day.
+   entered at `quest-system`, and the owner's bar; a ruling in a note goes to owner-rulings, and to owner-bar where it is about
+   quests, story or writing, the same day (and to `docs/rulings-index.jsonl`).
 4. Write the answers back in one `update` pinned to the version step 2 returned: the whole `notes` list with each
    note's `reply` filled (what changed and where, in plain sentences, or why nothing did), `status: "actioned"`
    and a one-line batch `reply`. A note not yet done keeps `reply` saying what is owed, and the batch stays
@@ -39,7 +39,7 @@ lists the design pages with each one's slug. Each page keeps them in its own dat
 **On a design page** the steps are the same, through the lane that owns that design (the design lane for the menu and interface, the
 map-marker lane for the markers), never by putting anything into the game. The page shows each answer beside its note.
 
-## A batch
+## A batch from the story explorer
 
 Each batch is one document of the page's database, collection `batches`:
 

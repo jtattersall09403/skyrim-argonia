@@ -24,7 +24,7 @@ its published copy: a scratch folder is deleted by the tidy, and a page without 
 
 ## Give it notes
 
-`python3 -m tools.newworld.page_notes inject <page> <out> --page <key> --round <r>` adds the widget
+`python3 -m tools.newworld.page_notes inject <built.html> <out.html> --page <key> --round <r>` adds the widget
 (`tools/newworld/page_notes.js`) and an id on every picture, card and paragraph. Drafts, batches and draft replies live in the
 artifact's own database, apart from the page's html, so a new round never loses a note. Each new round is injected the same way;
 picture ids come from the file names and labels, so notes stay pinned.

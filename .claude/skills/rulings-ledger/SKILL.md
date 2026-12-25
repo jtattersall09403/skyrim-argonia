@@ -25,7 +25,7 @@ Two readers, two jobs:
    "Read in full", the lines read of each source.
 2. `python3 tooling/rulings_ledger.py form` says ok. The lead reads "Likely being broken now" whole and sends each row
    to the agent that owns that work.
-3. A ruling he gives afterwards is added to its sections the hour he gives it, by whoever records it, and sent to the
+3. A ruling he gives afterwards is added to the list, under each section it binds, the hour he gives it, by whoever records it, and sent to the
    agents that hold those sections. A ruling a later one replaces is taken out.
 
 ## The brief

@@ -101,9 +101,8 @@ The lane's own agent lands it, in seconds. There is no queue and no runner.
 1. It refuses unless the worktree is clean and its HEAD's tree carries the lane check's green stamp, or differs from the
    stamped tree only by files no check reads (`UNREAD` in `tooling/land_gate.py`: a place's stated figures, time log and
    notes). It commits the figures and the check's own output itself.
-2. It fetches and rebases onto `origin/main`. Ledgers and append-only logs merge by union (`.gitattributes`:
-   `work-status.jsonl`, `projection-history.jsonl`, each place's `timelog.jsonl`, the rulings and owner items), so two
-   lanes' appended rows never conflict; their readers order rows by their own time stamps, never by line order.
+2. It fetches and rebases onto `origin/main`. Ledgers and append-only logs merge by their rows' ids (`.gitattributes`; the skill
+   `place-lane`, Ledgers at a rebase), so two lanes' appended rows never conflict; their readers order rows by their own time stamps, never by line order.
    `walk-faults.jsonl` merges by fault id (`tooling/jsonl_id_merge.py`). It runs the no-assets guard on what the lane adds, and pushes.
    When another landing won the push, it fetches, rebases and pushes again. A true conflict is the only refusal, and
    it names the files.

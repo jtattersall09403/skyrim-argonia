@@ -25,8 +25,7 @@ parts 2 and 7 to 8 itself; the draft gives placeholder names until part 1 is don
 | 10 | The law, for a guard or a person of the watch | `place-law` | `draft jail` | the build's `jail` check |
 | 11 | A quest's use of them: speaking first, held, a scene, a death | `quest-write`; [blocks](../../../docs/design/blocks.md) | the quest form | the form check; the quest's walk |
 
-A captive a quest holds at the place is the place's only as far as her cage: the cage door and its lock are rows of
-the place's own files, never set only by a quest's override (docs/design/quests-on-a-world.md §4, A captive).
+The cage of a captive a quest holds at the place, its door and its lock are rows of the place's own files, never set only by a quest's override (docs/design/quests-on-a-world.md §4, A captive).
 
 Every promise-list row shown by a `schedule` (a person at a stall, on a watch, asleep at an hour a quest sends
 the player) is delivered here: the person's routine puts them there at that hour, and the row turns `built` naming
@@ -61,7 +60,6 @@ of the mod their base came from. Nobody is essential or protected: the build dro
 short name unless that ends the person's name, and the `people` check fails a person built unkillable or speaking
 under another short name, so every death a quest reads can happen and every subtitle shows the person's own name.
 
-
 ### Spells people cast
 
 A person whose trade the culture's `people_cast` names in `newworld/sources/magic/magic.json` (healers, guards,
@@ -70,14 +68,14 @@ their own sheet. Hostile people get theirs by the SPID file, not here.
 
 ## On the source's own furniture
 
-The carried place already holds its people's furniture: beds, the trader's counter, the fire and cook stand, racks,
+The place already holds its people's furniture (a kit-built one its built beds and reserved spots: `place-kit-interiors`): beds, the trader's counter, the fire and cook stand, racks,
 idle and sit markers. Put each person there by hand, by trade and household: their `bed` on a carried bed, their
 `work` stop on the source's own marker or furniture of that trade, a day spot where the source's people stood. A
 marker or a piece of furniture seats one body (a bench two): two people kept at one room or one spot at the same hour
 (at work, eating, visiting, a scene's pair) each have a spot of their own, never only the room (that sets them on its
 door's arrival) and never two points within a body's width. Someone who visits a worker (a meal brought, a word at
 the kneel) stands beside the worker's piece, a `pos` a metre or two off with a small radius or an idle marker of
-their own, never on it; the life check's rule 41 fails each pair. A
+their own, never on it; the life check (town-life rule 41) fails each pair. A
 person whose role the source has no furniture for gets it added beside the place's own (`place-adapt`). Look at
 each spot (`look at <person>`): every stop, and the whole circle a wander stop's radius sweeps, stands on the walking
 mesh over dry ground or a deck; only a trade worked in the water (a fisher at a weir) stands in it. Then prove them all
@@ -117,7 +115,8 @@ A place's people are as complete as King of the Murkmire's own places, by type o
 
 - every named person with a role has a bed (their own, or a shared bunk of their faction), a sleep package and a
   work spot;
-- ferrymen and hostiles have none, nor a guard on a standing post (Beds decide the people, 4);
+- ferrymen and hostiles need none of the three; a guard on a standing post has the post and no bed or sleep package (Beds decide
+  the people, 4);
 - no crowds: the designed cast (`place-design`, The cast), and no more than Skyrim's places of the kind hold
   ([town-life rule 28](../../../docs/research/skyrim/town-life.md): a camp or outpost 6 to 11, a farm or landing 1
   to 5, a village 4 to 9, a town 10 to 20, a city's residents 42 to 100). A larger cast is cut to the kind's
@@ -153,9 +152,9 @@ A place's people are as complete as King of the Murkmire's own places, by type o
    (the plank stays a way for the player). A person a story needs aboard at some hour is a ship's person; a quest
    that names them otherwise is brought into agreement (`docs/design/consistency.md`). Check every stop's space and
    point against the ship's deck and hold: `look <place> at <person>` per stop.
-7. A house sleeps its people in beds, never bedrolls (rule 29); bedrolls belong to tents, camps, barracks, ships, a
+7. A house sleeps its people in beds, never bedrolls (town-life rule 29); bedrolls belong to tents, camps, barracks, ships, a
    longhouse and a safe house. A bedroll outdoors lies in or against a tent, hut or lean-to, or near the camp's fire,
-   never beside a Hist, shrine or altar (rule 30).
+   never beside a Hist, shrine or altar (town-life rule 30).
 8. Meals are taken where a meal can be: at a table, a bench or the camp's fire, never at a bedroll inside a tent
    made only for sleeping; a camp's people eat at its fire.
 9. People follow Skyrim's days (`docs/research/skyrim/town-life.md`); never bend a day to satisfy a check. The late
@@ -183,7 +182,7 @@ A place's people are as complete as King of the Murkmire's own places, by type o
      half full. Guests are chosen by hash, people with a trade twice as likely, and each goes to the hearth nearest
      their home's door that has room, so a city with a hearth in the south and one in the north divides its evenings
      between them. Everyone else is at their own home, another household's home or outdoors by the kind's
-     split (`people.EVENING_REST`; a city by Lilmoth's, where visiting is common). A place with no inn sends nobody
+     split (`people.EVENING_REST`; a city takes Lilmoth's split, where visiting is common). A place with no inn sends nobody
      to one, never gains one for this rule, and its people are at home (about two thirds) or outdoors
      (`people.EVENING_NO_VENUE`). The stage prints the guests beside the kind's share and the venue's room, and it
      and `draft check` fail a venue with more people at any hour than its seats and standing spots. A busier venue
@@ -211,7 +210,8 @@ stage run, `python -m tools.places.life apply <place>` does the same on `people.
 - Each person rests from their own hour (21:00 to midnight, as Skyrim's towns sleep; children 20 or 21, elders 21
   or 22; a worker whose trade closes at midnight at midnight or 1) for their own length (6 to 9 hours), and eats
   breakfast (6 to 8) and dinner (18 to 20, before an early bed) at their own hours, all by a hash of their id.
-  People sharing a bed share their hours. No more than a quarter of a place's sleepers lie down in any one hour
+  A household sharing a bed shares its hours; guards
+  sharing one keep their shifts' own, which never overlap. No more than a quarter of a place's sleepers lie down in any one hour
   (`people.rest_plan`): the sleepers with the fewest hours open to them (a hand-set day, a worker who must eat
   before opening) choose first, and each takes the hour nearest their own that has room. A hand-set day whose rest
   moves earlier sleeps longer, so its breakfast still falls from 6; a hand-held row the stage gives back whole is
@@ -234,7 +234,7 @@ stage run, `python -m tools.places.life apply <place>` does the same on `people.
   (each with the thing it plays at), seats, stations and fires, inside the footprint; with none free, to their own
   pitch. More spots are made by `place-interiors`, never by raising the cap.
 - `python -m tools.places.life check <place>` reports every rule's faults; `draft check` fails on all but the floors of idle
-  markers and seats, which `place-interiors` meets by hand before hand-over (`place-check` runs `life check`). A
+  markers and seats, which `place-interiors` meets before hand-over (`place-check` runs `life check`). A
   finding seen to be right as built (a guest mat the record promises in a house) is accepted by a `life` row of
   place.json `draft.accepted_checks`, naming the room or ids the finding names and saying what was seen.
 
@@ -245,7 +245,7 @@ order, each read back before the next. Every shop and stall is built as Skyrim.e
 22 locked shops, measured record by record with `dotnet <ArgoniaPlacesBuild> shopday <Data dir> Skyrim.esm
 Update.esm`; Belethor's and the Riverwood Trader are the plainest); the build makes it all from the people source.
 
-1. **Who serves.** A promise a townsman serves beside his own life (a rootworm stop's handler, a follower) makes no
+1. **Who serves.** A promised service that a resident can give beside their own work (a rootworm stop's handler, a follower) adds no
    person: it goes to a resident (`place-people` chooses; until then the first resident with no service).
 2. **Where they serve: the post.** The design table's room, stall, station or landing (`place-design`). Traders work
    where the source's own trader of that trade worked; a spell seller in a hall open to the public, as Skyrim's court

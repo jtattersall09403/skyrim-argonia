@@ -88,7 +88,7 @@ Ask of every thing and every surface in view:
 - **Would it be here?** An outdoor campfire of logs and field stones does not burn on a timber floor; a house has
   a hearth built for it. A market stall does not stand in a bedroom. A thing made for outdoors, for another
   culture, for another trade or for a ruin is named.
-- **What holds it up, and what does it stand on?** A pot hangs from a hook on a beam or a spit over the fire; a
+- **What holds it up, and what does it stand on?** A cooking pot hangs over its own fire (`place-light`, A camp fire); a
   lantern from a bracket; a shelf from a wall. Nothing hangs from the air, and nothing rests a hand's width above
   or inside its surface.
 - **What is it made of?** Each wall, floor and roof reads as a material with its own grain (boards, timber,
@@ -147,9 +147,7 @@ everything there and writes that, or writes nothing. A pose is never typed and t
    gives held pieces of that use and culture): if so, `in <room> fits <base> <base> ... --near x,y [--wall | --within
    <id> | --spot x,y,z,yaw]` gives, for each, the pose the finder would write, how far from the point and its size,
    or why none fits; place the one that suits the spot. It writes nothing.
-   A wall or post thing is set by `flush`, a hung thing from its limb or beam (`place-light`, `place-signs`). These
-   verbs mend a maker's piece in a carried place and a thing that stands alone; a room's or a space's furnishing and
-   dressing is authored and placed by code in one run (`place-interiors`, step 6).
+   A wall or post thing is set by `flush`, a hung thing from its limb or beam (`place-light`, `place-signs`).
 2. **The verb finds the pose (tools/places/finder.py).** `place`, `move`, `turn`, `tilt`, `roll`, `scale`,
    `duplicate` and `swap` write the first pose nearest the hand's point (the kit's spot first) at which, in a room:
    - settle seats it on the real surface under it without pushing it sideways (onto the floor unless `--within`
@@ -196,7 +194,6 @@ everything there and writes that, or writes nothing. A pose is never typed and t
    room a change touched (on a real surface, cut into nothing) and `seat` outdoors (at the height its seat rule
    gives on the ground or deck under it); `probe` and `interiors check` show the same numbers while you work.
 
-
 ### A run along a seam
 
 `look <place> edge <structure> --side n|e|s|w --palette <groups or form keys> --every <m> --why "<why>"` (or
@@ -240,9 +237,7 @@ never to a template:
 `at <surface> --top` shows what stands there before choosing the point. On a sloped or uneven top, `tilt` and `roll`
 in small steps (a degree, then a tenth), each judged by the verb, until it
 rests flat; then `at <thing> --eye` from close by on two sides: the thing's lower edge meets the surface's edge,
-with no light under it and nothing of it hidden in the surface. Turn it about the vertical last, freely. Practise
-on round and square things before bones and skulls, which need the turn first and all three axes.
-
+with no light under it and nothing of it hidden in the surface. Turn it about the vertical last, freely. Bones and skulls need the turn first and all three axes.
 
 ### Settling a room
 
@@ -267,7 +262,7 @@ writes it as your draft edit.
    game still is found from the still's own stand: `at <x,y,z> --stand <the still's pos, eye 120 up> --plain`, then
    `pick` at the fault's pixel; the answer's `ground` is the world point to cure, never a point guessed from the
    still.
-3. `snapshot <name>`; act with a hand and its `--view`: `move <thing> dx dy dz`, `turn <thing> deg`, `tilt <piece> deg` (about its own across axis, front end down) and `roll <piece> deg` (about its own length), `sink <thing>
+3. `snapshot <name>`; act with an editing verb and its `--view`: `move <thing> dx dy dz`, `turn <thing> deg`, `tilt <piece> deg` (about its own across axis, front end down) and `roll <piece> deg` (about its own length), `sink <thing>
    [units | --until-feet-buried [--depth 8] [--force]]` (the mesh's feet go that deep; over 200 is refused without --force), `delete <thing> [<thing> ...]` (every thing named goes in one stroke, or none if one names nothing), `duplicate <thing> [dx dy] --why "<why>"`, `swap <piece> <base> [--same] --why "<why>"` (the piece's model changed for another held base, keeping its id, pose, owner and seat, its new mesh's underside where the old one's was; the session's views draw it as its new model at once, so swap, look and decide in one sitting and commit only what you keep; the answer lists what the new mesh cuts into: `place-adapt`, the swap pass), `place <base> <x,y[,z]> [--rot deg] [--above dz [--on surface|ground]] [--radius r] [--within <id>] --why "<why>"` (one piece of any base, of its own kind; a marker or furniture `--above` sits on the walked surface of a deck or platform over the ground there, `--on ground` for the terrain under it; a sound marker (a SOUN, drawn as a green bulb with a ring where it falls silent) takes `--radius` to be heard nearer or farther than its sound's own; `--within` the thing it rests in: an egg in its nest or pool, a basket on a stall), `flush <base> <target ref> <heading deg | x,y[,z]> [--height h | --roof [--along d]] [--scale s] [--sink d] [--roll deg] [--face +y|-y|+x|-x] --why "<why>"` (a window into a mud wall, a sign or hanging onto a wall or post, a chimney onto a roof: a ray from outside at the target's floor plus `--height`, aimed at its centre from the heading or the point, strikes the target's real triangles; the piece's face (its model +y unless `--face`) turns along the normal there, stays as upright as the face allows, so a wall leaning in tilts it back with it, turns `--roll` about the normal, and its back goes `--sink` into the surface; `--roof` casts straight down at the point or `--along` units out on the heading, stands the piece upright turned `--roll`, its underside at the lowest roof under its footprint less `--sink`; the answer prints the hit, the normal and what was struck; "no hit" when nothing is struck, refused naming the other ref when that is struck first), `steps <deck,
    structure, walkway or door> <point or thing>`, `land <x,y> <radius> <dz> --why "<why>"` (raise or lower the ground
    inside the footprint, eased to nothing at the radius, refused past the land bound: a mud mound under legs that
@@ -327,7 +322,7 @@ blocker, and its plan view is framed on its furnishing with what roofs it left o
 2. `in <room> overview`: from above with the ceiling cut away, and from where the way in lands at eye height,
    facing as the arrival turns the player (what the game shows first). `overview --walls` is the room's sheet: those
    two and each wall at eye height from the furnished middle, six tiles in one call; it is the look a room's work is
-   judged by (`place-interiors`, The loop, step 6).
+   judged by (`place-interiors`, The loop, step 7).
 3. `in <room> probe --all` (where floors stack, as in a ship's hold under its deck, each piece is judged against the
    floor under it): floating and unresolved pieces, a door with no floor, and every **opening onto the
    void** (a cut room's edge left open, a hole in the shell), each with the side it lies to and where. An opening
@@ -364,8 +359,7 @@ cannot see them):
 4. Every small thing rests on its surface: from close by on two sides its lower edge meets the surface, no light
    under it and nothing of it hidden; soft things sag where they lie and show no untextured underside.
 5. Books shelved as if read; hangings one design or two; rugs with the furniture wholly on or off them.
-6. Light: every piece of furniture lit by one of the room's lights, nothing pressed to a flame, the room warm
-   if it is lived in and dark between lights if it is a ruin or a cave.
+6. Light: every piece of furniture lit by one of the room's lights, nothing pressed to a flame; how warm or dark it reads is a walk row.
 7. The room fits its building outside and its door faces the way the outside door does (`place-rooms`, Fitting the
    building outside).
 8. It can be walked: from the door to every bed, seat and work spot, round every piece, up every stair.
@@ -423,8 +417,7 @@ The first call starts the daemon, admitted by the machine's memory for what it o
 (`look daemon <place> room <space>`, each room its own measured peak); a call for more than it was admitted for
 (another place, the outside of a place whose room it holds) restarts it for that. Numbers and hands (probe, move, commit, undo) run on its scene alone; its studio
 server and headless browser start with the first call that draws, so a room's daemon that only probes and moves
-holds its scene and no more. It holds that memory until it leaves: 15 minutes after its last call inside a room (5 outside), a
-memory ask honoured only after a minute with no call, or when the agent session ends; a call made inside a job_guard
+holds its scene and no more. It holds that memory until it leaves: 15 minutes after its last call inside a room (5 outside), a minute after its last call when the machine asks for its memory back, or when the agent session ends; a call made inside a job_guard
 job starts it in a scope of its own, so it outlives that job and the next call finds it warm. Every agent that looked (a place or a source) runs `look stop` (with no place;
 `look --source stop` for a source's) as the last step before it returns. The pictures and the numbers both draw the place's working files with
 the session's strokes on them, so the loop is edit, look, and commit only what you keep; each still's caption and

@@ -39,7 +39,7 @@ module calls `heavy_lock` or its name is in `HEAVY_VERBS` (tools/places/__main__
 3. Rewrite the record to what was built, its number of people first (`python -m tools.places demographics recount
    <place_id>`), then its radius: `place.json` `radius_m` into the research record's
    `footprint_radius_m`, then `python3 -m tools.newworld.refresh`: the tables, the story digest and the story explorer, in order; it says
-   what changed (commit it by path); the story explorer and the Atlas are republished by the lead after the landing, never here.
+   what changed (commit it by path); the story explorer and the Atlas are published after the landing (`owner-pages`), never here.
 4. Build and check more than one place, or every place after a change of code, in one pass:
    `tooling/job_guard.sh run <name> -- ~/.argonia/bin/heavy python3 -m tools.places refresh [<place_id> ...]` (default
    every place; the admission `heavy` measures memory before it starts, as every job over 0.5 GB must) builds them

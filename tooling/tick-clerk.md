@@ -13,8 +13,8 @@ the path of the whole of it. Read that file from the first line to the last, in 
 
 ## 2. Send what is owed to the owner's pages
 
-Every file is looked at before it is sent, each picture opened; a picture with labels, boxes or a stamp on it, or that
-shows nothing, is left out and its lane told. For each page: `get_artifact` for the version, then `publish_files` with that
+Every gallery and chart file is looked at before it is sent, each picture opened; a picture with labels, boxes or a stamp on it, or that
+shows nothing, is left out and its lane told. For the gallery and the charts: `get_artifact` for the version, then `publish_files` with that
 version as `base_version` and mode patch; a conflict means read the version again and send once more.
 
 - Gallery (`gallery-`, pictures not on his page): `python3 tooling/gallery.py build --out <a new folder in the scratchpad>`,

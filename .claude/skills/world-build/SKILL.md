@@ -25,6 +25,7 @@ base.
 | A road's paint, pieces, bed, crossings and verge | `road-paint`, `road-pieces`, `road-kit`, `road-levels`, `road-verge` | [world-roads](../world-roads/SKILL.md) |
 | Trees, plants, rocks, road dressing, water plants | `flora-patch`, `edits` | [world-plants](../world-plants/SKILL.md) |
 | Creatures, hostile people, critters, the names they show | `ecology-patch` | [world-creatures](../world-creatures/SKILL.md) |
+| Signposts at junctions | `signposts` | the Signposts row of [changes.md](changes.md) |
 | A map marker | `markers` | [world-markers](../world-markers/SKILL.md) |
 | An isle, a border, a pan box | `esm`, `border` | [world-spaces](../world-spaces/SKILL.md) |
 | The far view of all of it | on the play machine | [world-lod](../world-lod/SKILL.md) |
@@ -68,7 +69,7 @@ its metres beside it ([place-system](../place-system/SKILL.md), The working meth
 
 ## 2. What a change may not break
 
-- **The base stands.** No change regenerates the province's ground or the world's plants: the base stages are never stale, whatever a
+- **The base stands.** No change regenerates the province's ground, plants or creatures: the base stages are never stale, whatever a
   place, a road, a person or a note says, and `rebuild.sh plan` says so on its first line ("the province's ground:
   fixed base, never regenerated"). A base output that differs from its pin is shown as `broken` and the run
   refuses: it is restored (from the bucket or a copy), never rebuilt.
@@ -105,9 +106,8 @@ its metres beside it ([place-system](../place-system/SKILL.md), The working meth
   ids: each allocator's range, sized for the province, none overlapping. A new kind of record takes a new row
   there and gives ids inside it alone; a range is never moved once a build has shipped its ids.
   `python3 -m tools.newworld.idspace` prints the table and judges what is built.
-  Commit the file after a run that added ids (section 7).
-- **Roads carry no grass.** Every grass-bearing layer is exactly 0 on the triangles a road or a walk touches (`world-roads`,
-  The paint); `roadclear paint` fails on any byte of it.
+
+- **Roads carry no grass** (`world-roads`, The paint).
 - **The ground lights true.** Every ground texture set names a real normal map; a source's set that names its colour texture
   there (BM&V's) takes the one that file gives it. No quadrant is written with an alpha layer that weighs nothing anywhere:
   xLODGen bakes such a layer over the whole quadrant, a hard square of its texture in the far terrain and on the map.
@@ -184,7 +184,7 @@ forest, rocky upland with cliffs, a road with a junction, a place at the water) 
 `readback` on it under `out/newworld-small/`: the same commands and checks, each tool's paths pointed at the small
 world, nothing under `out/newworld/` written (the run ends by proving it). On the block the ground stages run: the
 block's base is made from the cut, and its own patches (`out/newworld-small/ground_patches.jsonl`, absent until a
-test writes rows) are laid over it as over the province's. Twelve stages from nothing take about two minutes; a
+test writes rows) are laid over it as over the province's. From nothing it takes about two minutes; a
 stage whose inputs stand is not run again.
 
 - A red check marks its stage and the run goes on, so one run shows every fault. Mend each at its cause and run
@@ -197,6 +197,9 @@ stage whose inputs stand is not run again.
   not asked to be proven again; the small run itself runs only the stages its stamps call stale.
 - An input a stage or its checks read that is not there, and that no stage of the run makes, refuses the run before
   anything starts, on the small world and in `preflight` alike, naming the file and the stage that writes it.
+- The stages that never run on the block (`STAGES` in `tools/newworld/small/__init__.py` lists those that do: not `road-kit`,
+  `road-levels`, `road-verge`, `caches`, `signposts`, `ecology-patch` or `markers`) are proved by their own checks, or the lane
+  command of the skill that owns them.
 - What the block does not prove, so what a full run still risks: memory and time at the province's size; the
   province's connectivity (settlement paths, landings, the walk checks' anchors); the rows that count the province
   (mist densities, regions read apart); and every rule on ground the block does not hold (sea, coast, the margin,
@@ -208,7 +211,7 @@ Then the full run:
     tooling/job_guard.sh run nw-rebuild -- tools/newworld/rebuild.sh run
     tooling/job_guard.sh wait nw-rebuild
 
-- A world rebuild runs only when the owner has asked for one. Run it in the main tree, level with `origin/main`.
+- A world rebuild runs only when the owner has asked for one; `run --patch` (below) ships one patch without waiting for that. Run it in the main tree, level with `origin/main`.
   One rebuild at a time, never beside a place build or a studio finalise: they read and write the world file and the
   places it rewrites (a dependency, not a memory limit; memory is admitted by measurement, `tools/places/heavy_lock.py`). `preflight` proves all of that, the base
   against its pin, the inputs, the accepted records, the small world's proof of every stale stage's code, the disk
@@ -278,8 +281,8 @@ A review of the world, its LOD or a place ranks each finding by what the player 
 
 ## 7. After a green run
 
-What stands on the world file is brought level in this order, each step only when the run's summary lists it as
-stale beyond this build. The order keeps every long job on a world file that can no longer change.
+What stands on the world file is brought level in this order, steps 1 and 2 after every green run, steps 3 to 6 only for
+what the run's summary lists as stale beyond this build. The order keeps every long job on a world file that is settled.
 
 1. The tracked files the summary lists (every stage's tracked output: the marker plugin's YAML and form ids,
    `mods/dependencies.json`, tables under `newworld/story/data/db/`, `newworld/sources/world_formids.json`) are
@@ -308,7 +311,7 @@ stale beyond this build. The order keeps every long job on a world file that can
    under the job guard (the skill `place-change`, After a world rebuild), then commit the place files it changed.
    A place lane never inherits this work: its lane check prints anything left as main's, and the run's owner cures
    it. `python3 -m tools.places ground-check <place_id>` passes once step 3 has sent the world file.
-   Then `streets` and the refresh again where pieces or doors moved or the `streets` check names a point off the
+   Then `python3 -m tools.places draft streets <place_id>` and the refresh again where pieces or doors moved or the `streets` check names a point off the
    network. Commit the place files a stage changed.
 5. **The LOD**, and with it the deploy of the place layer and the stack: the skill `world-lod`, sections 4 to 8.
 6. **The whole read-back**, once the other machines are level: `python3 -m tools.newworld.verify` (every group,
@@ -371,7 +374,7 @@ The Atlas shows the world and its places: a landing that changed what it shows r
 
 ## 9. The owner's walk check
 
-- What the owner judges: look and feel in the game (relief, water, ground, plants, air, the far view, the map).
+- An agent's walk tries every check first; what it cannot judge goes to the owner. What the owner judges: look and feel in the game (relief, water, ground, plants, air, the far view, the map).
   What a file proves is never asked of the owner.
 - The walk list is `docs/phases/nw-02-walk.md`: one check per bullet, the place named, how to
   get there, what to look for, how to reply. Each check starts with a console teleport from
@@ -383,8 +386,7 @@ The Atlas shows the world and its places: a landing that changed what it shows r
 ## 10. Costs
 
 - The rebuild runs on the build VM. With the base fixed, everything else stale is about half an hour of stage time
-  (the navmesh about 17 minutes of it); a change late in the order a few minutes; a patch alone (`ground-patch`,
-  then `esm` and `readback`) under ten; the small world about two minutes. The plan prints the stale stages' time
+  (the navmesh about 17 minutes of it); a change late in the order a few minutes; a patch that leaves the walking mesh current under ten; the small world about two minutes. The plan prints the stale stages' time
   and largest memory peak. Stop the VM when the work is done (`tooling/agent_stop.sh`).
 - The world file is written whole by every `esm` run (236 to 366 s measured, of it 72 to 124 s the writer itself):
   each group of records begins with its size (the plugin format's GRUP header, UESP "Mod File Format"), so a

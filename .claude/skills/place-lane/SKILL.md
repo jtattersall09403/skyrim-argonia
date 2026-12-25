@@ -64,13 +64,15 @@ reads by path (the check refuses a changed file not yet committed, by its name):
 
 - What the check's own steps write from your files (the form ids, the time log, canonical order, the world tables, the story digest,
   the tally) it commits itself.
-- The place's stated figures (`docs/place-progress/<place>.json`), its time log and its notes are read by no check: write them while it
-  runs or after it, and the green stands; `land.sh` commits the figures.
-- A conflict is `land.sh`'s only refusal; it names the files. It removes the worktree once the change is on main, and main is judged
+- The place's stated figures (`docs/place-progress/<place>.json`), its time log and its notes are read by no
+  check: write them while it runs or after it, and the green stands. `land.sh` commits the figures and the time log; commit the notes by
+  path before it runs.
+- `land.sh` refuses with the cause named (a conflict, an uncommitted file, no green check for this tree, another lane's work undone, a clash of form
+  ids) and then lands nothing. Else it removes the worktree once the change is on main, and main is judged
   after, by the shared test's table.
 
-**Before a places deploy, refresh once**: `tooling/job_guard.sh run <name> -- ~/.argonia/bin/heavy python3 -m tools.places refresh`
-builds every place once and checks every place once, so each check reads the plugin the deploy sends (the deploy refuses any other);
+**Before a places deploy, what is stale is refreshed once** (`place-check`): `tooling/job_guard.sh run <name> -- ~/.argonia/bin/heavy python3 -m tools.places refresh`
+builds and checks each stale place once, so each check reads the plugin the deploy sends (the deploy refuses any other);
 never a loop of build and check place by place, which rewrites the plugin at each build.
 
 ## Two lanes on one place

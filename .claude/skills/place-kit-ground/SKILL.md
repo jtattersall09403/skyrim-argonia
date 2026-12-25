@@ -12,14 +12,14 @@ ground meets (Gideon, Castle Giovesse, South Watch) read one grid, so one formul
 
 ## The order
 
-Each tool below takes all the places whose ground meets in one run (`<places>`: `place[,place]`). Without `--write` it is its own
+Each tool below takes all the places whose ground meets in one run (`<places>`: `place[,place]`; `kit_ground` takes a `--pin` a place instead). Without `--write` it is its own
 check, and its section says what clean reads as. Run them in this order, and after any change of the pieces or the ground
-start again at the step that changed:
+start again at the first step the change touches and run the rest:
 
 | # | Step | Command | Section |
 |---|---|---|---|
 | 1 | Compare, then lay the kit's heights | `kit_ground --write`, `seat` | The heights |
-| 2 | Yards, lanes and squares lie under their paving | `kit_land --write` | The yards |
+| 2 | No yard lies in a hollow; yards, lanes and squares lie under their paving | `kit_land --level`, then `kit_land --write` | The yards |
 | 3 | No road ends in the air | `kit_ends --write` | Edges and ends |
 | 4 | No land stands in teeth before a wall | `kit_spikes --write` | Edges and ends |
 | 5 | Every shore is a bank | `kit_banks --write`, its check, then each stair or saw by `--lay` and `kit_banks --write` once more | Banks |
@@ -32,28 +32,30 @@ Steps 1 to 5 come before the walking mesh. A change of the ground after step 8 t
 
 ## The heights
 
+    python -m tools.places.kit_ground [<Delta>/terrain-applied.npz] --land <ProjectDraft>/LAND.npz
+        --pin <place> X Y [--pin <place> X Y ...] --feet-of <place> [<place> ...] [--band N] [--feet <file.json>] [--write]
+
+`X Y` is the place's pin in world units; without `--feet-of` no foot is read; a light kit has no `terrain-applied.npz`.
+
 **What is read.**
 
 - `ProjectDraft/LAND.npz`: `z` and a blend `weight` on the world's 128-unit samples, `x` and `y` world units, row zero north, one
-  file for every kit place. The kit's own words: "Optional height suggestion in project units, row zero north. Blend using the
-  weight array. Do not replace existing terrain wholesale" (`docs/argonia.md:45`); it "already holds the city's heights on the
-  world's samples with a blend weight. It is the natural body of the patch" (`docs/terrain-delta.md:68`). The kit's pieces stand on
-  it: at South Watch's 19 pieces no foot is left above it, while on `Delta/terrain-applied.npz` the apron floats 180 units.
+  file for every kit place. The kit's pieces stand on these heights, so they are the body of the patch, blended by the weight;
+  on `Delta/terrain-applied.npz` the aprons float.
 - The region: the vertices where `Delta/terrain-applied.npz` (the kit's `tools/terrain_delta.py`: the required footprint and its
-  skirt) changes the ground by at least one 8-unit step. LAND.npz's weight is 1 far past it (6,357 more vertices in South Watch's
-  cells alone), so LAND is never laid wherever its weight is 1. A light kit's LAND.npz is a fine grid with no weight, and
+  skirt) changes the ground by at least one 8-unit step. LAND.npz's weight is 1 far past it, so LAND is never laid wherever its weight is 1. A light kit's LAND.npz is a fine grid with no weight, and
   `heights.json` beside it is the ground it was drawn on: the region is where the two differ (`fine_change`), never where LAND differs
   from our live ground.
 
-**Compare first**, corner to corner, LAND.npz with our live ground: a kit drawn on an older ground lacks a hill or a bank of ours, and its
+**Compare first**, corner to corner, the heights of LAND.npz (`numpy.load`) with our live ground, and run the command without `--write` to read what it would change: a kit drawn on an older ground lacks a hill or a bank of ours, and its
 road can end in one. The patch falls from the kit's feet to our ground (`--band` widens the fall where it would be steep), and a road
-that ends short is carried on by `--feet` rows along a line the heights show is easy.
+that ends short is carried on by `--feet <file.json>`, a list of grid vertices `[gx, gy]` along a line the heights show is easy.
 
 **What the tool computes** (`tools.places.kit_ground`):
 
 1. The feet (`grounded_feet`): the corners of every 128-unit square holding a cell of a kit piece's underside (the footing check's
    per-model field, `shape.posed`) that stands within 200 units of LAND's height there, so a terrace's or a house's whole footprint
-   and not a deck, a wall top or a pile in water. All the kit places' pieces go together (Gideon's 2,639 pieces in 11 s). It is
+   and not a deck, a wall top or a pile in water. All the kit places' pieces go together. It is
    the footprint's corners and not only its leg points, or the ground falls away under a terrace and what stands on it sinks off the
    walking mesh.
 2. The change (`land_change`): LAND's height blended by its weight, `w * z + (1 - w) * ours`, at the feet, falling linearly to our
@@ -83,6 +85,11 @@ water is met by stone, never by raised ground, which would turn the water's edge
 course until the lowest lies in the bed, every top under the water, so the look from the bank is unchanged. Each block is a row of the
 place's `refs.jsonl` with its `why`, looked at from the bed (`at x,y --stand x,y --eye --plain --height -20`).
 
+**Round a Hist's pool.** The `sap` stage digs no cell that the kit's patch writes, so shape the bowl in rows of your own
+(`by: "agent"`) after the heights: the floor under the sheet, the bank over it at every point of the sheet's outline, raised where the
+land falls away; then the eggs, nests and plants go on the new ground (`place-grounds`). The test is the sheet's outline against the land, no point
+of it in the open, and a still from the low side.
+
 ## What the ground rows may not do
 
 - **No step over 1,016 units** between two vertices: the game's land record holds no more, and one steeper stops the build of every
@@ -101,16 +108,16 @@ place's `refs.jsonl` with its `why`, looked at from the bed (`at x,y --stand x,y
 
 ## The yards
 
-- **No walled yard lies in a hollow.** The patch gives the kit's heights at its pieces' feet and falls to our ground between them. Look down
+1. **Say the paving.** A new kit's paving is first a row of `OF_KIT` in `tools/places/kit_land.py` (each court, quay, road and gate floor by
+   name): the run refuses a kit without one.
+2. **No walled yard lies in a hollow.** The patch gives the kit's heights at its pieces' feet and falls to our ground between them. Look down
   each open yard; where ours lies under the kit's, `python -m tools.places.kit_land <places> --level <two corners> --land
   <ProjectDraft>/LAND.npz --write` raises it before anything is furnished there. Then walk the main way through each court in pictures (`look
   <place> walk <gate> <gate>`): the paving runs unbroken from gate to gate.
-- **No land stands over the paving.** `python -m tools.places.kit_land <places> --write` lowers the land under every yard, lane and square to
+3. **No land stands over the paving.** `python -m tools.places.kit_land <places> --write` lowers the land under every yard, lane and square to
   lie just under it; clean is nought points. Where the province's ground is dry it lowers the land no further than the water, so paving
   less than 4 units above the water stays counted, and the run says so: that spot goes to the kit agents, for the kit's own ground to be
   dug under it, then The heights again.
-- A new kit's paving is first said in the tool's `OF_KIT` row (each court, quay, road and gate floor by name): the run refuses a kit
-  without one.
 
 ## Edges and ends
 
@@ -150,29 +157,26 @@ city.
 
 The kit's ground paint is `ProjectDraft/ground-intent.json`, textures by editor id. In this order:
 
-1. **The rows.** `kit_intake.paint_rows` writes each place's `paint.jsonl`, each stroke to the place nearest its middle, its breadth its
+1. **The rows.** `paint_rows(intent, textures, pins)` in `tools/places/kit_intake.py` returns `{place: rows}`, which you write to each place's
+   `paint.jsonl` with `tools.places.hands.write_rows`: `intent` is the file read, `pins` each place's `(x, y)`, `textures` the table from
+   the kit's names to our keys. It gives each stroke to the place nearest its middle, its breadth its
    `size` in units, each editor id as the world's own land texture key (`ANW_Ground_<id>` is `ltex:<id>` in
    `newworld/sources/world_formids.json`: the kit's earth track is our `earth_track`, its gravel track our `gravel_track`), whether or
    not the place's ground bundle lists it yet: the studio's land table holds every world ground material
    (`tools/places/assets/land.world_ltex`), and the draft check refuses a paint key that table lacks. Only an id the world lacks takes
    our nearest, by its look against the kit's draft. A light kit says its ground in plain words (`want`, `ground`: "trodden dark
-   earth"): `paint_rows` takes a table of those words to our keys, each chosen by looking at the texture.
-2. **Round a Hist's pool.** The `sap` stage digs no cell that the kit's patch writes, so shape the bowl in rows of your own
-   (`by: "agent"`) after the heights: the floor under the sheet, the bank over it at every point of the sheet's outline, raised where the
-   land falls away; then set the eggs, nests and plants on the new ground. The test is the sheet's outline against the land, no point
-   of it in the open, and a still from the low side.
-3. **Under a floor, a fire and a bed.** `python -m tools.places draft bare <place>` once the pieces and furniture stand
+   earth"): `textures` then goes from those words to our keys, each chosen by looking at the texture.
+2. **Under a floor, a fire and a bed.** `python -m tools.places draft bare <place>` once the pieces and furniture stand
    (`place-grounds`, No grass through it), and again after each new kit commit.
-4. **Under paving.** Every land vertex beneath the kit's streets, yards and squares is painted with a grassless texture (its GNAM
+3. **Under paving.** Every land vertex beneath the kit's streets, yards and squares is painted with a grassless texture (its GNAM
    list is empty), as Whiterun's is under its road and stairs (`LDirt01`, `LFieldGrass01NoGrass`). Any opacity above 0 of a grassy
-   texture grows its grass at full density up through the paving. Flowers or grass wanted all over a square are such a texture there,
-   never plant rows.
-5. **In the plugin.** Build the place (`python -m tools.places build <place>`), then `python -m tools.places ground-paint <place>`
+   texture grows its grass at full density up through the paving. Where a square is meant to have flowers or grass all over, paint it with a grassy texture there; it is never plant rows.
+4. **In the plugin.** Build the place (`python -m tools.places build <place>`), then `python -m tools.places ground-paint <place>`
    (ten seconds), which reads the plugin's own LAND records; a plan or a studio picture that shows the paint is not this proof. The
    plugin holds one LAND a cell, so places whose ground meets each lay all their paths and paint together
    (`neighbour_land.ground_rows`) and are planned again together when one's rows change; the build refuses plans that disagree on
    a cell.
-6. **By eye.** Read the painted road cold, from above and from eye height beside it with both edges in frame: a track that reads as the
+5. **By eye.** Read the painted road cold, from above and from eye height beside it with both edges in frame: a track that reads as the
    ground round it, or as a coloured wash, is wrong. Judge it by difference: the same stand with the stroke and without it (a raised
    view from beside the road and one at eye height 6 to 8 m off it, a large structure as the subject so the capture passes). On marsh
    the world's track textures (`mud_track`, `gravel_track`, `verge`) are as dark as the ground and vanish; the kit's earth track

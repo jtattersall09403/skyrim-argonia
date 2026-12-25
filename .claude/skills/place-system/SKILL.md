@@ -69,8 +69,8 @@ At whichever step an agent comes in, two things run beside the steps: its ledger
 ([rulings-ledger](../rulings-ledger/SKILL.md)), written before the first change and settled before every landing; and its worktree, time log
 and landing ([place-lane](../place-lane/SKILL.md)).
 
-The owner's standing rulings about a place, and about every place, are also rows of its `rulings.jsonl`, beside those for every place in
-`newworld/places/rulings.jsonl`. Read them with `python -m tools.places rulings <place> [words]` at the start of every
+The owner's standing rulings about one place are also rows of its `rulings.jsonl`, and those about every place rows of
+`newworld/places/rulings.jsonl`. Read both with `python -m tools.places rulings <place> [words]` at the start of every
 pass, whatever the brief says, and again before every hand-back. The look verbs that add, duplicate or swap a piece
 answer with the rulings it breaks or touches (`rulings` in the answer): a line marked BREAKS is undone or changed at
 once, never handed back. The draft check and the build's `rulings` check fail on any piece that breaks a machine rule.
@@ -81,7 +81,7 @@ check reads), never prose: what a ruling means in words goes in `means`.
 |---|---|---|
 | 1 | The place's record: what it is, what it promises, its danger, who lives there by race (its demographics, from its region's); its number of people and its radius early estimates the built place replaces | `place-research` |
 | 2 | Read the record as the brief, with the place's lore dossier and UESP page; write the place's character into its record (`idea`, `conflict`, `arrival`; `docs/design/town-character.md`); make the promise list (record, people, quests, each quest state); write `draft.plan` | `place-plan` |
-| 2a | A kit-built place, in place of 2b, 3 and 4: `place-kit-intake` holds the order of its parts | `place-kit-intake` |
+| 2a | A kit-built place, in place of 2b, 3 and 4. The parts below run in the order `place-kit-intake` gives (The order) | `place-kit-intake` |
 | | Its kit's session: the brief, the hand-over judged by its pictures, a fault sent back | `place-kit-session` |
 | | A small site composed from pieces the game has already | `place-kit-compose` |
 | | Its outside: models, bases, refs, plants, door ways; its records, services, signs and people matched to what is built | `place-kit-intake` |
@@ -118,8 +118,8 @@ Which skill for a common job:
 
 | Job | Open |
 |---|---|
-| A first draft of a kit-built place | `place-plan`, `place-source` (section 0, the choice and the kit's brief), `place-kit-intake`, then 3a and 5 to 11a in order |
-| A first draft of a carried place | `place-plan`, `place-source`, then 3 to 11a in order |
+| A first draft of a kit-built place | `place-plan`, `place-source` (section 0, the choice and the kit's brief), `place-kit-intake` (its table says where 3a comes in), then the table's steps from 5a to 13a, `place-people` before step 7 is closed |
+| A first draft of a carried place | `place-plan`, `place-source`, then the table's steps from 3 to 13a, `place-people` before step 7 is closed |
 | A source questioned, or a place's source to choose | `place-source` |
 | What each building is for; a shut shell; a trade with no building | `place-design` |
 | A fault seen in the game: grass on a street, a fallen sign, a dark room, a door's text | `place-walk` (where it goes back) |
@@ -159,8 +159,7 @@ Read `docs/design/consistency.md` before any work: one world, told the same ever
 ## The working method
 
 - **One agent at a time owns a place**, a `place-drafter`, from the record to the hand-over (or one change to a
-  drafted place), and works through it iteratively: do, look, judge, do more. Running short of room is never a
-  reason to stop: its context compacts itself, and everything a successor needs is in STATE.md and the ledgers.
+  drafted place), and works through it iteratively: do, look, judge, do more. Everything a successor needs is in STATE.md and the ledgers.
 - **A short STATE.md** for the place (at most 50 lines, current truth: what the place is, the source and transform,
   what is done, the last check verdicts, what is next, decisions made) lives beside its notes and is kept current,
   as is the lane's state file (Done with shas, Next) under `~/.argonia/state/`.
@@ -209,6 +208,8 @@ stock, law, the walking mesh, doors, lights, sounds and records are delivered as
 A gap found in one of them is cured, never written as "left at 90". Authoring too: a place's record and design are finished
 only when they are right (`place-research`, A minor place is a discovery).
 
+A piece of the built place reaches 90 so:
+
 - **One reader sitting** with no brief (an `inspector` or a `reader`), which returns every finding.
 - **Cured from it:** what is plainly broken (a thing floating, sunk, through a wall, on the floor when it is made to
   hang, a hole, a door walled over), what stops a player, what breaks a ruling of the owner's, and what makes a room or
@@ -218,8 +219,7 @@ only when they are right (`place-research`, A minor place is a discovery).
 - **One check** of the views that showed the cured faults, that each cure took. Then hand over and start the next owed
   item.
 
-A reader's mark is a guide, never a gate. The tool checks pass as each skill says, and every still is still read tile
-by tile.
+A reader's mark is a guide, never a gate. The tool checks pass as each skill says, and each still is read tile by tile all the same.
 
 ## The hand-over bar
 
@@ -230,9 +230,9 @@ The place's agent states how far each item stands, at the start of its work, whe
 | Figure | Items | Bar |
 |---|---|---|
 | The built place | `outside`, `rooms`, `furnishing` (dressing with it) | 90 |
-| Everything else | `people`, `routines` (whole days, beds, idle markers), `talk`, `services`, `stock` (with who owns it), `law`, `quests`, `ground`, `build` (walking mesh and the built checks), `doors`, `lights`, `life` (sounds, small life), `records` (with promises) | 100 |
+| Everything else | `people`, `routines` (whole days, beds, idle markers), `talk`, `services`, `stock` (with who owns it), `law`, `quests`, `ground` (ground and roads), `build` (walking mesh and the built checks), `doors`, `lights`, `life` (sounds, small life), `records` (with promises) | 100 |
 
-Whether it is on main and on the play machine is measured. An item of the second figure under 100 says its gap in its
+Whether the place is on main and on the play machine the tool reads for itself. An item of the second figure under 100 says its gap in its
 reason, so that whoever reads it knows what to do next. What is not known is not stated. The charts read the file from
 the worktree at once; commit it with the work. A place not in `docs/place-progress/places.json` gets its row at the end.
 
@@ -270,8 +270,7 @@ with builds and checks run beside his editing:
 - **Start a stretch of place work with the scout** ([rulings-ledger](../rulings-ledger/SKILL.md), The list): the list is fresh before the first brief goes out.
 - **Every brief sets the bar and leaves the agent to reach it** (`tooling/lead-guidance.md`, The bar), measured as the hand-over bar
   above says.
-- **Brief a `place-drafter`** with: the place id and its record; the source chosen, or the ask to choose it by
-  `place-plan`; the path of the place's STATE.md; what "done" is (the hand-over bar above: every check, the read
+- **Brief a `place-drafter`** with: the place id and its record; the source chosen, or the ask to choose it by `place-source`; the path of the place's STATE.md; what "done" is (the hand-over bar above: every check, the read
   survey, the captures); the owner's own words and its sections of the rulings list (`rulings-ledger`, The brief); and the rule,
   the check and the paths for each call it will meet (`tooling/lead-guidance.md`, In the brief). Never offer running short of room as a reason to stop.
 - **Every brief to a place, kit or furnishing agent, local or cloud, carries the gallery line**, so the owner sees the work
@@ -297,7 +296,7 @@ with builds and checks run beside his editing:
 
 The owner's finalised edits run `place-lessons`, which rewrites the sub-skill that owns each fault class.
 
-Each walk's lessons go the same way, into the sub-skill that owns the step (place-walk for what a walk records and how it judges). When a skill has grown past one job, it is split into sub-skills this map routes to, never lengthened by appending.
+Each walk's lessons go the same way, into the sub-skill that owns the step (place-walk for what a walk records and how it judges). A skill grown past one job is split (the [skills README](../README.md)).
 
 ## Tested on
 
