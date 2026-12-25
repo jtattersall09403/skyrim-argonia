@@ -93,6 +93,19 @@ def reading(row: dict | None) -> tuple[str, str]:
     return row["read"], row.get("says", "")
 
 
+OUTSIDE = "exterior"
+PICTURE = r"\S+\.(jpg|png): (broken|basic|no stranger has read it)|in no picture: "     # what the lead's order can take in as owed
+
+
+def owed(bad: list[str], order: str) -> tuple[list[str], list[str]]:
+    """(the pictures an outside may be taken in with, owed; what stops it still) under the lead's dated order. Its cost,
+    collision, doors, sheets and spaces are never owed: a picture alone is."""
+    import re
+    if not re.match(r"lead, \d{4}-\d\d-\d\d.*?: \S", order):
+        raise SystemExit('--owed "lead, <date>: <why>": an outside goes in with pictures owed by the lead\'s dated order alone')
+    return [b for b in bad if re.match(PICTURE, b)], [b for b in bad if not re.match(PICTURE, b)]
+
+
 def worst(rows: list[dict]) -> dict | None:
     """The row that speaks for a room with several pictures: a broken one first, then an unread one, then a basic one."""
     return min(rows, key=lambda r: ("broken", "unread", "basic", "passed").index(reading(r)[0]), default=None)
