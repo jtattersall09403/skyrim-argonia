@@ -64,6 +64,7 @@ machine offers a capture device that hears the game (STEREO_MIX's names) and cut
 from __future__ import annotations
 
 import argparse
+import functools
 import json
 import os
 import re
@@ -1106,7 +1107,8 @@ QUESTS = REPO / "story" / "data" / "db" / "quest.jsonl"
 NW_QUESTS = REPO / "newworld" / "story" / "quests"
 
 
-def quest_rows() -> list[dict]:
+@functools.lru_cache(maxsize=1)      # a hundred records: the work page asked five times, twenty seconds each
+def _quest_rows(_stamp: tuple) -> list[dict]:
     """The story database's quests, then the new world's quest records (newworld/story/quests/<line>/<code>.yaml)."""
     try:
         rows = [json.loads(x) for x in QUESTS.read_text().splitlines() if x.strip()]
@@ -1115,12 +1117,17 @@ def quest_rows() -> list[dict]:
     import yaml
     for f in sorted(NW_QUESTS.glob("*/*.yaml")):
         try:
-            r = yaml.safe_load(f.read_text())
+            r = yaml.load(f.read_text(), Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader))
         except (OSError, yaml.YAMLError):
             continue
         if isinstance(r, dict) and r.get("code"):
             rows.append({k: r.get(k) for k in ("id", "code", "title", "settlement")})
     return rows
+
+
+def quest_rows() -> list[dict]:
+    """_quest_rows of the files as they stand."""
+    return _quest_rows(tuple((str(f), f.stat().st_mtime_ns) for f in [QUESTS, *sorted(NW_QUESTS.glob("*/*.yaml"))] if f.exists()))
 
 
 def quest_row(code: str) -> dict | None:

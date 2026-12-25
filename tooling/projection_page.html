@@ -189,6 +189,7 @@ let PL=D.places||null;const VIEW={built:{p:null,t:null,span:0,only:false},rest:{
 const SAY={built:{h:'The built places: progress to 90 per cent',a:'One line for each place: how far its buildings, inside and out, and their furnishing and dressing have come, with a line at 90'},
  rest:{h:'Everything else: progress to 100 per cent',a:'One line for each place: how far its people, routines, dialogue, services, stock and all the rest have come, with a line at 100'}};
 const plStroke=(i,on)=>`stroke="${on?'currentColor':`var(--s${i%8})`}"${i>=8?' stroke-dasharray="7 4"':''}`,plN=v=>v==null?'not known':v==='none'?'has none':v==='-'?'not counted then':v+'%';
+const since=p=>{const m=Math.round((T(PL.as_of)-T(p.said))/6e4);return m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':'')},saidLine=p=>p.said?`Its agent last gave figures ${since(p)} before this reading${p.quiet?', so the line may be behind the work':''}.`:'';
 const bar=g=>PL.groups.find(x=>x.key===g).bar,fig2=v=>v==null?'not known':v+'%';
 const itemRows=(p,q,g,last)=>PL.items.map((it,k)=>({it,v:q.items[k],w:last?p.why[k].replace(/ \((F\d{3}(, | to )?)+\)/g,''):''})).filter(r=>r.it.group===g);
 const itemList=rs=>`<ul class="its">${rs.map(r=>{const short=typeof r.v==='number'&&r.v<bar(r.it.group);return `<li><span>${esc(r.it.label)}</span><b${short||r.v==null?'':' class="ok"'}>${plN(r.v)}</b>${r.w?`<span class="y">${esc(r.w)}</span>`:''}</li>`}).join('')}</ul>`;
@@ -208,10 +209,10 @@ function drawChart(g){
  o+=`<text x="${m.l}" y="${base+33}">${fmtS(t0)}${fmtS(t0)!==fmtS(t1)?' to '+fmtS(t1):''}, UTC</text>`;
  o+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(B)}" y2="${y(B)}" stroke="var(--ink)" stroke-width="1.5"/>`;
  const hits=[],ends=[],sel=pinned(g);let top='';
- PL.places.forEach((p,i)=>{const on=sel&&sel.p.id===p.id;if(V.only&&sel&&!on)return;let d='',pen=false,prev=null;
-  for(const q of p.points){if(T(q.t)<t0)continue;if(q[g]==null){pen=false;prev=null;continue}const X=x(T(q.t)),Y=y(q[g]);hits.push({p,q,X,Y});d+=(pen?'L':'M')+X.toFixed(1)+','+Y.toFixed(1);pen=true;prev={X,Y}}
+ PL.places.forEach((p,i)=>{const on=sel&&sel.p.id===p.id;if(V.only&&sel&&!on)return;let d='',dots='',pen=false,prev=null;
+  for(const q of p.points){if(T(q.t)<t0)continue;if(q[g]==null){pen=false;prev=null;continue}const X=x(T(q.t)),Y=y(q[g]);hits.push({p,q,X,Y});if(q.s)dots+=`<circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="2.6" fill="var(--s${i%8})"/>`;d+=(pen?'L':'M')+X.toFixed(1)+','+Y.toFixed(1);pen=true;prev={X,Y}}
   const c=`var(--s${i%8})`,mark=on&&sel.Q[sel.i][g]!=null&&T(sel.Q[sel.i].t)>=t0?`<circle cx="${x(T(sel.Q[sel.i].t))}" cy="${y(sel.Q[sel.i][g])}" r="7" fill="${c}" stroke="var(--ink)" stroke-width="2"/>`:'';
-  const part=`<g opacity="${sel&&!on?.25:1}"><path d="${d}" fill="none" ${plStroke(i)} stroke-width="${on?4:2}" stroke-linejoin="round"/>${prev?`<circle cx="${prev.X}" cy="${prev.Y}" r="4" fill="${c}" stroke="var(--bg)" stroke-width="1.5"/>`:''}${mark}</g>`;if(on)top=part;else o+=part;
+  const part=`<g opacity="${sel&&!on?.25:1}"><path d="${d}" fill="none" ${plStroke(i)} stroke-width="${on?4:2}" stroke-linejoin="round"/>${dots}${prev?`<circle cx="${prev.X}" cy="${prev.Y}" r="4" fill="${c}" stroke="var(--bg)" stroke-width="1.5"/>`:''}${mark}</g>`;if(on)top=part;else o+=part;
   if(prev)ends.push({p,i,X:prev.X,Y:prev.Y,v:prev.Y,dim:sel&&!on})});
  o+=top+`<text class="lab" x="${m.l+4}" y="${y(B)-6}" style="stroke:var(--bg);stroke-width:4px;paint-order:stroke">${B} per cent</text>`;
  if(!small){ends.sort((a,b)=>a.Y-b.Y);for(let k=1;k<ends.length;k++)ends[k].v=Math.max(ends[k].v,ends[k-1].v+16);let lim=base;for(let k=ends.length-1;k>=0;k--){ends[k].v=Math.min(ends[k].v,lim);lim=ends[k].v-16}
@@ -226,16 +227,16 @@ function pinPanel(g){const box=$('pl-'+g).querySelector('[data-r=pin]'),S=pinned
  if(!S){box.innerHTML='<p class="when">Tap a line, or a place below, to see its figures here.</p>';return}
  const {p,i,Q}=S,q=Q[i],last=i===Q.length-1,un=unknown(q,g),o=g==='built'?'rest':'built',lab=k=>PL.groups.find(x=>x.key===k).label;
  const rs=itemRows(p,q,g,last),short=rs.filter(r=>r.v==null||typeof r.v==='number'&&r.v<bar(g)),full=rs.filter(r=>!short.includes(r));
- box.innerHTML=`<h3>${esc(p.name)}</h3><p class="two">${lab(g)}: ${fig2(q[g])} of ${bar(g)}</p>${mainSays(p,q,g,last)}${last&&p.live&&p.live[g].length?`<p class="two">Counted from the files: ${esc(p.live[g].join('; '))}.</p>`:''}<p class="when">${lab(o)}: ${fig2(q[o])} of ${bar(o)}. ${last?'Now':'As it stood on'} ${last?'('+fmtD(T(q.t),1)+')':fmtD(T(q.t),1)}.</p>
+ box.innerHTML=`<h3>${esc(p.name)}</h3><p class="two">${lab(g)}: ${fig2(q[g])} of ${bar(g)}</p>${mainSays(p,q,g,last)}${last&&p.live&&p.live[g].length?`<p class="two">Counted from the files: ${esc(p.live[g].join('; '))}.</p>`:''}<p class="when">${lab(o)}: ${fig2(q[o])} of ${bar(o)}. ${last?'Now':'As it stood on'} ${last?'('+fmtD(T(q.t),1)+')':fmtD(T(q.t),1)}.${last&&saidLine(p)?' '+saidLine(p):''}</p>
  <div class="acts"><button type="button" data-step="-1"${i?'':' disabled'}>Earlier point</button><button type="button" data-step="1"${last?' disabled':''}>Later point</button><button type="button" data-only="1" aria-pressed="${VIEW[g].only}">${VIEW[g].only?'Show every line':'Show this line alone'}</button><button type="button" data-close="1">Close</button></div>
  ${un.length?`<p class="nk"><b>Not known:</b> ${esc(un.join(', '))}. Nobody has reported ${un.length>1?'these':'this'}, so ${un.length>1?'they add':'it adds'} nothing to the figure.</p>`:''}
  ${short.length?`<h4>Short of ${bar(g)}</h4>${itemList(short)}`:''}${full.length?`<h4>${g==='built'?'At '+bar(g)+' or over':'Done'}</h4>${itemList(full)}`:''}${last?'':'<p class="when">The reasons are kept for the newest point only.</p>'}`}
 function pin(g,p,t){const V=VIEW[g];V.p=p;V.t=t;if(!p)V.only=false;drawChart(g);keyPlaces(g)}
 function keyPlaces(g){const V=VIEW[g],box=$('pl-'+g);
  box.querySelector('[data-r=bar]').innerHTML=[['All of it',0],['Last 24 hours',24],['Last 6 hours',6]].map(([l,h])=>`<button type="button" data-h="${h}" aria-pressed="${V.span===h}">${l}</button>`).join('');
- box.querySelector('[data-r=key]').innerHTML=PL.places.map((p,i)=>`<button type="button" data-p="${p.id}" aria-pressed="${V.p===p.id}"><svg viewBox="0 0 24 8"><path d="M0,4H24" ${plStroke(i,V.p===p.id)} stroke-width="3"/></svg>${esc(p.name)} <b>${p[g]==null?'not known':p[g]}</b>${p.ahead&&p.ahead[g]&&p.points.at(-1).m?` (main ${fig2(p.points.at(-1).m[g])})`:''}</button>`).join('')}
+ box.querySelector('[data-r=key]').innerHTML=PL.places.map((p,i)=>`<button type="button" data-p="${p.id}" aria-pressed="${V.p===p.id}"><svg viewBox="0 0 24 8"><path d="M0,4H24" ${plStroke(i,V.p===p.id)} stroke-width="3"/></svg>${esc(p.name)} <b>${p[g]==null?'not known':p[g]}</b>${p.ahead&&p.ahead[g]&&p.points.at(-1).m?` (main ${fig2(p.points.at(-1).m[g])})`:''}${p.quiet&&p.said?` <span class="n">no new figure for ${since(p)}</span>`:''}</button>`).join('')}
 function placesText(){
- if(!PL||!PL.places.length)return;shellPlaces();const N=PL.places.length,n=g=>PL.places.filter(p=>p[g]!=null&&p[g]>=bar(g)).length,when=`As of ${fmtD(T(PL.as_of),1)}, with a new point about every 20 minutes.`;
+ if(!PL||!PL.places.length)return;shellPlaces();const N=PL.places.length,n=g=>PL.places.filter(p=>p[g]!=null&&p[g]>=bar(g)).length,when=`As of ${fmtD(T(PL.as_of),1)}, with a new point about every 20 minutes. A dot on a line is a figure its agent gave at that time, whether it had moved or not. A place still being worked on gives one every half hour, and one that has not is marked in the list under the chart.`;
  $('pl-built').querySelector('[data-r=lede]').textContent=`Buildings outside and inside, their furnishing and their dressing. ${n('built')} of ${N} places are at 90 or over, and building stops there. A place under 90 is worked on until it gets there. ${when}`;
  $('pl-rest').querySelector('[data-r=lede]').textContent=`People, routines, dialogue, services, stock, quests, walking and all else a place needs. Every place has to reach 100. ${n('rest')} of ${N} ${n('rest')===1?'is':'are'} there. ${when}`;
  keyPlaces('built');keyPlaces('rest');

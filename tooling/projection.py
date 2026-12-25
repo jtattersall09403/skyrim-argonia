@@ -574,15 +574,30 @@ def pile_fixed(i: dict, t: float, done_at: dict, faults, latest: dict | None = N
     return not any(owes(r) for r in linked_rows([i], faults))
 
 
+_FOUND: list = [None, {}]     # the fault rows last asked of, and what was found in them
+
+
+def _rows_with(faults, k: str, v: str) -> list[dict]:
+    """The rows whose `k` says `v`, from one reading of the rows: the board asks for each card at each of a thousand times."""
+    if _FOUND[0] is not faults:
+        _FOUND[:] = [faults, {}]
+    if k not in _FOUND[1]:
+        by = _FOUND[1].setdefault(k, {})
+        for r in faults:
+            by.setdefault(str(r.get(k) or "").lower(), []).append(r)
+    return _FOUND[1][k].get(v.lower(), [])
+
+
 def linked_rows(steps: list[dict], faults) -> list[dict]:
     """The fault rows a pile card's steps name (a quest's walk faults by its code, in any case: rows say mn05)."""
     norm = lambda v: str(v or "").lower()   # noqa: E731
     card = steps[0].get("card") or steps[0].get("id") if steps else None
-    out = [r for r in faults if card and r.get("_parent") == card]
+    out = [r for r in _rows_with(faults, "_parent", card) if r["_parent"] == card] if card else []
     for i in steps:
         want = i.get("faults") or {}
         if want:
-            out += [r for r in faults if all(norm(r.get(k)) == norm(v) for k, v in want.items()) and r not in out]
+            k, v = next(iter(want.items()))
+            out += [r for r in _rows_with(faults, k, norm(v)) if all(norm(r.get(k)) == norm(v) for k, v in want.items()) and r not in out]
     return out
 
 

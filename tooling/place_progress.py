@@ -7,7 +7,7 @@ tick's reading.
     python3 tooling/place_progress.py collect [--board --out DIR]  fetch, add one row a place to the history
     python3 tooling/place_progress.py board --out DIR     write place-progress.json for the page; no row, no fetch
     python3 tooling/place_progress.py flat                what each place owes, which figure has not moved in three rows, and
-                                                          each branch that changed a place in the hour and stated no figure of it
+                                                          each running agent that has stated no figure of its place in 30 minutes
     python3 tooling/place_progress.py cards               each card that is met by places reaching their bar, and what it lacks
     python3 tooling/place_progress.py card <ask> <item> "<what shows it done>" --by "<agent>"
                                                           an item of a card that no figure covers, stated done by its lane
@@ -81,6 +81,7 @@ DEPLOYS = STATE / "places-deploys.jsonl"
 ROLES = STATE / "roles.json"
 MAIN = "origin/main"
 MOVED_S = 3600               # a branch that changed a place this lately has something to state
+STATE_S = 1800               # an agent at work on a place states its figures this often, moved or not (the owner, 2026-12-25)
 TRANSCRIPTS = Path.home() / ".claude" / "projects"
 QUIET_H = 1.0                # an agent's stored context lasts an hour (agent_idle.py): past it a successor takes the role
 
@@ -211,6 +212,26 @@ def moving(now: float, repo: Path = ROOT) -> dict[str, tuple[float, list[str]]]:
                 was, ids = out.get(ref, (0.0, []))
                 out[ref] = (max(was, t), ids if ln.split("/")[2] in ids else [*ids, ln.split("/")[2]])
     return out
+
+
+def quiet(r: dict, now: float) -> bool:
+    """Whether a place still short of a bar its agent can move has had no figure stated in STATE_S."""
+    its = plain(r["items"])
+    short = any(v is None or v != "none" and v < BAR[k] for k, v in its.items() if k not in MEASURED)
+    return short and not (r.get("stated_at") and ts(r["stated_at"]) >= now - STATE_S)
+
+
+def silent(got: list[dict], known: list[dict], now: float) -> list[str]:
+    """A line for each running agent that owns places (the first of a place's roles) and stated nothing of them in STATE_S."""
+    by, held, late = {r["id"]: r for r in got}, roles(), {}
+    for p in known:
+        who = held.get(p["owner"][0], "")
+        m = re.search(r"\ba[0-9a-f]{16}\b", who)
+        if m and p["id"] in by and quiet(by[p["id"]], now) and now - (last_wrote(m.group()) or 0.0) < STATE_S:
+            late.setdefault(who, []).append(by[p["id"]]["name"])
+    return [f"unstated: {who} is at work and stated no figure of {', '.join(names)} in {STATE_S // 60} minutes: tell it to measure each item now, "
+            "as the share done of its own count, and state it: python3 tooling/place_progress.py set (the same figure where it stands)"
+            for who, names in sorted(late.items())]
 
 
 def unstated(got: list[dict], branches: dict[str, tuple[float, list[str]]], known: list[dict], now: float,
@@ -461,7 +482,7 @@ def load(f: Path | None = None) -> list[dict]:
 def row_of(r: dict, at: str) -> dict:
     its = plain(r["items"])
     return {"at": at, "place": r["id"], **figures(its), "items": its, **({"on_main": r["on_main"]} if r.get("ahead") else {}),
-            **({"n": r["n"]} if r.get("n") else {})}
+            **({"n": r["n"]} if r.get("n") else {}), **({"said": r["stated_at"]} if r.get("stated_at") else {})}
 
 
 def collect(now: float, f: Path | None = None, fetch: bool = True) -> tuple[list[dict], int]:
@@ -540,15 +561,20 @@ def thin(pts: list[dict]) -> list[dict]:
 
 def board(got: list[dict], rows: list[dict], now: float) -> dict:
     """The page's data. A point's item is its per cent, "none", null (not known) or "-" (the row did not keep it). A row
-    `stated` (one figure for a whole place from an old note, with no items) has neither figure and is not drawn."""
+    `stated` (one figure for a whole place from an old note, with no items) has neither figure and is not drawn. A point with
+    `s` is the first after its agent stated something, moved or not; `quiet`: nothing stated lately and still short."""
     keys, out = list(GROUP), []
     for r in got:
         mine = sorted((x for x in rows if x["place"] == r["id"] and x.get("items")), key=lambda x: x["at"])
         pts = [{"t": x["at"], **figures(its), "items": [its.get(k, "-") for k in keys],
                 **({"m": x["on_main"]} if x.get("on_main") else {})}
                for x, its in ((x, row_items(x)) for x in [*mine, row_of(r, iso(now))])]
+        for a, x, q in zip([None, *mine], [*mine, row_of(r, iso(now))], pts):
+            if a and a.get("said") and x.get("said", "") > a["said"]:
+                q["s"] = 1
         was = next((x for x in reversed(mine) if x.get("n") and ts(x["at"]) <= now - COUNT_BACK_S), next((x for x in mine if x.get("n")), {}))
         out.append({"id": r["id"], "name": r["name"], "live": live_words(r.get("n") or {}, was), "built": r["built"], "rest": r["rest"], "ahead": r.get("ahead") or {},
+                    "said": r.get("stated_at"), "quiet": quiet(r, now),
                     "points": thin(pts),
                     "why": [r["items"][k].get("why", "") for k in keys]})
     return {"as_of": iso(now), "groups": [{"key": g, "label": n, "bar": b} for g, (n, b) in GROUPS.items()],
@@ -648,7 +674,7 @@ def main(argv=None) -> int:
     if a.verb == "flat":
         got = read_all()
         lines = flat(load(), places(), {r["id"]: r for r in got}, now)
-        lines += unstated(got, moving(now), places(), now, homes())
+        lines += silent(got, places(), now) + unstated(got, moving(now), places(), now, homes())
         print("\n".join(lines) or "every place is at its bars: nothing owed")
         return 0
     if (a.verb == "board" or a.board) and not a.out:

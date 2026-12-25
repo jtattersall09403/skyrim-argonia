@@ -230,7 +230,9 @@ by tile.
 
 ## The hand-over bar
 
-The place's agent states how far each item stands, at the start of its work, whenever one moves, and at hand-over:
+The place's agent states how far each item stands at the start of its work, every 30 minutes while it works, whether it
+moved or not, and at hand-over. Each figure is the measured share done of that item's own count (rooms at Skyrim's
+fullness of all rooms, people with their talk of all people), read at that moment and with the count in its reason:
 `python3 tooling/place_progress.py set <place> outside=85 "<why, in one line>" talk=none "<why>" --by "<agent>"`
 (`none`: the place has no such thing; `done`: finished). The items make two figures, each a chart of the owner's:
 

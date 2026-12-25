@@ -20,7 +20,8 @@ version as `base_version` and mode patch; a conflict means read the version agai
 
 - Gallery (`gallery-`, pictures not on his page): `python3 tooling/gallery.py build --out <a new folder in the scratchpad>`,
   the files it prints, slug 1a67b75a-45cf-4e8a-9980-dbfc42eeee4f, `remove` as its remove.json has it.
-- Progress charts and board: `python3 tooling/projection.py --board-only --out <a new folder in the scratchpad>` makes
+- Progress charts and board, in every run, whatever else is owed: section 1's reading has just added each place's point to
+  the history, and the owner watches the lines move. `python3 tooling/projection.py --board-only --out <a new folder in the scratchpad>` makes
   `board.json` and `place-progress.json` and prints where their file list is; slug 6e2b67f7-82be-4394-b96e-06113fae2e48.
 - Pages (`pages-`): `python3 tooling/pages.py owed --out <a new folder in the scratchpad>`, publish what it prints, then
   `pages.py mark <page> --version <v>`.
@@ -47,8 +48,9 @@ no evidence. The ways, for `python3 tooling/tick_readings.py`:
   `~/.argonia/state/roles.json`, the line itself or the work's ledger. First `python3 tooling/agent_idle.py <id>`: exit 3
   means it is not woken, and the line is handed to the lead for a successor. Send each agent one message at most in a run,
   with all of its lines in it, a few words each, and with it: "close each with what you measured: python3
-  tooling/tick_readings.py done <id> --evidence \"<file or log, figure>\"". `unstated: <branch>` is such a message: the agent
-  states its places' figures. An agent told of the same line within the hour is not told again.
+  tooling/tick_readings.py done <id> --evidence \"<file or log, figure>\"". `unstated: <agent or branch>` is such a message,
+  sent in this run: the agent measures each item of its places and states it. It asks for figures, nothing else: the lane's bar
+  and its order of work stay as they are. An agent told of the same line within the hour is not told again.
 - `assign <id>... --held "<the measured dependency>"`: the thing it waits for, read in a file or log.
 - `hand <id>... --why "<the judgement it needs, one sentence>"`: everything else. A lane's approach or quality; a choice
   between ways; a cure row with no guard or no skill to accept or send back; a kind of job that could run in the

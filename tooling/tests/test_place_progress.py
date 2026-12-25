@@ -242,3 +242,22 @@ def test_a_place_with_a_room_at_fault_is_not_at_90_whatever_its_average_says(tmp
     assert its["furnishing"]["pct"] == P.HELD < 90 and "Ring (floor, walls)" in its["furnishing"]["why"]
     assert P.figures(P.plain(its))["built"] == P.HELD
     assert P.figures(P.plain(P.items_of(own, {}, held, False, {})))["built"] == 100
+
+
+def test_a_running_agent_silent_for_thirty_minutes_is_said_and_its_place_marked(tmp_path, monkeypatch):
+    """The owner, 2026-12-25: "Lanes should be producing scores regularly, like every 30 minutes, on their work in progress"."""
+    now, aid = time.time(), "a" + "1" * 16
+    monkeypatch.setattr(P, "roles", lambda: {"thorn": f"place-drafter {aid}"})
+    monkeypatch.setattr(P, "last_wrote", lambda a: now - 60 if a == aid else None)
+    known = [{"id": "a", "name": "A", "owner": ["thorn", "furnishing"]}]
+    items = {k: {"pct": P.BAR[k]} for k in P.GROUP} | {"talk": {"pct": 40}}
+    r = {"id": "a", "name": "A", "items": items, "stated_at": P.iso(now - 2400), **P.figures(P.plain(items))}
+    line, = P.silent([r], known, now)
+    assert line.startswith(f"unstated: place-drafter {aid} is at work and stated no figure of A in 30 minutes")
+    assert P.silent([{**r, "stated_at": P.iso(now - 600)}], known, now) == []
+    assert P.silent([{**r, "items": items | {"talk": {"pct": 100}, "machine": {"pct": 0}}}], known, now) == []   # at its bars: nothing to state
+    monkeypatch.setattr(P, "last_wrote", lambda a: now - 4000)
+    assert P.silent([r], known, now) == []                                                                       # not at work
+    rows = [P.row_of({**r, "stated_at": P.iso(now - t)}, P.iso(now - t + 60)) for t in (6000, 4200, 2400)]
+    got = P.board([r], rows, now)["places"][0]
+    assert got["quiet"] and got["said"] == r["stated_at"] and [q.get("s") for q in got["points"]] == [None, 1, 1, None]
