@@ -1,7 +1,7 @@
 {
  "place": "thorn",
- "at": "2026-12-25T12:37:55Z",
- "by": "the process role, #131: beds read from each person's bed.ref, which the build uses",
+ "at": "2026-12-25T15:49:30Z",
+ "by": "the furnishing owner",
  "items": {
   "outside": {
    "pct": 92,
@@ -14,27 +14,24 @@
    "at": "2026-12-25T01:23:53Z"
   },
   "furnishing": {
-   "pct": 43,
-   "why": "40 of 87 rooms and Canal13's shelves filled; the rest wait for the new shells",
-   "at": "2026-12-25T06:16:51Z"
+   "pct": 83,
+   "why": "81 of 87 rooms furnished, 41 of them placed again on the closing shells; the rest are running",
+   "at": "2026-12-25T15:49:30Z"
   },
   "people": {
-   "pct": 95,
-   "why": "151 people, their spots corrected on the built walking mesh",
-   "from": "~/.argonia/state/thorn-intake-dec24.md:16",
-   "at": "2026-12-24T21:01:58Z"
+   "pct": 100,
+   "why": "155 people, each with a trade, a home, talk, clothes and gear; 148 with their own bed, 6 guards on standing posts and the innkeeper who never leaves her bar need none",
+   "at": "2026-12-25T15:16:45Z"
   },
   "talk": {
    "pct": 100,
-   "why": "directions talk written",
-   "from": "~/.argonia/state/people-dec24.md:40",
-   "at": "2026-12-24T12:50:00Z"
+   "why": "all 155 have their lines, the four new people among them; the law's lines are said by the native judges",
+   "at": "2026-12-25T15:16:45Z"
   },
   "stock": {
-   "pct": 95,
-   "why": "services staffed; containers and spare keys left",
-   "from": "~/.argonia/state/people-dec24.md:9",
-   "at": "2026-12-24T12:50:00Z"
+   "pct": 100,
+   "why": "every trader's list passes the stock rules with 0 breaks; the four new people's belongings written",
+   "at": "2026-12-25T15:16:45Z"
   },
   "quests": {
    "pct": 95,
@@ -44,20 +41,18 @@
   },
   "ground": {
    "pct": 95,
-   "why": "city ground on main, its plants stood on it",
-   "at": "2026-12-25T07:38:23Z"
+   "why": "city ground on main; the thin strips at the water are cured with the fort's landing",
+   "at": "2026-12-25T15:16:45Z"
   },
   "records": {
-   "pct": 95,
-   "why": "every promise passes",
-   "from": "~/.argonia/state/thorn-intake-dec24.md:19",
-   "at": "2026-12-24T21:01:58Z"
+   "pct": 100,
+   "why": "every promise passes; tables, design page and count level with the 155 people, on main at a56593f020",
+   "at": "2026-12-25T15:16:45Z"
   },
   "law": {
-   "pct": 75,
-   "why": "the Owing stands; the fort\u2019s cell waits for the rebuilt fort",
-   "from": "~/.argonia/state/thorn-intake-dec24.md:21",
-   "at": "2026-12-24T21:01:58Z"
+   "pct": 90,
+   "why": "the Owing whole: judges, captain, work spot, mat, way out, locked chest; left: locks on the rooms meant for a household or a hall alone",
+   "at": "2026-12-25T15:16:45Z"
   },
   "build": {
    "pct": 80,

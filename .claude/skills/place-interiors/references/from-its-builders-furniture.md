@@ -76,7 +76,9 @@ and the people's beds are given again (`place-npcs`).
   things in a bowl or a heap, jars two or three together, as many to a metre as Skyrim's shop counters and stalls hold
   (`goods.json`, `amounts`, `metre`; measured by `placing.markets --counters`). A trade with three kinds of its own or more
   sells those alone; one with fewer has the household's beside them, so give a trade its kinds in `trades.json`. A counter
-  with no goods row stays bare; where what the room itself has flat is a pier's cap and no shelf, `left_free` says so with `at: built`;
+  with no goods row stays bare; where what the room itself has flat is a pier's cap and no shelf, `left_free` says so with `at: built`.
+  An open basket nobody spoke for is filled by what it is: a net or a fish basket with the
+  catch, never bread or a cooked dish (`own`: `catch`, `baskets`);
 - the counters and shelves that are part of the building itself: read off its triangles (a window's sill and a stair's
   tread are neither), a counter set out for the buyer and the shelves behind it filled from the seller's own list
   (`shelving.py`, `trades.json`), where the builder's rows left them bare. Each thing goes to the nearest spot where its

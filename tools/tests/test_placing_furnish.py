@@ -100,6 +100,14 @@ def test_a_plugins_name_may_have_blanks_in_it(monkeypatch):
     assert (named, odd) == ({"g items": ["Black Marsh North.esp:03E3E4", "Skyrim.esm:0B9BCC"]}, [])
 
 
+def test_a_net_or_a_fish_basket_holds_the_catch_and_nothing_baked_or_cooked():
+    own = json.loads((Path(furnish.__file__).parent / "goods.json").read_text())["own"]
+    for word in ("net basket", "fish basket", "eel net"):
+        assert furnish.basket_of(word, own) == {"store": ["raw fish"]}, word
+    for word in ("deep basket", "wicker basket", "cabinet"):
+        assert furnish.basket_of(word, own) == own["baskets"], word
+
+
 def test_goods_name_only_roles_and_amounts_there_are():
     g = json.loads((PLACING / "goods.json").read_text())
     p = json.loads((PLACING / "palettes.json").read_text())

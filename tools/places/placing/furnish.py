@@ -816,12 +816,17 @@ def goods(furnish: dict, room, roles: dict, table: dict | None = None) -> tuple[
     if small:                              # in a shop it is what the shop sells: no fish in an enchanter's basket
         given["shop basket"] = roles["shop basket"] = small
     for i, t in room.things.items():       # an open basket has something in it
-        if t.piece.get("open") and i not in said | empty and (of := pick(table["own"]["baskets"], "store")):
+        if t.piece.get("open") and i not in said | empty and (of := pick(basket_of(t.row.get("piece") or "", table["own"]), "store")):
             sold = next((r["sells"] for r in furnish["things"] if r["id"] == i and r.get("sells")), None)
             lay[i] = [dict(of=[f"{sold} items"] if f"{sold} items" in roles else ["shop basket"] if small else of, how="heap", on="in", n=5, why="what the basket is for")]
     for t in built:
         t.setdefault("takes", held)
     return lay, built, odd
+
+
+def basket_of(word: str, own: dict) -> dict:
+    """What an open basket nobody spoke for is filled with: a net or a fish basket has the catch in it and nothing cooked or baked."""
+    return own["catch"] if re.search(r"\b(net|fish|eel)\b", word) else own["baskets"]
 
 
 def varied(rows: list, room: str) -> None:
