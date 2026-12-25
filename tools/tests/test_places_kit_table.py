@@ -37,3 +37,40 @@ def test_a_branch_with_the_old_one_file_is_split(tmp_path):
 def test_ours_is_whole_and_no_old_file_stands_beside_it():
     assert len(T.read()) > 4000 and not T.FOLDER.with_suffix(".json").exists()
     assert all(v["namespace"] == f.stem for f in T.files() for v in json.loads(f.read_text()).values())
+
+
+def test_a_changed_piece_stales_the_plan_of_the_place_it_stands_in_and_no_other(tmp_path, monkeypatch):
+    """The plan's key left the kit rows out, so Highwater's plan made without them stood (2026-12-25)."""
+    from tools.places import build
+    a, b, c = (f"ArgoniaOwn.esp:0F000{i}" for i in (1, 2, 3))
+    d = tmp_path / "kit_statics"
+    table = {k: {**row(ns, kit), "model": f"{kit}.nif"} for k, ns, kit in ((a, "thorn", "Wall"), (b, "ysan", "Hut"), (c, "ysan", "Pier"))}
+    T.write(table, d)
+    for name, base in (("thorn", a), ("ysan", b), ("camp", "Skyrim.esm:000001")):
+        s = tmp_path / name / "spaces" / "exterior"
+        s.mkdir(parents=True)
+        (s / "refs.jsonl").write_text(json.dumps({"id": name, "base": base}) + "\n")
+    used = T.used
+    monkeypatch.setattr(T, "used", lambda place, path=d: used(place, path))
+    key = lambda: {n: build.place_key(tmp_path / n, "world") for n in ("thorn", "ysan", "camp")}
+    was = key()
+    T.write({**table, c: {**table[c], "model": "PierB.nif"}}, d)      # a piece of ysan's kit that stands nowhere in it
+    assert key() == was
+    T.write({**table, b: {**table[b], "model": "HutB.nif"}}, d)
+    now = key()
+    assert {n for n in was if was[n] != now[n]} == {"ysan"}
+    assert "kit pieces" in build.key_parts(tmp_path / "ysan", "world") and "kit pieces" not in build.key_parts(tmp_path / "camp", "world")
+
+
+def test_a_kept_mesh_is_made_again_when_a_piece_of_ours_it_stands_on_is_given_another_model(monkeypatch):
+    from tools.places import build, own_bases
+    k = own_bases.PLUGIN + ":0F0001"
+    rows, at = [{"base": k}, {"base": "Skyrim.esm:000001"}], {"model": "a.nif"}
+    monkeypatch.setattr(own_bases, "own_rows", lambda: [{"key": k, "edid": "A", "model": at["model"]}] if at else [])
+    a = build.own_pieces(rows)
+    assert build.own_pieces([{"base": "0F0001:" + own_bases.PLUGIN}]) == a      # as the collision's rows write a base
+    at["model"] = "b.nif"
+    b = build.own_pieces(rows)
+    at.clear()
+    assert a != b and build.own_pieces(rows) == [{k: None}]      # and a piece with no row is not one with a row
+    assert build.own_pieces(rows[1:]) == []                      # a place with none of ours keeps the key it had

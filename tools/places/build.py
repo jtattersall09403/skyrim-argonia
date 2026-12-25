@@ -356,6 +356,9 @@ def place_key(pdir: Path, world_key: str, legacy: bool = False, code: str | None
     paved = walkclear.paving(pdir)
     if paved:   # the ground a kit city's paving lies over, kept bare of grass: a re-cut tile moves it
         h.update(json.dumps(paved).encode())
+    kit = kit_part(pdir)
+    if kit:   # the kit pieces its refs stand on: a piece given another model or another edge plans this place again
+        h.update(kit.encode())
     for v in kind_versions(pdir):   # the build code that shapes only places of this one's kind
         h.update(v.encode())
     return h.hexdigest()
@@ -367,6 +370,13 @@ def people_part(pdir: Path) -> str:
     if not identities.source(pdir.name, pdir.parent).exists():
         return ""
     return hashlib.sha256(identities.build_part(pdir.name, pdir.parent).encode()).hexdigest()
+
+
+def kit_part(pdir: Path) -> str:
+    """The rows of the kit table (kit_statics) the place's own refs stand on, by their hash; empty with none of them."""
+    from tools.places import kit_table
+    rows = kit_table.used(pdir)
+    return hashlib.sha256(json.dumps(rows, sort_keys=True).encode()).hexdigest() if rows else ""
 
 
 KIND_PART = "code for places of its kind"   # of key_parts; a plan made before it was kept says nothing of it
@@ -445,7 +455,7 @@ def key_parts(pdir: Path, world_key: str) -> dict:
     travel = travel_part(pdir.name)
     return {"world": world_key, "code": code_key(), "stock": stockplan.key(pdir.name), "people": people_part(pdir),
             "travel": hashlib.sha256(travel.encode()).hexdigest()[:16], "ground beside it": neighbour_ground_key(pdir),
-            KIND_PART: kind_versions(pdir)}
+            **({"kit pieces": kit} if (kit := kit_part(pdir)) else {}), KIND_PART: kind_versions(pdir)}
 
 
 def plan_why(pdir: Path, shard: Path, world_key: str) -> list[str]:
@@ -2196,7 +2206,7 @@ def generate_interior_navmesh(I: dict, S: dict, ids: Ids, work: Path, walk=()) -
     # room or outdoors reuses it whole; the shared test makes it afresh and compares (ARGONIA_ROWCACHE_VERIFY)
     from tools.places.draft import rowcache
     verts, tris = rowcache.cached(f"build-room-mesh/{I['space']}", geometry,
-                                  args=[rows, arrivals, bool(I.get("made_new"))], pickled=True)
+                                  args=[rows, arrivals, bool(I.get("made_new")), *own_pieces(rows)], pickled=True)
     return [mesh_navm(I, ids, verts, tris)] if tris else []
 
 
@@ -3004,7 +3014,20 @@ def collision_objects(refs: list[dict]):
     if not rows:
         return None, {"refs": 0}
     from tools.places.draft import rowcache   # kept by the pieces it was given and the meshes it read
-    return rowcache.cached("build-collision", lambda: place_collide(rows), args=rows, pickled=True)
+    return rowcache.cached("build-collision", lambda: place_collide(rows), args=[*rows, *own_pieces(rows)], pickled=True)
+
+
+def own_pieces(rows: list[dict]) -> list:
+    """[{base: (editor id, model)}] of our own pieces among `rows`, [] with none: what a kept mesh was made from beside
+    the files it read. Their table is read once a process, before any kept result records its reads, so a mesh made
+    without a kit's rows stood after they came (Highwater's cavern, 2026-12-25)."""
+    from tools.places import own_bases
+    keys = {r["base"] for r in rows}
+    keys |= {f"{own_bases.PLUGIN}:{k.split(':')[0]}" for k in keys if k.endswith(":" + own_bases.PLUGIN)}
+    if not any(own_bases.is_own(k) for k in keys):
+        return []
+    got = {b["key"]: (b["edid"], b["model"]) for b in own_bases.own_rows() if b["key"] in keys}
+    return [{k: got.get(k) for k in sorted(keys) if own_bases.is_own(k)}]
 
 
 def place_collide(rows: list[dict]):

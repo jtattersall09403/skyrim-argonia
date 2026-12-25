@@ -237,7 +237,7 @@ case "${1:-}" in
     fi
     # SCENES_STAND=1 (the quest check): the plugin stands while all it is made of does, and only a scene whose own inputs
     # moved is read back (tools/questform/scenes_key.py)
-    whole() { "$py" -m tools.questform.scenes_key whole "$tmp/forms" "$tmp/quests" "$ARGONIA_PLACES_DIR/ArgoniaNWPlaces.esp" "${lo[@]}"; }
+    whole() { "$py" -m tools.questform.scenes_key whole "$tmp/forms" "$tmp/quests" "$ARGONIA_PLACES_DIR/ArgoniaNWPlaces.esp" out/ArgoniaScenes.esp "${lo[@]}"; }
     if [ -n "${SCENES_STAND:-}" ] && [ -f out/ArgoniaScenes.esp ] && [ -f out/SEQ/ArgoniaScenes.seq ] \
         && [ "$(cat out/ArgoniaScenes.key 2>/dev/null)" = "$(whole)" ]; then
       echo "scenes: nothing they are made of moved: the plugin and its checks stand"; exit 0

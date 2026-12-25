@@ -2,13 +2,14 @@
 (tooling/check_my_quests.sh) makes the plugin again only when something it is made of moved, and reads back only the
 scenes whose own inputs moved.
 
-    python3 -m tools.questform.scenes_key whole <forms> <rumours> <places esp> <load order...>    the plugin's key
+    python3 -m tools.questform.scenes_key whole <forms> <rumours> <places esp> <built scenes esp> <load order...>    the plugin's key
     python3 -m tools.questform.scenes_key each <forms> <places esp> <scenes esp> <out.json>
                                           writes {scene: key} there and prints the scenes with no good read-back held
     python3 -m tools.questform.scenes_key keep <out.json>    holds each of those keys as read back to its design
 
 The whole plugin: the scenes' forms and the quest forms their rumours read, the talk and the people, the form ids, the
-scripts, the places plugin by content, and the rest of the load order. One scene: its form, and its own slice of the
+scripts, what the plugin as it was built reads of the places plugin (places_view.digest: what it names and what stands
+round what it places, never the whole file; with none built yet, the whole file), and the rest of the load order. One scene: its form, and its own slice of the
 places plugin (places_view.per_quest: what it names and what stands round what it places). The seed's and the checks'
 code enters by its declared version (tools/output_versions.json, scenes), never by its source.
 """
@@ -39,12 +40,13 @@ def _tree(h, p: Path) -> None:
             h.update(f"{f.relative_to(p) if p.is_dir() else f.name}\0".encode() + hashlib.sha256(f.read_bytes()).digest())
 
 
-def whole(forms: Path, rumours: Path, places: Path, order: list[Path], root: Path = Path(".")) -> str:
+def whole(forms: Path, rumours: Path, places: Path, built: Path, order: list[Path], root: Path = Path(".")) -> str:
+    from tools.questform import places_view
     h = hashlib.sha256(output_versions.version("scenes").encode())
     for p in (forms, rumours, *(root / r for r in READ)):
         h.update(b"\1")
         _tree(h, p)
-    h.update(hashlib.sha256(places.read_bytes()).digest())
+    h.update(places_view.digest(places, [built], [forms]).encode())
     for p in order:
         if p.name == places.name:
             continue
@@ -77,7 +79,7 @@ def keep(keys: dict[str, str], held: Path) -> None:
 
 def main(argv: list[str]) -> int:
     if argv[0] == "whole":
-        print(whole(Path(argv[1]), Path(argv[2]), Path(argv[3]), [Path(a) for a in argv[4:]]))
+        print(whole(Path(argv[1]), Path(argv[2]), Path(argv[3]), Path(argv[4]), [Path(a) for a in argv[5:]]))
     elif argv[0] == "each":
         from tools.questform import places_view
         forms = Path(argv[1])

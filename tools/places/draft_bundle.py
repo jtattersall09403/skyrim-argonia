@@ -234,9 +234,8 @@ def kit_models(place: Path, statics: Path = kit_table.FOLDER) -> str:
     model, and a bundle drawn before that shows the old one."""
     if not statics.exists():
         return ""
-    used = {k for f in (place / "spaces").rglob("refs.jsonl") for k in re.findall(rb"ArgoniaOwn\.esp:0[EF][0-9A-F]{4}", f.read_bytes())}
-    rows = kit_table.read(statics) if used else {}
-    return json.dumps({k: rows[k]["model"] for k in sorted(u.decode() for u in used) if k in rows}) if used else ""
+    rows = kit_table.used(place, statics)
+    return json.dumps({k: r["model"] for k, r in rows.items()}) if rows else ""
 
 
 def _neighbours(place_id: str, bundles: Path, places: Path = PLACES) -> list[dict]:

@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -32,6 +33,14 @@ def read(path: Path = FOLDER) -> dict:
                              f"pieces are taken in again")
         out.update(rows)
     return dict(sorted(out.items()))
+
+
+def used(place: Path, path: Path = FOLDER) -> dict:
+    """The rows of the kit pieces one place's own refs stand on: its part in the table, never another place's."""
+    keys = {k.decode() for f in (place / "spaces").rglob("refs.jsonl")
+            for k in re.findall(rb"ArgoniaOwn\.esp:0[EF][0-9A-F]{4}", f.read_bytes())}
+    rows = read(path) if keys else {}
+    return {k: rows[k] for k in sorted(keys) if k in rows}
 
 
 def dumped(rows: dict) -> str:
