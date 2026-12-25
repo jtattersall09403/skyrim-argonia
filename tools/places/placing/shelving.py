@@ -216,7 +216,7 @@ def in_a_window(b: dict, panes: np.ndarray) -> bool:
     return bool(((np.abs(c[:, :2] @ b["t"]) < b["wide"] / 2 + 0.1) & (np.abs(c[:, :2] @ b["f"]) < 0.7) & (c[:, 2] > 0) & (c[:, 2] < 1.5)).any())
 
 
-def filled(tops: list, cast, kind: str, shapes: dict, roles: dict, much: dict, taken: list, tag: str, tris=None) -> list:
+def filled(tops: list, cast, kind: str, shapes: dict, roles: dict, much: dict, taken: list, tag: str, tris=None, solid=None) -> list:
     """Things for every built shelf and counter (`tops`: boards) that the builder's own rows have put nothing on (`taken`: where
     they stand): `roles` {"boards", "counter", "vessels"} the pieces each takes. [(base, [x, y, z, turn], the way it may slide,
     which of the list it lies in)]."""
@@ -227,7 +227,7 @@ def filled(tops: list, cast, kind: str, shapes: dict, roles: dict, much: dict, t
         d = np.asarray([q[:2] for q in taken if abs(q[2] - at[2]) < 0.25] or np.zeros((0, 2))) - at[:2]
         if len(d) and ((np.abs(d @ t) < b["wide"] / 2) & (np.abs(d @ f) < b["deep"] / 2)).any():
             continue
-        g = lay.Ground.built(cast, b["at"], t, f, (b["wide"] / 2, b["wide"] / 2, b["deep"] / 2, b["deep"] / 2), b["head"])
+        g = lay.Ground.built(cast, b["at"], t, f, (b["wide"] / 2, b["wide"] / 2, b["deep"] / 2, b["deep"] / 2), b["head"], solid)
         seed, first = [tag, "built", k], len(out)
         if b["counter"]:
             g.whole()

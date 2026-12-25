@@ -147,3 +147,30 @@ def test_a_loaf_on_a_shelf_that_is_only_drawn_falls(monkeypatch):
     refs = {"held": dict(base="loaf", pos=[0, -10, 70.2]), "off": dict(base="loaf", pos=[40, 12, 70.2]), "on it": dict(base="loaf", pos=[40, 12, 77.4])}
     got = borne.falling(refs, stand)
     assert set(got) == {"off", "on it"} and "100 cm" in got["off"]
+
+
+def test_goods_are_laid_only_where_a_top_is_solid():
+    import numpy as np
+
+    from tools.places.placing import lay
+    t, f = np.array([1.0, 0.0]), np.array([0.0, 1.0])
+
+    def drawn(o, d, most=30.0):
+        return np.full(len(o), 0.08 if d[2] < 0 else most)
+
+    def solid(o, d, most):          # a sill drawn to its front edge, and solid only behind it
+        return np.where(np.asarray(o)[:, 1] < 0.0, np.asarray(o)[:, 2] - 0.9, np.inf)
+    g = lay.Ground.built(drawn, [0, 0, 0.9], t, f, (0.5, 0.5, 0.2, 0.2), solid=solid)
+    y = (np.nonzero(np.isfinite(g.h))[1] + g.lo[1] + 0.5) * lay.CELL
+    assert len(y) and y.max() < 0.0 and y.min() < -0.15
+
+    class Rack:
+        def __init__(self, tris):
+            from tools.places.placing.geom import Rays
+            self.bears = Rays(np.asarray(tris, float))
+    half = [[[-1, -1, 0.9], [0, -1, 0.9], [0, 1, 0.9]], [[-1, -1, 0.9], [0, 1, 0.9], [-1, 1, 0.9]]]
+    for tris, left in ((half, True), (np.zeros((0, 3, 3)), False)):
+        g = lay.Ground.built(drawn, [0, 0, 0.9], t, f, (0.5, 0.5, 0.2, 0.2))
+        g.on_solid(Rack(tris))
+        x = (np.nonzero(np.isfinite(g.h))[0] + g.lo[0] + 0.5) * lay.CELL
+        assert bool(len(x)) is left and (not left or x.max() < 0.01)

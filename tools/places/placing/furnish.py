@@ -25,6 +25,7 @@ HERE = Path(__file__).parent
 MOVED = 0.05         # a piece that comes to stand this far from where the kit's check had it is said
 SOLD = 7             # kinds on a selling top: the middle of Skyrim's own shop counters (newworld/sources/life/skyrim_counters.json)
 OWN = 3              # a trade with this many kinds of its own sells those and nothing of the household's
+FELL = 0.1           # more of a room's laid goods than this let go for want of a solid shelf is the shelves' fault, and the room is not done
 VARIED = 5           # fewer shapes than this on one top read as one thing copied
 GROWN = 0.4          # m: a selling top is dressed to its slab's own edge, which its builder's box may stop this far short of
 SLAB = 0.16          # m: less than this over a level is no shelf
@@ -64,6 +65,7 @@ class Drawn:
     """The room's drawn triangles, asked the way put.py asks its boxes."""
 
     def __init__(self, rays, solids):
+        self.solid = None      # the game's own solid of the room, asked as `cast` is; none where the room has none
         self.rays, self.solids, self.memo = rays, solids, {}      # what the kit's put.py has asked it already
         self.reach = np.einsum("nij,nj->ni", np.abs(solids.R), solids.h) + 1e-6 if hasattr(solids, "R") and len(solids.R) else None
 
@@ -401,7 +403,7 @@ def spread(room, name: str, much: dict, seed: str, items: list, most=None, vesse
     out = []
     for b, top in enumerate(boards):
         more = GROWN if vessels is not None else 0.0
-        g = goods_.Ground.built(cast, [*at[:2], top], t, f, (w / 2 + more, w / 2 + more, d / 2 + more, d / 2 + more))
+        g = goods_.Ground.built(cast, [*at[:2], top], t, f, (w / 2 + more, w / 2 + more, d / 2 + more, d / 2 + more), solid=getattr(room.world, "solid", None))
         if more:
             g.whole()
         area = float(np.isfinite(g.first).sum()) * goods_.CELL ** 2
@@ -608,8 +610,10 @@ def wares(r: dict, sold: list, named: list) -> list:
 
 
 def stood_in_the_way(faults: dict, rows: list) -> dict:
-    """{a thing: what of} for what may be left out and stands where people use a piece the room cannot do without."""
-    free = {r["id"] for r in rows if not r.get("must") and r.get("role") in ("goods", "dressing", "store")}
+    """{a thing: what of} for what may be left out and stands where people use a piece the room cannot do without. A table others
+    are said to stand by or to lie on is no loose end: its chairs and its goods would go with it."""
+    named = {n for r in rows for v in (r.get("put") or {}).values() for n in (v if isinstance(v, list) else [v]) if isinstance(n, str) and n != r["id"]}
+    free = {r["id"] for r in rows if not r.get("must") and r.get("role") in ("goods", "dressing", "store") and r["id"] not in named}
     return {i: at for at, w in faults.items() for i in re.findall(r": ([\w-]+)", w) if i in free}
 
 
@@ -792,7 +796,7 @@ def goods(furnish: dict, room, roles: dict, table: dict | None = None) -> tuple[
         of["vessels"] = shapes["show bowl"]
         taken = [t.pose[:3] for t in room.things.values()] + [t["put_at"]["pose"][:3] for t in built if t.get("put_at")]
         much, name = table["amounts"]["full" if selling else "some"], "built-top" if selling else "built-home"
-        for n, (base, pose, along, into) in enumerate(shelving.filled(tops, room.world.cast, kind, {b: _body(b) for v in of.values() for b in v}, of, much, taken, (room.record.get("title") or "") + ("" if selling else " home"), furnish.get("fabric"))):
+        for n, (base, pose, along, into) in enumerate(shelving.filled(tops, room.world.cast, kind, {b: _body(b) for v in of.values() for b in v}, of, much, taken, (room.record.get("title") or "") + ("" if selling else " home"), furnish.get("fabric"), solid=getattr(room.world, "solid", None))):
             built.append(as_it_lies(dict(id=f"{name}.{n + 1}", base=base, role="goods", optional=True, why="on the room's own shelves",
                                          **(dict(put_at=dict(pose=pose, on=None, along=along, built=True)) if into is None else
                                             dict(on=f"{name}.{into + 1}", laid=[round(v, 4) for v in pose])))))
@@ -909,6 +913,10 @@ def take(place: str, room: str, folder: Path, out: Path, sheet: bool = True, eye
         back.update({i: f"left out: it stood where people use {at}" for i, at in clear.items()})
         unused = {} if had else out_of_reach(folder, record, dict(furnish, things=[r for r in furnish["things"] if r["id"] not in clear]), solids, table, walls)
     world = Drawn(sp.fab_rays, put.Boxes(solids))
+    if sp.scene.fabric_solid is not None:
+        from .geom import Rays
+        bears = Rays(np.asarray(sp.scene.fabric_solid))
+        world.solid = lambda o, d, limit: bears.cast(np.asarray(o, float).reshape(-1, 3), np.asarray(d, float), limit)[0]
     part('who can reach what')
     laid, why, rows = as_he_stood_them(put, record, rows, world, pieces)
     rows = gives.elsewhere(laid, rows, why, every)
@@ -933,10 +941,8 @@ def take(place: str, room: str, folder: Path, out: Path, sheet: bool = True, eye
     sold = [b for b in gives.sold(place, room) if _has_shape(b)]
     varied(stand, room)
     walked = [(s.z, sp.survey.centre(s.ij[s.stood])) for s in sp.survey.surfaces if s.kind == "floor"]
-    from .geom import Rays
-    bears = Rays(np.asarray(sp.scene.fabric_solid)) if sp.scene.fabric_solid is not None else None
     tops = shelving.boards(np.asarray(sp.scene.fabric), world.cast, walked, list(scene.stairs(record).values()),
-                           solid=bears and (lambda o, d, limit: bears.cast(o, d, limit)[0]))
+                           solid=world.solid)
     if sp.scene.panes is not None and len(sp.scene.panes):
         glass = np.asarray(sp.scene.fabric)[np.flatnonzero(sp.scene.panes)]
         tops = [b for b in tops if not shelving.in_a_window(b, glass)]
@@ -998,6 +1004,11 @@ def take(place: str, room: str, folder: Path, out: Path, sheet: bool = True, eye
     much = density.of_run(place, room, out)
     under, thin = fuller.below(much, aim) if much else ([], [])
     thin = [w for w in thin if "floor covered" in w or "walls used" in w] if furnish.get("kind") not in WILD else []
+    # the last backstop: what nothing solid bears is left out, each said; a room thinner than its kind for it is not done
+    odd += [f"{i}: {w}" for i, w in (full.get("fell") or {}).items() if i not in back]
+    if (under or thin) and len(full.get("fell") or {}) > FELL * sum(r["result"] == "PLACED" and "~" in r["id"] for r in full["things"]):
+        must += ["what fell"]
+        odd.append(f"RED: {len(full['fell'])} things nothing solid bears left the room thinner than its kind")
     got = dict(place=place, room=room, verdict=full["verdict"] if not must else "to mend", under=under, thin=thin, like=theirs, much=much, added=sum(bool(r.get("more")) and by.get(r["id"], {}).get("result") == "PLACED" for r in rows), back=back, owed=owed, moved=moved, stale=stale, goods_said=odd + full["stood_up"],
                counts=full["counts"], walking=full["walking"].get("own") or [], containers=holds, fullness=full["fullness"]["floors"],
                seconds=round(time.time() - t0, 1), parts=parts, solve=full["seconds"], proof_rounds=full["proof_rounds"], peak_gb=full["peak_gb"], seen=drawn.get("seen"),

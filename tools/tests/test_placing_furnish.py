@@ -397,6 +397,8 @@ def test_what_may_be_left_out_gives_way_to_a_work_place():
     rows = [{"id": "coal-goods", "role": "goods"}, {"id": "bench", "role": "station", "must": True}]
     said = {"anvil": "nobody has the 0.91 m to stand at it (-y: coal-goods)", "forge": "nobody has the 0.91 m to stand at it (-y: bench)"}
     assert furnish.stood_in_the_way(said, rows) == {"coal-goods": "anvil"}
+    chair = [*rows, {"id": "chair", "role": "seat", "put": {"at": "coal-goods", "side": "front"}}]        # what others stand by stays
+    assert furnish.stood_in_the_way(said, chair) == {}
 
 
 def test_a_shelf_of_pots_stays_one_of_pots_and_no_bottle_is_sold_off_the_floor(monkeypatch):

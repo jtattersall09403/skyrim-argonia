@@ -59,6 +59,7 @@ class Body:
     #                                        lies and a thing may rest in it (the room's judge's word: interiors.soft)
     seat: bool = False                     # a person sits on it, looking out over its front (its own sit marker's heading)
     moving: bool = False                   # the game moves it (a body that falls): it must rest on something
+    bears: object = field(default=None, repr=False)       # rays against what the game makes solid of it: what lies on it lies there
     _rays: object = field(default=None, repr=False)
     _pts: object = field(default=None, repr=False)
 
@@ -87,13 +88,18 @@ class Body:
                 m = layout.measure(base)
                 b = Body.measure(str(m.get("edid") or base), layout.shape_of(m, key[1]))
                 lay.boards(b)
-                b._rays = b.tris = None         # both follow from the piece's own triangles
+                b._rays = b.tris = b.bears = None         # both follow from the piece's own triangles
                 return m, b
             m, b = kept("shape", base, key[1], ("body.py", "lay.py", "geom.py", "../layout.py", "../look/outline.py"), made)
             b.tris = np.asarray(layout.shape_of(m, key[1]), float).reshape(-1, 3, 3)
             b.rays()
             _KNOWN[key] = (m, b)
         m, b = _KNOWN[key]
+        if b.bears is None:
+            from .borne import solid
+            t = solid(base)
+            _, R, c = layout.tipped(m, key[1])
+            b.bears = Rays(np.zeros((0, 3, 3)) if t is None else ((t.reshape(-1, 3) @ np.asarray(R).T - c) / layout.UNITS).reshape(-1, 3, 3))
         return m, copy.copy(b)
 
     @staticmethod

@@ -103,10 +103,11 @@ class Ground:
         self.first = self.h.copy()
 
     @classmethod
-    def built(cls, cast, at, t, f, reach, head: float = 1.0) -> "Ground":
+    def built(cls, cast, at, t, f, reach, head: float = 1.0, solid=None) -> "Ground":
         """A top built into the room (a sill, a counter, a ledge) as a surface: its heights read by rays let down in its
         own frame. `cast(origins, way, most)` asks the room's drawn triangles; `at` is a point on the top, `t` and `f`
-        the ways along it and to its front, `reach` how far it goes: (back along, along, to the back, to the front)."""
+        the ways along it and to its front, `reach` how far it goes: (back along, along, to the back, to the front). `solid`: the room's solid
+        asked as `cast` is; a top bears only where it is solid within borne.DROP of what is drawn."""
         g = cls.__new__(cls)
         lo, hi = np.array([-reach[0], -reach[2]]), np.array([reach[1], reach[3]])
         g.zone, g.lo, g.z = (lo, hi), np.floor(lo / CELL).astype(int), float(at[2])
@@ -119,8 +120,26 @@ class Ground:
         g.h = (g.z + 0.08 - dn).reshape(n)
         g.ceil = (g.z + 0.08 + up).reshape(n)
         g.h[(np.abs(g.h - g.z) > 0.03)] = -np.inf
+        if solid is not None:
+            from .borne import DROP
+            g.h[~(solid(np.column_stack((xy, g.h.ravel().clip(g.z - 0.03) + 0.05)), [0.0, 0.0, -1.0], 1.0) - 0.05 < DROP).reshape(n)] = -np.inf
         g.roof, g.shape, g.first = g.z + head, tuple(n), g.h.copy()
         return g
+
+    def on_solid(self, body) -> None:
+        """Only where the piece is solid under what is drawn does it bear anything: a rack modelled as boards and solid
+        as one block, or a basket with no solid at all, lets fall what is laid there."""
+        if getattr(body, "bears", None) is None:       # a shape of our own making, not a held piece
+            return
+        from .borne import DROP
+        i, j = np.nonzero(np.isfinite(self.h) & (self.h < self.roof))
+        if not len(i):
+            return
+        xy = (np.stack([i, j], -1) + self.lo + 0.5) * CELL
+        fall = body.bears.cast(np.column_stack((xy, self.h[i, j] + 0.05)), (0.0, 0.0, -1.0), 10.0)[0] - 0.05
+        off = ~(fall < DROP)
+        self.h[i[off], j[off]] = -np.inf
+        self.first = self.h.copy()
 
     def whole(self) -> None:
         """The surface kept to the one slab its middle lies on, and its zone drawn in to that slab's own edges."""
@@ -316,12 +335,17 @@ def boards(body: Body) -> list[Ground]:
     got = getattr(body, "_boards", None)
     if got is None:
         got = body._boards = _boards(body)
+    if getattr(body, "bears", None) is not None:
+        for g in got:       # the piece's own boards, asked of its solid once
+            if not getattr(g, "asked", False):
+                g.on_solid(body)
+                g.asked = True
     out = []
     for g in got:       # each asker lays its own things on it
         c = copy.copy(g)
         c.h = g.h.copy()
         out.append(c)
-    return out
+    return [g for g in out if np.isfinite(g.h).any()]
 
 
 def _boards(body: Body) -> list[Ground]:
@@ -342,7 +366,9 @@ def _boards(body: Body) -> list[Ground]:
 
 def vessel(body: Body) -> Ground:
     """A basket, a crate, a barrel's head, a trough: whatever is seen from above, its floor and its rim."""
-    return Ground(body, None, math.inf, body.lo[:2], body.hi[:2], pad=0.2)
+    g = Ground(body, None, math.inf, body.lo[:2], body.hi[:2], pad=0.2)
+    g.on_solid(body)
+    return g
 
 
 def _open(body: Body, t) -> bool:

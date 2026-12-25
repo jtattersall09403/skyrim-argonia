@@ -61,6 +61,12 @@ def let_go() -> None:
         pass
 
 
+def game_archives(data: Path) -> list:
+    """The game's own archives a mesh may be in: Skyrim's mesh ones, and every other plugin's one archive, Creation Club's
+    among them (ccBGSSSE001-Fish.bsa). A model none of them gives is solid as its record's whole box to the walking mesh."""
+    return sorted(p for p in data.glob("*.bsa") if "mesh" in p.name.lower() or not p.name.lower().startswith("skyrim - "))
+
+
 def _nifs(root: Path):
     """(its name from "meshes/", lower case; the file) of every mesh under a "meshes" folder. By os.walk: 45,000 loose
     files a run, a Path made for each cost most of a small build."""
@@ -96,7 +102,7 @@ class Resolver:
                 for root in (p for p in d.iterdir() if p.is_dir() and p.name.lower() == "meshes"):
                     self._loose.update((k, (f"derived:{d.name}", f)) for k, f in _nifs(root))
         archives = [p for m in self.mods for p in sorted(m.glob("*.bsa"))]
-        archives += sorted(p for p in data.glob("*.bsa") if "mesh" in p.name.lower() or "-" not in p.stem)
+        archives += game_archives(data)
         self.archives: list[bsa.Archive] = []
         self.names: list[str] = []
         for p in archives:

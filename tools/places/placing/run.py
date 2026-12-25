@@ -16,7 +16,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import compose, fullness, lamps, relations, resting, scene, solver, validate
+from . import borne, compose, fullness, lamps, relations, resting, scene, solver, validate
 from .body import SIDES, Body, Posed
 from .space import Space
 
@@ -364,6 +364,7 @@ def place_layout(place: str, room: str, lay: dict, out: Path | None = None, proo
                        face=next((v for k, v in r["notes"] if k == "face"), None),
                        notes={k: v for k, v in r["notes"] if k in ("moved", "at_datum", "run")})
         rows.append(row)
+    fell: dict = {}
     if not out_:
         up = {r["id"] for r in rows if r["result"] == PLACED}
         gone = {str(i).split(".")[-1] for i in without}
@@ -373,6 +374,11 @@ def place_layout(place: str, room: str, lay: dict, out: Path | None = None, proo
         for r in rows:
             if r["id"] in dark:
                 r.update(result="OPTIONAL_OMITTED", reasons=[no("PROOF", dark[r["id"]]).to_json()])
+        up = {r["id"] for r in rows if r["result"] == PLACED}
+        fell = borne.falling({k: v for k, v in refs.items() if k in up or cord_of.get(k) in up}, stand)
+        for r in rows:
+            if r["id"] in fell:
+                r.update(result="OPTIONAL_OMITTED", reasons=[no("PROOF", fell[r["id"]]).to_json()])
     counts: dict = {}
     for r in rows:
         counts[r["result"]] = counts.get(r["result"], 0) + 1
@@ -389,6 +395,7 @@ def place_layout(place: str, room: str, lay: dict, out: Path | None = None, proo
                 peak_gb=round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e6, 2))
     if out_:
         full["posts"] = outdoors.posts_of(sp, res["ctx"].placed, list(by_raw.values()), sc.origin)
+    full["fell"] = fell
     full["fullness"] = fullness.read(sp, res["ctx"].placed, rows)
     full["stood_up"] = resting.stood_up([t for t in things if t.get("id") in good])
     if after is not None:       # what stands, for whoever draws or measures it: nothing is read again

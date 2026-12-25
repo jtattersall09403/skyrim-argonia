@@ -40,10 +40,11 @@ it lays rooms like), proved by one room's `ops.json` before and after, so no cit
 One room alone is `placing furnish <place> <room> --from <its folder>`; one space is `placing space <place> <space>
 --from <its folder> --draft <ProjectDraft>`. A stock row belongs to a chest that stands in the place's files: rooms
 are written first, their chests' rows after them, and both go in one commit with nothing of the place's files left out or
-taken from another tree. Three things follow every written run, before it lands, for one room as for sixty:
+taken from another tree. Four things follow every written run, before it lands, for one room as for sixty:
 
     python -m tools.places.stock.fill <place> --placed       a row for every chest that opens and has none; the rows of chests that are gone go
     python -m tools.places.stock.rules <place>               to 0 breaks: the same reading stops the place's build
+    python -m tools.places.placing borne <place>             to 0: each loose thing lies on what the game makes solid
     tooling/check_my_place.sh <place>                        the rows the run changed and the rules they reach
 
 and the people's beds are given again (`place-npcs`).
@@ -79,6 +80,10 @@ and the people's beds are given again (`place-npcs`).
   or stand, the frame's feet on the hearth's stones, the bowl over the flame, its cook's feet on the floor before it
   (`hung.json`, the frames Skyrim's own pots hang from). Where a room has nothing to hang it from it is not placed, and
   its row says so. `python -m tools.places.placing hangs <place>` reads a place's files for any that is not held;
+- where on a top goods may lie: only where the shelf, sill or basket is solid under what is drawn, since the game holds a
+  loose thing by nothing else. A kit's shelf is solid board by board, as Skyrim's are (`place-kit-intake`): where a run
+  says that things fall from it, the shelf's collision is cured in its kit and the room is placed again. A room thinned
+  by such falls is not written;
 - what is round a selling counter out of doors: things hung from its frame and stock at its back and ends, by what it
   sells (`goods.json`, `stalls`), added to what its builder wrote till there is as much as round Skyrim's own stocked
   stalls (`newworld/sources/life/skyrim_markets.json`). A stepped stand is filled board by board, and a drying frame has

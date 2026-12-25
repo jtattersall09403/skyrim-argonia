@@ -76,3 +76,11 @@ def test_a_link_into_a_cell_beside_the_cut_is_not_a_difference():
     assert M.form(navm((1, 2))) == 7
     assert M.plain(navm((1, 2)), {7}) == M.plain(navm((1, 5)), {7})       # 8 stands beside the cut
     assert M.plain(navm((1, 2)), {7}) != M.plain(navm((4, 2)), {7}) and M.plain(navm((1, 2)), {7}) != M.plain(navm((1, 2), 2.0), {7})
+
+
+def test_a_creation_club_archive_is_read_for_its_meshes(tmp_path):
+    """The net in its basket (ccBGSSSE001-Fish) was an invisible wall 234 units wide in our walking mesh: its archive was passed over."""
+    from tools.navmesh import meshes
+    for n in ("Skyrim - Meshes0.bsa", "Skyrim - Textures0.bsa", "Skyrim - Sounds.bsa", "ccBGSSSE001-Fish.bsa", "_ResourcePack.bsa"):
+        (tmp_path / n).touch()
+    assert [p.name for p in meshes.game_archives(tmp_path)] == ["Skyrim - Meshes0.bsa", "_ResourcePack.bsa", "ccBGSSSE001-Fish.bsa"]
