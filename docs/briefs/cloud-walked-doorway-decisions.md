@@ -94,3 +94,18 @@ solid.
 - `tooling/tests/test_dead_paths.py` is red on this branch for the brief itself, which names a test of the kit repository. It
   wants one line in `tooling/dead_paths_allow.txt`: the brief's path, two colons, then that test's path as the brief writes
   it. Neither file is this brief's to change.
+
+## At the merge, on the build machine (2026-12-25)
+
+Run on three built places with the plugin built at 02:12Z: Gideon 56 s, outpost-m6-m66 13 s, Giovesse 17 s. Giovesse
+has no such floor. Each spot below marked "section" was looked at in a section of all the models there: solid, with nothing drawn at that height.
+Ysan, Thorn and outpost-29-m66 are in no plugin built on this machine yet, so they are not judged.
+
+| Place | Piece | Square metres | Spot, game units | Section |
+| --- | --- | --- | --- | --- |
+| Gideon | `ARGGidLaneE6S6` | 4.21 | -232472, -9785, 357 | solid at 5.1 m, nothing drawn within 6 m, our land 1.5 m under it |
+| Gideon | `ARGGidLaneE6S7` | 2.13, 2.10, 1.71 | -232424, -10742, 431; -232434, -10829, 438; -232443, -10909, 443 | solid at 6.2 m, nothing drawn within 6 m, our land 7.2 m under it |
+| Gideon | `ARGGidPrecinct480000G3` | 0.52 | -242071, -7878, 271 | solid at 3.3 m, drawn at 3.0 m and lower |
+| Gideon | `ARGGidFixed23c46ee1a894a171` | 0.32 | -231298, -12519, 467 | not looked at |
+| Gideon | `ARGGidLaneE1S1` | 0.15 | -240226, -1228, 792 | solid at 11.4 m, drawn at 10.4 m |
+| outpost-m6-m66 | `ARGTeelMouth` | 5.21, 2.09 | -81147, 141838, 247; -80999, 141648, 248 | solid at 4.0 m, drawn at 4.5 m |
