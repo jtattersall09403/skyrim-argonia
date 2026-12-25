@@ -1,0 +1,11 @@
+{
+ "save_id": "agent-20261225T194211",
+ "place_id": "farm-m6-m64",
+ "name": "The fish basket turned so its long side faces the room and can be opened",
+ "at": "2026-12-25T19:42:11Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {"op":"ref.move","space":"SolitudeStables","id":"LAYEAD53B2BFBPLACE","call":"fault","before":{"pos":[672.7,-499.59,35.53],"rot":[0.0,0.0,0.0],"scale":1.0,"seat":{"mode":"free","dz":0.0}},"after":{"pos":[672.7,-499.59,35.53],"rot":[0.0,0.0,1.5708],"scale":1.0,"seat":{"mode":"free","dz":0.0}},"n":1,"stroke":1,"at":"2026-12-25T19:42:11Z"}
+ ]
+}
