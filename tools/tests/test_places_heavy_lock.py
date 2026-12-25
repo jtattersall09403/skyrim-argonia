@@ -1004,6 +1004,21 @@ def test_a_waited_job_that_fits_and_has_yet_to_look_keeps_its_room_from_a_daemon
     assert HL.may_run(tmp_path, new, "look daemon ysan", entries, True, now)     # room for both
 
 
+def test_a_small_job_never_waits_for_memory_owed_to_others(tmp_path, monkeypatch):
+    """25 December 2026, 21:36: `projection.py --out`, 0.1 GB and two minutes of processor, waited 20 minutes: 5.4 GB
+    available, 8.1 owed to the running jobs."""
+    HL, q = _queue_state(tmp_path, monkeypatch, 5.4)
+    for _ in range(2):
+        HL.record(tmp_path, "projection.py --out", 0.1 * HL.GB, cores=1.0, run_s=130.0)
+    (tmp_path / "running" / "1-0-7").write_text(json.dumps({"kind": "big", "pid": 7, "cwd": "/x", "est": 8.1 * HL.GB, "t0": time.time() - 5}))
+    assert not HL.brief(tmp_path, "projection.py --out")
+    assert HL._fits(tmp_path, "projection.py --out")[0] and not HL._fits(tmp_path, "build_db")[0]
+    f = tmp_path / "queue" / f"1-{time.time_ns():020d}-300"
+    f.write_text(json.dumps({"kind": "projection.py --out", "pid": 300, "cwd": "/x"}))
+    monkeypatch.setattr(HL, "cpu_charged", lambda d: (8.2, []))
+    assert HL.may_run(tmp_path, f, "projection.py --out", HL._entries(tmp_path, "queue"), True, time.time())
+
+
 def test_a_job_long_at_its_peak_is_owed_no_margin(tmp_path, monkeypatch):
     from tools.places import heavy_lock as HL
     monkeypatch.setattr(HL, "tree_rss", lambda pid: 2.0 * HL.GB)

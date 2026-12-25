@@ -671,6 +671,8 @@ def may_run(d: Path, ticket: Path, kind: str, q: list, fits: bool, now: float) -
         return True    # seconds of one core and under the admission's half gigabyte: it never waits its turn
     if me.get("fixed") is None and brief(d, kind) and not any(f.name.startswith("0-") or landing(e) for f, e in q):
         return True    # a core-minute at most: it is gone before a longer waiter's room could be made
+    if me.get("fixed") is None and small(d, kind) and not any(f.name.startswith("0-") or landing(e) for f, e in q):
+        return True    # it waits for a core alone (cpu_turn)
     if ticket.name.startswith("2-") and any(f.name.startswith("0-") for f, _ in q + _entries(d, "running")):
         return False   # the lowest class never runs beside, or ahead of, what the play machine waits on
     # the background never waits for a class: under pressure the brake pauses it (brake_step), never a standing yield
@@ -1218,6 +1220,12 @@ def brief_peak(d: Path, kind: str, raw: dict | None = None) -> float | None:
     return _at([max(runs_of(raw, k), default=1.0) for k in _measured_like(raw, kind)], 0.75) * GB
 
 
+def small(d: Path, kind: str) -> bool:
+    """A kind whose measured runs hold at most STRAY: too little to keep another job's memory from it, however long it runs."""
+    est = admit_estimate(d, kind)
+    return est is not None and est <= STRAY
+
+
 def light(d: Path, kind: str) -> bool:
     """A brief job that holds at most STRAY, the line over which a job is the admission's: it passes at once, for it takes
     seconds of one core and less memory than what never asks."""
@@ -1442,11 +1450,13 @@ def _fits(d: Path, kind: str, fixed: float | None = None, pid: int | None = None
         return False, f"{why}; running: {names}"
     # a brief job takes what is there now: it has ended before the running jobs grow to their peaks (25 December 2026: 27 of
     # them waited 4.9 hours in six for memory still owed to others). Only what the brief jobs beside it have still to take is kept.
-    if fixed is None and (peak := brief_peak(d, kind)) is not None:
+    # So does a small one: `projection.py`, 0.1 GB, waited 20 minutes with 5.4 GB available for the 8.1 GB owed to others.
+    peak = brief_peak(d, kind) if fixed is None else None
+    if peak is not None or fixed is None and small(d, kind):
         with one_look(d):
-            beside = sum(owed(e, d) for _, e in running if not long_lived(e.get("kind")) and brief(d, e["kind"]))
-            if max(est, peak) <= mem_available() - RESERVE - beside:
-                return True, f"{kind} is brief"
+            beside = sum(owed(e, d) for _, e in running if not long_lived(e.get("kind")) and (brief(d, e["kind"]) or small(d, e["kind"])))
+            if max(est, peak or 0.0) <= mem_available() - RESERVE - beside:
+                return True, f"{kind} is {'small' if peak is None else 'brief'}"
 
     # free: available, less what the running jobs have in swap, less their growth to their measured peaks, less the
     # reserve. MemAvailable grows by every page pushed out, and the job it belongs to reads it back: of the 24 ten-minute
