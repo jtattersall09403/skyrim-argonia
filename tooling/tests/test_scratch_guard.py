@@ -70,6 +70,18 @@ def test_a_script_elsewhere_is_brought_in_once_measured_over_a_core_minute(home)
     assert "repo_tool.py" in _record(home)
 
 
+def test_a_file_a_test_wrote_never_queues_for_a_heavy_script_of_its_name(home, tmp_path_factory):
+    """test_pages.py stood minutes on its two-line build.py, for the city kit's build.py takes many core-minutes."""
+    f = tmp_path_factory.mktemp("other") / "build.py"
+    f.write_text(SAY)
+    pool = home / ".argonia/locks/heavy"
+    pool.mkdir(parents=True, exist_ok=True)
+    was = {"build.py big": [3.0], "_cpu": {"build.py big": [1.0]}, "_dur": {"build.py big": [900.0]}}
+    (pool / "estimates.json").write_text(json.dumps(was))
+    _go(home, f, stdin=subprocess.PIPE).communicate("", timeout=60)
+    assert _record(home) == was
+
+
 def test_a_step_a_landing_waits_on_is_never_queued_for_its_scripts_heavy_verb(home):
     """2026-12-25: `pages.py owe` and `tidy.py remove`, seconds each, waited 600 s in every landing: a script is judged by
     every run of its name, and `pages.py owed` and `tidy.py gc` had taken minutes of processor."""

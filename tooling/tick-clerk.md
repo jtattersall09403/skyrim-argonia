@@ -13,8 +13,9 @@ the path of the whole of it. Read that file from the first line to the last, in 
 
 ## 2. Send what is owed to the owner's pages
 
-Every file is looked at before it is sent, each picture opened; a picture with labels, boxes or a stamp on it, or that
-shows nothing, is left out and its lane told. For each page: `get_artifact` for the version, then `publish_files` with that
+The gallery's new pictures are each opened before they are sent; one with labels, boxes or a stamp on it, or that shows
+nothing, is left out and its lane told. The charts, the board and the two pages are our own tools' output from main: they
+are sent as built, whatever their size, with no reading first. For each page: `get_artifact` for the version, then `publish_files` with that
 version as `base_version` and mode patch; a conflict means read the version again and send once more.
 
 - Gallery (`gallery-`, pictures not on his page): `python3 tooling/gallery.py build --out <a new folder in the scratchpad>`,
@@ -38,13 +39,16 @@ file under `docs/` that the readings themselves wrote. Nothing else in the main 
 no evidence. The ways, for `python3 tooling/tick_readings.py`:
 
 - `done <id>... --evidence "<the file or log, and what it shows>"`: `jobs-` (the job ended, or its log moves and one unit of
-  it is measured there), `memory-` (one run alone, or a cure on main since), `cloud-` (its branch or pull request moved, or
+  it is measured there), `memory-` (one run alone, or a cure on main since; a growth answered with a
+  measurement stays closed until it reads a tenth higher), `cloud-` (its branch or pull request moved, or
   its session's last words say nothing is owed), `gallery-` and `pages-` (sent), `mains_findings-` (cured on main),
   `rulings-` (the ledger's rows are settled), `inbox-` (a reply already split into items and acknowledged).
 - `assign <id>... --to <agent id|cloud:<session>> --how "<what was sent>"`: the agent that already holds that work, by
   `~/.argonia/state/roles.json`, the line itself or the work's ledger. First `python3 tooling/agent_idle.py <id>`: exit 3
   means it is not woken, and the line is handed to the lead for a successor. Send each agent one message at most in a run,
-  with all of its lines in it, a few words each. An agent told of the same line within the hour is not told again.
+  with all of its lines in it, a few words each, and with it: "close each with what you measured: python3
+  tooling/tick_readings.py done <id> --evidence \"<file or log, figure>\"". `unstated: <branch>` is such a message: the agent
+  states its places' figures. An agent told of the same line within the hour is not told again.
 - `assign <id>... --held "<the measured dependency>"`: the thing it waits for, read in a file or log.
 - `hand <id>... --why "<the judgement it needs, one sentence>"`: everything else. A lane's approach or quality; a choice
   between ways; a cure row with no guard or no skill to accept or send back; a kind of job that could run in the
@@ -54,7 +58,8 @@ no evidence. The ways, for `python3 tooling/tick_readings.py`:
 - `hand ... --urgent`, and at once a SendMessage to `main` with the id and the sentence: a job killed, main red, a lane
   stopped with work owed, the machine short of memory with nothing giving way, a reply of the owner's not yet acknowledged.
 
-A line already with somebody, held or handed, and not printed STALE, stands. A line printed "LEAD'S HOUR" (`speed-`, `lanes-`,
+A line already with somebody, held or handed, and not printed STALE, stands. One the lead has answered comes back only when
+its words change; `hand` refuses it until then. A line printed "LEAD'S HOUR" (`speed-`, `lanes-`,
 `broken-`, `ledger-`, `idle-`, `orders-`) is the lead's own: read it, leave it. You start no lane, stop no job of another's,
 order nothing built or changed, rule on nothing, and never post to the owner.
 

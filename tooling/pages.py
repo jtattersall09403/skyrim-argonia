@@ -27,6 +27,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -37,6 +38,7 @@ REPO = Path(__file__).resolve().parent.parent
 STATE = Path(os.environ.get("ARGONIA_STATE", Path.home() / ".argonia" / "state"))
 OWED = STATE / "pages-owed.json"
 BUILDS = STATE / "pages-build.json"   # {page: what `owed` last built and froze}, until it is marked
+STAMPED = re.compile(rb'"version":"[0-9a-f]{16}","generated":"[^"]*"')
 STAGE = Path.home() / ".argonia" / "scratch" / "pages"
 BUILT = STATE / "pages-published-files.json"   # {page: {served path: sha256}} as last marked
 PAGES = {
@@ -85,9 +87,14 @@ def owe(tree: Path) -> dict:
     return now
 
 
+def content(p: Path) -> str:
+    """A file's hash without the build's own stamp: a page that differs only by when it was built is not sent again."""
+    return hashlib.sha256(STAMPED.sub(b"", p.read_bytes())).hexdigest()
+
+
 def files(page: str) -> dict[str, str]:
     d = REPO / PAGES[page]["out"]
-    return {p.relative_to(d).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+    return {p.relative_to(d).as_posix(): content(p)
             for p in sorted(d.rglob("*")) if p.is_file()}
 
 
@@ -120,13 +127,13 @@ def cmd_owed(out: Path | None = None) -> int:
         for p in changed:             # frozen: a later build of the same folder never changes what is published
             (stage / p).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(d / p, stage / p)
-            built[p] = hashlib.sha256((stage / p).read_bytes()).hexdigest()
+            built[p] = content(stage / p)
         rec = _load(record_path(page))
         b = _load(BUILDS)
         b[page] = {"hash": was, "files": built, "base": rec.get("version"), "stage": str(stage)}
         _save(BUILDS, b)
         if not changed and not gone:
-            print(f"{page}: the page is the published one to the byte; marked with nothing to publish")
+            print(f"{page}: the page is the published one (its build stamp apart); marked with nothing to publish")
             if cmd_mark(page, rec.get("version")):
                 return 1
             continue

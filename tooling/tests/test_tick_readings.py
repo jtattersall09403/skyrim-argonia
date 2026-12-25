@@ -406,6 +406,37 @@ def test_a_done_event_stays_done_while_what_was_read_is_the_same(tmp_path):
     assert _tick(tmp_path, 1000.0 + 4 * 1200, owed("def2", 3))["items"][0]["state"] == "OPEN"
 
 
+def test_a_line_the_lead_answered_is_never_handed_to_him_again_until_its_words_change(tmp_path):
+    """The lead, 2026-12-25: the clerk "hands me the same stale lines every run"."""
+    def line(pct, h):
+        return {"places": [f"place Ysan, the built place: {pct} of 90, flat for 5 rows ({h} h): find out why this tick; items under 90: "
+                           f"Furnishing {pct}; not known: none; owner ysan"]}
+    t = _tick(tmp_path, NOW, line(50, 1.0))
+    i = t["items"][0]["id"]
+    T.C.record([i], tmp_path, NOW, ask="is the lane going the right way with these rooms?")
+    T.C.mine(tmp_path, NOW)
+    T.C.record([i], tmp_path, NOW, to=AID, how="told to change its method on the rooms", told=lambda a: True)
+    for k in range(1, 7):
+        t = _tick(tmp_path, NOW + k * 1200, line(50, 1.0 + k))
+        assert t["open"] == []
+    T.C.close(lambda a: True, state=tmp_path, now=NOW + 7300, lead=True)
+    assert "STILL OWED" in (said := T.C.mine(tmp_path, NOW + 7400)) and "told to change its method" in said   # printed, not handed again
+    with pytest.raises(SystemExit, match="answered it"):
+        T.C.record([i], tmp_path, NOW + 9000, ask="it has not moved for six ticks: what now?")
+    for k in range(7, 12):
+        t = _tick(tmp_path, NOW + k * 1200, line(60, 1.0))
+    assert t["open"] == [i]
+    T.C.record([i], tmp_path, NOW + 9000, ask="it has stopped again at another figure: what now?")
+
+
+def test_a_memory_growth_answered_with_a_measurement_comes_back_only_when_it_has_grown_again(tmp_path):
+    def line(gb):
+        return {"memory": [f"grew since the last reading: places lanecheck gideon 1.66 -> {gb:.2f} GB"]}
+    i = _tick(tmp_path, NOW, line(2.25))["items"][0]["id"]
+    T.C.record([i], tmp_path, NOW, evidence="one run alone: 2.2 GB, its rooms and nothing kept after")
+    assert _tick(tmp_path, NOW + 1200, line(2.31))["open"] == [] and _tick(tmp_path, NOW + 2400, line(2.60))["open"] == [i]
+
+
 def test_what_was_done_about_a_speed_line_stands_to_the_next_hour_which_reads_the_number_again(tmp_path):
     line = "speed: places build: {} runs in 6 h, {} processor hours (9% of all)"
     [x] = _tick(tmp_path, 1000.0, {"speed": [line.format(32, 3.3)]})["items"]

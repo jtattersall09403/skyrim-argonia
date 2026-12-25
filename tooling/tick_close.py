@@ -49,7 +49,7 @@ AGE = re.compile(r"(,? ?flat for \d+ rows \([\d.]+ h\))|(started )?[\d.]+ ?(h|ho
 NUM = re.compile(r"(?<![\w.-])\d+(\.\d+)?%?(?![\w-])")
 # what a line is about, where its words also hold figures or reasons that move
 SPEED_S = 50 * 60              # what was done about a speed line stands to his next hour, which reads the number again
-KEYS = {"speed": r"speed: ([^:]+?)(?: by \d+ lanes)?:", "jobs": r"running [^:]*: (\S+)|killed for memory: \S+ (pid\d+)|(the studio's tree)", "ended": r"ended: (\S+)", "places": r"place ([^:]+):", "rulings": r"([^:]+):",
+KEYS = {"speed": r"speed: ([^:]+?)(?: by \d+ lanes)?:", "jobs": r"running [^:]*: (\S+)|killed for memory: \S+ (pid\d+)|(the studio's tree)", "ended": r"ended: (\S+)", "places": r"place ([^:]+):|(unstated: [^:]+):", "rulings": r"([^:]+):",
         "mains_findings": r"([^:]+):", "gallery": r"gallery: (?:\d+ (pictures)|no picture in [\d.]+ h from (\w+)|the kit branch (\S+))",
         "lanes": r"lane (\w+)", "cloud": r"PR (\d+ \S+)", "broken": r"(.{0,90})", "memory": r"grew since the last reading: (.*?) [\d.]+ ->",
         "gap": r"(gap)", "cures": r"(\S+):", "lost": r"(lost work)", "inbox": r"(the owner(?:'s inbox)?)"}
@@ -224,6 +224,26 @@ def broken(root: Path = REPO, state: Path | None = None) -> list[str]:
     return [r for r in (ln[2:].strip() for ln in part.splitlines() if ln.startswith("- ")) if r not in right]
 
 
+def words(x: dict) -> str:
+    """What a line says is owed: while it is the same, an answer of the lead's to it stands."""
+    if x["duty"] == "places":            # its figures are what it says; the branches its files moved on are not
+        return re.split(r"; not known:|; main's own copy|; owner ", x["value"])[0]
+    return x["value"] if x["duty"] in ("mains_findings", "rulings") else cause(x["text"])
+
+
+def _grown(line: str) -> float:
+    m = re.search(r"-> ([\d.]+) GB", line)
+    return float(m[1]) if m else 0.0
+
+
+def moved_on(x: dict, a: dict) -> bool:
+    """Whether a line answered `done` says something new. A memory growth answered with a measurement comes back only when
+    it reads over a tenth higher than the figure answered."""
+    if x["duty"] == "memory":
+        return _grown(x["text"]) > 1.1 * _grown(a.get("then", ""))
+    return a["value"] != x["value"]
+
+
 # ---- the tick's lines and what stands for them ---------------------------------------------------------------------
 
 def settle(owed: dict[str, list[str]], now: float, alive, state: Path = STATE) -> dict:
@@ -238,7 +258,7 @@ def settle(owed: dict[str, list[str]], now: float, alive, state: Path = STATE) -
             a["gone"] = a.get("gone", 0) + new_tick                       # cured, or its reading failed: kept two ticks
             if a["gone"] > 2:
                 del store[i]
-        elif a["cause"] != x["cause"] or "done" in a and once(x) and a["value"] != x["value"]:
+        elif a["cause"] != x["cause"] or "done" in a and once(x) and moved_on(x, a):
             del store[i]
         else:
             a["gone"] = 0
@@ -269,6 +289,8 @@ def standing(x: dict, a: dict | None, alive, now: float | None = None) -> str:
         did = a.get("done") or a.get("how") or a.get("held") or a.get("ask") or ""
         return f"OPEN (has it fallen?) At {time.strftime('%H:%MZ', time.gmtime(a['at']))} it read [{a.get('then', '')[:160]}] and this was done: {did[:100]}. Now:"
     still = a.get("still", 0)
+    if a.get("asked") == words(x) and "ask" not in a and x["duty"] not in LEAD_DUTIES:
+        still = 0                  # the lead has answered these very words: never handed to him again until they change
     if "done" in a:
         n = 10**9 if once(x) else DONE_TICKS.get(x["duty"], 1)
         return f"done: {a['done']}" if still < n else f"OPEN (said done {still} ticks ago, still owed: {a['done'][:80]})" if n == 1 else "OPEN"
@@ -312,8 +334,11 @@ def record(ids: list[str], state: Path = STATE, now: float | None = None, to: st
         if to.startswith("a") and told is not None and not told(to):
             raise SystemExit(f"no message went to {to} in the last hour: send it the line first, then assign it")
         row = {"to": to, "how": _lint(how, "--how")}
+    if ask and not urgent and (again := [i for i in ids if store.get(i, {}).get("asked") == words(lines[i]) and "ask" not in store[i]]):
+        raise SystemExit(f"{', '.join(again)}: the lead was handed this and answered it, and its words are the same: it stands")
     for i in ids:
-        store[i] = {**row, "cause": lines[i]["cause"], "value": lines[i]["value"], "then": lines[i]["text"], "still": 0, "at": now or time.time(), "tick": tick["t"]}
+        had = store.get(i, {}).get("asked")
+        store[i] = {**row, **({"asked": words(lines[i])} if ask else {"asked": had} if had else {}), "cause": lines[i]["cause"], "value": lines[i]["value"], "then": lines[i]["text"], "still": 0, "at": now or time.time(), "tick": tick["t"]}
     _write(STORE, store, state)
     if put_right := [lines[i]["text"] for i in ids if evidence and lines[i]["duty"] == "broken"]:
         _write(RIGHT, {"rows": [*_read(RIGHT, state).get("rows", []), *put_right][-400:]}, state)
@@ -335,6 +360,9 @@ def mine(state: Path = STATE, now: float | None = None) -> str:
     own = [x for x in tick.get("items", []) if x["duty"] in LEAD_DUTIES and x not in handed and x["state"].startswith("LEAD'S HOUR")]
     out = [f"HANDED TO YOU ({len(handed)}):"] + [f"  {x['id']}  {standing(x, store[x['id']], None)}\n      {x['text']}" for x in handed]
     out += [f"YOURS ({len(own)}):"] + [f"  {x['id']}  {x['text']}" for x in own]
+    stood = [(x, a) for x in tick.get("items", []) if (a := store.get(x["id"], {})).get("asked") == words(x) and "ask" not in a and x not in own]
+    out += [f"STILL OWED, by your last answer ({len(stood)}; change the answer where it has not worked):"] * bool(stood)
+    out += [f"  {x['id']}  {f"{a['to']}: {a['how']}" if "to" in a else a.get("held") or a.get("done")} (since {time.strftime('%H:%MZ', time.gmtime(a['at']))})\n      {x['text']}" for x, a in stood]
     return "\n".join(out + ["Answer each (assign, hold, done), then: python3 tooling/tick_readings.py close --lead"])
 
 

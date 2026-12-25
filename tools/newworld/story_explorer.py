@@ -681,7 +681,7 @@ def summary(d: dict) -> str:
 
 def doc_text(root: Path, rel: Path) -> str:
     """A source file's text; a region page gains its building styles from the building_style source rows."""
-    text = (root / rel).read_text()
+    text = STAMP.sub(b"", (root / rel).read_bytes()).decode()
     if rel.parent == WORLD / "regions":
         from tools.newworld import stylesdb
         text += stylesdb.region_markdown(rel.stem, root)

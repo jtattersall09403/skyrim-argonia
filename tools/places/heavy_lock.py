@@ -1104,8 +1104,11 @@ def in_order(q: list) -> list:
     return sorted(q, key=key)
 
 
-BRIEF_CORE_S = 60.0   # a job of at most a core-minute, measured, never waits for cores: 833 of the 1,370 kinds measured
-                      # by 2026-12-23, 5.8% of the processor time of one run of each
+BRIEF_CORE_S = 60.0   # a job of at most a core-minute, measured, never waits for cores. Of the 4,332 kinds
+                      # measured by 2026-12-25, 3,271 are of this size (middle run 5 s; nine in ten never took over
+                      # 42 s; memory 0.24 GB in the middle, 1.29 GB at nine in ten) and do 10.4% of the processor
+                      # work, which is the most their passing can cost the rest; at 120 s it is 19%, at 240 s 33%.
+                      # The minute lets no memory by: over STRAY a brief job takes only what is there (light, brief_peak)
 
 
 def _core_s(raw: dict, kind: str) -> list[float]:

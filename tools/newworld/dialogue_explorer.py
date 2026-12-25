@@ -531,7 +531,7 @@ def write(data: dict, out: Path, version: str) -> dict:
                 "scenes": {s: SC[s] for s in pl["scenes"]}}
         files[f"place-{slug(pl['id'])}.json"] = body
     for q in data["quests"]:
-        ids = {a for st in q["steps"] for m in st["meet"] for a in m["answers"]}
+        ids = sorted({a for st in q["steps"] for m in st["meet"] for a in m["answers"]})
         files[f"quest-{q['code'].lower()}.json"] = {"quest": q, "answers": {a: A[a] for a in ids},
                                                      "scenes": {s: SC[s] for s in q["scenes"]}}
     index = {"version": version, "generated": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),

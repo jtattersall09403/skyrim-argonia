@@ -175,14 +175,54 @@ def test_a_figure_stated_on_a_branch_stands_beside_main_s(tmp_path, monkeypatch)
     on = P.branch_copies(["a", "b"], tmp_path)["a"]
     monkeypatch.setattr(P, "game", lambda p: {k: {"pct": 0, "why": ""} for k in P.MEASURED})
     p = {"id": "a", "name": "Aa", "owner": ["lead"]}
-    r = P.reading(p, [], on, (NOW, "fort-next"))
+    r = P.reading(p, [], on)
     assert (r["built"], r["on_main"]["built"], r["ahead"]["built"]) == (80, 70, ["fort-next"])
     row = P.row_of(r, P.iso(NOW))
     assert P.board([r], [], NOW)["places"][0]["points"][-1]["m"] == row["on_main"]
     line = P.flat([row] * 3, [p], {"a": r}, NOW)[0]
-    assert "main's own copy says 70.0, the newer is on fort-next" in line and "have them stated again" not in line
-    late = P.flat([row] * 3, [p], {"a": {**r, "moved": (NOW + 7200, "fort-next")}}, NOW + 7200)[0]
-    assert "changed 0.0 h ago on fort-next, after these were stated: Buildings outside" in late
+    assert "main's own copy says 70.0, the newer is on fort-next" in line
+
+def test_a_branch_that_changed_a_place_in_the_hour_and_stated_nothing_is_said_with_whose_it_is(tmp_path):
+    """The owner, 2026-12-25: "Progress lines look flat everywhere. Aren't lanes/sessions/agents updating them"."""
+    def git(*a, at=0.0):
+        subprocess.run(["git", "-C", str(tmp_path), "-c", "user.name=t", "-c", "user.email=t@t", *a], check=True, capture_output=True,
+                       env={"PATH": "/usr/bin:/bin", "GIT_COMMITTER_DATE": f"@{int(at)} +0000", "GIT_AUTHOR_DATE": f"@{int(at)} +0000"})
+
+    def change(place, at):
+        f = tmp_path / "newworld" / "places" / place / "place.json"
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text(str(at))
+        git("add", "-A")
+        git("commit", "-qm", "c", at=at)
+    now = time.time()
+    git("init", "-q", "-b", "main")
+    change("a", now - 9000)
+    git("update-ref", "refs/remotes/origin/main", "HEAD")
+    git("checkout", "-qb", "thorn-next")
+    change("a", now - 600)
+    change("b", now - 300)
+    got = P.moving(now, tmp_path)
+    assert list(got) == ["thorn-next"] and sorted(got["thorn-next"][1]) == ["a", "b"]
+    known = [{"id": i, "name": i.upper(), "owner": ["lead"]} for i in "ab"]
+    said = [{"id": "a", "name": "A", "stated_at": P.iso(now - 7200)}, {"id": "b", "name": "B", "stated_at": P.iso(now - 60)}]
+    line, = P.unstated(said, got, known, now)
+    assert line.startswith("unstated: thorn-next: it changed A in the last hour") and "tell lead" in line
+    assert "tell a221071a02f735011" in P.unstated(said, got, known, now, {"thorn-next": "a221071a02f735011"})[0]
+    said[0]["stated_at"] = P.iso(now - 60)
+    assert P.unstated(said, got, known, now) == []
+
+
+def test_what_the_files_count_stands_under_each_figure_with_what_it_was(tmp_path):
+    (tmp_path / "furnish-density-a.json").write_text(json.dumps({"One": {"under": []}, "Two": {"under": ["floor"]}, "Three": {"under": []}}))
+    d = tmp_path / "newworld" / "places" / "a"
+    d.mkdir(parents=True)
+    (d / "walk-faults.jsonl").write_text('{"state": "open"}\n{"state": "cured"}\n')
+    n = P.counts("a", tmp_path, tmp_path, ["a: 4 finding(s) of main's, owed by", "ab: 9 finding(s)", "a: 1 finding(s) of main's"])
+    assert n["rooms"][:2] == [2, 3] and (n["main"], n["walk"]) == (5, 1)
+    got = P.live_words(n, {"at": "2026-12-25T09:10:00Z", "n": {"rooms": [1, 3, "x"], "main": 7, "walk": 1}})
+    assert got["built"][0].startswith("2 of 3 rooms as full as Skyrim's of their kind") and got["built"][0].endswith("(1 of 3 at 09:10)")
+    assert got["rest"] == ["5 faults the checks find on the main branch (7 at 09:10)", "1 fault from the walk still open"]
+    assert P.counts("b", tmp_path, tmp_path) == {}
 
 
 def test_a_place_with_a_room_at_fault_is_not_at_90_whatever_its_average_says(tmp_path):

@@ -6,7 +6,8 @@ tick's reading.
                                         [--from "<file:line>"]    a place's agent states its items (docs/place-progress/)
     python3 tooling/place_progress.py collect [--board --out DIR]  fetch, add one row a place to the history
     python3 tooling/place_progress.py board --out DIR     write place-progress.json for the page; no row, no fetch
-    python3 tooling/place_progress.py flat                what each place owes, and which figure has not moved in three rows
+    python3 tooling/place_progress.py flat                what each place owes, which figure has not moved in three rows, and
+                                                          each branch that changed a place in the hour and stated no figure of it
     python3 tooling/place_progress.py cards               each card that is met by places reaching their bar, and what it lacks
     python3 tooling/place_progress.py card <ask> <item> "<what shows it done>" --by "<agent>"
                                                           an item of a card that no figure covers, stated done by its lane
@@ -30,6 +31,8 @@ read for each:
     outside or the rooms only where the place's agent has stated none, and never from a log its branch has left
     LOG_BEHIND_H hours behind.
  3. what main and the play machine hold (game()).
+Beside each figure stands what the files count by themselves (counts()): the rooms as full as Skyrim's of their kind, what
+the checks find on main, the walk's open faults. They move with the work, whoever states what.
 An item nobody has stated is not known: it is never guessed, it is said by name, and it adds nothing until it is stated,
 so a figure never says more than was reported. A figure with nothing known in it is not known (a gap in its line).
 Conventions: an item called done with no number (`done`) counts as its group's bar, 90 or 100; one not begun counts as
@@ -72,10 +75,12 @@ OLD_GAME = {0: (0, 0), 33: (100, 0), 67: (100, 50), 100: (100, 100)}   # an old 
 OWN_FILES = tuple(k for k in GROUP if k not in ("outside", "rooms", "records", *MEASURED))
 LOG_BEHIND_H = 3
 FLAT_ROWS = 3
+COUNT_BACK_S = 6 * 3600      # a count is shown beside what it was this long before
 MIN_GAP_S = 10 * 60          # two collects closer than this are one reading, so three rows are about an hour
 DEPLOYS = STATE / "places-deploys.jsonl"
 ROLES = STATE / "roles.json"
 MAIN = "origin/main"
+MOVED_S = 3600               # a branch that changed a place this lately has something to state
 TRANSCRIPTS = Path.home() / ".claude" / "projects"
 QUIET_H = 1.0                # an agent's stored context lasts an hour (agent_idle.py): past it a successor takes the role
 
@@ -191,17 +196,45 @@ def branch_copies(ids: list[str], repo: Path = ROOT, days: float = 14, now: floa
     return out
 
 
-def moved(repo: Path = ROOT, days: int = 3) -> dict[str, tuple[float, str]]:
-    """{place: (when its own files last changed on any branch, that branch)} within the last days."""
-    out, head = {}, None
-    log = git(repo, "log", "--branches", "--remotes=origin", f"--since={days}.days", "--format=@%ct %S", "--name-only",
-              "--", "newworld/places", timeout=120) or ""
-    for ln in log.splitlines():
-        if ln.startswith("@"):
-            t, _, ref = ln[1:].partition(" ")
-            head = (float(t), re.sub(r"^refs/(heads|remotes)/", "", ref))
-        elif ln.count("/") > 2 and head[0] > out.get(ln.split("/")[2], (0.0, ""))[0]:
-            out[ln.split("/")[2]] = head
+def moving(now: float, repo: Path = ROOT) -> dict[str, tuple[float, list[str]]]:
+    """{branch: (its last commit to a place's files in the last hour, those places)}: work not on main yet by the branch that
+    has it, and what reached main in the hour as main's."""
+    out: dict[str, tuple[float, list[str]]] = {}
+    for refs in ([MAIN], ["--branches", "--remotes=origin", "--not", MAIN]):
+        t, ref = 0.0, ""
+        for ln in (git(repo, "log", f"--since={int(now - MOVED_S)}", "--format=@%ct %S", "--name-only", *refs, "--", "newworld/places",
+                       timeout=120) or "").splitlines():
+            if ln.startswith("@"):
+                s, _, ref = ln[1:].partition(" ")
+                t, ref = float(s), re.sub(r"^refs/(heads|remotes/origin)/", "", ref).removeprefix("origin/")
+            elif ln.count("/") > 2:
+                was, ids = out.get(ref, (0.0, []))
+                out[ref] = (max(was, t), ids if ln.split("/")[2] in ids else [*ids, ln.split("/")[2]])
+    return out
+
+
+def unstated(got: list[dict], branches: dict[str, tuple[float, list[str]]], known: list[dict], now: float,
+             homes: dict[str, str] | None = None) -> list[str]:
+    """A line for each branch that changed places in the hour while no figure of theirs was stated in it."""
+    by, own, out = {r["id"]: r for r in got}, {p["id"]: p for p in known}, []
+    for b, (t, ids) in sorted(branches.items()):
+        late = [i for i in ids if i in by and not (by[i].get("stated_at") and ts(by[i]["stated_at"]) >= now - MOVED_S)]
+        if late:
+            who = (homes or {}).get(b) or "; ".join(dict.fromkeys(owner_words(own[i]["owner"], now) for i in late))
+            out.append(f"unstated: {b}: it changed {', '.join(by[i]['name'] for i in late)} in the last hour and no figure was stated: tell "
+                       f"{who} to state now what moved, and each time one does: python3 tooling/place_progress.py set "
+                       "(the same figure where it stands)")
+    return out
+
+
+def homes() -> dict[str, str]:
+    """{branch: the agent whose own worktree it is}, where the worktree's name says so."""
+    out, tree = {}, ""
+    for ln in (git(ROOT, "worktree", "list", "--porcelain") or "").splitlines():
+        if ln.startswith("worktree "):
+            tree = Path(ln[9:]).name
+        elif ln.startswith("branch ") and (m := re.fullmatch(r"agent-(a[0-9a-f]{16})", tree)):
+            out[ln[7:].removeprefix("refs/heads/")] = m[1]
     return out
 
 
@@ -294,7 +327,7 @@ def figures(its: dict) -> dict:
     return out
 
 
-def reading(p: dict, roots: list[Path], branches: dict[str, dict] | None = None, files: tuple | None = None) -> dict:
+def reading(p: dict, roots: list[Path], branches: dict[str, dict] | None = None) -> dict:
     """One place now. `on_main`: the two figures main's own copy gives; `ahead`: {figure: the branches whose newer statement
     makes it differ from main's}, empty where main says the same."""
     branches = branches or {}
@@ -303,7 +336,7 @@ def reading(p: dict, roots: list[Path], branches: dict[str, dict] | None = None,
     items = items_of(stated(p["id"], roots, list(branches.values())), kit, held, not_begun, faults)
     pushed = max((v["pushed"] for v in kit.values()), default=None)
     got = {"id": p["id"], "name": p["name"], "owner": owner_words(p["owner"]), "items": items, **figures(plain(items)),
-           "stated_at": max((v["at"] for v in items.values() if v.get("at")), default=None), "kit_pushed": pushed, "moved": files,
+           "stated_at": max((v["at"] for v in items.values() if v.get("at")), default=None), "kit_pushed": pushed,
            "on_main": None, "ahead": {}}
     if MAIN in branches:
         base = items_of(branches[MAIN], kit, held, not_begun, faults)
@@ -341,6 +374,44 @@ def rooms_at_fault(place: str, root: Path = ROOT, state: Path | None = None) -> 
     return out
 
 
+def counts(place: str, root: Path = ROOT, state: Path | None = None, mains: list[str] | None = None) -> dict:
+    """{rooms: [as full as Skyrim's of their kind, of how many measured, when], main: the checks' findings on main, walk: the
+    walk's faults still open}, each only where a file gives it."""
+    state, out = state or STATE, {}
+    f = state / f"furnish-density-{place}.json"
+    try:
+        rooms = json.loads(f.read_text())
+        if any("under" not in r for r in rooms.values()):      # measured before the table kept its verdict: judged now
+            sys.path.insert(0, str(root))
+            from tools.places.placing import density
+            density.table(place, rooms, {})
+        if rooms:
+            out["rooms"] = [sum(not (r.get("under") or r.get("empty")) for r in rooms.values()), len(rooms), iso(f.stat().st_mtime)]
+    except (OSError, ValueError, KeyError, ImportError):
+        pass
+    if mains is not None:
+        out["main"] = sum(int(m[1]) for x in mains if (m := re.match(rf"{re.escape(place)}: (\d+) finding", x)))
+    w = root / "newworld" / "places" / place / "walk-faults.jsonl"
+    if w.exists():
+        out["walk"] = sum(json.loads(x).get("state") in ("seen", "open", "reopened") for x in w.read_text().splitlines() if x.strip())
+    return out
+
+
+def live_words(n: dict, was: dict) -> dict[str, list[str]]:
+    """The counts in words, by the figure they stand under; `was` is the row of some hours before."""
+    out: dict[str, list[str]] = {g: [] for g in GROUPS}
+    if "rooms" in n:
+        ok, of, at = n["rooms"]
+        old = (was.get("n") or {}).get("rooms")
+        out["built"].append(f"{ok} of {of} rooms as full as Skyrim's of their kind, measured {at[8:10]} {time.strftime('%b', time.strptime(at[:10], '%Y-%m-%d'))} {at[11:16]}"
+                            + (f" ({old[0]} of {old[1]} at {was['at'][11:16]})" if old and old[:2] != [ok, of] else ""))
+    for k, say in (("main", "fault{} the checks find on the main branch"), ("walk", "fault{} from the walk still open")):
+        if k in n:
+            old = (was.get("n") or {}).get(k)
+            out["rest"].append(f"{n[k]} {say.format('' if n[k] == 1 else 's')}" + (f" ({old} at {was['at'][11:16]})" if old not in (None, n[k]) else ""))
+    return out
+
+
 def items_of(own: dict, kit: dict, held: dict, not_begun: bool, faults: dict[str, str] | None = None) -> dict:
     items = {}
     for k in GROUP:
@@ -371,8 +442,15 @@ def plain(items: dict) -> dict:
 
 def read_all() -> list[dict]:
     roots, known = trees(), places()
-    on, files = branch_copies([p["id"] for p in known]), moved()
-    return [reading(p, roots, on.get(p["id"]), files.get(p["id"])) for p in known]
+    on = branch_copies([p["id"] for p in known])
+    try:
+        sys.path.insert(0, str(ROOT))
+        from tools.places import lanecheck
+        mains = lanecheck.mains_owed()
+    except Exception as e:  # noqa: BLE001: the counts stand beside the figures, which never wait on them
+        print(f"place progress: main's findings not counted ({type(e).__name__}: {e})", file=sys.stderr)
+        mains = None
+    return [{**reading(p, roots, on.get(p["id"])), "n": counts(p["id"], mains=mains)} for p in known]
 
 
 def load(f: Path | None = None) -> list[dict]:
@@ -382,7 +460,8 @@ def load(f: Path | None = None) -> list[dict]:
 
 def row_of(r: dict, at: str) -> dict:
     its = plain(r["items"])
-    return {"at": at, "place": r["id"], **figures(its), "items": its, **({"on_main": r["on_main"]} if r.get("ahead") else {})}
+    return {"at": at, "place": r["id"], **figures(its), "items": its, **({"on_main": r["on_main"]} if r.get("ahead") else {}),
+            **({"n": r["n"]} if r.get("n") else {})}
 
 
 def collect(now: float, f: Path | None = None, fetch: bool = True) -> tuple[list[dict], int]:
@@ -448,18 +527,8 @@ def flat(rows: list[dict], known: list[dict], details: dict | None = None, now: 
                        + (f", flat for {n} rows ({hours:.1f} h): find out why this tick" if n >= FLAT_ROWS else "")
                        + f"; items under {bar}: {', '.join(short) or 'none'}; not known: {', '.join(unknown) or 'none'}"
                        + (f"; main's own copy says {d['on_main'][g]}, the newer is on {', '.join(ahead[g])}" if g in ahead else "")
-                       + unsaid(d, g, now) + who)
+                       + who)
     return out
-
-
-def unsaid(d: dict, group: str, now: float) -> str:
-    """The items short of their bar that were stated before the place's files last changed: their figure stands still for want of a word."""
-    if not d.get("moved"):
-        return ""
-    t, branch = d["moved"]
-    old = [LABEL[k] for k, v in d["items"].items() if GROUP[k] == group and k not in MEASURED and isinstance(v.get("pct"), (int, float))
-           and v["pct"] < BAR[k] and v.get("at") and ts(v["at"]) < t - 3600]
-    return f"; its files changed {(now - t) / 3600:.1f} h ago on {branch}, after these were stated: {', '.join(old)}: have them stated again" if old else ""
 
 
 def thin(pts: list[dict]) -> list[dict]:
@@ -478,7 +547,8 @@ def board(got: list[dict], rows: list[dict], now: float) -> dict:
         pts = [{"t": x["at"], **figures(its), "items": [its.get(k, "-") for k in keys],
                 **({"m": x["on_main"]} if x.get("on_main") else {})}
                for x, its in ((x, row_items(x)) for x in [*mine, row_of(r, iso(now))])]
-        out.append({"id": r["id"], "name": r["name"], "built": r["built"], "rest": r["rest"], "ahead": r.get("ahead") or {},
+        was = next((x for x in reversed(mine) if x.get("n") and ts(x["at"]) <= now - COUNT_BACK_S), next((x for x in mine if x.get("n")), {}))
+        out.append({"id": r["id"], "name": r["name"], "live": live_words(r.get("n") or {}, was), "built": r["built"], "rest": r["rest"], "ahead": r.get("ahead") or {},
                     "points": thin(pts),
                     "why": [r["items"][k].get("why", "") for k in keys]})
     return {"as_of": iso(now), "groups": [{"key": g, "label": n, "bar": b} for g, (n, b) in GROUPS.items()],
@@ -578,6 +648,7 @@ def main(argv=None) -> int:
     if a.verb == "flat":
         got = read_all()
         lines = flat(load(), places(), {r["id"]: r for r in got}, now)
+        lines += unstated(got, moving(now), places(), now, homes())
         print("\n".join(lines) or "every place is at its bars: nothing owed")
         return 0
     if (a.verb == "board" or a.board) and not a.out:

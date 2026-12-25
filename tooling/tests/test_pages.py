@@ -94,3 +94,12 @@ def test_a_page_unchanged_to_the_byte_is_marked_with_nothing_to_publish(tree, ca
     assert pages.main(["owed"]) == 0
     assert "nothing to publish" in capsys.readouterr().out
     assert rec(tree)["published_hash"] == "two" and rec(tree)["version"] == "v2" and pages.main(["status"]) == 0
+
+
+def test_a_page_that_differs_only_by_its_build_stamp_is_not_sent_again(tmp_path):
+    """The explorer's index was sent at every build for the hour and the version written in it."""
+    a, b, c = (tmp_path / x for x in "abc")
+    a.write_text('{"version":"a59e5d08ff0630dd","generated":"2026-12-25 19:23 UTC","docs":[1]}')
+    b.write_text('{"version":"5acc1580e4c2e172","generated":"2026-12-25 21:00 UTC","docs":[1]}')
+    c.write_text('{"version":"5acc1580e4c2e172","generated":"2026-12-25 21:00 UTC","docs":[2]}')
+    assert pages.content(a) == pages.content(b) != pages.content(c)

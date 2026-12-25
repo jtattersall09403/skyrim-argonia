@@ -435,7 +435,7 @@ def beats(q: dict, records: dict[str, dict], g: dict | None = None) -> list[dict
                              "You get here in one of " + str(len(ways)) + " ways: " +
                              "; or ".join(ways) + ".")
             if fail:
-                frm = sorted({e["from"] for e in fail}, key=lambda x: nodes[x]["row"])
+                frm = sorted({e["from"] for e in fail}, key=lambda x: (nodes[x]["row"], x))
                 prose.append(f"This happens at any point from {_list([f'[{title(x)}](#beat-{x})' for x in frm])} "
                              f"if {fail[0]['full']}.")
             acts = [x for x in map(p.act, s.get("onEnter") or []) if x]

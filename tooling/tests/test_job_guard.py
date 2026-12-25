@@ -3,6 +3,7 @@ on the same machine queues behind it (or, with GPU_WAIT=0, gives up at once). Ru
 temp dir."""
 import os
 import subprocess
+import sys
 import time
 from pathlib import Path
 
@@ -209,10 +210,16 @@ def test_run_tidies_the_disk_under_the_floor(tmp_path):
     env = {"DISK_TIDY": str(tidy), "JOB_GUARD_NO_SYSTEMD": "1"}
     r = guard(tmp_path, "run", "roomy", "--", "true", env={**env, "DISK_FLOOR_GB": "0"})
     assert r.returncode == 0 and not (tmp_path / "tidied").exists()
-    r = guard(tmp_path, "run", "tight", "--", "true", env={**env, "DISK_FLOOR_GB": "100000000"})
-    assert r.returncode == 0 and "under the floor" in r.stderr and "started tight" in r.stdout
+    r = guard(tmp_path, "run", "tight", "--", "true", env={**env, "DISK_FLOOR_GB": "100000000", "DISK_LOW_GB": "100000000"})
+    assert r.returncode == 0 and "tidying before tight" in r.stderr and "started tight" in r.stdout
     assert (tmp_path / "tidied").read_text() == "tidy --disk-only --quiet\n"
     assert guard(tmp_path, "wait", "tight").returncode == 0
+    slow = tmp_path / "slow.py"             # with room for the job it runs beside it: the start waits for none of it
+    slow.write_text(f"#!{sys.executable}\nimport threading\nthreading.Event().wait(20)\n")
+    slow.chmod(0o755)
+    t = time.time()
+    r = guard(tmp_path, "run", "beside", "--", "true", env={**env, "DISK_TIDY": str(slow), "DISK_FLOOR_GB": "100000000", "DISK_LOW_GB": "0"})
+    assert r.returncode == 0 and "tidying beside beside" in r.stderr and time.time() - t < 15
 
 
 def test_no_pool_pick(tmp_path):

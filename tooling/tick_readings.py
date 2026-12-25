@@ -470,7 +470,8 @@ UPDATE_ONLY = re.compile(r"items under 100: On the play machine \d+; not known: 
 def duty_places() -> tuple[list[str], list[str], list[str]]:
     """A row a place in the history of the two charts, the page's data written again, and what is owed: every place whose
     everything else is under 100, its items short of it by name, and each built place under 90 that has not moved in its
-    last three rows (owner, 2026-12-24; #131, 2026-12-25)."""
+    last three rows (owner, 2026-12-24; #131, 2026-12-25), and each branch that changed a place in the hour with no figure of
+    it stated."""
     out = Path(os.environ.get("BOARD_PUBLISH", Path.home() / ".argonia" / "projection"))
     rc, got = run([PY, "tooling/place_progress.py", "collect", "--board", "--out", str(out)])
     if rc:
@@ -478,7 +479,7 @@ def duty_places() -> tuple[list[str], list[str], list[str]]:
     rc, still = run([PY, "tooling/place_progress.py", "flat"])
     if rc:
         raise RuntimeError(still[-300:])
-    owed = [ln for ln in still.splitlines() if ln.startswith("place ") and not UPDATE_ONLY.search(ln)]
+    owed = [ln for ln in still.splitlines() if ln.startswith(("place ", "unstated: ")) and not UPDATE_ONLY.search(ln)]
     return [*got.splitlines(), f"send {out / 'place-progress.json'} to the work page (the lead)",
             *([] if owed else [still])], owed, []
 

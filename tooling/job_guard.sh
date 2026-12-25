@@ -150,11 +150,15 @@ case "$cmd" in
     fi
     # The disk floor: under $DISK_FLOOR_GB free (default a tenth of the disk, as tidy.py FLOOR_GB; 0 turns it off) the tidy's disk part runs before the job
     # starts (landed lane worktrees, old job spools and scratch, cached mod archives; never the bucket). It never
-    # stops the job: a disk still under the floor after it is said in the caller's output.
+    # stops the job, and the job does not wait for it while $DISK_LOW_GB are free: the pass then runs beside it.
     floor=${DISK_FLOOR_GB:-$(( $(df --output=size -BG "$JOBS" | tail -1 | tr -dc 0-9) / 10 ))}; free_gb() { df --output=avail -BG "$JOBS" | tail -1 | tr -dc 0-9; }
-    if [ "$floor" -gt 0 ] && [ "$(free_gb)" -lt "$floor" ]; then
+    tidy=${DISK_TIDY:-$(dirname "$(readlink -f "$0")")/disk.sh}
+    if [ "$floor" -gt 0 ] && [ "$(free_gb)" -lt "$floor" ] && [ "$(free_gb)" -ge "${DISK_LOW_GB:-5}" ]; then
+      echo "disk: $(free_gb) GB free, under the floor of $floor GB; tidying beside $name" >&2
+      setsid nice -n 19 "$tidy" tidy --disk-only --quiet >"$JOBS/tidy-beside.txt" 2>&1 < /dev/null &
+    elif [ "$floor" -gt 0 ] && [ "$(free_gb)" -lt "$floor" ]; then
       echo "disk: $(free_gb) GB free, under the floor of $floor GB; tidying before $name" >&2
-      "${DISK_TIDY:-$(dirname "$(readlink -f "$0")")/disk.sh}" tidy --disk-only --quiet >&2 || true
+      "$tidy" tidy --disk-only --quiet >&2 || true
       [ "$(free_gb)" -ge "$floor" ] || echo "disk: still $(free_gb) GB free after the tidy; tooling/disk.sh report shows what fills it" >&2
     fi
     rm -f "$JOBS/$name.rc" "$JOBS/$name.started" "$JOBS/$name.lane" "$JOBS/$name.machine" "$JOBS/$name.unit" "$JOBS/$name.gpu"

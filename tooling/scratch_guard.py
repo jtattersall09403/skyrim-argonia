@@ -2,7 +2,7 @@
 its python by a .pth line: no script of a lane runs unknown to the machine's admission (tools/places/heavy_lock.py).
 
 - A script of a lane's folders (FOLDERS: ~/.argonia/scratch, ~/.argonia/state, the session scratchpad) is admitted before
-  its first line runs, and so is one that lies anywhere else once a run of it has taken over 0.5 GB or a core-minute. The
+  its first line runs, and so is one that lies anywhere else once a run of it has taken over 0.5 GB or a core-minute (a file a test wrote apart). The
   admission lets a light one, or one nothing has measured, start as soon as memory holds it, and measures the run.
 - It is admitted in its own process: its pid, its input and what stops it stay its own. What it starts asks for itself.
 - The same script on the same arguments never runs twice at once: the second starts when the first has ended.
@@ -117,6 +117,8 @@ def _start() -> None:
     if script and (_step(script, argv) or os.path.basename(script) == ADMISSION):
         return
     ours = bool(FOLDERS.match(script))
+    if not ours and "/pytest-of-" in script and not script.startswith(_HOME + "/"):
+        return                          # a file a test wrote is the test run's own: its name (`build.py`) says nothing of it
     if script and (ours or _named(script)) and (lib := _lib()) is not None and hasattr(lib, "for_admission"):
         full = [argv[0], *[script if os.path.abspath(x) == script else x for x in argv[1:]]]
         d, kind = lib.lock_dir(), lib.command_kind(full)
