@@ -57,7 +57,7 @@ no evidence. The ways, for `python3 tooling/tick_readings.py`:
   cloud (`~/.argonia/state/cloud-movable-jobs.md` answers by family; say what it answers); a dead job (no processor time and its
   agent ended: say both figures), never a job for being long; a ruling that may be broken; a line
   printed STALE; a flat place whose cause the files do not show; a card or lane with no agent; anything you are not sure of.
-- `hand ... --urgent`, and at once a SendMessage to `main` with the id and the sentence: a job killed, main red, a lane
+- `hand ... --urgent`, and at once a SendMessage to `main` with the id and the sentence: `first update: GO` (the play machine's first update may go), a job killed, main red, a lane
   stopped with work owed, the machine short of memory with nothing giving way, a reply of the owner's not yet acknowledged.
 
 A line already with somebody, held or handed, and not printed STALE, stands. One the lead has answered comes back only when

@@ -261,3 +261,11 @@ def test_a_running_agent_silent_for_thirty_minutes_is_said_and_its_place_marked(
     rows = [P.row_of({**r, "stated_at": P.iso(now - t)}, P.iso(now - t + 60)) for t in (6000, 4200, 2400)]
     got = P.board([r], rows, now)["places"][0]
     assert got["quiet"] and got["said"] == r["stated_at"] and [q.get("s") for q in got["points"]] == [None, 1, 1, None]
+
+
+def test_the_first_update_goes_once_everything_else_is_at_100_on_main_whatever_the_buildings_read():
+    its = {k: P.BAR[k] for k in P.GROUP} | {"outside": 70, "machine": 0, "law": "none"}
+    ok = {"name": "A", "main_items": its}
+    assert P.first_update([ok], {"x"}, ["x"]).startswith("first update: GO")
+    line = P.first_update([ok, {"name": "B", "main_items": its | {"talk": 40, "life": None}}], {"x"}, ["x", "y"])
+    assert "not yet: 1 of 2 places short on main (B: talk 40, life not known)" in line and "not green on main now: y" in line

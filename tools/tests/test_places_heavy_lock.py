@@ -1019,6 +1019,32 @@ def test_a_small_job_never_waits_for_memory_owed_to_others(tmp_path, monkeypatch
     assert HL.may_run(tmp_path, f, "projection.py --out", HL._entries(tmp_path, "queue"), True, time.time())
 
 
+def test_what_delivers_a_place_goes_before_a_trial_and_a_trial_still_gets_its_turn(tmp_path, monkeypatch):
+    """The lead, 25 December 2026, for the owner's "prioritising delivery": a place's build or check before a profile, a
+    comparison or a still."""
+    HL, _ = _queue_state(tmp_path, monkeypatch, 12.0)
+    for f in (tmp_path / "queue").iterdir():
+        f.unlink()
+
+    def ask(kind, pid, ago, **extra):
+        f = tmp_path / "queue" / f"1-{time.time_ns() - ago * 10**9:020d}-{pid}"
+        f.write_text(json.dumps({"kind": kind, "pid": pid, "cwd": "/x", **extra}))
+        HL.record(tmp_path, kind, 1.0 * HL.GB, cores=1.0, run_s=400.0)
+        return f
+    ask("cProfile script x p.py", 201, 900)
+    ask("places build thorn", 202, 60)
+    ask("script lane batch.py", 203, 30, delivers=True)
+    ask("places draft check ysan", 204, 1200, delivers=False)
+    q = HL.in_order(HL._entries(tmp_path, "queue"))
+    assert [e["pid"] for _, e in q] == [202, 203, 204, 201]
+    fresh = ask("script lane other.py", 205, 5)
+    q = HL.in_order(HL._entries(tmp_path, "queue"))
+    ok, why = HL.cpu_turn(tmp_path, json.loads(fresh.read_text()), q, 5.0)
+    assert not ok and ("delivers" in why or "next core is for" in why)
+    ask("cProfile script x old.py", 206, 2000)
+    assert HL.in_order(HL._entries(tmp_path, "queue"))[0][1]["pid"] == 206       # half an hour: ahead of what delivers
+
+
 def test_a_job_long_at_its_peak_is_owed_no_margin(tmp_path, monkeypatch):
     from tools.places import heavy_lock as HL
     monkeypatch.setattr(HL, "tree_rss", lambda pid: 2.0 * HL.GB)

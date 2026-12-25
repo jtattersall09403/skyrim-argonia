@@ -10,6 +10,9 @@ first time charged all the free memory there is.
     heavy --list                             what runs and what waits, each with its reason
     heavy --estimates [words]                each kind's measured peaks
     heavy --cured "<kind>" [--keep N]        its tool holds less now: only its last runs speak for it
+    HEAVY_DELIVERS=1 heavy <command...>      it brings a place onto main or to its bar: it goes before trials, profiles,
+                                             comparisons and stills. A place's build, its check, its placing and the plugin
+                                             build go so by themselves; HEAVY_DELIVERS=0 says one is only a trial
     heavy <command...>                       HEAVY_NEED_MB=1900 heavy ...   (the peak expected until it is measured)
 
 The copy that runs is ~/.argonia/bin/heavy (tooling/heavy_install.sh); it runs the installed admission

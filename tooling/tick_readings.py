@@ -479,8 +479,8 @@ def duty_places() -> tuple[list[str], list[str], list[str]]:
     rc, still = run([PY, "tooling/place_progress.py", "flat"])
     if rc:
         raise RuntimeError(still[-300:])
-    owed = [ln for ln in still.splitlines() if ln.startswith(("place ", "unstated: ")) and not UPDATE_ONLY.search(ln)]
-    return [*got.splitlines(), f"send {out / 'place-progress.json'} to the work page (the lead)",
+    owed = [ln for ln in still.splitlines() if ln.startswith(("place ", "unstated: ", "first update: GO")) and not UPDATE_ONLY.search(ln)]
+    return [*got.splitlines(), *(ln for ln in still.splitlines() if ln.startswith("first update: not")), f"send {out / 'place-progress.json'} to the work page (the lead)",
             *([] if owed else [still])], owed, []
 
 

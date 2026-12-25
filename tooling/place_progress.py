@@ -11,7 +11,8 @@ tick's reading.
     python3 tooling/place_progress.py cards               each card that is met by places reaching their bar, and what it lacks
     python3 tooling/place_progress.py card <ask> <item> "<what shows it done>" --by "<agent>"
                                                           an item of a card that no figure covers, stated done by its lane
-    python3 tooling/place_progress.py show                each place's two figures and its items now
+    python3 tooling/place_progress.py show                whether the first full update may go and what is left, then
+                                                          each place's two figures and its items now
 
 The two figures (GROUPS), each the plain mean of its items, every item counting the same:
  built  the built place: its buildings outside and inside, furnishing and dressing. The bar is 90; at 90 building stops.
@@ -361,7 +362,7 @@ def reading(p: dict, roots: list[Path], branches: dict[str, dict] | None = None)
            "on_main": None, "ahead": {}}
     if MAIN in branches:
         base = items_of(branches[MAIN], kit, held, not_begun, faults)
-        got["on_main"] = figures(plain(base))
+        got["on_main"], got["main_items"] = figures(plain(base)), plain(base)
         for g in GROUPS:
             if got["on_main"][g] == got[g]:
                 continue
@@ -581,6 +582,36 @@ def board(got: list[dict], rows: list[dict], now: float) -> dict:
             "items": [{"key": k, "label": n, "group": g} for k, n, g in ITEMS], "places": out}
 
 
+def first_update(got: list[dict], green: set[str], checks: list[str]) -> str:
+    """One line: whether the first full update of the play machine may go, and what is left (the lead, 2026-12-25): every place
+    has everything else at 100 on main, and the deploy check is green on main as it stands. The built figure does not count: a place
+    under 90 follows in the next update. `green`: the checks green on main's files now; `checks`: all of them."""
+    left = []
+    for r in got:
+        its = r.get("main_items") or {}
+        short = [f"{k} {'not known' if its.get(k) is None else its[k]}" for k in GROUP
+                 if GROUP[k] == "rest" and k != "machine" and its.get(k) != "none" and (its.get(k) or 0) < BAR[k]]
+        if short:
+            left.append(f"{r['name']}: {', '.join(short)}")
+    owed = [c for c in checks if c not in green]
+    return ("first update: " + ("GO: every place's everything else is at 100 on main and the deploy check is green" if not left and not owed else
+            f"not yet: {len(left)} of {len(got)} places short on main ({'; '.join(left) or 'none'}); deploy check "
+            + (f"not green on main now: {', '.join(owed)}" if owed else "green")))
+
+
+def deploy_green() -> tuple[set[str], list[str]]:
+    """(the deploy checks green on main's files now, every check there is): tooling/deploy_check.py's record, which counts for
+    one tree of files alone."""
+    import deploy_check
+    try:
+        d = json.loads((STATE / "deploy-check.json").read_text())
+    except (OSError, ValueError):
+        d = {}
+    if d.get("tree") != (git(ROOT, "rev-parse", f"{MAIN}^{{tree}}") or "").strip():
+        return set(), ["not run on main's files as they stand"]
+    return set(d["green"]), [s[0] for s in deploy_check.STAGES]
+
+
 def write_board(out: Path, got: list[dict] | None = None, now: float | None = None) -> Path:
     now = now or time.time()
     out.mkdir(parents=True, exist_ok=True)
@@ -676,6 +707,7 @@ def main(argv=None) -> int:
         lines = flat(load(), places(), {r["id"]: r for r in got}, now)
         lines += silent(got, places(), now) + unstated(got, moving(now), places(), now, homes())
         print("\n".join(lines) or "every place is at its bars: nothing owed")
+        print(first_update(got, *deploy_green()))
         return 0
     if (a.verb == "board" or a.board) and not a.out:
         ap.error("the page's data needs --out DIR")
@@ -686,7 +718,9 @@ def main(argv=None) -> int:
     if a.verb == "board" or a.board:
         print(f"wrote {write_board(Path(a.out).expanduser(), got, now)}")
     if a.verb == "show":
-        for r in read_all():
+        now_all = read_all()
+        print(first_update(now_all, *deploy_green()))
+        for r in now_all:
             for g, (name, bar) in GROUPS.items():
                 print(f"{r['name']}, {name.lower()}: {'not known' if r[g] is None else r[g]} of {bar}  " + ", ".join(
                     f"{k} {'-' if v == 'none' else '?' if v is None else v}" for k, v in plain(r["items"]).items() if GROUP[k] == g))

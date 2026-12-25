@@ -686,8 +686,8 @@ def may_run(d: Path, ticket: Path, kind: str, q: list, fits: bool, now: float) -
     if not ticket.name.startswith("0-") and first_rank(me) is None and cpu_charged(d)[0] >= _cores():
         running = _entries(d, "running")
         ends = sum(tree_rss(e["pid"]) for _, e in running if not long_lived(e.get("kind")) and not holds_children(e))
-        for f, e in sorted(q, key=lambda fe: fe[0].name):
-            if f.name >= ticket.name:
+        for f, e in sorted(q, key=turn):
+            if turn((f, e)) >= turn((ticket, me)):
                 break
             if f.name[0] not in "12" or now - int(f.name.split("-")[1]) / 1e9 <= PASS_HEAD_S["1"] or long_lived(e.get("kind")) \
                     or e.get("fixed") is None and brief(d, e["kind"]) or twin(d, e) or not world_free(d, f, e, q)[0]:
@@ -1112,17 +1112,36 @@ def landing(e: dict) -> bool:
     return w[1:2] == ["lanecheck"] or w[:2] == ["git", "push"]
 
 
+# the steps that bring a place onto main or to its bar by what they are: its build, its one check, its placing, the plugin
+DELIVERY = re.compile(r"(tools\.)?places (build|check|draft check|lanecheck)\b|tools\.places\.placing (batch|streets)\b|many |seed-forms")
+HEAD_START_S = 1800.0    # how much earlier than it asked such a job stands in the queue: of the 2,036 waits of 25 December 2026
+                         # ten passed half an hour, so it goes before nearly all else that waits, and nothing waits behind it for ever
+
+
+def delivers(e: dict) -> bool:
+    """Whether a job brings a place onto main or to its bar: its asker's word (HEAVY_DELIVERS=1, or 0 for a trial, a
+    profile, a comparison), else by what it is."""
+    return bool(e["delivers"]) if "delivers" in e else bool(DELIVERY.match(e.get("kind") or ""))
+
+
+def turn(fe: tuple) -> tuple:
+    """Where a waiter of its class stands: by arrival, a job that delivers HEAD_START_S before its own."""
+    f, e = fe
+    cls, at = f.name.split("-")[:2]
+    return cls, int(at) - (int(HEAD_START_S * 1e9) if cls == "1" and delivers(e) else 0), f.name
+
+
 def in_order(q: list) -> list:
     """The queue as it is served: what the play machine waits on, the first lanes' jobs in their rows' order (a job that
     asked before its lane was made first among them; a daemon keeps its place), then by class, landings first in theirs,
-    and arrival."""
+    and each in its turn (turn): what delivers a place before a trial, a profile, a comparison or a still."""
     rows = first_lanes()
 
     def key(fe):
         f, e = fe
         cls, rest = f.name.split("-", 1)
         rank = None if long_lived(e.get("kind")) else first_rank(e, rows)
-        return ("0", rank, rest) if rank is not None else (cls, -2 if cls == "1" and landing(e) else -1, rest)
+        return ("0", rank, 0, rest) if rank is not None else (cls, -2 if cls == "1" and landing(e) else -1, *turn(fe)[1:])
     return sorted(q, key=key)
 
 
@@ -1261,7 +1280,7 @@ def share_call(pid: int, unit: str, weight: int | None = None) -> list[str]:
 
 def oldest(d: Path, q: list, now: float) -> tuple[Path, dict] | None:
     """The first in line of the jobs that wait for the cores alone and have waited BG_AGE_S: the next core is its own."""
-    for f, e in sorted(q, key=lambda fe: fe[0].name):
+    for f, e in sorted(q, key=turn):
         if f.name[0] in "12" and now - int(f.name.split("-")[1]) / 1e9 > BG_AGE_S and not long_lived(e.get("kind")) and not twin(d, e) \
                 and may_run(d, f, e["kind"], q, _fits_entry(d, e)[0], now):
             return f, e
@@ -1288,7 +1307,7 @@ def cpu_turn(d: Path, me: dict, q: list, waited: float, cls: str = "") -> tuple[
         return True, ""
     now = time.time()
     old = oldest(d, q, now)
-    if old and old[1].get("pid") != me.get("pid") and (ticket is None or old[0].name < ticket.name):
+    if old and old[1].get("pid") != me.get("pid") and (ticket is None or turn(old) < turn((ticket, me))):
         return False, f"the next core is for {old[1]['kind']} pid {old[1]['pid']}, which has waited {now - int(old[0].name.split('-')[1]) / 1e9:.0f} s"
     if daemon:
         return True, ""
@@ -1302,6 +1321,9 @@ def cpu_turn(d: Path, me: dict, q: list, waited: float, cls: str = "") -> tuple[
             return True, ""
         return ok, why
     ok, why = cpu_fits(d, me["kind"], waited)
+    if ok and waited < BG_AGE_S and not delivers(me) and (o := next((e for f, e in q if delivers(e) and e.get("pid") != me.get("pid") and not twin(d, e)
+                                                                   and may_run(d, f, e["kind"], q, _fits_entry(d, e)[0], now)), None)):
+        return False, f"the cores free now go first to what delivers a place: {o['kind']} pid {o['pid']}"
     if ok and waited < BG_AGE_S and (o := shorter(d, me, q)):
         return False, f"the cores free now go first to the shorter {o['kind']} pid {o['pid']}"
     return ok, why
@@ -1315,6 +1337,8 @@ def shorter(d: Path, me: dict, q: list) -> dict | None:
     work = lambda k: max(_core_s(raw, k), default=float("inf"))   # noqa: E731
     mine, need = work(me["kind"]), cpu_need(d, me["kind"])
     for f, e in q:
+        if delivers(e) != delivers(me):
+            continue        # a shorter trial never goes before what delivers, nor is it held for one (cpu_turn)
         theirs = cpu_need(d, e["kind"])
         if e.get("pid") != me.get("pid") and not long_lived(e["kind"]) and not twin(d, e) and work(e["kind"]) < mine \
                 and held + theirs <= cores < held + theirs + need \
@@ -1748,6 +1772,7 @@ def acquire(kind: str, wait: bool = True, world: str = "read", fixed: float | No
     me = {"kind": kind, "pid": os.getpid(), "cwd": os.getcwd(), "world": world, "admission": VERSION,
           "ancestors": ancestors(os.getpid()), **({"holds_children": True} if os.environ.get(CHILDREN) == "1" else {}),
           **({"fixed": fixed} if fixed is not None else {}), **({"call": call} if call else {}),
+          **({"delivers": os.environ["HEAVY_DELIVERS"] != "0"} if os.environ.get("HEAVY_DELIVERS") else {}),
           **({"stray": True} if stray else {}), **({"play": True} if prio == "0" else {})}
     ticket = d / "queue" / name
     ticket.write_text(json.dumps(me))
@@ -2322,7 +2347,7 @@ def main(argv=None) -> int:
             same = twin(d, e)
             state = f"the same call runs already, pid {same['pid']}" if same else twhy if not tok else "runs at its next poll" if may_run(d, f, e["kind"], q, ok, now) else (
                 why if not ok else wwhy if not wok else f"fits, but waits its turn behind {q[0][1]['kind']} pid {q[0][1]['pid']}")
-            print(f"queue: {e['kind']} pid {e['pid']} (class {f.name[0]}, waited {waited:.0f} s): {state.split('; running:')[0]}")
+            print(f"queue: {e['kind']} pid {e['pid']} (class {f.name[0]}{', delivers' if delivers(e) else ''}, waited {waited:.0f} s): {state.split('; running:')[0]}")
         for line in [stalled(d)] + cycles(d, q, now):
             if line:
                 print(line)
