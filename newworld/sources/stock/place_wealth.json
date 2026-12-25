@@ -631,11 +631,11 @@
    "disposition_id": "friendly",
    "reward_band_id": "D2",
    "danger_tier": "T2",
-   "wealth_score": 46,
+   "wealth_score": 43,
    "band": "P2",
    "open_tier": "T1",
    "ceiling_tier": "T2",
-   "why": "score 46 = fort 14 + importance 3 15 + population 10 10 + trade 4 (1 roads, 1 traders) + economy +3 (+toll) -> P2 Modest; ceiling T2 (friendly: its people's own goods, its wealth's T2; reward band D2 T2)",
+   "why": "score 43 = fort 14 + importance 3 15 + population 10 10 + trade 4 (1 roads, 1 traders) + economy +0 (no telling words) -> P2 Modest; ceiling T2 (friendly: its people's own goods, its wealth's T2; reward band D2 T2)",
    "owner": null
   },
   {
