@@ -163,7 +163,8 @@
     "ids": [
      "outpost-m6-m66.J27PSNEFV0WMX98T0Q5XCKCNVH"
     ],
-    "why": "the kit made this dark opening to run 0.12 m into the mud so that no light shows under it; the threshold that the player crosses is level with the ground, and there is no leaf to jam"
+    "why": "looked at from the slope: the kit made this dark opening to run 0.12 m into the mud so that no light shows under it; the threshold the player crosses is level with the ground, and it has no leaf to jam",
+    "still": "/home/ubuntu/.argonia/state/accepted-stills/outpost-m6-m66/7c36855cbe174cb4.png"
    }
   ]
  },
@@ -211,7 +212,8 @@
  "agent_saves_applied": [
   "agent-20261224T163724",
   "agent-20261224T164938",
-  "agent-20261224T234508"
+  "agent-20261224T234508",
+  "agent-20261225T023112"
  ],
  "ground": {
   "sha": "8f94e7ee5be11964cb7e5bf959900ab3b894a51697960082a89e6af66cc0d581"

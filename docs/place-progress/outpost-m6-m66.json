@@ -1,6 +1,6 @@
 {
  "place": "outpost-m6-m66",
- "at": "2026-12-25T00:49:15Z",
+ "at": "2026-12-25T01:44:07Z",
  "by": "place-drafter, Teel-Fen",
  "items": {
   "furnishing": {
@@ -33,8 +33,8 @@
   },
   "outside": {
    "pct": 88,
-   "why": "the final models (export b5a31c24) are placed; no still of them read in our own scene yet",
-   "at": "2026-12-24T23:37:44Z"
+   "why": "final models in",
+   "at": "2026-12-25T01:44:07Z"
   },
   "rooms": {
    "pct": 90,
@@ -47,9 +47,9 @@
    "at": "2026-12-24T23:37:44Z"
   },
   "build": {
-   "pct": 60,
-   "why": "the walking mesh fault that stopped the build is cured on main; building again",
-   "at": "2026-12-25T00:49:15Z"
+   "pct": 80,
+   "why": "built; every quest spot reached on the final models; four check findings cured, second build running",
+   "at": "2026-12-25T01:44:07Z"
   },
   "records": {
    "pct": 90,
