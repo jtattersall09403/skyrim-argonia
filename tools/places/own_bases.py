@@ -849,6 +849,12 @@ def plan_own(refs: list[dict], ids, place_id: str) -> list[dict]:
     for r in refs:
         if r.get("base") in fk:
             r["base"] = fk[r["base"]]
+    # a base of ours with no row (a kit's refs taken without its kit_statics file) is the plan's fault to say, never the
+    # writer's, which finds no plugin of that name once every place is planned
+    left = sorted({r["base"] for r in refs if str(r.get("base")).startswith(PLUGIN)})
+    if left:
+        raise ValueError(f"{place_id}: no row of ours makes {', '.join(left[:6])}: a kit's pieces are rows of "
+                         "newworld/sources/own/kit_statics/<kit>.json, which lands with the place's refs")
     return out
 
 

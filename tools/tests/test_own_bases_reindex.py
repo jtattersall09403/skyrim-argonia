@@ -67,3 +67,11 @@ def test_a_copys_row_names_the_clear_set_only_where_its_maker_names_none(monkeyp
     own = [{"kind": "static", "copy": "K", "clear": "c", "edid": "ArgoniaRockShipped_P"}]
     bad = check.copy_textures_cleared(own, "x.esp", maker=lambda k: maker[k])
     assert len(bad) == 1 and "L1_Rocks:0 #2 names our clear set" in bad[0]
+
+
+def test_a_base_of_ours_with_no_row_is_refused_at_the_plan():
+    """A kit's refs without its kit_statics rows planned clean and stopped the writer minutes later (2026-12-25)."""
+    import pytest
+    from tools.places import own_bases
+    with pytest.raises(ValueError, match="no row of ours makes ArgoniaOwn.esp:0FFFFF"):
+        own_bases.plan_own([{"base": "ArgoniaOwn.esp:0FFFFF"}], lambda n: "P:" + n, "camp")
