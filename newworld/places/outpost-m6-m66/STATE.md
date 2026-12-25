@@ -1,4 +1,4 @@
-# Hist-Deek Fen (outpost-m6-m66, was Hist-Deek Fen): state
+# Hist-Deek Fen (outpost-m6-m66, was Teel-Fen Weir): state
 
 **What it is.** Three wardens of Jal-Veesa beside a sick young Hist, with thirty-four life-size seed dolls that they
 grew round it as a guard, a house of root shaped like an egg, the root room where the hands are pared, and a hollow
@@ -13,12 +13,17 @@ rows); furnishing of six outdoor spaces; people with beds and days; stock, needs
 
 **After a new kit push:** in the kit checkout merge its main and `python tools/export.py take teel-fen <commit>`, then
 `kit_intake data, statics, refs`, `kit_ground --land`, `rooms`, `planes`; the held things and spots are read again from
-its `spots.json`. The models are the export of b5a31c24.
+its `spots.json`. The models are the export of b5a31c24, the kit at b1847659. Never run `kit_intake clear-ways` here: the
+way down opens on bare earth, and that step moves the arrival onto the bank. The pool's bowl is two `by: "agent"` rows of
+`land.jsonl` over the kit's patch; the pool, its eggs, nests and plants stand on it.
 
 **Left at 90** (the lead, 24 December, after looking):
 - The inner wall of the crocodile has a thin black slit high on its right side (picture t11).
 - Some roots of the hand wall end in flat points between the others (t19).
 - A vein of sap on the left wall of the root room stops short in view (t21).
+
+**Left at 90** from the one reading by a reader with no brief (25 December): soft ground texture close to the eye, and
+green patches of ground with a firm edge. The one mark that was plainly broken, the open edge of the sap pool, is cured.
 
 **Decisions.**
 - The dead man is one of the four who cut the tree, killed by Hulzeeth's spear: Argonians do not fall ill, so sickness
