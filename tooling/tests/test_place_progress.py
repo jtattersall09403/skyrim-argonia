@@ -1,6 +1,7 @@
 """tooling/place_progress.py: each place's two figures from what was stated, nothing guessed, and the tick's reading."""
 import json
 import subprocess
+import time
 import sys
 from pathlib import Path
 

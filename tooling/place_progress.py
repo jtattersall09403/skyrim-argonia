@@ -447,7 +447,7 @@ def read_all() -> list[dict]:
         sys.path.insert(0, str(ROOT))
         from tools.places import lanecheck
         mains = lanecheck.mains_owed()
-    except Exception as e:  # noqa: BLE001: the counts stand beside the figures, which never wait on them
+    except Exception as e:  # noqa: BLE001 - the counts stand beside the figures, which never wait on them
         print(f"place progress: main's findings not counted ({type(e).__name__}: {e})", file=sys.stderr)
         mains = None
     return [{**reading(p, roots, on.get(p["id"])), "n": counts(p["id"], mains=mains)} for p in known]
