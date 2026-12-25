@@ -97,9 +97,9 @@ solid.
 
 ## At the merge, on the build machine (2026-12-25)
 
-Run on three built places with the plugin built at 02:12Z: Gideon 56 s, outpost-m6-m66 13 s, Giovesse 17 s. Giovesse
-has no such floor. Each spot below marked "section" was looked at in a section of all the models there: solid, with nothing drawn at that height.
-Ysan, Thorn and outpost-29-m66 are in no plugin built on this machine yet, so they are not judged.
+Run on four built places, three of them with the plugin built at 02:12Z: Gideon 56 s, outpost-m6-m66 13 s, Giovesse 17 s. Giovesse
+has no such floor, and nor has Thorn outdoors in its own lane's build. Each spot below marked "section" was looked at in a section of all the models there: solid, with nothing drawn at that height.
+Ysan and outpost-29-m66 are in none of the five plugins looked in, so they are not judged.
 
 | Place | Piece | Square metres | Spot, game units | Section |
 | --- | --- | --- | --- | --- |
