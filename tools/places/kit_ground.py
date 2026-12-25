@@ -71,9 +71,10 @@ def beside(got: dict[str, list[dict]], places: Path | None = None) -> tuple[dict
     is left to it, and a vertex on the line with such a cell takes that place's height there, in every cell of ours that
     holds it. Returns the rows and {cell left out: the place that holds it}."""
     from tools.places.draft.landshare import _read, summed
+    from tools.places import variant
     theirs, z = {}, {}
-    for f in sorted((places or ROOT / "newworld" / "places").glob("*/land.jsonl")):
-        if f.parent.name in got:
+    for f in (d / "land.jsonl" for d in variant.place_folders(places)):
+        if f.parent.name in got or not f.exists():
             continue
         rows = _read(f)
         cells = {tuple(r["cell"]) for r in rows if r.get("by") == "kit"}

@@ -2218,7 +2218,7 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
   - 2026-10-28; docs/owner-rulings.md:86
   - holds the agent to: play latency is logged by the tools; he records nothing.
 
-## 11. The lead (76)
+## 11. The lead (77)
 
 - **E-main-quest-to-the-end-of-quest-7** "Your responsibility is to deliver up to the end of main quest 7 (the one that goes to the pale harvest), not the whole game!" / of kit briefs begun for the 19 places of main quests 8 to 19: "woah woah I didn't ask for that!"
   - 2026-12-25; docs/rulings-index.jsonl; owner, chat, 2026-12-25; docs/owner-rulings.md

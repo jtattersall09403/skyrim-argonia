@@ -184,7 +184,8 @@ def relit(derived: Path, namespace: str) -> int:
     from tools.kits.economy import nifs, textures
     from tools.places.kit_intake import load
     root, table = derived / f"argonia-{namespace}", load()
-    out = {m[1] for f in (ROOT / "newworld" / "places").glob("*/spaces/exterior/refs.jsonl") for m in re.finditer(r'"base": ?"([^"]+)"', f.read_text())}
+    from tools.places import variant
+    out = {m[1] for d in variant.place_folders() if (f := d / "spaces/exterior/refs.jsonl").exists() for m in re.finditer(r'"base": ?"([^"]+)"', f.read_text())}
     near = [m for b in sorted(out & table.keys()) if table[b]["namespace"] == namespace and (m := root / "meshes" / table[b]["model"]).is_file()]
     lamps, panes_ = unlit(near, namespace)
     lamp, pane = NIGHT.get(namespace, (None, None))

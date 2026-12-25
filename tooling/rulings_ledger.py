@@ -51,7 +51,9 @@ STATUS = re.compile(r"(?m)^  - status: (.*)$")
 def sources(since: str, issues: bool) -> list[tuple[str, list[tuple[int, str]]]]:
     """Every ruling source as (name, [(line number, text)]), every line."""
     files = [(p, ROOT / p) for p in TRACKED]
-    files += [(p.relative_to(ROOT).as_posix(), p) for p in sorted((ROOT / "newworld/places").glob("*/rulings.jsonl"))]
+    sys.path.insert(0, str(ROOT))
+    from tools.places import variant
+    files += [(p.relative_to(ROOT).as_posix(), p) for d in variant.place_folders() if (p := d / "rulings.jsonl").exists()]
     files += [(f"memory/{p.name}", p) for p in sorted(MEMORY.glob("*.md"))]
     out = [(n, list(enumerate(p.read_text(encoding="utf-8").splitlines(), 1))) for n, p in files]
     hand = STATE / "handover.md"

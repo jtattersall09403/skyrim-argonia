@@ -2818,7 +2818,8 @@ def _parity_reverse(ctx, rows: dict, place: dict, every: dict) -> list[str]:
         | {a["fk"] for k in ("people", "foes") for a in (plan.get(k) or {}).get("actors", [])}
     own = B.PLUGIN + ":"
     pdir = Path(ctx.get("place_dir") or B.PLACES / ctx.get("place_id", "-"))
-    tags = {f.parent.name.replace("-", "") for f in pdir.parent.glob("*/place.json") if f.parent != pdir}
+    from tools.places import variant
+    tags = {p.replace("-", "") for p in variant.game_places(pdir.parent) if p != pdir.name}
     others = others_refs(pdir)   # a neighbour built beside it (a kit place group) owns its rows in shared cells
     bad = []
     for fk, r in every.items():
