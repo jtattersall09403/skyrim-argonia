@@ -167,9 +167,24 @@
     "why": "the ninth leaf stands on its own stalk (ARGHigStalk9, a piece apart, whose foot is in the bed of the pool), its low rim clear of the water by design"
    },
    {
+    "id": "outpost-m11-m63.TYFQTS8XP7YFSA392PQH005BZD",
+    "fault": "floats",
+    "why": "the worn track of feet laid on the ninth leaf's own top; the leaf stands on its stalk, a piece apart"
+   },
+   {
     "id": "outpost-m11-m63.B1W0N2X0B18YR6K6A6PNSFZVYC",
     "fault": "floats",
     "why": "hangs from the ninth leaf's low rim, as the kit hung it, over the pool's end: dead moss with nothing under it by design"
+   },
+   {
+    "id": "outpost-m11-m63.CTRRHG53KH3QAR7S4T4G6ZVY7T",
+    "fault": "unsupported end",
+    "why": "planks laid from leaf to leaf over the joint, each end lying down on its leaf's curved edge; reach walks from the road over all of them to the ninth leaf"
+   },
+   {
+    "id": "outpost-m11-m63.E9ZYVADNQ51S0VVEJBD3NCKWNK",
+    "fault": "unsupported end",
+    "why": "planks laid from leaf to leaf over the joint, each end lying down on its leaf's curved edge; reach walks from the road over all of them to the ninth leaf"
    }
   ],
   "accepted_checks": [
@@ -204,6 +219,13 @@
      "outpost-m11-m63.TQ7KXMBFV4AJR2A4HEV454KZVW"
     ],
     "why": "the net hangs on the stand the kit built for it"
+   },
+   {
+    "check": "doors",
+    "ids": [
+     "outpost-m11-m63.F4A0G7RZ100GQGD8ADCNR618WS"
+    ],
+    "why": "the way out is the mouth of a natural hole: the player climbs its own stone floor, a slope the walking mesh is laid on and reach walks from the road to the door"
    },
    {
     "check": "overlap",
@@ -261,7 +283,25 @@
     ],
     "why": "the boat rests on the bed of reeds and under the tilt that the kit built for it"
    }
-  ]
+  ],
+  "owing": {
+   "work": [
+    -114712.5,
+    166258.5,
+    83.3
+   ],
+   "back": [
+    -114011.0,
+    166363.0,
+    64.1
+   ],
+   "bed": [
+    -114805.0,
+    166345.0,
+    84.0
+   ],
+   "work_at": "at the gutting stone, where the wardens put a debtor to cleaning the night lines' catch"
+  }
  },
  "agent_saves_applied": [
   "agent-20261224T161916",
@@ -278,5 +318,8 @@
     "why": "a cut shoot no thicker than a wrist, tied to the shrine's post: it has no root in the ground, so no sap comes up at its foot; the blessing is at the post"
    }
   ]
+ },
+ "ground": {
+  "sha": "948688c9c1797f67798ef592691ebedaf1d0c9e6f092b131dcde24a02fe7ae43"
  }
 }

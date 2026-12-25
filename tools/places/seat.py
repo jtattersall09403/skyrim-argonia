@@ -183,6 +183,22 @@ FOOTPRINTS = ROOT / "out" / "places" / "footprints.json"
 _fp: dict | None = None
 
 
+def _measured(m: str, base: dict) -> str:
+    """The key a model's measurements are kept under. One of our kits' models is made again under its own name, with the
+    bounds of its new shape in its row, so those bounds are part of its key; any other model never changes."""
+    from tools.navmesh.meshes import own_kit
+    return f"{m}|{json.dumps(base.get('bounds'))}" if own_kit(m) else m
+
+
+def _kept(p: Path) -> dict:
+    """A per-model cache read, without what an earlier kit model of the same name measured (a key with no bounds)."""
+    from tools.navmesh.meshes import own_kit
+    try:
+        return {k: v for k, v in json.loads(p.read_text()).items() if "|" in k or not own_kit(k)}
+    except (OSError, ValueError):
+        return {}
+
+
 def model_bounds(base: dict) -> list | None:
     """A base's true extent [[x0, y0, z0], [x1, y1, z1]] in its own frame: the mesh's own geometry (lane A's
     converter), cached per model under out/places/footprints.json; the record's bounds when there is no mesh.
@@ -192,11 +208,9 @@ def model_bounds(base: dict) -> list | None:
     if not m:
         return base.get("bounds")
     if _fp is None:
-        try:
-            _fp = json.loads(FOOTPRINTS.read_text())
-        except (OSError, ValueError):
-            _fp = {}
-    if m not in _fp:
+        _fp = _kept(FOOTPRINTS)
+    k = _measured(m, base)
+    if k not in _fp:
         b = None
         try:
             from tools.places import assets
@@ -205,9 +219,9 @@ def model_bounds(base: dict) -> list | None:
                 b = info.get("bounds")
         except Exception:
             b = None
-        _fp[m] = b
+        _fp[k] = b
         _put_cache(FOOTPRINTS, _fp)
-    return _fp[m] or base.get("bounds")
+    return _fp[k] or base.get("bounds")
 
 
 def _put_cache(p: Path, table: dict) -> None:
@@ -314,20 +328,18 @@ def walk_top(base: dict) -> float:
     if not m:
         return float(bb[1][2])
     if _wt is None:
-        try:
-            _wt = json.loads(WALK_TOPS.read_text())
-        except (OSError, ValueError):
-            _wt = {}
-    if m not in _wt:
+        _wt = _kept(WALK_TOPS)
+    k = _measured(m, base)
+    if k not in _wt:
         t = None
         try:
             tris = _collision_tris(m)
             t = top_at(tris) if tris is not None else None
         except Exception:
             t = None
-        _wt[m] = t
+        _wt[k] = t
         _put_cache(WALK_TOPS, _wt)
-    return float(_wt[m]) if _wt[m] is not None else float(bb[1][2])
+    return float(_wt[k]) if _wt[k] is not None else float(bb[1][2])
 
 
 def foot_box(foot) -> tuple[float, float, float, float]:

@@ -887,6 +887,13 @@ def stand(mid, out: float, pts, floor, sees) -> tuple[list[float], float] | None
     return None
 
 
+def open_side(look: float, mid, arrival) -> float:
+    """Which way a door's open side looks: a leaf's `look`, or its opposite where the kit's own arrival stands on the
+    other side (the dark plane of a passage with no leaf is seen from its +y)."""
+    ahead = (arrival[0] - mid[0]) * math.sin(look) + (arrival[1] - mid[1]) * math.cos(look)
+    return look + math.pi if ahead < 0 else look
+
+
 def cut_at(tris, z: float, step: float = 8.0):
     """[N, 3] points every `step` along the lines in which the triangles cut the level `z`: a wall of two great triangles
     has no corner near a body that stands against it."""
@@ -958,6 +965,7 @@ def clear_ways(place: str) -> list[str]:
                and math.cos(float(o["rot"][2]) - float(e["rot"][2])) < 0 and o["id"] < e["id"] for o in ext):
             look += math.pi                                                  # a pair's second leaf hangs turned about
         mid = [*((cloud[:, :2].min(0) + cloud[:, :2].max(0)) / 2), e["pos"][2]]
+        look = open_side(look, mid, d["arrival"])
         leaf = cloud.mean(0)
 
         def floor(x, y, T=T, z0=e["pos"][2]):

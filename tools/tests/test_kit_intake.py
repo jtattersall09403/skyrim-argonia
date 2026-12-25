@@ -743,3 +743,10 @@ def test_every_way_in_asks_for_the_sheets(tmp_path, monkeypatch):
         ki.painted(tmp_path / "x/Data")
     for way in (ki.data, ki._main, roadkit.lay):
         assert "painted(" in inspect.getsource(way)
+
+
+def test_a_dark_passage_opens_to_the_side_its_kit_arrives_on():
+    from tools.places.kit_intake import open_side
+    turn = 1.0989
+    assert open_side(turn + math.pi, (0, 0), (100, 17)) == pytest.approx(turn + 2 * math.pi)     # no leaf: its +y is open
+    assert open_side(turn + math.pi, (0, 0), (-100, -17)) == turn + math.pi                      # a leaf: its -y
