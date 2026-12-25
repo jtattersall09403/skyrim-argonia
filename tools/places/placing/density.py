@@ -62,8 +62,56 @@ SKYRIM = {
 UNDER = ("ship's hold", "jail", "old prison", "fighting pit", "cellar", "hut or shed", "cave shrine", "cave", "mine", "fort", "tomb", "flooded ruin")      # their own names say what the houses' must not
 
 
-def floors(shell: Rays, lo, hi) -> list:
-    """[(height, the cells (ix, iy))] of each level somebody stands on: level shell with headroom over it and a roof."""
+STEP = 0.5           # m: the most a person steps up or down from one spot to the next
+STOREY, BESIDE = 6.0, 1.5      # m: a floor this near over, under or beside a reached one is of the same house
+
+
+def joined(p: np.ndarray, ways: list, lo, ny: int) -> np.ndarray:
+    """Which of the spots (ix, iy, z) can be walked to from any of the ways in (points in the room): spot to spot, no gap over two cells and
+    no step over STEP. All of them where no way in is known or none lies by a floor: then nothing is told by it."""
+    from scipy import sparse
+    from scipy.sparse.csgraph import connected_components
+    if not len(p) or not ways:
+        return np.ones(len(p), bool)
+    ix, iy, z = p[:, 0].astype(int), p[:, 1].astype(int), p[:, 2]
+    key = ix * (ny + 4) + iy
+    order = np.lexsort((z, key))
+    k, h = key[order], z[order]
+    a, b = [], []
+    for d in (0, 1, 2, ny + 4, 2 * (ny + 4), ny + 5, ny + 3):
+        first, last = np.searchsorted(k, k + d, "left"), np.searchsorted(k, k + d, "right")
+        for n in range(int((last - first).max())):
+            j = first + n
+            ok = np.flatnonzero((j < last) & (d > 0))
+            ok = ok[np.abs(h[j[ok]] - h[ok]) < STEP]
+            a.append(ok)
+            b.append(j[ok])
+    a, b = np.concatenate(a), np.concatenate(b)
+    _n, part = connected_components(sparse.coo_matrix((np.ones(len(a), bool), (a, b)), shape=(len(k), len(k))), directed=False)
+    at = np.column_stack(((ix[order] + 0.5) * CELL + lo[0], (iy[order] + 0.5) * CELL + lo[1], h))
+    seen = set()
+    for w in ways:
+        near = np.flatnonzero((np.abs(at[:, :2] - np.asarray(w, float)[:2]).max(1) < 2.0) & (np.abs(at[:, 2] - w[2]) < 2.2))
+        seen |= {q for q in np.unique(part[near]) if (part[near] == q).sum() > 20}
+    size = np.bincount(part)
+    whole = [q for q in np.flatnonzero(size > 100)]
+    box = {q: (at[part == q].min(0), at[part == q].max(0)) for q in {*whole, *seen}}
+    todo = list(seen)
+    while todo:      # the next storey of the same house, though what leads to it is a ladder or a stair of single boards
+        a0, a1 = box[todo.pop()]
+        for q in whole:
+            b0, b1 = box[q]
+            if q not in seen and max(b0[2] - a1[2], a0[2] - b1[2]) < STOREY and (np.maximum(b0 - a1, a0 - b1)[:2] < BESIDE).all():
+                seen.add(q)
+                todo.append(q)
+    out = np.zeros(len(p), bool)
+    out[order] = np.isin(part, list(seen))
+    return out if out.any() else np.ones(len(p), bool)
+
+
+def floors(shell: Rays, lo, hi, ways=()) -> list:
+    """[(height, the cells (ix, iy))] of each level somebody stands on: level shell with headroom over it and a roof. `ways`: the points
+    where people come in or are; a floor none of them leads to is no part of the room."""
     xs, ys = np.arange(lo[0] + CELL / 2, hi[0], CELL), np.arange(lo[1] + CELL / 2, hi[1], CELL)
     X, Y = np.meshgrid(xs, ys, indexing="ij")
     ij = np.stack(np.meshgrid(np.arange(len(xs)), np.arange(len(ys)), indexing="ij"), -1).reshape(-1, 2)
@@ -88,6 +136,7 @@ def floors(shell: Rays, lo, hi) -> list:
         return []
     from scipy import ndimage
     p = np.concatenate(found)
+    p = p[joined(p, list(ways), lo, len(ys))]
     out = []
     order = np.argsort(p[:, 2])
     p = p[order]
@@ -135,7 +184,7 @@ def pieces(refs: list, cat: dict, is_shell) -> tuple[np.ndarray, list]:
     return np.concatenate(shell) if shell else np.zeros((0, 3, 3)), stands
 
 
-def measure(tris: np.ndarray, stands: list) -> dict | None:
+def measure(tris: np.ndarray, stands: list, ways=()) -> dict | None:
     from scipy import ndimage
     if not len(tris) or not stands:
         return None
@@ -145,7 +194,7 @@ def measure(tris: np.ndarray, stands: list) -> dict | None:
     lo, hi = np.percentile(here, 1, axis=0) - [6, 6, 5], np.percentile(here, 99, axis=0) + [6, 6, 6]
     q = tris.reshape(-1, 3)
     lo, hi = np.maximum(lo, q.min(0)), np.minimum(hi, q.max(0))
-    levels = [(z, m) for z, m in floors(rays, lo, hi) if any(z - 0.3 < s["lo"][2] < z + 2.5 and _in(m, lo, (s["lo"] + s["hi"]) / 2) for s in stands)]
+    levels = [(z, m) for z, m in floors(rays, lo, hi, ways) if any(z - 0.3 < s["lo"][2] < z + 2.5 and _in(m, lo, (s["lo"] + s["hi"]) / 2) for s in stands)]
     if not levels:
         return None
     big = [s for s in stands if float((s["hi"] - s["lo"]).max()) >= SMALL and s["type"] not in LOOSE and s["tris"] is not None]
@@ -283,14 +332,42 @@ def split(rows: list, cat: dict) -> tuple[np.ndarray, list]:
 
 
 def carried(rows: list, cat: dict) -> tuple[np.ndarray, list]:
-    """The same of a room carried from a source: its shell told as Skyrim's own cells tell theirs."""
+    """The same of a room carried from a source, whose makers file their models as they like (carried_shell)."""
     rows = [r for r in rows if "pos" in r and not r.get("removed") and r.get("kind") != "light"]
-    return pieces([(r["base"], r["pos"], r.get("rot") or [0, 0, 0], r.get("scale", 1.0), r) for r in rows], cat, shell)
+    return pieces([(r["base"], r["pos"], r.get("rot") or [0, 0, 0], r.get("scale", 1.0), r) for r in rows], cat, carried_shell)
+
+
+INSIDE = re.compile(r"(^|/)(architecture|dungeons)/|(int|inside|interior)[a-z]?\\d*(floor)?\\.nif$|mudhuts/", re.I)
+THINGS = re.compile(r"(^|/)(clutter|clutter and containers|furniture|deadanimals|containers|plants|ingredients|miscstuff|questitems|market stand|banners|bones|food)/", re.I)
+ROOMY = (5.0, 5.0, 3.0)      # m: a still piece this wide, deep and high is what a room is inside of, wherever its maker filed it
+WIDE_FLOOR = 7.0             # m each way: a flat still piece this wide that is no root or water is a floor, a cloth that covers the whole room among them
+
+
+def carried_shell(b: dict, _r=None) -> bool:
+    """Whether a piece of a carried room is its fabric. Mod makers file their models anywhere: a hall of roots or a whole mud mound under a
+    folder of their own, a wall basket or a stove under architecture. A small thing is told by its folder, a great one by its size."""
+    m = str(b.get("model") or "")
+    if b.get("type") in ("CONT", "FURN", "ACTI", "MSTT") or b.get("type") in LOOSE:
+        return False
+    if m:
+        t = shape(m)
+        if t is not None and len(t):
+            size = np.ptp(np.asarray(t, float).reshape(-1, 3), axis=0) / UNITS
+            if (size >= ROOMY).all() or min(size[:2]) >= WIDE_FLOOR and not re.search("water|root", m, re.I):
+                return True
+    if THINGS.search(m) and not re.search(r"wood(beam|wall|plank)|partion|plankwall", m, re.I):
+        return False
+    return b.get("kind") == "building" or bool(INSIDE.search(m)) and not FURNISHES.search(m.rsplit("/", 1)[-1])
 
 
 def shell(b: dict, _r=None) -> bool:
     m = str(b.get("model") or "")
     return (b.get("kind") == "building" or bool(SHELL.search(m))) and not FURNISHES.search(m.rsplit("/", 1)[-1])
+
+
+def ways_in(rows: list) -> list:
+    """Where a carried room's people come in and are: its doors that lead somewhere, those who stand in it, in metres."""
+    return [np.asarray(r["pos"], float) / UNITS for r in rows if "pos" in r and not r.get("removed") and (r.get("door") or r.get("kind") == "actor")]
 
 
 def of_rows(rows: list, cat: dict) -> dict | None:
@@ -323,7 +400,8 @@ def ours(place: str, only=None) -> dict:
         rows = [json.loads(x) for x in (d / "refs.jsonl").read_text().splitlines() if x.strip()]
         if not any(r.get("kit") for r in rows):
             from tools.places.look.scene import Scene
-            got = measure(*carried(list(Scene(place, None, space=d.name).refs.values()), cat))
+            refs = list(Scene(place, None, space=d.name).refs.values())
+            got = measure(*carried(refs, cat), ways_in(refs))
         else:
             got = of_rows(rows, cat)
         out[d.name] = got or {"empty": True}          # nothing stands in it: it counts as a room under every mark, never as no room
