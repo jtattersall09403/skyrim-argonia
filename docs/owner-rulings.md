@@ -2492,3 +2492,12 @@ Owner, #131, 2026-12-19. Each is also a row in `docs/rulings-index.jsonl`.
 - Agents who build are steered away from perfection: a built place reaches 90 per cent and is put into the game. Minor places' authoring stays under his earlier word that it must be perfect.
 - What several places or lanes share is reused at every level. The lead answers for the delivery of the whole project, as efficiently as it can be done.
 - While he is away nothing stalls: the lead and the agents decide, record the decision and carry on.
+
+## 2026-12-25: every line of the tick is answered, his calls go on an issue, and the gallery is kept up (chat)
+
+- (chat, 2026-12-25) of the lead's tick replies listing owed lines as "not done": "is there a line somewhere that suggests you are allowed to do this? Fix it. I am suspicious you really haven't been doing all of what you are supposed to do on each tick, per what I have asked previous agents to put into its definition. Check it. Figure out how you've been allowed to be so lazy like this and make it so it won't happen going forward"
+- Every owed line of the tick is answered in that tick: assigned to an agent that was told, held by a measured dependency, or done with evidence. The tick ends only with `tick_readings.py close`, whose output is the lead's whole reply; there is no list of things not done.
+- (chat, 2026-12-25) of a line in a reply, still waiting on him: "You are running unattended so I missed this, and you didn't post an owner call issue like you are supposed to ... What is the question and why can only I make it not you?"
+- A call only he can make is posted as an owner call on its issue the hour it arises, with the question and why it is his; a call the lead can make from his rulings is made and recorded, never left waiting in a reply.
+- (chat, 2026-12-25) "Nothing has been updating the 'work in progress' gallery"
+- The gallery is brought up to date at every tick.

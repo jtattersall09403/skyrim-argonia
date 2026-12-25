@@ -183,3 +183,21 @@ def test_a_figure_stated_on_a_branch_stands_beside_main_s(tmp_path, monkeypatch)
     assert "main's own copy says 70.0, the newer is on fort-next" in line and "have them stated again" not in line
     late = P.flat([row] * 3, [p], {"a": {**r, "moved": (NOW + 7200, "fort-next")}}, NOW + 7200)[0]
     assert "changed 0.0 h ago on fort-next, after these were stated: Buildings outside" in late
+
+
+def test_a_place_with_a_room_at_fault_is_not_at_90_whatever_its_average_says(tmp_path):
+    """The owner, 2026-12-25: "really what you've found is that those places *aren't* at 90 because those 9 rooms fault"."""
+    (tmp_path / "furnish-density-p.json").write_text(json.dumps({"Ring": {"under": ["floor", "walls"]}, "Home1": {"under": []}, "Cellar": {"empty": True}}))
+    d = tmp_path / "newworld/places/p"
+    d.mkdir(parents=True)
+    rows = [{"id": "F1", "state": "open", "spot": {"cell": "ANP_Hall 1D05815A"}}, {"id": "F2", "state": "cured", "spot": {"cell": "ANP_Shop 1D05815B"}},
+            {"id": "F3", "state": "open", "spot": {"cell": "Wilderness 0A109380", "worldspace": "W"}}]
+    (d / "walk-faults.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+    faults = P.rooms_at_fault("p", tmp_path, tmp_path)
+    assert faults == {"Ring": "floor, walls", "Cellar": "empty", "Hall": "walk fault F1"}
+    own = {"items": {k: {"pct": 100, "why": "w"} for k in ("outside", "rooms", "furnishing")}}
+    held = {k: {"pct": 100, "why": ""} for k in P.MEASURED}
+    its = P.items_of(own, {}, held, False, faults)
+    assert its["furnishing"]["pct"] == P.HELD < 90 and "Ring (floor, walls)" in its["furnishing"]["why"]
+    assert P.figures(P.plain(its))["built"] == P.HELD
+    assert P.figures(P.plain(P.items_of(own, {}, held, False, {})))["built"] == 100

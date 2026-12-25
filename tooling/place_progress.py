@@ -11,6 +11,8 @@ tick's reading.
 
 The two figures (GROUPS), each the plain mean of its items, every item counting the same:
  built  the built place: its buildings outside and inside, furnishing and dressing. The bar is 90; at 90 building stops.
+        A place with a room at fault is not at 90, whatever its average says (rooms_at_fault, HELD): a room under Skyrim's of
+        its kind, empty or of a kind nobody has measured (the density table), or with an open fault of a walk.
  rest   everything else a place needs: people, routines, talk, services, stock, law, quests, ground, walking, doors, lights,
         sounds, records, the main branch, the play machine. The bar is 100: no known gap.
 The places are docs/place-progress/places.json, one row a place (add new ones at the end: a place's colour is its
@@ -284,6 +286,8 @@ def figures(its: dict) -> dict:
         has = [v for k, v in its.items() if GROUP[k] == g and v != "none"]
         known = [v for v in has if v is not None]
         out[g] = round(sum(known) / len(has), 1) if known else None
+    if isinstance(its.get("furnishing"), (int, float)) and its["furnishing"] < BAR["furnishing"] and out["built"] is not None:
+        out["built"] = min(out["built"], HELD)     # rooms short of the bar: the place is, whatever its buildings bring the mean to
     return out
 
 
@@ -292,13 +296,14 @@ def reading(p: dict, roots: list[Path], branches: dict[str, dict] | None = None,
     makes it differ from main's}, empty where main says the same."""
     branches = branches or {}
     kit, held, not_begun = kit_side(p), game(p), not begun(p["id"], roots)
-    items = items_of(stated(p["id"], roots, list(branches.values())), kit, held, not_begun)
+    faults = rooms_at_fault(p["id"])
+    items = items_of(stated(p["id"], roots, list(branches.values())), kit, held, not_begun, faults)
     pushed = max((v["pushed"] for v in kit.values()), default=None)
     got = {"id": p["id"], "name": p["name"], "owner": owner_words(p["owner"]), "items": items, **figures(plain(items)),
            "stated_at": max((v["at"] for v in items.values() if v.get("at")), default=None), "kit_pushed": pushed, "moved": files,
            "on_main": None, "ahead": {}}
     if MAIN in branches:
-        base = items_of(branches[MAIN], kit, held, not_begun)
+        base = items_of(branches[MAIN], kit, held, not_begun, faults)
         got["on_main"] = figures(plain(base))
         for g in GROUPS:
             if got["on_main"][g] == got[g]:
@@ -310,7 +315,30 @@ def reading(p: dict, roots: list[Path], branches: dict[str, dict] | None = None,
     return got
 
 
-def items_of(own: dict, kit: dict, held: dict, not_begun: bool) -> dict:
+HELD = 89                    # the most a place's furnishing, and with it the built place, reads while a room of it is at fault
+
+
+def rooms_at_fault(place: str, root: Path = ROOT, state: Path | None = None) -> dict[str, str]:
+    """{room: what is wrong}: from the density table's last reading (tools/places/placing/density.py, `under` of each room)
+    and the walk's faults still open whose spot is indoors."""
+    out = {}
+    try:
+        got = json.loads(((state or STATE) / f"furnish-density-{place}.json").read_text())
+    except (OSError, ValueError):
+        got = {}
+    for room, r in got.items():
+        if r.get("empty") or r.get("under"):
+            out[room] = "empty" if r.get("empty") else r["under"] if isinstance(r["under"], str) else ", ".join(r["under"])
+    f = root / "newworld" / "places" / place / "walk-faults.jsonl"
+    for r in map(json.loads, filter(str.strip, f.read_text().splitlines() if f.exists() else [])):
+        spot = r.get("spot") or {}
+        if r.get("state") in ("seen", "open", "reopened") and spot.get("cell") and not spot.get("worldspace"):
+            room = re.sub(r"^ANP_| [0-9A-F]{8}$", "", spot["cell"])
+            out[room] = "; ".join(x for x in (out.get(room), f"walk fault {r['id']}") if x)
+    return out
+
+
+def items_of(own: dict, kit: dict, held: dict, not_begun: bool, faults: dict[str, str] | None = None) -> dict:
     items = {}
     for k in GROUP:
         s = (own.get("items") or {}).get(k)
@@ -322,6 +350,11 @@ def items_of(own: dict, kit: dict, held: dict, not_begun: bool) -> dict:
             items[k] = {x: kit[k][x] for x in ("pct", "why", "at")}
         else:
             items[k] = {"pct": None, "why": "nobody has stated it"}
+    f = items["furnishing"]
+    if faults and (f.get("pct") or 0) > HELD:
+        some = ", ".join(f"{n} ({w})" for n, w in list(faults.items())[:4]) + (" ..." if len(faults) > 4 else "")
+        f["why"] = f"stated {f['pct']}, held under 90: {len(faults)} room{'s' * (len(faults) > 1)} at fault: {some}. {f.get('why', '')}".strip()
+        f["pct"] = HELD
     if not_begun:
         for k in OWN_FILES:
             if items[k].get("pct") is None and not items[k].get("none"):
