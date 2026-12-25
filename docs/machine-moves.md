@@ -122,7 +122,8 @@ refused (`tooling/shell_guard.py` names it). How the studio uses it: docs/design
 the latest".
 
 **Ended lanes.** A lane in `~/argonia-wt` goes half an hour after its last change (`TIDY_ENDED_H`), not three hours, once
-no warm agent's own tool calls name it (`lanes_worked`; warm is a transcript written within the hour) and everything in it is on main.
+no warm agent works in it (`lanes_worked`: ten of its tool calls name it; warm is a transcript written within the hour), it is over
+three hours old and everything in it is on main. Its folder is renamed `.tidied-<name>` before it is deleted, so a pass cut half way leaves a name the next one deletes.
 A worktree a running command names on its line is in use, as one a process stands in is.
 
 **Lane worktrees.** A lane worktree goes, with its branch, when nothing works in it (its session's lock is dead, no

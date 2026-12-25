@@ -1008,20 +1008,25 @@ def test_an_ended_lanes_landed_worktree_goes_after_half_an_hour(repo, tmp_path, 
     (tmp_path / "state").mkdir(exist_ok=True)
     agents = tmp_path / "claude"
     t = agents / "repo" / "sess" / "subagents" / "agent-a1.jsonl"
-    write(t, '{"type":"tool_use","input":{"command":"cd ~/argonia-wt/warm && ls"}}\n'
+    write(t, '{"type":"tool_use","input":{"command":"cd ~/argonia-wt/warm && ls"}}\n' * 10 +
+             '{"type":"tool_use","input":{"command":"du ~/argonia-wt/ended"}}\n' * 9 +
              '{"type":"text","text":"~/argonia-wt/ended was landed"}\n')
     monkeypatch.setattr(tidy, "AGENTS", agents)
     monkeypatch.setattr(tidy, "idle_hours", lambda wt, enough=0: 0.6)
     monkeypatch.setattr(tidy, "MAIN", repo)
     lanes = {}
-    for n in ("warm", "ended", "unlanded"):
+    for n in ("warm", "ended", "unlanded", "young"):
         lanes[n] = tmp_path / "argonia-wt" / n
         g(repo, "worktree", "add", "-q", "-b", n, str(lanes[n]), "origin/main")
+        if n != "young":
+            os.utime(repo / ".git/worktrees" / n / "gitdir", (time.time() - 4 * 3600,) * 2)
+    write(tmp_path / "argonia-wt" / (tidy.TIDIED + "old") / "x.txt", "left by a cut pass")
     write(lanes["unlanded"] / "new.py", "x = 1\n")
     tidy.tidy_worktrees(repo, False, True, lambda s: None)
-    assert {n for n, p in lanes.items() if p.is_dir()} == {"warm", "unlanded"}
+    assert {n for n, p in lanes.items() if p.is_dir()} == {"warm", "unlanded", "young"}
+    assert not list((tmp_path / "argonia-wt").glob(tidy.TIDIED + "*"))
     with open(t, "a") as f:   # read on from where the last pass ended
-        f.write('{"type":"tool_use","input":{"file_path":"/home/u/argonia-wt/later/x.py"}}\n{"type":"tool_use" "/argonia-wt/half')
+        f.write('{"type":"tool_use","input":{"file_path":"/home/u/argonia-wt/later/x.py"}}\n' * 10 + '{"type":"tool_use" "/argonia-wt/half')
     assert tidy.lanes_worked() == {"warm", "later"}
     os.utime(t, (time.time() - 61 * 60,) * 2)
     assert tidy.lanes_worked() == set()

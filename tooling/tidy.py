@@ -50,6 +50,8 @@ STATE = Path(os.environ.get("TIDY_STATE", HOME / ".argonia/state"))
 JOBS = Path(os.environ.get("JOBS_DIR", HOME / ".argonia/jobs"))
 
 LANES = "argonia-wt"         # the folder the named lanes' worktrees stand in
+TIDIED = ".tidied-"          # a proved worktree's folder while it is deleted; one a cut pass left goes in the next
+LANE_CALLS = 10              # a lane is a warm agent's own from this many of its tool calls (owners made 27 and more, 25 Dec)
 LANE_BRANCH = "worktree-"  # the Agent tool names a lane's branch worktree-<its worktree>
 
 # Trees a tool writes whole from its sources (record YAML whose file names carry form ids, the read-back list, the
@@ -432,11 +434,18 @@ def agent_warm(wt: Path, root: Path | None = None, now: float | None = None) -> 
     return None
 
 
+def _age_h(p: Path) -> float:
+    try:
+        return (time.time() - p.stat().st_mtime) / 3600
+    except OSError:
+        return 0.0
+
+
 LANE_NAMED = re.compile(rb"/(?:argonia-wt|kit-lanes|wt|worktrees)/([\w.+-]+)")
 
 
 def lanes_worked(root: Path | None = None, now: float | None = None) -> set[str]:
-    """The names of the lane folders any warm agent's own tool calls name (warm: its transcript written within
+    """The names of the lane folders LANE_CALLS or more of one warm agent's tool calls name (warm: its transcript written within
     agent_idle.EXPIRY_MIN minutes). A transcript only grows, so what was read of one is kept (tidy-lane-calls.json) and
     the next pass reads on from there."""
     sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -452,7 +461,9 @@ def lanes_worked(root: Path | None = None, now: float | None = None) -> set[str]
             if now - t.stat().st_mtime > EXPIRY_MIN * 60:
                 kept.pop(str(t), None)
                 continue
-            row = kept.setdefault(str(t), [0, []])
+            row = kept.setdefault(str(t), [0, {}])
+            if not isinstance(row[1], dict):
+                row[:] = [0, {}]
             with open(t, "rb") as f:
                 f.seek(row[0])
                 for ln in f:
@@ -461,8 +472,9 @@ def lanes_worked(root: Path | None = None, now: float | None = None) -> set[str]
                         break
                     row[0] += len(ln)
                     if b'"tool_use"' in ln:
-                        row[1] = sorted({*row[1], *(n.decode() for n in LANE_NAMED.findall(ln))})
-            out.update(row[1])
+                        for n in {n.decode() for n in LANE_NAMED.findall(ln)}:
+                            row[1][n] = row[1].get(n, 0) + 1
+            out.update(n for n, k in row[1].items() if k >= LANE_CALLS)
     finally:
         STATE.mkdir(parents=True, exist_ok=True)
         kept_at.write_text(json.dumps(kept))
@@ -502,10 +514,12 @@ def remove_worktree(main: Path, w: dict, log) -> None:
         (Path(gd) / "tidy-landed").write_text(time.strftime("%FT%TZ", time.gmtime()))
     if w["lock"]:
         git(main, "worktree", "unlock", str(wt), check=False)
-    git(main, "worktree", "remove", "--force", str(wt), check=False)
+    gone = wt.with_name(TIDIED + wt.name)   # out of the way in one step: a removal cut half way left a folder no rule knew
     if wt.exists():
-        shutil.rmtree(wt, ignore_errors=True)
+        shutil.rmtree(gone, ignore_errors=True)
+        wt.rename(gone)
     git(main, "worktree", "prune")
+    shutil.rmtree(gone, ignore_errors=True)
     if br and br not in ("main", "master"):
         git(main, "branch", "-D", br, check=False)
         if git(main, "rev-parse", "-q", "--verify", f"refs/remotes/origin/{br}", check=False).returncode == 0:
@@ -523,6 +537,11 @@ def tidy_worktrees(main: Path, dry: bool, quiet: bool, log, ref: str = REF) -> l
         if always:
             said.append(s)
 
+    if not dry:
+        for d in {w["path"].parent for w in worktrees(main)}:
+            for left in d.glob(TIDIED + "*"):
+                shutil.rmtree(left, ignore_errors=True)
+                say(f"deleted {left}: a removal cut half way")
     lanes, at = worktrees(main), STATE / "tidy-worktree-at"   # the last one judged: a pass cut short is taken up after it
     last = at.read_text().strip() if at.is_file() else ""
     names = [str(w["path"]) for w in lanes]
@@ -549,8 +568,10 @@ def tidy_worktrees(main: Path, dry: bool, quiet: bool, log, ref: str = REF) -> l
         if why and not (idle is not None and idle >= LOCK_IDLE_H):
             say(f"keep {wt.name}: in use ({why})", always=False)
             continue
-        # a named lane that no warm agent's calls name has ended: an agent gone cold is never woken again
-        need = min(ENDED_H, IDLE_H) if wt.parent.name == LANES and wt.name not in worked else IDLE_H
+        # a named lane no warm agent works in has ended: an agent gone cold is never woken again. A young one may be an
+        # agent's of few calls yet, so it waits as any other
+        ended = wt.parent.name == LANES and wt.name not in worked and gd and _age_h(Path(gd) / "gitdir") >= IDLE_H
+        need = min(ENDED_H, IDLE_H) if ended else IDLE_H
         if idle is None:
             idle = idle_hours(wt, need)
         if idle < need:
