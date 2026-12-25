@@ -1,7 +1,7 @@
 {
  "place": "gideon",
- "at": "2026-12-24T23:52:55Z",
- "by": "furnishing agent",
+ "at": "2026-12-25T00:25:20Z",
+ "by": "furnishing, Gideon",
  "items": {
   "rooms": {
    "pct": 98,
@@ -58,10 +58,9 @@
    "at": "2026-12-24T12:50:00Z"
   },
   "furnishing": {
-   "pct": 84,
-   "why": "The 59 rooms' floors and walls stand at 84 per cent of the middle of Skyrim's rooms of their kind; 11 are done and the runs of the rest are being written",
-   "from": "~/.argonia/state/furnish-density-gideon.md",
-   "at": "2026-12-24T23:52:55Z"
+   "pct": 86,
+   "why": "14 more rooms filled to or near Skyrim's middle; the other homes and great halls are next",
+   "at": "2026-12-25T00:25:20Z"
   }
  }
 }

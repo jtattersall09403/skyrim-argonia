@@ -1,7 +1,7 @@
 {
  "place": "giovesse",
- "at": "2026-12-24T23:52:57Z",
- "by": "furnishing agent",
+ "at": "2026-12-25T00:25:20Z",
+ "by": "furnishing, Gideon",
  "items": {
   "rooms": {
    "pct": 90,
@@ -10,10 +10,9 @@
    "at": "2026-12-23T12:00:00Z"
   },
   "furnishing": {
-   "pct": 48,
-   "why": "Four rooms at 48 per cent of the middle of Skyrim's; one done, the other three are authored and wait for their run",
-   "from": "~/.argonia/state/furnish-density-giovesse.md",
-   "at": "2026-12-24T23:52:57Z"
+   "pct": 70,
+   "why": "Gaol and three outshuts dressed; the Gaol's guard post, seats and point sounds stop 90",
+   "at": "2026-12-25T00:25:20Z"
   },
   "people": {
    "pct": 100,

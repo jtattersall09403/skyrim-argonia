@@ -1,7 +1,7 @@
 {
  "place": "imperial-ruin-m25-m85",
- "at": "2026-12-24T16:25:00Z",
- "by": "read from the ledgers of 24 December",
+ "at": "2026-12-25T00:25:20Z",
+ "by": "furnishing, Gideon",
  "items": {
   "rooms": {
    "pct": 90,
@@ -10,14 +10,13 @@
    "at": "2026-12-23T12:00:00Z"
   },
   "furnishing": {
-   "pct": 0,
-   "why": "its rooms are not furnished yet",
-   "from": "~/.argonia/state/furnishing-dec23.md:10",
-   "at": "2026-12-24T16:25:00Z"
+   "pct": 40,
+   "why": "outdoors dressed; the WatchCellar still to furnish",
+   "at": "2026-12-25T00:25:20Z"
   },
   "people": {
    "pct": 100,
-   "why": "the smugglers’ band, whole",
+   "why": "the smugglers\u2019 band, whole",
    "from": "~/.argonia/state/people-dec24.md:56",
    "at": "2026-12-24T12:50:00Z"
   },
@@ -35,7 +34,7 @@
   },
   "quests": {
    "pct": 90,
-   "why": "stated as done: main quest 6’s marker, tally and chest",
+   "why": "stated as done: main quest 6\u2019s marker, tally and chest",
    "from": "newworld/places/imperial-ruin-m25-m85/STATE.md:10",
    "at": "2026-12-23T12:00:00Z"
   },
