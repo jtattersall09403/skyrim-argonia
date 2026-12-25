@@ -49,8 +49,8 @@
   "source": "~/.argonia/state/admission-128.md"
  },
  "places draft": {
-  "date": "2026-12-23",
-  "what": "gideon --no-build with every row run: the hatch rule composes a room without its floor and reads only the models over a hatch; a model's triangles let go once its cloud is kept; the 571 findings the same line for line. Earlier (2026-12-16): door caches released after the door check, source spaces held at most 8, 3.30 GB, 4:10 (helstrom --no-build) to 2.88 GB, 3:32, stdout identical",
+  "date": "2026-12-25",
+  "what": "a check that also builds runs its rows in a process of its own, gone before the build starts (2026-12-25: farm-m6-m64 3.37 GB with both held, 1.76 GB apart, 273 s). Earlier: gideon --no-build with every row run: the hatch rule composes a room without its floor and reads only the models over a hatch; a model's triangles let go once its cloud is kept; the 571 findings the same line for line. Earlier (2026-12-16): door caches released after the door check, source spaces held at most 8, 3.30 GB, 4:10 (helstrom --no-build) to 2.88 GB, 3:32, stdout identical",
   "before": "5.7 GB Pss (347 s)",
   "after": "1.1 GB resident with no shape kept from before (293 s; the same start 4.2 GB, 574 s before)",
   "source": "tools/tests/test_places_doors.py, test_places_shape.py"
@@ -63,11 +63,11 @@
   "source": "admission-128.md round 6 (fad97d3a1)"
  },
  "look daemon": {
-  "date": "2026-12-23",
-  "what": "its studio builds only the place looked at, counts the search rows without loading them, sends files uncompressed and reads the catalogue as one parse (field names shared); the page keeps a model's normals as signed bytes and its index in two bytes (each held twice, by the page and the software graphics context)",
-  "before": "one room 2,145 MB, 86 s; the whole of Gideon 4,679 MB, 450 s",
-  "after": "one room 1,514 MB, 45 s; the whole of Gideon 3,513 MB, 402 s (summed PSS of the tree at its peak); the stills the same but for edge pixels",
-  "source": "measured 2026-12-23, look gideon overview, room Home21 and whole"
+  "date": "2026-12-25",
+  "what": "as on 2026-12-23, and the studio server reads only the catalogue rows a place stands on (quest_spots._catalogue_rows), and the page an agent looks through leaves out the hand-editing lists; a daemon that ended before it opened a page is no longer measured (the 0.09 GB a Thorn room was said to have grown from)",
+  "before": "ysan 1,870 MB, its studio server 450 MB, 60 s",
+  "after": "ysan 1,733 MB, its studio server 270 MB, 57 s; the pictures the same",
+  "source": "measured 2026-12-25, look ysan overview"
  },
  "time": {
   "date": "2026-12-18",
@@ -170,5 +170,33 @@
   "before": "eight Gideon rooms held 1,258 MB at their end and grew with each (61 rooms: 3.9 GB); the doors rule 125 s of processor, most of it the arrivals",
   "after": "the eight rooms hold 409 MB at their end, the largest 1,148 MB while judged; the arrivals 2 s, 0.01 s once kept",
   "source": "the same findings, file for file; tools/tests/test_places_rooms_rest.py, test_places_draft_doors.py"
+ },
+ "look draw": {
+  "date": "2026-12-25",
+  "what": "as on 2026-12-23, and the studio server reads only the catalogue rows a place stands on (quest_spots._catalogue_rows), and the page an agent looks through leaves out the hand-editing lists; a daemon that ended before it opened a page is no longer measured (the 0.09 GB a Thorn room was said to have grown from)",
+  "before": "ysan 1,870 MB, its studio server 450 MB, 60 s",
+  "after": "ysan 1,733 MB, its studio server 270 MB, 57 s; the pictures the same",
+  "source": "measured 2026-12-25, look ysan overview"
+ },
+ "tools.kits.shot": {
+  "date": "2026-12-25",
+  "what": "textures as bytes until they are drawn, never as four-byte numbers",
+  "before": "a street view 1,609 MB, 44.9 s of processor",
+  "after": "1,173 MB, 16.9 s; the picture the same bytes",
+  "source": "measured 2026-12-25"
+ },
+ "script kits": {
+  "date": "2026-12-25",
+  "what": "textures as bytes until they are drawn, never as four-byte numbers",
+  "before": "a street view 1,609 MB, 44.9 s of processor",
+  "after": "1,173 MB, 16.9 s; the picture the same bytes",
+  "source": "measured 2026-12-25"
+ },
+ "places build": {
+  "date": "2026-12-25",
+  "what": "what planning read (the catalogue, the collision, every function's kept answers) is let go before the writer runs beside it",
+  "before": "outpost-m11-m63: 1.59 GB, the planning process 403 MB beside the writer",
+  "after": "1.44 GB, 285 MB beside it; the writer's own 1.19 GB is the world's cells it copies",
+  "source": "measured 2026-12-25, build --force of the same place"
  }
 }

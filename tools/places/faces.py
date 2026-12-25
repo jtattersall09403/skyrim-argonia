@@ -318,7 +318,7 @@ def _stamps(f: Path) -> dict:
 
 
 def stamp_of(nif: bytes, dds: bytes, fk: str) -> str:
-    return hashlib.sha256(nif + dds + fk.encode() + f"v{VERSION}".encode() + Path(__file__).read_bytes()).hexdigest()[:24]
+    return hashlib.sha256(nif + dds + fk.encode() + f"v{VERSION}".encode()).hexdigest()[:24]
 
 
 def _baked_ok(e: dict, f: Path, stamps: dict) -> bool:
