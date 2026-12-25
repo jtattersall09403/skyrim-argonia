@@ -38,6 +38,7 @@ STATE = Path(os.environ.get("ARGONIA_STATE", Path.home() / ".argonia" / "state")
 STORE, NOW, CLOSED, RIGHT = "tick-assignments.json", "tick-now.json", "tick-closed.jsonl", "tick-put-right.json"
 STALE_TICKS, LEAD_TICKS, HELD_TICKS, DONE_TICKS = 3, 1, 9, {"lanes": 3}
 TAKEN_OVER = {"cloud": 1}      # a cloud session woken and not moved by the next tick is taken over by a local agent
+ONCE = re.compile(r"^(cloud|broken|memory|cures)$|killed for memory")   # one event or one state read: done stands while its words do
 LEAD_DUTIES = ("lanes", "broken", "ledger", "idle", "orders")   # his own conversations and acts
 LEAD = "tick-lead.json"        # {opened, closed}: when the lead's own tick was last opened and closed
 LEAD_S = 75 * 60               # his tick is hourly: past this without a close it is said first
@@ -236,7 +237,7 @@ def settle(owed: dict[str, list[str]], now: float, alive, state: Path = STATE) -
             a["gone"] = a.get("gone", 0) + new_tick                       # cured, or its reading failed: kept two ticks
             if a["gone"] > 2:
                 del store[i]
-        elif a["cause"] != x["cause"]:
+        elif a["cause"] != x["cause"] or "done" in a and once(x) and a["value"] != x["value"]:
             del store[i]
         else:
             a["gone"] = 0
@@ -255,13 +256,17 @@ def settle(owed: dict[str, list[str]], now: float, alive, state: Path = STATE) -
     return tick
 
 
+def once(x: dict) -> bool:
+    return bool(ONCE.search(x["duty"]) or ONCE.search(x["text"]))
+
+
 def standing(x: dict, a: dict | None, alive) -> str:
     """"OPEN ..", "STALE ..", or what stands for the line."""
     if not a:
         return "OPEN"
     still = a.get("still", 0)
     if "done" in a:
-        n = DONE_TICKS.get(x["duty"], 1)
+        n = 10**9 if once(x) else DONE_TICKS.get(x["duty"], 1)
         return f"done: {a['done']}" if still < n else f"OPEN (said done {still} ticks ago, still owed: {a['done'][:80]})" if n == 1 else "OPEN"
     if "ask" in a:
         return f"FOR THE LEAD{' URGENT' * bool(a.get('urgent'))}: {a['ask']}"

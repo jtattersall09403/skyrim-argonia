@@ -49,6 +49,7 @@ alone, not the 2.4 GB those processes hold.
     python3 -m tools.places.heavy_lock first add agent-a562d4 --why "the bakery's proof"   # a lane whose jobs go first
     python3 -m tools.places.heavy_lock status   # running and waiting, each with its charges and its reason
     python3 -m tools.places.heavy_lock estimates [words]   # each kind's measured peaks
+    python3 -m tools.places.heavy_lock cured "<kind>" --keep 1   # its tool holds less now: only its last runs speak for it
 """
 from __future__ import annotations
 
@@ -1790,6 +1791,24 @@ def record(d: Path, kind: str, peak: float, cores: float | None = None, to_peak:
         tmp.replace(d / "estimates.json")
 
 
+def cured(d: Path, kind: str, keep: int = 1) -> list[float]:
+    """A kind whose memory was cut in its tool: only its last `keep` runs, those of the lighter program, still speak for it.
+    `pages.py owed` was charged 3.5 GB and queued 20 minutes on three runs of before its cure, its run since at 0.75 (2026-12-25)."""
+    with open(d / "admit.lock", "w") as m:
+        fcntl.flock(m, fcntl.LOCK_EX)
+        e = _read(d / "estimates.json") or {}
+        if not e.get(kind) or keep < 1:
+            raise SystemExit(f"heavy: no run of {kind!r} is recorded (heavy --estimates <words>)")
+        e[kind] = e[kind][-keep:]
+        for part in ("_ver", "_dur", "_tpk", "_cpu"):
+            if (e.get(part) or {}).get(kind):
+                e[part][kind] = e[part][kind][-keep:]
+        tmp = d / "estimates.json.tmp"
+        tmp.write_text(json.dumps(e, sort_keys=True) + "\n")
+        tmp.replace(d / "estimates.json")
+        return e[kind]
+
+
 GRANT = "ARGONIA_WORLD_GRANT"   # set for the children of a job holding the world: their parent's grant covers them
 CHILDREN = "ARGONIA_HEAVY_CHILDREN"   # set by `run --children` for its own admission: a holder of many steps
 
@@ -2096,6 +2115,9 @@ def main(argv=None) -> int:
     fi.add_argument("--until", help="the UTC time it stops counting, 2026-12-23T20:30:00Z")
     sub.add_parser("status", help="running and waiting jobs, each with its charges and why it waits")
     sub.add_parser("estimates", help="each kind's measured peaks").add_argument("words", nargs="*")
+    cu = sub.add_parser("cured", help="a kind whose tool holds less now: only its last runs speak for it")
+    cu.add_argument("kind")
+    cu.add_argument("--keep", type=int, default=1)
     ins = sub.add_parser("install", help="write this checkout's file (or --from FILE) over the machine's installed copy")
     ins.add_argument("--from", dest="src")
     b = sub.add_parser("bound", help="the kind's heap bound in hex bytes (its measured estimate and a quarter), or nothing")
@@ -2145,6 +2167,9 @@ def main(argv=None) -> int:
         raw = estimates(d)
         for k in sorted(k for k in raw if not k.startswith("_") and all(w in k for w in a.words)):
             print(f"estimate {k}: {max(runs_of(raw, k), default=0):.1f} GB (measured runs {raw[k]})")
+        return 0
+    if a.cmd == "cured":
+        print(f"{a.kind}: charged from {cured(d, a.kind, a.keep)} GB alone")
         return 0
     if a.cmd == "install":
         changed = install(Path(a.src) if a.src else None)

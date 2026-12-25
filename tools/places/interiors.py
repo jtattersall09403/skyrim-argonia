@@ -392,7 +392,7 @@ def bleeders(pieces: list[dict], margin: float = BLEED, of: set | None = None, f
     for a in hard:
         pa = shape.posed(a)
         for b in shells:
-            if not asked(a, b):
+            if not asked(a, b) or joined(a, b):
                 continue
             pb = shape.posed(b)
             depth = shell_cut_depth(pb, pa, margin)

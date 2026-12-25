@@ -131,7 +131,7 @@ def test_a_desk_clear_of_a_walls_skirting_by_its_triangles_is_no_cut_and_one_thr
     assert not cut(44.0) and cut(24.0)
 
 
-def test_a_walls_board_let_into_its_post_is_no_cut_and_a_shelf_or_a_bed_in_it_is():
+def test_a_walls_board_let_into_its_post_is_no_cut_and_a_shelf_or_a_bed_in_it_is(monkeypatch):
     """Helstrom's boarded rooms, 2026-12-25: 2,679 findings were a board, a post and a rail of one wall built through one another."""
     from tools.places import shape
     t = box((-20, -20, 0), (20, 20, 40))
@@ -143,6 +143,12 @@ def test_a_walls_board_let_into_its_post_is_no_cut_and_a_shelf_or_a_bed_in_it_is
         return bool(interiors.bleeders(ps))
     assert not cut("static", "PlankWall03B") and not cut("building", "PlankWall03B") and not cut("static", "Woodbeam01")
     assert cut("static", "WallShelf01") and cut("furniture", "PlankBed") and cut("static", "Barrel01")
+    wide = box((-300, -20, 0), (300, 20, 240))                               # a wall wide in plan is measured as the shell
+    shape.register("t_wide", wide.reshape(-1, 3), np.arange(len(wide) * 3).reshape(-1, 3))
+    wall = {**piece("t_wide", "building", "PlankWall03B"), "id": "w", "lo": [-300, -20, 0], "hi": [300, 20, 240]}
+    monkeypatch.setattr(interiors, "shell_cut_depth", lambda *a: 30.0)
+    post = lambda k, e: {**piece("t_cube", k, e, 0), "id": "a", "lo": [-20, -20, 0], "hi": [20, 20, 40]}   # noqa: E731
+    assert not interiors.bleeders([wall, post("static", "PlatformPillar01")]) and interiors.bleeders([wall, post("furniture", "Bed01")])
 
 
 def test_a_caller_that_asks_of_its_own_things_is_not_answered_for_others():

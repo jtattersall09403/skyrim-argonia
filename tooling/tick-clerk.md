@@ -19,8 +19,8 @@ version as `base_version` and mode patch; a conflict means read the version agai
 
 - Gallery (`gallery-`, pictures not on his page): `python3 tooling/gallery.py build --out <a new folder in the scratchpad>`,
   the files it prints, slug 1a67b75a-45cf-4e8a-9980-dbfc42eeee4f, `remove` as its remove.json has it.
-- Progress charts and board: `place-progress.json`, at the path the `places` reading prints, and `board.json`, by
-  `~/.argonia/scratch/board/pp-board.json`, slug 6e2b67f7-82be-4394-b96e-06113fae2e48.
+- Progress charts and board: `python3 tooling/projection.py --board-only --out <a new folder in the scratchpad>` makes
+  `board.json` and `place-progress.json` and prints where their file list is; slug 6e2b67f7-82be-4394-b96e-06113fae2e48.
 - Pages (`pages-`): `python3 tooling/pages.py owed`, publish what it prints, then `pages.py mark <page> --version <v>`.
 
 Where the client refuses to send a file, hand the line to the lead with the folder and the exact file list, so that he sends

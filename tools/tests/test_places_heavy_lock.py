@@ -114,6 +114,16 @@ def test_a_charge_is_the_largest_peak_of_the_kind_by_the_running_program(tmp_pat
         HL.record(tmp_path, "places draft check helstrom", gb * HL.GB)
     assert abs(HL.estimate(tmp_path, "places draft check helstrom") / HL.GB - 3.7) < 0.01
 
+
+def test_a_kind_whose_memory_was_cut_is_charged_from_its_last_runs_alone(tmp_path):
+    from tools.places import heavy_lock as HL
+    for gb in (3.4, 3.5, 3.5, 0.75):
+        HL.record(tmp_path, "pages.py owed", gb * HL.GB)
+    assert HL.admit_estimate(tmp_path, "pages.py owed") / HL.GB > 3
+    assert HL.cured(tmp_path, "pages.py owed") == [0.75]
+    assert abs(HL.admit_estimate(tmp_path, "pages.py owed") / HL.GB - 0.75) < 0.01
+
+
 def test_every_heavy_entry_point_takes_the_lock():
     """A verb of tools.places that runs our dotnet tools or opens a scene goes through the admission, whoever calls
     it (23:12: the shared test's bundle extract, 5.1 GB, and a footing check ran outside it)."""

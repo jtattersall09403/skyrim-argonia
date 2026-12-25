@@ -391,3 +391,16 @@ def test_the_clerk_hands_a_line_to_the_lead_who_alone_answers_it_and_his_own(tmp
     rc, out = T.C.close(lambda i: True, state=tmp_path, lead=True, live={"ledger": []}, now=12040.0)
     assert rc == 0 and "which of the two ways" in out and "what the room lacks" in out
     assert not T.C.lead_open(tmp_path) and not T.C.lead_late(12050.0, tmp_path) and T.C.lead_late(12040.0 + 5000, tmp_path)
+
+
+def test_a_done_event_stays_done_while_what_was_read_is_the_same(tmp_path):
+    """2026-12-25: a kill of 16:27Z and two quiet pull requests, each answered, were printed as owed again a tick later."""
+    pr = "PR 4 thorn-interior head {} {} min ago. QUIET {} min: read its session"
+    owed = lambda h, m: {"cloud": [pr.format(h, m, m)], "places": ["place Thorn: 87 of 90"],   # noqa: E731
+                         "jobs": ["killed for memory: 16:27Z pid4242 python 3.1 GB: cure it", f"long job: thorn-c5 running {m} min"]}
+    t = _tick(tmp_path, 1000.0, owed("abc1", 60))
+    T.C.record([x["id"] for x in t["items"]], tmp_path, evidence="read its log and its last words, and nothing is owed")
+    for n in (1, 2, 3):
+        t = _tick(tmp_path, 1000.0 + n * 1200, owed("abc1", 60 + n * 20))
+    assert [x["state"][:4] for x in t["items"]] == ["done", "OPEN", "done", "OPEN"]
+    assert _tick(tmp_path, 1000.0 + 4 * 1200, owed("def2", 3))["items"][0]["state"] == "OPEN"
