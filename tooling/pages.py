@@ -4,12 +4,13 @@
 A lane never publishes a page and its landing gate never checks one. After a landing pushes, it records which pages
 the new main is behind on (`owe`); the lead then runs, in the main tree:
 
-    python3 tooling/pages.py owed                      # builds each owed page once; prints what to publish and how
+    python3 tooling/pages.py owed --out DIR            # builds each owed page once; prints what to publish and how. DIR: a
+                                                       # folder of the session's scratchpad, from which publish_files sends
     (publish_files with the slug, base_version, files and remove it prints)
     python3 tooling/pages.py mark atlas --version <the version the publish answered>
     python3 tooling/pages.py mark explorer --version <...>
 
-`owed` freezes what it built: the changed files are copied to ~/.argonia/scratch/pages/<page>/, and the build's record
+`owed` freezes what it built: the changed files are copied to DIR/<page>/ (~/.argonia/scratch/pages/ without --out), and the build's record
 holds every file's sha256 and the hash of the sources it was built from. A publish over the base_version it prints is
 accepted by the server only when nobody published in between, so its answer proves the page is the last one marked with
 these files over it: nothing served has to be listed. `mark` records that build. Where main moved meanwhile the mark
@@ -100,7 +101,7 @@ def sources_hash(page: str) -> str:
     return (atlas_state if page == "atlas" else story_explorer).sources_hash()
 
 
-def cmd_owed() -> int:
+def cmd_owed(out: Path | None = None) -> int:
     now = owe(REPO)
     if not now:
         print("pages: nothing owed")
@@ -114,7 +115,7 @@ def cmd_owed() -> int:
         built, last = files(page), _load(BUILT).get(page, {})
         changed = [p for p in built if last.get(p) != built[p]]
         gone = sorted(set(last) - set(built))
-        d, stage = REPO / PAGES[page]["out"], STAGE / page
+        d, stage = REPO / PAGES[page]["out"], (out or STAGE).resolve() / page
         shutil.rmtree(stage, ignore_errors=True)
         for p in changed:             # frozen: a later build of the same folder never changes what is published
             (stage / p).parent.mkdir(parents=True, exist_ok=True)
@@ -122,7 +123,7 @@ def cmd_owed() -> int:
             built[p] = hashlib.sha256((stage / p).read_bytes()).hexdigest()
         rec = _load(record_path(page))
         b = _load(BUILDS)
-        b[page] = {"hash": was, "files": built, "base": rec.get("version")}
+        b[page] = {"hash": was, "files": built, "base": rec.get("version"), "stage": str(stage)}
         _save(BUILDS, b)
         if not changed and not gone:
             print(f"{page}: the page is the published one to the byte; marked with nothing to publish")
@@ -160,7 +161,7 @@ def cmd_mark(page: str, version: str | None) -> int:
     left = _load(BUILDS)
     left.pop(page)
     _save(BUILDS, left)
-    shutil.rmtree(STAGE / page, ignore_errors=True)
+    shutil.rmtree(made.get("stage") or STAGE / page, ignore_errors=True)
     again = page in owe(REPO)
     print(f"{page}: marked as built from {made['hash']}" + ("; main has moved since, so it is owed again" if again else ""))
     rel = path.relative_to(REPO).as_posix()
@@ -177,7 +178,7 @@ def main(argv: list[str]) -> int:
         print("pages owed: " + (", ".join(sorted(now)) or "none"))
         return 0
     if cmd == "owed":
-        return cmd_owed()
+        return cmd_owed(Path(argv[argv.index("--out") + 1]) if "--out" in argv[:-1] else None)
     if cmd == "mark" and len(argv) >= 2 and argv[1] in PAGES:
         return cmd_mark(argv[1], argv[argv.index("--version") + 1] if "--version" in argv[:-1] else None)
     if cmd == "status":

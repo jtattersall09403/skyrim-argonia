@@ -171,3 +171,30 @@ def test_a_change_of_the_stock_source_alone_reaches_the_stock_rules_and_no_other
     assert L.run("p", "base", r, scoped) == 1
     out = capsys.readouterr().out
     assert "FAIL stock never: trader p.a: new" in out and "main's: stock ceiling" in out and "FAIL stock ceiling" not in out
+
+
+def test_a_room_not_changed_since_is_not_judged_again_and_each_is_judged_alone(tmp_path, monkeypatch):
+    """2026-12-25: a cure in Gideon alone judged eight places again, 40 minutes; a 22 s check held 3 GB of the places before it."""
+    from tools.places import lanecheck as LC
+    from tools.places.draft import check as dcheck
+    from tools.places.draft import rowcache
+    monkeypatch.setattr(rowcache, "_volatile", lambda p: "said" in p or "/rows" in p)     # a test's files lie under /tmp
+    monkeypatch.setenv("ARGONIA_DRAFT_ROWS", str(tmp_path / "rows"))
+    monkeypatch.delenv("ARGONIA_DRAFT_NOCACHE", raising=False)
+    monkeypatch.delenv("ARGONIA_ROWCACHE_VERIFY", raising=False)
+    for n in "AB":
+        (tmp_path / n).write_text("one")
+    said = tmp_path / "said"
+
+    def scoped(pid, names, spaces=None, places=None):
+        room = next(iter(spaces))
+        with said.open("a") as f:
+            f.write(room)
+        return [f"{room} {(tmp_path / room).read_text()}"]
+    monkeypatch.setattr(dcheck, "scoped", scoped)
+    assert LC.alone("p", {"rooms"}, spaces={"A", "B"}) == ["A one", "B one"] == LC.alone("p", {"rooms"}, spaces={"A", "B"})
+    assert said.read_text() == "AB"
+    (tmp_path / "B").write_text("three")
+    assert LC.alone("p", {"rooms"}, spaces={"A", "B"}) == ["A one", "B three"] and said.read_text() == "ABB"
+    LC.alone("p", {"rooms"}, spaces={"A"}, places=tmp_path)
+    assert said.read_text() == "ABBA"                                        # another tree's is never kept

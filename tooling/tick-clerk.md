@@ -21,10 +21,11 @@ version as `base_version` and mode patch; a conflict means read the version agai
   the files it prints, slug 1a67b75a-45cf-4e8a-9980-dbfc42eeee4f, `remove` as its remove.json has it.
 - Progress charts and board: `python3 tooling/projection.py --board-only --out <a new folder in the scratchpad>` makes
   `board.json` and `place-progress.json` and prints where their file list is; slug 6e2b67f7-82be-4394-b96e-06113fae2e48.
-- Pages (`pages-`): `python3 tooling/pages.py owed`, publish what it prints, then `pages.py mark <page> --version <v>`.
+- Pages (`pages-`): `python3 tooling/pages.py owed --out <a new folder in the scratchpad>`, publish what it prints, then
+  `pages.py mark <page> --version <v>`.
 
-Where the client refuses to send a file, hand the line to the lead with the folder and the exact file list, so that he sends
-it in one call; never move the file about to get it past the refusal.
+A page is sent from the session's scratchpad, so each is built into it, as above. Where a file is refused all the same, hand
+the line to the lead with the exact file list.
 
 ## 3. Commit the tick's rows
 
@@ -60,4 +61,4 @@ order nothing built or changed, rule on nothing, and never post to the owner.
 
 `python3 tooling/tick_readings.py close` lists each line still open: answer it and run it again until it prints REPLY. A line
 that truly cannot be answered is `close --cannot <id> --why "<one sentence>"`. Your report is what it prints under REPLY and
-nothing else. Delete the scratch folder you made.
+nothing else. Delete the scratch folders you made.

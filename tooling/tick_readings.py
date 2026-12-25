@@ -404,7 +404,7 @@ def duty_pages() -> tuple[list[str], list[str], list[str]]:
     if rc:
         raise RuntimeError(out[-200:])
     behind = out.rsplit("pages owed: ", 1)[-1].strip()
-    owed = [] if behind == "none" else [f"{p}: the published page is behind main (the lead: python3 tooling/pages.py owed, "
+    owed = [] if behind == "none" else [f"{p}: the published page is behind main (the lead: python3 tooling/pages.py owed --out <a new folder in the scratchpad>, "
                                         "publish, mark)" for p in behind.split(", ")]
     return owed or ["every page as main has it"], owed, []
 

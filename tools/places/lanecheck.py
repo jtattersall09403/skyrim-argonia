@@ -383,6 +383,36 @@ def kw(rule: str, spaces: set[str] | None, rows: set[str] | None, rooms: set[str
     return {"spaces": spaces} if rule == "doors" else {"rows": rows} if rule in ("floating", "ways", "signs", "seat") else {}
 
 
+def _judge(pid: str, rule: str, kept: bool, words: dict) -> list[str]:
+    from tools.places import edits
+    from tools.places.draft import check as dcheck
+    from tools.places.draft import io, rowcache
+    io.READ_ONLY = True         # one parse a bundle
+    edits.PEOPLE_LAZY = True    # read-only: every scene shares the run's one read of the place files
+
+    def judge():
+        return dcheck.scoped(pid, {rule}, **words)
+    room = "-".join(sorted(words["spaces"])) if rule == "rooms" else ""
+    args = {k: sorted(v) if v is not None else None for k, v in words.items() if k in ("spaces", "rows")}
+    return rowcache.cached(f"lane-{rule}/{pid}{'.' + room if room else ''}", judge, args) if kept else judge()
+
+
+def alone(pid: str, names: set[str], **words) -> list[str]:
+    """Each rule judged in a process of its own, `rooms` a room at a time, and its findings kept by what it read and ran:
+    after a cure in one room of one place only that room is judged again, and what a rule held is gone before the next.
+    A process of its own because a file already in memory is not seen to be read. A tree given (`places`, the merge
+    base's temporary copy) is judged and not kept."""
+    from concurrent.futures import ProcessPoolExecutor
+    from multiprocessing import get_context
+    out = []
+    for rule in sorted(names):
+        parts = [{**words, "spaces": {s}} for s in sorted(words["spaces"])] if rule == "rooms" and words.get("spaces") is not None else [words]
+        for w in parts:
+            with ProcessPoolExecutor(1, mp_context=get_context("fork")) as one:
+                out += one.submit(_judge, pid, rule, "places" not in words, w).result()
+    return out
+
+
 def run(pid: str, base: str = "origin/main", repo: Path = ROOT, scoped=None) -> int:
     t0 = time.time()
     mb = merge_base(base, repo)
@@ -399,12 +429,7 @@ def run(pid: str, base: str = "origin/main", repo: Path = ROOT, scoped=None) -> 
         ids |= land_refs(pid, mb, repo)   # a land change reaches the refs on its moved vertices, judged as changed rows
     spaces = None if any(rules_reached([f]) == set(ALL) for f in files) else door_spaces(pid, mb, files, repo)
     if scoped is None:
-        from tools.places.draft import check as dcheck
-        from tools.places.draft import io
-        io.READ_ONLY = True   # one parse a bundle for both runs
-        from tools.places import edits
-        edits.PEOPLE_LAZY = True   # read-only: every scene shares the run's one read of the place files
-        scoped = dcheck.scoped
+        scoped = alone
     head: list[str] = []
     by_rule: dict[str, list[str]] = {}
     took = []

@@ -69,10 +69,13 @@ def test_a_moving_main_never_voids_a_mark_and_the_page_is_owed_again(tree, tmp_p
     assert pages.main(["mark", "atlas", "--version", "v2"]) == 0
     assert (rec(tree)["published_hash"], rec(tree)["version"]) == ("one", "v2")
     assert "owed again" in capsys.readouterr().out and pages.main(["status"]) == 1
-    assert pages.main(["owed"]) == 0
+    pad = tmp_path / "scratchpad"
+    assert pages.main(["owed", "--out", str(pad)]) == 0                     # where publish_files may send from
     out = capsys.readouterr().out
+    assert str(pad / "atlas/index.html") in out and (pad / "atlas/index.html").read_text() == "two"
     assert "over base_version v2 (1 changed of 2 files)" in out and "same.json" not in out
     assert pages.main(["mark", "atlas", "--version", "v3"]) == 0 and pages.main(["status"]) == 0
+    assert not (pad / "atlas").exists()
 
 
 def test_a_mark_needs_a_build_and_the_new_version(tree):
