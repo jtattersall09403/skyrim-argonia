@@ -158,3 +158,57 @@ def test_a_room_done_is_let_go():
     from tools.places.placing import rooms, scene
     scene._LOOK["room"] = use_space._FLOOR["room"] = 1
     assert rooms.forget() > 10_000 and not scene._LOOK and not use_space._FLOOR
+
+
+def test_a_long_table_kept_on_disk_reads_as_the_dict_it_was(tmp_path, monkeypatch):
+    from tools.places import cold
+    monkeypatch.setattr(cold, "ROOT", tmp_path)
+    monkeypatch.setattr(cold, "_on", False)
+    whole = {f"Skyrim.esm:{n:06X}": {"n": n, "at": (n, 0.1), "said": "é" * (n % 5)} for n in range(3000, 0, -1)}
+    assert cold.opened("t", 1, lambda: whole) is whole          # a program that goes over most of a table holds it whole
+    cold.using()
+    got = cold.opened("t", 1, lambda: whole)
+    assert isinstance(got, cold.Cold) and list(got) == list(whole) and list(got.items()) == list(whole.items()) and dict(got) == whole
+    assert got.get("none") is None and "none" not in got and got["Skyrim.esm:00000A"] is got["Skyrim.esm:00000A"]
+    assert cold.opened("t", 1, None)["Skyrim.esm:000001"]["at"] == (1, 0.1)          # kept: not made again
+    assert len(cold.opened("t", 2, lambda: {"a": 1})) == 1                            # made from something else: made again
+    assert not cold.opened("t", 3, dict)
+
+
+def test_a_room_read_again_with_other_things_in_it_keeps_its_walls(monkeypatch):
+    from tools.places.placing import scene, space
+    shell = np.concatenate([grid(-3, -3, 3, 3, 0.0, 0.5), wall(3, -3, 3, 0, 2.5, 0.5)])
+    chest = shape.box_tris([0, 0, 0], [1, 0.5, 0.5])
+    was = space.Space(scene.synthetic(shell, {"chest": chest}))
+    again = space.Space(scene.synthetic(shell.copy()), was=was)
+    assert again.survey is was.survey and again.fab is was.fab and again._cells is was._cells and not again.standing and was.standing
+    fresh = space.Space(scene.synthetic(shell))
+    assert len(fresh.near([2, 2, 0], [3, 3, 1])) == len(again.near([2, 2, 0], [3, 3, 1]))
+    assert space.Space(scene.synthetic(shell + 0.01), was=was).survey is not was.survey
+    assert space.Space(scene.synthetic(shell, marks={"arrival": [1.0, 0.0, 0.0]}), was=was).survey is not was.survey
+
+
+def test_code_that_lays_a_room_as_it_did_does_not_make_it_stale(monkeypatch, tmp_path):
+    import hashlib
+    import json
+
+    from tools.places.placing import rooms
+    (tmp_path / "space.py").write_bytes(b"new")
+    git = hashlib.sha1(b"blob 3\0new").hexdigest()
+    monkeypatch.setattr(rooms, "HERE", tmp_path)
+    monkeypatch.setattr(rooms.subprocess, "run", lambda cmd, **k: type("R", (), dict(returncode=0, stdout=b"old " + cmd[-1].encode())))
+    (tmp_path / "as_before.json").write_text(json.dumps({"space.py": [git, "blob0"]}))
+    assert rooms._code(tmp_path / "space.py") == b"old blob0"
+    (tmp_path / "space.py").write_bytes(b"newer")
+    assert rooms._code(tmp_path / "space.py") == b"newer" and rooms._code(tmp_path / "gone.py") == b"-"
+
+
+def test_a_free_bed_is_told_by_the_walls_that_come_near_it():
+    register("shell2.nif", np.concatenate([grid(-1200, -1200, 1200, 1200, 0.0), wall(100, -1200, 1200, 0, 300)]))
+    register("bed2.nif", shape.box_tris([-40, -80, 0], [40, 80, 30]))
+
+    def said(x, *more):
+        ps = [dict(piece("shell", "shell2.nif", kind="building"), edid="Room"), *(dict(piece(f"bed{n}", "bed2.nif", (q, 0, 0)), edid="CommonBed01") for n, q in enumerate((x, *more)))]
+        return [(r["id"], r["dist"]) for r in interiors.blocking(ps) if r["rule"] == "free"]
+    assert said(50) == [] and [i for i, _ in said(-400)] == ["bed0"] and [i for i, _ in said(50, -400)] == ["bed1"]
+    assert said(-400)[0][1] == said(-400, 50)[0][1] == said(-400, -300)[0][1]

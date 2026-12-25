@@ -19,6 +19,8 @@ import os
 import threading
 from pathlib import Path
 
+from tools.places import cold
+
 HOME = Path.home()
 STACK = Path(os.environ.get("ARGONIA_STACK", HOME / ".argonia" / "stack"))
 DATA = Path(os.environ.get("ARGONIA_DATA", HOME / "games" / "skyrimse" / "Data"))
@@ -58,6 +60,23 @@ def _decompress(arc, key: str) -> bytes:
     return zlib.decompress(body)
 
 
+class Listed:
+    """An archive whose list is a kept table (tools/places/cold.py): what a reader here asks of one."""
+
+    def __init__(self, p: Path):
+        from tools.navmesh import bsa
+        self.read = bsa.local(p)
+        magic, self.version, _, self.flags, *_ = bsa.HEADER.unpack(self.read(0, bsa.HEADER.size))
+        if magic != b"BSA\0" or self.version not in bsa.FOLDER:
+            raise ValueError(f"not an SSE/LE BSA ({magic!r}, version {self.version})")
+        self.files = cold.opened("archive-" + p.stem, cold.stat_of(p), lambda: bsa.Archive(self.read).files)
+
+
+def _archive(p: Path):
+    from tools.navmesh import bsa
+    return Listed(p) if cold.used() else bsa.Archive(bsa.local(p))
+
+
 def remade(derived: Path = DERIVED) -> None:
     """Said by whatever writes models or textures into a derived folder, once they are all there: every reader that is
     running looks again (a look's server that had met a model before it was made showed its stand-in for good)."""
@@ -72,8 +91,8 @@ class Resolver:
                  derived: Path | None = DERIVED):
         self.stack, self.data, self.asset_mods, self.derived = stack, data, asset_mods, derived
         rec = stack / f"installed-{profile}.json"
-        self.loose: dict[str, str] = ({k.replace("/", "\\").lower(): v[0] for k, v in json.loads(rec.read_text())["files"].items()}
-                                      if rec.exists() else {})
+        self.loose: dict[str, str] = cold.opened("loose", cold.stat_of(rec), lambda: {
+            k.replace("/", "\\").lower(): v[0] for k, v in json.loads(rec.read_text())["files"].items()}) if rec.exists() else {}
         ml = stack / "MO2" / "profiles" / profile / "modlist.txt"
         self.order = [ln[1:].strip() for ln in ml.read_text(errors="replace").splitlines() if ln.startswith("+")] if ml.exists() else []
         self._dirs: dict[Path, dict[str, str]] = {}
@@ -159,13 +178,12 @@ class Resolver:
     def archives(self):
         with self._lock:
             if self._arcs is None:
-                from tools.navmesh import bsa
                 mods = self.stack / "MO2" / "mods"
                 paths = [p for m in self.order for p in sorted((mods / m).glob("*.bsa"))] + sorted(self.data.glob("*.bsa"))
                 arcs = []
                 for p in paths:
                     try:
-                        arcs.append((p.name, bsa.Archive(bsa.local(p))))
+                        arcs.append((p.name, _archive(p)))
                     except (ValueError, OSError):
                         continue
                 self._arcs = arcs

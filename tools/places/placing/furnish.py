@@ -974,6 +974,7 @@ def take(place: str, room: str, folder: Path, out: Path, sheet: bool = True, eye
     holds = {r["id"]: dict(ref=layout.ref_id(room, r["id"]), **{k: r.get(k) for k in ("piece", "owner", "contents", "lock", "why")}, give=r["id"] == "give-chest")
              for r in rows if r.get("role") == "container" and by.get(r["id"], {}).get("result") == "PLACED"}
     holds.update({f"{at}~0.0.0": dict(ref=layout.ref_id(room, f"{at}~0.0.0"), item=b, on=at, give=True) for at, b in books.items() if by.get(f"{at}~0.0.0", {}).get("result") == "PLACED"})
+    sp = world = walls = tops = had = None          # the room is read again as the place files will hold it: never two at once
     much = density.of_run(place, room, out)
     under, thin = fuller.below(much, aim) if much else ([], [])
     thin = [w for w in thin if "floor covered" in w or "walls used" in w] if furnish.get("kind") not in WILD else []

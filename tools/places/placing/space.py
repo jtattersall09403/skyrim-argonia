@@ -70,16 +70,23 @@ def _way_at(lab: np.ndarray, c, near: int = 9) -> int:
 
 
 class Space:
-    def __init__(self, scene, survey: Survey | None = None):
+    def __init__(self, scene, survey: Survey | None = None, was: "Space | None" = None):
+        """`was`: the same room as it was read before, with other things standing in it: its walls are surveyed once."""
         self.scene = scene
         from .scene import stairs
         self.stair_ends = {f"the {w} of {k}": [float(x) for x in v[n][:3]] for k, v in stairs(scene.programme).items() for w, n in (("foot", 0), ("head", -1))}
-        self.survey = survey or Survey(scene.fabric, scene.fabric_solid, {**scene.marks, **self.stair_ends})
-        fab = scene.fabric if scene.fabric_solid is None else np.concatenate((scene.fabric, scene.fabric_solid))
-        self.fab = np.asarray(fab, float)
-        self.fab_lo, self.fab_hi = (self.fab.min(1), self.fab.max(1)) if len(self.fab) else (np.zeros((0, 3)),) * 2
-        self._buckets()
-        self.fab_rays: Rays = self.survey.rays if len(self.fab) else Rays(self.fab)
+        marks = {**scene.marks, **self.stair_ends}
+        if was is not None and survey is None and self._same_walls(was, marks):
+            for k in ("survey", "fab", "fab_lo", "fab_hi", "fab_rays", "_cell", "_org", "_big", "_cells"):
+                setattr(self, k, getattr(was, k))
+            scene.fabric, scene.fabric_solid = was.scene.fabric, was.scene.fabric_solid
+        else:
+            self.survey = survey or Survey(scene.fabric, scene.fabric_solid, marks)
+            fab = scene.fabric if scene.fabric_solid is None else np.concatenate((scene.fabric, scene.fabric_solid))
+            self.fab = np.asarray(fab, float)
+            self.fab_lo, self.fab_hi = (self.fab.min(1), self.fab.max(1)) if len(self.fab) else (np.zeros((0, 3)),) * 2
+            self._buckets()
+            self.fab_rays: Rays = self.survey.rays if len(self.fab) else Rays(self.fab)
         self.standing = {p.id: Posed(Body.measure(p.name, p.render), (0, 0, 0), 0.0, p.id) for p in scene.pieces}
         self._reached = self._ground = None
         self._panes = None
@@ -93,6 +100,13 @@ class Space:
             if fl else np.zeros((0, 3))
         self._people()
         self.kept.extend(scene.kept)
+
+    def _same_walls(self, was: "Space", marks: dict) -> bool:
+        """The fabric of `was` triangle for triangle, and its people at the same spots: all a survey is read from."""
+        def same(a, b):
+            return a is b or (a is not None and b is not None and np.array_equal(a, b))
+        return {k: [float(x) for x in v[:3]] for k, v in marks.items()} == was.survey.marks \
+            and same(self.scene.fabric, was.scene.fabric) and same(self.scene.fabric_solid, was.scene.fabric_solid)
 
     def _buckets(self, cell: float = 1.0):
         """The fabric's triangles by the metre cells they reach into, so a thing asks only of those near it."""

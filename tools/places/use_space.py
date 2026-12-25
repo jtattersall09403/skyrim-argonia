@@ -214,8 +214,11 @@ def _floor_tris(q: dict) -> tuple:
         if T is None:
             got = np.zeros((0, 3, 3))
         else:
-            n = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0])
-            got = T[np.abs(n[:, 2]) > FLAT * np.maximum(np.linalg.norm(n, axis=1), 1e-9)]
+            flat = [T[:0]]
+            for t in (T[i:i + 50_000] for i in range(0, len(T), 50_000)):       # a room's shell is half a million triangles
+                n = np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0])
+                flat.append(t[np.abs(n[:, 2]) > FLAT * np.maximum(np.linalg.norm(n, axis=1), 1e-9)])
+            got = np.concatenate(flat)
         got = (got, got.min(1), got.max(1)) if len(got) else (got, np.zeros((0, 3)), np.zeros((0, 3)))
         if len(_FLOOR) > 5000:
             _FLOOR.clear()

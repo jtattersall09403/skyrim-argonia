@@ -23,7 +23,7 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
-from tools.places import kit_table, neighbour_land
+from tools.places import cold, kit_table, neighbour_land
 
 ROOT = Path(__file__).resolve().parents[2]
 PLACES = Path(os.environ.get("PLACES_DIR") or ROOT / "newworld" / "places")   # the look audit points it at its golden scene
@@ -56,23 +56,40 @@ def read_bundles(root: Path = ROOT) -> Path:
 _catalogue: dict = {}
 
 
+def _sha(f: Path) -> str:
+    try:
+        return hashlib.sha1(f.read_bytes()).hexdigest()
+    except OSError:
+        return "none"
+
+
+def _every_row(p: Path, own: list) -> dict:
+    """The catalogue's rows by key, with our own bases, the world file's copies and the lights."""
+    rows = one_spelling({r["key"]: r for r in jsonl(p)})
+    if rows:   # our own bases as the code has them now, so a base of ours added since the catalogue was built is known
+        from tools.places.assets.catalogue import descriptor, kind
+        for b in own:
+            if b["key"] not in rows or any(b.get(f) != rows[b["key"]].get(f) for f in ("alt_tex", "model", "bounds")):
+                b.update(nordic=False, kind=kind(b), source="argonia", has_model=True, text=descriptor(b, "Argonia"))
+                rows[b["key"]] = b
+        rows.update(world_copies(rows))
+        for r in jsonl(p.with_name("lights.jsonl")):   # the lights have no model and stand in a list of their own
+            rows.setdefault(r["key"], r)
+    return rows
+
+
 def catalogue(path: Path | None = None) -> dict:
     """The asset catalogue indexed by key, read once per file change (39,280 rows)."""
     p = Path(path or os.environ.get("PLACES_CATALOGUE") or CATALOGUE)
     m = p.stat().st_mtime_ns if p.exists() else None
     if _catalogue.get("at") != (str(p), m):
         _catalogue.clear()
-        rows = one_spelling({r["key"]: r for r in jsonl(p)})
-        if rows:   # our own bases as the code has them now, so a base of ours added since the catalogue was built is known
-            from tools.places.assets.catalogue import descriptor, kind
+        own: list = []
+        if m is not None:
             from tools.places.own_bases import own_rows
-            for b in own_rows():
-                if b["key"] not in rows or any(b.get(f) != rows[b["key"]].get(f) for f in ("alt_tex", "model", "bounds")):
-                    b.update(nordic=False, kind=kind(b), source="argonia", has_model=True, text=descriptor(b, "Argonia"))
-                    rows[b["key"]] = b
-            rows.update(world_copies(rows))
-            for r in jsonl(p.with_name("lights.jsonl")):   # the lights have no model and stand in a list of their own
-                rows.setdefault(r["key"], r)
+            own = own_rows()
+        rows = cold.opened("catalogue", (cold.stat_of(p, p.with_name("lights.jsonl")), _sha(WORLD_FORMIDS), hashlib.sha1(repr(own).encode()).hexdigest(),
+                                         [_sha(ROOT / f) for f in ("tools/places/draft_bundle.py", "tools/places/assets/catalogue.py")]), lambda: _every_row(p, own))
         _catalogue.update(at=(str(p), m), rows=rows)
     return _catalogue["rows"]
 

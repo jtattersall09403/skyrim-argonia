@@ -214,7 +214,8 @@ def gives_way(cut_by: dict, rows: dict) -> dict:
 
 
 def place_layout(place: str, room: str, lay: dict, out: Path | None = None, proof: bool = True, *, after=None, beside=(), read=None) -> dict:
-    """`read`: the room as the caller has read it already ((its Space, what it was read without)), taken where it is the same room."""
+    """`read`: the room as the caller has read it already ((its Space, what it was read without)), taken where it is the same room, and its walls
+    where only what stands in it differs."""
     from tools.places import layout
     from tools.places.look.verbs import _filed
     from tools.places.ware import key_of as ware_key
@@ -246,7 +247,7 @@ def place_layout(place: str, room: str, lay: dict, out: Path | None = None, proo
     sc = outdoors.gather(place, lay, session, without=without) if out_ else read[0].scene if same else \
         scene.gather(place, room, session, without=without, his=bool(lay.get("his")))
     t1 = time.time()
-    sp = outdoors.read(sc) if out_ else read[0] if same else Space(sc)
+    sp = outdoors.read(sc) if out_ else read[0] if same else Space(sc, was=read[0] if read else None)
     lost = sp.name_faces(lay.get("faces"))
     t2 = time.time()
     bodies, meas, wrong = bodies_of(things, seen)

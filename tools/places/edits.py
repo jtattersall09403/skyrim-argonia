@@ -83,8 +83,9 @@ def _veg_key(it):
     return (it["base"], tuple(_r1(v) for v in it["pos"]))
 
 
-def canonical(files: dict) -> dict:
-    out = copy.deepcopy(files)
+def canonical(files: dict, own: bool = False) -> dict:
+    """`own`: the files are the caller's alone, just read, and are put in order as they are, not a copy of them."""
+    out = files if own else copy.deepcopy(files)
     out.setdefault("place", {})
     out.setdefault("spaces", {})
     for sp in out["spaces"].values():
@@ -1239,8 +1240,8 @@ def _load_lazy(root: Path, sources: Path | None, share: bool = False) -> dict:
                                     "space": json.loads(sj.read_text()) if sj.exists() else None}
     for k in ("clear", "land", "paths", "walk", "paint"):
         files[k] = _jsonl(root / f"{k}.jsonl")
-    base = canonical(files)
-    _LAZY_BASE[str(root)] = (stamp, copy.deepcopy(base))
+    base = canonical(files, own=True)
+    _LAZY_BASE[str(root)] = (stamp, base if share else copy.deepcopy(base))
     return _lazy_rows(root, base, srcs)
 
 

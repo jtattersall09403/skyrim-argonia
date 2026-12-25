@@ -1062,10 +1062,11 @@ def _seg_dist(P, A, B):
     return np.linalg.norm(P[:, None, :] - X, axis=2)
 
 
-def _seg_dist_min(P, A, B, pairs: int = 1 << 20) -> float:
+def _seg_dist_min(P, A, B, pairs: int = 1 << 16) -> float:
     """The least plan distance from points P (n, 2) to segments A->B (m, 2), read in slices of about `pairs` point and
     segment pairs: the same number as _seg_dist(P, A, B).min() without its (n, m, 2) arrays, which for a detailed bed
-    beside a carried room's walls reached 8.5 GB (Helstrom 01ArgonianHouseinside.8, 2026-12-15)."""
+    beside a carried room's walls reached 8.5 GB (Helstrom 01ArgonianHouseinside.8, 2026-12-15).
+    A slice lies in the processor's cache: a million pairs a slice took 100 MB and twice as long."""
     if not len(P) or not len(A):
         return math.inf
     step = max(1, pairs // len(A))
@@ -1229,7 +1230,10 @@ def blocking(pieces: list[dict], arrivals=(), mine: set | None = None, tris=None
     # a bed's wall is judged for the beds the stroke moved (with `mine`) or every bed (without): a cupboard put
     # down leaves another bed's wall where it was, and reading every wall for it cost 21 s a judge (2026-12-20)
     beds = [p for p in pieces if bed(p) and (mine is None or p["id"] in mine)]
-    walls = []
+    walls, stands = [], False
+    # only the walls that come within BED_WALL of some bed, about its height, are held
+    at = [t.reshape(-1, 3) for t in map(T, beds) if t is not None]
+    reach = (np.min([q.min(0) for q in at], 0) - [BED_WALL, BED_WALL, 0], np.max([q.max(0) for q in at], 0) + [BED_WALL, BED_WALL, 120]) if at else (np.zeros(3), np.zeros(3))
     solid = [p for p in pieces if p.get("m") is not None and p.get("model") is not None and p.get("kind") in ("building", "static")]
     for p in solid if beds else ():
         if WALL_NOT.search(name(p)) or bed(p) or furniture_like(p):
@@ -1237,13 +1241,14 @@ def blocking(pieces: list[dict], arrivals=(), mine: set | None = None, tris=None
         t = T(p)
         if t is None:
             continue
-        N = np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0])
-        n = np.linalg.norm(N, axis=1)
-        up = np.abs(N[:, 2]) / np.maximum(n, 1e-9)
-        v = t[(n > 1e-6) & (up < 0.5)]
-        if len(v):
-            walls.append(v)
-    W = np.concatenate(walls) if walls else None
+        for v in (t[i:i + 50_000] for i in range(0, len(t), 50_000)):       # a room's shell is half a million triangles
+            N = np.cross(v[:, 1] - v[:, 0], v[:, 2] - v[:, 0])
+            n = np.linalg.norm(N, axis=1)
+            v = v[(n > 1e-6) & (np.abs(N[:, 2]) / np.maximum(n, 1e-9) < 0.5)]
+            if len(v):
+                stands = True
+                walls.append(v[((v.max(1) >= reach[0]) & (v.min(1) <= reach[1])).all(1)])
+    W = np.concatenate(walls) if stands else None
     for p in beds:
         t = T(p)
         if t is None or W is None:

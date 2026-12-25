@@ -111,10 +111,16 @@ def main(argv: list[str]) -> int:
         from . import rooms
         return rooms.batch(rest)
     if verb == "furnish":
+        from tools.places import cold
+
         from . import furnish
+        cold.using()
         return furnish.main(rest)
     if verb == "space":
+        from tools.places import cold
+
         from . import open_air
+        cold.using()
         return open_air.main(rest)
     if verb == "table":
         from . import table

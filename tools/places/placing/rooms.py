@@ -11,6 +11,8 @@ written by the next run. What each came to is a line of `rooms.jsonl` in the run
 """
 from __future__ import annotations
 
+import contextlib
+import ctypes
 import hashlib
 import json
 import subprocess
@@ -29,12 +31,24 @@ CODE = ("furnish.py", "gives.py", "hung.py", "hung.json", "shelving.py", "scene.
 SIZE = (1280, 930)       # a still less the strip of text at its foot
 
 
+def _code(f: Path) -> bytes:
+    """A file of the code as the rooms' stamps read it. One changed only in what it costs, which lays every room as it did,
+    answers as the version before it (as_before.json: {file: [its git blob now, the blob it lays rooms like]}), so no city
+    is placed again for it; the next change to the file ends that."""
+    said = f.read_bytes() if f.exists() else b"-"
+    now, was = json.loads((HERE / "as_before.json").read_text()).get(f.name, (None, None))
+    if now and hashlib.sha1(b"blob %d\0" % len(said) + said).hexdigest() == now:
+        got = subprocess.run(["git", "-C", str(HERE), "cat-file", "blob", was], capture_output=True)
+        return got.stdout if got.returncode == 0 else said
+    return said
+
+
 def stamp(folder: Path, place: str | None = None) -> str:
     """What the room's pictures follow from: its three files, what it gives the player, and the code and lists that lay it."""
     h, code = hashlib.sha1(), hashlib.sha1()
     for q, of in ((h, [folder / n for n in READ]), (code, [HERE / n for n in CODE])):
         for f in of:
-            said = f.read_bytes() if f.exists() else b"-"
+            said = _code(f) if q is code else f.read_bytes() if f.exists() else b"-"
             if f.name == "room.json" and said.startswith(b"{"):         # what the shell cost to make, and what it gives (told by the place's own record), place nothing
                 said = json.dumps({k: v for k, v in json.loads(said).items() if k not in ("cost", "gives")}, sort_keys=True).encode()
             q.update(said)
@@ -116,6 +130,8 @@ def forget() -> int:
         if name in sys.modules:
             getattr(sys.modules[name], of).clear()
     gc.collect()
+    with contextlib.suppress(OSError, AttributeError):      # what was freed goes back to the machine: a quarter of a gigabyte a room
+        ctypes.CDLL(None).malloc_trim(0)
     said = dict(q.split(":", 1) for q in Path("/proc/self/status").read_text().splitlines() if ":" in q)
     return sum(int(said.get(k, "0").split()[0]) for k in ("VmRSS", "VmSwap"))
 
@@ -124,6 +140,9 @@ def batch(argv: list) -> int:
     """The placing pass, one process for a whole city: a model's triangles are read once for all its rooms. Says `@@ <room>`
     as each is done; a room that breaks says why and the rest go on. `--eyes A,B`: rooms whose views are found too."""
     import traceback
+
+    from tools.places import cold
+    cold.using()
     place, src, base = argv[0], Path(_of(argv, "--from")), Path(_of(argv, "--base"))
     draft, eyes = _of(argv, "--draft"), set((_of(argv, "--eyes") or "").split(","))
     for room in _of(argv, "--rooms").split(","):

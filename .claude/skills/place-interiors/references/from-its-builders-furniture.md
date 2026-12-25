@@ -26,8 +26,11 @@ The second draws the rooms a reader will look at (`all`, or the ones listed) wit
 and hangs them in the gallery with a caption that counts what the picture shows. A room whose files and code are as they
 were is passed over. With `--keep` a room in the place files stays as it stands unless its own three files or what it gives
 the player changed: use it for every run after a city's first, and take the rooms a cure of the code reaches by name
-(`--rooms A,B --again`). `--at-once 2` places two rooms side by side. The measure is processor seconds a room, in each
-room's `taken.json` (`parts`): one far over the others is asked why before the next city. One city at a time.
+(`--rooms A,B --again`). `--at-once 2` places two rooms side by side, each run let in by the machine's admission when there is room for it; runs
+of several cities share the catalogue and the archives' lists on disk, so they may go side by side too. The measure is processor
+seconds a room, in each room's `taken.json` (`parts`): one far over the others is asked why before the next city. A change to
+the placing code that lays every room as before is written in `placing/as_before.json` (each file's git blob now and the blob
+it lays rooms like), proved by one room's `ops.json` before and after, so no city is placed again for it.
 One room alone is `placing furnish <place> <room> --from <its folder>`; one space is `placing space <place> <space>
 --from <its folder> --draft <ProjectDraft>`. A stock row belongs to a chest that stands in the place's files: rooms
 are written first, their chests' rows after them, and both go in one commit with nothing of the place's files left out or
