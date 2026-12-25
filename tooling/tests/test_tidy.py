@@ -1,5 +1,6 @@
 """tooling/tidy.py: a lane worktree goes only when its content is on main, compared by content; the bucket keeps
 what is referenced or newest; a job's spool goes only once the job has ended and aged."""
+import json
 import os
 import subprocess
 import sys
@@ -836,6 +837,17 @@ def test_sets_no_mark_names_and_earlier_packs_go(tmp_path):
             os.utime(st / "seals" / k, (now - 3 * 86400,) * 2)
     assert tidy.unnamed_sets(st, now) == []                        # no mark's set on the disk: nothing goes
     write(st / "play-machine.json", '{"build": "held"}')
+    assert [d.name for d, _ in tidy.unnamed_sets(st, now)] == ["old"]
+    # a set just made from an older one keeps that one's folder date (fps5's was deleted while its update waited to copy it)
+    write(st / "seals/old/manifest.json", json.dumps({"at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(now))}))
+    os.utime(st / "seals/old", (now - 2 * 86400,) * 2)
+    assert tidy.unnamed_sets(st, now) == []
+    write(st / "seals/old/manifest.json", json.dumps({"at": "2026-01-01T00:00:00Z"}))
+    os.utime(st / "seals/old", (now - 2 * 86400,) * 2)
+    write(st / "play-machine-updating", "")
+    os.utime(st / "play-machine-updating", (now, now))
+    assert tidy.unnamed_sets(st, now) == []                        # an update runs: its set and that set's base stand
+    (st / "play-machine-updating").unlink()
     assert [d.name for d, _ in tidy.unnamed_sets(st, now)] == ["old"]
     mods = tmp_path / "mods"
     for n in ("built-a-111.tar", "built-a-222.tar", "built-b.tar", "x.7z.part", "x.7z"):

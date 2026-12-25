@@ -130,6 +130,11 @@ def test_a_fast_run_that_stops_puts_back_the_form_ids_it_gave(tmp_path):
     assert (tmp_path / "newworld/places/q/formids.json").read_text() == '{"another": 1}'
 
 
+def test_a_set_made_from_an_older_one_has_its_own_date():
+    fp = (SH.parent / "fast_places.sh").read_text()
+    assert fp.index('cp -a "$SEAL_DIR/$base" "$d.part"') < fp.index('touch "$d.part"') < fp.index('mv "$d.part"')
+
+
 def test_fast_quests_build_with_frozen_ids_and_only_the_chosen_checks():
     """#126: --fast --quests: the seed with every form id kept, the set check, round trip and read-back alone."""
     fp = (SH.parent / "fast_places.sh").read_text()

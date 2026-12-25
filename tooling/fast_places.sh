@@ -106,6 +106,7 @@ if [ $quests = 1 ]; then
 fi
 d=$SEAL_DIR/fast-new
 rm -rf "$d.part"; cp -a "$SEAL_DIR/$base" "$d.part" || stop "the last checked set could not be copied"
+touch "$d.part"   # its own date, not its base's: a tidy takes a day-old set no mark names (tidy.py unnamed_sets)
 if [ -n "$places" ]; then
   cp "$esp" out/places/plugin/build.json "$d.part/places/plugin/" || stop "the places plugin could not be copied"
   if [ -f "$seq" ]; then mkdir -p "$d.part/places/plugin/SEQ"; cp "$seq" "$d.part/places/plugin/SEQ/"; else rm -f "$d.part/places/plugin/SEQ/ArgoniaNWPlaces.seq"; fi

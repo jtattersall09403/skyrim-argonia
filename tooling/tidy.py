@@ -9,6 +9,7 @@ it, nothing in it changed for IDLE_H hours and every file it would still change 
 """
 from __future__ import annotations
 
+import calendar
 import argparse
 import json
 import os
@@ -1068,8 +1069,21 @@ def git_housekeeping(main: Path, dry: bool, log) -> None:
 
 def unnamed_sets(state: Path, now: float, days: float = 1) -> list[tuple[Path, str]]:
     """The sets of game files (<state>/seals/<key>) no mark names: not the one the play machine holds, the last checked
-    nor the ready one (infra/gpu-box/deploy_keys.sh seal_named), and a day old, so never one a run is making. None go
-    while no mark's own set is on the disk: the newest would be all there is."""
+    nor the ready one (infra/gpu-box/deploy_keys.sh seal_named), and a day old by the newer of its folder's date
+    and the date its list was made. None go while an update of the play machine runs (it copies the set it made, and the set
+    it made that from), nor while no mark's own set is on the disk: the newest would be all there is."""
+    try:
+        if now - (state / "play-machine-updating").stat().st_mtime < DAY:
+            return []
+    except OSError:
+        pass
+
+    def made(d: Path) -> float:
+        try:
+            at = calendar.timegm(time.strptime(json.loads((d / "manifest.json").read_text())["at"], "%Y-%m-%dT%H:%M:%SZ"))
+        except (OSError, ValueError, KeyError, TypeError):
+            at = 0
+        return max(at, d.stat().st_mtime)
     named = set()
     for f in ("play-machine", "copyable", "ready"):
         try:
@@ -1079,7 +1093,7 @@ def unnamed_sets(state: Path, now: float, days: float = 1) -> list[tuple[Path, s
     sets = [d for d in sorted((state / "seals").glob("*")) if d.is_dir() and not d.is_symlink()]
     if not any(d.name in named for d in sets):
         return []
-    return [(d, "a set of game files no mark names") for d in sets if d.name not in named and now - d.stat().st_mtime > days * DAY]
+    return [(d, "a set of game files no mark names") for d in sets if d.name not in named and now - made(d) > days * DAY]
 
 
 UNREAD_DAYS = 1   # the finest a file system with relatime tells: a read is marked once a day
