@@ -12,6 +12,7 @@
 {"base":"ArgoniaNewWorld.esm:0023CC","pos":[196578.1,168214.3,409.2],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:741F2A"}
 {"base":"ArgoniaNewWorld.esm:0023CC","pos":[196958.6,167697.5,400.3],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:742138"}
 {"base":"ArgoniaNewWorld.esm:0023CD","pos":[195177.2,167416.7,571.8],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:6611B9"}
+{"base":"ArgoniaNewWorld.esm:0023D7","pos":[192209.3,166976.6,244.2],"by":"agent","why":"street","ref":"ArgoniaNewWorld.esm:3C7E40"}
 {"base":"ArgoniaNewWorld.esm:0023D7","pos":[194270.9,166963.5,336.7],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:34F161"}
 {"base":"ArgoniaNewWorld.esm:0023D7","pos":[194381.2,166415.1,182.6],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:4FB1EE"}
 {"base":"ArgoniaNewWorld.esm:0023D7","pos":[196529.1,168245.9,393.6],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:2424C1"}
@@ -73,6 +74,7 @@
 {"base":"Black Marsh.esm:11DC57","pos":[196545.2,167507.2,434.9],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:7420CA"}
 {"base":"Black Marsh.esm:11DC57","pos":[196673.9,167584.6,428.5],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:74213C"}
 {"base":"Black Marsh.esm:11DC57","pos":[196798.6,167652.2,420.9],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:74213A"}
+{"base":"Black Marsh.esm:155105","pos":[192190.1,166911.3,171.2],"by":"agent","why":"street","ref":"ArgoniaNewWorld.esm:7420A6"}
 {"base":"Black Marsh.esm:155105","pos":[193509.7,166852.9,291.3],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:742124"}
 {"base":"Black Marsh.esm:155105","pos":[194423.1,167072.9,359],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:742117"}
 {"base":"Black Marsh.esm:155105","pos":[194519.5,166506.6,370.1],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:7420E6"}
@@ -86,6 +88,7 @@
 {"base":"Black Marsh.esm:155105","pos":[196456,167467.7,459.6],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:7420CB"}
 {"base":"Black Marsh.esm:155105","pos":[196633.1,167535.4,425.4],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:74213D"}
 {"base":"Black Marsh.esm:155105","pos":[196883.9,167694.3,410.7],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:742139"}
+{"base":"Black Marsh.esm:196181","pos":[192147.8,166981.3,174],"by":"agent","why":"street","ref":"ArgoniaNewWorld.esm:7420A7"}
 {"base":"Black Marsh.esm:196181","pos":[194148.5,166933.4,347.6],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:74211B"}
 {"base":"Black Marsh.esm:196181","pos":[194350.3,167072.7,347.8],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:742118"}
 {"base":"Black Marsh.esm:196181","pos":[194819.6,167289.7,447.6],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:742111"}
@@ -108,6 +111,3 @@
 {"base":"Skyrim.esm:0B8A65","pos":[194446.4,166444.6,190.9],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:63AC55"}
 {"base":"Skyrim.esm:0B8A65","pos":[194706.7,166667.9,307.8],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:449592"}
 {"base":"Skyrim.esm:0B8A65","pos":[195462.3,166929.7,513.7],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:6FAF6D"}
-{"base": "ArgoniaNewWorld.esm:0023D7", "pos": [192209.3, 166976.6, 244.2], "by": "agent", "why": "street", "ref": "ArgoniaNewWorld.esm:3C7E40"}
-{"base": "Black Marsh.esm:155105", "pos": [192190.1, 166911.3, 171.2], "by": "agent", "why": "street", "ref": "ArgoniaNewWorld.esm:7420A6"}
-{"base": "Black Marsh.esm:196181", "pos": [192147.8, 166981.3, 174], "by": "agent", "why": "street", "ref": "ArgoniaNewWorld.esm:7420A7"}
