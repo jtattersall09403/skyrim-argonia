@@ -30,6 +30,12 @@ def hangs(r: dict | None) -> bool:
     return bool(r) and "hangs from" in str(r.get("why") or "") and r.get("kind") != "furniture"
 
 
+def on_its_frame(a: dict | None, b: dict | None) -> bool:
+    """A pot and a frame it is hung from (placing/hung.json), whichever is named first."""
+    from tools.places.placing.hung import frames
+    return bool(a and b) and any(f["base"] == y.get("base") for x, y in ((a, b), (b, a)) for f in frames().get(x.get("base"), ()))
+
+
 def judge(sc, also: set | None = None, only: set | None = None) -> list[dict]:
     """The room's findings on the things of ours: [{id, rule, into, text}]. `also`: ids a stroke or settle touched;
     `only`: judge those alone (a stroke's own things: what they cut into is still named, by the cut's other side)."""
@@ -50,7 +56,7 @@ def judge(sc, also: set | None = None, only: set | None = None) -> list[dict]:
                      f"in room {space}: settle it " + fix.format(b["id"])}
             for b in _not_its_makers(sc, [b for b in interiors.bleeders(sc.pieces, of=mine, fabric=kit)
                                           if b["id"] in mine or b["into"] in mine])
-            if not (hangs(sc.refs.get(b["id"])) or hangs(sc.refs.get(b["into"])))]
+            if not (hangs(sc.refs.get(b["id"])) or hangs(sc.refs.get(b["into"])) or on_its_frame(sc.refs.get(b["id"]), sc.refs.get(b["into"])))]
     out += [{"id": p["id"], "rule": "use", "into": u,
              "text": f"{p['id']} ({p.get('edid')}) in room {space} cannot be used: {u}: place it again " + fix.format(p["id"])}
             for p in sc.pieces if p["id"] in mine and p.get("kind") in ("furniture", "container")

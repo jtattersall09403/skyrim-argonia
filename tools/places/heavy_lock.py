@@ -1837,10 +1837,11 @@ RUNS_KEPT = 2**21    # bytes of runs.jsonl: past it the older half goes
 
 def _files_mark() -> str:
     """The files a job had, in a few letters: the commit its folder stands on and what is changed there since; '' outside a
-    repository or where git does not answer in two seconds."""
+    repository or where git does not answer in two seconds. It takes no lock: cut off, it would leave the folder's index
+    locked and its agent unable to commit."""
     import subprocess
     try:
-        r = subprocess.run(["bash", "-c", "git rev-parse HEAD && git diff HEAD --no-ext-diff | sha1sum && git status --porcelain"],
+        r = subprocess.run(["bash", "-c", "export GIT_OPTIONAL_LOCKS=0; git rev-parse HEAD && git -c diff.autoRefreshIndex=false diff HEAD --no-ext-diff | sha1sum && git status --porcelain"],
                            capture_output=True, timeout=2, start_new_session=True)
     except (OSError, subprocess.SubprocessError):
         return ""

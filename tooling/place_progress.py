@@ -87,7 +87,7 @@ QUIET_H = 1.0                # an agent's stored context lasts an hour (agent_id
 
 def git(repo: Path, *a: str, timeout: float = 60) -> str | None:
     try:
-        r = subprocess.run(["git", "-C", str(repo), *a], capture_output=True, text=True, timeout=timeout)
+        r = subprocess.run(["git", "--no-optional-locks", "-C", str(repo), *a], capture_output=True, text=True, timeout=timeout)
     except (OSError, subprocess.SubprocessError):
         return None
     return r.stdout if r.returncode == 0 else None

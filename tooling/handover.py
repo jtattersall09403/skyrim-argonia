@@ -125,7 +125,7 @@ def lanes(session):
             "worktree": wt, "branch": m.get("worktreeBranch", ""), "brief": first_line(brief),
             "brief_file": str(STATE / "handover-briefs" / f"{aid}.md") if brief else "",
             "last_commit": sh("git", "log", "-1", "--format=%h %cI %s", cwd=wt),
-            "uncommitted": len([x for x in sh("git", "status", "--porcelain", cwd=wt).splitlines() if x]),
+            "uncommitted": len([x for x in sh("git", "--no-optional-locks", "status", "--porcelain", cwd=wt).splitlines() if x]),
             "handed_back": handed,
             "last_active": dt.datetime.fromtimestamp(tr.stat().st_mtime, dt.timezone.utc).strftime("%FT%TZ")
             if tr.is_file() else "",

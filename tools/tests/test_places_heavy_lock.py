@@ -1903,3 +1903,19 @@ def test_a_long_job_waits_for_the_cores_longer_than_a_short_one(tmp_path, monkey
     monkeypatch.setattr(HL, "cpu_charged", lambda d: (4.0, ["x"]))
     monkeypatch.setattr(HL, "cpu_need", lambda d, k: 1.0)
     assert HL.cpu_fits(tmp_path, "short", 700)[0] and not HL.cpu_fits(tmp_path, "long", 700)[0] and HL.cpu_fits(tmp_path, "long", 4001)[0]
+
+
+def test_reading_a_folders_files_never_locks_its_index(tmp_path, monkeypatch):
+    """Cut off in the middle, a `git status` that rewrites the index leaves index.lock and its agent cannot commit."""
+    import os
+    import subprocess
+    from tools.places import heavy_lock
+    git = ["git", "-C", str(tmp_path), "-c", "user.name=a", "-c", "user.email=a@b"]
+    (tmp_path / "f").write_text("x")
+    for c in (["init", "-q"], ["add", "f"], ["commit", "-qm", "f"]):
+        subprocess.run([*git, *c], check=True)
+    os.utime(tmp_path / "f", (1, 1))    # the index's own reading of the file is stale: a plain status writes it anew
+    was = (tmp_path / ".git" / "index").read_bytes()
+    monkeypatch.chdir(tmp_path)
+    assert heavy_lock._files_mark()
+    assert (tmp_path / ".git" / "index").read_bytes() == was

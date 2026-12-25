@@ -1,0 +1,11 @@
+{
+ "save_id": "agent-20261225T212940",
+ "place_id": "tsonac",
+ "name": "Carvers' Homes: the turtle shell out of the basket it was jammed in, onto the floor by the bed",
+ "at": "2026-12-25T21:29:40Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {"op":"ref.move","space":"CarversHomes","id":"LAYF2B1DC7801PLACE","call":"fault","before":{"pos":[656.96,22.23,7.62],"rot":[0.0,0.0,1.68644],"scale":1.0,"seat":{"mode":"free","dz":0.0}},"after":{"pos":[669.96,86.23,7.62],"rot":[0.0,0.0,1.68644],"scale":1.0,"seat":{"mode":"free","dz":0.0}},"n":1,"stroke":1,"at":"2026-12-25T21:29:40Z"}
+ ]
+}

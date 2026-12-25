@@ -102,3 +102,10 @@ def test_a_room_judged_lets_go_of_its_shell_before_the_next(monkeypatch, tmp_pat
     assert rooms_rest.place_faults("p", tmp_path) == ["a", "b", "c"]
     assert set(seen) == {9 * 9 * 8} and list(outline._TRIS) == ["chair.nif"]
     assert not use_space._FLOOR and not shape._POSED and not shape._SORTED
+
+
+def test_a_pot_on_the_frame_it_hangs_from_is_no_cut():
+    from tools.places.rooms_rest import on_its_frame
+    pot, stand = {"base": "King of the Murkmire.esp:1AD601"}, {"base": "King of the Murkmire.esp:1AD604"}
+    assert on_its_frame(pot, stand) and on_its_frame(stand, pot)
+    assert not on_its_frame(pot, {"base": "Skyrim.esm:000001"}) and not on_its_frame(None, stand)
