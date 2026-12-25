@@ -22,7 +22,7 @@ start again at the step that changed:
 | 2 | Yards, lanes and squares lie under their paving | `kit_land --write` | The yards |
 | 3 | No road ends in the air | `kit_ends --write` | Edges and ends |
 | 4 | No land stands in teeth before a wall | `kit_spikes --write` | Edges and ends |
-| 5 | Every shore is a bank | `kit_banks --write`, a stair of steps by `--lay`, then `kit_banks --write` | Banks |
+| 5 | Every shore is a bank | `kit_banks --write`, its check, then each stair or saw by `--lay` and `kit_banks --write` once more | Banks |
 | 6 | The paint, bare under paving | `paint_rows`, `draft bare`, `ground-paint` | The paint |
 | 7 | The kit's road meets the world's | rows, `ends.jsonl` | The road to the world's |
 | 8 | Wild animals and plants off the place's cells; the kit's plants on the new ground; the country up to the walls | `patch lane --removes`, `kit_plants --ground`, `openpad` | The wilds round it |
@@ -134,11 +134,15 @@ city.
    its neighbours), which a player sees as shards with their paint drawn out in streaks. A strip one or two vertices wide between two
    waters shows its shore as a dark zigzag: one that our rows raised out of the province's water goes back under it, and one of the
    province's own dry ground stays dry, worn no lower than 48 units over the water.
-2. **A sheer lip that runs aslant.** Look down on each shore a player walks beside. Where such a lip shows the water's edge as a stair of
-   square steps, `kit_banks <places> --lay X,Y,RADIUS --write` lays it back round that spot, no dry vertex under the water and none
-   wet raised. Then the run of step 1 once more, which settles the ends of what was laid back.
-3. **The check**, the run without `--write`: no group of 16 squares over 45 degrees, no crest, no strip of ours, and no strip of
-   the province's that this tool's own rows wore low (take the entries it prints out of `land.jsonl` and run it again).
+2. **The check**, the same command without `--write`: no group of 16 squares over 45 degrees, no crest, no strip of ours, and no strip of
+   the province's that this tool's own rows wore low (take the entries it prints out of `land.jsonl` and run it again). It also
+   finds each shore whose edge runs as a stair of square steps or as a saw (a slant across the land's squares), and is red until each is
+   cured or accepted.
+3. **A stair or a saw.** Look at each from where a player stands.
+   - Where the steps show, `kit_banks <places> --lay=X,Y,RADIUS --write` lays the lip back round that spot and takes out its teeth, clear of
+     walls and of our own pieces' feet, no dry vertex under the water and none wet raised. Then the run of step 1 once more, which
+     settles the ends of what was laid back. A corner under a wall takes one of the place's own rocks over it.
+   - Where they do not show, accept it in `place.json` `draft.accepted_checks` (check `shore`, ids `["x,y"]`, why).
 4. **The look of the bank.** Look at each bank a road or a bridge passes: bare river bed that shows above the water is painted as a bank is, mud at the edge and
    grass above it (`look <place> paint`, clear of the roads).
 
