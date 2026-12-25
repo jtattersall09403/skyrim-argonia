@@ -2386,9 +2386,758 @@
     "fill:words",
     "person:thorn.VFH1WE474HYHY3JT1HHZ3R0AEE"
    ]
+  },
+  {
+   "ref": "LAY2A28C5A94BPLACE",
+   "space": "OldKeepReturn1_1",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 20,
+   "items": [
+    {
+     "item": "Skyrim.esm:01AFD7",
+     "count": 1,
+     "why": "among the papers"
+    },
+    {
+     "item": "Skyrim.esm:034CD6",
+     "count": 2,
+     "why": "folded linen"
+    }
+   ],
+   "owner_faction": "thorn.guard",
+   "why": "money, papers and the good cloth, where the household sleeps: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAYA0A8FDD232PLACE",
+   "space": "OldKeepReturn1_1",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:06C1DA",
+     "count": 1,
+     "why": "clean, and folded away"
+    }
+   ],
+   "owner_faction": "thorn.guard",
+   "why": "their own clothes and small things: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY28FF22BF49PLACE",
+   "space": "OldKeepReturn1_1",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:06C1D8",
+     "count": 1,
+     "why": "clean, and folded away"
+    }
+   ],
+   "owner_faction": "thorn.guard",
+   "why": "clothes and toys: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY3F44BCD870PLACE",
+   "space": "OldKeepReturn1_1",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:0209A5",
+     "count": 1,
+     "why": "clean, and folded away"
+    }
+   ],
+   "owner_faction": "thorn.guard",
+   "why": "their own clothes and small things: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY3F435683D5PLACE",
+   "space": "OldKeepReturn1_1",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:0261C0",
+     "count": 1,
+     "why": "clean, and folded away"
+    }
+   ],
+   "owner_faction": "thorn.guard",
+   "why": "an old marriage chest: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY31AED491C6PLACE",
+   "space": "OldKeepReturn1_1",
+   "kind": "chest",
+   "security": "S2",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:06C1DA",
+     "count": 1,
+     "why": "clean, and folded away"
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 2,
+     "why": "for the night walk"
+    },
+    {
+     "item": "Skyrim.esm:034CD6",
+     "count": 1,
+     "why": "for a cut"
+    }
+   ],
+   "lock": "Novice",
+   "owner_faction": "thorn.guard",
+   "why": "one guard's kit: best tier T1, behind a Novice lock (S2)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY7B9B7F6D51PLACE",
+   "space": "OldKeepReturn1_1",
+   "kind": "chest",
+   "security": "S2",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:01BE1A",
+     "count": 1,
+     "why": "clean, and folded away"
+    },
+    {
+     "item": "Skyrim.esm:01D4EC",
+     "count": 2,
+     "why": "for the night walk"
+    },
+    {
+     "item": "Skyrim.esm:034CD6",
+     "count": 1,
+     "why": "for a cut"
+    }
+   ],
+   "lock": "Novice",
+   "owner_faction": "thorn.guard",
+   "why": "one guard's kit: best tier T1, behind a Novice lock (S2)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAYDD76FCE725PLACE",
+   "space": "OldKeepReturn1_1",
+   "kind": "chest",
+   "security": "S2",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:034CD6",
+     "count": 2,
+     "why": "folded linen"
+    }
+   ],
+   "lock": "Novice",
+   "owner_faction": "thorn.guard",
+   "why": "spare bedding: best tier T1, behind a Novice lock (S2)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAYE4C0D7CAE8PLACE",
+   "space": "OldKeepReturn1_1",
+   "kind": "chest",
+   "security": "S2",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:034CD6",
+     "count": 2,
+     "why": "folded linen"
+    }
+   ],
+   "lock": "Novice",
+   "owner_faction": "thorn.guard",
+   "why": "spare bedding: best tier T1, behind a Novice lock (S2)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAY270D5117D8PLACE",
+   "space": "OldKeepReturn1_1",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_faction": "thorn.guard",
+   "why": "kept locked, the key with whoever is oldest: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAYAF21D958D4PLACE",
+   "space": "OldKeepReturn1_1",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_faction": "thorn.guard",
+   "why": "kept locked, the key with whoever is oldest: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAYC6262C6866PLACE",
+   "space": "OldKeepReturn1_1",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 3,
+     "why": "fish, salted down"
+    },
+    {
+     "item": "King of the Murkmire.esp:0FD88B",
+     "count": 2,
+     "why": "smoked michinitl"
+    }
+   ],
+   "owner_faction": "thorn.guard",
+   "why": "smoked fish: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words"
+   ]
+  },
+  {
+   "ref": "LAYE26DFF76F5PLACE",
+   "space": "SaltriceQueen",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 105,
+   "items": [
+    {
+     "item": "Skyrim.esm:0F5CBB",
+     "count": 1,
+     "why": "among the papers"
+    },
+    {
+     "item": "Skyrim.esm:034CD6",
+     "count": 2,
+     "why": "folded linen"
+    }
+   ],
+   "owner_household": "thorn.household.SaltriceQueen",
+   "why": "money, papers and the good cloth, where the household sleeps: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.BSNPFX2MJ1RFZKMQZ2EYB404B5"
+   ]
+  },
+  {
+   "ref": "LAY650B1BF16EPLACE",
+   "space": "SaltriceQueen",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:08666E",
+     "count": 1,
+     "why": "clean, and folded away"
+    }
+   ],
+   "owner_household": "thorn.household.SaltriceQueen",
+   "why": "sea chests: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.BSNPFX2MJ1RFZKMQZ2EYB404B5"
+   ]
+  },
+  {
+   "ref": "LAY4621DEFCE6PLACE",
+   "space": "SaltriceQueen",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:08666C",
+     "count": 1,
+     "why": "clean, and folded away"
+    }
+   ],
+   "owner_household": "thorn.household.SaltriceQueen",
+   "why": "the master's chest: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.BSNPFX2MJ1RFZKMQZ2EYB404B5"
+   ]
+  },
+  {
+   "ref": "LAYA68E914AD6PLACE",
+   "space": "SaltriceQueen",
+   "kind": "chest",
+   "security": "S2",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:034CD6",
+     "count": 2,
+     "why": "folded linen"
+    }
+   ],
+   "lock": "Novice",
+   "owner_household": "thorn.household.SaltriceQueen",
+   "why": "spare bedding: best tier T1, behind a Novice lock (S2)",
+   "cites": [
+    "fill:words",
+    "person:thorn.BSNPFX2MJ1RFZKMQZ2EYB404B5"
+   ]
+  },
+  {
+   "ref": "LAY2CD9C654C8PLACE",
+   "space": "SaltriceQueen",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:063B5F",
+     "count": 3,
+     "why": "resin, sealed"
+    }
+   ],
+   "owner_household": "thorn.household.SaltriceQueen",
+   "why": "resin, sealed: cargo for the next port, lashed: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.BSNPFX2MJ1RFZKMQZ2EYB404B5"
+   ]
+  },
+  {
+   "ref": "LAY764AE72655PLACE",
+   "space": "SaltriceQueen",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:005C43",
+     "count": 3,
+     "why": "saltrice bread from the last sack"
+    },
+    {
+     "item": "Skyrim.esm:04B0BA",
+     "count": 3,
+     "why": "grain"
+    }
+   ],
+   "owner_household": "thorn.household.SaltriceQueen",
+   "why": "saltrice: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.BSNPFX2MJ1RFZKMQZ2EYB404B5"
+   ]
+  },
+  {
+   "ref": "LAY9DB69379D2PLACE",
+   "space": "SaltriceQueen",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:106E1A",
+     "count": 3,
+     "why": "fish, salted down"
+    },
+    {
+     "item": "King of the Murkmire.esp:0FD88B",
+     "count": 2,
+     "why": "smoked michinitl"
+    },
+    {
+     "item": "Skyrim.esm:034D22",
+     "count": 3,
+     "why": "garlic, kept dry"
+    }
+   ],
+   "owner_household": "thorn.household.SaltriceQueen",
+   "why": "water and salt fish: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.BSNPFX2MJ1RFZKMQZ2EYB404B5"
+   ]
+  },
+  {
+   "ref": "LAYE9832CF71EPLACE",
+   "space": "SaltriceQueen",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:005C43",
+     "count": 3,
+     "why": "saltrice bread from the last sack"
+    },
+    {
+     "item": "Skyrim.esm:04B0BA",
+     "count": 3,
+     "why": "grain"
+    }
+   ],
+   "owner_household": "thorn.household.SaltriceQueen",
+   "why": "saltrice: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.BSNPFX2MJ1RFZKMQZ2EYB404B5"
+   ]
+  },
+  {
+   "ref": "LAY618CD8351FPLACE",
+   "space": "Ulvarys",
+   "kind": "chest",
+   "security": "S2",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:0F5CB9",
+     "count": 1,
+     "why": "among the papers"
+    }
+   ],
+   "lock": "Novice",
+   "owner_household": "thorn.household.Ulvarys",
+   "why": "the letter chest; the Ulvarys factor has the key: best tier T1, behind a Novice lock (S2)",
+   "cites": [
+    "fill:words",
+    "person:thorn.FPT6TNZV2EVWDJP8KMYRNQH96N"
+   ],
+   "key": {
+    "name": "Chest Key",
+    "person": "thorn.FPT6TNZV2EVWDJP8KMYRNQH96N",
+    "why": "it is their own chest"
+   }
+  },
+  {
+   "ref": "LAYCB6D77916APLACE",
+   "space": "Ulvarys",
+   "kind": "chest",
+   "security": "S4",
+   "tier": "T4",
+   "gold": 490,
+   "items": [
+    {
+     "item": "Skyrim.esm:087834",
+     "count": 1,
+     "why": "a silver necklace with a stone in it"
+    }
+   ],
+   "lock": "Expert",
+   "owner_household": "thorn.household.Ulvarys",
+   "why": "the cash strongbox; the Ulvarys factor has the key: best tier T4, behind an Expert lock (S4)",
+   "cites": [
+    "fill:words",
+    "person:thorn.FPT6TNZV2EVWDJP8KMYRNQH96N"
+   ],
+   "key": {
+    "name": "Strongbox Key",
+    "person": "thorn.FPT6TNZV2EVWDJP8KMYRNQH96N",
+    "why": "it is their own chest"
+   }
+  },
+  {
+   "ref": "LAY7BD5DD861CPLACE",
+   "space": "Ulvarys",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 250,
+   "items": [
+    {
+     "item": "Skyrim.esm:0F5CAD",
+     "count": 1,
+     "why": "among the papers"
+    },
+    {
+     "item": "Skyrim.esm:034CD6",
+     "count": 2,
+     "why": "folded linen"
+    }
+   ],
+   "owner_household": "thorn.household.Ulvarys",
+   "why": "money, papers and the good cloth, where the household sleeps: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.FPT6TNZV2EVWDJP8KMYRNQH96N"
+   ]
+  },
+  {
+   "ref": "LAY12DE5CAF42PLACE",
+   "space": "Ulvarys",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:063B5F",
+     "count": 3,
+     "why": "resin, sealed"
+    }
+   ],
+   "owner_household": "thorn.household.Ulvarys",
+   "why": "resin, sealed: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.FPT6TNZV2EVWDJP8KMYRNQH96N"
+   ]
+  },
+  {
+   "ref": "LAYB3E77C791FPLACE",
+   "space": "Ulvarys",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:063B5F",
+     "count": 3,
+     "why": "resin, sealed"
+    },
+    {
+     "item": "Skyrim.esm:034CD6",
+     "count": 2,
+     "why": "folded linen"
+    }
+   ],
+   "owner_household": "thorn.household.Ulvarys",
+   "why": "resin, sealed: cloth for Tear: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.FPT6TNZV2EVWDJP8KMYRNQH96N"
+   ]
+  },
+  {
+   "ref": "LAY6BE5CE8985PLACE",
+   "space": "Ulvarys",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:106E1A",
+     "count": 3,
+     "why": "fish, salted down"
+    },
+    {
+     "item": "King of the Murkmire.esp:0FD88B",
+     "count": 2,
+     "why": "smoked michinitl"
+    },
+    {
+     "item": "Skyrim.esm:034D22",
+     "count": 3,
+     "why": "garlic, kept dry"
+    }
+   ],
+   "owner_household": "thorn.household.Ulvarys",
+   "why": "salt fish: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.FPT6TNZV2EVWDJP8KMYRNQH96N"
+   ]
+  },
+  {
+   "ref": "LAY19A87B925DPLACE",
+   "space": "Ulvarys",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:005C43",
+     "count": 3,
+     "why": "saltrice bread from the last sack"
+    },
+    {
+     "item": "Skyrim.esm:04B0BA",
+     "count": 3,
+     "why": "grain"
+    }
+   ],
+   "owner_household": "thorn.household.Ulvarys",
+   "why": "rice: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.FPT6TNZV2EVWDJP8KMYRNQH96N"
+   ]
+  },
+  {
+   "ref": "LAY627E94576BPLACE",
+   "space": "Ulvarys",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:005C43",
+     "count": 3,
+     "why": "saltrice bread from the last sack"
+    },
+    {
+     "item": "Skyrim.esm:04B0BA",
+     "count": 3,
+     "why": "grain"
+    }
+   ],
+   "owner_household": "thorn.household.Ulvarys",
+   "why": "rice: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.FPT6TNZV2EVWDJP8KMYRNQH96N"
+   ]
+  },
+  {
+   "ref": "LAYFD0354E7B5PLACE",
+   "space": "Ulvarys",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "thorn.household.Ulvarys",
+   "why": "water: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.FPT6TNZV2EVWDJP8KMYRNQH96N"
+   ]
+  },
+  {
+   "ref": "LAYF840D3A069PLACE",
+   "space": "Ulvarys",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:005C43",
+     "count": 3,
+     "why": "saltrice bread from the last sack"
+    },
+    {
+     "item": "Skyrim.esm:04B0BA",
+     "count": 3,
+     "why": "grain"
+    }
+   ],
+   "owner_household": "thorn.household.Ulvarys",
+   "why": "rice: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.FPT6TNZV2EVWDJP8KMYRNQH96N"
+   ]
+  },
+  {
+   "ref": "LAY1A078F868BPLACE",
+   "space": "Ulvarys",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:106E18",
+     "count": 3,
+     "why": "fish, salted down"
+    },
+    {
+     "item": "King of the Murkmire.esp:0FD88B",
+     "count": 2,
+     "why": "smoked michinitl"
+    }
+   ],
+   "owner_household": "thorn.household.Ulvarys",
+   "why": "just landed: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:thorn.FPT6TNZV2EVWDJP8KMYRNQH96N"
+   ]
   }
  ],
  "loose": [
+  {
+   "id": "LAY7ACA771E7EPLACE",
+   "space": "Canal13",
+   "item": "King of the Murkmire.esp:0B7A9B",
+   "count": 1,
+   "owner_person": "thorn.20880G3JB6HGDHWCNE758JY3X4",
+   "why": "laid out by the furnishing run: beads, buttons and shell"
+  },
+  {
+   "id": "LAYCBEBE10549PLACE",
+   "space": "Canal13",
+   "item": "King of the Murkmire.esp:0B7A9B",
+   "count": 1,
+   "owner_person": "thorn.20880G3JB6HGDHWCNE758JY3X4",
+   "why": "laid out by the furnishing run: beads, buttons and shell"
+  },
   {
    "id": "LAYAF985EC246PLACE",
    "space": "Canal16",
