@@ -35,7 +35,7 @@ A door or a way is moved for reachability only with `python -m tools.places reac
 - A world tree that stands wrong (too high, sunk too deep, in the way) is moved by Move this tree, which makes it the
   place's row (the world's one cleared there); its note names its type and measured sink, and `notes` lists tree
   notes by tree type against the placement rule's sink. A depth the owner corrects on several trees of one type is a
-  change to how that type is seated (`world-build`, "A world plant moved at a place": the placer's trunk-base seat for
+  change to how that type is seated (`world-plants`, How deep a tree stands: the placer's trunk-base seat for
   a trunk tree, the sink window only for a kind without a trunk), never a hand fix tree by tree.
 - A way a person walks to a stop is drawn on the stop (People: Draw the way here, taps in order, Done; Clear the
   drawn way to give it back to the game's pathfinding); the build makes the walking mesh under it the preferred way.

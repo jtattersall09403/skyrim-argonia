@@ -51,13 +51,14 @@ def test_the_classes_file_holds_the_audit():
 def test_the_skills_are_one_routed_system(tmp_path):
     sk = tmp_path / ".claude" / "skills"
     for n, body in {"place-system": "# m\n\nopen `place-rooms`.\n", "place-rooms": "# r\n\n## Room names\n\nsee [x](../place-gone/SKILL.md); `place-doors`, Room names; `place-rooms`, No such part.\n",
-                    "place-orphan": "# o\n"}.items():
+                    "place-orphan": "# o\n", "world-build": "# w\n\nopen `world-roads`.\n", "world-roads": "# r\n", "world-orphan": "# o\n"}.items():
         (sk / n).mkdir(parents=True)
         (sk / n / "SKILL.md").write_text(body)
-    (sk / "README.md").write_text("`place-system` `place-rooms`")
+    (sk / "README.md").write_text("`place-system` `place-rooms` `world-build` `world-roads` `world-orphan`")
     bad = S.routes(sk)
     assert "place-orphan: no entry in the index (.claude/skills/README.md)" in bad
     assert "place-orphan: its map (place-system) does not route to it" in bad
+    assert "world-orphan: its map (world-build) does not route to it" in bad and not any(b.startswith("world-roads") for b in bad)
     assert "place-rooms: links to a skill that does not exist (place-gone)" in bad
     assert "place-rooms: names a skill that does not exist (`place-doors`)" in bad
     assert "place-rooms: routes to place-rooms, 'No such part', which has no such section" in bad

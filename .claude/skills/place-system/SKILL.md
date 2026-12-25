@@ -36,13 +36,8 @@ The draft is the place files under `newworld/places/<place_id>/`; the drafter's 
 block, hand changes through `look commit`. The file contract is `docs/design/place-studio.md`; never write mod
 record or asset content into a place file.
 
-Doors, at every step: every building we place is either one never designed for a door (an open tent, a platform
-tower) or one with the door it was designed with; never a closed, unenterable building. A building's source load door
-is kept exactly, in its sitting relative to the building, as part of the building: it moves, swaps, seats and sinks
-with it, partly underground where its source has it so; a swapped-in building or room brings its own door. No swap,
-refit or culture pass touches it; only our pair is ours, re-pointed to our room, in and back out. A building whose
-source placement left it closed takes the door its maker hangs on that model elsewhere, exactly so (another mod's
-placement read before Black Marsh & Valenwood's), or is swapped or left out. The detail is [place-doors](../place-doors/SKILL.md).
+Doors, at every step: a building's door is part of the building and is never changed apart from it. The rule and its detail are
+[place-doors](../place-doors/SKILL.md)'s.
 
 ## Who decides what
 
@@ -70,8 +65,9 @@ placement read before Black Marsh & Valenwood's), or is swapped or left out. The
 
 ## The order of work, and which skill to open
 
-Before the first step, at whichever step an agent comes in, its ledger of the owner's rulings is written ([rulings-ledger](../rulings-ledger/SKILL.md)); it is
-read again after every compaction and settled before every landing.
+At whichever step an agent comes in, two things run beside the steps: its ledger of the owner's rulings
+([rulings-ledger](../rulings-ledger/SKILL.md)), written before the first change and settled before every landing; and its worktree, time log
+and landing ([place-lane](../place-lane/SKILL.md)).
 
 The owner's standing rulings about a place, and about every place, are also rows of its `rulings.jsonl`, beside those for every place in
 `newworld/places/rulings.jsonl`. Read them with `python -m tools.places rulings <place> [words]` at the start of every
@@ -85,21 +81,27 @@ check reads), never prose: what a ruling means in words goes in `means`.
 |---|---|---|
 | 1 | The place's record: what it is, what it promises, its danger, who lives there by race (its demographics, from its region's); its number of people and its radius early estimates the built place replaces | `place-research` |
 | 2 | Read the record as the brief, with the place's lore dossier and UESP page; write the place's character into its record (`idea`, `conflict`, `arrival`; `docs/design/town-character.md`); make the promise list (record, people, quests, each quest state); write `draft.plan` | `place-plan` |
-| 2a | A kit-built place: the kit rebuilt and checked against its counts, its models, bases and refs taken in, its ground patched, its doors paired with its interiors, its lamps lit, its walking mesh made and finished, its records matched to what is built, the table of what it built for its services and its signs (in place of 2b, 3 and 4) | `place-kit-intake` |
+| 2a | A kit-built place, in place of 2b, 3 and 4: `place-kit-intake` holds the order of its parts | `place-kit-intake` |
+| | Its kit's session: the brief, the hand-over judged by its pictures, a fault sent back | `place-kit-session` |
+| | A small site composed from pieces the game has already | `place-kit-compose` |
+| | Its outside: models, bases, refs, plants, door ways; its records, services, signs and people matched to what is built | `place-kit-intake` |
+| | Its ground: heights, yards, road ends, banks, paint, the road to the world's, the wilds round it | `place-kit-ground` |
+| | Its rooms, with their fires, lamps, built beds and reserved spots | `place-kit-interiors` |
+| | Its backs, lanterns, windows and joined streets, and the whole cost of a view | `place-kit-finish` |
 | 2b | How the place is made: custom from kits (its programme, brief and silhouette written before anything is modelled, then 2a), or a source the owner allows. A carried place: find and judge the source: site from our record and the region's look first, then the test list; measured and looked at outside and in its rooms, graded on look, site and buildings; each option a base plus donors, beside the option designed and placed by hand from carried components; the answer to the owner; the pin | `place-source` |
 | 3 | How much of the source's ground to bring; the baseline laid at one transform; the source's rooms, walks and mesh carried; the place fitted to our ground (mounds, sinks, banks) | `place-site` |
 | 3a | The settlement's design, sized to its kind and the source's grade: quarters, the cast (who lives here and why, from the built place, the stories, the culture and the services), a building for every trade, a room behind every door, functions where a walker needs them, the first view inside each way in, signs and locks, the table of every building | `place-design` |
 | 4 | Adapt to the record and the design: first the like-for-like swap pass by hand (pieces of another culture swapped for held ones that fit, from the piece index, judged by eye), then relabel, prune, move, add (an added building placed where it can be walked to) | `place-adapt` |
 | 5 | Rooms: carried, added from one other source, inner doors, names; a room made new from a kit (an empty copy, its door added) or a copied room grown by one; each household its own room (no two rooms near copies) | `place-rooms`; `place-kit-rooms` |
 | 5a | Doors, outside and in: every building has no door by design or the door it was designed with, kept exactly in its sitting as part of the building, moving, seating and sinking with it, never swapped; each re-pointed to its room, in and back out; arrivals, the name each shows; the door check green | `place-doors` |
-| 6 | A town's ways in (its world map marker at the arrival, by `world-build`'s map markers; each road, landing, travel stop and the arrival designed as a sequence of views to the heart, by town-approaches.md), its streets, lanes and squares; the walking mesh carried from the source; what a hand change does to it; spurs to what is added; patrols | `place-streets` |
-| 7 | Every person of the place, any kind, made whole in order (who, base, face and body, voice and shared lines, clothes, what they carry, bed and day, service, talk, law, quest use): `place-npcs` is the person's map and owns the base, the day and the services; then the law and the watch | `place-npcs`; `place-law` |
+| 6 | A town's ways in (its world map marker at the arrival: `world-markers`; each road, landing, travel stop and the arrival designed as a sequence of views to the heart, by town-approaches.md), its streets, lanes and squares; the walking mesh carried from the source; what a hand change does to it; spurs to what is added; patrols | `place-streets` |
+| 7 | Every person of the place, any kind, made whole in order (who, base, face and body, voice and shared lines, clothes, what they carry, bed and day with the idle markers and point sounds they live among, service, talk, law, quest use): `place-npcs` is the person's map and owns the base, the day and the services; then the law and the watch | `place-npcs`; `place-law` |
 | 8 | Quest things and persons placed where a player finds and recognises them, hostiles and hidden things far from the place's people and out of their sight; the sight test; each quest state built and checkable | `place-story` |
 | 9 | The rules then a look: light and fire (lights with fixtures, lanterns, the camp fire) | `place-light` |
 | 9a | The grounds: bare ground and every seam where a built piece meets the land dressed along its length, each living Hist's sap pool, stations and a promised shrine, things outdoors | `place-grounds` |
-| 9b | Every interior furnished and dressed, of any kind (the whole place planned first, studies as inspiration, authored room by room, placed by code in one run, inspected tile by tile), no wall one plain colour, where people spend the day, point sounds, collision boxes | `place-interiors` |
+| 9b | Every interior furnished and dressed, of any kind (the whole place planned first, studies as inspiration, authored room by room, placed by code in one run, inspected tile by tile), no wall one plain colour, idle markers, point sounds, collision boxes | `place-interiors` |
 | 9c | The signs and banners that say whose the place, its locales and its single things are, chosen from the palette (`search palette`) as the place needs | `place-signs` |
-| 10 | Look, probe and act in the studio's 3D scene; the hand-over look | `place-look` (the inner loop of every step) |
+| 10 | Look, probe and act in the studio's 3D scene; many stills on one sheet; the hand-over look | `place-look` (the inner loop of every step) |
 | 10a | The place's map (Map, minimap, Services, Ways in in the studio): made by itself from the place files whenever its draft bundle changes; read it as a check that every building, service and way in is what the record says | `place-check` (step 6) |
 | 11 | Verify once at the end: draft check, seat, build with the carried mesh, the build's checks (footing among them), the promises check green | `place-check` |
 | 11a | Walked in the game by an agent, the place's tree laid by the bench (no deploy in the loop): each way in, each front, each door and room, stills read by an inspector; each fault a row with the spot it was seen from, a block forced past by console so everything owed behind it is checked in the same turn, back to the drafter in one batch, re-checked by one still there; each fault class given an earlier check; the deploy last, then one whole walk of every place; only what an agent cannot judge goes to the owner | `place-walk` |
@@ -134,7 +136,12 @@ Which skill for a common job:
 | A room's fit to its building, its light, water or private flag | `place-rooms` (Fitting the building outside, Cell settings) |
 | Whether a thing is a held piece or a made one | `docs/design/skyrim-asset-methods.md` (When a piece is worth making) |
 | A kit's outside or its rooms to be briefed; a kit's stone, timber or metal to be made | `place-source` (section 0) |
-| A kit-built room to furnish before its city's outside is taken in | `place-kit-intake` (section 4) |
+| A kit-built room to furnish before its city's outside is taken in | `place-kit-interiors` |
+| A kit's piece that shows its back, is a hole, or reads plain or wrong | `place-kit-session` (A fault goes back to the kit) |
+| Land through paving, spikes before a wall, a cliff at a shore, grass in a kit's street | `place-kit-ground` |
+| A person standing at nothing; no sound at a landing, a weir or an inn | `place-interiors`, setting-things (Where people spend the day; Point sounds) |
+| Several stills to take at once, or a before and an after | `place-look` (Many stills and one sheet) |
+| A form id clash, a rebase stopped on a ledger, a job that waits for the machine | `place-lane` |
 | An arcade, an open-sided hall, a porch, a market stall | `place-grounds` (Covered and open-sided spaces) |
 | Furnishing any interior, its tableware, soft goods, books and hangings | `place-interiors` (The loop, and its family's reference); what containers hold, `place-stock` |
 | A sign or banner: a faction's, a trade's, a household's; swapped for a source's or placed fresh | `place-signs` (Banners and signs) |
@@ -142,7 +149,7 @@ Which skill for a common job:
 | A sap pool, a station, a shrine, bare ground or a thing outdoors | `place-grounds` |
 | A room's walking mesh | `place-streets` (A room's walking mesh) |
 | A streets, doors or people check failing | `place-streets` or `place-npcs`, as `place-check`'s table says |
-| A place's world map marker: that it has one, its type, its name, where it stands (at its arrival) | `world-build` (the map markers: `MARKER_TYPE` in `tools/newworld/world/mapdata.py`, then the marker plugin); every new place has one |
+| A place's world map marker: that it has one, its type, its name, where it stands (at its arrival) | `world-markers`; every new place has one |
 | A quest thing with no spot | `place-story` |
 | A place that reads as parts, not one place; what its people do, say and are known for | the place's character notes (`place-plan`, step 1; `docs/design/town-character.md`) |
 | An owner's note | `place-change` |
@@ -185,25 +192,11 @@ Read `docs/design/consistency.md` before any work: one world, told the same ever
 - **What the studio cannot show, the game walk does.** Grass is judged on the `strip` sheets that draw it; light,
   physics settling, music and door text are judged in the game on the place's walk (`place-walk`), never from a
   studio still.
-- **Heavy steps once.** `draft check`, the build and `check` take minutes each and share the machine-wide lock: run
-  them at the end, under `tooling/job_guard.sh`, after committing the place files by path.
+- **Heavy steps once**, at the end (`place-lane`, Heavy jobs beside other lanes').
 - **Fix the class, not the case.** When a tool misleads, blocks or cannot show what is needed, mend it with its test
   (or name the fault exactly for a tool lane) and say it once in the skill that owns it; then carry on.
 - **Never bend a place to a check, or a check to a place.** A check that disagrees with how Skyrim does it is the
   tool's fault. A finding seen to be right as built is accepted with its reason (`place-check`), never hidden.
-
-## The time log
-
-While a pass is open (`timelog <place> pass start`, which creates the log; nothing is written outside one, and only from the worktree that started it), every `python -m tools.places` verb appends a row to `newworld/places/<id>/timelog.jsonl` when it ends (what, how long,
-its queue wait under job_guard). The drafter adds the meaning: `timelog <place> phase "<step>"` at each step of the
-order of work above (plan, site, adapt, streets, rooms, routines, story, dressing, stock, check, walk loop, fixes after
-lead's read, `tool fix: <tool>`, waiting on lead) and `timelog <place> pass start|end "<ask>"` around each pass the
-lead sends. `timelog <place> report [--md]` gives wall time by phase and by kind of activity, the ten longest commands,
-builds, full walks and each pass's elapsed time; the drafter's hand-back carries its table, so the lead and the owner
-see where a place's time went. The log is committed with the place. It stays small by design: `timelog.jsonl` is the current part, and once it
-holds 400 KB the next row closes it as `timelog-0001.jsonl`, `timelog-0002.jsonl`... (the report reads them all, in
-order). A log already over the size is split by `python -m tools.places timelog <place> roll` (`all` for every place):
-run it in your worktree before you commit the place's files; it is safe to run again.
 
 ## The 90 per cent bar
 
@@ -249,13 +242,12 @@ with builds and checks run beside his editing:
 1. `look <place> probe --all` reports nothing open (accepted faults listed with their reasons).
 2. `draft check` PASS, `needs check` PASS, `seat` 0 refs moved, the build's checks green (footing: every leg on the ground, every door clear of it) with accepted
    findings named, `units` and `units --joints` read and every flag mended or accepted (`place-check`).
-3. `look survey` of the place and of every structure read; the playwalk tour walked and read (its strips and map
-   whole, full size where a strip is doubtful and at every door, stair, bridge end and quest spot) and every room's
-   entering view read; no PLACE tile and no "cannot be walked to" left. A place that passes its checks but has not
-   been walked is not done: one full walk, the faults the 90 per cent bar cures fixed and their views recaptured
-   (`place-check`).
+3. The hand-over look taken and read (`place-look`): `look materials`, the survey of the place and of every structure, the
+   playwalk tour and every room's entering view, each furnished room judged; no PLACE tile and no "cannot be walked to" left. A place that passes its
+   checks but has not been walked is not done: one full walk, the faults the 90 per cent bar cures fixed and their views recaptured
+   (`place-check`), the inspector's tables kept.
 4. Every sentence of the record's `look` matched to an image that shows it; a line not yet met named.
-5. Every named person with a role has a bed, a work spot and a sleep package; every quest thing and person at the
+5. Every named person with a role has a bed, a work spot and a sleep package (who has none: `place-npcs`, Beds decide the people); every quest thing and person at the
    place has a spot a player finds and recognises (`place-story`).
 6. A place sharing its source with a place laid earlier passes `look <place> versus <other>` read whole (the same
    views of both on one sheet), confirming what its plan's `differs` fixed.
@@ -276,10 +268,8 @@ with builds and checks run beside his editing:
 ## Planner sessions: how the lead runs place work
 
 - **Start a stretch of place work with the scout** ([rulings-ledger](../rulings-ledger/SKILL.md), The list): the list is fresh before the first brief goes out.
-- **Every brief sets the bar and leaves the agent to reach it** (`tooling/lead-guidance.md`, The bar): 90 for the outside, the
-  rooms and the furnishing, 100 with no known gap for the rest, both measured as the hand-over bar above says, by the
-  agent's own inspector and the checks. It iterates until both are met and returns only then, or when truly blocked. The
-  lead sends no round of remarks: it reads the place once, at its bar.
+- **Every brief sets the bar and leaves the agent to reach it** (`tooling/lead-guidance.md`, The bar), measured as the hand-over bar
+  above says.
 - **Brief a `place-drafter`** with: the place id and its record; the source chosen, or the ask to choose it by
   `place-plan`; the path of the place's STATE.md; what "done" is (the hand-over bar above: every check, the read
   survey, the captures); the owner's own words and its sections of the rulings list (`rulings-ledger`, The brief); and the rule,
@@ -302,68 +292,6 @@ with builds and checks run beside his editing:
 - **Read the final captures yourself** before telling the owner anything; a passing check is not a look.
 - **Record your own calls** as "decided by the lead, for the owner to confirm" in `docs/owner-rulings.md`; when
   unattended, decide and carry on: never ask or wait.
-
-## Where place work is done and how it lands
-
-- **Every place agent works in its own worktree**, never in the main tree: the main tree is the tree the studio
-  serves, and it only ever holds what has landed plus the owner's own saves and session. Each worktree has its own
-  look daemon, session and port and builds its own copy of the C# place builder. Its `out/` is its own: its builds,
-  built checks, plugin, maps and navmesh land there and never in the main tree's, and a place it has not built is
-  judged by the main tree's built check; only the heavy caches no tree's files change (converted models and shapes,
-  the asset catalogue, source bundles, the world's build) are links to the main tree's (`tools/places/outlink.py`,
-  laid out on every run). Nothing of a lane's `out/` moves into the main tree's at landing.
-- **Commit the place files by path on the lane's branch**, in small steps, and leave the worktree clean. Every
-  tool writes a place's row files in the contract's canonical order; a script of your own writes them through
-  `tools.places.hands.write_rows` (or runs `python -m tools.places.canonical <place>` before committing), never by
-  appending lines.
-- **Build and check the place as your own work** (`tooling/check_my_place.sh <place_id>` under
-  `tooling/job_guard.sh`) before landing a change that moves what the build reads: the built check of your tree is
-  the place's proof, and nothing builds or checks it again at landing. When the game files cannot be made from your
-  files (the writer stopped, as on two records with one form id) it checks nothing and stamps nothing: cure the build,
-  run it again. A built check is judged by content against the tree that asks: one built from identical files by
-  another tree counts, and a build from a tree with other files never makes yours stale. A check stale only because
-  code or shared records changed is owed, not failed: the consistency stage lists it with its command.
-- **Land with two commands, one after the other, with nothing else of git's running in the worktree** (rebase first, commit every file a check reads by path, then the check, then the landing): `make land GATE_BASE=origin/main` in the worktree (the lane check: the guard, ruff, the
-  tests beside changed code, the changed place's draft check, data parses; what its own steps write from your files,
-  the form ids, the time log, the place files put in canonical order, the world tables, the story digest and the tally,
-  it commits by path itself, also while checks are switched off, and a reorder keeps the place's own check standing; it
-  stamps the tree green). It refuses in its first second a changed file not yet committed, by its name. The place's
-  stated figures (`docs/place-progress/<place>.json`), its time log and its notes are read by no check: write them while
-  it runs or after it, and the green stands; `land.sh` commits the figures itself. Then
-  `tooling/land.sh <worktree>` (seconds: rebase on `origin/main`, push, the studio's tree levelled, the worktree
-  removed). A conflict is the only refusal; it names the files. Main is judged after, by the shared test's table (`tooling/ready_build.sh`).
-- **Two lanes may work one place side by side.** Each takes the next free form id from the map it started from, so
-  their new pieces meet on the same ids; the landing settles it: after its rebase, `land.sh` gives the lane's new keys
-  ids main has not taken, and its new copied records (`copyids.json`) too (`python -m tools.places.formids settle
-  origin/main <place>`) and refuses a place where two
-  keys hold one id, or where another place holds its ids. A form id is never written by hand: `python -m
-  tools.places.formids clashes [<place>]` lists both, `formids renumber <place> <the later key>` gives a key a fresh
-  id, and a new place whose block another new place landed with first takes the next free number in
-  `formid_blocks.json` and moves there whole with `formids block <place>`.
-- **Every rebase merges the ledgers by their rows** (the red lessons, the work pile, the owner's items and asks, the
-  rulings, each place's owed lists, time log, walk faults and form ids): the merge drivers `.gitattributes` names are
-  registered for every worktree by `tooling/git_merge_setup.sh`, which `make land` and `land.sh` run, so a rebase
-  you run yourself merges the same way and a row another lane moved on (a red closed, a card marked) stands once. A
-  ledger is never settled by keeping both sides' lines: where a rebase stops on one, `python3 tooling/ledgers.py
-  single <file>` keeps each key's settled copy; read what it kept, commit it by path. The lane check fails on a
-  ledger holding one key twice, a conflict marker or two form id keys on one id (`python3 tooling/ledgers.py check`,
-  under a second).
-- **Before a places deploy, refresh once**: `tooling/job_guard.sh run <name> -- ~/.argonia/bin/heavy python3 -m
-  tools.places refresh` builds every
-  place once and checks every place once, so each check reads the plugin the deploy sends (the deploy refuses any
-  other); never a loop of build and check place by place, which rewrites the plugin at each build.
-- **The studio shows the latest by itself.** Every landing, every commit pushed from the main tree, the studio's
-  start, every minute after and every opened place level the main tree with `origin/main`
-  (`tooling/level_main.sh`), and the studio restarts itself for landed studio code once the owner has nothing in
-  flight. Nobody fast-forwards, restores or restarts anything by hand.
-- The heavy steps, and the look daemon that opens a place's scene, are admitted machine-wide by measured memory and cores
-  (`tools/places/heavy_lock.py`): each starts when what is free then covers what its kind was measured to take, so as many
-  places are worked at once as the machine holds, never a fixed count of agents; `~/.argonia/bin/heavy --list` shows
-  what runs, what waits and each kind's need. Send every other job that may pass 0.5 GB (a script, a render, a browser)
-  as `~/.argonia/bin/heavy <command>`, and the first run of a new one with the memory you expect of it in front,
-  `HEAVY_NEED_MB=2000 ~/.argonia/bin/heavy <command>`: until it is measured it is charged like the lane's other scripts,
-  most of them small edits. Touch nothing in the place while a build or `draft check`
-  is running.
 
 ## How the skills learn
 

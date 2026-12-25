@@ -1,4 +1,4 @@
-"""A guard on a round-the-clock post has no bed (place-law, "Where they sleep"); anyone else needs one."""
+"""A guard on a round-the-clock post has no bed (place-npcs, "Beds decide the people"); anyone else needs one."""
 from tools.places.check import standing_post
 
 

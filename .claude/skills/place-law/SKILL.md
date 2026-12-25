@@ -11,14 +11,13 @@ Part of step 7 of the place path ([place-system](../place-system/SKILL.md)), aft
 ## Who runs it: officers, guards and members' doors
 
 The design's call on who runs the place (`place-design`, Who runs it) sets which bodies have people here; this
-section sets where they work and sleep.
+section sets where they work; their beds are `place-npcs`' (Beds decide the people).
 
 - **The state and the order.** A person of the place's `the_state` entries works where their job or cover puts
   them: a warden at the toll or the fort's gate, a councillor at the seat, the order's handler at the cover's own
   work, never at a post that marks them.
 - **Officers at their hall.** A body's members (place-people, Members of who runs it) work by day in the hall the
-  design gives it, as a jarl's court sits in the longhouse, and sleep in its quarters where the hall has beds,
-  else at home; its head is in the hall through its open hours.
+  design gives it, as a jarl's court sits in the longhouse; its head is in the hall through its open hours.
 - **Guards are the ruler's.** The place's guards belong to whoever rules it, by the design's call: the governing
   body's people, or the `guards` body where the records give a reason the watch is someone else's (hired guards
   at a camp) (`guard_body` in the people source); they share the one guard faction and the place's crime faction (The law, below), wear its issue
@@ -30,14 +29,10 @@ section sets where they work and sleep.
   docs/research/skyrim/people-in-places.md, Guards): 5 for every 12 others in a large city, 1 for every 4 in a small one,
   38 at the most. The draft check `built_first` fails a city with fewer. A town or village has 2 to 4, a farm or mine 1 or 2,
   and a place that no ruler guards none.
-- **Where they stand.** Fill the posts first, each by day and by night with 12 hours to a shift: every gate (one inside,
-  and one outside in a large city), the hall's door, the market, the jail, the quay. Then a third or more of the watch walks:
-  a patrol by day and one by night through every quarter, and one on the walls or towers where there are any. One or two
-  are off duty at the guard house. A post is a spot the kit built where it built one.
-- **Where they sleep.** In the guard house and barracks, a day guard and a night guard to one bed. Where that is short,
-  they take free built beds ahead of colour and householders; then the rest have a standing post and no bed, their day one
-  24-hour `work` or `patrol` row, as half of Skyrim's city guards have. No bed is added for them. The shortfall is told to
-  the place's builder as a fact.
+- **Where they stand.** Fill the posts first, each by day and by night: every gate (one inside, and one outside in a large
+  city), the hall's door, the market, the jail, the quay. Then a third or more of the watch walks: a patrol by day and one by night
+  through every quarter, and one on the walls or towers where there are any. One or two are off duty at the guard house. A post is a
+  spot the kit built where it built one. Their shifts and beds are `place-npcs`' (Beds decide the people, 4).
 - **Members' doors and beds, small.** A body's own hall may give its members a perk, as Skyrim's guild halls do: a
   bed or a chest owned by the faction (its members may use them, anyone else is trespassing or stealing), an inner
   door locked with a key its members are given. Only the hall's inner rooms: the hall's front door, the city's

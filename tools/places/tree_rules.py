@@ -1,4 +1,4 @@
-"""The owner's tree notes into the placement rule (the skill world-build, A world plant moved at a place).
+"""The owner's tree notes into the placement rule (the skill world-plants, How deep a tree stands).
 
 A note about a tree the world placed (tools/places/notes.py: a thing with `world` and `sink_m`, the depth its pivot
 sits under the ground once he set it right) speaks for every tree of that type. This step gathers the sent, unanswered

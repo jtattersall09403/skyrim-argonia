@@ -57,7 +57,13 @@ doors exactly as designed, part of the building; the swap pass touches only loos
 (the swap adds it), and the old fixture's source light, bound to the old mesh's offset, is deleted, since `draft
 check` holds a source light at its source offset from its fixture. `--same` swaps every
    piece of that base in the space at once.
-5. Look at the before and after, and at the room or group as a whole: does it now read as this place's?
+5. Look at the before and after, and at the room or group as a whole: does it read as this place's?
+
+**A Nordic verdict is given once, by model.** Look at one piece of each doubtful model, close to and at eye level, and write what was
+seen as one row of `newworld/places/nordic_review.jsonl` (`base`, `edid`, `model`, `verdict` `nordic` or `neutral`, `why`). It holds for
+every piece of that model in every place: the draft check, a copied room and the build's `nordic` check all follow it, over what the
+model's folder or name suggests. So read the file first, never judge the same model again piece by piece, and never give two pieces of it
+two verdicts. A base with a texture swap of its own is another look: it gets its own row, with `"swap": true`.
 
 **Beds.** No bed of the marsh wears fur. A fur bed or fur bedroll is swapped for a bed without fur of the household's
 wealth band (`place-people`) and its size; `swap <place> candidates <bed> --wealth <band>` lists them, the original's

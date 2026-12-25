@@ -1,5 +1,5 @@
 """What the owner's city kit built for a place's services, and its signs kept as he authored them (skills
-place-kit-intake, section 7, and place-signs, A kit-built place's signs).
+place-kit-intake, What the kit built for its services, and place-signs, A kit-built place's signs).
 
     python -m tools.places kit_services table <place> [--draft <ProjectDraft>]   # write kit_services.json and print it
     python -m tools.places kit_services check <place>                            # the signs against the table

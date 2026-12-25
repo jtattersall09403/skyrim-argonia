@@ -19,6 +19,7 @@ parts 2 and 7 to 8 itself; the draft gives placeholder names until part 1 is don
 | 5 | Clothes and gear | `place-stock`, 4 (Materials) and 5 (People's possessions); a guard's issue | the stock source; the worn-mesh audit | `faces` (`same_dress`, `hidden_face`); `wornmesh` |
 | 6 | What they carry and own | `place-stock`, 5 (People's possessions, Containers' contents) | the stock source | the build's `stock` check |
 | 7 | Bed, day and spots | this skill, On the source's own furniture to A day of one's own | `draft people`; `tools.places.life` | `life check`; `draft check`; the build's `people` check |
+| 7a | Something to do at each stop, and the sounds round it: idle markers, seats, work furniture, point sounds | `place-interiors`, [setting things](../place-interiors/references/setting-things.md): Where people spend the day; Point sounds | `tools.places idles` | `life check` |
 | 8 | A service, if they give one; a shop's day | this skill, A service-giver, step by step | the place build's services | the build's `services` and `doors` checks; the walk opens each trade |
 | 9 | Talk: greetings, their own lines, the Services answer | `talk-write`; `dialogue-write` | the talk plugin | `talk_check --place` |
 | 10 | The law, for a guard or a person of the watch | `place-law` | `draft jail` | the build's `jail` check |
@@ -81,8 +82,9 @@ person whose role the source has no furniture for gets it added beside the place
 each spot (`look at <person>`): every stop, and the whole circle a wander stop's radius sweeps, stands on the walking
 mesh over dry ground or a deck; only a trade worked in the water (a fisher at a weir) stands in it. Then prove them all
 on the built place: `python -m tools.places people_mesh <place>` names every spot that is not on the mesh the place's
-arrival reaches, by a body's width, and `--fix` moves those written as points. Last, `python -m tools.places idles
-<place> --write` gives each stop something to do there (`place-interiors`, setting-things).
+arrival reaches, by a body's width, and `--fix` moves those written as points. Last, each stop is given
+something to do there and a sound where one belongs: the idle markers and point sounds of
+[setting things](../place-interiors/references/setting-things.md) (Where people spend the day; Point sounds).
 
 The place record's `arrival` note names the two people of the arrival moment, their spot in sight of a way in and
 their hours. Give each of them a work or day stop there for those hours, a few metres apart, so the player who arrives
@@ -115,7 +117,7 @@ A place's people are as complete as King of the Murkmire's own places, by type o
 
 - every named person with a role has a bed (their own, or a shared bunk of their faction), a sleep package and a
   work spot;
-- ferrymen and hostiles have none;
+- ferrymen and hostiles have none, nor a guard on a standing post (Beds decide the people, 4);
 - no crowds: the designed cast (`place-design`, The cast), and no more than Skyrim's places of the kind hold
   ([town-life rule 28](../../../docs/research/skyrim/town-life.md): a camp or outpost 6 to 11, a farm or landing 1
   to 5, a village 4 to 9, a town 10 to 20, a city's residents 42 to 100). A larger cast is cut to the kind's
@@ -126,7 +128,7 @@ A place's people are as complete as King of the Murkmire's own places, by type o
 
 1. The built beds are given out in the cast's order, first class first, and a bed is added only for whoever is left
    (`place-design`, Built things first; each person's class is their `cast`); every person of the designed cast is
-   housed, each with a routine. A building with more people asleep at once than it has beds gives its latest class a
+   housed, each with a routine (a guard on a standing post apart: 4). A building with more people asleep at once than it has beds gives its latest class a
    free built bed elsewhere, or loses a plain householder; a bed is placed (`place-adapt`, then `draft add` and
    `draft people`) only when no built bed is free in the whole place, for a person a fact needs.
 2. One household per house: a family headed by the working person who lives there, then a partner, then kin;
@@ -135,11 +137,16 @@ A place's people are as complete as King of the Murkmire's own places, by type o
    `owns_beds` names it, so it reads as owned until the quest hands it over.
 3. An inn that rents a room keeps one bed unowned (`stations.rent_bed`); the innkeeper keeps the inn day and night
    and owns no bed.
-4. Guards keep two 12-hour shifts on the streets and sleep in a barracks or their camp's beds, owned by the guard
-   faction, a day guard and a night guard sharing one as their sleeps never overlap (Skyrim's measure:
-   `place-design`, Built things first), never in the inn. A guard whose camp bed the network does not reach sleeps in a home's free bed as its lodger.
-   A guard's dress is its place's issue (place-stock, the scale's `guard_issue` row): every guard of a place wears
-   and carries that place's kit, and the kit's pieces are those the worn-mesh audit passes.
+4. Guards keep two 12-hour shifts at the posts and patrols the law gives them (`place-law`, Where they stand), and sleep in the guard house, a
+   barracks or their camp's beds, owned by the guard faction, a day guard and a night guard sharing one as their sleeps never
+   overlap (Skyrim's measure: `place-design`, Built things first), never in the inn. Where those are short:
+   - they take free built beds ahead of colour and householders; a guard whose camp bed the network does not reach sleeps in a home's
+     free bed as its lodger;
+   - then the rest have a standing post and no bed, their day one 24-hour `work` or `patrol` row, as half of Skyrim's city guards have. No bed is
+     added for them; the shortfall is told to the place's builder as a fact.
+   A guard's dress is its place's issue (`place-stock`, the scale's `guard_issue` row): every guard of a place wears and carries that
+   place's kit, and the kit's pieces are those the worn-mesh audit passes.
+   The officers of a ruling body sleep in its hall's quarters where the hall has beds, else at home.
 5. A place with no watch sets `draft.guards` (0).
 6. Every person lives on one side of a gangway or boarding plank: a ship's people sleep, eat, work and wander
    aboard (its hold and decks), land people ashore; no routine stop and no wander radius reaches across the plank
@@ -371,5 +378,5 @@ Buildings are worth entering because people work and live in them. Skyrim's meas
 
 ## Checked by
 
-A bed for every sleeper, an unowned bed to rent, guards out of the inn, every resident in one household under one
+A bed for every sleeper (a standing post apart), an unowned bed to rent, guards out of the inn, every resident in one household under one
 roof, every service given and worked: `draft check`, and the build's `people` and `services` checks.

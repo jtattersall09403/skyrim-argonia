@@ -1,4 +1,4 @@
-"""Which of a kit city's faces show a walker their back, which the game does not draw (skill place-kit-intake, 5a).
+"""Which of a kit city's faces show a walker their back, which the game does not draw (skill place-kit-finish, Backs and walked surfaces).
 
     ~/.argonia/bin/heavy python -m tools.places.kit_backs <place[,place]> [--rooms [Home1,Forge]]
 

@@ -191,14 +191,14 @@ Each step's output is a file in the lane's scratch, so an interrupted loop resum
    A bare shell's list starts from the kit's reserves; a carried room's list holds only what is added or moved, every
    maker's piece counted as standing and as something to be placed by (starting point). The rules of
    [setting things](references/setting-things.md) hold throughout.
-7. **Inspect.** Same views as the studies, drawn lit (`--lit`) so every thing's shape and seat read, plus one still
+7. **Inspect.** Same views as the studies, drawn lit (`--lit`) so every thing's shape and seat read, all in one call by `look <place> stills` (`place-look`, Many stills and one sheet), plus one still
    per view in the room's own light to show how it is truly lit. First cold, the batch's one sitting (`place-system`, The 90 per cent bar): an `inspector` agent, given only the room's kind of place in
    one line, opens every still cut into enlarged tiles (a dark room's darkness is judged in the game) and lists what is placed badly (clipping, hovering, sunk,
    floating, on the floor when it is made to hang, nonsensical, alone, blocking a way), ranked by how fast a player sees it. Then beside the studies, by the
    placing agent: composition, grouping, fullness for the family, the walls; a carried room also before against after
    (starting point). Then
    `python -m tools.places interiors <place> check --space <room> --session`. In a room with pieces a kit made, also
-   `kit_backs <place> --rooms <room>` (`place-kit-intake`, section 4) once the session is committed: a made piece that shows its back goes to its kit's agent.
+   `kit_backs <place> --rooms <room>` (`place-kit-interiors`, The room is whole) once the session is committed: a made piece that shows its back goes to its kit's agent.
 8. **Cure** what the 90 per cent bar cures (`place-system`); the rest goes in the log under "left at 90". The check is
    clean and each cured view is looked at once more. Each fault is written down against the level that made it, and
    cured there: a piece that faces the wrong way or sits off its wall everywhere is the furniture kit's measure of that

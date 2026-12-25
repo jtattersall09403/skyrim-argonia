@@ -1,4 +1,4 @@
-"""Land rows across places, as the world's one ground sees them (skill place-kit-intake, The ground).
+"""Land rows across places, as the world's one ground sees them (skill place-kit-ground).
 
 Each place writes its land rows into its own LAND records, so a vertex on the line between two places' cells, or one
 patched by two places, is written by each; two different values there are a crack in the game and a cliff in the
@@ -69,7 +69,7 @@ def clashes(place_id: str, rows: list[dict], others: dict[str, list[dict]]) -> t
             if g in ours and set(ours[g].values()) != set(cells.values()):
                 line = (f"land vertex {g[0]},{g[1]} is {sorted(set(ours[g].values()))} in {place_id} and "
                         f"{sorted(set(cells.values()))} in {other}: agree one value (the kit's LAND.npz where "
-                        f"both hold the kit's ground, skill place-kit-intake) and write it in both")
+                        f"both hold the kit's ground, skill place-kit-ground) and write it in both")
                 (found if g in kit_ours and g in kit_theirs else bad).append(line)
     return bad, found
 
@@ -78,5 +78,5 @@ def feather_faults(rows: list[dict], others: dict[str, list[dict]] | None = None
     """A row of its own that eases the kit's ground into ours is refused: the fall from the kit's height to our ground
     is part of the kit's own rows (tools.places.kit_ground.land_change), written inside the kit's patch region only."""
     return [f"land row at cell {r['cell']}: a feather row ({r['feather_of']!r}); the kit's ground falls to ours inside "
-            f"its own rows (python -m tools.places.kit_ground, skill place-kit-intake, The ground)"
+            f"its own rows (python -m tools.places.kit_ground, skill place-kit-ground)"
             for r in rows if r.get("feather_of") is not None]

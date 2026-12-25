@@ -39,8 +39,7 @@ Two readers, two jobs:
 3. **Both ends read the work against his words.** The agent reads the file before its first change and again before it hands
    over, sentence by sentence, looking in the finished thing itself for what each asks; a sentence not met is work still to
    do. The lead does the same, once, with what landed before calling it done (`tooling/lead-guidance.md`, When it returns).
-4. **The bar goes with the order**: what the bar is, how it is measured, and the order to iterate until it is met and to return
-   only then (`tooling/lead-guidance.md`, The bar).
+4. **The bar goes with the order**, as `tooling/lead-guidance.md` words it (The bar).
 
 ## The ledger, one for each agent
 

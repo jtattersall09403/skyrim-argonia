@@ -145,7 +145,7 @@ def stale(place_dir: Path, rows: list[dict]) -> list[str]:
     if not f.exists() and len(mine) < FEW:
         return []
     table, blocks = load(), json.loads(f.read_text())["blocks"] if f.exists() else []
-    cure = f"(python -m tools.kits.economy.blocks <every place of its kit> --write, skill place-kit-intake 5a; land {FILE} with the change)"
+    cure = f"(python -m tools.kits.economy.blocks <every place of its kit> --write, skill place-kit-finish, The streets joined; land {FILE} with the change)"
     out = [f"street block {b['name']} is stale: {why} {cure}" for b in blocks if (why := why_not(b, {r["id"]: r for r in rows}, table))]
     alone = defaultdict(list)
     for i in mine.keys() - {i for b in blocks for i in b["members"]}:

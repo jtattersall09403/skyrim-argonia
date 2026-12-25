@@ -159,4 +159,4 @@ a cell of margin.
 ## Rehearsal and the real run
 
 The rehearsal's results and times are in docs/phases/owner-108.md (row W1). The runbook is the skill
-`world-build`, section 12. Row Z1 holds the steps the lead runs on the owner's word.
+`world-base`, Moving the world's origin. Row Z1 holds the steps the lead runs on the owner's word.

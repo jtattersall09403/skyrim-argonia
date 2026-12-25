@@ -15,7 +15,7 @@ The ledger ([rulings-ledger](../rulings-ledger/SKILL.md)) of whoever dresses has
 
 One space is finished before the next is begun: its ground, what is built on it, its furniture, its loose things and its
 growth. The surfaces of anything we build for it come finished from the kit's library of solved materials
-([how a kit session works](../place-kit-intake/SKILL.md)). Nobody is shown a yard before its real pieces are in it.
+([what the brief orders](../place-kit-session/SKILL.md)). Nobody is shown a yard before its real pieces are in it.
 
 A space of a kit-built place that its builder handed over with its `furnish.json` is placed, filled, proved and drawn in
 one run ([from its builder's furniture](../place-interiors/references/from-its-builders-furniture.md)); what stands in
@@ -26,7 +26,7 @@ In a kit-built place what is fixed costs nothing to add: the build joins every p
 choose a static over a movable or taken twin where no player would pick it up, and always for a tool that leans (a loose shovel slides as
 its cell loads and ends inside the sill it leant by). Each fire, fern, shrub and loose good is drawn by
 itself: set those where they are seen, and count the space with
-`python -m tools.kits.view_cost <place>` before it is handed over ([its whole cost](../place-kit-intake/SKILL.md)).
+`python -m tools.kits.view_cost <place>` before it is handed over ([its whole cost, counted](../place-kit-finish/SKILL.md)).
 
 A place's outdoors is dressed by the loop of `place-interiors` (whole place, each space's plan, held pieces, studies
 where they serve, design, place as one layout, inspect, loop, pictures to the lead), with the same rules for how a
@@ -56,7 +56,8 @@ thing is set (its setting-things reference). What differs outside:
   <its ref> --person <seller> --at <where he stands, by the stall's axes> --write "<why>"`: its counter, steps and
   shelves are found on its triangles and filled from that list; what stood there before goes with `--clears`.
 - **The views** are the ways a player walks, at eye height: each way in from its arrival, each space from where
-  its ways enter it, each door's ground from the way to it (`look <place> at <x,y> --eye`, `stand --for`).
+  its ways enter it, each door's ground from the way to it (`look <place> at <x,y> --eye`, `stand --for`); several
+  at once, and a before beside an after, by `look <place> stills` (`place-look`, Many stills and one sheet).
 - **Placing.** One list for the whole place, `newworld/places/<place>/outdoors.json`, and one run that fills every
   space of it. No row holds a position.
   1. **Write the list.** `defaults` says the `palette` (the city's own pieces by word,
@@ -208,7 +209,7 @@ dragonflies, flesh flies by fish and meat, Skyrim's circling bird; frogs and mud
 spawner rows on open ground or over water, never in a doorway, seated by their rule (60 over the ground, or over a
 deck; a bird 900 over it). `python -m tools.places idles <place> --write` sets the ones a way in or a walk lacks (dragonflies by water, bees
 elsewhere), with the idle markers and point sounds; flies by meat, a bird and a pond's fish go in by hand. Calm animals are not a place's: they are the countryside's between places, laid by the
-world's ecology (`world-build`). Each point of the place's walks has day life within 78 m, and each way in (its arrival
+world's ecology (`world-creatures`). Each point of the place's walks has day life within 78 m, and each way in (its arrival
 and each road's threshold) a day critter spawner within 20.5 m (Skyrim's median round its villages), the place's own
 rows or the world's; `python -m tools.places check <place>`'s wildlife check fails a walk point or a way in without,
 names the first, and counts night-only spawners for nothing by day; a way in the place's `critters_owed.jsonl` holds

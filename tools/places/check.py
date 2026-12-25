@@ -1153,7 +1153,7 @@ def check_people(ctx) -> list[str]:
         mine_ = {n["fk"], *(f for f in got.get("faction_keys") or [] if "_Household_" in (fac_edid.get(f) or ""))}
         beds = [r for r in m["refs"].values() if r.get("owner") in mine_ and r.get("base_type") == "FURN"]
         # vanilla's innkeepers keep the inn all day (one 24-hour package), as half of its city guards keep a standing post
-        # (place-law, "Where they sleep"); a hostile band keeps its post with no bed
+        # (place-npcs, "Beds decide the people"); a hostile band keeps its post with no bed
         if not beds and n.get("role") != "innkeeper" and n.get("aggression") != "aggressive" and not standing_post(n, minutes):
             bad.append(f"{who}: no bed owned")
         prev = None

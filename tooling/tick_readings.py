@@ -385,12 +385,12 @@ def duty_rulings() -> tuple[list[str], list[str], list[str]]:
 
 
 def duty_pages() -> tuple[list[str], list[str], list[str]]:
-    """The Atlas and the story explorer, where main is ahead of what is published: only the lead publishes them."""
+    """The Atlas and the story explorer, where main is ahead of what is published: the clerk publishes them (the skill owner-pages)."""
     rc, out = run([PY, "tooling/pages.py", "owe"])
     if rc:
         raise RuntimeError(out[-200:])
     behind = out.rsplit("pages owed: ", 1)[-1].strip()
-    owed = [] if behind == "none" else [f"{p}: the published page is behind main (the lead: python3 tooling/pages.py owed --out <a new folder in the scratchpad>, "
+    owed = [] if behind == "none" else [f"{p}: the published page is behind main (the skill owner-pages, Publish: python3 tooling/pages.py owed --out <a new folder in the scratchpad>, "
                                         "publish, mark)" for p in behind.split(", ")]
     return owed or ["every page as main has it"], owed, []
 

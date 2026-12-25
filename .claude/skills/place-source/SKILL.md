@@ -9,7 +9,7 @@ Step 2b of the place path ([place-system](../place-system/SKILL.md)). Before: th
 promise list (`place-plan`, sections 1 and 2). After: `draft.plan` (`place-plan`, section 4), then the ground and
 the baseline (`place-site`). This skill alone owns the choice between a custom build from kits and an allowed
 source place, and finding, judging and pinning the source (carried whole, or placed by hand from its components). It relies on `place-look` for eyes,
-`place-design` for a settlement laid out again, `place-kit-intake` for a place built custom from kits, and `place-site` for our ground.
+`place-design` for a settlement laid out again, `place-kit-intake` for a place built custom from kits (its order routes to each `place-kit-` step), and `place-site` for our ground.
 
 ## 0. How the place is made: custom from kits, or a source place the owner allows
 

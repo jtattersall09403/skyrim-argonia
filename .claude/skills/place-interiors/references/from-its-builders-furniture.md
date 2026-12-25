@@ -26,10 +26,10 @@ in costs a rerun or a thinner room.
     python -m tools.places.placing rooms <place> --hang A,B
     python -m tools.places.placing rooms <place> --from <outdoors folder> --draft <ProjectDraft> [the same words]
 
-The rooms' shells are taken in first (`place-kit-intake` section 4). **Place first, then draw.** The first line places and
+The rooms' shells are taken in first (`place-kit-interiors`). **Place first, then draw.** The first line places and
 proves every room of the city in one process and puts the clear ones into the place files as one save, so the beds and work spots its people wait on are there at once; a model used in forty rooms is read once.
-The second draws the rooms a reader will look at (`all`, or the ones listed) with their real pieces from their best eyes,
-and hangs them in the gallery with a caption that counts what the picture shows. A room whose files and code are as they
+The second draws the rooms a reader will look at (`all`, or the ones listed) with their real pieces from their best eyes, each with a
+caption that counts what the picture shows; the third hangs those a reader has passed (Stills, below). A room whose files and code are as they
 were is passed over. With `--keep` a room in the place files stays as it stands unless its own three files or what it gives
 the player changed: use it for every run after a city's first, and take the rooms a cure of the code reaches by name
 (`--rooms A,B --again`). `--at-once 2` places two rooms side by side, each run let in by the machine's admission when there is room for it; runs
@@ -49,14 +49,14 @@ taken from another tree. Four things follow every written run, before it lands, 
                                                              --take-up takes away the rest in a room that gets no other run)
     tooling/check_my_place.sh <place>                        the rows the run changed and the rules they reach
 
+Then the people's beds are given out again (`place-npcs`, Beds decide the people).
+
 Goods lie where the shelf is solid, never where it is only drawn: the run asks this of every sill, board, tray and basket before
 it lays a thing, by the piece's own collision. A thing that still falls lies on one that is drawn and not solid. The goods stay; the piece is made solid
 there: `python -m tools.places.kit_baked spots <place> <points.json>` lists the spots by model, and the kit's
 `kits/core/lite/goods_solids.py <meshes> <folder> --at <points.json>` writes those models with boards at them, their drawn
 faces untouched (never a door's leaf). `kit_intake swap <folder>` sets them in and gives the rooms' own files the new solids.
 The kit's own writer does it for each shelf, tray and niche of a new city as it writes it.
-
-and the people's beds are given again (`place-npcs`).
 
 **What the run settles, so nobody writes it:**
 
@@ -87,15 +87,13 @@ and the people's beds are given again (`place-npcs`).
 - whose room it is: up to three of its owner's signature things on the tops nearest the door
   (`newworld/sources/art/whose-rooms.json`, the row's `whose`);
 - how a thing is held, by how it was made to be used. A piece modelled hanging goes only on what it hangs from: a
-  lantern, herbs, a basket or a net from the beam or the roof, on a cord where that is high; a cooking pot from its spit
-  or stand, the frame's feet on the hearth's stones, the bowl over the flame, its cook's feet on the floor before it
-  (`hung.json`, the frames Skyrim's own pots hang from). A pot is only ever over a fire, a great one on the floor too: a
-  room with no fire has a bin or a jar in its place. Where a room has nothing to hang it from it is not placed, and
+  lantern, herbs, a basket or a net from the beam or the roof, on a cord where that is high; a cooking pot over its
+  fire from the frames of `hung.json`, by `place-light`'s rule (A camp fire). Where a room has nothing to hang it from it is not placed, and
   its row says so. The candle lantern alone may also stand on a table or the floor, as it does in most of Skyrim's rooms.
   `python -m tools.places.placing hangs <place>` reads a place's rooms, a copied one with all its source left standing, for
   any that is not held (a loop put over a pole is);
 - where on a top goods may lie: only where the shelf, sill or basket is solid under what is drawn, since the game holds a
-  loose thing by nothing else. A kit's shelf is solid board by board, as Skyrim's are (`place-kit-intake`): where a run
+  loose thing by nothing else. A kit's shelf is solid board by board, as Skyrim's are: where a run
   says that things fall from it, the shelf's collision is cured in its kit and the room is placed again. A room thinned
   by such falls is not written;
 - what is round a selling counter out of doors: things hung from its frame and stock at its back and ends, by what it
@@ -195,7 +193,9 @@ wall (pegs, racks, a lamp by its bench) stands where he wrote it.
 passed them for how the walls are composed and how full the room is.
 
 **Reading it.** `clear` is done; `clear, owed <ids>` stands in the place files without those, which its builder said a room
-must have and which found no place: they go back to him like any fault. `to mend` wants a bed or a work place,
+must have and which found no place: they go back to him like any fault. A log line `whose: nothing that shows <owner> lies on a table`
+is an owner whose things are all too large for a top, so the room shows nothing of them: write a stand, a rack or a hanging of theirs into its
+`furnish.json` and run the room again. `whose: the room has no top for what shows <owner>` wants a table or a shelf the same way. `to mend` wants a bed or a work place,
 and nothing of that room is written: its rows are listed by id with the reason. `not drawn` means a still showed a stand-in
 or none was made: run it again. Look at each still cold, then give an `inspector` a sample (step 7).
 
@@ -207,7 +207,5 @@ with a test.
 **Where a city stops.** One sitting for the whole batch: a sample of its rooms, a few of Skyrim's own among them drawn the
 same way (`python -m tools.places.placing cell --source skyrim.riverwood RiverwoodRiverwoodTrader --out <folder>`, any
 cell of any source), read by one reader with no word of whose they are. Before a still is hung, ask of each thing in it
-whether it rests or hangs the way it is made to. Cure, once, in the code or its table, what is plainly broken (floating,
-sunk, through a wall, on the floor when it is made to hang), what stops a player, what breaks a ruling and what keeps
-a room from reading as what it is; write everything else as one line under "left at 90". One look proves the cures, and
-the next city starts. `count.json` of the same command counts what is in a room, the game's or ours, when a room is called thin.
+whether it rests or hangs the way it is made to. What is cured from that sitting, what is left and when the next city starts is
+the 90 per cent bar (`place-system`); each cure is made once, in the code or its table. `count.json` of the same command counts what is in a room, the game's or ours, when a room is called thin.

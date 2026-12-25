@@ -1,0 +1,102 @@
+---
+name: place-kit-finish
+description: A kit-built place's outside finished to run as Skyrim's towns run - no model showing walkers its back, lanterns and windows lit by night, the streets joined into one model for each stretch of ground, and the whole view counted against the budget. Use when a kit's pieces and ground are in and right, after any change of its fixed pieces or their models, when a wall or a road's side is a hole, a window stays dark, or a view costs too much to draw.
+---
+
+# A kit's outside at Skyrim's cost
+
+The last part of step 2a of the place path ([place-system](../place-system/SKILL.md)), over the pieces `place-kit-intake` placed. How a
+kit is built cheap in the first place is [skyrim-asset-methods](../../../docs/design/skyrim-asset-methods.md); how a refused model goes
+back is `place-kit-session`, A fault goes back to the kit.
+
+| # | Step | When |
+|---|---|---|
+| 1 | Backs and walked surfaces | as soon as the refs are in, before the ground and the build are fitted to them |
+| 2 | Lanterns and windows | once the pieces stand, for every place of the kit |
+| 3 | The streets joined | last, once every piece, floor and light above is right |
+| 4 | The whole cost counted | when the kit is taken in, and again when its dressing is in |
+
+## 1. Backs and walked surfaces
+
+- `~/.argonia/bin/heavy python -m tools.places.kit_backs <place[,place]>`: walkers' eyes over the paving and the fields round it list
+  each model that shows them its back, which the game does not draw, so a wall, a road's side or a roof turned about is a hole
+  there. It also looks at each street door's leaf from the step before it and lists a door that stands behind its own wall. Each
+  is refused: it goes back to the kit's session with its spot (its own checks are `lite.faces.backs(triangles, eyes)`, whose
+  previews draw one side, and `lite.leaves.hidden`, before it exports), and only its model is taken again. The rooms are read the
+  same way with `--rooms` (`place-kit-interiors`).
+- In the kit's checkout `python kits/core/lite/walked.py <city>` walks a light kit's export, its outside and each room whose models are in it. A
+  drawn step with nothing solid under it, or a solid that hangs in clear air over a walk, breaks our walking mesh there and goes back with
+  its spot; only that model's solids are made again, its look untouched. A floor nobody can see (a solid to stand on with nothing
+  drawn) goes back with its spot too: a missing sill is drawn, and a solid that stands out from its stone is made again.
+
+## 2. Lanterns and windows
+
+Run it for every place of the kit before the streets are joined: a street's joined model takes its glass from these.
+
+- **The first kit's lanterns.** `python -m tools.places.kit_lights <place> --outside --write` gives every pane of lantern glass the
+  glow Skyrim gives a lit window and sets Solitude's street light, brighter by night, at the glass of as many lanterns as can have one
+  8.4 m (588 units) or more from the next. The glass is the kit's texture for it (`--glass`, Gideon's `amber`). It fails on a lantern left dark or two
+  lights too near. The same run gives every house window its night, dark by day and full after dark: a glow picture made from the
+  kit's window texture (`--window`, Gideon's `quarry`), and on each piece with a window the region Solitude's houses name.
+- **A light kit** places its own street lights, one row each in `fires.json`: `kit_fires` lays them and gives them the night, so
+  `--outside` is not run for it. Its windows glow at every hour until `kit_lights <place> --windows --window <the kit's glass>
+  --write` (Tsonac's glass is `glow`, Thorn's the shapes called `paneglass`).
+- **A sheet the kit made glow** because the day shines through it from above (a great leaf's under side) takes the sun's hours by the same
+  command with `--sun`. Under a roof of rock no day shines through anything: a room's model with such a sheet at its daylight strength
+  reads as fire, and goes back to the kit.
+- **A new kit's glass** has its row in `kit_lights.NIGHT`; from then on every model `data`, `changed` or `swap` writes gets its glow
+  as it is written. The draft check fails on a placed lantern or window that stays dark.
+
+## 3. The streets joined
+
+The streets are drawn as one model for each 40 m of ground. The join is the last step of any change to a kit place's fixed
+pieces or their models, the windows' glow included, and lands with that change: until it has run the changed pieces are drawn alone,
+right but dear, and the draft check and `tooling/check_my_place.sh` fail on each square that is behind.
+
+**A light kit** (its shade in its models' corners) is right-sized as made, so nothing of it is cut: one command of seconds,
+`python -m tools.kits.economy.blocks <place> --write`.
+
+**The first kit** has each part cut to the nearest spot a walker can see it from. A picture from a stand shows only what that stand
+sees, so the cut is proved by glances first and looked at second:
+
+1. `python -m tools.kits.economy.blocks <place[,place]> --out <folder>` makes the cut and changes nothing.
+2. `python -m tools.kits.economy.holes <place[,place]> <folder>` sends some 1.5 million glances from walkers' eyes all over the city
+   into the pieces and into the blocks. It lists each piece with a hole wider than one degree of the eye, or that lets more than one in
+   twenty through, and writes them to `<folder>/leaks.json`.
+3. `blocks` again with `--mend <folder>/leaks.json` leaves those pieces whole; then step 2 again, until it lists none. A kind of
+   thing on the list everywhere (hung cloth, thatch, panes, hanging moss) is a fault of the cutting code, cured there once for every city
+   (`CLOTH`, `FIBRE`, `LEAFY` in `blocks.py`), never by mending each.
+4. `tools.kits.shot` compares both from the same stands: an outline change under 0.2 in 100, nothing seen from behind, and one
+   `reader` sitting that finds nothing plainly broken by the cut. The stands include a banner, a lit lantern, a thatched roof and a
+   tree's moss close to, since those are what a cut spoils.
+5. `blocks` with the same `--mend` and `--write` makes the game models and each place's `kit_blocks.json`, all the kit's places in one
+   run. Each written cut leaves its `leaks.json` for the next one, which starts from it without `--mend`; only the squares that
+   changed are looked at again.
+
+## 4. The whole cost, counted
+
+    ~/.argonia/bin/heavy python -m tools.kits.view_cost <place[,place]> [--check] [--at=X,Y,Z,HEADING]
+
+The places a player sees together go in one run. It counts the heaviest view with everything in it (kit, dressing, plants, lamps) and prints which
+things make the draws; `--at` counts one stand.
+
+**The budget**, which `--check` holds: 1,750 draws, 1.45 million triangles, 330 textures, 60 lamps, 90 layers of leaves and other cut-out cards, no
+lamp that casts a shadow outdoors. That is what Jal-Veesa and Helstrom cost, which run at 60 frames a second, with the room they leave
+([what stands in one view](../../../docs/design/skyrim-asset-methods.md)). Gideon alone is over it, in triangles, by a reading
+the asset methods give; a new place is made inside it.
+
+A view over it is brought down in this order:
+
+1. The kit's own share (750 draws, 1.0 million triangles, 90 sheets) is its session's: put the figures on its pull request with the
+   model that costs most. `tools/handover.py check` there fails over it, so a new hand-over is inside.
+2. All fixed dressing is joined already, by the build, in squares of 20 m (`tools/places/joined.py`); there is nothing to run. It joins
+   a row only when it is a plain static with no more to it than its place: a thing that opens, sways, burns, glows by the hour, is
+   taken, or has its picture swapped by its record costs its draws each time it is placed.
+3. What is left is goods a hand can take, fires, ferns and shrubs. Fewer fires near one another first; then shrubs of one model in
+   clumps, not singly; goods last, since a full stall is what the place is for.
+4. Lamps and shadow lamps by `place-light`.
+
+## Tested on
+
+`python3 -m pytest tools/tests/test_kit_economy.py tools/tests/test_kit_lights.py tools/tests/test_places_joined.py`, then the
+place's build and `draft check` (`place-check`).

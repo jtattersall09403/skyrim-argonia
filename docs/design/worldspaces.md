@@ -187,7 +187,7 @@ The proof on the small world's test isle, where the block's east ten columns sta
 
 ## The run, after the origin's move
 
-The lead runs these in the main tree, on a world already moved to the new origin (world-build section 12), after
+The lead runs these in the main tree, on a world already moved to the new origin (world-base, Moving the world's origin), after
 this lane and the story lane have landed.
 
 1. `tools/newworld/rebuild.sh plan` shows `db` stale (the travel network), plus `navmesh`, `esm`, `readback` and
