@@ -207,7 +207,9 @@ Where the kit's own road meets the world's, the gap between them inside the plac
    taken out by one `remove` row a record in `newworld/sources/ecology_patches.jsonl`, its `base` and exactly the cells it stands in
    (`world-creatures`, The rows, which says where the row stands). `python -m tools.newworld.ecology.patch lane --removes` lists each plant
    left with its base and cell. A spawner's landing markers go with it. Never a `replace` row for this, which also lays the cells'
-   harvest plants again.
+   harvest plants again. The world's trees, shrubs and rocks stay at the height they were laid at when a place lowers the land, so
+   `python -m tools.places draft clearance <place> --whole` follows every change of `land.jsonl`: it clears each one left in the air
+   (`clear.jsonl`), and the draft check fails while one hangs.
 2. **The kit's own plants** are stood on our ground again (`place-kit-intake`, The kit's plants).
 3. **The country up to the walls.** The base left every place a bare circle (`radius_m`, 300 m for a city) with no plant in it, and a
    kit city fills about a quarter of its circle. When the pieces, the paint and the ground are right,

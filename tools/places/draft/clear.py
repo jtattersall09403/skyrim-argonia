@@ -133,7 +133,7 @@ def unfounded(rows: list[dict], placed: list[dict], bases: dict, paths: list[dic
 # the reasons `apply`, `along` and `across` give: the clearance stage's own rows. A draft row with any other reason (a
 # plant cleared off the world's road by the ways check) is another step's and the stage keeps it
 STAGE_WHYS = ("inside a placed footprint", "doorway", "street", "square", "building", "its body lies across a street",
-              "its body stands in a doorway", "its leaves hang in a doorway")
+              "its body stands in a doorway", "its leaves hang in a doorway", "the place lowered the ground from under it")
 
 
 def apply(world: list[dict], clearance: dict, buildings: list[dict], bases: dict, paths: list[dict],
@@ -184,6 +184,40 @@ def apply(world: list[dict], clearance: dict, buildings: list[dict], bases: dict
             rows.append({"base": r["base"], "pos": [round(v, 1) for v in r["pos"]], "by": "draft", "why": why,
                          "ref": r.get("id")})
     return sorted(rows, key=lambda x: (x["pos"][0], x["pos"][1], x["base"]))
+
+
+MOVED = 15.0     # units: the ground is the world's own where the place moves it less (ecology.place.ground_moved)
+HANGS = 8.0      # units of air under a world thing's lowest point before it reads as hanging
+
+
+def lowered(path, pdir):
+    """(before, after) of `hung`: the world's ground as its bundle holds it, and that ground with this place's own
+    land.jsonl alone (a neighbour clears what its own land leaves in the air)."""
+    from tools.places.draft import io
+    from tools.places.seat import Ground
+    own = Ground.load(path)
+    own.apply_patches(io.read_jsonl(pdir / "land.jsonl") if (pdir / "land.jsonl").exists() else [])
+    return Ground.load(path).height, own.height
+
+
+def hung(world: list[dict], cleared: set, bases: dict, before, after) -> list[dict]:
+    """The rows for the world's plants and rocks the place's ground leaves in the air: the land under the root goes
+    down by MOVED or more (`before`, `after`: height at x, y) and the lowest point of its model stands over HANGS clear of
+    it. The world keeps each of its things at the height it was laid at, whatever a place does to the land below."""
+    rows = []
+    for r in world:
+        if r.get("kind") not in CLEARED_KINDS or r.get("id") in cleared or "pos" not in r:
+            continue
+        x, y, z = r["pos"]
+        a, b = before(x, y), after(x, y)
+        if a is None or b is None or a - b < MOVED:
+            continue
+        box = (bases.get(r["base"]) or {}).get("bounds")
+        low = z + (min(box[0][2], 0.0) if box else 0.0) * float(r.get("scale") or 1.0)
+        if low - b > HANGS:
+            rows.append({"base": r["base"], "pos": [round(v, 1) for v in r["pos"]], "by": "draft",
+                         "why": "the place lowered the ground from under it", "ref": r.get("id")})
+    return rows
 
 
 def along(world: list[dict], clearance: dict, paths: list[dict], cleared: set) -> list[dict]:

@@ -19,3 +19,15 @@ def test_a_footprint_row_far_from_every_placed_thing_fails():
 
 def test_a_street_explains_a_row():
     assert clear.unfounded([row("far", 1400.0)], [HUT], BASES, [{"points": [[1400.0, 100.0, 0.0]]}]) == []
+
+
+def test_a_world_thing_is_cleared_where_the_place_took_the_ground_from_under_it():
+    bases = {"t:1": {"bounds": [[-50, -50, -40], [50, 50, 900]]}}
+    def thing(ref, x, kind="tree"):
+        return {"id": ref, "base": "t:1", "kind": kind, "pos": [x, 0.0, 1000.0]}
+    after = {0.0: 100.0, 1.0: 990.0, 2.0: 965.0, 3.0: 1400.0, 4.0: 100.0, 5.0: 100.0}
+    world = [thing("high", 0.0), thing("hardly moved", 1.0), thing("roots reach", 2.0), thing("buried", 3.0),
+             thing("rock", 4.0, "rock"), thing("gone", 5.0)]
+    rows = clear.hung(world, {"gone"}, bases, lambda x, y: 1000.0, lambda x, y: after[x])
+    assert [r["ref"] for r in rows] == ["high", "rock"]
+    assert all(r["why"] in clear.STAGE_WHYS for r in rows)
