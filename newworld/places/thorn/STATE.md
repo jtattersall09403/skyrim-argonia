@@ -6,7 +6,7 @@ the fort; the ground's cells are shared out by `--pin thorn 204000 162500 --pin 
 
 **Done.** The outside with water in its four basins; 87 rooms with every street door paired; the ground and the country up
 to the walls; the roads of the fort, Coldbrine and the toll gate; 151 people with homes, days, a spot each and, for all who
-sleep, a bed; the watch of 38, day and night; 23 rooms furnished; quest 7's boatman and bench; the one Hist (the held
+sleep, a bed; the watch of 38, day and night; 32 rooms furnished; quest 7's boatman and bench; the one Hist (the held
 model) with its sap pool; the Owing by the south paddies.
 
 **Last checks (24 December).** The lane check passes on every changed row; promises and stock have no fault. The build of
@@ -20,9 +20,8 @@ of their beds was moved and the two stairs joined by `walk.jsonl` after that bui
 Then blocks, windows, the build, `people_mesh`, `kit_backs` and clean stills. Look then at the heap of ground against the
 palace wall near 207800, 168190, which half fills a blind arch. Furnishing is the furnishing agent's.
 
-**Furnishing: 25 per cent.** 23 of the 87 rooms are furnished, stocked and in these files. What stops it reaching 90: 55 rooms
-wait for the kit's newer rooms to be taken in, about ten at a time, and are furnished as each ten comes in; nine more stand
-in the next run.
+**Furnishing: 35 per cent.** 32 of the 87 rooms are furnished, stocked and in these files. The other 55 are built and staged and
+are furnished in four batches; nothing but the time of those runs stops it reaching 90.
 
 **Decisions.** `design.md`. The kit's 35 street lights are its own, so `kit_lights --outside --write` is not run here.
 Beds stand where the kit poses them, moved only to clear a wall, a stair or a walk. Two bunks of the Old Keep and one bed each

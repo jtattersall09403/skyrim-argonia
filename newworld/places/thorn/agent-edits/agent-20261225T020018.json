@@ -1,0 +1,747 @@
+{
+ "save_id": "agent-20261225T020018",
+ "place_id": "thorn",
+ "name": "Thorn furnished: the further rooms",
+ "at": "2026-12-25T02:00:18Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "Canal04",
+   "id": "LAY2D2161B05FPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY2D2161B05FPLACE",
+    "base": "Skyrim.esm:106E1A",
+    "kind": "clutter",
+    "pos": [
+     104.84,
+     5.81,
+     2.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.54925
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal04",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-25T02:00:18Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Canal04",
+   "id": "LAY3675E202A3PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY3675E202A3PLACE",
+    "base": "ArgoniaOwn.esp:0F0032",
+    "kind": "static",
+    "pos": [
+     66.5,
+     73.03,
+     0.28
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.27939
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal04",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-25T02:00:18Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Canal04",
+   "id": "LAY85B4EA83DEPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY85B4EA83DEPLACE",
+    "base": "Dragonborn.esm:03A609",
+    "kind": "container",
+    "pos": [
+     80.59,
+     44.71,
+     0.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.21769
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal04",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-25T02:00:18Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Canal04",
+   "id": "LAY88F6A14B2EPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY88F6A14B2EPLACE",
+    "base": "Skyrim.esm:065C9F",
+    "kind": "clutter",
+    "pos": [
+     94.45,
+     12.77,
+     38.62
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.26274
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal04",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-25T02:00:18Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Canal04",
+   "id": "LAY8B7DC63C0EPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY8B7DC63C0EPLACE",
+    "base": "ArgoniaOwn.esp:0F27EF",
+    "kind": "plant",
+    "pos": [
+     -146.43,
+     72.02,
+     299.23
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.71599
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal04",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "wet clothes",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-25T02:00:18Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Canal04",
+   "id": "LAY95E9353362PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY95E9353362PLACE",
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:800BD9",
+    "kind": "clutter",
+    "pos": [
+     111.76,
+     -5.11,
+     38.63
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.57162
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal04",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-25T02:00:18Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Canal04",
+   "id": "LAY9D91FACA1CPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAY9D91FACA1CPLACE",
+    "base": "Skyrim.esm:034D22",
+    "kind": "clutter",
+    "pos": [
+     102.13,
+     3.27,
+     6.12
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.02747
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal04",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-25T02:00:18Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Canal04",
+   "id": "LAYB161500A04PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYB161500A04PLACE",
+    "base": "ArgoniaOwn.esp:0F000C",
+    "kind": "static",
+    "pos": [
+     106.08,
+     4.05,
+     0.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.21769
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal04",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-25T02:00:18Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Canal04",
+   "id": "LAYC4BBFADA2BPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYC4BBFADA2BPLACE",
+    "base": "Journey to Baan Malur.esp:2E4CBE",
+    "kind": "clutter",
+    "pos": [
+     33.93,
+     84.63,
+     88.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.27939
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal04",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the wall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-12-25T02:00:18Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Canal04",
+   "id": "LAYE0E658C5E0PLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYE0E658C5E0PLACE",
+    "base": "Skyrim.esm:106E18",
+    "kind": "clutter",
+    "pos": [
+     113.75,
+     -3.9,
+     40.07
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.20993
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal04",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "what the basket is for",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 1,
+   "at": "2026-12-25T02:00:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal04",
+   "call": "fault",
+   "ref": {
+    "id": "LAY8B7DC63C0EPLACE",
+    "base": "ArgoniaOwn.esp:0F27EF",
+    "kind": "plant",
+    "pos": [
+     -146.04,
+     72.63,
+     299.43
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.71599
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal04",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "wet clothes",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 1,
+   "at": "2026-12-25T02:00:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal04",
+   "call": "fault",
+   "ref": {
+    "id": "LAY8266D4133DPLACE",
+    "base": "ArgoniaOwn.esp:0F27DA",
+    "kind": "static",
+    "pos": [
+     -86.25,
+     120.38,
+     0.56
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.27939
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal04",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "seed rice in sacks, off the damp wall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 1,
+   "at": "2026-12-25T02:00:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal04",
+   "call": "fault",
+   "ref": {
+    "id": "LAY8024281599PLACE",
+    "base": "ArgoniaOwn.esp:0F0026",
+    "kind": "static",
+    "pos": [
+     -127.13,
+     140.72,
+     0.03
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.27939
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal04",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "seed trays and labels",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 13,
+   "stroke": 1,
+   "at": "2026-12-25T02:00:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal04",
+   "call": "fault",
+   "ref": {
+    "id": "LAY5404F6FC5FPLACE",
+    "base": "ArgoniaOwn.esp:0F707E",
+    "kind": "static",
+    "pos": [
+     128.13,
+     -7.52,
+     0.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.21769
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal04",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 14,
+   "stroke": 1,
+   "at": "2026-12-25T02:00:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal04",
+   "call": "fault",
+   "ref": {
+    "id": "LAY85B4EA83DEPLACE",
+    "base": "Dragonborn.esm:03A609",
+    "kind": "container",
+    "pos": [
+     84.17,
+     36.63,
+     0.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.21769
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal04",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 15,
+   "stroke": 1,
+   "at": "2026-12-25T02:00:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal04",
+   "call": "fault",
+   "ref": {
+    "id": "LAY3675E202A3PLACE",
+    "base": "ArgoniaOwn.esp:0F0032",
+    "kind": "static",
+    "pos": [
+     44.91,
+     72.94,
+     0.28
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.27939
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal04",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 16,
+   "stroke": 1,
+   "at": "2026-12-25T02:00:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal04",
+   "call": "fault",
+   "ref": {
+    "id": "LAYDEE23AE7D5PLACE",
+    "base": "ArgoniaOwn.esp:0F707E",
+    "kind": "static",
+    "pos": [
+     -20.87,
+     143.59,
+     0.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.56699
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal04",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "as Skyrim's rooms of its kind have",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 17,
+   "stroke": 1,
+   "at": "2026-12-25T02:00:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal04",
+   "call": "fault",
+   "ref": {
+    "id": "LAYF82BB71D2FPLACE",
+    "base": "ArgoniaOwn.esp:0F70A3",
+    "kind": "static",
+    "pos": [
+     -21.11,
+     132.53,
+     89.18
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.56699
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal04",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "on the wall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 18,
+   "stroke": 1,
+   "at": "2026-12-25T02:00:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal04",
+   "call": "fault",
+   "ref": {
+    "id": "LAY66ECA4FABDPLACE",
+    "base": "Skyrim.esm:065C97",
+    "kind": "clutter",
+    "pos": [
+     -29.68,
+     141.6,
+     106.75
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.58867
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal04",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "household",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 19,
+   "stroke": 1,
+   "at": "2026-12-25T02:00:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Canal04",
+   "call": "fault",
+   "ref": {
+    "id": "LAY82A0E3DB16PLACE",
+    "base": "Skyrim.esm:0B9BDC",
+    "kind": "clutter",
+    "pos": [
+     -29.61,
+     123.4,
+     106.75
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.17826
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Canal04",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "household",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 20,
+   "stroke": 1,
+   "at": "2026-12-25T02:00:18Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "Riana",
+   "id": "LAYEC17C8336EPLACE",
+   "call": "fault",
+   "before": {
+    "id": "LAYEC17C8336EPLACE",
+    "base": "ArgoniaOwn.esp:0F27D5",
+    "kind": "plant",
+    "pos": [
+     -159.18,
+     -190.89,
+     80.68
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Riana",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "over the shelf of primers",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 21,
+   "stroke": 2,
+   "at": "2026-12-25T02:00:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "Riana",
+   "call": "fault",
+   "ref": {
+    "id": "LAYEC17C8336EPLACE",
+    "base": "ArgoniaOwn.esp:0F27D5",
+    "kind": "plant",
+    "pos": [
+     -159.18,
+     -190.86,
+     81.76
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "layout": "Riana",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "over the shelf of primers",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 22,
+   "stroke": 2,
+   "at": "2026-12-25T02:00:18Z"
+  }
+ ]
+}

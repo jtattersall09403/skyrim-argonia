@@ -1528,7 +1528,7 @@
 "ArgoniaOwn.esp:0F27EC":{"edid":"ArgoniaKitThorn_FurnitureHallSmallTable","model":"Argonia/Thorn/FurnitureHallSmallTable.nif","bounds":[[-34,-31,0],[34,31,59]],"sig":"STAT","kit":"FurnitureHallSmallTable","namespace":"thorn"},
 "ArgoniaOwn.esp:0F27ED":{"edid":"ArgoniaKitThorn_FurnitureHallWorkTable","model":"Argonia/Thorn/FurnitureHallWorkTable.nif","bounds":[[-51,-32,0],[51,32,59]],"sig":"STAT","kit":"FurnitureHallWorkTable","namespace":"thorn"},
 "ArgoniaOwn.esp:0F27EE":{"edid":"ArgoniaKitThorn_FurnitureLoom","model":"Argonia/Thorn/FurnitureLoom.nif","bounds":[[-49,-26,0],[49,24,125]],"sig":"STAT","kit":"FurnitureLoom","namespace":"thorn"},
-"ArgoniaOwn.esp:0F27EF":{"edid":"ArgoniaKitThorn_FurnitureReedPegs","model":"Argonia/Thorn/FurnitureReedPegs.nif","bounds":[[-35,-9,6],[35,5,74]],"sig":"STAT","kit":"FurnitureReedPegs","namespace":"thorn"},
+"ArgoniaOwn.esp:0F27EF":{"edid":"ArgoniaKitThorn_FurnitureReedPegs","model":"Argonia/Thorn/FurnitureReedPegs.nif","bounds":[[-35,-8,6],[35,5,74]],"sig":"STAT","kit":"FurnitureReedPegs","namespace":"thorn"},
 "ArgoniaOwn.esp:0F27F0":{"edid":"ArgoniaKitThorn_FurnitureReedWorkTable","model":"Argonia/Thorn/FurnitureReedWorkTable.nif","bounds":[[-49,-29,-1],[49,29,56]],"sig":"STAT","kit":"FurnitureReedWorkTable","namespace":"thorn"},
 "ArgoniaOwn.esp:0F27F1":{"edid":"ArgoniaKitThorn_FurnitureThornArmsRack","model":"Argonia/Thorn/FurnitureThornArmsRack.nif","bounds":[[-41,-16,0],[41,16,76]],"sig":"STAT","kit":"FurnitureThornArmsRack","namespace":"thorn"},
 "ArgoniaOwn.esp:0F27F2":{"edid":"ArgoniaKitThorn_FurnitureThornBales","model":"Argonia/Thorn/FurnitureThornBales.nif","bounds":[[-67,-36,0],[67,37,114]],"sig":"STAT","kit":"FurnitureThornBales","namespace":"thorn"},

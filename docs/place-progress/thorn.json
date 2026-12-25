@@ -1,6 +1,6 @@
 {
  "place": "thorn",
- "at": "2026-12-25T00:54:02Z",
+ "at": "2026-12-25T02:05:31Z",
  "by": "furnishing, Thorn",
  "items": {
   "outside": {
@@ -10,15 +10,14 @@
    "at": "2026-12-24T21:01:58Z"
   },
   "rooms": {
-   "pct": 85,
-   "why": "91 rooms with paired doors; the kit has newer rooms to take in",
-   "from": "~/.argonia/state/thorn-intake-dec24.md:15",
-   "at": "2026-12-24T21:01:58Z"
+   "pct": 88,
+   "why": "86 of 87 rooms at the kit's newest; 20 of them read as broken wait for their cure, Canal04_1 for its stair",
+   "at": "2026-12-25T01:23:53Z"
   },
   "furnishing": {
-   "pct": 25,
-   "why": "23 of 87 rooms furnished and landing now; 9 in the next run, 55 come in batches of ten with the kit's newer rooms",
-   "at": "2026-12-25T00:54:02Z"
+   "pct": 35,
+   "why": "32 of 87 rooms furnished; the other 55 are staged and run in four batches from now",
+   "at": "2026-12-25T02:05:31Z"
   },
   "people": {
    "pct": 95,
@@ -45,9 +44,9 @@
    "at": "2026-12-24T21:01:58Z"
   },
   "ground": {
-   "pct": 93,
-   "why": "land stands in spikes at the foot of some walls; being cured",
-   "at": "2026-12-24T23:23:57Z"
+   "pct": 95,
+   "why": "the heap and 81 spikes down; 38 left on open ground",
+   "at": "2026-12-25T01:23:53Z"
   },
   "records": {
    "pct": 95,
