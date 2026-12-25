@@ -242,7 +242,9 @@ the built files, matching its design) and one for the whole set (seed, talk, que
 starts, core holds, speaks first, hostiles at switch-on, reach, start states), the same rows as the table the game files are judged on. Every row must read ok.
 - A quest whose places are not made yet is judged on its form alone, in the same command's first step (its row says what
   it waits on), and the run ends there when nothing else the game files read is changed. The command's own test:
-  `pytest tools/tests/test_quest_places.py`.
+  `pytest tools/tests/test_quest_places.py tooling/tests/test_quest_check.py`.
+- After main has moved, `tooling/check_my_quests.sh --owed` says which quests must be read back again (their own compiled
+  form moved), and `tooling/check_my_quests.sh <quest id> ...` reads back those alone.
 - Every price a quest asks (a line that needs the player to hold some gold) is within the gold the quests before it
   and its own earlier stages give, which is also what its walk's start state hands the player (**start states**):
   `python3 -m tools.questform.startstate --check`.

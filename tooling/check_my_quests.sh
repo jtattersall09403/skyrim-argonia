@@ -4,8 +4,11 @@
 # records, placements, every quest starts, core holds, speaks first, hostiles at switch-on, reach). Prints one row a quest and one for the set, the
 # same rows as the table of the game files.
 #
-#   tooling/job_guard.sh run <name> -- tooling/check_my_quests.sh
+#   tooling/job_guard.sh run <name> -- tooling/check_my_quests.sh [quest id ...]
+#   tooling/check_my_quests.sh --owed      which quests' own inputs moved since their last good read-back; builds nothing
 #
+# With quest ids only those quests are seeded, over the places they are placed in alone. Work on one commit and finish on
+# it: main moving on is no reason to start again (--owed says which quests a later commit truly touches).
 # Run it in your own worktree after any change to a quest, a quest form, a line, a proving-ground station or the
 # quest builder. The quests are built over this commit's places and scenes game files, made here (the places your
 # change does not touch from the shared test's own plans where they are of this tree's files), so the quests never read
@@ -13,7 +16,13 @@
 # that waits on a place not made yet is in no game file: its row says what it waits on, and where nothing else changed
 # the run ends there.
 set -uo pipefail
-case "${1:-}" in -h|--help) sed -n 2,10p "$0"; exit 0 ;; esac
+case "${1:-}" in -h|--help) sed -n 2,14p "$0"; exit 0 ;; esac
+if [ "${1:-}" = --owed ]; then
+  py=$HOME/.argonia/venv/bin/python; [ -x "$py" ] || py=python3
+  rm -rf out/quest-owed-forms; mkdir -p out
+  "$py" -m tools.questform compile --world --out out/quest-owed-forms > out/quest-owed-forms.log 2>&1
+  exec "$py" tooling/quest_places.py --owed out/quest-owed-forms
+fi
 # a run on inputs already judged gives that result again (tooling/same_inputs.sh)
 source "$(dirname "$0")/same_inputs.sh" "$0" "$@"
 main=${ARGONIA_MAIN:-/home/ubuntu/skyrim-argonia}
@@ -56,33 +65,34 @@ changed=$("$py" tooling/quest_places.py <<<"$mine")
 # tree's plugin of another hour (2026-12-08: a quest check fell back to the main tree's places of 05:45 and judged a walk
 # on a walking mesh nine hours old)
 mkdir -p out/places/shards; declare -A from=()
-for sh in "${READY_TREE:-$HOME/.argonia/wt/ready}"/out/places/shards/*/ "$main"/out/places/shards/*/; do
+used=$("$py" tooling/quest_places.py --used "$@")
+ready=${READY_TREE:-$HOME/.argonia/wt/ready}/out/places
+export ARGONIA_PLACES_SHARDS_FROM="$ready${ARGONIA_PLACES_SHARDS_FROM:+:$ARGONIA_PLACES_SHARDS_FROM}"
+for sh in "$ready"/shards/*/ "$main"/out/places/shards/*/; do
   [ -f "$sh/plan.json" ] || continue
   pid=$(basename "$sh"); had=${from[$pid]:-}
-  if [ -z "$had" ]; then case " $changed " in *" $pid "*) [ -f "out/places/shards/$pid/plan.json" ] && had=out/places/shards/$pid ;; esac; fi
-  if [ -z "$had" ] || [ "$sh/plan.json" -nt "$had/plan.json" ]; then from[$pid]=${sh%/}; else from[$pid]=$had; fi
+  # this tree's own plan of a place it makes is never thrown away for a newer one of other files: refresh keeps it where
+  # it is of these files, and else takes another tree's that is
+  case " $changed $used " in *" $pid "*) [ -f "out/places/shards/$pid/plan.json" ] && continue ;; esac
+  if [ -z "$had" ] || [ "$sh/plan.json" -nt "$had/plan.json" ]; then from[$pid]=${sh%/}; fi
 done
 for pid in "${!from[@]}"; do
-  [ "${from[$pid]}" = "out/places/shards/$pid" ] && continue
   rm -rf "out/places/shards/$pid"; cp -a "${from[$pid]}" "out/places/shards/$pid"
 done
-# a place a built quest is placed in and no tree holds a plan of is planned too: the set's reach check reads its walking
-# mesh, and stops without it
-if [ -n "${changed// }" ]; then
-  for pid in $("$py" tooling/quest_places.py --used); do
-    [ -f "out/places/shards/$pid/plan.json" ] || case " $changed " in *" $pid "*) ;; *) changed="$changed $pid" ;; esac
-  done
-fi
-# the places' own checks are check_my_place.sh's and none of their rows is printed here: built, never checked
+# the places made: those the change touches, and every one a built quest is placed in (the set's reach check reads its
+# walking mesh). A plan that is of this tree's files stands and returns at once; a place no quest stands in is never
+# planned here. The places' own checks are check_my_place.sh's: built, never checked
 export ARGONIA_REFRESH_NO_CHECKS=1
-if [ -n "${changed// }" ]; then
-  "${HEAVY:-$HOME/.argonia/bin/heavy}" "$py" -m tools.places refresh --no-level $changed || { echo "check_my_quests: the places your change touches could not be made (above)"; exit 1; }
-else
-  # no place touched: the plugin is written over main's built plans of the places the quests stand in, planning again only
-  # one with no current plan (refresh: a standing plan returns at once); a place no quest stands in is never planned here
-  # shellcheck disable=SC2046
-  "${HEAVY:-$HOME/.argonia/bin/heavy}" "$py" -m tools.places refresh --no-level $("$py" tooling/quest_places.py --used) \
-    >/dev/null || { echo "check_my_quests: the places game file could not be written for this commit (python -m tools.places refresh)"; exit 1; }
+make=$(printf '%s\n' $changed $used | sort -u | tr '\n' ' ')
+if [ -n "${make// }" ]; then
+  plog=out/quest-check-places.log
+  # shellcheck disable=SC2086
+  if ! "${HEAVY:-$HOME/.argonia/bin/heavy}" "$py" -m tools.places refresh --no-level $make > "$plog" 2>&1; then
+    # every line a plan stopped on, never only that it stopped (a place's problems are "<place>: <problem>")
+    grep -vE '^(heavy:|navmesh group:|  note:|build [^ ]+: (unchanged|its plan))' "$plog" | tail -40
+    echo "check_my_quests: the places the quests stand in could not be made (above; whole in $plog)"; exit 1
+  fi
+  grep -E '^build [^ ]+: ' "$plog"
 fi
 places=out/places/plugin
 if grep -qE '^newworld/story/(scenes|talk)/' <<<"$mine"; then
@@ -100,6 +110,8 @@ done
 ARGONIA_PLACES_DIR="$places" ARGONIA_SCENES="$scenes" bash tools/ArgoniaPlugin/plugin.sh quests "$@"
 echo "What your change was checked on:"
 "$py" -m tools.places.verdicts --out "$places/.." --commit "$(git rev-parse HEAD)" --quests-only; rc=$?
+# each quest read back to its design is recorded by its form, one red quest never holding the others' (--owed reads it)
+"$py" tooling/quest_places.py --read-back out/questform-nw out/questform-nw-verdicts.jsonl
 # ids this build gave that the tree has not committed: the shared test never gives them, so they go with the change
 if [ -n "$(git status --porcelain -- newworld/story/quests/formids.json newworld/story/scenes/formids.json)" ]; then
   echo "  NO  form ids given here and not committed: commit newworld/story/quests/formids.json with your change"

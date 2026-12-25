@@ -9,8 +9,13 @@ check_my_place.sh, and the quest check takes it from the shared test's plans.
     ... | python3 tooling/quest_places.py --quests                  the ids of the quests whose record or lines changed
     ... | python3 tooling/quest_places.py --left <compile output>   the changed paths the game files read, once the
                                                                     quests that wait on a place not made are taken out
-    python3 tooling/quest_places.py --used                          the drafted places the quests in the game files are
+    python3 tooling/quest_places.py --used [quest id ...]           the drafted places the quests in the game files are
                                                                     placed in: the set's reach check reads each one's plan
+                                                                    (with ids, those quests' places alone)
+    python3 tooling/quest_places.py --read-back <forms> <verdicts>  records each quest read back to its design, by the
+                                                                    content of its compiled form
+    python3 tooling/quest_places.py --owed <forms>                  the quests whose form is not the one last read back;
+                                                                    exit 1 when there is one
     python3 tooling/quest_places.py --rows <compile output>         one verdict row for each quest the compiler left
                                                                     out of the game files; exit 1 on a red one
 
@@ -19,6 +24,9 @@ plan and no plugin can judge it: its form is its whole check until the place is 
 """
 from __future__ import annotations
 
+import hashlib
+import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -92,13 +100,52 @@ def had_ids(q: str, built: str) -> bool:
     return bool(re.search(re.escape(q) + r"(?![\w.])", built))
 
 
-def used(built: str, places: Path = PLACES) -> list[str]:
+def used(built: str, places: Path = PLACES, only: tuple[str, ...] = ()) -> list[str]:
     """The places of every quest that is in the game files: one that has form ids, or one not built yet whose every
-    place is drafted (the next build takes it in)."""
+    place is drafted (the next build takes it in). `only`: these quests alone."""
     def goes_in(record: str) -> bool:
         at = placed_in(record)
+        if only and quest_of(record) not in only:
+            return False
         return had_ids(quest_of(record) or "-", built) or bool(at) and all((places / pid / "place.json").exists() for pid in at)
     return quest_places((str(r) for r in RECORDS.glob("*/*.yaml") if goes_in(str(r))), places)
+
+
+def read_back_file() -> Path:
+    return Path(os.environ.get("ARGONIA_STATE", Path.home() / ".argonia/state")) / "quest-read-back.json"
+
+
+def form_shas(forms: Path) -> dict[str, str]:
+    """{quest: the hash of its compiled form}. The form holds all that a quest reads: its record and lines, and the
+    position, door or form id of every spot, person, door and marker that it points to. Nothing else of a place is in it."""
+    out = {}
+    for f in sorted(forms.glob("*.json")):
+        form = json.loads(f.read_text(encoding="utf-8"))
+        if f.stem.startswith("quest."):
+            out[f.stem] = hashlib.sha256(json.dumps(form, sort_keys=True).encode()).hexdigest()[:16]
+    return out
+
+
+def record_read_back(forms: Path, verdicts: str, store: Path) -> list[str]:
+    """The quests whose read-back matched its design, recorded by their form's hash."""
+    seen: dict[str, dict[str, bool]] = {}
+    for ln in verdicts.splitlines():
+        if ln.strip() and (r := json.loads(ln))["quest"]:
+            seen.setdefault(r["quest"], {})[r["check"]] = r["ok"]
+    shas = form_shas(forms)
+    good = [q for q, c in sorted(seen.items()) if q in shas and c.get("read back") and c.get("matches its design")]
+    held = json.loads(store.read_text()) if store.exists() else {}
+    held.update({q: shas[q] for q in good})
+    store.parent.mkdir(parents=True, exist_ok=True)
+    tmp = store.with_suffix(f".{os.getpid()}.tmp")
+    tmp.write_text(json.dumps(held, indent=1, sort_keys=True) + "\n")
+    os.replace(tmp, store)
+    return good
+
+
+def owed(forms: Path, store: Path) -> list[str]:
+    held = json.loads(store.read_text()) if store.exists() else {}
+    return [q for q, sha in form_shas(forms).items() if held.get(q) != sha]
 
 
 def unfit(log: str) -> dict[str, tuple[set[str], list[str]]]:
@@ -148,7 +195,14 @@ def main(argv: list[str]) -> int:
     elif argv[:1] == ["--left"]:
         print("\n".join(left(sys.stdin, Path(argv[1]).read_text(encoding="utf-8"), built)))
     elif argv[:1] == ["--used"]:
-        print(" ".join(used(built)))
+        print(" ".join(used(built, only=tuple(argv[1:]))))
+    elif argv[:1] == ["--read-back"]:
+        good = record_read_back(Path(argv[1]), Path(argv[2]).read_text(encoding="utf-8"), read_back_file())
+        print(f"read back to their design and recorded: {len(good)} quests")
+    elif argv[:1] == ["--owed"]:
+        late = owed(Path(argv[1]), read_back_file())
+        print("owed a read-back: " + (" ".join(late) or "none"))
+        return 1 if late else 0
     elif argv[:1] == ["--rows"]:
         ok, out = rows(Path(argv[1]).read_text(encoding="utf-8"), built)
         print("\n".join(out))

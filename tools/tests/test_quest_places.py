@@ -85,4 +85,6 @@ def test_the_places_of_the_built_quests_alone_are_used(tmp_path, monkeypatch):
         rec.write_text(f"id: quest.main.mn{n}\nplacements:\n- anchor: {{place: {place}}}\n")
         Path(f"newworld/places/{place}").mkdir(parents=True)
         Path(f"newworld/places/{place}/place.json").write_text("{}")
+    waits = Path("newworld/story/quests/main/mn98.yaml")   # not built, and one of its places is not drafted
+    waits.write_text(waits.read_text() + "- anchor: {place: ruin-c}\n")
     assert qp.used('{"dial:quest.main.mn99:x": "0x800001"}') == ["ruin-b"]
