@@ -48,3 +48,8 @@ A reader given no reasons tried to break the first version. It found the failed 
 ## For the build machine to measure
 
 `/usr/bin/time -v` of `python -m tools.newworld.map_page`, twice: the first run draws every place (decision 3), the second draws none. A place drawn both times has a mesh whose reading fails each time (decision 10).
+
+## At the merge, on the build machine (2026-12-25)
+
+Seven places (Gideon, Giovesse, Helstrom, Ysan, Tsonac, outpost-m6-m66, Nenria) drawn by the old code and the new: the same
+maps. Asked again, none is drawn, 0.09 to 0.23 s each. Both hold 0.3 GB, so the 3.5 GB of `pages.py owed` is not the maps'.

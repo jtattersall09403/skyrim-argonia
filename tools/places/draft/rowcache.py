@@ -32,6 +32,8 @@ import threading
 import time
 from pathlib import Path
 
+from tools.places import started
+
 REPO = Path(__file__).resolve().parents[3]
 KEEP = 16
 _rec: list[set] = []       # the read sets of the rows running now (a row inside a row records into both)
@@ -495,9 +497,11 @@ def _untouched(code) -> bool:
     return at is not None and code._co_code_adaptive[at] == resume
 
 
+@functools.cache
 def _tells() -> bool:
     """This interpreter shows by its bytecode whether a function has ever run: tried on two of our own, since nothing
-    promises it. Where it does not, every function may have."""
+    promises it. Where it does not, what started since the place tools were imported is known (tools/places/started.py),
+    and every function of a file loaded before that may have run."""
     def used(x): return [len(x)]
     def unused(x): return [len(x)]
     used("")
@@ -520,7 +524,8 @@ def _never(src: _Source, unit: str, mods: dict) -> bool:
     while obj is not None and not hasattr(obj, "__code__"):
         obj = next((o for a in ("__func__", "__wrapped__", "fget", "func") if (o := getattr(obj, a, None))), None)
     code = getattr(obj, "__code__", None)
-    return code is not None and (code.co_filename, code.co_qualname) == (path, unit) and _untouched(code)
+    return code is not None and (code.co_filename, code.co_qualname) == (path, unit) \
+        and (_untouched(code) if _tells() else started.on and path not in started.BEFORE and (path, unit) not in started.EVER)
 
 
 def _behind(ran: set) -> set:
@@ -532,7 +537,7 @@ def _behind(ran: set) -> set:
     mods = {f: m for m in list(sys.modules.values()) if isinstance(f := getattr(m, "__file__", None), str)}
     seen, tables, attrs, whole, never = set(), set(), set(), set(), {}
     todo = [(f, u, False) for f, u in ran]
-    tells = _tells()
+    tells = _tells() or started.on
 
     def add(src, unit):
         at = (src.name, unit)

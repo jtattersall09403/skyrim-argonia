@@ -50,3 +50,16 @@ The brief is [cloud-kept-rows](cloud-kept-rows.md); the code is `tools/places/dr
 - A function reached only by a name made at run time (`getattr` with a built string) and answered from a store filled
   before the row. One that starts in the row is seen however it is reached.
 - What a forked worker reads from disk. This was so before; only its code is told to the parent now.
+
+## At the merge, on the build machine (2026-12-25)
+
+- Python 3.12, which runs the place tools there, does not show in its bytecode whether a function ever ran, so every
+  function a filler names counted: 5,116 of them for one place's collision, and an edit of a function nothing had run made
+  it all again. `tools/places/started.py` now watches what starts from the first import of the place tools. The same
+  row stands on 37 functions, the outdoor walking mesh on 461.
+- The outdoor walking mesh's kept result no longer holds the name of the output folder, nor what lies in the generator's own folder (`cached(..., work=)`).
+- outpost-m13-m65 planned with a store of its own: 56.0 s the first time, 15.5 s again, 14.9 s after an edit of an
+  unrelated function of build.py (98 s before the watch was added), and no kept row differed from a fresh one with
+  ARGONIA_ROWCACHE_VERIFY=1.
+- Left: a row that builds the list of loose model files stands on every folder of it, so a kit piece written while other
+  lanes run makes such a row again. Seen once in this trial (`argonia-joined`).

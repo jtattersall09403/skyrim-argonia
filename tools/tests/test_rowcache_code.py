@@ -455,6 +455,7 @@ def test_a_function_a_filler_names_but_nothing_ever_ran_keeps_the_row(more):
 
 def test_an_interpreter_that_cannot_tell_what_ever_ran_takes_all_a_filler_names(more, monkeypatch):
     edit, run = more
+    monkeypatch.setattr(rowcache.started, "on", False)
     monkeypatch.setattr(rowcache, "_tells", lambda: False)
     assert run("branches") == 1
     edit('return "idle"', 'return "busy"')
