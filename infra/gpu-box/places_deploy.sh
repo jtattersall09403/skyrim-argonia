@@ -163,7 +163,8 @@ with_reads() {   # <step> <command...>: the command with its Python processes' r
 ids_of() { python3 -m tools.questform.ids_used of "$KEY_DIR/$1.ids" > "$KEY_DIR/$1-ids.txt"; echo "$KEY_DIR/$1-ids.txt"; }
 # what the C# seed and checks read beside the forms (Talk.cs, ServiceGate.cs, QuestForm.cs, QuestCheck.cs)
 QUEST_DATA=(newworld/story/talk newworld/sources/magic/patch.json
-  newworld/story/data/service_gates.json newworld/story/data/db/place_give.jsonl tools/questform tools/ArgoniaPlugin papyrus)
+  newworld/story/data/service_gates.json newworld/story/data/db/place_give.jsonl tools/questform tools/ArgoniaPlugin papyrus
+  story/data/db/faction.jsonl story/data/db/item.jsonl story/data/db/item_asset_record.jsonl)   # QuestKit.cs Rows
 # never newworld/sources/people whole: people_of
 # of the people sources a seed takes each person's shown name, to find it in the lines it builds (Talk.cs PeopleNames,
 # Says; QuestForm.cs HeardRows) or, by the person's id, to head the topic about them: people_of <step> <texts...> writes
@@ -189,6 +190,8 @@ for f in sorted(Path(sys.argv[1]).glob("*.json")):
     doc = json.loads(f.read_text(encoding="utf-8"))
     for p in doc.get("people", []) if isinstance(doc, dict) else []:
         pid, name = p.get("id"), p.get("name")
+        if not isinstance(name, (str, type(None))):
+            sys.exit(1)      # the C# stops on such a name: the sources whole, so the seed runs and says it
         if pid and name and name != "Guard" and (all(w in said for w in name.split()) or f"talk.name:{pid}" in said):
             print(json.dumps([f.stem, pid, name]))
 PY
