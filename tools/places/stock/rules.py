@@ -117,11 +117,12 @@ class Place:
 
     @cached_property
     def copied(self) -> set[str]:
-        """The rooms carried from a source, whose own refs are not in the place's rows."""
+        """The rooms carried from a source, whose own refs are not in the place's rows. A kit's room takes only the header of
+        its source cell (`cut: {empty: true}`): every thing in it is a row of the place."""
         out = set()
         for f in (self.dir / "spaces").glob("*/space.json"):
             s = json.loads(f.read_text())
-            if (s.get("copy_of") or s.get("source_cell") or s.get("source")) and not (s.get("cut") or {}).get("empty"):   # (an emptied copy holds our things alone)
+            if (s.get("copy_of") or s.get("source_cell") or s.get("source")) and not (s.get("cut") or {}).get("empty"):
                 out.add(f.parent.name)
         return out
 

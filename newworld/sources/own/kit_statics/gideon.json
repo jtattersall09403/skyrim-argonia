@@ -1466,5 +1466,6 @@
 "ArgoniaOwn.esp:0E05B8":{"edid":"ArgoniaKitGideon_ARGGidRoadWallcb9bdc21ad","model":"Argonia/Gideon/ARGGidRoadWallcb9bdc21ad.nif","bounds":[[-171,-342,-177],[230,325,133]],"sig":"STAT","kit":"ARGGidRoadWallcb9bdc21ad","namespace":"gideon"},
 "ArgoniaOwn.esp:0E05B9":{"edid":"ArgoniaKitGideon_ARGGidRoadWallcbefdfcdcc","model":"Argonia/Gideon/ARGGidRoadWallcbefdfcdcc.nif","bounds":[[-218,-342,-9],[232,359,232]],"sig":"STAT","kit":"ARGGidRoadWallcbefdfcdcc","namespace":"gideon"},
 "ArgoniaOwn.esp:0E05BA":{"edid":"ArgoniaKitGideon_ARGGidRoadWalle33734e45d","model":"Argonia/Gideon/ARGGidRoadWalle33734e45d.nif","bounds":[[-57,-249,191],[11,251,307]],"sig":"STAT","kit":"ARGGidRoadWalle33734e45d","namespace":"gideon"},
-"ArgoniaOwn.esp:0E05BB":{"edid":"ArgoniaKitGideon_ARGGidRoadWallfe59dfce6e","model":"Argonia/Gideon/ARGGidRoadWallfe59dfce6e.nif","bounds":[[-366,-712,-189],[478,625,134]],"sig":"STAT","kit":"ARGGidRoadWallfe59dfce6e","namespace":"gideon"}
+"ArgoniaOwn.esp:0E05BB":{"edid":"ArgoniaKitGideon_ARGGidRoadWallfe59dfce6e","model":"Argonia/Gideon/ARGGidRoadWallfe59dfce6e.nif","bounds":[[-366,-712,-189],[478,625,134]],"sig":"STAT","kit":"ARGGidRoadWallfe59dfce6e","namespace":"gideon"},
+"ArgoniaOwn.esp:0E05BC":{"edid":"ArgoniaKitGideon_GidFurnSmallLinenPress","model":"Argonia/Gideon/GidFurnSmallLinenPress.nif","bounds":[[-25,-15,0],[25,15,105]],"sig":"STAT","kit":"GidFurnSmallLinenPress","namespace":"gideon"}
 }

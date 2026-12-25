@@ -187,7 +187,8 @@ def fill(place: str, taken: Path | None, again: bool = False, root: Path = ROOT,
     if taken is not None:
         only_what_opens(place, ran, bases, stood)
     kept = [c for c in doc.get("containers") or [] if (MARK not in (c.get("cites") or []) or (c["space"], c["ref"]) in stood)
-            and (taken is None or MARK not in (c.get("cites") or []) or not again and c["ref"] in stand.get(c["space"], {c["ref"]}))]
+            and (taken is None or MARK not in (c.get("cites") or []) or not again or c["space"] not in stand)]
+    # (what stands keeps its row: a room left to mend stands as the last run wrote it, whatever this one would have put there)
     have, n = {(c["space"], c["ref"]) for c in kept}, {"written": 0, "kept": len(kept), "empty": 0}
     for t in ran:
         for cid, c in sorted((t.get("containers") or {}).items()):

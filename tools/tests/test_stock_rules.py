@@ -165,6 +165,18 @@ def test_the_containers_that_stand_in_a_place_get_their_rows(tmp_path):
     assert got[0]["containers"]["F"]["who"] == {} and got[0]["containers"]["F"]["open"] == 2
 
 
+def test_a_kits_room_is_no_copy_whose_things_are_elsewhere(tmp_path):
+    d, b = place(tmp_path)
+    for room, cut in (("Kit", {"empty": True}), ("Carried", {})):
+        f = tmp_path / "newworld/places/p/spaces" / room
+        f.mkdir(parents=True)
+        (f / "space.json").write_text(json.dumps({"copy_of": "s/c", "cut": cut}))
+        (f / "refs.jsonl").write_text(json.dumps({"id": "A", "base": "k:chest"}) + "\n")
+    d["containers"] = [{"space": "Kit", "ref": "GONE"}, {"space": "Carried", "ref": "GONE"}]
+    P = rules.Place("p", tmp_path / "newworld/places", W(), d, b)
+    assert [h for h, _, w in rules.stands(P) if "no such thing" in w] == ["container GONE in Kit"]
+
+
 def test_a_containers_row_is_of_what_opens_and_of_an_owner_somebody_is(tmp_path):
     d, b = place(tmp_path)
     refs = [{"id": "T", "base": "k:table", "why": "for the cup"}, {"id": "C", "base": "k:chest"}, {"id": "E", "base": "k:chest"}]

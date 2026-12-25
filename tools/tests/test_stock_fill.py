@@ -52,17 +52,18 @@ def test_a_hands_row_stands_and_a_gone_containers_row_goes(tmp_path):
         (tmp_path / p).write_text((ROOT / p).read_text())
     src, db = tmp_path / "newworld/sources/stock/places/p.json", tmp_path / "newworld/story/data/db"
     for f, t in {src: json.dumps({"containers": [{"space": "R", "ref": "A", "why": "a hand's"}, {"space": "R", "ref": "GONE", "cites": [fill.MARK]},
+                                                {"space": "R", "ref": "OLD", "cites": [fill.MARK]},
                                                 {"space": "Other", "ref": "B", "cites": [fill.MARK]}]}),
                  db / "person.jsonl": "", db / "place_wealth.jsonl": json.dumps({"place_id": "p", "ceiling_tier_id": "T3"}),
                  tmp_path / "newworld/places/p/people.jsonl": "",
-                 tmp_path / "newworld/places/p/spaces/R/refs.jsonl": '{"id": "A"}\n{"id": "N"}\n', tmp_path / "newworld/places/p/spaces/Other/refs.jsonl": '{"id": "B"}\n',
+                 tmp_path / "newworld/places/p/spaces/R/refs.jsonl": '{"id": "A"}\n{"id": "N"}\n{"id": "OLD"}\n', tmp_path / "newworld/places/p/spaces/Other/refs.jsonl": '{"id": "B"}\n',
                  tmp_path / "run/Unwritten/taken.json": json.dumps({"room": "Unwritten", "containers": {"u": {"ref": "U", "piece": "chest"}}}),
                  tmp_path / "run/R/taken.json": json.dumps({"room": "R", "containers": {"left-out": {"why": "a chest no spot was found for"}, 
                      "a": {"ref": "A", "piece": "chest"}, "n": {"ref": "N", "piece": "store barrel", "contents": "food", "why": "rice"}}})}.items():
         f.parent.mkdir(parents=True, exist_ok=True)
         f.write_text(t)
     n = fill.level("p", tmp_path / "run", root=tmp_path)
-    assert n["written"] == 1 and [c["ref"] for c in json.loads(src.read_text())["containers"]] == ["A", "B", "N"]
+    assert n["written"] == 1 and [c["ref"] for c in json.loads(src.read_text())["containers"]] == ["A", "OLD", "B", "N"]      # OLD stands though this run placed another
 
 
 def test_a_space_outdoors_fills_its_containers_in_the_exterior(tmp_path):
