@@ -29,8 +29,8 @@ def test_a_big_process_outside_the_admission_is_listed_with_its_lane_and_one_ins
 
 def test_the_memory_reading_ranks_families_by_peak_times_runs_and_says_what_grew():
     est = {"look daemon helstrom": [4.0, 4.1], "look daemon jal-veesa": [3.0], "places rulings": [0.05] * 5,
-           "places interiors helstrom check": [0.6, 0.6, 8.0], "_n": {"places rulings": 400, "look daemon helstrom": 10}}
-    lines, grown, newest = MM.memory(est, {"look daemon": {"date": "2026-12-15"}}, {"places interiors helstrom check": 0.6})
+           "places interiors helstrom check": [0.6, 0.6, 8.1, 8.0], "cold once": [0.6, 0.6, 0.95], "_n": {"places rulings": 400, "look daemon helstrom": 10}}
+    lines, grown, newest = MM.memory(est, {"look daemon": {"date": "2026-12-15"}}, {"places interiors helstrom check": 0.6, "cold once": 0.6})
     assert lines[0].startswith(" 1. look daemon") and "optimised 2026-12-15" in lines[0]
     assert "places interiors" in lines[1] and "places rulings" in lines[2] and "NOT YET OPTIMISED" in lines[2]   # 24 > 20
     assert grown == ["grew since the last reading: places interiors helstrom check 0.60 -> 8.00 GB"]

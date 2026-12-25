@@ -28,7 +28,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 STATE = Path(os.environ.get("ARGONIA_STATE", Path.home() / ".argonia" / "state"))
-STORE, NOW, CLOSED = "tick-assignments.json", "tick-now.json", "tick-closed.jsonl"
+STORE, NOW, CLOSED, RIGHT = "tick-assignments.json", "tick-now.json", "tick-closed.jsonl", "tick-put-right.json"
 STALE_TICKS, LEAD_TICKS, HELD_TICKS, DONE_TICKS = 3, 1, 9, {"lanes": 3}
 TAKEN_OVER = {"cloud": 1}      # a cloud session woken and not moved by the next tick is taken over by a local agent
 SAME_TICK_S = 10 * 60          # the readings run twice within this are one tick
@@ -200,14 +200,15 @@ def cloud(out: str) -> list[str]:
     return [ln.strip() for ln in out.splitlines() if ln.startswith("PR ") and "QUIET" in ln]
 
 
-def broken(root: Path = REPO) -> list[str]:
-    """The rows of "Likely being broken now": each is asked of its owner, and taken out once put right."""
+def broken(root: Path = REPO, state: Path | None = None) -> list[str]:
+    """The rows of "Likely being broken now" not yet put right: `done` on one settles it for as long as its words stand."""
     try:
         s = (root / "docs" / "rulings-for-current-work.md").read_text()
     except OSError:
         return []
     part = s.partition("## Likely being broken now")[2].partition("\n## ")[0]
-    return [ln[2:].strip() for ln in part.splitlines() if ln.startswith("- ")]
+    right = set(_read(RIGHT, state or STATE).get("rows", []))
+    return [r for r in (ln[2:].strip() for ln in part.splitlines() if ln.startswith("- ")) if r not in right]
 
 
 # ---- the tick's lines and what stands for them ---------------------------------------------------------------------
@@ -286,6 +287,8 @@ def record(ids: list[str], state: Path = STATE, now: float | None = None, to: st
     for i in ids:
         store[i] = {**row, "cause": lines[i]["cause"], "value": lines[i]["value"], "still": 0, "at": now or time.time(), "tick": tick["t"]}
     _write(STORE, store, state)
+    if put_right := [lines[i]["text"] for i in ids if evidence and lines[i]["duty"] == "broken"]:
+        _write(RIGHT, {"rows": [*_read(RIGHT, state).get("rows", []), *put_right][-400:]}, state)
     return ids
 
 

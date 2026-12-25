@@ -44,7 +44,7 @@ not moved by the next tick, is taken over by a local Opus 5.6 agent on its branc
 session is never reported to the owner as his to restart.
 Rulings (skill rulings-ledger): read your own ledger, ~/.argonia/state/lead-rulings.md, whole at a session's first tick
 and at the first after a compaction. Ask the holder of each row of "Likely being broken now" (docs/rulings-for-current-work.md; its lines are `broken-…`)
-what has changed; a row put right is taken out. Hold each lane, cloud sessions among them, to its
+what has changed; a row put right is `done` with its evidence and is not printed again. Hold each lane, cloud sessions among them, to its
 ledger: the rulings reading prints each with rows not settled and each lane with none; pick the rows its newest work
 touches, look whether the work obeys them, and send it any row it breaks, his words verbatim. A new ruling of his since
 the last tick is in its sections and sent to the lanes that hold them. A new stretch of work, or work the list does not

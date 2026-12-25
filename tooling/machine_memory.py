@@ -16,6 +16,7 @@ import os
 import re
 import statistics
 import sys
+import time
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
@@ -24,7 +25,7 @@ STATE = Path(os.environ.get("ARGONIA_STATE", Path.home() / ".argonia" / "state")
 OPTIMISED = REPO / "tools" / "places" / "memory_optimised.json"
 GB = 2**30
 OVER = 0.5 * GB          # the lane rules' line: a job over half a gigabyte runs through the admission
-# A kind has grown when its newest peak is over every earlier one it holds by both: against the one reading before, a kind
+# A kind has grown when its two newest peaks are over every earlier one it holds by both: against the one reading before, a kind
 # that measures 0.05 GB when it ends early and 2 GB when it does not grew at every tick (24 ticks of 25 December 2026).
 GROWTH, GROWTH_GB = 1.3, 0.3
 ONE_OFF = re.compile(r"^(script |[\w-]+\.(py|sh)\b)|\bscript \S+ \S+\.(py|sh)\b|^PYTHONPATH=|^time |^(stdin|heavy)$")      # a lane's own trial, no tool
@@ -134,8 +135,8 @@ def memory(est: dict | None = None, optimised: dict | None = None, last: dict | 
         lines.append(f"{rank:2d}. {name}: {f['score']:.1f} GB-runs over {f['runs']} runs, {state}; largest {f['top'][1]}")
     grown = []
     for k, v in sorted(newest.items()):
-        before = max(est[k][:-1], default=0)
-        if last and k in last and last[k] != v and before > 0.1 and v > before * GROWTH and v - before > GROWTH_GB and not ONE_OFF.search(k):
+        before, two = max(est[k][:-2], default=0), min(est[k][-2:])      # both of its last two runs: one alone is what it had to make afresh
+        if last and k in last and time.time() - (est.get("_at") or {}).get(k, time.time()) < 6 * 3600 and before > 0.1 and two > before * GROWTH and two - before > GROWTH_GB and not ONE_OFF.search(k):
             grown.append(f"grew since the last reading: {k} {before:.2f} -> {v:.2f} GB")
     return lines, grown, newest
 

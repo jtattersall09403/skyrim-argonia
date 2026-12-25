@@ -330,8 +330,8 @@ def test_a_kill_for_memory_and_a_tree_left_behind_are_owed_by_their_own_lines(tm
 
 def test_a_kind_has_grown_only_past_every_peak_it_held_by_a_third_and_a_third_of_a_gb():
     import machine_memory as M
-    last = {"look draw": 0.25, "export": 0.08, "batch": 1.4, "early": 0.05, "w.py x": 1.0}
-    est = {"look draw": [2.5, 0.25, 1.7], "export": [0.08, 0.17], "batch": [1.2, 1.4, 4.2], "early": [0.05, 2.0], "w.py x": [1.0, 5.0]}
+    last = {"look draw": 0.25, "export": 0.08, "batch": 1.4, "cold once": 0.57, "early": 0.05, "w.py x": 1.0}
+    est = {"look draw": [2.5, 0.25, 1.7], "export": [0.08, 0.17], "batch": [1.2, 1.4, 4.0, 4.2], "cold once": [0.5, 0.57, 3.6], "early": [0.05, 2.0], "w.py x": [1.0, 5.0]}
     assert [g.split(": ")[1].split()[0] for g in M.memory(est, {}, last=last)[1]] == ["batch"]
 
 
@@ -356,3 +356,11 @@ def test_a_lanes_own_ledger_comes_before_one_that_only_holds_its_name(tmp_path, 
         (tmp_path / f"{n}.md").write_text(R.HEADING + "\n")
         os.utime(tmp_path / f"{n}.md", (t, t))
     assert R.ledgers("coldbrine")[0].stem == "coldbrine" and R.ledgers("thorn-intake")[0].stem == "thorn-intake-dec24"
+
+
+def test_a_broken_row_put_right_is_not_printed_again_while_its_words_stand(tmp_path):
+    (tmp_path / "docs").mkdir()
+    (tmp_path / "docs" / "rulings-for-current-work.md").write_text("## Likely being broken now\n\n- one\n- two\n\n## Read\n- three\n")
+    t = _tick(tmp_path, 1000.0, {"broken": T.C.broken(tmp_path, tmp_path)})
+    T.C.record([x["id"] for x in t["items"] if x["text"] == "one"], tmp_path, evidence="its row was put right on main and read there")
+    assert T.C.broken(tmp_path, tmp_path) == ["two"]
