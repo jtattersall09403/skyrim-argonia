@@ -31,7 +31,7 @@ The checks need scipy, which this session installed outside the repository.
 - The masons' find under the Xanmeer is with Skeel-Ixta, who made the cut.
 - Oxu-Meela has three: her own savings, the stolen goods, and the elders' strongbox she already had.
 
-**Owners put right.** The filling tool gave a container to whoever works in the room or stands nearest, which was wrong for seven.
+**Owners put right.** The filling tool gave a container to whoever works in the room or stands nearest, which was wrong for nine.
 
 | Container | Was | Is now | Why |
 |---|---|---|---|
@@ -40,6 +40,8 @@ The checks need scipy, which this session installed outside the repository.
 | resin chest and sack, Resin Stores | the porters' household | the sap-seller's household | Huzt-Nakal boils the resin there for his partner to sell |
 | the worm-caller's urn, quay | the Quay House household | the Raft Store household | Uta-Xeel lodges there |
 | the smith's water, Hearth Court | the town | Gam-Meesh's household | its own words say it is his |
+| unsold blades, Hearth Court | a stone-carver's household | Gam-Meesh's household | the smith works in that court |
+| brine, upper market | the fruit seller's household | the town | it stands with the market's fish, which she does not sell |
 
 **Contents.** Ten of the 21 empty rows were filled. Eleven stay empty and say why: water, lime, spent bark, brine, an urn for sale.
 - "Water with something in it" is not an empty thing by its words, so it has swamp pads steeping in it.
@@ -48,3 +50,26 @@ The checks need scipy, which this session installed outside the repository.
 **A hand's row.** Each changed row has lost the filling tool's mark (`fill:words`), so running the tool again leaves it as it is.
 
 **Spare keys.** Four, in `cloud-tsonac-spares.jsonl`, each in a container with a row, near the lock it opens and where its owner can reach it.
+
+## The reader's round
+
+A reader that was given none of the reasons above read every row against the people source and the programme. What it found was cured in the rows, the older ones included:
+- Peexu-Rai's takings are now in the locked chest of Market Homes, as the programme says. Veelah-Mai's chest there is unlocked.
+- Elder Xaleeth-Kur's chest has the Archwardens' toll money, the carvers' has their best amulets, the hunters' has their money, and the oath-day chest has three robes.
+- The hunters' chest lost its copy of the book on archery, because the same book already lies in that room.
+- Goods a row spoke of and did not have (clothes, bed linen, eels, bandage, grain) were put in, or the words were changed.
+
+Left as they are, with the reason:
+- The masons' find stays the town's: what is found under the Xanmeer is the city's, and that is why they have hidden it.
+- Baked yams stay: the city's fruit seller sells yams, by the place record.
+- "Velothi builders" stays: the programme says the old foundations are Velothi and Ayleid stonework.
+
+## Handed back
+
+These need a file or a machine this session does not have.
+1. The four spare keys go onto their containers' rows in `refs.jsonl`.
+2. The world's tables are made again from the stock source (`stockdb items`, `newworld.refresh`), and `stock.rules` run where the game's files are.
+3. `promises.jsonl` p59 says Zeem-Kolai "leads its four spears". She leads eleven.
+4. Some container rows in `refs.jsonl` have a `why` that is only "as Skyrim's rooms of its kind have" (Resin Stores, Listening Room, Mason West, the old foundations). The stock rows now say what is in them.
+5. The stock source's `goods` list is empty. Place-stock, section 1, fills it from the economy note. It changes how every trader's goods are priced, so it needs the game's files to check.
+6. `stock mix` shows 67 per cent organic gear against 41 expected and no foreign gear against 18. It was so before this work. The lists and possessions were not among the items here.
