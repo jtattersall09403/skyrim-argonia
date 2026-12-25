@@ -472,6 +472,10 @@ Giovesse, South Watch) read one grid, so one formula gives every place the same 
      lacks). A stroke's breadth is its `size`, in units. A light kit says its ground in plain words (`want`, `ground`: "trodden dark earth"): `paint_rows` takes a
      table of those words to our keys, each chosen by looking at the texture. Only an id the world lacks takes our
      nearest, by its look against the kit's draft.
+   - Round a Hist's pool: the `sap` stage digs no cell that the kit's patch writes, so shape the bowl in rows of your own
+     (`by: "agent"`) after `kit_ground`: the floor under the sheet, the bank over it at every point of the sheet's outline,
+     raised where the land falls away; then set the eggs, nests and plants on the new ground. The test is the sheet's outline
+     against the land, no point of it in the open, and a still from the low side.
    - Under a floor, a fire and a bed: `python -m tools.places draft bare <place>` once the pieces and furniture stand
      (`place-grounds`, No grass through it), and again after each new kit commit.
    - Under paving: every land vertex beneath the kit's streets, yards and squares is painted with a grassless texture
