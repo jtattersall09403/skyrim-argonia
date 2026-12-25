@@ -204,6 +204,9 @@ def owed(P: dict) -> list[str]:
     yard = {r["id"]: r["layout"] for r in P["refs"].get("exterior", []) if r.get("id") and r.get("layout")}      # a tent's chest is an exterior row
     for c in P["stock"].get("containers") or []:
         held.setdefault(yard.get(c.get("ref"), c["space"]), []).append(c)
+    # the law's chest of stolen goods is filled by the game, so it has a lock in the place's files and no stock row
+    law = {s for s, rs in P["refs"].items() for r in rs if r.get("kind") == "container" and r.get("lock") and not r.get("removed")
+           and str(r.get("owner") or "").endswith(".crime")}
     lie = {(c["space"], c.get("item")) for c in P["stock"].get("loose") or []}
     does = {(p["name"], s.get("kind")) for p in P["folk"] for s in p.get("services") or []}
     for r in P["rows"] or []:
@@ -213,7 +216,7 @@ def owed(P: dict) -> list[str]:
             if k == "treasure" and g.get("open"):
                 if not any(sp == s for sp, _ in lie):
                     out.append(f"{s}: stock: something loose worth taking ({g['what']})")
-            elif k == "treasure" and not any(c.get("lock") for c in held.get(s, [])):
+            elif k == "treasure" and s not in law and not any(c.get("lock") for c in held.get(s, [])):
                 out.append(f"{s}: stock: a locked container ({g['what']})")
             book = {g["item"]} if g.get("item") else books
             if k == "skill-book" and not any(sp == s and i in book for sp, i in lie) \

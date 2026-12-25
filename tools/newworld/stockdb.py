@@ -320,8 +320,11 @@ def reload() -> db.World:
 
 def named(stock: Path) -> set[str]:
     """Every item key the stock sources name by key: the places' containers, loose things, possessions and traders,
-    the unique items and the item materials."""
+    the unique items, the item materials, and the things a place's programme gives (a book not yet in its chest: the
+    stock's fill can only put in what is measured)."""
     keys: set[str] = set()
+    for p in (stock.parent / "programmes").glob("*.json"):
+        keys |= {g["item"] for r in _json(p)["rooms"] for g in r.get("gives") or [] if g.get("item")}
     for p in (stock / "places").glob("*.json"):
         doc = _json(p)
         for c in doc.get("containers", []):

@@ -326,7 +326,7 @@
 {"place_id":"thorn","space_id":"Canal25","ref_id":"LAYAFF068A6F7PLACE","item_id":"King of the Murkmire.esp:005C43","count":3,"why":"saltrice bread from the last sack"}
 {"place_id":"thorn","space_id":"Canal25","ref_id":"LAYAFF068A6F7PLACE","item_id":"Skyrim.esm:034C5E","count":5,"why":"drawn off for the week"}
 {"place_id":"thorn","space_id":"Canal25","ref_id":"LAYAFF068A6F7PLACE","item_id":"Skyrim.esm:04B0BA","count":3,"why":"grain"}
-{"place_id":"thorn","space_id":"Canal26_1","ref_id":"LAY860385DCDBPLACE","item_id":"Skyrim.esm:034CD6","count":2,"why":"folded linen"}
+{"place_id":"thorn","space_id":"Canal26_1","ref_id":"LAY860385DCDBPLACE","item_id":"Skyrim.esm:01B000","count":1,"why":"a skill book, Light Armor: patterns for a quilted coat"}
 {"place_id":"thorn","space_id":"Canal26_1","ref_id":"LAY9A9D66016CPLACE","item_id":"Skyrim.esm:034CD6","count":2,"why":"folded linen"}
 {"place_id":"thorn","space_id":"Canal26_1","ref_id":"LAY9A9D66016CPLACE","item_id":"Skyrim.esm:0F5CB9","count":1,"why":"among the papers"}
 {"place_id":"thorn","space_id":"Canal26_1","ref_id":"LAYDA83B247DFPLACE","item_id":"King of the Murkmire.esp:005C43","count":3,"why":"saltrice bread from the last sack"}
@@ -391,6 +391,7 @@
 {"place_id":"thorn","space_id":"OldKeepReturn1_1","ref_id":"LAY28FF22BF49PLACE","item_id":"Skyrim.esm:06C1D8","count":1,"why":"clean, and folded away"}
 {"place_id":"thorn","space_id":"OldKeepReturn1_1","ref_id":"LAY2A28C5A94BPLACE","item_id":"Skyrim.esm:01AFD7","count":1,"why":"among the papers"}
 {"place_id":"thorn","space_id":"OldKeepReturn1_1","ref_id":"LAY2A28C5A94BPLACE","item_id":"Skyrim.esm:034CD6","count":2,"why":"folded linen"}
+{"place_id":"thorn","space_id":"OldKeepReturn1_1","ref_id":"LAY31AED491C6PLACE","item_id":"Skyrim.esm:01AFDE","count":1,"why":"a skill book, Block: beside the duty list"}
 {"place_id":"thorn","space_id":"OldKeepReturn1_1","ref_id":"LAY31AED491C6PLACE","item_id":"Skyrim.esm:01D4EC","count":2,"why":"for the night walk"}
 {"place_id":"thorn","space_id":"OldKeepReturn1_1","ref_id":"LAY31AED491C6PLACE","item_id":"Skyrim.esm:034CD6","count":1,"why":"for a cut"}
 {"place_id":"thorn","space_id":"OldKeepReturn1_1","ref_id":"LAY31AED491C6PLACE","item_id":"Skyrim.esm:06C1DA","count":1,"why":"clean, and folded away"}

@@ -424,7 +424,7 @@ and the checks that read those run alone. A change of the plan's code that chang
 its commit. A column the plan comes to read is added to `READS` first: the plan refuses one that is not there. A
 minimum only a check reads (how far a place's goods reach, `reach.json`) lives in a file the build never reads.
 
-1. `python3 -m tools.newworld.stockdb items` (adds every item you named to the catalogue), then
+1. `python3 -m tools.newworld.stockdb items` (adds every item you named, and every item a room's programme gives, to the catalogue), then
    `python3 -m tools.newworld.refresh` (the tables, the story digest and the story explorer, in order). A load error reports the row and the
    column: fix the source, never the table.
 2. `python -m tools.places.stock.rules <place>`: 0 breaks, each owed row with its reason.

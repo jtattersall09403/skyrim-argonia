@@ -22,5 +22,14 @@ def test_every_named_item_measured_passes(tmp_path):
     assert stockdb.unmeasured(_stock(tmp_path, ["A.esm:000001", "A.esm:000002", "A.esm:000003"])) == []
 
 
+def test_a_book_a_programme_gives_is_named_before_it_is_in_a_chest(tmp_path):
+    stock = tmp_path / "stock"
+    stock.mkdir()
+    _stock(stock, ["A.esm:000001", "A.esm:000002", "A.esm:000003"])
+    (tmp_path / "programmes").mkdir()
+    (tmp_path / "programmes" / "p.json").write_text(json.dumps({"rooms": [{"gives": [{"kind": "skill-book", "item": "A.esm:000004"}]}]}))
+    assert stockdb.unmeasured(stock) == ["A.esm:000004"]
+
+
 def test_the_repository_stock_is_all_measured():
     assert stockdb.unmeasured() == []

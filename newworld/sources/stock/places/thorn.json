@@ -1736,18 +1736,18 @@
    "space": "Canal26_1",
    "kind": "chest",
    "security": "S2",
-   "tier": "T1",
+   "tier": "T2",
    "gold": 0,
    "items": [
     {
-     "item": "Skyrim.esm:034CD6",
-     "count": 2,
-     "why": "folded linen"
+     "item": "Skyrim.esm:01B000",
+     "count": 1,
+     "why": "a skill book, Light Armor: patterns for a quilted coat"
     }
    ],
-   "lock": "Novice",
+   "lock": "Apprentice",
    "owner_household": "thorn.household.Canal26",
-   "why": "spare bedding: best tier T1, behind a Novice lock (S2)",
+   "why": "spare bedding: best tier T2, behind an Apprentice lock (S2)",
    "cites": [
     "fill:words",
     "person:thorn.PYNT23XZCME2XY2CYMACMQCXBB"
@@ -2514,6 +2514,11 @@
      "item": "Skyrim.esm:034CD6",
      "count": 1,
      "why": "for a cut"
+    },
+    {
+     "item": "Skyrim.esm:01AFDE",
+     "count": 1,
+     "why": "a skill book, Block: beside the duty list"
     }
    ],
    "lock": "Novice",

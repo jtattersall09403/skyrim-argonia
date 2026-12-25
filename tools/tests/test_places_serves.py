@@ -101,6 +101,12 @@ def test_a_chest_and_a_teacher_not_yet_there_are_owed_never_faults():
     assert serves.owed(P) == []
 
 
+def test_the_laws_chest_of_stolen_goods_is_a_locked_chest_with_no_stock_row():
+    chest = {"id": "E", "kind": "container", "lock": {"level": "Adept"}, "owner": "p.crime"}
+    P = city([home("H", give("treasure"))], [person("H", "H")], refs={"H": [chest]})
+    assert serves.owed(P) == []
+
+
 def test_a_fort_reads_its_rows_from_the_city_it_was_built_with(tmp_path):
     f = tmp_path / "newworld/sources/programmes"
     f.mkdir(parents=True)
