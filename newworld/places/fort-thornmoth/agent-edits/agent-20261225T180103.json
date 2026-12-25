@@ -1,0 +1,84 @@
+{
+ "save_id": "agent-20261225T180103",
+ "place_id": "fort-thornmoth",
+ "name": "The north banner's ties go over its rod",
+ "at": "2026-12-25T18:01:03Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "fort-thornmoth.SIGNWESTATIEA",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:05AD42",
+    "pos": [
+     194487.79,
+     168598.69,
+     1089.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.326
+   },
+   "after": {
+    "base": "Skyrim.esm:05AD42",
+    "pos": [
+     194490.79,
+     168598.69,
+     1089.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.326
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-25T18:01:03Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "fort-thornmoth.SIGNWESTATIEB",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:05AD42",
+    "pos": [
+     194471.79,
+     168681.31,
+     1089.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.326
+   },
+   "after": {
+    "base": "Skyrim.esm:05AD42",
+    "pos": [
+     194490.79,
+     168681.31,
+     1089.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.326
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-25T18:01:03Z"
+  }
+ ]
+}

@@ -673,6 +673,21 @@ def test_a_changed_surround_has_its_doors_seated_again(monkeypatch):
     assert ops == [] and refused == [] and "seated by hand" in done[0]
 
 
+def test_a_kits_door_is_never_asked_for_when_a_loose_piece_is_set_beside_it(monkeypatch):
+    """A bench put by Fort Thornmoth's lock-up stopped the save: a kit's door has no source pair to seat it by."""
+    kit = {"id": "thornmoth-1"}
+    d = {"id": "p.D", "kind": "door", "base": "leaf", "pos": [0, 0, 0], "rot": [0, 0, 0], "scale": 1.0, "kit": kit,
+         "door": {"to_space": "Room"}}
+    house = {"id": "p.H", "kind": "static", "base": "house", "pos": [0, 0, 0], "rot": [0, 0, 0], "scale": 1.0, "kit": kit}
+    barrel = {"id": "p.B", "kind": "static", "base": "barrel", "pos": [90, 40, 0], "rot": [0, 0, 0], "scale": 1.0}
+    monkeypatch.setattr(doors, "spaces_of", lambda *a: ["exterior"])
+    monkeypatch.setattr(doors, "place_inputs", lambda *a, **k: ([d, house, barrel], {}, None))
+    monkeypatch.setattr(doors, "frame_of", lambda dd, r, b: house)
+    monkeypatch.setattr(doors, "source_leaf", lambda f: None)
+    assert doors.reseat_ops("p", {"p.B"}) == ([], [], [])
+    assert doors.reseat_ops("p", {"p.H"})[1]                 # its own building moved: named, never silent
+
+
 def test_a_call_over_one_checks_findings_never_judges_a_row_stale(tmp_path, monkeypatch):
     """Helstrom's lane gate called the owed rows stale on the arrivals' findings alone, then failed them as live."""
     pdir = tmp_path / "newworld" / "places" / "p"

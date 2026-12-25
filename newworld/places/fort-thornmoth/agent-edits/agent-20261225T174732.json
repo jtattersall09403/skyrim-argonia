@@ -1,0 +1,461 @@
+{
+ "save_id": "agent-20261225T174732",
+ "place_id": "fort-thornmoth",
+ "name": "The Archwardens' banners at the west gate and behind the captain's desk; a bench and a barrel by the lock-up door",
+ "at": "2026-12-25T17:47:32Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "fort-thornmoth.SIGNWESTAROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     194505.4,
+     168640.0,
+     1080.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.789,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "fort-thornmoth.V7ZDPDYMVNNRS2TPEG44RDGMDZ"
+    },
+    "why": "the Archwardens' banner at the gate they take the toll at",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-25T17:47:32Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "fort-thornmoth.SIGNWESTABANNER",
+    "base": "ArgoniaOwn.esp:00D010",
+    "kind": "clutter",
+    "pos": [
+     194496.52,
+     168640.0,
+     1079.02
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Archwardens' banner at the gate they take the toll at",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-25T17:47:32Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "fort-thornmoth.SIGNWESTATIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     194493.79,
+     168598.69,
+     1089.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.326,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Archwardens' banner at the gate they take the toll at",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-25T17:47:32Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "fort-thornmoth.SIGNWESTATIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     194493.79,
+     168681.31,
+     1089.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.326,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Archwardens' banner at the gate they take the toll at",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-25T17:47:32Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "fort-thornmoth.SIGNWESTBROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     194500.75,
+     167984.0,
+     1080.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.789,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "fort-thornmoth.V7ZDPDYMVNNRS2TPEG44RDGMDZ"
+    },
+    "why": "the Archwardens' banner at the gate they take the toll at",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 2,
+   "at": "2026-12-25T17:47:32Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "fort-thornmoth.SIGNWESTBBANNER",
+    "base": "ArgoniaOwn.esp:00D010",
+    "kind": "clutter",
+    "pos": [
+     194496.16,
+     167984.0,
+     1079.02
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Archwardens' banner at the gate they take the toll at",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 2,
+   "at": "2026-12-25T17:47:32Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "fort-thornmoth.SIGNWESTBTIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     194489.14,
+     167942.69,
+     1089.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.326,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Archwardens' banner at the gate they take the toll at",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 2,
+   "at": "2026-12-25T17:47:32Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "fort-thornmoth.SIGNWESTBTIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     194489.14,
+     168025.31,
+     1089.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.326,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Archwardens' banner at the gate they take the toll at",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 2,
+   "at": "2026-12-25T17:47:32Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothCaptain",
+   "call": "fault",
+   "ref": {
+    "id": "fort-thornmoth.SIGNCAPTROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     208.0,
+     202.42,
+     196.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 0.505,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "fort-thornmoth.1BBZ6F8HH75T873BQDTNJ39J89"
+    },
+    "why": "the Archwardens' banner on the wall behind the captain's desk",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 3,
+   "at": "2026-12-25T17:47:32Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothCaptain",
+   "call": "fault",
+   "ref": {
+    "id": "fort-thornmoth.SIGNCAPTBANNER",
+    "base": "ArgoniaOwn.esp:00D010",
+    "kind": "clutter",
+    "pos": [
+     208.0,
+     198.89,
+     195.46
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 0.55,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Archwardens' banner on the wall behind the captain's desk",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 3,
+   "at": "2026-12-25T17:47:32Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothCaptain",
+   "call": "fault",
+   "ref": {
+    "id": "fort-thornmoth.SIGNCAPTTIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     229.15,
+     194.57,
+     202.54
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 0.243,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Archwardens' banner on the wall behind the captain's desk",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 3,
+   "at": "2026-12-25T17:47:32Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MothCaptain",
+   "call": "fault",
+   "ref": {
+    "id": "fort-thornmoth.SIGNCAPTTIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     186.85,
+     194.57,
+     202.54
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 0.243,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Archwardens' banner on the wall behind the captain's desk",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 3,
+   "at": "2026-12-25T17:47:32Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "fort-thornmoth.BONDDOORBENCH",
+    "base": "King of the Murkmire.esp:08EAC9",
+    "kind": "furniture",
+    "pos": [
+     195740.0,
+     167548.0,
+     720.27
+    ],
+    "rot": [
+     0,
+     0,
+     3.141592653589793
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the bench by the lock-up door, where one waits to pay a fine",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 13,
+   "stroke": 4,
+   "at": "2026-12-25T17:47:32Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "fort-thornmoth.BONDDOORBARREL",
+    "base": "ArgoniaOwn.esp:0F6001",
+    "kind": "static",
+    "pos": [
+     195480.0,
+     167548.0,
+     721.4
+    ],
+    "rot": [
+     0,
+     0,
+     0.4
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the water barrel by the lock-up door",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 14,
+   "stroke": 4,
+   "at": "2026-12-25T17:47:32Z"
+  }
+ ]
+}

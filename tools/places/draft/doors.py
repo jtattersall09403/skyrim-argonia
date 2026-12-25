@@ -2920,8 +2920,10 @@ def reseat_ops(place_id: str, changed: set, places: Path | None = None, bundles:
         for d in doors_of(refs):
             if not d.get("pos"):
                 continue
+            # a kit's door stands in the kit's own building as its maker set it: only a piece of the kit is its surround
             near = d["id"] in ids or any(
-                float(np.linalg.norm(np.subtract(m["pos"], d["pos"]))) <= RESEAT_REACH for m in moved)
+                float(np.linalg.norm(np.subtract(m["pos"], d["pos"]))) <= RESEAT_REACH for m in moved
+                if m.get("kit") or not d.get("kit"))
             if not near:
                 continue
             fr = frame_of(d, refs, bases)

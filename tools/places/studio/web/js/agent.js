@@ -2,6 +2,7 @@
 // interface; window.agent answers the look tool: when the place is ready, apply or undo edits through the studio's
 // own edit log, and draw one shot from a camera the tool chose (game coordinates, Z up) into a PNG.
 import * as THREE from 'three';
+import { hideDrawn } from './markers.js';
 import { pendingModels, drainAll } from './objects.js';
 import { shotPin } from './grass_rules.js';
 import { isWater } from './water_look.js';
@@ -429,8 +430,7 @@ export function install(studio) {
       // what the game never draws stays out of the picture unless the helpers are asked for
       const hidden = [];
       if (!cam.helpers) for (const lay of view.objects || []) for (const g of lay.groups?.values() || []) {
-        if (!isHelper(g)) continue;
-        for (const m of g.full || []) if (m.visible) { m.visible = false; hidden.push(m); }
+        if (isHelper(g)) hidden.push(...hideDrawn(g));
       }
       // cam.hide: bases left out of this shot (a room's own shell over its plan view: a cave dome hides the room)
       if (cam.hide?.length) {

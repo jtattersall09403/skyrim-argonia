@@ -1,0 +1,270 @@
+{
+ "save_id": "agent-20261225T175501",
+ "place_id": "fort-thornmoth",
+ "name": "The north banner of the west gate stands clear of its wall",
+ "at": "2026-12-25T17:55:01Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "fort-thornmoth.SIGNWESTABANNER",
+   "call": "fault",
+   "before": {
+    "pos": [
+     194496.52,
+     168640.0,
+     1079.02
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     194493.52,
+     168640.0,
+     1079.02
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-25T17:55:01Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "fort-thornmoth.SIGNWESTATIEA",
+   "call": "fault",
+   "before": {
+    "pos": [
+     194493.79,
+     168598.69,
+     1089.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.326,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     194490.79,
+     168598.69,
+     1089.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.326,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-25T17:55:01Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "fort-thornmoth.SIGNWESTATIEB",
+   "call": "fault",
+   "before": {
+    "pos": [
+     194493.79,
+     168681.31,
+     1089.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.326,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     194474.79,
+     168681.31,
+     1089.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.326,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-25T17:55:01Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "fort-thornmoth.SIGNWESTAROD",
+   "call": "fault",
+   "before": {
+    "pos": [
+     194505.4,
+     168640.0,
+     1080.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.789,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "fort-thornmoth.V7ZDPDYMVNNRS2TPEG44RDGMDZ"
+    }
+   },
+   "after": {
+    "pos": [
+     194502.4,
+     168640.0,
+     1080.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.789,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "fort-thornmoth.V7ZDPDYMVNNRS2TPEG44RDGMDZ"
+    }
+   },
+   "n": 4,
+   "stroke": 2,
+   "at": "2026-12-25T17:55:01Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "fort-thornmoth.SIGNWESTATIEA",
+   "call": "fault",
+   "before": {
+    "pos": [
+     194490.79,
+     168598.69,
+     1089.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.326,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     194487.79,
+     168598.69,
+     1089.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.326,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 5,
+   "stroke": 3,
+   "at": "2026-12-25T17:55:01Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "fort-thornmoth.SIGNWESTATIEB",
+   "call": "fault",
+   "before": {
+    "pos": [
+     194474.79,
+     168681.31,
+     1089.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.326,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     194471.79,
+     168681.31,
+     1089.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.326,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 6,
+   "stroke": 4,
+   "at": "2026-12-25T17:55:01Z"
+  }
+ ]
+}

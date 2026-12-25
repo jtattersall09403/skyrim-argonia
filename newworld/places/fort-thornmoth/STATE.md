@@ -22,7 +22,7 @@ from seven until ten and waits by the palace door there, since a person's day ca
 - The guest's bed has no owner: nothing in the game yet earns the captain's trust, so an owner would shut it for good.
 - One fern in a joint of the paving was asked too big for any held plant and is planted smaller (plant 872).
 - Heshka sleeps in the barracks, where the kit made her bed.
-- The three garrison banners are owed until the Archwardens have one; the kit's pennants hang.
+- The Archwardens' banner hangs either side of the west gate and behind the captain's desk; the kit's plain pennants stay.
 - The held weapon rack (Valenwood) comes with a green glass axe on it, so it stands nowhere here.
 - Raw fish is laid at the jetty and in the stores, never on a table where people eat.
 

@@ -49,3 +49,11 @@ export function usesOf(ref, { refs = [], people = [], quests = [], states = [], 
   for (const s of states) if (JSON.stringify(s).includes(`"${id}"`)) out.push(`the quest state ${s.label || s.name || s.id} uses it`);
   return out.length ? out : ['nothing we can see uses it'];
 }
+
+// Hide all a group is drawn by, its model's parts and the box a marker with no model stands as (an idle marker's), and
+// give back what was hidden, for the shot to show again.
+export function hideDrawn(g) {
+  const off = [...(g.full || []), g.box].filter((m) => m?.visible);
+  for (const m of off) m.visible = false;
+  return off;
+}
