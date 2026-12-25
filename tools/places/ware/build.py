@@ -1,6 +1,7 @@
 """The town ware built with the kit's own steps, and looked at.
 
-    python -m tools.places.ware build [--only Name ...]    made, read back, set among our own models
+    python -m tools.places.ware build [--only Name ...]    made, read back, set among our own models; with --only a trial that
+                                                           sets nothing, unless --install is given as well
     python -m tools.places.ware sheet [--out JPG]          every piece drawn with its size and its triangles
 
 Runs in the kit's interpreter. What it writes is derived (~/.argonia/derived/argonia-gideon, never committed): the
@@ -8,6 +9,7 @@ models share the textures the city's own houses wear, so a room of ours draws wi
 """
 from __future__ import annotations
 
+import itertools
 import json
 import os
 import shutil
@@ -198,7 +200,7 @@ def kit_file() -> Path:
 def main(argv: list[str]) -> int:
     if Path(sys.prefix) != PY.parent.parent:
         os.execv(str(PY), [str(PY), "-m", "tools.places.ware", *argv])
-    only = [a for a in argv[argv.index("--only") + 1:] if not a.startswith("--")] if "--only" in argv else None
+    only = list(itertools.takewhile(lambda a: not a.startswith("--"), argv[argv.index("--only") + 1:])) if "--only" in argv else None
     if argv[0] == "sheet":
         kit_path()
         from . import sheet
@@ -208,7 +210,7 @@ def main(argv: list[str]) -> int:
     out = got["out"]
     for r in got["rows"]:
         print(f"{r['piece']:<20} {r['triangles']:>5} triangles, {r['shapes']} materials, solid {r['solid']}, far {r['far_triangles']}, {r['kb']} KB")
-    if only is None:
+    if only is None or "--install" in argv:
         print(f"{install(out)} statics of ours in {kit_file()}")
     last = MADE / "last"
     if last.is_symlink() or last.exists():

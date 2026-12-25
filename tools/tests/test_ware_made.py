@@ -53,3 +53,17 @@ def test_every_face_of_a_made_piece_faces_out():
     face = np.cross(v[:, 1, :3] - v[:, 0, :3], v[:, 2, :3] - v[:, 0, :3])
     assert (np.einsum("ij,ij->i", face, v[:, :, :3].mean(1) - [0, 0, 0.5]) > 0).all() and said == {"oak": 1.0}
     assert (np.einsum("ij,ij->i", face, v[:, 0, 3:6]) > 0).all()
+
+
+def test_the_things_on_the_cloak_rail_hang_beside_each_other(monkeypatch):
+    """The satchel's strap and flap came through the shirt beside it, in every room that has the rail."""
+    from types import SimpleNamespace as N
+
+    from tools.places.ware import pieces
+    spans = []
+    monkeypatch.setattr(pieces, "cloth", lambda f, m, rows, depth: spans.append((min(p[0] for r in rows for p in r), max(p[0] for r in rows for p in r))))
+    monkeypatch.setattr(pieces, "strap", lambda f, m, pts, *a: spans.append((min(p[0] for p in pts), max(p[0] for p in pts))))
+    box = lambda m, x, y, z, w, *a: spans.append((x - w / 2, x + w / 2)) if m == "smoked" else None      # noqa: E731
+    pieces.cloak_rail(N(box=box, beam=lambda *a, **k: None, turn=lambda *a: None))
+    cloak, shirt, *bag = spans
+    assert cloak[1] < shirt[0] and shirt[1] < min(a for a, _ in bag) and len(bag) == 3

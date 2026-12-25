@@ -272,18 +272,18 @@ def apron_rail(f, w=.86):
 def cloak_rail(f, w=1.0):
     top = 1.30
     f.box("oak", 0, .0, top, w, .028, .095, .007)
-    for k in range(4):
-        x = -w / 2 + .11 + k * (w - .22) / 3
+    pegs = (-.255, .135, w / 2 - .11)       # a peg to each thing, as far apart as the things are wide: none hangs through its neighbour
+    for x in pegs:
         f.beam("oak", (x, -.01, top), (x, -.10, top + .02), .022, .022, 0, rounds=7)
-    for x0, m, shape in ((-.17, "madder", ((.015, .03, .006), (-.07, .095, .02), (-.22, .15, .03), (-.60, .20, .05), (-1.10, .245, .065))),
-                         (.17, "ivory", ((.015, .03, .006), (-.06, .10, .012), (-.16, .20, .02), (-.42, .19, .03), (-.74, .20, .036)))):
+    for x0, m, shape in ((pegs[0], "madder", ((.015, .03, .006), (-.07, .095, .02), (-.22, .15, .03), (-.60, .20, .05), (-1.10, .245, .065))),
+                         (pegs[1], "ivory", ((.015, .03, .006), (-.06, .085, .012), (-.16, .135, .03), (-.42, .125, .042), (-.74, .13, .048)))):
         rows = [[(x0 + u * half, -.062 - fold * sin(u * 9.0 + j * .4) - .010 * j, top + dz - .02 * (1 - u * u) * (j == 4))
                  for u in (-1 + k / 7 for k in range(15))] for j, (dz, half, fold) in enumerate(shape)]
         cloth(f, m, rows, .008)
-    x1 = w / 2 - .11
+    x1 = pegs[2]
     strap(f, "smoked", [(x1 - .06, -.07, top - .50), (x1 - .02, -.09, top - .10), (x1, -.09, top + .02), (x1 + .02, -.09, top - .10), (x1 + .06, -.07, top - .50)], .007, 5)
-    f.box("smoked", x1, -.06, top - .60, .24, .075, .20, .022)
-    f.box("smoked", x1, -.101, top - .56, .245, .012, .13, .005)
+    f.box("smoked", x1, -.06, top - .60, .20, .075, .20, .022)
+    f.box("smoked", x1, -.101, top - .56, .205, .012, .13, .005)
     f.turn("iron", x1, -.112, [(top - .615, .004), (top - .605, .012), (top - .595, .004)], 6)
 
 

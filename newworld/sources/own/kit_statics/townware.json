@@ -10,7 +10,7 @@
 "ArgoniaOwn.esp:0F0008":{"edid":"ArgoniaKitTownware_ClayCup","model":"Argonia/Townware/ClayCup.nif","bounds":[[-3,-3,0],[3,3,6]],"sig":"STAT","kit":"ClayCup","namespace":"townware"},
 "ArgoniaOwn.esp:0F0009":{"edid":"ArgoniaKitTownware_ClayJar","model":"Argonia/Townware/ClayJar.nif","bounds":[[-12,-12,0],[12,12,28]],"sig":"STAT","kit":"ClayJar","namespace":"townware"},
 "ArgoniaOwn.esp:0F000A":{"edid":"ArgoniaKitTownware_ClayJug","model":"Argonia/Townware/ClayJug.nif","bounds":[[-8,-8,0],[11,8,21]],"sig":"STAT","kit":"ClayJug","namespace":"townware"},
-"ArgoniaOwn.esp:0F000B":{"edid":"ArgoniaKitTownware_CloakRail","model":"Argonia/Townware/CloakRail.nif","bounds":[[-35,-12,12],[36,1,95]],"sig":"STAT","kit":"CloakRail","namespace":"townware"},
+"ArgoniaOwn.esp:0F000B":{"edid":"ArgoniaKitTownware_CloakRail","model":"Argonia/Townware/CloakRail.nif","bounds":[[-35,-12,12],[35,1,95]],"sig":"STAT","kit":"CloakRail","namespace":"townware"},
 "ArgoniaOwn.esp:0F000C":{"edid":"ArgoniaKitTownware_DeepBasket","model":"Argonia/Townware/DeepBasket.nif","bounds":[[-17,-17,0],[17,17,38]],"sig":"STAT","kit":"DeepBasket","namespace":"townware"},
 "ArgoniaOwn.esp:0F000D":{"edid":"ArgoniaKitTownware_DeepBasketFlour","model":"Argonia/Townware/DeepBasketFlour.nif","bounds":[[-17,-17,0],[17,17,38]],"sig":"STAT","kit":"DeepBasketFlour","namespace":"townware"},
 "ArgoniaOwn.esp:0F000E":{"edid":"ArgoniaKitTownware_DoughBoard","model":"Argonia/Townware/DoughBoard.nif","bounds":[[-22,-14,-1],[32,15,8]],"sig":"STAT","kit":"DoughBoard","namespace":"townware"},
