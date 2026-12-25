@@ -2845,6 +2845,19 @@ def join_seams(navs: list[dict], tol_z: float = 32.0) -> int:
     return joined
 
 
+def let_go() -> None:
+    """What planning read and keeps in memory, dropped before the writer runs beside this process: the plans are on the disk
+    and the writer reads them there. What is asked again is read again."""
+    import functools
+    import gc
+    from tools.navmesh import meshes
+    NAV_INPUTS[0] = None
+    for o in gc.get_objects():
+        if isinstance(o, functools._lru_cache_wrapper) and (getattr(o, "__module__", None) or "").startswith("tools."):
+            o.cache_clear()
+    meshes.let_go()
+
+
 NAV_INPUTS: list = [None]      # the plan's own navmesh inputs (navgroup), saved beside its plan
 IDS_KEPT_FOR: list = [None]     # the places whose new form ids this run writes into their files (None: every one it plans)
 INPUTS_ONLY: list = [False]     # plan only as far as the navmesh inputs (a group neighbour's, navgroup)
@@ -4082,6 +4095,8 @@ def main(argv: list[str]) -> int:
     else:
         wkp.unlink(missing_ok=True)
         __import__("tools.places.outlink", fromlist=["own_plugin"]).own_plugin(ROOT)
+        plan = nav_in = None
+        let_go()
         tool("write", str(esp), str(WORLD_ESM), "--ids", str(copy_ids), *kept, *shards)
         # no quadrant written with an alpha layer that weighs nothing (a hard square in the far terrain and the map)
         from tools.newworld.world import groundtex as _gtx
