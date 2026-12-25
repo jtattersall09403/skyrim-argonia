@@ -111,7 +111,8 @@ set just behind the leaf, turned with it, no wider than the leaves.
 Where one comes out of a door is one value: the door's own way out, its `to_pos` and `to_rot`, in the space it leads
 to. The build lands the player there, turned as it says; every check, audit, still and walk reads that value. The
 outside door's `arrival` (where its walk and its walking-mesh spur start) is written from its room door's way out by
-`python -m tools.places.draft.arrivals sync <place>`, never typed by hand; the build reads `arrival` only for a door with
+`python -m tools.places.draft.arrivals sync <place>`, never typed by hand; a kit door whose way out stands beyond a step
+or behind its leaf is left and said, and `kit_intake clear-ways` sets that way before the door first; the build reads `arrival` only for a door with
 no way out of its own.
 
 An arrival is right when the first view shows where one has come: into a room, the room itself, not the wall of the

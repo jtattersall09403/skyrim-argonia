@@ -118,3 +118,41 @@ def test_stepping_out_to_face_a_bank_is_named_and_along_the_way_it_is_not():
             return 300.0 if y < -210 else 0.0
     assert doors.land_bank(Bank, [0.0, 0.0, 0.0], math.pi) == 220.0
     assert doors.land_bank(Bank, [0.0, 0.0, 0.0], 0.0) is None
+
+
+# ---------- a kit's door that opens on bare earth (Hist-Deek Fen's way down, 2026-12-25) ----------
+
+def test_a_way_out_onto_bare_earth_stands_straight_before_its_door_not_on_a_piece_beside_it():
+    import numpy as np
+
+    from tools.places import kit_intake as K
+    from tools.places.draft import doors as D
+    piece = np.array(_quad([-140, -200, 110], [-60, -200, 110], [-60, -20, 110], [-140, -20, 110]), float)   # a root to its side
+
+    def way(land):
+        def floor(x, y):
+            return K.walked(D._floor_over(piece, np.array([x, y, 152.0]), 72.0), land(x, y), 112.0)
+        return K.stand([0.0, 0.0, 112.0], math.pi, np.zeros((0, 3)), floor, lambda eye: True)
+    assert way(lambda x, y: None)[0][0] == -60.0                    # what the pieces alone gave: aside, on the root
+    assert way(lambda x, y: 112.0) == ([0.0, -100.0, 112.0], round(math.pi, 5))
+    assert K.walked(110.0, 190.0, 112.0) is None and K.walked(130.0, 112.0, 112.0) == 130.0   # under a bank; a step over the land
+
+
+def test_sync_never_copies_a_way_out_that_is_not_its_doors_own(tmp_path, capsys):
+    """The kit moved its door by 200 and 150 and the way stayed; sync wrote that old spot, on a bank, on the door."""
+    import json
+
+    def place(way, **door):
+        out = {"id": "p.out", "base": "none", "pos": [-81191.8, 141721.2, 112.2], "rot": [0, 0, 0.0], "kit": {"id": "slump"},
+               "door": {"to_space": "Hands", "to_ref": "p.in", "arrival": [-81191.8, 141609.2, 113.2]}, **door}
+        inn = {"id": "p.in", "pos": [0, 0, 0], "rot": [0, 0, 0], "door": {"to_space": "exterior", "to_ref": "p.out", "to_pos": way}}
+        for sp, r in (("exterior", out), ("Hands", inn)):
+            (tmp_path / "spaces" / sp).mkdir(parents=True, exist_ok=True)
+            (tmp_path / "spaces" / sp / "refs.jsonl").write_text(json.dumps(r) + "\n")
+        arrivals._LEAF.clear()
+        return arrivals.sync(tmp_path), arrivals.derived_faults(arrivals.rows_of(tmp_path))
+    n, bad = place([-81492.0, 141761.0, 110.71])
+    assert n == 0 and "clear-ways" in bad[0] and "not copied" in capsys.readouterr().out
+    assert place([-81191.8, 141830.0, 113.0])[0] == 0                       # behind the leaf
+    assert place([-81150.0, 141620.0, 112.0]) == (1, [])                    # its own way: copied
+    assert place([-81492.0, 141761.0, 110.71], kit=None) == (1, [])         # a carried door's is its maker's

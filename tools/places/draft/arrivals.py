@@ -164,6 +164,24 @@ def turn_faults(rows: dict[str, dict], bundles=None) -> list[str]:
     return sorted(bad)
 
 
+REACH = 245.0       # units: the furthest a kit door's way out is ever set from its leaf (kit_intake.stand: 220 out, 100 aside)
+
+
+def way_off_its_door(door: dict, way) -> str | None:
+    """Why a kit's outside door cannot take `way` as its arrival: the way stands further than REACH from the drawn leaf
+    (the door moved with its kit and the way did not), or behind the leaf, across from the side the kit's own arrival
+    says it opens to. None when the way is the door's own. A carried door's way is its maker's, at any distance."""
+    if not door.get("kit"):
+        return None
+    leaf, now = leaf_at(door), door["door"]["arrival"]
+    v, k = (way[0] - leaf[0], way[1] - leaf[1]), (now[0] - leaf[0], now[1] - leaf[1])
+    if math.hypot(*v) > REACH:
+        return f"stands {math.hypot(*v):.0f} from the leaf"
+    if math.hypot(*k) <= REACH and v[0] * k[0] + v[1] * k[1] < 0:
+        return "stands behind the leaf"
+    return None
+
+
 def derived_faults(rows: dict[str, dict]) -> list[str]:
     """Every outside door whose `arrival` (where its walk starts) is not its room door's way out: the one value the
     build lands one at is the room door's `to_pos`; the outside door's `arrival` is written from it by
@@ -175,13 +193,16 @@ def derived_faults(rows: dict[str, dict]) -> list[str]:
         way = ((to or {}).get("door") or {}).get("to_pos")
         if r.get("space") == "exterior" and d.get("arrival") and way \
                 and math.hypot(way[0] - d["arrival"][0], way[1] - d["arrival"][1]) > SPOT_TOL:
-            bad.append(f"door {r['id']}: its arrival is not its room door's way out ({to['id']}): "
-                       f"`python -m tools.places.draft.arrivals sync {r.get('place', '<place>')}`")
+            why = way_off_its_door(r, way)
+            bad.append(f"door {r['id']}: its arrival is not its room door's way out ({to['id']}): " + (
+                f"that way {why}, so it is the way that is wrong: `python -m tools.places.kit_intake clear-ways <place>` sets it before the door"
+                if why else f"`python -m tools.places.draft.arrivals sync {r.get('place', '<place>')}`"))
     return sorted(bad)
 
 
 def sync(pdir: Path) -> int:
-    """Write each outside door's `arrival` from its room door's way out: the one value, copied, never typed."""
+    """Write each outside door's `arrival` from its room door's way out: the one value, copied, never typed. A way that
+    is not its door's own (`way_off_its_door`) is said and left: `derived_faults` stays red until it is set again."""
     rows = rows_of(pdir)
     n = 0
     for f in sorted(glob.glob(str(pdir / "spaces" / "exterior" / "refs.jsonl"))):
@@ -193,6 +214,9 @@ def sync(pdir: Path) -> int:
             d = r.get("door") or {}
             way = ((rows.get(d.get("to_ref") or "") or {}).get("door") or {}).get("to_pos")
             if d.get("arrival") and way and d["arrival"] != way:
+                if why := way_off_its_door(r, way):
+                    print(f"{r['id']}: not copied, its room door's way out {why}: set it by `kit_intake clear-ways`")
+                    continue
                 d["arrival"] = [round(float(v), 2) for v in way]
                 lines[k] = json.dumps(r, separators=(",", ":"), ensure_ascii=False)
                 n += 1

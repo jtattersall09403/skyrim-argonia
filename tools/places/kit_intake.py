@@ -923,6 +923,15 @@ def open_side(look: float, mid, arrival) -> float:
     return look + math.pi if ahead < 0 else look
 
 
+def walked(mesh: float | None, land: float | None, z0: float) -> float | None:
+    """The height a body walks at before a door whose floor is `z0`: the higher of the pieces' floor and our land there;
+    None where neither is, or where the land stands over a step above (a bank buries what lies under it). A door that
+    opens on bare earth has its way out on that earth, never on the nearest piece beside it."""
+    if land is not None and land > z0 + 40.0:
+        return None
+    return max((z for z in (mesh, land) if z is not None and z >= z0 - 40.0), default=None)
+
+
 def cut_at(tris, z: float, step: float = 8.0):
     """[N, 3] points every `step` along the lines in which the triangles cut the level `z`: a wall of two great triangles
     has no corner near a body that stands against it."""
@@ -967,7 +976,7 @@ def clear_ways(place: str) -> list[str]:
     from tools.places.hands import write_rows
     from tools.places.look.scene import Scene
     pdir = ROOT / "newworld" / "places" / place
-    refs, bases, _ = D.place_inputs(place)
+    refs, bases, ground = D.place_inputs(place)
     bases = D.with_catalogue(refs, bases)
     ext_f = pdir / "spaces" / "exterior" / "refs.jsonl"
     ext = [json.loads(x) for x in ext_f.read_text().splitlines() if x.strip()]
@@ -998,7 +1007,7 @@ def clear_ways(place: str) -> list[str]:
         leaf = cloud.mean(0)
 
         def floor(x, y, T=T, z0=e["pos"][2]):
-            return D._floor_over(T, np.array([x, y, z0 + 40.0]), z0 - 40.0)
+            return walked(D._floor_over(T, np.array([x, y, z0 + 40.0]), z0 - 40.0), ground.height(float(x), float(y)), z0)
 
         def sees(eye, T=T, leaf=leaf):
             return not signhang._seg_hits(eye, leaf + (eye - leaf) / np.linalg.norm(eye - leaf) * 6.0, T)

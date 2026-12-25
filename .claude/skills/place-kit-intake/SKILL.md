@@ -364,10 +364,11 @@ kit's, never placed, moved, swapped or fitted by us, and an opening it left with
 a room is paired, the second and the third with the first.
 
 `python -m tools.places.kit_intake clear-ways <place>` then gives each door its way: what stands in the first steps out
-of a leaf is moved aside, each arrival looks into the open room or street, an arrival the kit set in a wall or off the
-floor is set at the free spot nearest a step in from its door, and each signpost stands on the paving. It prints each
+of a leaf is moved aside, each way out stands straight before its own leaf, on the side it opens to, on the kit's floor or
+on our bare earth, whichever a body walks on there, each arrival looks into the open room or street, an arrival the kit set
+in a wall or off the floor is set at the free spot nearest a step in from its door, and each signpost stands on the paving. It prints each
 door with no free spot: a leaf its own house walls over goes back to the kit agents by name. Run
-it after every `refs`. The plugin is refused while an inn has no bed to rent, so the inn is the first room furnished; until
+it after every `refs`: a door the kit moved leaves its way out behind until then. The plugin is refused while an inn has no bed to rent, so the inn is the first room furnished; until
 then `build --keep-going` gives the walking mesh the people's spots need.
 
 `~/.argonia/bin/heavy python -m tools.places.kit_backs <place> --rooms [Room1,Room2]` looks at each room from every half
