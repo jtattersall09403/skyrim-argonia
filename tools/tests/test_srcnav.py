@@ -1,7 +1,15 @@
+import json
+import sys
+from pathlib import Path
+
 import numpy as np
+import pytest
 
 from tools.places import carrynav as cn
+from tools.places.draft import srcnav
 from tools.places.draft.srcnav import carried_tris, carry, edge_report, on_surface
+
+sys.path.insert(0, str(Path(__file__).parent))
 
 PLACE = {"fit": {"pivot": [0.0, 0.0], "anchor": [10000.0, 20000.0], "rot_deg": 0.0}, "wholesale": {"offset": 470.0}}
 NAV = [{"verts": [[0, 0, 0], [256, 0, 0], [0, 256, 300], [256, 256, 300]], "tris": [[0, 1, 2, 0], [1, 3, 2, 0]]}]
@@ -113,3 +121,108 @@ def test_a_walkway_our_raised_ground_buries_is_meshed_again():
     assert got["stats"]["buried"] == 1 and not got["tris"] and len(got["steep"]) == 1
     got = carried_tris(PLACE, deck, lambda x, y: 0.0, lambda x, y: 470.0 + 90.0, 5000.0)
     assert got["stats"]["buried"] == 0 and got["stats"]["kept"] == 1       # within a climb of our ground: kept
+
+
+# ---- what the carried mesh takes of the place (srcnav.carry_inputs), on a made-up place --------------------------------
+@pytest.fixture
+def carried(tmp_path, monkeypatch):
+    """A made-up place carried whole from the fixture's source at one offset, with the source's own walking mesh, and
+    `row(edit)`: whether the kept mesh is made again once `edit` has changed the place's files."""
+    import places_fixture as F
+    from tools.places import build, shape
+    from tools.places.draft import io, rowcache
+    from tools.places.look import piecekeep, scene
+    root = F.build(tmp_path / "w")
+    out, places = root, root / "places"
+    monkeypatch.setenv("PLACES_OUT", str(out))
+    monkeypatch.setattr(io, "CATALOGUE", F.catalogue(root))
+    monkeypatch.setattr(scene, "PLACES", places)
+    monkeypatch.setattr(scene, "_STATIC", {})
+    monkeypatch.setattr(piecekeep, "_MK", {})
+    for b in F.BASES:
+        (x0, y0, z0), (x1, y1, z1) = b["bounds"]
+        c = np.array([[x, y, z] for z in (z0, z1) for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1))], np.float32)
+        faces = [(0, 1, 2), (0, 2, 3), (4, 5, 6), (4, 6, 7), (0, 1, 5), (0, 5, 4), (1, 2, 6), (1, 6, 5), (2, 3, 7), (2, 7, 6), (3, 0, 4), (3, 4, 7)]
+        monkeypatch.setitem(shape._REG, b["model"], c[np.array(faces)])
+        shape._MODEL.pop(b["model"], None)
+    src = out / "bundles" / "src.t.fx" / "spaces" / "exterior"
+    laid = [r for r in io.read_jsonl(src / "refs.jsonl") if r["kind"] != "actor"]
+    grid = [(x, y) for x in range(1500, 5000, 250) for y in range(3000, 6500, 250)]
+    io.write_jsonl(src / "navmesh.jsonl", [{"verts": [[x + a, y + b, F.src_height(x + a, y + b)] for a, b in ((0, 0), (250, 0), (0, 250))],
+                                            "tris": [[0, 1, 2, 0]]} for x, y in grid])
+    pdir = places / "wh"
+    (pdir / "spaces" / "exterior").mkdir(parents=True)
+    fit = {"pivot": [3000.0, 4500.0], "anchor": [40000.0, 2000.0], "rot_deg": 0.0}
+    (pdir / "place.json").write_text(json.dumps({"place_id": "wh", "source_id": "t.fx", "radius_m": 50, "fit": fit,
+                                                 "wholesale": {"offset": 100.0, "navmesh": "source", "pieces": 3}}))
+    (out / "bundles" / "ground.wh").symlink_to(out / "bundles" / "ground.fx")
+    io.write_jsonl(pdir / "spaces/exterior/refs.jsonl", [
+        {**r, "id": f"wh.{r['id']}", "src": r["id"], "pos": [r["pos"][0] + 37000, r["pos"][1] - 2500, r["pos"][2] + 100],
+         "seat": {"mode": "free"}} for r in laid]
+        + [{"id": "wh.POST", "base": "T.esm:000003", "kind": "static", "pos": [40400, 1500, 50], "rot": [0, 0, 0], "scale": 1.0, "seat": {"mode": "free"}},
+           {"id": "wh.FERN2", "base": "T.esm:00000C", "kind": "plant", "pos": [40100, 1500, 50], "rot": [0, 0, 0], "scale": 1.0, "seat": {"mode": "free"}}])
+    monkeypatch.setenv("ARGONIA_DRAFT_ROWS", str(tmp_path / "rows"))
+    monkeypatch.delenv("ARGONIA_DRAFT_NOCACHE", raising=False)
+    monkeypatch.setattr(build, "file_sha", lambda _p: "world")
+    made = []
+
+    def mesh(*args):
+        made.append(1)
+        return [], {}
+    monkeypatch.setattr(build, "exterior_navmesh", mesh)
+    monkeypatch.setattr(rowcache, "_valid", lambda _e: True)      # what the row is given alone is asked here
+
+    def given():
+        return srcnav.carry_inputs("wh", places, out / "bundles")
+
+    def row(edit=None):
+        if edit:
+            f = pdir / "spaces/exterior/refs.jsonl"
+            rows = io.read_jsonl(f)
+            edit({r["id"]: r for r in rows}, rows)
+            io.write_jsonl(f, rows)
+        n = len(made)
+        build.kept_exterior_navmesh("wh", {(9, 0)}, None, {}, [], tmp_path / "work", [], [], None, [], given())
+        return len(made) > n
+    row.given, row.pdir = given, pdir
+    return row
+
+
+def _by(rid, dx):
+    def edit(by, _rows):
+        by[rid]["pos"][0] += dx
+    return edit
+
+
+def test_the_carried_mesh_stands_until_a_piece_a_walker_meets_changes(carried):
+    assert carried() and not carried()
+    assert not carried(_by("wh.FERN2", 60)) and not carried(_by("wh.FERN", 60))       # a plant of ours, and the source's
+    assert not carried(_by("wh.BWL", 60))                                             # a cup on a table
+    assert not carried(lambda by, rows: by["wh.S0"].update(why="kept", cluster="S0"))  # words no walker meets
+    doc = json.loads((carried.pdir / "place.json").read_text())
+    (carried.pdir / "place.json").write_text(json.dumps({**doc, "draft": {"plan": {"look": []}}}))
+    (carried.pdir / "people.jsonl").write_text('{"id": "wh.p", "pos": [40000, 2000, 0]}\n')
+    assert not carried()
+    assert carried(_by("wh.S0", 60))                                                  # a wall moved
+    assert carried(_by("wh.POST", 60))                                                # a solid piece of ours moved
+    assert carried(lambda by, rows: rows.remove(by["wh.HALL"]))                       # a source piece taken out
+    assert carried(lambda by, rows: by["wh.S0"].update(scale=1.2))
+    (carried.pdir / "land.jsonl").write_text('{"cell": [9, 0], "verts": [[16, 16, 40.0]], "why": "a mound"}\n')
+    assert carried() and not carried()
+
+
+def test_the_carried_mesh_knows_what_was_moved_added_and_taken_out(carried):
+    g = srcnav.place_carry(carried.given())
+    assert (g["stats"]["deleted"], g["stats"]["moved"], g["stats"]["added"]) == (0, 0, 1) and g["tris"]
+    carried(_by("wh.S0", 60))
+    carried(lambda by, rows: rows.remove(by["wh.HALL"]))
+    g = srcnav.place_carry(carried.given())
+    assert (g["stats"]["deleted"], g["stats"]["moved"], g["stats"]["added"]) == (1, 1, 1)
+    assert len(g["moved_on"]) == 1 and len(g["zones"]) >= 4
+
+
+def test_a_model_made_again_makes_the_carried_mesh_again(carried, monkeypatch):
+    from tools.places.look import piecekeep
+    assert carried()
+    monkeypatch.setitem(piecekeep._MK, "test/housea.nif", "another mesh")
+    assert carried()
