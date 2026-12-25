@@ -4213,36 +4213,6 @@
    ]
   },
   {
-   "ref": "LAYE116294C5DPLACE",
-   "space": "HomeUpperGateEelSeller",
-   "kind": "chest",
-   "security": "S1",
-   "tier": "T1",
-   "gold": 0,
-   "items": [],
-   "owner_household": "gideon.household.HomeUpperGateEelSeller",
-   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
-   "cites": [
-    "fill:words",
-    "person:gideon.X4BVTJG92MYC7NSKV32JWV7JS9"
-   ]
-  },
-  {
-   "ref": "LAYB90D0A1F52PLACE",
-   "space": "HomeUpperGateEelSeller",
-   "kind": "barrel",
-   "security": "S1",
-   "tier": "T1",
-   "gold": 0,
-   "items": [],
-   "owner_household": "gideon.household.HomeUpperGateEelSeller",
-   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
-   "cites": [
-    "fill:words",
-    "person:gideon.X4BVTJG92MYC7NSKV32JWV7JS9"
-   ]
-  },
-  {
    "ref": "LAYFE8023911EPLACE",
    "space": "Lodge5",
    "kind": "barrel",
