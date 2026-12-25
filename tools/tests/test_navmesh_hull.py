@@ -40,6 +40,16 @@ def test_what_the_reader_before_kept_is_taken_over_but_for_an_open_solid(tmp_pat
     assert meshes.cached_collision(b"bhkConvexVerticesShape open", whole=True) is None
 
 
+def test_a_whole_reading_is_never_given_to_the_worlds_mesh(tmp_path, monkeypatch):
+    """Teel-Fen, 2026-12-25: a kit model's whole reading was kept as the plain one, and every lane shares the store."""
+    monkeypatch.setattr(meshes, "COLLISION_CACHE", tmp_path)
+    whole, plain = (nif.Collision(np.zeros((n, 3, 3)), np.ones(n, np.uint8), {}) for n in (12, 10))
+    meshes.store_collision(b"one mesh", whole, True)
+    assert meshes.cached_collision(b"one mesh") is None
+    meshes.store_collision(b"one mesh", plain)
+    assert [len(meshes.cached_collision(b"one mesh", w).tris) for w in (True, False)] == [12, 10]
+
+
 def test_only_our_kits_models_are_read_whole():
     """Every world cell under a cypress was made with the cypress as the reader first saw it (24 December 2026)."""
     assert meshes.own_kit("Argonia\\Gideon\\anything.nif") and meshes.own_kit("argonia/thorn/a.nif")

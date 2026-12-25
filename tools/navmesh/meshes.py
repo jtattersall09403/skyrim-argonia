@@ -147,7 +147,7 @@ COLLISION_CACHE = Path(os.environ.get("ARGONIA_COLLISION_CACHE") or Path(__file_
 def _reader_key() -> str:
     import hashlib
     h = hashlib.sha256(Path(nif.__file__).read_bytes())   # the reader, and the layers this file keeps of what it reads
-    h.update(repr(sorted(nif.SOLID_LAYERS)).encode() + b"|solid-v1")
+    h.update(repr(sorted(nif.SOLID_LAYERS)).encode() + b"|solid-v2")
     return h.hexdigest()[:12]
 
 
@@ -207,7 +207,7 @@ def store_collision(b: bytes, c: nif.Collision, whole: bool = False) -> None:
     if not (isinstance(c.tris, np.ndarray) and isinstance(c.layers, np.ndarray)
             and all(isinstance(k, str) for k in c.skipped)):
         return   # kept only what comes back the same from the file
-    p = _collision_path(b)
+    p = _collision_path(b, whole)
     try:
         p.parent.mkdir(parents=True, exist_ok=True)
         tmp = p.with_suffix(f".{os.getpid()}.tmp.npz")
