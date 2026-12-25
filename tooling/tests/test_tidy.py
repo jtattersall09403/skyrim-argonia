@@ -896,7 +896,7 @@ def test_a_cut_step_leaves_done_what_it_had_found(tmp_path):
 
 def test_the_steps_that_free_the_most_come_first(tmp_path):
     names = [(s[0], s[1]) for s in tidy.tidy_steps(tmp_path, True, print)]
-    assert names[0] == ("navmesh input rasters", True)
+    assert [n for n, _ in names[:4]] == ["worktrees", "cached mod archives", "kit checkouts", "navmesh input rasters"]
     first = [f for _, f in names]
     assert first == sorted(first, reverse=True) and ("worktrees", True) in names and ("transcripts", False) in names
     with pytest.raises(SystemExit, match="no step wrong"):
@@ -1047,3 +1047,12 @@ def test_every_deletion_leaves_its_line_however_quiet(bare, monkeypatch, capsys)
     assert "deleted 3" not in capsys.readouterr().out
     lines = (bare / "state/tidy.log").read_text().splitlines()
     assert len(lines) == 1 and lines[0].endswith("Z deleted 3 (x)")
+
+
+def test_a_clean_worktree_on_mains_own_commit_is_judged_without_a_merge(repo, monkeypatch):
+    wt = lane(repo, "level")
+    monkeypatch.setattr(tidy, "snapshot", lambda wt: (_ for _ in ()).throw(AssertionError("merged")))
+    assert tidy.unlanded(repo, wt) == []
+    write(wt / "new.py", "x = 1\n")
+    with pytest.raises(AssertionError, match="merged"):
+        tidy.unlanded(repo, wt)

@@ -95,8 +95,8 @@ ends at its 90 s budget, and `--quiet` prints one line.
 
 A pass is a list of steps (`tidy_steps`), each finding and deleting its own rubbish inside its own share of the budget
 (half of what is left), so no scan stands in front of another step's deletions. The steps that free the most go first
-in every pass, largest first: navmesh rasters, game file sets and packs, mod archives, decoded kit pieces, the place
-tools' unread pieces, lane scratch, worktrees, kit checkouts, converted models. A step cut at its share leaves deleted what it had
+in every pass: ended lanes' worktrees, mod archives the bucket holds, finished kit checkouts, then navmesh rasters, game
+file sets and packs, decoded kit pieces, the place tools' unread pieces, lane scratch, converted models. A step cut at its share leaves deleted what it had
 found; what a pass did not reach or cut goes before the other small steps in the next one
 (`~/.argonia/state/tidy-steps.json`), the worktrees go on after the last one judged, and verdicts on lane files are kept
 (`tidy-verdicts.json`). The pass's line says which steps it did not finish. A new kind of large rubbish is a new step

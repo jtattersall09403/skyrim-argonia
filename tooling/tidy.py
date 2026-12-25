@@ -201,6 +201,9 @@ def unlanded(main: Path, wt: Path, ref: str = REF) -> list[tuple[str, str]]:
     - every run of words the lane added stood in the file on `ref` at some point since the fork (the change
       landed among other edits, or was re-wrapped);
     - it lies in a generated tree that `ref` regenerated after the lane last wrote in it."""
+    if git(main, "merge-base", "--is-ancestor", git(wt, "rev-parse", "HEAD").stdout.strip(), ref, check=False).returncode == 0 \
+            and not git(wt, "status", "--porcelain", "-uall").stdout.strip():
+        return []   # its commit is on main and nothing was changed since: no snapshot, no merge
     return unlanded_commit(main, snapshot(wt), ref, wt)
 
 
@@ -1345,8 +1348,9 @@ def delete_items(items, dry: bool, log, rm=None) -> int:
 
 def tidy_steps(main: Path, dry: bool, log, quiet: bool = True) -> list[tuple[str, bool, object]]:
     """(name, always first, run) of every step of a pass. The ones marked are those that free the most (measured
-    2026-12-24: rasters 7.5 GB in 22 sets, worktrees 0.3 to 1.4 GB each, scratch 6.8, decoded kit pieces 3.1), largest
-    first; a new kind of large rubbish is a marked step. A step's work is found inside its run, never before it."""
+    2026-12-24: rasters 7.5 GB in 22 sets, worktrees 0.3 to 1.4 GB each, scratch 6.8, decoded kit pieces 3.1): what
+    ended lanes left first (worktrees, archives, kit checkouts), then what tools left; a new kind of
+    large rubbish is a marked step. A step's work is found inside its run, never before it."""
     now, home = time.time(), HOME
     lanes = lambda: [w["path"] for w in _lanes(main)]  # noqa: E731
 
@@ -1360,14 +1364,14 @@ def tidy_steps(main: Path, dry: bool, log, quiet: bool = True) -> list[tuple[str
             yield from ((f, w) for f, w in unused_keyed(c, now, UNREAD_DAYS, f"a decoded kit piece nothing reads ({d})") if f.exists())
 
     return [
+        ("worktrees", True, lambda: tidy_worktrees(main, dry, quiet, log) and None),
+        ("cached mod archives", True, lambda: evict_archives(main, dry, log)),
+        ("kit checkouts", True, lambda: kit_checkouts(home / KIT_REPO, dry, log)),
         ("navmesh input rasters", True, items(lambda: navmesh_rasters([main, *lanes()], now), rm_raster)),
         ("game file sets and earlier packs", True, items(lambda: sets_and_packs(main, now))),
-        ("cached mod archives", True, lambda: evict_archives(main, dry, log)),
         ("decoded kit pieces", True, items(kit_pieces)),
         ("place tools' unread pieces", True, items(lambda: unread_place_caches(main, now, UNREAD_DAYS) if free_gb() < FLOOR_GB else ())),
         ("lane scratch", True, items(lambda: lane_scratch(home / ".argonia/scratch", now))),
-        ("worktrees", True, lambda: tidy_worktrees(main, dry, quiet, log) and None),
-        ("kit checkouts", True, lambda: kit_checkouts(home / KIT_REPO, dry, log)),
         # last of the large ones: it takes only what the others left short of the floor
         ("converted models", True, items(lambda: converted_models(main, now, (FLOOR_GB - free_gb()) * 2**30))),
         ("transcripts", False, lambda: transcripts_step(dry, log)),
@@ -1639,7 +1643,7 @@ def main(argv=None) -> int:
 
 def note(s: str) -> None:
     """Every deletion's line with its time, however quietly the tidy ran: <state>/tidy.log, its newest half kept past 2 MB."""
-    if s.startswith("keep "):
+    if "keep " in s:
         return
     p = STATE / "tidy.log"
     p.parent.mkdir(parents=True, exist_ok=True)
