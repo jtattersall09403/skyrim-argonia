@@ -10073,6 +10073,11 @@
      "why": "saltrice flatbread from the house's own grain"
     },
     {
+     "item": "ccBGSSSE037-Curios.esl:00081A",
+     "count": 8,
+     "why": "raw saltrice of this year's harvest, from the house's own store"
+    },
+    {
      "item": "Dragonborn.esm:01CD72",
      "count": 2,
      "why": "netch jelly"
@@ -10360,6 +10365,16 @@
      "item": "Skyrim.esm:06BC00",
      "count": 5,
      "why": "mudcrab chitin from the ditches"
+    },
+    {
+     "item": "ccBGSSSE037-Curios.esl:00081A",
+     "count": 8,
+     "why": "raw saltrice, which he buys at the granary for his draughts"
+    },
+    {
+     "item": "Skyrim.esm:063B5F",
+     "count": 5,
+     "why": "clear tree resin, bought from the hamlet of Guxal"
     }
    ],
    "why": "an apothecary selling saltrice, Hist-sap resin and swamp ingredients: vanilla's trader-apothecary gold times P4's 1.25; tiers T1 to T4, fewer of each tier upward, within a list value of 3000",
@@ -11697,6 +11712,11 @@
      "item": "King of the Murkmire.esp:0AD638",
      "count": 3,
      "why": "sandals"
+    },
+    {
+     "item": "TelvanniRobes.esp:0036DB",
+     "count": 2,
+     "why": "a red hood left behind by a Tear trader"
     }
    ],
    "why": "the laundress, who sells clothes, boots and hoods that nobody came back for (give 31): vanilla's food-seller gold 100 times P4's 1.25; a poor household's short list",
@@ -12253,6 +12273,11 @@
      "item": "King of the Murkmire.esp:005C40",
      "count": 8,
      "why": "saltrice noodles by the bundle"
+    },
+    {
+     "item": "ccBGSSSE037-Curios.esl:00081A",
+     "count": 20,
+     "why": "raw saltrice out of the sack, what the granary is for"
     },
     {
      "item": "Journey to Baan Malur.esp:1E4816",
