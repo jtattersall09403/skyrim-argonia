@@ -26,7 +26,7 @@
    "kind": "strongbox",
    "lock": "Apprentice",
    "security": "S2",
-   "tier": "T1",
+   "tier": "T2",
    "gold": 40,
    "items": [
     {
@@ -38,11 +38,6 @@
      "item": "Skyrim.esm:03EAE5",
      "count": 1,
      "why": "a small draught for stamina, given him to stay awake on"
-    },
-    {
-     "item": "Skyrim.esm:03EAE0",
-     "count": 1,
-     "why": "a small draught for magicka, which he has no use for"
     }
    ],
    "why": "what the smugglers have paid Jaxeel, sunk among the roots at the foot of the knotted rope (give 0): coin and potions, none of it spent",
@@ -55,8 +50,8 @@
    "ref": "outpost-29-m66.SMUGGLERPACKPLACE",
    "space": "exterior",
    "kind": "satchel",
-   "lock": null,
-   "security": "S0",
+   "lock": "Adept",
+   "security": "S3",
    "tier": "T3",
    "gold": 130,
    "items": [
@@ -81,7 +76,7 @@
      "why": "lockpicks"
     }
    ],
-   "why": "the pack of the smuggler whom the crocodile caught on the lake shore (give 4), at the band of the fight beside it (D3, T3); nobody's",
+   "why": "the padlocked pack of the smuggler whom the crocodile caught on the lake shore (give 4), at the band of the fight beside it (D3, T3); nobody's",
    "cites": [
     "place_give:outpost-29-m66/4",
     "place_encounter:outpost-29-m66/3"
@@ -114,7 +109,32 @@
    ]
   }
  ],
- "loose": [],
+ "loose": [
+  {
+   "id": "outpost-29-m66.SPEARONEPLACE",
+   "space": "exterior",
+   "item": "PrvtI_ArgonianWeapons.esp:00080D",
+   "count": 1,
+   "owner_faction": "outpost-29-m66.town",
+   "why": "one of the wardens' spears, stood in the corner by the stair"
+  },
+  {
+   "id": "outpost-29-m66.SPEARTHREEPLACE",
+   "space": "exterior",
+   "item": "PrvtI_ArgonianWeapons.esp:00080D",
+   "count": 1,
+   "owner_faction": "outpost-29-m66.town",
+   "why": "one of the wardens' spears, stood in the corner by the stair"
+  },
+  {
+   "id": "outpost-29-m66.SPEARTWOPLACE",
+   "space": "exterior",
+   "item": "PrvtI_ArgonianWeapons.esp:00080D",
+   "count": 1,
+   "owner_faction": "outpost-29-m66.town",
+   "why": "one of the wardens' spears, stood in the corner by the stair"
+  }
+ ],
  "possessions": [
   {
    "person": "outpost-29-m66.7TM2QXKD4N8VBR0HJ5WGE3SCYA",
