@@ -1110,6 +1110,8 @@
 {"place_id":"tsonac","space_id":"CarversHomes","ref_id":"LAYB052F85465PLACE","item_id":"King of the Murkmire.esp:090C05","count":1,"why":"an amulet of the sleeping tree, too good for the counter"}
 {"place_id":"tsonac","space_id":"CarversYard","ref_id":"LAY399A086369PLACE","item_id":"Skyrim.esm:03B97C","count":2,"why":"silver rings, finished and waiting for a buyer"}
 {"place_id":"tsonac","space_id":"CarversYard","ref_id":"LAY399A086369PLACE","item_id":"Skyrim.esm:063B46","count":1,"why":"an amethyst for the eye of a door face, too good to leave on the bench overnight"}
+{"place_id":"tsonac","space_id":"CarversYard","ref_id":"LAYD86BF32DBFPLACE","item_id":"King of the Murkmire.esp:0FD88B","count":2,"why":"dried fish"}
+{"place_id":"tsonac","space_id":"CarversYard","ref_id":"LAYD86BF32DBFPLACE","item_id":"Skyrim.esm:0669A5","count":3,"why":"vegetables for the pot"}
 {"place_id":"tsonac","space_id":"CookRow","ref_id":"LAYABA82AB031PLACE","item_id":"King of the Murkmire.esp:005C40","count":2,"why":"saltrice noodles, dried for the pots"}
 {"place_id":"tsonac","space_id":"CookRow","ref_id":"LAYD415E21FEDPLACE","item_id":"King of the Murkmire.esp:005C43","count":4,"why":"flatbread for the morning's porters"}
 {"place_id":"tsonac","space_id":"CookRow","ref_id":"LAYD415E21FEDPLACE","item_id":"Skyrim.esm:034D22","count":3,"why":"for the stew"}
@@ -1157,8 +1159,13 @@
 {"place_id":"tsonac","space_id":"MarketHomes","ref_id":"LAY1E20910B1APLACE","item_id":"King of the Murkmire.esp:27A2BB","count":1,"why":"a pair held back from the stall"}
 {"place_id":"tsonac","space_id":"MarketHomes","ref_id":"LAY1E20910B1APLACE","item_id":"Skyrim.esm:034CD6","count":3,"why":"cloth for the stall"}
 {"place_id":"tsonac","space_id":"MarketHomes","ref_id":"LAY1E20910B1APLACE","item_id":"Skyrim.esm:09171B","count":1,"why":"a silver necklace a customer gave in place of coin"}
+{"place_id":"tsonac","space_id":"MarketHomes","ref_id":"LAY32BDC23DE7PLACE","item_id":"King of the Murkmire.esp:005C43","count":3,"why":"saltrice bread from the last sack"}
+{"place_id":"tsonac","space_id":"MarketHomes","ref_id":"LAY32BDC23DE7PLACE","item_id":"Skyrim.esm:04B0BA","count":3,"why":"grain"}
+{"place_id":"tsonac","space_id":"MarketHomes","ref_id":"LAY791EA3C9CDPLACE","item_id":"Skyrim.esm:065C9F","count":3,"why":"the catch"}
 {"place_id":"tsonac","space_id":"MarketHomes","ref_id":"LAYA5A267FC6FPLACE","item_id":"Here There Be Monsters - Curse of Cipactli.esp:1B0F6B","count":1,"why":"her other clothes"}
 {"place_id":"tsonac","space_id":"MarketHomes","ref_id":"LAYA5A267FC6FPLACE","item_id":"Skyrim.esm:03B97C","count":1,"why":"her one silver ring, put away on market days"}
+{"place_id":"tsonac","space_id":"MarketHomes","ref_id":"LAYEC17BC9F80PLACE","item_id":"King of the Murkmire.esp:005C43","count":3,"why":"saltrice bread from the last sack"}
+{"place_id":"tsonac","space_id":"MarketHomes","ref_id":"LAYEC17BC9F80PLACE","item_id":"Skyrim.esm:04B0BA","count":3,"why":"grain"}
 {"place_id":"tsonac","space_id":"MarketHomes","ref_id":"LAYF40B8EFCF0PLACE","item_id":"Journey to Baan Malur.esp:19D459","count":3,"why":"for the stall and the pot"}
 {"place_id":"tsonac","space_id":"MarketHomes","ref_id":"LAYF40B8EFCF0PLACE","item_id":"Skyrim.esm:10D666","count":3,"why":"for the stall and the pot"}
 {"place_id":"tsonac","space_id":"MasonEast","ref_id":"LAY04A1DCDA25PLACE","item_id":"Skyrim.esm:063B45","count":1,"why":"a deposit on a doorway, held until the work is done"}
@@ -1191,6 +1198,7 @@
 {"place_id":"tsonac","space_id":"SmokeHouse","ref_id":"LAY076A088978PLACE","item_id":"Skyrim.esm:106E1A","count":1,"why":"in the salt"}
 {"place_id":"tsonac","space_id":"SmokeHouse","ref_id":"LAY270E67B5D6PLACE","item_id":"Skyrim.esm:0800E4","count":3,"why":"the offcuts"}
 {"place_id":"tsonac","space_id":"SmokeHouse","ref_id":"LAY270E67B5D6PLACE","item_id":"Skyrim.esm:0DB5D2","count":2,"why":"cured and folded"}
+{"place_id":"tsonac","space_id":"SmokeHouse","ref_id":"LAY7A80319B82PLACE","item_id":"Here There Be Monsters - Curse of Cipactli.esp:85C5A9","count":3,"why":"the catch"}
 {"place_id":"tsonac","space_id":"TreeMindersHall","ref_id":"LAY0E8F3E65ACPLACE","item_id":"Skyrim.esm:03EADD","count":1,"why":"for a pupil who tries a spell too soon"}
 {"place_id":"tsonac","space_id":"TreeMindersHall","ref_id":"LAY5EC7AB5CE2PLACE","item_id":"Journey to Baan Malur.esp:19D459","count":1,"why":"baked root"}
 {"place_id":"tsonac","space_id":"TreeMindersHall","ref_id":"LAY5EC7AB5CE2PLACE","item_id":"King of the Murkmire.esp:005C43","count":2,"why":"bread"}
@@ -1202,6 +1210,8 @@
 {"place_id":"tsonac","space_id":"Wheelwright","ref_id":"LAY12896832CCPLACE","item_id":"Skyrim.esm:0800E4","count":4,"why":"for binding a split felloe"}
 {"place_id":"tsonac","space_id":"Xanmeer","ref_id":"LAY59C5420E9APLACE","item_id":"Here There Be Monsters - Curse of Cipactli.esp:213FC0","count":6,"why":"coins found with the face"}
 {"place_id":"tsonac","space_id":"Xanmeer","ref_id":"LAY59C5420E9APLACE","item_id":"Skyrim.esm:063B45","count":1,"why":"set in a stone face the masons lifted out of a filled stair"}
+{"place_id":"tsonac","space_id":"Xanmeer","ref_id":"LAY7B6AD7AE41PLACE","item_id":"Skyrim.esm:06F993","count":2,"why":"wood for the next burning"}
+{"place_id":"tsonac","space_id":"Xanmeer","ref_id":"LAY7B6AD7AE41PLACE","item_id":"Skyrim.esm:0800E4","count":4,"why":"cord, coiled"}
 {"place_id":"tsonac","space_id":"Xanmeer","ref_id":"LAY84520FBAF0PLACE","item_id":"Here There Be Monsters - Curse of Cipactli.esp:213FC0","count":5,"why":"old coins the masons washed out of the rubble"}
 {"place_id":"tsonac","space_id":"Xanmeer","ref_id":"LAY9157FF94F4PLACE","item_id":"King of the Murkmire.esp:27F427","count":3,"why":"a robe for each of the three elders"}
 {"place_id":"tsonac","space_id":"Xanmeer","ref_id":"LAY9A73487569PLACE","item_id":"King of the Murkmire.esp:005C43","count":2,"why":"bread for the two who are cutting"}
@@ -1211,7 +1221,6 @@
 {"place_id":"tsonac","space_id":"Xanmeer","ref_id":"LAYCC14835686PLACE","item_id":"Skyrim.esm:03EADD","count":1,"why":"for a crushed hand"}
 {"place_id":"tsonac","space_id":"Xanmeer","ref_id":"LAYCC14835686PLACE","item_id":"Skyrim.esm:0800E4","count":3,"why":"for lashing a split handle"}
 {"place_id":"tsonac","space_id":"Xanmeer","ref_id":"LAYCC14835686PLACE","item_id":"Skyrim.esm:0E3C16","count":1,"why":"a pick for the hard course"}
-{"place_id":"tsonac","space_id":"Xanmeer","ref_id":"LAYCEFDF8A72DPLACE","item_id":"Skyrim.esm:01D4EC","count":3,"why":"dry torches for the walk back up"}
 {"place_id":"tsonac","space_id":"Xanmeer","ref_id":"LAYFBFB41129DPLACE","item_id":"Here There Be Monsters - Curse of Cipactli.esp:0FA8E1","count":1,"why":"black glass the Velothi builders set in the wall, broken by the cut"}
 {"place_id":"tsonac","space_id":"exterior","ref_id":"LAY272AB7DBD4PLACE","item_id":"PrvtI_ArgonianWeapons.esp:00082D","count":2,"why":"a blade nobody bought today"}
 {"place_id":"tsonac","space_id":"exterior","ref_id":"LAY3B86938ED4PLACE","item_id":"Skyrim.esm:06F993","count":2,"why":"wood for the next burning"}
