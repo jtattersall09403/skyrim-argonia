@@ -51,11 +51,30 @@ def test_a_sill_that_is_solid_and_not_drawn_is_a_floor_nobody_can_see():
     assert not W.blind(*_doorway(True, True)) and not W.blind(*_doorway(True, False))
 
 
+def test_a_sill_two_pieces_share_is_one_hole_and_a_turned_house_hides_none():
+    ways, drawn, solids = _doorway(False, True)
+    halves = [_slab(0, 4.3), _slab(4.3, 8.6)]          # each room's own floor runs half way through the wall
+    for a in (0, .3, .785, 1.2):
+        R = np.array([[np.cos(a), np.sin(a), 0], [-np.sin(a), np.cos(a), 0], [0, 0, 1]])
+        turned = [[t @ R for t in v] for v in (ways, drawn, halves)]
+        assert len(W.blind(*turned)) == 1
+        assert not W.blind(turned[0], [*turned[1][:2], _slab(4, 4.6, 1.3, 2.7) @ R], turned[2])
+
+
+def test_a_solids_rim_is_no_unseen_floor_and_a_broad_one_is():
+    ways = [_slab(0, 4)[:2]]
+    assert not W.blind(ways, [_slab(0, 3.65)], [_slab(0, 4)])
+    (area, _, at), = W.blind(ways, [_slab(0, 2.5)], [_slab(0, 4)])
+    assert 3.5 < area < 6.1 and at[0] > 2.8
+
+
 def test_land_mats_and_a_joint_are_no_unseen_floor():
     ways, drawn, solids = _doorway(False, True)
     assert not W.blind(ways, drawn, solids, lambda P: np.full(len(P), -.1))          # our land shows there
     assert W.blind(ways, drawn, solids, lambda P: np.full(len(P), -2.))              # and there it lies far below
     assert not W.blind(ways, [*drawn[:2], _slab(4, 4.45, 1.3, 2.7)], solids)         # a joint a foot steps over
+    boards = [_slab(.6 * i, .6 * i + .3) for i in range(7)]
+    assert not W.blind([_slab(0, 3.9)[:2]], [*boards, _slab(0, 4) - [0, 0, 2]], [_slab(0, 3.9)])          # and boards over a bed
 
 
 def test_land_goes_under_the_paving_and_no_deeper():
