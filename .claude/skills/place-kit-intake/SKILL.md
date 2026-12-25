@@ -88,7 +88,9 @@ the play machine runs: the update would send rows of one state with models of an
 the makers of the ware and the bodies refuse while one runs, and `blocks --write` waits for its end. For a change to a
 place that stands in the game's files, work beside: copy the kit's `argonia-<name>` folder into a folder of yours, run the
 intake and the street blocks with `ARGONIA_DERIVED=<that folder>`, bring the lane check green, then
-`python -m tools.places.kit_intake swap <that folder>`, which waits for a running update, and land at once.
+`python -m tools.places.kit_intake swap <that folder>`, which waits for a running update and makes again the atlas of each
+room that uses a changed model (the placing run reads a room's faces there), and land at once. A lane that places from a
+kit checkout of its own runs `ARGONIA_KIT=<it> python -m tools.places.kit_intake atlases <namespace>` before it places.
 
 **Nothing of a kit is built, drawn or tested here.** Its session does that and pushes what it made. In a kit checkout of
 your own, level with the kit's main: `python tools/export.py take <city> <commit of the hand-over>` fills

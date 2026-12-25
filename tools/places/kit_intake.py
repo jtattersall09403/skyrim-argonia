@@ -684,6 +684,26 @@ def room_atlas(rec: dict, placements: list[dict], mesh_dir: Path, dest: Path) ->
     return lacks
 
 
+def atlases_again(namespace: str, kit: Path | None = None) -> list[str]:
+    """Every light-kit room whose models were made again since its atlas was, its atlas made again from the models as the
+    game has them: the placing run reads a room's drawn and solid faces there, and goods find no shelf in an old one.
+    A room the kit's own bake wrote is left as it is. Returns the rooms made again."""
+    made = []
+    for f in sorted(((kit or KIT_REPO) / "work" / namespace.title() / "atlas" / "rooms").glob("*/atlas/city.json")):
+        city = json.loads(f.read_text())
+        mesh_dir = DERIVED / f"argonia-{namespace}" / "meshes" / "Argonia" / namespace.title()
+        models = [mesh_dir / f"{m}.nif" for m in city["pieces"]]
+        if city.get("surfaces") or not all(m.is_file() for m in models):
+            continue
+        if max((m.stat().st_ctime for m in models), default=0) <= f.stat().st_mtime:      # a copy keeps its date, not its change
+            continue
+        room = f.parents[1]
+        room_atlas(json.loads((room / "room.json").read_text()), [
+            {"mesh": m, "position": [x * UNITS, y * UNITS, z * UNITS], "yaw": -a, "scale": s} for m, x, y, z, a, _, s, *_ in city["layout"]], mesh_dir, room)
+        made.append(room.name)
+    return made
+
+
 def rooms_only(export: Path, place_id: str, names: list[str], copy_of: str, namespace: str) -> dict[str, list[str]]:
     """Some rooms of a light-kit city taken in before its exterior is: the models, the kit's room folder, and the
     room's place files without its street door. For the lane that furnishes them; the city's own intake writes them
@@ -1250,6 +1270,8 @@ def _main(argv: list[str]) -> int:
     p = sub.add_parser("clear", help="delete exports' models and pictures once ours hold them all (`changed` does it for its own)")
     p.add_argument("folders", type=Path, nargs="+")
     p.add_argument("--namespace", required=True)
+    p = sub.add_parser("atlases", help="the room atlases older than their models made again (ARGONIA_KIT: another checkout's)")
+    p.add_argument("namespace")
     p = sub.add_parser("swap", help="models made beside (ARGONIA_DERIVED) set over the made ones, once no update of the play machine reads them")
     p.add_argument("beside", type=Path)
     p = sub.add_parser("spots", help="a kit room's reserved spots, read only")
@@ -1323,6 +1345,10 @@ def _main(argv: list[str]) -> int:
             print(f"{name}: the solids of {len(got)} rooms the kit baked taken again" + (f"; not in the piece's own frame: {', '.join(off)}" if off else ""))
         print(f"{kit_baked.bare(a.beside, DERIVED)} collision-only copies made again")
         print(swap(a.beside), "files set over the made models: land the rows that go with them now")
+        for d in sorted(a.beside.glob("argonia-*")):
+            print(f"{d.name}: {len(atlases_again(d.name.removeprefix('argonia-')))} rooms' atlases made again")
+    if a.cmd == "atlases":
+        print(*atlases_again(a.namespace), "made again")
         return 0
     if a.cmd == "data" and a.namespace != "gideon" and (bad := unseen_by_a_stranger(a.draft)):
         if a.owed:
