@@ -219,7 +219,7 @@ def fill(place: str, taken: Path | None, again: bool = False, root: Path = ROOT,
             person = next((x.split(":", 1)[1] for x in r["cites"] if x.startswith("person:")), None)
             who = {k: r[k] for k in ("owner_household", "owner_faction", "owner_person") if k in r} | ({"person": person} if person else {})
             band = bands[(who_is.get(person) or {}).get("person_wealth_band_id") or "W3"]
-            return row(r["space"], r["ref"], {"ref": r["ref"], "piece": "chest", "why": words, "lock": lock, "give": True}, who, band, "",
+            return row(r["space"], r["ref"], {"ref": r["ref"], "piece": "chest", "why": words, "lock": lock, "give": not things(words, "", table)[0]}, who, band, "",
                        ceiling, scale, items, table)
         def budget(r: dict) -> float:
             person = next((x.split(":", 1)[1] for x in r["cites"] if x.startswith("person:")), None)

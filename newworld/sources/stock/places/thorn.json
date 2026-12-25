@@ -172,7 +172,7 @@
    "ref": "LAYAFE236B11EPLACE",
    "space": "Canal23Stilt",
    "kind": "chest",
-   "security": "S1",
+   "security": "S3",
    "tier": "T1",
    "gold": 5,
    "items": [
@@ -183,11 +183,12 @@
     }
    ],
    "owner_household": "thorn.household.Canal23Stilt",
-   "why": "other people's purses, an Adept lock: best tier T1, owned and unlocked (S1)",
+   "why": "other people's purses, an Adept lock: best tier T1, behind an Adept lock (S3)",
    "cites": [
     "fill:words",
     "person:thorn.00Q5H521934VCD0D1ZGN94EVSQ"
-   ]
+   ],
+   "lock": "Adept"
   },
   {
    "ref": "LAY604BFC122BPLACE",
@@ -297,22 +298,28 @@
    "ref": "LAY9F87091DFDPLACE",
    "space": "Cardruhn",
    "kind": "chest",
-   "security": "S1",
-   "tier": "T1",
-   "gold": 280,
+   "security": "S4",
+   "tier": "T4",
+   "gold": 375,
    "items": [
     {
-     "item": "Skyrim.esm:01AFC6",
+     "item": "Skyrim.esm:0877DC",
      "count": 1,
-     "why": "an alchemist's book"
+     "why": "a gold necklace set with rubies"
+    },
+    {
+     "item": "Skyrim.esm:01AFE9",
+     "count": 1,
+     "why": "a skill book, Conjuration: under the ancestor shelf"
     }
    ],
    "owner_household": "thorn.household.Cardruhn",
-   "why": "the family chest, an Expert lock: best tier T1, owned and unlocked (S1)",
+   "why": "the family chest, an Expert lock: best tier T4, behind an Expert lock (S4)",
    "cites": [
     "fill:words",
     "person:thorn.W7E0F0SGM6QDTBCNAC8CDCRK8M"
-   ]
+   ],
+   "lock": "Expert"
   },
   {
    "ref": "LAY553B8271D2PLACE",
@@ -452,27 +459,28 @@
    "ref": "LAYD89E71EDF6PLACE",
    "space": "HideStore",
    "kind": "chest",
-   "security": "S1",
-   "tier": "T1",
-   "gold": 100,
+   "security": "S2",
+   "tier": "T2",
+   "gold": 0,
    "items": [
     {
-     "item": "Skyrim.esm:0F5CBB",
-     "count": 1,
-     "why": "among the papers"
+     "item": "Skyrim.esm:09171B",
+     "count": 2,
+     "why": "silver necklaces"
     },
     {
-     "item": "Skyrim.esm:034CD6",
-     "count": 2,
-     "why": "folded linen"
+     "item": "Skyrim.esm:0D8E3F",
+     "count": 1,
+     "why": "moon sugar, well hidden"
     }
    ],
    "owner_household": "thorn.household.HideStore",
-   "why": "money, papers and the good cloth, where the household sleeps: best tier T1, owned and unlocked (S1)",
+   "why": "moon sugar in a crate of hides: best tier T2, behind an Apprentice lock (S2)",
    "cites": [
     "fill:words",
     "person:thorn.WNWQ6HRDY7W775XRDFZBKNBHAB"
-   ]
+   ],
+   "lock": "Apprentice"
   },
   {
    "ref": "LAYC9FD85DC5FPLACE",
@@ -504,27 +512,23 @@
    "ref": "LAYD46C235E5BPLACE",
    "space": "MerchantHall",
    "kind": "chest",
-   "security": "S1",
-   "tier": "T1",
-   "gold": 30,
+   "security": "S3",
+   "tier": "T2",
+   "gold": 45,
    "items": [
     {
-     "item": "Skyrim.esm:0F5CAD",
+     "item": "Skyrim.esm:063B46",
      "count": 1,
-     "why": "among the papers"
-    },
-    {
-     "item": "Skyrim.esm:034CD6",
-     "count": 2,
-     "why": "folded linen"
+     "why": "an amethyst"
     }
    ],
    "owner_household": "thorn.household.NineReturn1",
-   "why": "money, papers and the good cloth, where the household sleeps: best tier T1, owned and unlocked (S1)",
+   "why": "the money room upstairs, behind an Adept lock: best tier T2, behind an Adept lock (S3)",
    "cites": [
     "fill:words",
     "person:thorn.BF3MA62V2XQM3GV005N9QWD5BK"
-   ]
+   ],
+   "lock": "Adept"
   },
   {
    "ref": "LAYA275E4B369PLACE",
@@ -1016,18 +1020,18 @@
    "space": "SaintRorisReturn1",
    "kind": "chest",
    "security": "S2",
-   "tier": "T1",
+   "tier": "T2",
    "gold": 0,
    "items": [
     {
-     "item": "Skyrim.esm:034CD6",
-     "count": 2,
-     "why": "folded linen"
+     "item": "Skyrim.esm:01B016",
+     "count": 1,
+     "why": "a skill book, Restoration: on the vestry shelf"
     }
    ],
-   "lock": "Novice",
+   "lock": "Apprentice",
    "owner_household": "thorn.household.SaintRorisReturn1",
-   "why": "spare bedding: best tier T1, behind a Novice lock (S2)",
+   "why": "spare bedding: best tier T2, behind an Apprentice lock (S2)",
    "cites": [
     "fill:words",
     "person:thorn.EEK3SB4R72F989BA402HZ5RW2T"
@@ -1147,27 +1151,23 @@
    "ref": "LAYC4F193EFA6PLACE",
    "space": "ThornPalace",
    "kind": "chest",
-   "security": "S1",
+   "security": "S2",
    "tier": "T1",
-   "gold": 310,
+   "gold": 25,
    "items": [
     {
-     "item": "Skyrim.esm:0F5CB9",
+     "item": "Skyrim.esm:0F5CAF",
      "count": 1,
-     "why": "among the papers"
-    },
-    {
-     "item": "Skyrim.esm:034CD6",
-     "count": 2,
-     "why": "folded linen"
+     "why": "a recipe worth having"
     }
    ],
    "owner_household": "thorn.household.ThornPalace",
-   "why": "money, papers and the good cloth, where the household sleeps: best tier T1, owned and unlocked (S1)",
+   "why": "the good silver in the dining room, for a thief: best tier T1, behind an Apprentice lock (S2)",
    "cites": [
     "fill:words",
     "person:thorn.0CR700QPV1CH3SBGCP12HJJG35"
-   ]
+   ],
+   "lock": "Apprentice"
   },
   {
    "ref": "LAY27E74D376BPLACE",
@@ -1402,21 +1402,22 @@
    "ref": "LAYE038700276PLACE",
    "space": "TollClerkReturn1",
    "kind": "chest",
-   "security": "S1",
-   "tier": "T1",
-   "gold": 35,
+   "security": "S2",
+   "tier": "T2",
+   "gold": 50,
    "items": [
     {
-     "item": "Skyrim.esm:0F5CAF",
+     "item": "Skyrim.esm:01AFBF",
      "count": 1,
-     "why": "a recipe worth having"
+     "why": "a skill book, Pickpocket: impounded from a cutpurse and filed under P"
     }
    ],
    "owner_faction": "thorn.town",
-   "why": "forty years of tolls, and the interest Publius Voren took, in a locked chest: best tier T1, owned and unlocked (S1)",
+   "why": "forty years of tolls, and the interest Publius Voren took, in a locked chest: best tier T2, behind an Apprentice lock (S2)",
    "cites": [
     "fill:words"
-   ]
+   ],
+   "lock": "Apprentice"
   },
   {
    "ref": "LAYE6E9F7FB03PLACE",
@@ -2006,48 +2007,45 @@
    "ref": "LAY5F6C9CC92DPLACE",
    "space": "Riana_1",
    "kind": "chest",
-   "security": "S1",
+   "security": "S2",
    "tier": "T1",
    "gold": 5,
    "items": [
     {
-     "item": "Skyrim.esm:01AFD7",
+     "item": "Skyrim.esm:0F5CAF",
      "count": 1,
-     "why": "among the papers"
-    },
-    {
-     "item": "Skyrim.esm:034CD6",
-     "count": 2,
-     "why": "folded linen"
+     "why": "a recipe worth having"
     }
    ],
    "owner_household": "thorn.household.Riana",
-   "why": "money, papers and the good cloth, where the household sleeps: best tier T1, owned and unlocked (S1)",
+   "why": "the keeper's locked chest: the books too valuable to lend, a spell tome among them: best tier T1, behind an Apprentice lock (S2)",
    "cites": [
     "fill:words",
     "person:thorn.ZSDREN88WAQ3E6BG9J39GM1AE1"
-   ]
+   ],
+   "lock": "Apprentice"
   },
   {
    "ref": "LAY08E6CF925CPLACE",
    "space": "TearFactors_1",
    "kind": "chest",
-   "security": "S1",
-   "tier": "T1",
-   "gold": 0,
+   "security": "S3",
+   "tier": "T3",
+   "gold": 125,
    "items": [
     {
-     "item": "Skyrim.esm:06C1D8",
+     "item": "Skyrim.esm:063B42",
      "count": 1,
-     "why": "clean, and folded away"
+     "why": "a ruby"
     }
    ],
    "owner_household": "thorn.household.TearFactors",
-   "why": "travelling case: best tier T1, owned and unlocked (S1)",
+   "why": "two traders' chests, Adept locks: best tier T3, behind an Adept lock (S3)",
    "cites": [
     "fill:words",
     "person:thorn.0R2RRMNEVAYS2AKVX5Z1JET325"
-   ]
+   ],
+   "lock": "Adept"
   },
   {
    "ref": "LAY619DD60F90PLACE",

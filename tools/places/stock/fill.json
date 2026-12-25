@@ -13,7 +13,7 @@
   ["pickled fish|salted fish|down in brine|brinecasks|eels, still|salt fish|smoked fish|morning's fish|just landed|just carried up", [[["Skyrim.esm:106E18", "Skyrim.esm:106E1A"], 3, "fish, salted down"], [["King of the Murkmire.esp:0FD88B"], 2, "smoked michinitl"]]],
   ["rice wine|the table", [[["King of the Murkmire.esp:1C6F52", "Journey to Baan Malur.esp:23631B"], 3, "for the table"]]],
   ["rice beer|\\bbeer\\b|the other ale|\\bale\\b|cider", [[["Skyrim.esm:034C5E"], 5, "drawn off for the week"]]],
-  ["moon sugar under", [[["Skyrim.esm:0D8E3F"], 2, "moon sugar, under the salt"]]],
+  ["moon sugar (under|in )|skooma", [[["Skyrim.esm:0D8E3F"], 2, "moon sugar, well hidden"]]],
   ["unsold blades", [[["King of the Murkmire.esp:57AA3C", "PrvtI_ArgonianWeapons.esp:00082D"], 2, "a blade nobody bought today"]]],
   ["brandy", [[["Skyrim.esm:0B91D7"], 1, "the good bottle"]]],
   ["\\bwine\\b", [[["Skyrim.esm:03133B", "Skyrim.esm:03133C"], 2, "a bottle put by"]]],
