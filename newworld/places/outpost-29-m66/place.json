@@ -1,0 +1,41 @@
+{
+ "place_id": "outpost-29-m66",
+ "source_id": "kit.outpost-29-m66",
+ "kind": "kit",
+ "kit": {
+  "repo": "jtattersall09403/codex-city-kit-builder",
+  "branch": "build/coldbrine-marshgate",
+  "commit": "329c9337",
+  "namespace": "marshgate",
+  "sections": [
+   "marshgate"
+  ],
+  "why": "built custom for the place with Coldbrine Mine beside it, in cities/marshgate of the kit repository, and taken in by place-kit-intake"
+ },
+ "similar": [],
+ "draft": {
+  "people_from": [
+   "kingofthemurkmire.keebahollowlocation"
+  ]
+ },
+ "factions": [
+  {
+   "id": "outpost-29-m66.crime",
+   "kind": "crime",
+   "name": "Marshgate Watch",
+   "jail": null,
+   "law": "native",
+   "law_why": "Argonian law, no cell: an honest sergeant of the wardens"
+  },
+  {
+   "id": "outpost-29-m66.guard",
+   "kind": "guard",
+   "crime": "outpost-29-m66.crime"
+  },
+  {
+   "id": "outpost-29-m66.town",
+   "kind": "town",
+   "crime": "outpost-29-m66.crime"
+  }
+ ]
+}

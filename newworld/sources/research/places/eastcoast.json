@@ -828,8 +828,6 @@
    },
    "place_kind_id": "outpost",
    "status": "garrisoned",
-   "held_by": "an honest sergeant of the wardens",
-   "population": 4,
    "footprint_radius_m": 45,
    "siting": "inland",
    "danger_band_id": "D1",
@@ -857,7 +855,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Fort Thornmoth sends rice and lamp oil. The wardens catch crabs among the roots.",
+     "text": "Fort Thornmoth sends rice and lamp oil. They catch crabs among the roots and buy bread and fish from Arorha.",
      "tier": "EXTRAPOLATED"
     },
     {
@@ -873,6 +871,21 @@
     {
      "aspect": "dangers",
      "text": "Crocodiles in the ditch and giant snakes in the grass, some way from the post.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "idea",
+     "text": "House Dres grew this hedge to shut slaves in. Four Argonians live in its branches now, and anyone who climbs their stair is given supper and a bed.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "conflict",
+     "text": "Sergeant Tarneeth knows that one of his wardens takes money to let boats go under the hedge, and that a guard at the fort does the same for a covered cart. He has written it all down and will not hand the letter to the fort's own rider. Jaxeel, who takes the money, has seen that the sergeant no longer sleeps well.",
+     "tier": "EXTRAPOLATED"
+    },
+    {
+     "aspect": "arrival",
+     "text": "The road runs straight at a dark wall of leaves and goes through it by a square hole. By day Sergeant Tarneeth stands on the bridge in the gap. He asks whoever has the bar what came through in the night, and Jaxeel always says that he heard only frogs.",
      "tier": "EXTRAPOLATED"
     }
    ],
@@ -922,7 +935,7 @@
     },
     {
      "kind": "free-bed",
-     "detail": "a hammock in the wardens' house",
+     "detail": "a spare mat in the wardens' house, for whoever climbs up",
      "count": 1
     },
     {
@@ -1015,7 +1028,46 @@
      "radius_m": 45,
      "why": "a ditch as wide as the hedge under the trees, dug from the head of the inlet to the lake, deep enough for a flat boat. The bridge in the gap stands clear of the water by more than a player's height, so that a player can go under it"
     }
-   ]
+   ],
+   "the_state": {
+    "xeech-leel": {
+     "text": "The post is the party's. Its four wardens are Archwardens on their turn away from Fort Thornmoth, under Sergeant Tarneeth. They look into carts for stolen goods and slaves, and they charge nothing. The party has sent nobody else, and no order of its own has come down here for a year.",
+     "people": [
+      {
+       "name": "Tarneeth",
+       "job": "sergeant of the post, who answers to the captain at Fort Thornmoth",
+       "trade": "sergeant of the wardens at Marshgate Watch",
+       "household": "outpost-29-m66.household.exterior"
+      }
+     ],
+     "hooks": "The sergeant's letter names a guard at the fort as well as his own man, and he wants somebody who is not of the fort to put it into the captain's hand.",
+     "tier": "EXTRAPOLATED",
+     "source": "story/lore/extrapolation/argonia-4e201-state.md §1 (the party, the Archwardens and their garrisons); the record's present and people notes"
+    },
+    "toh-reel-ka": {
+     "text": "None here, because a road post of four has no Hist to watch and gives the order no person worth placing.",
+     "people": [],
+     "hooks": "",
+     "tier": "EXTRAPOLATED",
+     "source": "story/lore/extrapolation/argonia-4e201-state.md §2.5"
+    }
+   },
+   "influences": [
+    {
+     "faction": "The Archwardens",
+     "role": "governs",
+     "what": "four wardens from Fort Thornmoth live at the post and watch the road for them",
+     "tier": "EXTRAPOLATED",
+     "source": "the record's people note; story/lore/extrapolation/argonia-4e201-state.md §1"
+    }
+   ],
+   "demographics": {
+    "basis": "as-built",
+    "reasoning": "Four beds stand for four wardens, all Argonians of the fort's families. The post was made to shut Argonians in, and Fort Thornmoth sends none but Argonians to it.",
+    "counts": {
+     "ArgonianRace": 4
+    }
+   }
   },
   {
    "id": "shipwreck-33-m67",
