@@ -68,3 +68,16 @@ def test_a_fine_ground_without_a_weight_changes_only_where_its_floors_were_eased
     got = fine_change(dict(x=x, y=y, z=z), before)
     assert got[(4, 4)] == 96.0 and got[(5, 4)] == 80.0 and got[(6, 4)] == 64.0
     assert set(got) == {(gx, gy) for gx in (4, 5, 6) for gy in (3, 4, 5)}
+
+
+def test_a_cell_held_by_a_place_outside_the_run_is_left_to_it_and_the_edge_takes_its_height(tmp_path):
+    import json
+
+    from tools.places.kit_ground import beside
+    (tmp_path / "north").mkdir()
+    (tmp_path / "north" / "land.jsonl").write_text(json.dumps({"cell": [0, 1], "verts": [[0, 3, 24.0], [5, 5, 8.0]], "by": "kit"}) + "\n")
+    ours = {"south": [{"cell": [0, 0], "verts": [[31, 3, 16.0], [32, 3, 16.0], [32, 4, 40.0]], "by": "kit"},
+                      {"cell": [0, 1], "verts": [[0, 3, 16.0]], "by": "kit"}]}
+    got, left = beside(ours, tmp_path)
+    assert left == {(0, 1): "north"}
+    assert [(r["cell"], r["verts"]) for r in got["south"]] == [([0, 0], [[31, 3, 16.0], [32, 3, 24.0]])]
