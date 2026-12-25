@@ -280,6 +280,12 @@ with builds and checks run beside his editing:
   `place-plan`; the path of the place's STATE.md; what "done" is (the hand-over bar above: every check, the read
   survey, the captures); the owner's own words and its sections of the rulings list (`rulings-ledger`, The brief); and the rule,
   the check and the paths for each call it will meet (`tooling/lead-guidance.md`, In the brief). Never offer running short of room as a reason to stop.
+- **Every brief to a place, kit or furnishing agent, local or cloud, carries the gallery line**, so the owner sees the work
+  unfold: "Put plenty of your pictures in the owner's gallery as you make them, at least one every two hours: `python3
+  tooling/gallery.py add <place> <still> --title "<what it is>" --note "<what it shows>"`." (A cloud kit session commits them, with
+  `captions.jsonl`, to its city's `progress/gallery` folder.) A room, yard or street is shown with its real pieces, never stand-in
+  blocks; the still is clean, with no boxes or labels; a studio view is called one in its note. The tick prints each lane
+  that shows none, and the packet for a successor carries the line.
 - **Continue the drafter while it is warm, succeed it when cold.** Before more work on its place goes to it (the
   owner's notes, a walk's faults), `python3 tooling/agent_idle.py <id>`: exit 0, SendMessage to it; exit 3 (idle past
   the hour its stored context lasts), never wake it: start a new `place-drafter` briefed as above plus

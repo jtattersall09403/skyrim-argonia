@@ -161,11 +161,23 @@ document.querySelectorAll('figure').forEach(function(x){{x.style.display=(!v||x.
 """
 
 
+def published(root=ROOT):
+    """The pictures the page held when it was last built."""
+    p = os.path.join(root, SEEN)
+    return set(json.load(open(p))) if os.path.isfile(p) else set()
+
+
+def unsent(items, root=ROOT):
+    """The pictures the page would show and was last built without."""
+    seen = published(root)
+    return [r for r in items[:PAGE_MOST] if f"img/{r['lane']}/{r['file']}" not in seen]
+
+
 def build(out, root=ROOT, all_=False):
     items = collect(root)[:PAGE_MOST]  # newest first; the page's host takes at most 512 files a version
     os.makedirs(out, exist_ok=True)
     seen_path = os.path.join(root, SEEN)
-    seen = set(json.load(open(seen_path))) if os.path.isfile(seen_path) and not all_ else set()
+    seen = set() if all_ else published(root)
     rows = []
     for r in items:
         rel = f"img/{r['lane']}/{r['file']}"

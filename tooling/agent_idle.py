@@ -26,6 +26,11 @@ import session_tokens as st  # noqa: E402
 EXPIRY_MIN = 60
 FRESH_TOKENS = 41_000
 USD_PER_PERCENT = 19.0
+PICTURES = (
+    "If you make or change a place, a kit, a room or its furnishing, put plenty of your pictures in the owner's gallery as you make them, "
+    "at least one every two hours: `python3 tooling/gallery.py add <place> <still> --title \"<what it is>\" --note \"<what it shows>\"` "
+    "(which pictures: skill place-system, Planner sessions). The owner, 2026-12-23: \"I would like to see lots of "
+    "images from the place/kit agents as they go along ... I just want to see the work unfolding\".")
 
 
 def newest_session(root=None):
@@ -145,6 +150,7 @@ def handover(path, out):
         f.write("## First brief\n\n" + (msgs[0] if msgs else "(none)") + "\n\n")
         f.write("## Later messages to it\n\n" + ("\n\n---\n\n".join(msgs[1:]) or "(none)") + "\n\n")
         f.write("## Its last three returns\n\n" + ("\n\n---\n\n".join(returns[-3:]) or "(none)") + "\n\n")
+        f.write("## Standing order: pictures as you go\n\n" + PICTURES + "\n\n")
         f.write("## Commits\n\n" + ("\n".join(dict.fromkeys(shas)) or "(none)") + "\n\n")
         f.write("## Worktree and branch\n\n" + ("\n".join(sorted(trees)) or "(none seen)") + "\n" +
                 ("\n".join(sorted(branches)) or "(no branch seen)") + "\n")

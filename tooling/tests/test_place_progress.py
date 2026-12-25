@@ -1,5 +1,6 @@
 """tooling/place_progress.py: each place's two figures from what was stated, nothing guessed, and the tick's reading."""
 import json
+import subprocess
 import sys
 from pathlib import Path
 
@@ -153,3 +154,32 @@ def test_an_owner_is_a_role_and_the_lead_s_one_file_says_who_holds_it(tmp_path, 
     at = (d / f"agent-{a}.jsonl").stat().st_mtime
     assert "quiet" not in P.owner_words(["people"], at + 60)
     assert "quiet 2.0 h" in P.owner_words(["people"], at + 7200)
+
+
+def test_a_figure_stated_on_a_branch_stands_beside_main_s(tmp_path, monkeypatch):
+    def git(*a):
+        subprocess.run(["git", "-C", str(tmp_path), "-c", "user.name=t", "-c", "user.email=t@t", *a], check=True, capture_output=True)
+
+    def state(pct, at):
+        f = tmp_path / "docs" / "place-progress" / "a.json"
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text(json.dumps({"place": "a", "at": P.iso(at), "by": "x", "items": {
+            k: {"pct": pct, "why": "w", "at": P.iso(at)} for k in ("outside", "rooms", "furnishing")}}))
+        git("add", "-A")
+        git("commit", "-qm", "s")
+    git("init", "-q", "-b", "main")
+    state(70, NOW - 7200)
+    git("update-ref", "refs/remotes/origin/main", "HEAD")
+    git("checkout", "-qb", "fort-next")
+    state(80, NOW - 3600)
+    on = P.branch_copies(["a", "b"], tmp_path)["a"]
+    monkeypatch.setattr(P, "game", lambda p: {k: {"pct": 0, "why": ""} for k in P.MEASURED})
+    p = {"id": "a", "name": "Aa", "owner": ["lead"]}
+    r = P.reading(p, [], on, (NOW, "fort-next"))
+    assert (r["built"], r["on_main"]["built"], r["ahead"]["built"]) == (80, 70, ["fort-next"])
+    row = P.row_of(r, P.iso(NOW))
+    assert P.board([r], [], NOW)["places"][0]["points"][-1]["m"] == row["on_main"]
+    line = P.flat([row] * 3, [p], {"a": r}, NOW)[0]
+    assert "main's own copy says 70.0, the newer is on fort-next" in line and "have them stated again" not in line
+    late = P.flat([row] * 3, [p], {"a": {**r, "moved": (NOW + 7200, "fort-next")}}, NOW + 7200)[0]
+    assert "changed 0.0 h ago on fort-next, after these were stated: Buildings outside" in late

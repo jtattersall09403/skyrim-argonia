@@ -328,6 +328,75 @@ def duty_pages() -> tuple[list[str], list[str], list[str]]:
     return owed or ["every page as main has it"], owed, []
 
 
+GALLERY_PAGE = "1a67b75a-45cf-4e8a-9980-dbfc42eeee4f"
+PICTURE_H = 2.0
+PICTURE_AGENTS = ("place-drafter", "placing-tool")     # the agents whose work the owner asked to see unfold
+GALLERY_WORDS = re.compile(r"gallery\.py[\x27\x22]? add (?!-h|--h)|gallery\.add\(|(>>|tee)[^|;]*captions\.jsonl")
+
+
+def showed(rec: dict) -> bool:
+    """A transcript record that puts a picture in the gallery: the one command, or a caption line written by hand."""
+    c = (rec.get("message") or {}).get("content")
+    return any(isinstance(b, dict) and b.get("type") == "tool_use" and b.get("name") in ("Bash", "Write", "Edit")
+               and GALLERY_WORDS.search(json.dumps(b.get("input") or {})) for b in (c if isinstance(c, list) else []))
+
+
+def quiet_agents(session: str | None, now: float) -> list[str]:
+    """Each place or furnishing agent that is running or warm, has been for PICTURE_H, and put no picture in the gallery since."""
+    sys.path.insert(0, str(REPO / "tooling"))
+    import agent_idle as AI
+    out = []
+    for path in sorted(Path(session).glob("agent-*.jsonl")) if session else []:
+        if now - path.stat().st_mtime > AI.EXPIRY_MIN * 60:
+            continue
+        a = AI.read_agent(str(path))
+        first = next((t for t in map(AI._ts, AI._records(str(path))) if t), now)
+        if a["type"] not in PICTURE_AGENTS or now - a["last_t"] > AI.EXPIRY_MIN * 60 or now - first < PICTURE_H * 3600:
+            continue
+        if not any(now - (AI._ts(r) or 0) < PICTURE_H * 3600 and showed(r) for r in AI._records(str(path), tail=32 << 20)):
+            out.append(f"{a['id']} ({a['type']}, {a['description'][:50]})")
+    return out
+
+
+def duty_gallery(now: float | None = None) -> tuple[list[str], list[str], list[str]]:
+    """The work-in-progress gallery (owner, chat, 2026-12-23): the pictures added since the page was last built, and each
+    place, kit or furnishing lane that shows none."""
+    sys.path.insert(0, str(REPO / "tooling"))
+    import contextlib
+    import io
+
+    import agent_idle
+    import gallery
+    import place_progress as PP
+    now, root = now or time.time(), str(gallery.ROOT)
+    with contextlib.redirect_stderr(io.StringIO()) as why:
+        items = gallery.collect(root)
+    new, owed = gallery.unsent(items, root), []
+    if new:
+        per: dict[str, int] = {}
+        for r in new:
+            per[r["lane"]] = per.get(r["lane"], 0) + 1
+        owed.append(f"gallery: {len(new)} pictures not on the owner's page ({', '.join(f'{k} {n}' for k, n in sorted(per.items()))}): "
+                    f"python3 tooling/gallery.py build --out <a new folder in the scratchpad>, publish_files slug {GALLERY_PAGE}, "
+                    "mode patch, `remove` as remove.json has it (the lead)")
+    owed += [f"gallery: no picture in {PICTURE_H:.0f} h from {a}: ask it for the last thing it drew "
+             "(python3 tooling/gallery.py add <place> <still> --title T --note N)"
+             for a in quiet_agents(agent_idle.newest_session(), now)]
+    newest: dict[str, float] = {}
+    for r in items:
+        newest[r["lane"]] = max(newest.get(r["lane"], 0.0), gallery.when(r["at"]))
+    cities = {k["branch"]: k["log"].split("/")[1] for p in PP.places() for k in p.get("kit") or []}
+    for branch, city in sorted(cities.items()):                 # the kit sessions, by their branches
+        t = (PP.git(PP.KIT, "log", "-1", "--format=%ct", f"origin/{branch}") or "").strip()
+        shown = max((newest.get(x, 0.0) for x in {city, *city.split("-")}), default=0.0)
+        if t and now - int(t) < PICTURE_H * 3600 and now - shown > PICTURE_H * 3600:
+            owed.append(f"gallery: the kit branch {branch} moved in the last {PICTURE_H:.0f} h and {city} has shown no picture "
+                        "in them: ask its session for some")
+    refused = [ln[:200] for ln in why.getvalue().splitlines() if ln.startswith("skipped")]
+    return [f"pictures ready for the page: {len(items)}; the newest {(now - max(newest.values(), default=0.0)) / 3600:.1f} h old",
+            *([f"{len(refused)} left out by the gallery's own rules, the last: {refused[-1]}"] if refused else [])], owed, []
+
+
 def duty_places() -> tuple[list[str], list[str], list[str]]:
     """A row a place in the history of the two charts, the page's data written again, and what is owed: every place whose
     everything else is under 100, its items short of it by name, and each built place under 90 that has not moved in its
@@ -352,7 +421,8 @@ def readings(now: float | None = None, ledger: Path = LEDGER) -> dict:
               "ended": duty_ended, "cures": lambda: duty_cures(since), "reds": duty_reds, "lane_reds": duty_lane_reds,
               "mains_findings": duty_mains_findings, "inbox": duty_inbox, "walk": duty_walk,
               "bypass": duty_bypass, "memory": duty_memory, "shared_test": lambda: duty_shared_test(since),
-              "rulings": duty_rulings, "pages": duty_pages, "places": duty_places}
+              "rulings": duty_rulings, "pages": duty_pages, "places": duty_places,
+              "gallery": duty_gallery}
     got = {}
     for name, fn in duties.items():
         try:

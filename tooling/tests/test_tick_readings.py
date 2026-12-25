@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import tick_readings as T  # noqa: E402
 
 DUTIES = ("jobs", "lost", "skills", "churn", "gap", "ended", "cures", "reds", "inbox", "walk", "bypass", "memory",
-          "shared_test", "lane_reds", "mains_findings", "rulings", "pages", "places")
+          "shared_test", "lane_reds", "mains_findings", "rulings", "pages", "places", "gallery")
 
 
 def _fake(monkeypatch, owed_skill=()):
@@ -147,3 +147,39 @@ def test_a_page_behind_main_is_owed_at_the_tick(monkeypatch):
     assert [x.split(":")[0] for x in T.duty_pages()[1]] == ["atlas", "explorer"]
     monkeypatch.setattr(T, "run", lambda argv, timeout=300: (0, "pages owed: none"))
     assert T.duty_pages()[1] == []
+
+
+def _said(tmp, aid, kind, hours, now, command):
+    rows = [{"type": "assistant", "timestamp": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(now - h * 3600)),
+             "message": {"model": "m", "usage": {}, "content": [{"type": "tool_use", "name": "Bash", "input": {"command": c}}]}}
+            for h, c in ((5, "ls"), (hours, command), (0.1, "ls"))]
+    (tmp / f"agent-{aid}.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+    (tmp / f"agent-{aid}.meta.json").write_text(json.dumps({"agentType": kind, "description": aid}))
+
+
+def test_a_place_agent_that_has_shown_no_picture_in_two_hours_is_owed_and_others_are_not(tmp_path):
+    now, add = time.time(), "python3 tooling/gallery.py add thorn a.png --title T --note N"
+    _said(tmp_path, "shows", "place-drafter", 1, now, add)
+    _said(tmp_path, "stopped", "place-drafter", 3, now, add)
+    _said(tmp_path, "reads", "placing-tool", 1, now, "tail ~/.argonia/state/gallery/thorn/captions.jsonl")
+    _said(tmp_path, "quests", "deliver", 1, now, "ls")
+    assert [x.split()[0] for x in T.quiet_agents(str(tmp_path), now)] == ["reads", "stopped"]
+
+
+def test_the_pictures_not_on_the_page_are_owed_with_the_way_to_send_them(tmp_path, monkeypatch):
+    import agent_idle
+    import gallery
+    import place_progress as PP
+    d = tmp_path / "thorn"
+    d.mkdir()
+    for n in ("a.jpg", "b.jpg"):
+        (d / n).write_bytes(b"x")
+    (d / "captions.jsonl").write_text("".join(json.dumps({"file": n, "at": "2026-12-25T10:00:00Z"}) + "\n" for n in ("a.jpg", "b.jpg")))
+    (tmp_path / gallery.SEEN).write_text('["img/thorn/a.jpg"]')
+    monkeypatch.setattr(gallery, "ROOT", str(tmp_path))
+    monkeypatch.setattr(agent_idle, "newest_session", lambda: None)
+    monkeypatch.setattr(PP, "places", lambda: [])
+    owed = T.duty_gallery()[1]
+    assert len(owed) == 1 and "1 pictures not on the owner's page (thorn 1)" in owed[0] and T.GALLERY_PAGE in owed[0]
+    gallery.build(str(tmp_path / "out"), str(tmp_path))
+    assert T.duty_gallery()[1] == []

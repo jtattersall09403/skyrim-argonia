@@ -83,12 +83,20 @@ Then act on every owed line of the readings, that tick, each by giving it an own
   look. One under 90 is worked to 90, whichever place it is: it has an agent on its short items this tick, and it is printed when its figure is the same in three rows, about an hour. Everything else is
   printed for every place under 100, with each item short of 100 by name: that is work owed, so each named item is with
   an agent this tick (people, routines, dialogue, services, stock, law, quests, walking, doors, lights, sounds, records),
-  and only the play machine waits for the update. A line marked flat is explained this tick by measurement: its agent's
+  and only the play machine waits for the update. Where a place's own files changed after
+  its items were stated, the line says so with the branch: have those items stated again first, for the figure stands still
+  only for want of that. A line marked flat is explained this tick by measurement: its agent's
   last output, its kit branch, its job, its landing, or items done and not stated. Act on that cause now, and have the
   agent state its items (`place_progress.py set`). When a place's agent is succeeded, write the new id once in
   `~/.argonia/state/roles.json`: every line and the chart name the holder from it. An item not known is asked of its owner (owner, #131, 2026-12-25: "just
   need to be delivered to my specifications with no known gaps or issues ... That needs to get to 100 for everywhere";
   chat, 2026-12-24: "Monitor it at every tick and if any place progress is flat then figure out why").
+- gallery: the owner, chat, 2026-12-23: "I would like to see lots of images from the place/kit agents as they go along ...
+  I just want to see the work unfolding". Where the reading prints pictures not on his page, send them this tick: `python3
+  tooling/gallery.py build --out <a new folder in the scratchpad>`, then `publish_files` with the files it prints, slug
+  1a67b75a-45cf-4e8a-9980-dbfc42eeee4f, mode patch, `remove` as its remove.json has it. Ask each lane it prints as
+  showing none for the last thing it drew. Every brief to a place, kit or furnishing agent, local or cloud, carries the
+  line of the skill place-system (Planner sessions), and the packet `agent_idle.py handover` writes carries it too.
 - pages: a page owed is published this tick, by you, from the levelled main tree: `python3 tooling/pages.py owed`, publish
   what it prints, `mark` it (skill world-build, section 7, step 2). What landed on a place's record reaches the owner only
   then: open the page and see that it shows what the lane says it changed.

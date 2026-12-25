@@ -17,8 +17,10 @@ The places are docs/place-progress/places.json, one row a place (add new ones at
 position); `owner` in a row is the roles that own the place, and ~/.argonia/state/roles.json, which the lead edits when an
 agent is succeeded, says who holds each role now ({role: "<agent type> <agent id>"}). What is
 read for each:
- 1. docs/place-progress/<place>.json, each item from the newest copy in any worktree, so nothing waits to land. It lies in
-    docs/ and not in the place's folder because every file there enters the keys that rebuild and recheck a place.
+ 1. docs/place-progress/<place>.json, each item from the newest copy in any worktree or on any branch, pushed ones too (a
+    cloud session's), so nothing waits to land. A figure that differs from the one main's own copy gives is shown beside
+    main's, with the branch that states it (reading()). It lies in docs/ and not in the place's folder because every file
+    there enters the keys that rebuild and recheck a place.
  2. the city kit's work logs, by `git show` on their branches: the mean of the per cents they give, used for the
     outside or the rooms only where the place's agent has stated none, and never from a log its branch has left
     LOG_BEHIND_H hours behind.
@@ -68,6 +70,7 @@ FLAT_ROWS = 3
 MIN_GAP_S = 10 * 60          # two collects closer than this are one reading, so three rows are about an hour
 DEPLOYS = STATE / "places-deploys.jsonl"
 ROLES = STATE / "roles.json"
+MAIN = "origin/main"
 TRANSCRIPTS = Path.home() / ".claude" / "projects"
 QUIET_H = 1.0                # an agent's stored context lasts an hour (agent_idle.py): past it a successor takes the role
 
@@ -137,16 +140,64 @@ def trees() -> list[Path]:
     return [Path(x[9:]) for x in out.splitlines() if x.startswith("worktree ")] or [ROOT]
 
 
-def stated(place: str, roots: list[Path]) -> dict:
-    """The place's own file, each item from the copy that stated it last: two agents in two worktrees state side by side."""
-    best: dict = {}
+def copies(place: str, roots: list[Path]) -> list[dict]:
+    """The place's own file in each worktree that has one."""
+    out = []
     for r in dict.fromkeys(roots):
         try:
-            d = json.loads((r / "docs" / "place-progress" / f"{place}.json").read_text())
+            out.append(json.loads((r / "docs" / "place-progress" / f"{place}.json").read_text()))
         except (OSError, ValueError):
             continue
+    return out
+
+
+def stated(place: str, roots: list[Path], more: list[dict] = ()) -> dict:
+    """The place's own file, each item from the copy that stated it last: two agents on two branches state side by side."""
+    best: dict = {}
+    for d in [*copies(place, roots), *more]:
         best = ledgers.join_items(best, d) if best else d
     return best
+
+
+def branch_copies(ids: list[str], repo: Path = ROOT, days: float = 14, now: float | None = None) -> dict[str, dict[str, dict]]:
+    """{place: {branch: its copy there}} over every branch of the last days, local and pushed, main's (MAIN) first."""
+    since = (now or time.time()) - days * 86400
+    refs = [MAIN] + [n for n, _, t in (x.partition(" ") for x in (git(repo, "for-each-ref", "--sort=-committerdate",
+            "--format=%(refname:short) %(committerdate:unix)", "refs/heads", "refs/remotes/origin") or "").splitlines())
+            if n not in (MAIN, "origin", "origin/HEAD") and float(t or 0) >= since]
+    asked = [(r, i) for r in refs for i in ids]
+    try:
+        got = subprocess.run(["git", "-C", str(repo), "cat-file", "--batch"], capture_output=True, timeout=120,
+                             input="".join(f"{r}:docs/place-progress/{i}.json\n" for r, i in asked).encode()).stdout
+    except (OSError, subprocess.SubprocessError):
+        return {}
+    out, at = {}, 0
+    for r, i in asked:
+        end = got.find(b"\n", at)
+        if end < 0:
+            break
+        head, at = got[at:end].split(), end + 1
+        if len(head) == 3 and head[1] == b"blob":
+            body, at = got[at:at + int(head[2])], at + int(head[2]) + 1
+            try:
+                out.setdefault(i, {})[r] = json.loads(body)
+            except ValueError:
+                continue
+    return out
+
+
+def moved(repo: Path = ROOT, days: int = 3) -> dict[str, tuple[float, str]]:
+    """{place: (when its own files last changed on any branch, that branch)} within the last days."""
+    out, head = {}, None
+    log = git(repo, "log", "--branches", "--remotes=origin", f"--since={days}.days", "--format=@%ct %S", "--name-only",
+              "--", "newworld/places", timeout=120) or ""
+    for ln in log.splitlines():
+        if ln.startswith("@"):
+            t, _, ref = ln[1:].partition(" ")
+            head = (float(t), re.sub(r"^refs/(heads|remotes)/", "", ref))
+        elif ln.count("/") > 2 and head[0] > out.get(ln.split("/")[2], (0.0, ""))[0]:
+            out[ln.split("/")[2]] = head
+    return out
 
 
 def log_per_cents(text: str, rows: str | None = None, but: str | None = None) -> list[float]:
@@ -236,9 +287,31 @@ def figures(its: dict) -> dict:
     return out
 
 
-def reading(p: dict, roots: list[Path]) -> dict:
-    own, kit = stated(p["id"], roots), kit_side(p)
-    items, held = {}, game(p)
+def reading(p: dict, roots: list[Path], branches: dict[str, dict] | None = None, files: tuple | None = None) -> dict:
+    """One place now. `on_main`: the two figures main's own copy gives; `ahead`: {figure: the branches whose newer statement
+    makes it differ from main's}, empty where main says the same."""
+    branches = branches or {}
+    kit, held, not_begun = kit_side(p), game(p), not begun(p["id"], roots)
+    items = items_of(stated(p["id"], roots, list(branches.values())), kit, held, not_begun)
+    pushed = max((v["pushed"] for v in kit.values()), default=None)
+    got = {"id": p["id"], "name": p["name"], "owner": owner_words(p["owner"]), "items": items, **figures(plain(items)),
+           "stated_at": max((v["at"] for v in items.values() if v.get("at")), default=None), "kit_pushed": pushed, "moved": files,
+           "on_main": None, "ahead": {}}
+    if MAIN in branches:
+        base = items_of(branches[MAIN], kit, held, not_begun)
+        got["on_main"] = figures(plain(base))
+        for g in GROUPS:
+            if got["on_main"][g] == got[g]:
+                continue
+            new = {k: items[k] for k in GROUP if GROUP[k] == g and items[k] != base[k]}
+            by = [b for b, d in branches.items() if b != MAIN and any(
+                (d.get("items") or {}).get(k, {}).get("at") == v.get("at") for k, v in new.items())]
+            got["ahead"][g] = by[:2] or ["a working copy with nothing committed yet"]
+    return got
+
+
+def items_of(own: dict, kit: dict, held: dict, not_begun: bool) -> dict:
+    items = {}
     for k in GROUP:
         s = (own.get("items") or {}).get(k)
         if k in MEASURED:
@@ -249,13 +322,11 @@ def reading(p: dict, roots: list[Path]) -> dict:
             items[k] = {x: kit[k][x] for x in ("pct", "why", "at")}
         else:
             items[k] = {"pct": None, "why": "nobody has stated it"}
-    if not begun(p["id"], roots):
+    if not_begun:
         for k in OWN_FILES:
             if items[k].get("pct") is None and not items[k].get("none"):
                 items[k] = {"pct": 0, "why": "not begun: the place has no files of its own in any copy of the project"}
-    pushed = max((v["pushed"] for v in kit.values()), default=None)
-    return {"id": p["id"], "name": p["name"], "owner": owner_words(p["owner"]), "items": items,
-            **figures(plain(items)), "stated_at": own.get("at"), "kit_pushed": pushed}
+    return items
 
 
 def plain(items: dict) -> dict:
@@ -263,8 +334,9 @@ def plain(items: dict) -> dict:
 
 
 def read_all() -> list[dict]:
-    roots = trees()
-    return [reading(p, roots) for p in places()]
+    roots, known = trees(), places()
+    on, files = branch_copies([p["id"] for p in known]), moved()
+    return [reading(p, roots, on.get(p["id"]), files.get(p["id"])) for p in known]
 
 
 def load(f: Path | None = None) -> list[dict]:
@@ -274,7 +346,7 @@ def load(f: Path | None = None) -> list[dict]:
 
 def row_of(r: dict, at: str) -> dict:
     its = plain(r["items"])
-    return {"at": at, "place": r["id"], **figures(its), "items": its}
+    return {"at": at, "place": r["id"], **figures(its), "items": its, **({"on_main": r["on_main"]} if r.get("ahead") else {})}
 
 
 def collect(now: float, f: Path | None = None, fetch: bool = True) -> tuple[list[dict], int]:
@@ -327,6 +399,7 @@ def flat(rows: list[dict], known: list[dict], details: dict | None = None, now: 
         fig = figures(its)
         who = (f"; owner {owner_words(p['owner'], now)}; its agent last stated its items {ago(d.get('stated_at'), now)}"
                + (f", its kit branch last moved {ago(d.get('kit_pushed'), now)}" if p.get("kit") else ""))
+        ahead = d.get("ahead") or {}
         for g, (name, bar) in GROUPS.items():
             if (fig[g] or 0) >= bar:
                 continue
@@ -337,8 +410,20 @@ def flat(rows: list[dict], known: list[dict], details: dict | None = None, now: 
             hours = (ts(mine[-1]["at"]) - ts(mine[-n]["at"])) / 3600
             out.append(f"place {p['name']}, {name.lower()}: {'not known' if fig[g] is None else fig[g]} of {bar}"
                        + (f", flat for {n} rows ({hours:.1f} h): find out why this tick" if n >= FLAT_ROWS else "")
-                       + f"; items under {bar}: {', '.join(short) or 'none'}; not known: {', '.join(unknown) or 'none'}" + who)
+                       + f"; items under {bar}: {', '.join(short) or 'none'}; not known: {', '.join(unknown) or 'none'}"
+                       + (f"; main's own copy says {d['on_main'][g]}, the newer is on {', '.join(ahead[g])}" if g in ahead else "")
+                       + unsaid(d, g, now) + who)
     return out
+
+
+def unsaid(d: dict, group: str, now: float) -> str:
+    """The items short of their bar that were stated before the place's files last changed: their figure stands still for want of a word."""
+    if not d.get("moved"):
+        return ""
+    t, branch = d["moved"]
+    old = [LABEL[k] for k, v in d["items"].items() if GROUP[k] == group and k not in MEASURED and isinstance(v.get("pct"), (int, float))
+           and v["pct"] < BAR[k] and v.get("at") and ts(v["at"]) < t - 3600]
+    return f"; its files changed {(now - t) / 3600:.1f} h ago on {branch}, after these were stated: {', '.join(old)}: have them stated again" if old else ""
 
 
 def thin(pts: list[dict]) -> list[dict]:
@@ -354,9 +439,10 @@ def board(got: list[dict], rows: list[dict], now: float) -> dict:
     keys, out = list(GROUP), []
     for r in got:
         mine = sorted((x for x in rows if x["place"] == r["id"] and x.get("items")), key=lambda x: x["at"])
-        pts = [{"t": x["at"], **figures(its), "items": [its.get(k, "-") for k in keys]}
+        pts = [{"t": x["at"], **figures(its), "items": [its.get(k, "-") for k in keys],
+                **({"m": x["on_main"]} if x.get("on_main") else {})}
                for x, its in ((x, row_items(x)) for x in [*mine, row_of(r, iso(now))])]
-        out.append({"id": r["id"], "name": r["name"], "built": r["built"], "rest": r["rest"],
+        out.append({"id": r["id"], "name": r["name"], "built": r["built"], "rest": r["rest"], "ahead": r.get("ahead") or {},
                     "points": thin(pts),
                     "why": [r["items"][k].get("why", "") for k in keys]})
     return {"as_of": iso(now), "groups": [{"key": g, "label": n, "bar": b} for g, (n, b) in GROUPS.items()],
@@ -376,7 +462,8 @@ def set_items(place: str, words: list[str], by: str, src: str, now: float, root:
     """Write the items named; the others stay as the newest copy in any worktree has them."""
     if place not in {p["id"] for p in places(root)}:
         raise SystemExit(f"{place} has no row in docs/place-progress/places.json: add one at its end")
-    d = stated(place, [root, *(trees() if root == ROOT else [])]) or {"place": place, "items": {}}
+    d = stated(place, [root, *(trees() if root == ROOT else [])],
+               list(branch_copies([place]).get(place, {}).values()) if root == ROOT else ()) or {"place": place, "items": {}}
     i = 0
     while i < len(words):
         k, eq, v = words[i].partition("=")
