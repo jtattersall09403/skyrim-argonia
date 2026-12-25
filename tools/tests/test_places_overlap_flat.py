@@ -26,3 +26,12 @@ def test_a_bench_over_a_marker_is_no_overlap():
     marker = {**_t("marker", "static", (-18, -20, 0, 18, 18, 16)), "base": "Skyrim.esm:00003B"}
     assert C.overlap_pairs([bench, marker]) == []
     assert C.overlap_pairs([bench, {**marker, "base": "Skyrim.esm:03199A"}])
+
+
+def test_the_cooking_stone_under_a_hung_pot_is_no_overlap(monkeypatch):
+    from tools.places import check
+    from tools.places.draft import fires
+    stone = {"id": "s", "space": "R", "pos": [0, 0, 0], "base": fires.STONES}
+    pot, chest = ({"id": i, "space": "R", "pos": [0, 0, 0], "base": b} for i, b in (("pot", "King of the Murkmire.esp:1AD601"), ("chest", "x")))
+    monkeypatch.setattr(check, "overlap_pairs", lambda things, states=None: [(stone, pot), (stone, chest)])
+    assert [x for x in check.overlap_lines([stone, pot, chest], []) if "stands inside" in x] == ["s stands inside chest"]
