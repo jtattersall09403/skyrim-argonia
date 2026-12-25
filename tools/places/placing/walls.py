@@ -26,6 +26,8 @@ LONE = 0.2            # a single hanging narrower than this part of a wall over 
 GAP = 0.07            # m between the pieces of a group
 SAME = 2              # of one word in one room; STORES may be three
 STORES = ("store barrel", "crate", "sack", "tied sack", "deep basket")
+GOODS_KINDS = ("shop", "inn", "store", "works", "guard", "hold", "wreck", "cellar", "shed", "jail", "mine")      # rooms goods are kept in
+MORE = 40                # m2 of floor for one more of each word in a room of goods, twice that in any other: a great room holds more barrels than a small one
 SHOW = ("painting", "tapestry", "small hanging", "mirror", "woven panel", "woven star", "feather hanging", "flat basket", "wall map")
 CELL = 0.05
 SHUT = 6                 # cells of a thing's ground on a way or in a doorway: more than the proof's own shift puts right
@@ -299,6 +301,7 @@ class Composer:
             if r.get("piece"):
                 self.count[r["piece"]] = self.count.get(r["piece"], 0) + 1
         self.out: list = []
+        self.floor = 0.0          # m2, all its storeys (compose says it)
         self.seen_first()
 
     def number(self, *a) -> float:
@@ -346,10 +349,14 @@ class Composer:
         q = self.room.pieces.get(word)
         return q["size"][0] * q["size"][1] if q else 0.0
 
+    def most(self, word: str) -> int:
+        """How many of one word the room may have: more in a great room, soonest where goods are kept."""
+        goods = self.kind in GOODS_KINDS
+        return (1 if word in said()["one"] else SAME + (word in STORES and goods)) + int(self.floor // (MORE if goods else 2 * MORE))
+
     def foot(self, word: str):
         piece = self.room.pieces.get(word)
-        most = 1 if word in said()["one"] else SAME + (word in STORES and self.kind in ("shop", "inn", "store", "works", "guard"))
-        if piece is None or self.count.get(word, 0) >= most:
+        if piece is None or self.count.get(word, 0) >= self.most(word):
             return None
         w, _d, h = piece["size"] if piece["front"][1] == "y" else (piece["size"][1], piece["size"][0], piece["size"][2])
         role = "container" if piece["kind"] == "container" else "store"

@@ -357,6 +357,7 @@ def table(place: str, rooms: dict, said: dict) -> tuple[str, list]:
         k = like(place, n, said)
         cov, want, used, wall = 1 - r["floor_bare"], 1 - aim[k]["floor_bare"][1], r["wall_used"], aim[k]["wall_used"][1]
         under = [w for w, a, b in (("floor", cov, want), ("walls", used, wall)) if a < NEAR_MIDDLE * b]
+        r.update(like=k, under=under)          # the place's own count reads these (tooling's place progress)
         if under:
             short.append(n)
         done.append((min(1, cov / want) + min(1, used / wall)) / 2)
@@ -379,8 +380,8 @@ def main(argv: list) -> int:
     said = dict(q.split("=") for q in argv[argv.index("--kinds") + 1].split(",")) if "--kinds" in argv else {}
     f = Path.home() / ".argonia/state" / f"furnish-density-{argv[0]}.json"
     rooms = {**(json.loads(f.read_text()) if only and f.exists() else {}), **ours(argv[0], only)}
-    f.write_text(json.dumps(rooms))
     text, short = table(argv[0], rooms, said)
+    f.write_text(json.dumps(rooms))
     f.with_suffix(".md").write_text(text)
     print(f"{text.splitlines()[2]}\nnot done: {', '.join(short)}\n{f.with_suffix('.md')}")
     return 1 if short else 0

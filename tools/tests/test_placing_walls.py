@@ -157,3 +157,22 @@ def test_no_kind_of_room_is_passed_as_bare_by_its_use():
     for name, kind in (("SaltHold", "ship's hold"), ("RuctionHall", "hall"), ("Gaol", "old prison"), ("WatchCellar", "cellar"), ("RoomOfHands", "cave shrine"),
                        ("DrownedHall", "flooded ruin"), ("Katariah01", "ship's hold")):
         assert next(k for k, w in density.GUESS if density.re.search(w, name, density.re.I)) == kind
+
+
+def test_a_great_room_may_have_more_of_a_word_than_a_small_one():
+    from tools.places.placing import walls
+    c = walls.Composer.__new__(walls.Composer)
+    c.kind, c.floor = "store", 20.0
+    small = c.most("store barrel"), c.most("stack of crates")
+    c.floor = 130.0
+    assert small == (3, 1) and (c.most("store barrel"), c.most("stack of crates")) == (6, 4)
+    c.kind = "hall"
+    assert c.most("candle stand") == 3
+
+
+def test_a_places_count_says_what_each_room_is_under():
+    aim = fuller.measured()["home"]
+    full = dict(floor_bare=aim["floor_bare"][1] - 0.02, wall_used=aim["wall_used"][1] + 0.02, furniture_10m2=3, small_10m2=5)
+    rooms = {"Mirrim": dict(full), "Hessa": dict(full, floor_bare=0.95)}
+    density.table("nowhere", rooms, {"Mirrim": "home", "Hessa": "home"})
+    assert rooms["Mirrim"]["under"] == [] and rooms["Hessa"]["under"] == ["floor"] and rooms["Hessa"]["like"] == "home"
