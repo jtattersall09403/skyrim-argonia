@@ -35,9 +35,10 @@ Nordic), ImpBrazier01, a satchel and the Murkmire fish basket.
 - Stock rows flagged 0, promises PASS. LOD: every kit model placed here that has a LOD mesh is in lod_models.json;
   the five creeper and ivy models have none.
 
-**Furnishing: 70 per cent.** The Gaol and the three outshuts are dressed by their layouts (26, 9, 1 and 4 things added), every
-station reached on foot, their containers with stock rows. What stops 90:
-1. The Gaol's guard post and court have no desk or bench: no wall there is free at the length one needs.
+**Furnishing: 80 per cent.** The Gaol is dressed by its layout; the three outshuts are furnished to their keepers
+(2026-12-25): food, water and work along the walls, herbs hung to dry, the built benches and shelves filled. Every
+station is reached on foot and every container has its stock row. What stops 90:
+1. The Gaol is short of the middle of Skyrim's rooms: its guard post and court have no desk or bench.
 2. Seats, idle markers and three point sounds in the outshuts.
 3. No still of the four rooms has been read since they were dressed.
 4. The stair, the ward and the ducal gate dressed; the seams looked at again.

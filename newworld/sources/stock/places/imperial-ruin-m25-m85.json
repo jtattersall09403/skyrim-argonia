@@ -229,6 +229,70 @@
    "cites": [
     "fill:words"
    ]
+  },
+  {
+   "ref": "LAY9089A3043FPLACE",
+   "space": "WatchCellar",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:034CD6",
+     "count": 2,
+     "why": "folded linen"
+    }
+   ],
+   "owner_household": "imperial-ruin-m25-m85.household.WatchCellar",
+   "why": "cloth from across the bay: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:imperial-ruin-m25-m85.8MZBQZX9MFZ43K0PJ39QEKBTMF"
+   ]
+  },
+  {
+   "ref": "LAYFCD2C9B81EPLACE",
+   "space": "WatchCellar",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:03133C",
+     "count": 2,
+     "why": "a bottle put by"
+    }
+   ],
+   "owner_household": "imperial-ruin-m25-m85.household.WatchCellar",
+   "why": "wine: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:imperial-ruin-m25-m85.8MZBQZX9MFZ43K0PJ39QEKBTMF"
+   ]
+  },
+  {
+   "ref": "LAYBB72C0739EPLACE",
+   "space": "WatchCellar",
+   "kind": "chest",
+   "security": "S4",
+   "tier": "T2",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:063B45",
+     "count": 1,
+     "why": "a garnet"
+    }
+   ],
+   "lock": "Expert",
+   "owner_household": "imperial-ruin-m25-m85.household.WatchCellar",
+   "why": "what the whole ring owns together: best tier T2, behind an Expert lock (S4)",
+   "cites": [
+    "fill:words",
+    "person:imperial-ruin-m25-m85.8MZBQZX9MFZ43K0PJ39QEKBTMF"
+   ]
   }
  ],
  "loose": [

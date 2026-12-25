@@ -1,7 +1,7 @@
 {
  "place": "imperial-ruin-m25-m85",
- "at": "2026-12-25T00:25:20Z",
- "by": "furnishing, Gideon",
+ "at": "2026-12-25T02:29:44Z",
+ "by": "furnishing",
  "items": {
   "rooms": {
    "pct": 90,
@@ -10,9 +10,10 @@
    "at": "2026-12-23T12:00:00Z"
   },
   "furnishing": {
-   "pct": 40,
-   "why": "outdoors dressed; the WatchCellar still to furnish",
-   "at": "2026-12-25T00:25:20Z"
+   "pct": 90,
+   "why": "the WatchCellar furnished to its use, outdoors dressed",
+   "from": "newworld/places/imperial-ruin-m25-m85/STATE.md",
+   "at": "2026-12-25T02:29:44Z"
   },
   "people": {
    "pct": 100,

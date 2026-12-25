@@ -244,38 +244,9 @@
    "cites": [
     "fill:words"
    ]
-  },
-  {
-   "ref": "LAY8117F59C7FPLACE",
-   "space": "Outshut1",
-   "kind": "chest",
-   "security": "S1",
-   "tier": "T1",
-   "gold": 0,
-   "items": [
-    {
-     "item": "Skyrim.esm:065C9F",
-     "count": 3,
-     "why": "the catch"
-    }
-   ],
-   "owner_faction": "giovesse.town",
-   "why": "the eel and fish the squatters catch, in a Murkmire basket by the wood (BasketFish01Murkmire_NoRespawn): best tier T1, owned and unlocked (S1)",
-   "cites": [
-    "fill:words"
-   ]
   }
  ],
- "loose": [
-  {
-   "id": "LAY2FA4368BB5PLACE",
-   "space": "Outshut1",
-   "item": "Journey to Baan Malur.esp:086891",
-   "count": 1,
-   "owner_faction": "giovesse.town",
-   "why": "laid out by the furnishing run: gourds kept on the meal bench (study)"
-  }
- ],
+ "loose": [],
  "possessions": [
   {
    "person": "giovesse.BVSNYT4HNPG6ASEXPRE99WPQEC",
