@@ -16,7 +16,117 @@
  "draft": {
   "people_from": [
    "kingofthemurkmire.keebahollowlocation"
-  ]
+  ],
+  "plan": {
+   "source": "Built custom for this place in the owner's city kit (codex-city-kit-builder, branch build/coldbrine-marshgate, cities/marshgate), with Coldbrine Mine beside it on one ground: a hedge of mangroves 88 metres long with a channel under it, a square gap with a bridge, and a house of reed and rope over the gap.",
+   "look": [
+    {
+     "line": "a long dark bank of leaves with a notch cut through it",
+     "by": "the kit's hedge, 88 m long and 11 to 13 m high, with its gap 4 m wide"
+    },
+    {
+     "line": "Every tree stands on legs locked into the next tree's",
+     "by": "the arched roots of each length of the hedge, with iron bars between them, bent apart in two places"
+    },
+    {
+     "line": "The road goes through over a humped plank bridge, past a fire basket and an open bar",
+     "by": "the kit's bridge, basket and bar"
+    },
+    {
+     "line": "In the branches above it the wardens have a reed house, up a plank stair",
+     "by": "the kit's house at 8 m and its stair on the north side"
+    },
+    {
+     "line": "whose the place is, at every scale",
+     "by": "one banner of the Archwardens on the house over the road; no sign"
+    }
+   ],
+   "gives": [
+    {
+     "kind": "treasure",
+     "by": "Jaxeel's pay, coin and potions, in the small box sunk among the roots at the foot of the knotted rope"
+    },
+    {
+     "kind": "free-bed",
+     "by": "the fifth mat of the wardens' house, owned by nobody"
+    },
+    {
+     "kind": "cooking-pot",
+     "by": "the stew pot on the clay hearth in the house"
+    },
+    {
+     "kind": "combat-creature",
+     "by": "a crocodile at the lake's edge and two giant snakes in the long grass at the lake end of the hedge"
+    },
+    {
+     "kind": "treasure",
+     "by": "the pack of the smuggler whom the crocodile caught, on the shore beside it"
+    }
+   ],
+   "structures": [
+    {
+     "structure": "the hedge",
+     "what": "lengths of planted mangrove on arched roots over a channel",
+     "verdict": "kept",
+     "why": "never designed for a door"
+    },
+    {
+     "structure": "the wardens' house",
+     "what": "one room of reed and rope in the branches over the gap",
+     "verdict": "kept",
+     "why": "open at the head of its stair by design; no door"
+    },
+    {
+     "structure": "the bridge, the bar and the fire basket",
+     "what": "the road's way through the gap",
+     "verdict": "kept",
+     "why": "solid; the bar stands open for good"
+    }
+   ],
+   "indoors": {
+    "kind": "camp",
+    "services": "none",
+    "day": "Tarneeth is on the bridge by day, one warden is at the bar at every hour, and Dezeem is at the pot or in the channel",
+    "buildings": "none with a door: the wardens' house stands open to the air"
+   },
+   "hostiles": [
+    {
+     "id": "shore-crocodile, grass-snake-1, grass-snake-2",
+     "what": "a crocodile and two giant snakes, with a dead smuggler's pack beside them",
+     "where": "the lake shore and the long grass off the south-west end of the hedge, 65 metres and more from the house",
+     "unseen": false,
+     "reasoning": "The four wardens stand on the bridge, at the bar, by the pot in the house and in the channel near the rope. The hedge itself is between them and the lake end. They know that the beasts are there and leave that end of the channel alone, as people of the marsh do. The dead man was a smuggler who landed in the dark, and nobody at the post knows about him."
+    }
+   ]
+  },
+  "owing_chest": {
+   "space": "exterior",
+   "pos": [
+    204600.0,
+    147560.0,
+    560.0
+   ],
+   "rz": 0.8488,
+   "why": "in the wardens' house against the back wall: the four wardens are the only law here"
+  },
+  "owing": {
+   "work": [
+    204109.6,
+    148431.6,
+    113.4
+   ],
+   "back": [
+    203312.0,
+    148674.0,
+    142.8
+   ],
+   "bed": [
+    204062.0,
+    148560.0,
+    113.4
+   ],
+   "work_at": "beside the bar, where the wardens put a debtor to splitting wood for the fire basket"
+  }
  },
  "factions": [
   {
