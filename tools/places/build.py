@@ -2845,6 +2845,25 @@ def join_seams(navs: list[dict], tol_z: float = 32.0) -> int:
     return joined
 
 
+def let_go() -> None:
+    """What planning read and keeps in memory, dropped before the writer runs beside this process: the plans are on the disk
+    and the writer reads them there. What is asked again is read again."""
+    import functools
+    import gc
+    from tools.navmesh import meshes
+    NAV_INPUTS[0] = None
+    for o in gc.get_objects():
+        if isinstance(o, functools._lru_cache_wrapper) and (getattr(o, "__module__", None) or "").startswith("tools."):
+            o.cache_clear()
+    from tools.places import draft_bundle, neighbour_land
+    from tools.places.assets import resolve
+    draft_bundle._catalogue.clear()
+    neighbour_land._cache.clear()
+    meshes._RESOLVERS.clear()
+    resolve._default = None
+    meshes.let_go()
+
+
 NAV_INPUTS: list = [None]      # the plan's own navmesh inputs (navgroup), saved beside its plan
 IDS_KEPT_FOR: list = [None]     # the places whose new form ids this run writes into their files (None: every one it plans)
 INPUTS_ONLY: list = [False]     # plan only as far as the navmesh inputs (a group neighbour's, navgroup)
@@ -2921,7 +2940,7 @@ def group_navmesh(pid: str, members: list[str], mine_in: dict, places: Path, out
     U = navgroup.union(parts, navgroup.owners(land_cells, members, places))
     gdir = navgroup.store_dir(out, members)
     arrivals = sorted([float(x) for x in d["at"][:3]] for d in U["doors"])
-    args = [sorted(U["touched"]), U["objects"], sorted(U["patched"].items()), U["polylines"], str(out), U["cleared"],
+    args = [sorted(U["touched"]), U["objects"], sorted(U["patched"].items()), U["polylines"], U["cleared"],
             U["walk"], file_sha(WORLD_ESM), arrivals]
 
     def make():
@@ -2932,7 +2951,7 @@ def group_navmesh(pid: str, members: list[str], mine_in: dict, places: Path, out
                                     None, U["walk"], arrivals)
         finally:
             edits.PEOPLE_LAZY = False
-    ext, info = rowcache.cached(f"build-navmesh/group.{'+'.join(members)}", make, args=args, pickled=True)
+    ext, info = rowcache.cached(f"build-navmesh/group.{'+'.join(members)}", make, args=args, pickled=True, work=gdir)
     refs = []
     for d in U["doors"]:   # each exterior door and the point one arrives at by it (finish_navmesh's lookup)
         refs.append({"id": d["id"], "fk": d["fk"], "space": "exterior", "teleport": {"to": d["to"]}})
@@ -3489,8 +3508,8 @@ def _plan_place(pid: str, pdir: Path, out: Path, no_navmesh: bool, plan_only: bo
             else:
                 ext, nav_info = rowcache.cached(
                     f"build-navmesh/{pid}", ext_mesh,
-                    args=[sorted(touched), objects, sorted(patched.items()), polylines, str(out), cleared_at, carry is not None,
-                          ways, walk_ext, file_sha(WORLD_ESM), *([shut] if shut is not None else [])], pickled=True)
+                    args=[sorted(touched), objects, sorted(patched.items()), polylines, cleared_at, carry is not None,
+                          ways, walk_ext, file_sha(WORLD_ESM), *([shut] if shut is not None else [])], pickled=True, work=out / "navmesh" / pid)
             STEP_TIMES['exterior navmesh'] = round(time.time() - t0, 1)
             nav_info["collision"] = tally
             notes += [f"walking zone: {w}" for w in (nav_info.get("seam", {}).get("walk") or {}).get("refused", [])]
@@ -4082,6 +4101,8 @@ def main(argv: list[str]) -> int:
     else:
         wkp.unlink(missing_ok=True)
         __import__("tools.places.outlink", fromlist=["own_plugin"]).own_plugin(ROOT)
+        plan = nav_in = None
+        let_go()
         tool("write", str(esp), str(WORLD_ESM), "--ids", str(copy_ids), *kept, *shards)
         # no quadrant written with an alpha layer that weighs nothing (a hard square in the far terrain and the map)
         from tools.newworld.world import groundtex as _gtx

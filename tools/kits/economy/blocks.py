@@ -4,9 +4,9 @@
 
 1. Each model is cut once to an error of 4 mm and remembered by its file; roof tiles take the kit's own far tiles, and a
    leaf made as a solid becomes one face.
-2. Rays from every spot a walker's eye can be (the place's built walking mesh), from far watchers and from the open sky
-   find the faces nothing sees, and for the rest the nearest eye that does. A tile of ground at a time, remembered by what
-   stands in it.
+2. Rays from every spot a walker's eye can be (the place's built walking mesh; where no plugin is built, its small file
+   in tools/cloud_data/walk), from far watchers and from the open sky find the faces nothing sees, and for the rest the
+   nearest eye that does. A tile of ground at a time, remembered by what stands in it.
 3. Each placed copy is cut again to the eye nearest to it (`px` metres of error a metre of distance), and everything in a
    square is joined by material.
 A light kit, whose models carry their shade in the colours of their corners, is right-sized as it is made: its pieces are
@@ -19,6 +19,7 @@ import argparse
 import hashlib
 import json
 import math
+import sys
 import time
 from collections import Counter, defaultdict
 from concurrent.futures import ProcessPoolExecutor
@@ -35,6 +36,7 @@ from tools.places.assets.resolve import when_free
 ROOT = Path(__file__).resolve().parents[3]
 CACHE = Path.home() / ".argonia" / "cache" / "kit-blocks"
 LEAKS = Path.home() / ".argonia" / "state" / "kit-blocks"     # what each written cut left whole, by its first place
+WALKS = ROOT / "tools" / "cloud_data" / "walk"                # walking meshes, where no plugin is built (tools/cloud_inputs.py)
 UNITS = 70.0
 FIRST = 0.004                                   # metres: the once-a-model cut
 FINE = {"straw": .0015}                         # ... of what is made of strands no thicker than that
@@ -129,14 +131,16 @@ def once(f: Path) -> tuple[str, Path]:
 # ---- 2. what is seen, and from how near ------------------------------------------------------------------------------
 
 def ways(places: list[str], plugin: Path | None = None) -> list[np.ndarray]:
-    """The walking triangles, in metres, of each walking mesh of the built plugin near these places that joins 40 others."""
+    """The walking triangles, in metres, of each walking mesh of the built plugin near these places that joins 40 others;
+    where no built plugin stands (a cloud session), those kept of each place in WALKS."""
+    out = walked(places, plugin)
+    if isinstance(out, list):
+        return list({t.tobytes(): t for f in out for t in kept(f)}.values())         # one that two neighbours hold, once
     from scipy.sparse import coo_matrix
     from scipy.sparse.csgraph import connected_components
 
     from tools.places import check, reach
-    out = plugin or built()
-    at = [np.array(r["pos"][:2]) for p in places for r in rows_of(p)]
-    lo, hi = np.min(at, 0) - 60 * UNITS, np.max(at, 0) + 60 * UNITS
+    lo, hi = around(places)
     navs = {k: n for k, n in check.plugin_navs(out).items() if str(n.space) == "exterior"}
     beside = reach.neighbours(navs, {})
     num = {k: i for i, k in enumerate(beside)}
@@ -156,6 +160,34 @@ def ways(places: list[str], plugin: Path | None = None) -> list[np.ndarray]:
     return got
 
 
+def around(places: list[str]) -> tuple[np.ndarray, np.ndarray]:
+    """The box 60 m round the places' own pieces, in game units."""
+    at = [np.array(r["pos"][:2]) for p in places for r in rows_of(p)]
+    return np.min(at, 0) - 60 * UNITS, np.max(at, 0) + 60 * UNITS
+
+
+def walked(places: list[str], plugin: Path | None = None) -> Path | list[Path]:
+    """Where the places' walking mesh is read: the plugin given, else the built one, else each place's small file."""
+    if plugin or (plugin := built()).is_file():
+        return plugin
+    files = [WALKS / f"{p}.npz" for p in places]
+    if gone := [f for f in files if not f.is_file()]:
+        raise SystemExit(f"no walking mesh to read: there is no built plugin {plugin}, and no small file "
+                         f"{', '.join(map(str, gone))}. On the build machine `python -m tools.cloud_inputs walk "
+                         f"{','.join(f.stem for f in gone)}` writes it; or give a built plugin (--navmesh)")
+    return files
+
+
+def kept(f: Path) -> list[np.ndarray]:
+    """The walking triangles, in metres, of a small file `tools.cloud_inputs walk` wrote, a walking mesh at a time."""
+    with np.load(f) as z:
+        T, ends, made = z["V"].astype(float)[z["T"]] / UNITS, z["ends"].astype(int), z["built"]
+    if not len(T):
+        raise SystemExit(f"{f} holds no walking mesh: write it again on the build machine (python -m tools.cloud_inputs walk {f.stem})")
+    print(f"walking mesh read from the small file {f}, of the plugin built {made}", file=sys.stderr)
+    return np.split(T, ends[:-1])
+
+
 def built() -> Path:
     from tools.places import check, outlink
     return (outlink.main_tree(ROOT) or ROOT) / "out" / "places" / "plugin" / check.B.PLUGIN
@@ -163,15 +195,21 @@ def built() -> Path:
 
 def eyes(places: list[str], org, plugin: Path | None = None) -> np.ndarray:
     """Every half metre a walker's eye can be: 1.7 m over the walking mesh."""
-    out = plugin or built()
-    at = [np.array(r["pos"][:2]) for p in places for r in rows_of(p)]
-    lo, hi = np.min(at, 0) - 60 * UNITS, np.max(at, 0) + 60 * UNITS
+    out = walked(places, plugin)
+    if isinstance(out, list):                      # small, and read afresh so each run says how old its walk is
+        return stood(ways(places, plugin)) - org
+    lo, hi = around(places)
     f = CACHE / f"eyes-{short(out.stat().st_mtime_ns, out.stat().st_size, places, lo.tolist(), hi.tolist())}.npy"
     if not f.exists():
-        got = [spread(t.astype("f4"), 1.)[0] for t in ways(places, out)]
+        got = stood(ways(places, out))
         f.parent.mkdir(parents=True, exist_ok=True)
-        np.save(f, np.unique(np.round(np.concatenate(got) * 2) / 2, axis=0) + [0, 0, 1.7])
+        np.save(f, got)
     return np.load(f) - org
+
+
+def stood(walks: list[np.ndarray]) -> np.ndarray:
+    got = [spread(t.astype("f4"), 1.)[0] for t in walks]
+    return np.unique(np.round(np.concatenate(got) * 2) / 2, axis=0) + [0, 0, 1.7]
 
 
 def spread(T, step: float):
@@ -573,7 +611,7 @@ def main(argv: list[str] | None = None) -> int:
     a.add_argument("--write", action="store_true")
     a.add_argument("--out", type=Path)
     a.add_argument("--set", nargs="*", default=[], help="name=value of " + ", ".join(SET))
-    a.add_argument("--navmesh", type=Path, help="a built places plugin that holds these places (else the main tree's)")
+    a.add_argument("--navmesh", type=Path, help="a built places plugin that holds these places (else the main tree's, else each place's small file in tools/cloud_data/walk)")
     a.add_argument("--only", help="only these squares, by name (2_-3,...): a quick trial, never with --write")
     a.add_argument("--mend", type=Path, help="leaks.json of the hole check: these pieces' materials are left whole and cut half as far "
                                                  "(else those of the last cut that was written, LEAKS)")

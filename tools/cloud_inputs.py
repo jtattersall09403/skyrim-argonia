@@ -99,6 +99,8 @@ def ids() -> Path:
             if f.suffix in (".yaml", ".json", ".jsonl", ".py", ".md") and f.is_file():
                 named |= set(KEY.findall(f.read_text(encoding="utf-8", errors="replace")))
     idx = baseindex.new_world()
+    if isinstance(idx, baseindex.Kept):
+        raise SystemExit("this machine has no game: the table would be written from itself. Run it on the build machine")
     out = DATA / "ids.jsonl"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text("".join(json.dumps({"key": k, **idx[k]}, ensure_ascii=False) + "\n" for k in sorted(named) if k in idx), encoding="utf-8")
@@ -110,6 +112,8 @@ def goods() -> Path:
     refs that hold goods, names. Asked of the rules' own reader, so the table holds what they read and no more."""
     from tools.places.draft import io
     from tools.places.stock import rules
+    if not io.CATALOGUE.exists():
+        raise SystemExit(f"this machine has no {io.CATALOGUE}: the table would be written almost empty. Run it on the build machine")
     want: set[str] = set()
     for f in sorted((ROOT / "newworld/sources/stock/places").glob("*.json")):
         if (ROOT / "newworld/places" / f.stem).is_dir():

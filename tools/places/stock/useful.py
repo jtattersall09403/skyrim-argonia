@@ -4,7 +4,8 @@ wear or wield it, shoot it, drink or eat it for its effect, craft or brew with i
 recipe, cast it, fill or use it, or when the row says what use it has (`use`: a quest or recipe that wants it). The
 large majority of a list's rows must be of use (USEFUL_SHARE), and food and plain wares alone are of only minor use
 (owner, 2026-12-09), so a list with nothing beyond them falls short too. The place's check asks this through `rules.py` (rules `useful`
-and `food`), which holds what a place owes.
+and `food`), which holds what a place owes. A machine with no asset catalogue reads the kept table of goods (KEPT); a row
+whose base is not in it is `unjudged`, and a list falls short here only if it would with every such row of use.
 
     python3 -m tools.places.stock.useful [place_id ...]            the share per seller and the sellers under it
 """
@@ -17,6 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 STOCK = ROOT / "newworld" / "sources" / "stock" / "places"
 PLACES = ROOT / "newworld" / "places"
+KEPT = ROOT / "tools" / "cloud_data" / "goods.jsonl"    # what the stock rules read of the catalogue (tools/cloud_inputs.py goods)
 USEFUL_SHARE = 0.75   # "the large majority" (owner, 2026-12-08), read as three rows in four
 
 USE_TYPES = {"WEAP", "ARMO", "AMMO", "ALCH", "INGR", "SCRL", "SLGM", "KEYM", "LIGH"}
@@ -51,24 +53,27 @@ def is_food(row: dict, base: dict | None) -> bool:
 
 
 def shares(stock: dict, bases: dict) -> list[dict]:
-    """Per trader: its person, its rows, the rows of use and their share, the rows of more than food's use, and the
-    rows of no use."""
+    """Per trader: its person, its rows, the rows of use and their share, the rows of more than food's use, the rows of
+    no use, and those only the catalogue can judge."""
     out = []
     for t in stock.get("traders") or []:
         rows = t.get("items") or []
+        ask = [r for r in rows if not r.get("use") and (bases.get(r.get("item")) or {}).get("unjudged")]
         use = [r for r in rows if of_use(r, bases.get(r.get("item")))]
         more = [r for r in use if not is_food(r, bases.get(r.get("item")))]
         out.append({"person": t.get("person"), "rows": len(rows), "useful": len(use), "beyond_food": len(more),
                     "share": round(len(use) / len(rows), 2) if rows else 1.0,
-                    "no_use": [r.get("item") for r in rows if r not in use]})
+                    "no_use": [r.get("item") for r in rows if r not in use and r not in ask], "unjudged": len(ask)})
     return out
 
 
 def under(s: dict) -> str | None:
     """Why a seller's list falls short, or None."""
-    if s["share"] < USEFUL_SHARE:
-        return f"{s['useful']} of {s['rows']} rows of use to the player ({s['share']:.0%}, under {USEFUL_SHARE:.0%})"
-    if s["rows"] and not s["beyond_food"]:
+    ask = s["unjudged"]
+    if (round((s["useful"] + ask) / s["rows"], 2) if ask else s["share"]) < USEFUL_SHARE:
+        return f"{s['useful']} of {s['rows']} rows of use to the player ({s['share']:.0%}, under {USEFUL_SHARE:.0%})" + \
+            (f", were the {ask} not in the kept table of use too" if ask else "")
+    if s["rows"] and not s["beyond_food"] and not ask:
         return "food and plain wares alone, of only minor use to the player"
     return None
 
@@ -80,7 +85,7 @@ def _load(place_id: str):
         return None, {}
     st = json.loads(p.read_text())
     keys = {r["item"] for t in st.get("traders") or [] for r in t.get("items") or []}
-    return st, io.catalogue_bases(keys)
+    return st, io.catalogue_bases(keys, kept=KEPT)
 
 
 def main(argv: list[str]) -> int:
@@ -89,7 +94,8 @@ def main(argv: list[str]) -> int:
         st, bases = _load(pid)
         for s in shares(st, bases) if st else []:
             why = under(s)
-            print(f"{pid}\t{s['person']}\t{s['useful']}/{s['rows']}\t{s['share']:.0%}" + (f"\tUNDER: {why}" if why else ""))
+            print(f"{pid}\t{s['person']}\t{s['useful']}/{s['rows']}\t{s['share']:.0%}" + (f"\tUNDER: {why}" if why else "")
+                  + (f"\t{s['unjudged']} not in the kept table: judged on the build machine" if s["unjudged"] else ""))
     return 0
 
 

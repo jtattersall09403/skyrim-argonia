@@ -6,6 +6,11 @@ both are known only after a ten-minute seed. This index answers both in seconds 
 (`tools/argonia_world/esm.py`, localized names from the game's own strings), cached under ~/.argonia/cache by the
 plugins' paths, sizes and times, so the form check and `stations check` catch a wrong key or a wrong name at once.
 
+A clone has no game: there `new_world()` gives the kept table (tools/cloud_data/ids.jsonl, written on the build machine
+by `python -m tools.cloud_inputs ids`), the records our own files named that day. Being in no plugin is a thing only the
+load order knows, so a key the table lacks is never a fault there: it is written down in `Kept.left` for the caller to
+say. A machine that has the game never opens the table.
+
     python3 -m tools.questform.baseindex <form key> ...        what each key is
 """
 from __future__ import annotations
@@ -13,9 +18,13 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import sys
 from pathlib import Path
 
+KEPT = Path(__file__).resolve().parents[1] / "cloud_data" / "ids.jsonl"
+FORM_KEY = re.compile(r"[0-9A-Fa-f]{6}:.+\.es[mpl]")
+OURS = ("ArgoniaNWPlaces.esp", "ArgoniaNewWorld.esm")     # made after the forms are: the seed judges their keys
 CACHE = Path(os.environ.get("ARGONIA_CACHE", Path.home() / ".argonia" / "cache")) / "baseindex"
 # the base record types a quest form names (top-level groups: never the world's cells and references)
 BASE_SIGS = {"NPC_", "CONT", "ACTI", "BOOK", "MISC", "INGR", "ALCH", "WEAP", "ARMO", "KEYM", "SLGM", "AMMO", "SCRL",
@@ -69,25 +78,86 @@ def load(paths: list[Path]) -> dict[str, dict]:
     return idx
 
 
+class NoSource(SystemExit):
+    """Neither the game's plugins nor the kept table is on this machine."""
+
+
+class Kept(dict):
+    """The kept table as an index. `left`: each form key asked for that it lacks, with what asked for it first."""
+
+    def __init__(self, rows=()):
+        super().__init__(rows)
+        self.left: dict[str, str] = {}
+
+    def get(self, key, default=None):
+        if key not in self and isinstance(key, str) and FORM_KEY.fullmatch(key):     # a step also asks of ids of our own
+            self.leave(key, "a record's name or kind")
+        return super().get(key, default)
+
+    def leave(self, key: str, what: str) -> None:
+        self.left.setdefault(key, what)
+
+    def rows(self) -> list[str]:
+        return [f"{what}: {k} is not in the kept table: judged on the build machine" for k, what in sorted(self.left.items())]
+
+
+_KEPT: dict[Path, Kept] = {}
+
+
+def game_master() -> Path:
+    """The file whose absence says this machine has no game (found as loadorder.order finds it)."""
+    return Path(os.environ.get("ARGONIA_GAME_ROOT", Path.home() / "games" / "skyrimse")) / "Data" / "Skyrim.esm"
+
+
+def kept() -> Kept:
+    """The kept table, read once a run and said once on stderr."""
+    if KEPT not in _KEPT:
+        try:
+            lines = KEPT.read_text(encoding="utf-8").splitlines()
+        except FileNotFoundError:
+            raise NoSource(f"The records cannot be looked up: this machine has no {game_master()} and no {KEPT}, the "
+                           "table kept in its place (written on the build machine by python -m tools.cloud_inputs ids).") from None
+        rows = [json.loads(ln) for ln in lines if ln.strip()]
+        _KEPT[KEPT] = Kept((r.pop("key"), r) for r in rows)
+        print(f"no game on this machine: records are looked up in {KEPT} ({len(rows)} of them); any other is judged on "
+              "the build machine", file=sys.stderr)
+    return _KEPT[KEPT]
+
+
+def read_kept() -> list[Kept]:
+    """The kept tables this run has read: none on a machine with the game."""
+    return list(_KEPT.values())
+
+
 def new_world() -> dict[str, dict]:
     """The index over the new world's load order (tools/questform/provingground/loadorder.py), its places plugin the
     one the quests are built over (ARGONIA_PLACES_DIR, as compile.PLACES_ESP and plugin.sh read it), else the main
-    tree's: a design and its build read one plugin."""
-    import os
-    from pathlib import Path
+    tree's: a design and its build read one plugin. On a machine without the game, the kept table (`Kept`); a load order
+    that is there and cannot be read stops the step as it is, never answered from the table."""
     from tools.questform.provingground import loadorder
     places = Path(os.environ["ARGONIA_PLACES_DIR"]) if os.environ.get("ARGONIA_PLACES_DIR") else loadorder.MAIN / "out/places/plugin"
-    return load(loadorder.order(loadorder.MAIN / "out/newworld/plugin", places))
+    try:
+        return load(loadorder.order(loadorder.MAIN / "out/newworld/plugin", places))
+    except (OSError, SystemExit):
+        if game_master().exists():
+            raise
+    return kept()
 
 
 def form_faults(form: dict, idx: dict[str, dict]) -> list[str]:
     """Every load-order key the form names that is in no plugin or of the wrong kind, and every item name the form
-    gives (in `names`, or on a thing lying or carried) that is not the name the game shows."""
+    gives (in `names`, or on a thing lying or carried) that is not the name the game shows. Over the kept table, a key it
+    lacks, one of our own plugins' among them, is a row of `idx.left` and no fault."""
     out = []
     names = form.get("names") or {}
 
     def need(key, sigs, what):
-        if not isinstance(key, str) or ":" not in key or key.endswith(("ArgoniaNWPlaces.esp", "ArgoniaNewWorld.esm")):
+        if not isinstance(key, str) or ":" not in key:
+            return
+        if isinstance(idx, Kept) and key not in idx:
+            idx.leave(key, what)
+            return
+        if key.endswith(OURS):
             return
         row = idx.get(key)
         if row is None:
@@ -111,8 +181,8 @@ def form_faults(form: dict, idx: dict[str, dict]) -> list[str]:
             if row and b.get("kind") == "item" and r.get("name") and "text" not in r and r["name"] != row["name"]:
                 out.append(f"ref {r['id']}: named {r['name']!r}, but the game names {b['id']} {row['name']!r}")
     for k, v in names.items():
-        row = idx.get(k)
         need(k, set(), "names")
+        row = idx.get(k)
         if row and row["sig"] in ITEM_SIGS and v != row["name"]:
             out.append(f"names: {k} is named {v!r}, but the game names it {row['name']!r}")
 
@@ -134,7 +204,8 @@ def form_faults(form: dict, idx: dict[str, dict]) -> list[str]:
 def main(argv: list[str]) -> int:
     idx = new_world()
     for k in argv:
-        print(k, idx.get(k))
+        kept_lacks = isinstance(idx, Kept) and k not in idx
+        print(k, "is not in the kept table: judged on the build machine" if kept_lacks else idx.get(k))
     return 0
 
 
