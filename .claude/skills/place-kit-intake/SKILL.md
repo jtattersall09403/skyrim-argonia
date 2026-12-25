@@ -457,11 +457,13 @@ Giovesse, South Watch) read one grid, so one formula gives every place the same 
    --level <two corners> --land <ProjectDraft>/LAND.npz --write` raises it before anything is furnished there.
    No land stands over the paving: `python -m tools.places.kit_land <place[,place]> --write`, all the places whose ground
    meets in one run, lowers the land under every yard, lane and square to lie just under it, and without `--write` it
-   is the check (nought points).
+   is the check (nought points). It stops at the water's height where the province's ground is dry: paving that lies
+   lower there needs the kit's own ground dug under it (steps 1 to 4), so that spot goes to the kit agents.
    No road ends in the air: `python -m tools.places.kit_ends <place[,place]> --land <ProjectDraft>/LAND.npz --write`, the
    same places in one run, finds paving on the rim of the kit's patch, where its ground gives way to ours, that stands
    over 40 units above the land with no wall between, and raises the land to it with a fall of 28 in 100 on every open
-   side, so the city's roads run out onto the country; without `--write` it is the check (none printed).
+   side, as far as the water's edge, so the city's roads run out onto the country; without `--write` it is the check (none
+   printed). A road that ends over water needs a landing or a bridge of the kit's, never raised ground.
    No land stands in teeth before a wall: `python -m tools.places.kit_spikes <place[,place]> --write`, the same places in one
    run, after every change of the pieces or of the ground. Land behind a wall that is higher than the land before it
    climbs through the wall between two vertices 128 units apart, and what is on the near side shows as a row of brown
@@ -470,13 +472,18 @@ Giovesse, South Watch) read one grid, so one formula gives every place the same 
    No step of land between two vertices is over 1,016 units: the game's land record holds no more, and one steeper stops the
    build of every place beside it. A drop that deep is graded over more vertices. The ground tools stay inside it and refuse
    to write past it; after ground written any other way, `python -m tools.places draft check <place> --only land` finds none.
+   No water line moves but where the kit's own rows move it: the ground tools write nothing that takes a vertex across it, by the
+   very rule of that check (`kit_land.crossings`), which adds up every row on the vertex. A run that stops there prints the
+   vertices: change what it was to do beside them, never the rule.
    The base's own rivers and shores drop straight into the water, which beside a wall or a moat stands as a bare cliff
    taller than the city: `python -m tools.places.kit_banks <place[,place]> --write`, the same places in one run, lowers
    such a hill to a bank rising from the shore at Skyrim's pitch, never under water, within 256 units of a piece, or
    upwards, and wears down the crests at the water (one vertex or a thin dyke over its neighbours), which a player sees
-   as shards with their paint drawn out in streaks, and takes under the water the strips one or two vertices wide that the
-   place's own ground left between two waters, whose shore is a dark zigzag from beside it (a strip the province has itself
-   stays); without `--write` it is the check (no group of 16 squares over 45 degrees, no crest, no such strip). Run it before
+   as shards with their paint drawn out in streaks. A strip one or two vertices wide between two waters shows its shore as a
+   dark zigzag: one that our rows raised out of the province's water goes back under it, and one of the province's own dry
+   ground stays dry, worn to 48 units over the water and no lower. Without `--write` it is the check (no group of 16
+   squares over 45 degrees, no crest, no strip of ours, none of the province's that our rows wore low: take the rows it
+   prints out of `land.jsonl` and run it again). Run it before
    the walking mesh, then steps 9 and 10 again for the plants that stood on the lowered ground, and look at each bank a
    road or a bridge passes: bare river bed that shows above the water is painted as a bank is, mud at
    the edge and grass above it (`look <place> paint`, clear of the roads).
@@ -549,7 +556,8 @@ Giovesse, South Watch) read one grid, so one formula gives every place the same 
    the city, its roads and their foot. Run it again after any change of the city's outline or its ground; it replaces
    its own rows.
 11. The draft check bounds `by: "kit"` rows by the kit's own cap (`place.kit.ground_cap`, else 20 m) and lets them
-   cross the waterline, since the kit lays its quays and canals by design. It refuses (`tools.places.draft.landshare`)
+   cross the waterline, since the kit lays its quays and canals by design; no other row may, but one that takes ground the
+   kit raised back under the province's water, or the land at a kit road's end. It refuses (`tools.places.draft.landshare`)
    a vertex with two values, within a place or between neighbouring places; a cell written by two places; and any
    separate easing row (`feather_of`): the fall to our ground is part of the kit's rows. Read a patch's edges with
    the neighbour places' rows loaded, since each place's studio shows only its own rows and a neighbour's kit cell
@@ -715,6 +723,7 @@ they leave ([what stands in one view](../../../docs/design/skyrim-asset-methods.
 ## Tested on
 
 `python3 -m pytest tools/tests/test_kit_intake.py tools/tests/test_kit_services.py tools/tests/test_kit_lights.py
-tools/tests/test_kit_ground_walked.py tools/tests/test_kit_economy.py tools/tests/test_places_people_mesh.py
+tools/tests/test_kit_ground_walked.py tools/tests/test_kit_banks.py tools/tests/test_kit_spikes.py tools/tests/test_kit_ends.py
+tools/tests/test_kit_economy.py tools/tests/test_places_people_mesh.py
 tools/tests/test_kit_stage.py tools/tests/test_places_kit_plants.py
 tools/tests/test_places_joined.py tools/tests/test_kit_provisional.py`; then the place's build and `draft check` (`place-check`).

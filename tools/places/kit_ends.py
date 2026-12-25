@@ -6,7 +6,8 @@ A kit lays its paving on its own ground, and our land falls away from that groun
 road walls the gap is shut in; where a road has no wall, its end above all, the paving hangs in the air and a walker meets
 a step he cannot climb. This finds each stretch of paving on the rim of the kit's patch that stands more than GAP over ours
 and has a side no kit model closes, and with `--write` adds to `land.jsonl` the rows that raise the land to just under
-the paving there and let it fall away at PITCH in every direction no wall stops, down to our ground. Each cell goes to the
+the paving there and let it fall away at PITCH in every direction no wall stops, down to our ground or to the water's
+edge: paving over water is a landing or a bridge, and no water is raised dry. Each cell goes to the
 place that writes it already, else to the first place named. Exit 1 while a stretch is left."""
 from __future__ import annotations
 
@@ -40,10 +41,10 @@ def beds(P: np.ndarray, kit, weight) -> dict[tuple[int, int], float]:
     return {tuple(map(int, v)): float(h) - UNDER for v, h in zip(u, z)}
 
 
-def ends(bed: dict, ground, shut) -> list[dict]:
+def ends(bed: dict, ground, shut, wet=lambda *v: False) -> list[dict]:
     """The open stretches: [{vertex: height}] with the fall of the land from each. `shut(a, b, z)`: whether a wall stands
-    between two vertices at the height z."""
-    low = {v: h for v, h in bed.items() if h - ground(*v) > GAP}
+    between two vertices at the height z. `wet(x, y)`: whether water stands there, which is left as it is."""
+    low = {v: h for v, h in bed.items() if h - ground(*v) > GAP and not wet(*v)}
     seen, out = set(), []
     for v in low:
         if v in seen:
@@ -77,7 +78,7 @@ def ends(bed: dict, ground, shut) -> list[dict]:
                 t = -h - PITCH * STEP * np.hypot(*d)
                 if b in bed:
                     t = min(t, bed[b])
-                if t > max(top.get(b, -np.inf), ground(*b) + 4) and not shut(a, b, -h - 16):
+                if t > max(top.get(b, -np.inf), ground(*b) + 4) and not wet(*b) and not shut(a, b, -h - 16):
                     top[b] = t
                     heapq.heappush(heap, (-t, b))
         out.append(top)
@@ -128,8 +129,10 @@ def main(argv: list[str] | None = None) -> int:
     f, w = (RegularGridInterpolator((z["y"][o].astype(float), z["x"].astype(float)), z[k][o].astype(float), bounds_error=False,
                                     fill_value=v) for k, v in (("z", np.nan), ("weight", 1.)))
     total, held = L.patched(places)
-    at = L.ground(total)
-    got = ends(beds(L.paving(places), lambda P: f(P[:, 1::-1]), lambda P: w(P[:, 1::-1])), at, walls(places))
+    at, sea = L.ground(total, places), L.water()
+    # the water as the province and the kit lay it: what an earlier run raised dry is no reason to raise more
+    laid = L.ground(L.patched(places, by="kit")[0], places)
+    got = ends(beds(L.paving(places), lambda P: f(P[:, 1::-1]), lambda P: w(P[:, 1::-1])), at, walls(places), lambda x, y: laid(x, y) < sea)
     change: dict = {}
     for top in got:
         d = {v: np.floor((h - at(*v)) / 8) * 8 for v, h in top.items()}

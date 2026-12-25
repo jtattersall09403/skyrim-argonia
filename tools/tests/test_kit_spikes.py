@@ -73,9 +73,9 @@ def test_a_step_the_land_record_cannot_hold_is_never_written(tmp_path, monkeypat
     monkeypatch.setattr(S.L, "ROOT", tmp_path)
     (tmp_path / "newworld/places/p").mkdir(parents=True)
     with pytest.raises(SystemExit, match="over the 1016 units"):
-        S.L.record(["p"], {(4, 4): -1100.0}, {}, {}, "why", height=lambda x, y: 1200.0)
+        S.L.record(["p"], {(4, 4): -1100.0}, {}, {}, "why", height=lambda x, y: 1200.0, sea=0.0)
     assert not (tmp_path / "newworld/places/p/land.jsonl").exists()
-    S.L.record(["p"], {(4, 4): -800.0}, {}, {}, "why", height=lambda x, y: 1200.0)
+    S.L.record(["p"], {(4, 4): -800.0}, {}, {}, "why", height=lambda x, y: 1200.0, sea=0.0)
     assert (tmp_path / "newworld/places/p/land.jsonl").exists()
 
 
@@ -89,3 +89,30 @@ def test_the_lane_check_finds_a_step_too_steep_beside_the_places_own_ground(tmp_
         (tmp_path / "p" / "land.jsonl").write_text(row(dz))
         assert len(S.L.place_faults("p", tmp_path)) == n
     assert "land" in lanecheck.rules_reached(["land.jsonl"])
+
+
+def test_ground_behind_a_wall_in_the_water_is_brought_down_to_the_water_and_not_under_it():
+    """Gideon: 68 points of dry ground behind its walls went under the water."""
+    Z = ground()
+    Z[:, :6] = -200.
+    s = solid(((5.6 * 128, -2000, -400), WALL[1]), ((5.6 * 128, -2000, 210), (3000, 4000, 220)))
+    change, left, n = S.lowered(Z, 0, 0, s, 0.)
+    assert n and not left and {200 + d for d in change.values()} == {0.}
+    assert min(200 + d for d in S.lowered(Z, 0, 0, s)[0].values()) < 0          # with no water told, it goes on down
+
+
+def test_a_step_too_steep_beside_water_is_graded_with_the_water_left():
+    deep = np.full((8, 8), -200.)
+    deep[:, 4:] = 1400.
+    now = S.graded(deep, 0.)
+    assert np.abs(np.diff(now, axis=1)).max() <= S.L.MOST and ((now < 0) == (deep < 0)).all()
+    assert (S.graded(deep)[:, 3] > 0).all()                                      # with no water told, it was raised dry
+
+
+def test_nothing_that_crosses_the_waterline_is_recorded(tmp_path, monkeypatch):
+    import pytest
+    monkeypatch.setattr(S.L, "ROOT", tmp_path)
+    (tmp_path / "newworld/places/p").mkdir(parents=True)
+    with pytest.raises(SystemExit, match="cell 0,0 vertex 4,4 from 80 to -40"):
+        S.L.record(["p"], {(4, 4): -120.0}, {}, {}, S.WHY, height=lambda x, y: 80.0, sea=0.0)
+    assert not (tmp_path / "newworld/places/p/land.jsonl").exists()
