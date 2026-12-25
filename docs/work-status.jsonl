@@ -1395,3 +1395,4 @@
 {"item": "ask:chat-1224-wonder-rules:landed", "state": "done", "evidence": "e8eef46c5: Fort Thornmoth and Giovesse: no tolls or purses in the place's idea (discovery check at 0)", "at": "2026-12-25T03:12:11Z"}
 {"item": "ask:i131-51:landed", "state": "done", "evidence": "b3a94d262: Every word a builder writes for a room is read before it is placed; common goods have a held stand-in", "at": "2026-12-25T03:13:18Z"}
 {"item": "ask:chat-1224-hanging-pot:landed", "state": "done", "evidence": "249b2d356: Tsonac: its fourteen hanging herbs, baskets and chimes lifted to the ceiling they hang from", "at": "2026-12-25T03:21:19Z"}
+{"item": "ask:chat-1224-hanging-pot:landed", "state": "open", "evidence": "marked by Tsonac's landing 249b2d356 alone; Gideon, Helstrom, Giovesse, Jal-Veesa and Ysan still have hangings with nothing over them (placing hangs <place>)", "at": "2026-12-25T03:32:43Z"}
