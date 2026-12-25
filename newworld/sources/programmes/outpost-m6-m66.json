@@ -251,11 +251,13 @@
     {
      "kind": "treasure",
      "what": "rings, coin, lockpicks, a flute and a spoon in the closed hands",
+     "open": true,
      "seq": 8
     },
     {
      "kind": "treasure",
-     "what": "the purse and the belt of the dead Unbound man at the far end"
+     "what": "the purse and the belt of the dead Unbound man at the far end",
+     "open": true
     },
     {
      "kind": "knowledge",
