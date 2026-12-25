@@ -1,0 +1,3 @@
+{"id":"shore-crocodile","name":"Crocodile","base_from":"ArgoniaNewWorld.esm:020078","level":18,"carries":[],"space":"exterior","pos":[202060.0,142560.0,94.0],"facing":60,"why":"the record's dangers and give 3: crocodiles at the lake end of the ditch; it lies beside the man that it caught"}
+{"id":"grass-snake-1","name":"Giant Snake","base_from":"ArgoniaNewWorld.esm:020689","level":14,"carries":[],"space":"exterior","pos":[201486.0,141727.0,96.0],"facing":20,"why":"give 3: giant snakes in the long grass at the lake end of the hedge"}
+{"id":"grass-snake-2","name":"Giant Snake","base_from":"ArgoniaNewWorld.esm:020687","level":12,"carries":[],"space":"exterior","pos":[201150.0,142320.0,96.0],"facing":100,"why":"give 3: the second of the snakes in the long grass"}

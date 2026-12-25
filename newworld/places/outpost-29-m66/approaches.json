@@ -1,0 +1,54 @@
+{
+ "idea": "The road runs straight at a dark wall of leaves as high as a tower and goes through it by a square hole, under a house where somebody is cooking.",
+ "heart": [
+  204674.1,
+  147586.1
+ ],
+ "landmarks": [
+  {
+   "id": "gap",
+   "name": "the gap in the hedge",
+   "refs": [
+    "outpost-29-m66.9S1EVB1PSCH0NS7EE53RCB9Q2B"
+   ]
+  },
+  {
+   "id": "house",
+   "name": "the reed house over the road",
+   "refs": [
+    "outpost-29-m66.C6KA886K6DC66CZN1DBXG9DWVV"
+   ]
+  },
+  {
+   "id": "post",
+   "name": "the signpost past the hedge",
+   "refs": [
+    "outpost-29-m66.WT68229GN8S4FAP1Y9F09CJJWN"
+   ]
+  }
+ ],
+ "ways": [
+  {
+   "id": "north",
+   "name": "the road from Thorn",
+   "kind": "road",
+   "threshold": [
+    203312.0,
+    148674.0
+   ],
+   "landmark": "gap",
+   "why": "the road that main quest 7 sends the player down, past the salt pans of Coldbrine Mine"
+  },
+  {
+   "id": "south",
+   "name": "the road from Ysan",
+   "kind": "road",
+   "threshold": [
+    206812.0,
+    144900.0
+   ],
+   "landmark": "house",
+   "why": "the way back from Ysan and Arorha; the signpost stands beside it before the hedge"
+  }
+ ]
+}

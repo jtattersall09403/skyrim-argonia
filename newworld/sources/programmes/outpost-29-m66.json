@@ -1,0 +1,224 @@
+{
+ "schema": "argonia-place-programme-v1",
+ "place": "outpost-29-m66",
+ "title": "Marshgate Watch",
+ "read_at": {
+  "exterior": "329c9337"
+ },
+ "who": [
+  "Four wardens from Fort Thornmoth live in the branches of a hedge of mangroves that House Dres planted to shut its slaves in.",
+  "All four are Argonians. Anyone who climbs their stair is given supper and a mat."
+ ],
+ "rule": [
+  "The Archwardens hold the post, under Sergeant Tarneeth, who answers to the captain at Fort Thornmoth.",
+  "The law is the Argonian one: no jail and no cell."
+ ],
+ "soft": [
+  "The number of people.",
+  "The radius."
+ ],
+ "day": [
+  [
+   "Night, 12 to 7",
+   "Chuna-Lei has the bar; the others sleep in the house"
+  ],
+  [
+   "Morning, 7 to 12",
+   "Tarneeth is on the bridge; Dezeem is among the roots after crabs and then at the pot"
+  ],
+  [
+   "Midday",
+   "the watch at the bar changes: Chuna-Lei goes up to eat and Jaxeel comes down"
+  ],
+  [
+   "Afternoon and evening, 12 to 12",
+   "Jaxeel has the bar; Tarneeth goes up at seven"
+  ]
+ ],
+ "forbidden": [
+  "A toll, a tally or an office.",
+  "A sign of ours; the signpost beyond the hedge is the kit's.",
+  "Anything that attacks within 60 metres of the house, the bar or the bridge.",
+  "Anything Nordic."
+ ],
+ "needs": [
+  {
+   "id": "road",
+   "kind": "quest",
+   "what": "Main quest 7: the road from Thorn to Ysan goes through the gap, past a bar that stands open, to a signpost with an arm for Ysan",
+   "must": [
+    "the gap clear for a cart",
+    "the bar open at every hour",
+    "the signpost past the hedge on the road's south side"
+   ],
+   "firm": "firm",
+   "where": [
+    "exterior"
+   ],
+   "state": "built",
+   "todo": "",
+   "by": "both",
+   "source": "newworld/story/quests/main/mn07.yaml, the way to Ysan",
+   "gives": []
+  },
+  {
+   "id": "letter",
+   "kind": "quest",
+   "what": "House Cardruhn 2: the honest sergeant at the gap, and his letter in a chest with an easy lock",
+   "must": [
+    "the sergeant on the bridge by day",
+    "the chest in the wardens' house, lock Apprentice"
+   ],
+   "firm": "firm",
+   "where": [
+    "exterior"
+   ],
+   "state": "built",
+   "todo": "",
+   "by": "both",
+   "source": "story/design/quests/lines/house-cardruhn.md, 2. The Blind Gate",
+   "gives": []
+  },
+  {
+   "id": "bribe",
+   "kind": "quest",
+   "what": "Bramman's Brethren 8: the bribed warden at the bar, the sergeant and two more, and an hour when the watch changes",
+   "must": [
+    "one warden at the bar at every hour",
+    "the change at noon and at midnight",
+    "the shore past the hedge open to a player who walks on the water"
+   ],
+   "firm": "firm",
+   "where": [
+    "exterior"
+   ],
+   "state": "built",
+   "todo": "",
+   "by": "both",
+   "source": "story/design/quests/lines/pirates.md, 8. The Hollow Tide Run",
+   "gives": [
+    "outpost-29-m66/0"
+   ]
+  },
+  {
+   "id": "supper",
+   "kind": "service",
+   "what": "a free mat and a cooking pot in the wardens' house",
+   "must": [
+    "the stair open to anyone",
+    "the fifth mat nobody's own"
+   ],
+   "firm": "firm",
+   "where": [
+    "exterior"
+   ],
+   "state": "built",
+   "todo": "",
+   "by": "both",
+   "source": "place_give:outpost-29-m66/1",
+   "gives": [
+    "outpost-29-m66/1",
+    "outpost-29-m66/2"
+   ]
+  },
+  {
+   "id": "shore",
+   "kind": "reward",
+   "what": "a crocodile and two giant snakes at the lake end of the hedge, with a dead smuggler's pack",
+   "must": [
+    "60 metres or more from the wardens",
+    "the pack beside the crocodile"
+   ],
+   "firm": "firm",
+   "where": [
+    "exterior"
+   ],
+   "state": "built",
+   "todo": "",
+   "by": "both",
+   "source": "place_give:outpost-29-m66/3",
+   "gives": [
+    "outpost-29-m66/3",
+    "outpost-29-m66/4"
+   ]
+  }
+ ],
+ "people": [
+  {
+   "id": "tarneeth",
+   "name": "Tarneeth",
+   "role": "sergeant of the wardens",
+   "race": "Argonian",
+   "sleeps": [
+    "exterior"
+   ],
+   "works": [
+    "exterior"
+   ],
+   "day": "on the bridge in the gap from 7 to 19",
+   "firm": "firm",
+   "state": "built",
+   "todo": "",
+   "source": "newworld/sources/people/outpost-29-m66.json",
+   "count": 1
+  },
+  {
+   "id": "jaxeel",
+   "name": "Jaxeel",
+   "role": "warden at the bar",
+   "race": "Argonian",
+   "sleeps": [
+    "exterior"
+   ],
+   "works": [
+    "exterior"
+   ],
+   "day": "at the bar from noon to midnight",
+   "firm": "firm",
+   "state": "built",
+   "todo": "",
+   "source": "newworld/sources/people/outpost-29-m66.json",
+   "count": 1
+  },
+  {
+   "id": "chuna-lei",
+   "name": "Chuna-Lei",
+   "role": "warden at the bar by night",
+   "race": "Argonian",
+   "sleeps": [
+    "exterior"
+   ],
+   "works": [
+    "exterior"
+   ],
+   "day": "at the bar from midnight to noon",
+   "firm": "firm",
+   "state": "built",
+   "todo": "",
+   "source": "newworld/sources/people/outpost-29-m66.json",
+   "count": 1
+  },
+  {
+   "id": "dezeem",
+   "name": "Dezeem",
+   "role": "warden, cook and crab-catcher",
+   "race": "Argonian",
+   "sleeps": [
+    "exterior"
+   ],
+   "works": [
+    "exterior"
+   ],
+   "day": "in the channel from 6 to 10, then at the pot",
+   "firm": "firm",
+   "state": "built",
+   "todo": "",
+   "source": "newworld/sources/people/outpost-29-m66.json",
+   "count": 1
+  }
+ ],
+ "sites": [
+  "outpost-29-m66"
+ ],
+ "rooms": []
+}
