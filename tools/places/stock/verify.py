@@ -69,6 +69,9 @@ def load(place_id: str, plan: dict, dump: dict, esp: Path) -> dict | None:
     if smith.exists():
         copies.update({v: k for k, v in json.loads(smith.read_text()).items() if not k.startswith("new:")})
 
+    # a loose piece under a name of its own (stock/plan.py, "named") is a copy too: read as the piece it was made from
+    copies.update({n["fk"]: n["from"] for n in (plan.get("stock") or {}).get("named", [])})
+
     def src(k):
         return copies.get(k, k) if isinstance(k, str) else k
 
@@ -280,8 +283,10 @@ def check_stock(ctx) -> list[str]:
         fk, who = _owner_want(X, row["owner_person"], row["owner_household"], row["owner_faction"])
         if (b["owner"] or None) != fk:
             bad.append(f"owner: {holder}: built owner {b['owner'] or 'none'}, its row's {who} ({fk})")
-        if fk is None and row["security"] != "S0" and not X.get("hostile") and key[1] not in loot:
-            # a hostile place's loot is no one's, and so is a boss chest a loot promise names (a ruin's store)
+        if fk is None and row["security"] != "S0" and not X.get("hostile") and key[1] not in loot \
+                and key not in (X.get("exceptions") or {}):
+            # a hostile place's loot is no one's, and so is a boss chest a loot promise names (a ruin's store) or one an
+            # exception row says is nobody's
             bad.append(f"owner: {holder}: {row['security']} but nobody's (only S0 things and the wild are unowned)")
         if (X.get("exceptions") or {}).get(key):
             continue       # the owner's own call on this container: its tier and value stand as he asked

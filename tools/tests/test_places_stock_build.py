@@ -395,3 +395,12 @@ def test_a_find_nobody_owns_may_be_locked():
     X["deliveries"].append({"give_seq": 0, "kind": "treasure", "detail": "", "status": "delivered", "by": "container",
                             "person": None, "ref": "X.esm:000009", "why": "a flood's strongbox"})
     assert not [b for b in verify.check_stock({"stock": X, "plan": {"refs": []}}) if "but nobody's" in b]
+
+
+def test_a_chest_an_exception_row_calls_nobody_s_may_be_locked():
+    """Ysan's one chest in the drowned hall, past its dreugh: its row says why nobody owns it (`owner_exception`)."""
+    X = copy.deepcopy(SF.stock())
+    X["containers"][0].update(owner_household=None, security="S2")
+    X["built"]["containers"][("house", "X.esm:000009")].update(owner=None)
+    X["exceptions"] = {("house", "X.esm:000009"): {"ruling": "r", "why": "in a flooded ruin"}}
+    assert not [b for b in verify.check_stock({"stock": X, "plan": {"refs": []}}) if "but nobody's" in b]

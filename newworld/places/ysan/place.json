@@ -184,12 +184,11 @@
     "why": "the pot hangs from the bar of the cook fire's own stand, over its flame"
    },
    {
-    "check": "overlap",
+    "check": "streets",
     "ids": [
-     "ysan.TENTBURNERPLACE",
-     "ysan.9JKCTJ2ERAJ46XHA4NGJAA3S5W"
+     "ysan.23DANY1C6HE7BFZZE8QY53NGS2"
     ],
-    "why": "only their bounds meet: the chips lie at the feet of the block piles, and no corner of them is within 260 units of the tent's middle"
+    "why": "the kit built its haulway across the road's end: a low bed of rollers that is walked over, and the road runs on across it"
    }
   ]
  },

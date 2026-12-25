@@ -13,6 +13,7 @@
   sleepers are the furniture; from straight behind, the head is a spiked round mass; few joints show inside its mouth.
 - **Quest 7**: marker.mn07.ysan-jetty at the jetty's end, npc.mn07.ysan-diver by the cords; the quests lane adds
   zone.mn07.ysan at the shore end.
+- **Waits on the kit** (a90a64df0607dda97): three solids, the tongue (rig.py), the roof of the mouth (stone.py), the foot of the stair to the lid (hall.py); until then the walking mesh is cut at the head and in the hall.
 - **Next**: `refresh ysan`, then `reach` from 217092,135911,130 to the jetty's shore end, its outer end, the palm and the lid;
   stills to the gallery; one reader sitting.
 - **For quests not yet written**: Oleeta is the Chainbreakers' keeper; the buyer stands on the jetty from 15:00 to 18:00.
