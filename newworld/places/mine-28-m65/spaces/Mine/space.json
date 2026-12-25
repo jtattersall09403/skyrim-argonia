@@ -1,0 +1,14 @@
+{
+ "copy_of": "Skyrim.esm/StonehillsMine",
+ "cut": {
+  "empty": true
+ },
+ "name": "Coldbrine Mine",
+ "kit": {
+  "room": "Mine"
+ },
+ "water": {
+  "height": 0,
+  "type": "ArgoniaOwn.esp:000A2F"
+ }
+}

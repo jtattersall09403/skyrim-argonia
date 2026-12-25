@@ -39,7 +39,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "He is a cousin that the family in Thorn did not want in the counting-house. He had the older shaft dug wider to please them, and it fell on nine people. He walled up the end of it that night and has never told Thorn.",
+     "text": "He is a cousin that the family in Thorn did not want in the counting-house, and to please them he had the older shaft dug wider until it fell on nine people. He walled up the end of it that night and has never told Thorn.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:mine-28-m65/under",
@@ -65,7 +65,12 @@
     "cares": "that nobody goes near the older shaft; the opinion of his cousin Sathis in Thorn",
     "register": "careful",
     "why": "he talks like the counting-house he was kept out of",
-    "ties": []
+    "ties": [
+     {
+      "who": "Geemal",
+      "how": "the hired hand who guards the shed for him, and whose name he has to be reminded of"
+     }
+    ]
    }
   },
   {
@@ -76,7 +81,7 @@
    "culture_id": "crimson-red",
    "household": {
     "id": "mine-28-m65.household.PanHouse",
-    "role": "lodger"
+    "role": "head"
    },
    "role": "resident",
    "trade": "hired hand at the salt works, who guards the shed",
@@ -209,7 +214,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "His father owed the days and died in the older shaft with them unpaid. The overseer read the rest of them out to Huzei the next morning, and they were his. He was still a boy.",
+     "text": "His father owed the days and died in the older shaft with them unpaid. The overseer read the rest of them out to Huzei the next morning, when he was still a boy, and they were his.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:mine-28-m65/people",
@@ -267,7 +272,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "A storm drove her ferry onto a rice barge and sank them both. The elders set her two hundred days for the barge. She has worked a hundred and ninety, by her own knots, and the overseer says that it is a hundred and twelve.",
+     "text": "A storm drove her ferry onto a rice barge and sank them both, and the elders set her two hundred days for the barge. She has worked a hundred and ninety, by her own knots, but the overseer says that it is a hundred and twelve.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:mine-28-m65/people"
@@ -342,7 +347,7 @@
    "age_band_why": "a thief with one theft behind him",
    "personality": {
     "situation": "he owes a fair debt among people who do not",
-    "attitude": "warm",
+    "attitude": "civil",
     "cares": "the guar, which he asks every carter about; the fires, which are his",
     "register": "plain",
     "why": "he has nothing left to hide",
@@ -362,7 +367,7 @@
    "culture_id": "crimson-red",
    "household": {
     "id": "mine-28-m65.household.Shed",
-    "role": "lodger"
+    "role": "head"
    },
    "role": "resident",
    "trade": "salt digger, who works the face",
@@ -423,7 +428,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "The Owing was her sister's. Her sister had eggs to sit on, so Peemat came in her place and gave her sister's name at the gate. The overseer has never noticed.",
+     "text": "Her sister owed the days but had eggs to sit on, so Peemat came in her place and gave her sister's name at the gate. The overseer has never noticed.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:mine-28-m65/people"
@@ -498,7 +503,7 @@
    "age_band_why": "a householder before the fire",
    "personality": {
     "situation": "she walks the walls all day and has seen where the brine goes",
-    "attitude": "curt",
+    "attitude": "civil",
     "cares": "the walls holding; not being charged for one more thing",
     "register": "plain",
     "why": "everything here has been charged to her",

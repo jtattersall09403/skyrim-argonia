@@ -1,2 +1,4 @@
 {"t": "pass", "at": 1798166205.12, "edge": "start", "what": "own Coldbrine Mine from its kit hand-over to 90 per cent on main", "id": "p1798166205", "tree": "/home/ubuntu/argonia-wt/coldbrine", "branch": "coldbrine"}
 {"t": "phase", "at": 1798166205.75, "name": "kit intake", "note": "", "pass": "p1798166205"}
+{"t": "cmd", "place": "mine-28-m65", "verb": "identities", "sub": "", "kind": "other", "start": 1798174490.09, "end": 1798174500.93, "secs": 10.8, "rc": 1, "queue": 0.0, "depth": 0, "job": "", "pass": "p1798166205", "args": "check mine-28-m65", "counts": {}}
+{"t": "cmd", "place": "mine-28-m65", "verb": "identities", "sub": "", "kind": "other", "start": 1798174693.88, "end": 1798174706.21, "secs": 12.3, "rc": 1, "queue": 0.0, "depth": 0, "job": "", "pass": "p1798166205", "args": "check mine-28-m65", "counts": {}}
