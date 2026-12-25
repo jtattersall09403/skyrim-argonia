@@ -4365,27 +4365,6 @@
    ]
   },
   {
-   "ref": "LAYC658FE0D6APLACE",
-   "space": "Lodge6",
-   "kind": "urn",
-   "security": "S1",
-   "tier": "T1",
-   "gold": 0,
-   "items": [
-    {
-     "item": "King of the Murkmire.esp:005C43",
-     "count": 3,
-     "why": "saltrice bread from the last sack"
-    }
-   ],
-   "owner_household": "gideon.household.Lodge6",
-   "why": "saltrice for the month: best tier T1, owned and unlocked (S1)",
-   "cites": [
-    "fill:words",
-    "person:gideon.RWZAQ9MRQ4WGV5PMN46Y9022RM"
-   ]
-  },
-  {
    "ref": "LAYE5E02551E1PLACE",
    "space": "Lodge7",
    "kind": "urn",
@@ -4538,6 +4517,103 @@
     "fill:words",
     "person:gideon.37JW3FXFASNX469PKCVWXRMFDV"
    ]
+  },
+  {
+   "ref": "LAY2F6F6A5CD6PLACE",
+   "space": "Home15",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "gideon.household.Home15",
+   "why": "a candle, of course: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.D93Y806C7C5RV77M0G8J0NV3W4"
+   ]
+  },
+  {
+   "ref": "LAY4DD5082C5EPLACE",
+   "space": "Home15",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "gideon.household.Home15",
+   "why": "moulds he was given and does not use: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.D93Y806C7C5RV77M0G8J0NV3W4"
+   ]
+  },
+  {
+   "ref": "LAYE116294C5DPLACE",
+   "space": "HomeUpperGateEelSeller",
+   "kind": "chest",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "gideon.household.HomeUpperGateEelSeller",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.X4BVTJG92MYC7NSKV32JWV7JS9"
+   ]
+  },
+  {
+   "ref": "LAYB90D0A1F52PLACE",
+   "space": "HomeUpperGateEelSeller",
+   "kind": "barrel",
+   "security": "S1",
+   "tier": "T1",
+   "gold": 0,
+   "items": [],
+   "owner_household": "gideon.household.HomeUpperGateEelSeller",
+   "why": "as Skyrim's rooms of its kind have: best tier T1, owned and unlocked (S1)",
+   "cites": [
+    "fill:words",
+    "person:gideon.X4BVTJG92MYC7NSKV32JWV7JS9"
+   ]
+  },
+  {
+   "ref": "LAYED1AD5E060PLACE",
+   "space": "Retreat",
+   "kind": "chest",
+   "security": "S2",
+   "tier": "T2",
+   "gold": 0,
+   "items": [
+    {
+     "item": "Skyrim.esm:063B46",
+     "count": 1,
+     "why": "an amethyst"
+    },
+    {
+     "item": "Skyrim.esm:01AFD7",
+     "count": 1,
+     "why": "among the papers"
+    },
+    {
+     "item": "Skyrim.esm:01BE1A",
+     "count": 1,
+     "why": "clean, and folded away"
+    }
+   ],
+   "lock": "Apprentice",
+   "owner_household": "gideon.household.Retreat",
+   "why": "two robes, and her letters from Leyawiin: best tier T2, behind an Apprentice lock (S2)",
+   "cites": [
+    "fill:words",
+    "person:gideon.NEYG65TF7A2V17NN1P76N6YTYZ"
+   ],
+   "key": {
+    "name": "Chest Key",
+    "person": "gideon.NEYG65TF7A2V17NN1P76N6YTYZ",
+    "why": "it is their own chest"
+   }
   }
  ],
  "loose": [
