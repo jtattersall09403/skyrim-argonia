@@ -2479,15 +2479,9 @@ def makers_arrival(r: dict, room_doors: list[dict], at, bundles: Path | None = N
     src = (to or {}).get("src") or (to or {}).get("id")
     if not src:
         return False
-    if "arr" not in _SRC:
-        m: dict = {}
-        for did, hit in _src_index(bundles).items():
-            for x in _source_space(*hit, bundles)[0]:
-                dd = x.get("door") or {}
-                if x.get("id") == did and dd.get("to_ref") and dd.get("to_pos"):
-                    m.setdefault(dd["to_ref"], []).append(dd["to_pos"])
-        _SRC["arr"] = m
-    return any(float(np.linalg.norm(np.subtract(p_[:2], at[:2]))) <= SEAT_POS for p_ in _SRC["arr"].get(src, []))
+    from tools.places.draft import arrivals
+    return any(float(np.linalg.norm(np.subtract(p_[:2], at[:2]))) <= SEAT_POS
+               for p_, _ in arrivals.makers_arrivals(bundles).get(src, []))
 
 
 def arrivals_in_rooms(place_id: str, places: Path | None = None, scene=None, spaces: set[str] | None = None) -> list[str]:
@@ -2847,10 +2841,12 @@ def cache_verify(bundles: Path | None = None) -> list[str]:
     """The source readings kept across runs (pairs, the door and built indices) read again from the bundles: any one
     that differs is a red of the cache, and its kept results are dropped so the next run reads afresh."""
     import shutil
-    from tools.places.draft import rowcache
+    from tools.places.draft import arrivals, rowcache
     bad = []
-    for name, build, kept in (("doors-pairs", _pairs, pairs), ("doors-src-index", _src_index_build, _src_index),
+    for name, build, kept in (("doors-makers-arrivals", arrivals.makers_arrivals_build, arrivals.makers_arrivals),
+                              ("doors-pairs", _pairs, pairs), ("doors-src-index", _src_index_build, _src_index),
                               ("doors-built-index", _built_index_build, _built_index)):
+        arrivals._MAKERS.clear()
         _PAIRS.clear()
         _SRC.clear()
         _SRC_SPACE.clear()

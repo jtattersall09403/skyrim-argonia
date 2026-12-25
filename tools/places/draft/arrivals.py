@@ -102,17 +102,31 @@ SPOT_TOL = 8.0      # units: an arrival this near its maker's spot (under the bu
 
 
 def makers_arrivals(bundles=None) -> dict:
-    """{source door id: [(to_pos, to_rot z)]}: every source load door's arrival, by the door it leads to."""
-    from tools.places.draft import doors
+    """{source door id: [(to_pos, to_rot z)]}: every source load door's arrival, by the door it leads to. Kept across
+    runs as the doors' index is (rowcache), so a check reads the source bundles again only when one of them changed."""
+    from tools.places.draft import io, rowcache
     if "m" not in _MAKERS:
-        m: dict = {}
-        for did, hit in doors._src_index(bundles).items():
-            for x in doors._source_space(*hit, bundles)[0]:
-                dd = x.get("door") or {}
-                if x.get("id") == did and dd.get("to_ref") and dd.get("to_pos"):
-                    m.setdefault(dd["to_ref"], []).append((dd["to_pos"], float((dd.get("to_rot") or [0, 0, 0])[2])))
-        _MAKERS["m"] = m
+        _MAKERS["m"] = rowcache.cached("doors-makers-arrivals", lambda: makers_arrivals_build(bundles),
+                                       args=[str(bundles or io.BUNDLES)], pickled=True)
     return _MAKERS["m"]
+
+
+def makers_arrivals_build(bundles=None) -> dict:
+    """Each source space's door rows read once, from its own refs file: never its whole bundle for each of its spaces
+    (a check of Gideon's doors spent most of its time there, 2026-12-25)."""
+    from tools.places.draft import doors, io
+    root, ix = bundles or io.BUNDLES, doors._src_index(bundles)
+    by: dict = {}
+    for bid, space in dict.fromkeys(ix.values()):
+        for x in io.read_jsonl(root / bid / "spaces" / space / "refs.jsonl"):
+            dd = x.get("door") or {}
+            if dd.get("to_ref") and dd.get("to_pos") and ix.get(x.get("id")) == (bid, space):
+                by.setdefault(x["id"], []).append((dd["to_ref"], (dd["to_pos"], float((dd.get("to_rot") or [0, 0, 0])[2]))))
+    m: dict = {}
+    for did in ix:
+        for to, spot in by.get(did, ()):
+            m.setdefault(to, []).append(spot)
+    return m
 
 
 _MAKERS: dict = {}

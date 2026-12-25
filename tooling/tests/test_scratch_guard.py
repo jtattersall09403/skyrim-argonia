@@ -85,6 +85,21 @@ def test_a_step_a_landing_waits_on_is_never_queued_for_its_scripts_heavy_verb(ho
         assert any(k.startswith(f"{name} {verb} lane") for k in _record(home)) == asked
 
 
+def test_the_admission_never_queues_itself(home):
+    """2026-12-25: `heavy` run by a lane's own python was brought in as a job of its own, charged 6.5 GB by a kind that
+    pooled every command it ran: 39 waits, 3.1 hours of them in a day, each before the command's own."""
+    d = home / ".argonia/locks/heavy"
+    d.mkdir(parents=True)
+    kind = "heavy_lock.py run -- python x.py"
+    (d / "estimates.json").write_text(json.dumps({kind: [6.0], "_cpu": {kind: [4.0]}, "_dur": {kind: [900.0]}, "_n": {kind: 1}}))
+    f = home / "x.py"
+    f.write_text("print('ran')")
+    p = _go(home, home / ".argonia/lib/heavy_lock/heavy_lock.py", "run", "--", sys.executable, f)
+    out, _ = p.communicate(timeout=60)
+    assert "ran" in out
+    assert _record(home)["_n"][kind] == 1 and "x.py" in _record(home)["_n"]
+
+
 def test_the_same_call_waits_for_the_first_and_another_does_not(home):
     """2026-12-24 12:21: 12 to 21 `sheet.py check` at once, bayou.json twice, at load 49."""
     f = home / ".argonia/state/lane/sheet.py"

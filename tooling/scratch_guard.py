@@ -19,6 +19,7 @@ FOLDERS = re.compile(rf"(?:{re.escape(_HOME)}/\.argonia/(?:scratch|state)|/tmp/c
 # A script is judged by every run of its name, so another verb of it (`pages.py owed`, seven minutes of processor) had them
 # queued ten minutes a step (2026-12-25)
 STEPS = {("pages.py", "owe"), ("tidy.py", "tidy"), ("tidy.py", "remove"), ("tidy.py", "landed")}
+ADMISSION = "heavy_lock.py"      # the admission's own program: it asks for the command it runs, never for itself
 _OVER = 0.5 * 2**30
 _EVERY = float(os.environ.get("ARGONIA_GUARD_EVERY", "3"))
 
@@ -112,7 +113,7 @@ def _start() -> None:
     here = os.getcwd() + "/"
     argv = _command()
     script = _script(argv)
-    if script and _step(script, argv):
+    if script and (_step(script, argv) or os.path.basename(script) == ADMISSION):
         return
     ours = bool(FOLDERS.match(script))
     if script and (ours or _named(script)) and (lib := _lib()) is not None and hasattr(lib, "for_admission"):
