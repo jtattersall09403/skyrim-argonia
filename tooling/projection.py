@@ -19,7 +19,6 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import functools
-import glob
 import json
 import math
 import os
@@ -59,6 +58,7 @@ SLUG = "6e2b67f7-82be-4394-b96e-06113fae2e48"   # the dashboard artifact: claude
 # plugins and the quests' game files are no step of their own: every update of the play machine makes and copies them
 TAIL_STEPS = ("making the far landscape", "the full test of the game files", "the last update of the play machine",
               "telling you on each issue what was done", "the Atlas and story explorer pages")
+KEPT_STILLS = ".taken-kept"   # beside the stills: {a still's note: when it was taken}
 WALK_GAP = 30 * 60          # stills further apart than this start a new walk session
 
 
@@ -259,15 +259,32 @@ MEASURED_ELSEWHERE = {"lod": (5208.0, "docs/phases/nw-02 row 11: full LOD 5,208 
 
 
 def load_stills(d: Path) -> list[float]:
-    out = []
-    for f in glob.glob(str(d / "*.json")):
-        try:
-            t = json.loads(Path(f).read_text()).get("taken")
-        except (ValueError, OSError):
+    """When each still of the walks was taken. A still's note never changes once written, so each is read once and what it
+    said kept beside them (KEPT_STILLS): 22,000 of them took half a minute of the disk each time."""
+    kept = d / KEPT_STILLS
+    try:
+        was = json.loads(kept.read_text())
+    except (OSError, ValueError):
+        was = {}
+    names = [e.name for e in os.scandir(d) if e.name.endswith(".json")] if d.is_dir() else []
+    got = {}
+    for n in names:
+        if n in was:
+            got[n] = was[n]
             continue
-        if t:
-            out.append(ts(t))
-    return sorted(out)
+        try:
+            t = json.loads((d / n).read_text()).get("taken")
+            got[n] = ts(t) if t else 0
+        except (ValueError, OSError, AttributeError):
+            continue
+    if got != was:
+        tmp = kept.with_name(f"{kept.name}.{os.getpid()}")
+        try:
+            tmp.write_text(json.dumps(got))
+            tmp.replace(kept)
+        except OSError:
+            pass
+    return sorted(t for t in got.values() if t)
 
 
 def walk_sessions(stills: list[float]) -> list[dict]:
@@ -1500,7 +1517,8 @@ def compute(now: float, repo: Path = ROOT, jobs_dir: Path = JOBS, stills_dir: Pa
             events.append({"at": iso(s["start"]), "what": f"Agent walk: {s['n']} stills", "kind": "walk"})
     st = state(now, repo, stills_dir)
     marks = load_marks(repo)
-    cv = [{**c, "t": iso(c["t"])} for c in curve(START, now, faults + closed_rows(repo), items, pile_its=pits,
+    # this moment alone: the history row reads it, and the page draws each session's own curve (its tab)
+    cv = [{**c, "t": iso(c["t"])} for c in curve(now, now, faults + closed_rows(repo), items, pile_its=pits,
                                                   roles=roles, marks=marks)]
     events = sorted(events, key=lambda e: e["at"])
     week = json.loads(LAST_WEEK.read_text()) if LAST_WEEK.exists() else None

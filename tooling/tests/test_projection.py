@@ -604,3 +604,14 @@ def test_a_page_run_goes_to_the_projects_python_and_a_count_stays(tmp_path):
     (tmp_path / "bin/python").write_text("")
     assert P.venv_to_run(["--out", "d"], "/usr", tmp_path) == tmp_path / "bin/python"
     assert P.venv_to_run(["--dry-run"], "/usr", tmp_path) is None and P.venv_to_run(["--out=d"], str(tmp_path), tmp_path) is None
+
+
+def test_a_stills_note_is_read_once_and_a_new_one_joins_what_was_kept(tmp_path):
+    for n, t in (("1-a.json", "2026-12-20T10:00:00Z"), ("2-b.json", None)):
+        (tmp_path / n).write_text(json.dumps({"taken": t}))
+    assert P.load_stills(tmp_path) == [P.ts("2026-12-20T10:00:00Z")]
+    (tmp_path / "1-a.json").write_text("not read again")
+    (tmp_path / "3-c.json").write_text(json.dumps({"taken": "2026-12-20T09:00:00Z"}))
+    (tmp_path / "4-d.json").write_text("{half written")
+    assert P.load_stills(tmp_path) == [P.ts("2026-12-20T09:00:00Z"), P.ts("2026-12-20T10:00:00Z")]
+    assert "4-d.json" not in json.loads((tmp_path / P.KEPT_STILLS).read_text())
