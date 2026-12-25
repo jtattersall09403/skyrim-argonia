@@ -401,3 +401,28 @@ def test_menu_spans_cut_the_console_and_keep_talk():
     st = {"a": {"menu": True, "console": True}, "b": {"menu": True}}
     assert wf.menu_spans(evs, state_of=lambda e: st[e["label"]])[0][0] == 1010
     assert wf.menu_spans(evs, state_of=lambda e: st[e["label"]], talk=True)[0][0] == 1020
+
+
+def test_a_note_said_in_a_console_moves_settle_opens_on_the_first_frame_after():
+    """2026-12-25: a note said 0.08 s after a console move ended fell in its settle and went with its whole shot."""
+    evs = [ev("move", 10, label="fair", console=True), ev("move-end", 20, label="fair"), ev("note", 20.1, text="The bridge."),
+           ev("note", 40, text="Said as it is cut."), ev("cut-out", 39, edge="start"), ev("cut-out", 50, edge="end")]
+    sh = wf.cut_shots(evs, 1000.0, wf.shots(evs, 1000.0, 100.0), [])
+    assert [(s["a"], s["caption"]) for s in sh] == [(20 + wf.CONSOLE_SETTLE, "The bridge.")]
+    assert [x.split("Z ")[1] for x in wf.unsaid(evs, sh)] == ["Said as it is cut."]
+
+
+def test_a_mark_by_hand_stands_over_the_stills_until_the_next():
+    """2026-12-25: Gideon's east bridge lies nearer Castle Giovesse's arrival than its own."""
+    evs = [ev("mark", 1, place="gideon"), ev("mark", 5, place="giovesse", auto=True), ev("mark", 9, place="thorn")]
+    chs = wf.chapters(evs)
+    assert [c["subject"] for c in chs] == ["gideon", "thorn"]
+    assert wf.filed_as_marked(evs, chs) == {"giovesse": ["gideon"]}
+
+
+def test_captions_are_timed_by_the_pictures_a_shot_plays():
+    times = [round(k / 15, 3) for k in range(900)]
+    sh = wf.on_frames([{"a": 10.0, "b": 14.07, "caption": "one"}, {"a": 20.0, "b": 24.07, "caption": "two"}], times, 15.0)
+    for s in sh:     # the pictures ffmpeg's `between` picks are the ones counted, none on an edge
+        assert sum(s["a"] <= t <= s["b"] for t in times) == round(s["secs"] * 15)
+    assert "--> 00:00:04,067" in wf.srt(sh) and "00:00:04,067 -->" in wf.srt(sh)

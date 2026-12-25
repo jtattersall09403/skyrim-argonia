@@ -42,6 +42,7 @@ def test_publishing_names_the_changed_films_and_marks_the_session_cut(tmp_path, 
     ran = []
     monkeypatch.setattr(W.subprocess, "run", lambda cmd, **k: ran.append(cmd) or type("R", (), {"returncode": 0, "stdout": "", "stderr": ""})())
     monkeypatch.setattr(W, "board_poke", lambda why: ran.append(why))
+    monkeypatch.setattr(W, "frame_times", lambda f: ([k / 15 for k in range(600)], 15.0))
     woke = []
     outs = [tmp_path / "session-x--helstrom" / "film.mp4", tmp_path / "session-x--quest-mn04" / "film.mp4"]
     files = W.publish("session-x", outs, page=tmp_path / "page", wake=woke.append)
@@ -65,7 +66,8 @@ def test_contact_sheets_give_each_frame_its_film_time(tmp_path, monkeypatch):
         out = Path(cmd[-1]).parent
         for n in (1, 2):
             (out / f"sheet-{n:02d}.jpg").write_bytes(b"j")
-    monkeypatch.setattr(W, "probe_secs", lambda f: 40.0)   # ten frames: the second sheet's last eight cells blank
+    # 40 s at 15 frames a second: the last picture is at 39.9 s, so there is no cell of 40 s
+    monkeypatch.setattr(W, "frame_times", lambda f: ([k / 15 for k in range(600)], 15.0))
     got = W.sheets(film, every=4.0, run=fake)
     assert got[1]["times_s"] == [36.0]
     assert len(got) == 2 and got[0]["times_s"][:3] == [0.0, 4.0, 8.0] and got[1]["times_s"][0] == 36.0

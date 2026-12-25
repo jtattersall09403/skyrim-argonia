@@ -71,6 +71,7 @@ import struct
 import subprocess
 import sys
 import time
+from bisect import bisect_left
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
@@ -290,6 +291,7 @@ def shots(events: list[dict], t0: float, duration: float) -> list[dict]:
     approach on foot, the look round, the act, is in the shot; the console uses, menus and marked spans inside it are cut
     out after (cut_outs, menu_spans), and a second with no caption is never in the film. A shot never reuses footage.
     A note flagged `menu` (`walkfilm note --menu`) keeps the menus its shot opens: a conversation, a trade window."""
+    events = after_the_cut(events)
     evs = sorted(events, key=lambda e: e["t"])
     out, end = [], 0.0
     gone = cut_outs(events)
@@ -301,10 +303,10 @@ def shots(events: list[dict], t0: float, duration: float) -> list[dict]:
             n += 1   # a console move or a marked span between two captions: the walker went on to the next check
         if e.get("kind") == "note":
             last_note = e["t"]
-        if e.get("kind") != "note" or any(a <= e["t"] < b for a, b in gone):   # a note said inside a cut-out goes with it
+        if e.get("kind") != "note" or any(a <= e["t"] < b for a, b in gone):   # said inside a marked span: it goes with it
             continue
         nxt = next((x["t"] for x in evs[i + 1:] if x.get("kind") in ("note", "card", "mark", "end")), None)
-        a = max(e["t"] - t0 - LEAD, end, 0.0)
+        a = max(e["t"] - t0 - (0.0 if "said" in e else LEAD), end, 0.0)   # a moved note's lead is the cut-out itself
         b = min(duration, (nxt - t0 - LEAD) if nxt is not None else e["t"] - t0 + SHOT_TAIL)
         b = max(b, min(duration, a + caption_secs(e["text"])))   # at least its reading time
         if e.get("look") and any(0 <= x - e["t"] <= LOOK_LEAVES for x, _ in gone):
@@ -455,6 +457,30 @@ def console_spans(events: list[dict]) -> list[tuple[float, float]]:
     return out
 
 
+def after_the_cut(events: list[dict]) -> list[dict]:
+    """The events with each note said inside a console use, or its settle, moved to the first frame after it (`said`: when
+    it was said): the walker speaks as the move ends, and the caption belongs to the view it landed on."""
+    spans = sorted(console_spans(events))
+    out = []
+    for e in events:
+        t = e.get("t")
+        if e.get("kind") == "note":
+            for a, b in spans:
+                if a <= t < b:
+                    t = b
+        out.append({**e, "t": t, "said": e.get("said", e["t"])} if t != e.get("t") else e)
+    return out
+
+
+def unsaid(events: list[dict], sh: list[dict]) -> list[str]:
+    """The notes no shot shows, each with when it was said: all of its picture was cut out, or it was said outside every
+    chapter or recording."""
+    shown = " ".join(s["caption"] or "" for s in sh)
+    return [f"{time.strftime('%H:%M:%S', time.gmtime(e.get('said', e['t'])))}Z {e['text']}"
+            for e in sorted((e for e in events if e.get("kind") == "note" and e.get("text")), key=lambda e: e["t"])
+            if e["text"] not in shown]
+
+
 def left_out(events: list[dict], t0: float, sh: list[dict], stills: Path | None = None) -> list[tuple[float, float]]:
     """Every span cut out of the shots, in the recording's seconds: console uses and marked spans, and the console
     the stills show (a game menu without it is talk and stays)."""
@@ -580,13 +606,35 @@ def fit(sh: list[dict], target_mib: float = TARGET_MIB, audio_kbps: int = 0) -> 
     return sorted(keep, key=lambda s: (s.get("part", 0), s["a"])), MIN_KBPS
 
 
+def frame_times(film: Path) -> tuple[list[float], float]:
+    """Each picture's time in a film or recording, in order, and its frames a second."""
+    r = json.loads(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                                   "stream=r_frame_rate:packet=pts_time", "-of", "json", str(film)],
+                                  capture_output=True, text=True, check=True).stdout)
+    n, d = r["streams"][0]["r_frame_rate"].split("/")
+    return sorted(float(p["pts_time"]) for p in r["packets"] if "pts_time" in p), int(n) / int(d)
+
+
+def on_frames(sh: list[dict], times: list[float], fps: float) -> list[dict]:
+    """Shots with their edges midway between two pictures of the recording, and the seconds their pictures play for
+    (`secs`): the film is its pictures set back to back, so a caption timed by anything else runs ahead of them, a
+    little more at each cut."""
+    out = []
+    for s in sh:
+        i, j = bisect_left(times, s["a"] - 0.5 / fps), bisect_left(times, s["b"] - 0.5 / fps)
+        if j > i:
+            out.append({**s, "a": round(max(0.0, times[i] - 0.5 / fps), 4), "b": round(times[j - 1] + 0.5 / fps, 4),
+                        "secs": (j - i) / fps})
+    return out
+
+
 def srt(sh: list[dict]) -> str:
     def stamp(x: float) -> str:
         ms = int(round(x * 1000))
         return f"{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d},{ms % 1000:03d}"
     rows, t, n = [], 0.0, 0
     for s in sh:
-        d = s["b"] - s["a"]
+        d = s.get("secs", s["b"] - s["a"])
         if s["caption"]:
             n += 1
             rows.append(f"{n}\n{stamp(t)} --> {stamp(t + d)}\n{s['caption']}\n")
@@ -616,6 +664,7 @@ def graph(sh: list[dict], audio: bool, height: int = HEIGHT, fps: int = 15) -> s
 
 def render(raw: Path, sh: list[dict], kbps: int, out: Path) -> None:
     work = out.parent
+    sh = on_frames(sh, *frame_times(raw))
     (work / "captions.srt").write_text(srt(sh))
     audio = has_audio(raw)
     sound = ["-map", "[ca]", "-c:a", "aac", "-ac", "1", "-b:a", f"{AUDIO_KBPS}k"] if audio else ["-an"]
@@ -630,6 +679,7 @@ def render_showcase(raw: Path, sh: list[dict], out: Path) -> None:
     the walk films' captions (their size is relative to the frame, so they read the same at 1080p); a key frame every
     two seconds, where the page's parts may split."""
     work = out.parent
+    sh = on_frames(sh, *frame_times(raw))
     (work / "captions.srt").write_text(srt(sh))
     audio = has_audio(raw)
     sound = ["-map", "[ca]", "-c:a", "aac", "-ac", "2", "-b:a", f"{SHOW_AUDIO_KBPS}k"] if audio else ["-an"]
@@ -959,6 +1009,8 @@ def cut_showcase(walk: str, events: list[dict], plan_only: bool = False):
     sh = cut_shots(events, t0, sh0, still)
     if not sh:
         raise SystemExit("walkfilm: nothing logged to cut")
+    for c in unsaid(events, sh):
+        print(f"  WARNING: this caption is not in the film, all of its picture was cut out: {c}")
     if plan_only:
         return framecheck_sheets(walk, sh)
     marks = read_marks(d / "framecheck")
@@ -1189,10 +1241,14 @@ def cut(walk: str, target_mib: float = TARGET_MIB) -> Path:
     still = freezes(raw)
     sh0 = shots(events, t0, dur)
     sh = cut_shots(events, t0, sh0, still)
+    lost = unsaid(events, sh)
     sound = has_audio(raw)
     sh, kbps = fit(sh, target_mib, AUDIO_KBPS if sound else 0)
     nums = film_numbers(events, t0, dur, sh)
     nums["checks_dropped"] = list(fit.dropped)
+    nums["captions_lost"] = lost
+    for c in lost:
+        print(f"  WARNING: this caption is not in the film, all of its picture was cut out: {c}")
     for c in nums["checks_dropped"]:
         print(f"  check left out whole (the film is at its size): {c[:100]}")
     nums["shots"] = shot_report(sh, still)
@@ -1295,7 +1351,7 @@ def still_states(stills: Path, t0: float, t1: float) -> list[tuple[float, str, d
 
 def auto_marks(events: list[dict], states: list[tuple[float, str, dict]], spots, rooms=None) -> list[dict]:
     """Where the walker was, from the session's own stills: a mark each time a still is at another place than the
-    last (outside by its position, in a room by the room's place). Explicit marks win over these (chapters)."""
+    last (outside by its position, in a room by the room's place). The walker's marks stand over these (chapters)."""
     out, cur = [], None
     for t, _label, st in states:
         p = place_at(st, spots, rooms)
@@ -1308,13 +1364,13 @@ def auto_marks(events: list[dict], states: list[tuple[float, str, dict]], spots,
 def chapters(events: list[dict]) -> list[dict]:
     """The session's chapters in order: each `mark` (or a start naming a place or quest) opens one, filed under its
     subject (a place, or quest-<code>), running to the next mark or the recording's end. Consecutive marks of one
-    subject are one chapter. A mark found from the stills (`auto`) never ends a quest's chapter: a quest is filmed
-    whole, wherever it goes, until the walker marks or begins something else."""
+    subject are one chapter. A mark found from the stills (`auto`) never ends a chapter the walker opened: a quest is
+    filmed whole, wherever it goes, and a place's far edge can lie nearer another place's arrival than its own."""
     out: list[dict] = []
     for e in sorted((e for e in events if "t" in e), key=lambda e: e["t"]):
         if e.get("kind") not in ("mark", "start") or not (e.get("place") or e.get("quest")):
             continue
-        if e.get("auto") and out and out[-1]["subject"].startswith("quest-"):
+        if e.get("auto") and out and out[-1]["hand"]:
             continue
         key = f"quest-{e['quest']}" if e.get("quest") else e["place"]
         if out and out[-1]["subject"] == key:
@@ -1325,6 +1381,17 @@ def chapters(events: list[dict]) -> list[dict]:
         out.append({"subject": key, "a": e["t"], "b": float("inf"), "hand": not e.get("auto"),
                     **({"quest": e["quest"]} if e.get("quest") else {}),
                     **({"place": e["place"]} if e.get("place") else {})})
+    return out
+
+
+def filed_as_marked(events: list[dict], chs: list[dict]) -> dict[str, list[str]]:
+    """Each place the session's stills lie nearest to while the walker's own mark said another: {place: the chapters
+    that hold them}. The mark stands; this is said at the cut, for a walker who went on and marked nothing."""
+    out: dict[str, list[str]] = {}
+    for e in events:
+        c = next((c for c in chs if e.get("auto") and c["hand"] and c["a"] <= e["t"] < c["b"]), None)
+        if c and e["place"] not in (c["subject"], c.get("place")) and c["subject"] not in out.setdefault(e["place"], []):
+            out[e["place"]].append(c["subject"])
     return out
 
 
@@ -1445,18 +1512,16 @@ def sheets(film: Path, out: Path | None = None, every: float = SHEET_EVERY, run=
     for old in out.glob("sheet-*.jpg"):
         old.unlink()
     cols, rows = SHEET_GRID
+    # the pictures are chosen here by number, so each cell's time is its own picture's
+    pts, fps = frame_times(film)
+    picks = [bisect_left(pts, k * every - 0.5 / fps) for k in range(int(pts[-1] // every) + 1)]
     run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(film), "-vf",
-         f"fps=1/{every},scale=640:-2,tile={cols}x{rows}:padding=4:color=white", "-q:v", "3",
-         str(out / "sheet-%02d.jpg")], check=True)
-    try:
-        dur = probe_secs(film)
-    except Exception:  # noqa: BLE001 - a film ffprobe cannot read: every cell's time kept
-        dur = float("inf")
+         f"select='{'+'.join(f'eq(n,{i})' for i in picks)}',scale=640:-2,tile={cols}x{rows}:padding=4:color=white",
+         "-fps_mode", "vfr", "-q:v", "3", str(out / "sheet-%02d.jpg")], check=True)
     got = []
     for n, f in enumerate(sorted(out.glob("sheet-*.jpg"))):
-        # a cell past the film's end is blank: no time is given for it
-        times = [t for t in (round((n * cols * rows + k) * every, 1) for k in range(cols * rows)) if t < dur]
-        got.append({"sheet": str(f), "frames": "left to right, top to bottom", "times_s": times})
+        got.append({"sheet": str(f), "frames": "left to right, top to bottom",
+                    "times_s": [round(pts[i], 1) for i in picks[n * cols * rows:(n + 1) * cols * rows]]})
     (out / "sheets.json").write_text(json.dumps(got, indent=1))
     return got
 
@@ -1557,14 +1622,19 @@ def cut_session(walk: str, target_mib: float = TARGET_MIB, render_fn=None, conca
                          f"mark one with `walkfilm mark <place>` and cut again")
     from tools.ingame import walkrecord
     seen = {c["subject"] for c in chs}
+    near = filed_as_marked(events, chs)
+    for p, held in near.items():
+        print(f"walkfilm: stills nearest {p} are filed under {', '.join(held)}, as marked")
     for p, cards in unmarked(chs, span, walkrecord.read()).items():
         how = (f"it was walked through: `walkfilm cut {walk} --only {p}` keeps its film" if p in seen
+               else f"its footage is in the film of {', '.join(near[p])}, the last mark before it" if p in near
                else "no still of this session is there")
         print(f"walkfilm: WARNING: {p} has cards in this walk ({', '.join(cards[:4])}) and no chapter begun or marked; {how}")
     d = FILMS / walk
     (d / "chapters.json").write_text(json.dumps(chs, indent=1, default=str))
     sound = all(p["sound"] for p in parts)
     outs = []
+    shown: list[dict] = []
     for key in dict.fromkeys(c["subject"] for c in chs):
         if only and key not in only:
             continue
@@ -1573,6 +1643,7 @@ def cut_session(walk: str, target_mib: float = TARGET_MIB, render_fn=None, conca
             evs = subject_events(p["events"] + [e for e in events if e.get("auto")], chs, key)
             sh0 = clip_to_chapters(shots(evs, p["t0"], p["secs"]), chs, key, p["t0"])
             tagged += [{**x, "part": n} for x in cut_shots(p["events"], p["t0"], sh0, p["still"])]
+        shown += tagged
         # the newest part's checks (the walk of the latest update) fill the budget first, whole, in walk order; an older
         # part's are in only where room is left
         sh, kbps = fit(sorted(tagged, key=lambda x: -x["part"]), target_mib, AUDIO_KBPS if sound else 0)
@@ -1626,6 +1697,8 @@ def cut_session(walk: str, target_mib: float = TARGET_MIB, render_fn=None, conca
                                        "mib": round(out.stat().st_size / 2 ** 20, 2), "sound": sound}, FILMS, **extra)
         print(f"{out} {length} s, {len(sh)} shots, {len(cards)} cards; now the latest film of {key}")
         outs.append(out)
+    for c in unsaid(events if not only else [e for k in only for e in subject_events(events, chs, k)], shown):
+        print(f"walkfilm: WARNING: this caption is in no film, all of its picture was cut out or it was said before any mark: {c}")
     return outs
 
 

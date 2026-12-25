@@ -127,7 +127,8 @@ the game's own menu, so the recording runs on; if `walkfilm status` says the rec
 joins the parts; it continues only a session begun on the play machine's present update, and after a newer update it
 starts a session of its own, so one film is one walk. Every `hand.sh` move is logged by itself, and each `walklist begin`
 marks the card's place or quest as a chapter; a place entered with no card begun is marked with `walkfilm mark
-<place>` (a quest with `--quest <code>`). At each stand and each verdict the walker runs `python3 -m
+<place>` (a quest with `--quest <code>`). A mark stands until the next one, wherever the stills are taken, so each place
+walked on to is marked as it is entered; the cut says which stills lie nearest another place. At each stand and each verdict the walker runs `python3 -m
 tools.ingame.walkfilm note "<text>"`: one or two plain sentences for a viewer who knows nothing of the project,
 saying what is being checked, what is seen and what is concluded (no ids, file names or tool names). A note is
 written after its stills are read cold, while the walker is still at the view, and says only what those frames show
@@ -137,13 +138,13 @@ check's pass is never a caption, and a frame that shows a fault has the fault sa
 confirm. `walkfilm status` reads the recording's size and length on the play machine while it runs, and says whether
 sound is being captured. `walkfilm stop` ends it and fetches the recording; that is the walker's last step. The
 cut then runs by itself as a job (`film-cut-<session>`, every part joined): one film per place and per quest (each
-caption's shot kept from its note to the next, everything uncaptioned dropped, captions at the bottom,
+caption's shot kept from its note to the next, everything uncaptioned dropped,
 about 8 MiB each), with a chapter for each card begun in it. Every place and quest the session filmed on purpose (a
 `walklist begin`, a `walkfilm mark`, a start naming it) gets its film from this session, replacing its last one
 (`walkfilm index`): one film per place and per quest, always the most recent; only a place the stills alone found the
 walker passing through keeps its older film. The cut's log warns of each place with a card in the walk and no chapter
-begun or marked, with the command that keeps its film (`walkfilm cut <session> --only <place>`): run it before
-`inspected`. A walk the lead asks for is a card on the list like any other (a card
+begun or marked, with the command that keeps its film (`walkfilm cut <session> --only <place>`), run before
+`inspected`, or the film its footage is in, when an earlier mark still stood. A walk the lead asks for is a card on the list like any other (a card
 of a `seen` step alone needs no update first), so every check is begun with `walklist begin`. Each film is copied into the progress dashboard's film folder with the date it was
 filmed, and the lead woken with the films that changed to publish and each film's contact sheets (a frame every
 four seconds, nine to a sheet: `walkfilm sheets <film>`). The lead gives each place's sheets to an `inspector` with
@@ -165,8 +166,8 @@ settle after it, every still the console shows, and every span marked `walkfilm 
 `cut-out end`, and every dead frame (a view that does not change while the walker thinks, waits or loads) past each
 caption's reading time. What it keeps: movement and action, talk whole for as long as a conversation or a trade
 window is on screen, still or not, and a look: a note made with `--look` holds its still view on the thing under check
-for its reading time and four seconds more. A caption whose shot opens on a console move is read on the view the move
-lands on. Captions are drawn at the top of the frame, clear of the game's
+for its reading time and four seconds more. A caption whose shot opens on a console move, or said while one runs or settles, is read on the view the move
+lands on; a caption whose picture is all cut out is in no film, and the cut warns of it with the time it was said. Captions are drawn at the top of the frame, clear of the game's
 subtitles, dialogue menu and trade window. A check is the run of captions from one `walklist begin` or console
 move to the next: the cut keeps each check whole or leaves it out whole, never part of one, and a film over its size
 leaves out whole checks and says which in `film.json`. `walkfilm stop` prints each shot's seconds kept and seconds the
