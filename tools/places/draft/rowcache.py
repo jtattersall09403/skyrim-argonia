@@ -612,6 +612,7 @@ def _behind(ran: set) -> set:
 
 def _code(ran: set) -> set:
     """What a row ran, as the things its stamps are taken of."""
+    ran = ran.copy()                 # a thread the row started may still be writing its own lines into it
     whole, parts = set(), set()
     ran = ran.copy()        # the row may still be running: what this starts, or another thread, adds to it meanwhile
     out = {(k, p) if k not in ("c", "m") or _source(p.partition("::")[0]) else ("f", p.partition("::")[0])
