@@ -96,8 +96,8 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
 - Hand over nothing partially finished; "known issues" only for what truly cannot be fixed, each with why
   (2026-10-30, 2026-11-03, 2026-11-04).
 - Work is finished when what was asked is done. An agent's return that lists things falling short of the ask is
-  not finished and is not reported as finished: it goes back to that agent's role (the agent while warm, its
-  successor once cold) until each is done (2026-11-24, #96; 2026-12-11).
+  not finished and is not reported as finished: every brief sets the bar and the order to iterate until it is met, and a
+  return short of it goes on, the agent while warm, its successor once cold (2026-11-24, #96; 2026-12-11; 2026-12-25).
 - When the owner reopens the studio after agents have answered his notes, he sees his last autosave, where he had
   got to, with the new actions on top (2026-11-24, #96). Studio asks of the same day: every thing that acts as a
   light source carries its light, not only torches; two fingers drag the scene, pinch moves towards what is looked
@@ -1117,8 +1117,8 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   - Nothing of #108 is left "written up as next steps": "just get it all done (unless something is really massively
     out of scope)"; a room made new from a kit is to be built.
   - The lead's guidance of lanes for quality and the tick for speed: the lead decides how best to combine them;
-    decided by the lead: one conversation at each tick that asks about both, beside the design notes at the
-    milestones ([tick](../tooling/tick.md), [lead-guidance](../tooling/lead-guidance.md)).
+    since 2026-12-25 each lane is set its bar and iterates to it, a complicated one sends its design note, and the lead's
+    hour is for the whole ([tick](../tooling/tick.md), [lead-guidance](../tooling/lead-guidance.md)).
 
 - 2026-11-29, decided by the lead, for the owner to confirm (#108, D3): from the item-by-item audit of the modding
   toolkits (docs/research/modding-skills/AUDIT.md):
@@ -2505,4 +2505,9 @@ Owner, #131, 2026-12-19. Each is also a row in `docs/rulings-index.jsonl`.
 ## 2026-12-25: the tick split in two, and the skills review every two hours (chat)
 
 - (chat, 2026-12-25) of the lead's proposal "Split the tick in two. A cheap Sonnet clerk runs every 20 minutes and does the mechanical part: the readings, the gallery, the chart, the pages, the commits, and closing lines whose evidence is in the files. It hands me only the lines that need judgement. I do the conversation about approach and quality once an hour, plus whenever an agent returns or the clerk flags something.": "I agree with this do it. And moving the skills review to two hourly tick. Not the other suggestions." / "The reason the tick hasn't cost very much is because you haven't been reading the reading fully!"
-- Every 20 minutes a new Sonnet clerk reads the whole reading, does the mechanical part and hands the lead only the lines that need judgement, the urgent ones at once. The lead talks with every lane about approach and quality once an hour, and whenever an agent returns or the clerk flags something. The skills are reviewed at the two-hourly projection tick. Two other suggestions were refused: a lower compaction size, and not messaging the lanes.
+- Every 20 minutes a new Sonnet clerk reads the whole reading, does the mechanical part and hands the lead only the lines that need judgement, the urgent ones at once. The lead has his own tick once an hour, and acts whenever an agent returns or the clerk flags something; what it asks of a lane is whether it nears its bar (below). The skills are reviewed at the two-hourly projection tick. Two other suggestions were refused: a lower compaction size, and not messaging the lanes.
+
+## 2026-12-25: every lane is set its bar and iterates until it meets it (chat)
+
+- (chat, 2026-12-25) "I don't think you should have to keep sending things back to these lanes btw, just set them their bars (90% or 100% or whatever depending on the work) and tell them to iterate until they hit it. Then you can just focus on your own bigger picture responsibilities"
+- Every brief states the bar (90 for a built place's buildings, rooms, furnishing and dressing; 100 with no known gap for everything else; or the work's own end), how it is measured, and the order to iterate, judging its own evidence with its own inspector, until the bar is met, returning only then or when truly blocked. The lead sends no work back round by round. Its hour is for the whole delivery: what nobody is on, the order of work, what lanes share, the bottleneck, his calls. It still sees that each lane has its bar and is getting nearer, breaks one that goes round, wakes or takes over one that has stopped, and reads a return once against his words.

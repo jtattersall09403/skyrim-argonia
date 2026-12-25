@@ -2,8 +2,11 @@
 
 Quoted text is the exact recorded text. Rows marked "recorded as:" are records not in his own first person (sorted by a word test, so check the source before quoting one to him). The index "words" field sometimes mixes his words with the recorder's. Where a later ruling replaced an earlier one, only the current rule is listed. Words ending in [...] go on at the file and line under them.
 
-## 1. Every agent (87)
+## 1. Every agent (88)
 
+- **L-lanes-iterate-to-their-bar** "I don't think you should have to keep sending things back to these lanes btw, just set them their bars (90% or 100% or whatever depending on the work) and tell them to iterate until they hit it. Then you can just focus on your own bigger picture responsibilities"
+  - 2026-12-25; docs/rulings-index.jsonl; owner, chat, 2026-12-25
+  - holds the agent to: works to the bar its brief sets (90 for a place's buildings, rooms, furnishing and dressing; 100 with no known gap for the rest), judging its own evidence with its own inspector, and returns only when it is met or it is truly blocked.
 - **S-terse-messages-override** "2026-12-09: "Now go back to the ultra terse message style for every single message apart from direct responses to a question I've asked. For you and all subagents." / Literally just put one or two tokens as a placeholder. I'm not reading these. Apply this rule to all subagents as well. It should override all other rules about message styles. / 2026-11-22: Unattended means terse: no status prose, a few-letter code per turn; keep tool output small."
   - 2026-12-09; docs/rulings-index.jsonl:316; owner, chat, 2026-12-07; docs/owner-rulings.md
   - holds the agent to: verdict, item, sha in a few words; detail in ledgers; full prose only to answer a direct question.
@@ -2311,8 +2314,11 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
   - 2026-12-06; docs/owner-rulings.md:1840; docs/owner-rulings.md
   - holds the agent to: directions are judged against the world by agents reading it, never by an automated judge.
 
-## 11. The lead (88)
+## 11. The lead (89)
 
+- **L-lanes-iterate-to-their-bar** "I don't think you should have to keep sending things back to these lanes btw, just set them their bars (90% or 100% or whatever depending on the work) and tell them to iterate until they hit it. Then you can just focus on your own bigger picture responsibilities"
+  - 2026-12-25; docs/rulings-index.jsonl; owner, chat, 2026-12-25
+  - holds the agent to: every brief sets the bar, its measure and the order to iterate to it; no work sent back round by round; the lead's hour is for the whole delivery.
 - **E-main-quest-to-the-end-of-quest-7** "Your responsibility is to deliver up to the end of main quest 7 (the one that goes to the pale harvest), not the whole game!" / of kit briefs begun for the 19 places of main quests 8 to 19: "woah woah I didn't ask for that!"
   - 2026-12-25; docs/rulings-index.jsonl; owner, chat, 2026-12-25; docs/owner-rulings.md
   - holds the agent to: order, brief and plan nothing past the end of main quest 7 or for the places of quests 8 to 19 until he asks; stop what was begun.
@@ -2451,7 +2457,7 @@ Quoted text is the exact recorded text. Rows marked "recorded as:" are records n
   - holds the agent to: lead reviews drafter, builder and studio code.
 - **C-tick-is-a-conversation** recorded as: "The tick is the lead 'talking to the lane agents and finding out what patterns and approaches they are using'; 'steps done by hand is exactly what we want a lot of the time'."
   - 2026-11-29; docs/rulings-index.jsonl:145; docs/owner-rulings.md:1318
-  - holds the agent to: tick is a conversation about patterns; hand work not waste; heavy jobs admitted by memory.
+  - holds the agent to: the pattern behind a slow or circling lane is found and its method changed; hand work not waste; heavy jobs admitted by memory.
 - **C-no-issue-for-studio-lag** recorded as: "The studio falling behind because of unlanded agent files is the agents' matter: the owner is posted no issue for it."
   - 2026-11-30; docs/rulings-index.jsonl:153; docs/owner-rulings.md:1407
   - holds the agent to: no owner issue about studio lag from unlanded files.

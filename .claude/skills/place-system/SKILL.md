@@ -276,6 +276,10 @@ with builds and checks run beside his editing:
 ## Planner sessions: how the lead runs place work
 
 - **Start a stretch of place work with the scout** ([rulings-ledger](../rulings-ledger/SKILL.md), The list): the list is fresh before the first brief goes out.
+- **Every brief sets the bar and leaves the agent to reach it** (`tooling/lead-guidance.md`, The bar): 90 for the outside, the
+  rooms and the furnishing, 100 with no known gap for the rest, both measured as the hand-over bar above says, by the
+  agent's own inspector and the checks. It iterates until both are met and returns only then, or when truly blocked. The
+  lead sends no round of remarks: it reads the place once, at its bar.
 - **Brief a `place-drafter`** with: the place id and its record; the source chosen, or the ask to choose it by
   `place-plan`; the path of the place's STATE.md; what "done" is (the hand-over bar above: every check, the read
   survey, the captures); the owner's own words and its sections of the rulings list (`rulings-ledger`, The brief); and the rule,

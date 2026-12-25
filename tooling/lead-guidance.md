@@ -1,10 +1,20 @@
 # How the lead guides its lanes
 
-The lead is the most capable agent in the stack. It spends that on the lanes' hard calls, throughout their work,
-without redoing what a lane is doing and without burning the owner's allowance.
+The lead sets each lane its bar and leaves the lane to reach it. Its own time goes to the whole: what is asked and nobody is
+on, the order of work across lanes, what several lanes share, the bottleneck, the owner's calls.
 
-**Which lanes.** The complicated ones: design, proposals, new mechanisms, anything where a wrong early choice is
-costly. Simple lanes (a fix, a setting, a clean-up) get the tick and the landing read only.
+**The bar.** Every brief, simple or complicated, a place's, a kit's, a quest's or a tool's, local or cloud, says three things:
+- the bar: 90 for a built place's buildings, rooms, furnishing and dressing (`place-system`, The 90 per cent bar), 100 with no
+  known gap for everything else, or the work's own end (a time, a size, a check green, the owner's words met one by one);
+- how it is measured: the command, the count or the figure, and whose eyes: the lane's own `inspector` or `reader` for pictures
+  and prose, never the lead's;
+- the order: "Iterate until the bar is met, judging your own evidence. Return only when it is, or when you are truly blocked by
+  something no agent can move, saying what you tried. Do not return a list of what is left."
+A loop that stops getting nearer is the lane's to break: it changes its method, not its pace. At a bar of 90 the lane stops at
+90: one sitting, its cures, one check, never a second sitting for a higher mark.
+
+**Which lanes send a note.** The complicated ones: design, proposals, new mechanisms, anything where a wrong early choice is
+costly. These also send the notes below; a simple lane has its bar and needs none.
 
 **In the brief.** Every lane's brief carries the owner's own words whole and the sections of the rulings list it is held to
 (the skill [rulings-ledger](../.claude/skills/rulings-ledger/SKILL.md), The brief). For each call the lane will meet it gives
@@ -20,18 +30,17 @@ A brief never tells a lane to wait for a list, an answer or a go-ahead of the le
 
 **What the lead does with a note.** Reads it whole and answers the same hour: its view of each call, the
 flaws in the design (a contradiction, a requirement of the owner's not answered, a cheaper way, how Bethesda does
-it), and what to bring back next. It writes
-nothing the lane is writing.
+it). One answer, not a round: the lane takes it and goes on to its bar. The lead writes nothing the lane is writing.
 
-**At every hour.** The [lead's tick](tick.md) carries the same conversation on between the milestones: every hour
-the lead asks each lane about its approach and about the quality of what is coming, looks at one piece of its
-evidence, and guides it. The design note and the tick are one practice, not two.
+**At every hour.** The [lead's tick](tick.md) asks of each lane only whether it has its bar and is getting nearer. The lead
+steps in where it is not, by its method, a tool or a clash removed; it sends no round of remarks.
 
-**Later points.** The lead reads again when a lane sends a draft table or a change of shape, and reads the
-landed output itself, not the lane's account of it, beside the owner's own words, sentence by sentence, before calling it
-done; a shortfall goes straight back to the same agent with the words it misses. For a place lane
-that read starts from `python -m tools.places rulings <place>`: each structure the hand-back names is judged against
-the rows it touches, the still included, before any praise, and the lane's own ledger is read beside it (rulings-ledger).
+**When it returns.** A return short of the bar is not finished and is never passed on as finished: the same agent (its successor
+once cold) goes on, with the bar and nothing else. A return at the bar is read once, what landed and not the lane's
+account of it, beside the owner's own words, sentence by sentence. For a place that read starts from
+`python -m tools.places rulings <place>`, the lane's own ledger beside it (rulings-ledger). What misses his words although the
+measure says the bar is met is a fault of the bar, its measure, the skill or the tool: cure it there, so that every lane meets
+it, and the same agent goes on to the bar as it now stands.
 
 **Looking at a picture.** A still a lane sends is read cold, before the lane's account of it and before the
 brief: the lead says to itself what is in the picture, thing by thing and surface by surface, by the cold look of
@@ -40,7 +49,7 @@ what the owner would say in the first three seconds), then by the questions of t
 [reviewer's sheet](../docs/design/reviewers-sheet.md) for what it shows, its first table first (what a studio still
 cannot show, and how to tell the viewer from a fault). The lead reads it tile by tile as the skill says (six enlarged tiles, a list of every thing in each and what it
 rests on), never whole only, and never sends the owner a still it has not read that way with its faults already
-sent back to the lane. The stills of a room or a place first go to an `inspector` agent, whose table per tile (thing, what it rests on,
+cured. The stills of a room or a place first go to an `inspector` agent, whose table per tile (thing, what it rests on,
 fault) comes back with them; the lead checks those tables against the tiles themselves, opening the tiles where a
 table says a support was not seen or a row looks too easy, and sends the owner nothing that has not passed through
 the inspector and this check. Only then is it read against the brief. A fault is never excused as a test's leftover or

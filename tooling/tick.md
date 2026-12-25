@@ -1,7 +1,7 @@
 # The tick
 
 Two ticks run while any agent does. The clerk's, every 20 minutes, is the mechanical part, done by a new Sonnet agent from
-[tick-clerk](tick-clerk.md). The lead's, every hour, is the conversation. Skills are reviewed at the
+[tick-clerk](tick-clerk.md). The lead's, every hour, is the whole delivery: the lanes iterate to their bars by themselves. Skills are reviewed at the
 [projection tick](projection-tick.md), every two hours.
 
 The lead arms both in the same turn as its first subagent launch: `CronList` first (crons survive a resume; create one only
@@ -29,29 +29,33 @@ Lead tick. Run `python3 tooling/tick_readings.py mine`: the lines the clerk hand
 Size is never a reason to leave one: the biggest pile is split among agents. A line printed STALE was given and has not
 moved, or its agent has ended: find out why and change what is done about it, never assign it again the same way.
 
-The tick is a conversation with every running lane about how it is working and the quality of what it will deliver: each has
-its own line (`lanes-`), done with what you looked at and what you told it. A recent commit shows a lane is alive, nothing more.
-You have the same conversation with a lane whenever it returns, without waiting for the hour.
+The lanes carry their own quality: each has its bar, how the bar is measured, and the order to iterate until it is met, judging
+its own evidence, and to return only then or when truly blocked (tooling/lead-guidance.md, The bar). You do not send work back
+round by round (owner, chat, 2026-12-25: "just set them their bars ... and tell them to iterate until they hit it. Then you
+can just focus on your own bigger picture responsibilities"). Each running lane has its line (`lanes-`): its bar was given, and
+its own figure, its count of open items or its branch has moved since your last hour. Where both hold, write no message.
+You step in only where:
+- a lane has no bar, or a bar with no measure: give it both, in one message;
+- its figure has not moved in an hour, or it goes round (the same step several times, one cure making the next fault): find the
+  cause in its files and change the method, by a tool, another order of work or a narrower check, never by another round;
+- it is blocked by something only you can move, or two lanes are about to do the same work or change the same thing;
+- it returned short of its bar: it goes on, the same agent, with the bar and nothing else;
+- what it is making breaks a word of the owner's: send it his words whole, once.
+Never redo a lane's work, and never invent an improvement. Working by eye and hand is right for a place's streets, its town plan
+and the adapting of a carried place. Furnishing and dressing are authored per place, building and room, then placed by code in
+one run, for thousands of interiors (owner, chat, 2026-12-23): never steer a lane towards placing them by hand.
+
+Your hour is for the whole delivery:
+- what is asked and nobody is on; the owner's asks and calls; how far main quests 1 to 7 are from the game, and what is slowest;
+- the order of work across lanes: what waits on what, what several lanes need made once (code, tools, kits, pieces, methods);
+- the same fault in two lanes, or a bar met by its measure and wrong by his words: a fault of the skill, the tool or the measure,
+  cured there for all of them;
+- what a return at its bar shows: read it once against his words (lead-guidance, When it returns).
+
 Before any SendMessage to a lane run `python3 tooling/agent_idle.py <id>`: exit 3 (its stored context expired) means it is
 not woken; start its successor, a new agent of the same type briefed from `agent_idle.py handover <id> --out <file>`, its
 ledgers and its STATE.md, and write the new id in `~/.argonia/state/roles.json`. A lane is never ended for its context size:
 every agent compacts itself at 400k and stays the same agent.
-Ask each in a few words, and it keeps working:
-- Approach: the loop it is in and what one round costs; what it waits on; what it has done several times the same way; the
-  part it expects to be slowest and its plan for it; what a tool does badly.
-- Quality: what the result will be like and how it judges that; which of the owner's own words it works to and how it knows
-  it meets them; where it is least sure. Ask for one piece of evidence (a capture, a plan drawing, a table, a paragraph, a test
-  result) and look at it yourself.
-Reason about each answer as the most capable agent here: is the approach right for what the owner asked; will the result be
-good by his bar, and what would he object to; is there a surer or faster way, a cheaper check that catches the fault earlier,
-a decision made once, an order of work that avoids a rebuild, a tool that should exist? Guide the lane in particulars, or make
-the tool. Never redo a lane's work. Working by eye and hand is right for a place's streets, its town plan and the adapting of
-a carried place: never steer those towards a blind script. Furnishing and dressing are the opposite: authored per place,
-building and room, then placed by code in one run, for thousands of interiors (owner, chat, 2026-12-23): never steer a lane
-towards placing them by hand, and ask it for agent minutes and machine minutes a room and what is still done afresh for each.
-Where a lane works the best way and its evidence is good, leave it alone: never invent an improvement. Follow up on what you
-advised and whether it helped; do not put the same questions again unless something changed.
-
 An agent that waits on you for a decision it could make from the files is told so at once: the rule, the check and the paths
 go to it, it decides, writes the decision down and carries on (owner, chat, 2026-12-24).
 A lane, local or cloud, that has moved nothing since your last tick is explained in this one: read its last output, its

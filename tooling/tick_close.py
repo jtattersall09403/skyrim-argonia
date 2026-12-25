@@ -148,9 +148,9 @@ HELPERS = ("find", "run", "research", "reader", "inspector", "rulings-reader", "
 
 
 def lanes(who: dict, now: float) -> list[str]:
-    """The lead's own running agents: each is a conversation this tick owes (tick.md), a helper that only reads is none."""
-    return [f"lane {i} ({a['type']}, {a['description'][:50]}): talk with it about its approach and the quality of what it will "
-            "deliver, and look at one piece of its evidence yourself (done --evidence: what you looked at and what you told it)"
+    """The lead's own running agents: each is asked whether it nears its bar (tick.md), a helper that only reads is none."""
+    return [f"lane {i} ({a['type']}, {a['description'][:50]}): has it its bar and the measure of it, and is it nearer "
+            "to it than at your last hour? (done --evidence: the bar and what moved; where it has not, the cause and what you changed)"
             for i, a in sorted(who.items()) if not a["parent"] and a["type"] not in HELPERS and "tick clerk" not in a["description"].lower() and now - a["last"] < 3600]
 
 
